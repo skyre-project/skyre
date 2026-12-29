@@ -17,7 +17,7 @@ static_assert(sizeof(Struct_14134e120_a1) == 0xEB8, "Struct_14134e120_a1 layout"
 }
 extern "C" void std_vector_0xE0_dtor(void* p);  // 14134dfd0
 extern "C" void bnet_Buffer_Close_6dff0(void* p);  // 14126dff0
-extern "C" void* bnet_Buffer_Close_6ded0(void** a1);  // 14126ded0
+extern "C" void* bnet_Buffer_Close_6ded0(void** self);  // 14126ded0
 extern "C" void bnet_AccountRecord_dtor(char* self) noexcept;  // 14126ee30
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;

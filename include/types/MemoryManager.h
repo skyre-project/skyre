@@ -64,7 +64,7 @@ struct MemoryManager {
     SKD_METHOD int IsAllocationLimitReached();          // sub_1415de3f0
     SKD_METHOD size_t Size(void* ptr /* src: GUESS (medium) */);              // sub_140cddb50
     SKD_METHOD void Destruct_140cdd180();               // sub_140cdd180
-    SKD_METHOD unsigned char AllocateCompactable(long long arg2 /* src: GUESS (low) */, ptrdiff_t offsetBase /* src: GUESS (low) */, ptrdiff_t offsetDelta /* src: GUESS (low) */, __int64 arg5 /* src: GUESS (low) */, char flagA /* src: GUESS (low) */, char flagB /* src: GUESS (low) */); // sub_140cdd2f0
+    SKD_METHOD unsigned char AllocateCompactable(long long arg2 /* src: GUESS (low) */, ptrdiff_t offsetBase /* src: GUESS (low) */, ptrdiff_t offsetDelta /* src: GUESS (low) */, __int64 kept /* src: GUESS (low) */, char flagA /* src: GUESS (low) */, char flagB /* src: GUESS (low) */); // sub_140cdd2f0
     SKD_METHOD __int64 AllocateCompactablePinned(__int64 a2 /* src: GUESS (low) */, unsigned int a3 /* src: GUESS (low) */); // sub_140cdd4f0
     SKD_METHOD void SetExternalHavokAllocator(unsigned long long b); // sub_140cdd660
     SKD_METHOD void CleanCompactingStore(unsigned char mode /* src: GUESS (low) */); // sub_140cdd6d0

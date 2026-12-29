@@ -108,7 +108,7 @@ struct Struct_140d3b4c0_v11 {
 static_assert(sizeof(Struct_140d3b4c0_v11) == 0x98, "Struct_140d3b4c0_v11 layout");
 }
 
-extern "C" __int64 GFxDisplayList_AddDisplayObject(Struct_140d3a5a0* a1, char* a2, char* a3, int flag);
+extern "C" __int64 GFxDisplayList_AddDisplayObject(Struct_140d3a5a0* self, char* place, char* character, int flag);
 extern "C" __int64 GRefCountNTSImpl_Release(void* p);  // 140cf3270
 extern "C" __int64* GArray_GFxFilterDesc_ctor(__int64* buf, char* obj);  // 140d301c0
 

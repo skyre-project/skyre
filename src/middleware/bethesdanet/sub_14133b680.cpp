@@ -25,10 +25,10 @@ struct Tmp {
 };
 }
 
-extern "C" void** sub_14133b680(Struct_14133b680_self* self, void** out, void** a3, unsigned long long a4) {
+extern "C" void** sub_14133b680(Struct_14133b680_self* self, void** out, void** buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     {
         Tmp g;
-        void** v = bnet_std_Functional_ctor_334b0(&g, &self->unk08, a3, a4);
+        void** v = bnet_std_Functional_ctor_334b0(&g, &self->unk08, buffer, room);
         *out = v[0];
         out[1] = v[1];
         v[0] = 0;

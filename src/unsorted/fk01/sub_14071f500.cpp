@@ -38,7 +38,7 @@ extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
 extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
-extern "C" void* BGSAnimationSystemUtils_RequestAnimationSet_d9dc0(void* a1, void* a2, void* a3, int a4, int a5, IAnimationSetCallbackFunctor* a6, void* a7, bool a8);  // 1407d9dc0
+extern "C" void* BGSAnimationSystemUtils_RequestAnimationSet_d9dc0(void* a1, void* a2, void* animationSet, int a4, int a5, IAnimationSetCallbackFunctor* animationSetCallbackFunctor, void* a7, bool a8);  // 1407d9dc0
 
 namespace {
 struct Pair {

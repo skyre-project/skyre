@@ -7,7 +7,7 @@
 // Opaque_140519dd0_other: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140519dd0_other;
 extern "C" float DAT_143203578;
-extern "C" float BGSTerrainNode_GetRangeSq(void* a1, void*);
+extern "C" float BGSTerrainNode_GetRangeSq(void* self, void*);
 // Opaque_140519e00_other: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140519e00_other;
 extern "C" float DAT_14320357c;

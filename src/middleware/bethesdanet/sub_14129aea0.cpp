@@ -38,13 +38,13 @@ struct Struct_14129aea0_a1 {
 static_assert(sizeof(Struct_14129aea0_a1) == 0x10, "Struct_14129aea0_a1 layout");
 }
 struct BSStr;
-extern "C" void* bnet_CallbackParams_ctor_99b10(void* buf, void* a2);  // 141299b10
+extern "C" void* bnet_CallbackParams_ctor_99b10(void* buf, void* other);  // 141299b10
 extern "C" void BSPlatform_BSAsyncRequest_Finish_9b460(void* a, void* b, void* c);  // 14129b460
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
 
-extern "C" void* sub_14129aea0(Struct_14129aea0_a1* self /* src: GUESS (medium) */, void* a2) {
+extern "C" void* sub_14129aea0(Struct_14129aea0_a1* self /* src: GUESS (medium) */, void* other /* src: GUESS (medium) */) {
     char buf[1120];
-    Struct_14129aea0_v4* callbackParams = (Struct_14129aea0_v4*)bnet_CallbackParams_ctor_99b10(buf, a2);
+    Struct_14129aea0_v4* callbackParams = (Struct_14129aea0_v4*)bnet_CallbackParams_ctor_99b10(buf, other);
     void* v5 = ((void**)callbackParams)[3];
     if (!v5) {
         Struct_14129aea0_v6* message = (Struct_14129aea0_v6*)((void**)callbackParams)[1];

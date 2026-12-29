@@ -10,7 +10,7 @@ struct BSStr {
 };
 
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
-extern "C" char LegalDocument_Set(char* a1, char* a2);  // 14125c8a0
+extern "C" char LegalDocument_Set(char* self, char* document);  // 14125c8a0
 extern "C" void dtor_14010d710(BSStr* self);
 extern "C" char DAT_141b58020;
 

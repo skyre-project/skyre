@@ -52,7 +52,7 @@ struct Struct_1409177f0_v13 {
 };
 static_assert(sizeof(Struct_1409177f0_v13) == 0x18, "Struct_1409177f0_v13 layout");
 }
-extern "C" float EffectItem_GetCost(char* param_1, char* param_2);  // 140148a60
+extern "C" float EffectItem_GetCost(char* self, char* playerCharacter);  // 140148a60
 
 extern "C" long long sub_1409177f0(Struct_1409177f0* sortedArray /* src: GUESS (medium) */, unsigned int* itemEffectPtr /* src: GUESS (medium) */, long long* a3, unsigned char* out /* src: GUESS (medium) */) {
     unsigned int result = 0xFFFFFFFFu;

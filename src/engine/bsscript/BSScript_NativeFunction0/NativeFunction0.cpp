@@ -146,14 +146,14 @@ extern "C" void BSScript_Variable_Cleanup(unsigned long long* variant) throw(...
 extern "C" void BSScript_Variable_Assign(unsigned long long* dst, unsigned long long* src) throw(...);  // 141491b00
 extern "C" unsigned BSScript_Stack_GetPageForFrame(Struct_14149c7d0* self, unsigned long long addr);  // 14149e7f0
 extern "C" void* BSScript_TypeTraits_ActiveEffect_ExtractFromVariable(int* a);  // 1409fdef0
-extern "C" void sub_1409fd560(unsigned long long* dst, void* src, void* a3);
+extern "C" void sub_1409fd560(unsigned long long* dst, void* src, void* ctx);
 namespace {
 struct VGuard {
     unsigned long long d[4];
     ~VGuard() { BSScript_Variable_Cleanup(d); }
 };
 }
-extern "C" void sub_1409fd810(void* dst, long long src, long long a3);
+extern "C" void sub_1409fd810(void* dst, long long src, long long vm);
 // VirtualMachine::ResolveFormVariable
 namespace {
 struct VarGuard {
@@ -196,7 +196,7 @@ struct VarGuard_140a0e870 {
     ~VarGuard_140a0e870() { BSScript_Variable_Cleanup(d); }
 };
 }
-extern "C" void sub_140a09560(unsigned long long* out, long long v, long long a3);
+extern "C" void sub_140a09560(unsigned long long* out, long long v, long long ctx);
 extern "C" void GASObject_GetMember(unsigned long long* dst, long long src, long long x);  // 140a09ac0
 namespace {
 struct Scratch {
@@ -459,7 +459,7 @@ struct VarGuard_140a3e550 {
     ~VarGuard_140a3e550() { BSScript_Variable_Cleanup(p); }
 };
 }
-extern "C" long long BSScript_TypeTraits_TESObjectCELL_ExtractFromVariable(int* a1);  // 140a3ffc0
+extern "C" long long BSScript_TypeTraits_TESObjectCELL_ExtractFromVariable(int* value);  // 140a3ffc0
 namespace {
 struct VarGuard_140a40280 {
     unsigned long long d[2];
@@ -3647,14 +3647,14 @@ NativeFunction0* NativeFunction0::DeletingDtor_TESTopic(unsigned int flags /* sr
 }
 
 // sub_140a636f0  name: BSScript::NativeFunction0<TESTopic,void>::MarshallAndDispatch  // src: LE_MAP (?MarshallAndDispatch@?$NativeFunction0@VTESTopic@@X@BSScript@@MBE_NAAVVariable@2@AAVVirtualMachine@Internal@2@I0ABVStackFrame@2@@Z, matched by vtable slot 0x16 of ?$NativeFunction0@VTESTopic@@X@BSScript)
-// sub_140a636f0: calls sub_14149e7f0((char*)(*a6), (unsigned long long)(a6)), then tail-jumps to sub_140a63520(a2, a1->+0x50, vm, index, a5).
-__int64 NativeFunction0::MarshallAndDispatch_140a636f0(int* receiver /* src: GUESS (low) */, __int64 vm /* src: GUESS (low) */, unsigned int index /* src: GUESS (low) */, __int64 a5, __int64* slot__p /* src: GUESS (medium) */) {
+// sub_140a636f0: calls sub_14149e7f0((char*)(*a6), (unsigned long long)(a6)), then tail-jumps to sub_140a63520(a2, a1->+0x50, vm, index, outVar).
+__int64 NativeFunction0::MarshallAndDispatch_140a636f0(int* receiver /* src: GUESS (low) */, __int64 vm /* src: GUESS (low) */, unsigned int index /* src: GUESS (low) */, __int64 outVar /* src: GUESS (medium) */, __int64* slot__p /* src: GUESS (medium) */) {
     BSScript__StackFrame* slot = (BSScript__StackFrame*)slot__p;
     SKD_FN(140a636f0);
     // slot holds a table pointer; its address is passed along as the second argument
     BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)slot->parent, (unsigned long long)(slot));
     // tail-forwards to BSScript::Internal::VirtualMachine::FindObjectForVariant; 0x50 is past the header's named members
-    return sub_140a63520(receiver, *(void**)((__int64)this + 0x50), vm, index, a5);
+    return sub_140a63520(receiver, *(void**)((__int64)this + 0x50), vm, index, outVar);
 }
 
 // sub_140a63bd0  name: BSScript::NativeFunction0<TESTopicInfo,TESQuest * __ptr64>::`scalar deleting destructor'  // src: FO4_PDB (BSScript::NativeFunction0<TESTopicInfo,TESQuest * __ptr64>::`scalar deleting destructor', vtable sim 0.74)

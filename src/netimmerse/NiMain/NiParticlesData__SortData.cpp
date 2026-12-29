@@ -97,7 +97,7 @@ static_assert(sizeof(Struct_140f14890_matrix) == 0x18, "Struct_140f14890_matrix 
 struct ScrapArr;
 extern "C" bool BSScrapArrayAllocator_Allocate(void* a, int count, int elemSize);  // 140ce1010
 extern "C" bool BSScrapArrayAllocator_Reallocate(void* a, unsigned int minCap, unsigned int n1, unsigned int gap, unsigned int n2, unsigned int elemSize);  // 140ce10a0
-extern "C" long long NiParticlesData_SortData_QuickSort(void* a1, int lo_index /* src: GUESS (high) */, int hi_index /* src: GUESS (high) */);  // 140f14ae0
+extern "C" long long NiParticlesData_SortData_QuickSort(void* self, int lo_index /* src: GUESS (high) */, int hi_index /* src: GUESS (high) */);  // 140f14ae0
 namespace {
 }
 

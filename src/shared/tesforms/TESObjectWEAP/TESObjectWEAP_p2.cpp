@@ -151,8 +151,8 @@ extern "C" char vtbl_14181ab30[];
 extern "C" char vtbl_14181ab68[];
 extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
 extern "C" void* BGSDestructibleObjectForm_dtor_d26f0(void** self);  // 1401d26f0
-extern "C" void** BGSKeywordForm_dtor_d8600(void** a1);  // 1401d8600
-extern "C" void** BGSMessageIcon_dtor_d91a0(void** a1);  // 1401d91a0
+extern "C" void** BGSKeywordForm_dtor_d8600(void** self);  // 1401d8600
+extern "C" void** BGSMessageIcon_dtor_d91a0(void** self);  // 1401d91a0
 extern "C" void BaseFormComponent_dtor_db6d0(void** a);  // 1401db6d0
 extern "C" void BaseFormComponent_dtor_df0a0(void** a);  // 1401df0a0
 extern "C" void TESModel_dtor_ea9e0(void** self);  // 1401ea9e0

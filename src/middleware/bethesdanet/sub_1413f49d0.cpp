@@ -7,8 +7,8 @@ extern "C" void sub_141274950(char* a, char* b);
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
-extern "C" char* sub_1413f49d0(char** a1, char* a2) {
-    long long idx = (long long)(a2 - a1[0]) / 0x60;
+extern "C" char* sub_1413f49d0(char** a1, char* place /* src: GUESS (low) */) {
+    long long idx = (long long)(place - a1[0]) / 0x60;
     long long sz = (long long)(a1[1] - a1[0]) / 0x60;
     if (sz == 0x2AAAAAAAAAAAAAALL)
         std_vector_Xlen_74180();
@@ -31,11 +31,11 @@ extern "C" char* sub_1413f49d0(char** a1, char* a2) {
         *(char*)(nb + off + 0x10) = 0;
         char* end = a1[1];
         char* begin = a1[0];
-        if (a2 == end) {
+        if (place == end) {
             std_Uninitialized_move_68d20(begin, end, nb, a1);
         } else {
-            std_Uninitialized_move_68d20(begin, a2, nb, a1);
-            std_Uninitialized_move_68d20(a2, a1[1], nb + off + 0x60, a1);
+            std_Uninitialized_move_68d20(begin, place, nb, a1);
+            std_Uninitialized_move_68d20(place, a1[1], nb + off + 0x60, a1);
         }
     } catch (...) {
         sub_141274950((char*)a1, saved);

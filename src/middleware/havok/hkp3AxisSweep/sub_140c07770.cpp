@@ -57,7 +57,7 @@ extern "C" uint32_t DAT_14325a844;
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
 extern "C" void* hkMemoryRouter_easyAlloc(void** alloc, int n);  // 140aa3a10
-extern "C" hkpBroadPhase* hkpBroadPhase_ctor(hkpBroadPhase* a1, short a2, short a3, int a4);  // 140c1ee70
+extern "C" hkpBroadPhase* hkpBroadPhase_ctor(hkpBroadPhase* self, short type, short size, int caps);  // 140c1ee70
 
 extern "C" char* sub_140c07770(hkp3AxisSweep* a1, const __m128* a2, const __m128* a3, int a4) {
     hkpBroadPhase_ctor(a1, 0, 0x110, 0x101B);

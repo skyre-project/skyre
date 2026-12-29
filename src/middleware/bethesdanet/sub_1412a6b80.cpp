@@ -43,6 +43,7 @@ extern "C" char DAT_14369a810[];
 extern "C" int DAT_14369ac98;
 extern "C" char DAT_141ad8440[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void** sub_1412a6b80(char* object /* src: GUESS (low) */, void** a2) {
     a2[0] = 0;
     a2[1] = 0;
@@ -50,11 +51,11 @@ extern "C" void** sub_1412a6b80(char* object /* src: GUESS (low) */, void** a2) 
     if (obj && obj[0xa]) {
         char* ticketSource = (char*)((void* (*)(char*))BSWin32SystemUtility_func)(object);
         void* ticketData;
-        unsigned long long v9;
-        (*(void (**)(char*, void**, unsigned long long*))(*(char**)ticketSource + 0x18))(ticketSource, &ticketData, &v9);
-        char* v4 = (char*)ticketData;
-        if (v4 && v9 > 0) {
-            volatile char* copy = v4;
+        unsigned long long size;
+        (*(void (**)(char*, void**, unsigned long long*))(*(char**)ticketSource + 0x18))(ticketSource, &ticketData, &size);
+        char* ticket = (char*)ticketData;
+        if (ticket && size > 0) {
+            volatile char* copy = ticket;
             if (MemoryManager_Instance_uiinitFence != 2)
                 ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
             Struct_1412a6b80_v5* newAuthInfo = (Struct_1412a6b80_v5*)MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x468, 0, false);
@@ -63,7 +64,7 @@ extern "C" void** sub_1412a6b80(char* object /* src: GUESS (low) */, void** a2) 
                 newAuthInfo->unk08 = 1;
                 newAuthInfo->unk0C = 1;
                 newAuthInfo->unk00 = std_Ref_count_obj_bnet_Account_SteamExternalAuthInfo_vftable;
-                bnet_SteamExternalAuthInfo_ctor(&newAuthInfo->unk10, v4, v9);
+                bnet_SteamExternalAuthInfo_ctor(&newAuthInfo->unk10, ticket, size);
             } else {
                 authInfo = 0;
             }

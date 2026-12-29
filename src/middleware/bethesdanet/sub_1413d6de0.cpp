@@ -13,9 +13,9 @@ extern "C" bool bnet_Logger_IsMuted(char* cat, int lvl);  // 14128c360
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 extern "C" size_t bnet_Utf8ToWide(wchar_t* Dst, size_t Size, char* a3, size_t N);  // 14128eb40
 extern "C" void std_vector_wchar_t_resize(unsigned long long* a1, unsigned long long n);  // 1412dbe30
-extern "C" void FixedString_Append_93440(long long* a1, const char* a2, unsigned long long a3);  // 141393440
+extern "C" void FixedString_Append_93440(long long* self, const char* text, unsigned long long length);  // 141393440
 extern "C" char* sub_1413d70f0(char* a);
-extern "C" int crt_memcpy_s_d7490(void* a1, size_t a2, const void* a3, size_t a4);  // 1413d7490
+extern "C" int crt_memcpy_s_d7490(void* to, size_t room, const void* from, size_t size);  // 1413d7490
 
 extern "C" int DAT_1420d5024;
 extern "C" long long DAT_143356368;
@@ -44,15 +44,15 @@ struct Tmp {
 };
 }
 
-extern "C" void sub_1413d6de0(unsigned long long* object /* src: GUESS (low) */, const char* a2, unsigned long long a3) {
+extern "C" void sub_1413d6de0(unsigned long long* object /* src: GUESS (low) */, const char* text /* src: GUESS (medium) */, unsigned long long length /* src: GUESS (medium) */) {
     object[3] = 0;
     wchar_t* v5 = (wchar_t*)(object + 4);
     *(unsigned short*)v5 = 0;
     object[1] = object[0];
-    if (a3) {
+    if (length) {
         Tmp t;
-        FixedString_Append_93440((long long*)&t, a2, a3);
-        size_t wideLength = bnet_Utf8ToWide(0, 0, t.data(), a3);
+        FixedString_Append_93440((long long*)&t, text, length);
+        size_t wideLength = bnet_Utf8ToWide(0, 0, t.data(), length);
         if (wideLength == (size_t)-1) {
             if (!bnet_Logger_IsMuted((char*)(unsigned long long)(unsigned int)g_bnet_LogCategory_BdkMemory, 4)) {
                 if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(unsigned long long)(unsigned int)g_bnet_LogCategory_BdkMemory) <= 4) {
@@ -81,7 +81,7 @@ extern "C" void sub_1413d6de0(unsigned long long* object /* src: GUESS (low) */,
             wchar_t* dst = (wchar_t*)object[0];
             if (((long long)(object[2] - object[0]) >> 1) == 0)
                 dst = v5;
-            if (bnet_Utf8ToWide(dst, wideLength + 1, src, a3) == (size_t)-1) {
+            if (bnet_Utf8ToWide(dst, wideLength + 1, src, length) == (size_t)-1) {
                 if (!bnet_Logger_IsMuted((char*)(unsigned long long)(unsigned int)g_bnet_LogCategory_BdkMemory, 4)) {
                     if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(unsigned long long)(unsigned int)g_bnet_LogCategory_BdkMemory) <= 4) {
                         char* s = sub_1413d70f0((char*)&t);

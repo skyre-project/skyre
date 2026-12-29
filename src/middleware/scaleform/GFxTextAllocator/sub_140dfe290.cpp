@@ -67,7 +67,7 @@ struct Format;
 extern "C" long long* DAT_143275ae0;
 extern "C" void GFxTextFormat_dtor(char* self);  // 140d403b0
 extern "C" void GFxFontHandle_Release(int* self);  // 140d4fb80
-extern "C" void BSTScatterTable_ReplaceValue(u64** a1, void* a2, unsigned** a3);  // 140dfc9d0
+extern "C" void BSTScatterTable_ReplaceValue(u64** table, void* alloc2, unsigned** pval);  // 140dfc9d0
 extern "C" unsigned* sub_140dfd540(unsigned* d, char* s, long long n);
 extern "C" bool GFxTextFormat_equals(char* a, char* b);  // 140dfd7a0
 extern "C" unsigned long long BSScaleformTextFormat_ComputeHash(void* self, Format* f);  // 140dfdb70

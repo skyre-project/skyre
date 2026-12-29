@@ -75,10 +75,10 @@ struct Opaque_1405152e0_head;
 // Opaque_1405152e0_next: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1405152e0_next;
 
-extern "C" void* SortLinkedListByKey_12330(void* a1, void* a2);  // 140512330
+extern "C" void* SortLinkedListByKey_12330(void* a1, void* listHead);  // 140512330
 extern "C" long long BSResource_ReleaseQueueEntryRef(void* a1, void* a2);  // 140514a30
 extern "C" void BSResource_ReleaseEntryRef_14e00(QueuedTerrainDowngradeLink* a1);  // 140514e00
-extern "C" int sub_140515680(void* a1, void* a2, void* a3);
+extern "C" int sub_140515680(void* self, void* lockObj, void* outFlag);
 extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb0f90
 struct BSStringPool__Entry;
 extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040

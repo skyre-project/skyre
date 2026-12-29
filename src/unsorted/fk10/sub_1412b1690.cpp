@@ -16,7 +16,7 @@ struct Struct_1412b1690_a1 {
 static_assert(sizeof(Struct_1412b1690_a1) == 0x18, "Struct_1412b1690_a1 layout");
 }
 
-extern "C" char BSTArray_ContentReference_Assign(void* a1, void* a2);  // 140575240
+extern "C" char BSTArray_ContentReference_Assign(void* srcArr, void* dstArr);  // 140575240
 
 extern "C" void sub_1412b1690(Struct_1412b1690_a1* object /* src: GUESS (low) */, int* status /* src: GUESS (low) */, Opaque_1412b1690_a3* unusedArg /* src: GUESS (low) */, Struct_1412b1690* target /* src: GUESS (low) */) {
     int v = *status;

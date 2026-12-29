@@ -36,17 +36,17 @@ struct Struct_1409084b0_unk00 {
 };
 static_assert(sizeof(Struct_1409084b0_unk00) == 0x50, "Struct_1409084b0_unk00 layout");
 }
-extern "C" void SimpleAnimationGraphManagerHolder_dtor_56240(void** a1);  // 140556240
-extern "C" void SimpleAnimationGraphManagerHolder_WaitForLoadingTask(void* a1);  // 140556560
-extern "C" long long sub_1409088e0(void** a1);
+extern "C" void SimpleAnimationGraphManagerHolder_dtor_56240(void** self);  // 140556240
+extern "C" void SimpleAnimationGraphManagerHolder_WaitForLoadingTask(void* self);  // 140556560
+extern "C" long long sub_1409088e0(void** entryArray);
 extern "C" void SendHUDMessage_PopHUDMode(char* a);  // 1409350a0
-extern "C" void UI3DSceneManager_DetachChild_8ac60(char* a1, char* a2, int a3);  // 14098ac60
-extern "C" long long UI3DSceneManager_PopLightScheme_8adc0(char* a1, int a2);  // 14098adc0
+extern "C" void UI3DSceneManager_DetachChild_8ac60(char* self, char* node, int slot);  // 14098ac60
+extern "C" long long UI3DSceneManager_PopLightScheme_8adc0(char* self, int lightScheme);  // 14098adc0
 extern "C" void UIBlurManager_DecrementBlurCount(char* a);  // 14098caa0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void IMenu_dtor_6ed80(void** self);  // 14116ed80
-extern "C" long long BSScaleformExternalTexture_ReleaseRefs(void** a1);  // 14116f430
+extern "C" long long BSScaleformExternalTexture_ReleaseRefs(void** self);  // 14116f430
 extern "C" char vtbl_1418277a8[];
 extern "C" char vtbl_14196fd90[];
 extern "C" char vtbl_14196fde0[];
@@ -238,8 +238,8 @@ extern "C" char DAT_141b58020[];
 extern "C" void* vtbl_14196f548[];
 extern "C" char* sub_140189930(char* a, char* b);
 extern "C" void* GFxValue_ctor_75550(char* self);  // 140575550
-extern "C" unsigned GFxValue_Release(char* a1);  // 140575960
-extern "C" void BookMenu_PrepareBookText(BookMenu* a1, char* a2, unsigned int a3);  // 1409078c0
+extern "C" unsigned GFxValue_Release(char* self);  // 140575960
+extern "C" void BookMenu_PrepareBookText(BookMenu* self, char* text, unsigned int textLen);  // 1409078c0
 extern "C" void GFxValue_ObjectInterface_ObjectAddRef(void* /*unused*/, char* tag, int* obj);  // 140cf6830
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
 extern "C" long long FxValue_AssignAndInvokeCall(void* ctx, int* val, Provider* prov);  // 14117a9d0
@@ -368,7 +368,7 @@ struct Struct_1409084b0_obj1 {
 };
 static_assert(sizeof(Struct_1409084b0_obj1) == 0x130, "Struct_1409084b0_obj1 layout");
 }
-extern "C" bool SimpleAnimationGraphManagerHolder_CreateBackgroundSimpleManager(SimpleAnimationGraphManagerHolder* a1, void* a2, BSFadeNode* a3, unsigned int a4);  // 140556360
+extern "C" bool SimpleAnimationGraphManagerHolder_CreateBackgroundSimpleManager(SimpleAnimationGraphManagerHolder* self, void* a2, BSFadeNode* a3, unsigned int a4);  // 140556360
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" float BSFixedString_Release(void* self);  // 140eb1100
 extern "C" NiObject* NiObject_Clone_dc850(void** self);  // 140edc850

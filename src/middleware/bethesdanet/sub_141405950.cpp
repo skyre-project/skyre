@@ -73,16 +73,16 @@ static_assert(sizeof(Struct_141405950_elem) == 0xC0, "Struct_141405950_elem layo
 extern "C" void bnet_Logger_Log_bnet_BdkMemoryLogT(void* a, const char* fmt, ...);  // 1412586a0
 extern "C" void bnet_ReportLog_bdk_memory(void* a, const char* fmt, ...);  // 1412586e0
 extern "C" __declspec(noreturn) void std_vector_Xlen_742e0();
-extern "C" bool bnet_Logger_GoesToReport(int a1, unsigned int a2);  // 14128c1a0
+extern "C" bool bnet_Logger_GoesToReport(int level, unsigned int a2);  // 14128c1a0
 extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
-extern "C" bool bnet_Logger_IsMuted(unsigned int a1, int a2);  // 14128c360
+extern "C" bool bnet_Logger_IsMuted(unsigned int a1, int level);  // 14128c360
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 extern "C" long long* FixedString_FixedString_Move_0c6e0(long long* dst, long long* src);  // 14130c6e0
-extern "C" char* FixedString_FixedString_Move_7c470(char* a1, char* a2);  // 14137c470
-extern "C" void std_vector_Emplace_reallocate_f7dd0(void* a1, void* a2, void* a3);  // 1413f7dd0
-extern "C" long long std_vector_emplace_back_f9660(long long* a1);  // 1413f9660
-extern "C" void FixedVector_DestroyInline_fc890(char* a1);  // 1413fc890
-extern "C" __int64 std_vector_Reallocate_03f10(__int64* a1, __int64 a2);  // 141403f10
+extern "C" char* FixedString_FixedString_Move_7c470(char* dst, char* a2);  // 14137c470
+extern "C" void std_vector_Emplace_reallocate_f7dd0(void* self, void* place, void* item);  // 1413f7dd0
+extern "C" long long std_vector_emplace_back_f9660(long long* self);  // 1413f9660
+extern "C" void FixedVector_DestroyInline_fc890(char* self);  // 1413fc890
+extern "C" __int64 std_vector_Reallocate_03f10(__int64* self, __int64 capacity);  // 141403f10
 
 extern "C" unsigned int DAT_1420d5024;
 

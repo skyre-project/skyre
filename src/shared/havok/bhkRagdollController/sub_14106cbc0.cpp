@@ -32,17 +32,17 @@ struct Lifo {
 }
 
 extern "C" float* NiTransform_times(void* A, void* out, void* B);  // 1403059a0
-extern "C" void hkaPose_setToReferencePose(Struct_14106fbe0* a1);  // 140aa0150
+extern "C" void hkaPose_setToReferencePose(Struct_14106fbe0* self);  // 140aa0150
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(void* self, int n0);  // 140aa31a0
 extern "C" void hkLifoAllocator_slowBlockFree(void* self, void* p, int n);  // 140aa3430
-extern "C" void bhkRagdollController_UpdateLook(void* a1, const void* a2, float a3);  // 14106e000
-extern "C" void bhkRagdollController_UpdateFootIk(void* a1, const void* a2);  // 1410701d0
-extern "C" void bhkRagdollController_DoGrabIK(void* a1, const void* a2);  // 141072160
-extern "C" void bhkRagdollController_ReadPoseFromNodes(void* a1);  // 141075180
-extern "C" void bhkRagdollController_WritePoseToNodes(void* a1);  // 141075740
-extern "C" void bhkRagdollController_Update(void* a1, const char* a2, float a3);  // 141075be0
-extern "C" long long bhkRagdollController_UpdateTargetTracking(void* a1, void* a2, void* a3, void* a4);  // 141079490
-extern "C" void* NI2HK(void* a1, const char* a2);  // 14107b950
+extern "C" void bhkRagdollController_UpdateLook(void* self, const void* worldFromModel, float seconds);  // 14106e000
+extern "C" void bhkRagdollController_UpdateFootIk(void* self, const void* worldFromModel);  // 1410701d0
+extern "C" void bhkRagdollController_DoGrabIK(void* self, const void* root);  // 141072160
+extern "C" void bhkRagdollController_ReadPoseFromNodes(void* self);  // 141075180
+extern "C" void bhkRagdollController_WritePoseToNodes(void* self);  // 141075740
+extern "C" void bhkRagdollController_Update(void* self, const char* poseOverride, float deltaTime);  // 141075be0
+extern "C" long long bhkRagdollController_UpdateTargetTracking(void* self, void* a2, void* a3, void* doneFlag);  // 141079490
+extern "C" void* NI2HK(void* out, const char* input);  // 14107b950
 
 extern "C" float DAT_141b5be28;
 extern "C" float DAT_1420d174c;

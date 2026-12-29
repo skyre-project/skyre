@@ -63,7 +63,7 @@ struct M128DU {
 };
 
 extern "C" void** GASObjectInterface_ToSprite_14810(void** self);  // 140d14810
-extern "C" GFxSprite* GFxSprite_AddDisplayObject(void* a1, void* a2, void* a3, void* a4, void* a5, unsigned int a6, int a7, void* a8, void* a9);  // 140d5b9b0
+extern "C" GFxSprite* GFxSprite_AddDisplayObject(void* self, void* position, void* name, void* peventHandlers, void* pinitSource, unsigned int createFrame, int addFlags, void* pcharCreateOverride, void* origChar);  // 140d5b9b0
 
 extern "C" GMemoryHeap* DAT_143275ae0;
 

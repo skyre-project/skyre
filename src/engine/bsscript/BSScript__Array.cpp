@@ -29,7 +29,7 @@ static_assert(sizeof(Struct_14149bd30_a1) == 0x18, "Struct_14149bd30_a1 layout")
 }
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(void* out, unsigned long long size, unsigned long long align);  // 140cddf40
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(void* pp);  // 140cddfd0
-extern "C" void BSScript_Variable_CastToString(void* a1, void* a2, unsigned int a3, char a4, unsigned char a5);  // 1414915c0
+extern "C" void BSScript_Variable_CastToString(void* self, void* buf, unsigned int bufSize, char quoteStr, unsigned char nameOnly);  // 1414915c0
 extern "C" char asc_14185FC10[];
 extern "C" char asc_141B24000[];
 extern "C" char asc_141B24004[];
@@ -107,7 +107,7 @@ struct BSScript__IVMSaveLoadInterface;
 extern "C" void BSScript_Variable_PreSave(void* p, BSScript__IVMSaveLoadInterface* a2);  // 141490ac0
 extern "C" void BSScript_Internal_WritableStringTable_AddToStringTableCI(void* p, void* q);  // 1414ab2b0
 struct BSStorage;
-extern "C" bool BSScript_Variable_WriteVariable(void* elem, BSStorage* a2, const BSScript__IVMSaveLoadInterface* a3);  // 141490c60
+extern "C" bool BSScript_Variable_WriteVariable(void* elem, BSStorage* stream, const BSScript__IVMSaveLoadInterface* ctx);  // 141490c60
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
 struct BSScript__IVirtualMachine;
 namespace {
@@ -129,7 +129,7 @@ static_assert(sizeof(Struct_14149c130_array) == 0x14, "Struct_14149c130_array la
 // sub_14149c130: loop reading array elements from save; on failure format a message and report via vtable.
 struct Variant_14149c130;
 extern "C" void BSScript_Variable_Assign(void* dst, void* src);  // 141491b00
-extern "C" bool BSScript_Variable_ReadVariable(void* out, const BSStorage* a2, const BSScript__IVMSaveLoadInterface* a3, BSScript__IVirtualMachine* a4, void* a5);  // 141491000
+extern "C" bool BSScript_Variable_ReadVariable(void* out, const BSStorage* stream, const BSScript__IVMSaveLoadInterface* reader, BSScript__IVirtualMachine* log, void* okFlag);  // 141491000
 extern "C" unsigned int DAT_14369a278;
 namespace {
 struct TagScope {
@@ -166,7 +166,7 @@ void BSScript__Array::Destruct_14149bce0() {
 // sub_14149bd30  name: BSScript::Array::CastToString  // src: LE_MAP (?CastToString@Array@BSScript@@QBEXPADI@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Formats an array of elements into a bracketed string "[a, b, ...]" under a spinlock.
-void BSScript__Array::CastToString(char* buffer /* src: GUESS (medium) */, unsigned int capacity /* src: GUESS (medium) */, bool a4) {
+void BSScript__Array::CastToString(char* buffer /* src: GUESS (medium) */, unsigned int capacity /* src: GUESS (medium) */, bool flag /* src: GUESS (low) */) {
     SKD_FN(14149bd30);
     BSScript__Array* array = this;
     unsigned int rem = capacity - 6;
@@ -187,7 +187,7 @@ void BSScript__Array::CastToString(char* buffer /* src: GUESS (medium) */, unsig
                 if (truncated)
                     break;
 
-                BSScript_Variable_CastToString((char*)array + ((unsigned long long)(i + 2) << 4), tmp, capacity, 1, a4);
+                BSScript_Variable_CastToString((char*)array + ((unsigned long long)(i + 2) << 4), tmp, capacity, 1, flag);
 
                 size_t len = strlen((char*)tmp);
                 unsigned int extra = (i != 0 ? 2u : 0u) + (unsigned int)len;

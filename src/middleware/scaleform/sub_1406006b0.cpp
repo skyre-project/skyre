@@ -60,7 +60,7 @@ static_assert(sizeof(Struct_1406006b0_arr) == 0x18, "Struct_1406006b0_arr layout
 }
 
 extern "C" void BSString_Set_0d710(void* self, const char* src, unsigned reserve);  // 14010d710: BSString::Set
-extern "C" unsigned InstalledContent_ProcessModChange(void* a1, void* item, bool a3);  // 1406092d0: takes item by value, destroys it
+extern "C" unsigned InstalledContent_ProcessModChange(void* self, void* item, bool releaseRecord);  // 1406092d0: takes item by value, destroys it
 extern "C" void MessageBoxMenu_QueueMessage(void* msgbox);  // 140962a90
 extern "C" void sub_140a68940(void* a);
 extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250

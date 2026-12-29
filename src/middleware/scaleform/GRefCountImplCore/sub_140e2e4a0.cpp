@@ -24,7 +24,7 @@ static_assert(sizeof(Struct_140e2e4a0_h) == 0x20, "Struct_140e2e4a0_h layout");
 }
 // sub_140e2e4a0: zero 4-qword header at a1; if a2->data && sub_140e2e6d0(a1, a2->len+1), memcpy(*a1, a2->data, 2*a2->len+2); return a1
 extern "C" void* crt_memcpy(void* dst, const void* src, unsigned long long n);  // 1415a97ec
-extern "C" unsigned char GFxWStringBuffer_Resize(void* a1, unsigned long long n);  // 140e2e6d0
+extern "C" unsigned char GFxWStringBuffer_Resize(void* self, unsigned long long n);  // 140e2e6d0
 
 extern "C" __int64 sub_140e2e4a0(GFxWStringBuffer* self, GFxWStringBuffer* wStringBuffer) {
     GFxWStringBuffer* h = self;

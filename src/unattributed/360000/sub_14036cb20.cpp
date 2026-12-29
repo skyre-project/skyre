@@ -8,7 +8,7 @@
 struct EffectSetting;
 
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
-extern "C" void* Effect_ctor(void* p, EffectSetting* a2, float a3, int a4, int a5);  // 1401482b0
+extern "C" void* Effect_ctor(void* p, EffectSetting* setting, float magnitude, int duration, int area);  // 1401482b0
 extern "C" char DAT_1417e16e8[];
 extern "C" char DAT_1417e1408[];
 

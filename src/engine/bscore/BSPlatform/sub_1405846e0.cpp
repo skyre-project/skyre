@@ -23,7 +23,7 @@ static_assert(sizeof(Struct_1405846e0_node) == 0x48, "Struct_1405846e0_node layo
 }
 
 extern "C" void FreeBlockAndNull(void* pp);  // 14010d6a0
-extern "C" void DestroyElementsAndFreeArray(void* a1);  // 140585880
+extern "C" void DestroyElementsAndFreeArray(void* vec);  // 140585880
 extern "C" void BSTArray_dtor_85690(void* p);  // 140585690
 extern "C" long long operator_delete_sized(void* p, unsigned sz);  // 1415a743c
 

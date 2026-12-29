@@ -32,18 +32,18 @@ static __forceinline u8 dec(u8 c, unsigned* ok) {
     return c;
 }
 
-extern "C" long long sub_1413d9f30(const u8* a1, u8* out /* src: GUESS (medium) */, u64 a3, unsigned* a4) {
-    *a4 = 1;
-    u64 copy = a3 - 1;
-    if (a1[a3 - 1] != 0x3D)
-        copy = a3;
+extern "C" long long sub_1413d9f30(const u8* text /* src: GUESS (medium) */, u8* out /* src: GUESS (medium) */, u64 length /* src: GUESS (medium) */, unsigned* isValid /* src: GUESS (medium) */) {
+    *isValid = 1;
+    u64 copy = length - 1;
+    if (text[length - 1] != 0x3D)
+        copy = length;
     u64 textLength = copy - 1;
-    if (a1[copy - 1] != 0x3D)
+    if (text[copy - 1] != 0x3D)
         textLength = copy;
     u64 tailLength = textLength & 3;
     if (!out) {
         u64 codeLength = textLength;
-        if (textLength >= 0x4D && a1[0x4C] == 0xA)
+        if (textLength >= 0x4D && text[0x4C] == 0xA)
             codeLength = textLength - textLength / 0x4D;
         u64 codeTail = codeLength & 3;
         long long result = 3 * (long long)(codeLength >> 2);
@@ -61,45 +61,45 @@ extern "C" long long sub_1413d9f30(const u8* a1, u8* out /* src: GUESS (medium) 
             long long codeIndex;
             do {
                 codeIndex = textIndex + 1;
-                if (a1[textIndex] != 0xA)
+                if (text[textIndex] != 0xA)
                     codeIndex = textIndex;
-                u8 c0 = a1[codeIndex];
-                c0 = dec(c0, a4);
-                u8 c1 = a1[codeIndex + 1];
-                c1 = dec(c1, a4);
+                u8 c0 = text[codeIndex];
+                c0 = dec(c0, isValid);
+                u8 c1 = text[codeIndex + 1];
+                c1 = dec(c1, isValid);
                 out[offset] = (u8)((4 * c0) | ((c1 >> 4) & 3));
-                u8 c1b = a1[codeIndex + 1];
-                c1b = dec(c1b, a4);
-                u8 c2 = a1[codeIndex + 2];
-                c2 = dec(c2, a4);
+                u8 c1b = text[codeIndex + 1];
+                c1b = dec(c1b, isValid);
+                u8 c2 = text[codeIndex + 2];
+                c2 = dec(c2, isValid);
                 out[offset + 1] = (u8)((0x10 * c1b) | (c2 >> 2));
-                u8 c2b = a1[codeIndex + 2];
-                c2b = dec(c2b, a4);
-                u8 c3 = a1[codeIndex + 3];
-                c3 = dec(c3, a4);
+                u8 c2b = text[codeIndex + 2];
+                c2b = dec(c2b, isValid);
+                u8 c3 = text[codeIndex + 3];
+                c3 = dec(c3, isValid);
                 textIndex = codeIndex + 4;
                 out[offset + 2] = (u8)(c3 | (c2b << 6));
                 offset += 3;
             } while ((u64)(codeIndex + 4) < alignedLength);
         }
         if (tailLength == 2) {
-            u8 c0 = a1[textIndex];
-            c0 = dec(c0, a4);
-            u8 c1 = a1[textIndex + 1];
-            c1 = dec(c1, a4);
+            u8 c0 = text[textIndex];
+            c0 = dec(c0, isValid);
+            u8 c1 = text[textIndex + 1];
+            c1 = dec(c1, isValid);
             out[offset] = (u8)((4 * c0) | ((c1 >> 4) & 3));
             return offset + 1;
         } else if (tailLength == 3) {
-            const u8* p = a1 + textIndex;
+            const u8* p = text + textIndex;
             u8 c0 = p[0];
-            c0 = dec(c0, a4);
+            c0 = dec(c0, isValid);
             u8 c1 = p[1];
-            c1 = dec(c1, a4);
+            c1 = dec(c1, isValid);
             out[offset] = (u8)((4 * c0) | ((c1 >> 4) & 3));
             u8 c1b = p[1];
-            c1b = dec(c1b, a4);
+            c1b = dec(c1b, isValid);
             u8 c2 = p[2];
-            c2 = dec(c2, a4);
+            c2 = dec(c2, isValid);
             out[offset + 1] = (u8)((0x10 * c1b) | (c2 >> 2));
             return offset + 2;
         }

@@ -29,7 +29,7 @@ struct Struct_1411d54e0_node {
 static_assert(sizeof(Struct_1411d54e0_node) == 0x18, "Struct_1411d54e0_node layout");
 }
 
-extern "C" long long BSTScatterTable_Resize_d5d60(void* a1);  // 1411d5d60
+extern "C" long long BSTScatterTable_Resize_d5d60(void* self);  // 1411d5d60
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
 extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
 

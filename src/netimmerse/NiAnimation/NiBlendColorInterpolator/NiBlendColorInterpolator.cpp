@@ -60,7 +60,7 @@ struct NiBlendColorInterpolator_140f731b0 {
 };
 
 }
-extern "C" int NiColorA_SaveBinary_f32b0(void* a1, NiStream* a2);  // 140ef32b0
+extern "C" int NiColorA_SaveBinary_f32b0(void* self, NiStream* niStream);  // 140ef32b0
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_140f731b0  name: NiBlendColorInterpolator::CreateClone  // src: COMMONLIB (slot 0x17 of vtbl_141a56638 (RTTI NiBlendColorInterpolator) = NiObject::CreateClone in include/RE/N/NiObject.h)

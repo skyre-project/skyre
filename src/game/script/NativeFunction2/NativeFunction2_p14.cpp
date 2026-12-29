@@ -119,7 +119,7 @@ __forceinline unsigned GetVarType(const unsigned* v) {
     return t;
 }
 }
-extern "C" long long BSScript_TypeTraits_SpellItem_GetFromStackFrame(char* a1, unsigned a2, unsigned a3);  // 140a0dce0
+extern "C" long long BSScript_TypeTraits_SpellItem_GetFromStackFrame(char* self, unsigned index, unsigned a3);  // 140a0dce0
 namespace {
 __forceinline Variant_140a11f90::~Variant_140a11f90() {
     BSScript_Variable_Cleanup((Variant*)this);

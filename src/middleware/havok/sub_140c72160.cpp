@@ -49,8 +49,9 @@ extern "C" void Context_writeClass(Struct_140c71e60* self, void** elem, void** c
 extern "C" int hkMapBase_hkDataObject_Handle_int_HandleOps_getWithDefault(char* self, void* v, int n);  // 140c711d0
 extern "C" void Context_writeObjectMembers(char* self, void* a, void** ctx);  // 140c72500
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void** sub_140c72160(Struct_140c71e60* self /* src: GUESS (medium) */, void** topObject /* src: GUESS (medium) */, hkStreamWriter* streamWriter /* src: FO4_PDB */) {
-    void* v18[4];
+    void* stream[4];
     char buffer[16];
     Q16 v16, handleStorage;
     void* currentObject;
@@ -60,12 +61,12 @@ extern "C" void** sub_140c72160(Struct_140c71e60* self /* src: GUESS (medium) */
     };  // stackobj: retail rsp0-0x78 next 0x10 room 0x68; sub_140c5ae00 touches 0x8 through it
     int i, j;
 
-    hkOstream_ctor_aeca0(v18, streamWriter);
-    hkOstream_printf(v18, str_xmlVersion10EncodingAscii);
-    hkOstream_printf(v18, str_hktagfileVersion, 1);
+    hkOstream_ctor_aeca0(stream, streamWriter);
+    hkOstream_printf(stream, str_xmlVersion10EncodingAscii);
+    hkOstream_printf(stream, str_hktagfileVersion, 1);
     PadText(self);
     for (i = 0; i < self->unk58; ++i)
-        Context_writeClass(self, (void**)self->unk50 + i, v18);
+        Context_writeClass(self, (void**)self->unk50 + i, stream);
     void** topClass = hkDataObject_getClass(topObject, &v20);
     void* objectWorld = ((void* (*)(void**))sub_140c5b450)(topClass);
     hkDataClass_dtor(&v20);
@@ -76,9 +77,9 @@ extern "C" void** sub_140c72160(Struct_140c71e60* self /* src: GUESS (medium) */
         void** objectClass = hkDataObject_getClass(&currentObject, buffer);
         char* rdi = ((char* (*)(void**))hkDataClass_getName)(objectClass);
         hkDataClass_dtor(buffer);
-        hkOstream_printf(v18, str_objectIdType, self->unk00, esi, rdi);
-        Context_writeObjectMembers((char*)self, &currentObject, v18);
-        hkOstream_printf(v18, str_object, self->unk00);
+        hkOstream_printf(stream, str_objectIdType, self->unk00, esi, rdi);
+        Context_writeObjectMembers((char*)self, &currentObject, stream);
+        hkOstream_printf(stream, str_object, self->unk00);
         hkRefPtr_Release(&currentObject);
     }
     *(char*)((long long)self->unk00 + (long long)(self->unk08 - self->unk10)) = 0;
@@ -92,6 +93,6 @@ extern "C" void** sub_140c72160(Struct_140c71e60* self /* src: GUESS (medium) */
         hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)self, v13, 1);
     }
     self->unk08 = unk08;
-    hkOstream_printf(v18, str_hktagfile);
-    return ((void** (*)(void**))hkOstream_dtor_aeed0)(v18);
+    hkOstream_printf(stream, str_hktagfile);
+    return ((void** (*)(void**))hkOstream_dtor_aeed0)(stream);
 }

@@ -48,7 +48,7 @@ struct SmallBuf {
 };
 }
 
-extern "C" long long* sub_1413a3680(long long* a1, long long* a2, long long a3, const char* a4, char* a5, long long* a6) {
+extern "C" long long* sub_1413a3680(long long* a1, long long* session /* src: GUESS (low) */, long long a3, const char* text /* src: GUESS (medium) */, char* a5, long long* a6) {
     try {
         bnet_Request_ctor_d39a0(a1, 0x13, str_walletServerlessDebit, 1, 0, 0);
         *a1 = (long long)bnet_Wallet_ServerlessRequest_Base_vftable;
@@ -65,12 +65,12 @@ extern "C" long long* sub_1413a3680(long long* a1, long long* a2, long long a3, 
         *a1 = (long long)DAT_141b02120;
         bnet_Request_AddStandardHeaders(a1);
         long long sp[2] = {0, 0};
-        Ctrl* c = (Ctrl*)a2[1];
+        Ctrl* c = (Ctrl*)session[1];
         if (c) {
             _InterlockedIncrement((volatile long*)&c->use);
-            c = (Ctrl*)a2[1];
+            c = (Ctrl*)session[1];
         }
-        sp[0] = a2[0];
+        sp[0] = session[0];
         sp[1] = (long long)c;
         bnet_Request_AddSessionToken(a1, sp, 0);
         sub_1413d4070(a1);
@@ -79,7 +79,7 @@ extern "C" long long* sub_1413a3680(long long* a1, long long* a2, long long a3, 
         JsonWriter_BeginMember(w);
         JsonWriter_WriteKey(w, str_currencyExternalId);
         SmallBuf tmp;
-        long long* s = JsonText_FromString(&tmp, a4);
+        long long* s = JsonText_FromString(&tmp, text);
         const void* sv = (const void*)s[0];
         if (s[2] == s[0])
             sv = s + 4;
@@ -90,7 +90,7 @@ extern "C" long long* sub_1413a3680(long long* a1, long long* a2, long long a3, 
         if (a5[1])
             JsonWriter_WriteKeyAndText(w, str_globalWallet, a5[0] ? str_true : str_false);
         JsonWriter_EndObject(w);
-        Ctrl* cb = (Ctrl*)a2[1];
+        Ctrl* cb = (Ctrl*)session[1];
         if (cb) {
             if (_InterlockedExchangeAdd((volatile long*)&cb->use, -1) == 1) {
                 ((void (*)(void*))cb->vt[0])(cb);

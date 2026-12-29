@@ -37,7 +37,7 @@ extern "C" void bnet_Url_AppendPath(char* self, const char* s);  // 1413e5f70
 extern "C" void bnet_Url_AppendParameter(void* a, const char* unused, void* c);  // 1413e5fe0
 extern "C" void bnet_Mods_CollectionRequest_Base_ctor(void* self, unsigned int n, void* s, unsigned int z, const wchar_t* p, bool b1, bool b2);  // 141356040
 
-extern "C" void* sub_141356220(void* self, long long* a2, Struct_141356220_a3* object /* src: GUESS (low) */, const wchar_t* a4) {
+extern "C" void* sub_141356220(void* self, long long* session /* src: GUESS (low) */, Struct_141356220_a3* object /* src: GUESS (low) */, const wchar_t* callback /* src: GUESS (low) */) {
     long long v20[506];
     long long tokenSession[2];
     long long languageSession[2];
@@ -50,7 +50,7 @@ extern "C" void* sub_141356220(void* self, long long* a2, Struct_141356220_a3* o
     void* p = (void*)((long long*)url)[0];
     if (((long long*)url)[2] == ((long long*)url)[0])
         p = &url->unk20;
-    bnet_Mods_CollectionRequest_Base_ctor(self, 0xA, p, 0, a4, false, false);
+    bnet_Mods_CollectionRequest_Base_ctor(self, 0xA, p, 0, callback, false, false);
 
     if (v20[0]) {
         if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
@@ -65,29 +65,29 @@ extern "C" void* sub_141356220(void* self, long long* a2, Struct_141356220_a3* o
 
     languageSession[0] = 0;
     languageSession[1] = 0;
-    long long c = a2[1];
+    long long c = session[1];
     if (c) {
         _InterlockedIncrement((volatile long*)(c + 8));
-        c = a2[1];
+        c = session[1];
     }
-    languageSession[0] = a2[0];
+    languageSession[0] = session[0];
     languageSession[1] = c;
     bnet_Request_AddSessionToken(self, languageSession, true);
 
     if (((char*)object)[0x10]) {
         tokenSession[0] = 0;
         tokenSession[1] = 0;
-        long long d = a2[1];
+        long long d = session[1];
         if (d) {
             _InterlockedIncrement((volatile long*)(d + 8));
-            d = a2[1];
+            d = session[1];
         }
-        tokenSession[0] = a2[0];
+        tokenSession[0] = session[0];
         tokenSession[1] = d;
         AddLanguageHeader(self, tokenSession);
     }
 
-    volatile long* urlStorage = (volatile long*)a2[1];
+    volatile long* urlStorage = (volatile long*)session[1];
     if (urlStorage) {
         if (_InterlockedExchangeAdd(urlStorage + 2, -1) == 1) {
             (*(void (**)(volatile long*))(*(void***)urlStorage))(urlStorage);

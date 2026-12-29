@@ -120,20 +120,20 @@ extern "C" char* bnet_TextOrEmpty(char* a);  // 14128efa0
 extern "C" char* bnet_MakeErrorResult_0003000000000000_db5d0(char* self, Holder* h);  // 1412db5d0
 extern "C" unsigned long long bnet_GetGlobalContext();  // 1412fc5f0
 extern "C" void* JsonWriter_ctor_ffec0(char* self);  // 1412ffec0
-extern "C" unsigned long long JsonText_FromString(void* a1, const char* a2);  // 141300150
+extern "C" unsigned long long JsonText_FromString(void* a1, const char* text);  // 141300150
 extern "C" void JsonWriter_WriteKey(void* out, const void* mid);  // 1413005b0
 extern "C" void JsonWriter_BeginMember(char* self);  // 1413006c0
 extern "C" void JsonWriter_BeginObject(char* self);  // 141301070
 extern "C" void JsonWriter_EndObject(Q* self);  // 1413010b0
 extern "C" Out* bnet_UserRegistry_Find(Out* out, unsigned long long key);  // 1413050d0
-extern "C" const char* bnet_User_GetText_Locked_051c0(void* a1);  // 1413051c0
-extern "C" void* bnet_User_GetPersistentUuid(char* a1);  // 141305620
+extern "C" const char* bnet_User_GetText_Locked_051c0(void* self);  // 1413051c0
+extern "C" void* bnet_User_GetPersistentUuid(char* session);  // 141305620
 extern "C" bool std_shared_ptr_ReleaseAndTest(SP* p);  // 141305bc0
 extern "C" void bnet_DeleteObject_27d30(void* p);  // 141327d30
-extern "C" void bnet_Telemetry_WriteCommonFields(char** a1, void* a2);  // 141328900
+extern "C" void bnet_Telemetry_WriteCommonFields(char** self, void* json);  // 141328900
 extern "C" void* bnet_Network_StartRequest(char* self, void* out, void* arg);  // 1413485b0
-extern "C" const char* GetPlatformName_d2850(uint64_t a1);  // 1413d2850
-extern "C" const char* GetNetRoleString(uint64_t a1);  // 1413d2940
+extern "C" const char* GetPlatformName_d2850(uint64_t platform);  // 1413d2850
+extern "C" const char* GetNetRoleString(uint64_t roleCode);  // 1413d2940
 extern "C" void* bnet_UgcModsStatsRequest_ctor(void* mem, SP* sp, void* pair, Holder* h);  // 1413d7540
 
 namespace {

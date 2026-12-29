@@ -3,7 +3,7 @@
 extern "C" void hkMap_hkDataObject_Handle_hkDataObject_Handle_hkMap_InPlace_bef10(void*, long long, long long);  // 140cbef10
 
 struct Opaque_140cbeed0_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" void* sub_140cbeed0(Opaque_140cbeed0_a1* object /* src: GUESS (low) */, long long a2, long long a3) {
-    hkMap_hkDataObject_Handle_hkDataObject_Handle_hkMap_InPlace_bef10(object, a2, a3);
+extern "C" void* sub_140cbeed0(Opaque_140cbeed0_a1* object /* src: GUESS (low) */, long long buf /* src: GUESS (medium) */, long long byteSize /* src: GUESS (medium) */) {
+    hkMap_hkDataObject_Handle_hkDataObject_Handle_hkMap_InPlace_bef10(object, buf, byteSize);
     return object;
 }

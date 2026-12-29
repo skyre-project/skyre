@@ -161,7 +161,7 @@ struct TagScope {
 }
 extern "C" unsigned long DAT_14325a844;
 extern "C" void hkReferencedObject_RemoveReference(void* obj);  // 140aa2770
-extern "C" char* hkPackedNiTriStripsShape_ctor_86410(char* a1, char* a2);  // 141086410
+extern "C" char* hkPackedNiTriStripsShape_ctor_86410(char* self, char* cinfo);  // 141086410
 namespace {
 struct TagScope_14108c260 {
     unsigned* slot;

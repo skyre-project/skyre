@@ -30,7 +30,7 @@ struct Struct_141485870_v6 {
 static_assert(sizeof(Struct_141485870_v6) == 0x1130, "Struct_141485870_v6 layout");
 }
 extern "C" long long* FixedString_FixedString_Move_60320(long long* dst, long long* src);  // 141460320
-extern "C" void Operation_SetError_86700(char* self, long long v10, char* s);  // 141486700
+extern "C" void Operation_SetError_86700(char* self, long long error, char* s);  // 141486700
 extern "C" void FixedVector_resize_6e500(void* p, long long v);  // 14146e500
 extern "C" long long bnet_SecureSocket_HandshakeStep(char* self);  // 141483810
 extern "C" long long DAT_143356368;

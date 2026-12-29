@@ -60,7 +60,7 @@ struct Struct_relink_node_x58_b {
 };
 }
 extern "C" void GASObject_ForEachChild_GC_GRefCountBaseGC_323_ScanInUseFunctor(long long p1, long long p2);  // 140d10210
-extern "C" void GASFunctionRefBase_ForEachChild_GC_15c20(void* p1, long long p2);  // 140d15c20
+extern "C" void GASFunctionRefBase_ForEachChild_GC_15c20(void* pair, long long ctx);  // 140d15c20
 
 namespace {
 __forceinline void relink_node(char* n, long long a2) {

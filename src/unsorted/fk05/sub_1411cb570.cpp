@@ -26,7 +26,7 @@ static_assert(sizeof(Struct_1411cb570_raw) == 0xD8, "Struct_1411cb570_raw layout
 }
 
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" void* BSPathingLocation_ctor_b65c0(void* a1);  // 1411b65c0
+extern "C" void* BSPathingLocation_ctor_b65c0(void* self);  // 1411b65c0
 extern "C" char* BSPathingSearchParameters_ctor(void* a);  // 141244c00
 extern "C" unsigned int* MovementActorAvoidanceParameters_ctor(void* self);  // 141244cf0
 

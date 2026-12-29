@@ -17,7 +17,7 @@ struct VObj;
 
 extern "C" bool TESContainer_ContainerCanHoldType(char type);  // 1401e0bf0
 extern "C" void SkyrimScript_LogFormError(const TESForm* item, const void* a2, BSScript__IVirtualMachine* obj, int a4, unsigned int a5);  // 1409cf6e0
-extern "C" void SkyrimVM_AddInventoryEventFilter(SkyrimVM* mgr, void* item, TESBoundObject* a3);  // 1409da5f0
+extern "C" void SkyrimVM_AddInventoryEventFilter(SkyrimVM* mgr, void* item, TESBoundObject* object);  // 1409da5f0
 extern "C" SkyrimVM* DAT_1421a36e0;
 
 extern "C" void sub_140a1b4f0(BGSRefAlias* self /* src: GUESS (high) */, unsigned errorArg /* src: GUESS (low) */, BGSRefAlias* filterAlias /* src: GUESS (low) */, TESForm* form /* src: GUESS (high) */) {

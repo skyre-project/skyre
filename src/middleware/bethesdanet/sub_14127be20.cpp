@@ -51,14 +51,14 @@ extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserv
 extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* BSPlatform_ContentId_GetText(char* a);  // 14125b070
 extern "C" bool BSPlatform_ContentId_IsSet_AndRelease(int* rec);  // 14125b1d0
-extern "C" void FixedString_Assign_OrWarn_70690(char* a1, char* a2);  // 141270690
-extern "C" long long bnet_FixedVector_push_back_74a60(long long* a1, long long* a2);  // 141274a60
-extern "C" void bnet_Mods_SearchParams_ctor(void* a1);  // 141281300
-extern "C" void bnet_SearchParams_dtor(void* a1);  // 141282420
+extern "C" void FixedString_Assign_OrWarn_70690(char* a1, char* text);  // 141270690
+extern "C" long long bnet_FixedVector_push_back_74a60(long long* self, long long* item);  // 141274a60
+extern "C" void bnet_Mods_SearchParams_ctor(void* object);  // 141281300
+extern "C" void bnet_SearchParams_dtor(void* self);  // 141282420
 extern "C" char* bnet_Optional_value_84170(char* a1);  // 141284170
 extern "C" void DestroyObject_84e20(void*** a);  // 141284e20
 extern "C" void std_shared_ptr_dtor_84e80(void** self);  // 141284e80
-extern "C" long long bnet_FixedVector_push_back_85c00(long long* a1, long long* a2);  // 141285c00
+extern "C" long long bnet_FixedVector_push_back_85c00(long long* self, long long* item);  // 141285c00
 extern "C" void BSPlatform_BSAsyncRequestMap_SetRequestName(void* a, const char* name, unsigned long long unused3, unsigned long long unused4);  // 1412b1d50
 extern "C" void** BSAsyncRequestBase_ctor(void** self);  // 1412b1fc0
 extern "C" unsigned char BSPlatform_BSAsyncRequestMap_Add(long long a, unsigned long long b);  // 1412b2ab0
@@ -216,6 +216,7 @@ struct AsyncReq : AsyncReqBase {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" uint64_t sub_14127be20(void* a1, Struct_14127be20_a2* a2, StdFunc* a3) {
     (void)a1;
     StdFunc& func_guard = *a3;
@@ -225,16 +226,16 @@ extern "C" uint64_t sub_14127be20(void* a1, Struct_14127be20_a2* a2, StdFunc* a3
     if (g && g[0xA] != 0 && a2->unk10 > 0) {
         ReqData req;
 
-        uint64_t v7 = sub_1412b4b20();
+        uint64_t text = sub_1412b4b20();
         if (req.f150) {
             Struct_14127be20_v9* v9 = (Struct_14127be20_v9*)bnet_Optional_value_84170(req.f40);
             v9->unk08 = 0;
             v9->unk10 = 0;
-            FixedString_Assign_OrWarn_70690((char*)v9, (char*)v7);
+            FixedString_Assign_OrWarn_70690((char*)v9, (char*)text);
         } else {
             req.f48 = 0;
             req.f50 = 0;
-            FixedString_Assign_OrWarn_70690(req.f40, (char*)v7);
+            FixedString_Assign_OrWarn_70690(req.f40, (char*)text);
             req.f150 = 1;
         }
 

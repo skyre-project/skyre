@@ -39,7 +39,7 @@ static_assert(sizeof(Struct_140d5f5e0_v5) == 0x1C, "Struct_140d5f5e0_v5 layout")
 }
 
 // GFxASCharacter in sub_140d5f5e0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
-extern "C" char* GASFnCall_Arg(char* a1, int idx);  // 140d0c7f0
+extern "C" char* GASFnCall_Arg(char* self, int idx);  // 140d0c7f0
 extern "C" void GASValue_ToStringImpl(char* v, long long* out, char* ctx, unsigned n, unsigned char flag);  // 140d0ead0
 extern "C" unsigned char GASGlobalContext_FindRegisteredClass(char* ctxf0, char* ctx, long long* str, void* pair);  // 140d24c60
 extern "C" char* GASObjectInterface_ToSprite_14810(long long owner);  // 140d14810

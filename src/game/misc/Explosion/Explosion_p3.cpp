@@ -41,7 +41,7 @@ extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned int key);  // 1401e5860
 extern "C" void* ActorCause_GetActorCauseByID(int a1);  // 140441fb0
-extern "C" NonActorMagicCaster* NonActorMagicCaster_ctor_d8d90(NonActorMagicCaster* a1, TESObjectREFR* a2);  // 1405d8d90
+extern "C" NonActorMagicCaster* NonActorMagicCaster_ctor_d8d90(NonActorMagicCaster* self, TESObjectREFR* a2);  // 1405d8d90
 extern "C" void BGSLoadGameBuffer_LoadDataEndian(BGSLoadGameBuffer* s, void* dst, unsigned int n, int);  // 140637e70
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void* RTDynamicCast_a97da(void* ptr, long vfDelta, void* srcType, void* dstType, int isReference);  // 1415a97da

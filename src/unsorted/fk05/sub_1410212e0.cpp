@@ -4,7 +4,7 @@
 #include <stdint.h>
 #include <stddef.h>
 
-extern "C" unsigned int DirectX_ScratchImage_Initialize2D(void* a1, int a2, void* a3, void* a4, void* a5, unsigned long long a6);  // 141020e20
+extern "C" unsigned int DirectX_ScratchImage_Initialize2D(void* a1, int kind, void* a3, void* a4, void* a5, unsigned long long size);  // 141020e20
 extern "C" void DirectX_CopyScanline(void* a1, unsigned long long a2, void* a3, unsigned long long a4, int a5, char a6);  // 14102c1c0
 
 namespace {

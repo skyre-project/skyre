@@ -19,20 +19,20 @@ struct Struct_141391af0_s {
 };
 static_assert(sizeof(Struct_141391af0_s) == 0x28, "Struct_141391af0_s layout");
 }
-extern "C" void FixedString_512_Append(long long* p1, long long p2, unsigned long long p3);  // 1413049c0
+extern "C" void FixedString_512_Append(long long* str, long long from, unsigned long long size);  // 1413049c0
 extern "C" long long DAT_143356368;
 extern "C" long long DAT_143356370;
 
-extern "C" long long sub_141391af0(long long a1, long long a2) {
-    Struct_141391af0_d* d = (Struct_141391af0_d*)a1;
-    Struct_141391af0_s* s = (Struct_141391af0_s*)a2;
+extern "C" long long sub_141391af0(long long dst /* src: GUESS (medium) */, long long src /* src: GUESS (medium) */) {
+    Struct_141391af0_d* d = (Struct_141391af0_d*)dst;
+    Struct_141391af0_s* s = (Struct_141391af0_s*)src;
     ((long long*)d)[3] = 0;
     *(char*)&d->unk20 = 0;
     ((long long*)d)[1] = ((long long*)d)[0];
     if (((long long*)s)[2] == ((long long*)s)[0]) {
-        FixedString_512_Append((long long*)a1, a2 + 0x20, ((long long*)s)[3]);
+        FixedString_512_Append((long long*)dst, src + 0x20, ((long long*)s)[3]);
     } else {
-        if (a1 != a2) {
+        if (dst != src) {
             long long oldText = ((long long*)d)[0];
             if (oldText) {
                 if (g_bnet_ModDetails_dtor_pItem != 0 && g_bnet_ModDetails_dtor_ptr != 0)
@@ -53,5 +53,5 @@ extern "C" long long sub_141391af0(long long a1, long long a2) {
     ((long long*)s)[3] = 0;
     *(char*)&s->unk20 = 0;
     ((long long*)s)[1] = ((long long*)s)[0];
-    return a1;
+    return dst;
 }

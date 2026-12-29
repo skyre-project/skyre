@@ -60,7 +60,7 @@ static_assert(sizeof(Struct_14067da60_owner) == 0xA8, "Struct_14067da60_owner la
 
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 
-extern "C" NiNode* TESObjectREFR_Get3D2(TESObjectREFR* a1);  // 1402ebce0
+extern "C" NiNode* TESObjectREFR_Get3D2(TESObjectREFR* self);  // 1402ebce0
 extern "C" bhkCharacterController* AIProcess_GetCharController(AIProcess* p);  // 140722110
 // three floats in xmm0-2 (z, x, y) + out pointer in r9
 extern "C" void MovementUtils_ComputeRotationFromEulerAngles(float z, float x, float y, int* out9);  // 14120e350

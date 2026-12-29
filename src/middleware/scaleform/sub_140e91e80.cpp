@@ -36,7 +36,7 @@ struct Struct_140e91e80_v41_el {
 };
 }
 
-extern "C" void GArrayUnsafeBase_Reserve_8df70(unsigned long long* a1, unsigned long long a2, unsigned long long a3);  // 140e8df70
+extern "C" void GArrayUnsafeBase_Reserve_8df70(unsigned long long* self, unsigned long long capacity, unsigned long long extraTail);  // 140e8df70
 
 extern "C" void sub_140e91e80(Struct_140e8db10* a1) {
     float v3 = a1->unk1BC - a1->unk1B4;

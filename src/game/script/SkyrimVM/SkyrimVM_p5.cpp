@@ -89,7 +89,7 @@ static_assert(sizeof(Struct_1409d8fb0_lockWord) == 0x8, "Struct_1409d8fb0_lockWo
 struct Opaque_1409d8fb0_ctx;
 extern "C" void* BSScript_GetNoneVariable(void);  // 1409f1e30
 extern "C" void SkyrimVM_PushWaitCall(void* self, void* arg);  // 1409f1c30
-extern "C" int SkyrimVM_GetTimeIncludingMenus(SkyrimVM* a1);  // 1409e3770
+extern "C" int SkyrimVM_GetTimeIncludingMenus(SkyrimVM* self);  // 1409e3770
 extern "C" unsigned int DAT_14369a278;
 namespace {
 struct Arg {
@@ -118,7 +118,7 @@ struct TagScope_1409d9990 {
 };
 }
 struct Opaque_1409d9a80_a2;
-extern "C" long long SkyrimVM_QueueLOSEventCheck(SkyrimVM* a1, void* a2, int a3, int a4, unsigned a5);  // 1409e3d70
+extern "C" long long SkyrimVM_QueueLOSEventCheck(SkyrimVM* self, void* keyOwner, int keyA, int keyB, unsigned value);  // 1409e3d70
 namespace {
 
 struct TagScope_1409d9a80 {
@@ -235,7 +235,7 @@ struct Struct_1409da4d0_entry {
 };
 static_assert(sizeof(Struct_1409da4d0_entry) == 0x10, "Struct_1409da4d0_entry layout");
 }
-extern "C" unsigned char BSTHashMap_Erase_f6380(clib::BSTScatterTable* self, unsigned long long* a2);  // 1409f6380
+extern "C" unsigned char BSTHashMap_Erase_f6380(clib::BSTScatterTable* self, unsigned long long* keyPtr);  // 1409f6380
 namespace {
 struct LockGuard {
     char* lk;  // src: GUESS (medium) spin lock: owner tid at +0, recursion count at +4
@@ -273,9 +273,9 @@ struct Struct_1409da820_entry {
 };
 static_assert(sizeof(Struct_1409da820_entry) == 0x50, "Struct_1409da820_entry layout");
 }
-extern "C" unsigned char SkyrimVM_InventoryFilter_PassesFilter(clib::BSTScatterTable* a1, unsigned long long* a2, volatile long** a3);  // 1409f1430
-extern "C" void BSTScatterTable_Remove_f6290(char* a1, unsigned* a2);  // 1409f6290
-extern "C" bool BSTCRC32Map_Erase(clib::BSTScatterTable* self, unsigned long long* a2);  // 1409f6180
+extern "C" unsigned char SkyrimVM_InventoryFilter_PassesFilter(clib::BSTScatterTable* self, unsigned long long* key, volatile long** outRef);  // 1409f1430
+extern "C" void BSTScatterTable_Remove_f6290(char* self, unsigned* key);  // 1409f6290
+extern "C" bool BSTCRC32Map_Erase(clib::BSTScatterTable* self, unsigned long long* key);  // 1409f6180
 extern "C" void BSTHashMap_dtor_9c8f0(char* self);  // 14029c8f0
 namespace {
 struct SpinLockGuard {
@@ -320,7 +320,7 @@ struct Struct_1409dbf40_vmBase {
 };
 static_assert(sizeof(Struct_1409dbf40_vmBase) == 0x1C8, "Struct_1409dbf40_vmBase layout");
 }
-extern "C" void SkyrimVM_RelayEvent(long long p1, void* p2, void* p3, void* p4, void* p5);  // 1409e3580
+extern "C" void SkyrimVM_RelayEvent(long long self, void* p2, void* p3, void* p4, void* p5);  // 1409e3580
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" void BSScript_IFunctionArguments_dtor(void** a);  // 141496cd0
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
@@ -473,8 +473,8 @@ static_assert(sizeof(Struct_1409debc0_request) == 0x18, "Struct_1409debc0_reques
 }
 extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
-extern "C" __int64 sub_1409b4340(__int64 a1, unsigned int a2, int a3, __int64 a4, __int64 a5);
-extern "C" _A0x025735f6__EventCallbackAdapter* EventCallbackAdapter_delete(void* self, char a2);  // 1409f06a0
+extern "C" __int64 sub_1409b4340(__int64 table, unsigned int key, int subKey, __int64 a4, __int64 a5);
+extern "C" _A0x025735f6__EventCallbackAdapter* EventCallbackAdapter_delete(void* self, char flags);  // 1409f06a0
 extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 140eb1040
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" char vtbl_141991b70[];
@@ -1034,7 +1034,7 @@ extern "C" void sub_1409f4580(char* queue, long long member);
 extern "C" void sub_1409f32d0(char* queue, long long member);
 // Opaque_1409e3870_targetRef: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1409e3870_targetRef;
-extern "C" bool Actor_HasLineOfSight_d19f0(void* a1, void* a2, bool* outFlag);  // 1409d19f0
+extern "C" bool Actor_HasLineOfSight_d19f0(void* self, void* reference, bool* outFlag);  // 1409d19f0
 extern "C" void BSFixedString_Release_On_ae1c0();  // 1417ae1c0
 extern "C" void BSFixedString_Release_On_ae220();  // 1417ae220
 extern "C" char* DAT_143259798;
@@ -1129,7 +1129,7 @@ struct LockRelease {
     }
 };
 }
-extern "C" bool VirtualMachine_GetOrCreateScriptLogger(SkyrimVM* a1, const char** a2);  // 1409d8910
+extern "C" bool VirtualMachine_GetOrCreateScriptLogger(SkyrimVM* self, const char** key);  // 1409d8910
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(unsigned long long* out, unsigned long long size, unsigned long long align);  // 140cddf40
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(unsigned long long* pp);  // 140cddfd0
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0
@@ -1188,7 +1188,7 @@ struct FixedString {
 };
 
 }
-extern "C" unsigned char sub_1409e7d00(SkyrimVM* self, BSMemStorage* a2, unsigned short a3, void* a4);
+extern "C" unsigned char sub_1409e7d00(SkyrimVM* self, BSMemStorage* reader, unsigned short a3, void* sink);
 namespace {
 // Releases a recursive spin lock: word 0 = owner thread id, word 1 = recursion count.
 __forceinline void ReleaseSpin(volatile long* lockWord /* src: GUESS (medium) */) {
@@ -1453,23 +1453,23 @@ unsigned SkyrimVM::UnregisterForUpdateGameTime(__int64 handle /* src: GUESS (low
 // locals: src: GUESS (confidence: low) (named from their use)
 // sub_1409d9a80: sets TLS alloc tag 0x14, locks BSSpinLock at this+0x700, and calls sub_1409e3d70(..., 2)
 // Draft fk04 checked line by line against the retail asm (2026-11-26); it was a trap stub.
-void SkyrimVM::RegisterForLOS(void* a2__p, int a3, int a4) {
+void SkyrimVM::RegisterForLOS(void* a2__p, int keyA /* src: GUESS (medium) */, int keyB /* src: GUESS (medium) */) {
     SKD_FN(1409d9a80);
     Opaque_1409d9a80_a2* eventRecord = (Opaque_1409d9a80_a2*)a2__p;
     TagScope_1409d9a80 tag(0x14);
     BSSpinLockGuard guard((BSSpinLock*)&this->queuedLOSEventCheckLock);
-    SkyrimVM_QueueLOSEventCheck(this, eventRecord, a3, a4, 2);
+    SkyrimVM_QueueLOSEventCheck(this, eventRecord, keyA, keyB, 2);
 }
 
 // sub_1409d9b80  name: SkyrimVM::RegisterForSingleLOSGain  // src: GUESS (confidence: high) (queues a line-of-sight check of kind 0; called by the Papyrus RegisterForSingleLOSGain natives)
 // sub_1409d9b80: TLS-tagged scope around sub_1409e3d70, with owner/recursion-count release of the lock at this+0x700.
-unsigned SkyrimVM::RegisterForSingleLOSGain(long long eventKey /* src: GUESS (low) */, int a3, int a4) {
+unsigned SkyrimVM::RegisterForSingleLOSGain(long long eventKey /* src: GUESS (low) */, int keyA /* src: GUESS (medium) */, int keyB /* src: GUESS (medium) */) {
     SKD_FN(1409d9b80);
     TagScope_1409d9b80 g;
     // recursive owner lock stored at this+0x700: [0] = owner thread id, [4] = recursion count
     Struct_1409d9b80_ownerLock* ownerLock = (Struct_1409d9b80_ownerLock*)&this->queuedLOSEventCheckLock;  // src: GUESS (medium)
     BSRecursiveLock_Lock((unsigned*)ownerLock, 0);
-    unsigned status = ((int (*)(SkyrimVM* self, void* eventKey, int a3, int a4, int a5))SkyrimVM_QueueLOSEventCheck)(this, (void*)eventKey, a3, a4, 0);  // src: GUESS (medium)
+    unsigned status = ((int (*)(SkyrimVM* self, void* eventKey, int keyA, int keyB, int a5))SkyrimVM_QueueLOSEventCheck)(this, (void*)eventKey, keyA, keyB, 0);  // src: GUESS (medium)
     if (ownerLock && (_mm_lfence(), status = GetCurrentThreadId(), ownerLock->unk00 == status)) {
         if (*(volatile long*)&ownerLock->unk04 == 1) {
             // last recursion level: clear owner, then release

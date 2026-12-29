@@ -104,7 +104,7 @@ extern "C" ControlMap* DAT_1431a5690;
 extern "C" INISettingCollection* SettingT_INIPrefSettingCollection_InitCollection();  // 1401b5310
 extern "C" void EmptyFunction_ef3a0(void*, void*, unsigned int);  // 140cef3a0
 extern "C" char* sub_140cfac30(void* a, void* b, void* c, void* d);
-extern "C" void BSTEventSource_SendEvent_03100(void* a1, void* a2);  // 140d03100
+extern "C" void BSTEventSource_SendEvent_03100(void* self, void* a2);  // 140d03100
 extern "C" unsigned short BSSaveDataEvent_GetResult(void* a);  // 14159b3e0
 extern "C" unsigned short BSSaveDataEvent_GetKind(void* a);  // 14159b3f0
 extern "C" unsigned long long sub_14159b400(void* a);

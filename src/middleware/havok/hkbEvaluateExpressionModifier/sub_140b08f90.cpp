@@ -101,19 +101,19 @@ static_assert(sizeof(Struct_140b08f90_v9) == 0xE0, "Struct_140b08f90_v9 layout")
 extern "C" int hkbSymbolIdMap_translateId(void* a, void* b, int c);  // 140af0420
 
 // Per-type clamp/store of a float value into an indexed slot array (switch on type byte).
-extern "C" char sub_140b08f90(int a1, Struct_140b08f90_pa* a2, float value /* src: GUESS (low) */) {
+extern "C" char sub_140b08f90(int varIdx /* src: GUESS (low) */, Struct_140b08f90_pa* a2, float value /* src: GUESS (low) */) {
     Struct_140b08f90_pa* pa = a2;
     Struct_140b08f90_v5* unk08 = (Struct_140b08f90_v5*)pa->unk08;
     float curValue = value;
     Struct_140b08f90_v7* unk88 = unk08->unk88;
-    long long translateId = hkbSymbolIdMap_translateId(unk08->unkC8, ((Struct_140b08f90_unk58*)pa->unk00->unk58)->unkC8, a1);
+    long long translateId = hkbSymbolIdMap_translateId(unk08->unkC8, ((Struct_140b08f90_unk58*)pa->unk00->unk58)->unkC8, varIdx);
     Struct_140b08f90_v9* unk58 = (Struct_140b08f90_v9*)(pa->unk00)->unk58;
     Struct_140b08f90_v10* graphData = (Struct_140b08f90_v10*)unk58->unk88;
     int cnt = graphData->unk58;
     bool g = cnt > 0;
     char ret = g;
     char* unk20 = unk88->unk20;
-    switch (((Struct_140b08f90_unk20_el*)unk20)[(long long)a1].unk04) {
+    switch (((Struct_140b08f90_unk20_el*)unk20)[(long long)varIdx].unk04) {
     case 0: {
         int convertedValue = value != 0.0f;
         ret = convertedValue;

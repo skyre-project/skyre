@@ -82,7 +82,7 @@ extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" unsigned char* GASValue_ctor_0baa0(unsigned char* self, long long* src);  // 140d0baa0
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" void GASValue_SetAsObject(char* var, char* obj);  // 140d0d6d0
-extern "C" GVClass_141a2c670* GASArrayObject_ctor_6aaf0(char* obj, char* a1);  // 140d6aaf0
+extern "C" GVClass_141a2c670* GASArrayObject_ctor_6aaf0(char* obj, char* environment);  // 140d6aaf0
 extern "C" void GASArrayObject_InitArray(char* a, GASArrayCtorFunction* b);  // 140d6c760
 extern "C" void GASEnvironment_GetConstructor(char* a, void* b, int c);  // 140d27800
 

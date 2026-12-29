@@ -381,8 +381,8 @@ extern "C" void hkOstream_dtor_aeed0(void** self);  // 140aaeed0
 extern "C" void* hkOstream_write_char_const(char* self, const char* str);  // 140aaf000
 extern "C" Struct_140aaf000* hkOstream_write_int(char* self, unsigned arg);  // 140aaf0d0
 extern "C" char* hkOstream_write_unsigned_int(char* self, int a);  // 140aaf120
-extern "C" char* hkpCollisionDispatcher_ctor(hkpCollisionDispatcher* self, void* a2, void* a3);  // 140b34430
-extern "C" __int64 hkpWorld_InitCollisionInputFromCinfo(__int64 a1, __int64 a2);  // 140b35320
+extern "C" char* hkpCollisionDispatcher_ctor(hkpCollisionDispatcher* self, void* defaultCollisionAgent, void* defaultContactMgrFactory);  // 140b34430
+extern "C" __int64 hkpWorld_InitCollisionInputFromCinfo(__int64 a1, __int64 worldInfo);  // 140b35320
 extern "C" void* GetGlobal_3cbd0();  // 140b3cbd0
 extern "C" char* hkpCollisionFilter_ctor(char* a);  // 140b3cda0
 extern "C" void hkpWorldExtension_requireExtension_hkpCollisionCallbackUtil(void* owner);  // 140b5c5c0
@@ -457,10 +457,11 @@ __forceinline void* hkThreadAlloc(int size) {
 }
 }  // namespace
 
-extern "C" char* sub_140b531c0(Struct_140b531c0_a1* a1, const Cinfo* a2, unsigned int a3) {
-    hkpWorld* const self_ = (hkpWorld*)a1;
-    a1->unk08 = 0x1ffff;
-    a1->unk00 = vtbl_1419f4f58;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" char* sub_140b531c0(Struct_140b531c0_a1* world /* src: GUESS (medium) */, const Cinfo* a2, unsigned int a3) {
+    hkpWorld* const self_ = (hkpWorld*)world;
+    world->unk08 = 0x1ffff;
+    world->unk00 = vtbl_1419f4f58;
     (*(clib::hkArray*)&self_->activeSimulationIslands).data = nullptr;
     (*(clib::hkArray*)&self_->activeSimulationIslands).size = 0;
     *(uint32_t*)&(*(clib::hkArray*)&self_->activeSimulationIslands).capacityAndFlags = 0x80000000;
@@ -542,27 +543,27 @@ extern "C" char* sub_140b531c0(Struct_140b531c0_a1* a1, const Cinfo* a2, unsigne
     }
 
     char* p38 = (char*)hkThreadAlloc(0x38);
-    char* pE8 = p38 ? sub_140b7f3d0(p38, (char*)a1) : nullptr;
+    char* pE8 = p38 ? sub_140b7f3d0(p38, (char*)world) : nullptr;
 
     uint32_t v11 = cinfo->unk80;
     __m128 v12 = *(__m128*)((Struct_140b531c0_cinfo_2*)cinfo)->unk30;
     __m128 v13 = *(__m128*)((Struct_140b531c0_cinfo_2*)cinfo)->unk40;
     *(char**)&self_->pendingOperations = pE8;
     *(uint64_t*)&self_->pendingOperationQueues = 0;
-    a1->unkF0 = 0;
-    a1->unkF8 = 0;
-    a1->unk100 = 0x100;
+    world->unkF0 = 0;
+    world->unkF8 = 0;
+    world->unk100 = 0x100;
     *(uint64_t*)&self_->modifyConstraintCriticalSection = 0;
     *(uint64_t*)&self_->propertyMasterLock = 0;
     *(uint64_t*)&self_->islandDirtyListCriticalSection = 0;
     *(uint32_t*)&self_->pendingOperationQueueCount = 1;
     *(uint64_t*)&self_->destructionWorld = 0;
     *(uint64_t*)&self_->npWorld = 0;
-    (*(__m128*)&a1->unk3F0) = v12;
-    *(__m128*)&a1->unk400 = v13;
+    (*(__m128*)&world->unk3F0) = v12;
+    *(__m128*)&world->unk400 = v13;
     *(uint32_t*)&self_->broadPhaseNumMarkers = v11;
 
-    void* bp = DAT_1420c6f20((char*)&a1->unk3F0, (char*)&a1->unk400, v11);
+    void* bp = DAT_1420c6f20((char*)&world->unk3F0, (char*)&world->unk400, v11);
     *(void**)&self_->broadPhase = bp;
     char msgBuf[0x2a0];
     void* stream[6];
@@ -598,7 +599,7 @@ extern "C" char* sub_140b531c0(Struct_140b531c0_a1* a1, const Cinfo* a2, unsigne
 
     float v21 = cinfo->unkA0;
     __m128 v22 = *(__m128*)((Struct_140b531c0_cinfo_2*)cinfo)->unk10;
-    *(__m128*)&a1->unk20 = v22;
+    *(__m128*)&world->unk20 = v22;
     sub_140c05380(v21, cinfo->unkA4);
 
     float v23 = cinfo->unk88;
@@ -623,35 +624,35 @@ extern "C" char* sub_140b531c0(Struct_140b531c0_a1* a1, const Cinfo* a2, unsigne
     self_->snapCollisionToConcaveEdgeThreshold = v21;
     self_->deactivationReferenceDistance = v30;
     *(uint8_t*)&self_->enableToiWeldRejection = v29;
-    a1->unk3D4 = v31;
-    a1->unk2C0 = 0x3f800000;
-    a1->unk318 = v24_f / v25;
+    world->unk3D4 = v31;
+    world->unk2C0 = 0x3f800000;
+    world->unk318 = v24_f / v25;
     float inv_v24 = one / v24_f;
-    a1->unk2C4 = v23;
+    world->unk2C4 = v23;
     float prod_v23 = inv_v24 * v23;
-    a1->unk314 = prod_v23;
+    world->unk314 = prod_v23;
     __m128 shuf_2f0 = _mm_set_ss(prod_v23);
-    (*(__m128*)&a1->unk2F0) = _mm_shuffle_ps(shuf_2f0, shuf_2f0, 0);
-    a1->unk320 = cinfo->unk24;
-    a1->unk31C = inv_v24 * v25;
+    (*(__m128*)&world->unk2F0) = _mm_shuffle_ps(shuf_2f0, shuf_2f0, 0);
+    world->unk320 = cinfo->unk24;
+    world->unk31C = inv_v24 * v25;
 
     int v34 = cinfo->unk94;
-    a1->unk3D8 = v34;
+    world->unk3D8 = v34;
     float div_4_3 = v24_f / v23;
-    a1->unk2CC = v25;
-    a1->unk2C8 = v24_f;
+    world->unk2CC = v25;
+    world->unk2C8 = v24_f;
     __m128 shuf_300 = _mm_set_ss(div_4_3);
-    (*(__m128*)&a1->unk300) = _mm_shuffle_ps(shuf_300, shuf_300, 0);
-    a1->unk3E0 = one / (float)v31;
+    (*(__m128*)&world->unk300) = _mm_shuffle_ps(shuf_300, shuf_300, 0);
+    world->unk3E0 = one / (float)v31;
     float v184 = cinfo->unk98;
-    a1->unk310 = div_4_3;
-    a1->unk3E8 = v184 * v184;
-    a1->unk3E4 = cinfo->unk9C;
-    a1->unk3DC = one / (float)v34;
-    a1->unk3E5 = cinfo->unkB4;
-    a1->unk3E6 = cinfo->unkB5;
-    a1->unk3E7 = cinfo->unkB6;
-    *(uint64_t*)((Struct_140b531c0_a1_2*)a1)->unk3CC = 0;
+    world->unk310 = div_4_3;
+    world->unk3E8 = v184 * v184;
+    world->unk3E4 = cinfo->unk9C;
+    world->unk3DC = one / (float)v34;
+    world->unk3E5 = cinfo->unkB4;
+    world->unk3E6 = cinfo->unkB5;
+    world->unk3E7 = cinfo->unkB6;
+    *(uint64_t*)((Struct_140b531c0_a1_2*)world)->unk3CC = 0;
 
     __m128 v36 = _mm_mul_ps(v22, v22);
     __m128 s1 = _mm_add_ss(_mm_shuffle_ps(v36, v36, 0x55), v36);
@@ -661,7 +662,7 @@ extern "C" char* sub_140b531c0(Struct_140b531c0_a1* a1, const Cinfo* a2, unsigne
         v38 = kFallbackGravity;
     }
 
-    a1->unk330 = 0x7d7fffee;
+    world->unk330 = 0x7d7fffee;
     float c8 = DAT_1419f5578;
     float v40 = one / (v38 * kFloat_1p192093em7);
     float v5_f = (v30 * kFloat_2_copy2) * (v30 * kFloat_2_copy2);
@@ -670,69 +671,69 @@ extern "C" char* sub_140b531c0(Struct_140b531c0_a1* a1, const Cinfo* a2, unsigne
     float v14_f = (v30 * kFloat_8) * (v30 * kFloat_8);
     float v9_f = v38 * kFloat_0p1;
 
-    a1->unk324 = v40;
-    a1->unk32C = one - ((v38 * 0.0f) * v40) * (a1->unk3E0 * c8);
-    a1->unk328 = one / ((v38 * kFloat_1p192093em7) * v9_f);
+    world->unk324 = v40;
+    world->unk32C = one - ((v38 * 0.0f) * v40) * (world->unk3E0 * c8);
+    world->unk328 = one / ((v38 * kFloat_1p192093em7) * v9_f);
     union {
         float f;
         int32_t i;
     } u5, u14;
     u5.f = v5_f;
     u14.f = v14_f;
-    a1->unk33C = (uint16_t)(u5.i >> 16);
-    a1->unk334 = v42;
-    a1->unk338 = v45;
-    a1->unk33E = (uint16_t)(u14.i >> 16);
+    world->unk33C = (uint16_t)(u5.i >> 16);
+    world->unk334 = v42;
+    world->unk338 = v45;
+    world->unk33E = (uint16_t)(u14.i >> 16);
 
-    a1->unk348 = one - ((v38 * 0.0f) * v40) * (a1->unk3E0 * c8);
-    a1->unk340 = v40;
-    a1->unk344 = one / ((v38 * kFloat_1p192093em7) * v9_f);
-    a1->unk34C = 0x7d7fffee;
-    a1->unk350 = v42;
-    a1->unk354 = v45;
-    a1->unk358 = (uint16_t)(u5.i >> 16);
-    a1->unk35A = (uint16_t)(u14.i >> 16);
+    world->unk348 = one - ((v38 * 0.0f) * v40) * (world->unk3E0 * c8);
+    world->unk340 = v40;
+    world->unk344 = one / ((v38 * kFloat_1p192093em7) * v9_f);
+    world->unk34C = 0x7d7fffee;
+    world->unk350 = v42;
+    world->unk354 = v45;
+    world->unk358 = (uint16_t)(u5.i >> 16);
+    world->unk35A = (uint16_t)(u14.i >> 16);
 
     float v46 = one / (v38 * kFloat_0p01_copy3);
-    a1->unk364 = one - ((v38 * DAT_1419f5584) * v46) * (a1->unk3E0 * c8);
-    a1->unk35C = v46;
-    a1->unk360 = one / ((v38 * kFloat_0p01_copy3) * v9_f);
-    a1->unk368 = (a1->unk3E0 * c8) * DAT_1419f558c;
-    a1->unk36C = v42;
-    a1->unk370 = v45;
-    a1->unk374 = (uint16_t)(u5.i >> 16);
-    a1->unk376 = (uint16_t)(u14.i >> 16);
+    world->unk364 = one - ((v38 * DAT_1419f5584) * v46) * (world->unk3E0 * c8);
+    world->unk35C = v46;
+    world->unk360 = one / ((v38 * kFloat_0p01_copy3) * v9_f);
+    world->unk368 = (world->unk3E0 * c8) * DAT_1419f558c;
+    world->unk36C = v42;
+    world->unk370 = v45;
+    world->unk374 = (uint16_t)(u5.i >> 16);
+    world->unk376 = (uint16_t)(u14.i >> 16);
 
     float v47 = one / (v38 * DAT_1419f557c);
-    a1->unk380 = one - ((v38 * kFloat_0p2_copy3) * v47) * (a1->unk3E0 * c8);
-    a1->unk378 = v47;
-    a1->unk37C = one / ((v38 * DAT_1419f557c) * v9_f);
-    a1->unk384 = (a1->unk3E0 * c8) * kFloat_5_copy2;
-    a1->unk388 = v42;
-    a1->unk38C = v45;
-    a1->unk390 = (uint16_t)(u5.i >> 16);
-    a1->unk392 = (uint16_t)(u14.i >> 16);
+    world->unk380 = one - ((v38 * kFloat_0p2_copy3) * v47) * (world->unk3E0 * c8);
+    world->unk378 = v47;
+    world->unk37C = one / ((v38 * DAT_1419f557c) * v9_f);
+    world->unk384 = (world->unk3E0 * c8) * kFloat_5_copy2;
+    world->unk388 = v42;
+    world->unk38C = v45;
+    world->unk390 = (uint16_t)(u5.i >> 16);
+    world->unk392 = (uint16_t)(u14.i >> 16);
 
     float v48 = one / (v38 * kFloat_0p02);
-    a1->unk39C = one - ((v38 * kFloat_0p3) * v48) * (a1->unk3E0 * c8);
-    a1->unk394 = v48;
-    a1->unk398 = one / ((v38 * kFloat_0p02) * v9_f);
-    a1->unk3A0 = (a1->unk3E0 * c8) * str_UUU_2;
-    a1->unk3A4 = v42;
-    a1->unk3A8 = v45;
-    a1->unk3AC = (uint16_t)(u5.i >> 16);
-    a1->unk3AE = (uint16_t)(u14.i >> 16);
+    world->unk39C = one - ((v38 * kFloat_0p3) * v48) * (world->unk3E0 * c8);
+    world->unk394 = v48;
+    world->unk398 = one / ((v38 * kFloat_0p02) * v9_f);
+    world->unk3A0 = (world->unk3E0 * c8) * str_UUU_2;
+    world->unk3A4 = v42;
+    world->unk3A8 = v45;
+    world->unk3AC = (uint16_t)(u5.i >> 16);
+    world->unk3AE = (uint16_t)(u14.i >> 16);
 
     char* v49 = (char*)cinfo->unk78;
     float v50 = one / (v38 * kFloat_0p025);
-    a1->unk3B8 = one - ((v38 * kFloat_0p4) * v50) * (a1->unk3E0 * c8);
-    a1->unk3B0 = v50;
-    a1->unk3B4 = one / ((v38 * kFloat_0p025) * v9_f);
-    a1->unk3BC = (a1->unk3E0 * c8) * kFloat_2p5;
-    a1->unk3C0 = v42;
-    a1->unk3C4 = v45;
-    a1->unk3C8 = (uint16_t)(u5.i >> 16);
-    a1->unk3CA = (uint16_t)(u14.i >> 16);
+    world->unk3B8 = one - ((v38 * kFloat_0p4) * v50) * (world->unk3E0 * c8);
+    world->unk3B0 = v50;
+    world->unk3B4 = one / ((v38 * kFloat_0p025) * v9_f);
+    world->unk3BC = (world->unk3E0 * c8) * kFloat_2p5;
+    world->unk3C0 = v42;
+    world->unk3C4 = v45;
+    world->unk3C8 = (uint16_t)(u5.i >> 16);
+    world->unk3CA = (uint16_t)(u14.i >> 16);
 
     if (v49) {
         hkReferencedObject_AddReference(v49);
@@ -764,7 +765,7 @@ extern "C" char* sub_140b531c0(Struct_140b531c0_a1* a1, const Cinfo* a2, unsigne
 
     Struct_140b531c0_pB0* pB0 = (Struct_140b531c0_pB0*)hkThreadAlloc(0x20);
     pB0->unk08 = 0x20;
-    *(char**)&self_->entityEntityBroadPhaseListener = hkpEntityEntityBroadPhaseListener_ctor((char*)pB0, (char*)a1);
+    *(char**)&self_->entityEntityBroadPhaseListener = hkpEntityEntityBroadPhaseListener_ctor((char*)pB0, (char*)world);
 
     hkpBroadPhaseBorderListener* pB8 = (hkpBroadPhaseBorderListener*)hkThreadAlloc(0x18);
     (*(void**)pB8) = vtbl_1419f4fb8;
@@ -793,19 +794,19 @@ extern "C" char* sub_140b531c0(Struct_140b531c0_a1* a1, const Cinfo* a2, unsigne
 
     Struct_140b531c0_p18* p18 = (Struct_140b531c0_p18*)hkThreadAlloc(0x18);
     p18->unk08 = 0x18;
-    char* v83 = hkpSimpleConstraintContactMgr_Factory_ctor((char*)p18, (char*)a1);
+    char* defaultContactMgrFactory = hkpSimpleConstraintContactMgr_Factory_ctor((char*)p18, (char*)world);
 
     hkpCollisionDispatcher* p2990 = (hkpCollisionDispatcher*)hkThreadAlloc(0x2990);
     p2990->memSizeAndFlags = 0x2990;
-    *(char**)&self_->collisionDispatcher = hkpCollisionDispatcher_ctor(p2990, (void*)GetGlobal_3cbd0, v83);
-    hkReferencedObject_RemoveReference((RefObj*)v83);
+    *(char**)&self_->collisionDispatcher = hkpCollisionDispatcher_ctor(p2990, (void*)GetGlobal_3cbd0, defaultContactMgrFactory);
+    hkReferencedObject_RemoveReference((RefObj*)defaultContactMgrFactory);
 
     char* v86 = (char*)cinfo->unk58;
     if (v86) {
         *(char**)&self_->collisionFilter = v86;
         hkReferencedObject_AddReference(v86);
         hkpCollisionFilter* d0 = self_->collisionFilter;
-        ((void (*)(hkpCollisionFilter*, char*))(*(const hkpCollisionFilter_vtbl**)d0)->init)(d0, (char*)a1);
+        ((void (*)(hkpCollisionFilter*, char*))(*(const hkpCollisionFilter_vtbl**)d0)->init)(d0, (char*)world);
     } else {
         hkpNullCollisionFilter* p48 = (hkpNullCollisionFilter*)hkThreadAlloc(0x48);
         p48->memSizeAndFlags = 0x48;
@@ -879,20 +880,20 @@ extern "C" char* sub_140b531c0(Struct_140b531c0_a1* a1, const Cinfo* a2, unsigne
 
     hkpBroadPhase* bp88 = (hkpBroadPhase*)self_->broadPhase;
     bp88->set32BitOffsetAndScale((void*)((Struct_140b531c0_v96_2*)v96)->unk30, (void*)((Struct_140b531c0_v96_2*)v96)->unk40, (void*)((Struct_140b531c0_v96_2*)v96)->unk50);
-    hkWorld_setupContactMgrFactories(a1, self_->collisionDispatcher);
+    hkWorld_setupContactMgrFactories(world, self_->collisionDispatcher);
 
     int8_t v109 = (int8_t)cinfo->unkE9;
     if (DAT_143265220) {
         v109 = 3;
     }
     self_->minDesiredIslandSize = 0;
-    a1->unk178 = v109;
+    world->unk178 = v109;
     switch (v109) {
     case 1:
-        *(void**)&self_->simulation = DAT_143265228(a1);
+        *(void**)&self_->simulation = DAT_143265228(world);
         break;
     case 2:
-        *(void**)&self_->simulation = DAT_143265230(a1);
+        *(void**)&self_->simulation = DAT_143265230(world);
         break;
     case 3: {
         void* cs1 = hkThreadAlloc(0x28);
@@ -901,7 +902,7 @@ extern "C" char* sub_140b531c0(Struct_140b531c0_a1* a1, const Cinfo* a2, unsigne
         void* cs2 = hkThreadAlloc(0x28);
         if (cs2) cs2 = hkCriticalSection_ctor(cs2, 0xfa0);
         *(void**)&self_->propertyMasterLock = cs2;
-        *(void**)&self_->simulation = DAT_143265238(a1);
+        *(void**)&self_->simulation = DAT_143265238(world);
         self_->minDesiredIslandSize = cinfo->unkEC;
         break;
     }
@@ -912,7 +913,7 @@ extern "C" char* sub_140b531c0(Struct_140b531c0_a1* a1, const Cinfo* a2, unsigne
     *(void**)&self_->islandDirtyListCriticalSection = cs3;
     self_->simulation->frameMarkerPsiSnap = cinfo->unkF4;
 
-    __m128 g2 = _mm_mul_ps(*(__m128*)&a1->unk20, *(__m128*)&a1->unk20);
+    __m128 g2 = _mm_mul_ps(*(__m128*)&world->unk20, *(__m128*)&world->unk20);
     __m128 gs1 = _mm_add_ss(_mm_shuffle_ps(g2, g2, 0x55), g2);
     __m128 gs2 = _mm_add_ss(_mm_shuffle_ps(g2, g2, 0xaa), gs1);
     float v121 = _mm_cvtss_f32(_mm_sqrt_ss(_mm_shuffle_ps(gs2, gs2, 0)));
@@ -959,7 +960,7 @@ extern "C" char* sub_140b531c0(Struct_140b531c0_a1* a1, const Cinfo* a2, unsigne
 
     hkpSimulationIsland* pB8_1 = (hkpSimulationIsland*)hkThreadAlloc(0xb8);
     pB8_1->memSizeAndFlags = 0xb8;
-    hkpSimulationIsland* v132 = hkpSimulationIsland_ctor(pB8_1, (char*)a1);
+    hkpSimulationIsland* v132 = hkpSimulationIsland_ctor(pB8_1, (char*)world);
     *(char**)&self_->fixedIsland = (char*)v132;
     v132->storageIndex = 0xffff;
     *(uint8_t*)&self_->fixedIsland->activeMark &= 0xf3;
@@ -968,9 +969,9 @@ extern "C" char* sub_140b531c0(Struct_140b531c0_a1* a1, const Cinfo* a2, unsigne
     if (!*(uint8_t*)&self_->wantSimulationIslands) {
         hkpSimulationIsland* pB8_2 = (hkpSimulationIsland*)hkThreadAlloc(0xb8);
         pB8_2->memSizeAndFlags = 0xb8;
-        hkpSimulationIsland* v135 = hkpSimulationIsland_ctor(pB8_2, (char*)a1);
+        hkpSimulationIsland* v135 = hkpSimulationIsland_ctor(pB8_2, (char*)world);
         if ((*(clib::hkArray*)&self_->activeSimulationIslands).size == ((*(clib::hkArray*)&self_->activeSimulationIslands).capacityAndFlags & 0x3fffffff)) {
-            hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&a1->unk40, 8);
+            hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&world->unk40, 8);
         }
         ((char**)((*(clib::hkArray*)&self_->activeSimulationIslands).data))[((*(clib::hkArray*)&self_->activeSimulationIslands).size)++] = (char*)v135;
         v135->storageIndex = 0;
@@ -988,42 +989,42 @@ extern "C" char* sub_140b531c0(Struct_140b531c0_a1* a1, const Cinfo* a2, unsigne
     hkReferencedObject_RemoveReference((RefObj*)self_->fixedRigidBody);
 
     int8_t v139 = (int8_t)cinfo->unk28;
-    a1->unk2B0 = 0;
-    a1->unk2B4 = 0x3c888889;
-    a1->unk2B8 = 0x3c888889;
-    a1->unk2BC = 0x426fffff;
-    *(char**)&self_->collisionInput->dynamicsInfo = (char*)&a1->unk2B0;
+    world->unk2B0 = 0;
+    world->unk2B4 = 0x3c888889;
+    world->unk2B8 = 0x3c888889;
+    world->unk2BC = 0x426fffff;
+    *(char**)&self_->collisionInput->dynamicsInfo = (char*)&world->unk2B0;
     if (v139 == 3) {
         *(uint64_t*)&self_->broadPhaseBorder = 0;
     } else {
         hkpBroadPhaseBorder* p78 = (hkpBroadPhaseBorder*)hkThreadAlloc(0x78);
         uint8_t v142 = cinfo->unk29;
         p78->memSizeAndFlags = 0x78;
-        *(char**)&self_->broadPhaseBorder = hkpBroadPhaseBorder_ctor(p78, (char*)a1, (int)v139, (unsigned int)v142);
+        *(char**)&self_->broadPhaseBorder = hkpBroadPhaseBorder_ctor(p78, (char*)world, (int)v139, (unsigned int)v142);
     }
 
     Struct_140b531c0_p18_2* p18_2 = (Struct_140b531c0_p18_2*)hkThreadAlloc(0x18);
     p18_2->unk08 = 0x18;
     char* v145 = hkpDefaultWorldMaintenanceMgr_ctor((char*)p18_2);
     *(char**)&self_->maintenanceMgr = v145;
-    (*(void (**)(char*, char*))(*(char**)v145 + 0x18))(v145, (char*)a1);
+    (*(void (**)(char*, char*))(*(char**)v145 + 0x18))(v145, (char*)world);
 
     if (cinfo->unkF8) {
-        hkpWorldExtension_requireExtension_hkpCollisionCallbackUtil(a1);
+        hkpWorldExtension_requireExtension_hkpCollisionCallbackUtil(world);
     }
 
     if (cinfo->unk50 && DAT_143265338) {
-        *(void**)&self_->kdTreeManager = DAT_143265338(a1, 0);
+        *(void**)&self_->kdTreeManager = DAT_143265338(world, 0);
         *(uint8_t*)&self_->autoUpdateTree = cinfo->unk53;
     } else if (cinfo->unk51 && DAT_143265330) {
-        *(void**)&self_->kdTreeManager = DAT_143265330(a1, (int)(int8_t)cinfo->unk52, 0.0f);
+        *(void**)&self_->kdTreeManager = DAT_143265330(world, (int)(int8_t)cinfo->unk52, 0.0f);
         *(uint8_t*)&self_->autoUpdateTree = cinfo->unk53;
     } else {
         *(uint64_t*)&self_->kdTreeManager = 0;
     }
 
     if (v109 != 3) {
-        hkMultiThreadCheck_disableChecks((char*)&a1->unk114);
+        hkMultiThreadCheck_disableChecks((char*)&world->unk114);
     }
 
     Struct_140b531c0* v149 = (Struct_140b531c0*)hkThreadAlloc(0x170);
@@ -1045,5 +1046,5 @@ extern "C" char* sub_140b531c0(Struct_140b531c0_a1* a1, const Cinfo* a2, unsigne
     if (v86) {
         hkReferencedObject_RemoveReference((RefObj*)v86);
     }
-    return (char*)a1;
+    return (char*)world;
 }

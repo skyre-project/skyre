@@ -4,7 +4,7 @@
 #include "global_names.h"  // global names
 extern "C" char DAT_1419051b8[];
 extern "C" void* DAT_143220820;
-extern "C" Struct_140352f10* DownloadAll_OnDownloadListReady(int a1, long long a2);  // 140606890
+extern "C" Struct_140352f10* DownloadAll_OnDownloadListReady(int forceFlag, long long a2);  // 140606890
 extern "C" unsigned int StartContentDownload(void*, void*, void*);  // 140648f30
 
 extern "C" bool sub_140606a90(long long arg /* src: GUESS (low) */) {

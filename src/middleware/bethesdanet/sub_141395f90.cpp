@@ -23,10 +23,10 @@ struct Struct_141395f90_v4 {
 static_assert(sizeof(Struct_141395f90_v4) == 0x80, "Struct_141395f90_v4 layout");
 }
 
-extern "C" long long FixedString_FixedString_Move_86720(long long a1, long long a2);  // 141386720
-extern "C" char** std_shared_ptr_shared_ptr_FromAt18(void* a1, void* a2);  // 141305a30
+extern "C" long long FixedString_FixedString_Move_86720(long long dst, long long a2);  // 141386720
+extern "C" char** std_shared_ptr_shared_ptr_FromAt18(void* self, void* out);  // 141305a30
 extern "C" unsigned long long bnet_Session_GetNotifications(char* a);  // 141308a40
-extern "C" void bnet_NotificationUser_OnResumed(unsigned long long a1);  // 141398430
+extern "C" void bnet_NotificationUser_OnResumed(unsigned long long self);  // 141398430
 extern "C" long long crt_Query_perf_frequency();  // 1415a6eea
 extern "C" long long crt_Query_perf_counter();  // 1415a6ee4
 
@@ -48,6 +48,7 @@ struct Payload {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_141395f90(Struct_141395f90_a1* a1, uint64_t* a2) {
     Payload local;
     local.f0 = a2[0];
@@ -59,7 +60,7 @@ extern "C" void sub_141395f90(Struct_141395f90_a1* a1, uint64_t* a2) {
     if (local.f10 == 0) {
         SharedPtr sp;
         char* p = *std_shared_ptr_shared_ptr_FromAt18(&v4->unk28, &sp);
-        unsigned long long v6 = bnet_Session_GetNotifications(p);
+        unsigned long long notifications = bnet_Session_GetNotifications(p);
         volatile long* ctrl = sp.ctrl;
         if (ctrl) {
             if (_InterlockedExchangeAdd(ctrl + 2, -1) == 1) {
@@ -69,7 +70,7 @@ extern "C" void sub_141395f90(Struct_141395f90_a1* a1, uint64_t* a2) {
                 }
             }
         }
-        bnet_NotificationUser_OnResumed(v6);
+        bnet_NotificationUser_OnResumed(notifications);
         _InterlockedExchange8((volatile char*)&v4->unk78, 1);
     } else {
         long long freq = crt_Query_perf_frequency();

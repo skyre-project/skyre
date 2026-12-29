@@ -39,7 +39,7 @@ static_assert(sizeof(Struct_14130c2d0_v2) == 0x508, "Struct_14130c2d0_v2 layout"
 extern "C" void* (*DAT_143356368)(size_t);
 extern "C" char off_141AE9218[];
 extern "C" char off_141AE9230[];
-extern "C" void** bnet_OwnedPointer_assign_0cc00(void** a1, void** a2);  // 14130cc00
+extern "C" void** bnet_OwnedPointer_assign_0cc00(void** self, void** other);  // 14130cc00
 extern "C" long long* FixedString_FixedString_Move_0c6e0(long long* dst, long long* src);  // 14130c6e0
 extern "C" void* bnet_DownloadParams_DownloadParams_Move(char* self, char* src) noexcept;  // 1412eea70
 

@@ -21,9 +21,9 @@ static_assert(sizeof(Struct_141136230_a1) == 0xC, "Struct_141136230_a1 layout");
 extern "C" void hkAabbTreeNodeManager_hkAabbTreeData_hkAabbTreeAabb_u32_reserve(void*, int, void*, void*);  // 1411380b0
 struct Opaque_141136230_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_141136230_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" char* sub_141136230(Struct_141131b40* self /* src: GUESS (medium) */, Opaque_141136230_a2* a2, Opaque_141136230_a3* a3, int* nodeIndexOut /* src: GUESS (medium) */) {
+extern "C" char* sub_141136230(Struct_141131b40* self /* src: GUESS (medium) */, Opaque_141136230_a2* rootNode /* src: GUESS (low) */, Opaque_141136230_a3* rootIndex /* src: GUESS (low) */, int* nodeIndexOut /* src: GUESS (medium) */) {
     if ((int)self->unk18 == 0)
-        hkAabbTreeNodeManager_hkAabbTreeData_hkAabbTreeAabb_u32_reserve(self, ((Struct_141136230_a1*)self)->unk08 + 0x80, a2, a3);
+        hkAabbTreeNodeManager_hkAabbTreeData_hkAabbTreeAabb_u32_reserve(self, ((Struct_141136230_a1*)self)->unk08 + 0x80, rootNode, rootIndex);
     int* arr = (int*)self->unk10;
     *nodeIndexOut = arr[(int)self->unk18 - 1];
     (*(int*)&self->unk18)--;

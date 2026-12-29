@@ -35,7 +35,7 @@ struct Struct_1410c08b0_dst {
 static_assert(sizeof(Struct_1410c08b0_dst) == 0x38, "Struct_1410c08b0_dst layout");
 }
 
-extern "C" long long bhkUnaryAction_CopyCinfo(bhkRefObject* a1, void* a2);  // 141090fa0
+extern "C" long long bhkUnaryAction_CopyCinfo(bhkRefObject* self, void* a2);  // 141090fa0
 
 extern "C" unsigned int sub_1410c08b0(bhkRefObject* self, Struct_1410c08b0_dst* dest /* src: GUESS (low) (written at offsets 0x10-0x34) */) {
     Struct_141093370* dst = (Struct_141093370*)dest;  // src: GUESS (medium) (byte-offset view of dest)

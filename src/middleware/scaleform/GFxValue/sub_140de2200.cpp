@@ -24,18 +24,18 @@ struct Struct_140de2200_p {
 static_assert(sizeof(Struct_140de2200_p) == 0xF8, "Struct_140de2200_p layout");
 }
 
-extern "C" void GASBitmapFilterObject_ctor(void* obj, void* a2, int r8, int r9);  // 140ddd540
+extern "C" void GASBitmapFilterObject_ctor(void* obj, void* environment, int r8, int r9);  // 140ddd540
 extern "C" char DAT_141a3a678[];
 extern "C" char DAT_141a3a6c0[];
 
-extern "C" GASObject* sub_140de2200(GASBlurFilterCtorFunction* a1, GASEnvironment* a2) {
+extern "C" GASObject* sub_140de2200(GASBlurFilterCtorFunction* a1, GASEnvironment* environment /* src: GUESS (medium) */) {
     (void)(void*)a1;
-    GASEnvironment* p = a2;
+    GASEnvironment* p = environment;
     char* mgr = ((Struct_140de2200_unkF0*)(*(int64_t*)&p->StringContext_pContext))->unk520;
     void* result = (*(void* (**)(void*, unsigned int, unsigned int))(*(char**)mgr + 0x50))(mgr, 0x108, 0);
     void** v4 = (void**)result;
     if (result) {
-        GASBitmapFilterObject_ctor(result, a2, 1, 1);
+        GASBitmapFilterObject_ctor(result, environment, 1, 1);
         *v4 = GASBlurFilterObject_vftable;
         v4[4] = GASBlurFilterObject_vftable_GASObjectInterface;
         return (GASObject*)v4;

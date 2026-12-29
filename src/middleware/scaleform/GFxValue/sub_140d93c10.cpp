@@ -31,8 +31,8 @@ struct Struct_140d93c10_self {
 static_assert(sizeof(Struct_140d93c10_self) == 0x60, "Struct_140d93c10_self layout");
 }
 extern "C" void GASString_ResolveLowercase_Impl(unsigned long long* self);  // 140d0aa20
-extern "C" char GASObject_GetMemberRaw(long long param_1, long long* param_2, long long* param_3, unsigned char* param_4);  // 140d12990
-extern "C" unsigned char GASPrototypeBase_GetMemberRawConstructor(long long a1, long long a2, long long a3, long long* a4, unsigned char* a5, char a6);  // 140d12b80
+extern "C" char GASObject_GetMemberRaw(long long objectInterface, long long* strings, long long* name, unsigned char* value);  // 140d12990
+extern "C" unsigned char GASPrototypeBase_GetMemberRawConstructor(long long prototypePart, long long self, long long strings, long long* name, unsigned char* result, char isBuiltinConstructor);  // 140d12b80
 
 namespace {
 // is the name node `name` the string at env+off? (identity for SWF > 6; else compare the lowercase keys at +8)

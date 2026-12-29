@@ -10,12 +10,12 @@ extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 extern "C" void bnet_Log_BDK_Internal(void* a, const char* fmt, ...);  // 1412d7c70
 extern "C" void bnet_ReportLog_bdk_internal(void* a, const char* fmt, ...);  // 1412d7cb0
 extern "C" char* FixedText512_Format(char* buf, const char* fmt, ...);  // 1413a06d0
-extern "C" unsigned int ReadJsonArray_f1f30(void* a1, char* a2, long long* a3);  // 1413f1f30
-extern "C" char* std_vector_Reallocate_03800(char** a1, long long a2);  // 141403800
+extern "C" unsigned int ReadJsonArray_f1f30(void* json, char* name, long long* elements);  // 1413f1f30
+extern "C" char* std_vector_Reallocate_03800(char** self, long long capacity);  // 141403800
 
-extern "C" bool bnet_Logger_IsMuted(unsigned int a1, unsigned int a2);  // 14128c360
-extern "C" bool bnet_Logger_GoesToReport(unsigned int a1, unsigned int a2);  // 14128c1a0
-extern "C" void bnet_Vector38_EmplaceReallocate(void* a1, void* a2);  // 1413f5ea0
+extern "C" bool bnet_Logger_IsMuted(unsigned int a1, unsigned int level);  // 14128c360
+extern "C" bool bnet_Logger_GoesToReport(unsigned int level, unsigned int a2);  // 14128c1a0
+extern "C" void bnet_Vector38_EmplaceReallocate(void* self, void* where);  // 1413f5ea0
 
 extern "C" unsigned int DAT_1420d5040;
 extern "C" void* DAT_143356368;
@@ -62,14 +62,14 @@ struct Context {
 }  // namespace
 
 extern "C" unsigned int sub_1413eb5c0(
-    Context* a1,
+    Context* arr /* src: GUESS (low) */,
     char* a2,
     void (*a3)(void*, Elem38*, uint64_t*, char*),
     TargetVec* a4,
     bool a5,
     bool a6) {
     TempVec temp;
-    unsigned int res = ReadJsonArray_f1f30(a1->json, a2, reinterpret_cast<long long*>(&temp));
+    unsigned int res = ReadJsonArray_f1f30(arr->json, a2, reinterpret_cast<long long*>(&temp));
     bool ret;
     if (res == 0) {
         void** end = temp.last;
@@ -96,8 +96,8 @@ extern "C" unsigned int sub_1413eb5c0(
                 cur->f6 = 0;
                 a4->last = cur + 1;
             }
-            a3(*i, a4->last - 1, a1->err, a1->err_buf);
-            if (*a1->err != 0) {
+            a3(*i, a4->last - 1, arr->err, arr->err_buf);
+            if (*arr->err != 0) {
                 ret = false;
                 return (bool)(ret);
             }
@@ -106,27 +106,27 @@ extern "C" unsigned int sub_1413eb5c0(
     } else {
         if (res == 0x22) {
             if (!a6) {
-                FixedText512_Format(a1->err_buf, "%s: \"%s\" was null in JSON", a1->name, a2);
-                *a1->err = 0x1000000010002ULL;
+                FixedText512_Format(arr->err_buf, "%s: \"%s\" was null in JSON", arr->name, a2);
+                *arr->err = 0x1000000010002ULL;
                 if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
                     if (bnet_Logger_IsStarted() && static_cast<int>(bnet_Logger_GetCategoryLevel(reinterpret_cast<char*>(static_cast<uintptr_t>(g_bnet_LogCategory_BdkInternal)))) <= 1) {
-                        bnet_Log_BDK_Internal(reinterpret_cast<void*>(1), "JSON response error in %s", a1->err_buf + 0x10);
+                        bnet_Log_BDK_Internal(reinterpret_cast<void*>(1), "JSON response error in %s", arr->err_buf + 0x10);
                     }
                     if (bnet_Logger_GoesToReport(1, g_bnet_LogCategory_BdkInternal)) {
-                        bnet_ReportLog_bdk_internal(reinterpret_cast<void*>(1), "JSON response error in %s", a1->err_buf + 0x10);
+                        bnet_ReportLog_bdk_internal(reinterpret_cast<void*>(1), "JSON response error in %s", arr->err_buf + 0x10);
                     }
                 }
             }
         } else {
             if (!a5) {
-                FixedText512_Format(a1->err_buf, "%s: \"%s\" not found in JSON", a1->name, a2);
-                *a1->err = 0x1000000010001ULL;
+                FixedText512_Format(arr->err_buf, "%s: \"%s\" not found in JSON", arr->name, a2);
+                *arr->err = 0x1000000010001ULL;
                 if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
                     if (bnet_Logger_IsStarted() && static_cast<int>(bnet_Logger_GetCategoryLevel(reinterpret_cast<char*>(static_cast<uintptr_t>(g_bnet_LogCategory_BdkInternal)))) <= 1) {
-                        bnet_Log_BDK_Internal(reinterpret_cast<void*>(1), "JSON response error in %s: \"%s\" not found", a1->name, a2);
+                        bnet_Log_BDK_Internal(reinterpret_cast<void*>(1), "JSON response error in %s: \"%s\" not found", arr->name, a2);
                     }
                     if (bnet_Logger_GoesToReport(1, g_bnet_LogCategory_BdkInternal)) {
-                        bnet_ReportLog_bdk_internal(reinterpret_cast<void*>(1), "JSON response error in %s: \"%s\" not found", a1->name, a2);
+                        bnet_ReportLog_bdk_internal(reinterpret_cast<void*>(1), "JSON response error in %s: \"%s\" not found", arr->name, a2);
                     }
                 }
             }

@@ -17,16 +17,16 @@ static_assert(sizeof(Struct_14140b010_a3) == 0x14, "Struct_14140b010_a3 layout")
 typedef unsigned long long u64;
 
 extern "C" void CustomDataConverter_ReadFirstMatchingKey(void* a1, void* a2, void* a3, u64* a4, void* a5);  // 14140a750
-extern "C" void bnet_CustomDataConverter_ReadObject(void* a1, void* a2, void* a3, u64* a4, void* a5);  // 14140a910
-extern "C" void bnet_CustomDataConverter_ReadArray(void* a1, void* a2, void* a3, u64* a4, void* a5);  // 14140a530
-extern "C" void bnet_CustomDataConverter_ReadString(void* a1, void* a2, void* a3, u64* a4, void* a5);  // 14140a350
-extern "C" int bnet_JsonNode_ReadBool(void* a1, void* a2, unsigned char* out);  // 1413e6660
+extern "C" void bnet_CustomDataConverter_ReadObject(void* root, void* a2, void* a3, u64* a4, void* request);  // 14140a910
+extern "C" void bnet_CustomDataConverter_ReadArray(void* root, void* a2, void* a3, u64* a4, void* request);  // 14140a530
+extern "C" void bnet_CustomDataConverter_ReadString(void* json, void* a2, void* a3, u64* a4, void* a5);  // 14140a350
+extern "C" int bnet_JsonNode_ReadBool(void* json, void* str, unsigned char* out);  // 1413e6660
 extern "C" int bnet_JsonNode_ReadInt(void* a1, void* a2, int* out);  // 1413e67c0
-extern "C" int bnet_JsonNode_ReadInt64_e68c0(void* a1, void* a2, u64* out);  // 1413e68c0
-extern "C" int bnet_JsonNode_ReadUInt64(void* a1, void* a2, u64* out);  // 1413e7330
-extern "C" int bnet_JsonNode_ReadFloat(void* a1, void* a2, double* out);  // 1413e66e0
+extern "C" int bnet_JsonNode_ReadInt64_e68c0(void* json, void* name, u64* out);  // 1413e68c0
+extern "C" int bnet_JsonNode_ReadUInt64(void* json, void* str, u64* out);  // 1413e7330
+extern "C" int bnet_JsonNode_ReadFloat(void* json, void* str, double* out);  // 1413e66e0
 extern "C" int bnet_JsonNode_ReadStringView(void* a1, void* a2, u64* out);  // 1413e71d0
-extern "C" void SetConversionError(void* a5, void* a2);  // 1414097e0
+extern "C" void SetConversionError(void* self, void* key);  // 1414097e0
 extern "C" bool bnet_Logger_IsMuted(unsigned ctx, int lvl);  // 14128c360
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 extern "C" int bnet_Logger_GetCategoryLevel(unsigned ctx);  // 14128c340
@@ -48,36 +48,36 @@ __forceinline void Fail(char* a5, void* a2, u64* a4) {
 }
 }
 
-extern "C" void sub_14140b010(void* object /* src: GUESS (low) */, void* a2, Struct_14140b010_a3* converter /* src: GUESS (medium) */, u64* out /* src: GUESS (medium) */, char* a5) {
+extern "C" void sub_14140b010(void* object /* src: GUESS (low) */, void* str /* src: GUESS (medium) */, Struct_14140b010_a3* converter /* src: GUESS (medium) */, u64* out /* src: GUESS (medium) */, char* request /* src: GUESS (medium) */) {
     switch (converter->unk08) {
     case 0:
-        CustomDataConverter_ReadFirstMatchingKey(object, a2, converter, out, a5);
+        CustomDataConverter_ReadFirstMatchingKey(object, str, converter, out, request);
         return;
     case 1: {
         int m = converter->unk10;
         if (m) {
             if (m == 1)
-                bnet_CustomDataConverter_ReadObject(object, a2, converter, out, a5);
+                bnet_CustomDataConverter_ReadObject(object, str, converter, out, request);
         } else {
-            bnet_CustomDataConverter_ReadArray(object, a2, converter, out, a5);
+            bnet_CustomDataConverter_ReadArray(object, str, converter, out, request);
         }
         return;
     }
     case 2: {
         unsigned char v = 0;
-        int r = bnet_JsonNode_ReadBool(object, a2, &v);
+        int r = bnet_JsonNode_ReadBool(object, str, &v);
         if (r == 0x21) return;
-        if (r) Fail(a5, a2, out);
+        if (r) Fail(request, str, out);
         *(unsigned char*)&converter->unk10 = v;
         *out = 0;
         return;
     }
     case 3: {
         int v = 0;
-        int r = bnet_JsonNode_ReadInt(object, a2, &v);
+        int r = bnet_JsonNode_ReadInt(object, str, &v);
         if (r == 0x21) return;
         if (r) {
-            Fail(a5, a2, out);
+            Fail(request, str, out);
             return;
         }
         converter->unk10 = v;
@@ -86,9 +86,9 @@ extern "C" void sub_14140b010(void* object /* src: GUESS (low) */, void* a2, Str
     }
     case 4: {
         u64 v = 0;
-        int r = bnet_JsonNode_ReadInt64_e68c0(object, a2, &v);
+        int r = bnet_JsonNode_ReadInt64_e68c0(object, str, &v);
         if (r == 0x21) return;
-        if (r) Fail(a5, a2, out);
+        if (r) Fail(request, str, out);
         converter->unk10 = v;
         *out = 0;
         return;
@@ -96,28 +96,28 @@ extern "C" void sub_14140b010(void* object /* src: GUESS (low) */, void* a2, Str
     case 5:
     case 6: {
         u64 v = 0;
-        int r = (converter->unk08 == 5) ? bnet_JsonNode_ReadInt64_e68c0(object, a2, &v) : bnet_JsonNode_ReadUInt64(object, a2, &v);
+        int r = (converter->unk08 == 5) ? bnet_JsonNode_ReadInt64_e68c0(object, str, &v) : bnet_JsonNode_ReadUInt64(object, str, &v);
         if (r == 0x21) return;
-        if (r) Fail(a5, a2, out);
+        if (r) Fail(request, str, out);
         *(u64*)&converter->unk10 = v;
         *out = 0;
         return;
     }
     case 7: {
         double v = 0;
-        int r = bnet_JsonNode_ReadFloat(object, a2, &v);
+        int r = bnet_JsonNode_ReadFloat(object, str, &v);
         if (r == 0x21) return;
-        if (r) Fail(a5, a2, out);
+        if (r) Fail(request, str, out);
         *(double*)&converter->unk10 = v;
         *out = 0;
         return;
     }
     case 8: {
         u64 v[2] = {0, 0};
-        int r = bnet_JsonNode_ReadStringView(object, a2, v);
+        int r = bnet_JsonNode_ReadStringView(object, str, v);
         if (r == 0x21) return;
         if (r) {
-            Fail(a5, a2, out);
+            Fail(request, str, out);
         } else {
             (*(void (**)(void*, u64, u64))(*(char**)converter + 0x38))(converter, v[0], v[1]);
             *out = 0;
@@ -125,7 +125,7 @@ extern "C" void sub_14140b010(void* object /* src: GUESS (low) */, void* a2, Str
         return;
     }
     case 9:
-        bnet_CustomDataConverter_ReadString(object, a2, converter, out, a5);
+        bnet_CustomDataConverter_ReadString(object, str, converter, out, request);
         return;
     default:
         return;

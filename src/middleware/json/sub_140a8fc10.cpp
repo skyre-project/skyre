@@ -8,17 +8,17 @@
 
 extern "C" void DestroyStringRange(long long* first, long long* last);  // 14010ea70
 extern "C" int std_string_compare_10870(void* Buf1, void* Buf2);  // 140110870
-extern "C" unsigned long long* Json_Value_ctor_7bad0(unsigned long long* param_1, unsigned long long* param_2);  // 140a7bad0
+extern "C" unsigned long long* Json_Value_ctor_7bad0(unsigned long long* param_1, unsigned long long* other);  // 140a7bad0
 extern "C" void Json_Value_dtor(char* v) noexcept;  // 140a7cbd0
-extern "C" void* Json_Value_assign(char* a1, char* a2);  // 140a7cd50
+extern "C" void* Json_Value_assign(char* dst, char* other);  // 140a7cd50
 extern "C" void* std_Tree_std_string_Json_Value_Buyheadnode();  // 140a7e510
-extern "C" long long* Json_Value_find(long long** a1, const char* a2, const char* a3);  // 140a844e0
+extern "C" long long* Json_Value_find(long long** self, const char* key, const char* end);  // 140a844e0
 extern "C" unsigned long long* Json_Value_getMemberNames(char* a1, unsigned long long* a2);  // 140a85cf0
-extern "C" void* Json_Value_resolveReference_8e340(void** a1, const char* a2, const char* a3);  // 140a8e340
+extern "C" void* Json_Value_resolveReference_8e340(void** dst, const char* a2, const char* end);  // 140a8e340
 extern "C" void operator_delete_sized();  // 1415a743c
 
 extern "C" void Json_getValidWriterKeys(void* a1);  // 140a86890
-extern "C" void std_Tree_std_string_Json_Value_erase_Range(void* a1, void* a2, void* a3, void* a4);  // 140a84350
+extern "C" void std_Tree_std_string_Json_Value_erase_Range(void* self, void* out, void* a3, void* last);  // 140a84350
 extern "C" __declspec(dllimport) void _wassert(const wchar_t* msg, const wchar_t* file, unsigned line);
 extern "C" __declspec(dllimport) void _invalid_parameter_noinfo_noreturn();
 

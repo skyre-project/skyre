@@ -14,7 +14,7 @@ static_assert(sizeof(Struct_1413924d0_p) == 0x90, "Struct_1413924d0_p layout");
 }
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" void* sub_1413924d0(Struct_1413924d0_p* p, char a2) {
+extern "C" void* sub_1413924d0(Struct_1413924d0_p* p, char flags /* src: GUESS (medium) */) {
     try {
         void (*f1)(void*) = *(void (**)(void*))p->unk88;
         if (f1)
@@ -24,7 +24,7 @@ extern "C" void* sub_1413924d0(Struct_1413924d0_p* p, char a2) {
         if (f2)
             f2(p->unk08);
         p->unk08 = 0;
-        if ((a2 & 1) != 0)
+        if ((flags & 1) != 0)
             ((void (*)(void*, unsigned))(void*)operator_delete_sized)(p, 0x4d0);
         return p;
     } catch (...) {

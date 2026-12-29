@@ -68,14 +68,14 @@ struct Obj;
 struct Arr;
 extern "C" void GASPagedStack_GASValue_32_PopPage(long long* p);  // 140cf69d0
 extern "C" void GASPagedStack_GASValue_32_PushPage(long long* p);  // 140cf6b80
-extern "C" void GArrayDataBase_GASString_Resize(Arr* a1, unsigned long long a2);  // 140d007c0
+extern "C" void GArrayDataBase_GASString_Resize(Arr* self, unsigned long long a2);  // 140d007c0
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
-extern "C" void* GASValue_ctor_0b700(char* p1, char* p2);  // 140d0b700
+extern "C" void* GASValue_ctor_0b700(char* dst, char* src);  // 140d0b700
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" long long* GASValue_ToStringImpl(char* v, long long* out, long long ctx, int base, char noMeta);  // 140d0ead0
-extern "C" void GFxMovieRoot_GFxValue2ASValue(long long* a1, char* key, char* out);  // 140cf4ee0
-extern "C" long long GFxMovieRoot_ResolveInvokeAlias(char* a1, void* a2);  // 140d50f80
-extern "C" char GFxMovieRoot_InvokeAlias(long long* a1, char* a2, long long c, char* d, unsigned int e);  // 140d4b180
+extern "C" void GFxMovieRoot_GFxValue2ASValue(long long* root, char* key, char* out);  // 140cf4ee0
+extern "C" long long GFxMovieRoot_ResolveInvokeAlias(char* self, void* pstr);  // 140d50f80
+extern "C" char GFxMovieRoot_InvokeAlias(long long* self, char* methodName, long long c, char* d, unsigned int e);  // 140d4b180
 extern "C" char GFxSprite_Invoke(long long ctx, char* b, char* d, unsigned int e);  // 140d62f20
 
 extern "C" __declspec(safebuffers) long long sub_140d00380(GFxMovieRoot* self /* src: GUESS (medium) */, char* pmethodName, char* arguments /* src: GUESS (medium) */, unsigned int a4) {

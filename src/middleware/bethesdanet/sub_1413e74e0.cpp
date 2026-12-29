@@ -14,7 +14,7 @@ extern "C" size_t bnet_StringLength(const char* str);  // 14128eb90
 extern "C" void bnet_Vector16_EmplaceReallocate(void* vec, void* pos, const void* val);  // 1413e61c0
 extern "C" void std_vector_Reallocate_e77e0(void* vec, size_t cap);  // 1413e77e0
 extern "C" __declspec(noreturn) void std_vector_Xlen_e78b0();
-extern "C" __int64 bnet_FixedVector_T_10_push_back(__int64* a1, __int64* a2);  // 1413e78f0
+extern "C" __int64 bnet_FixedVector_T_10_push_back(__int64* vector, __int64* item);  // 1413e78f0
 
 extern "C" unsigned int DAT_1420d5024;
 

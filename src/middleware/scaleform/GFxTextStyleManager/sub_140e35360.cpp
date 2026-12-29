@@ -16,7 +16,7 @@ struct Struct_140e35360_xFFFFFFFFFFFFFFFCULL {
 }
 
 extern "C" void GString_ctor_fc900(void* out, char* s, unsigned long long n);  // 140cfc900
-extern "C" long long GFxTextStyleManager_GetStyle_352a0(char* a1, int a2, void* h);  // 140e352a0
+extern "C" long long GFxTextStyleManager_GetStyle_352a0(char* self, int refCountValue, void* h);  // 140e352a0
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" long long sub_140e35360(GFxTextStyleManager* self /* src: GUESS (low) */, int kind /* src: GUESS (low) */, char* name /* src: GUESS (medium) */, unsigned long long length /* src: GUESS (medium) */) {

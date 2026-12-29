@@ -4,7 +4,7 @@
 #include "types/TESObjectREFR.h"
 #include "skd_ints.h"
 #include "scatter_body.h"  // SCATTER_BODY: the BSTScatterTableBody (+8) of a BSTScatterTable member
-extern "C" char BSScatterTable_Insert_f6640(void* obj, void* v4, void* v6, void* v5);  // 1403f6640
+extern "C" char BSScatterTable_Insert_f6640(void* obj, void* key, void* value, void* v5);  // 1403f6640
 
 // sub_1403f63b0  name: BGSAcousticSpaceListener::QueueRemoval  // src: LE_MAP (?QueueRemoval@BGSAcousticSpaceListener@@QAEXABV?$NiPointer@VTESObjectREFR@@@@@Z, matched within its source file (tools: small pool), confidence: medium: score 10.0, gap 7.0)
 // sub_1403f63b0: if *a2 non-null, look up via sub_1402f60c0 and forward to sub_1403f6640 at a1+0x28.

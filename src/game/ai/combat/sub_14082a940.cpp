@@ -16,9 +16,9 @@ struct Struct_14082a940_ctxPtr {
 static_assert(sizeof(Struct_14082a940_ctxPtr) == 0x8, "Struct_14082a940_ctxPtr layout");
 }
 
-extern "C" bool CombatInventory_IsItemEquipped(CombatInventory* a1, CombatInventoryItem* a2);  // 140824770
-extern "C" bool CombatInventory_CheckMinimumRange(CombatInventory* a1, CombatInventoryItem* a2);  // 140829cc0
-extern "C" int CompareFloatsAscending(const void* a1, const void* a2);  // 14082a1a0
+extern "C" bool CombatInventory_IsItemEquipped(CombatInventory* self, CombatInventoryItem* key_arg);  // 140824770
+extern "C" bool CombatInventory_CheckMinimumRange(CombatInventory* self, CombatInventoryItem* item);  // 140829cc0
+extern "C" int CompareFloatsAscending(const void* left, const void* right);  // 14082a1a0
 extern "C" bool BSTArrayBase_InsertUninitialized(void* count, void* alloc, void* data, unsigned int cap, unsigned int index, int elem);  // 140ce0ab0
 extern "C" unsigned char BSTArrayBase_SetAllocSize(void* minp, void* alloc, unsigned int cur, unsigned int req, int extra);  // 140ce0c10
 

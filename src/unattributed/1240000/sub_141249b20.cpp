@@ -63,7 +63,7 @@ extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0
 extern "C" void BSPathing_EdgeFoundVisitor_dtor_be700(void** a);  // 1411be700
 extern "C" void sub_1411be720(void* mgr, const float* pos, float radius, void* visitor);
 extern "C" void VelocityObstacle_Utilities_OffsetEdgeList(void* edgeList, float arg, void* outPoints);  // 141249050
-extern "C" unsigned BSTSmallArray_AppendRecord(char* a1, unsigned* a2);  // 14124aa60
+extern "C" unsigned BSTSmallArray_AppendRecord(char* self, unsigned* record);  // 14124aa60
 
 namespace {
 

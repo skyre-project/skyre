@@ -4,7 +4,7 @@
 #include "global_names.h"  // global names
 extern "C" void* (*DAT_143356368)(unsigned int);
 extern "C" __int64 bnet_Mods_UnpublishCollectionRequest_ctor(void*, void*, __int64, __int64);  // 14136bf70
-extern "C" __int64 sub_1412d9c30(__int64* a1, __int64* collectionIdPtr /* src: GUESS (medium) */, __int64 a3) {
+extern "C" __int64 sub_1412d9c30(__int64* a1, __int64* collectionIdPtr /* src: GUESS (medium) */, __int64 callback /* src: GUESS (medium) */) {
     __int64 v[2];
     v[0] = 0;
     v[1] = 0;
@@ -18,5 +18,5 @@ extern "C" __int64 sub_1412d9c30(__int64* a1, __int64* collectionIdPtr /* src: G
     __int64 collectionId = *collectionIdPtr;
     v[1] = controlBlock;
     v[0] = sessionObject;
-    return bnet_Mods_UnpublishCollectionRequest_ctor(obj, v, collectionId, a3);
+    return bnet_Mods_UnpublishCollectionRequest_ctor(obj, v, collectionId, callback);
 }

@@ -24,9 +24,9 @@ static_assert(sizeof(Struct_1413762c0_a2) == 0x18, "Struct_1413762c0_a2 layout")
 
 extern "C" void FixedString_Append_79590(void* self, const void* src, unsigned long long n);  // 141379590
 
-extern "C" void* sub_1413762c0(Struct_1413762c0_a1* a1, Struct_1413762c0_a2* a2) {
-    a1->unk08 = 0;
-    a1->unk10 = 0;
-    FixedString_Append_79590(a1, &a2->unk10, a2->unk08);
-    return a1;
+extern "C" void* sub_1413762c0(Struct_1413762c0_a1* self /* src: GUESS (medium) */, Struct_1413762c0_a2* a2) {
+    self->unk08 = 0;
+    self->unk10 = 0;
+    FixedString_Append_79590(self, &a2->unk10, a2->unk08);
+    return self;
 }

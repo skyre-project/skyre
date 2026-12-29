@@ -89,9 +89,9 @@ static_assert(sizeof(Struct_140b8d310_a3) == 0x38, "Struct_140b8d310_a3 layout")
 
 extern "C" char* sub_140b8d220(char* a);
 extern "C" void hkpWorldCallbackUtil_fireContactPointCallback(hkpWorld* self, void* job);  // 140b6b0a0
-extern "C" unsigned long long hkpEntityCallbackUtil_fireContactPointCallbackInternal(char* a1, void* a2);  // 140b68940
+extern "C" unsigned long long hkpEntityCallbackUtil_fireContactPointCallbackInternal(char* entity, void* event);  // 140b68940
 extern "C" void sub_140b8ac70(void* a1, void* a2, void* a3, Struct_140b53110* a4, Struct_140b8ac70* a5, char* a6, char* a7, void* a8);
-extern "C" unsigned long long hkpWorldCallbackUtil_fireContactImpulseLimitBreached(void* a1, void* a2, unsigned int a3);  // 140b6c6b0
+extern "C" unsigned long long hkpWorldCallbackUtil_fireContactImpulseLimitBreached(void* world, void* breachedContacts, unsigned int numBreachedContacts);  // 140b6c6b0
 extern "C" float hkpContactPoint_GetSeparatingVelocity(Struct_140b53110* a, Struct_140b8ac70* b, char* c, char* d, char* e);
 extern "C" float DAT_1419ba8c0[];
 
@@ -135,6 +135,7 @@ struct EventRec {  // 0x20 bytes
 
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char* sub_140b8d310(hkpSimpleContactConstraintData* a1, hkpConstraintQueryIn* a2, Struct_140b8d310_a3* a3, int a4) {
     hkpConstraintInstance* solver = a2->constraintInstance;
     hkpSimpleConstraintContactMgr* owner = (hkpSimpleConstraintContactMgr*)sub_140b8d220((char*)a1);
@@ -155,12 +156,12 @@ extern "C" char* sub_140b8d310(hkpSimpleContactConstraintData* a1, hkpConstraint
         do {
             JobRec job;
             if (row->unk13 & 1) {
-                float v34 = hkpContactPoint_GetSeparatingVelocity(obj0, obj1, (char*)&a2->bodyA->scratch3, (char*)&a2->bodyB->scratch3, (char*)vec);
+                float separatingVelocity = hkpContactPoint_GetSeparatingVelocity(obj0, obj1, (char*)&a2->bodyA->scratch3, (char*)&a2->bodyB->scratch3, (char*)vec);
                 job.owner = (char*)owner;
                 job.a4 = a4;
                 job.isFirst = (i == 0);
                 job.isLast = (i == last);
-                job.resPtr = &v34;
+                job.resPtr = &separatingVelocity;
                 job.res2 = 0;
                 job.rowExt = (char*)((Struct_140b8d310_row_2*)row)->unk20;
                 job.ctx0 = ctx0;
@@ -195,10 +196,10 @@ extern "C" char* sub_140b8d310(hkpSimpleContactConstraintData* a1, hkpConstraint
                 } else {
                     float v24 = (float)(int)row->unk11 * 0.0078125f;
                     float thr = -((Struct_140b8d310_dynamicsInfo*)world->collisionInput->dynamicsInfo)->unk70;
-                    if (v34 >= thr || !(v24 > 0.30000001f)) {
+                    if (separatingVelocity >= thr || !(v24 > 0.30000001f)) {
                         float sum = obj1->unk22C + obj0->unk22C;
-                        *(float*)row = ((1.0f / (sum + 1.0e-10f)) * -0.2f) * v34 * (v24 + 1.0f);
-                        float v30 = ((v24 * v34) * a2->substepDeltaTime) * -1.3f;
+                        *(float*)row = ((1.0f / (sum + 1.0e-10f)) * -0.2f) * separatingVelocity * (v24 + 1.0f);
+                        float v30 = ((v24 * separatingVelocity) * a2->substepDeltaTime) * -1.3f;
                         row->unk04 = v30;
                         if (v24 > 0.0f)
                             *(float*)&row->unk18 = v30 + vec->unk1C;
@@ -207,7 +208,7 @@ extern "C" char* sub_140b8d310(hkpSimpleContactConstraintData* a1, hkpConstraint
                     } else {
                         QueryRec q;
                         q.f1 = v24;
-                        q.f3 = v34;
+                        q.f3 = separatingVelocity;
                         q.z = 0;
                         q.f0 = str_Empty_11[row->unk10];
                         q.f2 = 3.40282e38f;

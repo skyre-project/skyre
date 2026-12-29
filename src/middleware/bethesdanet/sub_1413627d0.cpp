@@ -46,7 +46,7 @@ extern "C" char DAT_141af6e30[];
 extern "C" void* DAT_143356368;
 extern "C" void (*DAT_143356370)(void*);
 
-extern "C" void* sub_1413627d0(void* self, void* a2, void* mediaIds /* src: GUESS (medium) */, const wchar_t* a4) {
+extern "C" void* sub_1413627d0(void* self, void* a2, void* mediaIds /* src: GUESS (medium) */, const wchar_t* src /* src: GUESS (medium) */) {
     void* v17[506];
     void* urlStorage[5];
     unsigned long long copy[2];
@@ -67,7 +67,7 @@ extern "C" void* sub_1413627d0(void* self, void* a2, void* mediaIds /* src: GUES
     void* r8 = ((void**)R15)[0];
     if (((void**)R15)[2] == ((void**)R15)[0])
         r8 = &R15->unk20;
-    bnet_Mods_SetOrderRequest_SetOrderRequest_Base(self, 10, r8, 2, a4, false, false);
+    bnet_Mods_SetOrderRequest_SetOrderRequest_Base(self, 10, r8, 2, src, false, false);
     if (v17[0]) {
         if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
             g_bnet_ModDetails_dtor_ptr(v17[0]);

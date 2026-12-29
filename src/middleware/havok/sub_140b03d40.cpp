@@ -54,16 +54,16 @@ __forceinline void ZonePush(const void* name) {
 }
 
 struct Opaque_140b03d40_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" void* sub_140b03d40(hkbModifierGenerator* self, Opaque_140b03d40_a2* object /* src: GUESS (low) */, long long** childOutputs /* src: GUESS (medium) */, long long* a4, float timeOffset /* src: GUESS (medium) */) {
+extern "C" void* sub_140b03d40(hkbModifierGenerator* self, Opaque_140b03d40_a2* object /* src: GUESS (low) */, long long** childOutputs /* src: GUESS (medium) */, long long* output /* src: GUESS (medium) */, float timeOffset /* src: GUESS (medium) */) {
     ZonePush("TthkbModifierGenerator::generate");
-    if (a4 != *childOutputs) {
+    if (output != *childOutputs) {
         ZonePush("Ttcopy output");
-        ((void (*)(void*, void*))CopyRecordDataPlanes_Thunk)(*childOutputs, a4);
+        ((void (*)(void*, void*))CopyRecordDataPlanes_Thunk)(*childOutputs, output);
         ZonePush(str_Et);
     }
     if (timeOffset == 0.0f && self->modifier) {
         ZonePush("Ttcall modify");
-        hkbModifierUtils_modify(object, self->modifier, a4);
+        hkbModifierUtils_modify(object, self->modifier, output);
         ZonePush(str_Et);
     }
     Struct_140b03d40_r* r = (Struct_140b03d40_r*)TlsGetValue(hkMonitorStream_m_instance);

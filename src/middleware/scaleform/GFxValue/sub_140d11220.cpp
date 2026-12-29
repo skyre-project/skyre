@@ -47,8 +47,8 @@ static_assert(sizeof(Struct_140d11220_v7) == 0x18, "Struct_140d11220_v7 layout")
 
 extern "C" void* GASGlobalContext_GetGC(void* p);  // 140d27aa0
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
-extern "C" void GASObject_SetConstMemberRaw(char* self, char* p2, long long** p3, void* p4);  // 140d13210
-extern "C" void GASPrototypeBase_InitFunctionMembers(unsigned long long p1, long long p2, long long* p3, long long* p4, unsigned long long p5);  // 140d13360
+extern "C" void GASObject_SetConstMemberRaw(char* self, char* p2, long long** strings, void* src);  // 140d13210
+extern "C" void GASPrototypeBase_InitFunctionMembers(unsigned long long p1, long long p2, long long* stringContext, long long* tbl, unsigned long long flag);  // 140d13360
 
 extern "C" char vtbl_141a27f20[];
 extern "C" char vtbl_141a27f68[];
@@ -60,7 +60,7 @@ extern "C" char vtbl_141a28240[];
 extern "C" char vtbl_141a28288[];
 extern "C" char vtbl_141a28330[];
 
-extern "C" char* sub_140d11220(Struct_140d11220_p* p, long long** stringContext /* src: GUESS (medium) */, void* a3) {
+extern "C" char* sub_140d11220(Struct_140d11220_p* p, long long** stringContext /* src: GUESS (medium) */, void* src /* src: GUESS (medium) */) {
     void* unk08;
     unsigned char flags;
     if (*stringContext)
@@ -100,7 +100,7 @@ extern "C" char* sub_140d11220(Struct_140d11220_p* p, long long** stringContext 
     p->unk00 = vtbl_141a28148;
     p->unk20 = vtbl_141a28190;
     p->unk68 = vtbl_141a28238;
-    GASObject_SetConstMemberRaw((char*)&p->unk68, (char*)p, stringContext, a3);
+    GASObject_SetConstMemberRaw((char*)&p->unk68, (char*)p, stringContext, src);
     flags = 1;
     p->unk00 = vtbl_141a28240;
     p->unk20 = vtbl_141a28288;

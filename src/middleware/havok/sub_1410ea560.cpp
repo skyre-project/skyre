@@ -29,8 +29,8 @@ extern "C" float DAT_141b5bdc4;
 extern "C" void** DAT_1420bce08[];
 
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
-extern "C" __m128* hkArray_append_ebf20(char* a1, void*** a2, long long a3, int a4);  // 1410ebf20
-extern "C" __int64 hkGeometryUtils_weldVertices_NoMaps(void* a1, float a2);  // 14110d420
+extern "C" __m128* hkArray_append_ebf20(char* self, void*** allocator, long long source, int count);  // 1410ebf20
+extern "C" __int64 hkGeometryUtils_weldVertices_NoMaps(void* geometry, float threshold);  // 14110d420
 
 extern "C" unsigned int sub_1410ea560(hkpCompressedMeshShapeBuilder* a1, hkpCompressedMeshShape* a2) {
     typedef __int64 (*fn_14110d420_t)(void*, float);

@@ -42,7 +42,7 @@ static_assert(sizeof(Struct_141562ed0_owner) == 0x30, "Struct_141562ed0_owner la
 extern "C" int ReturnZero_104c0(void*, void*);  // 1410104c0
 extern "C" void EmptyFunction_104e0(void*, void*, int);  // 1410104e0
 // sub_141010250 is ReleaseHeldAndFreeBlock (comment only); used when the lookup misses.
-extern "C" long long BSGraphics_Renderer_DestroyPixelShader(void* a1, void* a2);  // 141010250
+extern "C" long long BSGraphics_Renderer_DestroyPixelShader(void* a1, void* block);  // 141010250
 extern "C" bool BSTScatterTable_InsertUnique_KeyAtValue(void* a1, void* a2, void* a3, void* a4);  // 141563360
 extern "C" char DAT_143331f40[];
 

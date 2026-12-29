@@ -136,7 +136,7 @@ static_assert(sizeof(Struct_1402e7b60_itemChanges) == 0x78, "Struct_1402e7b60_it
 extern "C" void InventoryChanges_AddItem_2b990(void* a, unsigned* b, int c, unsigned char d, char e);  // 14022b990
 struct RefHandle;
 extern "C" void ExtraDataList_SetReferenceHandle(char* list, const RefHandle* handle);  // 140161750
-extern "C" unsigned* CreateRefHandle(unsigned* param_1, TESObjectREFR* param_2);  // 14017e640
+extern "C" unsigned* CreateRefHandle(unsigned* outHandle, TESObjectREFR* refr);  // 14017e640
 extern "C" unsigned int DAT_14219e55c;
 namespace {
 // Struct_1402e8300_obj_2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -198,8 +198,8 @@ extern "C" long long ExtraDataList_GetPrimitive(void* p /* src: GUESS (low) */);
 extern "C" void BGSZoneTargetListener_RemoveZoneEntry(BGSZoneTargetListener* p /* src: GUESS (low) */, void* node /* src: GUESS (low) */);  // 1403f76c0
 extern "C" long long TESTrapListener_UnregisterTrap(void* p /* src: GUESS (low) */, int* key /* src: GUESS (low) */);  // 140407bc0
 extern "C" long long sub_140407e00(void* p, unsigned* key);
-extern "C" void ExtraDataList_SetRoom(void* self, long long* param_2);  // 14016ad90
-extern "C" void ExtraDataList_SetPortal(void* self, long long* param_2);  // 14016abf0
+extern "C" void ExtraDataList_SetRoom(void* self, long long* newRoom);  // 14016ad90
+extern "C" void ExtraDataList_SetPortal(void* self, long long* newRef);  // 14016abf0
 extern "C" char TaskQueueInterface_ShouldUseTaskQueue();  // 1406e49e0
 extern "C" void TaskQueueInterface_QueueHavokDetach(void* g, void* self);  // 1406686c0
 extern "C" void TaskQueueInterface_PostObjectMessage(void* g, TESObjectREFR* self);  // 140668930
@@ -502,7 +502,7 @@ struct LockGuard {
     }
 };
 }
-extern "C" void* ExtraDataList_GetLocation(void* p1);  // 14016a1f0
+extern "C" void* ExtraDataList_GetLocation(void* self);  // 14016a1f0
 extern "C" unsigned long long ExtraDataList_GetEditorLocation(void* self);  // 14016a340
 namespace {
 struct LockGuard_1402f3bf0 {

@@ -4,7 +4,7 @@
 extern "C" void* (*DAT_143356368)(unsigned int);
 extern "C" void* bnet_Mods_GetContentRequest_ctor_57630(void*, void*, void*);  // 141357630
 
-extern "C" void* sub_1412d8a60(void* a1, void* a2) {
+extern "C" void* sub_1412d8a60(void* a1, void* contentType /* src: GUESS (medium) */) {
     void* p = g_bnet_ModDetails_dtor_pItem(0x23040);
-    return bnet_Mods_GetContentRequest_ctor_57630(p, a1, a2);
+    return bnet_Mods_GetContentRequest_ctor_57630(p, a1, contentType);
 }

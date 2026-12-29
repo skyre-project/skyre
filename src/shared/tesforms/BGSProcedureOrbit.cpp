@@ -110,9 +110,9 @@ extern "C" bool TaskQueueInterface_ShouldUseTaskQueue();  // 1406e49e0
 extern "C" char* BGSProcedureBase_ParameterArray_GetParam(char* p, unsigned int n, long long v);  // 14045c380
 extern "C" long long DAT_143242650;
 extern "C" unsigned char Actor_DoesFly(char* a);  // 140673b40
-extern "C" __int64 BGSProcedureOrbit_ProcessHigh(void* a1, void** a2);  // 140478170
+extern "C" __int64 BGSProcedureOrbit_ProcessHigh(void* self, void** context);  // 140478170
 extern "C" int Actor_GetProcessLevel_af250(Actor* obj);  // 1406af250
-extern "C" __int64 BGSProcedureOrbit_ProcessLow(void* a1, void** a2);  // 1404786a0
+extern "C" __int64 BGSProcedureOrbit_ProcessLow(void* self, void** a2);  // 1404786a0
 extern "C" char DAT_1418ce3d8[];
 extern "C" void operator_delete_sized(void**, unsigned long long);  // 1415a743c
 // Opaque_140478010_creatorEntry: an object the code only passes on; src: SHAPE (class not known)

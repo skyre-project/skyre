@@ -147,9 +147,9 @@ struct BGSQueuedObjectUpgrade_14051ae70 : Base {
 };
 }
 extern "C" char* DAT_1431eeb80;
-extern "C" void BGSDistantObjectBlock_Attach(char* a1);  // 140505710
+extern "C" void BGSDistantObjectBlock_Attach(char* self);  // 140505710
 extern "C" void BSResource_EntryQueue_Push(char* base, char* val, unsigned int param3);  // 140509820
-extern "C" void BGSTerrainNode_UnloadData(char* a1, unsigned int a2);  // 1405186a0
+extern "C" void BGSTerrainNode_UnloadData(char* self, unsigned int aeDataToUnload);  // 1405186a0
 extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*)) throw(...);  // 1415a7e5c
 extern "C" char DAT_1418e3018[];

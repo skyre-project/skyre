@@ -29,12 +29,12 @@ struct FixedVectorDouble8 {
     }
 };
 
-extern "C" int bnet_JsonNode_ReadDoubleArray(char* a1, char* a2, FixedVectorDouble8* a3);  // 141426420
+extern "C" int bnet_JsonNode_ReadDoubleArray(char* root, char* path, FixedVectorDouble8* a3);  // 141426420
 
 }  // namespace
-extern "C" unsigned int sub_141429480(char*** a1, char* a2, FixedVectorDouble8* a3) {
+extern "C" unsigned int sub_141429480(char*** a1, char* path /* src: GUESS (medium) */, FixedVectorDouble8* a3) {
     FixedVectorDouble8 tmp;
-    int err = bnet_JsonNode_ReadDoubleArray(**a1, a2, &tmp);
+    int err = bnet_JsonNode_ReadDoubleArray(**a1, path, &tmp);
     unsigned int res;
     if (err == 0) {
         res = 0;

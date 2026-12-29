@@ -52,14 +52,14 @@ struct RefObj {
 };
 }
 
-extern "C" void* hkAgentNnMachine_FindAgent(void* a1, void* a2);  // 140c07010
-extern "C" __int64 sub_140bae970(void* a1, Struct_140bab130* a2);  // a1 is a 64-bit pointer (was int, truncated: 2026-11-12)
-extern "C" unsigned char hkpSaveContactPointsUtil_deserializeCollisionEntry(unsigned char* a1, unsigned char* a2, char* a3, char* a4, __int64 a5, void* a6);  // 140ba9d30
+extern "C" void* hkAgentNnMachine_FindAgent(void* ownerA, void* ownerB);  // 140c07010
+extern "C" __int64 sub_140bae970(void* a1, Struct_140bab130* self);  // a1 is a 64-bit pointer (was int, truncated: 2026-11-12)
+extern "C" unsigned char hkpSaveContactPointsUtil_deserializeCollisionEntry(unsigned char* options, unsigned char* saved, char* bodyA, char* bodyB, __int64 input, void* entry);  // 140ba9d30
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" void hkpWorld_executePendingOperations(char* a);  // 140b5c3e0
 extern "C" void hkpWorld_executePendingBodyOperations(char* a);  // 140b5c400
 
-extern "C" void sub_140bab130(Struct_140bab130_a1* a1, hkpPhysicsSystemWithContacts* a2, hkpWorld* a3, hkpSaveContactPointsUtil__EntitySelector* a4) {
+extern "C" void sub_140bab130(Struct_140bab130_a1* options /* src: GUESS (medium) */, hkpPhysicsSystemWithContacts* a2, hkpWorld* a3, hkpSaveContactPointsUtil__EntitySelector* sel /* src: GUESS (low) */) {
     ++a3->criticalOperationsLockCount;
 
     int idx = a2->contacts.size - 1;
@@ -68,7 +68,7 @@ extern "C" void sub_140bab130(Struct_140bab130_a1* a1, hkpPhysicsSystemWithConta
         Struct_140bab130_bodyA* bodyA;
         Struct_140bab130_bodyB* bodyB;
         if (item->unk30) {
-            char* (*resolve)(void*) = (char* (*)(void*))a1->unk08;
+            char* (*resolve)(void*) = (char* (*)(void*))options->unk08;
             bodyA = (Struct_140bab130_bodyA*)resolve(item->unk20);
             bodyB = (Struct_140bab130_bodyB*)resolve(item->unk28);
         } else {
@@ -77,15 +77,15 @@ extern "C" void sub_140bab130(Struct_140bab130_a1* a1, hkpPhysicsSystemWithConta
         }
 
         if (bodyA && bodyB) {
-            unsigned char (**vtable)(void*, char*) = *(unsigned char (***)(void*, char*))a4;
-            if (vtable[1](a4, (char*)bodyA) || vtable[1](a4, (char*)bodyB)) {
+            unsigned char (**vtable)(void*, char*) = *(unsigned char (***)(void*, char*))sel;
+            if (vtable[1](sel, (char*)bodyA) || vtable[1](sel, (char*)bodyB)) {
                 void* pair = hkAgentNnMachine_FindAgent(&bodyA->unk20, &bodyB->unk20);
                 if (pair) {
                     if (item->unk160 != 0x103) {
                         sub_140bae970(a3->collisionInput, item);
                     }
-                    unsigned char ok = hkpSaveContactPointsUtil_deserializeCollisionEntry((unsigned char*)a1, (unsigned char*)item, (char*)bodyA, (char*)bodyB, (long long)a3->collisionInput, pair);
-                    if (a1->unk00 && ok) {
+                    unsigned char ok = hkpSaveContactPointsUtil_deserializeCollisionEntry((unsigned char*)options, (unsigned char*)item, (char*)bodyA, (char*)bodyB, (long long)a3->collisionInput, pair);
+                    if (options->unk00 && ok) {
                         RefObj** arr = (RefObj**)a2->contacts.data;
                         hkReferencedObject_RemoveReference(arr[i]);
                         int newCount = --a2->contacts.size;

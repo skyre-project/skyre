@@ -34,7 +34,7 @@ __forceinline void relobj(char* o) {
 }
 }
 
-extern "C" GVClass_141a288b0* sub_140d16710(GVClass_141a288b0* self, unsigned char a2) {
+extern "C" GVClass_141a288b0* sub_140d16710(GVClass_141a288b0* self, unsigned char flags /* src: GUESS (medium) */) {
     unsigned char f0 = self->unk90;
     if (!(f0 & 2)) {
         relobj((char*)self->unk80);
@@ -47,8 +47,8 @@ extern "C" GVClass_141a288b0* sub_140d16710(GVClass_141a288b0* self, unsigned ch
     relobj((char*)self->unk70);
     relobj((char*)self->unk68);
     GASObject_dtor((char*)self);
-    if (a2 & 1) {
-        if (!(a2 & 4)) {
+    if (flags & 1) {
+        if (!(flags & 4)) {
             GMemoryHeap* g = GMemory_pGlobalHeap;
             g->vtbl->Free(g, self);
             return self;

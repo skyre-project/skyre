@@ -72,18 +72,18 @@ extern "C" char DAT_1432589d8[];
 extern "C" unsigned char sub_1401f5040(char* a);
 extern "C" void UIUtils_PlayMenuSound_920a0(void* arg);  // 1409920a0
 extern "C" long long BSFixedString_length(char* const* self);  // 140eb1380
-extern "C" unsigned long long BSTEventSource_BSAnimationGraphEvent_AddEventSink(long long* param_1, long long param_2);  // 1402fe580
+extern "C" unsigned long long BSTEventSource_BSAnimationGraphEvent_AddEventSink(long long* self, long long sink);  // 1402fe580
 extern "C" char DAT_1418277a8[];
 extern "C" unsigned long QueueNiRefObjectForDeferredRelease(long long* p);  // 140eec430
 extern "C" void sub_140981b10(void* p);
 extern "C" void operator_delete_sized();  // 1415a743c
-extern "C" ActorValueInfo* ActorValueList_GetActorValueInfo(unsigned int a1);  // 1404432f0
-extern "C" char* BSTScrapHashMap_BGSSkillPerkTreeNode_bool_ctor(char* a1);  // 1404469c0
-extern "C" long long ActorValueInfo_FreeEntryArray(char* a1);  // 140446b20
-extern "C" bool TESCondition_IsTrue_a6e20(void* p1, void* p2, void* p3);  // 1404a6e20
+extern "C" ActorValueInfo* ActorValueList_GetActorValueInfo(unsigned int idx);  // 1404432f0
+extern "C" char* BSTScrapHashMap_BGSSkillPerkTreeNode_bool_ctor(char* table);  // 1404469c0
+extern "C" long long ActorValueInfo_FreeEntryArray(char* self);  // 140446b20
+extern "C" bool TESCondition_IsTrue_a6e20(void* self, void* p2, void* p3);  // 1404a6e20
 extern "C" unsigned short Actor_GetLevel(char* a);  // 1406797a0
 extern "C" bool Actor_HasPerk(char* a, char* b);  // 14069f920
-extern "C" int BGSSkillPerkTreeNode_ForEachNode_GetPerkNode(void* a1, void* a2);  // 1409812b0
+extern "C" int BGSSkillPerkTreeNode_ForEachNode_GetPerkNode(void* self, void* set);  // 1409812b0
 extern "C" char* DAT_143230778;
 namespace {
 struct SubMember {

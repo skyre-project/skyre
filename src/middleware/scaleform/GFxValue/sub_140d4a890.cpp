@@ -84,33 +84,34 @@ extern "C" void GScreenToWorld_GetWorldPoint(void* self, float* v);  // 140def57
 
 typedef void* (*GetFn)(void*);
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140d4a890(Struct_140d4a890_self* self, bool flag) {
     self->LockCenter = flag;
     if (!flag) {
-        float v17[6];
+        float matrix[6];
         float v14[6];
-        float v12[2];
-        float v13[2];
+        float ptOut[2];
+        float point[2];
         char v20[64];
 
-        GFxMatrix2D_SetIdentity(v17);
+        GFxMatrix2D_SetIdentity(matrix);
         Struct_140d4a890_obj* obj = (Struct_140d4a890_obj*)self->pCharacter;
         char* inner = (char*)obj->pParent;
         if (inner) {
             GFxMatrix2D_SetIdentity(v14);
             GFxCharacter_GetWorldMatrix_35960(inner, (unsigned*)v14);
-            memcpy(v17, v14, 16);
+            memcpy(matrix, v14, 16);
             float a = v14[4];
             float b = v14[5];
-            v17[4] = a;
-            v17[5] = b;
+            matrix[4] = a;
+            matrix[5] = b;
         }
         Struct_140d4a890_p* p = (Struct_140d4a890_p*)(*(GetFn*)(obj->__vftable)->unkA8)(obj);
         float y = p->unk9CC;
         float x = p->unk9C8;
-        v13[0] = x;
-        v13[1] = y;
-        GMatrix2D_TransformByInverse(v17, v12, v13);
+        point[0] = x;
+        point[1] = y;
+        GMatrix2D_TransformByInverse(matrix, ptOut, point);
         if (GFxASCharacter_IsUsedAsMask(obj, true)) {
             GMatrix3D* r14 = GFxCharacter_GetPerspective3D(obj, true);
             GMatrix3D* rbx = GFxCharacter_GetView3D(obj, true);
@@ -128,11 +129,11 @@ extern "C" void sub_140d4a890(Struct_140d4a890_self* self, bool flag) {
             Struct_140d4a890_q* q = (Struct_140d4a890_q*)(*(GetFn*)(obj->__vftable)->unkA8)(obj);
             q->unk130 = v20;
             q = (Struct_140d4a890_q*)(*(GetFn*)(obj->__vftable)->unkA8)(obj);
-            GScreenToWorld_GetWorldPoint(((Struct_140d4a890_q_2*)q)->unk110, v12);
+            GScreenToWorld_GetWorldPoint(((Struct_140d4a890_q_2*)q)->unk110, ptOut);
         }
         float ry = obj->unk6C;
         float rx = obj->unk60;
-        self->unk1C = rx - v12[0];
-        self->unk20 = ry - v12[1];
+        self->unk1C = rx - ptOut[0];
+        self->unk20 = ry - ptOut[1];
     }
 }

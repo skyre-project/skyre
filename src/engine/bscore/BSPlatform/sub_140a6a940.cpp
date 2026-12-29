@@ -42,7 +42,7 @@ extern "C" char DAT_1417e1408[];
 struct TESDataHandler;
 extern "C" TESDataHandler* DAT_14219ded8;
 
-extern "C" bool TESDataHandler_SortAndLoadPluginsFromPluginsFile(TESDataHandler* param_1, bool param_2);  // 1401bfa80
+extern "C" bool TESDataHandler_SortAndLoadPluginsFromPluginsFile(TESDataHandler* self, bool keepActive);  // 1401bfa80
 extern "C" unsigned long long WritePluginsFile(void* arr);  // 1401c0550
 extern "C" unsigned int TESFile_SetChecked(TESFile* a, void* b);  // 1401ce4e0
 extern "C" char* BSTArrayBase_ctor(void* size);  // 140ce0970
@@ -51,7 +51,7 @@ extern "C" void BSTArrayBase_dtor_e0ca0(void* a);  // 140ce0ca0
 extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" long long BSTArrayHeapAllocator_dtor(void* a);  // 140ce0f30
-extern "C" char SetContentEntryEnabled(void* a1, char a2);  // 140a77390
+extern "C" char SetContentEntryEnabled(void* self, char flag);  // 140a77390
 extern "C" void TESDataHandler_SortFilesByLoadOrder(void* a);  // 140a77130
 extern "C" void sub_14057f8e0();
 

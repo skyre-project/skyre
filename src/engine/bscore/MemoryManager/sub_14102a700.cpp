@@ -7,8 +7,8 @@
 // Opaque_14102a700_resource: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14102a700_resource;
 
-extern "C" void* DirectX_ScratchImage_GetImage(const void* a1, unsigned long long a2, unsigned long long a3, unsigned long long a4);  // 141021930
-extern "C" int SafeMemcpy(void* a1, unsigned long long a2, const void* a3, unsigned long long a4);  // 14102ab20
+extern "C" void* DirectX_ScratchImage_GetImage(const void* self, unsigned long long mip, unsigned long long item, unsigned long long slice);  // 141021930
+extern "C" int SafeMemcpy(void* dst, unsigned long long dstSize, const void* src, unsigned long long srcSize);  // 14102ab20
 
 namespace {
 struct MappedSubresource {

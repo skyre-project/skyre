@@ -367,9 +367,9 @@ struct TagScope_1410b3e20 {
 };
 }
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
-extern "C" char* hkpTransformShape_ctor(char* a1, void* a2, void* a3);  // 140b46670
+extern "C" char* hkpTransformShape_ctor(char* self, void* shape, void* transform);  // 140b46670
 extern "C" long long bhkShape_CopyMembers(bhkShape* shape /* src: GUESS (low) */, bhkShape* extraArg /* src: GUESS (low) */, char* scaleSource /* src: GUESS (low) */);  // 141082e70
-extern "C" char bhkShape_CanShare(bhkShape* a1, float* a2);  // 141082ee0
+extern "C" char bhkShape_CanShare(bhkShape* self, float* a2);  // 141082ee0
 extern "C" void bhkShape_AdjustRefCount(char* a, char* b);  // 141082f90
 extern "C" void* __readgsqword_dummy_unused;
 namespace {

@@ -21,16 +21,16 @@ struct Struct_1409996a0_e {
 };
 static_assert(sizeof(Struct_1409996a0_e) == 0x10, "Struct_1409996a0_e layout");
 }
-extern "C" int* Map_GetVisibleTarget(int* out, int* in, void* p, int a5, bool f);  // 140999780
+extern "C" int* Map_GetVisibleTarget(int* out, int* in, void* p, int map, bool f);  // 140999780
 extern "C" unsigned char AreMarkersInSameWorld(void* p);  // 14099a5a0
-extern "C" __int64 MapMenu_AddTarget(__int64, int* p, int a4, int a5, long long a6);  // 14099a680
+extern "C" __int64 MapMenu_AddTarget(__int64, int* p, int a4, int a5, long long str);  // 14099a680
 extern "C" char DAT_1421a4280[];
 extern "C" int DAT_143230774;
 
-extern "C" int sub_1409996a0(long long menu /* src: GUESS (medium) */, int* handlePtr /* src: GUESS (medium) */, void* a3, int a4, int a5, long long a6) {
+extern "C" int sub_1409996a0(long long menu /* src: GUESS (medium) */, int* handlePtr /* src: GUESS (medium) */, void* a3, int a4, int map /* src: GUESS (medium) */, long long str /* src: GUESS (medium) */) {
     int v13 = *handlePtr;
     int visibleTarget;
-    Map_GetVisibleTarget(&visibleTarget, &v13, a3, a5, true);
+    Map_GetVisibleTarget(&visibleTarget, &v13, a3, map, true);
     int savedVisibleTarget = visibleTarget;
     unsigned idx = (unsigned)savedVisibleTarget & 0xFFFFFu;
     Struct_1409996a0_e* e = &((Struct_1409996a0_e*)BSPointerHandleManager_5_HandleEntries)[(size_t)idx];
@@ -38,5 +38,5 @@ extern "C" int sub_1409996a0(long long menu /* src: GUESS (medium) */, int* hand
         return -1;
     }
     v13 = savedVisibleTarget;
-    return MapMenu_AddTarget(menu, &v13, a4, a5, a6);
+    return MapMenu_AddTarget(menu, &v13, a4, map, str);
 }

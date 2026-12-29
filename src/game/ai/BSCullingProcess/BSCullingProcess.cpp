@@ -334,7 +334,7 @@ static_assert(__builtin_offsetof(Proc, queues) == 0x301d8, "queues");
 }
 extern "C" void BSCompoundFrustum_GetActivePlaneState(BSCompoundFrustum* a, void* buf, unsigned n);  // 140ff91e0
 extern "C" void BSCompoundFrustum_SetActivePlaneState(BSCompoundFrustum* a, void* buf, unsigned n);  // 140ff9230
-extern "C" long long NiCullingProcess_DoCulling(NiCullingProcess* a1p, void* a2p, unsigned int a3);  // 140f049c0
+extern "C" long long NiCullingProcess_DoCulling(NiCullingProcess* self, void* a2p, unsigned int a3);  // 140f049c0
 namespace {
 typedef void (*ProcFn)(char* self, char* e, unsigned a3);  // owner vtable +0xc0
 typedef unsigned char (*TestFn)(char* self, char* data);  // owner vtable +0xe0
@@ -344,7 +344,7 @@ inline void Proc_140feda70(char* a1, char* a2, unsigned a3) { ((ProcFn)(*(const 
 inline unsigned char Test(char* a1, char* a2) { return ((TestFn)(*(const BSCullingProcess_vtbl**)a1)->TestBaseVisibility3)(a1, (char*)&((NiAVObject*)((unsigned*)a2))->worldBound.center.x); }  // class: GUESS (confidence: medium) (read, not recorded)
 inline void EntryDispatch(char* a2, char* a1, unsigned a3) { ((EntryFn)(*(const NiAVObject_vtbl**)a2)->OnVisible)(a2, a1, a3); }  // class: GUESS (confidence: medium) (read, not recorded)
 }
-extern "C" void NiAVObject_Cull(NiAVObject* node, BSCullingProcess* visitor, unsigned int a3);  // 140ee0f30
+extern "C" void NiAVObject_Cull(NiAVObject* node, BSCullingProcess* visitor, unsigned int bucketIndex);  // 140ee0f30
 // sub_140fedf50: insert object pointer into BSTArray at this+0x128 (index from sub_140ce0a20), addref it.
 struct IAllocatorFunctor;
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
@@ -387,12 +387,12 @@ extern "C" int DAT_143405998;
 extern "C" BSParabolicCullingProcess DAT_1434059a0;
 extern "C" long long DAT_143435b30;
 extern "C" int DAT_143435bd0;
-extern "C" void BSCullingProcess_Reset(char* a1);  // 140fee050
-extern "C" void BSCullingProcess_ProcessNonRecurse(char* a1, long long a2);  // 140fee1d0
-extern "C" void BSCullingProcess_ProcessPendingGeometry(char* a1);  // 140fee400
-extern "C" void BSCullingProcess_ProcessObjectArray(char* a1, long long a2, NiCamera* a3, unsigned char a4, char a5);  // 140fee650
-extern "C" void* BSGeometryListCullingProcess_SubmitCollectedGeometry(char* a1, NiCullingProcess* a2, char a3);  // 140ff5c90
-extern "C" NiCullingProcess* BSCullingProcess_CopyCullingState(int a1, char* a2, char* a3);  // 14152be10
+extern "C" void BSCullingProcess_Reset(char* self);  // 140fee050
+extern "C" void BSCullingProcess_ProcessNonRecurse(char* self, long long accumulator);  // 140fee1d0
+extern "C" void BSCullingProcess_ProcessPendingGeometry(char* self);  // 140fee400
+extern "C" void BSCullingProcess_ProcessObjectArray(char* self, long long a2, NiCamera* a3, unsigned char a4, char queueMode);  // 140fee650
+extern "C" void* BSGeometryListCullingProcess_SubmitCollectedGeometry(char* a1, NiCullingProcess* cullingProcess, char a3);  // 140ff5c90
+extern "C" NiCullingProcess* BSCullingProcess_CopyCullingState(int mode, char* src, char* dst);  // 14152be10
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
@@ -473,7 +473,7 @@ extern "C" unsigned long long TES_GetWorldSpace(char* a);  // 1401a2610
 extern "C" unsigned long long TESWaterSystem_GetWaterRoot(char* a);  // 14052c540
 extern "C" NiNode* TESObjectCELL_Get3D(char* cell);  // 1402be360
 extern "C" unsigned char BSPortalGraph_IsCompatibleEntry(char* a, char* b);  // 140fdadb0
-extern "C" long long BSPortalGraphEntry_SetPortalGraph(BSPortalGraphEntry* self, BSPortalGraph* a2);  // 140fd9760
+extern "C" long long BSPortalGraphEntry_SetPortalGraph(BSPortalGraphEntry* self, BSPortalGraph* portalGraph);  // 140fd9760
 extern "C" void BSTArray_NiPointer_PushBack_5fba0(void* arr, BSPortalSharedNode* val);  // 14065fba0
 extern "C" char** DAT_1434362a0;
 extern "C" ShadowSceneNode* DAT_1420d68b0;

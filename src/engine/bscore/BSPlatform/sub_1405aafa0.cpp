@@ -62,10 +62,10 @@ static_assert(offsetof(Struct_1405aafa0_content, unkF0) == 0xF0, "Struct_1405aaf
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
 extern "C" void SetFlag_At49(void* menu);  // 14057f9f0
 extern "C" MarketplaceContent* FindMarketplaceContent(void* obj);  // 1405869a0
-extern "C" void* SetMarketplaceContentEnabled(void* a1, unsigned char a2);  // 140589070
-extern "C" unsigned int BSScrapArray_BSPlatform_ContentId_Add(void* a1, void* a2);  // 1405ad990
+extern "C" void* SetMarketplaceContentEnabled(void* a1, unsigned char enable);  // 140589070
+extern "C" unsigned int BSScrapArray_BSPlatform_ContentId_Add(void* self, void* src);  // 1405ad990
 extern "C" unsigned char IsContentEnabled(void* obj, void* rec);  // 140a69070
-extern "C" int sub_140a690f0(void* a1, void* a2, unsigned char a3);
+extern "C" int sub_140a690f0(void* self, void* rec, unsigned char flag);
 extern "C" char* BSTArrayBase_ctor(void*);  // 140ce0970
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
 extern "C" void BSTArrayBase_dtor_e0ca0(void* size);  // 140ce0ca0: BSTArrayBase destructor (empty)

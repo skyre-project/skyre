@@ -42,7 +42,7 @@ struct Struct_140b6f2f0_a2 {
 static_assert(sizeof(Struct_140b6f2f0_a2) == 0x78, "Struct_140b6f2f0_a2 layout");
 }
 
-extern "C" unsigned __int64 hkpWorldCallbackUtil_fireContactImpulseLimitBreached(ahkpWorld* a1, __int64 a2, unsigned int a3);  // 140b6c6b0
+extern "C" unsigned __int64 hkpWorldCallbackUtil_fireContactImpulseLimitBreached(ahkpWorld* world, __int64 breachedContacts, unsigned int numBreachedContacts);  // 140b6c6b0
 extern "C" void hkpSimpleCollisionResponse_SolveSingleContact(char* a1, float a2, void* a3, uint64_t a4, uint64_t a5, uint64_t a6, void* a7);  // 140b8a870
 
 extern "C" float DAT_141b5bde4;

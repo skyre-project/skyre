@@ -11,9 +11,9 @@
 struct TESForm;
 
 extern "C" void BGSSaveGameBuffer_SaveVariableSizedValue(BGSSaveGameBuffer* buf, unsigned v);  // 140639cd0
-extern "C" bool BSTArray_SetCount_7fe90(void* a1, unsigned int a2);  // 14017fe90
+extern "C" bool BSTArray_SetCount_7fe90(void* arr, unsigned int want);  // 14017fe90
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned int key);  // 1401e5860
-extern "C" void QuickSortKeys64(void* a1, void* a2, unsigned int a3, unsigned int a4);  // 140951920
+extern "C" void QuickSortKeys64(void* keys, void* a2, unsigned int lo, unsigned int hi);  // 140951920
 extern "C" bool BSTArrayHeapAllocator_Allocate(void* arr, unsigned int want, int elemSize);  // 140ce0cd0
 extern "C" bool BSTArrayHeapAllocator_Reallocate(void* arr, unsigned int want, unsigned int front, unsigned int gap, unsigned int tail, unsigned int elemSz);  // 140ce0d50
 

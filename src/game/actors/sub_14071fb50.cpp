@@ -26,7 +26,7 @@ static_assert(sizeof(Struct_14071fb50_vtbl) == 0x10, "Struct_14071fb50_vtbl layo
 // Opaque_14071fb50_self: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14071fb50_self;
 
-extern "C" void sub_14071dda0(void* a1, unsigned int a2, unsigned int a3);
+extern "C" void sub_14071dda0(void* slotBase, unsigned int firstIndex, unsigned int count);
 extern "C" bool BSTArrayHeapAllocator_Allocate(void* arr, unsigned int want, int elemSize);  // 140ce0cd0
 extern "C" bool BSTArrayHeapAllocator_Reallocate(void* arr, unsigned int want, unsigned int front, unsigned int gap, unsigned int tail, unsigned int elemSz);  // 140ce0d50
 

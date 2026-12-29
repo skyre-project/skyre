@@ -53,16 +53,16 @@ static_assert(sizeof(Struct_140517420_self) == 0x44, "Struct_140517420_self layo
 struct Opaque_140517420_terrainBlock;
 extern "C" void BSRecursiveLock_Lock(unsigned* lock, unsigned spins);  // 1401b4d80
 extern "C" __int64 BGSDistantObjectBlock_SetMapMode(char a1);  // 140505920
-extern "C" long long BGSTerrainChunk_AttachWater(char a1, long long a2);  // 1405115e0
+extern "C" long long BGSTerrainChunk_AttachWater(char self, long long a2);  // 1405115e0
 extern "C" long long BGSTerrainChunk_SetMapMode(char a1);  // 140511630
 extern "C" void BGSTerrainChunk_AllocateStaticData();  // 140511810
-extern "C" long long BGSTerrainManager_RunUpdate(void* a1, void* a2, void* a3, TESObjectCELL* a4, unsigned char a5);  // 140517420
-extern "C" unsigned int BSRecursiveLock_Unlock_17560(char* a1);  // 140517560
+extern "C" long long BGSTerrainManager_RunUpdate(void* self, void* a2, void* a3, TESObjectCELL* a4, unsigned char index);  // 140517420
+extern "C" unsigned int BSRecursiveLock_Unlock_17560(char* lock);  // 140517560
 extern "C" void BGSTerrainNode_Update(Struct_140517800* self, void* visitCtx, TESObjectCELL* filter, unsigned int mask);  // 140517aa0
-extern "C" void BGSTerrainNode_CheckIntersectsLoadedRange(void* a1);  // 140518930
-extern "C" long long BGSTerrainNode_LeaveMapMode(char* a1);  // 140519530
+extern "C" void BGSTerrainNode_CheckIntersectsLoadedRange(void* self);  // 140518930
+extern "C" long long BGSTerrainNode_LeaveMapMode(char* self);  // 140519530
 extern "C" void BGSTerrainNode_RefreshSettings();  // 140519a80
-extern "C" void BGSTerrainUpdateManager_ProcessUpdates(char* a1);  // 14051b560
+extern "C" void BGSTerrainUpdateManager_ProcessUpdates(char* self);  // 14051b560
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 struct Struct_141169d20;
 extern "C" void NiAVObject_Update(void** self, void* arg);  // 140ee0930
@@ -457,7 +457,7 @@ struct MainObj {
 
 }
 struct BGSTerrainManager;
-extern "C" void BGSTerrainManager_UnloadAll(BGSTerrainManager* a1, bool a2, unsigned char a3);  // 1405169f0
+extern "C" void BGSTerrainManager_UnloadAll(BGSTerrainManager* self, bool resetState, unsigned char a3);  // 1405169f0
 extern "C" void BSTArrayBase_dtor_e0ca0(void* p);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_dtor(void* p);  // 140ce0f30
 extern "C" void operator_delete_sized(void* p, unsigned long long sz) noexcept;  // 1415a743c

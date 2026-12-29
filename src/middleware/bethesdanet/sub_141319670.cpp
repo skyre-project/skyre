@@ -13,20 +13,20 @@ static_assert(sizeof(Struct_141319670_a1) == 0x18, "Struct_141319670_a1 layout")
 struct Op;
 extern "C" void* bnet_AsyncOperationProxy_ctor_ed4b0(void** self, Op* op);  // 1412ed4b0
 
-extern "C" void* sub_141319670(Struct_141319670_a1* self /* src: GUESS (medium) */, void** proxyOut /* src: GUESS (medium) */, void** a3) {
+extern "C" void* sub_141319670(Struct_141319670_a1* self /* src: GUESS (medium) */, void** proxyOut /* src: GUESS (medium) */, void** request /* src: GUESS (low) */) {
     try {
         void** unk10 = (void**)&self->unk10;
-        void** operation = (void**)((char*)a3[0] + 0x120);
-        if (!a3[0])
+        void** operation = (void**)((char*)request[0] + 0x120);
+        if (!request[0])
             operation = nullptr;
         volatile int st = 0;
         bnet_AsyncOperationProxy_ctor_ed4b0(proxyOut, (Op*)operation);
         st = 2;
         void* copy[2];
-        copy[0] = a3[0];
-        copy[1] = a3[1];
-        a3[0] = 0;
-        a3[1] = 0;
+        copy[0] = request[0];
+        copy[1] = request[1];
+        request[0] = 0;
+        request[1] = 0;
         (*(void (**)(void*, void*))(*(char**)unk10))(unk10, copy);
         return proxyOut;
     } catch (...) {

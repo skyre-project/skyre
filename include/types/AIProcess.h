@@ -380,8 +380,8 @@ struct AIProcess {
     SKD_METHOD void SetItemBeingUsed(unsigned long long b); // sub_1406e9890
     SKD_METHOD void SetCurrentPackage(TESPackage* target /* src: GUESS (low) */, Actor* ctx /* src: GUESS (low) */); // sub_1406e9970
     SKD_METHOD unsigned int GetRunOnceProcedureIndex_1406e9a00(); // sub_1406e9a00
-    SKD_METHOD void ProcessFollow(Actor* actor, bool a3, int flags /* src: GUESS (low) */, bool a5); // sub_1406e9cd0
-    SKD_METHOD void ProcessTravel(Actor* actor, bool a3, bool a4, unsigned long long a5, bool a6); // sub_1406e9fd0
+    SKD_METHOD void ProcessFollow(Actor* actor, bool useFallback /* src: GUESS (medium) */, int flags /* src: GUESS (low) */, bool preferRun /* src: GUESS (medium) */); // sub_1406e9cd0
+    SKD_METHOD void ProcessTravel(Actor* actor, bool a3, bool a4, unsigned long long flags /* src: GUESS (low) */, bool a6); // sub_1406e9fd0
     SKD_METHOD void ClearAcquireList();                 // sub_1406ea070
     SKD_METHOD void ClearObjectFromAcquireList(int formId /* src: GUESS (medium) */); // sub_1406ea1f0
     SKD_METHOD unsigned long long ClearObjectFromAcquireList_1406ea540(TESObjectREFR* key /* src: GUESS (medium) */); // sub_1406ea540

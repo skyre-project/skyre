@@ -47,12 +47,12 @@ struct Obj;
 
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
 extern "C" void* ExtraDataList_Add(char* self, void* arg);  // 14017e0e0
-extern "C" long long* BaseExtraList_GetExtraByType(long long param_1, unsigned long long param_2);  // 14017e840
+extern "C" long long* BaseExtraList_GetExtraByType(long long self, unsigned long long typeId);  // 14017e840
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
-extern "C" void BaseExtraList_RemoveExtraByType(long long param_1, unsigned long long param_2);  // 14017f8b0
-extern "C" void ExtraRefrPath_SetupSpline(long long self, float* p2, float* p3, float* p4, float* p5, float scale, unsigned p7, float p8);  // 14018b4c0
+extern "C" void BaseExtraList_RemoveExtraByType(long long self, unsigned long long type);  // 14017f8b0
+extern "C" void ExtraRefrPath_SetupSpline(long long self, float* vecA, float* vecB, float* vecC, float* vecD, float scale, unsigned p7, float p8);  // 14018b4c0
 extern "C" void BSTEventSource_Notify(Obj* self, void* a2);  // 1402d5130
-extern "C" bool TESObjectCELL_AddMovingRef(TESObjectCELL* a1, int* a2);  // 1402d8ef0
+extern "C" bool TESObjectCELL_AddMovingRef(TESObjectCELL* self, int* a2);  // 1402d8ef0
 extern "C" char NiMatrix3_ToEulerAnglesXYZ(float* m, float* a, float* b, float* c);  // 140eddc30
 
 extern "C" void* vtbl_1417ea738[];

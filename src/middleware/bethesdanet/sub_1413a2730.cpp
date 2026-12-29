@@ -53,7 +53,7 @@ struct Flags {
 extern "C" char DAT_141836cb8[];  // "true"
 extern "C" char DAT_141836cb0[];  // "false"
 
-extern "C" char* sub_1413a2730(Struct_14134dc00* self, SharedPtr* a2, unsigned long long a3, void* a4, Flags* a5, SharedPtr* a6) {
+extern "C" char* sub_1413a2730(Struct_14134dc00* self, SharedPtr* a2, unsigned long long a3, void* text /* src: GUESS (medium) */, Flags* a5, SharedPtr* a6) {
     bnet_Request_ctor_d39a0(self, 0x13, "/wallet/serverless/credit", 1, 0, 0);
     self->unk00 = bnet_Wallet_ServerlessRequest_Base_vftable;
     char* json = (char*)&self->unk21FB8;
@@ -82,7 +82,7 @@ extern "C" char* sub_1413a2730(Struct_14134dc00* self, SharedPtr* a2, unsigned l
     JsonWriter_BeginMember(json);
     JsonWriter_WriteKey(json, "currency_external_id");
     char tmp[0x730];
-    Struct_1413a2730_s* s = (Struct_1413a2730_s*)JsonText_FromString(tmp, a4);
+    Struct_1413a2730_s* s = (Struct_1413a2730_s*)JsonText_FromString(tmp, text);
     const void* str = ((void**)s)[0];
     if (((void**)s)[2] == ((void**)s)[0])
         str = &s->unk20;

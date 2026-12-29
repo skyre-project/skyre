@@ -41,6 +41,7 @@ struct Q2 {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char* sub_140e92f80(Struct_140e92f80_a1* self, int style /* src: GUESS (medium) */) {
     Q2 chainHead;
     Q2 chainStyle;
@@ -52,13 +53,13 @@ extern "C" char* sub_140e92f80(Struct_140e92f80_a1* self, int style /* src: GUES
 
     Struct_140e92f80_v2* unk278 = (Struct_140e92f80_v2*)&self->unk278;
     unsigned long long unk00 = unk278->unk00;
-    unsigned long long v5 = unk00 >> 6;
-    if (v5 >= unk278->unk08) {
-        GArrayPaged_AllocPage_8f040(unk278, v5);
+    unsigned long long page = unk00 >> 6;
+    if (page >= unk278->unk08) {
+        GArrayPaged_AllocPage_8f040(unk278, page);
         unk00 = unk278->unk00;
     }
     unsigned long long pageOffset = 0x20ULL * (unk00 & 0x3F);
-    char* monotonePage = (char*)((void**)unk278->unk18)[v5];
+    char* monotonePage = (char*)((void**)unk278->unk18)[page];
     *(Q2*)(monotonePage + pageOffset) = chainHead;
     *(Q2*)&((Struct_140e92f80_monotonePage*)((char*)monotonePage + pageOffset))->unk10[0] = chainStyle;
 

@@ -79,7 +79,7 @@ extern "C" bool BSOcclusionPlane_ViewerOnCorrectSide(BSOcclusionPlane* self, con
 struct Opaque_1415153b0_obj;
 // Opaque_1415153b0_slot: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1415153b0_slot;
-extern "C" int BSShaderUtil_FindBloodDecalGeometryInTree(void* a1, void* out);  // 1415179f0
+extern "C" int BSShaderUtil_FindBloodDecalGeometryInTree(void* node, void* out);  // 1415179f0
 extern "C" float DAT_141b5bdb0;
 extern "C" float DAT_141b5be28;
 // Opaque_141515570_ret: an object the code only passes on; src: SHAPE (class not known)

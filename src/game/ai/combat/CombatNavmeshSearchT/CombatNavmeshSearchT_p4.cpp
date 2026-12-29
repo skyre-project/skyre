@@ -57,7 +57,7 @@ extern "C" void BSTArrayBase_ctor(void* arr);  // 140ce0970
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* functor, unsigned cap, unsigned elemSize);  // 140ce0a20
 extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
 extern "C" void BSTArrayBase_dtor_e0ca0(void* p);  // 140ce0ca0
-extern "C" void sub_1404f0a60(CombatNavmeshSearchT* a1);
+extern "C" void sub_1404f0a60(CombatNavmeshSearchT* self);
 extern "C" bool CombatNavmeshSearchT_WalkTrianglesToTarget(void** closure, void* unused, void** ctx, void* tmp);  // 1408e2760
 namespace {
 __forceinline float negs(float x, float m) {

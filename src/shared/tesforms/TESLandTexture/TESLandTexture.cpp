@@ -92,7 +92,7 @@ struct TagScope_1402b6cc0 {
 }
 extern "C" void BGSTextureSet_QueueTextureSet(BGSTextureSet* self, unsigned id, QueuedFile* extra, unsigned char flag);  // 14032dad0
 extern "C" void* TESForm_dtor_e3350(void** self);  // 1401e3350
-extern "C" void* sub_1402b7320(void* a1);
+extern "C" void* sub_1402b7320(void* chainHead);
 namespace {
 struct Base {
     void* vftbl;

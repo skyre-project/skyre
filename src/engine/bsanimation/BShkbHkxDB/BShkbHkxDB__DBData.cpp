@@ -30,7 +30,7 @@ struct Struct_140bc4590_releaseNode {
 static_assert(sizeof(Struct_140bc4590_releaseNode) == 0x18, "Struct_140bc4590_releaseNode layout");
 }
 extern "C" char DAT_141a06228[];
-extern "C" char* hkBufferedStreamReader_ctor(char* self, char* a2, unsigned int a3);  // 140aac330
+extern "C" char* hkBufferedStreamReader_ctor(char* self, char* a2, unsigned int bufSize);  // 140aac330
 extern "C" void** hkBufferedStreamReader_dtor_ac380(void** a1);  // 140aac380
 namespace {
 struct Adaptor {
@@ -48,7 +48,7 @@ struct Stream {
 }
 extern "C" void* vtbl_141a05f70[];
 extern "C" unsigned int DAT_14325a844;
-extern "C" void* hkLoader_dtor_3c300(void* a1);  // 140c3c300
+extern "C" void* hkLoader_dtor_3c300(void* self);  // 140c3c300
 extern "C" void crt_global_delete(void* block, int size);  // 141177a80
 namespace {
 struct DBData {

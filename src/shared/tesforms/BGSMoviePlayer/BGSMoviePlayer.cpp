@@ -63,12 +63,12 @@ struct Struct_1406449d0_node {
 };
 static_assert(sizeof(Struct_1406449d0_node) == 0x30, "Struct_1406449d0_node layout");
 }
-extern "C" void BSTEventSource_RegisterSink_44f40(void* a1, void* a2);  // 140644f40
+extern "C" void BSTEventSource_RegisterSink_44f40(void* self, void* entry);  // 140644f40
 extern "C" unsigned long long BSAudioManager_GetSingleton_ca610();  // 140cca610
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" void sub_1411b24e0(char* a, char* b);
-extern "C" void* MoviePlayer_ctor(char* a1);  // 1411b39f0
+extern "C" void* MoviePlayer_ctor(char* self);  // 1411b39f0
 extern "C" char vtbl_14190d2c0[];
 extern "C" char vtbl_14190d338[];
 extern "C" void* DAT_143204b30;

@@ -103,7 +103,7 @@ extern "C" void bnet_SharedMutex_lock();  // 1413821f0
 extern "C" void bnet_SharedMutex_unlock();  // 141382250
 extern "C" void bnet_TaskList_TakeNewTasks_Thunk();  // 141382d40
 extern "C" void DestroyObject_6b710(void*** a);  // 14146b710
-extern "C" void* bnet_WebSocketJobFull_StartWriting(char* a1, void* a2, StrView* a3, unsigned char a4, void* a5, long long* a6);  // 14146d930
+extern "C" void* bnet_WebSocketJobFull_StartWriting(char* a1, void* a2, StrView* a3, unsigned char opcode, void* a5, long long* a6);  // 14146d930
 extern "C" void* bnet_WebSocketJobFull_SendControlFrame(char* a1, void* a2, StrView* a3);  // 14146dc10
 extern "C" int64_t crt_Query_perf_counter();  // 1415a6ee4
 extern "C" int64_t crt_Query_perf_frequency();  // 1415a6eea

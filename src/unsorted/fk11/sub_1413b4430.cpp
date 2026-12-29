@@ -21,7 +21,7 @@ extern "C" char vtbl_141b05328[];
 
 extern "C" void* bnet_DownloadParams_DownloadParams_Move(void* self, void* src) noexcept;  // 1412eea70
 extern "C" void* bnet_DeleteObject_b2fe0(void* p);  // 1413b2fe0
-extern "C" void* bnet_std_Functional_assign_b3b20(void* a1, void* a2);  // 1413b3b20
+extern "C" void* bnet_std_Functional_assign_b3b20(void* target, void* source);  // 1413b3b20
 
 namespace {
 

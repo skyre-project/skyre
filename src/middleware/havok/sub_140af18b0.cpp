@@ -28,7 +28,7 @@ struct ArrData {
     unsigned cap;
 };
 extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
-extern "C" unsigned char* hkClass_isSuperClass(void* a1, void* buf, void* v9);  // 140ab1720
+extern "C" unsigned char* hkClass_isSuperClass(void* self, void* buf, void* v9);  // 140ab1720
 extern "C" void* DAT_143260f70;
 extern "C" char DAT_1420bce08[];
 

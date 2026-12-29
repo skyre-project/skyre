@@ -13,7 +13,7 @@ static_assert(sizeof(Struct_1400f3bb0_blk) == 0x2A0C, "Struct_1400f3bb0_blk layo
 }
 
 extern "C" void* MovementHandlerAgentTranslationController_GetControllerName(void);  // 141221240
-extern "C" unsigned long long BSTScatterTable_InsertOrAssign_a3560(long long param_1, long long* param_2, long long* param_3);  // 1407a3560
+extern "C" unsigned long long BSTScatterTable_InsertOrAssign_a3560(long long self, long long* key, long long* value);  // 1407a3560
 extern "C" void MovementAgent_RegisterSaveType(char c, void* a);  // 141220170
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac

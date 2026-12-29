@@ -11,11 +11,11 @@ static_assert(sizeof(Struct_1414117b0_a2) == 0x968, "Struct_1414117b0_a2 layout"
 }
 extern "C" unsigned char FindJsonMember_488d0(void* ctx, const char* key, void* obj, int flags);  // 1414488d0
 
-extern "C" bool sub_1414117b0(long long a1, Struct_1414117b0_a2* a2, long long a3, long long a4) {
+extern "C" bool sub_1414117b0(long long json /* src: GUESS (low) */, Struct_1414117b0_a2* details /* src: GUESS (low) */, long long error /* src: GUESS (low) */, long long request /* src: GUESS (low) */) {
     long long v[5];
-    v[2] = a3;
-    v[1] = a1;
-    v[3] = a4;
+    v[2] = error;
+    v[1] = json;
+    v[3] = request;
     v[0] = (long long)"ConvertEntryVideoFileDetails";
-    return (unsigned char)FindJsonMember_488d0(v, "size", &a2->unk960, 0) != 0;
+    return (unsigned char)FindJsonMember_488d0(v, "size", &details->unk960, 0) != 0;
 }

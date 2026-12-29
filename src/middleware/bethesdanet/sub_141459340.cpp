@@ -5,8 +5,8 @@
 
 extern "C" void bnet_StrICmp();  // 14128eb20
 extern "C" void bnet_FindChar(char* a, char* b, char* c);  // 14128ee70
-extern "C" void FixedString_Append_ae090(unsigned long long* a1, const char* a2, unsigned long long a3);  // 1412ae090
-extern "C" void FixedString_Append_58f90(long long* a1, long long a2);  // 141458f90
+extern "C" void FixedString_Append_ae090(unsigned long long* self, const char* text, unsigned long long length);  // 1412ae090
+extern "C" void FixedString_Append_58f90(long long* self, long long text);  // 141458f90
 
 extern "C" void* DAT_143356368;
 extern "C" void (*DAT_143356370)(void*);
@@ -40,21 +40,21 @@ __forceinline int cmp_icase(const char* a, const char* b) {
 }
 }  // namespace
 
-extern "C" uint64_t sub_141459340(uint64_t* a1, const char* a2) {
+extern "C" uint64_t sub_141459340(uint64_t* a1, const char* text /* src: GUESS (medium) */) {
     uint64_t result = 0;
     TempStr key;
 
-    char* dot = find_char(a2, '.');
+    char* dot = find_char(text, '.');
     key.len = 0;
     key.buf[0] = 0;
     key.end = key.begin;
 
     const char* rest;
     if (dot) {
-        FixedString_Append_ae090(reinterpret_cast<unsigned long long*>(&key), a2, dot - a2);
+        FixedString_Append_ae090(reinterpret_cast<unsigned long long*>(&key), text, dot - text);
         rest = dot + 1;
     } else {
-        FixedString_Append_58f90(reinterpret_cast<long long*>(&key), reinterpret_cast<long long>(a2));
+        FixedString_Append_58f90(reinterpret_cast<long long*>(&key), reinterpret_cast<long long>(text));
         rest = nullptr;
     }
 

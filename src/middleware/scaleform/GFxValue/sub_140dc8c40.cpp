@@ -35,7 +35,7 @@ extern "C" unsigned long long* GASStringManager_CreateConstStringNode(char* pool
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" void* GASFnCall_Arg(void* fnCall, unsigned int idx);  // 140d0c7f0
 extern "C" void GASValue_SetAsObject(char* var, char* obj);  // 140d0d6d0
-extern "C" char* GASTextFormatObject_ctor(char* a1, char* a2);  // 140dc7db0
+extern "C" char* GASTextFormatObject_ctor(char* self, char* environment);  // 140dc7db0
 
 namespace {
 

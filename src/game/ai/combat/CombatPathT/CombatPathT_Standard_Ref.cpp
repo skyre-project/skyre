@@ -40,7 +40,7 @@ struct Struct_1408eab60_p {
 static_assert(sizeof(Struct_1408eab60_p) == 0x10, "Struct_1408eab60_p layout");
 }
 extern "C" void CombatPath_Queue(void* self);  // 1408d8fd0
-extern "C" void CombatPath_dtor_d8c20(CombatPath* p1, void* p2, void* p3, void* p4) throw(...);  // 1408d8c20
+extern "C" void CombatPath_dtor_d8c20(CombatPath* self, void* p2, void* p3, void* p4) throw(...);  // 1408d8c20
 extern "C" void operator_delete_sized(void* block, unsigned long long size) throw(...);  // 1415a743c
 extern "C" void CombatPathRequest_CombatPathingRequestStandard_SaveGame(void* self, BGSSaveGameBuffer* w);  // 1408f0eb0
 extern "C" void CombatPathRequest_CombatPathingRequestStandard_LoadGame(void* slot, BGSLoadGameBuffer* src);  // 1408f0c90

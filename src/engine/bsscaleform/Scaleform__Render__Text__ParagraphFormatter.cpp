@@ -483,27 +483,27 @@ extern "C" unsigned long long* GString_ctor_fc9d0(unsigned long long* self);  //
 extern "C" char* GStringBuffer_ctor_fcaa0(char* a, char* b);  // 140cfcaa0
 extern "C" void sub_140cfd1d0(char* a);
 extern "C" unsigned long long GString_GetLength(unsigned long long* p);  // 140cfeb40
-extern "C" void GMatrix2D_Transform(void* self, void* outRect, void* arg3);  // 140d03e90
+extern "C" void GMatrix2D_Transform(void* self, void* outRect, void* in);  // 140d03e90
 extern "C" void GFxLogBase_LogError_FromSubobject(char* p, void* a, ...);  // 140d4c270
 extern "C" ScaleformFontRecord* GFxFontManager_CreateFontHandle(void* a1, const char* s, unsigned a3, char split, void* a5);  // 140dfb120
 extern "C" char* GFxTextFormat_GetFontList(GFxTextFormatRecord* self);  // 140dfebb0
-extern "C" int* GFxTextParagraphFormat_GetTabStops(void* a1, void* a2);  // 140dff010
+extern "C" int* GFxTextParagraphFormat_GetTabStops(void* self, void* outValue);  // 140dff010
 extern "C" unsigned long long* GFxTextParagraph_CharactersIterator_times(unsigned long long* it);  // 140e3b880
 extern "C" void sub_140e3bc70(char* self, long long n);
-extern "C" StyledTextContextRecord* GFxStyledText_GetAllocator(char* p1);  // 140e3e8f0
+extern "C" StyledTextContextRecord* GFxStyledText_GetAllocator(char* self);  // 140e3e8f0
 extern "C" unsigned long long GetWideStringLength_40870(void* p);  // 140e40870
-extern "C" long long GParagraph_CharactersIterator_GetRemainingTextPtr(void* a1, void* a2);  // 140e41390
+extern "C" long long GParagraph_CharactersIterator_GetRemainingTextPtr(void* self, void* outRemaining);  // 140e41390
 extern "C" Block* ScaleformTextBlock_assign(Block* self, const Block* o);  // 140e47e10
-extern "C" char* GFxLineCursor_times(char* a1);  // 140e48020
+extern "C" char* GFxLineCursor_times(char* self);  // 140e48020
 extern "C" bool GFxParagraphFormatter_CheckWordWrap(char* self);  // 140e488e0
-extern "C" i64 Scaleform_Render_Text_ParagraphFormatter_FinalizeLine(char* a1);  // 140e49670
-extern "C" unsigned long long Scaleform_Render_Text_DocView_FindFont(Struct_140e49d30* p1, long long* p2, char p3);
+extern "C" i64 Scaleform_Render_Text_ParagraphFormatter_FinalizeLine(char* self);  // 140e49670
+extern "C" unsigned long long Scaleform_Render_Text_DocView_FindFont(Struct_140e49d30* self, long long* p2, char p3);
 extern "C" long long Scaleform_Render_Text_DocView_ImageSubstitutor_FindImageDesc(long long* arr, long long str, long long len, unsigned long long* out);  // 140e4a220
 extern "C" float Scaleform_Render_Text_ParagraphFormatter_GetActualFontSize(ScaleformTextLayoutContext* self);  // 140e4c750
-extern "C" u64 Scaleform_Render_Text_ParagraphFormatter_InitParagraph(u64* a1, u64* a2);  // 140e4ea40
+extern "C" u64 Scaleform_Render_Text_ParagraphFormatter_InitParagraph(u64* formatter, u64* paragraph);  // 140e4ea40
 extern "C" bool Scaleform_Render_Text_WordWrapHelper_IsAsianChar(unsigned a1, unsigned short a2);  // 140e4f000
-extern "C" void Scaleform_Render_Text_LineBuffer_GlyphEntry_SetFontSize(void* a1, float a2);  // 140e4fd20
-extern "C" void Scaleform_Render_Text_GFxLineCursor_TrackFontParams(void* a1, Struct_140e50360* a2, float a3);
+extern "C" void Scaleform_Render_Text_LineBuffer_GlyphEntry_SetFontSize(void* self, float val);  // 140e4fd20
+extern "C" void Scaleform_Render_Text_GFxLineCursor_TrackFontParams(void* self, Struct_140e50360* owner, float scale);
 extern "C" bool GFxWWHelper_CheckCharProperty(unsigned fl, unsigned short key, unsigned char mask);  // 140e6ce60
 namespace {
 // Struct_140e4c750_obj158: a record only this function uses, as far as it is known; src: SHAPE (class not known)

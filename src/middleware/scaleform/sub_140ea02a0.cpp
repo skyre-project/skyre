@@ -103,8 +103,8 @@ struct Struct_140ea02a0_rdi {
 };
 static_assert(sizeof(Struct_140ea02a0_rdi) == 0x30, "Struct_140ea02a0_rdi layout");
 }
-extern "C" void* GFxGlyphSlotQueue_initNewSlot(char* a1, void* a2, unsigned int a3, unsigned int a4);  // 140ea0510
-extern "C" void* GFxGlyphSlotQueue_packGlyph(char* a1, unsigned int a2, unsigned int a3, void* a4);  // 140ea0dc0
+extern "C" void* GFxGlyphSlotQueue_initNewSlot(char* self, void* band, unsigned int a3, unsigned int a4);  // 140ea0510
+extern "C" void* GFxGlyphSlotQueue_packGlyph(char* self, unsigned int glyphWidth, unsigned int glyphHeight, void* a4);  // 140ea0dc0
 
 namespace {
 inline void linkRing(char* a1, void** n) {  // append node to the ring headed at a1+0x48
@@ -123,9 +123,9 @@ inline void linkList(char* r14, void** n) {  // insert node at the head of the l
 }
 }  // namespace
 
-extern "C" void* sub_140ea02a0(Struct_140ea02a0_a1* a1, unsigned int a2, unsigned int a3) {
-    Struct_140ea02a0_rbx* rbx = (Struct_140ea02a0_rbx*)a1->unk90;
-    char* r14 = (char*)&a1->unk60;
+extern "C" void* sub_140ea02a0(Struct_140ea02a0_a1* self /* src: GUESS (medium) */, unsigned int glyphWidth /* src: GUESS (medium) */, unsigned int glyphHeight /* src: GUESS (medium) */) {
+    Struct_140ea02a0_rbx* rbx = (Struct_140ea02a0_rbx*)self->unk90;
+    char* r14 = (char*)&self->unk60;
     if ((char*)rbx == r14)
         return 0;
     for (;;) {
@@ -133,14 +133,14 @@ extern "C" void* sub_140ea02a0(Struct_140ea02a0_a1* a1, unsigned int a2, unsigne
         char* r12 = (char*)rbx->unk30;
         if (rdi->unk00 == 0) {
             unsigned int edx = rbx->unk44;
-            if (edx > 2 * a2) {
+            if (edx > 2 * glyphWidth) {
                 if (rdi->unk18 == 0) {
                     if (rdi->unk20 == 0) {
-                        void** n = (void**)GFxGlyphSlotQueue_initNewSlot((char*)a1, rbx->unk38, (unsigned int)rbx->unk42 + a2,
-                                                                         edx - a2);
-                        rbx->unk44 = a2;
-                        rbx->unk10->unk2C = a2;
-                        linkRing((char*)a1, n);
+                        void** n = (void**)GFxGlyphSlotQueue_initNewSlot((char*)self, rbx->unk38, (unsigned int)rbx->unk42 + glyphWidth,
+                                                                         edx - glyphWidth);
+                        rbx->unk44 = glyphWidth;
+                        rbx->unk10->unk2C = glyphWidth;
+                        linkRing((char*)self, n);
                         void** rax = (void**)rbx->unk20;
                         n[3] = rbx;
                         n[4] = rax;
@@ -152,16 +152,16 @@ extern "C" void* sub_140ea02a0(Struct_140ea02a0_a1* a1, unsigned int a2, unsigne
                     Struct_140ea02a0_r10* r10 = (Struct_140ea02a0_r10*)rbx->unk38;
                     if (rdi->unk2E == r10->unk04) {
                         unsigned int esi = rdi->unk2C;
-                        if (esi > 2 * a2) {
+                        if (esi > 2 * glyphWidth) {
                             unsigned int r8d = rdi->unk28;
                             unsigned int r9d = rbx->unk42;
                             bool sumEq = (r8d + esi) == (edx + r9d);
                             bool leftEq = (unsigned short)r8d == (unsigned short)r9d;
                             if (leftEq != sumEq) {
-                                esi -= a2;
+                                esi -= glyphWidth;
                                 void** n;
                                 if ((unsigned short)r8d == (unsigned short)r9d) {
-                                    n = (void**)GFxGlyphSlotQueue_initNewSlot((char*)a1, r10, r8d, esi);
+                                    n = (void**)GFxGlyphSlotQueue_initNewSlot((char*)self, r10, r8d, esi);
                                     void** rcx = (void**)rbx->unk18;
                                     n[4] = rbx;
                                     n[3] = rcx;
@@ -171,16 +171,16 @@ extern "C" void* sub_140ea02a0(Struct_140ea02a0_a1* a1, unsigned int a2, unsigne
                                     rbx->unk18 = n;
                                     rdi->unk28 = cx;
                                 } else {
-                                    n = (void**)GFxGlyphSlotQueue_initNewSlot((char*)a1, r10, r8d + a2, esi);
+                                    n = (void**)GFxGlyphSlotQueue_initNewSlot((char*)self, r10, r8d + glyphWidth, esi);
                                     void** rax = (void**)rbx->unk20;
                                     n[3] = rbx;
                                     n[4] = rax;
                                     rax[3] = n;
                                     rbx->unk20 = n;
                                 }
-                                rdi->unk2C = a2;
+                                rdi->unk2C = glyphWidth;
                                 rbx->unk44 -= (unsigned short)esi;
-                                linkRing((char*)a1, n);
+                                linkRing((char*)self, n);
                                 linkList(r14, n);
                             }
                         }
@@ -188,7 +188,7 @@ extern "C" void* sub_140ea02a0(Struct_140ea02a0_a1* a1, unsigned int a2, unsigne
                 }
             }
         }
-        void* r = GFxGlyphSlotQueue_packGlyph((char*)a1, a2, a3, rbx->unk10);
+        void* r = GFxGlyphSlotQueue_packGlyph((char*)self, glyphWidth, glyphHeight, rbx->unk10);
         unsigned short cx = rbx->unk46;
         if (!r) {
             ++cx;

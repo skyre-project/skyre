@@ -92,7 +92,7 @@ namespace {
 }
 extern "C" __declspec(thread) char* ptr_tls6a0;
 extern "C" __m128 sincosf_a8050(float angle);  // 1415a8050
-extern "C" void CombatAimController_SetAim(void* a1, const void* a2);  // 14080a250
+extern "C" void CombatAimController_SetAim(void* self, const void* a2);  // 14080a250
 namespace {
 // Struct_1408bb690_slot: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408bb690_slot {

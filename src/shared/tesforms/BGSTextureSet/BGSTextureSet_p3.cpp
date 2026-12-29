@@ -143,7 +143,7 @@ struct Struct_14032dc60_base {
 };
 static_assert(sizeof(Struct_14032dc60_base) == 0x76C, "Struct_14032dc60_base layout");
 }
-extern "C" unsigned long long TESDataHandler_AddFormToDataHandler(char* param_1, char* param_2);  // 1401b6a70
+extern "C" unsigned long long TESDataHandler_AddFormToDataHandler(char* self, char* form);  // 1401b6a70
 namespace {
 struct TagScope_14032dc60 {
     unsigned* p;
@@ -179,7 +179,7 @@ struct Struct_14032da00_self {
 };
 static_assert(sizeof(Struct_14032da00_self) == 0x88, "Struct_14032da00_self layout");
 }
-extern "C" void* TESTexture_SetTextureName(TESTexture* a1, const char* a2) throw(...);  // 1401f3420
+extern "C" void* TESTexture_SetTextureName(TESTexture* self, const char* a2) throw(...);  // 1401f3420
 namespace {
 struct TagScope_14032da00 {
     unsigned old;

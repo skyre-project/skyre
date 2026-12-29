@@ -29,7 +29,7 @@ extern "C" long long sub_1410ec430(void* a1, void* a2, void* a3);
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-extern "C" long long hkpConvexVerticesShape_ctor_3a870(void* a1, void* a2, void* a3, float a4);  // 140c3a870
+extern "C" long long hkpConvexVerticesShape_ctor_3a870(void* self, void* vertsIn, void* planeEquations, float radius);  // 140c3a870
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
 extern "C" MemoryManager DAT_14369a810;

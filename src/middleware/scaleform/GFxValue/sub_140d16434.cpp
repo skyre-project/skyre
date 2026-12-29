@@ -6,6 +6,6 @@ struct GVClass_141a288b0;
 
 extern "C" GVClass_141a288b0* GASSuperObject_delete(GVClass_141a288b0* self /* src: GUESS (high) */, unsigned char a2 /* src: GUESS (high) (forwarded unchanged) */);  // 140d16710
 
-extern "C" GVClass_141a288b0* sub_140d16434(char* self /* src: GUESS (high) (points into the object at the secondary base) */, unsigned char a2 /* src: GUESS (high) (forwarded unchanged) */) {
-    return GASSuperObject_delete(reinterpret_cast<GVClass_141a288b0*>(self - 0x20), a2);
+extern "C" GVClass_141a288b0* sub_140d16434(char* self /* src: GUESS (high) (points into the object at the secondary base) */, unsigned char flags /* src: GUESS (high) (forwarded unchanged) */) {
+    return GASSuperObject_delete(reinterpret_cast<GVClass_141a288b0*>(self - 0x20), flags);
 }

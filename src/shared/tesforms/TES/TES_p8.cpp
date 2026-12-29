@@ -139,7 +139,7 @@ struct ShadowSceneNode;
 extern "C" NiNode* TESObjectREFR_Get3D2(TESObjectREFR* ref);  // 1402ebce0
 extern "C" bool TESObjectREFR_IsProceduralWater(void** self);  // 1402e3f50
 extern "C" void TESObjectCELL_AttachReference3D(TESObjectCELL* a, void* obj, long long z);  // 1402d77d0
-extern "C" void TESObjectREFR_UpdateReference3D(char* a1);  // 1402ee6d0
+extern "C" void TESObjectREFR_UpdateReference3D(char* self);  // 1402ee6d0
 extern "C" unsigned int sub_1402f5930(char* a);
 extern "C" unsigned char TESObjectREFR_RemoveMasterParticleAddonNodes(char* self);  // 1402e5f10
 extern "C" unsigned char TESObjectREFR_AddMasterParticleAddonNodes(char* p1);  // 1402e5e10
@@ -305,7 +305,7 @@ extern "C" unsigned DAT_143203328;
 extern "C" long long DAT_143202328;
 extern "C" long long DAT_143203330;
 extern "C" unsigned DAT_1431fd0ac;
-extern "C" int BSQueuedResourceCollection_ProcessDeferredJobs(long long* param_1, long long param_2, long long param_3, long long param_4);  // 140ecd910
+extern "C" int BSQueuedResourceCollection_ProcessDeferredJobs(long long* self, long long context, long long param_3, long long param_4);  // 140ecd910
 extern "C" void* DAT_1431eeb80;
 extern "C" void* DAT_1431f4e38;
 extern "C" __declspec(thread) unsigned int boot_tls688;

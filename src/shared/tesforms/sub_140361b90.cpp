@@ -10,7 +10,7 @@
 struct TESObjectREFR;
 
 extern "C" bool Script_ParseParameters(void* params, const char* data, void* off, TESObjectREFR* a4, TESObjectREFR* a5, void* script, void* ctx, void*);  // 140344ca0
-extern "C" bool Exists_Condition(TESObjectREFR* a1, TESObjectREFR* a2, void* a3, void* a4);  // 140339080
+extern "C" bool Exists_Condition(TESObjectREFR* reference, TESObjectREFR* a2, void* param2, void* out);  // 140339080
 
 extern "C" char sub_140361b90(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (low) */, TESObjectREFR* owner /* src: GUESS (low) */, TESObjectREFR* secondRef /* src: GUESS (low) */, Script* scriptObj /* src: GUESS (low) */, ScriptLocals* script /* src: GUESS (low) */, double* outPtr /* src: GUESS (low) */, int* off /* src: GUESS (low) */) {
     ScriptParseSlots parseOut;  // src: GUESS (medium) out-param slot for the parse result

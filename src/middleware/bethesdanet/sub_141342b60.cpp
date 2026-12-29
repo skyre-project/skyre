@@ -18,8 +18,8 @@ extern "C" unsigned short bnet_GetPortOfUrl(long long a, unsigned int b);  // 14
 extern "C" unsigned long long bnet_StringLength(long long a);  // 14128eb90
 extern "C" void GetPath_dbed0(long long* out, long long* in);  // 1413dbed0
 extern "C" void bnet_Uri_GetPath(long long* out, long long* in);  // 1413dc330
-extern "C" void FixedString_2047_Append(void* str, long long p2, long long p3);  // 1412716a0
-extern "C" void* bnet_HttpTransportBase_ctor_dba50(void* a1, int a2, void* a3, unsigned short a4, void* a5, void* a6, char a7);  // 1413dba50
+extern "C" void FixedString_2047_Append(void* str, long long from, long long size);  // 1412716a0
+extern "C" void* bnet_HttpTransportBase_ctor_dba50(void* self, int a2, void* a3, unsigned short a4, void* path, void* a6, char a7);  // 1413dba50
 extern "C" void bnet_Request_AddHeader_d4050(void* a, const void* b);  // 1413d4050
 extern "C" void* bnet_DeleteObject_42550(void* p);  // 141342550
 extern "C" char DAT_141af10c0[];
@@ -71,18 +71,18 @@ struct StrB {  // releases and resets in dtor
 };
 }
 
-extern "C" long long* sub_141342b60(long long* self, long long a2, long long a3, long long a4,
+extern "C" long long* sub_141342b60(long long* self, long long str /* src: GUESS (medium) */, long long a3, long long a4,
                                     long long* a5, char a6, char a7) {
-    unsigned short port = bnet_GetPortOfUrl(a2, 0x1bb);
-    unsigned long long stringLength = bnet_StringLength(a2);
+    unsigned short port = bnet_GetPortOfUrl(str, 0x1bb);
+    unsigned long long stringLength = bnet_StringLength(str);
     long long in[2];
     long long out[2];
-    in[0] = a2;
+    in[0] = str;
     in[1] = stringLength;
     GetPath_dbed0(out, in);
     StrA s1;
     FixedString_2047_Append(&s1, out[0], out[1]);
-    in[0] = a2;
+    in[0] = str;
     in[1] = stringLength;
     bnet_Uri_GetPath(out, in);
     StrB s2;

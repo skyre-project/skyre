@@ -15,18 +15,18 @@ struct Q;
 extern "C" char DAT_141b11110[];
 extern "C" char DAT_141b11150[];
 extern "C" char DAT_141b06fb0[];
-extern "C" void SessionTokenRequest_ctor(void* self, void* s, int zero, long long a3, int flags);  // 14145a330
+extern "C" void SessionTokenRequest_ctor(void* self, void* s, int zero, long long callback, int flags);  // 14145a330
 extern "C" void JsonWriter_WriteTextMember(void* self, void* a, void* b);  // 14128ab20
 extern "C" void JsonWriter_BeginObject(char* self);  // 141301070
 extern "C" void JsonWriter_EndObject(Q* self);  // 1413010b0
-extern "C" void bnet_Request_AddMaskedField_d4330(long long param_1, void* param_2);  // 1413d4330
+extern "C" void bnet_Request_AddMaskedField_d4330(long long param_1, void* text);  // 1413d4330
 
-extern "C" void* sub_141413ff0(Struct_141413ff0_self* self, void* a2, long long a3) {
-    SessionTokenRequest_ctor(self, str_refreshSession, 0, a3, 0x10);
+extern "C" void* sub_141413ff0(Struct_141413ff0_self* self, void* token /* src: GUESS (low) */, long long callback /* src: GUESS (medium) */) {
+    SessionTokenRequest_ctor(self, str_refreshSession, 0, callback, 0x10);
     self->unk00 = DAT_141b11150;
     bnet_Request_AddMaskedField_d4330((long long)self, str_sessionToken);
     JsonWriter_BeginObject((char*)&self->unk21FB8);
-    JsonWriter_WriteTextMember(&self->unk21FB8, str_sessionToken, a2);
+    JsonWriter_WriteTextMember(&self->unk21FB8, str_sessionToken, token);
     JsonWriter_EndObject((Q*)&self->unk21FB8);
     return self;
 }

@@ -12,7 +12,7 @@ struct Opaque_141556600_reg9Arg;
 // Opaque_141556600_reg8Arg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141556600_reg8Arg;
 extern "C" long long DAT_1432309d8;
-extern "C" unsigned long BSShaderProperty_ReleaseMaterial(void* param_1, BSShaderMaterial* param_2, void* param_3, void* param_4);  // 141563fc0
+extern "C" unsigned long BSShaderProperty_ReleaseMaterial(void* table, BSShaderMaterial* handle, void* param_3, void* param_4);  // 141563fc0
 
 // sub_1414e8080  name: BSShaderProperty::SetPreRegisteredMaterial  // src: FO4_PDB (BSShaderProperty::SetPreRegisteredMaterial, Diaphora partial match (Local affinity, ratio 0.828), agrees with candidate rank 1)
 long long BSShaderProperty::SetPreRegisteredMaterial(BSShaderMaterial* apMaterial /* name src: FO4_PDB */) {

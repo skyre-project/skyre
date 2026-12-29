@@ -66,11 +66,11 @@ extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int res
 extern "C" void BSTArray_BSFixedString_dtor(void* self);  // 1401c6510
 extern "C" void* BSPlatform_ContentId_ContentId_Copy(void* dst, const void* src);  // 140584b00
 struct Struct_140a6de20;
-extern "C" bool IsPluginFileExtension(const char* a1);  // 14060ba90
+extern "C" bool IsPluginFileExtension(const char* filename);  // 14060ba90
 extern "C" void* UserContentItem_ctor(void* dst, void* src);  // 140a6de20
-extern "C" const char* GetContentPluginFileName(void* a1);  // 140a6e040
+extern "C" const char* GetContentPluginFileName(void* self);  // 140a6e040
 extern "C" long long Sort3ByKey(void* a1, void* a2, void* a3, void* a4);  // 140a714e0
-extern "C" Rec* Rec_ctor_74320(Rec* a1, const Rec* a2);  // 140a74320
+extern "C" Rec* Rec_ctor_74320(Rec* self, const Rec* other);  // 140a74320
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" char BSTArrayBase_InitialReserve(void* size, void* functor, unsigned int n, unsigned int elemSize);  // 140ce09f0
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* functor, unsigned int cap, unsigned int elemSize);  // 140ce0a20

@@ -2,7 +2,7 @@
 // sub_140aaef40: format into a 10 KB stack buffer, forward to sub_140aaf830 with self->+0x10, return self.
 #include "types/Struct_140aaf000.h"
 extern "C" int hkString_snprintf(char* buf, int n, const char* fmt, ...);  // 140aa57b0
-extern "C" void hkOstream_write_hkStringBuf_const(void** p1, const char* p2);  // 140aaf830
+extern "C" void hkOstream_write_hkStringBuf_const(void** sb, const char* p2);  // 140aaf830
 extern "C" char DAT_1419bf17c[];
 
 struct Opaque_140aaef40_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)

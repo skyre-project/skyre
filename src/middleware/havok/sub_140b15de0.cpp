@@ -10,16 +10,16 @@
 extern "C" unsigned int DAT_14325a844;
 extern "C" hkbExtractRagdollPoseModifier* hkbExtractRagdollPoseModifier_ctor_15bf0(hkbExtractRagdollPoseModifier* a, hkbExtractRagdollPoseModifier* b);  // 140b15bf0
 
-extern "C" char* sub_140b15de0(hkbExtractRagdollPoseModifier* a1) {
-    if (a1->variableBindingSet) {
+extern "C" char* sub_140b15de0(hkbExtractRagdollPoseModifier* mod /* src: GUESS (medium) */) {
+    if (mod->variableBindingSet) {
         hkMemoryRouter* value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkMemoryAllocator* heap = value->heap;
         hkbExtractRagdollPoseModifier* r = (hkbExtractRagdollPoseModifier*)(char*)heap->blockAlloc(0x58);
         r->memSizeAndFlags = 0x58;
-        return (char*)hkbExtractRagdollPoseModifier_ctor_15bf0(r, a1);
+        return (char*)hkbExtractRagdollPoseModifier_ctor_15bf0(r, mod);
     } else {
-        a1->cloneState = 3;
-        a1->AddReference();
-        return (char*)a1;
+        mod->cloneState = 3;
+        mod->AddReference();
+        return (char*)mod;
     }
 }

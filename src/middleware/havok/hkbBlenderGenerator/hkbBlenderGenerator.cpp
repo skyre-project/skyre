@@ -257,8 +257,8 @@ extern "C" unsigned int DAT_14325a844;
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(Lifo* self, int n0);  // 140aa31a0
 extern "C" void hkLifoAllocator_slowBlockFree(Lifo* self, void* p, int n0);  // 140aa3430
 extern "C" void hkString_memCpy(char* a, char* b, char* c);  // 140aa5f70
-extern "C" char** hkbBehaviorGraph_setActiveGeneratorLocalTime(__int64** a1, unsigned long long a2, float a3);  // 140acdfe0
-extern "C" void hkbGeneratorSyncInfo_findActiveInterval(void* self, float a2, void* a3);  // 140adc520
+extern "C" char** hkbBehaviorGraph_setActiveGeneratorLocalTime(__int64** self, unsigned long long key, float a3);  // 140acdfe0
+extern "C" void hkbGeneratorSyncInfo_findActiveInterval(void* self, float time, void* interval);  // 140adc520
 extern "C" int hkbGeneratorSyncInfo_getLocalTimeFromSyncPosition(char* a1, Req* a2, float* a3);  // 140adc8d0
 extern "C" float hkbBlenderGeneratorUtils_getGeneratorWeight(char* self, int idx);  // 140b236f0
 extern "C" void hkbSyncUtils_blendSyncInfos(void* syncInfos, int count, float* weights, float minWeight, bool subtractLastChild, char* outSync);  // 140b26820
@@ -321,7 +321,7 @@ struct Struct_140b01df0_p {
 };
 static_assert(sizeof(Struct_140b01df0_p) == 0x90, "Struct_140b01df0_p layout");
 }
-extern "C" uint64_t hkbBlenderGeneratorUtils_generateInternal(hkbBlenderGenerator* a1, void* a2, void* a3, void* a4, void* a5);  // 140b21d20
+extern "C" uint64_t hkbBlenderGeneratorUtils_generateInternal(hkbBlenderGenerator* self, void* a2, void* output, void* a4, void* a5);  // 140b21d20
 extern "C" void hkbBlenderGenerator_computeEndInterval(hkbBlenderGenerator* self);  // 140b028e0
 namespace {
 struct TrackState {
@@ -759,19 +759,20 @@ unsigned int hkbBlenderGenerator::getMaxNumChildren_140b01b90(unsigned char flag
 }
 
 // sub_140b01df0  name: hkbBlenderGenerator::Generate  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x17 of hkbGenerator; the name our header has for it from CommonLib; LE: generate)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Unpacks fields from *a2 and tail-calls sub_140b21d20.
 uint64_t hkbBlenderGenerator::Generate_140b01df0(void* a2__p, void* a3__p, void* a4__p, void* unusedArg /* src: GUESS (low) */) {
     SKD_FN(140b01df0);
     Struct_140b01df0_a2* a2 = (Struct_140b01df0_a2*)a2__p;
     Opaque_140b01df0_a3* a3 = (Opaque_140b01df0_a3*)a3__p;
-    Opaque_140b01df0_a4* a4 = (Opaque_140b01df0_a4*)a4__p;
+    Opaque_140b01df0_a4* output = (Opaque_140b01df0_a4*)a4__p;
     (void)unusedArg;
     Struct_140b01df0_p* p = (Struct_140b01df0_p*)a2->unk00;
     Struct_140b01df0_p50* p50 = (Struct_140b01df0_p50*)p->unk50;
     Opaque_140b01df0_arg4* arg4 = (Opaque_140b01df0_arg4*)p->unk88;
     Struct_140b01df0_p20* p20 = p50->unk20;
     Opaque_140b01df0_arg5* arg5 = (Opaque_140b01df0_arg5*)p20->unk38;
-    return hkbBlenderGeneratorUtils_generateInternal(this, a3, a4, arg4, arg5);
+    return hkbBlenderGeneratorUtils_generateInternal(this, a3, output, arg4, arg5);
 }
 
 // sub_140b01e30  name: hkbBlenderGenerator::canRecycleOutput  // src: LE_MAP (?canRecycleOutput@hkbBlenderGenerator@@UBE_NXZ, matched by vtable slot 0x18 of hkbBlenderGenerator +1 more)

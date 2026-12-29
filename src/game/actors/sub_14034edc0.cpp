@@ -19,9 +19,9 @@ extern "C" __declspec(dllimport) unsigned long strtoul(const char* str, char** e
 
 extern "C" void* GameSettingCollection_GetSingleton(void);  // 1401499e0
 extern "C" bool Script_ParseParameters(char* params, char* data, unsigned* off, TESObjectREFR* a4, long long a5, Script* script, long long ctx, ...);  // 140344ca0
-extern "C" SettingT* BSTHashMap_Find_6d960(void* self, void* a2);  // 14036d960
+extern "C" SettingT* BSTHashMap_Find_6d960(void* self, void* key);  // 14036d960
 extern "C" float ConsoleLog_PrintLine(void* a, void* b, ...);  // 14090f1b0
-extern "C" Setting* Setting_assign(void* a1, const char* a2);  // 140fc2390
+extern "C" Setting* Setting_assign(void* self, const char* value);  // 140fc2390
 extern "C" int Setting_DataType(const void* name);  // 140fc25d0
 
 extern "C" void* DAT_1431dfb70;

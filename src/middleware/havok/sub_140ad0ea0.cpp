@@ -55,24 +55,24 @@ struct Struct_140ad0ea0_src {
 static_assert(sizeof(Struct_140ad0ea0_src) == 0x50, "Struct_140ad0ea0_src layout");
 }
 extern "C" float hkMath_TruncateToFloat(float x);  // 140aabc70
-extern "C" void hkbGeneratorSyncInfo_findActiveInterval(void* self, float a2, void* a3);  // 140adc520
+extern "C" void hkbGeneratorSyncInfo_findActiveInterval(void* self, float time, void* interval);  // 140adc520
 extern "C" int hkbGeneratorSyncInfo_getLocalTimeFromSyncPosition(char* a1, void* req, float* a3);  // 140adc8d0
-extern "C" int hkbBehaviorGraph_getMirroredExternalEventId(hkbBehaviorGraph* a1, int idx);  // 140acd8d0
+extern "C" int hkbBehaviorGraph_getMirroredExternalEventId(hkbBehaviorGraph* self, int idx);  // 140acd8d0
 extern "C" float DAT_141829404;
 
-extern "C" void sub_140ad0ea0(hkbBehaviorGraph* a1, float a2, float* a3) {
-    Struct_140acbb50* arr = a1->activeNodes;
+extern "C" void sub_140ad0ea0(hkbBehaviorGraph* graph /* src: GUESS (low) */, float seconds /* src: GUESS (low) */, float* a3) {
+    Struct_140acbb50* arr = graph->activeNodes;
     int size = arr->unk08;
     long long last = size - 1;
-    a3[last] = a2;
+    a3[last] = seconds;
     int idx = size - 2;
-    a3[last] = a2;
+    a3[last] = seconds;
     long long i = idx;
     if (idx < 0)
         return;
     long long off = 0x90LL * i;
     for (; i >= 0; --i, off -= 0x90) {
-        if (a2 == 0.0f) {
+        if (seconds == 0.0f) {
             a3[i] = 0.0f;
             continue;
         }
@@ -84,10 +84,10 @@ extern "C" void sub_140ad0ea0(hkbBehaviorGraph* a1, float a2, float* a3) {
         long long p = node->unk78;
         Struct_140ad0ea0_par* par = (Struct_140ad0ea0_par*)&((Struct_140acbb50_unk00_el*)arr->unk00)[p];
         if (((char*)par)[0x89])
-            par = (Struct_140ad0ea0_par*)&((Struct_140acbb50_unk00_el*)(*(char**)a1->activeNodes))[par->unk68];
+            par = (Struct_140ad0ea0_par*)&((Struct_140acbb50_unk00_el*)(*(char**)graph->activeNodes))[par->unk68];
         Struct_140ad0ea0_src* src;
         if (node->unk89)
-            src = (Struct_140ad0ea0_src*)&((Struct_140acbb50_unk00_el*)(*(char**)a1->activeNodes))[node->unk68];
+            src = (Struct_140ad0ea0_src*)&((Struct_140acbb50_unk00_el*)(*(char**)graph->activeNodes))[node->unk68];
         else
             src = (Struct_140ad0ea0_src*)node;
         float pf;
@@ -117,7 +117,7 @@ extern "C" void sub_140ad0ea0(hkbBehaviorGraph* a1, float a2, float* a3) {
         hkbGeneratorSyncInfo_findActiveInterval(par, v23, req);
         if (((char*)par)[0x4e] && req[0] != -1) {
             for (long long k = 0; k < 2; ++k)
-                req[k] = hkbBehaviorGraph_getMirroredExternalEventId(a1, req[k]);
+                req[k] = hkbBehaviorGraph_getMirroredExternalEventId(graph, req[k]);
         }
         float v25 = 1.0f / src->unk40;
         float v29;

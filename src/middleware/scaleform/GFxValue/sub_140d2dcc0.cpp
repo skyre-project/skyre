@@ -11,7 +11,7 @@ struct Struct_140d2dcc0_a1 {
 };
 static_assert(sizeof(Struct_140d2dcc0_a1) == 0x18, "Struct_140d2dcc0_a1 layout");
 }
-extern "C" void GArrayDataBase_GASWithStackEntry_Reserve(unsigned long long* a1, long long a2, unsigned long long a3);  // 140d2d960
+extern "C" void GArrayDataBase_GASWithStackEntry_Reserve(unsigned long long* self, long long pheapAddr, unsigned long long newCapacity);  // 140d2d960
 extern "C" void sub_140d2dcc0(Struct_140d2dcc0_a1* self, long long pheapAddr /* src: GUESS (medium) */, unsigned long long newSize /* src: GUESS (medium) */) {
     unsigned long long unk08 = newSize;
     unsigned long long unk10 = self->unk10;

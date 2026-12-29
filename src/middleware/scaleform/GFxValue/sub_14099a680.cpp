@@ -64,7 +64,7 @@ extern "C" void TESObjectREFR_GetTeleport(char* a);  // 140301090
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0
 extern "C" void* ExtraDataList_GetTeleportName(void* self);  // 140164ee0
-extern "C" long long BGSLocalizedString_QLength(char* const* a1);  // 14020d280
+extern "C" long long BGSLocalizedString_QLength(char* const* _byteswap_ulong);  // 14020d280
 extern "C" void* DoorTeleportData_GetTeleportCellMapName(void* self);  // 140191910
 extern "C" void UpdateTaggedString(char** self, const char* s);  // 14020d150
 
@@ -85,7 +85,7 @@ struct ObjRef {
 
 }
 
-extern "C" __int64 sub_14099a680(Struct_14099a680_a1* object /* src: GUESS (low) */, int* handlePtr /* src: GUESS (medium) */, int a3, int a4, const char* a5) {
+extern "C" __int64 sub_14099a680(Struct_14099a680_a1* object /* src: GUESS (low) */, int* handlePtr /* src: GUESS (medium) */, int a3, int a4, const char* str /* src: GUESS (medium) */) {
     AllocFunctor f;
     f.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     f.self = (char*)object;
@@ -103,8 +103,8 @@ extern "C" __int64 sub_14099a680(Struct_14099a680_a1* object /* src: GUESS (low)
         rec->unk20 = -1;
         rec->unk28 = 0;
         rec->unk30 = 1;
-        if (a5 && *a5) {
-            UpdateTaggedString(unk10, a5);
+        if (str && *str) {
+            UpdateTaggedString(unk10, str);
         } else if (!a3 && a4 == 1) {
             Struct_14099a680_v19* targetRef = 0;
             BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)&rec->unk08, (char**)&targetRef);

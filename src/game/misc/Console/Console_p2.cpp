@@ -71,7 +71,7 @@ extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140
 extern "C" float BSFixedString_Release(void* a);  // 140eb1100
 extern "C" void* NiPick_ctor(char* self, unsigned short cap, unsigned short w);  // 140f1f810
 extern "C" void NiPick_dtor(char* self);  // 140f1f8d0
-extern "C" unsigned long long NiPick_PickObjects(int* param_1, void* param_2, void* param_3, char param_4);  // 140f1f920
+extern "C" unsigned long long NiPick_PickObjects(int* self, void* param_2, void* param_3, char resetCount);  // 140f1f920
 extern "C" char* BSPortalGraph_GetAlwaysRenderAt(char* a, unsigned int b);  // 140fda6c0
 extern "C" unsigned int BSPortalGraph_GetAlwaysRenderArrayCount(char* a);  // 140fda6e0
 extern "C" void BSShaderUtil_SetCameraFOV(long long* self, float f, char flag, void* obj, char b);  // 141516f90

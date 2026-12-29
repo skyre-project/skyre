@@ -59,17 +59,17 @@ extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char
 extern "C" TESForm* BGSDefaultObjectManager_func();  // 1401c8530
 extern "C" bool BSTScatterTable_int_int_InsertOrAssign(long long param_1, int* param_2, unsigned* param_3);  // 140293160
 extern "C" void* GFxValue_ctor_75550(char* self);  // 140575550
-extern "C" unsigned GFxValue_Release(char* a1);  // 140575960
-extern "C" char* CraftingSubMenus_CraftingSubMenu_ctor(char* a1, long long* a2, long long a3, long long a4);  // 14091abb0
+extern "C" unsigned GFxValue_Release(char* self);  // 140575960
+extern "C" char* CraftingSubMenus_CraftingSubMenu_ctor(char* self, long long* movieRef, long long ctxArg, long long nameArg);  // 14091abb0
 extern "C" void CraftingSubMenus_ConstructibleObjectMenu_RebuildList(char* a1);  // 140924540
-extern "C" void CraftingSubMenus_CraftingSubMenu_SetMenuDescription(char* a1, void* a2);  // 1409264c0
+extern "C" void CraftingSubMenus_CraftingSubMenu_SetMenuDescription(char* self, void* a2);  // 1409264c0
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" bool GFxValue_ObjectInterface_GetMember(void** ctx, VObj* obj, void* x, char* var, bool flag);  // 140cf5a40
 extern "C" unsigned char GFxValue_ObjectInterface_Invoke(void** self, char* slot2, long long extra, const char* name, char* recs, unsigned count, char resolve);  // 140cf6160
 extern "C" void GFxValue_ObjectInterface_ObjectAddRef(void* /*unused*/, char* tag, int* obj);  // 140cf6830
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
-extern "C" char GFxValue_ObjectInterface_SetElement(__int64* a1, __int64 a2, unsigned int a3, __int64 a4);  // 140cf8100
+extern "C" char GFxValue_ObjectInterface_SetElement(__int64* self, __int64 arrayHandle, unsigned int index, __int64 value);  // 140cf8100
 extern "C" bool GFxValue_ObjectInterface_SetMember(void** self, char* slot2, void* key, void* arg, char resolve);  // 140cf8350
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
@@ -182,8 +182,8 @@ extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 extern "C" void crt_global_delete(void* block, unsigned int size);  // 141177a80
 extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" void** GString_ctor_fc860(void** out, const char* str);  // 140cfc860
-extern "C" void CraftingSubMenus_ConstructibleObjectMenu_SetSelectedItem(char* a1);  // 140926900
-extern "C" void CraftingSubMenus_ConstructibleObjectMenu_ChooseItem(char* a1);  // 140920e30
+extern "C" void CraftingSubMenus_ConstructibleObjectMenu_SetSelectedItem(char* self);  // 140926900
+extern "C" void CraftingSubMenus_ConstructibleObjectMenu_ChooseItem(char* self);  // 140920e30
 extern "C" void CraftingSubMenu_SetItemPreview3D();  // 140926c30
 extern "C" void SendUIMessage_On_16ac0();  // 140916ac0
 extern "C" void SendUIMessage_On_16af0();  // 140916af0
@@ -227,10 +227,10 @@ struct Opaque_1409225f0_kw;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
 extern "C" void* TESForm_GetDescription(void* form);  // 1401d8a50
 extern "C" void* BGSStoryEventManager_func();  // 14036dc90
-extern "C" float sub_140421be0(BGSConstructibleObject* a1);
-extern "C" void* BGSCraftItemEvent_ctor(void* a1, TESObjectREFR* a2, long long a3, long long a4);  // 140530710
+extern "C" float sub_140421be0(BGSConstructibleObject* self);
+extern "C" void* BGSCraftItemEvent_ctor(void* self, TESObjectREFR* ref, long long a3, long long a4);  // 140530710
 extern "C" unsigned* AIProcess_GetOccupiedFurniture(void* self, unsigned* out);  // 140725300
-extern "C" int BSTEventSource_ItemCrafted_Event_Notify(BSTEventSource* a1, void* a2);  // 1409242d0
+extern "C" int BSTEventSource_ItemCrafted_Event_Notify(BSTEventSource* self, void* a2);  // 1409242d0
 extern "C" char* ItemCrafted_GetEventSource();  // 140924920
 extern "C" void HUDMenu_ShowPlayerItemMessage(void* item, unsigned n, bool added, bool notify, const char* name);  // 140935d60
 extern "C" void UIUtils_PlayMenuSound_920a0(void* arg);  // 1409920a0

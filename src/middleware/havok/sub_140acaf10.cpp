@@ -43,14 +43,14 @@ struct Struct_140acaf10_v4 {
 };
 static_assert(sizeof(Struct_140acaf10_v4) == 0x130, "Struct_140acaf10_v4 layout");
 }
-extern "C" int hkMapBase_findKey(void* p, unsigned long long a2);  // 140aa6700
-extern "C" int hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(void* p, unsigned long long a2, unsigned long long a3);  // 140aa6960
+extern "C" int hkMapBase_findKey(void* p, unsigned long long key);  // 140aa6700
+extern "C" int hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(void* p, unsigned long long key, unsigned long long defaultVal);  // 140aa6960
 
-extern "C" bool sub_140acaf10(Struct_140acaf10_a1* object /* src: GUESS (low) */, unsigned long long a2, unsigned long long) {
+extern "C" bool sub_140acaf10(Struct_140acaf10_a1* object /* src: GUESS (low) */, unsigned long long key /* src: GUESS (medium) */, unsigned long long) {
     Struct_140acaf10_v2* unk10 = object->unk10;
     if (unk10)
-        return hkMapBase_findKey(unk10, a2) <= unk10->unk0C;
+        return hkMapBase_findKey(unk10, key) <= unk10->unk0C;
     Struct_140acaf10_v4* unk58 = (object->unk00)->unk58;
     return unk58->unk12C != 0 &&
-           (a2 == (unsigned long long)unk58 || hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(unk58->unkA0, a2, ~0ULL) != -1);
+           (key == (unsigned long long)unk58 || hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(unk58->unkA0, key, ~0ULL) != -1);
 }

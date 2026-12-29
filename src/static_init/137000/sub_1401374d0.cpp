@@ -10,6 +10,6 @@ static_assert(sizeof(Struct_1401374d0_a1) == 0x18, "Struct_1401374d0_a1 layout")
 }
 extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 
-extern "C" void sub_1401374d0(Struct_1401374d0_a1* a1, int a2, int a3, int a4) {
-    BSTArrayBase_MoveItems((char*)&a1->unk10, (char*)*(long long*)a1, a2, a3, a4, 8);
+extern "C" void sub_1401374d0(Struct_1401374d0_a1* a1, int dstIdx /* src: GUESS (medium) */, int srcIdx /* src: GUESS (medium) */, int count /* src: GUESS (medium) */) {
+    BSTArrayBase_MoveItems((char*)&a1->unk10, (char*)*(long long*)a1, dstIdx, srcIdx, count, 8);
 }

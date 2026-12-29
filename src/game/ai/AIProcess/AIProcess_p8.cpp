@@ -209,8 +209,8 @@ extern "C" float* sub_1406f71d0(char* self, float* out);
 extern "C" void AIProcess_SetHigh_PCapVoiceFailsafeTimer(char* a, char* b);  // 1406f7220
 extern "C" void AIProcess_SetHigh_LightLevel(char* a, float b);  // 1406ff490
 extern "C" bool DetectionManager_CheckLightVisibility(void* mgr, BSLight* light, TESObjectREFR* actor, void* pos);  // 1407c5b90
-extern "C" float ShadowSceneNode_GetLuminanceAtPoint(ShadowSceneNode* a1, __int64 a2, int* a3, float* a4, float* a5, __int64 a6, int a7);  // 14150f930
-extern "C" float sub_141569070(char* a1, void* a2, void* a3, unsigned int a4);
+extern "C" float ShadowSceneNode_GetLuminanceAtPoint(ShadowSceneNode* self, __int64 a2, int* hitCount, float* outAvg, float* outTotal, __int64 a6, int shadowMask);  // 14150f930
+extern "C" float sub_141569070(char* self, void* a2, void* a3, unsigned int startIndex);
 extern "C" float DAT_141895364;
 extern "C" float DAT_141b5bf14;
 extern "C" float DAT_14209ed08;

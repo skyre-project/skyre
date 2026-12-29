@@ -7,7 +7,7 @@
 #include "types/SCRIPT_PARAMETER.h"
 #include "types/TESObjectREFR.h"
 extern "C" bool Script_ParseParameters(char* params, char* data, unsigned* off, TESObjectREFR* a4, long long a5, Script* script, long long ctx, ...);  // 140344ca0
-extern "C" char IsCurrentSpell_Condition(TESObjectREFR* a1, int a2, long long a3, unsigned long long* a4);  // 140337270
+extern "C" char IsCurrentSpell_Condition(TESObjectREFR* self, int slot, long long spell, unsigned long long* result);  // 140337270
 
 extern "C" char sub_140351c00(SCRIPT_PARAMETER* apParameters /* name src: FO4_PDB */, SCRIPT_FUNCTION__ScriptData* apCompiledParams /* name src: FO4_PDB */, TESObjectREFR* apRefObject /* name src: FO4_PDB */, TESObjectREFR* apContainer /* name src: FO4_PDB */, Script* apScript /* name src: FO4_PDB */, ScriptLocals* apScriptLocals /* name src: FO4_PDB */, double* afReturnValue /* name src: FO4_PDB */, unsigned* auiOffset /* name src: FO4_PDB */) {
     unsigned uiCastingSource /* name src: FO4_PDB */ = 0xFFFFFFFF;  // name was: parsedValue (GUESS medium) out-value filled by ParseParameters

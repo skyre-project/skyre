@@ -13,21 +13,21 @@ struct Rec {
 };
 }
 
-extern "C" long long* sub_14131f840(long long* object /* src: GUESS (low) */, long long a2, long long* a3) {
+extern "C" long long* sub_14131f840(long long* object /* src: GUESS (low) */, long long error /* src: GUESS (medium) */, long long* callback /* src: GUESS (medium) */) {
     volatile int st;
     long long queueStorage;
     try {
         st = 0;
-        bnet_AsyncOperationProxy_AsyncOperationProxy_Failed((Proxy*)object, (void*)a2);
+        bnet_AsyncOperationProxy_AsyncOperationProxy_Failed((Proxy*)object, (void*)error);
         st = 1;
-        *(long long*)(*a3 + 0x88) = a2;
+        *(long long*)(*callback + 0x88) = error;
         long long t = object[1];
-        *(long long*)(*a3 + 0x78) = t;
+        *(long long*)(*callback + 0x78) = t;
         Rec r;
-        r.obj = *a3;
-        r.fn = (void (*)(long long))a3[1];
-        *a3 = 0;
-        a3[1] = 0;
+        r.obj = *callback;
+        r.fn = (void (*)(long long))callback[1];
+        *callback = 0;
+        callback[1] = 0;
         long long* callbackQueue = bnet_GetCallbackQueue(&queueStorage);
         bnet_JobQueueSet_Push_dd9e0((char**)callbackQueue, (long long*)&r);
         if (r.fn)

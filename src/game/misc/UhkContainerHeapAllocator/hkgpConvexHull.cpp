@@ -5,7 +5,7 @@
 #include "global_names.h"  // global names
 // Opaque_1410f3d30_a1: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1410f3d30_a1;
-extern "C" long long hkgpConvexHull_getSupportingVertex(void* a1, void* a2, void* a3);  // 1410f3e00
+extern "C" long long hkgpConvexHull_getSupportingVertex(void* self, void* direction, void* vertexOut);  // 1410f3e00
 extern "C" __m128 DAT_141864da0;
 extern "C" void hkgpConvexHullImpl_getOrientedBoundingBox(void*, void*, void*);  // 1410ff6a0
 extern "C" void hkgpConvexHullImpl_splitByPlane();  // 1410f9090

@@ -6,6 +6,6 @@ struct GVClass_141a30fe0;
 
 extern "C" GVClass_141a30fe0* GASMatrixProto_delete(GVClass_141a30fe0* self /* src: GUESS (high) */, char flag /* src: GUESS (high) */);  // 140da2910
 
-extern "C" GVClass_141a30fe0* sub_140da27a0(char* a1 /* src: GUESS (high) */, char flag /* src: GUESS (high) (dl passed through unchanged, as the jump does) */) {
-    return GASMatrixProto_delete((GVClass_141a30fe0*)(a1 - 0x20), flag);
+extern "C" GVClass_141a30fe0* sub_140da27a0(char* self /* src: GUESS (high) */, char flag /* src: GUESS (high) (dl passed through unchanged, as the jump does) */) {
+    return GASMatrixProto_delete((GVClass_141a30fe0*)(self - 0x20), flag);
 }

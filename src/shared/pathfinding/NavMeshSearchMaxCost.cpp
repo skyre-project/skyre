@@ -87,15 +87,15 @@ struct Struct_1404f01e0_startPoint {
 };
 static_assert(sizeof(Struct_1404f01e0_startPoint) == 0x20, "Struct_1404f01e0_startPoint layout");
 }
-extern "C" void CombatNavmeshSearchT_FlattenHitList(long long param_1, NavMeshSearchNode* param_2, NavmeshPathResult* param_3, Struct_1404f01e0* param_4);  // 1404e8990
-extern "C" void AStarSearch_AddNode(void* a1, uint64_t a2, void* a3, float a4);  // 1404e9a60
-extern "C" long long CombatNavmeshSearchT_PopOpenNode(char* a1);  // 1404e9f50
+extern "C" void CombatNavmeshSearchT_FlattenHitList(long long self, NavMeshSearchNode* hitList, NavmeshPathResult* hitArray, Struct_1404f01e0* contactArray);  // 1404e8990
+extern "C" void AStarSearch_AddNode(void* self, uint64_t key, void* location, float estimate);  // 1404e9a60
+extern "C" long long CombatNavmeshSearchT_PopOpenNode(char* self);  // 1404e9f50
 extern "C" void EmptyFunction_ea490();  // 1404ea490
-extern "C" void BSPathingRequest_dtor_ee600(char* a1);  // 1404ee600
+extern "C" void BSPathingRequest_dtor_ee600(char* self);  // 1404ee600
 extern "C" BSWin32TaskletManager* BSTaskletManager_QInstance(void);  // 140ec3870
 extern "C" char BSPathingLocation_GetNavMeshAndTriangle_b6f20(char* self, void* unused, unsigned short* out);  // 1411b6f20
 extern "C" void BSPathingLocation_ResolveNavMeshInfo_b70b0(char* a);  // 1411b70b0
-extern "C" BSNavmeshSearchFilters* BSNavmeshSearchFilters_ctor(char* a1, char* a2, void* a3, void* a4);  // 1411fee00
+extern "C" BSNavmeshSearchFilters* BSNavmeshSearchFilters_ctor(char* self, char* request, void* navmesh, void* a4);  // 1411fee00
 extern "C" char vtbl_1418de938[];
 namespace {
 
@@ -190,7 +190,7 @@ struct Struct_1404f0530_self {
 };
 static_assert(sizeof(Struct_1404f0530_self) == 0x1D0, "Struct_1404f0530_self layout");
 }
-extern "C" void AStarSearch_GetPathToNode(void*, NavMeshSearchNode* a2, char* a3, char* a4);  // 1404efcf0
+extern "C" void AStarSearch_GetPathToNode(void*, NavMeshSearchNode* node, char* out20, char* out18);  // 1404efcf0
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0(...);  // 140ce0ca0
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0

@@ -25,7 +25,7 @@ extern "C" char DAT_1418024a0[];
 extern "C" __declspec(dllimport) int _strlwr_s(char*, long long);
 
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
-extern "C" unsigned BSResource_OpenFileAtLocation(void* loc, RCObj** pout, bool flag, void* p4);  // 140eceac0
+extern "C" unsigned BSResource_OpenFileAtLocation(void* loc, RCObj** pout, bool flag, void* context);  // 140eceac0
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(unsigned long long* out, unsigned long long size, unsigned long long align);  // 140cddf40
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(unsigned long long* pp);  // 140cddfd0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0

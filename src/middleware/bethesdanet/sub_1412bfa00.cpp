@@ -101,20 +101,21 @@ struct Request {
 };
 }
 
-extern "C" unsigned long long sub_1412bfa00(Struct_1412bfa00_a1* self /* src: GUESS (medium) */, Struct_1412bfa00_a2* object /* src: GUESS (low) */, Struct_1412bfa00_a3* a3, unsigned char a4) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" unsigned long long sub_1412bfa00(Struct_1412bfa00_a1* self /* src: GUESS (medium) */, Struct_1412bfa00_a2* object /* src: GUESS (low) */, Struct_1412bfa00_a3* onResult /* src: GUESS (low) */, unsigned char a4) {
     unsigned long long unk48 = 0xFFFFFFFFFFFFFFFFull;
     if (self->unk00 && self->unk00->unk0A) {
-        alignas(8) unsigned char v32_ff[0x40];  // frame_fix: retail frame object v32 (v32,v33), class 25
+        alignas(8) unsigned char v32_ff[0x40];  // frame_fix: retail frame object onDone (onDone,v33), class 25
         typedef char v32_ff_t[56];
-        v32_ff_t& v32 = *reinterpret_cast<v32_ff_t*>(v32_ff + 0x0);
+        v32_ff_t& onDone = *reinterpret_cast<v32_ff_t*>(v32_ff + 0x0);
         typedef long long v33_ff_t;
         v33_ff_t& copy = *reinterpret_cast<v33_ff_t*>(v32_ff + 0x38);
         copy = 0;
-        char* fn = a3->unk38;
+        char* fn = onResult->unk38;
         if (fn)
-            copy = (**(long long (***)(char*, char*))fn)(fn, v32);
+            copy = (**(long long (***)(char*, char*))fn)(fn, onDone);
         long long ctx[2];
-        sub_1412c2230(ctx, v32);
+        sub_1412c2230(ctx, onDone);
         unsigned index = 0;
         Struct_1412bfa00_v10* contextState = (Struct_1412bfa00_v10*)ctx[0];
         long long block = ctx[1];
@@ -174,10 +175,10 @@ extern "C" unsigned long long sub_1412bfa00(Struct_1412bfa00_a1* self /* src: GU
         }
     }
     BSPlatform_ContentId_dtor(object);
-    char* unk38 = a3->unk38;
+    char* unk38 = onResult->unk38;
     if (unk38) {
-        (*(void (**)(char*, bool))(*(char**)unk38 + 0x20))(unk38, unk38 != (char*)a3);
-        a3->unk38 = 0;
+        (*(void (**)(char*, bool))(*(char**)unk38 + 0x20))(unk38, unk38 != (char*)onResult);
+        onResult->unk38 = 0;
     }
     return unk48;
 }

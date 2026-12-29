@@ -40,7 +40,7 @@ struct Struct_1407c0320_src {
 };
 static_assert(sizeof(Struct_1407c0320_src) == 0x108, "Struct_1407c0320_src layout");
 }
-extern "C" unsigned int* BSPointerHandleManager_GetHandle(void* param_1, TESObjectREFR* param_2);  // 14017e4b0
+extern "C" unsigned int* BSPointerHandleManager_GetHandle(void* outHandle, TESObjectREFR* ref);  // 14017e4b0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(void* handle, void* out);  // 14018ff80
 extern "C" void SpectatorThreatInfo_Update(void* self);  // 1407c0430
 extern "C" void TESObjectREFR_SetTargeted(TESForm* obj, bool b);  // 1402e4920

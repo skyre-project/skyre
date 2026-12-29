@@ -4,7 +4,7 @@
 #include <stddef.h>
 
 typedef unsigned char u8;
-extern "C" int inflate_95710(void* param_1, int param_2);  // 140a95710
+extern "C" int inflate_95710(void* stream, int flushMode);  // 140a95710
 extern "C" void* crt_memcpy(void* dst, const void* src, unsigned long long n);  // 1415a97ec
 
 namespace {

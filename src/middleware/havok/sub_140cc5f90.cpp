@@ -52,26 +52,26 @@ extern "C" char DAT_141b5c730[];
 extern "C" char DAT_141864da0[];
 
 struct Opaque_140cc5f90_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" __m128* sub_140cc5f90(Struct_140cc5310* object /* src: GUESS (low) */, Opaque_140cc5f90_a2* a2, Struct_140cc5f90_a3* a3, Struct_140cc5f90_a4* a4) {
+extern "C" __m128* sub_140cc5f90(Struct_140cc5310* object /* src: GUESS (low) */, Opaque_140cc5f90_a2* polytope /* src: GUESS (low) */, Struct_140cc5f90_a3* face /* src: GUESS (low) */, Struct_140cc5f90_a4* a4) {
     float f[3];
     int i;
     for (i = 0; i < 0xA; ++i) {
-        *(__m128*)object->unk80 = *(__m128*)a3->unk10;
-        *(__m128*)((Struct_140cc5f90_unk80*)object->unk80)->unk10 = *(__m128*)a3->unk30;
-        *(__m128*)((Struct_140cc5f90_unk80*)object->unk80)->unk20 = *(__m128*)a3->unk50;
+        *(__m128*)object->unk80 = *(__m128*)face->unk10;
+        *(__m128*)((Struct_140cc5f90_unk80*)object->unk80)->unk10 = *(__m128*)face->unk30;
+        *(__m128*)((Struct_140cc5f90_unk80*)object->unk80)->unk20 = *(__m128*)face->unk50;
         hkpTriangleUtil_CalcBarycentricCoordinates(kVec4_Zero_copy2, object->unk80,
                                                    ((Struct_140cc5f90_unk80*)object->unk80)->unk10, ((Struct_140cc5f90_unk80*)object->unk80)->unk20, &f[0]);
         if (f[0] >= 0.0f && f[1] >= 0.0f && f[2] >= 0.0f)
             break;
-        a3 = (Struct_140cc5f90_a3*)sub_140cc8300(a2, a3);
+        face = (Struct_140cc5f90_a3*)sub_140cc8300(polytope, face);
     }
-    Struct_140cc5f90_unk80* r9 = a3->unk10;
+    Struct_140cc5f90_unk80* r9 = face->unk10;
     *(__m128*)object->unk70 = *(__m128*)r9->unk10;
     *(__m128*)object->unk78 = *(__m128*)r9->unk20;
-    Struct_140cc5f90_unk80* r10 = a3->unk30;
+    Struct_140cc5f90_unk80* r10 = face->unk30;
     *(__m128*)((Struct_140cc5f90_unk80*)object->unk70)->unk10 = *(__m128*)r10->unk10;
     *(__m128*)((Struct_140cc5f90_unk80*)object->unk78)->unk10 = *(__m128*)r10->unk20;
-    Struct_140cc5f90_unk80* r11 = a3->unk50;
+    Struct_140cc5f90_unk80* r11 = face->unk50;
     *(__m128*)((Struct_140cc5f90_unk80*)object->unk70)->unk20 = *(__m128*)r11->unk10;
     *(__m128*)((Struct_140cc5f90_unk80*)object->unk78)->unk20 = *(__m128*)r11->unk20;
     __m128* result = (__m128*)object->unk70;
@@ -84,7 +84,7 @@ extern "C" __m128* sub_140cc5f90(Struct_140cc5310* object /* src: GUESS (low) */
             _mm_mul_ps(_mm_shuffle_ps(weightY, weightY, 0), result[1]),
             _mm_mul_ps(_mm_shuffle_ps(weightX, weightX, 0), result[0])),
         _mm_mul_ps(_mm_shuffle_ps(weightZ, weightZ, 0), result[2]));
-    a4->unk20 = -a3->unk70;
-    *(__m128*)a4 = _mm_xor_ps(*(__m128*)a3, *(__m128*)kMask_AllS);
+    a4->unk20 = -face->unk70;
+    *(__m128*)a4 = _mm_xor_ps(*(__m128*)face, *(__m128*)kMask_AllS);
     return result;
 }

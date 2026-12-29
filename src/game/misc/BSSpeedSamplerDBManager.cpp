@@ -232,10 +232,10 @@ extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);
 extern "C" unsigned short SplitPathAtLastSeparator(long long src, char* p2, char* p3);
 extern "C" bool SplitPathExtension(const char* path, SStr* out1, SStr* out2);
-extern "C" unsigned BSResource_OpenFileAtLocation(void* loc, RCObj** pout, bool flag, void* p4);
-extern "C" long long* BSResourceNiBinaryStream_ctor_012f0(long long* param_1, long long* param_2, char param_3, char param_4);
-extern "C" void BSResourceNiBinaryStream_dtor_014c0(long long* param_1);
-extern "C" unsigned int BSResourceNiBinaryStream_GetLine(char* a1, char* a2, int a3, int a4);
+extern "C" unsigned BSResource_OpenFileAtLocation(void* loc, RCObj** pout, bool flag, void* context);
+extern "C" long long* BSResourceNiBinaryStream_ctor_012f0(long long* self, long long* stream, char writeMode, char buffered);
+extern "C" void BSResourceNiBinaryStream_dtor_014c0(long long* self);
+extern "C" unsigned int BSResourceNiBinaryStream_GetLine(char* self, char* dst, int maxLen, int terminator);
 struct BSResourceNiBinaryStream;
 namespace {
 // Struct_140bdd660_lockOwner: a record only this function uses, as far as it is known; src: SHAPE (class not known)

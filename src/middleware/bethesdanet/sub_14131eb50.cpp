@@ -15,9 +15,9 @@ static_assert(sizeof(Struct_14131eb50_v10) == 0xC, "Struct_14131eb50_v10 layout"
 }
 
 extern "C" void* (*DAT_143356368)(unsigned int);
-extern "C" long long StepsOperation_subclass_constructor(void* obj, void* pair, long long a2, long long a3, void* a4, void* a5);  // 1413afaa0
+extern "C" long long StepsOperation_subclass_constructor(void* obj, void* pair, long long parameter, long long unk, void* unk1A8, void* callback);  // 1413afaa0
 
-extern "C" long long sub_14131eb50(long long* a1, long long a2, long long* a3, void* a4, void* a5) {
+extern "C" long long sub_14131eb50(long long* a1, long long parameter /* src: GUESS (medium) */, long long* a3, void* a4, void* callback /* src: GUESS (medium) */) {
     void* obj = g_bnet_ModDetails_dtor_pItem(0x1B8);
     long long r8v = *a3;
     long long r9v = r8v + 8;
@@ -31,5 +31,5 @@ extern "C" long long sub_14131eb50(long long* a1, long long a2, long long* a3, v
     }
     pair[0] = a1[0];
     pair[1] = (long long)controlBlock;
-    return StepsOperation_subclass_constructor(obj, pair, a2, r9v, a4, a5);
+    return StepsOperation_subclass_constructor(obj, pair, parameter, r9v, a4, callback);
 }

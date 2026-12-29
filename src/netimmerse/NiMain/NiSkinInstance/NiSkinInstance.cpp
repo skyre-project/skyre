@@ -88,7 +88,7 @@ extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" long long NiSkinInstance_PostCopy(NiSkinInstance* self, NiSkinInstance* clone, NiCloningProcess* cloneMap);  // 140f0a290
-extern "C" NiSkinInstance* NiSkinInstance_Create(void* a1);  // 140f0a690
+extern "C" NiSkinInstance* NiSkinInstance_Create(void* self);  // 140f0a690
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 namespace {
@@ -115,7 +115,7 @@ extern "C" void NiObject_LinkObject();  // 140edc7a0
 extern "C" void* NiStream_GetObjectFromLinkID(NiStream* s);  // 140ee5390
 extern "C" unsigned NiStream_GetNumberOfLinkIDs(NiStream* self);  // 140ee53f0
 typedef void* (*alloc_fn_t)(long long);
-extern "C" long long NiObject_RegisterStreamables(NiObject* a1, NiStream* a2);  // 140edc7b0
+extern "C" long long NiObject_RegisterStreamables(NiObject* self, NiStream* stream);  // 140edc7b0
 extern "C" void NiObject_SaveBinary();  // 140edc7d0
 extern "C" __int64 NiSkinInstance_SaveBinary(NiSkinInstance* self /* src: GUESS (high) */, NiStream* stream /* src: GUESS (high) */);  // 140f098d0
 extern "C" void* NiObject_ctor(NiObject* self);  // 140edcbc0

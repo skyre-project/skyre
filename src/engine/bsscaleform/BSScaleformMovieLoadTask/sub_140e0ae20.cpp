@@ -6,9 +6,9 @@
 #include "types/GFxLoadProcess.h"
 #include "global_names.h"  // global names
 
-extern "C" void* GFxDataAllocator_OverflowAlloc(GFxDataAllocator* a1, unsigned long long a2);  // 140d818b0
-extern "C" void GFxSetBackgroundColor_Read(void* obj, void* a1);  // 140d4f910
-extern "C" long long BSScaleform_AppendArrayElement(void* a1, void* obj);  // 140e0e8c0
+extern "C" void* GFxDataAllocator_OverflowAlloc(GFxDataAllocator* self, unsigned long long bytes);  // 140d818b0
+extern "C" void GFxSetBackgroundColor_Read(void* obj, void* self);  // 140d4f910
+extern "C" long long BSScaleform_AppendArrayElement(void* self, void* obj);  // 140e0e8c0
 extern "C" char DAT_141a3cd98[];
 
 extern "C" long long sub_140e0ae20(GFxLoadProcess* owner /* src: GUESS (medium) */) {

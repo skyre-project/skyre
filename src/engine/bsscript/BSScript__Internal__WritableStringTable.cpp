@@ -62,7 +62,7 @@ extern "C" int BSStream_WriteUInt32(void* self, unsigned int v);
 struct Opaque_1414ab680_tmp;
 extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);
 extern "C" void BSFixedString_Release(void* str);
-extern "C" bool BSScript_Internal_WritableStringTable_WriteString(Struct_1414ab550* a1, SaveStorageWrapper* a2, void** a3);
+extern "C" bool BSScript_Internal_WritableStringTable_WriteString(Struct_1414ab550* self, SaveStorageWrapper* a2, void** key);
 namespace {
 struct TmpGuard {
     void* v;
@@ -108,7 +108,7 @@ static_assert(sizeof(Struct_1414aafc0_buf) == 0x18, "Struct_1414aafc0_buf layout
 }
 // Opaque_1414ab270_built: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1414ab270_built;
-extern "C" unsigned long long BSScriptHashTable_FindOrInsert(void* a1, void* a2);
+extern "C" unsigned long long BSScriptHashTable_FindOrInsert(void* a1, void* key);
 // Opaque_1414ab620_tmp: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1414ab620_tmp;
 namespace {

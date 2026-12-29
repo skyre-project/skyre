@@ -3,7 +3,7 @@
 #include "global_names.h"  // global names
 struct Opaque_1400e0bc0_result;
 extern "C" void* hkpFastMeshShape_getVtable();  // 140c2ccb0
-extern "C" void** hkpFastMeshShape_finishLoadedObject(void* a1, int a2);  // 140c2cb30
+extern "C" void** hkpFastMeshShape_finishLoadedObject(void* fastMeshShape, int flag);  // 140c2cb30
 extern "C" void sub_140c2cb80(char* a);
 extern "C" char DAT_141a10da0[];
 extern "C" char str_141a10db8[];

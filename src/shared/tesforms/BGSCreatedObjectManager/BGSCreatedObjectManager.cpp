@@ -104,7 +104,7 @@ __forceinline void WriteTable(char* buf /* src: GUESS (medium) */, char* tbl /* 
 }
 extern "C" uint64_t BGSCreatedObjectManager_LoadCreatedObject(Struct_14063e910* self, BGSLoadGameBuffer* stream, bool flag);  // 14063fa50
 extern "C" uint64_t BGSCreatedObjectManager_LoadPotion(void* self, void* stream, bool flag);  // 14063fcd0
-extern "C" void* BSTSet_std_uint64_t_SetAt(void* table, const void* a2, const void* a3, void* out);  // 140640cb0
+extern "C" void* BSTSet_std_uint64_t_SetAt(void* table, const void* key, const void* a3, void* out);  // 140640cb0
 extern "C" void EmptyFunction_41120();  // 140641120
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" MemoryManager DAT_14369a810;
@@ -264,14 +264,14 @@ static_assert(sizeof(Struct_14063fa50_obj) == 0x70, "Struct_14063fa50_obj layout
 }
 extern "C" void EffectItem_dtor(void* a1);  // 140148380
 extern "C" bool EffectItem_Compare(char* a, Effect* b);  // 140148680
-extern "C" void EffectItem_LoadGame(char* a1, BGSLoadGameBuffer* a2);  // 1401487e0
+extern "C" void EffectItem_LoadGame(char* a1, BGSLoadGameBuffer* loadGameBuffer);  // 1401487e0
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" char BGSSaveLoadGame_ClearChanges(char* self, int key);  // 140617030
-extern "C" void BGSSaveLoadGame_ClearForm(void* a1, char* a2);  // 140617df0
-extern "C" TESForm* MagicItemCreationHelpers_CreateNewEnchantment(void* a1, bool a2);  // 140640050
-extern "C" unsigned sub_1406407e0(char* a1, void* a2, unsigned a3);
-extern "C" void BSTHashMap_Erase_41700(char* a1, void* a2);  // 140641700
-extern "C" bool BSTArray_EffectItem_BSTArrayHeapAllocator_SetSize(void* a1, unsigned a2);  // 1406417f0
+extern "C" void BGSSaveLoadGame_ClearForm(void* self, char* apForm);  // 140617df0
+extern "C" TESForm* MagicItemCreationHelpers_CreateNewEnchantment(void* self, bool a2);  // 140640050
+extern "C" unsigned sub_1406407e0(char* array, void* entry, unsigned entryData);
+extern "C" void BSTHashMap_Erase_41700(char* self, void* key);  // 140641700
+extern "C" bool BSTArray_EffectItem_BSTArrayHeapAllocator_SetSize(void* arr, unsigned newCount);  // 1406417f0
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0

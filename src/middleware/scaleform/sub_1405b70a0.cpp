@@ -9,7 +9,7 @@ extern "C" void sub_140570260(char* a, char* b);
 extern "C" char DAT_1432111f8[];
 extern "C" char DAT_143211220[];
 
-extern "C" void sub_1405b70a0(Opaque_1405b70a0_a1* a1, const char* a2) {
-    BSString_Set_0d710((BSStr*)g_ReleaseStaticBuffer_pBSStr, a2, 0);
+extern "C" void sub_1405b70a0(Opaque_1405b70a0_a1* a1, const char* src /* src: GUESS (medium) */) {
+    BSString_Set_0d710((BSStr*)g_ReleaseStaticBuffer_pBSStr, src, 0);
     sub_140570260(g_ContentMenu, (char*)8);
 }

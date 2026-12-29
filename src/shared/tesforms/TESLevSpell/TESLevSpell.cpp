@@ -59,12 +59,12 @@ struct TESLeveledList;
 extern "C" void TESForm_ClearData(void* self);  // 1401e36b0
 extern "C" void TESObject_dtor_76980(void** a);  // 140276980
 extern "C" char* ContainerItemExtra_ctor(char* a);  // 140155d10
-extern "C" bool ContainerItemExtra_Load(char* a1, TESFile* a2);  // 140155d30
+extern "C" bool ContainerItemExtra_Load(char* self, TESFile* file);  // 140155d30
 extern "C" void TESForm_LoadForm(char* a, char* b);  // 1401e6900
-extern "C" __int64 LEVELED_OBJECT_dtor(char* a1);  // 1401e8790
+extern "C" __int64 LEVELED_OBJECT_dtor(char* self);  // 1401e8790
 extern "C" void TESLeveledList_SetChanceNone(char* a, unsigned char b);  // 1401e88a0
-extern "C" char* TESLeveledList_AddLeveledObject(char* a1, unsigned short a2, unsigned short a3, long long a4, long long a5);  // 1401e8a60
-extern "C" void LEVELED_OBJECT_ctor(char* a1);  // 1401ea700
+extern "C" char* TESLeveledList_AddLeveledObject(char* self, unsigned short key, unsigned short a3, long long value, long long extra);  // 1401e8a60
+extern "C" void LEVELED_OBJECT_ctor(char* self);  // 1401ea700
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(unsigned long long* out, unsigned long long size, unsigned long long align);  // 140cddf40
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(unsigned long long* pp);  // 140cddfd0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
@@ -134,7 +134,7 @@ extern "C" long long* BSSimpleList_SpellItem_dtor(LevSpellEntryNode* self, unsig
 extern "C" void BSSimpleList_SpellItem_RemoveAll(L* self, void (*cb)(void*, void*), Opaque_140273420_arg* arg);
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" unsigned sub_140153900(unsigned x);
-extern "C" void TESLeveledList_SaveGame(char* self, char* p2);  // 1401ea3a0
+extern "C" void TESLeveledList_SaveGame(char* self, char* stream);  // 1401ea3a0
 extern "C" void TESLeveledList_LoadGame(char* self, char* p2);  // 1401ea490
 extern "C" void TESForm_Revert();  // 1401e5850
 extern "C" void TESLeveledList_Revert(char* a, char* b);  // 1401ea6f0

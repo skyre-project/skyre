@@ -40,19 +40,19 @@ struct Storage {
 
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
-extern "C" void* BSString_Append_497e0(void* param_1_, const char* param_2);  // 1401497e0
+extern "C" void* BSString_Append_497e0(void* param_1_, const char* src);  // 1401497e0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 extern "C" Storage* BSSystemFileStorage_ctor(Storage* self, void* a2, unsigned mode, unsigned a4);  // 140ec3260
 extern "C" unsigned char BSSystemFileStorage_IsGood(char* a);  // 140ec3320
-extern "C" int BSSystemFileStorage_RefreshFileAttributes(char* a1, long long* a2);  // 140ec33a0
+extern "C" int BSSystemFileStorage_RefreshFileAttributes(char* self, long long* out);  // 140ec33a0
 extern "C" char BSPlatform_BSBethesdaPlatform_IsAvailable(char* self);  // 141252f90
 extern "C" unsigned long long sub_141257e30(void* a);
 extern "C" void bnet_Logger_Log_bnet_BdkMemoryLogT(void* a, const char* fmt, ...);  // 1412586a0
 extern "C" void bnet_ReportLog_bdk_memory(void* a, const char* fmt, ...);  // 1412586e0
 extern "C" char* BSPlatform_ContentId_GetText(char* a);  // 14125b070
-extern "C" void BSPlatform_BNet_FillUploadOptions(long long a1, void* a2, void* a3, void* a4);  // 141260a00
-extern "C" void* bnet_Buffer_Close_6dff0(void** a1);  // 14126dff0
-extern "C" void FixedString_Append_70a00(long long* p1, long long p2, unsigned long long p3);  // 141270a00
+extern "C" void BSPlatform_BNet_FillUploadOptions(long long content, void* options, void* platforms, void* fileName);  // 141260a00
+extern "C" void* bnet_Buffer_Close_6dff0(void** self);  // 14126dff0
+extern "C" void FixedString_Append_70a00(long long* p1, long long from, unsigned long long size);  // 141270a00
 extern "C" void std_shared_ptr_dtor_84e80(void** self);  // 141284e80
 extern "C" bool bnet_Logger_GoesToReport(unsigned int a, unsigned int b);  // 14128c1a0
 extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
@@ -62,8 +62,8 @@ extern "C" unsigned long long bnet_StringLength(const char* a);  // 14128eb90
 extern "C" void BSPlatform_BSAsyncRequestMap_SetRequestName(void* a, const char* name, unsigned long long unused3, unsigned long long unused4);  // 1412b1d50
 extern "C" unsigned long long BSPlatform_BSUploadWithProgressRequest_ctor(void* self, long long size, void* req, long long cb);  // 1412b29c0
 extern "C" unsigned char BSPlatform_BSAsyncRequestMap_Add(long long a, unsigned long long b);  // 1412b2ab0
-extern "C" char* sub_1412d2400(char* a1, char a2);
-extern "C" __int64 BSPlatform_BSUploadRequest_UploadChunk(__int64 a1, long long a2, long long a3, __int64 a4);  // 1412d3d50
+extern "C" char* sub_1412d2400(char* self, char flags);
+extern "C" __int64 BSPlatform_BSUploadRequest_UploadChunk(__int64 a1, long long options, long long contentId, __int64 a4);  // 1412d3d50
 
 extern "C" char DAT_141b58020[];
 extern "C" unsigned int DAT_1420d5024;
@@ -135,9 +135,9 @@ extern "C" long long sub_1412ceef0(
     Struct_1412ceef0_a1* a1,
     Struct_1412ceef0_a2* a2,
     void* a3,
-    void* a4,
+    void* fileName /* src: GUESS (medium) */,
     const char* a5,
-    void* a6,
+    void* platforms /* src: GUESS (medium) */,
     long long a7) {
     FuncGuard guard{a7};
     long long result = -1;
@@ -221,7 +221,7 @@ extern "C" long long sub_1412ceef0(
                             req.f138 = 0;
                             req.f140 = 0;
 
-                            BSPlatform_BNet_FillUploadOptions((long long)a2, &req, a6, a4);
+                            BSPlatform_BNet_FillUploadOptions((long long)a2, &req, platforms, fileName);
                             req.f140 = 1;
                             req.f138 = handle->stream->numChunks;
                             req.f130 = totalSize;

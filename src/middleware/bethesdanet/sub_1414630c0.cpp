@@ -5,10 +5,10 @@ extern "C" void bnet_Subscription_Cancel(void*);  // 141465bf0
 extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" char DAT_141b1c8d8[];
 
-extern "C" void* sub_1414630c0(void* a1, char a2) {
-    *(void**)a1 = bnet_WebSocketJob_Interface_vftable;
-    bnet_Subscription_Cancel(a1);
-    if ((a2 & 1) != 0)
-        ((void (*)(void*, unsigned))operator_delete_sized)(a1, 0x28);
-    return a1;
+extern "C" void* sub_1414630c0(void* self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
+    *(void**)self = bnet_WebSocketJob_Interface_vftable;
+    bnet_Subscription_Cancel(self);
+    if ((flags & 1) != 0)
+        ((void (*)(void*, unsigned))operator_delete_sized)(self, 0x28);
+    return self;
 }

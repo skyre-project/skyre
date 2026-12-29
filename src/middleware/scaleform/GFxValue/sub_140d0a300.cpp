@@ -17,14 +17,14 @@ struct Struct_140d0a300_ULL {
 }
 
 extern "C" void GString_ctor_fc9d0(unsigned long long* p);  // 140cfc9d0
-extern "C" void GString_assign_fd550(unsigned long long* p, void* a2);  // 140cfd550
-extern "C" void** GASStringManager_CreateStringNode_0a130(long long p1, char* p2, unsigned long long p3);  // 140d0a130
+extern "C" void GString_assign_fd550(unsigned long long* p, void* src);  // 140cfd550
+extern "C" void** GASStringManager_CreateStringNode_0a130(long long self, char* str, unsigned long long len);  // 140d0a130
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" GASStringNode* sub_140d0a300(GASStringManager* self, void* a2) {
+extern "C" GASStringNode* sub_140d0a300(GASStringManager* self, void* src /* src: GUESS (medium) */) {
     unsigned long long v6;
     GString_ctor_fc9d0(&v6);
-    GString_assign_fd550(&v6, a2);
+    GString_assign_fd550(&v6, src);
     void** r = GASStringManager_CreateStringNode_0a130((long long)self,
                                                        (char*)&((GString__DataDesc*)(v6 & ~3ULL))->Data[0],
                                                        *(unsigned long long*)(v6 & ~3ULL) & 0x7fffffffffffffffULL);

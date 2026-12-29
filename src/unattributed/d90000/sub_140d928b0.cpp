@@ -11,7 +11,7 @@ struct Struct_140d928b0_result {
 };
 static_assert(sizeof(Struct_140d928b0_result) == 0x10, "Struct_140d928b0_result layout");
 }
-extern "C" long long FindNearestRangeIndex(void* a1, long long a3);  // 140d91640
+extern "C" long long FindNearestRangeIndex(void* array, long long position);  // 140d91640
 
 extern "C" void* sub_140d928b0(Struct_140d911e0* owner /* src: GUESS (medium) */, Struct_140d928b0_result* result /* src: GUESS (medium) */, ptrdiff_t index /* src: GUESS (low) */) {
     long long lookupIndex = FindNearestRangeIndex(owner, index);  // src: GUESS (low)

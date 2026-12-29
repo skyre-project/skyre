@@ -61,10 +61,10 @@ static_assert(sizeof(Struct_140e6dd20_v8) == 0x10, "Struct_140e6dd20_v8 layout")
 
 extern "C" void GFxFontCacheManagerImpl_Clear(GFxFontCacheManagerImpl*);  // 140e6e9e0
 extern "C" void GLock_dtor(LPCRITICAL_SECTION cs);  // 140d6eb90: DeleteCriticalSection thunk (jmp [iat])
-extern "C" unsigned long long GArrayPagedBase_ClearAndRelease_251c0(unsigned long long* a1);  // 140e251c0
-extern "C" long long GArrayPagedBase_ClearAndRelease_25250(unsigned long long* a1);  // 140e25250
-extern "C" long long GArrayPagedBase_ClearAndRelease_26fc0(long long* a1);  // 140e26fc0
-extern "C" void* GFxGlyphRasterCache_dtor(void* a1);  // 140e9e080
+extern "C" unsigned long long GArrayPagedBase_ClearAndRelease_251c0(unsigned long long* points);  // 140e251c0
+extern "C" long long GArrayPagedBase_ClearAndRelease_25250(unsigned long long* paths);  // 140e25250
+extern "C" long long GArrayPagedBase_ClearAndRelease_26fc0(long long* self);  // 140e26fc0
+extern "C" void* GFxGlyphRasterCache_dtor(void* self);  // 140e9e080
 extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" char DAT_141a3bc78[];
 extern "C" char DAT_141a3fd60[];

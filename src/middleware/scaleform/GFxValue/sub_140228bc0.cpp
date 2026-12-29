@@ -23,6 +23,7 @@ static_assert(sizeof(Struct_140228bc0_v1) == 0x8, "Struct_140228bc0_v1 layout");
 extern "C" int ExtraDataList_GetSoul(void* self);  // 140164980
 extern "C" int TESSoulGem_GetSoulLevelValue(unsigned int v);  // 14028ef80
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int sub_140228bc0(InventoryEntryData* self) {
     Struct_140228bc0_v1* extraLists = (Struct_140228bc0_v1*)self->extraLists;
     unsigned int soulLevel = 0xFFFFFFFF;
@@ -36,8 +37,8 @@ extern "C" int sub_140228bc0(InventoryEntryData* self) {
         if (!ExtraDataList_GetSoul(unk00))
             goto fallback;
         {
-            unsigned int v5 = ExtraDataList_GetSoul(unk00);
-            result = TESSoulGem_GetSoulLevelValue(v5);
+            unsigned int soul = ExtraDataList_GetSoul(unk00);
+            result = TESSoulGem_GetSoulLevelValue(soul);
             soulLevel = result;
             if (result == 0xFFFFFFFF)
                 goto fallback;

@@ -166,8 +166,8 @@ extern "C" uint64_t hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefau
 extern "C" char* hkbBehaviorGraph_getNodeClone_ce660(char* a, char* b);  // 140ace660
 extern "C" unsigned long long hkbBehaviorGraph_getGlobalTransitionData(char* a);  // 140ace8d0
 extern "C" int hkbBindable_copyVariablesToMembers(hkbStateMachine* self, void* arg, bool only);  // 140adba30
-extern "C" uint64_t hkbStateMachine_getStateIndex(hkbStateMachine* a1, int a2, uint64_t a3);  // 140af4a30
-extern "C" void hkbStateMachine_findBestTransitions(hkbStateMachine* self, char* p2, int p3, int p4, unsigned int p5, char p6, char p7, void* p8, long long* p9, Out16* p10);  // 140af5a90
+extern "C" uint64_t hkbStateMachine_getStateIndex(hkbStateMachine* self, int index, uint64_t a3);  // 140af4a30
+extern "C" void hkbStateMachine_findBestTransitions(hkbStateMachine* self, char* p2, int p3, int p4, unsigned int toStateId, char ignoreEvents, char ignoreToState, void* p8, long long* p9, Out16* p10);  // 140af5a90
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 
 extern "C" unsigned int DAT_14325a844;

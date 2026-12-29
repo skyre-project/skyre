@@ -74,7 +74,7 @@ extern "C" unsigned long long* GASStringManager_CreateConstStringNode(char* pool
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" unsigned char* GASValue_ctor_0baa0(unsigned char* self, long long* src);  // 140d0baa0
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
-extern "C" void** GASCFunctionObject_ctor_16100(void** a1, void** a2, char* a3, void* a4);  // 140d16100
+extern "C" void** GASCFunctionObject_ctor_16100(void** self, void** stringContext, char* protoObj, void* func);  // 140d16100
 extern "C" unsigned long long GASGlobalContext_GetPrototype(char* self, int key);  // 140d27de0
 
 namespace {
@@ -89,20 +89,20 @@ __forceinline void release_ref(char* p) {
 }
 }  // namespace
 
-extern "C" void sub_140d13360(GASPrototypeBase* a1, GASObject* a2, void** a3, void** a4, GASPropFlags* a5) {
+extern "C" void sub_140d13360(GASPrototypeBase* a1, GASObject* a2, void** stringContext /* src: GUESS (medium) */, void** tbl /* src: GUESS (medium) */, GASPropFlags* flag /* src: GUESS (medium) */) {
     (void)(void*)a1;
-    Struct_140d13360_holder* holder = (Struct_140d13360_holder*)GASGlobalContext_GetPrototype((char*)*a3, 7);
+    Struct_140d13360_holder* holder = (Struct_140d13360_holder*)GASGlobalContext_GetPrototype((char*)*stringContext, 7);
     if (holder)
         holder->unk10 = (holder->unk10 + 1u) & 0x8fffffffu;
 
-    if (*a4) {
-        Struct_140d13360_cur* cur = (Struct_140d13360_cur*)a4;
+    if (*tbl) {
+        Struct_140d13360_cur* cur = (Struct_140d13360_cur*)tbl;
         size_t idx = 0;
         do {
-            void* heap = ((Struct_140d13360_a3*)(*a3))->unk520;
+            void* heap = ((Struct_140d13360_a3*)(*stringContext))->unk520;
             typedef void** (*AllocFn)(void*, size_t, size_t);
             void** mem = (*(AllocFn*)(*(char**)heap + 0x50))(heap, 0x70, 0);
-            char* fnObj = mem ? (char*)GASCFunctionObject_ctor_16100(mem, a3, (char*)holder, cur->unk08) : nullptr;
+            char* fnObj = mem ? (char*)GASCFunctionObject_ctor_16100(mem, stringContext, (char*)holder, cur->unk08) : nullptr;
 
             FuncWrap wrap;
             wrap.flags = 0;
@@ -118,14 +118,14 @@ extern "C" void sub_140d13360(GASPrototypeBase* a1, GASObject* a2, void** a3, vo
                 ++len;
             } while (name[len] != 0);
 
-            char* pool = ((Struct_140d13360_a3*)(*a3))->unk4F8;
+            char* pool = ((Struct_140d13360_a3*)(*stringContext))->unk4F8;
             Obj* strNode = (Obj*)GASStringManager_CreateConstStringNode(pool, name, len, 0);
             Obj* strSlot = strNode;
             ++((Struct_140d13360_strNode*)strNode)->unk10;
 
             void* target = &a2->objectInterfaceVtable;
             typedef void (*SetMemberFn)(void*, void**, Obj**, unsigned char*, void*);
-            (*(SetMemberFn*)(*(char**)target + 0x50))(target, a3, &strSlot, val, a5);
+            (*(SetMemberFn*)(*(char**)target + 0x50))(target, stringContext, &strSlot, val, flag);
 
             Obj* s = strSlot;
             if (((Struct_140d13360_s*)s)->unk10 += -1, ((Struct_140d13360_s*)s)->unk10 == 0)
@@ -140,7 +140,7 @@ extern "C" void sub_140d13360(GASPrototypeBase* a1, GASObject* a2, void** a3, vo
                 release_ref(wrap.p1);
 
             ++idx;
-            cur = &((Struct_140d13360_cur*)a4)[idx];
+            cur = &((Struct_140d13360_cur*)tbl)[idx];
         } while (cur->unk00);
     }
 

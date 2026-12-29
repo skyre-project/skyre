@@ -13,7 +13,7 @@ struct Struct_141458e60_a1 {
 static_assert(sizeof(Struct_141458e60_a1) == 0x18, "Struct_141458e60_a1 layout");
 }
 
-extern "C" void FixedString_Append_58f90(long long* a1, long long a2);  // 141458f90
+extern "C" void FixedString_Append_58f90(long long* self, long long text);  // 141458f90
 extern "C" void bnet_FixedVector_bnet_CustomData_Entry_128_push_back(void* a1, void* a2);  // 141459d00
 extern "C" long long DAT_143356368;
 extern "C" void (*DAT_143356370)(long long);

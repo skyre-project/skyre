@@ -93,10 +93,10 @@ static_assert(sizeof(Struct_140d99c20_o) == 0x10, "Struct_140d99c20_o layout");
 extern "C" char DAT_143275ae0[];  // GMemory global heap pointer
 extern "C" char vtbl_141a2f218[];  // filter-list object vtable
 
-extern "C" int GFxASCharacter_GetStandardMemberConstant(long long* a1, long long* a2);  // 140d35390
+extern "C" int GFxASCharacter_GetStandardMemberConstant(long long* self, long long* newname);  // 140d35390
 extern "C" void* GASValue_ctor_0b700(char* dst, char* src);  // 140d0b700
 extern "C" void* GFxEditTextCharacter_GetTextFieldASObject(char* self);  // 140d94160
-extern "C" unsigned char GASObject_InvokeWatchpoint(long long* a1, char* a2, long long* a3, char* a4, char* a5);  // 140d135f0
+extern "C" unsigned char GASObject_InvokeWatchpoint(long long* self, char* environment, long long* prop, char* newVal, char* resultVal);  // 140d135f0
 extern "C" void GASValue_assign(char* dst, char* src);  // 140d0be80
 extern "C" void GASValue_dtor(char* v);  // 140d0be30
 extern "C" bool GASValue_ToBool(char* v, char* env);  // 140d0dde0
@@ -105,28 +105,28 @@ extern "C" double GASValue_ToNumber(char* v, char* env);  // 140d0e090
 extern "C" unsigned int GASValue_ToUInt32(char* v, char* env);  // 140d0eff0
 extern "C" char* GASValue_ToObject(char* v, char* env);  // 140d0e3b0
 extern "C" long long* GASValue_ToStringImpl(char* v, long long* out, long long env, int base, char noMeta);  // 140d0ead0
-extern "C" long long* GASValue_ToStringVersioned(char* v, long long* out, long long env, unsigned long long a4);  // 140d0ef80
+extern "C" long long* GASValue_ToStringVersioned(char* v, long long* out, long long env, unsigned long long version);  // 140d0ef80
 extern "C" bool Scaleform_GFx_NumberUtil_IsNaN(double d);  // 140d0d400
 extern "C" void GASStringNode_ReleaseNode(char* s);  // 140d0a7e0
 extern "C" void GASString_ResolveLowercase_Impl(char* s);  // 140d0aa20
 extern "C" char* GASStringManager_CreateConstStringNode(char* pool, const char* str, size_t len, unsigned flags);  // 140d09b20
 extern "C" char* GASStringManager_CreateStringNode_09c80(long long pool, char* str);  // 140d09c80
 extern "C" void** GString_ctor_fc860(void** out, const char* str);  // 140cfc860
-extern "C" unsigned long long* GFxValue_ctor_fcc30(unsigned long long* a1, unsigned long long a2);  // 140cfcc30
+extern "C" unsigned long long* GFxValue_ctor_fcc30(unsigned long long* pair, unsigned long long value);  // 140cfcc30
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* o);  // 140cf6c80
 extern "C" void GRefCountImplCore_dtor_f3100(char* o);  // 140cf3100
 extern "C" unsigned int GFxCharacter_GetVersion(char* self);  // 140d35710
-extern "C" void GFxEditTextCharacter_ResetBlink(char* self, long long a2, long long a3);  // 140d991e0
+extern "C" void GFxEditTextCharacter_ResetBlink(char* self, long long enable, long long a3);  // 140d991e0
 extern "C" void GFxTextDocView_SetTextFormat(char* self, char* obj, unsigned long long key, long long adj);  // 140e50030
-extern "C" void* GFxTextFormat_assign(void* a1, void* a2);  // 140d8e400
+extern "C" void* GFxTextFormat_assign(void* self, void* src);  // 140d8e400
 extern "C" void GFxStyledText_SetDefaultTextFormat_45180(void* self, void* src);  // 140e45180
 extern "C" void GFxTextFormat_dtor(char* self);  // 140d403b0
-extern "C" long long GArrayDataBase_dtor_8df00(char* a1);  // 140d8df00
+extern "C" long long GArrayDataBase_dtor_8df00(char* self);  // 140d8df00
 extern "C" void GFxEditTextCharacter_CollectUrlZones(char* self);  // 140d8fef0
 extern "C" void GFxEditTextCharacter_UpdateUrlStyles(char* self);  // 140d9e360
 extern "C" long long GFxEditTextCharacter_UpdateAutosizeSettings(char* self);  // 140d9e190
 extern "C" char GFxEditTextCharacter_UpdateTextFromVariable(char* self);  // 140d9e210
-extern "C" char GFxASCharacter_ModifyOptimizedPlayListLocal(char* self, char* a2);  // 140d8be70
+extern "C" char GFxASCharacter_ModifyOptimizedPlayListLocal(char* self, char* movieRoot);  // 140d8be70
 extern "C" char* GFxEditTextCharacter_CreateEditorKit(char* self);  // 140d90620
 extern "C" unsigned char GFxTextDocView_SetWordWrap(char* tf);  // 140e50300
 extern "C" unsigned char GDocView_ClearWordWrap(char* tf);  // 140e48b10
@@ -138,9 +138,9 @@ extern "C" long long GArrayBase_GArrayData_GPoint_GAllocatorLH_GArrayDefaultPoli
 extern "C" long long GArrayData_GPoint_GAllocatorLH_GArrayDefaultPolicy_PushBack(char* vec, char* elem);  // 140d98220
 extern "C" void* GFxEditTextCharacter_SetDirtyFlag(char* self);  // 140d994f0
 extern "C" char GFxEditTextCharacter_ParseRestrict(char* self, char** s);  // 140d96610
-extern "C" long long GFxTextEditorKit_InvalidateSelectionColors(char* a1);  // 140e52240
+extern "C" long long GFxTextEditorKit_InvalidateSelectionColors(char* self);  // 140e52240
 extern "C" unsigned long long GASGlobalContext_GetPrototype(char* self, int key);  // 140d27de0
-extern "C" char GFxTextFilter_LoadFilterDesc(char* a1, char* a2);  // 140e02ee0
+extern "C" char GFxTextFilter_LoadFilterDesc(char* self, char* filter);  // 140e02ee0
 extern "C" char GFxASCharacter_SetMember(long long* a1, long long a2, long long* a3, char* a4, long long a5);  // 140d37740
 extern "C" void* crt_memcpy(void* dst, const void* src, size_t n);  // 1415a97ec: memcpy
 extern "C" float crt_fmodf(float x, float y);  // 1415a988e: fmodf
@@ -267,12 +267,12 @@ void setFilters(char* self, char* a2, char* val) {
 }
 }  // namespace
 
-extern "C" char sub_140d99c20(GFxEditTextCharacter* a1, GASEnvironment* a2, GASString* a3, GASValue* a4, GASPropFlags* a5) {
+extern "C" char sub_140d99c20(GFxEditTextCharacter* a1, GASEnvironment* a2, GASString* a3, GASValue* src /* src: GUESS (medium) */, GASPropFlags* a5) {
     char* self = (char*)a1 - 0x98;
     long long arg5 = (long long)a5;
     u32 id = GFxASCharacter_GetStandardMemberConstant((long long*)self, (long long*)a3);
     alignas(16) char val[0x20];
-    GASValue_ctor_0b700(val, (char*)a4);
+    GASValue_ctor_0b700(val, (char*)src);
     if (id > 0x15 && a2 && GFxEditTextCharacter_GetTextFieldASObject(self)) {
         char* t = F<char*>(a1, 0x110);
         if (F<i64>(t, 0x58)) {
@@ -282,7 +282,7 @@ extern "C" char sub_140d99c20(GFxEditTextCharacter* a1, GASEnvironment* a2, GASS
             GASValue_dtor(tmp);
         }
     }
-    if (((bool (*)(char*, u32, char*, i64))vfn(self, 0x238))(self, id, (char*)a4, 0)) goto ret1;
+    if (((bool (*)(char*, u32, char*, i64))vfn(self, 0x238))(self, id, (char*)src, 0)) goto ret1;
 
     switch (id) {
     case 0x19:

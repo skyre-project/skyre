@@ -72,12 +72,12 @@ struct Ret13 {
 };
 }
 
-extern "C" long long sub_1412ba6e0(long long* a1, Struct_1412ba6e0_a2* object /* src: GUESS (low) */) {
+extern "C" long long sub_1412ba6e0(long long* menu /* src: GUESS (low) */, Struct_1412ba6e0_a2* object /* src: GUESS (low) */) {
     long long result = -1;
     if (BSPlatform_BSBethesdaPlatform_IsAvailable((char*)g_pBSPlatform_BSBethesdaPlatform)) {
         Frame f;
         Ret13 guard = {f.v13};
-        f.v29 = *a1;
+        f.v29 = *menu;
         f.v17[0] = bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_bnet_Telemetry_Eve;
         f.v15 = (void***)f.v17;
         f.v16 = DestroyObject_bd5c0;

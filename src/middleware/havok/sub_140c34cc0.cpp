@@ -125,6 +125,7 @@ extern "C" int hkBvTreeAgent3_calcAabbAndQueryTree(unsigned long long a, unsigne
 extern "C" void hkAgent1nMachine_Process(void* a, void* b, long long c, long long d, long long e);  // 140c9df80
 extern "C" void hkLifoAllocator_slowBlockFree(void* self, long long n, unsigned int m);  // 140aa3430
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" __int64 sub_140c34cc0(hkBvTreeAgent3* self /* src: GUESS (medium) */, hkpAgent3ProcessInput* agent3ProcessInput, Struct_140c34cc0_a3* agentData /* src: GUESS (medium) */, __int64 unusedArg3 /* src: GUESS (low) */, clib::hkVector4f* a5) {
     Struct_140c34cc0_Value* Value = (Struct_140c34cc0_Value*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140c34cc0_v8* unk08 = (Struct_140c34cc0_v8*)Value->unk08;
@@ -142,9 +143,9 @@ extern "C" __int64 sub_140c34cc0(hkBvTreeAgent3* self /* src: GUESS (medium) */,
         current = (long long)hkLifoAllocator_allocateFromNewSlab((Lifo*)memoryRouter, 0x2000);
     else
         *(long long*)&memoryRouter->stack.cur = newCurrent;
-    unsigned long long v24[8];
-    hkTransform_setInverse(v24, &self->unk30);
-    int numShapeKeys = hkBvTreeAgent3_calcAabbAndQueryTree((unsigned long long)self->unk00, (unsigned long long)self->unk08, v24, &self->unk80,
+    unsigned long long bFromA[8];
+    hkTransform_setInverse(bFromA, &self->unk30);
+    int numShapeKeys = hkBvTreeAgent3_calcAabbAndQueryTree((unsigned long long)self->unk00, (unsigned long long)self->unk08, bFromA, &self->unk80,
                                                            (unsigned long long)self->unk18, 0, current, 0x800);
     hkpShape* Q = *(hkpShape**)self->unk08;
     long long v15 = (long long)Q->getContainer();

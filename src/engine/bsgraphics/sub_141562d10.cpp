@@ -8,7 +8,7 @@
 // Opaque_141562d10_recordPtr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141562d10_recordPtr;
 
-extern "C" unsigned int* BSGraphics_Renderer_CreateVertexShaderFromStream(char* a1, BSIStream* a2);  // 14100fc10
+extern "C" unsigned int* BSGraphics_Renderer_CreateVertexShaderFromStream(char* a1, BSIStream* stream);  // 14100fc10
 extern "C" void* BSTScatterTable_Insert_634d0(char* a, int* b, void** c, char* d);  // 1415634d0
 extern "C" unsigned int DAT_14369a278;
 extern "C" char DAT_143331f40[];

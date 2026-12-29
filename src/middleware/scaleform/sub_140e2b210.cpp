@@ -3,10 +3,10 @@
 #include "types/GFxSwfPathData__PathsIterator.h"
 extern "C" void GFxSwfPathData_PathsIterator_ReadNext(char* self);  // 140e2a5f0
 
-extern "C" void sub_140e2b210(GFxSwfPathData__PathsIterator* a1) {
-    if ((char)a1->Record != 1) {
+extern "C" void sub_140e2b210(GFxSwfPathData__PathsIterator* self /* src: GUESS (medium) */) {
+    if ((char)self->Record != 1) {
         do {
-            GFxSwfPathData_PathsIterator_ReadNext((char*)a1);
-        } while ((char)a1->Record == 3);
+            GFxSwfPathData_PathsIterator_ReadNext((char*)self);
+        } while ((char)self->Record == 3);
     }
 }

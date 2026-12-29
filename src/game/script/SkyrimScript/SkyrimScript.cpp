@@ -126,8 +126,8 @@ static __forceinline const clib::BSFixedString* NoneName() {
 extern "C" unsigned int BGSNumericIDIndex_func(void* p);  // 140632cc0
 extern "C" void* BGSStoryEventManager_func();  // 14036dc90
 extern "C" unsigned BGSStoryEventManager_FindEntryIndex(char** p, unsigned idx, int key);  // 140533280
-extern "C" void* StoryEventArguments_ctor(void* a1, StoryEventPayload* a2, void** a3, char* a4, char* a5, char* a6, char* a7);  // 1409d26f0
-extern "C" void* BGSStoryEventArgs_ctor_d2800(void* a1, StoryEventPayload* a2, void** a3, char* a4, char* a5, char* a6, char* a7);  // 1409d2800
+extern "C" void* StoryEventArguments_ctor(void* self, StoryEventPayload* a2, void** a3, char* a4, char* a5, char* a6, char* a7);  // 1409d26f0
+extern "C" void* BGSStoryEventArgs_ctor_d2800(void* self, StoryEventPayload* eventData, void** a3, char* keyA, char* keyB, char* keyC, char* keyD);  // 1409d2800
 extern "C" void BSScript_IFunctionArguments_dtor(void** a);  // 141496cd0
 extern "C" void BSFixedString_Release_On_ada40();  // 1417ada40
 extern "C" void BSFixedString_Release_On_ada50();  // 1417ada50
@@ -681,7 +681,7 @@ static_assert(sizeof(Struct_140a1a0f0_showHelpFunc) == 0x58, "Struct_140a1a0f0_s
 struct Opaque_140a19ff0_sink;
 struct Opaque_140a19ff0_reserved;
 extern "C" void Papyrus_Message_Show();  // 140a19850
-extern "C" void Papyrus_Message_ShowAsHelpMessage(BSScript__Internal__VirtualMachine* a1, Opaque_140a19ff0_reserved* a2, BGSMessage* a3, Opaque_140a19ff0_sink* a4, float a5, float a6, int a7);
+extern "C" void Papyrus_Message_ShowAsHelpMessage(BSScript__Internal__VirtualMachine* a1, Opaque_140a19ff0_reserved* a2, BGSMessage* owner, Opaque_140a19ff0_sink* sink, float a5, float a6, int a7);
 extern "C" void sub_140a1b010(char* a, char* b, char* c, char* d);
 extern "C" void* vtbl_14199b7b8[];
 extern "C" void* vtbl_14199b878[];
@@ -795,7 +795,7 @@ struct Struct_140a22a80_skillFunc {
 };
 static_assert(sizeof(Struct_140a22a80_skillFunc) == 0x58, "Struct_140a22a80_skillFunc layout");
 }
-extern "C" char Papyrus_MagicEffect_GetAssociatedSkill(BSScript__Internal__VirtualMachine* a1, unsigned a2, EffectSetting* a3);  // 140a229b0
+extern "C" char Papyrus_MagicEffect_GetAssociatedSkill(BSScript__Internal__VirtualMachine* self, unsigned a2, EffectSetting* source);  // 140a229b0
 extern "C" char vtbl_14199e4d8[];
 extern "C" char vtbl_14199e598[];
 extern "C" char str_14199e650[];
@@ -1097,7 +1097,7 @@ static_assert(sizeof(Struct_140a3ba00_obj) == 0x58, "Struct_140a3ba00_obj layout
 extern "C" char str_141812e50[];
 extern "C" char vtbl_1419a6238[];
 extern "C" char vtbl_1419a62f8[];
-extern "C" void Papyrus_LeveledItem_AddForm(BSScript__Internal__VirtualMachine* a1, unsigned a2, char* a3, TESForm* a4, unsigned short a5, short a6);  // 140a3b920
+extern "C" void Papyrus_LeveledItem_AddForm(BSScript__Internal__VirtualMachine* self, unsigned a2, char* list, TESForm* form, unsigned short a5, short a6);  // 140a3b920
 extern "C" void sub_140a3be00(char* a, char* b, char* c);
 namespace {
 // Struct_140a3c310_revert: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -1132,7 +1132,7 @@ struct Struct_140a3c310_addForm {
 };
 static_assert(sizeof(Struct_140a3c310_addForm) == 0x58, "Struct_140a3c310_addForm layout");
 }
-extern "C" void Papyrus_LeveledSpell_AddForm(char* a1, unsigned int a2, TESLevSpell* a3, TESForm* a4, unsigned short a5);  // 140a3c230
+extern "C" void Papyrus_LeveledSpell_AddForm(char* list, unsigned int a2, TESLevSpell* owner, TESForm* form, unsigned short a5);  // 140a3c230
 extern "C" void sub_140a3c6f0(char* a, char* b, char* c);
 extern "C" void* vtbl_1419a6500[];
 extern "C" void* vtbl_1419a65c0[];
@@ -1230,7 +1230,7 @@ struct OwnerLock {
 };
 }
 extern "C" long long BSScript_NativeFunction2_ctor_5e330(void* p, char* a, char* b, void* fn, long long* self);  // 140a5e330
-extern "C" void Papyrus_Weapon_Fire(BSScript__Internal__VirtualMachine* a1, unsigned a2, char* a3, char* a4, TESAmmo* a5);  // 140a5e190
+extern "C" void Papyrus_Weapon_Fire(BSScript__Internal__VirtualMachine* a1, unsigned a2, char* weapon, char* source, TESAmmo* ammo);  // 140a5e190
 extern "C" char DAT_14185b0c8[];
 extern "C" char DAT_141802f8c[];
 namespace {
@@ -1341,19 +1341,19 @@ struct Opaque_140a65630_unused;
 // Opaque_140a65580_reserved: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140a65580_reserved;
 struct Opaque_140a654d0_ctx;
-extern "C" char Papyrus_Utility_GameTimeToString(BSScript__Internal__VirtualMachine* a1, unsigned int a2, long long a3, float a4);  // 140a65210
+extern "C" char Papyrus_Utility_GameTimeToString(BSScript__Internal__VirtualMachine* self, unsigned int a2, long long a3, float a4);  // 140a65210
 extern "C" void Papyrus_Utility_GetCurrentRealTime();  // 140a65400
-extern "C" __int64 Papyrus_Utility_SetINIBool(BSScript__Internal__VirtualMachine* a1, unsigned int a2, void* a3, Struct_140a65420* a4, char a5);
-extern "C" long long Papyrus_Utility_SetINIFloat(BSScript__Internal__VirtualMachine* a1, unsigned a2, Opaque_140a654d0_ctx* a3, Struct_140a65420* a4, float a5);
-extern "C" long long Papyrus_Utility_SetINIInt(BSScript__Internal__VirtualMachine* a1, unsigned int a2, Opaque_140a65580_reserved* a3, Struct_140a65420* a4, int a5);
-extern "C" long long Papyrus_Utility_SetINIString(BSScript__Internal__VirtualMachine* self, unsigned int a2, Opaque_140a65630_unused* a3, Struct_140a65420* a4, unsigned long long* a5);
+extern "C" __int64 Papyrus_Utility_SetINIBool(BSScript__Internal__VirtualMachine* self, unsigned int a2, void* unusedArg, Struct_140a65420* a4, char value);
+extern "C" long long Papyrus_Utility_SetINIFloat(BSScript__Internal__VirtualMachine* self, unsigned a2, Opaque_140a654d0_ctx* a3, Struct_140a65420* settingName, float value);
+extern "C" long long Papyrus_Utility_SetINIInt(BSScript__Internal__VirtualMachine* a1, unsigned int a2, Opaque_140a65580_reserved* a3, Struct_140a65420* settingNamePtr, int value);
+extern "C" long long Papyrus_Utility_SetINIString(BSScript__Internal__VirtualMachine* self, unsigned int a2, Opaque_140a65630_unused* a3, Struct_140a65420* settingName, unsigned long long* valueOut);
 extern "C" char Papyrus_Utility_Wait(volatile signed __int32* a1, unsigned int a2, __int64 a3, float a4);  // 140a656e0
 extern "C" char Papyrus_Utility_WaitGameTime(volatile signed __int32* a1, unsigned int a2, __int64 a3, float a4);  // 140a65710
-extern "C" char Papyrus_Utility_WaitMenuMode(volatile signed __int32* a1, unsigned int a2, __int64 a3, float a4);  // 140a65740
+extern "C" char Papyrus_Utility_WaitMenuMode(volatile signed __int32* waiter, unsigned int a2, __int64 a3, float timeout);  // 140a65740
 extern "C" void Calendar_GetDaysPassedExact_On();  // 140a66820
 extern "C" void sub_140a66830();
-extern "C" float Papyrus_Utility_RandomFloat(BSScript__Internal__VirtualMachine* a1, __int64 a2, __int64 a3, float a4, float a5);  // 140a66850
-extern "C" unsigned Papyrus_Utility_RandomInt(BSScript__Internal__VirtualMachine* a1, Opaque_140a668d0_unused1* a2, Opaque_140a668d0_unused2* a3, int a4, int a5);
+extern "C" float Papyrus_Utility_RandomFloat(BSScript__Internal__VirtualMachine* a1, __int64 a2, __int64 a3, float bound_a, float bound_b);  // 140a66850
+extern "C" unsigned Papyrus_Utility_RandomInt(BSScript__Internal__VirtualMachine* a1, Opaque_140a668d0_unused1* a2, Opaque_140a668d0_unused2* a3, int minArg, int maxArg);
 extern "C" void* vtbl_14199db60[];
 extern "C" void* vtbl_14199dce0[];
 extern "C" void* vtbl_14199f9d8[];

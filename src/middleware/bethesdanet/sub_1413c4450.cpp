@@ -7,7 +7,7 @@ extern "C" void bnet_TextBuffers_Clear(void** self);  // 14128b600
 extern "C" void bnet_Request_dtor_283c0(char* self);  // 1413283c0
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" void* sub_1413c4450(void* self, char a2) {
+extern "C" void* sub_1413c4450(void* self, char flags /* src: GUESS (medium) */) {
     Struct_141328320* p = (Struct_141328320*)self;
     p->unk00 = bnet_Account_UpgradeAnonymousRequest_Base_vftable;
     void (*f)(void*) = *(void (**)(void*))(&p->unk23030);
@@ -16,7 +16,7 @@ extern "C" void* sub_1413c4450(void* self, char a2) {
     p->unk23028 = 0;
     bnet_TextBuffers_Clear((void**)&p->unk21FB8);
     bnet_Request_dtor_283c0((char*)p);
-    if ((a2 & 1) != 0)
+    if ((flags & 1) != 0)
         ((void (*)(void*, unsigned))&operator_delete_sized)(self, 0x23040);
     return self;
 }

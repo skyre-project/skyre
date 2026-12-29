@@ -151,7 +151,7 @@ extern "C" void hkReferencedObject_AddReference(char* obj);  // 140aa26b0
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" hkbCharacter* hkbCharacter_ctor_d72f0(char* self);  // 140ad72f0
 extern "C" void hkbCharacter_dtor_d7500(char* self);  // 140ad7500
-extern "C" void BSResource_EntryQueue_Push_c8620(char* base, long long p2, unsigned int p3);  // 140bc8620
+extern "C" void BSResource_EntryQueue_Push_c8620(char* base, long long node, unsigned int selector);  // 140bc8620
 extern "C" void BSResource_DecRefAndRelease(void* p);  // 140bc8780
 extern "C" void BSResourceAssetLoader_dtor(Loader* self);  // 140be14e0
 extern "C" void hkbHandlePointer_assign(Dst* dst, char** src);  // 140be24f0
@@ -159,7 +159,7 @@ extern "C" _A0x3d37f7d5__BSResourceAssetLoader* BSResourceAssetLoader_ctor_e2d50
 extern "C" void BShkbUtils_LoadCharacterOfProject(void* ctx, hkbProjectData* desc, char* dst, void** ser);  // 140be5c80
 extern "C" long long sub_140be6520(long long a1, long long a2, long long* a3, long long* a4);
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
-extern "C" bool BShkbUtils_BuildResourcePath(const char* p1, const void* p2, char* p3);  // 140ec0e50
+extern "C" bool BShkbUtils_BuildResourcePath(const char* p1, const void* src, char* p3);  // 140ec0e50
 extern "C" unsigned short SplitPathAtLastSeparator(long long src, char* p2, char* p3);  // 140ec0f70
 
 namespace {
@@ -224,12 +224,13 @@ struct ArrayObj {
 };
 }  // namespace
 
-extern "C" bool sub_140be0f20(long long a1, Struct_140be0f20_a2* a2, ArrayObj* a3) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" bool sub_140be0f20(long long path /* src: GUESS (medium) */, Struct_140be0f20_a2* a2, ArrayObj* a3) {
     bool res = false;
     FixedBuf buf1;
     FixedBuf buf2;
 
-    SplitPathAtLastSeparator(a1, buf1.buf, buf2.buf);
+    SplitPathAtLastSeparator(path, buf1.buf, buf2.buf);
 
     BSStr* arr_data = a3->data;
     if (arr_data) {
@@ -251,16 +252,16 @@ extern "C" bool sub_140be0f20(long long a1, Struct_140be0f20_a2* a2, ArrayObj* a
     hdl_dst.p = nullptr;
 
     typedef char*(__fastcall * VFunc18)(Loader*, const char*, const char*, void*);
-    hkbProjectData* v12 = (hkbProjectData*)((VFunc18)ldr1.ldr.vtbl[3])(&ldr1.ldr, buf1.c_str(), buf2.c_str(), hkbProjectDataClass);
+    hkbProjectData* desc = (hkbProjectData*)((VFunc18)ldr1.ldr.vtbl[3])(&ldr1.ldr, buf1.c_str(), buf2.c_str(), hkbProjectDataClass);
 
     if (ldr1.ldr.field58) {
         hkbHandlePointer_assign(&hdl_dst, (char**)(ldr1.ldr.field58 + 8));
         hdl = hdl_dst.p;
     }
 
-    if (ldr1.ldr.field71 && v12) {
+    if (ldr1.ldr.field71 && desc) {
         SerializerGuard ser;
-        BShkbUtils_LoadCharacterOfProject((void*)buf1.c_str(), v12, ser.data, (void**)&ldr1.ldr);
+        BShkbUtils_LoadCharacterOfProject((void*)buf1.c_str(), desc, ser.data, (void**)&ldr1.ldr);
 
         Struct_140be0f20_f50* f50 = (Struct_140be0f20_f50*)ser.field50;
         if (f50) {
@@ -268,7 +269,7 @@ extern "C" bool sub_140be0f20(long long a1, Struct_140be0f20_a2* a2, ArrayObj* a
             if (f40 && f40->unk98) {
                 LoaderGuard ldr2;
                 const char* s1 = buf1.c_str();
-                hkbProjectStringData* v16 = v12->stringData;
+                hkbProjectStringData* v16 = desc->stringData;
                 Struct_140be0f20_v17* v17 = (Struct_140be0f20_v17*)((Struct_140be0f20_unk40*)(((Struct_140be0f20_field50*)ser.field50)->unk40))->unk98;
                 if (v17) {
                     FixedBuf buf3;

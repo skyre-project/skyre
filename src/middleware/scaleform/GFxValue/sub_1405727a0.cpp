@@ -141,12 +141,12 @@ struct CtorVtbl {
 };
 }
 
-extern "C" void sub_1405727a0(Struct_1405727a0_a1* object /* src: GUESS (low) */, unsigned a2) {
+extern "C" void sub_1405727a0(Struct_1405727a0_a1* object /* src: GUESS (low) */, unsigned code /* src: GUESS (medium) */) {
     TextHolder text;
     text.p = 0;
     text.len = 0;
-    BSString_Set_0d710(&text, BSPlatform_BSBethesdaPlatform_GetBNetResultString(a2), 0);
-    unsigned shownMenuErrorCode = GetShownMenuErrorCode(a2);
+    BSString_Set_0d710(&text, BSPlatform_BSBethesdaPlatform_GetBNetResultString(code), 0);
+    unsigned shownMenuErrorCode = GetShownMenuErrorCode(code);
     BSString_Set_0d710(&text, BSPlatform_BSBethesdaPlatform_GetBNetResultString(shownMenuErrorCode), 0);
     object->unkFD = 0;
     sub_1405f3ce0(g_pRequester);

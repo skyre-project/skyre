@@ -5,7 +5,7 @@ extern "C" void hkpCollisionDispatcher_registerAgent3(void*, void*, int, int);  
 extern "C" void sub_140c2fbb0();
 extern "C" void hkPredGskfAgent3_process();  // 140c2fc10
 extern "C" void hkPredGskAgent3_sepNormal();  // 140c2f850
-extern "C" unsigned char* hkPredGskAgent3_cleanup(char* a1, unsigned char* a2, void* a3, void* a4);  // 140c2f990
+extern "C" unsigned char* hkPredGskAgent3_cleanup(char* a1, unsigned char* a2, void* simpleConstraintContactMgr, void* simulationIsland);  // 140c2f990
 extern "C" void hkpGskManifold_findPointByKey();  // 140c2fa00
 extern "C" void hkPredGskAgent3_commitPotential();  // 140c2fa40
 extern "C" void hkPredGskAgent3_createZombie();  // 140c2fa90

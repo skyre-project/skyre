@@ -50,7 +50,7 @@ struct Wrap {
 };
 }
 
-extern "C" void sub_1413d4330(Struct_1413d4330_param_1* param_1, void* param_2) {
+extern "C" void sub_1413d4330(Struct_1413d4330_param_1* param_1, void* text /* src: GUESS (medium) */) {
     Str s;
     s.a8 = 0;
     s.n98 = 0;
@@ -60,7 +60,7 @@ extern "C" void sub_1413d4330(Struct_1413d4330_param_1* param_1, void* param_2) 
 
     unsigned long long n = bnet_StringLength(str_DoubleQuote);
     FixedString_Append_d4d20(&s, str_DoubleQuote, n);
-    FixedString_Append_d4c70(&s, param_2);
+    FixedString_Append_d4c70(&s, text);
     n = bnet_StringLength(str_DoubleQuote);
     FixedString_Append_d4d20(&s, str_DoubleQuote, n);
 

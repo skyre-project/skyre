@@ -31,7 +31,7 @@ extern "C" void* RTDynamicCast_a97da(void* p, long, void* from, void* to, int); 
 extern "C" char DAT_1420ee670[];
 extern "C" char DAT_1420ee698[];
 extern "C" char DAT_1420ed808[];
-extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer* buf /* src: GUESS (medium) */, const void* src, unsigned n, unsigned a4, unsigned a5);  // 140639f00
+extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer* buf /* src: GUESS (medium) */, const void* src, unsigned n, unsigned elementSize, unsigned a5);  // 140639f00
 extern "C" char DAT_1418c4700[];
 extern "C" char DAT_1418c5518[];
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100

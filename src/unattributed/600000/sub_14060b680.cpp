@@ -2,7 +2,7 @@
 // sub_14060b680: destructor for container with three BSTArray members
 #include <stdint.h>
 
-extern "C" void ClearContentFileEntries(void* a1);  // 14060ca70
+extern "C" void ClearContentFileEntries(void* array);  // 14060ca70
 extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor();  // 140ce0f30

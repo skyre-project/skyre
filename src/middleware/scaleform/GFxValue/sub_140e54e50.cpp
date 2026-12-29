@@ -43,10 +43,10 @@ static_assert(sizeof(Struct_140e54e50_v4) == 0x10, "Struct_140e54e50_v4 layout")
 struct Obj;
 extern "C" bool GASFnCall_CheckThisPtr(void** self, int id);  // 140d0c840
 extern "C" void GASFnCall_ThisPtrError(char* a, char* b, unsigned long long, void*);  // 140d0dd80
-extern "C" void* GASValue_ctor_0b700(char* p1, char* p2);  // 140d0b700
+extern "C" void* GASValue_ctor_0b700(char* dst, char* src);  // 140d0b700
 extern "C" char* GASFnCall_Arg(void** self, int idx);  // 140d0c7f0
 extern "C" long long* GASValue_ToStringImpl(char* v, long long* out, long long ctx, int base, char noMeta);  // 140d0ead0
-extern "C" bool GFxTextStyleManager_ParseCSS(void* a1, char* a2, __int64 a3);  // 140e36d80
+extern "C" bool GFxTextStyleManager_ParseCSS(void* self, char* buffer, __int64 length);  // 140e36d80
 extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" void GASValue_dtor(char* a);  // 140d0be30

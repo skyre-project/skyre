@@ -139,18 +139,18 @@ extern "C" void BSTArrayHeapAllocator_Deallocate(clib::BSTArray<void>* arrayHold
 struct ExtraDataList;
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 extern "C" char PatrolActorPackageData_ClearReservedPatrolRef(PatrolActorPackageData* self);  // 1407bcda0
-extern "C" unsigned* BSPointerHandleManager_GetHandle(unsigned* param_1, TESObjectREFR* param_2);  // 14017e4b0
-extern "C" unsigned char PatrolActorPackageData_BuildReferenceArray(char* a1, int* a2, unsigned char a3);  // 1407bcbc0
-extern "C" unsigned char PatrolActorPackageData_SetCurrentReference(char* a1, int a2, unsigned char a3);  // 1407bce20
-extern "C" void PatrolActorPackageData_StartAtNearestPoint(char* a1, char* a2, unsigned char a3, unsigned char a4);  // 1407bcf70
+extern "C" unsigned* BSPointerHandleManager_GetHandle(unsigned* outHandle, TESObjectREFR* ref);  // 14017e4b0
+extern "C" unsigned char PatrolActorPackageData_BuildReferenceArray(char* self, int* handle, unsigned char a3);  // 1407bcbc0
+extern "C" unsigned char PatrolActorPackageData_SetCurrentReference(char* self, int index, unsigned char updateRef);  // 1407bce20
+extern "C" void PatrolActorPackageData_StartAtNearestPoint(char* self, char* pos, unsigned char a3, unsigned char a4);  // 1407bcf70
 extern "C" int dword_14219E55C;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle, char** out);  // 14018ff80
 extern "C" bool ExtraDataList_GetPatrolRefCanBeUsedBy(ExtraDataList* self, Actor* filter);  // 14016e240
 extern "C" void BGSSaveGameBuffer_SaveFormID_39b00(BGSSaveGameBuffer* s, unsigned long long other, unsigned z);  // 140639b00
 extern "C" void BGSSaveGameBuffer_SaveVariableSizedValue(BGSSaveGameBuffer* buf, unsigned v);  // 140639cd0
-extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer* buf, const void* src, unsigned n, unsigned a4, unsigned a5);  // 140639f00
-extern "C" unsigned* CreateRefHandle(unsigned* param_1, long long param_2);  // 14017e640
+extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer* buf, const void* src, unsigned n, unsigned elementSize, unsigned a5);  // 140639f00
+extern "C" unsigned* CreateRefHandle(unsigned* outHandle, long long refr);  // 14017e640
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" bool BSTArray_UInt32_Resize(void* p, unsigned n);  // 1401b5890
 extern "C" void* RTDynamicCast_a97da(void*, long, void*, void*, int);  // 1415a97da

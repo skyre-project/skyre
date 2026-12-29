@@ -14,7 +14,7 @@ extern "C" void bnet_Subscription_Detach(char* self);  // 14130a840
 extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" void bnet_Buffer_Close_61830(char* self);  // 141461830
 
-extern "C" void* sub_141482bf0(Struct_14147dd00* self, char a2) {
+extern "C" void* sub_141482bf0(Struct_14147dd00* self, char flags /* src: GUESS (medium) */) {
     self->unk00 = bnet_SecureSocket_SendOp_vftable;
     self->unk18 = bnet_SecureSocket_SendOp_vftable_for_Observable;
     bnet_Subscription_Detach((char*)&self->unk18);
@@ -27,7 +27,7 @@ extern "C" void* sub_141482bf0(Struct_14147dd00* self, char a2) {
     self->unk18 = bnet_impl_Observable_AsyncOperation_vftable;
     bnet_Subscription_Detach((char*)&self->unk18);
     self->unk00 = bnet_Job_vftable;
-    if (a2 & 1)
+    if (flags & 1)
         ((void (*)(char*, unsigned int))operator_delete_sized)((char*)self, 0x10d8);
     return self;
 }

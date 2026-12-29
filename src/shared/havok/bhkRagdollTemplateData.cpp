@@ -103,7 +103,7 @@ struct Cinfo13 : CinfoBase {
 };
 
 }
-extern "C" long long NiObject_RegisterStreamables(NiObject* a1, NiStream* a2);  // 140edc7b0
+extern "C" long long NiObject_RegisterStreamables(NiObject* self, NiStream* stream);  // 140edc7b0
 extern "C" void NiObject_SaveBinary();  // 140edc7d0
 struct BSStringPool__Entry;
 extern "C" char vtbl_141a8a280[];

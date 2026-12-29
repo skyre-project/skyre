@@ -5,8 +5,8 @@
 #include <intrin.h>
 #include <stdint.h>
 
-extern "C" __int64 hkSimpleContactConstraintDataBuildJacobian(void* a1, void* a2, bool a3, __int64 a4);  // 140c243c0
-extern "C" __int64 hkpConstraintAtoms_BuildJacobian(void* a1, unsigned int a2, void* a3, __int64 a4);  // 140c1f070
+extern "C" __int64 hkSimpleContactConstraintDataBuildJacobian(void* atom, void* query, bool withBodies, __int64 elements);  // 140c243c0
+extern "C" __int64 hkpConstraintAtoms_BuildJacobian(void* atoms, unsigned int size, void* ctxIn, __int64 out);  // 140c1f070
 
 namespace {
 struct OutInfo {

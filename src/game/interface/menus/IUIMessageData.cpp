@@ -9,7 +9,7 @@
 extern "C" char DAT_1418eec18[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" bool UI_GetMenuOpen_69530(void* self, void* p2);  // 141169530
-extern "C" bool UIMessageQueue_HasMessage(char* self, void* p2, int flag);  // 14116e0d0
+extern "C" bool UIMessageQueue_HasMessage(char* self, void* key, int flag);  // 14116e0d0
 extern "C" void* DAT_14219e5c0;
 extern "C" UIMessageQueue* DAT_1421a05c0;
 extern "C" InterfaceStrings* DAT_1421a05c8;  // class: InterfaceStrings (src: COMMONLIB InterfaceStrings::Singleton; layout checked against the original constructor)

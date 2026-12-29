@@ -37,9 +37,9 @@ __int64 IPathBuilderTracker::Error(void* fmt /* src: GUESS (medium) */, ...) {
 
 // sub_141204500  name: IPathBuilderTracker::MessageWithPathingLocation  // src: FO4_PDB (IPathBuilderTracker::MessageWithPathingLocation, exact hash of the masked bytes, unique on both sides)
 // sub_141204500: variadic vtable thunk, calls vtbl[1](this, a2, 0, a3, &va)
-long long IPathBuilderTracker::MessageWithPathingLocation(long long arg1 /* src: GUESS (low) */, long long arg2 /* src: GUESS (low) */, ...) {
+long long IPathBuilderTracker::MessageWithPathingLocation(long long loc /* src: GUESS (low) */, long long msg /* src: GUESS (low) */, ...) {
     SKD_FN(141204500);
     NullPathBuilderTracker* self /* src: GUESS (medium) */ = (NullPathBuilderTracker*)this;
-    Opaque_141204500_va* va = (Opaque_141204500_va*)((char*)&arg2 + sizeof(long long));  // src: GUESS (high) first variadic slot after arg2
-    return ((long long (*)(void*, long long, long long, long long, char**))(*(NullPathBuilderTracker_vtbl**)(self))->TrackMessageWithPathingLocation)(self, arg1, 0, arg2, (char**)&va);
+    Opaque_141204500_va* va = (Opaque_141204500_va*)((char*)&msg + sizeof(long long));  // src: GUESS (high) first variadic slot after msg
+    return ((long long (*)(void*, long long, long long, long long, char**))(*(NullPathBuilderTracker_vtbl**)(self))->TrackMessageWithPathingLocation)(self, loc, 0, msg, (char**)&va);
 }

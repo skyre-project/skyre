@@ -4,7 +4,7 @@
 #include "types/GMemoryHeap.h"
 #include "types/GRefCountWeakSupportImpl.h"
 #include "global_names.h"  // global names
-extern "C" GRefCountWeakSupportImpl* sub_140cf3170(GRefCountWeakSupportImpl* a1, char a2);
+extern "C" GRefCountWeakSupportImpl* sub_140cf3170(GRefCountWeakSupportImpl* self, char flags);
 extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" char DAT_141a23568[];
 extern "C" char DAT_1418ef390[];

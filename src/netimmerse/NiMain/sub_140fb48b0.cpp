@@ -2,7 +2,7 @@
 #include "types/NiRefObject.h"
 #include <intrin.h>
 // sub_140fb48b0: vector-style array release with optional size-prefixed free (flag bit 1 = free, bit 2 = dtor-iterate).
-extern "C" long long NiPointerRelease_b5fc0(void* a1);  // 1402b5fc0
+extern "C" long long NiPointerRelease_b5fc0(void* smartPtr);  // 1402b5fc0
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 extern "C" void operator_delete_array_sized(void* block, unsigned long long size);  // 1415a7f50

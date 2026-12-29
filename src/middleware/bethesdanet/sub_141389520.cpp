@@ -33,11 +33,11 @@ extern "C" void bnet_DeleteObject_ede90(void* p);  // 1412ede90
 extern "C" void* bnet_Network_StartRequest(char* self, void* out, void* arg);  // 1413485b0
 extern "C" void* (*DAT_143356368)(unsigned int);
 
-extern "C" void* sub_141389520(void* a1, void** a2, void** a3) {
-    void* token = sub_141308af0(*a2);
+extern "C" void* sub_141389520(void* a1, void** user /* src: GUESS (low) */, void** onResult /* src: GUESS (low) */) {
+    void* token = sub_141308af0(*user);
     Ref a;
     Ref b;
-    void* copy = (*(void* (**)(void*, void*))((char*)*a3 + 0x18))(a3, &b.p);
+    void* copy = (*(void* (**)(void*, void*))((char*)*onResult + 0x18))(onResult, &b.p);
     void* v7 = g_bnet_ModDetails_dtor_pItem(0x23048);
     a.p = bnet_SessionResumeRequest_ctor(v7, token, copy);
     a.rel = bnet_DeleteObject_ede90;
@@ -49,7 +49,7 @@ extern "C" void* sub_141389520(void* a1, void** a2, void** a3) {
     if (b.rel)
         b.rel(b.p);
     b.p = 0;
-    RC* o = (RC*)a2[1];
+    RC* o = (RC*)user[1];
     if (o) {
         if (_InterlockedExchangeAdd(&o->strong, -1) == 1) {
             ((void (*)(RC*))o->vt[0])(o);

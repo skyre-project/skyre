@@ -5,8 +5,8 @@
 #include "types/hkpRigidBody.h"
 extern "C" void hkpRigidBody_updateBroadphaseAndResetCollisionInformationOfWarpedBody(void* self);  // 140b4dcd0
 
-extern "C" void sub_140b4cf20(hkpRigidBody* self, clib::hkQuaternionf* a2) {
+extern "C" void sub_140b4cf20(hkpRigidBody* self, clib::hkQuaternionf* transform /* src: GUESS (medium) */) {
     hkpMotion* sub = &self->motion;
-    sub->setTransform(a2);  // retail forwards rdx untouched
+    sub->setTransform(transform);  // retail forwards rdx untouched
     hkpRigidBody_updateBroadphaseAndResetCollisionInformationOfWarpedBody(self);
 }

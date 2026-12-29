@@ -49,21 +49,21 @@ static_assert(sizeof(Struct_1410f5070_a3) == 0x10, "Struct_1410f5070_a3 layout")
 extern "C" void hkArrayUtil_reserve(void* alloc, void* arr, int count, int elemSize);  // 140aa36f0
 extern "C" char DAT_1420bce08[];
 
-extern "C" void sub_1410f5070(hkgpConvexHull* a1, int a2, Struct_1410f5070_a3* a3) {
+extern "C" void sub_1410f5070(hkgpConvexHull* a1, int a2, Struct_1410f5070_a3* positions /* src: GUESS (low) */) {
     Struct_1410f4540* p = (Struct_1410f4540*)a1->data;
-    long long base = a3->unk08;
+    long long base = positions->unk08;
     int add = p->unk30;
-    int cap = a3->unk0C & 0x3FFFFFFF;
+    int cap = positions->unk0C & 0x3FFFFFFF;
     int need = (int)base + add;
     if (!a2) {
         if (cap < need) {
             int d = 2 * cap;
             if (need < d) need = d;
-            hkArrayUtil_reserve(hkContainerHeapAllocator_s_alloc, a3, need, 0x10);
+            hkArrayUtil_reserve(hkContainerHeapAllocator_s_alloc, positions, need, 0x10);
         }
-        a3->unk08 += add;
+        positions->unk08 += add;
         Struct_1410f5070_node* node = (Struct_1410f5070_node*)p->unk28;
-        char* o = (char*)(a3->unk00)[base].unk00;
+        char* o = (char*)(positions->unk00)[base].unk00;
         for (; node; node = (Struct_1410f5070_node*)*(char**)node) {
             char* d = o;
             o += 0x10;
@@ -73,11 +73,11 @@ extern "C" void sub_1410f5070(hkgpConvexHull* a1, int a2, Struct_1410f5070_a3* a
         if (cap < need) {
             int d = 2 * cap;
             if (need < d) need = d;
-            hkArrayUtil_reserve(hkContainerHeapAllocator_s_alloc, a3, need, 0x10);
+            hkArrayUtil_reserve(hkContainerHeapAllocator_s_alloc, positions, need, 0x10);
         }
-        a3->unk08 += add;
+        positions->unk08 += add;
         Struct_1410f5070_node* node = (Struct_1410f5070_node*)p->unk28;
-        char* o = (char*)(a3->unk00)[base].unk00;
+        char* o = (char*)(positions->unk00)[base].unk00;
         for (; node; node = (Struct_1410f5070_node*)*(char**)node) {
             char* d = o;
             o += 0x10;

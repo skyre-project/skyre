@@ -51,9 +51,9 @@ extern "C" char* GASFnCall_Arg(char* self, unsigned int idx);  // 140d0c7f0
 extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
 extern "C" long long* GASValue_ToFunction(char* src, long long* dst, long long ctx);  // 140d0df40
 extern "C" long long* GASValue_ToStringImpl(char* v, long long* out, long long ctx, int base, char noMeta);  // 140d0ead0
-extern "C" void GASEnvironment_LogScriptError(char* a1, const char* a2, ...);  // 140d2b910
-extern "C" char GASGlobalContext_RegisterClassA(char* a1, char* a2, long long* a3, long long a4);  // 140d2d4c0
-extern "C" char GASGlobalContext_UnregisterClass(char* a1, char* a2, void* a3);  // 140d2f110
+extern "C" void GASEnvironment_LogScriptError(char* self, const char* pfmt, ...);  // 140d2b910
+extern "C" char GASGlobalContext_RegisterClassA(char* self, char* a2, long long* a3, long long orig);  // 140d2d4c0
+extern "C" char GASGlobalContext_UnregisterClass(char* self, char* strings, void* name);  // 140d2f110
 extern "C" char DAT_141a28338[];
 extern "C" char DAT_141a28370[];
 

@@ -55,12 +55,12 @@ struct Temp58 {
 }
 
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
-extern "C" unsigned int* BSPlatform_ContentId_ctor_5b430(unsigned int* a1, const char* a2);  // 14125b430
+extern "C" unsigned int* BSPlatform_ContentId_ctor_5b430(unsigned int* self, const char* text);  // 14125b430
 extern "C" int FormatString_27190(void* a, const char* fmt, ...);  // 140127190
 extern "C" int* BSPlatform_ContentId_assign(int* dst, int* src);  // 14058ef50
 extern "C" void BSPlatform_ContentId_dtor(char* self);  // 14125ad10
 extern "C" void bnet_DownloadInfo_dtor(void** a1);  // 141293d90
-extern "C" bool sub_141296820(void* a1, void* a2, const char* a3, void* a4, void* a5, void* a6);
+extern "C" bool sub_141296820(void* self, void* files, const char* contentIdText, void* newest, void* versionText, void* found);
 
 extern "C" char DAT_141b58020;
 extern "C" char str_141ad3e28[];
@@ -111,7 +111,7 @@ struct Block8d8 {
 };
 }
 
-extern "C" void sub_141294d80(Struct_141294d80_a1* a1, Struct_141294d80_a2* a2) {
+extern "C" void sub_141294d80(Struct_141294d80_a1* self /* src: GUESS (medium) */, Struct_141294d80_a2* a2) {
     Block8d8 blk;
 
     uint64_t p0 = a2->unkAB38;
@@ -128,24 +128,24 @@ extern "C" void sub_141294d80(Struct_141294d80_a1* a1, Struct_141294d80_a2* a2) 
         s_id = (char*)&a2->unk20;
     }
 
-    if (sub_141296820(a1, &span, s_id, &a1->unk40, &a1->unk58, &blk)) {
+    if (sub_141296820(self, &span, s_id, &self->unk40, &self->unk58, &blk)) {
         const char* p2 = (blk.s2_cap != blk.s2_ptr) ? blk.s2_ptr : blk.s2_buf;
-        BSString_Set_0d710((BSStr*)&a1->unkA0, p2, 0);
+        BSString_Set_0d710((BSStr*)&self->unkA0, p2, 0);
 
         const char* p1 = ((char*)blk.s1_cap.m128i_u64[0] != blk.s1_ptr) ? blk.s1_ptr : blk.s1_buf;
-        BSString_Set_0d710((BSStr*)&a1->unk90, p1, 0);
+        BSString_Set_0d710((BSStr*)&self->unk90, p1, 0);
 
         const char* p0_str = ((char*)blk.s0_cap.m128i_u64[0] != blk.s0_ptr) ? blk.s0_ptr : blk.s0_buf;
-        BSString_Set_0d710((BSStr*)&a1->unk80, p0_str, 0);
+        BSString_Set_0d710((BSStr*)&self->unk80, p0_str, 0);
 
-        a1->unk68 = blk.f8d0;
+        self->unk68 = blk.f8d0;
 
-        const char* suf = a1->unk48;
+        const char* suf = self->unk48;
         if (!suf) {
             suf = &str_Empty_19;
         }
         const char* p0_fmt = ((char*)blk.s0_cap.m128i_u64[0] != blk.s0_ptr) ? blk.s0_ptr : blk.s0_buf;
-        FormatString_27190(&a1->unk08, str_ckm, p0_fmt, suf);
+        FormatString_27190(&self->unk08, str_ckm, p0_fmt, suf);
     }
 
     const char* s_id2 = a2->unk00;
@@ -155,12 +155,12 @@ extern "C" void sub_141294d80(Struct_141294d80_a1* a1, Struct_141294d80_a2* a2) 
     {
         Temp58 tmp;
         unsigned int* r = BSPlatform_ContentId_ctor_5b430((unsigned int*)&tmp, s_id2);
-        BSPlatform_ContentId_assign((int*)&a1->unk18, (int*)r);
+        BSPlatform_ContentId_assign((int*)&self->unk18, (int*)r);
     }
 
     const char* s_tail = a2->unk660;
     if ((const char*)a2->unk670 == s_tail) {
         s_tail = (char*)&a2->unk680;
     }
-    BSString_Set_0d710((BSStr*)&a1->unk70, s_tail, 0);
+    BSString_Set_0d710((BSStr*)&self->unk70, s_tail, 0);
 }

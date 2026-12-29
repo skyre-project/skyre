@@ -132,23 +132,23 @@ extern "C" char* TESObjectREFR_GetInventoryChanges(char* a);  // 14022b2c0
 extern "C" void InventoryChanges_SetFavorite(Owner* self, SrcRecord* src, void* obj);  // 1402374c0
 extern "C" unsigned int TESObjectREFR_GetRaceShieldBipedObject(char* a);  // 1402e5ba0
 extern "C" void* GFxValue_ctor_75550(char* self);  // 140575550
-extern "C" unsigned GFxValue_Release(char* a1);  // 140575960
-extern "C" void AIProcess_Update3DModel_Impl(AIProcess* self, long long* param_2);  // 1406f6720
+extern "C" unsigned GFxValue_Release(char* self);  // 140575960
+extern "C" void AIProcess_Update3DModel_Impl(AIProcess* self, long long* actor);  // 1406f6720
 extern "C" void AIProcess_Set3DUpdateFlag(char* a, char* b);  // 140724600
-extern "C" unsigned long long AIProcess_GetUpdate3DModelFlag(char* a1);  // 140724680
-extern "C" void sub_1407416b0(char* a1);
-extern "C" void ItemList_ClearItems(char* a1);  // 140904f70
-extern "C" void* ItemList_GetSelectedEntry(ItemList* a1);  // 140905370
-extern "C" bool Inventory3DManager_ToggleItemZoom(char* a1);  // 14093e2a0
-extern "C" bool InventoryListUtils_CanFavorite(void* a1);  // 140940f50
-extern "C" bool ItemMenu_InvokeSelectCategory(void* a1, double a2);  // 140942370
-extern "C" double GetItemCategoryIndex(void* a1);  // 140942450
-extern "C" void InventoryMenu_SetCategoriesList(char* a1);  // 140945050
-extern "C" void InventoryMenu_RestoreSavedIndices(char* a1);  // 140945e20
-extern "C" void* ItemCard_ctor(char* a1, void** a2);  // 140947110
-extern "C" void* PlayerInfoUpdater_ctor(MenuItemEntry* a1, void** a2);  // 140966cc0
+extern "C" unsigned long long AIProcess_GetUpdate3DModelFlag(char* self);  // 140724680
+extern "C" void sub_1407416b0(char* self);
+extern "C" void ItemList_ClearItems(char* self);  // 140904f70
+extern "C" void* ItemList_GetSelectedEntry(ItemList* self);  // 140905370
+extern "C" bool Inventory3DManager_ToggleItemZoom(char* self);  // 14093e2a0
+extern "C" bool InventoryListUtils_CanFavorite(void* object);  // 140940f50
+extern "C" bool ItemMenu_InvokeSelectCategory(void* a1, double category);  // 140942370
+extern "C" double GetItemCategoryIndex(void* filterName);  // 140942450
+extern "C" void InventoryMenu_SetCategoriesList(char* self);  // 140945050
+extern "C" void InventoryMenu_RestoreSavedIndices(char* self);  // 140945e20
+extern "C" void* ItemCard_ctor(char* outRec, void** srcRef);  // 140947110
+extern "C" void* PlayerInfoUpdater_ctor(MenuItemEntry* self, void** a2);  // 140966cc0
 extern "C" void TutorialMenu_OpenTutorialMenu(int a1);  // 140987240
-extern "C" void Menu_SendUserEvent(void* a1, unsigned char a2);  // 14098e7b0
+extern "C" void Menu_SendUserEvent(void* a1, unsigned char flag);  // 14098e7b0
 extern "C" void SendHUDMessage_ShowHUDMessage(const char* text, void* ctx, bool dedupe);  // 140991a30
 extern "C" void UIUtils_PlayMenuSound_920a0(void* arg);  // 1409920a0
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
@@ -161,7 +161,7 @@ extern "C" long RefCountImpl_AddRef(char* self);  // 140cf31e0
 extern "C" bool GFxValue_ObjectInterface_GetMember(void** ctx, VObj* obj, void* x, char* var, bool flag);  // 140cf5a40
 extern "C" void GFxValue_ObjectInterface_ObjectAddRef(void* unused, char* tag, int* obj);  // 140cf6830
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
-extern "C" __int64 IMenu_ProcessMessage(IMenu* self, char* a2);  // 14116ede0
+extern "C" __int64 IMenu_ProcessMessage(IMenu* self, char* message);  // 14116ede0
 extern "C" long long FxValue_AssignAndInvokeCall(void* ctx, int* val, Provider* prov);  // 14117a9d0
 extern "C" void operator_delete_sized(__int64 aw1, unsigned long long size);  // 1415a743c
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c

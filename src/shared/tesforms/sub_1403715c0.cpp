@@ -32,7 +32,7 @@ extern "C" BSExtraData* BaseExtraList_GetComponentByTypeId(char* self, int id); 
 extern "C" unsigned* ExtraDataList_GetContainerReferenceHandle(void* a, unsigned* out);  // 140164c80
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
 extern "C" unsigned long long TESObjectREFR_GetInventoryChanges(char* a);  // 14022b2c0
-extern "C" bool InventoryChanges_RemoveReference(long long** self, TESObjectREFR* obj, long long arg3, char flag);  // 140230cc0
+extern "C" bool InventoryChanges_RemoveReference(long long** self, TESObjectREFR* obj, long long forceMode, char flag);  // 140230cc0
 extern "C" bool TESObjectREFR_GetRefPersists(char* a);  // 1402e4ac0
 extern "C" bool TESObjectREFR_GetPermanentlyPersistent(char* a);  // 1402e4b10
 extern "C" TESWorldSpace* TESObjectREFR_GetWorldSpace(void** self);  // 1402f3e00

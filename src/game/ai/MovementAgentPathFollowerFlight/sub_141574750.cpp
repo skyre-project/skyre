@@ -3,7 +3,7 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 
-extern "C" long long MovementAgentPathFollowerFlight_EvaluateBezierPoint(void* a1, void* a2, float a3);  // 141574590
+extern "C" long long MovementAgentPathFollowerFlight_EvaluateBezierPoint(void* a1, void* out, float a3);  // 141574590
 extern "C" float DAT_141b5be28;
 
 namespace {

@@ -55,7 +55,7 @@ extern "C" void* BSScript_NF_util_NativeFunctionBase_ctor(void* self, const char
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 extern "C" void Papyrus_ImageSpaceModifier_Apply();  // 140a3a510
 extern "C" void Papyrus_ImageSpaceModifier_ApplyCrossFade();  // 140a3a530
-extern "C" long long* Papyrus_ImageSpaceModifier_PopTo(BSScript__Internal__VirtualMachine* a1, long long a2, ImageSpaceModifierInstanceForm* a3, TESImageSpaceModifier* a4, float a5);  // 140a3a550
+extern "C" long long* Papyrus_ImageSpaceModifier_PopTo(BSScript__Internal__VirtualMachine* a1, long long a2, ImageSpaceModifierInstanceForm* stopForm, TESImageSpaceModifier* triggerForm, float a5);  // 140a3a550
 extern "C" void sub_140a3a580(char* a, char* b, char* c);
 extern "C" void Papyrus_ImageSpaceModifier_RemoveCrossFade();  // 140a3abe0
 extern "C" MemoryManager DAT_14369a810;

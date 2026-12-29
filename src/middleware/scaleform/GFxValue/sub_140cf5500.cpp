@@ -51,7 +51,7 @@ extern "C" void GFxMatrix2D_SetIdentity(void* p);  // 140d03aa0
 extern "C" void GFxASCharacter_GetGeomData(void* obj, void* out);  // 140d33ab0
 extern "C" float GFxCharacter_GetPerspectiveFOV(void* obj, char flag);  // 140d34010
 extern "C" GMatrix3D* GFxCharacter_GetView3D(void* obj, char flag);  // 140d35730
-extern "C" GMatrix3D* GFxCharacter_GetPerspective3D(char* a1, char a2);  // 140d33fa0
+extern "C" GMatrix3D* GFxCharacter_GetPerspective3D(char* self, char checkAncestors);  // 140d33fa0
 extern "C" void crt_security_check_cookie(unsigned long long cookie);  // 1415a89e0
 extern "C" char DAT_14183f3d0[];
 

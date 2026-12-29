@@ -33,7 +33,7 @@ extern "C" void crt_Init_thread_footer(void* guard);
 extern "C" void crt_Init_thread_header(void* guard);
 extern "C" void sub_14174c560(void);
 struct Opaque_1403cdeb0_questStatus;
-extern "C" long long sub_1403e0040(BSTEventSource* a1, void* a2);
+extern "C" long long sub_1403e0040(BSTEventSource* self, void* a2);
 extern "C" long long ListenerSet_Remove_e0cc0(long long, long long);
 
 // sub_1403cdf10  name: QuestStatus::NotifyOfQuestStatus  // src: LE_MAP (?NotifyOfQuestStatus@QuestStatus@@YAXPBVTESQuest@@W4Status@1@@Z, best candidate within its source file (tools: small pool), confidence: medium: score 8.0, 4.6 above the next one)

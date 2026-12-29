@@ -13,7 +13,7 @@ static_assert(sizeof(Struct_141482f50_a1) == 0x10, "Struct_141482f50_a1 layout")
 }
 extern "C" void* (*DAT_143356368)(unsigned long long);
 extern "C" char DAT_141b21068[];
-extern "C" void* bnet_DeleteObject_5d000(void* a1);  // 14145d000
+extern "C" void* bnet_DeleteObject_5d000(void* callable);  // 14145d000
 extern "C" void sub_14147e120(char* a);
 
 extern "C" void** sub_141482f50(Struct_141482f50_a1* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */) {

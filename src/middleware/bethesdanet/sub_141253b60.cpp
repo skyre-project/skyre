@@ -29,7 +29,7 @@ struct Frame {
 };
 }
 
-extern "C" long long sub_141253b60(Struct_141253b60_a1* self /* src: GUESS (medium) */, unsigned int a2, Struct_141253b60_a3* object /* src: GUESS (low) */) {
+extern "C" long long sub_141253b60(Struct_141253b60_a1* self /* src: GUESS (medium) */, unsigned int kind /* src: GUESS (medium) */, Struct_141253b60_a3* object /* src: GUESS (low) */) {
     long long result = -1;
     if (*(char*)&self->unk09) {
         void* unk38 = self->unk38;
@@ -41,7 +41,7 @@ extern "C" long long sub_141253b60(Struct_141253b60_a1* self /* src: GUESS (medi
                 f.v12 = (*(long long (**)(void*, void*))(*(char**)callable))(callable, f.v11);
                 unk38 = self->unk38;
             }
-            result = bnet_Account_VerifyLink(unk38, a2, f.v11);
+            result = bnet_Account_VerifyLink(unk38, kind, f.v11);
         }
     }
     void* function = object->unk38;

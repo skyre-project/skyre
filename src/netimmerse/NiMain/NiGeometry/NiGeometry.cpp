@@ -171,7 +171,7 @@ extern "C" NiGeometry* NiGeometry_dtor_0cab0(NiGeometry* self /* src: GUESS (hig
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" BSTriShape* BSTriShape_ctor_f2200(__int64 a1, __int64 a2, __int64 a3, short a4, short a5);  // 140ef2200
+extern "C" BSTriShape* BSTriShape_ctor_f2200(__int64 self, __int64 a2, __int64 a3, short vertexCount, short triangleCount);  // 140ef2200
 extern "C" unsigned long long NiTriShapeData_GetTriList(char* a);  // 140f17860
 extern "C" void NiPSysMeshEmitter_AddGeometryEmitter(void* dst, void* src);  // 140fb3540
 extern "C" void ConvertFloatToHalfStream(void* dst, unsigned int dstStride, const void* src, unsigned int srcStride, unsigned long long count);  // 14101bd20
@@ -326,19 +326,19 @@ static_assert(sizeof(Struct_14101b070_node) == 0x150, "Struct_14101b070_node lay
 }
 extern "C" char DAT_1420cef10[];
 extern "C" BSEffectShaderProperty* BSEffectShaderProperty_ctor(char* self);  // 141529a00
-extern "C" BSEffectShaderMaterial* BSEffectShaderMaterial_ctor(void* a1);  // 1415560a0
-extern "C" void BSEffectShaderMaterial_dtor_56130(void** a1);  // 141556130
-extern "C" unsigned long long BSDynamicTriShape_LockDynamicDataForRead(BSDynamicTriShape* p1);  // 140efd6b0
-extern "C" BSTriShape* BSTriShape_ctor_f2250(void* a1);  // 140ef2250
+extern "C" BSEffectShaderMaterial* BSEffectShaderMaterial_ctor(void* self);  // 1415560a0
+extern "C" void BSEffectShaderMaterial_dtor_56130(void** self);  // 141556130
+extern "C" unsigned long long BSDynamicTriShape_LockDynamicDataForRead(BSDynamicTriShape* self);  // 140efd6b0
+extern "C" BSTriShape* BSTriShape_ctor_f2250(void* self);  // 140ef2250
 extern "C" void BSDynamicTriShape_UpdateDynamicPositions(BSDynamicTriShape* s, long long p2, char flag);  // 140efd7c0
 extern "C" unsigned BSDynamicTriShape_Unlock(BSDynamicTriShape* self);  // 140efd710
 extern "C" unsigned sub_14101bd00(char* a);
 extern "C" char* sub_140ff6730(char* a, char* b);
 extern "C" unsigned BSSubIndexTriShape_ResetSegmentTable(char* self);  // 140ff6780
-extern "C" void* BSDynamicTriShape_ctor_fd540(BSDynamicTriShape* self, unsigned long long a2, unsigned a3, unsigned a4, unsigned a5);  // 140efd540
-extern "C" long long BuildSkinPartitionVertexBuffer(BSLODTriShape* a1, long long a2);  // 14101ab30
-extern "C" void BSSubIndexTriShape_SetSegment(char* a1, unsigned a2, unsigned a3, unsigned a4, unsigned char a5, unsigned char a6);  // 140ff66c0
-extern "C" char* sub_141018210(int a1, unsigned a2, const Opaque_141018210_srcData* a3, unsigned a4, long long a5, long long a6, long long a7, long long a8, long long a9, long long a10, long long a11, long long a12, long long a13, long long a14, long long a15, long long a16);
+extern "C" void* BSDynamicTriShape_ctor_fd540(BSDynamicTriShape* self, unsigned long long a2, unsigned vertexCount, unsigned triangleCount, unsigned dynamicDataSize);  // 140efd540
+extern "C" long long BuildSkinPartitionVertexBuffer(BSLODTriShape* self_, long long extraAttr);  // 14101ab30
+extern "C" void BSSubIndexTriShape_SetSegment(char* self, unsigned idx, unsigned a3, unsigned a4, unsigned char a5, unsigned char a6);  // 140ff66c0
+extern "C" char* sub_141018210(int a1, unsigned a2, const Opaque_141018210_srcData* srcData, unsigned vertexCount, long long a5, long long a6, long long a7, long long a8, long long a9, long long a10, long long a11, long long a12, long long a13, long long a14, long long a15, long long a16);
 extern "C" char* BSTriShape_CreateFromVertexData(unsigned a1, int a2, const void* a3, unsigned a4, long long a5, long long a6,
                                                  long long a7, long long a8, long long a9, long long a10, long long a11, long long a12, long long a13,
                                                  long long a14, long long a15, long long a16);

@@ -73,7 +73,7 @@ extern "C" void BGSLocalizedString_ctor(void* p);  // 14020d030
 extern "C" void BSFixedString_assign_b11e0(void* dst, char* src);  // 140eb11e0
 extern "C" const char* SkipIDTagPrefix(void* p);  // 14020d100
 extern "C" void BSFixedString_Release(void* p);  // 140eb1100
-extern "C" void* DialogueResponse_ctor(void* mem, TESTopic* a3, TESTopicInfo* a20, char* a5, long long item);  // 1405ed020
+extern "C" void* DialogueResponse_ctor(void* mem, TESTopic* a3, TESTopicInfo* topicInfo, char* refr, long long item);  // 1405ed020
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* DAT_14209ded0;
 extern "C" unsigned DAT_14209deb4;

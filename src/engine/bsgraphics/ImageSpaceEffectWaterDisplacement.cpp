@@ -85,16 +85,16 @@ struct Shared {
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" void NiObjectNET_SetName(void* a, void* b);  // 140eeac80
-extern "C" unsigned BSGraphics_State_FlushDeferredState(char a1);  // 141010de0
+extern "C" unsigned BSGraphics_State_FlushDeferredState(char keepOnly400);  // 141010de0
 extern "C" void BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(void* a1, unsigned int a2, unsigned int a3, unsigned int a4, char a5);  // 141015670
-extern "C" void* BSTriShape_Create(int a1, const void* a2, unsigned a3, long long a4, long long a5, long long a6, long long a7, long long a8, long long a9, long long a10, long long a11, int* a12, long long a13, long long a14, long long a15);  // 141017bb0
-extern "C" void ImageSpaceShaderParam_SetVertexConstant(void* a1, unsigned int a2, float a3, float a4, float a5, float a6);  // 14152b0e0
-extern "C" void ImageSpaceShaderParam_SetPixelConstant_2b170(ImageSpaceShaderParam* a1, unsigned int a2, float a3, float a4, float a5, float a6);  // 14152b170
-extern "C" void ImageSpaceEffect_SetEffectTexture(ImageSpaceEffect* a1, unsigned int a2, void* a3, unsigned int a4);  // 141554640
-extern "C" __int64 ReleaseRefCountedSlot_54ed0(volatile long** a1);  // 141554ed0
+extern "C" void* BSTriShape_Create(int triangleCount, const void* indices, unsigned vertexCount, long long positions, long long firstTexCoords, long long secondTexCoords, long long normals, long long tangents, long long bitangents, long long colors, long long boneWeights, int* boneIndices, long long extra0, long long extra1, long long extra2);  // 141017bb0
+extern "C" void ImageSpaceShaderParam_SetVertexConstant(void* self, unsigned int index, float a3, float a4, float a5, float a6);  // 14152b0e0
+extern "C" void ImageSpaceShaderParam_SetPixelConstant_2b170(ImageSpaceShaderParam* self, unsigned int index, float a3, float a4, float a5, float a6);  // 14152b170
+extern "C" void ImageSpaceEffect_SetEffectTexture(ImageSpaceEffect* self, unsigned int index, void* entry, unsigned int a4);  // 141554640
+extern "C" __int64 ReleaseRefCountedSlot_54ed0(volatile long** refSlot);  // 141554ed0
 extern "C" void ImageSpaceTexture_SetTextureRenderTarget(void* self, int a2);  // 141554f40
 extern "C" unsigned int sub_1415550b0(char* a);
-extern "C" void* ImageSpaceTextureRef_assign(void* a1, void* a2);  // 1415552e0
+extern "C" void* ImageSpaceTextureRef_assign(void* self, void* src);  // 1415552e0
 extern "C" __m128 DAT_1417eab80;
 extern "C" __m128 DAT_14181fe60;
 extern "C" __m128 DAT_141865ba0;

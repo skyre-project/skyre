@@ -182,27 +182,27 @@ extern "C" bool TESFile_ReadData(char* s, void* dst, unsigned n);  // 1401cdd10
 extern "C" void TESFileChunkBuffer_dtor(void** p) noexcept;  // 1401cec10
 extern "C" void BGSDestructibleObjectForm_LoadChunk(char* self, TESFile* rec);  // 1401d2790
 extern "C" unsigned* BGSKeywordForm_Load(char* self, TESFile* s);  // 1401d87b0
-extern "C" void TESForm_LoadData(char* form, TESFile* rec, char* a3, unsigned short a4);  // 1401e37d0
+extern "C" void TESForm_LoadData(char* form, TESFile* rec, char* dst, unsigned short dstMax);  // 1401e37d0
 extern "C" unsigned int TESForm_SetInitialized(char* a, char* b);  // 1401e60b0
 extern "C" void TESForm_LoadForm(char* a, char* b);  // 1401e6900
 extern "C" void TESFullName_LoadFullNameChunk(char* self, TESFile* rec);  // 1401e83d0
 extern "C" void TESActorBaseData_SetFactionRank(char* self, void* key, unsigned char val);  // 1401dd700
 extern "C" char* ContainerItemExtra_ctor(char* a);  // 140155d10
-extern "C" bool ContainerItemExtra_Load(char* a1, TESFile* a2);  // 140155d30
+extern "C" bool ContainerItemExtra_Load(char* self, TESFile* file);  // 140155d30
 extern "C" void BSTArrayHeapAllocator_ctor(void* p);  // 140ce0cb0
-extern "C" long long sub_1403c61a0(TESNPC* self, void* a2);
+extern "C" long long sub_1403c61a0(TESNPC* self, void* ptr);
 extern "C" void TESAIForm_Append_AiPackages(char* a, unsigned long long id);  // 1401dee90
 extern "C" void* sub_1403bb6e0(char* dst, const char* src);
-extern "C" char CreatureSounds_LoadCreatureSound(char* a1, TESFile* a2, unsigned a3);  // 1403aeea0
+extern "C" char CreatureSounds_LoadCreatureSound(char* self, TESFile* stream, unsigned a3);  // 1403aeea0
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" long long TESFile_ReadUInt32_46260(TESFile* file, unsigned* out);  // 140146260
-extern "C" void* TESContainer_AddObject(char* a1, unsigned int* a2);  // 1401e0610
+extern "C" void* TESContainer_AddObject(char* self, unsigned int* record);  // 1401e0610
 extern "C" long long BGSLocalizedString_LoadChunk(char* out, TESFile* file);  // 14020d450
-extern "C" long long BGSAttackDataForm_Load(long long a1, TESForm* a2, TESFile* a3);  // 1401d1b50
-extern "C" char TESSpellList_AddSpell_f1ab0(void* a1, void* a2);  // 1401f1ab0
-extern "C" char BGSPerkRankArray_Load(char* a1, TESFile* a2);  // 1401db1d0
-extern "C" void TESAIForm_SetAIData(char* self, unsigned char* p2);  // 1401dec00
-extern "C" unsigned long long BGSOverridePackCollection_LoadOverridePack(unsigned long long* a1, char* a2);  // 1401dab60
+extern "C" long long BGSAttackDataForm_Load(long long self, TESForm* apOwner, TESFile* apFile);  // 1401d1b50
+extern "C" char TESSpellList_AddSpell_f1ab0(void* self, void* form);  // 1401f1ab0
+extern "C" char BGSPerkRankArray_Load(char* self, TESFile* file);  // 1401db1d0
+extern "C" void TESAIForm_SetAIData(char* self, unsigned char* pAIData);  // 1401dec00
+extern "C" unsigned long long BGSOverridePackCollection_LoadOverridePack(unsigned long long* self, char* a2);  // 1401dab60
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(unsigned long long* out, unsigned long long size, unsigned long long align);  // 140cddf40
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(unsigned long long* pp);  // 140cddfd0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
@@ -386,11 +386,11 @@ struct ScrapArr {
 };
 using ScrapArray = ScrapArr;
 }
-extern "C" void BGSAttackDataForm_SetAttackDataMap(void* a1, void* a2);  // 1401d1d50
-extern "C" void TESActorBaseData_SetFlagBit(char* self, unsigned int p2, char p3, char p4);  // 1401dd2c0
+extern "C" void BGSAttackDataForm_SetAttackDataMap(void* self, void* next);  // 1401d1d50
+extern "C" void TESActorBaseData_SetFlagBit(char* self, unsigned int flagMask, char setValue, char p4);  // 1401dd2c0
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
-extern "C" long long TESActorBase_Reset3DForLoadedActors(TESNPC* a1, unsigned char a2);  // 1403b06b0
-extern "C" void TESNPC_SwitchRace(void* a1, void* a2);  // 1403be3c0
+extern "C" long long TESActorBase_Reset3DForLoadedActors(TESNPC* self, unsigned char a2);  // 1403b06b0
+extern "C" void TESNPC_SwitchRace(void* self, void* newRace);  // 1403be3c0
 extern "C" void TESNPC_ClearHead(TESNPC* key);  // 1403c14a0
 extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 extern "C" bool BSScrapArrayAllocator_Allocate(ScrapArr* a, int count, int elemSize);  // 140ce1010
@@ -540,7 +540,7 @@ extern "C" void BSFaceGenModelMeshData_dtor(char* self);  // 140434e90
 extern "C" char* BSFaceGenModel_ctor_34f80(BSFaceGenModel* a);  // 140434f80
 extern "C" void BSFaceGenUtils_LoadFaceGenMorphData(BSFaceGenModelMeshData* self, const char* name, char flag);  // 14043b210
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
-extern "C" unsigned long long NiObjectNET_AddExtraData_ead40(long long param_1, long long* param_2);  // 140eead40
+extern "C" unsigned long long NiObjectNET_AddExtraData_ead40(long long self, long long* node);  // 140eead40
 extern "C" NiExtraData* NiExtraData_ctor_f9aa0(char* self, void* name);  // 140ef9aa0
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
@@ -718,7 +718,7 @@ struct Struct_1403c62f0_node {
 };
 static_assert(sizeof(Struct_1403c62f0_node) == 0x208, "Struct_1403c62f0_node layout");
 }
-extern "C" long long sub_1403af760(char* a1, BSAnimationGraphEvent* a2);
+extern "C" long long sub_1403af760(char* table, BSAnimationGraphEvent* typeKey);
 extern "C" unsigned char TESPackage_QualifyAsCurrentPackage(void*, Actor*);  // 14049d800
 extern "C" void BGSPerkRankArray_dtor_db0c0(void*);  // 1401db0c0
 extern "C" void BGSAttackDataForm_dtor_d1a10(void*);  // 1401d1a10
@@ -735,7 +735,7 @@ extern "C" char DAT_1417e1430[];
 struct SStr;
 extern "C" bool BSString_Assign_9ebc0(char* self, const char* src, unsigned int want);  // 14019ebc0
 extern "C" const char* TESModel_GetModel_eb3f0(TESForm* form);  // 1401eb3f0
-extern "C" Struct_140be0b90* BSString_Append_bacf0(char* p1, const char* p2);  // 1403bacf0
+extern "C" Struct_140be0b90* BSString_Append_bacf0(char* self, const char* src);  // 1403bacf0
 extern "C" void TESNPC_GetBehaviorGraphName(TESNPC* self, char** out);  // 1403be2e0
 extern "C" long long BSFixedString_length(char* const* self);  // 140eb1380
 extern "C" bool SplitPathExtension(const char* path, SStr* out1, SStr* out2);  // 140ec10e0
@@ -797,8 +797,8 @@ struct IAllocatorFunctor_1403bf7f0;
 struct ScrapArray;
 extern "C" bool BGSHeadPart_GetMustHeadPartBeUnique(int a1);  // 140390a50
 extern "C" void TESNPC_ClearHeadParts_c5850(TESNPC* self);  // 1403c5850
-extern "C" void TESNPC_CopyHeadPartsFrom(TESNPC* param_1, void* param_2, unsigned long long param_3, void* param_4, void* param_5);  // 1403c5960
-extern "C" bool TESRace_GetHasDefaultHeadPart(void* a1, int a2, const BGSHeadPart* a3);  // 1403e6c80
+extern "C" void TESNPC_CopyHeadPartsFrom(TESNPC* self, void* srcEntries, unsigned long long count, void* arrayData, void* arrayCount);  // 1403c5960
+extern "C" bool TESRace_GetHasDefaultHeadPart(void* self, int sex, const BGSHeadPart* headPart);  // 1403e6c80
 extern "C" bool BSTArrayBase_InsertUninitialized(void* count, void* alloc, void* data, unsigned int cap, unsigned int index, int elem);  // 140ce0ab0
 namespace {
 

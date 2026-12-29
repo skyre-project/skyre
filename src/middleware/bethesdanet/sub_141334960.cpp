@@ -25,9 +25,9 @@ extern "C" void** BSAsyncRequestBase_ctor(void** self, void*);  // 1412b1fc0
 extern "C" char DAT_141ad1848[];
 
 // BSAsyncRequest move-ctor: base ctor, vtable, steal/relocate source's pending handle at +0x38.
-extern "C" void** sub_141334960(BSAsyncRequest* self, void* a2, Struct_141334960_src* src) {
+extern "C" void** sub_141334960(BSAsyncRequest* self, void* operation /* src: GUESS (low) */, Struct_141334960_src* src) {
     try {
-        BSAsyncRequestBase_ctor((void**)self, a2);
+        BSAsyncRequestBase_ctor((void**)self, operation);
         *(void**)self = BSPlatform_BSAsyncRequest_std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_BSTArray_BSPlatform_BSU;
         Struct_141334960_d* d = (Struct_141334960_d*)&self->unk48;
         d->unk38 = 0;

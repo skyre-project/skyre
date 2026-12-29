@@ -22,12 +22,12 @@ struct Guard {
 };
 }
 
-extern "C" void* bnet_std_Functional_ctor_b31a0(void* out, void** in, void* a3, void* a4);  // 1413b31a0
+extern "C" void* bnet_std_Functional_ctor_b31a0(void* out, void** in, void* buffer, void* room);  // 1413b31a0
 
-extern "C" void* sub_1413b3ee0(Struct_1413b3ee0_a1* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, void* a3, void* a4) {
+extern "C" void* sub_1413b3ee0(Struct_1413b3ee0_a1* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, void* buffer /* src: GUESS (medium) */, void* room /* src: GUESS (medium) */) {
     void* unk08 = self->unk08;
     Guard g;
-    void** r = (void**)bnet_std_Functional_ctor_b31a0(&g, &unk08, a3, a4);
+    void** r = (void**)bnet_std_Functional_ctor_b31a0(&g, &unk08, buffer, room);
     out[0] = r[0];
     out[1] = r[1];
     r[0] = 0;

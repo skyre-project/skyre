@@ -19,7 +19,7 @@ static_assert(sizeof(Struct_140452e90_self) == 0x18, "Struct_140452e90_self layo
 }
 
 extern "C" bool BSTArrayBase_InsertUninitialized(void* count, void* alloc, void* data, unsigned int cap, unsigned int index, int elem);  // 140ce0ab0
-extern "C" long long BSTArray_ConstructItems(void* a1, unsigned int a2, unsigned int a3, const ObjectListItem* a4);
+extern "C" long long BSTArray_ConstructItems(void* listBase, unsigned int startIndex, unsigned int count, const ObjectListItem* src);
 extern "C" char DAT_1417e16e8[];
 
 namespace {

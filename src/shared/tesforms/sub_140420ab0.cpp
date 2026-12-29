@@ -4,7 +4,7 @@
 #include <intrin.h>
 #include "global_names.h"  // global names
 
-extern "C" __m128 GamePlayFormulas_GetMovementSpeedBase(long long a1, float a2, long long a3, char a4);  // 140420980
+extern "C" __m128 GamePlayFormulas_GetMovementSpeedBase(long long self, float a2, long long a3, char applyScale);  // 140420980
 extern "C" float DAT_1420aa490;
 
 extern "C" __m128 sub_140420ab0(InventoryChanges* ctx /* src: GUESS (low) */, float value /* src: GUESS (low) */, long long extra /* src: GUESS (low) */, char flag /* src: GUESS (low) */) {

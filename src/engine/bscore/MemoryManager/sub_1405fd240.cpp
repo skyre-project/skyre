@@ -23,7 +23,7 @@ struct IAllocatorFunctor {
 
 extern "C" void FreeBlockAndNull(void* pp);  // 14010d6a0
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
-extern "C" long long BNETRequestList_AppendCancelled(void* a1, void* a2, void* a3);  // 1405fccb0
+extern "C" long long BNETRequestList_AppendCancelled(void* payload, void* shared_ref, void* list_head);  // 1405fccb0
 extern "C" void sub_1405fd8d0(void*** a);
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20

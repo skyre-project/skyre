@@ -10,7 +10,7 @@
 #include <stdint.h>
 extern "C" char Script_FindVariable(void* resolver, Token* tok, u32* outValue);
 extern "C" TESForm* TESForm_GetFormByEditorID(const char* editorID);
-extern "C" bool ScriptCompileData_GetReferencedObject_47400(CompileState* self, Token* tok, void* a3, void* a4);
+extern "C" bool ScriptCompileData_GetReferencedObject_47400(CompileState* self, Token* tok, void* assign, void* allowMissing);
 struct PlayerCharacter;
 extern "C" TESForm* TESForm_GetFormByNumericID(u32 formID);
 extern "C" PlayerCharacter* DAT_143230778;

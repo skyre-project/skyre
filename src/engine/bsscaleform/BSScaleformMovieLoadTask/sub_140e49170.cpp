@@ -57,14 +57,14 @@ struct Struct_140e49170_fmt {
 static_assert(sizeof(Struct_140e49170_fmt) == 0x20, "Struct_140e49170_fmt layout");
 }
 
-extern "C" void GFxTextParagraphFormat_CopyTabStops(void* param_1, void* param_2);  // 140dfe500
+extern "C" void GFxTextParagraphFormat_CopyTabStops(void* self, void* payload);  // 140dfe500
 extern "C" void GFxTextParagraphFormat_FreeTabStops(void* self);  // 140dfeaf0
-extern "C" StyledTextContextRecord* GFxStyledText_GetAllocator(void* p1);  // 140e3e8f0
+extern "C" StyledTextContextRecord* GFxStyledText_GetAllocator(void* self);  // 140e3e8f0
 extern "C" long long StyledText_GetTextLength(void* p1);  // 140e40800
 extern "C" void* GFxStyledText_GetParagraphByIndex(GFxStyledText* self, void* out, unsigned long long key, void* outOff);  // 140e41280
-extern "C" long long GFxStyledText_InsertString_429a0(void* a1, void* a2, unsigned long long a3, unsigned long long a4, int a5);  // fwdwidth: rdx is a UTF-16 pointer, r8/r9 u64 (retail: lea rdx,[rsi+8]; mov r8,[rsi]);  // 140e429a0 called via InsertFn
-extern "C" unsigned long long GFxStyledText_InsertStyledText(void* a1, GFxStyledText* a2, unsigned long long a3, unsigned long long a4);  // 140e43140
-extern "C" unsigned long long* GFxStyledText_Remove(void* a1, unsigned long long a2, unsigned long long a3);  // 140e44000
+extern "C" long long GFxStyledText_InsertString_429a0(void* self, void* a2, unsigned long long a3, unsigned long long a4, int a5);  // fwdwidth: rdx is a UTF-16 pointer, r8/r9 u64 (retail: lea rdx,[rsi+8]; mov r8,[rsi]);  // 140e429a0 called via InsertFn
+extern "C" unsigned long long GFxStyledText_InsertStyledText(void* self, GFxStyledText* source, unsigned long long pos, unsigned long long count);  // 140e43140
+extern "C" unsigned long long* GFxStyledText_Remove(void* self, unsigned long long start, unsigned long long length);  // 140e44000
 extern "C" void GFxTextParagraph_SetFormat_45450(StyledTextBuffer* self, void* a, void* b);  // 140e45450
 
 namespace {

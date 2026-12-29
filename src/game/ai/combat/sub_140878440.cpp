@@ -46,7 +46,7 @@ static_assert(sizeof(Struct_140878440_tb) == 0x6A8, "Struct_140878440_tb layout"
 }
 
 extern "C" void* ByteBuffer_ReserveAdvance(void* self, void* out, unsigned int n);
-extern "C" void* CombatBehaviorFollowPath_ctor_bc1b0(void* v7, void* out);  // 1408bc1b0
+extern "C" void* CombatBehaviorFollowPath_ctor_bc1b0(void* self, void* out);  // 1408bc1b0
 extern "C" unsigned DAT_14369a278;
 
 namespace {

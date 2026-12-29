@@ -40,11 +40,11 @@ extern "C" void bnet_JobQueueSet_Push_dd9e0(char** self, long long* rec);  // 14
 extern "C" Proxy* bnet_AsyncOperationProxy_AsyncOperationProxy_Failed(Proxy* self, void* p);  // 1412ed530
 extern "C" long long* bnet_GetCallbackQueue(long long* out);  // 14133f250
 
-extern "C" Proxy* sub_141327fe0(Proxy* a1, UP* a2) {
+extern "C" Proxy* sub_141327fe0(Proxy* a1, UP* owned /* src: GUESS (low) */) {
     bnet_AsyncOperationProxy_AsyncOperationProxy_Failed(a1, (void*)0x3000000000000ULL);
-    ((Struct_141327fe0_ptr*)a2->ptr)->unk298 = 0x3000000000000ULL;
-    ((Struct_141327fe0_ptr*)a2->ptr)->unk78 = a1->p1;
-    UP local_up(a2);
+    ((Struct_141327fe0_ptr*)owned->ptr)->unk298 = 0x3000000000000ULL;
+    ((Struct_141327fe0_ptr*)owned->ptr)->unk78 = a1->p1;
+    UP local_up(owned);
     long long tmp;
     char** mgr = (char**)bnet_GetCallbackQueue(&tmp);
     bnet_JobQueueSet_Push_dd9e0(mgr, (long long*)&local_up);

@@ -26,7 +26,7 @@ extern "C" void GRefCountImplCore_dtor_f3100(void** a);  // 140cf3100
 extern "C" void crt_global_delete();  // 141177a80
 extern "C" void RefCountImpl_Release(void* p);  // 140cf3250
 
-extern "C" GVClass_141a2aa40* sub_140d40b00(GVClass_141a2aa40* self, char a2) {
+extern "C" GVClass_141a2aa40* sub_140d40b00(GVClass_141a2aa40* self, char flags /* src: GUESS (medium) */) {
     void* v = self->unk30;
     if (v)
         RefCountImpl_Release(v);
@@ -39,8 +39,8 @@ extern "C" GVClass_141a2aa40* sub_140d40b00(GVClass_141a2aa40* self, char a2) {
         RefCountImpl_Release(v);
     *(void**)self = GFxTask_vftable;
     GRefCountImplCore_dtor_f3100((void**)self);
-    if (a2 & 1) {
-        if (!(a2 & 4)) {
+    if (flags & 1) {
+        if (!(flags & 4)) {
             GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, self);
             return self;
         }

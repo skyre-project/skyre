@@ -23,9 +23,9 @@ struct MoveGuard {
 };
 }
 
-extern "C" unsigned long long* sub_141469d00(Struct_141469d00_self* self, unsigned long long* out, void** a3, unsigned long long a4) {
+extern "C" unsigned long long* sub_141469d00(Struct_141469d00_self* self, unsigned long long* out, void** buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     MoveGuard g;
-    unsigned long long* v = (unsigned long long*)bnet_std_Functional_ctor_5dc00(&g, &self->unk08, a3, a4);
+    unsigned long long* v = (unsigned long long*)bnet_std_Functional_ctor_5dc00(&g, &self->unk08, buffer, room);
     out[0] = v[0];
     out[1] = v[1];
     v[0] = 0;

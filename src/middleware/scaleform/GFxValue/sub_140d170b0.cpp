@@ -52,15 +52,16 @@ struct Frame {
     int f3c;
 };
 }
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140d170b0(GASCFunctionObject* cFunctionObject, GASFnCall* fnCall) {
     GASCFunctionObject* self = cFunctionObject;
     GASFnCall* s = fnCall;
     if (self->pFunction) {
         Struct_140d170b0_v4* thisObject = (Struct_140d170b0_v4*)s->ThisPtr;
         if (thisObject && ((unsigned char (*)(GASObjectInterface*))((GASObjectInterface*)thisObject)->vtbl->GASObjectInterface_0F)((GASObjectInterface*)thisObject)) {
-            void* v5 = s->Env;
-            int v6 = s->FirstArgBottomIndex;
-            int v7 = s->NArgs;
+            void* env = s->Env;
+            int firstArgBottomIndex = s->FirstArgBottomIndex;
+            int nArgs = s->NArgs;
             Frame nativeCall;
             nativeCall.vt = vtbl_141a23588;
             nativeCall.f8 = s->Result;
@@ -68,9 +69,9 @@ extern "C" void sub_140d170b0(GASCFunctionObject* cFunctionObject, GASFnCall* fn
             nativeCall.f18 = 0;
             nativeCall.f20 = 0;
             nativeCall.f28 = 0;
-            nativeCall.f30 = v5;
-            nativeCall.f38 = v7;
-            nativeCall.f3c = v6;
+            nativeCall.f30 = env;
+            nativeCall.f38 = nArgs;
+            nativeCall.f3c = firstArgBottomIndex;
             (((void (*)(Frame*))self->pFunction))(&nativeCall);
             GASSuperObject_ResetAltProto((char*)thisObject - 0x20);
             GASFnCall_dtor(&nativeCall);

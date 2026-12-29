@@ -20,7 +20,7 @@ static_assert(sizeof(Struct_140974850_list) == 0x18, "Struct_140974850_list layo
 struct IAllocatorFunctor;
 // sub_140228d30 = InventoryEntryData::HasMatchingExtraList
 // sub_1406dcb00 = ActorEquipManager::UnequipObject
-extern "C" unsigned long long ActorEquipManager_UnequipObject(void* param_1, long long param_2, long long param_3, long long param_4, unsigned param_5, long long param_6, unsigned char param_7, unsigned char param_8, unsigned char param_9, unsigned char param_10, long long param_11);  // 1406dcb00
+extern "C" unsigned long long ActorEquipManager_UnequipObject(void* self, long long actor, long long item, long long list, unsigned count, long long handSlot, unsigned char queue, unsigned char force, unsigned char silent, unsigned char applyNow, long long slotToReplace);  // 1406dcb00
 // sub_140ce0a20 = BSTArrayBase::ReserveSlot
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
 extern "C" char DAT_1417e16e8[];

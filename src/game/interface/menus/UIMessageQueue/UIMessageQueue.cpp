@@ -170,7 +170,7 @@ extern "C" void BSFixedString_Release_Thunk_b3050(void*);
 extern "C" void BSTArrayBase_dtor_e0ca0(void*);
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);
 extern "C" void BSTArrayHeapAllocator_dtor(void*);
-extern "C" void sub_14116c7c0(void* a1);
+extern "C" void sub_14116c7c0(void* self);
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));
 extern "C" char vtbl_141a99f18[];
 namespace {

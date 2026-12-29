@@ -25,8 +25,8 @@ struct Struct_14114cc00_self {
 static_assert(sizeof(Struct_14114cc00_self) == 0x110, "Struct_14114cc00_self layout");
 }
 
-extern "C" void hkVector4_setTransformedPos_a71c0(__m128* out, const __m128* a2, const __m128* in);  // 140aa71c0
-extern "C" void hkgpMesh_locate(void* a1, const __m128* pos, void* ctx, bool flag);  // 141142d30
+extern "C" void hkVector4_setTransformedPos_a71c0(__m128* out, const __m128* mat, const __m128* in);  // 140aa71c0
+extern "C" void hkgpMesh_locate(void* mesh, const __m128* pos, void* ctx, bool flag);  // 141142d30
 extern "C" void hkgpMesh_removeTriangle(void* self, void* node);  // 141147d10
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c

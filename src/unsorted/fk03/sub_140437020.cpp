@@ -7,8 +7,8 @@
 struct BSDynamicTriShape;
 struct FaceGenMorphEntry;
 
-extern "C" void ApplyFaceGenMorphToVertices(FaceGenMorphEntry* a1, void* a2, float a3);  // 140437b80
-extern "C" void ApplyMorphDelta(void* a1, BSDynamicTriShape* a2, float a3);  // 140437520
+extern "C" void ApplyFaceGenMorphToVertices(FaceGenMorphEntry* a1, void* target, float weight);  // 140437b80
+extern "C" void ApplyMorphDelta(void* morph, BSDynamicTriShape* target, float scale);  // 140437520
 
 extern "C" void sub_140437020(Struct_140437020* entry /* src: GUESS (medium) */, BSDynamicTriShape* dynamicTriShape, float value /* src: GUESS (low) */) {
     if (!entry)

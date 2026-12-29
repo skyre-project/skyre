@@ -18,7 +18,7 @@ static_assert(sizeof(Struct_1413f6eb0_where) == 0x8, "Struct_1413f6eb0_where lay
 
 extern "C" void* (*DAT_143356368)(size_t);
 extern "C" __declspec(noreturn) void std_vector_Xlen_74300();
-extern "C" long long std_vector_Change_array_738b0(long long* a1, long long a2, long long a3, long long a4);  // 1412738b0
+extern "C" long long std_vector_Change_array_738b0(long long* self, long long items, long long size, long long capacity);  // 1412738b0
 
 extern "C" uint64_t* sub_1413f6eb0(uint64_t** v, Struct_1413f6eb0_where* where) {
     const size_t MAXN = 0x1fffffffffffffffULL;

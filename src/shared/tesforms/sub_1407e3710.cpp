@@ -6,7 +6,7 @@
 #include "global_names.h"  // global names
 
 extern "C" unsigned* TESObjectREFR_GetOrCreateRefHandle(unsigned* out, TESObjectREFR* obj);  // 1407e9d90
-extern "C" void sub_1407e39d0(void* a1, unsigned int idx);
+extern "C" void sub_1407e39d0(void* table, unsigned int idx);
 
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" unsigned int DAT_14219e55c;

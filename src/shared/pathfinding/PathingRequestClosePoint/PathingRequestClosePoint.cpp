@@ -13,7 +13,7 @@ extern "C" void BSPathingLocation_ctor_b65c0(void* p);  // 1411b65c0
 extern "C" char vtbl_1418debc8[];
 #define EH(x) try { x; } catch (...) { throw; }
 extern "C" void PathingRequest_dtor(void* self);  // 1404e3290
-extern "C" void* PathingRequest_ctor_e32b0(void* self, void* a2);  // 1404e32b0
+extern "C" void* PathingRequest_ctor_e32b0(void* self, void* aRequest);  // 1404e32b0
 extern "C" void BSPathingLocation_ctor_b6600(void* self, void* a2);  // 1411b6600
 namespace {
 struct Base {

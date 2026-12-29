@@ -9,7 +9,7 @@ struct Struct_14130e900_a1 {
 };
 static_assert(sizeof(Struct_14130e900_a1) == 0x10, "Struct_14130e900_a1 layout");
 }
-extern "C" long long sub_14130cce0(void* a1, void* a2);
+extern "C" long long sub_14130cce0(void* self, void* session);
 
 struct Pair16 {
     unsigned long long lo, hi;

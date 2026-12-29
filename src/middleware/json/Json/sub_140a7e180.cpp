@@ -2,8 +2,8 @@
 #include "types/Json__Exception.h"
 extern "C" void Json_Exception_dtor(void*);  // 140a7c770
 extern "C" void operator_delete_sized();  // 1415a743c
-extern "C" void* sub_140a7e180(Json__Exception* self, char a2) {
+extern "C" void* sub_140a7e180(Json__Exception* self, char flags /* src: GUESS (medium) */) {
     Json_Exception_dtor(self);
-    if (a2 & 1) ((void (*)(void*, unsigned))operator_delete_sized)(self, 0x38);
+    if (flags & 1) ((void (*)(void*, unsigned))operator_delete_sized)(self, 0x38);
     return self;
 }

@@ -84,14 +84,14 @@ static_assert(sizeof(Struct_1411d8460_unk90) == 0x40, "Struct_1411d8460_unk90 la
 
 extern "C" float PathCurve_GetSegmentLength(void* self, float t0, float t1, int n);
 extern "C" float* BSPathingSpline_ctor(void* vec);
-extern "C" void BSPathingSpline_SetKeys(float* coeffs, float* p0, float* p1, float* t0, float* t1);
+extern "C" void BSPathingSpline_SetKeys(float* coeffs, float* startPoint, float* endPoint, float* t0, float* t1);
 extern "C" float DAT_141b5be28;
 extern "C" float BSPathingSolution_ComputeDetailedPathLength(char* self);
 // Opaque_1411d8ce0_a7: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1411d8ce0_a7;
 // Opaque_1411d8ce0_a8: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1411d8ce0_a8;
-extern "C" long long BSPathingSolution_FindPointOnPathImpl_db230(MovementAgentPathFollowerStandard* a1, float* v, float a5, float a3, char a6, void* a7, void* a8, float a9);
+extern "C" long long BSPathingSolution_FindPointOnPathImpl_db230(MovementAgentPathFollowerStandard* self, float* v, float path_param, float a3, char forward, void* out_param, void* out_point, float a9);
 extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
@@ -108,7 +108,7 @@ struct Struct_1411d8d80_lastSegment {
 }
 extern "C" float DAT_1417ed698;
 extern "C" void CubicSegment_EvaluateDerivative(void* p, float f, void* out);
-extern "C" void CubicSegment_EvaluateDerivatives(float* param_1, float param_2, float* param_3, float* param_4);
+extern "C" void CubicSegment_EvaluateDerivatives(float* seg, float param_2, float* firstDeriv, float* secondDeriv);
 // 1411db230
 // Opaque_1411d9020_ctx: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1411d9020_ctx;
@@ -116,7 +116,7 @@ struct Opaque_1411d9020_ctx;
 struct Opaque_1411d9020_out0;
 // Opaque_1411d9020_out1: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1411d9020_out1;
-extern "C" char FindClosestPointFunctor(float* a1, const float* a2, const float* a3, float* a4, float* a5, float* a6);
+extern "C" char FindClosestPointFunctor(float* posA, const float* a2, const float* a3, float* posB, float* outDistance, float* a6);
 extern "C" long long BSPathingSolution_FindClosestPointOnPathImpl(MovementAgentPathFollowerStandard*, void*, void*, float, void*, void*);
 // 1411da7e0
 // Opaque_1411d9050_extraArg4: an object the code only passes on; src: SHAPE (class not known)
@@ -189,7 +189,7 @@ struct Struct_1411d7c10_cur {
 };
 static_assert(sizeof(Struct_1411d7c10_cur) == 0x8, "Struct_1411d7c10_cur layout");
 }
-extern "C" unsigned char BSVirtualPathingNode_IsVirtualTeleportDoorNode(void* p1);
+extern "C" unsigned char BSVirtualPathingNode_IsVirtualTeleportDoorNode(void* self);
 // 141203bc0
 namespace {
 inline float seg_len(const char* base /* src: GUESS (medium) */, unsigned int k /* src: GUESS (medium) */) {
@@ -237,7 +237,7 @@ struct Opaque_1411d9970_pB;
 // Opaque_1411d9970_ptrHeld: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1411d9970_ptrHeld;
 extern "C" char* BSPathingLocation_GetCell(void* a);
-extern "C" void* BSPathingLocation_SetLocationAndCell(PathingCoverLocation* a1, const NiPoint3* a2, void* a3);
+extern "C" void* BSPathingLocation_SetLocationAndCell(PathingCoverLocation* self, const NiPoint3* arLocation, void* aspCell);
 extern "C" char* DAT_1431eccb8;
 namespace {
 struct RefHold {
@@ -376,7 +376,7 @@ struct Point_1411d8ce0 {
 
 // sub_1411d8ce0  name: BSPathingSolution::FindPointOnPathOnCylinder  // src: FO4_PDB (order: between 1411d8c20 and 1411d9670; same size, no other candidate close, 2 direct neighbours paired; FO4 size 141, here 141)
 // body: MUDCRAB (unmapped/support/FreeFunction_11d8ce0.cpp)
-long long BSPathingSolution::FindPointOnPathOnCylinder(float* pos /* src: GUESS (medium) */, float a3, float halfHeight /* src: GUESS (medium) */, float a5, char a6, void* a7__p, void* a8__p, float a9) {
+long long BSPathingSolution::FindPointOnPathOnCylinder(float* pos /* src: GUESS (medium) */, float a3, float halfHeight /* src: GUESS (medium) */, float a5, char forward /* src: GUESS (medium) */, void* a7__p, void* a8__p, float a9) {
     SKD_FN(1411d8ce0);
     MovementAgentPathFollowerStandard* self = (MovementAgentPathFollowerStandard*)this;
     Opaque_1411d8ce0_a7* a7 = (Opaque_1411d8ce0_a7*)a7__p;
@@ -387,7 +387,7 @@ long long BSPathingSolution::FindPointOnPathOnCylinder(float* pos /* src: GUESS 
         {center.x, center.y, center.z + halfHeight},
         {center.x, center.y, center.z - halfHeight}
     };
-    return BSPathingSolution_FindPointOnPathImpl_db230(self, (float*)ends, a5, a3, a6, a7, a8, a9);
+    return BSPathingSolution_FindPointOnPathImpl_db230(self, (float*)ends, a5, a3, forward, a7, a8, a9);
 }
 
 // sub_1411d8d80  name: BSPathingSolution::FindTangentOnPath  // src: FO4_PDB (order: between 1411d8ce0 and 1411d8ef0; bytes alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 358, here 348)

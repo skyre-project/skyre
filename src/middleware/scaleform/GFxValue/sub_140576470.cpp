@@ -27,7 +27,7 @@ struct VObj;
 extern "C" bool GFxValue_ObjectInterface_GetMember(void** ctx, VObj* obj, void* x, char* var, bool flag);  // 140cf5a40
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
 extern "C" bool GFxValue_ObjectInterface_SetMember(void** self, char* slot2, void* key, void* arg, char resolve);  // 140cf8350
-extern "C" unsigned long long* BSScaleformExternalTexture_ReleaseTexture(unsigned long long* a1);  // 14116f480
+extern "C" unsigned long long* BSScaleformExternalTexture_ReleaseTexture(unsigned long long* self);  // 14116f480
 extern "C" char* ImageRequest_GetName(char* a);  // 14116f610
 
 namespace {
@@ -50,13 +50,13 @@ struct GFxVal {
 };
 }
 
-extern "C" unsigned long long* sub_140576470(Struct_140576470_a1* object /* src: GUESS (low) */, Struct_140576470_a2* a2) {
+extern "C" unsigned long long* sub_140576470(Struct_140576470_a1* object /* src: GUESS (low) */, Struct_140576470_a2* target /* src: GUESS (low) */) {
     if (object->unk18 == 2) {
         GFxVal pval;
-        if (((a2->unk08 & 0x8Fu) - 6) <= 2) {
+        if (((target->unk08 & 0x8Fu) - 6) <= 2) {
             char* x = ImageRequest_GetName((char*)object);
-            bool flag = (a2->unk08 & 0x8F) == 8;
-            if (GFxValue_ObjectInterface_GetMember((void**)a2->unk00, (VObj*)a2->unk10, x, (char*)&pval, flag)) {
+            bool flag = (target->unk08 & 0x8F) == 8;
+            if (GFxValue_ObjectInterface_GetMember((void**)target->unk00, (VObj*)target->unk10, x, (char*)&pval, flag)) {
                 GFxVal v9(0.0);
                 char resolve = (pval.type & 0x8F) == 8;
                 GFxValue_ObjectInterface_SetMember((void**)pval.p0, (char*)pval.pval, "imageLoadState", &v9, resolve);

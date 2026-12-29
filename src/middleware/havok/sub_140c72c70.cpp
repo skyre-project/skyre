@@ -28,7 +28,7 @@ extern "C" int hkCachedHashMap_getWithDefault(void* sm, const char* key, long lo
 extern "C" void hkCachedHashMap_insert_b5b10(void* sm, const char* key, long long val);  // 140ab5b10
 extern "C" unsigned long long hkVersionPatchManager_UidFromClassVersion_get(void* table, const char* name, int version);  // 140c744a0
 extern "C" int isValidPatch(const void* patch);  // 140c745e0
-extern "C" unsigned int hkVersionPatchManager_findLastPatchIndexForUid(void* self, unsigned long long uid, int a3);  // 140c73730
+extern "C" unsigned int hkVersionPatchManager_findLastPatchIndexForUid(void* self, unsigned long long uid, int followRenames);  // 140c73730
 extern "C" int DependsOn(int from, int to, void* graph, void* visited);  // 140c74c60
 extern "C" int hkSerializeMultiMap_getFirstIndex_74d10(void* mm, int key);  // 140c74d10
 extern "C" int sub_140c74d20(void* mm, const char* key);

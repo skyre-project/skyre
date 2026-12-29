@@ -134,7 +134,7 @@ struct Archive {
     SKD_METHOD void DeleteFilenameStringArray(bool keepList /* src: GUESS (medium) */); // sub_140eb93b0
     SKD_METHOD void DeleteFileData();                   // sub_140eb9500
     SKD_METHOD char* GetFileNameForFileEntry(unsigned long long ptr /* src: GUESS (medium) */); // sub_140eb90e0
-    SKD_METHOD long long dtor(unsigned a2); // sub_140eba4b8
+    SKD_METHOD long long dtor(unsigned flags /* src: GUESS (medium) */); // sub_140eba4b8
 };
 
 static_assert(sizeof(Archive) == 0x230, "Archive layout");

@@ -53,13 +53,13 @@ struct Struct_140b99a40_world {
 static_assert(sizeof(Struct_140b99a40_world) == 0xE0, "Struct_140b99a40_world layout");
 }
 
-extern "C" __int64 hkContainerHeapAllocator_Allocator_bufAlloc(void* a1, void* a2);  // 140aa3c50
+extern "C" __int64 hkContainerHeapAllocator_Allocator_bufAlloc(void* a1, void* reqNumBytesInOut);  // 140aa3c50
 extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);  // 140aa3c80
 extern "C" unsigned long long* hkStringPtr_ctor_a77f0(unsigned long long* self, unsigned long long v, int unused);  // 140aa77f0
 extern "C" void* GetHkTransformIdentity();  // 140aaaa40
 extern "C" char* hkpSphereShape_ctor(char* self, float radius);  // 140b3a8f0
 extern "C" void* hkpCollidable_BoundingVolumeData_ctor(void* self);  // 140b3b520
-extern "C" char* hkpUnaryAction_ctor(hkpUnaryAction* a1, char* a2, char* a3);  // 140b500c0
+extern "C" char* hkpUnaryAction_ctor(hkpUnaryAction* self, char* a2, char* flag);  // 140b500c0
 
 extern "C" float DAT_1417e2820;
 extern "C" void* vtbl_1419568f0[];

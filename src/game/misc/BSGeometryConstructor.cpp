@@ -37,7 +37,7 @@ struct Opaque_1415723f0_arg4;
 struct Opaque_1415723f0_arg5;
 // Opaque_1415723f0_ctx: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1415723f0_ctx;
-extern "C" void BSGeometryConstructor_AddWireShape(void* a1, void* a2, void* a3, void* a4, void* a5);  // 141572fd0
+extern "C" void BSGeometryConstructor_AddWireShape(void* self, void* a2, void* a3, void* a4, void* a5);  // 141572fd0
 // 141572fd0
 namespace {
 struct SphereCtorObj_1415723f0 {
@@ -248,10 +248,10 @@ extern "C" void BSNiLinesConstructor_AddLines_8f800(void* a, void* b, void* c, v
 namespace {
 struct Slot { unsigned long long lo, hi; int c; int pad; int arr[4]; };
 }
-extern "C" __int64 sub_14158ed40(__int64 a1, int a2, void* a3, __int64 a4);
+extern "C" __int64 sub_14158ed40(__int64 self, int count, void* a3, __int64 srcVec);
 namespace {
 }
-extern "C" void* BSNiLinesConstructor_AddLines(unsigned int* a1, unsigned int a2, const void* a3, const void* a4, void* Src);  // 14158f6f0
+extern "C" void* BSNiLinesConstructor_AddLines(unsigned int* buf, unsigned int addCount, const void* a3, const void* a4, void* Src);  // 14158f6f0
 namespace {
 // 16 bytes kept at a 4/8-aligned offset by retail: __m128 & co would force 16-byte alignment and shift the
 // fields after them, so these hold the bytes and convert with unaligned loads / stores
@@ -278,7 +278,7 @@ struct FlagBuf5 {
 }
 namespace {
 }
-extern "C" __int64 BSNiLinesConstructor_AddLine(unsigned int* a1, int* a2, int* a3, __m128* a4);  // 14158f5b0
+extern "C" __int64 BSNiLinesConstructor_AddLine(unsigned int* table, int* rec12a, int* rec12b, __m128* entry16);  // 14158f5b0
 extern "C" float DAT_141b4c410;
 extern "C" float DAT_141b5be14;
 extern "C" float DAT_141b5be28;

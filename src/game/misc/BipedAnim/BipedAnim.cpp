@@ -57,7 +57,7 @@ extern "C" void BIPOBJECT_Clear(void* p);  // 1402178d0
 extern "C" void __cdecl sub_14021e940(void* p);
 extern "C" void __cdecl BipedAnim_ReleaseResources(void* p);  // 14021ece0
 extern "C" FixedStrings* FixedStrings_GetSingleton(void);  // 1401544f0
-extern "C" unsigned* CreateRefHandle(unsigned* param_1, TESObjectREFR* param_2);  // 14017e640
+extern "C" unsigned* CreateRefHandle(unsigned* outHandle, TESObjectREFR* refr);  // 14017e640
 extern "C" unsigned long long BSUtilities_GetObjectByName(Obj* obj, void* key, bool fallback);  // 140fddac0
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (__cdecl* ctor)(void*), void (__cdecl* dtor)(void*));  // 1415a7fc4
 extern "C" int DAT_14219e55c;
@@ -216,7 +216,7 @@ struct Mat3 {
 };
 }
 struct BipedAnim;
-extern "C" void BipedAnim_RemovePart_18000(BipedAnim* param_1, void* param_2, char param_3, int param_4);  // 140218000
+extern "C" void BipedAnim_RemovePart_18000(BipedAnim* self, void* partData, char clear, int param_4);  // 140218000
 struct QueuedCharacter;
 namespace {
 // Struct_14021bd50_obj: the part of an object this function uses; src: SHAPE (a view, class not known)

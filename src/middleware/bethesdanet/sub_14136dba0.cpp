@@ -13,12 +13,12 @@ extern "C" long long DAT_143356368;
 extern "C" void* DAT_143356370;
 extern "C" unsigned long long DAT_1420da488;
 
-extern "C" void sub_14136dba0(char* object /* src: GUESS (low) */, const void* a2, const char* a3) {
+extern "C" void sub_14136dba0(char* object /* src: GUESS (low) */, const void* mid /* src: GUESS (medium) */, const char* a3) {
     unsigned long long textStorage[230];
     try {
         if (a3[8]) {
             JsonWriter_BeginMember(object);
-            JsonWriter_WriteKey(object, a2);
+            JsonWriter_WriteKey(object, mid);
             long long* numberText = (long long*)JsonText_FromUInt64(textStorage, *(const unsigned long long*)a3);
             long long v6 = numberText[0];
             if (numberText[2] == numberText[0])

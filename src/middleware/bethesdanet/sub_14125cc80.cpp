@@ -20,8 +20,8 @@ struct ReleaseGuard {
 };
 }
 
-extern "C" void sub_14125cc80(void** a1, void* a2) {
+extern "C" void sub_14125cc80(void** ownedText /* src: GUESS (low) */, void* newText /* src: GUESS (low) */) {
     ReleaseGuard g;
-    g.p = *a1;
-    *a1 = a2;
+    g.p = *ownedText;
+    *ownedText = newText;
 }

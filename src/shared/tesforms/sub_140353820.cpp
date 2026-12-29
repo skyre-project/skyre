@@ -31,8 +31,8 @@ struct ScrapArray {
 };
 
 extern "C" bool Script_ParseParameters(char* params, char* data, unsigned* off, TESObjectREFR* a4, long long a5, Script* script, char* ctx, ...);  // 140344ca0
-extern "C" void TESActorBaseData_SetFlagBit(TESActorBaseData* self, unsigned int p2, char p3, char p4);  // 1401dd2c0
-extern "C" int TESActorBase_GetSex(TESNPC* a1);  // 1403afeb0
+extern "C" void TESActorBaseData_SetFlagBit(TESActorBaseData* self, unsigned int flagMask, char setValue, char p4);  // 1401dd2c0
+extern "C" int TESActorBase_GetSex(TESNPC* self);  // 1403afeb0
 extern "C" long long TESNPC_FillCharGenPresetList(TESRace* a1, int a2, void* a3);  // 1403c6420
 extern "C" int Actor_GetSex(Actor* a);  // 140675bc0
 extern "C" void AIProcess_Set3DUpdateFlag(AIProcess* a, void* b);  // 140724600

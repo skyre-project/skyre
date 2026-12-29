@@ -17,7 +17,7 @@ struct Struct_140c228b0_v4 {
 static_assert(sizeof(Struct_140c228b0_v4) == 0x18, "Struct_140c228b0_v4 layout");
 }
 extern "C" float DAT_141829400;
-extern "C" float* sub_140c228b0(hkpConstraintQueryIn* constraintQueryIn, float** a2, __int64 a3, char a4) {
+extern "C" float* sub_140c228b0(hkpConstraintQueryIn* constraintQueryIn, float** a2, __int64 runtime /* src: GUESS (medium) */, char a4) {
     Struct_140c228b0_v4* jacobian = (Struct_140c228b0_v4*)*a2;
     unsigned short w88 = (unsigned short)(int)constraintQueryIn->accumulatorAIndex;
     int accumulatorBIndex = constraintQueryIn->accumulatorBIndex;
@@ -25,7 +25,7 @@ extern "C" float* sub_140c228b0(hkpConstraintQueryIn* constraintQueryIn, float**
     float headerValue = *(float*)jacobian + kFloat_1p192093em7;
     jacobian->unk04 = w88;
     jacobian->unk06 = accumulatorBIndex;
-    jacobian->unk08 = a3;
+    jacobian->unk08 = runtime;
     jacobian->unk10 = constraintInstance;
     *(float*)jacobian = headerValue;
     *(char*)jacobian = 1;

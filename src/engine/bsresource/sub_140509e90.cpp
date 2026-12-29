@@ -5,12 +5,12 @@
 #include <new>
 #include "bs_resource_queue.h"
 
-extern "C" void** MergeSortLinkedList_068c0(void* a1, void*** a2);  // 1405068c0
+extern "C" void** MergeSortLinkedList_068c0(void* a1, void*** listHead);  // 1405068c0
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 140eb1040
-extern "C" unsigned int sub_14050a230(void* a1, void* a2, int* a3);  // takes a reference to an entry; the result as for sub_140509e90
+extern "C" unsigned int sub_14050a230(void* a1, void* lockObj, int* outFlag);  // takes a reference to an entry; the result as for sub_140509e90
 extern "C" void BSResource_ReleaseEntry_09980(void* a1);  // 140509980
-extern "C" void BSResourceEntry_Release(void* a1, void* a2);  // 1405095b0: ends a request that hasn't been handled
+extern "C" void BSResourceEntry_Release(void* owner, void* entry);  // 1405095b0: ends a request that hasn't been handled
 
 namespace {
 

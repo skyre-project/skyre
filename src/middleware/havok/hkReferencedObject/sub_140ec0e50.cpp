@@ -24,7 +24,7 @@ static_assert(sizeof(PathObj) == 0x118, "PathObj size");
 }
 
 struct Opaque_140ec0e50_p2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" bool sub_140ec0e50(const char* p1, const Opaque_140ec0e50_p2* p2, Struct_140be0b90* p3) {
+extern "C" bool sub_140ec0e50(const char* p1, const Opaque_140ec0e50_p2* src /* src: GUESS (medium) */, Struct_140be0b90* p3) {
     unsigned long long len = 0;
     if (p1 != 0) {
         unsigned long long i = 0xffffffffffffffffull;
@@ -36,7 +36,7 @@ extern "C" bool sub_140ec0e50(const char* p1, const Opaque_140ec0e50_p2* p2, Str
     PathObj pathObj;
     pathObj.str = 0;
     pathObj.len = 0;
-    BSString_Assign_9ebc0(&pathObj, p2, 0);
+    BSString_Assign_9ebc0(&pathObj, src, 0);
     bool needsSeparator = false;
     if (p1 != 0 && (unsigned int)len > 1) {
         int lastPathSeparator = FindLastPathSeparator(p1);

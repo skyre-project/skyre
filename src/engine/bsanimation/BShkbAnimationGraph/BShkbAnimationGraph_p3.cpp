@@ -6,10 +6,10 @@
 #include <windows.h>
 #include <intrin.h>
 #include <stdint.h>
-extern "C" bool sub_140bd6920(BShkbAnimationGraph* a1, void* a2, void* a3);
+extern "C" bool sub_140bd6920(BShkbAnimationGraph* self, void* key, void* value);
 extern "C" unsigned char BShkbAnimationGraph_SetLazyVariableValue_d6860(BShkbAnimationGraph* a1, void* a2, float* a3);  // 140bd6860
 extern "C" long long BShkbAnimationGraph_FindVariableValue(BShkbAnimationGraph* a1, void* a2, __m128* out);  // 140bd55e0
-extern "C" long long BShkbAnimationGraph_GetVariableValue_d5520(BShkbAnimationGraph* a1, void* a2, void* out);  // 140bd5520
+extern "C" long long BShkbAnimationGraph_GetVariableValue_d5520(BShkbAnimationGraph* self, void* keyPtr, void* out);  // 140bd5520
 
 // sub_140bd3290  name: BShkbAnimationGraph::SetVariableImpl  // src: FO4_PDB (order: between 140bcfdb0 and 140bd35f0; same size, bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 63, here 63)
 // Builds a float4 {x,y,z,0} on the stack from a3 and forwards it to sub_140bd6920.

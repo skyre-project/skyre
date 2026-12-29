@@ -4,7 +4,7 @@
 #include "types/GFxSprite.h"
 // Opaque_140d667d0_a2: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140d667d0_a2;
-extern "C" long long GFxASCharacter_SetName(void* a1, void* a2);  // 140d38130
+extern "C" long long GFxASCharacter_SetName(void* self, void* name);  // 140d38130
 
 extern "C" long long sub_140d667d0(GFxSprite* self, Opaque_140d667d0_a2* name) {
     s64 result = GFxASCharacter_SetName(self, name);

@@ -234,15 +234,15 @@ extern "C" void* vtbl_141867f78;
 extern "C" void* DAT_1420bce00;
 extern "C" void* DAT_1431ec8d8;
 extern "C" __int64 hkContainerTempAllocator_Allocator_bufFree(__int64 a1, __int64 a2, unsigned int a3);  // 140aa3b30
-extern "C" void hkpBoxShape_setHalfExtents(void* a1, void* a2);  // 140b37030
-extern "C" void hkpWorld_getPenetrations(hkpWorld* a1, void* a2, hkpCollisionInput* a3, void* a4);  // 140b5a960
+extern "C" void hkpBoxShape_setHalfExtents(void* self, void* halfExtents);  // 140b37030
+extern "C" void hkpWorld_getPenetrations(hkpWorld* self, void* a2, hkpCollisionInput* a3, void* a4);  // 140b5a960
 extern "C" void NiMatrix3_FromEulerAnglesZXY(M3* out, float ax2, float ax3, float ax4);  // 140edf900
 extern "C" void bhkWorldObject_UpdateCFilter(bhkWorldObject* self);  // 141047ba0
 extern "C" void bhkWorld_LockForRead(char* a);  // 14104fca0
 extern "C" void bhkWorld_UnlockForRead(char* a);  // 14104fcc0
 extern "C" bool bhkUtilFunctions_GetMaterialIsStairs(unsigned int a1);  // 1410542b0
 extern "C" unsigned int bhkShape_func(void*** self, int idx);  // 141082f40
-extern "C" __int64 bhkRefObject_SetTransform(char* a1, void* a2);  // 1410873f0
+extern "C" __int64 bhkRefObject_SetTransform(char* self, void* transform);  // 1410873f0
 extern "C" char* BSPathingLocation_GetCell(char* a);  // 1411b7070
 // 1411b7070
 namespace {

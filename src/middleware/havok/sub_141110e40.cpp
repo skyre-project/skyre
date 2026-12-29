@@ -56,10 +56,10 @@ static_assert(sizeof(Struct_141110e40_p) == 0x38, "Struct_141110e40_p layout");
 
 struct ArrData;
 
-extern "C" char* hkGeometryUtils_Node_findEdge(void* a1, int a2);  // 141111020
+extern "C" char* hkGeometryUtils_Node_findEdge(void* self, int key);  // 141111020
 extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
 extern "C" void hkGeometryUtils_Node_Edge_ctor_10b30(void* dst, void* src);  // 141110b30
-extern "C" void hkGeometryUtils_Node_Edge_ctor_10890(void* out, int, void* a3, int a4);  // 141110890
+extern "C" void hkGeometryUtils_Node_Edge_ctor_10890(void* out, int, void* triangle, int triangleIndex);  // 141110890
 extern "C" char DAT_1420bce08[];
 
 namespace {
@@ -85,7 +85,7 @@ __forceinline void Grow(void* d, int es) {
 }
 }
 
-extern "C" long long sub_141110e40(Struct_141110e40_a1* a1, int a2, Struct_141110e40_a3* a3, int a4, bool a5) {
+extern "C" long long sub_141110e40(Struct_141110e40_a1* a1, int a2, Struct_141110e40_a3* triangle /* src: GUESS (medium) */, int triangleIndex /* src: GUESS (medium) */, bool a5) {
     Tmp t;
     Struct_141110e40_p* p = (Struct_141110e40_p*)hkGeometryUtils_Node_findEdge(a1, a2);
     if (p) {
@@ -100,7 +100,7 @@ extern "C" long long sub_141110e40(Struct_141110e40_a1* a1, int a2, Struct_14111
             Grow(&p->unk18, 4);
         {
             int idx = p->unk20;
-            ((int*)p->unk18)[idx] = a4;
+            ((int*)p->unk18)[idx] = triangleIndex;
             ++p->unk20;
         }
         if (p->unk10 == (p->unk14 & 0x3fffffff))
@@ -109,8 +109,8 @@ extern "C" long long sub_141110e40(Struct_141110e40_a1* a1, int a2, Struct_14111
         {
             Struct_141110e40_d* d = &result[p->unk10];
             if (d) {
-                _mm_storeu_si128((__m128i*)d, _mm_loadu_si128((__m128i*)a3));
-                d->unk10 = a3->unk10;
+                _mm_storeu_si128((__m128i*)d, _mm_loadu_si128((__m128i*)triangle));
+                d->unk10 = triangle->unk10;
             }
         }
         ++p->unk10;
@@ -119,7 +119,7 @@ extern "C" long long sub_141110e40(Struct_141110e40_a1* a1, int a2, Struct_14111
         return (long long)result;
     }
 
-    hkGeometryUtils_Node_Edge_ctor_10890(&t, a2, a3, a4);
+    hkGeometryUtils_Node_Edge_ctor_10890(&t, a2, triangle, triangleIndex);
     if (a5)
         ++t.n21;
     else

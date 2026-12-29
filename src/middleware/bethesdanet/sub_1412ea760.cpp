@@ -13,9 +13,9 @@ struct Ctl {
 };
 }
 extern "C" void** std_make_shared_BSPlatform_BSMarketplaceImage(void* out, long long);  // 1412eb8f0
-extern "C" void** sub_1412ea760(void** a1, long long a2) {
+extern "C" void** sub_1412ea760(void** a1, long long source /* src: GUESS (medium) */) {
     Pair tmp;
-    void** newShared = std_make_shared_BSPlatform_BSMarketplaceImage(&tmp, a2);
+    void** newShared = std_make_shared_BSPlatform_BSMarketplaceImage(&tmp, source);
     *a1 = newShared[0];
     void* newBlock = newShared[1];
     newShared[1] = 0;

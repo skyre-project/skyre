@@ -3,7 +3,7 @@
 #include "types/MoviePlaybackEntry.h"
 #include "types/MoviePlayer.h"
 
-extern "C" char Movie_Update(MoviePlaybackEntry* obj, void* a2, char a3, int a4);  // 1411b2050
+extern "C" char Movie_Update(MoviePlaybackEntry* obj, void* a2, char forceContinue, int skipBlit);  // 1411b2050
 
 extern "C" __declspec(thread) unsigned tls_tag_768;
 

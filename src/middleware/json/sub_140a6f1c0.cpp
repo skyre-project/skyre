@@ -77,16 +77,16 @@ extern "C" void BSFixedString_Release(char** str);  // 140eb1100
 extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 140eb1040
 extern "C" void* BSGameDataSystemUtility_QInstance(void);  // 1415999d0
 extern "C" int BSString_Format_c9390(char* self0, const char* fmt, ...);  // 1401c9390
-extern "C" char* BSString_Append_bacf0(char* p1, const char* p2);  // 1403bacf0
+extern "C" char* BSString_Append_bacf0(char* self, const char* src);  // 1403bacf0
 extern "C" void* BSPlatform_ContentId_ContentId_FromPath(void* self, void* b);  // 14125ac30
 extern "C" void BSPlatform_ContentId_dtor(char* self);  // 14125ad10
 extern "C" bool BSPlatform_ContentId_IsEmpty(void* key);  // 14125b030
-extern "C" long long sub_14125af80(char* a1, int a2, const char* a3);
-extern "C" char* BSPlatform_FindEntryByNameAndKey(char* a1, void* key);  // 140a6ff20
-extern "C" char* InitContentCatalogEntry(char* a1, void* a2, void* a3, const char* a4, char* a5, void* a6, void* a7, unsigned char a8);  // 140a6dbd0
-extern "C" void sub_140a70130(unsigned __int64* a1, unsigned int a2, unsigned int a3, __int64 a4);
+extern "C" long long sub_14125af80(char* self, int kind, const char* path);
+extern "C" char* BSPlatform_FindEntryByNameAndKey(char* self, void* key);  // 140a6ff20
+extern "C" char* InitContentCatalogEntry(char* self, void* src, void* a3, const char* name, char* list, void* a6, void* a7, unsigned char a8);  // 140a6dbd0
+extern "C" void sub_140a70130(unsigned __int64* recArray, unsigned int startIndex, unsigned int count, __int64 srcRecord);
 extern "C" void BSTArray_BSFixedString_dtor(char** self);  // 1401c6510
-extern "C" char BSTArray_BSFixedString_assign(void* a1, void* a2);  // 140581c10
+extern "C" char BSTArray_BSFixedString_assign(void* src, void* dst);  // 140581c10
 extern "C" int DAT_14369ac98;
 extern "C" char DAT_14369a810[];
 extern "C" char DAT_141b58020[];
@@ -190,19 +190,19 @@ inline void assignFrom(char* target, char* obj, const char* key) {
 inline bool unusable(char* v) { return Json_Value_isNull(v) || Json_Value_empty(v); }
 }
 
-extern "C" bool sub_140a6f1c0(Struct_140a6eb30* a1, char* a2, char* a3) {
+extern "C" bool sub_140a6f1c0(Struct_140a6eb30* a1, char* a2, char* dst /* src: GUESS (medium) */) {
     const char* Default = str_Empty_19;
     bool v4 = false;
-    if (Json_Value_isNull(a3)) return v4;
+    if (Json_Value_isNull(dst)) return v4;
 
     char version[0x28];
-    Json_Value_ctor_7bad0(version, Json_Value_at_7d8b0(a3, "Version"));
+    Json_Value_ctor_7bad0(version, Json_Value_at_7d8b0(dst, "Version"));
     ValGuard versionGuard = {version};
 
     BS verStr;
     BSString_Set_0d710(&verStr, "0", 0);
     if (!unusable(version)) {
-        const char* s = Json_Value_asCString(Json_Value_at_7d8b0(a3, "Version"));
+        const char* s = Json_Value_asCString(Json_Value_at_7d8b0(dst, "Version"));
         BS tmp;
         BSString_Set_0d710(&tmp, s, 0);
         BSString_Set_0d710(&verStr, tmp.data ? tmp.data : Default, 0);
@@ -213,16 +213,16 @@ extern "C" bool sub_140a6f1c0(Struct_140a6eb30* a1, char* a2, char* a3) {
 
     BS title;
     BSString_Set_0d710(&title, Default, 0);
-    assignFrom(version, a3, "Title");
+    assignFrom(version, dst, "Title");
     if (!unusable(version)) {
-        const char* s = Json_Value_asCString(Json_Value_at_7d8b0(a3, "Title"));
+        const char* s = Json_Value_asCString(Json_Value_at_7d8b0(dst, "Title"));
         BS tmp;
         BSString_Set_0d710(&tmp, s, 0);
         BSString_Set_0d710(&title, tmp.data ? tmp.data : Default, 0);
     }
 
     Files files;
-    assignFrom(version, a3, "Files");
+    assignFrom(version, dst, "Files");
     if (unusable(version)) {
         files.push(Default);
     } else {
@@ -237,16 +237,16 @@ extern "C" bool sub_140a6f1c0(Struct_140a6eb30* a1, char* a2, char* a3) {
     }
 
     u64 filesSize = 0;
-    assignFrom(version, a3, "FilesSize");
-    if (!unusable(version)) filesSize = Json_Value_asUInt64(Json_Value_at_7d8b0(a3, "FilesSize"));
+    assignFrom(version, dst, "FilesSize");
+    if (!unusable(version)) filesSize = Json_Value_asUInt64(Json_Value_at_7d8b0(dst, "FilesSize"));
 
     char ach = 0;
-    assignFrom(version, a3, "AchievementSafe");
-    if (!unusable(version)) ach = Json_Value_asBool(Json_Value_at_7d8b0(a3, "AchievementSafe"));
+    assignFrom(version, dst, "AchievementSafe");
+    if (!unusable(version)) ach = Json_Value_asBool(Json_Value_at_7d8b0(dst, "AchievementSafe"));
 
     long long st_mtime;
-    assignFrom(version, a3, "Timestamp");
-    if (unusable(version) || (st_mtime = Json_Value_asUInt64(Json_Value_at_7d8b0(a3, "Timestamp"))) == 0) {
+    assignFrom(version, dst, "Timestamp");
+    if (unusable(version) || (st_mtime = Json_Value_asUInt64(Json_Value_at_7d8b0(dst, "Timestamp"))) == 0) {
         const char* first = files.data[0];
         st_mtime = 0;
         char fobj[0x120];

@@ -84,7 +84,7 @@ extern "C" void BSScript_Variable_Cleanup(Variant* v);  // 141491a00
 extern "C" void BSScript_ObjectTypeInfo_dtor(char* self);  // 141491e00
 extern "C" unsigned int FindNameIndexCaseInsensitive(void* self, void* name);  // 141493090
 extern "C" long long BSScript_Stack_GetStackFrameVariable(char* self, void* a, unsigned int b, unsigned idx);  // 14149e860
-extern "C" unsigned int BSScript_ByteCode_PackedInstructionStream_GetChecksum(char* a1);  // 1414a3750
+extern "C" unsigned int BSScript_ByteCode_PackedInstructionStream_GetChecksum(char* self);  // 1414a3750
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" void BSFixedString_Release_On_ad8e0();  // 1417ad8e0
 extern "C" void BSFixedString_Release_On_ad8f0();  // 1417ad8f0

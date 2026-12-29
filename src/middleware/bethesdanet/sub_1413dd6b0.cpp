@@ -16,9 +16,9 @@ struct Struct_1413dd6b0_a1 {
 static_assert(sizeof(Struct_1413dd6b0_a1) == 0x1A8, "Struct_1413dd6b0_a1 layout");
 }
 // sub_1413dd6b0: guarded call to sub_1413dc4e0, then swap of a1[0x2A]/a1[0x2B] shared-ptr pair with refcount release; returns a2.
-extern "C" void* bnet_HttpTimings_ScopedTimer_ScopedTimer_Kind(void* a1, long long* a2, int a3, void* a4);  // 14140bc70
-extern "C" void ScopedCallTimer_dtor(char* a1);  // 14140bd80
-extern "C" void** std_Allocate_shared_dc4e0(void** a1, void* a2, long long* a3, long long* a4, long long* a5);  // 1413dc4e0
+extern "C" void* bnet_HttpTimings_ScopedTimer_ScopedTimer_Kind(void* self, long long* out, int zero, void* a4);  // 14140bc70
+extern "C" void ScopedCallTimer_dtor(char* self);  // 14140bd80
+extern "C" void** std_Allocate_shared_dc4e0(void** result, void* a2, long long* session, long long* unk0, long long* unk1);  // 1413dc4e0
 
 namespace {
 struct Guard2 {

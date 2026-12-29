@@ -41,7 +41,7 @@ static_assert(sizeof(Struct_1410250e0_outBuf) == 0x10, "Struct_1410250e0_outBuf 
 extern "C" int EncodeTGAHeader(const void* self, void* out, void* flags);  // 141025a40
 extern "C" long long MemoryManager_FreeAligned16(void* p);  // 141020770
 extern "C" void DirectX_ComputePitch(int a, unsigned long long b, unsigned long long c, void* d, void* e, unsigned int f);  // 1410203a0
-extern "C" long long MemoryManager_AllocAligned16(void* a1, unsigned long long a2);  // 1410206d0
+extern "C" long long MemoryManager_AllocAligned16(void* block, unsigned long long size);  // 1410206d0
 extern "C" long long DirectX_SwizzleScanline(void* dst, unsigned long long stride, void* src, unsigned long long cnt, int a, int b);  // 14102c560
 extern "C" void DirectX_CopyScanline(void* dst, unsigned long long stride, const void* src, unsigned long long cnt, int a, int b);  // 14102c1c0
 extern "C" void* crt_memset(void* d, int c, unsigned long long n);  // 1415a97f8
@@ -65,8 +65,8 @@ extern "C" __m128i DAT_141a75828;
 extern "C" __m128i DAT_141a75928;
 extern "C" __m128i DAT_141a75948;
 extern "C" char DAT_141a75d00[];
-extern "C" int DirectX_EnsureWicBitmapPixelFormat(void* a1, void* a2, unsigned int a3, void* a4, void* a5);  // 141032aa0
-extern "C" int crt_memcpy_s_33d30(void* a1, unsigned long long a2, const void* a3, unsigned long long a4);  // 141033d30
+extern "C" int DirectX_EnsureWicBitmapPixelFormat(void* owner, void* source, unsigned int a3, void* iid, void* result);  // 141032aa0
+extern "C" int crt_memcpy_s_33d30(void* to, unsigned long long room, const void* from, unsigned long long size);  // 141033d30
 // 141033d30
 namespace {
 

@@ -27,7 +27,7 @@ extern "C" void* sub_14073b9e0(BSTEventSource* a, Opaque_14073af80_eventSink* b)
 struct Opaque_14073afb0_eventSource;
 // Opaque_14073afb0_self: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14073afb0_self;
-extern "C" long long BSTEventSource_RemoveEventSink_3bda0(void* a1, Opaque_14073afb0_self* a2);
+extern "C" long long BSTEventSource_RemoveEventSink_3bda0(void* self, Opaque_14073afb0_self* listener);
 
 // sub_14073b800  name: LevelIncrease::GetEventSource  // src: COMMONLIB (CommonLibSSE-po3)
 // sub_14073b800: thread-safe function-local static accessor. First call builds the static at DAT_143244920:

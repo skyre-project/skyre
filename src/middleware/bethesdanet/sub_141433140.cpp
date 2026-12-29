@@ -60,10 +60,10 @@ struct Struct_141433140_v8 {
 static_assert(sizeof(Struct_141433140_v8) == 0x11, "Struct_141433140_v8 layout");
 }
 
-extern "C" unsigned long long std_vector_Emplace_reallocate_dbc10(__int64* a1, char* a2, unsigned long long* a3);  // 1412dbc10
+extern "C" unsigned long long std_vector_Emplace_reallocate_dbc10(__int64* self, char* place, unsigned long long* item);  // 1412dbc10
 extern "C" void bnet_CriticalSection_Lock();  // 1412ed490
 extern "C" void bnet_CriticalSection_Unlock();  // 1412ed4a0
-extern "C" void* bnet_unknown_GetShared(void* a1, void* a2);  // 141305a60
+extern "C" void* bnet_unknown_GetShared(void* self, void* result);  // 141305a60
 extern "C" void* bnet_DeleteObject_09e30(void* p);  // 141309e30
 extern "C" void bnet_SharedMutex_lock();  // 1413821f0
 extern "C" void bnet_SharedMutex_unlock();  // 141382250

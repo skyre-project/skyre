@@ -15,12 +15,12 @@ static_assert(sizeof(Struct_140b09640_r) == 0xA, "Struct_140b09640_r layout");
 }
 
 extern "C" unsigned int DAT_14325a844;
-extern "C" long long hkbEvaluateHandleModifier_ctor_09500(void* p, long long a1);  // 140b09500
+extern "C" long long hkbEvaluateHandleModifier_ctor_09500(void* p, long long mod);  // 140b09500
 
-extern "C" long long sub_140b09640(long long a1) {
+extern "C" long long sub_140b09640(long long mod /* src: GUESS (medium) */) {
     hkMemoryRouter* ctx = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = ctx->heap;
     Struct_140b09640_r* r = (Struct_140b09640_r*)obj->blockAlloc(0xF0u);
     r->unk08 = 0xF0;
-    return hkbEvaluateHandleModifier_ctor_09500(r, a1);
+    return hkbEvaluateHandleModifier_ctor_09500(r, mod);
 }

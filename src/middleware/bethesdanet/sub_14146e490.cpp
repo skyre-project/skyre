@@ -31,12 +31,12 @@ static_assert(sizeof(Struct_14146e490_a2) == 0x68, "Struct_14146e490_a2 layout")
 extern "C" void* FixedString_60_FixedString_Move(void* dst, void* src);  // 1414603d0
 extern "C" void* VectorElem_ReallocateAndInsert(void* self, void* pos, void* src);  // 14145fc60
 
-extern "C" void* sub_14146e490(Struct_14146e490_a1* self /* src: GUESS (medium) */, Struct_14146e490_a2* a2) {
+extern "C" void* sub_14146e490(Struct_14146e490_a1* self /* src: GUESS (medium) */, Struct_14146e490_a2* val /* src: GUESS (medium) */) {
     Struct_14146e490_v2* unk08 = (Struct_14146e490_v2*)self->unk08;
     if (self->unk10 == (char*)unk08)
-        return VectorElem_ReallocateAndInsert(self, unk08, a2);
-    FixedString_60_FixedString_Move(unk08, a2);
-    void* result = FixedString_60_FixedString_Move(&unk08->unk60, &a2->unk60);
+        return VectorElem_ReallocateAndInsert(self, unk08, val);
+    FixedString_60_FixedString_Move(unk08, val);
+    void* result = FixedString_60_FixedString_Move(&unk08->unk60, &val->unk60);
     self->unk08 += 0xC0;
     return result;
 }

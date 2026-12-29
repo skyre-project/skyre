@@ -42,11 +42,11 @@ extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
 extern "C" void* Rec_ctor_e7ac0(void* self, const void* o);  // 140ce7ac0
 extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
 extern "C" void BSFixedString_Release(void* p);  // 140eb1100
-extern "C" unsigned int* BSSystemFile_ctor_bfd70(void* self, const void* a2, void* a3, void* a4, bool a5, void* a6);  // 140ebfd70
+extern "C" unsigned int* BSSystemFile_ctor_bfd70(void* self, const void* a2, void* a3, void* a4, bool flag, void* a6);  // 140ebfd70
 extern "C" void BSSystemFile_dtor(void* self);  // 140ebfdc0
 extern "C" int BSSystemFile_DoGetSize(void* self, void* out);  // 140ec0710
 extern "C" BSGameDataSystemUtility* BSGameDataSystemUtility_QInstance(void);  // 1415999d0
-extern "C" void sub_140a6cb50(void* self, void* a2, void* a3, const char* a4, void* a5, void* a6, unsigned char a7);
+extern "C" void sub_140a6cb50(void* self, void* key, void* a3, const char* a4, void* pathList, void* a6, unsigned char a7);
 
 extern "C" char vtbl_1417e1408[];
 extern "C" char vtbl_1417efb40[];

@@ -350,15 +350,15 @@ extern "C" unsigned long long TES_GetWorldSpace(char* a);  // 1401a2610
 extern "C" void TES_SetWorldSpace(char* self, TESWorldSpace* cell, char reset);  // 1401a2620
 extern "C" void BSTEventSource_MenuOpenCloseEvent_RegisterSink(void* self, void* a2);  // 1403ccde0
 extern "C" void* AppResourceCaching_Pause();  // 14063bf40
-extern "C" char* LocalMapRenderer_SetTextureDimensions(char* a1);  // 140992f30
-extern "C" MapCamera* MapCamera_ctor(void* a1, unsigned long long a2);  // 1409962b0
+extern "C" char* LocalMapRenderer_SetTextureDimensions(char* self);  // 140992f30
+extern "C" MapCamera* MapCamera_ctor(void* self, unsigned long long callbacks);  // 1409962b0
 extern "C" char MapMarker_CreatePlayerMarker();  // 14099a1a0
 extern "C" char* WorldCameraMode_DetermineMapWorld();  // 1409a08d0
-extern "C" char BSSoundHandle_FadeInPlay(unsigned int* a1, unsigned short a2);  // 140cc9e90
+extern "C" char BSSoundHandle_FadeInPlay(unsigned int* self, unsigned short a2);  // 140cc9e90
 extern "C" unsigned long long BSAudioManager_GetSingleton_ca610();  // 140cca610
 extern "C" unsigned BSAudioUtil_ClampFadeTimeSeconds(float x);  // 140cd4860
 extern "C" char* InitPointerHolder(char* a, char* b);  // 140cd48e0
-extern "C" void BSSoundCategoryHandle_Pause(void** a1, unsigned short a2);  // 140cd48f0
+extern "C" void BSSoundCategoryHandle_Pause(void** self, unsigned short a2);  // 140cd48f0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
@@ -558,19 +558,19 @@ extern "C" InterfaceStrings* DAT_1421a05c8;  // class: InterfaceStrings (src: CO
 extern "C" MenuControls* DAT_1431dfd78;
 extern "C" long long* DAT_143230740;
 extern "C" void UIMessageQueue_AddMessage(char* self, void* src, int type, void* data);  // 1401b47f0
-extern "C" void BSTEventSource_UnregisterSink(char* a1, void* a2);  // 1403cd9e0
+extern "C" void BSTEventSource_UnregisterSink(char* self, void* a2);  // 1403cd9e0
 extern "C" void SceneGraph_RestoreDefaultNearDistance(char* a);  // 1406656e0
 extern "C" void SceneGraph_RestoreDefaultFarDistance(char* a);  // 140665710
 struct MenuControls;
 struct MenuEventHandler;
-extern "C" void BSTArray_GFxValue_BSTArrayHeapAllocator_dtor(void** a1);  // 14093b930
-extern "C" void sub_140993140(void* a1);
-extern "C" void BSTArray_MapMarker_BSTArrayHeapAllocator_dtor(void** a1);  // 140995b10
+extern "C" void BSTArray_GFxValue_BSTArrayHeapAllocator_dtor(void** container);  // 14093b930
+extern "C" void sub_140993140(void* self);
+extern "C" void BSTArray_MapMarker_BSTArrayHeapAllocator_dtor(void** container);  // 140995b10
 extern "C" void MapCamera_dtor_966a0(void* p);  // 1409966a0
 extern "C" void MapMarker_DeletePlayerMarker();  // 14099a280
-extern "C" void sub_1409a0360(Opaque_1409a0360_menu* a1);
+extern "C" void sub_1409a0360(Opaque_1409a0360_menu* releaseMode);
 extern "C" bool BSSoundHandle_FadeOutAndRelease(int* p, unsigned short v);  // 140cc9ee0
-extern "C" void BSSoundCategoryHandle_UnPause(void** a1, unsigned short a2);  // 140cd4940
+extern "C" void BSSoundCategoryHandle_UnPause(void** self, unsigned short a2);  // 140cd4940
 extern "C" void IMenu_dtor_6ed80(void** self);  // 14116ed80
 extern "C" void BSShaderUtil_SetCameraFOV(long long* self, float f, char flag, void* obj, char b);  // 141516f90
 namespace {
@@ -724,22 +724,22 @@ struct MapMenuLayout : BaseIMenu, BaseEventSink, BaseCameraCallbacks {
 }
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
 extern "C" bool TESObjectREFR_GetInterior(TESObjectREFR* self);  // 1402f3da0
-extern "C" bool TESCamera_GetCameraRoot(char* a1, void** a2);  // 140558e10
+extern "C" bool TESCamera_GetCameraRoot(char* self, void** aspRoot);  // 140558e10
 extern "C" char* sub_14065c8f0();
 extern "C" unsigned int SceneGraph_SetCustomNearDistance(char* a, char* b);  // 1406656c0
 extern "C" void SceneGraph_SetCustomFarDistance(char* a, float b);  // 1406656f0
-extern "C" long long LocalMapMenu_OnMovieAdvance(char* a1);  // 140993260
+extern "C" long long LocalMapMenu_OnMovieAdvance(char* markers);  // 140993260
 extern "C" void sub_1409969f0(char* a, float b);
-extern "C" float* MapCamera_GetMapPosition(void* a1, float* a2, unsigned* a3);  // 140996b90
-extern "C" bool MapCamera_GetPlayerMapPosition(char* a1, float* a2, void* a3);  // 140996c60
+extern "C" float* MapCamera_GetMapPosition(void* self, float* a2, unsigned* handle);  // 140996b90
+extern "C" bool MapCamera_GetPlayerMapPosition(char* self, float* outPos, void* a3);  // 140996c60
 extern "C" void MapMenu_RefreshMarkers(MapMenu* self);  // 14099dac0
-extern "C" unsigned long long MapMenu_ExecutePick(char* a1);  // 14099ea50
+extern "C" unsigned long long MapMenu_ExecutePick(char* self);  // 14099ea50
 extern "C" void sub_1409a00a0();
 extern "C" void WorldCameraMode_Update();  // 1409a0760
 extern "C" unsigned char GFxValue_ObjectInterface_Invoke(void** self, char* slot2, long long extra, const char* name, char* recs, unsigned count, char resolve);  // 140cf6160
-extern "C" void BSPortalGraphEntry_SetRoomRoot(BSPortalGraphEntry* self, unsigned a2);  // 140fd9500
+extern "C" void BSPortalGraphEntry_SetRoomRoot(BSPortalGraphEntry* self, unsigned newRoot);  // 140fd9500
 extern "C" bool UI_GetMenuOpen_69530(char* self, void* p2);  // 141169530
-extern "C" void IMenu_AdvanceMovie(IMenu* self, double t, unsigned a3);  // 14116ee30
+extern "C" void IMenu_AdvanceMovie(IMenu* self, double t, unsigned currentTime);  // 14116ee30
 extern "C" void BSShaderManager_SetInterior(char flag);  // 1414ebf00
 extern "C" void ImageSpaceEffectHDR_ClearAdaptedLight();  // 14153d830
 extern "C" float DAT_141a70458;
@@ -801,32 +801,32 @@ struct RefObjGuard {
 struct Provider;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
 extern "C" unsigned char TESQuest_GetActive(char* a);  // 1403d0720
-extern "C" void* TESWaterSystem_FindWaterReflectionCubeMap(void* a1, int a2);  // 14052cf60
+extern "C" void* TESWaterSystem_FindWaterReflectionCubeMap(void* self, int useBit1);  // 14052cf60
 extern "C" void* GFxValue_ctor_75550(char* self);  // 140575550
-extern "C" unsigned GFxValue_Release(char* a1);  // 140575960
-extern "C" errno_t Calendar_GetTimeDateString(long long* a1, char* a2, unsigned a3, char a4);  // 140646170
+extern "C" unsigned GFxValue_Release(char* self);  // 140575960
+extern "C" errno_t Calendar_GetTimeDateString(long long* self, char* buffer, unsigned bufSize, char withEraTail);  // 140646170
 extern "C" unsigned int PlayerCharacter_RequestPositionPlayer(char* a, char* b);  // 140743e50
 extern "C" void SendHUDMessage_PushHUDMode(char* a);  // 140935090
 extern "C" void SendHUDMessage_PopHUDMode(char* a);  // 1409350a0
 extern "C" long long ShowFaderMenu(char a1, char a2, float a3, char a4, float a5);  // 14098dd00
-extern "C" void Menu_SendUserEvent(void* a1, unsigned char a2);  // 14098e7b0
+extern "C" void Menu_SendUserEvent(void* a1, unsigned char flag);  // 14098e7b0
 extern "C" void MapMenu_SetMovieView(char* a1, void* a2);  // 140993570
 extern "C" bool LocalMapMenu_FocusOnTarget(void* a1, char** a2);  // 1409943e0
-extern "C" void MapMenu_InitializeMapData(char* a1);  // 1409947d0
+extern "C" void MapMenu_InitializeMapData(char* self);  // 1409947d0
 extern "C" bool sub_140996a00(char* a);
 extern "C" void MapCamera_SetPlayerVisible(char* self, bool flag);  // 140996b00
-extern "C" __int64 MapCamera_TransitionToTarget(char* a1, __int64 a2, float a3);  // 140997010
+extern "C" __int64 MapCamera_TransitionToTarget(char* self, __int64 a2, float seconds);  // 140997010
 extern "C" MapLookHandler* MapMenu_SetRenderLocalMap(MapMenu* self, char enabled);  // 14099e640
-extern "C" char MapMenu_ShowCurrentLocation(char* a1);  // 14099ec70
-extern "C" char MapMenu_ToggleMap(MapMenu* a1);  // 14099ed20
+extern "C" char MapMenu_ShowCurrentLocation(char* self);  // 14099ec70
+extern "C" char MapMenu_ToggleMap(MapMenu* self);  // 14099ed20
 extern "C" void* WorldCameraMode_ReturnAllToNormal(unsigned char a1);  // 1409a0020
 extern "C" long long JournalMenu_ToggleOpenJournal(unsigned char a1);  // 1409acff0
-extern "C" bool GFxValue_ObjectInterface_HasMember(char** a1, char* a2, const char* a3, bool a4);  // 140cf5ef0
+extern "C" bool GFxValue_ObjectInterface_HasMember(char** self, char* object, const char* name, bool isCharacter);  // 140cf5ef0
 extern "C" void GFxValue_ObjectInterface_ObjectAddRef(void* /*unused*/, char* tag, int* obj);  // 140cf6830
 extern "C" float GetAspectRatioAdjustedValue_703b0(void* a1);  // 1411703b0
 extern "C" float GetAspectRatioAdjustedValue_70400(void* a1);  // 141170400
-extern "C" int Menu_CenterCursorAndHide(char* a1);  // 14117a120
-extern "C" int MenuCursor_SetCursorBounds(char* a1, float a2, float a3, float a4, float a5);  // 14117a210
+extern "C" int Menu_CenterCursorAndHide(char* self);  // 14117a120
+extern "C" int MenuCursor_SetCursorBounds(char* self, float a2, float a3, float a4, float a5);  // 14117a210
 extern "C" void FxValue_AssignAndInvokeCall(void* ctx, void* val, Provider* prov, void* unused);  // 14117a9d0
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
@@ -947,7 +947,7 @@ extern "C" long long sub_140994510(void* a, void* b);
 extern "C" void MapMenu_MarkerClick();  // 14099b4e0
 extern "C" void PlayMenuAcceptSound();  // 140991e00
 extern "C" void sub_14099ba10(char* a);
-extern "C" void MapMenu_ToggleMapCallback(char* a1);  // 14099ba30
+extern "C" void MapMenu_ToggleMapCallback(char* self);  // 14099ba30
 extern "C" void sub_14099ba90(char* a);
 extern "C" void sub_14099bab0();
 extern "C" void MapMenu_GetMouseButtonForSetDestination();  // 14099bac0
@@ -982,18 +982,18 @@ __forceinline void acquire_run(void* processor /* src: GUESS (medium) */, const 
 struct IAllocatorFunctor;
 extern "C" bool MapMarkerData_GetTravelLoc(char* a);  // 140190b40
 extern "C" char* SkipIDTagPrefix(char** p);  // 14020d100
-extern "C" void BSTArray_GFxValue_Resize(void* a1, unsigned a2);  // 14093ce70
-extern "C" char* MapMarker_ctor(char* a1, unsigned* a2, int a3, int a4, char* a5);  // 140999200
+extern "C" void BSTArray_GFxValue_Resize(void* arrayBase, unsigned want);  // 14093ce70
+extern "C" char* MapMarker_ctor(char* record, unsigned* nameId, int a3, int a4, char* name);  // 140999200
 extern "C" void MapMenu_AddMarkersWithoutDuplicates(void* a1, char* a2, int a3);  // 140999330
 extern "C" void sub_140999990(void* a1, void* a2);
-extern "C" int* MapMarker_UpdatePlayerSetMarker(int* a1, long long* a2);  // 140999c60
-extern "C" unsigned MapMenuMarker_GetFrame(char* a1);  // 14099a3b0
+extern "C" int* MapMarker_UpdatePlayerSetMarker(int* out, long long* recs);  // 140999c60
+extern "C" unsigned MapMenuMarker_GetFrame(char* self);  // 14099a3b0
 extern "C" char* sub_14099a4d0(char* a);
-extern "C" unsigned sub_14099f280(void* a1, void* a2);
+extern "C" unsigned sub_14099f280(void* arrHolder, void* handle);
 struct IAllocatorFunctor_14099d2d0;
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor_14099d2d0* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
-extern "C" __int64 GFxMovieView_Invoke(char* a1, long long a2, const char* a3, ...);  // 140d00200
+extern "C" __int64 GFxMovieView_Invoke(char* self, long long pmethodName, const char* methodArgFmt, ...);  // 140d00200
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" void operator_delete_sized(void* p, size_t size) noexcept;  // 1415a743c
 extern "C" char vtbl_1417e1408[];
@@ -1042,7 +1042,7 @@ extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 1401
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
 extern "C" void BSTArray_BSString_dtor(char* self);  // 140144690
 extern "C" unsigned BSTArray_AppendStringSlot(long long* arr, void* src);  // 1401447d0
-extern "C" unsigned char MessageBoxMenu_Create_62940(const char** p1, char** p2, bool p3, unsigned int p4, int p5, char* p6);  // 140962940
+extern "C" unsigned char MessageBoxMenu_Create_62940(const char** self, char** p2, bool p3, unsigned int messageType, int p5, char* p6);  // 140962940
 extern "C" char DAT_1419873e0[];
 extern "C" void* DAT_1420acd10;
 extern "C" void* DAT_1420acd28;

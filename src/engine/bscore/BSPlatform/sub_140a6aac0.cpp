@@ -53,13 +53,13 @@ extern "C" bool sub_14125b020(void* self);
 extern "C" void* BSPlatform_ContentVersion_ctor(void* self, int id, void* r8, void* r9);  // 140ce7930: r8/r9 are forwarded unread to the "%d" formatter
 extern "C" void* Rec_ctor_e7ac0(void* self, const void* o);  // 140ce7ac0
 extern "C" void FreeBlockAndNull_Member08(void* self);  // 140ce7b10
-extern "C" bool sub_140a6d1e0(void* a1, const void* a2, void* a3);
+extern "C" bool sub_140a6d1e0(void* self, const void* a2, void* dst);
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
 extern "C" int* BSPlatform_ContentId_assign(void* dst, void* src);  // 14058ef50
 extern "C" void* BSPlatform_ContentId_ContentId_Copy(void* dst, const void* src);  // 140584b00
 extern "C" unsigned long long sub_140a6dba0(void* a1, void* a2);
-extern "C" void AddOrUpdateInstalledContent(const char* a1, const char* a2, void* a3, void* a4, void* a5, bool a6, bool a7);  // 140a762e0
-extern "C" long long RefreshActivePlugins(void* a1);  // 140a6a940
+extern "C" void AddOrUpdateInstalledContent(const char* lookup_name, const char* a2, void* ref_rec, void* new_rec, void* arr, bool a6, bool a7);  // 140a762e0
+extern "C" long long RefreshActivePlugins(void* owner);  // 140a6a940
 
 namespace {
 __forceinline void copyT(T& d, const T& s) {

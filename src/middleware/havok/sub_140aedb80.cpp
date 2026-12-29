@@ -90,9 +90,9 @@ inline void* lifoFree(char* p, int rounded) {
 }
 }
 
-// Blend a sparse weighted pose (a1: header + data) scaled by w into a3 / a4 (index map + row data + weights)
-extern "C" void sub_140aedb80(Struct_140aedb80_a1* a1, float w, Struct_140aedb80_a3* a3, float* a4, char a5) {
-    Struct_140aedb80_hdr* hdr = (Struct_140aedb80_hdr*)a1->unk00;
+// Blend a sparse weighted pose (pairA: header + data) scaled by w into a3 / buf (index map + row data + weights)
+extern "C" void sub_140aedb80(Struct_140aedb80_a1* pairA /* src: GUESS (low) */, float w, Struct_140aedb80_a3* a3, float* buf /* src: GUESS (medium) */, char flag /* src: GUESS (medium) */) {
+    Struct_140aedb80_hdr* hdr = (Struct_140aedb80_hdr*)pairA->unk00;
     int v9 = hdr->unk02;
     if (!(hdr->unk02) || !(w < 0.0f || w > 0.0f))
         return;
@@ -102,7 +102,7 @@ extern "C" void sub_140aedb80(Struct_140aedb80_a1* a1, float w, Struct_140aedb80
     int v13 = hdr->unk06;
     int v14 = v12 * v13;
     int v15 = v13 >> 2;
-    char* v16 = (char*)a1->unk08 + ((long long)(v14 + 0xf) & ~0xfLL);
+    char* v16 = (char*)pairA->unk08 + ((long long)(v14 + 0xf) & ~0xfLL);
     char* v17 = (char*)a3->unk08 + ((long long)((int)h3->unk00 * (int)h3->unk06 + 0xf) & ~0xfLL);
     int v84 = v12;
     if (h3->unk02 && (v9 != v11 || hkString_memCmp(v16, v17, v12))) {
@@ -119,11 +119,11 @@ extern "C" void sub_140aedb80(Struct_140aedb80_a1* a1, float w, Struct_140aedb80
                 *d++ = *s++;
         }
         for (int i = 0; i < v11; ++i)
-            ((unsigned*)C)[i] = ((unsigned*)a4)[i];
+            ((unsigned*)C)[i] = ((unsigned*)buf)[i];
         {
             char* row = (char*)a3->unk08;  // new data rows
             char* m = v17;  // new map
-            unsigned* wp = (unsigned*)a4;
+            unsigned* wp = (unsigned*)buf;
             for (int j = 0; j < v12; ++j) {
                 int idx = (signed char)A[j];
                 if (idx == -1) {
@@ -146,15 +146,15 @@ extern "C" void sub_140aedb80(Struct_140aedb80_a1* a1, float w, Struct_140aedb80
         {
             float* dst = (float*)a3->unk08;
             char* m = v17;
-            float* wp = a4;
+            float* wp = buf;
             long long off = v16 - v17;
             for (int j = 0; j < v12; ++j) {
                 int idx = (signed char)m[off];
                 if (idx == -1) {
                     dst += v15;
                 } else {
-                    const float* src = (const float*)((char*)a1->unk08 + 4LL * v15 * idx);
-                    if (a5 && (unsigned char)*m != 0xff) {
+                    const float* src = (const float*)((char*)pairA->unk08 + 4LL * v15 * idx);
+                    if (flag && (unsigned char)*m != 0xff) {
                         for (int k = 0; k < v15; ++k)
                             dst[k] = 0.0f;
                         *wp = 0.0f;
@@ -176,19 +176,19 @@ extern "C" void sub_140aedb80(Struct_140aedb80_a1* a1, float w, Struct_140aedb80
     } else {
         short* v66 = (short*)a3->unk08;
         int v67 = v9 * v15;
-        float* v68 = (float*)a1->unk08;
-        if (a5 || !v11) {
+        float* v68 = (float*)pairA->unk08;
+        if (flag || !v11) {
             hkString_memCpy(v17, v16, v84);
             for (int i = 0; i < v67; ++i)
                 ((unsigned*)v66)[i] = 0;
             for (int i = 0; i < v9; ++i)
-                ((unsigned*)a4)[i] = 0;
+                ((unsigned*)buf)[i] = 0;
             a3->unk00->unk02 = v9;
         }
         float* d = (float*)v66;
         for (int i = 0; i < v67; ++i)
             d[i] = (w * v68[i]) + d[i];
         for (int i = 0; i < v9; ++i)
-            a4[i] = a4[i] + w;
+            buf[i] = buf[i] + w;
     }
 }

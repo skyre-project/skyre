@@ -53,13 +53,13 @@ extern "C" void JsonWriter_ctor_ffec0(void* self);  // 1412ffec0
 extern "C" void JsonWriter_BeginObject(char* self);  // 141301070
 extern "C" void JsonWriter_EndObject(Q* self);  // 1413010b0
 extern "C" void bnet_Request_AddHeader_49740(char* self, void* /*unused*/, void** src);  // 141349740
-extern "C" void* FixedString_FixedString_Format_9deb0(void* a1, const char* a2, ...);  // 14139deb0
+extern "C" void* FixedString_FixedString_Format_9deb0(void* self, const char* format, ...);  // 14139deb0
 extern "C" void bnet_Request_AddAgentHeader_d1510(void* self);  // 1413d1510
 extern "C" void* bnet_Request_ctor_d39a0(void* self, int id, void* arg, int q, unsigned char a, unsigned char b);  // 1413d39a0
 extern "C" void bnet_Request_AddStandardHeaders(void* req);  // 1413d4000
 extern "C" void bnet_Request_AddHeader_d4050(void* a, void* b);  // 1413d4050
 extern "C" void sub_1413d4070();
-extern "C" void bnet_Request_AddMaskedResponseField(void* a1, void* a2);  // 1413d45f0
+extern "C" void bnet_Request_AddMaskedResponseField(void* self, void* a2);  // 1413d45f0
 extern "C" void bnet_Request_AddSessionToken(Client* self, SP sp, bool flag);  // 1413d48b0
 extern "C" char* bnet_Url_ctor(char* self, const char* s);  // 1413e5980
 extern "C" void bnet_Url_AppendPath(char* self, const char* s);  // 1413e5f70
@@ -86,8 +86,8 @@ struct SharedPtrGuard {
 };
 }
 
-extern "C" uint64_t* sub_1413d0b20(Struct_1413d0b20_a1* self, uint64_t* a2, int64_t entitlementId /* src: GUESS (medium) */, const char* a4, uint64_t* a5) {
-    SharedPtrGuard guard{a2};
+extern "C" uint64_t* sub_1413d0b20(Struct_1413d0b20_a1* self, uint64_t* session /* src: GUESS (low) */, int64_t entitlementId /* src: GUESS (medium) */, const char* reference /* src: GUESS (low) */, uint64_t* callback /* src: GUESS (low) */) {
+    SharedPtrGuard guard{session};
 
     StrBufLarge strBufLarge;
     StrBufLarge* url = (StrBufLarge*)bnet_Url_ctor((char*)&strBufLarge, "/entitlements/entitlement-mappings");
@@ -127,10 +127,10 @@ extern "C" uint64_t* sub_1413d0b20(Struct_1413d0b20_a1* self, uint64_t* a2, int6
     *(uint64_t*)self = (uint64_t)vtbl_141b0a968;
     JsonWriter_ctor_ffec0(&self->unk21FB8);
 
-    ((uint64_t*)self)[0x4605] = a5[0];
-    ((uint64_t*)self)[0x4606] = a5[1];
-    a5[0] = 0;
-    a5[1] = 0;
+    ((uint64_t*)self)[0x4605] = callback[0];
+    ((uint64_t*)self)[0x4606] = callback[1];
+    callback[0] = 0;
+    callback[1] = 0;
     ((uint64_t*)self)[0x4607] = 0;
 
     bnet_Request_AddAgentHeader_d1510(self);
@@ -153,21 +153,21 @@ extern "C" uint64_t* sub_1413d0b20(Struct_1413d0b20_a1* self, uint64_t* a2, int6
     bnet_Request_AddStandardHeaders(self);
 
     SP v15 = {0, 0};
-    uint64_t controlBlock = a2[1];
+    uint64_t controlBlock = session[1];
     if (controlBlock) {
         _InterlockedIncrement((volatile long*)(controlBlock + 8));
-        controlBlock = a2[1];
+        controlBlock = session[1];
     }
-    v15.a = a2[0];
+    v15.a = session[0];
     v15.b = controlBlock;
 
     bnet_Request_AddSessionToken((Client*)self, v15, false);
     ((void (*)(void*))sub_1413d4070)(self);
     bnet_Request_AddHeader_d4050(self, "application/json");
 
-    if (a4 && strnlen(a4, -1)) {
+    if (reference && strnlen(reference, -1)) {
         JsonWriter_BeginObject((char*)&self->unk21FB8);
-        JsonWriter_WriteTextMember(&self->unk21FB8, "consumptionSource", (void*)a4);
+        JsonWriter_WriteTextMember(&self->unk21FB8, "consumptionSource", (void*)reference);
         JsonWriter_EndObject((Q*)&self->unk21FB8);
     }
 

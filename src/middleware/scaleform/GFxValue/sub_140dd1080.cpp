@@ -11,7 +11,7 @@
 struct Obj;
 extern "C" char* GASEnvironment_GetMovieRoot(char* a);  // 140d27d70
 extern "C" unsigned long long* GASStringManager_CreateConstStringNode(char* pool, const char* str, size_t len, unsigned flags);  // 140d09b20
-extern "C" long long GASString_assign(long long* a1, char* a2);  // 140d08eb0
+extern "C" long long GASString_assign(long long* a1, char* str);  // 140d08eb0
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" void GASValue_DropRefs(GASValue* self);  // 140d0cd70
 extern "C" void RefCountImpl_Release(void* p);  // 140cf3250

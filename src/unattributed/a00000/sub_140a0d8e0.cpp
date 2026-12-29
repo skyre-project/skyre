@@ -4,7 +4,7 @@
 //   mov rcx,r8; movzx edx,r9b; movzx r8d,byte [rsp+0x28]; jmp sub_1406a01c0
 #include "types/BSScript__Internal__VirtualMachine.h"
 #include "types/Actor.h"
-extern "C" void Actor_SetPlayerTeammate(Actor* self, char a2, char a3);  // 1406a01c0
+extern "C" void Actor_SetPlayerTeammate(Actor* self, char set26, char a3);  // 1406a01c0
 
 // Thunk: forwards the two flag arguments unchanged to sub_1406a01c0.
 extern "C" void sub_140a0d8e0(BSScript__Internal__VirtualMachine* vm, unsigned stackId, Actor* self, bool flag1 /* src: GUESS (low) */, bool flag2 /* src: GUESS (low) */) {

@@ -62,12 +62,13 @@ extern "C" char DAT_141b58020[];
 
 extern "C" void BSStringRecord_InitEmpty(void* p);  // 1405fbe40
 extern "C" bool BNETRequestList_Take(void* a, void* b, void* c);  // 1405f7950
-extern "C" void std_make_shared_BNETRequester_CollectionListRequestResponse(void* out, void* a, void* name, void* flag, void* a3);  // 1405fb350
+extern "C" void std_make_shared_BNETRequester_CollectionListRequestResponse(void* out, void* a, void* name, void* flag, void* items);  // 1405fb350
 extern "C" void BNETRequester_QueueResponse(void* dst, void* src);  // 1405f7ea0
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
 extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
 
-extern "C" void sub_1405fa930(int a1, void* a2, void* a3) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_1405fa930(int a1, void* key /* src: GUESS (medium) */, void* items /* src: GUESS (medium) */) {
     // retail: ONE record at rsp+0x68 {tag +0 (v17), BSString +8 (v18, rsp+0x70), int +0x18 (v19, rsp+0x80),
     // int +0x1c (v20, rsp+0x84), BSString +0x20 (v21, rsp+0x88)}: sub_1405fbe40 constructs all of it through &v17
     // (tag = -1, a 1-byte heap string at +8, null string at +0x20) and sub_1405f7950 fills it. v22 is a separate int
@@ -92,11 +93,11 @@ extern "C" void sub_1405fa930(int a1, void* a2, void* a3) {
     char*& recordText = rec17.v21;
     int v22;
     const char* v14;
-    unsigned long long v15[2];
-    unsigned long long v16[2];
+    unsigned long long pair[2];
+    unsigned long long sharedOut[2];
 
     BSStringRecord_InitEmpty(&v17);
-    if (BNETRequestList_Take(((Struct_1405fa930_DAT_1432049c0*)g_pRequester)->unk08, a2, &v17)) {
+    if (BNETRequestList_Take(((Struct_1405fa930_DAT_1432049c0*)g_pRequester)->unk08, key, &v17)) {
         v22 = a1;
         Struct_1405fa930_v6* requester = (Struct_1405fa930_v6*)g_pRequester;
         char* v7 = str_Empty_19;
@@ -104,32 +105,32 @@ extern "C" void sub_1405fa930(int a1, void* a2, void* a3) {
         if (recordName)
             chars = recordName;
         v14 = chars;
-        std_make_shared_BNETRequester_CollectionListRequestResponse(v16, &v17, &v14, &v22, a3);
-        Struct_1405fa930_v9* sharedData = (Struct_1405fa930_v9*)v16[0];
+        std_make_shared_BNETRequester_CollectionListRequestResponse(sharedOut, &v17, &v14, &v22, items);
+        Struct_1405fa930_v9* sharedData = (Struct_1405fa930_v9*)sharedOut[0];
         sharedData->unk20 = unk20;
         sharedData->unk24 = unk24;
         char* unk28 = (char*)&sharedData->unk28;
         if (recordText)
             v7 = recordText;
         BSString_Set_0d710((BSStr*)unk28, v7, 0);
-        v15[0] = 0;
-        v15[1] = 0;
-        Struct_1405fa930_v11* controlBlock = (Struct_1405fa930_v11*)v16[1];
+        pair[0] = 0;
+        pair[1] = 0;
+        Struct_1405fa930_v11* controlBlock = (Struct_1405fa930_v11*)sharedOut[1];
         if (controlBlock) {
             _InterlockedIncrement((volatile long*)&controlBlock->unk08);
-            controlBlock = (Struct_1405fa930_v11*)v16[1];
+            controlBlock = (Struct_1405fa930_v11*)sharedOut[1];
         }
-        v15[0] = v16[0];
-        v15[1] = v16[1];
-        BNETRequester_QueueResponse(&requester->unk48, v15);
+        pair[0] = sharedOut[0];
+        pair[1] = sharedOut[1];
+        BNETRequester_QueueResponse(&requester->unk48, pair);
         if (controlBlock) {
             if (_InterlockedExchangeAdd((volatile long*)&controlBlock->unk08, -1) == 1) {
-                Struct_1405fa930_v12* releasedBlock = (Struct_1405fa930_v12*)v16[1];
+                Struct_1405fa930_v12* releasedBlock = (Struct_1405fa930_v12*)sharedOut[1];
                 void** vt = (void**)releasedBlock->unk00;
                 ((void (*)(void*))vt[0])(releasedBlock);
                 if (_InterlockedExchangeAdd((volatile long*)&releasedBlock->unk0C, -1) == 1) {
-                    void** vt2 = *(void***)v16[1];
-                    ((void (*)(void*))vt2[1])((void*)v16[1]);
+                    void** vt2 = *(void***)sharedOut[1];
+                    ((void (*)(void*))vt2[1])((void*)sharedOut[1]);
                 }
             }
         }

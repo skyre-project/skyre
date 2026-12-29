@@ -35,7 +35,7 @@ struct Opaque_140a34990_unused2;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void* BSScript_NF_util_NativeFunctionBase_ctor(void* self, const char* name, const char* cls, bool isStatic, int np);  // 1414aa0f0
 extern "C" long long* BSScript_TypeTraits_TESFaction_QTypeInfo(void** out, void* owner);  // 140a13080
-extern "C" bool Papyrus_Faction_CanPayCrimeGold(BSScript__Internal__VirtualMachine* a1, Opaque_140a34990_unused2* a2, TESFaction* a3);
+extern "C" bool Papyrus_Faction_CanPayCrimeGold(BSScript__Internal__VirtualMachine* a1, Opaque_140a34990_unused2* a2, TESFaction* query);
 extern "C" void sub_140a349d0(char* a, char* b, char* c);
 extern "C" void sub_140a349f0(char* a, char* b, char* c);
 extern "C" void sub_140a34a10(char* a, char* b, char* c);
@@ -46,7 +46,7 @@ extern "C" void PlayerCharacter_GetStolenItemValueCrime_On(char* a, char* b, cha
 extern "C" void PlayerCharacter_GetStolenItemValueNoCrime_On(char* a, char* b, char* c);  // 140a34ab0
 extern "C" void sub_140a34ad0(char* a, char* b, char* c, char* d, unsigned char e);
 extern "C" void sub_140a34b30(char* a, char* b, char* c, char* d, unsigned char e);
-extern "C" unsigned long long Papyrus_Faction_SendAssaultAlarm(BSScript__Internal__VirtualMachine* a1, unsigned a2, TESFaction* a3);  // 140a34b50
+extern "C" unsigned long long Papyrus_Faction_SendAssaultAlarm(BSScript__Internal__VirtualMachine* a1, unsigned a2, TESFaction* subject);  // 140a34b50
 extern "C" bool Papyrus_Faction_SendPlayerToJail(BSScript__Internal__VirtualMachine* a1, int a2, TESFaction* a3, bool a4, bool a5);  // 140a34c40
 extern "C" void sub_140a34dd0(char* a, char* b, char* c);
 extern "C" void Papyrus_Faction_SetCrimeGoldViolent();  // 140a34df0
@@ -55,12 +55,12 @@ extern "C" void sub_140a366d0(char* a, char* b, char* c, char* d);
 extern "C" unsigned char sub_140a366e0(char* a, char* b, char* c);
 extern "C" void sub_140a366f0(char* a, char* b, char* c, char* d);
 extern "C" void sub_140a36700();
-extern "C" void* BSScript_NF_util_NativeFunction2_ctor_36090(void* a1, const char* a2, const char* a3, void* a4, void* a5);  // 140a36090
-extern "C" void* NativeFunction3_TESFaction_void_TESFaction_bool_bool_ctor(void* a1, const char* a2, const char* a3, void* a4, void* a5);  // 140a36160
-extern "C" long long Papyrus_Faction_ModReaction(BSScript__Internal__VirtualMachine* a1, unsigned int a2, TESFaction* a3, TESFaction* a4, int a5);  // 140a34af0
-extern "C" long long Papyrus_Faction_SetReaction(BSScript__Internal__VirtualMachine* a1, unsigned int a2, TESFaction* a3, TESFaction* a4, int a5);  // 140a34e90
-extern "C" long long Papyrus_Faction_SetAlly(BSScript__Internal__VirtualMachine* a1, unsigned int a2, TESFaction* a3, TESFaction* a4, unsigned char a5, unsigned char a6);  // 140a34d50
-extern "C" long long Papyrus_Faction_SetEnemy(BSScript__Internal__VirtualMachine* a1, unsigned int a2, TESFaction* a3, TESFaction* a4, unsigned char a5, unsigned char a6);  // 140a34e10
+extern "C" void* BSScript_NF_util_NativeFunction2_ctor_36090(void* self, const char* name, const char* cls, void* a4, void* a5);  // 140a36090
+extern "C" void* NativeFunction3_TESFaction_void_TESFaction_bool_bool_ctor(void* self, const char* funcName, const char* funcClass, void* owner, void* a5);  // 140a36160
+extern "C" long long Papyrus_Faction_ModReaction(BSScript__Internal__VirtualMachine* self, unsigned int stackId, TESFaction* faction, TESFaction* akOther, int aiAmount);  // 140a34af0
+extern "C" long long Papyrus_Faction_SetReaction(BSScript__Internal__VirtualMachine* a1, unsigned int stackId, TESFaction* self, TESFaction* other, int newValue);  // 140a34e90
+extern "C" long long Papyrus_Faction_SetAlly(BSScript__Internal__VirtualMachine* self, unsigned int a2, TESFaction* factionA, TESFaction* factionB, unsigned char a5, unsigned char a6);  // 140a34d50
+extern "C" long long Papyrus_Faction_SetEnemy(BSScript__Internal__VirtualMachine* self, unsigned int a2, TESFaction* factionA, TESFaction* factionB, unsigned char a5, unsigned char a6);  // 140a34e10
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" void* vtbl_1419a4170[];

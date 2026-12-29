@@ -12,7 +12,7 @@ struct Struct_14133b6e0_a1 {
 static_assert(sizeof(Struct_14133b6e0_a1) == 0x10, "Struct_14133b6e0_a1 layout");
 }
 
-extern "C" void** bnet_std_Functional_ctor_33570(void** a1, void** a2, void** a3, unsigned long long a4);  // 141333570
+extern "C" void** bnet_std_Functional_ctor_33570(void** self, void** a2, void** out, unsigned long long a4);  // 141333570
 
 namespace {
 struct Guard {

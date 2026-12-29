@@ -66,6 +66,7 @@ extern "C" GFxLoadStates* GFxLoadStates_ctor_f71d0(void* a, void* b, void* c, lo
 extern "C" unsigned char StripFilenameFromPath(void* self);  // 140df2d50
 extern "C" void RefCountImpl_Release(void* p);  // 140cf3250
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140d3e620(GFxMoviePreloadTask* moviePreloadTask, GFxMovieRoot* src, void* url, bool stripped, bool quietOpen) {
     Struct_140d3e620_self* self = (Struct_140d3e620_self*)moviePreloadTask;
     GFxLoadStates* loadStates = 0;
@@ -102,8 +103,8 @@ extern "C" void* sub_140d3e620(GFxMoviePreloadTask* moviePreloadTask, GFxMovieRo
         GString_Clear((unsigned long long*)&self->unk28);
     } else {
         GFxMovieDefImpl* p60 = (GFxMovieDefImpl*)((void*)src->pLevel0Def);
-        const char* v15 = (const char*)((void* (*)(GFxMovieDefImpl*))(*(const GFxMovieDefImpl_vtbl**)p60)->vfC)(p60);
-        BSFixedString_Set((unsigned long long*)&self->unk28, v15);
+        const char* str = (const char*)((void* (*)(GFxMovieDefImpl*))(*(const GFxMovieDefImpl_vtbl**)p60)->vfC)(p60);
+        BSFixedString_Set((unsigned long long*)&self->unk28, str);
         if (!StripFilenameFromPath(&self->unk28))
             GString_Clear((unsigned long long*)&self->unk28);
     }

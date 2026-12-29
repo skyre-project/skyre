@@ -72,8 +72,8 @@ extern "C" MemoryManager DAT_14369a810;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
 extern "C" char* sub_140267820(char* a);
-extern "C" void* DoorLock_SetFromDoorRef(char* a1, TESObjectREFR* a2);  // 140267920
-extern "C" char DoorLock_CanActorUnlockDoorLock(unsigned char* a1, char* a2, TESObjectREFR* a3, char* a4);  // 140267e80
+extern "C" void* DoorLock_SetFromDoorRef(char* self, TESObjectREFR* ref);  // 140267920
+extern "C" char DoorLock_CanActorUnlockDoorLock(unsigned char* self, char* target, TESObjectREFR* a3, char* outFlag);  // 140267e80
 extern "C" bool TESObjectDOOR_TestFlagsBit3(char* a);  // 140283170
 extern "C" bool TESObjectREFR_GetInaccessible(TESObjectREFR* a);  // 1402e4800
 extern "C" unsigned* PathingDoor_QDoor(char* self, unsigned* out);  // 1404e1d00

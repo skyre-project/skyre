@@ -13,13 +13,13 @@ struct Tmp {
 };
 }
 
-extern "C" __int64 sub_140c77a20(hkTempDetectAllocator* self, __int64 a2, int size) {
+extern "C" __int64 sub_140c77a20(hkTempDetectAllocator* self, __int64 key /* src: GUESS (medium) */, int size) {
     Tmp v;
     v.a = hkThread_getMyThreadId(self);
     __int64 rdx = (long long)self->tracer;
     v.b = hkStackTracer_CallTree_insertCallStack_b2850(&self->callTree, rdx);
     __int64 r9 = (long long)self->child;
     v.c = size;
-    hkMapBase_insert_786c0(&self->allocs, r9, a2, &v);
-    return a2;
+    hkMapBase_insert_786c0(&self->allocs, r9, key, &v);
+    return key;
 }

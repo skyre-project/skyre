@@ -44,8 +44,8 @@ extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 extern "C" void bnet_Log_BDK_Internal(void* a, const char* fmt, ...);  // 1412d7c70
 extern "C" void bnet_ReportLog_bdk_internal(void* a, const char* fmt, ...);  // 1412d7cb0
 extern "C" char* FixedText512_Format(char* buf, const char* fmt, ...);  // 1413a06d0
-extern "C" unsigned int ReadJsonArray_f1f30(void* a1, char* a2, long long* a3);  // 1413f1f30
-extern "C" char* std_vector_Emplace_reallocate_f6b40(char** a1, char* a2);  // 1413f6b40
+extern "C" unsigned int ReadJsonArray_f1f30(void* json, char* name, long long* elements);  // 1413f1f30
+extern "C" char* std_vector_Emplace_reallocate_f6b40(char** vector, char* where);  // 1413f6b40
 extern "C" long long* std_vector_0x1C8_Reallocate(long long* a1, long long a2);  // 141403e40
 
 extern "C" unsigned int DAT_1420d5040;
@@ -76,7 +76,7 @@ extern "C" bool sub_1413ec400(
     char** a1,
     char* a2,
     void (*a3)(void*, char*, char*, char*),
-    OutVec* a4,
+    OutVec* vector /* src: GUESS (medium) */,
     bool a5,
     bool a6) {
     TempVec v;
@@ -84,17 +84,17 @@ extern "C" bool sub_1413ec400(
     if (err == 0) {
         void** end = v.last;
         intptr_t count = end - v.first;
-        intptr_t cap = (a4->end - a4->first) / 0x1C8;
+        intptr_t cap = (vector->end - vector->first) / 0x1C8;
         if ((uintptr_t)count > (uintptr_t)cap) {
             if ((uintptr_t)count > 0x8FB823EE08FB82ULL) {
                 std_vector_Xlen_742c0();
             }
-            std_vector_0x1C8_Reallocate((long long*)a4, count);
+            std_vector_0x1C8_Reallocate((long long*)vector, count);
             end = v.last;
         }
         for (void** i = v.first; i != end; ++i) {
-            Struct_1413ec400_cur* cur = (Struct_1413ec400_cur*)a4->last;
-            if (a4->end != (char*)cur) {
+            Struct_1413ec400_cur* cur = (Struct_1413ec400_cur*)vector->last;
+            if (vector->end != (char*)cur) {
                 memset(&cur->unk21, 0, 0x1A7);
                 _ReadWriteBarrier();
                 cur->unk00 = 0;
@@ -122,11 +122,11 @@ extern "C" bool sub_1413ec400(
                 cur->unk1B0 = 0;
                 cur->unk1B8 = 0;
                 cur->unk1C0 = 0x11;
-                a4->last += 0x1C8;
+                vector->last += 0x1C8;
             } else {
-                std_vector_Emplace_reallocate_f6b40((char**)a4, (char*)cur);
+                std_vector_Emplace_reallocate_f6b40((char**)vector, (char*)cur);
             }
-            a3(*i, a4->last - 0x1C8, a1[2], a1[3]);
+            a3(*i, vector->last - 0x1C8, a1[2], a1[3]);
             if (*(uint64_t*)a1[2] != 0) {
                 return false;
             }

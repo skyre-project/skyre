@@ -37,8 +37,8 @@ static_assert(sizeof(Struct_14124e3c0_edgeA) == 0x10, "Struct_14124e3c0_edgeA la
 extern "C" char vtbl_1417e16e8[];
 extern "C" char vtbl_1417e1408[];
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
-extern "C" bool BSNavmeshObstacleCutter_CheckPotentialEdgeAgainstRunningEdgeList(void* self, void* a2, void* a3);  // 14124f4e0
-extern "C" char* BSNavmeshObstacleCutter_CreateEdge(void* a1, void* a2, void* a3, int a4);  // 14124fd30
+extern "C" bool BSNavmeshObstacleCutter_CheckPotentialEdgeAgainstRunningEdgeList(void* self, void* edgeA, void* edgeB);  // 14124f4e0
+extern "C" char* BSNavmeshObstacleCutter_CreateEdge(void* poolRef, void* a2, void* a3, int a4);  // 14124fd30
 
 namespace {
 struct HeapFunctor {

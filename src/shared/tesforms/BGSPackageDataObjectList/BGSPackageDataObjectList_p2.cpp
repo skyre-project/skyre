@@ -29,7 +29,7 @@ static_assert(sizeof(Struct_140451ff0_arr) == 0x18, "Struct_140451ff0_arr layout
 extern "C" char DAT_1417e16e8[];
 extern "C" char DAT_1420a0280[];
 extern "C" bool BSTArrayBase_InsertUninitialized(unsigned* count, void* alloc, char* data, unsigned cap, unsigned index, int elem);  // 140ce0ab0
-extern "C" long long BSTArray_ConstructItems(char* arr, unsigned int a2, unsigned int a3, char* a4);  // 1404529c0
+extern "C" long long BSTArray_ConstructItems(char* arr, unsigned int startIndex, unsigned int count, char* src);  // 1404529c0
 namespace {
 struct AllocFunctor {
     void* vt;  // src: GUESS (medium) (allocator vtable slot)

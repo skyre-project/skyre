@@ -36,7 +36,7 @@ struct RefGuard {
     }
 };
 }
-extern "C" void NiQuaternion_ToRotation(void* param_1, void* param_2);  // 1402fbdf0
+extern "C" void NiQuaternion_ToRotation(void* self, void* rotation);  // 1402fbdf0
 extern "C" void NiAVObject_Update(NiAVObject* self, NiUpdateData* arg);  // 140ee0930
 extern "C" void AutoVanityState_GetTranslation_f3a10(AutoVanityState* self, void* outPos, void* rot);  // 1408f3a10
 extern "C" float crt_fmodf(float a, float b);  // 1415a988e
@@ -69,8 +69,8 @@ struct Struct_1408f3a10_node {
 };
 static_assert(sizeof(Struct_1408f3a10_node) == 0xB0, "Struct_1408f3a10_node layout");
 }
-extern "C" float Actor_GetEyeLevel(Actor* a1);
-extern "C" bool PlayerCamera_ApplyCameraCaster(void* a1, NiPoint3* a2, bool a3);
+extern "C" float Actor_GetEyeLevel(Actor* self);
+extern "C" bool PlayerCamera_ApplyCameraCaster(void* self, NiPoint3* a2, bool a3);
 extern "C" float DAT_1420ba008;
 extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;

@@ -13,23 +13,24 @@ struct Struct_141111ab0_a2 {
 static_assert(sizeof(Struct_141111ab0_a2) == 0x20, "Struct_141111ab0_a2 layout");
 }
 
-extern "C" void hkgpIndexedMesh_addTriangle(void* a1, int64_t* coords, int64_t idx, int a4, int a5);  // 141111b50
+extern "C" void hkgpIndexedMesh_addTriangle(void* self, int64_t* coords, int64_t idx, int material, int flags);  // 141111b50
 
 struct Opaque_141111ab0_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" void sub_141111ab0(Opaque_141111ab0_a1* a1, Struct_141111ab0_a2* a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_141111ab0(Opaque_141111ab0_a1* a1, Struct_141111ab0_a2* geometry /* src: GUESS (low) */) {
     int i = 0;
-    if (a2->unk18 > 0) {
+    if (geometry->unk18 > 0) {
         int64_t offset = 0;
         do {
-            int* rec = (int*)(a2->unk10 + offset);
-            int v7 = rec[3];
+            int* rec = (int*)(geometry->unk10 + offset);
+            int material = rec[3];
             int64_t coords[3];
             coords[0] = rec[0];
             coords[1] = rec[1];
             coords[2] = rec[2];
-            hkgpIndexedMesh_addTriangle(a1, coords, i, v7, 0);
+            hkgpIndexedMesh_addTriangle(a1, coords, i, material, 0);
             ++i;
             offset += 0x10;
-        } while (i < a2->unk18);
+        } while (i < geometry->unk18);
     }
 }

@@ -18,14 +18,14 @@ struct Opaque_1404dd310_ctxB;
 // Opaque_1404dd310_visit: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1404dd310_visit;
 
-extern "C" int AddUniqueRefToArray_deb40(void** a4, Struct_1404dcf90* a1);  // 1404deb40
+extern "C" int AddUniqueRefToArray_deb40(void** owner, Struct_1404dcf90* a1);  // 1404deb40
 extern "C" void* BSNavmeshBounds_ctor(void* p);  // 1411ebd20
 extern "C" void BSNavmeshBounds_dtor(void* p);  // 1411ebd60
 extern "C" bool BSNavmeshInfo_GetBounds(void* obj, void* p);  // 1411eaad0
 extern "C" bool BSNavmeshInfo_GetNavMesh(void* self, void* out);  // 1411eaa10
 extern "C" bool BSNavmesh_GetBounds(BSNavmesh* obj, void* a, void* b);  // 1411e22c0
 extern "C" bool BSPathing_DoAABBsOverlap(void* g, void* p, void* q, void* r9, void* s);  // 1411bc2c0
-extern "C" bool sub_1404dd310(Struct_1404dcf90* a1, Opaque_1404dd310_ctxA* a2, Opaque_1404dd310_ctxB* a3, void** a4);
+extern "C" bool sub_1404dd310(Struct_1404dcf90* startNode, Opaque_1404dd310_ctxA* a2, Opaque_1404dd310_ctxB* a3, void** a4);
 
 extern "C" void* DAT_1431ecc58;
 extern "C" void* DAT_1431ec8d8;

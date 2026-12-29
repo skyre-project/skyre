@@ -29,7 +29,7 @@ extern "C" float DAT_141b5be14;
 
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
-extern "C" __int64 hkContainerHeapAllocator_Allocator_bufAlloc(void* a1, void* a2);  // 140aa3c50
+extern "C" __int64 hkContainerHeapAllocator_Allocator_bufAlloc(void* a1, void* reqNumBytesInOut);  // 140aa3c50
 extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);  // 140aa3c80
 extern "C" void hkAabbUtil_convertAabbToUint32(void* outIntAabb, const Aabb* aabb, unsigned int key);  // 140ca0d00
 extern "C" void hk1AxisSweep_sortAabbs(void* aabbs, int count);  // 140ca1330

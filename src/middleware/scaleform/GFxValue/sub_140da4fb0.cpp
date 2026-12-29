@@ -13,7 +13,7 @@ static_assert(offsetof(Struct_140da4fb0_owner, prototypePart) == 0x88, "Struct_1
 }
 
 // src: SCALEFORM_SDK (GASPrototypeBase::DoesImplement)
-extern "C" char GASPrototypeBase_DoesImplement(char* a1, void* a2, void* a3);  // 140d12430
+extern "C" char GASPrototypeBase_DoesImplement(char* self, void* environment, void* object);  // 140d12430
 
 // src: GUESS (confidence: low) (the owner is the object itself when the check is about it)
 extern "C" char sub_140da4fb0(Struct_140da4fb0_owner* self /* src: GUESS (high) */, void* environment /* src: GUESS (high) */, void* object /* src: GUESS (high) */, void* extra /* src: GUESS (medium) */) {

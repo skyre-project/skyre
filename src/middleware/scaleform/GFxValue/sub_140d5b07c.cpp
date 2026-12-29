@@ -4,8 +4,8 @@
 // GVClass_141a2c118: the class sub_140d5b260 works on; src: SHAPE (opaque placeholder, class not known)
 struct GVClass_141a2c118;
 
-extern "C" GVClass_141a2c118* GASMovieClipProto_delete(GVClass_141a2c118* a1, char a2);  // 140d5b260
+extern "C" GVClass_141a2c118* GASMovieClipProto_delete(GVClass_141a2c118* self, char flags);  // 140d5b260
 
-extern "C" GVClass_141a2c118* sub_140d5b07c(char* subobject /* src: GUESS (high) */, char a2 /* src: GUESS (high) (passed through unchanged, as retail does) */) {
-    return GASMovieClipProto_delete((GVClass_141a2c118*)(subobject - 0x20), a2);
+extern "C" GVClass_141a2c118* sub_140d5b07c(char* subobject /* src: GUESS (high) */, char flags /* src: GUESS (high) (passed through unchanged, as retail does) */) {
+    return GASMovieClipProto_delete((GVClass_141a2c118*)(subobject - 0x20), flags);
 }

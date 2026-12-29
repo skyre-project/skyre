@@ -131,7 +131,7 @@ struct RelGuard {
 };
 }
 extern "C" unsigned char Actor_DoesFly(char* a);  // 140673b40
-extern "C" void Actor_StartFlight(long long param_1, int param_2);  // 1406a4530
+extern "C" void Actor_StartFlight(long long self, int param_2);  // 1406a4530
 extern "C" void operator_delete_sized();  // 1415a743c
 
 // sub_140478ac0  name: BGSProcedureOrbitExecState::~BGSProcedureOrbitExecState  // src: GUESS (confidence: high) (resets vtable at entry and again at exit, releases child and refcounted members, matching a destruct)

@@ -72,7 +72,7 @@ extern "C" void RefCountImpl_Release(void* p);  // 140cf3250
 extern "C" long RefCountImpl_AddRef(void* p);  // 140cf31e0
 extern "C" unsigned long long* GStringLH_ctor_fd1b0(void* p);  // 140cfd1b0
 extern "C" void BSTArrayBase_Resize_5fbb0(void* a, void* b, unsigned long long n);  // 140e5fbb0
-extern "C" void* sub_140e582b0(void* a1, Struct_140e582b0_a2* a2);
+extern "C" void* sub_140e582b0(void* self, Struct_140e582b0_a2* a2);
 extern "C" char DAT_1418ef390[];
 extern "C" char DAT_141a3fa28[];
 extern "C" char DAT_141a3fa38[];

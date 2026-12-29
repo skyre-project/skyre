@@ -5,9 +5,9 @@
 extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" char DAT_141a346b0[];
 
-extern "C" void** sub_140db8db0(GVClass_141a346b0* a1 /* src: EXE (the objects of vtable 141a346b0 this stores) */, char a2) {
-    a1->__vftable = GASAsBroadcaster_InvokeCallback_vftable;
-    if ((a2 & 1) != 0)
-        ((void (*)(void*, unsigned int))operator_delete_sized)(a1, 0x10u);
-    return (void**)a1;
+extern "C" void** sub_140db8db0(GVClass_141a346b0* self /* src: EXE (the objects of vtable 141a346b0 this stores) */, char flags /* src: GUESS (medium) */) {
+    self->__vftable = GASAsBroadcaster_InvokeCallback_vftable;
+    if ((flags & 1) != 0)
+        ((void (*)(void*, unsigned int))operator_delete_sized)(self, 0x10u);
+    return (void**)self;
 }

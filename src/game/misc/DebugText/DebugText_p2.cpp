@@ -142,8 +142,8 @@ static_assert(sizeof(Struct_1411789d0_vtbl) == 0xF8, "Struct_1411789d0_vtbl layo
 extern "C" char* DAT_14369b060;
 extern "C" void* DAT_143275ae0;
 extern "C" const float DAT_141b5be14;
-extern "C" __int64 BSScaleformManager_GetTextManager(char* a1, __int64* a2) throw(...);  // 141170350
-extern "C" float* MeasureTextExtents(char* a1, float* a2, unsigned long long* a3, float a4, char* a5);  // 141182710
+extern "C" __int64 BSScaleformManager_GetTextManager(char* self, __int64* a2) throw(...);  // 141170350
+extern "C" float* MeasureTextExtents(char* self, float* outXY, unsigned long long* a3, float scale, char* cfg);  // 141182710
 extern "C" void GRefCountNTSImpl_Release(void* self) throw(...);  // 140cf3270
 namespace {
 // Scope guard: releases the held handle on exit.
@@ -182,8 +182,8 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memory
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" unsigned long long* GString_ctor_fc640(unsigned long long* self, unsigned long long* src);  // 140cfc640
 extern "C" void DebugText_SetColor(void* self, __int64 a2);  // 141179a10
-extern "C" Struct_141179e80* DebugTextData_ctor(char* a1);
-extern "C" DebugText* CreateTextField_815b0(char* a1, char* a2, char* a3, char* a4);  // 1411815b0
+extern "C" Struct_141179e80* DebugTextData_ctor(char* self);
+extern "C" DebugText* CreateTextField_815b0(char* self, char* field, char* style, char* base);  // 1411815b0
 extern "C" char* sub_141181d10(char* a);
 namespace {
 
@@ -321,7 +321,7 @@ extern "C" unsigned char DAT_14333fdd0;
 extern "C" float DAT_14333c57c;
 struct BSScaleformManager;
 extern "C" char DAT_141a9be60[];
-extern "C" float* MeasureTextExtent(void* self, void* out, const void* p3, float p4, const void* p5) throw(...);
+extern "C" float* MeasureTextExtent(void* self, void* out, const void* text, float scale, const void* p5) throw(...);
 namespace {
 // Struct_141178fa0_entry_unk00: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_141178fa0_entry::unk00; class not known)
 struct Struct_141178fa0_entry_unk00 {

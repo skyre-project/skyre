@@ -6,9 +6,9 @@
 #include "global_names.h"  // global names
 
 extern "C" void* (*DAT_143356368)(unsigned int);
-extern "C" __int64 bnet_Mods_BundleRequest_ctor_53f50(void* p, __int64 a1, __int64 a2);  // 141353f50
+extern "C" __int64 bnet_Mods_BundleRequest_ctor_53f50(void* p, __int64 query, __int64 callback);  // 141353f50
 
-extern "C" __int64 sub_1412d8880(__int64 a1, __int64 a2) {
+extern "C" __int64 sub_1412d8880(__int64 query /* src: GUESS (medium) */, __int64 callback /* src: GUESS (medium) */) {
     void* memory = g_bnet_ModDetails_dtor_pItem(0x23040);
-    return bnet_Mods_BundleRequest_ctor_53f50(memory, a1, a2);
+    return bnet_Mods_BundleRequest_ctor_53f50(memory, query, callback);
 }

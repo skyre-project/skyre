@@ -7,7 +7,7 @@ extern "C" int crt_sprintf(char* dst, const char* fmt, ...);  // 140226ba0
 extern "C" void png_error(PngReadContext* obj, const char* s);  // 1411a14b0
 extern "C" void crt_security_check_cookie(unsigned long long cookie);  // 1415a89e0
 extern "C" int png_warning_a16f0(PngReadContext* obj, const char* s);  // 1411a16f0
-extern "C" void png_read_init_3_984e0(char** v, const char* ver, unsigned long long a3);  // 1411984e0
+extern "C" void png_read_init_3_984e0(char** v, const char* ver, unsigned long long struct_size);  // 1411984e0
 extern "C" char str_141ab8100[];
 extern "C" char DAT_141ab8540[];
 extern "C" char DAT_141ab8590[];

@@ -13,22 +13,22 @@ static_assert(sizeof(Struct_141272550_a1) == 0x9, "Struct_141272550_a1 layout");
 
 extern "C" char bnet_ReportAssert(void* a, void* b, void* c, unsigned d);  // 14128e9d0
 
-extern "C" void sub_141272550(Struct_141272550_a1* a1) {
-    if (!a1->unk08 && bnet_ReportAssert("HasData()",
+extern "C" void sub_141272550(Struct_141272550_a1* optional /* src: GUESS (low) */) {
+    if (!optional->unk08 && bnet_ReportAssert("HasData()",
                                         "Optional did not have valid data, fix the implementation!",
                                         "e:\\buildagent\\work\\f683c548f9575350\\scripts\\_workspace\\code\\sdk10\\bethesdanet\\bdk\\in"
                                         "clude\\bnet\\common\\optional.h",
                                         0x17C)) {
         __debugbreak();
     }
-    if (!a1->unk08) {
+    if (!optional->unk08) {
         if (bnet_ReportAssert("HasData()",
                               "Optional did not have valid data, fix the implementation!",
                               "e:\\buildagent\\work\\f683c548f9575350\\scripts\\_workspace\\code\\sdk10\\bethesdanet\\bdk\\"
                               "include\\bnet\\common\\optional.h",
                               0x164))
             __debugbreak();
-        if (!a1->unk08 && bnet_ReportAssert("HasData()",
+        if (!optional->unk08 && bnet_ReportAssert("HasData()",
                                             "Optional did not have valid data, fix the implementation!",
                                             "e:\\buildagent\\work\\f683c548f9575350\\scripts\\_workspace\\code\\sdk10\\bethesdanet\\bdk\\"
                                             "include\\bnet\\common\\optional.h",
@@ -36,5 +36,5 @@ extern "C" void sub_141272550(Struct_141272550_a1* a1) {
             __debugbreak();
         }
     }
-    a1->unk08 = 0;
+    optional->unk08 = 0;
 }

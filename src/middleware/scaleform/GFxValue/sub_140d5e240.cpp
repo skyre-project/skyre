@@ -149,19 +149,19 @@ typedef uint8_t u8;
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" char* GRenderer_Cxform_ctor(char* a);  // 140d6dcf0
-extern "C" long long GFxMatrix2D_SetIdentity(unsigned long long* a1);  // 140d03aa0
-extern "C" void GFxDisplayList_MoveDisplayObject(void* a1, void* a2);  // 140d3b010
+extern "C" long long GFxMatrix2D_SetIdentity(unsigned long long* matrix);  // 140d03aa0
+extern "C" void GFxDisplayList_MoveDisplayObject(void* self, void* position);  // 140d3b010
 extern "C" void GASStringNode_ReleaseNode(void* o);  // 140d0a7e0
-extern "C" long long* GFxMovieDefImpl_GetCharacterCreateInfo(GFxMovieDefImpl* a1, long long* a2, int* a3);  // 140d7f720
-extern "C" long long GFxMovieRoot_ResolveStickyVariables(long long a1, long long* a2);  // 140d510a0
+extern "C" long long* GFxMovieDefImpl_GetCharacterCreateInfo(GFxMovieDefImpl* self, long long* result, int* characterId);  // 140d7f720
+extern "C" long long GFxMovieRoot_ResolveStickyVariables(long long self, long long* character);  // 140d510a0
 extern "C" GFxCharacterHandle* GFxASCharacter_CreateCharacterHandle(char* p);  // 140d31c90
-extern "C" long long GFxLogBase_GFxCharacter_LogError(char* a1, const char* a2, ...);  // 140d63420
-extern "C" void GFxDisplayList_RemoveDisplayObject(unsigned long long* a1, int a2, int* a3);  // 140d3b3c0
+extern "C" long long GFxLogBase_GFxCharacter_LogError(char* self, const char* pfmt, ...);  // 140d63420
+extern "C" void GFxDisplayList_RemoveDisplayObject(unsigned long long* self, int depth, int* id);  // 140d3b3c0
 extern "C" void GArray_GFxFilterDesc_assign_30970(void* dst, void* src);  // 140d30970
-extern "C" long long GASStringManager_CreateStringNode_09c80(long long a1, long long a2);  // 140d09c80
-extern "C" void GFxDisplayList_ReplaceDisplayObject(void* a1, void* a2, void* a3);  // 140d3b4c0
-extern "C" void GRefCountNTSImpl_Release(void* a1);  // 140cf3270
-extern "C" void GFxSprite_AddDisplayObject(GFxSprite* a1, void* a2, void* a3, long long a4, long long a5, unsigned a6, unsigned a7, long long a8, long long a9);  // 140d5b9b0
+extern "C" long long GASStringManager_CreateStringNode_09c80(long long self, long long str);  // 140d09c80
+extern "C" void GFxDisplayList_ReplaceDisplayObject(void* self, void* position, void* ch);  // 140d3b4c0
+extern "C" void GRefCountNTSImpl_Release(void* self);  // 140cf3270
+extern "C" void GFxSprite_AddDisplayObject(GFxSprite* self, void* position, void* name, long long peventHandlers, long long pinitSource, unsigned createFrame, unsigned addFlags, long long pcharCreateOverride, long long origChar);  // 140d5b9b0
 
 namespace {
 

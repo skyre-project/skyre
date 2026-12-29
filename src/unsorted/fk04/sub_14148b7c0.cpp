@@ -12,7 +12,7 @@ static_assert(sizeof(Struct_14148b7c0_a2) == 0x8, "Struct_14148b7c0_a2 layout");
 }
 
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
-extern "C" void* BSScript_BoundScript_SimpleValue_AsString(void* a1, void* a2);  // 1414976a0
+extern "C" void* BSScript_BoundScript_SimpleValue_AsString(void* self, void* a2);  // 1414976a0
 
 namespace {
 struct StrHolder {

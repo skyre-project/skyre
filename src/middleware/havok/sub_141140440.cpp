@@ -5,6 +5,6 @@
 
 extern "C" char hkgpMesh_setPlane_401f0(long long, void*, void*, void*, void*, char);  // 1411401f0
 
-extern "C" char sub_141140440(hkgpMesh* self, long long* triangle /* src: GUESS (medium) */, __m128* a3, char check) {
-    return hkgpMesh_setPlane_401f0((long long)self, (void*)(triangle[2] + 0x20), (void*)(triangle[3] + 0x20), (void*)(triangle[4] + 0x20), a3, check);
+extern "C" char sub_141140440(hkgpMesh* self, long long* triangle /* src: GUESS (medium) */, __m128* plane /* src: GUESS (medium) */, char check) {
+    return hkgpMesh_setPlane_401f0((long long)self, (void*)(triangle[2] + 0x20), (void*)(triangle[3] + 0x20), (void*)(triangle[4] + 0x20), plane, check);
 }

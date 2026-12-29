@@ -38,17 +38,18 @@ extern "C" long long GFxLogBase_GFxCharacter_LogError(void* self, const char* fm
 extern "C" void GFxSprite_ReplaceDisplayObject_652c0(GFxSprite* a, void* b, void* c, void* d);  // 140d652c0
 extern "C" long long GRefCountNTSImpl_Release(void* p);  // 140cf3270
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140d651f0(GFxSprite* self, GFxCharPosInfo* position, GASString* name) {
     long long createInfo[3];
     int rid = ((*(int*)&position->CharacterId));
     GFxMovieDefImpl_GetCharacterCreateInfo(self->pDefImpl, createInfo, &rid);
     if (createInfo[0]) {
         rid = ((*(int*)&position->CharacterId));
-        Struct_140d651f0_v9* v9 = (Struct_140d651f0_v9*)(*(long long (**)(void*, void*, int*, void*))(*(char**)createInfo[0] + 0x48))(
+        Struct_140d651f0_v9* character = (Struct_140d651f0_v9*)(*(long long (**)(void*, void*, int*, void*))(*(char**)createInfo[0] + 0x48))(
             (void*)createInfo[0], self, &rid, (void*)createInfo[1]);
-        GFxSprite_ReplaceDisplayObject_652c0(self, position, v9, name);
-        v9->unk28 = self->CurrentFrame;
-        return GRefCountNTSImpl_Release(v9);
+        GFxSprite_ReplaceDisplayObject_652c0(self, position, character, name);
+        character->unk28 = self->CurrentFrame;
+        return GRefCountNTSImpl_Release(character);
     } else {
         unsigned short characterId = *(int*)&position->CharacterId;
         Struct_140d651f0_v7* characterHandle = (Struct_140d651f0_v7*)(*(long long*)&self->pNameHandle);

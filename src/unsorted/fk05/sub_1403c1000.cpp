@@ -49,7 +49,7 @@ extern "C" void BaseExtraList_GetFirstValidDroppedItem(BaseExtraList* xlist, voi
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(void* handle, void* out);  // 1402676c0
 extern "C" unsigned int* Actor_GetCommandingActor(Actor* self, void* out);  // 14069c120
 extern "C" char Actor_IsHorse(Actor* self);  // 1406ab8e0
-extern "C" bool Actor_IsMountable(void* a1, Actor* a2);  // 1406d3720
+extern "C" bool Actor_IsMountable(void* self, Actor* other);  // 1406d3720
 extern "C" char* PlayerCharacter_GetActorDoingPlayerCommand(char* self);  // 14075adf0
 extern "C" bool BSFixedString_EqualsNoCase(const void* a, const char* b);  // 140eb1280
 

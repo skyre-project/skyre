@@ -29,12 +29,13 @@ struct Key;
 extern "C" Value* GHashSet_GFxResourceWeakLib_ResourceNode_GetAlt(Table** pt, Key* key);  // 140d06360
 extern "C" void GHashSetBase_RemoveAlt(Table** pt, Key* key);  // 140d064a0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140d08000(Struct_140d08000_p* p, void* pres) {
     char* unk40 = (char*)&p->unk40;
     EnterCriticalSection((LPCRITICAL_SECTION)&p->unk18);
     void* out[2];
-    void* v5 = (*(void* (**)(void*, void**))(*(char**)pres + 8))(pres, out);
-    Value* alt = GHashSet_GFxResourceWeakLib_ResourceNode_GetAlt((Table**)unk40, (Key*)v5);
+    void* key = (*(void* (**)(void*, void**))(*(char**)pres + 8))(pres, out);
+    Value* alt = GHashSet_GFxResourceWeakLib_ResourceNode_GetAlt((Table**)unk40, (Key*)key);
     if (out[0])
         (*(void (**)(void*, void*))(*(char**)out[0] + 0x10))(out[0], out[1]);
     if (alt) {

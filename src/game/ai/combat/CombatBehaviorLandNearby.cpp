@@ -98,12 +98,12 @@ extern "C" unsigned char Actor_GetInjured(char* self);  // 140673c80
 extern "C" float Actor_GetBoundRadius(void* self);  // 140685900
 extern "C" void CombatBehaviorThread_Ascend(char* a);  // 140872fa0
 extern "C" void CombatBehaviorThread_SetStatus(char* a, char* b);  // 1408732d0
-extern "C" volatile long** BSTSmartPointer_CombatPath_Set(volatile long** a1, volatile long* a2);  // 140887e20
+extern "C" volatile long** BSTSmartPointer_CombatPath_Set(volatile long** slot, volatile long* newObj);  // 140887e20
 extern "C" void BSTSmallArray_Push_aec00(void* arr, void* ref);  // 1408aec00
 extern "C" void ProcessLists_CollectRefsAboveBoundRadius(void* mgr, void* arr);  // 1408aef80
 extern "C" void CombatPath_Start(long long* p);  // 1408d9000
-extern "C" long long CombatPath_AddPathRecord(char* a1, unsigned* a2);  // 1408d9320
-extern "C" void* CombatPathUtilities_CreateLandingPath(void* a1, float* a2, float a3, float a4, int a5, int a6);  // 1408eda70
+extern "C" long long CombatPath_AddPathRecord(char* self, unsigned* record);  // 1408d9320
+extern "C" void* CombatPathUtilities_CreateLandingPath(void* self, float* pos, float a3, float a4, int a5, int a6);  // 1408eda70
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
 extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(int* rec);  // 140ce2900

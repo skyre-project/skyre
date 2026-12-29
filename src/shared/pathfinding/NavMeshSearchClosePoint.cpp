@@ -203,10 +203,10 @@ extern "C" char* BSPathingLocation_ctor(char* out, char* src);  // 1411b66b0
 extern "C" char* BSPathingLocation_ctor_b68b0(char* out, const float* pos, unsigned long long a3);  // 1411b68b0
 extern "C" void BSPathingLocation_dtor_b6ab0(char* self);  // 1411b6ab0
 extern "C" Rec* BSPathingLocation_assign(Rec* self, const Rec* src);  // 1411b6ae0
-extern "C" bool NavMesh_IsSphereClear(void* a1, const char* a2, float a3);  // 1411be010
+extern "C" bool NavMesh_IsSphereClear(void* a1, const char* center, float radius);  // 1411be010
 extern "C" unsigned long long BSNavmesh_QNavmeshInfo(char* a);  // 1411deea0
 extern "C" void BSNavmeshMath_RandomPointOnTriangle(const float* a, const float* b, const float* c, float* out);  // 1411fcda0
-extern "C" float SumAvoidanceShapeWeights(char* a1, const float* a2);  // 1411fe8a0
+extern "C" float SumAvoidanceShapeWeights(char* shapeList, const float* point);  // 1411fe8a0
 extern "C" float DAT_141b5be14;
 extern "C" void* DAT_1431ec8d8;
 namespace {

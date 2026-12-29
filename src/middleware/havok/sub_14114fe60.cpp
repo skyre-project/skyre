@@ -88,7 +88,7 @@ struct Struct_14114fe60_tbl {
 static_assert(sizeof(Struct_14114fe60_tbl) == 0x18, "Struct_14114fe60_tbl layout");
 }
 
-extern "C" void hkgpAbstractMeshDefinitions_List_release(void** a1, char* a2);  // 141157f20
+extern "C" void hkgpAbstractMeshDefinitions_List_release(void** self, char* item);  // 141157f20
 
 extern "C" void sub_14114fe60(long long* a1, __m128i* a2) {
     Struct_14114fe60_tbl* tbl = (Struct_14114fe60_tbl*)a1[0];

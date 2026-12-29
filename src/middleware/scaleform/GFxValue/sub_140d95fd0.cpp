@@ -37,15 +37,15 @@ static_assert(sizeof(Struct_140d95fd0_v12) == 0x10, "Struct_140d95fd0_v12 layout
 
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" void GRefCountNTSImpl_Release(void* a1);  // 140cf3270
-extern "C" void* GASValue_ctor_0b700(char* p1, char* p2);  // 140d0b700
+extern "C" void GRefCountNTSImpl_Release(void* self);  // 140cf3270
+extern "C" void* GASValue_ctor_0b700(char* dst, char* src);  // 140d0b700
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" __int64 GArray_GASValue_2_GArrayDefaultPolicy_dtor(char* self);  // 140d3f180
-extern "C" void* GFxMovieRoot_ActionQueueType_InsertEntry(char* a1, int a2);  // 140d4aca0
-extern "C" unsigned long long* GArray_GASValue_assign(unsigned long long* a1, unsigned long long* a2);  // 140d5afc0
-extern "C" void GArrayDataBase_GASValue_ResizeNoConstruct(long long* a1, long long a2, unsigned long long a3);  // 140d65850
-extern "C" bool sub_140d94d30(GFxEditTextCharacter* a1);
-extern "C" bool GFxEditTextCharacter_IsSelectable(void* a1);  // 140d94d60
+extern "C" void* GFxMovieRoot_ActionQueueType_InsertEntry(char* a1, int kind);  // 140d4aca0
+extern "C" unsigned long long* GArray_GASValue_assign(unsigned long long* self, unsigned long long* other);  // 140d5afc0
+extern "C" void GArrayDataBase_GASValue_ResizeNoConstruct(long long* self, long long pheapAddr, unsigned long long newSize);  // 140d65850
+extern "C" bool sub_140d94d30(GFxEditTextCharacter* textField);
+extern "C" bool GFxEditTextCharacter_IsSelectable(void* textField);  // 140d94d60
 extern "C" short GFxEditTextCharacter_KeyProcessing(void* a1);  // 140d95000
 
 namespace {

@@ -88,7 +88,8 @@ inline int flagBits(int f) {
 
 }  // namespace
 
-extern "C" unsigned int sub_140e01360(Struct_140e01360_a1* object /* src: GUESS (low) */, char* a2, unsigned long long a3) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" unsigned int sub_140e01360(Struct_140e01360_a1* object /* src: GUESS (low) */, char* filters /* src: GUESS (low) */, unsigned long long maxFilters /* src: GUESS (low) */) {
     alignas(16) unsigned char obj[0xA0];
     const int idx[20] = {0, 1, 2, 3, 0x10, 4, 5, 6, 7, 0x11, 8, 9, 0xA, 0xB, 0x12, 0xC, 0xD, 0xE, 0xF, 0x13};
     unsigned char* oType = obj;
@@ -186,9 +187,9 @@ extern "C" unsigned int sub_140e01360(Struct_140e01360_a1* object /* src: GUESS 
             *oFlags = flagBits(shadowFlags) | (filterId == 3 ? 6 : 2);
             {
                 float shadowDistance = (float)(short)unk04;
-                float v37 = (float)((float)(short)unk02 * 3.1415927f) / 1800.0f;
-                *oCos = (crt_cosf(v37) * shadowDistance) * 0.050000001f;
-                *oSin = (crt_sinf(v37) * shadowDistance) * 0.050000001f;
+                float angle = (float)((float)(short)unk02 * 3.1415927f) / 1800.0f;
+                *oCos = (crt_cosf(angle) * shadowDistance) * 0.050000001f;
+                *oSin = (crt_sinf(angle) * shadowDistance) * 0.050000001f;
             }
             emit = true;
             break;
@@ -259,8 +260,8 @@ extern "C" unsigned int sub_140e01360(Struct_140e01360_a1* object /* src: GUESS 
         }
 
         if (emit && !isSet) {
-            if (a2 && index < 4) {
-                GASFilterParams_Copy((char*)&((Struct_140d30970_unk00_el*)a2)[(unsigned long long)index], obj);
+            if (filters && index < 4) {
+                GASFilterParams_Copy((char*)&((Struct_140d30970_unk00_el*)filters)[(unsigned long long)index], obj);
                 ++index;
             }
         }
@@ -281,7 +282,7 @@ extern "C" unsigned int sub_140e01360(Struct_140e01360_a1* object /* src: GUESS 
         }
         object->unk10 = position;
         if (!isSet)
-            isSet = (unsigned long long)index == a3;
+            isSet = (unsigned long long)index == maxFilters;
         ch = filtersLeft;
         if (!filtersLeft)
             return index;

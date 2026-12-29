@@ -42,19 +42,19 @@ extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
 extern "C" unsigned BSTArray_AppendStringSlot(long long* arr, void* src);  // 1401447d0
 extern "C" void** MessageBoxData_ctor_821b0(void** self) noexcept;  // 1405821b0
-extern "C" void MarketplaceDataProducer_dtor_90ff0(void* a1);  // 140590ff0
-extern "C" void sub_140626e00(void* a1);
-extern "C" unsigned short sub_14095b040(char a1);
-extern "C" void MenuControls_UnregisterHandler(char* a1, char* a2);  // 14095f580
-extern "C" unsigned char MessageBoxMenu_QueueMessage(long long param_1);  // 140962a90
+extern "C" void MarketplaceDataProducer_dtor_90ff0(void* self);  // 140590ff0
+extern "C" void sub_140626e00(void* self);
+extern "C" unsigned short sub_14095b040(char forModMenu);
+extern "C" void MenuControls_UnregisterHandler(char* self, char* eventHandler);  // 14095f580
+extern "C" unsigned char MessageBoxMenu_QueueMessage(long long self);  // 140962a90
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" void ControlMap_SetTextEntryMode(char* a1, bool a2);  // 140cefd60
+extern "C" void ControlMap_SetTextEntryMode(char* self, bool inc);  // 140cefd60
 extern "C" void GRefCountImplCore_dtor_f3100(void** a);  // 140cf3100
-extern "C" void PostUIMessage(void* a1, int a2, int a3);  // 14116ec00
-extern "C" void UIMessageQueue_AddScaleformEvent(void* a1, void* a2);  // 14116eca0
+extern "C" void PostUIMessage(void* src, int type, int value);  // 14116ec00
+extern "C" void UIMessageQueue_AddScaleformEvent(void* src, void* a2);  // 14116eca0
 extern "C" void IMenu_dtor_6ed80(void** self);  // 14116ed80
-extern "C" void* BSInputEventPool_AddMouseEvent(void* a1, int a2, int a3, float a4, float a5, float a6, int a7);  // 141172c40
-extern "C" long long BSPlatform_BSBethesdaPlatform_SendMenuEvent(char* a1, long long a2, char* a3);  // 1412573d0
+extern "C" void* BSInputEventPool_AddMouseEvent(void* self, int a2, int a3, float a4, float a5, float a6, int a7);  // 141172c40
+extern "C" long long BSPlatform_BSBethesdaPlatform_SendMenuEvent(char* self, long long menu, char* onResult);  // 1412573d0
 extern "C" void MemoryManager_Shutdown_bb9b0(void);  // 1415bb9b0
 namespace {
 

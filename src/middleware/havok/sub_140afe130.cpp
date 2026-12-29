@@ -268,9 +268,9 @@ extern "C" void* hkLifoAllocator_allocateFromNewSlab(Lifo* self, int n0);  // 14
 extern "C" void hkLifoAllocator_slowBlockFree(Lifo* self, void* p, int n);  // 140aa3430
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
 extern "C" void hkString_memSet(char* a, char* b, char* c);  // 140aa5f90
-extern "C" long long hkLocalArray_void_dtor_d1920(char* a1);  // 140ad1920
+extern "C" long long hkLocalArray_void_dtor_d1920(char* self);  // 140ad1920
 extern "C" unsigned hkJobQueue_processAllJobs(char* a1);  // 140bf9330
-extern "C" void hkJobQueue_addJob_f9700(void* cs, __int64 a2, unsigned a3, __int64 a4);  // 140bf9700
+extern "C" void hkJobQueue_addJob_f9700(void* cs, __int64 job, unsigned a3, __int64 a4);  // 140bf9700
 
 extern "C" void* sub_140afe130(Struct_140afe130_a1* a1, void* a2, void* a3, char a4) {
     Struct_140afe130_mon* mon = (Struct_140afe130_mon*)TlsGetValue(hkMonitorStream_m_instance);

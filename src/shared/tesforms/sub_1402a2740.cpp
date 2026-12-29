@@ -33,9 +33,9 @@ struct Struct_1402a2740_req {
 };
 static_assert(sizeof(Struct_1402a2740_req) == 0x20, "Struct_1402a2740_req layout");
 }
-extern "C" NiNode* TESObjectCELL_Load3D(TESObjectCELL* param_1);  // 1402bd4b0
+extern "C" NiNode* TESObjectCELL_Load3D(TESObjectCELL* self);  // 1402bd4b0
 extern "C" float TESObjectCELL_GetExteriorWaterHeight(TESObjectCELL* cell);  // 1402bee00
-extern "C" bool TESObjectCELL_LoadAllTempData(TESObjectCELL* p1);  // 1402c52d0
+extern "C" bool TESObjectCELL_LoadAllTempData(TESObjectCELL* self);  // 1402c52d0
 extern "C" long long TESWorldSpace_LoadCell(long long, unsigned, unsigned);  // 14030d0e0
 extern "C" void* TESObjectLAND_DrawLandBorder(TESObjectLAND* p, unsigned x, unsigned z);  // 1402ac260
 extern "C" void BGSAutoWater_GeneratePlaceableWaterForCell(void* a, TESObjectCELL* b, char c);  // 1405210d0

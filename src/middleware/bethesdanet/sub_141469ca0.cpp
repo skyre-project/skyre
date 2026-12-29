@@ -11,7 +11,7 @@ struct Struct_141469ca0_self {
 static_assert(sizeof(Struct_141469ca0_self) == 0x10, "Struct_141469ca0_self layout");
 }
 
-extern "C" void* bnet_std_Functional_ctor_5db00(void* tmp, void* src, void* a3, void* a4);  // 14145db00
+extern "C" void* bnet_std_Functional_ctor_5db00(void* tmp, void* src, void* buffer, void* room);  // 14145db00
 
 namespace {
 struct Tmp {
@@ -23,9 +23,9 @@ struct Tmp {
 };
 }
 
-extern "C" void* sub_141469ca0(Struct_141469ca0_self* self, void** out, void* a3, void* a4) {
+extern "C" void* sub_141469ca0(Struct_141469ca0_self* self, void** out, void* buffer /* src: GUESS (medium) */, void* room /* src: GUESS (medium) */) {
     Tmp t;
-    void** functional = (void**)bnet_std_Functional_ctor_5db00(&t, &self->unk08, a3, a4);
+    void** functional = (void**)bnet_std_Functional_ctor_5db00(&t, &self->unk08, buffer, room);
     out[0] = functional[0];
     out[1] = functional[1];
     functional[0] = 0;

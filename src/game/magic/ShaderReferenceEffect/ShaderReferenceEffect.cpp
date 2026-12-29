@@ -446,11 +446,11 @@ struct HandleGuard {
 }
 struct ReferenceEffect;
 extern "C" char DAT_1433d3c88[];
-extern "C" void TESEffectShader_AnimateEffectShader(TESEffectShader* a1, char* a2, float a3, float a4, float a5, bool a6);  // 14026c830
-extern "C" float TESEffectShader_AnimateEdgeEffectAlpha(float* a1, float a2, float a3, float a4, char a5);  // 14026cef0
-extern "C" float sub_14026cfd0(void* a1);
-extern "C" float sub_14026d000(void* a1);
-extern "C" bool ReferenceEffect_CheckAge(ReferenceEffect* a1);  // 1405db6e0
+extern "C" void TESEffectShader_AnimateEffectShader(TESEffectShader* self, char* dst, float a3, float a4, float time, bool a6);  // 14026c830
+extern "C" float TESEffectShader_AnimateEdgeEffectAlpha(float* self, float a2, float a3, float a4, char a5);  // 14026cef0
+extern "C" float sub_14026cfd0(void* self);
+extern "C" float sub_14026d000(void* self);
+extern "C" bool ReferenceEffect_CheckAge(ReferenceEffect* self);  // 1405db6e0
 extern "C" float Actor_GetAlphaMult(char* a);  // 1406d45e0
 extern "C" void BSShaderUtil_SetMaterialAlpha(char* p, float f, unsigned char c);  // 141514840
 namespace {
@@ -490,9 +490,9 @@ __forceinline float sse_max(float a, float b) {
 }
 
 }
-extern "C" unsigned int TESEffectShader_StartEffectShader(TESEffectShader* a1, void* a2, void* a3, unsigned char a4);  // 14026c600
+extern "C" unsigned int TESEffectShader_StartEffectShader(TESEffectShader* self, void* root, void* filterObj, unsigned char onlyFlagged);  // 14026c600
 extern "C" void TESEffectShader_StopEffectShader(TESEffectShader* self, long long* node, long long* filter);  // 14026c750
-extern "C" float* InvertMatrix3x3(void* a1, float* a2);  // 1405d8920
+extern "C" float* InvertMatrix3x3(void* a1, float* out);  // 1405d8920
 extern "C" void ReferenceEffect_GetAimVectorEndpoint(void* a1, void* a2);  // 1405dbc40
 extern "C" void NiAVObject_Update(NiAVObject* self, void* arg);  // 140ee0930
 extern "C" void BSUtilities_GetRotationZToVectorTranspose(float* param_1, float* param_2);  // 140fddf10
@@ -575,7 +575,7 @@ struct RefHold {
 }
 extern "C" void ShaderReferenceEffect_ClearEffectShaderData(int* a1, volatile long* a2, TESEffectShader* a3, void* a4);  // 1405e12f0
 extern "C" void TaskQueueInterface_QueueNodeDetach(void* a, BSFadeNode* obj);  // 140667ad0
-extern "C" void TaskQueueInterface_QueueClearShaderReferenceEffect(char* a1, ShaderReferenceEffect* a2);  // 1406690a0
+extern "C" void TaskQueueInterface_QueueClearShaderReferenceEffect(char* self, ShaderReferenceEffect* effect);  // 1406690a0
 extern "C" bool TaskQueueInterface_ShouldUseTaskQueue();  // 1406e49e0
 extern "C" char* DAT_143242650;
 namespace {
@@ -608,7 +608,7 @@ extern "C" void __cdecl NiPointer_Release_9adc0(void* a);  // 14019adc0
 extern "C" void NiCloningProcess_TableType_NiObject_NiObject_dtor(char* self) noexcept;  // 14020ade0
 extern "C" void BSTArrayBase_ClearAndDeallocate(char* self);  // 14020aea0
 extern "C" void BSModelDB_ReleaseEntry(char* node);  // 14020c650
-extern "C" void* TESEffectShader_CreateEffectShaderData(void* a1, BSFadeNode* a2, void* a3, void* a4, void* a5);  // 14026c0f0
+extern "C" void* TESEffectShader_CreateEffectShaderData(void* self, BSFadeNode* a2, void* a3, void* a4, void* a5);  // 14026c0f0
 extern "C" void __cdecl sub_1403cb1d0(void* a);
 extern "C" bool sub_1405e1850(unsigned long long* a1);
 extern "C" bool CombinedNodeFilterFunction(void* a1);  // 1405e18b0
@@ -623,7 +623,7 @@ extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" char* NiObject_Clone_dc920(NiAVObject* self, void* x);  // 140edc920
 extern "C" void NiObjectNET_SetName(char* a, char** b);  // 140eeac80
-extern "C" void NiTimeController_StartAnimations(char* p1);  // 140ef84e0
+extern "C" void NiTimeController_StartAnimations(char* self);  // 140ef84e0
 extern "C" int BSModelDB_Demand_c8fe0(char* param_1, void* param_2, void* param_3);  // 140fc8fe0
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
@@ -720,9 +720,9 @@ __forceinline void ReleaseRef(char* p) {
 }
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
 extern "C" void* BGSDefaultObjectManager_ctor(void** self);  // 14031b830
-extern "C" char* BSParticleShaderGeometryEmitter_ctor(char* a1);  // 1405e1910
-extern "C" void sub_141533280(void* a1, void* a2);
-extern "C" void BSParticleShaderEmitter_InitParticleData(void* a1);  // 141534ef0
+extern "C" char* BSParticleShaderGeometryEmitter_ctor(char* self);  // 1405e1910
+extern "C" void sub_141533280(void* self, void* a2);
+extern "C" void BSParticleShaderEmitter_InitParticleData(void* self);  // 141534ef0
 extern "C" void BSParticleShaderRayEmitter_CollectObjects();  // 141536270
 extern "C" void dtor_14173c080();
 extern "C" char vtbl_1417fffb8[];

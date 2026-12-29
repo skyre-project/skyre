@@ -14,7 +14,7 @@ struct Struct_140e4d700_record {
 };
 static_assert(sizeof(Struct_140e4d700_record) == 0x28, "Struct_140e4d700_record layout");
 }
-extern "C" void Scaleform_Render_Text_DocView_Format(GFxTextDocView* param_1);
+extern "C" void Scaleform_Render_Text_DocView_Format(GFxTextDocView* self);
 extern "C" bool sub_140e33300(void* p);
 
 namespace {

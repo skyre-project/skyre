@@ -14,7 +14,7 @@ struct Struct_1414830f0_a1 {
 static_assert(sizeof(Struct_1414830f0_a1) == 0x10, "Struct_1414830f0_a1 layout");
 }
 
-extern "C" void* bnet_std_Functional_ctor_7e520(void* out, void* in, long long a3, unsigned long long a4);  // 14147e520
+extern "C" void* bnet_std_Functional_ctor_7e520(void* out, void* in, long long buffer, unsigned long long room);  // 14147e520
 
 namespace {
 struct Pr {
@@ -30,10 +30,10 @@ struct Guard {
 };
 }
 
-extern "C" long long* sub_1414830f0(Struct_1414830f0_a1* self /* src: GUESS (medium) */, long long* out /* src: GUESS (medium) */, long long a3, unsigned long long a4) {
+extern "C" long long* sub_1414830f0(Struct_1414830f0_a1* self /* src: GUESS (medium) */, long long* out /* src: GUESS (medium) */, long long buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     __m128i v9 = _mm_loadu_si128((const __m128i*)&self->unk08);
     Guard g;
-    Pr* functional = (Pr*)bnet_std_Functional_ctor_7e520(&g.p, &v9, a3, a4);
+    Pr* functional = (Pr*)bnet_std_Functional_ctor_7e520(&g.p, &v9, buffer, room);
     out[0] = functional->p;
     out[1] = functional->d;
     functional->p = 0;

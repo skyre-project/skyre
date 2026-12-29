@@ -28,7 +28,7 @@ struct Struct_140b15490_a1 {
 static_assert(sizeof(Struct_140b15490_a1) == 0x118, "Struct_140b15490_a1 layout");
 }
 
-extern "C" void hkpCharacterProxy_setLinearVelocity(void* a1, void* a2);  // 140b9dde0
+extern "C" void hkpCharacterProxy_setLinearVelocity(void* self, void* a2);  // 140b9dde0
 extern "C" char* sub_140b9dd80(char* a);
 extern "C" char* hkbContext_getWorld(void* a);  // 140acae70
 extern "C" void hkpCharacterProxy_integrate(int a1, int a2, int a3);  // 140b9d140

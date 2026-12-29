@@ -72,11 +72,11 @@ extern "C" char* DAT_1431e09f0;
 extern "C" void* sub_14019b980(BSAutoQueuedResourceCollection* self);
 extern "C" bool BSString_Assign_9ebc0(void* self, const char* src, unsigned int want);  // 14019ebc0
 extern "C" volatile int* AnimationClipDataSingleton_GetBehaviorProjectFilenames(void* self, void* key);  // 14053fbb0
-extern "C" void BShkbHkxDB_QueuedHandles_AddRequest_c5800(BShkbHkxDB__QueuedHandles* self, const char* path, unsigned char a3, char a4, char a5);  // 140bc5800
+extern "C" void BShkbHkxDB_QueuedHandles_AddRequest_c5800(BShkbHkxDB__QueuedHandles* self, const char* path, unsigned char create, char a4, char a5);  // 140bc5800
 extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb0f90
 extern "C" void BSFixedString_Release(void* self);  // 140eb1100
 extern "C" char* BSFixedString_MoveAssign(void* a, void* b);  // 140eb1250
-extern "C" bool BShkbUtils_BuildResourcePath(const char* p1, const void* p2, void* p3);  // 140ec0e50
+extern "C" bool BShkbUtils_BuildResourcePath(const char* p1, const void* src, void* p3);  // 140ec0e50
 extern "C" unsigned short SplitPathAtLastSeparator(void* src, void* p2, void* p3);  // 140ec0f70
 extern "C" bool SplitPathExtension(const char* path, void* out1, void* out2);  // 140ec10e0
 extern "C" bool BSResource_NormalizePath(const char* src, void* dst, char flag);  // 140ec1280
@@ -237,7 +237,7 @@ struct ScrapArray_1405486e0 {
     uint32_t pad1C;
 };
 }
-extern "C" void NiQuaternion_ToRotation(float* param_1, float* param_2);  // 1402fbdf0
+extern "C" void NiQuaternion_ToRotation(float* self, float* rotation);  // 1402fbdf0
 extern "C" void BoundAnimationData_GetTranslationAtTime(void* clip, float time, float* outPos);  // 14053ff70
 extern "C" void BoundAnimationData_GetRotationAtTime(void* clip, float time, float* outRot);  // 14053ffc0
 extern "C" void NiQuaternion_multiply_49fa0(float* q1, float* q2);  // 140549fa0
@@ -414,9 +414,9 @@ struct IAllocatorFunctor;
 extern "C" char DAT_1417efb40[];
 extern "C" char DAT_1417e1408[];
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
-extern "C" unsigned int BSResource_OpenFileAtLocation(const void* loc, void* pout, bool flag, void* p4);  // 140eceac0
-extern "C" BSResourceNiBinaryStream* BSResourceNiBinaryStream_ctor_012f0(BSResourceNiBinaryStream* param_1, void* param_2, char param_3, char param_4);  // 140f012f0
-extern "C" void BSResourceNiBinaryStream_dtor_014c0(void* param_1);  // 140f014c0
+extern "C" unsigned int BSResource_OpenFileAtLocation(const void* loc, void* pout, bool flag, void* context);  // 140eceac0
+extern "C" BSResourceNiBinaryStream* BSResourceNiBinaryStream_ctor_012f0(BSResourceNiBinaryStream* self, void* stream, char writeMode, char buffered);  // 140f012f0
+extern "C" void BSResourceNiBinaryStream_dtor_014c0(void* self);  // 140f014c0
 extern "C" char* StripTrailingWhitespace(void* p);  // 140ce7730
 extern "C" unsigned int BSResourceNiBinaryStream_GetLine(BSResourceNiBinaryStream* a, void* b, int c, int d);  // 140f01720
 

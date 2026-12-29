@@ -25,22 +25,22 @@ struct Struct_1413f9db0_a2 {
 static_assert(sizeof(Struct_1413f9db0_a2) == 0x20, "Struct_1413f9db0_a2 layout");
 }
 extern "C" void FixedString_Append_71270(void* dst, void* src, unsigned long long q);  // 141271270
-// Container move-assign (a1 = dst, a2 = src); 0x60-stride elements; returns a1.
-extern "C" char* sub_1413f9db0(Struct_1413f9db0_a1* a1, Struct_1413f9db0_a2* a2) {
-    a1->unk00 = 0;
-    a1->unk08 = 0;
-    a1->unk10 = 0;
-    a1->unk18 = 0;
+// Container move-assign (dst = dst, src = src); 0x60-stride elements; returns dst.
+extern "C" char* sub_1413f9db0(Struct_1413f9db0_a1* dst /* src: GUESS (medium) */, Struct_1413f9db0_a2* src /* src: GUESS (medium) */) {
+    dst->unk00 = 0;
+    dst->unk08 = 0;
+    dst->unk10 = 0;
+    dst->unk18 = 0;
     _ReadWriteBarrier();
-    if ((void*)a1->unk00 != (void*)a1->unk08)
-        *(void**)&a1->unk08 = (void*)a1->unk00;
-    a1->unk18 = 0;
-    if (a2->unk00 == a2->unk08) {
+    if ((void*)dst->unk00 != (void*)dst->unk08)
+        *(void**)&dst->unk08 = (void*)dst->unk00;
+    dst->unk18 = 0;
+    if (src->unk00 == src->unk08) {
         unsigned long long i = 0;
-        unsigned long long n = a2->unk18;
+        unsigned long long n = src->unk18;
         if (n) {
-            char* p = (char*)&a1->unk30;
-            long long d = (char*)a2 - (char*)a1;
+            char* p = (char*)&dst->unk30;
+            long long d = (char*)src - (char*)dst;
             do {
                 *(unsigned long long*)(p - 0x08) = 0;
                 *p = 0;
@@ -49,24 +49,24 @@ extern "C" char* sub_1413f9db0(Struct_1413f9db0_a1* a1, Struct_1413f9db0_a2* a2)
                 p[d] = 0;
                 ++i;
                 p += 0x60;
-                n = a2->unk18;
+                n = src->unk18;
             } while (i < n);
         }
-        a1->unk18 = n;
-        if (a2->unk00 != a2->unk08)
-            a2->unk08 = a2->unk00;
-        a2->unk18 = 0;
+        dst->unk18 = n;
+        if (src->unk00 != src->unk08)
+            src->unk08 = src->unk00;
+        src->unk18 = 0;
     } else {
-        if ((char*)a1 != (char*)a2) {
-            a1->unk00 = (unsigned long long)a2->unk00;
-            a1->unk08 = (unsigned long long)a2->unk08;
-            a1->unk10 = a2->unk10;
-            a2->unk00 = 0;
-            a2->unk08 = 0;
-            a2->unk10 = 0;
+        if ((char*)dst != (char*)src) {
+            dst->unk00 = (unsigned long long)src->unk00;
+            dst->unk08 = (unsigned long long)src->unk08;
+            dst->unk10 = src->unk10;
+            src->unk00 = 0;
+            src->unk08 = 0;
+            src->unk10 = 0;
         }
-        a1->unk18 = a2->unk18;
-        a2->unk18 = 0;
+        dst->unk18 = src->unk18;
+        src->unk18 = 0;
     }
-    return (char*)a1;
+    return (char*)dst;
 }

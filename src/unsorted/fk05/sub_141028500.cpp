@@ -25,10 +25,10 @@ extern "C" void DirectX_ConvertScanline(float (*px)[4], long long count, int fmt
 extern "C" unsigned long long CompressBlock_AlphaErrorDiffusion(void* pBC, const void* pColor, float alphaRef, unsigned int flags);  // 141034590
 extern "C" void DirectX_D3DXEncodeBC2(uint8_t* pBC, const __m128* pColor, uint32_t flags);  // 141034da0
 extern "C" void DirectX_D3DXEncodeBC3(uint8_t* pBC, const Float4* pColor, uint32_t flags);  // 1410351c0
-extern "C" long long DirectX_D3DXEncodeBC4U(long long* a1, void* a2);  // 141038dd0
-extern "C" long long DirectX_D3DXEncodeBC4S(unsigned long long* a1, const void* a2);  // 141038ec0
-extern "C" long long DirectX_D3DXEncodeBC5U(unsigned long long* a1, __m128* a2);  // 141038fb0
-extern "C" long long DirectX_D3DXEncodeBC5S(unsigned long long* a1, __m128* a2);  // 141039160
+extern "C" long long DirectX_D3DXEncodeBC4U(long long* self, void* colors);  // 141038dd0
+extern "C" long long DirectX_D3DXEncodeBC4S(unsigned long long* self, const void* src);  // 141038ec0
+extern "C" long long DirectX_D3DXEncodeBC5U(unsigned long long* blocks, __m128* texels);  // 141038fb0
+extern "C" long long DirectX_D3DXEncodeBC5S(unsigned long long* blocks, __m128* texels);  // 141039160
 extern "C" void sub_141043e30(char* a, char* b);
 extern "C" void sub_141043e40(char* a, char* b);
 extern "C" void BC7_Encode_Thunk(__int64 aw1, __int64 aw2);  // 141043e50

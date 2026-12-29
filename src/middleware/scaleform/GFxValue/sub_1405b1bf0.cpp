@@ -25,7 +25,7 @@ struct Struct_1405b1bf0_a2 {
 static_assert(sizeof(Struct_1405b1bf0_a2) == 0x18, "Struct_1405b1bf0_a2 layout");
 }
 
-extern "C" bool ContentMenu_GetMovieMember(char* a1, void* a2, char* a3);  // 1405702b0
+extern "C" bool ContentMenu_GetMovieMember(char* a1, void* a2, char* pval);  // 1405702b0
 extern "C" void ModManagerMenu_FillEntry(char* a1);  // 1405b1cd0
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
 extern "C" bool GFxValue_ObjectInterface_PushBack(void** a, char* obj, void* c);  // 140cf6ab0

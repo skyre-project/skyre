@@ -117,9 +117,9 @@ extern "C" unsigned int bnet_GetConfigNumber_90fc0(void);  // 141290fc0
 extern "C" void BSPlatform_LogOperationResult_Stripped();  // 1412b1ec0
 extern "C" void* BSPlatform_BSAsyncRequestMap_Find(unsigned long long key);  // 1412b2b60
 extern "C" unsigned int BSPlatform_BSAsyncRequestMap_Remove(unsigned long long key);  // 1412b2ef0
-extern "C" char bnet_IsForThisPlatform(void* a1);  // 1412b4760
-extern "C" unsigned int BSPlatform_GetBNetResultFromError(const void* a1);  // 1412b4840
-extern "C" void* RTDynamicCast_a97da(void* a1, long a2, void* a3, void* a4, int a5);  // 1415a97da
+extern "C" char bnet_IsForThisPlatform(void* platforms);  // 1412b4760
+extern "C" unsigned int BSPlatform_GetBNetResultFromError(const void* key);  // 1412b4840
+extern "C" void* RTDynamicCast_a97da(void* inptr, long vfDelta, void* srcType, void* targetType, int isReference);  // 1415a97da
 
 namespace {
 struct ArrayAllocGuard {

@@ -20,10 +20,10 @@ struct Struct_1408dac60_table {
 static_assert(sizeof(Struct_1408dac60_table) == 0x20, "Struct_1408dac60_table layout");
 }
 
-extern "C" unsigned int PathBuilderFlight_AppendWaypoint(void* a1, void* a2);  // 1404f3a10
-extern "C" unsigned int BSTArray_Add_f9830(void* a1, void* a2, void* a3);  // 1404f9830
+extern "C" unsigned int PathBuilderFlight_AppendWaypoint(void* self, void* src);  // 1404f3a10
+extern "C" unsigned int BSTArray_Add_f9830(void* self, void* a2, void* vec3);  // 1404f9830
 extern "C" void ReleaseRefCountedArrayElements(void* self);  // 14071c030
-extern "C" char BSTScatterTable_Insert_dd390(void* a1, void* a2, void* a3);  // 1408dd390
+extern "C" char BSTScatterTable_Insert_dd390(void* table, void* key, void* value);  // 1408dd390
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void BSReadWriteLock_LockForWrite(void* lock);  // 140ce32d0
 extern "C" void BSReadWriteLock_UnlockForWrite(void* lock);  // 140ce3520

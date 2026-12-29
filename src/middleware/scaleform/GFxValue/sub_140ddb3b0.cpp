@@ -92,15 +92,15 @@ struct Obj;
 
 extern "C" unsigned long long* GASStringManager_CreateConstStringNode(char* pool, const char* str, size_t len, unsigned flags);  // 140d09b20
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
-extern "C" void* GASValue_ctor_0b700(char* p1, char* p2);  // 140d0b700
+extern "C" void* GASValue_ctor_0b700(char* dst, char* src);  // 140d0b700
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" void GASValue_assign(unsigned char* dst, unsigned char* src);  // 140d0be80
-extern "C" bool GASValue_ToBool(char* p1, long long p2);  // 140d0dde0
+extern "C" bool GASValue_ToBool(char* p1, long long environment);  // 140d0dde0
 extern "C" long long GASValue_ToObject(char* node, long long* ctx);  // 140d0e3b0
-extern "C" unsigned char GASObject_InvokeWatchpoint(long long* a1, char* a2, long long* a3, char* a4, char* a5);  // 140d135f0
+extern "C" unsigned char GASObject_InvokeWatchpoint(long long* self, char* environment, long long* prop, char* newVal, char* resultVal);  // 140d135f0
 extern "C" bool GFxASCharacter_SetStandardMember(void* a1, int a2, char* a3, bool a4);  // 140d388f0
-extern "C" void GASRectangleObject_GetProperties_a8cf0(char* a1, char* a2, double* a3);  // 140da8cf0
-extern "C" void* GASButtonObject_ctor(GFxButtonCharacter* a1);  // 140dd7ef0
+extern "C" void GASRectangleObject_GetProperties_a8cf0(char* self, char* env, double* out);  // 140da8cf0
+extern "C" void* GASButtonObject_ctor(GFxButtonCharacter* self);  // 140dd7ef0
 
 extern "C" const char* DAT_1420cd0b0[];
 extern "C" GMemoryHeap* DAT_143275ae0;
@@ -129,10 +129,10 @@ struct FloatRect {
 
 // retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and this is a
 // virtual: its callers may test eax). The value in al is unchanged.
-extern "C" unsigned int sub_140ddb3b0(GFxButtonCharacter* a1, int a2, GASValue* a3, bool a4) {
+extern "C" unsigned int sub_140ddb3b0(GFxButtonCharacter* a1, int a2, GASValue* src /* src: GUESS (medium) */, bool a4) {
     int64_t idx = a2;
     GFxVal val;
-    GASValue_ctor_0b700(val.data, (char*)a3);
+    GASValue_ctor_0b700(val.data, (char*)src);
 
     Struct_140ddb3b0_env* env = (Struct_140ddb3b0_env*)((char* (*)(char*))((const GFxButtonCharacter_vtbl*)a1->__vftable)->GetASEnvironment_1C)((char*)a1);
     if ((int)idx > 0x15 && env && GASButtonObject_ctor(a1)) {

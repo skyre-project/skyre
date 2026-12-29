@@ -12,7 +12,7 @@ extern "C" char vtbl_1420bce08[];
 extern "C" char* PTR_vftable_1420bce00;
 struct Opaque_140bbd390_p3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_140bbd390_out;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" void sub_140bbd390(hkaSkeleton* a, hkaAnimation* b, Opaque_140bbd390_p3* p3, Opaque_140bbd390_out* out) {
+extern "C" void sub_140bbd390(hkaSkeleton* a, hkaAnimation* b, Opaque_140bbd390_p3* src /* src: GUESS (medium) */, Opaque_140bbd390_out* out) {
     if (b != 0 && a != 0) {
         int nb = b->annotationTracks.size;
         hkMapBase_unsigned_long_long_unsigned_long_long_reserve(out, vtbl_1420bce08, a->bones.size);
@@ -26,7 +26,7 @@ extern "C" void sub_140bbd390(hkaSkeleton* a, hkaAnimation* b, Opaque_140bbd390_
                     unsigned cap;
                     char inplace[0x80]; /* hkStringBuf: sub_140aad370 points data at this+0x10 (inplace capacity 0x80); retail slot is 0x90 */
                 } buf;
-                hkStringBuf_ctor_ad370(&buf, p3);
+                hkStringBuf_ctor_ad370(&buf, src);
                 hkStringBuf_add(&buf, *(unsigned long long*)(off + (long long)a->bones.data) & 0xfffffffffffffffeULL);
                 int found = -1;
                 int j = 0;

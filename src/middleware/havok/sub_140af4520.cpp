@@ -17,16 +17,17 @@ extern "C" int hkbStateMachine_getStateIndex(hkbStateMachine* a1, unsigned int a
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" unsigned long long hkMapBase_findKey(void* p, unsigned long long v);  // 140aa6700
 extern "C" void hkMapBase_unsigned_long_long_unsigned_long_long_remove(long long* self, unsigned long long idxq);  // 140aa6bf0
-extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* p2, unsigned long long key, unsigned long long val);  // 140aa6a60
+extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* alloc, unsigned long long key, unsigned long long val);  // 140aa6a60
 extern "C" char DAT_1420bce08[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140af4520(hkbStateMachine* self, unsigned int stateId /* src: GUESS (medium) */) {
-    long long v2 = (int)stateId;
+    long long key = (int)stateId;
     int ri = hkbStateMachine_getStateIndex(self, stateId);
     long long stateIndex = ri;
     long long result = ri;
     if (ri != -1) {
-        self->removeTransitionsToState((int)v2);
+        self->removeTransitionsToState((int)key);
         hkReferencedObject_RemoveReference(((RefObj**)self->states.data)[stateIndex]);
         int cnt = --self->states.size;
         result = cnt;
@@ -35,8 +36,8 @@ extern "C" long long sub_140af4520(hkbStateMachine* self, unsigned int stateId /
             result = ((long long*)arr)[(long long)cnt];
             ((long long*)arr)[stateIndex] = result;
         }
-        if ((int)v2) {
-            unsigned long long index = hkMapBase_findKey(self->stateIdToIndexMap, v2);
+        if ((int)key) {
+            unsigned long long index = hkMapBase_findKey(self->stateIdToIndexMap, key);
             hkMapBase_unsigned_long_long_unsigned_long_long_remove((long long*)self->stateIdToIndexMap, index);
             result = index;
         }

@@ -2,8 +2,8 @@
 // sub_1405fcb60: if (flags & 1) release a1 with size 0x60 via sub_1415a743c; return a1.
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" __int64 sub_1405fcb60(__int64 a1, char a2) {
-    if ((a2 & 1) != 0)
+extern "C" __int64 sub_1405fcb60(__int64 a1, char flags /* src: GUESS (medium) */) {
+    if ((flags & 1) != 0)
         ((void (*)(__int64, int))operator_delete_sized)(a1, 0x60);
     return a1;
 }

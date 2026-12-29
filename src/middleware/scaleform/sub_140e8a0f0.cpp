@@ -4,9 +4,9 @@
 #include <stdint.h>
 #pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
-extern "C" unsigned int GStrokerAA_addVertex(void* a1, float a2, float a3, int a4);  // 140e87bf0
-extern "C" void* GArrayPaged_AllocPage_87c70(unsigned long long* a1, unsigned long long a2);  // 140e87c70
-extern "C" unsigned long long GArrayPagedBase_allocatePage_87d10(char* a1, unsigned long long a2);  // 140e87d10
+extern "C" unsigned int GStrokerAA_addVertex(void* self, float a2, float a3, int id);  // 140e87bf0
+extern "C" void* GArrayPaged_AllocPage_87c70(unsigned long long* self, unsigned long long page);  // 140e87c70
+extern "C" unsigned long long GArrayPagedBase_allocatePage_87d10(char* self, unsigned long long a2);  // 140e87d10
 
 namespace {
 
@@ -86,7 +86,7 @@ __forceinline void pushTri(StrokeObj* obj, uint32_t a, uint32_t b, uint32_t c) {
 
 }  // namespace
 
-extern "C" void sub_140e8a0f0(StrokeObj* a1, const float* a2, const float* a3, float a4, const StyleInfo* a5, bool a6) {
+extern "C" void sub_140e8a0f0(StrokeObj* self /* src: GUESS (medium) */, const float* a2, const float* a3, float a4, const StyleInfo* a5, bool a6) {
     float w0;
     float w1;
     float w2;
@@ -120,23 +120,23 @@ extern "C" void sub_140e8a0f0(StrokeObj* a1, const float* a2, const float* a3, f
 
     float ang0 = atan2f(-dy_w2, -dx_w2);
     float span = (ang0 + 3.1415927f) - ang0;
-    float stepMax = acosf(a5->f14 / (a1->tol28 * 0.25f + a5->f14));
+    float stepMax = acosf(a5->f14 / (self->tol28 * 0.25f + a5->f14));
     int steps = (int)(span / (stepMax + stepMax)) + 1;
     float dAng = span / (float)steps;
     float ang = ang0 + dAng;
 
     if (a6) {
-        a1->idx98 = a1->idx9C;
-        a1->idxA0 = a1->idxA4;
+        self->idx98 = self->idx9C;
+        self->idxA0 = self->idxA4;
     } else {
-        uint32_t v = GStrokerAA_addVertex(a1, x2 - dy_w0, y2 - dx_w0, a1->col10);
-        a1->idx9C = v;
-        a1->idx98 = v;
+        uint32_t v = GStrokerAA_addVertex(self, x2 - dy_w0, y2 - dx_w0, self->col10);
+        self->idx9C = v;
+        self->idx98 = v;
         if (a5->b36 || a5->b37) {
-            v = GStrokerAA_addVertex(a1, a2[0] - dy_w2, a2[1] - dx_w2, -1);
+            v = GStrokerAA_addVertex(self, a2[0] - dy_w2, a2[1] - dx_w2, -1);
         }
-        a1->idxA4 = v;
-        a1->idxA0 = v;
+        self->idxA4 = v;
+        self->idxA0 = v;
     }
 
     float cx_outer = (dy_w3 - dy_w2) * 0.5f + a2[0];
@@ -157,39 +157,39 @@ extern "C" void sub_140e8a0f0(StrokeObj* a1, const float* a2, const float* a3, f
 
         uint32_t idx_in;
         if (a5->b38) {
-            uint32_t col = a6 ? a1->col10 : a1->col14;
-            idx_in = pushVertex(a1, px_inner, py_inner, col);
+            uint32_t col = a6 ? self->col10 : self->col14;
+            idx_in = pushVertex(self, px_inner, py_inner, col);
         } else {
-            idx_in = a1->idx98;
+            idx_in = self->idx98;
         }
 
         uint32_t idx_out;
         if (a5->b36 || a5->b37) {
-            idx_out = pushVertex(a1, px_outer, py_outer, 0xFFFFFFFFu);
+            idx_out = pushVertex(self, px_outer, py_outer, 0xFFFFFFFFu);
         } else {
             idx_out = idx_in;
         }
 
         if (a6) {
             if (a5->b34 || a5->b35) {
-                pushTri(a1, a1->idx98, idx_in, a1->idx9C);
+                pushTri(self, self->idx98, idx_in, self->idx9C);
             }
             if (a5->b36 || a5->b37) {
-                pushTri(a1, a1->idx98, a1->idxA0, idx_out);
-                pushTri(a1, a1->idx98, idx_out, idx_in);
+                pushTri(self, self->idx98, self->idxA0, idx_out);
+                pushTri(self, self->idx98, idx_out, idx_in);
             }
-            a1->idx98 = idx_in;
-            a1->idxA0 = idx_out;
+            self->idx98 = idx_in;
+            self->idxA0 = idx_out;
         } else {
             if (a5->b34 || a5->b35) {
-                pushTri(a1, a1->idx98, a1->idx9C, idx_in);
+                pushTri(self, self->idx98, self->idx9C, idx_in);
             }
             if (a5->b36 || a5->b37) {
-                pushTri(a1, a1->idx9C, a1->idxA4, idx_out);
-                pushTri(a1, a1->idx9C, idx_out, idx_in);
+                pushTri(self, self->idx9C, self->idxA4, idx_out);
+                pushTri(self, self->idx9C, idx_out, idx_in);
             }
-            a1->idx9C = idx_in;
-            a1->idxA4 = idx_out;
+            self->idx9C = idx_in;
+            self->idxA4 = idx_out;
         }
 
         ang += dAng;

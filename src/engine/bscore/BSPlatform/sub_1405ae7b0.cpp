@@ -45,7 +45,7 @@ extern "C" char IsStringBlank(const void* name);  // 140ce7690
 extern "C" void* BSPlatform_ContentId_ContentId_Copy(void* dst, const void* src);  // 140584b00
 extern "C" void BSPlatform_ContentId_dtor(void* key);  // 14125ad10
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* arr, void* functor, unsigned int count, unsigned int elemSize);  // 140ce0a20
-extern "C" unsigned int BSTArray_BSPlatform_ContentId_push_back(void* a2, void* rec);  // 14058f0e0
+extern "C" unsigned int BSTArray_BSPlatform_ContentId_push_back(void* self, void* rec);  // 14058f0e0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* arr);  // 140ce0ed0
 extern "C" void BSTArrayBase_dtor_e0ca0(void* cnt);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_dtor(void* arr);  // 140ce0f30

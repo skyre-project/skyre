@@ -110,7 +110,7 @@ extern "C" unsigned char hkbWorld_getMoreJobsMultithreaded(void* a1, void* a3, v
 extern "C" void hkJobQueue_processAllJobs(void* a3);  // 140bf9330
 
 struct Opaque_140ad9bf0_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" void* sub_140ad9bf0(Opaque_140ad9bf0_a1* a1, float a2, hkJobQueue* a3 /* src: LE_MAP */, hkJobThreadPool* a4 /* src: LE_MAP */) {
+extern "C" void* sub_140ad9bf0(Opaque_140ad9bf0_a1* a1, float a2, hkJobQueue* queue /* src: LE_MAP */, hkJobThreadPool* a4 /* src: LE_MAP */) {
     Struct_140ad9bf0_tv* tv = (Struct_140ad9bf0_tv*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140ad9bf0_r8* r8 = (Struct_140ad9bf0_r8*)tv->unk08;
     if ((char*)r8 < (char*)tv->unk18) {
@@ -131,10 +131,10 @@ extern "C" void* sub_140ad9bf0(Opaque_140ad9bf0_a1* a1, float a2, hkJobQueue* a3
     }
     int ebx = 0;
     Struct_140ad9bf0_v15* v15 = 0;
-    if (hkbWorld_getMoreJobsMultithreaded(a1, a3, v11)) {
+    if (hkbWorld_getMoreJobsMultithreaded(a1, queue, v11)) {
         for (;;) {
-            a4->processAllJobs(a3, 0x15);
-            hkJobQueue_processAllJobs(a3);
+            a4->processAllJobs(queue, 0x15);
+            hkJobQueue_processAllJobs(queue);
             a4->waitForCompletion();
             if (++ebx == 1) {
                 v15 = (Struct_140ad9bf0_v15*)TlsGetValue(hkMonitorStream_m_instance);
@@ -155,7 +155,7 @@ extern "C" void* sub_140ad9bf0(Opaque_140ad9bf0_a1* a1, float a2, hkJobQueue* a3
                     v15->unk08 = ((Struct_140ad9bf0_q_2*)q)->unk10;
                 }
             }
-            if (!hkbWorld_getMoreJobsMultithreaded(a1, a3, v15))
+            if (!hkbWorld_getMoreJobsMultithreaded(a1, queue, v15))
                 break;
         }
     }

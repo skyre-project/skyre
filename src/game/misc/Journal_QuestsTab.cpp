@@ -79,10 +79,10 @@ struct Journal_QuestsTab_1409a3210 : JournalTab {
 };
 }
 extern "C" void Journal_QuestsTab_RequestQuestsData(Journal_QuestsTab* a1);  // 1409a16f0
-extern "C" void Journal_QuestsTab_RequestObjectivesData(FxDelegateArgs* a1);  // 1409a1e00
+extern "C" void Journal_QuestsTab_RequestObjectivesData(FxDelegateArgs* self);  // 1409a1e00
 extern "C" void Journal_QuestsTab_ToggleQuestActiveStatus(Journal_QuestsTab* a1);  // 1409a2760
 extern "C" void sub_1409a2910(char* a);
-extern "C" void Journal_QuestsTab_ShowTargetOnMap(FxDelegateArgs* a1);  // 1409a2d60
+extern "C" void Journal_QuestsTab_ShowTargetOnMap(FxDelegateArgs* self);  // 1409a2d60
 extern "C" void* GString_ctor_fc860(void* out, const char* str);  // 140cfc860
 extern "C" char str_141987f38[];
 extern "C" char str_141987f50[];

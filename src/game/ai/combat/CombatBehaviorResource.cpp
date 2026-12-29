@@ -52,7 +52,7 @@ struct BSStringPool__Entry;
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-extern "C" __int64 CombatBehaviorController_AddResource(char* a1, char* a2);  // 14086e480
+extern "C" __int64 CombatBehaviorController_AddResource(char* self, char* resource);  // 14086e480
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
 extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
@@ -146,7 +146,7 @@ struct Struct_140871950_active {
 };
 static_assert(sizeof(Struct_140871950_active) == 0x168, "Struct_140871950_active layout");
 }
-extern "C" void CombatBehaviorResource_ClearOwner(CombatBehaviorResource* a1, void* a2);  // 140871ab0
+extern "C" void CombatBehaviorResource_ClearOwner(CombatBehaviorResource* self, void* expectedKey);  // 140871ab0
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 // 140ce0980
 namespace {

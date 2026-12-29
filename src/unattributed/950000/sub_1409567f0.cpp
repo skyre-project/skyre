@@ -20,7 +20,7 @@ extern "C" char DAT_1417e16e8[];
 #include "global_names.h"  // global names
 #include "types/MagicItemList.h"
 struct MemoryManager;
-extern "C" MagicItemData* MagicItemData_ctor(MagicItemData* self, void** a2, SpellItem* a3);  // 1409551d0
+extern "C" MagicItemData* MagicItemData_ctor(MagicItemData* self, void** movieSlot, SpellItem* a3);  // 1409551d0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
 

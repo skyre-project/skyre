@@ -120,7 +120,7 @@ struct TagScope_1410c0570 {
     __forceinline ~TagScope_1410c0570() { g_allocTag = old; }
 };
 }
-extern "C" __int64 bhkUnaryAction_LoadBinary(bhkUnaryAction* a1, NiStream* a2);  // 141090a30
+extern "C" __int64 bhkUnaryAction_LoadBinary(bhkUnaryAction* self, NiStream* stream);  // 141090a30
 extern "C" long long bhkUnaryAction_SaveBinary(bhkUnaryAction* self /* src: GUESS (medium) */, NiStream* ctx /* src: GUESS (low) */);  // 141090af0
 extern "C" void operator_delete_sized(void*, unsigned long long) throw(...);  // 1415a743c
 struct MemoryManager;

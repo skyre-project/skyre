@@ -12,7 +12,7 @@ struct ScrapArr;
 extern "C" bool BSScrapArrayAllocator_Allocate(void* a, int count, int elemSize);  // 140ce1010
 extern "C" bool BSScrapArrayAllocator_Reallocate(void* a, unsigned int minCap, unsigned int n1, unsigned int gap, unsigned int n2, unsigned int elemSize);  // 140ce10a0
 extern "C" void BSFixedString_Release(void* p);  // 140eb1100
-extern "C" void sub_1412242a0(Struct_1412242a0* a1, unsigned a2, unsigned a3);
+extern "C" void sub_1412242a0(Struct_1412242a0* a1, unsigned startIndex, unsigned count);
 
 extern "C" char sub_1412242e0(BSPathingStreamSimpleBufferRead* self /* src: GUESS (medium) */, Struct_1412242a0* scrap /* src: GUESS (medium) */) {
     unsigned count;  // src: GUESS (medium) (out-param of vtbl slot 0x20)

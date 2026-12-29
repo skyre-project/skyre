@@ -3,10 +3,10 @@
 
 extern "C" char* hkDataObject_ctor_5b100(char* a, char* b);  // 140c5b100
 
-extern "C" char* sub_140c5b050(hkDataArray__Value* a1, char* a2) {
-    char* obj = (char*)a1->unk00;
-    unsigned int idx = a1->unk08;
+extern "C" char* sub_140c5b050(hkDataArray__Value* element /* src: GUESS (medium) */, char* array /* src: GUESS (medium) */) {
+    char* obj = (char*)element->unk00;
+    unsigned int idx = element->unk08;
     char* v = (*(char* (**)(void*, unsigned int))(*(char**)obj + 0xb8))(obj, idx);
-    hkDataObject_ctor_5b100(a2, v);
-    return a2;
+    hkDataObject_ctor_5b100(array, v);
+    return array;
 }

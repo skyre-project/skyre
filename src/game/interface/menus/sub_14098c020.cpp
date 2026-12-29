@@ -86,7 +86,7 @@ struct BSLight;
 struct MemoryManager;
 struct NiAVObject;
 struct NiUpdateData;
-extern "C" long long sub_14098c020(Struct_14098c020_record* a1, Opaque_14098c020_ctx* a2, NiNode* a3);
+extern "C" long long sub_14098c020(Struct_14098c020_record* record, Opaque_14098c020_ctx* a2, NiNode* a3);
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void NiAVObject_Update(NiAVObject* self, NiUpdateData* arg);  // 140ee0930
 extern "C" BSLight* ShadowSceneNode_AddLight_0c810(void* self, NiAVObject* src, void* p);  // 14150c810

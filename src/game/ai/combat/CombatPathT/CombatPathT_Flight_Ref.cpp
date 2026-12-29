@@ -25,7 +25,7 @@ struct CombatPath;
 extern "C" void CombatPathRequest_CombatPathingRequestAdapter_SaveGame(void* self, BGSSaveGameBuffer* arg);  // 1408ddef0
 extern "C" void CombatPath_Queue(void* self);  // 1408d8fd0
 extern "C" void CombatPathRequest_CombatPathingRequestAdapter_LoadGame(void* self, BGSLoadGameBuffer* r);  // 1408ddb60
-extern "C" void CombatPath_dtor_d8c20(CombatPath* p1, void* p2, void* p3, void* p4) throw(...);  // 1408d8c20
+extern "C" void CombatPath_dtor_d8c20(CombatPath* self, void* p2, void* p3, void* p4) throw(...);  // 1408d8c20
 extern "C" void operator_delete_sized(void* block, unsigned long long size) throw(...);  // 1415a743c
 extern "C" void CombatPathT_Save(void* self, BGSSaveGameBuffer* w);  // 1408dbf70
 extern "C" void CombatPathDestinationRef_LoadGame(void* self, BGSLoadGameBuffer* r);  // 1408dbfe0

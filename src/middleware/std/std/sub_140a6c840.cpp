@@ -53,7 +53,7 @@ extern "C" void BSPlatform_ContentId_dtor(char* self);  // 14125ad10
 extern "C" void sub_140a6db30(void* a, void* b, void* c);
 extern "C" void* FindInstalledContent(void* a, void* b);  // 140a6b3e0
 
-extern "C" void sub_140a6c840(Struct_140a6c840_a1* self /* src: GUESS (medium) */, int* a2, void* unusedArg /* src: GUESS (low) */, Rec* a4) {
+extern "C" void sub_140a6c840(Struct_140a6c840_a1* self /* src: GUESS (medium) */, int* a2, void* unusedArg /* src: GUESS (low) */, Rec* src /* src: GUESS (medium) */) {
     union {
         Rec* v16;
         char v16_room[0x30];
@@ -63,7 +63,7 @@ extern "C" void sub_140a6c840(Struct_140a6c840_a1* self /* src: GUESS (medium) *
         long long v18;
         char v18_room[0x30];
     };  // stackobj: retail rsp0-0x80 next 0x28 room 0x78; sub_140584b00 touches 0x24 through it
-    Rec* recordCopy = BSPlatform_ContentId_ContentId_Copy((Rec*)&v18, a4);
+    Rec* recordCopy = BSPlatform_ContentId_ContentId_Copy((Rec*)&v18, src);
     if (!*a2) {
         char* unk10;
         if (self->unk08->unk08) {

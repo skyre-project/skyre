@@ -81,21 +81,21 @@ extern "C" float DAT_1420a3c58;
 extern "C" float DAT_1420a3c70;
 extern "C" float DAT_1420a3c88;
 extern "C" char* DoorTeleportData_GetTeleportPosition(char* a);  // 140191880
-extern "C" char* DoorTeleportData_GetTeleportSpace(unsigned* a1);  // 140191b40
+extern "C" char* DoorTeleportData_GetTeleportSpace(unsigned* self);  // 140191b40
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
 extern "C" void TESObjectREFR_GetTeleport(char* a);  // 140301090
 extern "C" void* TESObjectREFR_GetLinkedDoorTeleportPosition(TESObjectREFR* s);  // 1403010a0
-extern "C" int Actor_GetProcessLevel_af250(char* a1);  // 1406af250
+extern "C" int Actor_GetProcessLevel_af250(char* self);  // 1406af250
 // 1406af250
 struct Struct_14081f450;
-extern "C" TESObjectREFR* CombatGroup_FindSearchDoor(void* a1, char* a2, float a3);  // 14081eec0
+extern "C" TESObjectREFR* CombatGroup_FindSearchDoor(void* self, char* ref, float radius);  // 14081eec0
 extern "C" Struct_14081f450* CombatGroup_ReserveSearchDoor(char* self, TESObjectREFR* ref);  // 14081f490
 extern "C" void CombatBehaviorThread_Ascend(char* a);  // 140872fa0
 extern "C" void CombatBehaviorThread_SetStatus(char* a, char* b);  // 1408732d0
 extern "C" void CombatPath_Start(long long* p);  // 1408d9000
-extern "C" void* CombatPath_SetSearchRadius(void* a1, float a2);  // 1408d9ca0
+extern "C" void* CombatPath_SetSearchRadius(void* self, float value);  // 1408d9ca0
 extern "C" long long CombatPathUtilities_CreatePath_eca50(char* a1, float* a2, float f, unsigned a4);  // 1408eca50
-extern "C" long long CombatPathUtilities_CreatePath_ecad0(char* a1, int* a2, float a3, int a4);  // 1408ecad0
+extern "C" long long CombatPathUtilities_CreatePath_ecad0(char* self, int* posIn, float a3, int a4);  // 1408ecad0
 // 1408ecad0
 namespace {
 

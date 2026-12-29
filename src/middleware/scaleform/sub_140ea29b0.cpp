@@ -5,7 +5,7 @@
 // Multiplier table DAT_141a408c0 (u16) and shift table DAT_141a40ac0 (u8) are indexed by the clamped radius.
 #include "types/Struct_140ea29b0.h"
 #include "types/Struct_140ea0760.h"
-extern "C" void GArrayUnsafeBase_unsigned_char_Reserve(unsigned long long* a1, unsigned long long a2, unsigned long long a3);  // 140e9f630
+extern "C" void GArrayUnsafeBase_unsigned_char_Reserve(unsigned long long* self, unsigned long long capacity, unsigned long long extraTail);  // 140e9f630
 extern "C" char DAT_141a408c0[];
 extern "C" char DAT_141a40ac0[];
 

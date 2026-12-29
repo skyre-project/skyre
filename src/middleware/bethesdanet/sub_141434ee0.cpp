@@ -3,9 +3,9 @@
 extern "C" void bnet_SessionTokenRequest_dtor(void* self);  // 1413b07f0
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" void* sub_141434ee0(void* a1, char a2) {
-    bnet_SessionTokenRequest_dtor(a1);
-    if ((a2 & 1) != 0)
-        ((void (*)(void*, unsigned int))operator_delete_sized)(a1, 0x23048u);
-    return a1;
+extern "C" void* sub_141434ee0(void* self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
+    bnet_SessionTokenRequest_dtor(self);
+    if ((flags & 1) != 0)
+        ((void (*)(void*, unsigned int))operator_delete_sized)(self, 0x23048u);
+    return self;
 }

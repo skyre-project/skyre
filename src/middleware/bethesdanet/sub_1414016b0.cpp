@@ -61,13 +61,13 @@ static_assert(sizeof(Struct_1414016b0_v12) == 0x40, "Struct_1414016b0_v12 layout
 extern "C" char ReadJsonObject_ec9a0(void* ctx, const char* name, void* fn, void* out);  // 1413ec9a0
 extern "C" int FindJsonMemberDefault(const void* a, const char* b, void* c);  // 1413e6bd0
 extern "C" void FixedString_Append_fb060(void* s, const char* p, unsigned long long n);  // 1412fb060
-extern "C" void* PlatformFromText(void* a1, const char* a2);  // 141400120
-extern "C" bool bnet_Mods_ConvertStatsData(void* a1, char* a2, long long* a3, void* a4);  // 141401980
+extern "C" void* PlatformFromText(void* result, const char* name);  // 141400120
+extern "C" bool bnet_Mods_ConvertStatsData(void* a1, char* stats, long long* out, void* a4);  // 141401980
 extern "C" char* FixedText512_Format(char* buf, const char* fmt, ...);  // 1413a06d0
-extern "C" bool bnet_Logger_IsMuted(int a1, int a2);  // 14128c360
+extern "C" bool bnet_Logger_IsMuted(int a1, int level);  // 14128c360
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
-extern "C" bool bnet_Logger_GoesToReport(int a1, int a2);  // 14128c1a0
+extern "C" bool bnet_Logger_GoesToReport(int level, int a2);  // 14128c1a0
 extern "C" void bnet_Log_BDK_Internal(void* a, const char* fmt, ...);  // 1412d7c70
 extern "C" void bnet_ReportLog_bdk_internal(void* a, const char* fmt, ...);  // 1412d7cb0
 extern "C" char DAT_141b58020[];
@@ -105,14 +105,14 @@ __forceinline void free_str(BnetStr& s) {
 }
 }
 
-extern "C" void sub_1414016b0(long long a1, Struct_1414016b0_a2_2* object /* src: GUESS (low) */, long long* a3, long long a4) {
+extern "C" void sub_1414016b0(long long a1, Struct_1414016b0_a2_2* object /* src: GUESS (low) */, long long* a3, long long buf /* src: GUESS (medium) */) {
     Slot u;
     Struct_1414016b0_v12* v12;
     long long totalsHolder[2];
     u.c.name = "ConvertStats";
     u.c.a1 = a1;
     u.c.err = a3;
-    u.c.a4 = a4;
+    u.c.a4 = buf;
     if (!ReadJsonObject_ec9a0(&u, "totals", (void*)bnet_Mods_ConvertStatsData, &(*(unsigned char(*)[8])((Struct_1414016b0_a2_3*)object)->unk2D8)))
         return;
     if (FindJsonMemberDefault((const void*)a1, "platforms", &v12))
@@ -144,7 +144,7 @@ extern "C" void sub_1414016b0(long long a1, Struct_1414016b0_a2_2* object /* src
             ((unsigned long long*)&object->unk2A0)[6] = ((unsigned long long*)src)[6];
         }
         if (FindJsonMemberDefault(unk38, str_Empty_19, totalsHolder)) {
-            FixedText512_Format((char*)a4, "%s: \"%s\" not found in JSON", "ConvertStats", str_Empty_19);
+            FixedText512_Format((char*)buf, "%s: \"%s\" not found in JSON", "ConvertStats", str_Empty_19);
             *a3 = 0x1000000010001LL;
             if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
                 if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)(unsigned)g_bnet_LogCategory_BdkInternal) <= 1)
@@ -155,7 +155,7 @@ extern "C" void sub_1414016b0(long long a1, Struct_1414016b0_a2_2* object /* src
             free_str(s);
             return;
         }
-        bnet_Mods_ConvertStatsData((void*)totalsHolder[0], (char*)&(*(unsigned char(*)[56])((Struct_1414016b0_a2_3*)object)->unk2A0), a3, (void*)a4);
+        bnet_Mods_ConvertStatsData((void*)totalsHolder[0], (char*)&(*(unsigned char(*)[56])((Struct_1414016b0_a2_3*)object)->unk2A0), a3, (void*)buf);
         if (*a3) {
             free_str(s);
             return;

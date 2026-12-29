@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_140663430_threadOwner) == 0x8, "Struct_140663430_thr
 }
 
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
-extern "C" unsigned BSTArray_Push_62140(char* a1, unsigned long long* a2);  // 140662140
+extern "C" unsigned BSTArray_Push_62140(char* array, unsigned long long* value);  // 140662140
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 
 extern "C" void sub_140663430(BSTEventSource* self, unsigned long long item) {

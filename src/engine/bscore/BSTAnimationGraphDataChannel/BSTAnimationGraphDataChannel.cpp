@@ -28,7 +28,7 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 extern "C" void sub_1407c70d0(void* ctxA /* src: GUESS (low) */, void* ctxB /* src: GUESS (low) */, bool flagValue /* src: GUESS (low) */, void* innerPtr /* src: GUESS (low) */, float* outPtr /* src: GUESS (low) */);
 extern "C" void ActorWardHealthChannel_Actor_float_call(void* a, void* b, bool c, void* d, float* e);  // 1407c7060
 extern "C" unsigned long long sub_1407c6fd0(char* a, char* b, unsigned char c, char* d, unsigned int* e);
-extern "C" void ActorDirectionChannel_Actor_float_call(void* p1, void* p2, unsigned char flag, void* p3, void* out);  // 1407c6d60
+extern "C" void ActorDirectionChannel_Actor_float_call(void* moveRatio, void* p2, unsigned char flag, void* self, void* out);  // 1407c6d60
 extern "C" void ActorLeftWeaponSpeedChannel_Actor_float_call(void* a, void* b, unsigned char c, long long d, float* out);  // 1407c6f80
 extern "C" void ActorPitchChannel_Actor_float_call(void* a, void* b, unsigned char c, void* d, unsigned int* out);  // 1407c6b70
 extern "C" void ActorPitchDeltaChannel_Actor_float_call(void* a, void* b, unsigned char c, void* d, unsigned int* out);  // 1407c6d20

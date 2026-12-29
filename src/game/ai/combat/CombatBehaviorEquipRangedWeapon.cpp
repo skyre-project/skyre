@@ -62,8 +62,8 @@ static_assert(sizeof(Struct_14088d360_ctx) == 0xD8, "Struct_14088d360_ctx layout
 extern "C" unsigned int _tls_index;
 extern "C" void* DAT_1431a42f8;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(void* handle, void* out);  // 1402676c0
-extern "C" void* PlayerCharacter_GetItemCount(void* a1, TESBoundObject* a2);  // 1402e8630
-extern "C" void ActorEquipManager_EquipObject_dc310(void* param_1, Actor* param_2, TESBoundObject* param_3, void* param_4, unsigned int param_5, long long param_6, unsigned char param_7, unsigned char param_8, unsigned char param_9, unsigned char param_10);  // 1406dc310
+extern "C" void* PlayerCharacter_GetItemCount(void* self, TESBoundObject* a2);  // 1402e8630
+extern "C" void ActorEquipManager_EquipObject_dc310(void* self, Actor* actor, TESBoundObject* form, void* filterRef, unsigned int param_5, long long handler, unsigned char param_7, unsigned char param_8, unsigned char param_9, unsigned char param_10);  // 1406dc310
 extern "C" TESAmmo* CombatInventoryItemRanged_QAmmo(CombatInventoryItemRanged* a);  // 14082d6e0
 extern "C" void CombatBehaviorThread_Ascend(void* a);  // 140872fa0
 extern "C" void CombatBehaviorThread_SetStatus(void* a, void* b);  // 1408732d0

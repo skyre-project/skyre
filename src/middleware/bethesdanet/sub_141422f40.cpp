@@ -43,7 +43,7 @@ extern "C" bool bnet_Library_IsRunning();  // 1412fce70
 extern "C" void* bnet_Operation_ctor(void* out, void* in);  // 141303b60
 extern "C" unsigned long long bnet_ChunkRequest_ctor(void* mem, void* p, int z, void* h);  // 141470200
 extern "C" void bnet_DeleteObject_22b50(unsigned long long);  // 141422b50
-extern "C" void bnet_Client_QueueTask_22c30(unsigned long long vt, char* a1, unsigned long long* h);  // 141422c30
+extern "C" void bnet_Client_QueueTask_22c30(unsigned long long vt, char* out, unsigned long long* h);  // 141422c30
 extern "C" char DAT_143356368[];
 extern "C" unsigned long long DAT_14335a1c0;
 
@@ -68,7 +68,7 @@ __forceinline void release_ctl(volatile long* v) {
 }
 }
 
-extern "C" char* sub_141422f40(char* object /* src: GUESS (low) */, unsigned long long a2, void** a3) {
+extern "C" char* sub_141422f40(char* object /* src: GUESS (low) */, unsigned long long key /* src: GUESS (medium) */, void** a3) {
     bool z = bnet_Library_IsRunning();
     Struct_141422f40_vt* vt = (Struct_141422f40_vt*)*a3;
     if (!z) {
@@ -80,9 +80,9 @@ extern "C" char* sub_141422f40(char* object /* src: GUESS (low) */, unsigned lon
     } else {
         Fn16 v15;
         (*(void (**)(void*, void*))vt->unk18)(a3, &v15);
-        ((Struct_141422f40_d*)v15.d)->unk4B8 = a2;
+        ((Struct_141422f40_d*)v15.d)->unk4B8 = key;
         Sp v17;
-        bnet_UserRegistry_Find((Out*)&v17, a2);
+        bnet_UserRegistry_Find((Out*)&v17, key);
         if (DAT_14335a1c0 == v17.lo) {
             bnet_MakeErrorResult_AndQueueCallback_da290(object, (void*)0x3000000000000ULL, (Holder*)&v15);
             release_ctl(v17.hi);

@@ -22,14 +22,14 @@ extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunc
 
 }  // namespace
 
-extern "C" unsigned sub_1401238c0(Opaque_1401238c0_a1* unusedArg /* src: GUESS (low) */, const char* a2) {
+extern "C" unsigned sub_1401238c0(Opaque_1401238c0_a1* unusedArg /* src: GUESS (low) */, const char* src /* src: GUESS (medium) */) {
     IAllocatorFunctor f;
     f.vt = (void*)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     f.p = (void*)g_pRecord_2;
     unsigned r = BSTArrayBase_AddUninitialized(&g_ShutdownGlobalRecordArray_BSTArrayBase, &f, g_RegisterStaticNamedEntry_int, 0x170);
     unsigned index = r;
     if (r != 0xFFFFFFFFu) {
-        BSTArray_ConstructItems_23a20(nullptr, r, nullptr, a2);    // HARMLESS: callee only home-spills rcx (slot reused) and never reads r8
+        BSTArray_ConstructItems_23a20(nullptr, r, nullptr, src);    // HARMLESS: callee only home-spills rcx (slot reused) and never reads r8
         return index;
     }
     return r;

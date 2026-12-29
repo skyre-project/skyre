@@ -65,12 +65,12 @@ extern "C" char* TESDataHandler_GetListFile(char* self, const char* name);  // 1
 extern "C" int BSString_Format_c9390(char* self0, const char* fmt, ...);  // 1401c9390
 extern "C" char* TESFile_ctor_c9b20(char* self, const char* dir, const char* name, unsigned bufSize, unsigned mode, void* parent);  // 1401c9b20
 extern "C" unsigned long long TESFile_CheckMastersPresent(char* self);  // 1401cc4e0
-extern "C" void TESFile_AddToDataHandler(char* a1);  // 1401cc730
+extern "C" void TESFile_AddToDataHandler(char* self);  // 1401cc730
 extern "C" unsigned int TESFile_SetChecked(char* a, char b);  // 1401ce4e0
 extern "C" void** MessageBoxData_ctor_821b0(void** self) noexcept;  // 1405821b0
-extern "C" long long ModManager_SaveLoadOrder(char a1);  // 1405b4af0
-extern "C" void LoadSaveGameMasterNames(char* a1, char* a2);  // 1406478f0
-extern "C" unsigned char MessageBoxMenu_QueueMessage(long long param_1);  // 140962a90
+extern "C" long long ModManager_SaveLoadOrder(char flag);  // 1405b4af0
+extern "C" void LoadSaveGameMasterNames(char* stream, char* pluginNames);  // 1406478f0
+extern "C" unsigned char MessageBoxMenu_QueueMessage(long long self);  // 140962a90
 extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20

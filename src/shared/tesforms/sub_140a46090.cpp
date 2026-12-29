@@ -21,7 +21,7 @@ static_assert(sizeof(Struct_140a46090_refHandle) == 0x2C, "Struct_140a46090_refH
 extern "C" unsigned char TESObjectREFR_IsFurniture_ffa40(TESObjectREFR* a);  // 1402ffa40
 extern "C" void BSReadWriteLock_LockForRead(void* lock);  // 140ce3250
 extern "C" void BSReadWriteLock_UnlockForRead(void* p);  // 140ce3510
-extern "C" BSExtraData* BaseExtraList_GetExtraByType(void* param_1, unsigned long long param_2);  // 14017e840
+extern "C" BSExtraData* BaseExtraList_GetExtraByType(void* self, unsigned long long typeId);  // 14017e840
 extern "C" bool TESFurniture_GetMarkerEnabled(TESFurniture* p, unsigned int a);  // 14026e720
 extern "C" unsigned char TESObjectREFR_GetMarkerUsed(TESObjectREFR* self, unsigned int a, unsigned char flag);  // 1402ff030
 extern "C" unsigned int* sub_1401824d0(ExtraReservedMarkers* self, void* out, int key);

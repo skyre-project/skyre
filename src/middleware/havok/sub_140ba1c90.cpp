@@ -38,7 +38,7 @@ extern "C" __int64 sub_140b5b4a0(void* a, void* b);
 extern "C" void hkpPhysicsSystem_ctor(void* p);  // 140b7a3a0
 extern "C" void hkpSaveContactPointsUtil_saveContactPoints_a9390(void* a, void* b, void* c);  // 140ba9390
 
-extern "C" __int64 sub_140ba1c90(hkpPhysicsData* a1, hkpWorld* a2, bool a3) {
+extern "C" __int64 sub_140ba1c90(hkpPhysicsData* a1, hkpWorld* world /* src: GUESS (medium) */, bool saveContactPoints /* src: GUESS (low) */) {
     hkpPhysicsData* self = a1;
     __int64 result;
     if (!(void*)self->worldCinfo) {
@@ -48,9 +48,9 @@ extern "C" __int64 sub_140ba1c90(hkpPhysicsData* a1, hkpWorld* a2, bool a3) {
         *(void**)&self->worldCinfo = hkpWorldCinfo_ctor_4dfa0((char*)v7);
     }
     _ReadWriteBarrier();
-    hkpWorld_getCinfo(a2, (void*)self->worldCinfo);
-    result = sub_140b5b4a0(a2, (long long*)&self->systems.data);
-    if (a3) {
+    hkpWorld_getCinfo(world, (void*)self->worldCinfo);
+    result = sub_140b5b4a0(world, (long long*)&self->systems.data);
+    if (saveContactPoints) {
         // splitlocal_fix: retail stack record rsp+0x20..0x30 {v14 +0x0, v15 +0x8} as ONE object (were separate locals)
         alignas(16) unsigned char slf_v14[0x0 + 0x10];
         using slf_v14_t0 = char[8];
@@ -69,7 +69,7 @@ extern "C" __int64 sub_140ba1c90(hkpPhysicsData* a1, hkpWorld* a2, bool a3) {
         v10->contacts.data = 0;
         v10->contacts.size = 0;
         v10->contacts.capacityAndFlags = 0x80000000;
-        hkpSaveContactPointsUtil_saveContactPoints_a9390(v14, a2, v10);
+        hkpSaveContactPointsUtil_saveContactPoints_a9390(v14, world, v10);
         v10->active = 0;
         if (self->systems.size == (self->systems.capacityAndFlags & 0x3FFFFFFF))
             hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)(long long*)&self->systems.data, 8);

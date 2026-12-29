@@ -164,6 +164,7 @@ struct TempArray {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" __int64 sub_140b10090(__m128* a1, hkbContext* context /* src: FO4_PDB */ /* name src: FO4_PDB */, long long* inOut /* name src: FO4_PDB */) {
     __int64 result = (long long)context->character;
     void** v5 = (void**)inOut;
@@ -241,7 +242,7 @@ extern "C" __int64 sub_140b10090(__m128* a1, hkbContext* context /* src: FO4_PDB
                     hkbRagdollDriver_scalePose(0, v8->bones.size, v27, v31, unit);
 
                     alignas(16) TempArray arr;
-                    __m128 v55[3];
+                    __m128 scratch[3];
                     char v56[0x48];
 
                     hkaPoseMatchingUtility_ctor(
@@ -251,12 +252,12 @@ extern "C" __int64 sub_140b10090(__m128* a1, hkbContext* context /* src: FO4_PDB
                         ((Struct_140b10090_a1*)a1)->unk6C,
                         (char*)(v9->unk40) + 0x30);
 
-                    sub_140bf55d0(&arr, v21, v31, v56, v55);
+                    sub_140bf55d0(&arr, v21, v31, v56, scratch);
 
                     Struct_140b10090_dst* dst = (Struct_140b10090_dst*)((char*)(*inOut) + *(int16_t*)&((Struct_140b10090_inOut*)(*inOut))->unk14);
-                    (*(__m128*)&dst->unk00) = v55[0];
-                    (*(__m128*)&dst->unk10) = v55[1];
-                    *(__m128*)&dst->unk20 = v55[2];
+                    (*(__m128*)&dst->unk00) = scratch[0];
+                    (*(__m128*)&dst->unk10) = scratch[1];
+                    *(__m128*)&dst->unk20 = scratch[2];
 
                     int32_t cap = arr.capAndFlags;
                     arr.size = 0;
@@ -329,9 +330,9 @@ extern "C" __int64 sub_140b10090(__m128* a1, hkbContext* context /* src: FO4_PDB
     __m128 v49 = kVec4_0_0_0_1_copy2;
     __m128 v50 = *(__m128*)&((Struct_140b10090_v46_b*)((char*)v46 + (int16_t)v46->unk14))->unk10[0];
     __m128 v54;
-    void* arg4 = (char*)(*(uint64_t*)&(unsigned long long)((hkbCharacterSetup*)(*(uint64_t*)(unsigned long long*)&((hkbCharacter*)(*v6))->setup))->data) + 0x30;
+    void* dstDir = (char*)(*(uint64_t*)&(unsigned long long)((hkbCharacterSetup*)(*(uint64_t*)(unsigned long long*)&((hkbCharacter*)(*v6))->setup))->data) + 0x30;
 
-    hkbUtils_alignLocalAxis(&v49, &v50, &v48, arg4, &v54, step, DAT_1419e4878);
+    hkbUtils_alignLocalAxis(&v49, &v50, &v48, dstDir, &v54, step, DAT_1419e4878);
 
     Struct_140b10090_dstBase* dstBase = (Struct_140b10090_dstBase*)*v5;
     result = (int16_t)dstBase->unk14;

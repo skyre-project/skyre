@@ -18,10 +18,10 @@ struct MoveTmp {
 };
 }
 
-extern "C" void** sub_141483090(Struct_141483090_a1* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, void** a3, unsigned long long a4) {
+extern "C" void** sub_141483090(Struct_141483090_a1* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, void** buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     MoveTmp t;
     void* unk08 = self->unk08;
-    void** functional = (void**)bnet_std_Functional_ctor_7e420(&t, &unk08, a3, a4);
+    void** functional = (void**)bnet_std_Functional_ctor_7e420(&t, &unk08, buffer, room);
     out[0] = functional[0];
     out[1] = functional[1];
     functional[0] = 0;

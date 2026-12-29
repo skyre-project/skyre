@@ -28,10 +28,11 @@ struct Struct_140e5cad0_a1 {
 static_assert(sizeof(Struct_140e5cad0_a1) == 0x78, "Struct_140e5cad0_a1 layout");
 }
 
-extern "C" unsigned long long GString_AppendChar(unsigned long long* a1, unsigned int a2);  // 140cfdb70
-extern "C" void GArray_GString_Resize(void* p, unsigned long long a2);  // 140e5f9c0
-extern "C" long long readString_621d0(void* a1, void* a2);  // 140e621d0
+extern "C" unsigned long long GString_AppendChar(unsigned long long* self, unsigned int character);  // 140cfdb70
+extern "C" void GArray_GString_Resize(void* p, unsigned long long size);  // 140e5f9c0
+extern "C" long long readString_621d0(void* file, void* text);  // 140e621d0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 #define RDV(o, b, n) ((*(void (**)(void*, void*, unsigned int))(*(char**)(o) + 0x50))((o), (b), (n)))
 
 extern "C" __int64 sub_140e5cad0(Struct_140e5cad0_a1* self /* src: GUESS (medium) */, void** a2, unsigned int a3) {
@@ -41,7 +42,7 @@ extern "C" __int64 sub_140e5cad0(Struct_140e5cad0_a1* self /* src: GUESS (medium
     unsigned long long charsLeft;
     char* imageInfo;
     long long offset;
-    unsigned int v9;
+    unsigned int size;
 
     *(unsigned int*)&unk68 = 0;
     RDV(a2, &unk68, 4);
@@ -61,10 +62,10 @@ extern "C" __int64 sub_140e5cad0(Struct_140e5cad0_a1* self /* src: GUESS (medium
 
     *(unsigned int*)&unk68 = 0;
     RDV(a2, &unk68, 4);
-    v9 = *(unsigned int*)&unk68;
-    remaining = v9;
-    GArray_GString_Resize(&self->unk40, v9);
-    if (v9) {
+    size = *(unsigned int*)&unk68;
+    remaining = size;
+    GArray_GString_Resize(&self->unk40, size);
+    if (size) {
         offset = 0;
         do {
             char* unk40 = (char*)self->unk40;

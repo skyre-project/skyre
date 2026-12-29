@@ -13,8 +13,8 @@ struct Struct_1412ed940_self {
 static_assert(sizeof(Struct_1412ed940_self) == 0x50, "Struct_1412ed940_self layout");
 }
 extern "C" void* bnet_CriticalSection_ctor(void* cs);  // 1412ed460
-extern "C" void* sub_1412ed940(Struct_1412ed940_self* self, void* a2, void* a3, void* a4, void* a5) {
-    self->unk00 = a2;
+extern "C" void* sub_1412ed940(Struct_1412ed940_self* self, void* owner /* src: GUESS (low) */, void* a3, void* a4, void* a5) {
+    self->unk00 = owner;
     bnet_CriticalSection_ctor(&self->unk08);
     self->unk40 = a5;
     self->unk30 = a3;

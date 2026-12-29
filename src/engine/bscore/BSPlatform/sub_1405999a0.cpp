@@ -27,7 +27,7 @@ extern "C" unsigned long long BNETRequester_StartRequest_f54f0(void* mgr, unsign
 extern "C" long long BNETRequester_StartRequest_f4380(void* mgr, unsigned int id, const void* name, void* fo);  // 1405f4380
 extern "C" long long sub_140599890(void* r);
 extern "C" void BSPlatform_ContentId_dtor(void* self);  // 14125ad10
-extern "C" long long BSPlatform_BSBethesdaPlatform_UpdateContentPreference_54e20(char* a1, char* a2, char* a3);  // 141254e20
+extern "C" long long BSPlatform_BSBethesdaPlatform_UpdateContentPreference_54e20(char* self, char* a2, char* a3);  // 141254e20
 extern "C" char* DAT_1432049c0;
 extern "C" char DAT_141b58020[];
 

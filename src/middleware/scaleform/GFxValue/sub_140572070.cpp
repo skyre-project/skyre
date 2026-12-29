@@ -34,13 +34,13 @@ struct BSStr {
 extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
 extern "C" long long ContentMenu_ShowSpinner(char* a1, long long a2);  // 140570330
-extern "C" void ContentMenu_OnLoginError(char* a1, unsigned a2);  // 1405727a0
-extern "C" long long sub_1405f6770(long long a1, unsigned a2, const char** a3);
+extern "C" void ContentMenu_OnLoginError(char* a1, unsigned code);  // 1405727a0
+extern "C" long long sub_1405f6770(long long self, unsigned requestId, const char** name);
 extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor();  // 140ce0f30
-extern "C" char* BSPlatform_BSBNetAccountInfo_ctor(char* a1);  // 14125be30
-extern "C" void QuickAccountReq_AddLegalDocument(void* a1, unsigned int a2);  // 14125bef0
+extern "C" char* BSPlatform_BSBNetAccountInfo_ctor(char* self);  // 14125be30
+extern "C" void QuickAccountReq_AddLegalDocument(void* self, unsigned int a2);  // 14125bef0
 
 extern "C" long long DAT_1432049c0;
 

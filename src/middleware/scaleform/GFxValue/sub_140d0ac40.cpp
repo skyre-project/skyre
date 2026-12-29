@@ -28,7 +28,7 @@ struct Struct_140d0ac40_rax {
 };
 static_assert(sizeof(Struct_140d0ac40_rax) == 0x18, "Struct_140d0ac40_rax layout");
 }
-extern "C" void GASStringNode_ResolveLowercase_Impl(long long* a1);  // 140d0a930
+extern "C" void GASStringNode_ResolveLowercase_Impl(long long* self);  // 140d0a930
 
 extern "C" Struct_140d0ac40* sub_140d0ac40(GASString* self, Struct_140d0ac40* out /* src: GUESS (medium) */) {
     GASStringNode_ResolveLowercase_Impl((long long*)self);

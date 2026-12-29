@@ -234,7 +234,7 @@ extern "C" char DAT_141a7fcb0[];
 extern "C" int DAT_143337858;
 extern "C" int DAT_143338b50;
 extern "C" int DAT_143338938;
-extern "C" void* bhkListShape_ScalarDeletingDtor(void** a1, long long a2);  // 1410b4ac0
+extern "C" void* bhkListShape_ScalarDeletingDtor(void** self, long long a2);  // 1410b4ac0
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" unsigned NiStream_ReadMultipleLinkIDs(NiStream* stream /* src: GUESS (medium) */);  // 140ee51a0
 extern "C" unsigned long long ByteSwapDWordArray(long long buffer, int byteCount, __m128i* saved);  // 141095180
@@ -257,7 +257,7 @@ extern "C" void bhkShape_LinkObject();  // 141082d50
 extern "C" unsigned DAT_14369a278;
 extern "C" char DAT_1420bce08[];
 extern "C" void bhkShape_RegisterStreamables();  // 141082d60
-extern "C" long long SaveHkArrayUInt32(NiStream* a2, void* p);  // 141094710
+extern "C" long long SaveHkArrayUInt32(NiStream* self, void* p);  // 141094710
 extern "C" void* bhkShapeCollection_dtor_c9b50(bhkShape* self);  // 1410c9b50
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" void bhkListShape_BuildChildArrays(bhkRefObject* self, void* node);  // 1410b5490
@@ -286,7 +286,7 @@ struct RefObj {
 };
 extern "C" unsigned int DAT_14325a844;
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
-extern "C" char* hkpListShape_ctor_3ffa0(char* a1, char* a2, int a3, int a4);  // 140b3ffa0
+extern "C" char* hkpListShape_ctor_3ffa0(char* self, char* shapeArray, int numShapes, int reference);  // 140b3ffa0
 extern "C" void sub_140b40390(char* a, char* b, char* c);
 namespace {
 struct TagScope_1410b4e40 {
@@ -323,7 +323,7 @@ struct ListShape {
     }
 };
 }
-extern "C" unsigned char bhkShape_CanShare(bhkShape* a1, float* a2);  // 141082ee0
+extern "C" unsigned char bhkShape_CanShare(bhkShape* self, float* a2);  // 141082ee0
 extern "C" void bhkShape_AdjustRefCount(char* a, char* b);  // 141082f90
 struct MemoryManager;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250

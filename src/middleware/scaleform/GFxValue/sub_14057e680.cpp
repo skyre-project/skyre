@@ -28,7 +28,7 @@ struct Rec {
 };
 }
 
-extern "C" long long sub_14057e680(void* a1, char* a2) {
+extern "C" long long sub_14057e680(void* a1, char* src /* src: GUESS (medium) */) {
     (void)a1;
     long long result = 0;
     try {
@@ -36,7 +36,7 @@ extern "C" long long sub_14057e680(void* a1, char* a2) {
         result = flags & 0x8f;
         if ((unsigned)result >= 2) {
             ControlMap_SetTextEntryMode(ControlMap_pInstance, 0);
-            BSString_Set_0d710((BSStr*)&g_LoginMenu_ResetGlobals_pBSStr, a2, 0);
+            BSString_Set_0d710((BSStr*)&g_LoginMenu_ResetGlobals_pBSStr, src, 0);
             const char* v4 = str_Empty_19;
             if (g_LoginMenu_ResetGlobals_pBSStr)
                 v4 = (const char*)g_LoginMenu_ResetGlobals_pBSStr;

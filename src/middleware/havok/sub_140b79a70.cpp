@@ -8,10 +8,10 @@ extern "C" char DAT_1419f5d58[];
 extern "C" void hkReferencedObject_AddReference(char* obj);  // 140aa26b0
 extern "C" char* hkpBridgeConstraintAtom_init(char* a, char* b);  // 140b70360
 
-extern "C" hkpMalleableConstraintData* sub_140b79a70(hkpMalleableConstraintData* self, char* a2) {
+extern "C" hkpMalleableConstraintData* sub_140b79a70(hkpMalleableConstraintData* self, char* inner /* src: GUESS (low) */) {
     self->memSizeAndFlags = 0xFFFF;
     self->referenceCount = 1;
-    *(char**)&self->constraintData = a2;
+    *(char**)&self->constraintData = inner;
     *(char**)&self->userData = 0;
     *(void**)self = hkpMalleableConstraintData_vftable;
     self->atoms.bridgeAtom.type = 1;

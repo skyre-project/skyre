@@ -51,17 +51,17 @@ struct Struct_140c6c060_p {
 static_assert(sizeof(Struct_140c6c060_p) == 0x10, "Struct_140c6c060_p layout");
 }
 
-extern "C" void hkMapBase_hkDataObject_Handle_int_resizeTable_6c360(void* a1, long long a2, unsigned int a3);  // 140c6c360
+extern "C" void hkMapBase_hkDataObject_Handle_int_resizeTable_6c360(void* self, long long allocator, unsigned int capacity);  // 140c6c360
 
-extern "C" unsigned int sub_140c6c060(Struct_140c6c060_p* a1, long long a2, void* a3, int a4) {
+extern "C" unsigned int sub_140c6c060(Struct_140c6c060_p* a1, long long allocator /* src: GUESS (medium) */, void* key /* src: GUESS (medium) */, int a4) {
     Struct_140c6c060_p* p = a1;
     int cap = p->unk0C;
     if ((int)((p->unk08 & 0x7fffffffu) * 2u) > cap)
-        hkMapBase_hkDataObject_Handle_int_resizeTable_6c360(a1, a2, 2 * cap + 2);
+        hkMapBase_hkDataObject_Handle_int_resizeTable_6c360(a1, allocator, 2 * cap + 2);
     unsigned int v8 = 1;
     unsigned int mask = p->unk0C;
     char* data = (char*)p->unk00;
-    Struct_140c6c060_k* k = (Struct_140c6c060_k*)a3;
+    Struct_140c6c060_k* k = (Struct_140c6c060_k*)key;
     unsigned long long key0 = k->unk00;
     unsigned int idx = mask & (0x9E3779B1u * (unsigned int)(key0 >> 4));
     unsigned long long* e = (unsigned long long*)&((Struct_140c6c060_data_el*)data)[(unsigned long long)idx];
@@ -77,7 +77,7 @@ extern "C" unsigned int sub_140c6c060(Struct_140c6c060_p* a1, long long a2, void
 LABEL_9:
     p->unk08 += v8;
     unsigned long long v13 = 3ull * idx;
-    *(__m128i*)&((Struct_140c6c060_data*)(&((unsigned long long*)data)[v13]))->unk00[0] = *(const __m128i*)a3;
+    *(__m128i*)&((Struct_140c6c060_data*)(&((unsigned long long*)data)[v13]))->unk00[0] = *(const __m128i*)key;
     ((Struct_140c6c060_unk00_el*)((Struct_140c6c060_unk00_h*)p->unk00)->unk10)[v13].unk00 = a4;
     return v8;
 }

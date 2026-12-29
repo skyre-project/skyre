@@ -17,7 +17,7 @@ struct Struct_1412b7e80_a1 {
 static_assert(sizeof(Struct_1412b7e80_a1) == 0x88, "Struct_1412b7e80_a1 layout");
 }
 
-extern "C" void std_function_Reset_move_b9260(void* a1, void* a2);  // 1412b9260
+extern "C" void std_function_Reset_move_b9260(void* self, void* other);  // 1412b9260
 
 namespace {
 struct FuncBase {

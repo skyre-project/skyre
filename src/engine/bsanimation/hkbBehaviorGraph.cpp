@@ -215,9 +215,9 @@ extern "C" void hkbBehaviorGraph_setVariableIdMap(hkbBehaviorGraph* self, hkbSym
 extern "C" void hkbBehaviorGraph_setCharacterPropertyIdMap(hkbBehaviorGraph* self, hkbSymbolIdMap* p);
 extern "C" void* hkbBehaviorGraph_getNodeClone_ce3b0(char* self, BGSGamebryoSequenceGenerator* o);
 extern "C" void hkbBehaviorGraph_setGlobalTransitionData(hkbBehaviorGraph* self, void* p2);
-extern "C" long long hkbBehaviorGraph_clearAllJobs(hkbBehaviorGraph* a1);
-extern "C" void hkbUtils_collectNodesLeafFirst(long long a1, long long a2, int a3, long long a4, long long a5);
-extern "C" long long hkDeepCopier_freeDeepCopy(char* a1);
+extern "C" long long hkbBehaviorGraph_clearAllJobs(hkbBehaviorGraph* self);
+extern "C" void hkbUtils_collectNodesLeafFirst(long long node, long long graph, int flags, long long nodeInfos, long long context);
+extern "C" long long hkDeepCopier_freeDeepCopy(char* text);
 // 140b2e070
 namespace {
 __forceinline void ContainerHeapFree(void* ptr, int bytes) {

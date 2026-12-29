@@ -57,8 +57,8 @@ struct VObj;
 struct Wrapper;
 }
 extern "C" void crt_memcpy_s_0c240(void* dst, size_t dstSize, const void* src, size_t count);  // 14010c240
-extern "C" int stbi_check_png_header(char* a1);  // 140578010
-extern "C" int ParsePngFile_79c70(void* a1, int a2, int a3);  // 140579c70
+extern "C" int stbi_check_png_header(char* stream);  // 140578010
+extern "C" int ParsePngFile_79c70(void* a1, int scan, int req_comp);  // 140579c70
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(unsigned long long* out, unsigned long long size, unsigned long long align);  // 140cddf40
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(unsigned long long* pp);  // 140cddfd0
 extern "C" bool GFxValue_ObjectInterface_GetMember(void** ctx, VObj* obj, void* x, char* var, bool flag);  // 140cf5a40
@@ -67,7 +67,7 @@ extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" NiSourceTexture* NiSourceTexture_Create_f3b40(void* arg);  // 140ef3b40
 extern "C" Wrapper* BSGraphics_Renderer_CreateTextureFromBuffer(void*, int width, unsigned height, long long data, int kind, unsigned fmt, char dynamic);  // 14100de60
-extern "C" long long BSScaleformExternalTexture_SetTexture(volatile long** a1, volatile long* a2);  // 14116f4f0
+extern "C" long long BSScaleformExternalTexture_SetTexture(volatile long** self, volatile long* newObj);  // 14116f4f0
 extern "C" unsigned long long BSScaleformExternalTexture_QGamebryoTexture(char* a);  // 14116f5b0
 extern "C" __declspec(noreturn) void std_Xbad_function_call(void);
 extern "C" char DAT_141b58020[];

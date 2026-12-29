@@ -158,11 +158,11 @@ extern "C" void hkMapBase_clearAndDeallocate_a66b0(unsigned long long* arr, Allo
 extern "C" int hkMapBase_getSizeInBytesFor(int n);  // 140aa6930
 extern "C" uint64_t hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(Map* m, uint64_t key, uint64_t defVal);  // 140aa6960
 extern "C" void hkMapBase_unsigned_long_long_unsigned_long_long_init(Map* m, void* buf, int bufSize);  // 140aa69f0
-extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* p2, unsigned long long key, unsigned long long val);  // 140aa6a60
+extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* alloc, unsigned long long key, unsigned long long val);  // 140aa6a60
 
-extern "C" void sub_140c41e30(Struct_140c41e30_a1* targetNode /* src: GUESS (medium) */, Struct_140c41e30_a2* sourceGraph /* src: GUESS (medium) */, char* nodeMap /* src: GUESS (medium) */, int a4, int nodeIndex /* src: GUESS (medium) */) {
+extern "C" void sub_140c41e30(Struct_140c41e30_a1* targetNode /* src: GUESS (medium) */, Struct_140c41e30_a2* sourceGraph /* src: GUESS (medium) */, char* nodeMap /* src: GUESS (medium) */, int numOfKeys /* src: GUESS (medium) */, int nodeIndex /* src: GUESS (medium) */) {
     Struct_140c41e30_v5* unk40 = (Struct_140c41e30_v5*)sourceGraph->unk40;
-    int roundedKeys = (a4 + 3) & ~3;
+    int roundedKeys = (numOfKeys + 3) & ~3;
     char* unkF8 = (char*)unk40->unkF8;
     char** unk98 = (char**)unk40->unk98;
     int nextIndex = ((Struct_140c41e30_nodeMap_el*)nodeMap)[(int64_t)nodeIndex].unk0C;
@@ -173,7 +173,7 @@ extern "C" void sub_140c41e30(Struct_140c41e30_a1* targetNode /* src: GUESS (med
     targetNode->unkA2 = roundedKeys << 2;
     targetNode->unk78 = unk78;
 
-    int reqBytes = hkMapBase_getSizeInBytesFor(a4);
+    int reqBytes = hkMapBase_getSizeInBytesFor(numOfKeys);
     Map map;
     map.localBufSize = reqBytes;
 

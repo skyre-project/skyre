@@ -19,9 +19,9 @@ static_assert(sizeof(Struct_141610900_self) == 0x28, "Struct_141610900_self layo
 }
 
 extern "C" long long GFxDrawTextManager_EndDisplay(GFxDrawTextManager* a1);  // 141181bb0
-extern "C" float* DrawMenuText(void* a1, void* a2, void* a3, long long a4, int a5, unsigned int a6);  // 1415d2de0
+extern "C" float* DrawMenuText(void* out, void* bounds, void* a3, long long a4, int a5, unsigned int a6);  // 1415d2de0
 extern "C" long long BeginMenuDisplay();  // 1415d3460
-extern "C" int UI_textField_CursorX(const void* a1);  // 141610fb0
+extern "C" int UI_textField_CursorX(const void* field);  // 141610fb0
 
 extern "C" __m128 DAT_141b5c180;
 extern "C" char DAT_1420cce50[];

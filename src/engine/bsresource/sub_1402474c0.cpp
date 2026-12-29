@@ -54,7 +54,7 @@ static_assert(sizeof(Struct_1402474c0_pending) == 0x20, "Struct_1402474c0_pendin
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
 
-extern "C" unsigned int sub_140247820(void* a1, BSResourceEntry* a2, void* a3);
+extern "C" unsigned int sub_140247820(void* a1, BSResourceEntry* slot, void* outAcquired);
 extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb0f90
 extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100

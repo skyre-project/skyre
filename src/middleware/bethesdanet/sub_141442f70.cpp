@@ -98,16 +98,16 @@ struct BigBuf {
 };
 }
 
-extern "C" void* JsonWriter_ctor_ffec0(void* a1);  // 1412ffec0
+extern "C" void* JsonWriter_ctor_ffec0(void* self);  // 1412ffec0
 extern "C" unsigned int bnet_User_GetLanguage_Locked(char* a1);  // 1413054e0
-extern "C" void* bnet_Optional_Optional_Copy60(void* a1, void* a2);  // 141334f00
+extern "C" void* bnet_Optional_Optional_Copy60(void* self, void* src);  // 141334f00
 extern "C" void bnet_Request_AddHeader_49740(char* self, void* /*unused*/, void** src);  // 141349740
 extern "C" void* bnet_Request_ctor_d39a0(void* self, int id, void* arg, int q, unsigned char a, unsigned char b);  // 1413d39a0
 extern "C" void bnet_Request_AddStandardHeaders(void* req);  // 1413d4000
 extern "C" void sub_1413d4070(void* req);
-extern "C" char AddLanguageHeader(void* a1, long long* a2);  // 1413d40c0
+extern "C" char AddLanguageHeader(void* request, long long* session);  // 1413d40c0
 extern "C" void bnet_Request_AddSessionToken(Client* self, SP sp, bool flag);  // 1413d48b0
-extern "C" void bnet_Request_AddAgentHeader_43930(void* a1);  // 141443930
+extern "C" void bnet_Request_AddAgentHeader_43930(void* self);  // 141443930
 extern "C" void* CatalogItemUrl(void* a1, void* a2, void* a3p, void* a4);  // 141443cb0
 
 extern "C" char vtbl_141b18a40[];
@@ -115,7 +115,7 @@ extern "C" char vtbl_141b18ac8[];
 extern "C" uint64_t DAT_143356368;
 extern "C" void (*DAT_143356370)(void*);
 
-extern "C" void* sub_141442f70(Struct_141442f70_a1* self, void** a2, Struct_141442f70_a3* object /* src: GUESS (low) */, bool includeDetails /* src: GUESS (medium) */, uint64_t* a5) {
+extern "C" void* sub_141442f70(Struct_141442f70_a1* self, void** pair /* src: GUESS (low) */, Struct_141442f70_a3* object /* src: GUESS (low) */, bool includeDetails /* src: GUESS (medium) */, uint64_t* a5) {
     Arg3Copy arg3Copy;
     BigBuf bigBuf;
 
@@ -172,16 +172,16 @@ extern "C" void* sub_141442f70(Struct_141442f70_a1* self, void** a2, Struct_1414
     }
 
     self->unk00 = vtbl_141b18ac8;
-    self->unk23040 = bnet_User_GetLanguage_Locked((char*)a2[0]);
+    self->unk23040 = bnet_User_GetLanguage_Locked((char*)pair[0]);
 
     if (includeDetails) {
         SP sp1 = {nullptr, nullptr};
-        Struct_141442f70_c1* c1 = (Struct_141442f70_c1*)a2[1];
+        Struct_141442f70_c1* c1 = (Struct_141442f70_c1*)pair[1];
         if (c1) {
             _InterlockedIncrement((volatile long*)&c1->unk08);
-            c1 = (Struct_141442f70_c1*)a2[1];
+            c1 = (Struct_141442f70_c1*)pair[1];
         }
-        sp1.p = a2[0];
+        sp1.p = pair[0];
         sp1.ctrl = c1;
         bnet_Request_AddSessionToken((Client*)self, sp1, false);
     }
@@ -190,16 +190,16 @@ extern "C" void* sub_141442f70(Struct_141442f70_a1* self, void** a2, Struct_1414
     sub_1413d4070(self);
 
     long long sp2[2] = {0, 0};
-    Struct_141442f70_c2* c2 = (Struct_141442f70_c2*)a2[1];
+    Struct_141442f70_c2* c2 = (Struct_141442f70_c2*)pair[1];
     if (c2) {
         _InterlockedIncrement((volatile long*)&c2->unk08);
-        c2 = (Struct_141442f70_c2*)a2[1];
+        c2 = (Struct_141442f70_c2*)pair[1];
     }
-    sp2[0] = (long long)a2[0];
+    sp2[0] = (long long)pair[0];
     sp2[1] = (long long)c2;
     AddLanguageHeader(self, sp2);
 
-    Struct_141442f70_ctrl* ctrl = (Struct_141442f70_ctrl*)a2[1];
+    Struct_141442f70_ctrl* ctrl = (Struct_141442f70_ctrl*)pair[1];
     if (ctrl) {
         if (_InterlockedExchangeAdd((volatile long*)&ctrl->unk08, -1) == 1) {
             (*(void (**)(void*))(*(char**)ctrl + 0))(ctrl);

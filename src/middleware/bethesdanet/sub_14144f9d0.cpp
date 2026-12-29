@@ -39,15 +39,15 @@ extern "C" void std_Destroy_range_0x70_50310(void* first, void* last, void* self
 extern "C" void bnet_FixedVector_0x70_Destroy_Inline(void* self);  // 141453bb0
 extern "C" void std_vector_dtor_56200(void* self);  // 141456200
 
-extern "C" void* sub_14144f9d0(Struct_14144f9d0_a1* a1, Struct_14144f9d0_a2* a2) {
-    move_constructor_52cc0(a1, a2);
+extern "C" void* sub_14144f9d0(Struct_14144f9d0_a1* a1, Struct_14144f9d0_a2* other /* src: GUESS (medium) */) {
+    move_constructor_52cc0(a1, other);
     Struct_14144f9d0_v4* v4 = (Struct_14144f9d0_v4*)&a1->unk1598;
     unsigned long long* f = (unsigned long long*)v4;
     f[0] = 0;
     f[1] = 0;
     f[2] = 0;
     f[3] = 0;
-    char* v5 = (char*)&a2->unk1598;
+    char* v5 = (char*)&other->unk1598;
     unsigned long long* s = (unsigned long long*)v5;
     unsigned long long b0 = f[0];
     unsigned long long e0 = f[1];

@@ -27,13 +27,13 @@ extern "C" long long DAT_1432303b8;
 extern "C" long long DAT_14219e5e8;
 
 extern "C" void TESObjectREFR_TrySet3D(TESObjectREFR* self, void* a, bool b);  // 14017fcd0
-extern "C" void ModelLoader_QueueReference(void* param_1, TESObjectREFR* param_2, unsigned int param_3, char param_4);  // 140195c90
+extern "C" void ModelLoader_QueueReference(void* self, TESObjectREFR* ref, unsigned int lodLevel, char param_4);  // 140195c90
 struct TES;
 extern "C" unsigned char TES_IsCellLoaded(TES*, TESObjectCELL* obj, unsigned char flag);  // 1401a2200
-extern "C" unsigned long long TESObjectREFR_MoveToEditorLocation(TESObjectREFR* param_1, TESForm* param_2, char param_3);  // 1402dfbd0
+extern "C" unsigned long long TESObjectREFR_MoveToEditorLocation(TESObjectREFR* self, TESForm* param_2, char forceCommit);  // 1402dfbd0
 extern "C" void TESObjectREFR_SetLocationOnReference(void* self, const void* pos);  // 1402f0ef0
 extern "C" bool Script_ParseParameters(void* params, const char* data, void* off, TESObjectREFR* a4, TESObjectREFR* a5, void* script, void* ctx, void*);  // 140344ca0
-extern "C" char Actor_RecalcLeveledActor(Actor* a1, unsigned int a2);  // 140678a50
+extern "C" char Actor_RecalcLeveledActor(Actor* self, unsigned int a2);  // 140678a50
 extern "C" void Actor_SetCurrentTarget(Actor* self, TESObjectREFR* form);  // 14067f510
 extern "C" void Actor_FadeOut(void* a);  // 140691a40
 

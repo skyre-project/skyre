@@ -1189,7 +1189,7 @@ struct Actor : public TESObjectREFR, public MagicTarget, public ActorValueOwner,
     SKD_METHOD void AttackAlarm(Actor* victim /* src: GUESS (low) */, char isMinorCrime /* src: GUESS (low) */, int crimeKind /* src: GUESS (medium) */);           // sub_140682ed0
     SKD_METHOD unsigned char IsPlayerResistingArrest();   // sub_140684450
     SKD_METHOD unsigned char IsArrestingActor();        // sub_140684520
-    SKD_METHOD void WarpActorAndFollowers(void* position /* src: GUESS (low) */, float arg3 /* src: GUESS (low) */, float arg4 /* src: GUESS (low) */, TESObjectCELL* target1 /* src: GUESS (medium) */, TESWorldSpace* target2 /* src: GUESS (medium) */, unsigned char flag7 /* src: GUESS (low) */, unsigned char flag8 /* src: GUESS (low) */, unsigned char flag9 /* src: GUESS (low) */); // sub_1406845f0
+    SKD_METHOD void WarpActorAndFollowers(void* position /* src: GUESS (low) */, float heading /* src: GUESS (low) */, float arg4 /* src: GUESS (low) */, TESObjectCELL* target1 /* src: GUESS (medium) */, TESWorldSpace* target2 /* src: GUESS (medium) */, unsigned char flag7 /* src: GUESS (low) */, unsigned char flag8 /* src: GUESS (low) */, unsigned char flag9 /* src: GUESS (low) */); // sub_1406845f0
     SKD_METHOD bool CollectFollowers(void* scrap__p);              // sub_140684f20
     SKD_METHOD float ComputeOffsetForFollowers();       // sub_1406851b0
     SKD_METHOD float ComputeOffsetForFollowers(void* itemList__p, float pad /* src: GUESS (medium) */); // sub_140685290

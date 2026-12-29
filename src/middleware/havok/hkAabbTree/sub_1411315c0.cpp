@@ -20,13 +20,13 @@ extern "C" void hkAabbTree_hkAabbTreeData_hkAabbTreeAabb16_unsigned_short_clear(
 extern "C" void hkAabbTreeNodeManager_dtor_310b0(void*);  // 1411310b0
 extern "C" void crt_global_delete();  // 141177a80
 
-extern "C" void* sub_1411315c0(void* a1, char a2) {
+extern "C" void* sub_1411315c0(void* a1, char flags /* src: GUESS (medium) */) {
     Struct_1411315c0_self* self = (Struct_1411315c0_self*)a1;
     self->unk00 = hkAabbTree_hkAabbTreeData_hkAabbTreeAabb16_unsigned_short_vftable;
     hkAabbTree_hkAabbTreeData_hkAabbTreeAabb16_unsigned_short_clear(self);
     hkAabbTreeNodeManager_dtor_310b0(&self->unk20);
-    if (a2 & 1) {
-        if (!(a2 & 4)) {
+    if (flags & 1) {
+        if (!(flags & 4)) {
             hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
             hkMemoryAllocator* obj = tls->heap;
             obj->blockFree(a1, 0x80);

@@ -121,7 +121,7 @@ extern "C" char vtbl_1417e16e8[];
 extern "C" char vtbl_1417e1408[];
 
 extern "C" void* DecalCaster_GetInstance(float r, char create);  // 14105e1d0
-extern "C" void SetDecalSprayCollisionMask(void* a1, int a2);  // 14105df00
+extern "C" void SetDecalSprayCollisionMask(void* allCdPointCollector, int a2);  // 14105df00
 extern "C" void DecalCaster_GetPenetrations(char* self, char* obj, float* v, void** p4);  // 14105e0a0
 extern "C" unsigned long long* hkpWorldObject_GetProperty_47d80(unsigned long long* out, char* self, int key);  // 141047d80
 extern "C" unsigned long long bhkWorldObject_GetAVObject_48090(char* self, int key);  // 141048090
@@ -174,7 +174,7 @@ inline void initEntry(HitEntry* e) {
 }
 }  // namespace
 
-extern "C" void sub_141053470(char* a1, float* a2, float* a3, Struct_141053470_a4* a4) {
+extern "C" void sub_141053470(char* a1, float* vec /* src: GUESS (medium) */, float* a3, Struct_141053470_a4* arr /* src: GUESS (low) */) {
     if (!a1) return;
     alignas(16) char in[0xd0];
     alignas(16) HitCollector hc;
@@ -189,9 +189,9 @@ extern "C" void sub_141053470(char* a1, float* a2, float* a3, Struct_141053470_a
     *(__m128*)((Struct_141053470_in*)in)->unkA0 = _mm_setzero_ps();
     *(__m128*)&((Struct_141053470_in*)in)->unkB0 = _mm_setzero_ps();
     ((Struct_141053470_in*)in)->unkC0 = 0;
-    float x0 = a2[0] * kFloat_0p0142875;
-    float y0 = a2[1] * kFloat_0p0142875;
-    float z0 = a2[2] * kFloat_0p0142875;
+    float x0 = vec[0] * kFloat_0p0142875;
+    float y0 = vec[1] * kFloat_0p0142875;
+    float z0 = vec[2] * kFloat_0p0142875;
     *(__m128*)((Struct_141053470_in*)in)->unk00 = _mm_set_ps(0.0f, z0, y0, x0);
     float x1 = a3[0] * kHavokScaleTimes1000;
     float y1 = a3[1] * kHavokScaleTimes1000;
@@ -217,12 +217,12 @@ extern "C" void sub_141053470(char* a1, float* a2, float* a3, Struct_141053470_a
         float cz = _mm_cvtss_f32(_mm_shuffle_ps(to, to, 0xaa));
         float cy = _mm_cvtss_f32(_mm_shuffle_ps(to, to, 0x55));
         float cx = _mm_cvtss_f32(to);
-        float nz = (cz * kFloat_69p99125) * f + a2[2];
-        float ny = (cy * kFloat_69p99125) * f + a2[1];
-        float nx = (cx * kFloat_69p99125) * f + a2[0];
-        a2[0] = nx;
-        a2[1] = ny;
-        a2[2] = nz;
+        float nz = (cz * kFloat_69p99125) * f + vec[2];
+        float ny = (cy * kFloat_69p99125) * f + vec[1];
+        float nx = (cx * kFloat_69p99125) * f + vec[0];
+        vec[0] = nx;
+        vec[1] = ny;
+        vec[2] = nz;
         a3[0] = _mm_cvtss_f32(n);
         a3[1] = _mm_cvtss_f32(_mm_shuffle_ps(n, n, 0x55));
         a3[2] = _mm_cvtss_f32(_mm_shuffle_ps(n, n, 0xaa));
@@ -231,7 +231,7 @@ extern "C" void sub_141053470(char* a1, float* a2, float* a3, Struct_141053470_a
         bc.capFlags = 0x80000010;
         bc.size = 0;
         bc.flag = 0;
-        DecalCaster_GetPenetrations((char*)world, a1, a2, (void**)&bc);
+        DecalCaster_GetPenetrations((char*)world, a1, vec, (void**)&bc);
         unsigned n2 = bc.size;
         Struct_141053470_body* last = 0;
         for (unsigned i = 0; i < n2; ++i) {
@@ -269,11 +269,11 @@ extern "C" void sub_141053470(char* a1, float* a2, float* a3, Struct_141053470_a
             if (!target) continue;
             Functor fn;
             fn.vtbl = vtbl_1417e16e8;
-            fn.owner = a4;
-            unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&a4->unk10, &fn, a4->unk08, 8);
+            fn.owner = arr;
+            unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&arr->unk10, &fn, arr->unk08, 8);
             fn.vtbl = vtbl_1417e1408;
             if (idx == 0xffffffffu) continue;
-            ((unsigned long long*)(*(char**)a4))[(unsigned long long)idx] = (unsigned long long)target;
+            ((unsigned long long*)(*(char**)arr))[(unsigned long long)idx] = (unsigned long long)target;
         }
         bc.vtbl = vtbl_141867f78;
         bc.size = 0;

@@ -106,7 +106,7 @@ extern "C" void BSGraphics_RefreshCameraViewport();  // 141537950
 extern "C" void sub_14153a6b0();
 extern "C" unsigned int ImageSpaceEffectTemporalAA_GetHistoryTarget();  // 14153c900
 extern "C" void BSBatchRenderer_GeometryGroup_Render(Struct_14155dec0* self, unsigned mask);  // 14155df50
-extern "C" bool BSImagespaceShader_ContainsValueInRange(BSBatchRenderer* a1, int a2, int a3);  // 141560940
+extern "C" bool BSImagespaceShader_ContainsValueInRange(BSBatchRenderer* self, int minVal, int maxVal);  // 141560940
 extern "C" char DAT_143331f40[];
 extern "C" void* DAT_143334380;
 extern "C" char DAT_143335600[];

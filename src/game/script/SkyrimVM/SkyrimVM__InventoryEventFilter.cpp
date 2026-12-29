@@ -17,8 +17,8 @@ static_assert(sizeof(Struct_1409e8690_unk18) == 0x8960, "Struct_1409e8690_unk18 
 }
 extern "C" void BSRecursiveLock_Lock(void* lock, unsigned int spins);  // 1401b4d80
 extern "C" void BSTHashMap_dtor_9c8f0(void* self);  // 14029c8f0
-extern "C" char InventoryEventFilter_IsFormInFilterLists(void* a1, TESForm* a2, TESForm* a3);  // 1409e8110
-extern "C" unsigned char SkyrimVM_InventoryFilter_PassesFilter(void* a1, void* a2, void* a3);  // 1409f1430
+extern "C" char InventoryEventFilter_IsFormInFilterLists(void* self, TESForm* a2, TESForm* a3);  // 1409e8110
+extern "C" unsigned char SkyrimVM_InventoryFilter_PassesFilter(void* self, void* key, void* outRef);  // 1409f1430
 extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c
 namespace {
 

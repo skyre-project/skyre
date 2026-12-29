@@ -97,10 +97,10 @@ static_assert(sizeof(Struct_140652600_MainObj_mgr) == 0x10, "Struct_140652600_Ma
 struct BSTCommonScrapHeapMessageQueue;
 struct FileObj;
 extern "C" void BSTArray_BSFixedString_dtor(void* self);  // 1401c6510
-extern "C" void BSTEventSource_BSGamerProfileEvent_UnregisterSink(void* a1, void* a2);  // 1405b9bd0
-extern "C" void* BSTCommonScrapHeapMessageQueue_BSPackedTask_dtor(BSTCommonScrapHeapMessageQueue* a1);  // 140660360
-extern "C" void sub_140660460(void* a1);
-extern "C" void BSTEventSource_RemoveEventSink_64370(void* a1, void* a2);  // 140664370
+extern "C" void BSTEventSource_BSGamerProfileEvent_UnregisterSink(void* self, void* item);  // 1405b9bd0
+extern "C" void* BSTCommonScrapHeapMessageQueue_BSPackedTask_dtor(BSTCommonScrapHeapMessageQueue* self);  // 140660360
+extern "C" void sub_140660460(void* self);
+extern "C" void BSTEventSource_RemoveEventSink_64370(void* self, void* listener);  // 140664370
 extern "C" void TaskQueueInterface_Shutdown();  // 140669850
 extern "C" void ScrapHeap_dtor_df620(void* a);  // 140cdf620
 extern "C" long long* BSWin32GamerProfile_GetSingleton();  // 140cfac80
@@ -406,21 +406,21 @@ struct Obj;
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
 extern "C" void EffectSettingCollection_DestroyEffectSettings();  // 14014d460
-extern "C" void ModelLoader_CancelAllFiles(long long param_1);  // 140197440
+extern "C" void ModelLoader_CancelAllFiles(long long self);  // 140197440
 extern "C" void ShutdownGameSubsystems();  // 1401a9660
 extern "C" INISettingCollection* SettingT_INIPrefSettingCollection_InitCollection();  // 1401b5310
 extern "C" void DestructibleObjectMapManager_KillSDM(void);  // 1401d26b0
 extern "C" void BSAttachTechniques_KillAll_Thunk();  // 1401f6160
-extern "C" long long sub_1401fee00(char* a1);
+extern "C" long long sub_1401fee00(char* self);
 extern "C" void BGSDynamicPersistenceManager_Destroy(void);  // 140204490
-extern "C" long long GrassManager_dtor(char* a1);  // 140206b80
+extern "C" long long GrassManager_dtor(char* self);  // 140206b80
 extern "C" void BGSLocalizedStrings_KillSDM();  // 14020dd20
 extern "C" void sub_140213cd0(void);
 extern "C" void sub_140227c10(void);
 extern "C" void ReleaseGlobalRefObject_6d150(void);  // 14026d150
 extern "C" void LipSynchAnimDB_KillSDM();  // 1402428a0
 extern "C" void MiscStatManager_KillSDM();  // 14024a0f0
-extern "C" void sub_14024c890(char* a1);
+extern "C" void sub_14024c890(char* self);
 extern "C" void sub_1402965b0();
 extern "C" __int64 sub_1402a6f30();
 extern "C" void TESObjectLAND_KillStatics(void);  // 1402b2a50
@@ -433,9 +433,9 @@ extern "C" void TESTopicInfo_KillSDM(void);  // 1403f1380
 extern "C" void sub_1403fd7e0();
 extern "C" void* sub_1403ff440();
 extern "C" void BSFaceGenDB_KillSDM();  // 140429020
-extern "C" void sub_140432600(char* a1);
+extern "C" void sub_140432600(char* self);
 extern "C" long long BSTreeManager_dtor(void* self);  // 14043e460
-extern "C" void sub_140442f60(char* a1);
+extern "C" void sub_140442f60(char* self);
 extern "C" void sub_140456550();
 extern "C" void BSTempEffectWeaponBlood_ClearAllEffects();  // 1404b5de0
 extern "C" Struct_140650a90* BSPathManager_GetSingleton(void);  // 1404d45c0
@@ -446,12 +446,12 @@ extern "C" void BGSAudio_KillSDM();  // 1405596c0
 extern "C" void BSAudioManager_ApplyPendingPlatformSettings(void);  // 14055a070
 extern "C" void TESAudio_KillSDM();  // 1405e8720
 extern "C" void BNETRequester_dtor(char* p);  // 1405f3ca0
-extern "C" void VerletSimulation_dtor(char* a1);  // 140600cb0
-extern "C" void sub_140605710(char* a1);
+extern "C" void VerletSimulation_dtor(char* self);  // 140600cb0
+extern "C" void sub_140605710(char* self);
 extern "C" void JobListManager_Kill();  // 14060e7f0
 extern "C" void BNetLogin_Shutdown();  // 14060f4b0
 extern "C" void sub_14060fc50();
-extern "C" void sub_140610100(char* a1);
+extern "C" void sub_140610100(char* self);
 extern "C" void sub_140611360();
 extern "C" __int64 sub_140611b80(char* self);
 extern "C" long long AppResourceCaching_KillSDM();  // 14063bfd0
@@ -459,50 +459,50 @@ extern "C" void EmptyFunction_3e510();  // 14063e510
 extern "C" void BGSMoviePlayer_Destroy();  // 140644660
 extern "C" unsigned int Calendar_dtor(char* a);  // 140645d30
 extern "C" void sub_140648d70(void* self);
-extern "C" void sub_140660270(void** a1);
+extern "C" void sub_140660270(void** arr);
 extern "C" void sub_140660a60(char* self);
-extern "C" __int64 DestroyMovementActiveSet(int* a1);  // 140660ef0
-extern "C" void DestroyMovementNameSet(int* a1);  // 140661010
+extern "C" __int64 DestroyMovementActiveSet(int* self);  // 140660ef0
+extern "C" void DestroyMovementNameSet(int* self);  // 140661010
 extern "C" void sub_1406611a0(char* self);
 extern "C" int BSTEventSource_MainStatus_StageEvent_Notify(void* self, void* a2);  // 1406629f0
 extern "C" void* BSTSingletonImplicit_StageEventSource_QInstance();  // 140662e10
-extern "C" void RemoveItemFromTrackedArrays(void* self, void* a2);  // 140664500
+extern "C" void RemoveItemFromTrackedArrays(void* self, void* item);  // 140664500
 extern "C" long long Actor_RegisterStaticTables();  // 14066f070
 extern "C" void EmptyFunction_6f680();  // 14066f680
 extern "C" void* Actor_MessageMapKillSDM();  // 1406a7f30
 extern "C" void ProcessLists_dtor(FullObj* self);  // 14077a3d0
-extern "C" char sub_140782fa0(char* a1);
-extern "C" int ProcessLists_DetachTempEffects(char* a1);  // 140785670
+extern "C" char sub_140782fa0(char* self);
+extern "C" int ProcessLists_DetachTempEffects(char* self);  // 140785670
 extern "C" void ProcessListJobs_Clear();  // 140787b00
 extern "C" void DestroyGlobalSingleton();  // 1407c51d0
-extern "C" void sub_1407d7d40(char* a1);
+extern "C" void sub_1407d7d40(char* self);
 extern "C" void BGSAnimationSystemUtils_KillSDM();  // 1407d9aa0
-extern "C" void Projectile_ShutdownSharedReferences(void* a1);  // 1407f7810
-extern "C" void VATS_dtor(char* a1);  // 140805bb0
+extern "C" void Projectile_ShutdownSharedReferences(void* self);  // 1407f7810
+extern "C" void VATS_dtor(char* self);  // 140805bb0
 extern "C" void sub_1408518a0(Opaque_1408518a0_owner* a1);
 extern "C" void sub_140909da0();
 extern "C" void Console_ExecuteCommand_09f90(const char* a1, Opaque_140909f90_a2* a2, void* a3, unsigned long long a4);
 extern "C" void LockpickingMenu_ReleaseNodes();  // 14094dbf0
-extern "C" void UI3DSceneManager_dtor(char* a1);  // 140989240
+extern "C" void UI3DSceneManager_dtor(char* self);  // 140989240
 extern "C" void* WorldCameraMode_ReturnAllToNormal(unsigned char a1);  // 1409a0020
 extern "C" void ReleaseSharedSingleton_a0890();  // 1409a0890
-extern "C" long long SkyrimVM_BeginShutdown(char* a1);  // 1409d6f20
-extern "C" void sub_140a67fa0(void* a1);
+extern "C" long long SkyrimVM_BeginShutdown(char* self);  // 1409d6f20
+extern "C" void sub_140a67fa0(void* obj);
 extern "C" char BShkbHkxDB_KillSDM();  // 140bc5100
 extern "C" unsigned long long BSAudioManager_GetSingleton_ca610();  // 140cca610
 extern "C" void BSAudioManager_Shutdown_ca730();  // 140cca730
-extern "C" long long BSAudioManager_Shutdown_cae20(char* a1);  // 140ccae20
+extern "C" long long BSAudioManager_Shutdown_cae20(char* self);  // 140ccae20
 extern "C" void BSTArrayBase_dtor_e0ca0(void* a1);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* a1);  // 140ce0f30
 extern "C" void sub_140ce91c0();
 extern "C" void sub_140cedf30();
-extern "C" void ControlMap_dtor(void* a1);  // 140ceec30
-extern "C" void BSInputDeviceManager_Shutdown(char* a1);  // 140cf9430
+extern "C" void ControlMap_dtor(void* self);  // 140ceec30
+extern "C" void BSInputDeviceManager_Shutdown(char* self);  // 140cf9430
 extern "C" void EmptyFunction_ac470();  // 140eac470
 extern "C" long long NiStaticDataManager_Shutdown();  // 140eaeb90
 extern "C" void BSStringPool_KillSDM(void);  // 140eb0ed0
-extern "C" void FileFinder_dtor(char* a1);  // 140eb2f00
+extern "C" void FileFinder_dtor(char* self);  // 140eb2f00
 extern "C" void ShutdownWorkerSlots();  // 140ebb630
 extern "C" BSWin32TaskletManager* BSTaskletManager_QInstance(void);  // 140ec3870
 extern "C" void BSResource_KillSDM();  // 140ece330
@@ -510,16 +510,16 @@ extern "C" void NiAVObject_AttachParent(char* self, void* newOwner);  // 140ee0e
 extern "C" void BSModelDB_KillSDM();  // 140fc8cf0
 extern "C" void BSResource_Shutdown();  // 140fd6180
 extern "C" void sub_141008580(void* a1);
-extern "C" BOOL __fastcall BSGraphics_Renderer_Shutdown(char* a1);  // 1410085a0
+extern "C" BOOL __fastcall BSGraphics_Renderer_Shutdown(char* renderer);  // 1410085a0
 extern "C" void DecalCaster_DestroyInstances();  // 14105e2c0
-extern "C" long long sub_1411693c0(char* a1);
-extern "C" void UIMessageQueue_Shutdown(Obj* a1);  // 14116df10
+extern "C" long long sub_1411693c0(char* self);
+extern "C" void UIMessageQueue_Shutdown(Obj* self);  // 14116df10
 extern "C" void BSScaleformManager_dtor(char* self);  // 14116fc90
 extern "C" void BSScaleformFileOpener_KillSDM();  // 1411745e0
 extern "C" long long DebugText_Free();  // 1411785a0
-extern "C" __int64 sub_1411f3000(__int64* a1);
-extern "C" long long sub_141210960(char* a1);
-extern "C" void sub_141212740(char* a1);
+extern "C" __int64 sub_1411f3000(__int64* self);
+extern "C" long long sub_141210960(char* self);
+extern "C" void sub_141212740(char* self);
 extern "C" void BSPlatform_BSBethesdaPlatform_DestroySingleton();  // 141251f20
 extern "C" void BSShaderManager_Free(bool a1);  // 1414e9f80
 extern "C" long long sub_14152bd80();
@@ -696,7 +696,7 @@ extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
 extern "C" void* GetGlobal_42e80();  // 140242e80
 extern "C" long long BGSAudio_ResolveSoundID(unsigned int a1, long long a2);  // 140559760
 extern "C" void* BGSAudio_ResolveSoundName(void* a1, void* a2);  // 140559790
-extern "C" bool sub_1405597c0(void* a1, void* a2);
+extern "C" bool sub_1405597c0(void* owner, void* outPart);
 extern "C" void* BSAudioManager_InitSDM();  // 140cca650
 extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb0f90
 extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
@@ -885,17 +885,17 @@ extern "C" void* DAT_1431fd0e8;
 extern "C" void* DAT_1432035e8;
 extern "C" unsigned int DAT_1432307d8;
 extern "C" void* MemoryManager_func_0b9b0(void);  // 14010b9b0
-extern "C" void ModelLoader_ClearUnusedModels(long long param_1, char param_2, void* param_3, void* param_4);  // 140197870
+extern "C" void ModelLoader_ClearUnusedModels(long long param_1, char drain, void* param_3, void* userData);  // 140197870
 extern "C" void BSResource_EntryDB_BSModelDB_DBTraits_TryDestroyEntry(char* self, u32* node, int depth);  // 14019de10
 extern "C" void BSFaceGenDB_FlushReleases(unsigned char b);  // 1404290e0
 extern "C" void BSFaceGenManager_ClearModelCache(char* self);  // 1404327b0
-extern "C" void GarbageCollector_FlushGarbage(char* a1);  // 14064eab0
+extern "C" void GarbageCollector_FlushGarbage(char* self);  // 14064eab0
 extern "C" int* MemoryLevelManager_ctor(int* rec);  // 140664910
-extern "C" void MemoryLevelManager_CheckMemoryLevel(char* a1);  // 140664950
+extern "C" void MemoryLevelManager_CheckMemoryLevel(char* self);  // 140664950
 extern "C" void sub_140bc5540(char* a);
 extern "C" void sub_140cdd4d0(char* a, char* b);
-extern "C" void* CompactingStore_BatchDeallocateOperation_ctor(void* a1);  // 140ce7260
-extern "C" void CompactingStore_BatchDeallocateOperation_dtor(long long a1);  // 140ce72b0
+extern "C" void* CompactingStore_BatchDeallocateOperation_ctor(void* self);  // 140ce7260
+extern "C" void CompactingStore_BatchDeallocateOperation_dtor(long long self);  // 140ce72b0
 extern "C" void FlushDeferredReleaseQueue(char flag);  // 140eec730
 extern "C" void BSTextureDB_PurgeUnusedTextures(char* a);  // 140fd6590
 extern "C" void BSScaleformFileOpener_FlushReleases(unsigned char flag);  // 141174580
@@ -993,9 +993,9 @@ extern "C" void FrameTimer_Update(void* timer /* src: GUESS (medium) */, int quo
 extern "C" void UpdateSimulationTimeStep(float, bool, bool);  // 14104ab70
 struct LNode;
 extern "C" void ImageSpaceModifierInstanceForm_UpdateCrossFade(void* a1, char a2);  // 1402a4270
-extern "C" void ImageSpaceManager_ResetToBaseData_eec10(void* a1);  // 1414eec10
+extern "C" void ImageSpaceManager_ResetToBaseData_eec10(void* self);  // 1414eec10
 extern "C" void ImageSpaceManager_FinishApplyModifiers(void* a);  // 1414eed00
-extern "C" void* NiPointer_ImageSpaceModifierInstance_assign(void* a1, void* a2);  // 1402a5410
+extern "C" void* NiPointer_ImageSpaceModifierInstance_assign(void* dst, void* src);  // 1402a5410
 extern "C" void* BSSimpleList_delete_a5460(void* self, unsigned int flags);  // 1402a5460
 // 1402a5460
 struct ImageSpaceManager;
@@ -1091,60 +1091,60 @@ extern "C" u64 TES_ShowLoadingMenu(char freeze, BGSLocation* arg, u8 arg3, char 
 extern "C" void TES_UnloadAddonNodes(TES* self);  // 1401a8610
 extern "C" void TES_UnloadDefaultModels(TES* self);  // 1401a8a30
 extern "C" void TES_UnPreloadForms(TES* self);  // 1401a8ca0
-extern "C" long long TES_CleanupTemporaryParticleCache(TES* a1);  // 1401a9160
+extern "C" long long TES_CleanupTemporaryParticleCache(TES* self);  // 1401a9160
 extern "C" unsigned int sub_1401a9770();
 extern "C" void BSTEventSource_AddEventSink(EventSource* self, void* sink);  // 1401b5440
 extern "C" void BSTEventSource_RemoveEventSink_b5f10(EventSource* self, void* sink);  // 1401b5f10
-extern "C" long long TESDataHandler_UpdateAutoCalcNPCs(char* a1);  // 1401b7260
-extern "C" undefined8 TESDataHandler_CompileFiles(longlong param_1, char param_2);  // 1401bec90
-extern "C" undefined8 TESDataHandler_ClearData(longlong param_1);  // 1401bf060
+extern "C" long long TESDataHandler_UpdateAutoCalcNPCs(char* self);  // 1401b7260
+extern "C" undefined8 TESDataHandler_CompileFiles(longlong self, char flag);  // 1401bec90
+extern "C" undefined8 TESDataHandler_ClearData(longlong self);  // 1401bf060
 extern "C" void TESDataHandler_CloseAllTES(char* self, char flag);  // 1401c0c10
 extern "C" int ReturnZero_c1040();  // 1401c1040
 extern "C" void sub_1401e6d60();
 extern "C" unsigned int sub_14020dce0();
 extern "C" void BSGraphics_InitializeGlobalTables();  // 1402a6af0
-extern "C" void TESObjectCELL_RemoveReference_bfe20(long long* param_1, TESObjectREFR* param_2);  // 1402bfe20
+extern "C" void TESObjectCELL_RemoveReference_bfe20(long long* self, TESObjectREFR* ref);  // 1402bfe20
 extern "C" void TESObjectREFRSync_ClearSyncControllerFrom3D(char* a);  // 140305060
 extern "C" void ActorValue_RegisterActorValues(void* self);  // 140443660
-extern "C" void BSTEventSource_PositionPlayerEvent_RegisterSink(char* a1, void* a2);  // 1404b8a50
-extern "C" void NavMeshObstacleManager_ClearAllObstacles(char* a1);  // 1404c9450
-extern "C" void BGSTerrainManager_UnloadAll(char* a1, bool a2, unsigned char a3);  // 1405169f0
-extern "C" char TESWaterSystem_Disable(char* a1, char a2, char a3);  // 14052d2d0
+extern "C" void BSTEventSource_PositionPlayerEvent_RegisterSink(char* self, void* key);  // 1404b8a50
+extern "C" void NavMeshObstacleManager_ClearAllObstacles(char* self);  // 1404c9450
+extern "C" void BGSTerrainManager_UnloadAll(char* self, bool resetState, unsigned char a3);  // 1405169f0
+extern "C" char TESWaterSystem_Disable(char* self, char a2, char a3);  // 14052d2d0
 extern "C" bool TESAudio_StopPlayerHeartbeatSound();  // 1405e9ca0
-extern "C" long long InstalledContent_Init(void* a1);  // 140607ee0
+extern "C" long long InstalledContent_Init(void* self);  // 140607ee0
 extern "C" void EmptyFunction_07f30();  // 140607f30
 extern "C" void JobListManager_WaitForAllJobLists();  // 14060ebd0
-extern "C" void BGSSaveLoadGame_RevertAllChanges(void* a1);  // 140617070
-extern "C" void BGSSaveLoadManager_Autosave(void* a1);  // 140623160
-extern "C" void sub_140626e00(void* a1);
-extern "C" void* BGSSaveLoadManager_LoadSaveFiles(char* a1);  // 1406273f0
-extern "C" unsigned long GarbageCollector_ClearAll(long long param_1, char param_2);  // 14064eb80
+extern "C" void BGSSaveLoadGame_RevertAllChanges(void* self);  // 140617070
+extern "C" void BGSSaveLoadManager_Autosave(void* self);  // 140623160
+extern "C" void sub_140626e00(void* self);
+extern "C" void* BGSSaveLoadManager_LoadSaveFiles(char* self);  // 1406273f0
+extern "C" unsigned long GarbageCollector_ClearAll(long long self, char onlyIfFree);  // 14064eb80
 extern "C" void Main_CreatePlayerCharacter();  // 14065d250
 extern "C" void Main_InitTES();  // 14065d510
 extern "C" void TESDataHandler_BuildFileList_5de40();  // 14065de40
-extern "C" __int64 TaskQueueInterface_RunQueuedTasks(__int64* a1);  // 140667130
+extern "C" __int64 TaskQueueInterface_RunQueuedTasks(__int64* self);  // 140667130
 extern "C" void EmptyFunction_6f690();  // 14066f690
 extern "C" void PlayerCharacter_Show1stPerson(PlayerCharacter* self, unsigned char b);  // 140748d10
 extern "C" void sub_140757410();
 extern "C" void sub_140757420();
-extern "C" long long CharacterProgression_InitializeData(long long* a1);  // 14078e940
+extern "C" long long CharacterProgression_InitializeData(long long* self);  // 14078e940
 extern "C" char MainMenu_OpenMainMenu(unsigned char a1);  // 14095a8f0
-extern "C" MistMenu* MistMenu_Show(char a1);  // 140965710
+extern "C" MistMenu* MistMenu_Show(char resetMenu);  // 140965710
 extern "C" MistMenu* MistMenu_Open(void);  // 140965a30
-extern "C" long long SkyrimVM_StartSaveLoad(char* a1);  // 1409e19e0
-extern "C" unsigned int SkyrimVM_EndSaveLoad(void* a1);  // 1409e1ac0
+extern "C" long long SkyrimVM_StartSaveLoad(char* self);  // 1409e19e0
+extern "C" unsigned int SkyrimVM_EndSaveLoad(void* self);  // 1409e1ac0
 extern "C" void sub_140a03bd0(void);
-extern "C" DWORD BSAudioManager_KillAll(char* a1, char a2, DWORD a3);  // 140ccb540
-extern "C" void BSAudioManager_SetCacheEnabled(char* a1, bool a2);  // 140cccfc0
+extern "C" DWORD BSAudioManager_KillAll(char* self, char waitForIdle, DWORD timeoutMs);  // 140ccb540
+extern "C" void BSAudioManager_SetCacheEnabled(char* self, bool enable);  // 140cccfc0
 extern "C" bool BSAudioManager_TestFlagsBit3(char* a);  // 140ccd130
 extern "C" void sub_140ecf2c0(char* a);
 extern "C" void NiNode_DetachAllChildren(char* self);  // 140ee2030
-extern "C" void BSCullingProcess_Reset(char* a1);  // 140fee050
-extern "C" void PostUIMessage(void* a1, int a2, int a3);  // 14116ec00
-extern "C" unsigned int sub_1411b4780(char* a1);
-extern "C" bool BSPathManager_Resume(char** a1);  // 1411f3b30
-extern "C" void BSPathManager_CancelCurrentPathsAndPause(unsigned __int64* a1);  // 1411f3c60
-extern "C" unsigned MovementNavmeshBoundsManager_RemoveAllPendingOperations(char* a1);  // 141212860
+extern "C" void BSCullingProcess_Reset(char* self);  // 140fee050
+extern "C" void PostUIMessage(void* src, int type, int value);  // 14116ec00
+extern "C" unsigned int sub_1411b4780(char* self);
+extern "C" bool BSPathManager_Resume(char** objHandle);  // 1411f3b30
+extern "C" void BSPathManager_CancelCurrentPathsAndPause(unsigned __int64* self);  // 1411f3c60
+extern "C" unsigned MovementNavmeshBoundsManager_RemoveAllPendingOperations(char* self);  // 141212860
 extern "C" bool BSSystemUtility_CallVirtualSlot8(void*** a);  // 1415993d0
 // 1415993d0
 namespace {
@@ -1287,13 +1287,13 @@ extern "C" void UIMessageQueue_AddMessage(UIMessageQueue* self, void* src, int t
 extern "C" long long BGSSoundCategory_LoadVolumeFromSettings(void* self);  // 1403297b0
 extern "C" void* TESAudio_QMasterAudioVolumeSetting();  // 1405e9f60
 extern "C" IUIMessageData* BSTCreateFactoryManager_BSFixedString_IUIMessageData_16_Create(void* key);  // 14062e6a0
-extern "C" void PlayerCharacter_SetDifficultyLevel(PlayerCharacter* a1, int a2);  // 140754640
-extern "C" unsigned char MessageBoxMenu_Create_625f0(long long param_1, long long param_2, unsigned char param_3, unsigned param_4, unsigned param_5, long long param_6, ...);  // 1409625f0
+extern "C" void PlayerCharacter_SetDifficultyLevel(PlayerCharacter* self, int index);  // 140754640
+extern "C" unsigned char MessageBoxMenu_Create_625f0(long long self, long long callback, unsigned char isBlocking, unsigned messageType, unsigned messageCode, long long buttonList, ...);  // 1409625f0
 extern "C" void EmptyFunction_66aa0();  // 140a66aa0
 extern "C" unsigned char BSAudioManager_QInitialized();  // 140cca630
-extern "C" void BSAudioManager_RefreshAllSounds(BSAudioManager* a1);  // 140cd0db0
+extern "C" void BSAudioManager_RefreshAllSounds(BSAudioManager* self);  // 140cd0db0
 extern "C" void SetGlobal_ee6e0(unsigned char a);  // 140cee6e0
-extern "C" unsigned char sub_140ceee40(void* a1, void* a2, unsigned int a3, int a4);
+extern "C" unsigned char sub_140ceee40(void* self, void* eventID, unsigned int device, int a4);
 extern "C" unsigned short sub_140cfac50(void* a);
 extern "C" unsigned short sub_140cfac60(void* a);
 extern "C" unsigned short sub_140cfac70(void* a);

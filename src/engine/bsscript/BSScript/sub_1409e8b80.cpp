@@ -61,7 +61,7 @@ extern "C" int DAT_14369ac98;
 
 extern "C" void BSScript_Variable_Assign(void* dst, void* src);  // 141491b00
 extern "C" void BSScript_Variable_Cleanup(void* v);  // 141491a00
-extern "C" void BSScript_Variable_FromObject_90830(void* self, void* param_2);  // 141490830
+extern "C" void BSScript_Variable_FromObject_90830(void* self, void* srcObj);  // 141490830
 extern "C" void BSScript_ObjectTypeInfo_dtor(BSScript__ObjectTypeInfo* self);  // 141491e00
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 extern "C" int BSScript_Object_DecRef(BSScript__Object* self);  // 14148ef60

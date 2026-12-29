@@ -12,7 +12,7 @@ extern "C" char DAT_1419bea60[];
 extern "C" char DAT_14325b1b0[];
 
 extern "C" char* hkPlatformObjectWriter_getLayout(char* a);  // 140cba340
-extern "C" char* hkPlatformObjectWriter_Cache_get(hkPlatformObjectWriter__Cache* a1, unsigned long long a2, void* a3);  // 140cb9f30
+extern "C" char* hkPlatformObjectWriter_Cache_get(hkPlatformObjectWriter__Cache* self, unsigned long long klass, void* layout);  // 140cb9f30
 extern "C" void hkOffsetOnlyStreamWriter_ctor(void* p);  // 140cb9c80
 extern "C" unsigned long long hkClass_getName(char* a);  // 140ab16c0
 extern "C" int hkString_strCmp(char* a, char* b);  // 140aa58f0

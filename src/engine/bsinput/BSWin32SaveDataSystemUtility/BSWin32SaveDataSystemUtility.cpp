@@ -67,7 +67,7 @@ struct Closer {
 }
 extern "C" void BSFile_Close_bebb0(char* self);  // 140ebebb0
 struct Struct_140ec01e0;
-extern "C" unsigned* BSSystemFile_ctor_bfd70(unsigned* self, void* a2, void* a3, void* a4, bool a5, void* a6);  // 140ebfd70
+extern "C" unsigned* BSSystemFile_ctor_bfd70(unsigned* self, void* a2, void* a3, void* a4, bool flag, void* a6);  // 140ebfd70
 extern "C" void BSSystemFile_dtor(Struct_140ec01e0* self);  // 140ebfdc0
 extern "C" int BSSystemFile_DoWrite(int* f, const void* buf, unsigned long n, unsigned long long* written);  // 140ec0600
 extern "C" void sub_14159b4c0(char* a);
@@ -186,10 +186,10 @@ struct FileObj {
 }
 extern "C" void BSWin32SaveDataSystemUtility_OpenSaveFile(BSWin32SaveDataSystemUtility* self, void** out, void* a2, int z);  // 14159aad0
 struct UISaveLoadManager;
-extern "C" void BSTEventSource_UnregisterSink_309a0(void* self, void* a2);  // 1406309a0
+extern "C" void BSTEventSource_UnregisterSink_309a0(void* self, void* item);  // 1406309a0
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, void* t, void* p);  // 140cf6890
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
-extern "C" long long BSScaleformExternalTexture_ReleaseRefs(void* a1);  // 14116f430
+extern "C" long long BSScaleformExternalTexture_ReleaseRefs(void* self);  // 14116f430
 extern "C" char DAT_141985120[];
 extern "C" char DAT_141985138[];
 extern "C" char vtbl_1418f5128[];

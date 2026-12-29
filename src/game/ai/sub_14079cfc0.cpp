@@ -27,12 +27,12 @@ extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(int* rec);  // 140ce29
 extern "C" void BSTArrayBase_dtor_e0ca0(unsigned* a);  // 140ce0ca0
 extern "C" void* MovementHandlerAgentSprintActionTrigger_GetAgentType_a5b20(void);  // 1407a5b20
 extern "C" void* MovementPathManagerArbiter_GetStaticName(void);  // 1411d34e0
-extern "C" void BSTArray_Add_a2010(unsigned* a1, char* a2);  // 1407a2010
+extern "C" void BSTArray_Add_a2010(unsigned* array, char* element);  // 1407a2010
 extern "C" void* MovementPlannerArbiter_GetSingleton(void);  // 141224a00
 extern "C" MovementHandlerArbiter* MovementHandlerArbiter_GetSingleton();  // 141223840
 extern "C" void* MovementTweenerArbiter_GetSingleton();  // 141230c40
 extern "C" void* MovementPostUpdateArbiter_GetArbiterType_1b970(void);  // 14121b970
-extern "C" unsigned BSTArray_Add_a20d0(unsigned* a1, void* const* a2);  // 1407a20d0
+extern "C" unsigned BSTArray_Add_a20d0(unsigned* array, void* const* elem);  // 1407a20d0
 extern "C" unsigned long long* MovementAgentActorState_GetStateName();  // 1411ca860
 extern "C" unsigned long long* MovementPathManagerAgentAvoidBox_GetSingleton();  // 14122f680
 extern "C" char** MovementTweenerAgentFixedDelta_QClassAgentType();  // 141222350

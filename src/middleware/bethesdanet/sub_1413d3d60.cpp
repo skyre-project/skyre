@@ -9,9 +9,9 @@ struct Struct_1413d3d60_a2 {
 };
 static_assert(sizeof(Struct_1413d3d60_a2) == 0x28, "Struct_1413d3d60_a2 layout");
 }
-extern "C" void* bnet_Request_AddHeader_WidePair(void* a1, void* rec, void* sub);  // 1413d33e0
+extern "C" void* bnet_Request_AddHeader_WidePair(void* self, void* rec, void* sub);  // 1413d33e0
 
-extern "C" void* sub_1413d3d60(void* a1, Struct_1413d3d60_a2* a2) {
+extern "C" void* sub_1413d3d60(void* self /* src: GUESS (medium) */, Struct_1413d3d60_a2* a2) {
     char** hdr = (char**)a2;
     char* result = hdr[0];
     char* r8 = hdr[1];
@@ -26,7 +26,7 @@ extern "C" void* sub_1413d3d60(void* a1, Struct_1413d3d60_a2* a2) {
     else
         rdi = result + v6;
     while (rbx != rdi) {
-        result = (char*)bnet_Request_AddHeader_WidePair(a1, rbx, rbx + 0x80);
+        result = (char*)bnet_Request_AddHeader_WidePair(self, rbx, rbx + 0x80);
         rbx += 0x2040;
     }
     return result;

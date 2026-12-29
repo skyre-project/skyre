@@ -21,9 +21,9 @@ struct Struct_1409aaf70_a1 {
 static_assert(sizeof(Struct_1409aaf70_a1) == 0x30, "Struct_1409aaf70_a1 layout");
 }
 
-extern "C" long long Journal_Settings_AddSoundCategory(char* a1, char* a2);  // 1409ab8b0
+extern "C" long long Journal_Settings_AddSoundCategory(char* visitor, char* soundCategory);  // 1409ab8b0
 extern "C" unsigned long long BSAudioManager_GetSingleton_ca610();  // 140cca610
-extern "C" char GFxValue_ObjectInterface_GetElement(void** a1, void* a2, int a3, void* a4);  // 140cf5820
+extern "C" char GFxValue_ObjectInterface_GetElement(void** a1, void* a2, int a3, void* tag);  // 140cf5820
 extern "C" void GFxValue_ObjectInterface_ObjectAddRef(void* /*unused*/, char* tag, int* obj);  // 140cf6830
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
 extern "C" bool GFxValue_ObjectInterface_SetMember(void** self, char* slot2, void* key, void* arg, char resolve);  // 140cf8350

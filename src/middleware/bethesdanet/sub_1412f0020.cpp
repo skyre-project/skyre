@@ -23,10 +23,10 @@ static_assert(sizeof(Struct_1412f0020_v6) == 0x18, "Struct_1412f0020_v6 layout")
 extern "C" void* bnet_CallbackParams_ctor_d1760(void*, void*);  // 1412d1760
 extern "C" void sub_1412f04f0(void*, void*);
 
-extern "C" void sub_1412f0020(Struct_1412f0020_a1* self /* src: GUESS (medium) */, void* a2) {
+extern "C" void sub_1412f0020(Struct_1412f0020_a1* self /* src: GUESS (medium) */, void* other /* src: GUESS (medium) */) {
     char paramsStorage[1120];
     try {
-        Struct_1412f0020_v6* callbackParams = (Struct_1412f0020_v6*)bnet_CallbackParams_ctor_d1760(paramsStorage, a2);
+        Struct_1412f0020_v6* callbackParams = (Struct_1412f0020_v6*)bnet_CallbackParams_ctor_d1760(paramsStorage, other);
         sub_1412f04f0(self->unk08, callbackParams);
         volatile long* unk10 = (volatile long*)callbackParams->unk10;
         if (unk10) {

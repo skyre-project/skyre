@@ -35,6 +35,7 @@ extern "C" char GASValue_SetNumber(void* p, double d);  // 140d2e430
 extern "C" char DAT_141a2d648[];
 extern "C" float DAT_141b5be8c;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140dcf680(GASFnCall* a1) {
     char* v2;
     if (GASFnCall_CheckThisPtr(a1, 0x2b)) {
@@ -52,8 +53,8 @@ extern "C" char sub_140dcf680(GASFnCall* a1) {
             f1 *= s;
             f0 *= s;
             f2 *= s;
-            int v7 = TextLayout_GetCharIndexAtPoint(&d->unk68, f0, f1, f2);
-            return GASValue_SetNumber(a1->Result, v7);
+            int number = TextLayout_GetCharIndexAtPoint(&d->unk68, f0, f1, f2);
+            return GASValue_SetNumber(a1->Result, number);
         }
     } else {
         return ((char (*)(char*, char*))GASFnCall_ThisPtrError)((char*)a1, str_TextSnapshot);

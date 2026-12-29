@@ -12,10 +12,10 @@ static_assert(sizeof(Struct_14091edd0_v2) == 0x178, "Struct_14091edd0_v2 layout"
 }
 
 extern "C" void* GFxValue_ctor_75550(char* self);  // 140575550
-extern "C" unsigned GFxValue_Release(char* a1);  // 140575960
+extern "C" unsigned GFxValue_Release(char* self);  // 140575960
 extern "C" void GFxValue_ObjectInterface_ObjectAddRef(void* /*unused*/, char* tag, int* obj);  // 140cf6830
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
-extern "C" long long FxDelegateArgs_Respond(Struct_14117a8a0* a1, long long* a2);
+extern "C" long long FxDelegateArgs_Respond(Struct_14117a8a0* self, long long* fxResponseArgs);
 
 extern "C" char vtbl_14196f5d8[];
 #pragma comment(linker, "/alternatename:vtbl_14196f5d8=??_7?$FxResponseArgs@$00@@6B@")

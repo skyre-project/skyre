@@ -19,7 +19,7 @@ struct Struct_140d5e0a0_obj {
 static_assert(sizeof(Struct_140d5e0a0_obj) == 0x48, "Struct_140d5e0a0_obj layout");
 }
 extern "C" unsigned int GFxMovieDataDef_LoadTaskData_GetInitActionListSize(void* p);  // 140d80600
-extern "C" void Scaleform_GFx_GFxInitImportActions_ExecuteInContext(void* item, void* a1, GFxMovieDefImpl* a2, bool f);  // 140d7f1a0
+extern "C" void Scaleform_GFx_GFxInitImportActions_ExecuteInContext(void* item, void* a1, GFxMovieDefImpl* pbindDef, bool f);  // 140d7f1a0
 
 namespace {
 struct Batch {
@@ -28,11 +28,12 @@ struct Batch {
 };
 }
 
-extern "C" GFxMovieRoot* sub_140d5e0a0(GFxSprite* a1, GFxMovieDefImpl* a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" GFxMovieRoot* sub_140d5e0a0(GFxSprite* a1, GFxMovieDefImpl* pbindDef /* src: GUESS (medium) */) {
     unsigned long long v4 = 0;
-    GFxMovieDataDef* obj = a2->pBindData->pDataDef;
-    unsigned long long v7 = GFxMovieDataDef_LoadTaskData_GetInitActionListSize((void*)obj->pData);
-    if (v7) {
+    GFxMovieDataDef* obj = pbindDef->pBindData->pDataDef;
+    unsigned long long initActionListSize = GFxMovieDataDef_LoadTaskData_GetInitActionListSize((void*)obj->pData);
+    if (initActionListSize) {
         do {
             Batch b;
             b.data = 0;
@@ -41,14 +42,14 @@ extern "C" GFxMovieRoot* sub_140d5e0a0(GFxSprite* a1, GFxMovieDefImpl* a2) {
                 for (unsigned int i = 0; i < b.count; ++i) {
                     char* item = (char*)((void**)b.data)[i];
                     if ((*(bool (**)(void*))(*(char**)item + 0x28))(item)) {
-                        Scaleform_GFx_GFxInitImportActions_ExecuteInContext(item, a1, a2, true);
+                        Scaleform_GFx_GFxInitImportActions_ExecuteInContext(item, a1, pbindDef, true);
                     } else {
                         (*(void (**)(void*, void*, unsigned int))(*(char**)item + 0x10))(item, a1, 0);
                     }
                 }
             }
             ++v4;
-        } while (v4 < v7);
+        } while (v4 < initActionListSize);
     }
     GFxMovieRoot* result = a1->pRoot;
     result->Flags |= 0x400u;

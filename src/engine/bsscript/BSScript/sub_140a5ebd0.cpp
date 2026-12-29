@@ -29,7 +29,7 @@ struct Rec;
 struct Variant;
 }
 
-extern "C" long long* BSScript_TypeTraits_TESPackage_QTypeInfo(void* a1, BSScript__IVirtualMachine* a2);  // 140a5f3c0
+extern "C" long long* BSScript_TypeTraits_TESPackage_QTypeInfo(void* out, BSScript__IVirtualMachine* obj);  // 140a5f3c0
 extern "C" void BSScript_Object_Dtor(void* r);  // 14148e1a0
 extern "C" int BSScript_Object_DecRef(BSScript__Object* self);  // 14148ef60
 extern "C" void BSScript_Variable_FromObject_90830(void* dst /* src: GUESS (low) */, void* objRef /* src: GUESS (low) */);  // 141490830

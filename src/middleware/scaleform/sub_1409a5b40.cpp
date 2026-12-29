@@ -13,7 +13,7 @@ static_assert(sizeof(Struct_1409a5b40_unk08) == 0x10, "Struct_1409a5b40_unk08 la
 }
 
 extern "C" unsigned long long GFxValueArray_PushBack(char* a1, char* a2);  // 140905790
-extern "C" char JournalStats_AddFavoriteName(char* a1, void** a2);  // 1409a56a0
+extern "C" char JournalStats_AddFavoriteName(char* outText, void** namePtr);  // 1409a56a0
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
 
 namespace {

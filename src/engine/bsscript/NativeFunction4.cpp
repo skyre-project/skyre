@@ -87,7 +87,7 @@ struct Variant {
     uint64_t value;
 };
 extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
-extern "C" __int64 BSScript_TypeTraits_BGSMessage_ExtractFromVariable(int* a1);  // 140a1a660
+extern "C" __int64 BSScript_TypeTraits_BGSMessage_ExtractFromVariable(int* variant);  // 140a1a660
 extern "C" void* BSScript_Variable_AsStringReference(Variant* v);  // 141490600
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
@@ -130,7 +130,7 @@ struct Variant_140a2d540 {
     __forceinline ~Variant_140a2d540();
 };
 }
-extern "C" Variant_140a2d540* sub_140a28f20(Variant_140a2d540* a1, void* a2, void* a3);
+extern "C" Variant_140a2d540* sub_140a28f20(Variant_140a2d540* out, void* source, void* resolver);
 namespace {
 __forceinline Variant_140a2d540::Variant_140a2d540(void* val, void* vm) {
     sub_140a28f20(this, val, vm);
@@ -161,7 +161,7 @@ __forceinline float UnpackFloat(char** frame, unsigned int idx, unsigned int bas
 struct Variant_140a5b840;
 extern "C" long long BSScript_TypeTraits_TESForm_GetFromStackFrame(char* a1, unsigned a2, unsigned a3, void* a4);  // 140a0dee0
 extern "C" long long BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(void* self, void* a3);  // 140a56b20
-extern "C" long long* BSScript_TypeTraits_TESObjectREFR_CreateVarFromValue_535d0(long long* a1, TESObjectREFR* a2, void* a3);  // 140a535d0
+extern "C" long long* BSScript_TypeTraits_TESObjectREFR_CreateVarFromValue_535d0(long long* result, TESObjectREFR* a2, void* lookup);  // 140a535d0
 namespace {
 inline unsigned norm_type(const unsigned* p) {
     unsigned t = *p;

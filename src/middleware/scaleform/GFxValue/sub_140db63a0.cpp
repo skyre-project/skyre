@@ -5,11 +5,11 @@
 #include "types/GASObjectInterface.h"
 #include "types/GASFnCall.h"
 
-extern "C" void* GASValue_ctor_0b700(char* p1, char* p2);  // 140d0b700
+extern "C" void* GASValue_ctor_0b700(char* dst, char* src);  // 140d0b700
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" void GASValue_assign(unsigned char* dst, unsigned char* src);  // 140d0be80
 extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
-extern "C" bool GASValue_ToBool(char* p1, long long p2);  // 140d0dde0
+extern "C" bool GASValue_ToBool(char* p1, long long environment);  // 140d0dde0
 extern "C" void* GASFnCall_Arg(char* self, int flag);  // 140d0c7f0
 
 extern "C" char sub_140db63a0(GASFnCall* fnCall) {

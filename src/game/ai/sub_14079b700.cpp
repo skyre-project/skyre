@@ -23,7 +23,7 @@ struct ArrHdr {
 
 extern "C" bool BSTArrayHeapAllocator_Allocate(void* arr, unsigned int want, int elemSize);  // 140ce0cd0
 extern "C" bool BSTArrayHeapAllocator_Reallocate(void* arr, unsigned int want, unsigned int front, unsigned int gap, unsigned int tail, unsigned int elemSz);  // 140ce0d50
-extern "C" void ReleaseRefRange_9ac40(MovementControllerRefArray* self, unsigned int a2, unsigned int a3);  // 14079ac40
+extern "C" void ReleaseRefRange_9ac40(MovementControllerRefArray* self, unsigned int first, unsigned int count);  // 14079ac40
 
 extern "C" bool sub_14079b700(ArrHdr* arr /* src: GUESS (medium) */, unsigned want /* src: GUESS (medium) */) {
     unsigned char ret = 1;  // src: GUESS (medium)

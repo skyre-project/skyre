@@ -222,14 +222,14 @@ struct Flee : Mid {
     }
 };
 }
-extern "C" unsigned* CreateRefHandle(unsigned* param_1, TESObjectREFR* param_2);  // 14017e640
+extern "C" unsigned* CreateRefHandle(unsigned* outHandle, TESObjectREFR* refr);  // 14017e640
 extern "C" unsigned int DAT_14219e55c;
 extern "C" unsigned PackageTarget_GetTargValue(char* a);  // 1404a5ba0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
 extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 extern "C" bool BSTArrayHeapAllocator_Reallocate(void** arr, unsigned want, unsigned front, unsigned gap, unsigned tail, unsigned elemSz);  // 140ce0d50
 extern "C" bool BSTArrayHeapAllocator_Allocate(void** arr, unsigned want, int elemSize);  // 140ce0cd0
-extern "C" void BSTArray_ConstructDefaultItems_bb900(char** a1, int index, unsigned int count);  // 1407bb900
+extern "C" void BSTArray_ConstructDefaultItems_bb900(char** recordsBase, int index, unsigned int count);  // 1407bb900
 extern "C" void BGSSaveGameBuffer_SaveVariableSizedValue(BGSSaveGameBuffer* buf, unsigned v);  // 140639cd0
 extern "C" void BGSSaveGameBuffer_WriteRefHandle(BGSSaveGameBuffer* buf, int* v, unsigned z);  // 14017ad80
 extern "C" void TESPackage_LoadGame(void* self, void* s);  // 14049d600
@@ -348,7 +348,7 @@ extern "C" void TESDataHandler_EnumReferencesCloseToPoint(void* rcx, void* rdx, 
 extern "C" void NiPoint3_Unitize(float* vec);  // 1402b6540
 extern "C" bool TESObjectREFR_GetRefPersists(char* a);  // 1402e4ac0
 extern "C" void* TESObjectREFR_GetLinkedDoorTeleportPosition(char* s);  // 1403010a0
-extern "C" unsigned* TESPackage_GetLocationCoord(long long param_1, unsigned* param_2, long long* param_3, void* param_4);  // 14049a190
+extern "C" unsigned* TESPackage_GetLocationCoord(long long self, unsigned* outPos, long long* target, void* param_4);  // 14049a190
 extern "C" char FleePackage_EvaluateReferenceforTeleportDoor(long long a1, long long a2);  // 1407badc0
 extern "C" float DAT_141835a28;
 extern "C" float DAT_141b5bf54;
@@ -366,7 +366,7 @@ struct NiPoint3 {
 }
 struct TESObjectREFR;
 extern "C" void* DAT_143250798;
-extern "C" unsigned char FleePackage_EvaluateReferenceforGuardorFriend(TESForm* a1, Actor* a2);  // 1407bafd0
+extern "C" unsigned char FleePackage_EvaluateReferenceforGuardorFriend(TESForm* self, Actor* a2);  // 1407bafd0
 
 // sub_1407b9ad0  name: FleePackage::FleePackage  // src: LE_MAP (??0FleePackage@@QAE@PAVTESObjectREFR@@PAVTESObjectCELL@@0@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_1407b9ad0 -- FleePackage constructor (this, target form, a3, a4): base ctor, member containers at +0xe0/+0xf0, then

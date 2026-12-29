@@ -7,7 +7,7 @@
 #include <string.h>
 #include "global_names.h"  // global names
 
-extern "C" char CopyTrimmed(char* Destination, char* Source, unsigned int MaxCount, int a4);  // 140bdcce0
+extern "C" char CopyTrimmed(char* Destination, char* Source, unsigned int MaxCount, int toBytes);  // 140bdcce0
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" float BSFixedString_Release(void*);  // 140eb1100

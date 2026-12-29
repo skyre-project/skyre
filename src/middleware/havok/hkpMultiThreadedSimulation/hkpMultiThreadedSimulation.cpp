@@ -381,11 +381,11 @@ extern "C" void hkMapBase_dtor(Map* m);  // 140aa6510
 extern "C" void hkMapBase_unsigned_long_long_unsigned_long_long_clear(char* map);  // 140aa6680
 extern "C" void hkMapBase_clearAndDeallocate_a66b0(unsigned long long* arr, Alloc140aa66b0* alloc);
 extern "C" int hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(Map* m, uint64_t key, uint64_t defVal);  // 140aa6960
-extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* p2, unsigned long long key, unsigned long long val);  // 140aa6a60
+extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* alloc, unsigned long long key, unsigned long long val);  // 140aa6a60
 extern "C" void hkpWorld_executePendingOperations(char* a);  // 140b5c3e0
 extern "C" void hkpWorld_executePendingBodyOperations(char* a);  // 140b5c400
 extern "C" long long hkpLinkedCollidable_getCollisionEntriesSorted(char* self, Arr16* a2);  // 140c03870
-extern "C" void sub_1410db630(char* self, void* buf, int totalCount, void* groups, int numGroups, uint64_t arg6, int arg7);
+extern "C" void sub_1410db630(char* self, void* buf, int totalCount, void* groups, int numGroups, uint64_t arg6, int collisionQualityOverride);
 namespace {
 
 __forceinline GroupEntry* findOrAddGroup(ArrData& groups, uint64_t key) {
@@ -759,11 +759,11 @@ static_assert(sizeof(Struct_1410da2e0_src) == 0x98, "Struct_1410da2e0_src layout
 }
 extern "C" char DAT_143262a70[];
 extern "C" unsigned long long hkMemorySystem_getInstance();  // 140abfb50
-extern "C" int hkpWorld_calcRequiredSolverBufferSize(char* a1, char* a2, void* a3, void* a4);  // 140b58080
+extern "C" int hkpWorld_calcRequiredSolverBufferSize(char* self, char* memUsageInfo, void* a3, void* cinfo);  // 140b58080
 extern "C" void EmptyFunction_58ae0();  // 140b58ae0
 extern "C" unsigned long long hkpWorld_GetMemoryWatchDog(char* a);  // 140b58b00
 extern "C" void hkpSimulation_applyActions(char* a1);  // 140b6e800
-extern "C" void hkpWorldMemoryUtil_checkMemoryForIntegration(char* a1);  // 140b7c320
+extern "C" void hkpWorldMemoryUtil_checkMemoryForIntegration(char* world);  // 140b7c320
 extern "C" void hkJobQueue_setQueueCapacityForJobType(void* rcx, unsigned int edx, unsigned int r8d);  // 140bf9120
 extern "C" void hkJobQueue_addJob_f96b0(void* rcx, unsigned short* rdx, unsigned int r8d);  // 140bf96b0
 extern "C" void EmptyFunction_1ab50();  // 140c1ab50
@@ -788,7 +788,7 @@ struct StepJob {
 
 // sub_1410dc390  name: hkpMultiThreadedSimulation::collideEntitiesNeedingPsiCollisionDetectionNarrowPhase_toiOnly  // src: LE_MAP (?collideEntitiesNeedingPsiCollisionDetectionNarrowPhase_toiOnly@hkpMultiThreadedSimulation@@MAEXABUhkpProcessCollisionInput@@AAV?$hkPointerMap@IPAVhkpEntity@@UhkContainerHeapAllocator@@@@@Z, matched by vtable slot 0x14 of hkpMultiThreadedSimulation)
 // sub_1410dc390: hkpContinuousSimulation::recollidePSI (collects and dispatches PSI recollision events)
-void hkpMultiThreadedSimulation::sub_1410dc390(void* a2, char* a3) {
+void hkpMultiThreadedSimulation::sub_1410dc390(void* a2, char* map /* src: GUESS (medium) */) {
     SKD_FN(1410dc390);
     (void)a2;
     Struct_1410dc390_tlsTimer* tlsTimer = (Struct_1410dc390_tlsTimer*)TlsGetValue(hkMonitorStream_m_instance);
@@ -805,7 +805,7 @@ void hkpMultiThreadedSimulation::sub_1410dc390(void* a2, char* a3) {
     int32_t idx = 0;
     ++world->criticalOperationsLockCount;
 
-    int64_t hashMod = ((Struct_1410dc390_a3*)a3)->unk0C;
+    int64_t hashMod = ((Struct_1410dc390_a3*)map)->unk0C;
     Map visited;
     visited.elem = nullptr;
     visited.numElem = 0;
@@ -822,7 +822,7 @@ void hkpMultiThreadedSimulation::sub_1410dc390(void* a2, char* a3) {
     groups.capAndFlags = 0x80000000;
 
     if ((int32_t)hashMod >= 0) {
-        uint64_t* p = *(uint64_t**)a3;
+        uint64_t* p = *(uint64_t**)map;
         for (int64_t i = 0; i <= hashMod; ++i) {
             if (*p != 0xFFFFFFFFFFFFFFFFULL)
                 break;
@@ -834,7 +834,7 @@ void hkpMultiThreadedSimulation::sub_1410dc390(void* a2, char* a3) {
     int32_t curIdx = idx;
     if (idx <= (int32_t)hashMod) {
         do {
-            Struct_1410dc390_entity* entity = (Struct_1410dc390_entity*)((Struct_1410dc390_a3_el*)(*(uint64_t*)a3))[curIdx].unk08;
+            Struct_1410dc390_entity* entity = (Struct_1410dc390_entity*)((Struct_1410dc390_a3_el*)(*(uint64_t*)map))[curIdx].unk08;
             Arr16 tmpArr;
             tmpArr.data = nullptr;
             tmpArr.size = 0;
@@ -888,10 +888,10 @@ void hkpMultiThreadedSimulation::sub_1410dc390(void* a2, char* a3) {
             hkReferencedObject_RemoveReference((RefObj*)entity);
 
             int32_t nextIdx = curIdx + 1;
-            int64_t modNow = ((Struct_1410dc390_a3*)a3)->unk0C;
+            int64_t modNow = ((Struct_1410dc390_a3*)map)->unk0C;
             if (nextIdx <= (int32_t)modNow) {
                 int64_t c = nextIdx;
-                uint64_t* p = (uint64_t*)&((Struct_1410dc390_a3_el*)(*(uint64_t*)a3))[c];
+                uint64_t* p = (uint64_t*)&((Struct_1410dc390_a3_el*)(*(uint64_t*)map))[c];
                 do {
                     if (*p != 0xFFFFFFFFFFFFFFFFULL)
                         break;
@@ -910,10 +910,10 @@ void hkpMultiThreadedSimulation::sub_1410dc390(void* a2, char* a3) {
             }
             tmpArr.data = nullptr;
             tmpArr.capAndFlags = 0x80000000;
-        } while (curIdx <= ((Struct_1410dc390_a3*)a3)->unk0C);
+        } while (curIdx <= ((Struct_1410dc390_a3*)map)->unk0C);
     }
 
-    hkMapBase_unsigned_long_long_unsigned_long_long_clear(a3);
+    hkMapBase_unsigned_long_long_unsigned_long_long_clear(map);
 
     int32_t runningSum = 0;
     int32_t gIdx = 0;
@@ -1218,11 +1218,12 @@ void* hkpMultiThreadedSimulation::Destruct_1410dd2f0(char a2) {
 }
 
 // sub_1410da2e0  name: hkpMultiThreadedSimulation::stepBeginSt  // src: LE_MAP (?stepBeginSt@hkpMultiThreadedSimulation@@UAE?AW4hkpStepResult@@PAVhkJobQueue@@M@Z, matched by vtable slot 0x7 of hkpMultiThreadedSimulation)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1410da2e0: hkpWorld multithreaded step initialization (sets step info, solver state, and job queue task)
 __int64 hkpMultiThreadedSimulation::stepBeginSt_1410da2e0(void* a2__p, float a3) {
     SKD_FN(1410da2e0);
     Struct_1410da2e0_a1* a1 = (Struct_1410da2e0_a1*)this;
-    Opaque_1410da2e0_a2* a2 = (Opaque_1410da2e0_a2*)a2__p;
+    Opaque_1410da2e0_a2* rcx = (Opaque_1410da2e0_a2*)a2__p;
     Struct_1410da2e0_tls* tls = (Struct_1410da2e0_tls*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_1410da2e0_cur* cur = (Struct_1410da2e0_cur*)tls->unk08;
     if ((uint64_t)cur < tls->unk18) {
@@ -1370,9 +1371,9 @@ __int64 hkpMultiThreadedSimulation::stepBeginSt_1410da2e0(void* a2__p, float a3)
         job.f10 = 0;
         job.f30 = numIslands;
         job.f28 = (uint64_t)w7->unkC0;
-        hkJobQueue_setQueueCapacityForJobType(a2, 0, numIslands);
-        hkJobQueue_setQueueCapacityForJobType(a2, 1, numIslands);
-        hkJobQueue_addJob_f96b0(a2, &job.f00, 1);
+        hkJobQueue_setQueueCapacityForJobType(rcx, 0, numIslands);
+        hkJobQueue_setQueueCapacityForJobType(rcx, 1, numIslands);
+        hkJobQueue_addJob_f96b0(rcx, &job.f00, 1);
     }
 
     Struct_1410da2e0_w8* w8 = (Struct_1410da2e0_w8*)a1->unk18;

@@ -31,7 +31,7 @@ extern "C" void BSPlatform_LogOperationResult_Stripped();  // 1412b1ec0
 extern "C" void* BSPlatform_BSAsyncRequestMap_Find(unsigned long long key);  // 1412b2b60
 extern "C" bool BSPlatform_BSAsyncRequestMap_Remove(unsigned long long key);  // 1412b2ef0
 extern "C" unsigned long long sub_1412b4b20();
-extern "C" void* bnet_CallbackParams_ctor_c83a0(void* out, void* a2);  // 1412c83a0
+extern "C" void* bnet_CallbackParams_ctor_c83a0(void* out, void* other);  // 1412c83a0
 extern "C" void BSPlatform_BSUserContent_ctor_5cd20(void* self);  // 14125cd20
 extern "C" int BSPlatform_GetBNetResultFromError(unsigned long long key);  // 1412b4840
 extern "C" void BSPlatform_BSUserContent_CopyFromContentDetails(void* self, void* v);  // 14125e910
@@ -47,9 +47,9 @@ struct Guard {
 };
 }
 
-extern "C" void* sub_14133a390(void*, void* a2) {
+extern "C" void* sub_14133a390(void*, void* other /* src: GUESS (medium) */) {
     char paramsStorage[1144];
-    Struct_14133a390_v2* callbackParams = (Struct_14133a390_v2*)bnet_CallbackParams_ctor_c83a0(paramsStorage, a2);
+    Struct_14133a390_v2* callbackParams = (Struct_14133a390_v2*)bnet_CallbackParams_ctor_c83a0(paramsStorage, other);
     unsigned long long unk00 = callbackParams->unk00;
     unsigned long long unk08 = callbackParams->unk08;
     unsigned long long unk18 = callbackParams->unk18;

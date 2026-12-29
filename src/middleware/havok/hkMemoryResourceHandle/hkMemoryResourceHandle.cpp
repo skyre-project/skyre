@@ -31,7 +31,7 @@ extern "C" void hkOstream_dtor_aeed0(void* self);
 extern "C" void* hkOstream_write_char_const(char* self, const char* a2);
 extern "C" __m128i* hkClassMemberAccessor_ctor_b0140(char* a1, char* a2, char* a3);
 extern "C" const hkClass* hkClassMember_getClass(hkClassMember* a);
-extern "C" const hkClassMember* hkClass_getMemberByName(hkClass* a1, const char* a2);
+extern "C" const hkClassMember* hkClass_getMemberByName(hkClass* self, const char* name);
 extern "C" void* hkaInterleavedUncompressedAnimation_dtor_fab20(void* a1);
 
 // sub_140b32e80  name: hkMemoryResourceHandle::getExternalLinks  // src: LE_MAP (?getExternalLinks@hkMemoryResourceHandle@@UAEXAAV?$hkArray@ULink@hkResourceHandle@@UhkContainerHeapAllocator@@@@@Z, matched by vtable slot 0xb of hkMemoryResourceHandle)

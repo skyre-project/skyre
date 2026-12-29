@@ -47,6 +47,7 @@ extern "C" unsigned int DAT_141ab8140;
 extern "C" unsigned int DAT_141ab8160;
 extern "C" unsigned int DAT_141ab8180;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned long long sub_1411af780(Struct_1411af780_self* self) {
     int v = (int)(unsigned char)self->unk25B * (int)(unsigned char)self->unk258;
     unsigned v3;
@@ -54,8 +55,8 @@ extern "C" unsigned long long sub_1411af780(Struct_1411af780_self* self) {
         v3 = (self->unk1D4 * (unsigned)v + 7) >> 3;
     else
         v3 = ((unsigned)v >> 3) * self->unk1D4;
-    unsigned v4 = v3 + 1;
-    char* p = (char*)png_malloc((char*)self, v4);
+    unsigned size = v3 + 1;
+    char* p = (char*)png_malloc((char*)self, size);
     self->unk200 = p;
     *p = 0;
     if (self->unk255 & 0x10) {
@@ -64,9 +65,9 @@ extern "C" unsigned long long sub_1411af780(Struct_1411af780_self* self) {
         *p = 1;
     }
     if (self->unk255 & 0xe0) {
-        void* m = png_malloc((char*)self, v4);
+        void* m = png_malloc((char*)self, size);
         self->unk1F8 = m;
-        crt_memset(m, 0, v4);
+        crt_memset(m, 0, size);
         if (self->unk255 & 0x20) {
             p = (char*)png_malloc((char*)self, self->unk1E4 + 1);
             self->unk210 = p;

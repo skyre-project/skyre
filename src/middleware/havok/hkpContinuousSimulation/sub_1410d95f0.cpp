@@ -60,11 +60,11 @@ struct Arr16 {
 
 extern "C" void* DAT_1420bce08[];
 extern "C" long long hkpLinkedCollidable_getCollisionEntriesSorted(char* self, Arr16* a2);  // 140c03870
-extern "C" void hkSweptTransformUtil_lerp2(__m128* a1, float a2, __m128* a3);  // 140c023c0
+extern "C" void hkSweptTransformUtil_lerp2(__m128* swept, float time, __m128* transform);  // 140c023c0
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
 
 }  // namespace
-extern "C" void sub_1410d95f0(hkpRigidBody* a1, int a2, float a3, char** a4, ArrData* a5) {
+extern "C" void sub_1410d95f0(hkpRigidBody* a1, int a2, float time /* src: GUESS (medium) */, char** a4, ArrData* a5) {
     Arr16 localArr;
     localArr.data = nullptr;
     localArr.size = 0;
@@ -88,7 +88,7 @@ extern "C" void sub_1410d95f0(hkpRigidBody* a1, int a2, float a3, char** a4, Arr
                         char* flags = *a4;
                         if (flags[idx] == 0) {
                             flags[idx] = 1;
-                            hkSweptTransformUtil_lerp2((__m128*)&node->unk1B0, a3, (__m128*)&node->unk170);
+                            hkSweptTransformUtil_lerp2((__m128*)&node->unk1B0, time, (__m128*)&node->unk170);
                         }
                     }
                     if (a5->size == (int)(a5->capAndFlags & 0x3FFFFFFFu)) {

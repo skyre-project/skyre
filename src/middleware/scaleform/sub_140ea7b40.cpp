@@ -91,7 +91,7 @@ struct Block129 {
 };
 }
 
-extern "C" void* sub_140ea7b40(const Struct_140ea7b40_a1* a1, const wchar_t* a2, bool a3) {
+extern "C" void* sub_140ea7b40(const Struct_140ea7b40_a1* a1, const wchar_t* path /* src: GUESS (low) */, bool isBehindAdapter /* src: GUESS (low) */) {
     if ((uint32_t)scePad_LockDeviceTable() != 0)
         return nullptr;
 
@@ -111,7 +111,7 @@ extern "C" void* sub_140ea7b40(const Struct_140ea7b40_a1* a1, const wchar_t* a2,
         ++p;
     } while ((char*)p < DAT_1432807d2);
 
-    if ((count2 != 4 || a3 != 1) && (count1 != 4 || a3 != 0)) {
+    if ((count2 != 4 || isBehindAdapter != 1) && (count1 != 4 || isBehindAdapter != 0)) {
         int idx = 0;
         Struct_140ea7b40_entry* entry = (Struct_140ea7b40_entry*)g_PadDevices;
         while (true) {
@@ -119,7 +119,7 @@ extern "C" void* sub_140ea7b40(const Struct_140ea7b40_a1* a1, const wchar_t* a2,
                 size_t len = -1;
                 do {
                     ++len;
-                } while (a2[len] != 0);
+                } while (path[len] != 0);
 
                 size_t count = len + 1;
                 size_t byte_size = count * 2;
@@ -127,7 +127,7 @@ extern "C" void* sub_140ea7b40(const Struct_140ea7b40_a1* a1, const wchar_t* a2,
                 *(void**)entry = mem;
                 if (mem != nullptr) {
                     memset(mem, 0, byte_size);
-                    wcsncpy_s(*(wchar_t**)entry, count, a2, -1);
+                    wcsncpy_s(*(wchar_t**)entry, count, path, -1);
                     result = entry;
                     entry->unk08 = idx + 1;
                     entry->unk10 = (const uint64_t)a1->unk10;

@@ -241,7 +241,7 @@ static_assert(sizeof(Struct_140bb40f0_arr) == 0x10, "Struct_140bb40f0_arr layout
 extern "C" char* hkStringPtr_ctor_a76c0(char* a);  // 140aa76c0
 extern "C" char DAT_1419c0800[];
 extern "C" char DAT_141a03548[];
-extern "C" void* hkbBehaviorGraph_getOrCreateNodeClone(char* p1, char* p2);  // 140ace3f0
+extern "C" void* hkbBehaviorGraph_getOrCreateNodeClone(char* p1, char* key);  // 140ace3f0
 extern "C" void* GetGlobal_dd660();  // 140add660
 extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long idx);
 extern "C" char DAT_14325a844[];

@@ -23,10 +23,10 @@ extern "C" void bnet_Request_AddHeader_d41b0(void* a, void* b);  // 1413d41b0
 extern "C" void* bnet_GetPlatformName(int v);  // 141309ae0
 extern "C" char str_141af2398[];
 
-extern "C" void sub_141487f30(Struct_141487f30_self* self, void* a2) {
+extern "C" void sub_141487f30(Struct_141487f30_self* self, void* token /* src: GUESS (medium) */) {
     bnet_Request_AddStandardHeaders(self);
     sub_1413d4070();
-    bnet_Request_AddHeader_d4890(self, a2);
+    bnet_Request_AddHeader_d4890(self, token);
     bnet_Request_AddHeader_d4050(self, str_ApplicationJson);
     void* platformName = bnet_GetPlatformName(1);
     bnet_Request_AddHeader_d41b0(self, platformName);

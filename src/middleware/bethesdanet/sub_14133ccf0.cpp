@@ -20,7 +20,7 @@ extern "C" void BSPlatform_BSAsyncRequestMap_SetRequestName(void* a, const char*
 extern "C" void** BSAsyncRequestBase_ctor(void** self);  // 1412b1fc0
 extern "C" unsigned char BSPlatform_BSAsyncRequestMap_Add(long long a, unsigned long long b);  // 1412b2ab0
 extern "C" void sub_1412b71c0();
-extern "C" char* std_optional_ctor(char* a1, long long* a2);  // 14132f420
+extern "C" char* std_optional_ctor(char* self, long long* text);  // 14132f420
 extern "C" void DestroyObject_3b7f0(void*** a);  // 14133b7f0
 extern "C" void* bnet_Catalog_StartItemRequest_d95f0(void* outResult, void* catalog, void* reqParams, void* callback);  // 1413d95f0
 

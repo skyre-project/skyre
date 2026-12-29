@@ -38,15 +38,15 @@ struct Val {};
 extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" char DAT_141b58020;
 
-extern "C" void GString_ctor_fc9d0(unsigned long long* a1);  // 140cfc9d0
-extern "C" void GString_AppendString_fde30(unsigned long long* a1, void* a2, unsigned long long a3);  // 140cfde30
+extern "C" void GString_ctor_fc9d0(unsigned long long* self);  // 140cfc9d0
+extern "C" void GString_AppendString_fde30(unsigned long long* tagged, void* src, unsigned long long srcLen);  // 140cfde30
 extern "C" unsigned long long* GASStringManager_CreateConstStringNode(char* pool, const char* str, size_t len, unsigned flags);  // 140d09b20
-extern "C" void** GASStringManager_CreateStringNode_0a130(long long p1, char* p2, unsigned long long p3);  // 140d0a130
+extern "C" void** GASStringManager_CreateStringNode_0a130(long long self, char* str, unsigned long long len);  // 140d0a130
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" Val* GASFnCall_Arg(GASFnCall* self, int idx);
 extern "C" void GASValue_DropRefs(GASValue* self);
-extern "C" unsigned int GASValue_ToInt32(Val* a1, char* a2);  // 140d0dfc0
-extern "C" long long GFxTextDocView_GetLineText(char* a1, unsigned int a2, unsigned long long* a3);  // 140e4d950
+extern "C" unsigned int GASValue_ToInt32(Val* a1, char* env);  // 140d0dfc0
+extern "C" long long GFxTextDocView_GetLineText(char* a1, unsigned int index, unsigned long long* outType);  // 140e4d950
 
 extern "C" void sub_140d8aa70(GASFnCall* self /* src: GUESS (medium) */) {
     void* unk10 = (void*)self->ThisPtr;

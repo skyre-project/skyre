@@ -68,12 +68,12 @@ static_assert(sizeof(Struct_140d55800_newt) == 0x18, "Struct_140d55800_newt layo
 
 struct Obj;
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
-extern "C" void GHashSetBase_add_3d120(void** dst, void* a2, void** slot, unsigned int tag);  // 140d3d120
+extern "C" void GHashSetBase_add_3d120(void** dst, void* pmemAddr, void** slot, unsigned int tag);  // 140d3d120
 extern "C" void GFxMovieRoot_InvokeAliasInfo_dtor(void* p);  // 140d40430
 extern "C" float crt_logf(float x);  // 1415a993c
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" void* sub_140d55800(void** a1, void* a2, unsigned long long a3) {
+extern "C" void* sub_140d55800(void** a1, void* pmemAddr /* src: GUESS (medium) */, unsigned long long a3) {
     if (!a3) {
         Struct_140d55800_result* result = (Struct_140d55800_result*)*a1;
         if (result) {
@@ -106,7 +106,7 @@ extern "C" void* sub_140d55800(void** a1, void* a2, unsigned long long a3) {
             n = 8;
         }
         int tag = 0x143;
-        Struct_140d55800_newt* newt = (Struct_140d55800_newt*)GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, a2, 0x38 * n + 0x10, &tag);
+        Struct_140d55800_newt* newt = (Struct_140d55800_newt*)GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, pmemAddr, 0x38 * n + 0x10, &tag);
         newt->unk00 = 0;
         newt->unk08 = n - 1;
         if (n) {
@@ -124,7 +124,7 @@ extern "C" void* sub_140d55800(void** a1, void* a2, unsigned long long a3) {
             do {
                 char* base = (char*)*a1;
                 if (((Struct_140d55800_base*)((char*)base + off))->unk10 != 0xFFFFFFFFFFFFFFFEull) {
-                    GHashSetBase_add_3d120((void**)&newt, a2, (void**)(base + off + 0x18),
+                    GHashSetBase_add_3d120((void**)&newt, pmemAddr, (void**)(base + off + 0x18),
                                            ((Struct_140d55800_x18*)(((Struct_140d55800_base_b*)((char*)base + off))->unk18))->unk14);
                     GFxMovieRoot_InvokeAliasInfo_dtor(base + off + 0x20);
                     Obj* o = *(Obj**)&((Struct_140d55800_base*)((char*)base + off))->unk18;

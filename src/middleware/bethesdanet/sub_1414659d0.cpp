@@ -11,7 +11,7 @@ struct Struct_1414659d0_a1 {
 static_assert(sizeof(Struct_1414659d0_a1) == 0x10, "Struct_1414659d0_a1 layout");
 }
 
-extern "C" void* bnet_std_Functional_ctor_5dc00(void* out, void* key, void* a3, unsigned long long a4);  // 14145dc00
+extern "C" void* bnet_std_Functional_ctor_5dc00(void* out, void* key, void* buffer, unsigned long long room);  // 14145dc00
 
 namespace {
 struct HolderGuard {
@@ -24,10 +24,10 @@ struct HolderGuard {
 }
 
 // sub_1414659d0: move-out of a 16-byte payload via sub_14145dc00, then release holder
-extern "C" long long* sub_1414659d0(Struct_1414659d0_a1* self /* src: GUESS (medium) */, long long* out /* src: GUESS (medium) */, void* a3, unsigned long long a4) {
+extern "C" long long* sub_1414659d0(Struct_1414659d0_a1* self /* src: GUESS (medium) */, long long* out /* src: GUESS (medium) */, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     HolderGuard g;
     long long slot = self->unk08;
-    long long* functional = (long long*)bnet_std_Functional_ctor_5dc00(&g, &slot, a3, a4);
+    long long* functional = (long long*)bnet_std_Functional_ctor_5dc00(&g, &slot, buffer, room);
     *out = functional[0];
     out[1] = functional[1];
     functional[0] = 0;

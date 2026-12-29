@@ -25,13 +25,13 @@ static_assert(sizeof(Struct_14047b5c0_node) == 0x10, "Struct_14047b5c0_node layo
 }
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(void* handle, void* out);  // 14017ebe0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(void* handle, void* out);  // 14017ed00
-extern "C" long long BGSProcedureBase_ParameterArray_GetParam(void* a1, unsigned int a2, void* a3);  // 14045c380
-extern "C" void BGSProcedurePatrol_StartTravelToRefLow(BGSProcedurePatrol* a1, void* a2, char a3);  // 14047ae70
-extern "C" __m128 BGSPatrolUtils_GetWaitTimeForPatrolPoint(TESObjectREFR* a1);  // 14047c560
+extern "C" long long BGSProcedureBase_ParameterArray_GetParam(void* self, unsigned int index, void* a3);  // 14045c380
+extern "C" void BGSProcedurePatrol_StartTravelToRefLow(BGSProcedurePatrol* self, void* a2, char a3);  // 14047ae70
+extern "C" __m128 BGSPatrolUtils_GetWaitTimeForPatrolPoint(TESObjectREFR* self);  // 14047c560
 extern "C" void BGSProcessContext_SetNodeSucceeded(void* a);  // 1404965e0
 extern "C" void BGSProcessContext_SetNodeFailed(void* a);  // 140496600
-extern "C" unsigned char PatrolActorPackageData_SetNextReferenceForPatrol(void* a1, char a2, char a3);  // 1407bc2c0
-extern "C" unsigned int* PatrolActorPackageData_GetCurrentReference(PatrolActorPackageData* a1, void* out);  // 1407bc520
+extern "C" unsigned char PatrolActorPackageData_SetNextReferenceForPatrol(void* self, char forward, char a3);  // 1407bc2c0
+extern "C" unsigned int* PatrolActorPackageData_GetCurrentReference(PatrolActorPackageData* self, void* out);  // 1407bc520
 extern "C" float DAT_141b5bdc4;
 namespace {
 struct RefGuard {

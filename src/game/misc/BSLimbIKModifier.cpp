@@ -149,7 +149,7 @@ extern "C" void hkStringPtr_printf(void*, void*);  // 140aa7870
 extern "C" char DAT_141a047d0[];
 extern "C" char DAT_141a04820[];
 extern "C" unsigned int DAT_14325a844;
-extern "C" void* BSLimbIKModifier_ctor_b9aa0(void* obj, BSLimbIKModifier* a1);  // 140bb9aa0
+extern "C" void* BSLimbIKModifier_ctor_b9aa0(void* obj, BSLimbIKModifier* mod);  // 140bb9aa0
 extern "C" unsigned int DAT_14325a8e0;
 extern "C" char DAT_141a047b0[];
 extern "C" char DAT_1419c09c0[];

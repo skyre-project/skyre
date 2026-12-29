@@ -89,17 +89,17 @@ struct Q {
 };
 }
 
-extern "C" long long sub_1411272a0(void* a1, Struct_1411272a0_p* a2, Struct_1411272a0_o* a3, hkpFixedBufferRayHitCollector* rayHitCollector) {
-    Struct_1411272a0_p* p = a2;
-    Struct_1411272a0_o* o = a3;
-    __m128 fromPosition = *(__m128*)a2;
-    o->unk38 = a2;
+extern "C" long long sub_1411272a0(void* broadphase /* src: GUESS (low) */, Struct_1411272a0_p* command /* src: GUESS (low) */, Struct_1411272a0_o* collector /* src: GUESS (low) */, hkpFixedBufferRayHitCollector* rayHitCollector) {
+    Struct_1411272a0_p* p = command;
+    Struct_1411272a0_o* o = collector;
+    __m128 fromPosition = *(__m128*)command;
+    o->unk38 = command;
     Q q;
     q.c = &p->unk10;
     o->unk70 = p->unk24;
     o->unk40 = p->unk30;
     o->unk48 = p->unk30;
-    o->unk30 = a2;
+    o->unk30 = command;
     q.d = 0x10;
     q.e = 0;
     q.b = 1;
@@ -138,5 +138,5 @@ extern "C" long long sub_1411272a0(void* a1, Struct_1411272a0_p* a2, Struct_1411
     *(long long*)((Struct_1411272a0_v9_2*)hitResult)->unk14 = -1;
     hitResult->unk40 = 0;
     hitResult->unk20 = -1;
-    return (*(long long (**)(void*, void*, void*, void*))(*(char**)a1 + 0xC8))(a1, &q, a3, nullptr);
+    return (*(long long (**)(void*, void*, void*, void*))(*(char**)broadphase + 0xC8))(broadphase, &q, collector, nullptr);
 }

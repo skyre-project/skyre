@@ -100,7 +100,7 @@ extern "C" void NiStream_ReadLinkID(char* self) noexcept;  // 140ee50f0
 extern "C" void* NiStream_GetObjectFromLinkID(void* s);  // 140ee5390
 extern "C" void bhkShape_LinkObject();  // 141082d50
 extern "C" void bhkShape_RegisterStreamables();  // 141082d60
-extern "C" long long bhkShape_SaveBinary(bhkShape* a1, NiStream* a2);  // 141082d70
+extern "C" long long bhkShape_SaveBinary(bhkShape* self, NiStream* stream);  // 141082d70
 extern "C" void bhkSerializable_Kill(void** self);  // 141082b90
 extern "C" void** bhkShape_dtor_82e30(bhkShape* self);  // 141082e30
 extern "C" char DAT_141865eb0[];

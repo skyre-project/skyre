@@ -4,7 +4,7 @@
 #include "global_names.h"  // global names
 
 extern "C" int FormatString_27190(void* a, const char* fmt, ...);  // 140127190
-extern "C" char* BSstristr(char* a1, char* a2);  // 140226a70
+extern "C" char* BSstristr(char* haystack, char* needle);  // 140226a70
 
 extern "C" char DAT_141b58020;
 extern "C" const char* DAT_1420d4e10;
@@ -30,8 +30,8 @@ struct LocalBSString {
 };
 }  // namespace
 
-extern "C" uint32_t sub_14125bce0(char* a1) {
-    if (!a1)
+extern "C" uint32_t sub_14125bce0(char* haystack /* src: GUESS (medium) */) {
+    if (!haystack)
         return 0xFFFFFFFF;
 
     uint32_t res = 0;
@@ -44,12 +44,12 @@ extern "C" uint32_t sub_14125bce0(char* a1) {
     if (buf)
         arg = buf;
 
-    if (!BSstristr(a1, arg)) {
+    if (!BSstristr(haystack, arg)) {
         FormatString_27190(&s, "%s%s%s", g_pszContentIdSeparator, g_pszContentSortFolderTC, g_pszContentIdSeparator);
         buf = s.data;
         if (buf)
             def = buf;
-        if (!BSstristr(a1, def)) {
+        if (!BSstristr(haystack, def)) {
             if (buf) {
                 if (MemoryManager_Instance_uiinitFence != 2)
                     ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);

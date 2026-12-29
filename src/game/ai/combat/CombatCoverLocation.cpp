@@ -72,10 +72,10 @@ struct Struct_140814d90_DAT_143254a78 {
 static_assert(sizeof(Struct_140814d90_DAT_143254a78) == 0x38, "Struct_140814d90_DAT_143254a78 layout");
 }
 struct BGSLoadGameBuffer;
-extern "C" unsigned int BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(BGSLoadGameBuffer* a1, void* a2);
+extern "C" unsigned int BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(BGSLoadGameBuffer* self, void* outValue);
 extern "C" PathingStreamLoadGame* PathingStreamLoadGame_ctor(PathingStreamLoadGame* a, void* b);
 extern "C" void PathingStreamLoadGame_dtor(void* a);
-extern "C" bool sub_1408127e0(void* a1, void* a2);
+extern "C" bool sub_1408127e0(void* self, void* a2);
 extern "C" void CombatObject_LoadGame();
 extern "C" void* DAT_1431ecc58;
 namespace {

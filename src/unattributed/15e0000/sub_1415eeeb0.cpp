@@ -50,10 +50,10 @@ struct Struct_1415eeeb0_rec {
 static_assert(sizeof(Struct_1415eeeb0_rec) == 0x60, "Struct_1415eeeb0_rec layout");
 }
 struct BSStr;
-extern "C" void UI_detailsPage_OnItemChanged(void* obj, void* a2);  // 1415c9d80
+extern "C" void UI_detailsPage_OnItemChanged(void* obj, void* item);  // 1415c9d80
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
 extern "C" bool MarketplaceItem_HasID(const void* a, void* b);  // 1401189f0
-extern "C" void sub_1415f8750(LoadOrder* obj, void* a2, char flag);
+extern "C" void sub_1415f8750(LoadOrder* obj, void* src, char flag);
 extern "C" char DAT_141b58020[];
 
 extern "C" void sub_1415eeeb0(Struct_1415eeeb0* self, Struct_1415f8750* replacement /* src: GUESS (low) */) {

@@ -2,7 +2,7 @@
 // sub_141394a80: invokes sub_14138c050 with a ref-counted handle copy and transfers the returned deleter pair to out.
 #include <intrin.h>
 
-extern "C" void** bnet_std_Functional_ctor_8c050(void** a1, void** a2, void** a3, unsigned long long a4);  // 14138c050
+extern "C" void** bnet_std_Functional_ctor_8c050(void** self, void** a2, void** out, unsigned long long a4);  // 14138c050
 
 namespace {
 struct RefCtrl {

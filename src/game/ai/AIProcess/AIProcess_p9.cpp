@@ -91,13 +91,13 @@ struct Struct_140723b60_proxy {
 static_assert(sizeof(Struct_140723b60_proxy) == 0x248, "Struct_140723b60_proxy layout");
 }
 extern "C" void IAnimationGraphManagerHolder_HasRagdoll(void* self, void* arg);  // 1406b7c40
-extern "C" char Actor_IsRagdollAtRest(Actor* a1);  // 14069e080
+extern "C" char Actor_IsRagdollAtRest(Actor* self);  // 14069e080
 extern "C" bool TaskQueueInterface_ShouldUseTaskQueue();  // 1406e49e0
-extern "C" void TaskQueueInterface_QueueGetUpFromKnock(char* a1, char* a2);  // 140668380
-extern "C" void DoGetUp(Actor* a1, unsigned char a2);  // 140735c20
+extern "C" void TaskQueueInterface_QueueGetUpFromKnock(char* self, char* a2);  // 140668380
+extern "C" void DoGetUp(Actor* actor, unsigned char doAction);  // 140735c20
 extern "C" char* TESObjectREFR_Get3D2(TESObjectREFR* ref);  // 1402ebce0
-extern "C" unsigned long long Actor_GetObjectByName(char* a1, void* a2, void* a3);  // 140736190
-extern "C" bool sub_14106b620(bhkNiCollisionObject* a1, const char* a2);
+extern "C" unsigned long long Actor_GetObjectByName(char* self, void* a2, void* str);  // 140736190
+extern "C" bool sub_14106b620(bhkNiCollisionObject* self, const char* name);
 extern "C" float NiPoint3_GetZAngleFromVector(float* v);  // 140edbdc0
 extern "C" void IAnimationGraphManagerHolder_InitRagdoll(void* self, void* arg);  // 1406b8190
 extern "C" void ExtraDataList_SetRagDollData(char* list, void* src);  // 140161fb0
@@ -123,9 +123,9 @@ static_assert(sizeof(Struct_1407265c0_handle) == 0xD8, "Struct_1407265c0_handle 
 extern "C" unsigned char ExtraDataList_GetCanNotWear(void* s);  // 1401647c0
 extern "C" bool Actor_IsInSittingSleepingState(Actor* self, char force);  // 140679460
 extern "C" long long sub_14068ac40(Actor* self);
-extern "C" bool Actor_CalculateDarkEnoughForTorch(Actor* a1);  // 140691050
-extern "C" void ActorEquipManager_EquipObject_dc310(void* param_1, Actor* param_2, TESBoundObject* param_3, void* param_4, unsigned int param_5, long long param_6, unsigned char param_7, unsigned char param_8, unsigned char param_9, unsigned char param_10);  // 1406dc310
-extern "C" unsigned long long ActorEquipManager_UnequipObject(void* param_1, Actor* param_2, long long param_3, long long param_4, unsigned param_5, long long param_6, unsigned char param_7, unsigned char param_8, unsigned char param_9, unsigned char param_10, long long param_11);  // 1406dcb00
+extern "C" bool Actor_CalculateDarkEnoughForTorch(Actor* self);  // 140691050
+extern "C" void ActorEquipManager_EquipObject_dc310(void* self, Actor* actor, TESBoundObject* form, void* filterRef, unsigned int param_5, long long handler, unsigned char param_7, unsigned char param_8, unsigned char param_9, unsigned char param_10);  // 1406dc310
+extern "C" unsigned long long ActorEquipManager_UnequipObject(void* self, Actor* actor, long long item, long long list, unsigned count, long long handSlot, unsigned char queue, unsigned char force, unsigned char silent, unsigned char applyNow, long long slotToReplace);  // 1406dcb00
 extern "C" void* DAT_1431a42f8;
 using refhandle::ReferencePointer;
 namespace {

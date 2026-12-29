@@ -15,10 +15,10 @@ struct Struct_NiColorData_keys {
     unsigned char unk04[0x8];  // 04
 };
 }
-extern "C" __int64 NiAnimationKey_LoadBinary(__int64 a1, NiStream* a2);
-extern "C" void NiColorA_LoadBinary_f31c0(__int64 a1, NiStream* a2);
+extern "C" __int64 NiAnimationKey_LoadBinary(__int64 self, NiStream* a2);
+extern "C" void NiColorA_LoadBinary_f31c0(__int64 self, NiStream* stream);
 extern "C" void NiAnimationKey_SaveBinary(__int64 a1, __int64 a2);
-extern "C" void NiColorA_SaveBinary_f32b0(__int64 a1, __int64 a2);
+extern "C" void NiColorA_SaveBinary_f32b0(__int64 self, __int64 niStream);
 extern "C" unsigned char FloatEqualsByPtr(float* a, float* b);
 namespace {
 struct Out16 {

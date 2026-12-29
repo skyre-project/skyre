@@ -56,6 +56,7 @@ struct GVal {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_14092e110(Struct_14092e110_a1* self /* src: GUESS (medium) */, unsigned char a2) {
     if (!self->isVampire) {
         unsigned int index = 0;
@@ -70,11 +71,11 @@ extern "C" void sub_14092e110(Struct_14092e110_a1* self /* src: GUESS (medium) *
             if (index < self->unk68) {
                 do {
                     char** arr = (char**)self->favorites;
-                    Struct_14092e110_v7* v7 = (Struct_14092e110_v7*)arr[2 * index];
-                    unsigned char unk1A = v7->unk1A;
+                    Struct_14092e110_v7* formKey = (Struct_14092e110_v7*)arr[2 * index];
+                    unsigned char unk1A = formKey->unk1A;
                     if (unk1A == 0x16 || unk1A == 0x77) {
                         if ((int)index == (int)(long long)gv.n)
-                            FavoritesManager_AssignHotkey((char*)g_pMagicFavorites, (char*)v7, a2);
+                            FavoritesManager_AssignHotkey((char*)g_pMagicFavorites, (char*)formKey, a2);
                     } else {
                         char* favoriteExtraList = (char*)InventoryEntryData_GetFavoriteExtraList(arr[2 * index + 1]);
                         if (ExtraDataList_GetHotkeyIndex(favoriteExtraList) == a2)

@@ -6,7 +6,7 @@
 #include "global_names.h"  // global names
 struct Opaque_1408dd5f0_a1;
 struct MemoryManager;
-extern "C" void CombatPath_ReleaseMembers(void* a1);
+extern "C" void CombatPath_ReleaseMembers(void* self);
 extern "C" void EmptyFunction_ddc40(void*, void*);
 extern "C" void MemoryManager_Deallocate_de6a0(MemoryManager* self, void* p, bool aligned);
 extern "C" MemoryManager DAT_14369a810;

@@ -29,21 +29,22 @@ extern "C" void** GASObject_ctor_10f50(void** self, char* ctx);  // 140d10f50
 extern "C" GASObject* GASGlobalContext_GetActualPrototype(void* a, void* b, unsigned int c);  // 140d27540
 extern "C" void GASMovieClipObject_Set_proto(void* self, void* src, void* r8);  // 140d672c0
 
-extern "C" void* sub_140d5d800(GASMovieClipObject* a1, void** a2) {
-    GASEnvironment* p = (GASEnvironment*)a2;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_140d5d800(GASMovieClipObject* a1, void** environment /* src: GUESS (medium) */) {
+    GASEnvironment* p = (GASEnvironment*)environment;
     Struct_140d16ab0* f0 = (Struct_140d16ab0*)(*(int64_t*)&p->StringContext_pContext);
     void* o = f0->unk520;
     void* result = (*(void* (**)(void*, unsigned int, unsigned int))(*(char**)o + 0x50))(o, 0x78u, 0u);
     Struct_140d5d800_v4* v4 = (Struct_140d5d800_v4*)result;
     if (result) {
-        GASObject_ctor_10f50((void**)v4, (char*)a2);
+        GASObject_ctor_10f50((void**)v4, (char*)environment);
         v4->__vftable = DAT_141a2bf30;
         v4->objectInterfaceVtable = DAT_141a2bf78;
         v4->unk68 = 0;
         v4->unk70 = 0;
         v4->unk72 = 0;
-        GASObject* v5 = GASGlobalContext_GetActualPrototype((void*)(*(int64_t*)&p->StringContext_pContext), a2, 6u);
-        GASMovieClipObject_Set_proto(&v4->objectInterfaceVtable, &p->StringContext_pContext, v5);
+        GASObject* protoObj = GASGlobalContext_GetActualPrototype((void*)(*(int64_t*)&p->StringContext_pContext), environment, 6u);
+        GASMovieClipObject_Set_proto(&v4->objectInterfaceVtable, &p->StringContext_pContext, protoObj);
         return v4;
     }
     return result;

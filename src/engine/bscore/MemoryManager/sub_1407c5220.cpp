@@ -99,15 +99,15 @@ extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
-extern "C" float BGSWorldLocation_GetDistanceSquared(void* a1, void* a2);  // 1402a0ef0
+extern "C" float BGSWorldLocation_GetDistanceSquared(void* self, void* pos2);  // 1402a0ef0
 extern "C" unsigned* TESObjectREFR_GetWorldLocation(char* self, unsigned* out);  // 1402f0b70
-extern "C" void Actor_CalculateDetectionFormula(char* a1, char* a2, unsigned int* a3, bool* a4, bool* a5, int* a6, NiPoint3* a7, float* a8, float* a9, float* a10);  // 1406a33b0
-extern "C" long long ActorKnowledge_UpdateDetectionState(char* a1, volatile long* a2);  // 1407c3fc0
+extern "C" void Actor_CalculateDetectionFormula(char* self, char* target, unsigned int* outResult, bool* outInFront, bool* outHasLOS, int* outLosVal, NiPoint3* outPos, float* a8, float* a9, float* a10);  // 1406a33b0
+extern "C" long long ActorKnowledge_UpdateDetectionState(char* self, volatile long* newState);  // 1407c3fc0
 extern "C" void SiftDownMinHeap(PathingRequestHeap* self, unsigned int idx);  // 1407c61e0
 extern "C" RefObj* DetectionState_ctor(void* mem);  // 1407c6510
-extern "C" void DetectionState_SetState(RefObj* a1, unsigned int a2, unsigned char a3, unsigned char a4, int a5, float* a6, NiPoint3* a7);  // 1407c6600
-extern "C" void DetectionState_Reset(RefObj* a1);  // 1407c66b0
-extern "C" void sub_1407c6760(RefObj* a1, RefObj* a2);
+extern "C" void DetectionState_SetState(RefObj* self, unsigned int detection, unsigned char a3, unsigned char hasPos0, int a5, float* pos0, NiPoint3* pos1);  // 1407c6600
+extern "C" void DetectionState_Reset(RefObj* self);  // 1407c66b0
+extern "C" void sub_1407c6760(RefObj* self, RefObj* src);
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void ScrapHeap_SetKeepPages(char* a);  // 140cdfe00

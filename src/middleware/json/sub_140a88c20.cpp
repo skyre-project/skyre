@@ -34,9 +34,9 @@ struct Struct_140a88c20_a2 {
 static_assert(sizeof(Struct_140a88c20_a2) == 0x20, "Struct_140a88c20_a2 layout");
 }
 extern "C" long long* std_string_assign_0d1b0(long long* self, const void* src, unsigned long long n);  // 14010d1b0
-extern "C" long long Json_Reader_parse_88ca0(void* self, const char* first, const char* last, long long a3, bool a4);  // 140a88ca0
+extern "C" long long Json_Reader_parse_88ca0(void* self, const char* first, const char* last, long long root, bool collectComments);  // 140a88ca0
 
-extern "C" long long sub_140a88c20(Struct_140a88c20_a1* self /* src: GUESS (medium) */, Struct_140a88c20_a2* object /* src: GUESS (low) */, long long a3, bool a4) {
+extern "C" long long sub_140a88c20(Struct_140a88c20_a1* self /* src: GUESS (medium) */, Struct_140a88c20_a2* object /* src: GUESS (low) */, long long root /* src: GUESS (medium) */, bool collectComments /* src: GUESS (medium) */) {
     Struct_140a88c20_v4* unk50 = (Struct_140a88c20_v4*)&self->document;
     if ((char*)object != (char*)unk50) {
         const void* unk00 = object;
@@ -47,5 +47,5 @@ extern "C" long long sub_140a88c20(Struct_140a88c20_a1* self /* src: GUESS (medi
     char* p = (char*)unk50;
     if (unk50->unk18 >= 0x10)
         p = unk50->unk00;
-    return Json_Reader_parse_88ca0(self, p, p + self->unk60, a3, a4);
+    return Json_Reader_parse_88ca0(self, p, p + self->unk60, root, collectComments);
 }

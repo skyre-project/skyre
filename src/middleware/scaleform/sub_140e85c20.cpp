@@ -84,7 +84,7 @@ struct Struct_140e85c20_a1 {
 static_assert(sizeof(Struct_140e85c20_a1) == 0x90, "Struct_140e85c20_a1 layout");
 }
 extern "C" void* GArrayPagedBase_allocatePage_86200(void* a1, unsigned long long a2);  // 140e86200
-extern "C" void G_QuickSortSliced_85140(void*** a1, long long a2, long long a3, unsigned char (*a4)(void*, void*));  // 140e85140
+extern "C" void G_QuickSortSliced_85140(void*** cells, long long start, long long end, unsigned char (*isLess)(void*, void*));  // 140e85140
 extern "C" unsigned char GRasterizer_CompareCells(void* a, void* b);  // 140e862a0
 extern "C" void* crt_memset(void* dst, int c, unsigned long long n);  // 1415a97f8
 extern "C" GMemoryHeap* DAT_143275ae0;
@@ -104,6 +104,7 @@ inline Cell* CellAt(char* a1, unsigned long long i) {
 }
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140e85c20(Struct_140e85c20_a1* self) {
     if (self->unk78 | self->CurrCell_Area) {
         unsigned long long unk20 = self->Cells_Size;
@@ -115,29 +116,29 @@ extern "C" char sub_140e85c20(Struct_140e85c20_a1* self) {
         *(Cell*)&((Struct_140e85c20_pageIndex_el*)(((char**)self->unk38)[pageIndex]))[(unsigned char)unk20].unk00[0] = *(Cell*)&self->CurrCell_x;
         ++self->Cells_Size;
     }
-    unsigned long long v4 = self->Cells_Size;
+    unsigned long long cellsSize = self->Cells_Size;
     unsigned int index = 0;
     self->CurrCell_x = 0x7FFFFFFF;
     *(unsigned long long*)((Struct_140e85c20_a1_2*)self)->unk74 = 0x7FFFFFFF;
     self->CurrCell_Area = 0;
-    if (!v4) return 0;
+    if (!cellsSize) return 0;
     if (self->SortedYs_Size) return 1;
 
-    if (v4 > self->SortedCells_Capacity) {
+    if (cellsSize > self->SortedCells_Capacity) {
         void* heap = GMemory_pGlobalHeap;
         ((FreeFn)(*(void***)heap)[0x60 / 8])(heap, self->SortedCells_Data);
-        self->SortedCells_Capacity = v4 + 0x100;
+        self->SortedCells_Capacity = cellsSize + 0x100;
         void* unk40;
-        if (v4 + 0x100 == 0) {
+        if (cellsSize + 0x100 == 0) {
             unk40 = 0;
         } else {
             int flags = 0x86;
             heap = GMemory_pGlobalHeap;
-            unk40 = ((AllocFn)(*(void***)heap)[0x70 / 8])(heap, &self->SortedCells_Data, 8 * (v4 + 0x100), &flags);
+            unk40 = ((AllocFn)(*(void***)heap)[0x70 / 8])(heap, &self->SortedCells_Data, 8 * (cellsSize + 0x100), &flags);
         }
         self->SortedCells_Data = unk40;
     }
-    self->SortedCells_Size = v4;
+    self->SortedCells_Size = cellsSize;
 
     unsigned long long rowCount = (unsigned long long)(long long)(self->MaxY - self->MinY + 1);
     void* unk58;
@@ -209,10 +210,10 @@ extern "C" char sub_140e85c20(Struct_140e85c20_a1* self) {
             if ((unsigned int)v26) {
                 unsigned long long firstCell = *(unsigned int*)&((Struct_140e85c20_rowTable_el*)sortedRows)[sortedRow].unk00;
                 char* unk40 = (char*)self->SortedCells_Data;
-                void* v29[2];
-                v29[0] = (char*)&((Struct_140e85c20_unk40_el*)unk40)[firstCell];
-                v29[1] = (void*)v26;
-                G_QuickSortSliced_85140((void***)v29, 0, (long long)(unsigned int)v26, GRasterizer_CompareCells);
+                void* cells[2];
+                cells[0] = (char*)&((Struct_140e85c20_unk40_el*)unk40)[firstCell];
+                cells[1] = (void*)v26;
+                G_QuickSortSliced_85140((void***)cells, 0, (long long)(unsigned int)v26, GRasterizer_CompareCells);
             }
             sortedRow = ++index;
         } while ((unsigned long long)index < self->SortedYs_Size);

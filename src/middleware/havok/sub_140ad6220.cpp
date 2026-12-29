@@ -10,7 +10,7 @@ extern "C" char DAT_1420bce08[];  // hkContainerHeapAllocator::s_alloc
 
 extern "C" void hkMatrixNm_setSize(void* mat, long long rows, long long cols);  // 140bf8230: hkMatrixNm::setSize
 extern "C" int hkMatrixNm_invert(void* mat);  // 140bf73a0: hkMatrixNm::invert (0 = success)
-extern "C" void hkbFootIkDriver_calcCentroid(void* a1, const __m128* points, int count, __m128* centroid);  // 140ad6ba0
+extern "C" void hkbFootIkDriver_calcCentroid(void* character, const __m128* points, int count, __m128* centroid);  // 140ad6ba0
 
 namespace {
 struct MatrixNm {  // hkMatrixNm: hkArray<hkVector4> elements (column-major, columns padded to 4 rows)
@@ -51,7 +51,7 @@ __forceinline void FreeElements(MatrixNm& m) {
 }
 
 struct Opaque_140ad6220_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" bool sub_140ad6220(Opaque_140ad6220_a1* a1, const __m128* points, int count, __m128* refNormal, __m128* outNormal) {
+extern "C" bool sub_140ad6220(Opaque_140ad6220_a1* character /* src: GUESS (medium) */, const __m128* points, int count, __m128* refNormal, __m128* outNormal) {
     alignas(16) __m128 tmp = kVec4_Zero_copy2;  // rsp+0x30, later the centroid
     __m128 n = *refNormal;
     float nx = refNormal->m128_f32[0];
@@ -70,7 +70,7 @@ extern "C" bool sub_140ad6220(Opaque_140ad6220_a1* a1, const __m128* points, int
     float sumH = 0.0f, sumHU = 0.0f, sumHV = 0.0f;
     hkMatrixNm_setSize(&mat, 3, 3);
     mat.data[((mat.numRows + 3) >> 2) * 8 + 2] = count;
-    hkbFootIkDriver_calcCentroid(a1, points, count, &tmp);
+    hkbFootIkDriver_calcCentroid(character, points, count, &tmp);
 
     long long left = count;
     if (left > 0) {

@@ -148,6 +148,7 @@ struct Ent {
 }
 
 struct Opaque_1410d8690_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1410d8690(Struct_140b89660* a1, Opaque_1410d8690_a2* a2, Arr* a3v, int* a4, int a5, char** a6, Arr* a7, Arr* a8) {
     Ent*& a3data = *(Ent**)a3v;
     hkMemoryRouter* lifo = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
@@ -188,9 +189,9 @@ extern "C" void sub_1410d8690(Struct_140b89660* a1, Opaque_1410d8690_a2* a2, Arr
                 Struct_1410d8690_v41* v41 = (Struct_1410d8690_v41*)((char**)((Struct_1410d8690_p_h*)p)->unk08)[idx];
                 bool doSwap = true;
                 if ((*(unsigned char*)(v41->unkFC + *(char**)a6) & 4) == 0) {
-                    __declspec(align(16)) char v42[0x100 * 4];
-                    int cnt = hkSolveGetToiViolatingConstraintVelocity(a1->unk08, e->b, a1->unk18, 0x100, v42);
-                    if (sub_1410d8a10(((Struct_1410d8690_unk00*)a1->unk00)->unk08, e, v42, cnt, a2) == -1) {
+                    __declspec(align(16)) char velocities[0x100 * 4];
+                    int cnt = hkSolveGetToiViolatingConstraintVelocity(a1->unk08, e->b, a1->unk18, 0x100, velocities);
+                    if (sub_1410d8a10(((Struct_1410d8690_unk00*)a1->unk00)->unk08, e, velocities, cnt, a2) == -1) {
                         doSwap = false;
                     } else {
                         *(unsigned char*)(v41->unkFC + *(char**)a6) |= 4;

@@ -156,7 +156,7 @@ struct OutEntry {
 
 }  // namespace
 
-extern "C" void sub_140ad42b0(Struct_140ad42b0* a1, void** a2, void* a3) {
+extern "C" void sub_140ad42b0(Struct_140ad42b0* a1, void** a2, void* skeleton /* src: GUESS (low) */) {
     Struct_140ad5030* root = (Struct_140ad5030*)*a2;
     float scale = ((Struct_140ad42b0_unk88*)root->unk88)->unk20;
     float mul = 1.0f;
@@ -187,7 +187,7 @@ extern "C" void sub_140ad42b0(Struct_140ad42b0* a1, void** a2, void* a3) {
             cinfo.idx2 = i2;
 
             if (i0 >= 0 && i1 >= 0 && i2 >= 0) {
-                cinfo.field_00 = a3;
+                cinfo.field_00 = skeleton;
                 cinfo.vec_10 = *(__m128*)&((Struct_140ad42b0_elems*)((char*)desc->elems + inOff))->unk10[0];
                 __m128 v20 = *(__m128*)&((Struct_140ad42b0_elems*)((char*)desc->elems + inOff))->unk20[0];
                 cinfo.vec_20 = v20;

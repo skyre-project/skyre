@@ -165,12 +165,12 @@ extern "C" void hkMatrix3f_setMulMat3Mat3(__m128* out3, const __m128* rotation, 
 extern "C" void hkVector4_setRotatedDir(__m128* out, const __m128* transform, const __m128* v);  // 140aa7180
 extern "C" void hkMatrix3_TransformVector(__m128* out, const __m128* rows3, const __m128* v);  // 140aa7140
 extern "C" void hkMatrix3_setCrossSkewSymmetric(__m128* out3, const __m128* v);  // 140aaab20
-extern "C" void hkMatrix3_setMulInverse(__m128* out3, const __m128* a3, const __m128* b3);  // 140aaaeb0
+extern "C" void hkMatrix3_setMulInverse(__m128* out3, const __m128* matrixA, const __m128* b3);  // 140aaaeb0
 extern "C" void hkMatrix3_mul_ab1e0(__m128* rows3, const __m128* scale);  // 140aab1e0
 extern "C" void hkBallSocketConstraintBuildJacobian(void* atom, void* ctx, __m128* baseA, __m128* baseB, __m128* a5, __m128* a6,
                                                     void* a7, __m128* a8, uint8_t** out);
 extern "C" void buildLinearJacobian_23430(void* in, void* ctx, uint8_t** out);  // 140c23430
-extern "C" void buildLinearJacobian_235f0(void* in, void* ctx, uint8_t** out, float a4);  // 140c235f0
+extern "C" void buildLinearJacobian_235f0(void* in, void* ctx, uint8_t** out, float distance);  // 140c235f0
 extern "C" void sub_140c238a0(void* in, void* ctx, uint8_t** out);
 extern "C" void hk1dAngularBilateralConstraintBuildJacobian(void* in, void* ctx, uint8_t** out);  // 140c23a40
 extern "C" void hkBilateralConstraintBuildJacobian(void* in, void* ctx, uint8_t** out);  // 140c23b50
@@ -179,8 +179,8 @@ extern "C" void hk1dLinearFrictionBuildJacobian(void* in, void* ctx, uint8_t** o
 extern "C" void sub_140c24300(__m128* a, __m128* b, uint8_t** out);
 extern "C" void CommandBuffer_EmitVec4IntEntry(__m128* a, int b, uint8_t** out);  // 140c24340
 extern "C" void sub_140c24370(__m128* a, __m128* b, uint8_t** out);
-extern "C" void hkSimpleContactConstraintDataBuildJacobian(void* atom, void* ctx, char a3, uint8_t** out);  // 140c243c0
-extern "C" void sub_140c251b0(void* a1);
+extern "C" void hkSimpleContactConstraintDataBuildJacobian(void* atom, void* ctx, char withBodies, uint8_t** out);  // 140c243c0
+extern "C" void sub_140c251b0(void* self);
 extern "C" void hkpConstraintMotor_calcMotorData(void* motor, void* in, float* out);  // 140c25bc0
 extern "C" void sub_140c25d90(__m128* axis, __m128* pivot, void* ctx, uint8_t* schema, void* outInfo);
 extern "C" void hk1dLinearVelocityMotorCommitJacobian(float* motorOut, void* ctx, uint8_t* schema, uint8_t** out);  // 140c25ec0

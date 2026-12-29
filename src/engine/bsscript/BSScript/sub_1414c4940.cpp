@@ -66,12 +66,12 @@ static_assert(sizeof(Struct_1414c4940_promotedOut) == 0x10, "Struct_1414c4940_pr
 
 extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstSize, const void* src, unsigned long long count);  // 14010c240
 extern "C" void BSScript_Object_ReleaseHeld(void* pp) noexcept;  // 140383b70
-extern "C" void BSScript_Object_ReleaseAndFree(BSScript__Object* a1);  // 140385410
+extern "C" void BSScript_Object_ReleaseAndFree(BSScript__Object* self);  // 140385410
 extern "C" unsigned int BSScript_Object_IncRef(BSScript__Object* p);  // 14148eeb0
-extern "C" unsigned long long sub_1414c97c0(void* a1, void* a2, unsigned int a3);
-extern "C" void BTreeNode_CopyEntryRange(void* a1, unsigned int a2, void* a3, unsigned int a4, unsigned int a5);  // 1414ca7c0
+extern "C" unsigned long long sub_1414c97c0(void* dest, void* table, unsigned int index);
+extern "C" void BTreeNode_CopyEntryRange(void* dst, unsigned int dstIndex, void* src, unsigned int srcIndex, unsigned int count);  // 1414ca7c0
 extern "C" BTreeNode* BTreeNodePool_AllocateNode(void* a1);  // 1414ca890
-extern "C" void BTreeNode_ShiftElementsUp(void* a1, unsigned int a2, int a3);  // 1414cd7e0
+extern "C" void BTreeNode_ShiftElementsUp(void* base, unsigned int startIndex, int endIndex);  // 1414cd7e0
 
 namespace {
 struct SplitPair {

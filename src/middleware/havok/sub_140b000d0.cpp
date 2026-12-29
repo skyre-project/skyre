@@ -6,7 +6,7 @@
 #include <windows.h>
 #include "global_names.h"  // global names
 
-extern "C" void** hkbCharacterSetup_dtor_ffd40(hkbCharacterSetup* a1);  // 140affd40
+extern "C" void** hkbCharacterSetup_dtor_ffd40(hkbCharacterSetup* self);  // 140affd40
 extern "C" void crt_global_delete();  // 141177a80
 extern "C" DWORD DAT_14325a844;
 

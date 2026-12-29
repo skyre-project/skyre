@@ -80,11 +80,11 @@ struct Lifo {
 
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(Lifo* self, int n0);  // 140aa31a0
 extern "C" void hkLifoAllocator_slowBlockFree(Lifo* self, void* p, int n0);  // 140aa3430
-extern "C" __m128* hkbContext_getWorldUpWS(void* a1);  // 140acaea0
+extern "C" __m128* hkbContext_getWorldUpWS(void* self);  // 140acaea0
 extern "C" void sub_140acb120();
-extern "C" uint8_t hkbFootIkDriver_fitPlaneToPoints(int64_t a1, __m128* a2, int a3, __m128* a4, __m128* a5, __m128* a6);  // 140ad68f0
+extern "C" uint8_t hkbFootIkDriver_fitPlaneToPoints(int64_t character, __m128* a2, int sampleCount, __m128* a4, __m128* a5, __m128* a6);  // 140ad68f0
 extern "C" void hkbFootIkDriver_computeAxis(float a1, __m128* a2, __m128* a3);  // 140ad6d00
-extern "C" void* hkbCharacter_getRaycastInterface(int64_t a1);  // 140ad7f70
+extern "C" void* hkbCharacter_getRaycastInterface(int64_t self);  // 140ad7f70
 
 extern "C" __m128 DAT_141829450;
 extern "C" __m128 DAT_1419ba520;

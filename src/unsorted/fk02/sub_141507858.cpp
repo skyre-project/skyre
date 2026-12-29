@@ -2,7 +2,7 @@
 #include "types/BSImagespaceShaderISTemporalAA_UI.h"
 #include "types/NiBoneMatrixSetterI.h"
 struct BSImagespaceShaderISTemporalAA_UI;
-extern "C" BSImagespaceShaderISTemporalAA_UI* BSImagespaceShaderISTemporalAA_UI_dtor(BSImagespaceShaderISTemporalAA_UI* a1, char a2);  // 141509150
+extern "C" BSImagespaceShaderISTemporalAA_UI* BSImagespaceShaderISTemporalAA_UI_dtor(BSImagespaceShaderISTemporalAA_UI* self, char deleteFlags);  // 141509150
 
 // sub_141507858: adjuster thunk (-0x10) forwarding to sub_141509150
 extern "C" BSImagespaceShaderISTemporalAA_UI* sub_141507858(NiBoneMatrixSetterI* subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {

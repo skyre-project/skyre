@@ -94,8 +94,8 @@ struct M128DU {
     }
 };
 
-extern "C" long long NiMatrix4_SetIdentity(char* a1);  // 140d02350
-extern "C" long long GFxMatrix2D_SetIdentity(unsigned long long* a1);  // 140d03aa0
+extern "C" long long NiMatrix4_SetIdentity(char* matrix);  // 140d02350
+extern "C" long long GFxMatrix2D_SetIdentity(unsigned long long* matrix);  // 140d03aa0
 extern "C" char* sub_141187220(char* a, char* b);
 extern "C" void GArrayDataBase_GRendererD3D1x_RTState_Reserve(void** a1, void* a2, unsigned long long a3);  // 14118f550
 

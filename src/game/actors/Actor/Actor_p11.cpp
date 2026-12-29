@@ -585,7 +585,7 @@ extern "C" void NiCloningProcess_TableType_NiObject_NiObject_dtor(char* self) no
 extern "C" void BSTArrayBase_ClearAndDeallocate(char* self);  // 14020aea0
 extern "C" float* NiTransform_times(float* A, float* out, float* B);  // 1403059a0
 extern "C" char* TESRace_GetBodyPartData(char* a);  // 1403e6250
-extern "C" void NiTransform_Invert_bdfd0(float* a1, float* a2);  // 1406bdfd0
+extern "C" void NiTransform_Invert_bdfd0(float* self, float* inverse);  // 1406bdfd0
 extern "C" Struct_1401d36e0* Explosion_SpawnExplosion(LaunchData* d);  // 1407e42b0
 extern "C" long long BSFixedString_length(char* const* self);  // 140eb1380
 extern "C" NiAVObject* NiObject_Clone_dc920(void* self, void* x);  // 140edc920
@@ -641,9 +641,9 @@ extern "C" void NiPoint3_Unitize(float* v);  // 1402b6540
 extern "C" Node1402fa190* bhkCollisionObject_func(bhkCollisionObject* self);
 extern "C" long long TESHavokUtilities_AddVelocity(NiObject* a, float* p, bool flag);  // 140404e40
 extern "C" void TESHavokUtilities_AddAngularVelocity(void* a, float* p, bool flag);  // 140404f90
-extern "C" void Actor_SpawnExplosionSpecialDebris3D(Actor* a1, unsigned a2, char* a3, char** a4, char a5);  // 140697870
-extern "C" unsigned long long ClearNodeFlagRecursive_b8be0(NiAVObject* p1, void* p2);  // 1406b8be0
-extern "C" void AIProcess_Update3DModel_Impl(long long param_1, long long* param_2);  // 1406f6720
+extern "C" void Actor_SpawnExplosionSpecialDebris3D(Actor* self, unsigned a2, char* a3, char** a4, char cheapFlag);  // 140697870
+extern "C" unsigned long long ClearNodeFlagRecursive_b8be0(NiAVObject* self, void* p2);  // 1406b8be0
+extern "C" void AIProcess_Update3DModel_Impl(long long self, long long* actor);  // 1406f6720
 extern "C" unsigned char AIProcess_Test3DUpdateFlags(char* a, unsigned int b);  // 140724660
 extern "C" void AIProcess_StoreDismemberedLimbNode(AIProcess* a, unsigned int b, NiNode* c);  // 1407273d0
 extern "C" NiNode* AIProcess_GetDamageNode(AIProcess* a, unsigned int b);  // 140727420
@@ -936,7 +936,7 @@ struct Struct_14069d120_ownerData {
 };
 static_assert(sizeof(Struct_14069d120_ownerData) == 0x58, "Struct_14069d120_ownerData layout");
 }
-extern "C" void Actor_ClearCachedFactionFightReaction_9cf00(Actor* param_1, char param_2, long long param_3, long long param_4);  // 14069cf00
+extern "C" void Actor_ClearCachedFactionFightReaction_9cf00(Actor* self, char updateActors, long long param_3, long long param_4);  // 14069cf00
 namespace {
 // Struct_14069d1f0_refBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14069d1f0_refBase {
@@ -1257,7 +1257,7 @@ struct Struct_1406a1020_target {
 static_assert(sizeof(Struct_1406a1020_target) == 0x48, "Struct_1406a1020_target layout");
 }
 extern "C" long long BSFadeNode_GetFurnitureMarkerAt(BSFadeNode* obj, unsigned idx);  // 14026eb30
-extern "C" int sub_14026f100(TESFurniture* a1, char* a2, int a3);
+extern "C" int sub_14026f100(TESFurniture* self, char* form, int key);
 namespace {
 // Struct_1406a1470_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406a1470_target {

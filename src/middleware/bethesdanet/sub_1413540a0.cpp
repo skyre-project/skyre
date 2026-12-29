@@ -69,12 +69,12 @@ extern "C" char* bnet_Url_ctor(char* self, const char* path);  // 1413e5980: URL
 extern "C" void bnet_Url_AppendPath(char* self, const char* s);  // 1413e5f70
 extern "C" void bnet_Url_AppendParameter(void* a, void* unused, void* c);  // 1413e5fe0
 extern "C" void AddLanguageHeader(void* self, SP sp);  // 1413d40c0
-extern "C" void sub_141353b50(void* self, unsigned edx, void* r8, int r9, void* a5, bool a6, bool a7);
+extern "C" void sub_141353b50(void* self, unsigned edx, void* r8, int r9, void* callback, bool unk3, bool unk4);
 extern "C" char DAT_141af4070[];
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
-extern "C" void** sub_1413540a0(void** self, void** a2, Struct_1413540a0_a3* object /* src: GUESS (low) */, const wchar_t* contentType /* src: GUESS (medium) */) {
+extern "C" void** sub_1413540a0(void** self, void** session /* src: GUESS (low) */, Struct_1413540a0_a3* object /* src: GUESS (low) */, const wchar_t* contentType /* src: GUESS (medium) */) {
     unsigned long long frame[0x218];
     char* element = (char*)&frame[16];
     frame[13] = 0xFFFFFFFFFFFFFFFEULL;
@@ -108,12 +108,12 @@ extern "C" void** sub_1413540a0(void** self, void** a2, Struct_1413540a0_a3* obj
     SP v17;
     v17.p = 0;
     v17.rc = 0;
-    Struct_1413540a0_r* r = (Struct_1413540a0_r*)a2[1];
+    Struct_1413540a0_r* r = (Struct_1413540a0_r*)session[1];
     if (r) {
         _InterlockedIncrement((volatile long*)&r->unk08);
-        r = (Struct_1413540a0_r*)a2[1];
+        r = (Struct_1413540a0_r*)session[1];
     }
-    v17.p = a2[0];
+    v17.p = session[0];
     v17.rc = (volatile long*)r;
     bnet_Request_AddSessionToken(self, v17, true);
 
@@ -121,17 +121,17 @@ extern "C" void** sub_1413540a0(void** self, void** a2, Struct_1413540a0_a3* obj
         SP copy;
         copy.p = 0;
         copy.rc = 0;
-        Struct_1413540a0_r2* r2 = (Struct_1413540a0_r2*)a2[1];
+        Struct_1413540a0_r2* r2 = (Struct_1413540a0_r2*)session[1];
         if (r2) {
             _InterlockedIncrement((volatile long*)&r2->unk08);
-            r2 = (Struct_1413540a0_r2*)a2[1];
+            r2 = (Struct_1413540a0_r2*)session[1];
         }
-        copy.p = a2[0];
+        copy.p = session[0];
         copy.rc = (volatile long*)r2;
         AddLanguageHeader(self, copy);
     }
 
-    Struct_1413540a0_v14* controlBlock = (Struct_1413540a0_v14*)a2[1];
+    Struct_1413540a0_v14* controlBlock = (Struct_1413540a0_v14*)session[1];
     if (controlBlock) {
         if (_InterlockedExchangeAdd((volatile long*)&controlBlock->unk08, -1) == 1) {
             (*(void (**)(void*))(controlBlock->unk00))(controlBlock);

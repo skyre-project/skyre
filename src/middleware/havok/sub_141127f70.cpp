@@ -79,6 +79,7 @@ extern "C" void hkpAutoRayBundle_buildBundlesForOctant(int, void*, void*, int, f
 extern "C" long long hkJobQueue_finishJobAndGetNextJob(void*, void*, void*, int);  // 140bf9980
 
 struct Opaque_141127f70_p;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_141127f70(Opaque_141127f70_p* p, Struct_141127f70_a2* a2) {
     Struct_141127f70_value* value = (Struct_141127f70_value*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_141127f70_cur* cur = (Struct_141127f70_cur*)value->unk08;
@@ -92,9 +93,9 @@ extern "C" long long sub_141127f70(Opaque_141127f70_p* p, Struct_141127f70_a2* a
     float X = a2->unk54;
     a2->unk70 = 0;
     a2->unk80 = 0;
-    void* v9 = a2->unk30;
-    if (v9)
-        hkpAutoRayBundle_buildBundlesFromIndices(v9, a2->unk3C, a2->unk40, a2->unk48,
+    void* rayIndices = a2->unk30;
+    if (rayIndices)
+        hkpAutoRayBundle_buildBundlesFromIndices(rayIndices, a2->unk3C, a2->unk40, a2->unk48,
                                                  a2->unk50, X, x7, a2->unk60, a2->unk68,
                                                  &a2->unk70, a2->unk78, &a2->unk80);
     else

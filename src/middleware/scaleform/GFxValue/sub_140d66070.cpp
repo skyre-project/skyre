@@ -4,7 +4,7 @@
 #include "types/GFxMovieRoot.h"
 extern "C" void GFxSprite_SetMaskOwner(GFxSprite* a, void* b);  // 140d66180
 extern "C" void GRefCountNTSImpl_Release(void* a);  // 140cf3270
-extern "C" GFxMovieRoot* sub_140d66070(GFxSprite* a1, GFxSprite* a2);
+extern "C" GFxMovieRoot* sub_140d66070(GFxSprite* self, GFxSprite* ch);
 
 extern "C" GFxMovieRoot* sub_140d66070(GFxSprite* self, GFxSprite* ch) {
     if (self->pMaskCharacter) {

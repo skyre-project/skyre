@@ -127,8 +127,8 @@ struct IAllocatorFunctor {
 extern "C" int crt_memmove_s_0c1d0(void* dest, size_t destSize, const void* src, size_t count);  // 14010c1d0
 extern "C" void crt_memcpy_s_0c240(void* dst, size_t dstSize, const void* src, size_t count);  // 14010c240
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
-extern "C" void BSTArray_ReleaseRefEntries(void* a1, bool a2);  // 140575d80
-extern "C" void* std_shared_ptr_assign_8eec0(void** a1, void** a2);  // 14058eec0
+extern "C" void BSTArray_ReleaseRefEntries(void* self, bool a2);  // 140575d80
+extern "C" void* std_shared_ptr_assign_8eec0(void** dest, void** src);  // 14058eec0
 extern "C" int* BSPlatform_ContentId_assign(int* dst, int* src);  // 14058ef50
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void MemoryManager_Deallocate_de6a0(MemoryManager* self, void* p, bool aligned);  // 140cde6a0

@@ -38,7 +38,8 @@ extern "C" void* loadPackfile(void* a, void* b, void* c, void* d, int e);  // 14
 struct Opaque_140c2c3f0_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_140c2c3f0_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_140c2c3f0_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" void* sub_140c2c3f0(Opaque_140c2c3f0_a1* object /* src: GUESS (low) */, Opaque_140c2c3f0_a2* a2, Opaque_140c2c3f0_a3* errorOut /* src: GUESS (medium) */, hkClassNameRegistry* classReg /* name src: FO4_PDB */ /* src: FO4_PDB */, long long typeReg /* name src: FO4_PDB */, int options /* name src: FO4_PDB */) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_140c2c3f0(Opaque_140c2c3f0_a1* object /* src: GUESS (low) */, Opaque_140c2c3f0_a2* details /* src: GUESS (medium) */, Opaque_140c2c3f0_a3* errorOut /* src: GUESS (medium) */, hkClassNameRegistry* classReg /* name src: FO4_PDB */ /* src: FO4_PDB */, long long typeReg /* name src: FO4_PDB */, int options /* name src: FO4_PDB */) {
     struct Reg {
         void* vt;
         int f;
@@ -60,12 +61,12 @@ extern "C" void* sub_140c2c3f0(Opaque_140c2c3f0_a1* object /* src: GUESS (low) *
     hkCachedHashMap_isValid((char*)&savedTypeReg->unk10, (char*)&typeReg, v11);
     while ((char)typeReg) {
         char* typeValue = hkCachedHashMap_getValue((char*)&savedTypeReg->unk10, v11);
-        char* v13 = hkCachedHashMap_getKey((char*)&savedTypeReg->unk10, v11);
-        hkCachedHashMap_insert_b5b10((Tab140ab5b10*)&tab, v13, typeValue);
+        char* key = hkCachedHashMap_getKey((char*)&savedTypeReg->unk10, v11);
+        hkCachedHashMap_insert_b5b10((Tab140ab5b10*)&tab, key, typeValue);
         v11 = hkCachedHashMap_hkStringMapOperations_getNext((char*)&savedTypeReg->unk10, v11);
         hkCachedHashMap_isValid((char*)&savedTypeReg->unk10, (char*)&typeReg, v11);
     }
-    void* packfileData = loadPackfile(object, a2, errorOut, &reg, options);
+    void* packfileData = loadPackfile(object, details, errorOut, &reg, options);
     if (packfileData) {
         hkDataWorldNative_ctor(worldStorage, 0);
         SetReferencedObject_At0x10(worldStorage, classReg);

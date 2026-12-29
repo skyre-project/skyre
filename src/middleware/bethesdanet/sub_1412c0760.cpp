@@ -87,12 +87,12 @@ struct AllocFunctor : IAllocatorFunctor {
 
 }  // namespace
 
-extern "C" uint64_t* sub_1412c0760(Struct_1412c0760_a1* self /* src: GUESS (medium) */, uint64_t* object /* src: GUESS (low) */, FuncStorage* a3) {
-    ArgFuncGuard guard{a3};
+extern "C" uint64_t* sub_1412c0760(Struct_1412c0760_a1* self /* src: GUESS (medium) */, uint64_t* object /* src: GUESS (low) */, FuncStorage* func /* src: GUESS (low) */) {
+    ArgFuncGuard guard{func};
 
     FuncStorage v24;
     v24.impl = nullptr;
-    void* c = a3->impl;
+    void* c = func->impl;
     if (c) {
         v24.impl = (*(void* (**)(void*, FuncStorage*))(*(uint64_t*)c))(c, &v24);
     }

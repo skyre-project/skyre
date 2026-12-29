@@ -22,9 +22,10 @@ extern "C" void* RTDynamicCast_a97da(void* obj, long offset, void* src, void* ds
 extern "C" char DAT_14217baf8[];
 extern "C" char DAT_14217e940[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_1412ca950(char* unusedArg /* src: GUESS (low) */, unsigned long long* a2) {
     unsigned long long v7 = a2[0];
-    unsigned long long v8 = a2[2];
+    unsigned long long key = a2[2];
     int k[2];
     k[0] = ((int*)a2)[6];
     k[1] = ((int*)a2)[7];
@@ -40,12 +41,12 @@ extern "C" long long sub_1412ca950(char* unusedArg /* src: GUESS (low) */, unsig
     FixedString_511_FixedString_Move(firstText, (char*)(a2 + 4));
     FixedString_511_FixedString_Move(secondText, (char*)(a2 + 0x46));
     statusCode = a2[0x88];
-    ((void (*)(unsigned long long, unsigned long long, int*))BSPlatform_LogOperationResult_Stripped)(v7, v8, k);
+    ((void (*)(unsigned long long, unsigned long long, int*))BSPlatform_LogOperationResult_Stripped)(v7, key, k);
     void* result = BSPlatform_BSAsyncRequestMap_Find(v7);
     if (result) {
         Struct_1412ca950_v4* typedRequest = (Struct_1412ca950_v4*)RTDynamicCast_a97da(result, 0, BSPlatform_BSAsyncRequestBase_TypeDescriptor, BSAsyncRequest_u64_TypeDescriptor, 0);
         if (typedRequest) {
-            int status = BSPlatform_GetBNetResultFromError(v8);
+            int status = BSPlatform_GetBNetResultFromError(key);
             char* unk80 = typedRequest->unk80;
             if (unk80) {
                 unsigned long long copy = v7;

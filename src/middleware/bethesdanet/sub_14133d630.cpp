@@ -25,7 +25,7 @@ extern "C" void BSPlatform_LogOperationResult_Stripped(long long req, long long 
 extern "C" long long BSPlatform_BSAsyncRequestMap_Find(long long req);  // 1412b2b60
 extern "C" long long BSPlatform_BSAsyncRequestMap_Remove(long long req);  // 1412b2ef0
 extern "C" void* RTDynamicCast_a97da(void* p, long v, void* from, void* to, int isRef);  // 1415a97da
-extern "C" int BSPlatform_GetBNetResultFromError(long long a5);  // 1412b4840
+extern "C" int BSPlatform_GetBNetResultFromError(long long key);  // 1412b4840
 extern "C" void BSTArrayHeapAllocator_ctor(void* arr);  // 140ce0cb0
 extern "C" void BSTArrayHeapAllocator_dtor(void* arr);  // 140ce0f30
 extern "C" void BSTArrayBase_ctor(void* cnt);  // 140ce0970
@@ -70,13 +70,14 @@ struct Range {
 };
 }
 
-extern "C" long long sub_14133d630(char a1, char a2, long long a3, long long a4, long long a5, long long a6) {
-    BSPlatform_LogOperationResult_Stripped(a3, a5, a6);
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_14133d630(char a1, char a2, long long a3, long long a4, long long key /* src: GUESS (medium) */, long long a6) {
+    BSPlatform_LogOperationResult_Stripped(a3, key, a6);
     long long result = BSPlatform_BSAsyncRequestMap_Find(a3);
     if (result) {
         long long* req = (long long*)RTDynamicCast_a97da((void*)result, 0, BSPlatform_BSAsyncRequestBase_TypeDescriptor, BSAsyncRequest_u64_BSUserContentArray_TypeDescriptor, 0);
         if (req) {
-            int v10 = BSPlatform_GetBNetResultFromError(a5);
+            int bNetResultFromError = BSPlatform_GetBNetResultFromError(key);
             // one BSTArray (retail): {data, cap} with the size at +0x10
             struct ArrObj {
                 ArrGuard a;
@@ -84,7 +85,7 @@ extern "C" long long sub_14133d630(char a1, char a2, long long a3, long long a4,
             } arrObj;
             ArrGuard& arr = arrObj.a;
             CntGuard& cnt = arrObj.c;
-            if (!v10 && a4) {
+            if (!bNetResultFromError && a4) {
                 char* v11 = ((Struct_14133d630_a4*)a4)->unk28;
                 if (v11 != v11 + 0x5768 * ((((Struct_14133d630_a4*)a4)->unk30 - (long long)v11) / 0x5768)) {
                     long long* v12 = (long long*)(v11 + 0xD60);
@@ -126,7 +127,7 @@ extern "C" long long sub_14133d630(char a1, char a2, long long a3, long long a4,
             long long v18 = req[0x10];
             if (v18) {
                 long long rq = a3;
-                int code = v10;
+                int code = bNetResultFromError;
                 ((void (*)(long long, int*, long long*, void*))(*(void**)(*(char**)v18 + 0x10)))(v18, &code, &rq, &arr);
             }
             char* e = (char*)arr.data;

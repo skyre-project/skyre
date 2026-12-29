@@ -6,9 +6,9 @@
 
 // Opaque_140da0440_obj: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140da0440_obj;
-extern "C" void GASPrototype_ForEachChild_GC_9fd50(char* a1, char* a2);  // 140d9fd50
-extern "C" long long GASPrototype_ForEachChild_GC_9fc90(char* a1, long long a2);  // 140d9fc90
-extern "C" void GASPrototype_ForEachChild_GC_9fe60(void* a1, long long a2);  // 140d9fe60
+extern "C" void GASPrototype_ForEachChild_GC_9fd50(char* self, char* prcc);  // 140d9fd50
+extern "C" long long GASPrototype_ForEachChild_GC_9fc90(char* self, long long collector);  // 140d9fc90
+extern "C" void GASPrototype_ForEachChild_GC_9fe60(void* a1, long long prcc);  // 140d9fe60
 
 extern "C" void sub_140da0440(Opaque_140da0440_obj* obj /* src: GUESS (low) */, GRefCountCollector_323* arg /* src: GUESS (low) */, int op /* src: GUESS (medium) */) {
     // op selects the handler; any other value is a no-op

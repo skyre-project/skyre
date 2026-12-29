@@ -18,7 +18,7 @@ extern "C" void* DAT_1431dfb70;
 extern "C" unsigned int DAT_14369a278;
 extern "C" char DAT_141838ea8[];
 
-extern "C" int TESObjectREFR_GetGoldAmount(TESObjectREFR* p1);  // 14068be50
+extern "C" int TESObjectREFR_GetGoldAmount(TESObjectREFR* self);  // 14068be50
 extern "C" TESFaction* Actor_GetCrimeTrackingFaction(Actor* actor /* src: GUESS (medium) */);  // 14067ea40
 extern "C" void ConsoleLog_PrintLine(void* a, void* b, ...);  // 14090f1b0
 

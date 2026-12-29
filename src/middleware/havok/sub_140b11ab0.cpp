@@ -10,11 +10,11 @@
 extern "C" unsigned int DAT_14325a844;
 extern "C" long long hkbHandIkModifier_ctor_11300(void* a, void* b);  // 140b11300
 
-extern "C" long long sub_140b11ab0(hkbHandIkModifier* a1) {
+extern "C" long long sub_140b11ab0(hkbHandIkModifier* src /* src: GUESS (medium) */) {
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     unsigned int sz = 0x78;
     hkMemoryAllocator* obj = tls->heap;
     hkbHandIkModifier* v3 = (hkbHandIkModifier*)obj->blockAlloc(sz);
     v3->memSizeAndFlags = 0x78;
-    return hkbHandIkModifier_ctor_11300(v3, a1);
+    return hkbHandIkModifier_ctor_11300(v3, src);
 }

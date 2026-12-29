@@ -43,7 +43,7 @@ extern "C" char AnimationSystemUtils_RetrieveBehaviorGraphDataFrom3D(NiNode* a, 
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void BSFixedString_Release(void);  // 140eb1100
 extern "C" void QueuedFile_QueueMe(char* self);  // 140fc7a60
-extern "C" void IAnimationGraphManagerLoadingTask_ctor_54b90(void* self, void* p, unsigned int a4);  // 140554b90
+extern "C" void IAnimationGraphManagerLoadingTask_ctor_54b90(void* self, void* p, unsigned int want);  // 140554b90
 namespace {
 
 struct TagScope {

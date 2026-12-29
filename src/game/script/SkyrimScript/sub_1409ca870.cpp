@@ -13,8 +13,8 @@ struct Struct_1409ca870_oldVal {
 static_assert(sizeof(Struct_1409ca870_oldVal) == 0x18, "Struct_1409ca870_oldVal layout");
 }
 
-extern "C" void ScatterTable_Clear_cae60(void* a1);  // 1409cae60
-extern "C" void BSTScatterTable_Resize_cbfb0(void* a1);  // 1409cbfb0
+extern "C" void ScatterTable_Clear_cae60(void* self);  // 1409cae60
+extern "C" void BSTScatterTable_Resize_cbfb0(void* self);  // 1409cbfb0
 extern "C" void BSCRC32_CRC_4Bytes(void* out, unsigned long long key);  // 140ce2570
 extern "C" void operator_delete_sized(void* ptr, unsigned long long size);  // 1415a743c
 

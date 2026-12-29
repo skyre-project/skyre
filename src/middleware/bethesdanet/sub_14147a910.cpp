@@ -43,13 +43,13 @@ extern "C" __declspec(dllimport) int __stdcall recv(uint64_t s, char* buf, int l
 extern "C" __declspec(dllimport) int __stdcall WSAGetLastError();
 
 extern "C" void bnet_JobQueueSet_Push_dd9e0(char** self, long long* rec);  // 1412dd9e0
-extern "C" uint64_t ErrorFromWinSock(int64_t a1);  // 1413e3200
-extern "C" void* sub_14147b690(char* a1, unsigned long long a2, unsigned long long a3);
-extern "C" bool bnet_Logger_IsMuted(unsigned int a1, int a2);  // 14128c360
+extern "C" uint64_t ErrorFromWinSock(int64_t error);  // 1413e3200
+extern "C" void* sub_14147b690(char* self, unsigned long long a2, unsigned long long text);
+extern "C" bool bnet_Logger_IsMuted(unsigned int a1, int level);  // 14128c360
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
 extern "C" void bnet_Log_BDK_Network_f8170(void* ctx, const char* fmt, ...);  // 1412f8170
-extern "C" bool bnet_Logger_GoesToReport(int a1, unsigned int a2);  // 14128c1a0
+extern "C" bool bnet_Logger_GoesToReport(int level, unsigned int a2);  // 14128c1a0
 extern "C" void bnet_ReportLog_bdk_network_f81e0(void* ctx, const char* fmt, ...);  // 1412f81e0
 extern "C" long long bnet_Socket_ShutdownAndClose(void* a1);  // 14147bc10
 

@@ -143,17 +143,17 @@ struct Struct_1405297d0_cur {
 };
 static_assert(sizeof(Struct_1405297d0_cur) == 0x18, "Struct_1405297d0_cur layout");
 }
-extern "C" long long sub_14052e970(void* a1);
-extern "C" void* BSTSmartPointerArray_dtor_2ea10(void* a1);  // 14052ea10
-extern "C" long long sub_14052eab0(void* a1);
-extern "C" void sub_14052eb50(void* a1);
-extern "C" void BSTArrayRefs_ReleaseAll(void* a1, char a2);  // 14052f4c0
-extern "C" void BSTArray_ReleaseRefCountedElements_2f550(void* a1, char a2);  // 14052f550
-extern "C" void BSTArray_ReleaseRefCountedElements_2f5e0(void* a1, char a2);  // 14052f5e0
-extern "C" long long NiTPointerMap_RemoveAll_2f8d0(void* a1);  // 14052f8d0
+extern "C" long long sub_14052e970(void* self);
+extern "C" void* BSTSmartPointerArray_dtor_2ea10(void* self);  // 14052ea10
+extern "C" long long sub_14052eab0(void* self);
+extern "C" void sub_14052eb50(void* holder);
+extern "C" void BSTArrayRefs_ReleaseAll(void* array, char a2);  // 14052f4c0
+extern "C" void BSTArray_ReleaseRefCountedElements_2f550(void* arr, char a2);  // 14052f550
+extern "C" void BSTArray_ReleaseRefCountedElements_2f5e0(void* array, char a2);  // 14052f5e0
+extern "C" long long NiTPointerMap_RemoveAll_2f8d0(void* self);  // 14052f8d0
 extern "C" void BSAudioManager_ShutdownGlobalEntries(void* p);  // 1405232d0
 extern "C" void crt_NiFree(const char* a);  // 140eaca30
-extern "C" void BSFixedString_Release(void* a1);  // 140eb1100
+extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" char DAT_1418e5ee0[];
 extern "C" char DAT_1418e5ea0[];
 extern "C" unsigned char DAT_1420d6d78;

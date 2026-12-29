@@ -756,7 +756,7 @@ static_assert(sizeof(Struct_1408030b0_v12) == 0x78, "Struct_1408030b0_v12 layout
 struct Projectile__Manager;
 struct Struct_14017be10;
 struct Struct_140560f80;
-extern "C" void* TESObjectREFR_ctor(void* param_1, void* param_2, void* param_3, void* param_4);  // 1402dd7d0
+extern "C" void* TESObjectREFR_ctor(void* self, void* param_2, void* param_3, void* param_4);  // 1402dd7d0
 extern "C" void Projectile_AddUniqueHandleToHitList(Projectile__Manager* self, TESObjectREFR* ref);  // 1407f7ab0
 extern "C" void Projectile_RequestArt(Projectile* self);  // 140803a10
 extern "C" float NiTransform_MakeIdentity(char* a);  // 140ef5b60
@@ -778,10 +778,10 @@ extern "C" void* vtbl_141943058[];
 extern "C" unsigned DAT_14219e55c;
 extern "C" unsigned char DAT_14207b170;
 extern "C" char* DAT_1431df300;
-extern "C" unsigned long long MagicItem_GetAVEffect(char* param_1);  // 140150aa0
+extern "C" unsigned long long MagicItem_GetAVEffect(char* self);  // 140150aa0
 extern "C" unsigned* CreateRefHandle(unsigned* outHandle, TESObjectREFR* refr);  // 14017e640
 extern "C" unsigned int TESForm_SetInitialized(char* a, char* b);  // 1401e60b0
-extern "C" float InventoryEntryData_GetMaxHealthPercent(char* p1);  // 1402287c0
+extern "C" float InventoryEntryData_GetMaxHealthPercent(char* self);  // 1402287c0
 extern "C" void TESObjectREFR_SetObjectReference(char* self, void* v);  // 1402f0c00
 extern "C" void TESObjectREFR_SetAngleOnReferenceX(char* self, float v);  // 1402f0d20
 extern "C" void TESObjectREFR_SetAngleOnReferenceY(void** self, float v);  // 1402f0da0
@@ -1031,13 +1031,13 @@ __forceinline void DetachRef(char* off /* src: GUESS (high) */) {
     }
 }
 }
-extern "C" unsigned int BGSProjectile_GetCollisionLayer(void* a1);  // 1402660b0
+extern "C" unsigned int BGSProjectile_GetCollisionLayer(void* self);  // 1402660b0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void** bhkWorldObject_ctor(void** self);  // 141047aa0
 extern "C" void bhkWorldObject_SetAVObject(bhkRefObject* self, NiAVObject* target, int id);  // 141047f70
 extern "C" unsigned long long bhkWorldObject_GetAVObject_48090(char* self, int key);  // 141048090
 extern "C" bool bhkWorld_EnableCollision(void* target, unsigned char val, unsigned char flag, char force);  // 14104d120
-extern "C" void bhkSimpleShapePhantom_Init(long long* param_1, unsigned int* param_2);  // 141087dc0
+extern "C" void bhkSimpleShapePhantom_Init(long long* self, unsigned int* xform);  // 141087dc0
 extern "C" float DAT_1417fde5c;
 extern "C" char vtbl_1418272c0[];
 extern "C" char vtbl_1418286a8[];
@@ -1186,9 +1186,9 @@ struct M3 {
     unsigned int tail;
 };
 }
-extern "C" unsigned char IAnimationGraphManagerHolder_UpdateAnimationGraphManager_53fc0(void* a1, void* a2);  // 140553fc0
+extern "C" unsigned char IAnimationGraphManagerHolder_UpdateAnimationGraphManager_53fc0(void* self, void* a2);  // 140553fc0
 extern "C" int* VATS_GetFirstQueuedCommand(char* self);  // 140806d70
-extern "C" void sub_1408081b0(void* a1, void* a2);
+extern "C" void sub_1408081b0(void* self, void* target);
 extern "C" float VATS_GetTargetUpdateMult(char* self);  // 1408083d0
 extern "C" void BSShaderUtil_SetMaterialAlpha(char* p, float f, unsigned char c);  // 141514840
 extern "C" float DAT_141b5be28;
@@ -1225,17 +1225,17 @@ extern "C" char* DAT_143242650;
 extern "C" char* DAT_143230778;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, Struct_14017be10* out);  // 14017ebe0
 extern "C" char* TESObjectREFR_Get3D2(char* ref);  // 1402ebce0
-extern "C" char Projectile_CombatHit(Projectile* a1, char* a2);  // 140802f40
+extern "C" char Projectile_CombatHit(Projectile* self, char* a2);  // 140802f40
 extern "C" void bhkWorld_LockForRead(char* a);  // 14104fca0
 extern "C" void bhkWorld_UnlockForRead(char* a);  // 14104fcc0
 extern "C" bool IsDynamicMotionType(int* a1);  // 14105a590
-extern "C" void TaskQueueInterface_QueueUpdateDestructibleObject(char* a1, TESObjectREFR* a2, float a3, char a4, void* a5);  // 140667f90
+extern "C" void TaskQueueInterface_QueueUpdateDestructibleObject(char* self, TESObjectREFR* ref, float amount, char flag, void* a5);  // 140667f90
 extern "C" void* HitData_ctor_ef7d0(char* self);  // 1407ef7d0
-extern "C" void HitData_InitializeHitData_f0030(char* self, char* a2, char* a3, Projectile* a4);  // 1407f0030
+extern "C" void HitData_InitializeHitData_f0030(char* self, char* attacker, char* target, Projectile* a4);  // 1407f0030
 extern "C" void HitData_ctor_ef9e0(char* self);  // 1407ef9e0
 extern "C" void PlayerCharacter_AddPlayerAction(char* self, int idx, char* obj);  // 140756d20
-extern "C" void Projectile_SpawnCollisionEffects(Projectile* a1, TESObjectREFR* a2, char* a3, char* a4, int a5, bool a6);  // 140801a50
-extern "C" void Projectile_ApplyImpactForce(TESObjectREFR* a1, char* a2, char* a3, char* a4);  // 140802310
+extern "C" void Projectile_SpawnCollisionEffects(Projectile* self, TESObjectREFR* hitRef, char* hitPoint, char* hitNormal, int materialId, bool useRotationMatrix);  // 140801a50
+extern "C" void Projectile_ApplyImpactForce(TESObjectREFR* self, char* hitPos, char* hitDir, char* hitData);  // 140802310
 extern "C" float DAT_14219e5f0;
 namespace {
 struct FloatPair {
@@ -1251,7 +1251,7 @@ extern "C" void ItemChange_SaveGame(char* obj, char* buf);  // 14022a570
 extern "C" void Projectile_ImpactData_SaveGame(char* obj, char* buf);  // 1407f6c80
 #define W4(src) BGSSaveGameBuffer_SaveDataEndian((char*)buf, (src), 4, 4, 0)
 #define W12(src) BGSSaveGameBuffer_SaveDataEndian((char*)buf, (src), 0xc, 4, 0)
-extern "C" unsigned long long ItemChange_InitLoadGame(char* param_1, unsigned long long param_2);  // 14022a920
+extern "C" unsigned long long ItemChange_InitLoadGame(char* self, unsigned long long param_2);  // 14022a920
 extern "C" short GetHavokWorldObjectCountInSceneGraph(void* p);  // 140223e00
 extern "C" void* GetHavokWorldObjectByIndexInSceneGraph(void* p, int id);  // 140223e90
 extern "C" void SaveGameWarning(void* a, ...);  // 140614100
@@ -1332,9 +1332,9 @@ struct TagScope_1407fcf80 {
 struct Actor;
 extern "C" void NiPoint3_Unitize(float* p);  // 1402b6540
 extern "C" float TESObjectCELL_GetExteriorWaterHeight(char* cell);  // 1402bee00
-extern "C" void* Projectile_ProcessTargetPick(void* rayInfo, Projectile* self, TESBoundObject* a3, bool a4, float a5);  // 1407fda30
-extern "C" void NiMatrix3_FromEulerAnglesZYX(unsigned int* param_1, float param_2, float param_3, float param_4);  // 140ede800
-extern "C" void bhkWorld_ConvertHavokVectorToGameUnits(void* a1, void* a2);  // 141049360
+extern "C" void* Projectile_ProcessTargetPick(void* rayInfo, Projectile* self, TESBoundObject* owner, bool a4, float maxFraction);  // 1407fda30
+extern "C" void NiMatrix3_FromEulerAnglesZYX(unsigned int* self, float param_2, float param_3, float param_4);  // 140ede800
+extern "C" void bhkWorld_ConvertHavokVectorToGameUnits(void* self, void* out);  // 141049360
 extern "C" float DAT_1417ed6a8;
 extern "C" __m128 DAT_1417ed6c0;
 extern "C" __m128 DAT_1417f3db0;
@@ -1610,7 +1610,7 @@ extern "C" long long TESHavokUtilities_FindCollidableObject(long long a);  // 14
 extern "C" bool TaskQueueInterface_ShouldUseTaskQueue();  // 1406e49e0
 extern "C" void TaskQueueInterface_QueueAddRipple(long long mgr, float f, int* pos);  // 140668d10
 extern "C" void TESWaterSystem_AddRipple(long long mgr, int* pos, float f);  // 14052d410
-extern "C" long long Projectile_GetMaterialAtImpact(TESObjectREFR* a2, long long rec, long long a5, unsigned a6);  // 1407ff170
+extern "C" long long Projectile_GetMaterialAtImpact(TESObjectREFR* self, long long rec, long long record, unsigned overrideIndex);  // 1407ff170
 extern "C" void VATS_QuitVATSPlayback(long long mgr, bool a, bool b, bool c);  // 140806b40
 extern "C" void TESObjectREFR_SetTargeted(TESForm* a, int b);  // 1402e4920
 typedef uint32_t u32;
@@ -1658,13 +1658,13 @@ extern "C" char DAT_14219df30[];
 extern "C" float DAT_1420a65d8;
 extern "C" float DAT_1420a65f0;
 extern "C" float DAT_1420a6608;
-extern "C" unsigned char Projectile_CheckExplosionProximity(char* a1);  // 140802bc0
-extern "C" bool Projectile_StopCountdownSound(void* a1);  // 140803030
-extern "C" char* FixedStrings_ctor(char* a1);  // 140224be0
+extern "C" unsigned char Projectile_CheckExplosionProximity(char* self);  // 140802bc0
+extern "C" bool Projectile_StopCountdownSound(void* self);  // 140803030
+extern "C" char* FixedStrings_ctor(char* self);  // 140224be0
 extern "C" int crt_atexit(void (*func)());  // 1415a7930
 extern "C" void AtExit_FixedStrings();  // 14173cf60
 extern "C" unsigned long long BSUtilities_GetObjectByName(void* obj, void* key, bool fallback);  // 140fddac0
-extern "C" void TESObjectREFR_SetLightNodesOn(void* a1, void* a2, bool a3);  // 1402e7640
+extern "C" void TESObjectREFR_SetLightNodesOn(void* self, void* a2, bool show);  // 1402e7640
 extern "C" unsigned char EffectSetting_IsExplosionScaleOverridden(char* a);  // 14014b840
 extern "C" char* Explosion_SpawnExplosion(void* d);  // 1407e42b0
 extern "C" long long* InventoryKill_GetEventSource();  // 1408053c0
@@ -1717,19 +1717,19 @@ struct Vec3 {
 }
 extern "C" BGSSaveLoadGame* DAT_143223e18;  // class: BGSSaveLoadGame (te: EVID1: alloc 0x348 + ctor 0x140615280 stored here; COMMONLIB BGSSaveLoadGame::GetSingleton, sizeof 0x348)
 extern "C" bool BGSDestructibleObjectForm_IsDestructible(void* a);  // 1401d3420
-extern "C" long long* TESObjectLIGH_GenDynamic(long long* param_1, long long* param_2, long long* param_3, unsigned char param_4, char param_5, char param_6);  // 140274390
+extern "C" long long* TESObjectLIGH_GenDynamic(long long* self, long long* ref, long long* parentNode, unsigned char param_4, char param_5, char param_6);  // 140274390
 extern "C" unsigned char TESObjectREFR_AddMasterParticleAddonNodes(char* p1);  // 1402e5e10
 extern "C" bool TESObjectREFR_HasAddonFlags(BSFadeNode* a);  // 1402e63b0
 extern "C" bool Actor_IsKnockedDown(char* a);  // 140687a20
 extern "C" bool sub_1406c8a60(Actor* a);
-extern "C" void AIProcess_UpdateMuzzleFlash(TESForm* param_1, long long param_2);  // 1407f6360
+extern "C" void AIProcess_UpdateMuzzleFlash(TESForm* self, long long projectile);  // 1407f6360
 extern "C" void Projectile_AimProjectile(char* self);  // 1407ffec0
-extern "C" void SetupActiveSound(int* a1, char* a2);  // 140805820
+extern "C" void SetupActiveSound(int* handle, char* request);  // 140805820
 extern "C" void CombatThreatMap_AddThreat_64600(char* self, char* obj);  // 140864600
 extern "C" bool BSSoundHandle_Play(int* self);  // 140cc95d0
 extern "C" void BSSoundHandle_SetObjectToFollow(int* p, void* q);  // 140cc9bb0
 extern "C" NiObject* NiObject_Clone_dc850(void** self);  // 140edc850
-extern "C" void NiTimeController_StartAnimations(char* p1);  // 140ef84e0
+extern "C" void NiTimeController_StartAnimations(char* self);  // 140ef84e0
 extern "C" void Projectile_dtor_f8e30(Projectile* a1, int a2, long long a3);  // 1407f8e30
 
 // sub_1407f8850  name: Projectile::Projectile  // src: LE_MAP (??0Projectile@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)

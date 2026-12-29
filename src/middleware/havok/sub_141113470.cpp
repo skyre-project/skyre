@@ -4,23 +4,23 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 
-extern "C" void hkGeometryProcessing_Diagonalize(uint8_t* a1, const __m128* a2, int a3);  // 141115660
+extern "C" void hkGeometryProcessing_Diagonalize(uint8_t* result, const __m128* matrix, int maxIterations);  // 141115660
 
 extern "C" __m128 DAT_14181aba0;
 extern "C" __m128 DAT_141864da0;
 extern "C" __m128 DAT_141865b90;
 extern "C" __m128 DAT_141865ba0;
 
-extern "C" uint8_t* sub_141113470(uint8_t* a1, const __m128* a2, __m128* a3, __m128* a4, __m128* a5) {
-    hkGeometryProcessing_Diagonalize(a1, a2, 0x1E);
+extern "C" uint8_t* sub_141113470(uint8_t* a1, const __m128* matrix /* src: GUESS (medium) */, __m128* a3, __m128* a4, __m128* a5) {
+    hkGeometryProcessing_Diagonalize(a1, matrix, 0x1E);
     if (!*a1) {
         *a3 = kVec4_1_0_0_0;
         *a4 = kVec4_0_1_0_0;
         *a5 = kVec4_0_0_1_0;
     } else {
-        *a3 = a2[0];
-        *a4 = a2[1];
-        __m128 v9 = a2[2];
+        *a3 = matrix[0];
+        *a4 = matrix[1];
+        __m128 v9 = matrix[2];
         *a5 = v9;
 
         __m128 v_a4 = *a4;

@@ -38,14 +38,14 @@ struct Struct_140476fd0_arr {
 };
 static_assert(sizeof(Struct_140476fd0_arr) == 0x18, "Struct_140476fd0_arr layout");
 }
-extern "C" void TESObjectCELL_SetWarnToLeave(TESObjectCELL* a1, bool a2);  // 1402bf630
-extern "C" long long LockUtils_FindActorToWarn_call(char* a1, long long a2, char** a3);  // 140477590
-extern "C" void BGSProcessContext_SetNodeSucceeded(void* a1);  // 1404965e0
+extern "C" void TESObjectCELL_SetWarnToLeave(TESObjectCELL* self, bool on);  // 1402bf630
+extern "C" long long LockUtils_FindActorToWarn_call(char* self, long long unusedArg, char** a3);  // 140477590
+extern "C" void BGSProcessContext_SetNodeSucceeded(void* self);  // 1404965e0
 extern "C" char* PackageLocation_ctor_a3370(char* a);  // 1404a3370
 extern "C" void PackageLocation_SetLocCell(char* a, char* b);  // 1404a3710
-extern "C" void Actor_InitiateWarnToLeavePackage(Actor* a1, void* a2, void* a3);  // 140681420
+extern "C" void Actor_InitiateWarnToLeavePackage(Actor* self, void* a2, void* a3);  // 140681420
 extern "C" char AIProcessUtils_UnLockDoorsatLocation(char* a1, char* a2);  // 1406e6530
-extern "C" char AIProcessUtils_LockDoorsatLocation(long long a1, long long a2);  // 1406e65e0
+extern "C" char AIProcessUtils_LockDoorsatLocation(long long self, long long target);  // 1406e65e0
 extern "C" char* sub_140704c30(char* a);
 extern "C" char* AIProcess_QKnowledgeArray(char* a);  // 140704c50
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250

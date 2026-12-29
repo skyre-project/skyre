@@ -25,9 +25,9 @@ extern "C" float DAT_14186746c;
 extern "C" __m128 xmmword_141A98420;
 extern "C" __m128 xmmword_141A98440;
 extern "C" __m128 xmmword_141A98450;
-extern "C" void* hkGeomConvexHullBuilder_buildPlaneEquations(void* a1, long long a2, long long a3, long long a4, void* a5);  // 141118b10
+extern "C" void* hkGeomConvexHullBuilder_buildPlaneEquations(void* tolerances, long long hull, long long usedVertices, long long planarPlaneEquationOut, void* isPlanarOut);  // 141118b10
 
-extern "C" float sub_141118ba0(long long a1, long long a2, const Arr128* a3) {
+extern "C" float sub_141118ba0(long long usedVertices /* src: GUESS (medium) */, long long planarPlaneEquationOut /* src: GUESS (medium) */, const Arr128* a3) {
     float best = kFloat_Neg3p40282e38;
     Arr128 planes;
     ParamBlock params;
@@ -41,7 +41,7 @@ extern "C" float sub_141118ba0(long long a1, long long a2, const Arr128* a3) {
     _mm_storeu_ps((float*)&params.v2, xmmword_141A98450);
     _mm_storeu_ps((float*)&params.v1, xmmword_141A98420);
 
-    hkGeomConvexHullBuilder_buildPlaneEquations(&tmp, (long long)(&params), a1, a2, &planes);
+    hkGeomConvexHullBuilder_buildPlaneEquations(&tmp, (long long)(&params), usedVertices, planarPlaneEquationOut, &planes);
 
     intptr_t nOuter = a3->size;
     __m128* pData = planes.data;

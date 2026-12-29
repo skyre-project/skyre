@@ -61,10 +61,10 @@ static_assert(sizeof(Struct_14014f8c0_p) == 0x28, "Struct_14014f8c0_p layout");
 extern "C" void BSCRC32_CRC_8Bytes(void*, long long);  // 140ce25f0
 extern "C" void BSTScatterTable_Grow_4fd90(void*);  // 14014fd90
 
-extern "C" char sub_14014f8c0(long long param_1, long long* param_2) {
-    Struct_14014f8c0_p* p = (Struct_14014f8c0_p*)param_1;
+extern "C" char sub_14014f8c0(long long set /* src: GUESS (low) */, long long* key /* src: GUESS (low) */) {
+    Struct_14014f8c0_p* p = (Struct_14014f8c0_p*)set;
     unsigned h[2];
-    BSCRC32_CRC_8Bytes(h, *param_2);
+    BSCRC32_CRC_8Bytes(h, *key);
     unsigned hv = h[0];
 
     for (;;) {
@@ -74,7 +74,7 @@ extern "C" char sub_14014f8c0(long long param_1, long long* param_2) {
             long long* home = (long long*)((unsigned long long)(mask & hv) * 0x10 + tbl);
 
             if (((Struct_14014f8c0_home*)home)->unk08 == 0) {
-                home[0] = *param_2;
+                home[0] = *key;
                 ((Struct_14014f8c0_home*)home)->unk08 = p->unk10;
                 p->unk08 -= 1;
                 return 1;
@@ -82,7 +82,7 @@ extern "C" char sub_14014f8c0(long long param_1, long long* param_2) {
 
             long long* cur = home;
             do {
-                if (cur[0] == *param_2) return 1;
+                if (cur[0] == *key) return 1;
                 cur = (long long*)((Struct_14014f8c0_home*)cur)->unk08;
             } while (cur != (long long*)p->unk10);
 
@@ -105,7 +105,7 @@ extern "C" char sub_14014f8c0(long long param_1, long long* param_2) {
                     long long* hb = (long long*)((unsigned long long)(mask & h2[0]) * 0x10 + tbl);
                     if (home == hb) {
                         long long nx = ((Struct_14014f8c0_home*)home)->unk08;
-                        cand[0] = *param_2;
+                        cand[0] = *key;
                         ((Struct_14014f8c0_slot*)cand)->unk08 = nx;
                         ((Struct_14014f8c0_home*)home)->unk08 = (long long)cand;
                     } else {
@@ -116,7 +116,7 @@ extern "C" char sub_14014f8c0(long long param_1, long long* param_2) {
                         cand[0] = home[0];
                         ((Struct_14014f8c0_slot*)cand)->unk08 = nx;
                         ((Struct_14014f8c0_hb*)pred)->unk08 = (long long)cand;
-                        home[0] = *param_2;
+                        home[0] = *key;
                         ((Struct_14014f8c0_home*)home)->unk08 = p->unk10;
                     }
                     return 1;

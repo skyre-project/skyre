@@ -22,10 +22,10 @@ struct Holder {
 
 extern "C" void* bnet_std_Functional_ctor_a6ed0(void* ret, void** key, void**, unsigned __int64);  // 1413a6ed0
 
-extern "C" void* sub_1413a9d70(Struct_1413a9d70_self* self, void** out, void** a3, unsigned __int64 a4) {
+extern "C" void* sub_1413a9d70(Struct_1413a9d70_self* self, void** out, void** buffer /* src: GUESS (medium) */, unsigned __int64 room /* src: GUESS (medium) */) {
     Holder h;
     void* key = self->unk08;
-    void** r = (void**)bnet_std_Functional_ctor_a6ed0(&h, &key, a3, a4);
+    void** r = (void**)bnet_std_Functional_ctor_a6ed0(&h, &key, buffer, room);
     out[0] = r[0];
     out[1] = r[1];
     r[0] = 0;

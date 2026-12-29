@@ -20,8 +20,8 @@ static_assert(sizeof(Struct_140b217f0_a3) == 0x8, "Struct_140b217f0_a3 layout");
 }
 
 extern "C" void hkString_strStr();  // 140aa5af0
-extern "C" char* hkStringBuf_ctor_ad4d0(char* a1, const void* a2, int a3);  // 140aad4d0
-extern "C" float hkString_atof(const char* a1);  // 140aa5ad0
+extern "C" char* hkStringBuf_ctor_ad4d0(char* self, const void* a2, int length);  // 140aad4d0
+extern "C" float hkString_atof(const char* in);  // 140aa5ad0
 extern "C" char* DAT_1420c25b8;
 extern "C" char* DAT_1420c25b0;
 extern "C" char DAT_1420bce00[];
@@ -38,11 +38,12 @@ struct Out19 {
 static_assert(sizeof(Out19) == 0x90, "hkStringBuf");
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140b217f0(void* self, Struct_140b21150* expression, Struct_140b217f0_a3* token, int* currIndex) {
     (void)self;
     __int64 separatorMask = 0x130100000000LL;
     int nextIndex = *currIndex + 1;
-    int v8 = 1;
+    int length = 1;
     char ch = *(char*)((char*)expression->unk00 + nextIndex);
     int lastIndex = expression->unk08 - 2;
     char SubStr[2];
@@ -51,7 +52,7 @@ extern "C" char sub_140b217f0(void* self, Struct_140b21150* expression, Struct_1
     char* result = nullptr;
     if (nextIndex <= lastIndex) {
         while (((char* (*)(const char*, const char*))hkString_strStr)(DAT_1420c25b8, SubStr)) {
-            int scanIndex = ++v8 + *currIndex;
+            int scanIndex = ++length + *currIndex;
             ch = *(char*)((char*)expression->unk00 + scanIndex);
             int scanLimit = expression->unk08 - 2;
             SubStr[0] = ch;
@@ -63,13 +64,13 @@ extern "C" char sub_140b217f0(void* self, Struct_140b21150* expression, Struct_1
 LABEL_6:
     if (((unsigned char)ch <= 0x2c && _bittest64(&separatorMask, ch)) || (result = ((char* (*)(const char*, const char*))hkString_strStr)(hkbCompiledExpressionSet_OPERATORS, SubStr)) != nullptr) {
         Out19 out;
-        hkStringBuf_ctor_ad4d0((char*)&out, (char*)expression->unk00 + *currIndex, v8);
+        hkStringBuf_ctor_ad4d0((char*)&out, (char*)expression->unk00 + *currIndex, length);
         const char* numberText = out.p;
         *(char*)&token->unk04 = 2;
         float unk00 = hkString_atof(numberText);
         int numberCapacity = out.v21;
         token->unk00 = unk00;
-        *currIndex += v8;
+        *currIndex += length;
         out.v20 = 0;
         if (numberCapacity >= 0)
             ((hkMemoryAllocator*)hkContainerTempAllocator_s_alloc)->bufFree((void*)out.p, numberCapacity & 0x3fffffff);

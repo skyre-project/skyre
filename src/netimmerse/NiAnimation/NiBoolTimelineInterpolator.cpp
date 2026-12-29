@@ -40,7 +40,7 @@ struct TagScope {
 };
 }
 extern "C" void NiBoolInterpolator_ctor_75ae0(NiBoolInterpolator* self, char initFlag /* src: GUESS (low) */);  // 140f75ae0
-extern "C" unsigned long long NiBoolKey_GenInterp(float a1, char* a2, int a3, unsigned int a4, int* a5, unsigned char a6);  // 140f8fe00
+extern "C" unsigned long long NiBoolKey_GenInterp(float time, char* keys, int keyType, unsigned int count, int* lastIndex, unsigned char keySize);  // 140f8fe00
 extern "C" unsigned char DAT_141a55908;
 extern "C" void NiKeyBasedInterpolator_dtor_6e600(void** a) throw(...);  // 140f6e600
 extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c

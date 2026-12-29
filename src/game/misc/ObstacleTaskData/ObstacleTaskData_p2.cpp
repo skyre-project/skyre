@@ -112,8 +112,8 @@ extern "C" void* TESForm_SetFile(char* form, TESFile* file);  // 1401e5b30
 extern "C" TESObjectCELL* PathingCell_GetCell(char* self);  // 1404e0340
 extern "C" char* BSNavmesh_QParentCell(char* a);  // 1411dee90
 extern "C" void BSNavmeshInfo_SetNavMesh(char* a, unsigned long long b);  // 1411eaac0
-extern "C" bool TESObjectCELL_ReplaceNavmesh(TESObjectCELL* a1, void** a2, void** a3);  // 1402bcdf0
-extern "C" void* NavMesh_ForceSetFormID(char* a1, unsigned int a2);  // 1404c1c10
+extern "C" bool TESObjectCELL_ReplaceNavmesh(TESObjectCELL* self, void** a2, void** a3);  // 1402bcdf0
+extern "C" void* NavMesh_ForceSetFormID(char* self, unsigned int a2);  // 1404c1c10
 namespace {
 inline void relRef(char* ref /* src: GUESS (medium) */) {
     if (ref && _InterlockedExchangeAdd((volatile long*)&((Struct_relRef_a0_2*)ref)->unk30[0], -1) == 1)

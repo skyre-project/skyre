@@ -7,8 +7,8 @@
 #include "types/hkaAnimation.h"
 #include "global_names.h"  // global names
 
-extern "C" float hkbClipGenerator_computeStartTime(void* a1);  // 140aea620
-extern "C" float hkbClipGenerator_getDurationLocalTime(void* a1);  // 140ae9710
+extern "C" float hkbClipGenerator_computeStartTime(void* self_);  // 140aea620
+extern "C" float hkbClipGenerator_getDurationLocalTime(void* self);  // 140ae9710
 extern "C" char DAT_1417ed6c0[];
 extern "C" char DAT_141b5be44[];
 extern "C" char DAT_141b5be14[];

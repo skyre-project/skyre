@@ -16,12 +16,12 @@ static_assert(sizeof(Struct_14140bc70_a1) == 0x18, "Struct_14140bc70_a1 layout")
 extern "C" long long crt_Query_perf_frequency();  // 1415a6eea
 extern "C" long long crt_Query_perf_counter();  // 1415a6ee4
 
-extern "C" void* sub_14140bc70(Struct_14140bc70_a1* self, long long* out /* src: GUESS (medium) */, int a3, void* a4) {
+extern "C" void* sub_14140bc70(Struct_14140bc70_a1* self, long long* out /* src: GUESS (medium) */, int zero /* src: GUESS (medium) */, void* size /* src: GUESS (low) */) {
     self->unk00 = out;
-    self->unk08 = a3;
-    self->unk10 = a4;
-    if (a3) {
-        int fromFirstKind = a3 - 1;
+    self->unk08 = zero;
+    self->unk10 = size;
+    if (zero) {
+        int fromFirstKind = zero - 1;
         if (!fromFirstKind) {
             long long f = crt_Query_perf_frequency();
             long long c = crt_Query_perf_counter();

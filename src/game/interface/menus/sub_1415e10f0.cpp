@@ -39,7 +39,7 @@ extern "C" char* MarketplaceContent_ctor(MarketplaceContent* self, const char* s
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20: BSTArrayBase::ReserveSlot
 extern "C" void BSTArray_ConstructItems_23a20(void*, unsigned int idx, void*, const char* src);  // 140123a20: CopyConstructRecordAt
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710: BSString::Set
-extern "C" unsigned long long FindMarketplaceItem_e2cc0(void* a1);  // 1415e2cc0: MemoryManager::FreeAndClearSlot
+extern "C" unsigned long long FindMarketplaceItem_e2cc0(void* slot);  // 1415e2cc0: MemoryManager::FreeAndClearSlot
 extern "C" void SendMarketplaceItemEvent(unsigned int id, void* ev);  // 1415c1930: SendMarketplaceEventWithName
 
 namespace {

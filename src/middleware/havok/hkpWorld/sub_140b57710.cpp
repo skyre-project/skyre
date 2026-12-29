@@ -108,9 +108,9 @@ static __forceinline void mark1(const char* a) {
     }
 }
 }
-extern "C" void sub_140b57710(hkpWorld* self, hkpPhantom* p2, int p3) {
+extern "C" void sub_140b57710(hkpWorld* self, hkpPhantom* p2, int add /* src: GUESS (medium) */) {
     Cmd23 cmd;
-    cmd.flag = p3;
+    cmd.flag = add;
     if (self->criticalOperationsLockCount == 0) {
         self->criticalOperationsLockCount = 1;
         mark2(str_LtUpdateFilterOnPhantom, str_Stbroadphase);
@@ -150,7 +150,7 @@ extern "C" void sub_140b57710(hkpWorld* self, hkpPhantom* p2, int p3) {
                 off = off + 0x10;
             } while (i < cnt);
         }
-        if (p3 != 0) {
+        if (add != 0) {
             mark1(str_StcollectionFilter);
             ((VF1)((long long*)*(long long*)p2)[0xd])(p2);
         }

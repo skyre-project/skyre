@@ -16,14 +16,14 @@ struct Struct_140e515e0_FindCursor_composition {
 static_assert(sizeof(Struct_140e515e0_FindCursor_composition) == 0x78, "Struct_140e515e0_FindCursor_composition layout");
 }
 
-extern "C" bool GFxTextEditorKit_HasCompositionString(Struct_140e52100* a1);
-extern "C" bool sub_140e50e80(unsigned long long a1, unsigned long long a2, float* a3, unsigned int* a4, unsigned int* a5, bool a6, unsigned int* a7);  // where a letter stands
-extern "C" void* GFxTextHighlighter_GetPosIterator(void* a1, void* a2, void* a3, void* a4);  // 140e76fe0
+extern "C" bool GFxTextEditorKit_HasCompositionString(Struct_140e52100* self);
+extern "C" bool sub_140e50e80(unsigned long long textCtx, unsigned long long targetPos, float* outRect, unsigned int* outLineIdx, unsigned int* outGlyphIdx, bool a6, unsigned int* outFlags);  // where a letter stands
+extern "C" void* GFxTextHighlighter_GetPosIterator(void* vtbl, void* self, void* a3, void* a4);  // 140e76fe0
 extern "C" unsigned int GFxTextLineBuffer_GetVScrollOffsetInTwips(const void* self);  // 140e332c0: how far the text is scrolled down
-extern "C" long long GFxTextDocView_GetLineIndexOfChar(long long a1, unsigned long long a2);  // 140e4d6a0
-extern "C" bool Scaleform_Render_Text_LineBuffer_IsLineVisible(void* a1, unsigned int a2, float a3);  // is a part of the line to be seen?  // 140e33470
-extern "C" void GFx_RecalculateRectToFit16Bit(float* a1, const float* a2, float* a3);  // 140e33070
-extern "C" float* GMatrix2D_Append(float* a1, float* a2);  // 140d034f0
+extern "C" long long GFxTextDocView_GetLineIndexOfChar(long long self, unsigned long long key);  // 140e4d6a0
+extern "C" bool Scaleform_Render_Text_LineBuffer_IsLineVisible(void* self, unsigned int index, float threshold);  // is a part of the line to be seen?  // 140e33470
+extern "C" void GFx_RecalculateRectToFit16Bit(float* matrix, const float* bounds, float* a3);  // 140e33070
+extern "C" float* GMatrix2D_Append(float* self, float* next);  // 140d034f0
 extern "C" void GMatrix2D_SetInverse(float* dst, const float* src);  // 140d03ac0
 extern "C" void GMatrix2D_Transform(const float* m, float* out, const float* in);  // 140d03e90
 extern "C" unsigned char* GRenderer_Cxform_Transform(const float* cx, unsigned char* out, const unsigned char* in);  // 140d6ea60

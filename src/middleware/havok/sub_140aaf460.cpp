@@ -32,12 +32,12 @@ extern "C" char DAT_1419bf118[];
 extern "C" char DAT_1420bce08[];
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
 
-extern "C" hkArrayStreamWriter* sub_140aaf460(hkArrayStreamWriter* self, Struct_140aaf460_a2* array, int a3) {
+extern "C" hkArrayStreamWriter* sub_140aaf460(hkArrayStreamWriter* self, Struct_140aaf460_a2* array, int ownership /* src: GUESS (low) */) {
     *(int*)&self->memSizeAndFlags = 0x1FFFF;
     *(void**)self = hkArrayStreamWriter_vftable;
     self->arr = array;
     self->offset = array->unk08;
-    self->ownerShip = a3;
+    self->ownerShip = ownership;
     int v4 = array->unk08 + 1;
     int arrayCapacity = array->unk0C & 0x3FFFFFFF;
     if (arrayCapacity < v4) {

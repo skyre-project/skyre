@@ -104,13 +104,13 @@ static_assert(sizeof(Struct_140e416c0_run) == 0x20, "Struct_140e416c0_run layout
 extern "C" void GFxFontHandle_Release(int* self);  // 140d4fb80
 extern "C" void GString_assign_fd1f0(unsigned long long* self, unsigned long long* src);  // 140cfd1f0
 extern "C" Struct_140dfd750* GFxTextParagraphFormat_assign(char* dst, char* src);
-extern "C" char* GFxTextFormat_Intersection(char* a1, char* a2, char* a3);  // 140dff1d0
-extern "C" char* BSScaleform_TextFormatIntersect(char* a1, char* a2, char* a3);  // 140dff6f0
-extern "C" char* GFxTextParagraph_GetTextFormat(char* a1, char* a2, unsigned long long a3, unsigned long long a4);  // 140e41f10
+extern "C" char* GFxTextFormat_Intersection(char* firstFmt, char* outFmt, char* secondFmt);  // 140dff1d0
+extern "C" char* BSScaleform_TextFormatIntersect(char* left, char* result, char* right);  // 140dff6f0
+extern "C" char* GFxTextParagraph_GetTextFormat(char* text, char* out, unsigned long long begin, unsigned long long end);  // 140e41f10
 extern "C" void GFxTextParagraphFormat_FreeTabStops(char* self);  // 140dfeaf0
 extern "C" void GFxValue_ctor_fcc30(void* out, long long ctx);  // 140cfcc30
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
-extern "C" char* GFxTextFormat_assign(char* a1, void* a2);  // 140d8e400
+extern "C" char* GFxTextFormat_assign(char* self, void* src);  // 140d8e400
 extern "C" char DAT_143275ae0[];
 
 namespace {

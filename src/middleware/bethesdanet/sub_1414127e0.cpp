@@ -50,7 +50,7 @@ extern "C" void* std_vector_0x970_Emplace_reallocate(void* vec, void* where, voi
 extern "C" void bnet_Messages_MessagePart_MessagePart_MoveMembers(void* dst, void* src);  // 14137ce20
 extern "C" void bnet_Messages_MessagePart_dtor(void* p);  // 14137d4a0
 extern "C" __int64 std_vector_0x970_emplace_back(void* a1);  // 1414104e0
-extern "C" long long std_vector_Reallocate_11ff0(long long* a1, long long a2);  // 141411ff0
+extern "C" long long std_vector_Reallocate_11ff0(long long* self, long long capacity);  // 141411ff0
 extern "C" __declspec(noreturn) void std_vector_Xlen_12200();
 extern "C" unsigned int DAT_1420d5024;
 extern "C" char str_141acf9a0[];

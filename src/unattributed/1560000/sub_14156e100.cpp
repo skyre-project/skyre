@@ -12,7 +12,7 @@ static_assert(sizeof(Struct_14156e100_src) == 0x8, "Struct_14156e100_src layout"
 // Opaque_14156e100_self: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14156e100_self;
 
-extern "C" void NiString_Concatenate_6ca50(void* a1, void* a2);  // 14156ca50
+extern "C" void NiString_Concatenate_6ca50(void* self, void* src);  // 14156ca50
 
 extern "C" void* sub_14156e100(Opaque_14156e100_self* self /* src: GUESS (low) */, Struct_14156e100_src* src /* src: GUESS (low) */) {
     NiString_Concatenate_6ca50(self, src->unk00);  // src: GUESS (low)

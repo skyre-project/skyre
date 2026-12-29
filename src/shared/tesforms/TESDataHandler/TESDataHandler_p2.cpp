@@ -191,7 +191,7 @@ extern "C" unsigned BSTArray_PushBack_c73b0(char* self, unsigned long long* val)
 extern "C" unsigned NiTPrimitiveArray_T_AddFirstEmpty_c7590(char* a, u64* pv);  // 1401c7590
 extern "C" unsigned NiTPrimitiveArray_T_SetAtGrow(char* a, unsigned index, u64* pv);  // 1401c9540
 extern "C" unsigned PtrArray16_StoreSlot(PtrArray16* a, unsigned idx, unsigned long long* pv);  // 1401c96c0
-extern "C" void TESObjectCELL_AddReference_d6f80(long long* param_1, long long* param_2, unsigned char param_3);  // 1402d6f80
+extern "C" void TESObjectCELL_AddReference_d6f80(long long* self, long long* reference, unsigned char unk3);  // 1402d6f80
 extern "C" bool TESObjectREFR_MustBeVisibleDistant(TESObjectREFR* ref);  // 1402e4990
 extern "C" void sub_1402e49f0(TESForm* form, char set);
 extern "C" long long TESObjectREFR_SetRefPersists(TESObjectREFR* self, char b);  // 1402e4b20
@@ -258,14 +258,14 @@ extern "C" BGSStoryTeller* DAT_1421a36e8;
 extern "C" char* DAT_1421a3808;
 extern "C" IOManager* DAT_14331f570;
 extern "C" void* sub_140173d00(void* list);
-extern "C" void ModelLoader_QueueReference(long long param_1, long long* param_2, unsigned param_3, char param_4);  // 140195c90
+extern "C" void ModelLoader_QueueReference(long long self, long long* ref, unsigned lodLevel, char param_4);  // 140195c90
 extern "C" bool ModelLoader_IsReferenceQueued(char* a, char* b);  // 140196600
 extern "C" unsigned char TES_IsCellLoaded(long long, TESObjectCELL* obj, unsigned char flag);  // 1401a2200
 extern "C" int TES_GetCellPriority(TES* a, char* b, float* c);  // 1401a3b50
-extern "C" void TESDataHandler_AddCompiledFile(TESDataHandler* param_1, long long param_2);  // 1401bdb30
-extern "C" unsigned long long LoadHandler_TESDataHandler_ConstructObjectList(long long param_1, long long param_2, unsigned char param_3);  // 1401c0c70
-extern "C" unsigned long long TESDataHandler_ConstructObject(long long param_1, TESFile* param_2, char param_3, long long* param_4, char param_5);  // 1401c1050
-extern "C" void TESDataHandler_InitAllForms(long long param_1);  // 1401c3690
+extern "C" void TESDataHandler_AddCompiledFile(TESDataHandler* self, long long obj);  // 1401bdb30
+extern "C" unsigned long long LoadHandler_TESDataHandler_ConstructObjectList(long long self, long long pFile, unsigned char abNoExistingForms);  // 1401c0c70
+extern "C" unsigned long long TESDataHandler_ConstructObject(long long self, TESFile* file, char onlyGameForms, long long* form, char allowsNoCell);  // 1401c1050
+extern "C" void TESDataHandler_InitAllForms(long long self);  // 1401c3690
 extern "C" void BSTScatterTable_Insert_c5c50(void* table, void* key, void* val, void* unk);  // 1401c5c50
 extern "C" void BSScatterTable_Clear_c66f0(void* table);  // 1401c66f0
 extern "C" void DebugPrint_Stripped_c9850(unsigned int level, const char* fmt, const char* name, unsigned int id);  // 1401c9850
@@ -277,7 +277,7 @@ extern "C" unsigned int TESFileArray_IndexInArray(void* a, void* b);  // 1401e26
 extern "C" char* TESForm_GetOwnerMaster(char* a);  // 1401e5b10
 extern "C" bool TESForm_SetDelete(char* form, bool set);  // 1401e6070
 extern "C" unsigned long long GridCellArray_Get(char* a, unsigned int b, unsigned int c);  // 140227120
-extern "C" void GridCellArray_AttachAllLand3D(char* a1);  // 140227510
+extern "C" void GridCellArray_AttachAllLand3D(char* self);  // 140227510
 extern "C" unsigned TESObjectCELL_AddObstaclesAndDoors_c0450(char* self);  // 1402c0450
 extern "C" void TESObjectCELL_RemoveObstaclesAndDoors(TESObjectCELL* self);  // 1402c04e0
 extern "C" void* sub_1402e7560(char* a);
@@ -286,9 +286,9 @@ extern "C" char TESObjectREFR_AttachSound(char* self, unsigned char attach);  //
 extern "C" unsigned* TESObjectREFR_GetHandle_f60c0(char* src, unsigned* out);  // 1402f60c0
 extern "C" TESObjectCELL* TESWorldSpace_GetSkyCell(char* self);  // 140311640
 extern "C" bool TESQuest_FillAliases(char* self, void* a2, void* a3, void* a4);  // 1403d3d10
-extern "C" void NavMeshObstacleManager_ClearAllObstacles(char* a1);  // 1404c9450
-extern "C" void NavMeshObstacleManager_ForceUpdateAllObstacles(char* a1);  // 1404ca020
-extern "C" unsigned ProcessLists_AddActorToTempChangeList(long long param_1, Actor* param_2);  // 1407812e0
+extern "C" void NavMeshObstacleManager_ClearAllObstacles(char* self);  // 1404c9450
+extern "C" void NavMeshObstacleManager_ForceUpdateAllObstacles(char* self);  // 1404ca020
+extern "C" unsigned ProcessLists_AddActorToTempChangeList(long long listOwner, Actor* actor);  // 1407812e0
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
@@ -482,9 +482,9 @@ struct Struct_1403d9f50_node {
 static_assert(sizeof(Struct_1403d9f50_node) == 0x10, "Struct_1403d9f50_node layout");
 }
 struct ScrapArray_1403d9f50;
-extern "C" void sub_1403da250(char* a1, ScrapArray_1403d9f50* a2);
-extern "C" void QuickSortFormsByFormID(void* a1, void* a2, unsigned a3, unsigned a4);  // 1403db5b0
-extern "C" void TESTopic_RefreshFromSourceFiles(char* a1, TESFile* a2);  // 1403edf40
+extern "C" void sub_1403da250(char* self, ScrapArray_1403d9f50* a2);
+extern "C" void QuickSortFormsByFormID(void* a1, void* a2, unsigned lo, unsigned hi);  // 1403db5b0
+extern "C" void TESTopic_RefreshFromSourceFiles(char* self, TESFile* a2);  // 1403edf40
 extern "C" TESDataHandler* DAT_14219ded8;
 struct ScrapArray_1403d9f50 {
     void* unk00;
@@ -748,7 +748,7 @@ struct SStr;
 extern "C" int BSString_Format_c9390(char* self0, const char* fmt, ...);  // 1401c9390
 // 1401c9390: BSString::Format
 struct Struct_140ec01e0;
-extern "C" unsigned int* BSSystemFile_ctor_bfd70(void* self, const void* a2, void* a3, void* a4, bool a5, void* a6);  // 140ebfd70
+extern "C" unsigned int* BSSystemFile_ctor_bfd70(void* self, const void* a2, void* a3, void* a4, bool flag, void* a6);  // 140ebfd70
 extern "C" void BSSystemFile_dtor(void* self);  // 140ebfdc0
 extern "C" int BSSystemFile_DoGetSize(void* self, void* out);  // 140ec0710
 extern "C" bool SplitPathExtension(const char* path, void* out1, void* out2);  // 140ec10e0
@@ -838,21 +838,21 @@ extern "C" void* DAT_1421a05f0;
 extern "C" long long DAT_1421a3670;
 extern "C" char vtbl_1417f63c0[];
 extern "C" TESForm* BGSDefaultObjectManager_func();  // 1401c8530
-extern "C" Struct_140645ef0* Calendar_ctor(void* a1);  // 140645c80
+extern "C" Struct_140645ef0* Calendar_ctor(void* self);  // 140645c80
 extern "C" unsigned long long GetGlobal_b2630();  // 1402b2630
 extern "C" ActorValueInfo* ActorValueList_GetActorValueInfo(unsigned idx);  // 1404432f0
-extern "C" void TESNPC_ClearTintLayers(void* a1);  // 1403c8ac0
-extern "C" void TESRace_PreloadDecapitateArmor(void* a1);  // 1403e7490
+extern "C" void TESNPC_ClearTintLayers(void* self);  // 1403c8ac0
+extern "C" void TESRace_PreloadDecapitateArmor(void* self);  // 1403e7490
 extern "C" long long TESWorldSpace_PutAllFullLODRefsInSky();  // 140311750
 extern "C" char* BGSLoadGameBuffer_ctor(char* a);  // 140637820
 extern "C" char* BGSLoadFormData_ctor(char* a);  // 140637370
-extern "C" void TESObjectCELL_InitItem(char* a1, char* a2);  // 1402b8ed0
+extern "C" void TESObjectCELL_InitItem(char* self, char* buffer);  // 1402b8ed0
 extern "C" void ScrapHeap_Deallocate(void* heap, unsigned long long p);  // 140cdfc60
-extern "C" void TESIdleManager_InitLoadedIdles(void* a1);  // 1403b8620
-extern "C" long long BGSCameraPathManager_InitLoadedPaths(void* a1);  // 140318050
+extern "C" void TESIdleManager_InitLoadedIdles(void* self);  // 1403b8620
+extern "C" long long BGSCameraPathManager_InitLoadedPaths(void* self);  // 140318050
 extern "C" long long EffectSettingCollection_InitItems();  // 14014d510
 extern "C" long long TESFaction_CheckFactionReactions();  // 1403b5680
-extern "C" int SortRaceArray(void* a1, void* a2);  // 1401c50d0
+extern "C" int SortRaceArray(void* self, void* rhs);  // 1401c50d0
 extern "C" void QuickSortPointerArray_c5400(char* arr, int (*cmp)(void*, void*), unsigned lo, unsigned hi);  // 1401c5400
 extern "C" void BGSLoadGameBuffer_dtor(void* self);  // 140637850
 // 140637850
@@ -1073,7 +1073,7 @@ struct Struct_1403dc300_ctxSlots {
 static_assert(sizeof(Struct_1403dc300_ctxSlots) == 0x20, "Struct_1403dc300_ctxSlots layout");
 }
 extern "C" void ExtraDataList_SetLocation(void* self, BGSLocation* p);  // 14016a220
-extern "C" void FindUnloadedUniqueNPCRefsForAliasVisitor_call(BGSLocation* a1, void* a2);  // 1403dd210
+extern "C" void FindUnloadedUniqueNPCRefsForAliasVisitor_call(BGSLocation* self, void* a2);  // 1403dd210
 extern "C" char* ConditionCheckParams_ctor(void* a);  // 1404a6630
 extern "C" void ConditionCheckParams_InitFromForm(ConditionEvalContext* self, const TESForm* form);  // 1404a6710
 extern "C" long long BSPrecisionTimer_GetTimer();  // 140ce43d0

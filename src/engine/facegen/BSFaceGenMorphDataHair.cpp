@@ -34,7 +34,7 @@ extern "C" char* CompactingStore_Accessor_ctor_e4800(void* a);  // 140ce4800
 extern "C" void* CompactingStore_Accessor_dtor(void* slot);  // 140ce48c0
 extern "C" char* FffTriFileDataS_GetDiffMorph(void* p, void* slot, unsigned int idx);  // 1415a4eb0
 extern "C" char* FffTriFileDataS_GetStatMorph(void* p, void* slot, unsigned int idx);  // 1415a5140
-extern "C" void BSFaceGenMorph_Apply(void* p, BSDynamicTriShape* a2, float a3);  // 140436ff0
+extern "C" void BSFaceGenMorph_Apply(void* p, BSDynamicTriShape* dynamicTriShape, float a3);  // 140436ff0
 
 // sub_140438f80  name: BSFaceGenMorphDataHair::`scalar deleting destructor'  // src: LE_MAP (??_GBSFaceGenMorphDataHair@@UAEPAXI@Z, matched by vtable slot 0x0 of BSFaceGenMorphDataHair; was: BSFaceGenMorphDataHair::~BSFaceGenMorphDataHair (src: FNV_XBOX_PDB))
 // NiRefObject scalar deleting dtor: set vptr, _InterlockedDecrement global, conditional free(this, 0x20), return this.

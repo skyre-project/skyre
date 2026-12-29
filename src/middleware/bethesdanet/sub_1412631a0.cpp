@@ -20,6 +20,7 @@ static_assert(sizeof(Struct_1412631a0_a1) == 0x28, "Struct_1412631a0_a1 layout")
 }
 extern "C" void FixedString_Append_71510(void*, void*, void*);  // 141271510
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_1412631a0(Struct_1412631a0_a1* self, Struct_1412631a0_a2* a2) {
     try {
         unsigned long long* p = (unsigned long long*)self;
@@ -29,11 +30,11 @@ extern "C" void* sub_1412631a0(Struct_1412631a0_a1* self, Struct_1412631a0_a2* a
         p[3] = 0;
         *(unsigned char*)&self->unk20 = 0;
         p[1] = p[0];
-        void* v4 = ((void**)a2)[3];
+        void* length = ((void**)a2)[3];
         void* unk20 = ((void**)a2)[0];
         if (((void**)a2)[2] == unk20)
             unk20 = &a2->unk20;
-        FixedString_Append_71510(self, unk20, v4);
+        FixedString_Append_71510(self, unk20, length);
     } catch (...) {
         throw;
     }

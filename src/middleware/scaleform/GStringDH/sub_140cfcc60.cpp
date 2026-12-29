@@ -21,7 +21,7 @@ struct Struct_140cfcc60_block {
 static_assert(sizeof(Struct_140cfcc60_block) == 0x10, "Struct_140cfcc60_block layout");
 }
 // sub_140cfcc60: builds tagged block pointer (sentinel or vcall-allocated), stores *a1, notifies a3 vslot 8
-extern "C" long long* sub_140cfcc60(GStringDH* a1, long long a2, long long a3, long long a4);
+extern "C" long long* sub_140cfcc60(GStringDH* out, long long owner, long long notifier, long long size);
 
 extern "C" char DAT_1420cce00[];
 extern "C" int DAT_1420cce08;

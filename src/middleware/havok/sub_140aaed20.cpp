@@ -15,13 +15,13 @@ extern "C" unsigned int DAT_14325a844;
 extern "C" void* hkBufferedStreamWriter_ctor_ac940(void** self, void* stream, int cap, char flag);  // 140aac940
 
 struct Opaque_140aaed20_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" hkOstream* sub_140aaed20(hkOstream* self, Opaque_140aaed20_a2* a2, unsigned int a3, unsigned char a4) {
+extern "C" hkOstream* sub_140aaed20(hkOstream* self, Opaque_140aaed20_a2* stream /* src: GUESS (medium) */, unsigned int cap /* src: GUESS (medium) */, unsigned char flag /* src: GUESS (medium) */) {
     *(unsigned int*)&self->memSizeAndFlags = 0x1ffff;
     *(void**)self = hkOstream_vftable;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* mm = tls->heap;
     hkBufferedStreamWriter* memory = (hkBufferedStreamWriter*)mm->blockAlloc(0x30);
     memory->memSizeAndFlags = 0x30;
-    *(void**)&self->writer = hkBufferedStreamWriter_ctor_ac940((void**)memory, a2, a3, a4);
+    *(void**)&self->writer = hkBufferedStreamWriter_ctor_ac940((void**)memory, stream, cap, flag);
     return self;
 }

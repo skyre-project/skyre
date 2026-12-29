@@ -13,12 +13,13 @@ static_assert(sizeof(Struct_140d34660_a2) == 0x10, "Struct_140d34660_a2 layout")
 }
 extern "C" void GMatrix2D_EncloseTransform(void* a, void* b, void* c);  // 140d035f0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140d34660(GFxGenericCharacter* self, Struct_140d34660_a2* out /* src: GUESS (medium) */, void* transform) {
     char buf[24];
     GFxCharacterDef* obj = (GFxCharacterDef*)self->pDef;
-    void* v5 = ((void* (*)(GFxCharacterDef*, void*))obj->vtbl->Unk_07)(obj, buf);
+    void* rect = ((void* (*)(GFxCharacterDef*, void*))obj->vtbl->Unk_07)(obj, buf);
     out->unk00 = 0;
     out->unk08 = 0;
-    GMatrix2D_EncloseTransform(transform, out, v5);
+    GMatrix2D_EncloseTransform(transform, out, rect);
     return out;
 }

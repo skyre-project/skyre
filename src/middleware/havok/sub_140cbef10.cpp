@@ -2,8 +2,8 @@
 // sub_140cbef10: calls sub_140cbf350 and returns its first argument unchanged.
 extern "C" void hkMapBase_init(void*, long long, long long);  // 140cbf350
 
-extern "C" void* sub_140cbef10(void* object /* src: GUESS (low) */, long long a2, long long a3) {
+extern "C" void* sub_140cbef10(void* object /* src: GUESS (low) */, long long buf /* src: GUESS (medium) */, long long byteSize /* src: GUESS (medium) */) {
     void* r = object;
-    hkMapBase_init(object, a2, a3);
+    hkMapBase_init(object, buf, byteSize);
     return r;
 }

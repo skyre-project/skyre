@@ -36,7 +36,7 @@ extern "C" void** DAT_14369adb0;
 extern "C" unsigned int DAT_14369adc0;
 
 extern "C" char* std_vector_Emplace_reallocate_1db90(void* v, void* where, const void* val);  // 14011db90
-extern "C" void sub_1415d0650(void* a1, void* a2);
+extern "C" void sub_1415d0650(void* category, void* groups);
 extern "C" void MarketplaceContentCollection_dtor_bfad0(void* self) noexcept;  // 1415bfad0
 extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c
 extern "C" void SendMarketplaceEvent(unsigned int code);  // 1415c1c10

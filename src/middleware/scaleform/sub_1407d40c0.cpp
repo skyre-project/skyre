@@ -5,9 +5,9 @@
 extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" char DAT_141937e30[];
 
-extern "C" void* sub_1407d40c0(GetUpStartHandler* self, char a2) {
+extern "C" void* sub_1407d40c0(GetUpStartHandler* self, char flags /* src: GUESS (medium) */) {
     *(void**)self = IHandlerFunctor_Actor_BSFixedStringCI_vftable;
-    if ((a2 & 1) != 0)
+    if ((flags & 1) != 0)
         ((void (*)(void*, unsigned int))operator_delete_sized)(self, 0x10);
     return self;
 }

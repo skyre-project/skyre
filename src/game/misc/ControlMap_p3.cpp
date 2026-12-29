@@ -18,7 +18,7 @@ static_assert(sizeof(Struct_140ceed20_entry) == 0x48, "Struct_140ceed20_entry la
 }
 extern "C" int DAT_141a22e70[];
 extern "C" int CompareFormatVersion(void*, void*);
-extern "C" void QuickSortArray24(void* a1, void*, unsigned int a3, unsigned int a4);
+extern "C" void QuickSortArray24(void* array, void*, unsigned int lo, unsigned int hi);
 
 // sub_140ceed20  name: ControlMap::SetGamePadType  // src: COMMUNITY (CrashLogger; the code agrees: remaps keys for pad type 0 or 1 and stores it)
 void ControlMap::SetGamePadType_eed20(int keyBase /* src: GUESS (medium) */) {

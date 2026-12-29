@@ -67,12 +67,12 @@ extern "C" void BGSGrassManager_RemoveCellGrass(char* self, char* src);  // 1402
 extern "C" unsigned long long GridCellArray_Get(char* a, char* b, char* c);  // 140227120
 extern "C" void TESObjectCELL_AttachModels(char* self, char flag);  // 1402c1f60
 extern "C" bool TESObjectCELL_IsReferenceListLocked(char* a);  // 1402c9600
-extern "C" long long TESWorldSpace_DetachPortalGraph(char* a1);  // 14030fca0
-extern "C" long long LoadedAreaBound_Clear(char* a1);  // 140400d80
+extern "C" long long TESWorldSpace_DetachPortalGraph(char* self);  // 14030fca0
+extern "C" long long LoadedAreaBound_Clear(char* self);  // 140400d80
 extern "C" void NavMeshObstacleManager_ForceUpdateAllObstacles(char* self);  // 1404ca020
 extern "C" void BGSTerrainChunk_AttachWater_On();  // 140516bc0
 extern "C" void Main_Swap(char* self);  // 1406565b0
-extern "C" void ProcessLists_ProcessInitPackageLocationsQueue_7d7b0(ProcessLists* a1);  // 14077d7b0
+extern "C" void ProcessLists_ProcessInitPackageLocationsQueue_7d7b0(ProcessLists* self);  // 14077d7b0
 extern "C" int Actor_PruneInvalidHandles(Actor* self);  // 14077df10
 extern "C" unsigned long ProcessLists_ProcessInitPackageLocationsQueue_7e050(ProcessLists* self);  // 14077e050
 extern "C" void BSShaderManager_InitDefaultShaderPackages();  // 14099fb20

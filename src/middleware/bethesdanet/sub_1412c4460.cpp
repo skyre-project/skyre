@@ -53,7 +53,7 @@ struct Big {
 };
 }
 
-extern "C" long long sub_1412c4460(Struct_1412c4460_a1* self /* src: GUESS (medium) */, char* object /* src: GUESS (low) */, Struct_1412c4460_a3* a3) {
+extern "C" long long sub_1412c4460(Struct_1412c4460_a1* self /* src: GUESS (medium) */, char* object /* src: GUESS (low) */, Struct_1412c4460_a3* src /* src: GUESS (medium) */) {
     long long result = -1;
     // splitlocal_fix: retail stack record rsp+0x20..0x48 {v12 +0x0, v13 +0x20} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v12[0x0 + 0x30];
@@ -100,7 +100,7 @@ extern "C" long long sub_1412c4460(Struct_1412c4460_a1* self /* src: GUESS (medi
             void* memory = MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x88, 0, false);
             void** asyncRequest;
             if (memory)
-                asyncRequest = BSPlatform_BSAsyncRequest_ctor_99a70((void**)memory, v15, (void**)a3);
+                asyncRequest = BSPlatform_BSAsyncRequest_ctor_99a70((void**)memory, v15, (void**)src);
             else
                 asyncRequest = nullptr;
             BSPlatform_BSAsyncRequestMap_Add(result, (unsigned long long)asyncRequest);
@@ -109,10 +109,10 @@ extern "C" long long sub_1412c4460(Struct_1412c4460_a1* self /* src: GUESS (medi
         std_shared_ptr_dtor_84e80(callbackHolder);
     }
     BSPlatform_ContentId_dtor(object);
-    char* unk38 = a3->unk38;
+    char* unk38 = src->unk38;
     if (unk38) {
-        (*(void (**)(void*, bool))((*(char**)unk38) + 0x20))(unk38, unk38 != (char*)a3);
-        a3->unk38 = nullptr;
+        (*(void (**)(void*, bool))((*(char**)unk38) + 0x20))(unk38, unk38 != (char*)src);
+        src->unk38 = nullptr;
     }
     return result;
 }

@@ -13,8 +13,8 @@ struct DirectionHandler;
 extern "C" char DAT_1418f02e0[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" UserEvents* DAT_1432048d0;
-extern "C" bool DirectionHandler_UpdateRepeat(DirectionHandler* a1, float a2);  // 1409623d0
-extern "C" void QueueKeyEvent_61f70(DirectionHandler* a1, int a2, int a3);  // 140961f70
+extern "C" bool DirectionHandler_UpdateRepeat(DirectionHandler* self, float a2);  // 1409623d0
+extern "C" void QueueKeyEvent_61f70(DirectionHandler* self, int a2, int a3);  // 140961f70
 namespace {
 typedef void* (*GetFn)(void*);
 __forceinline void* GetDeref(void* o) {

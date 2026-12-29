@@ -25,7 +25,7 @@ static_assert(sizeof(Struct_140a3c830_frame) == 0x40, "Struct_140a3c830_frame la
 // Opaque_140a59fe0_tempVariant: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140a59fe0_tempVariant;
 struct Variant;
-extern "C" long long BSScript_TypeTraits_TESLevSpell_ExtractFromVariable(int* a1);  // 140a3c5f0
+extern "C" long long BSScript_TypeTraits_TESLevSpell_ExtractFromVariable(int* variant);  // 140a3c5f0
 extern "C" unsigned* BSScript_Variable_AsObjectReference(unsigned* p);  // 141490780
 extern "C" void BSScript_Variable_Cleanup(Variant* v);  // 141491a00
 struct Struct_14149c7d0;

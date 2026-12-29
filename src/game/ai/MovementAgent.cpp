@@ -47,8 +47,8 @@ extern "C" char* BSTArrayBase_ctor(void* a);
 extern "C" void* MovementPathManagerArbiter_GetStaticName();
 extern "C" void* MovementPlannerArbiter_GetSingleton();
 extern "C" void* MovementAgentPathFollowerVirtual_GetPathFollowerName();
-extern "C" unsigned int BSTSmallArray_BSFixedString_32_Add(void* a1, void* a2);
-extern "C" unsigned int BSTSmallArray_BSFixedString_8_Add(void* a1, void* a2);
+extern "C" unsigned int BSTSmallArray_BSFixedString_32_Add(void* arr, void* src);
+extern "C" unsigned int BSTSmallArray_BSFixedString_8_Add(void* array, void* item);
 extern "C" void* DAT_1432423b0;
 
 // sub_1412160b0  name: `anonymous namespace'::FindAgentByNameFunctor  // src: FO4_PDB (`anonymous namespace'::FindAgentByNameFunctor, Diaphora best match (Same cleaned assembly, ratio 1.000), agrees with candidate rank 1)

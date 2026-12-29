@@ -38,14 +38,14 @@ extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* 
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
 extern "C" char* Actor_QMovementControllerNPC(char* a);  // 1406a51b0
 extern "C" float CombatUtilities_CalculateDistanceSquared_6a730(void* a, void* b);  // 14086a730
-extern "C" bool CombatNavmeshSearchT_IsTargetBehindDirection(float* a1, float* a2);  // 14086a870
+extern "C" bool CombatNavmeshSearchT_IsTargetBehindDirection(float* self, float* target);  // 14086a870
 extern "C" bool CombatUtilities_IsStaggeredOrRecoiling(void* a1);  // 14086aa30
 extern "C" float CombatUtilities_CalculateVelocityAngle(float* a1, float* a2);  // 14086ab30
 extern "C" float CombatUtilities_CalculateAttackRange(char* a1, char* a2);  // 14086b240
-extern "C" void CombatPath_SetNormalizedSpeed(int* a1, float a2);  // 1408d96b0
-extern "C" void CombatPath_SetAccelerationDecelerationMult(int* a1, float a2, float a3);  // 1408d9950
-extern "C" float CombatPath_CalculateSpeed_d9b80(void* a1, int a2);  // 1408d9b80
-extern "C" float InterpolateTwoSegmentClamped(float a1, float a2, float a3, float a4, float a5, float a6, float a7);  // 1408f1c10
+extern "C" void CombatPath_SetNormalizedSpeed(int* self, float a2);  // 1408d96b0
+extern "C" void CombatPath_SetAccelerationDecelerationMult(int* self, float accelScale, float decelScale);  // 1408d9950
+extern "C" float CombatPath_CalculateSpeed_d9b80(void* self, int idx);  // 1408d9b80
+extern "C" float InterpolateTwoSegmentClamped(float a1, float rangeStart, float midX, float rangeEnd, float startY, float midY, float endY);  // 1408f1c10
 extern "C" float IMovementState_NormalizeSpeed(void* self, double a2);  // 1411d6a50
 extern "C" float DAT_1417e2820;
 extern "C" __m128 DAT_1417ed6c0;
@@ -104,7 +104,7 @@ struct RefRel {
 extern "C" void CombatObject_LoadGame();  // 140854f90
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" void* RTDynamicCast_a97da(void*, long, void*, void*, int);  // 1415a97da
-extern "C" unsigned* BSPointerHandleManager_GetHandle(unsigned* param_1, long long param_2);  // 14017e4b0
+extern "C" unsigned* BSPointerHandleManager_GetHandle(unsigned* outHandle, long long ref);  // 14017e4b0
 extern "C" void AITimer_LoadGame(float* self, BGSLoadGameBuffer* stream);  // 140736f20
 extern "C" int DAT_14219e55c;
 extern "C" char DAT_1420df628[];

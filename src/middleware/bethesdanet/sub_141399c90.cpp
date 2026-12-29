@@ -26,7 +26,7 @@ extern "C" void crt_Lock_shared_ptr_spin_lock();  // 1415a6ef6
 extern "C" void crt_Unlock_shared_ptr_spin_lock();  // 1415a6efc
 extern "C" void sub_141418960(char* a);
 extern "C" void* bnet_FixedVector_ctor_8a740(void* self, const unsigned short* first, const unsigned short* last);  // 14138a740
-extern "C" unsigned long long bnet_NotificationUser_SendRecord_Locked(char* a1, unsigned long long a2);  // 141393c30
+extern "C" unsigned long long bnet_NotificationUser_SendRecord_Locked(char* self, unsigned long long a2);  // 141393c30
 
 namespace {
 struct RefBlock {

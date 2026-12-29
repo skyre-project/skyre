@@ -7,7 +7,7 @@
 #include "global_names.h"  // global names
 struct ArrData;
 extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
-extern "C" int hkMapBase_unsigned_long_long_unsigned_long_long_get(long long* arr, void* p2, long long* out);  // 140aa6820
+extern "C" int hkMapBase_unsigned_long_long_unsigned_long_long_get(long long* arr, void* key, long long* out);  // 140aa6820
 extern "C" void* hkDeepCopier_deepCopy(unsigned long long a, void* b, void* c, int d, void* e, int f);  // 140b2da30
 extern "C" void hkStructureLayout_computeMemberOffsetsInplace(void* a, void* b, void* c, unsigned int d);  // 140b2f460
 extern "C" char DAT_1420bce08[];

@@ -33,8 +33,8 @@ static_assert(sizeof(Struct_140d5d420_self) == 0x318, "Struct_140d5d420_self lay
 }
 
 extern "C" long long GFxASCharacter_CreateCharacterHandle(long long* p);  // 140d31c90
-extern "C" long long sub_140d46c50(char* a1, int a2);
-extern "C" long long GFxLogBase_GFxCharacter_LogError(char* a1, const char* a2, ...);  // 140d63420
+extern "C" long long sub_140d46c50(char* self, int a2);
+extern "C" long long GFxLogBase_GFxCharacter_LogError(char* self, const char* pfmt, ...);  // 140d63420
 extern "C" int GFxMovieRoot_ActionQueueType_StartNewSession(char* p, int* out);  // 140d53920
 extern "C" char DAT_141a2c438[];
 

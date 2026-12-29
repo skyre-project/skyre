@@ -6,6 +6,7 @@
 extern "C" unsigned hkStatisticsCollector_getAllocatedSize(void* p, unsigned v);  // 140ab0710
 extern "C" long long hkStatisticsCollector_addNormalChunk(void* a, const char* s, void* p, unsigned n, unsigned z);  // 140ab05c0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140b5d9a0(hkpWorldObject* a1, hkStatisticsCollector* a2) {
     hkpWorldObject* self = (hkpWorldObject*)a1;
     hkStatisticsCollector* ar = (hkStatisticsCollector*)a2;
@@ -26,10 +27,10 @@ extern "C" long long sub_140b5d9a0(hkpWorldObject* a1, hkStatisticsCollector* a2
         result = ((long long (*)(void*, int, const char*, void*, unsigned, unsigned))(*(hkStatisticsCollector_vtbl**)ar)->addChunk)(
             a2, 3, "Properties", self->properties.data, c, v8);
     }
-    hkAabbUint32* v9 = self->collidable.boundingVolumeData.childShapeAabbs;
-    if (v9) {
+    hkAabbUint32* chunk = self->collidable.boundingVolumeData.childShapeAabbs;
+    if (chunk) {
         unsigned w = self->collidable.boundingVolumeData.capacityChildShapeAabbs;
-        hkStatisticsCollector_addNormalChunk(a2, "ChildShapeAabbs", v9, w << 5, 0);
+        hkStatisticsCollector_addNormalChunk(a2, "ChildShapeAabbs", chunk, w << 5, 0);
         w = self->collidable.boundingVolumeData.capacityChildShapeAabbs;
         return hkStatisticsCollector_addNormalChunk(a2, "ChildShapeAabbs", (void*)self->collidable.boundingVolumeData.childShapeKeys, w << 2, 0);
     }

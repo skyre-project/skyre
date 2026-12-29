@@ -52,10 +52,10 @@ struct Struct_1413fb1e0_s {
 static_assert(sizeof(Struct_1413fb1e0_s) == 0x21, "Struct_1413fb1e0_s layout");
 }
 
-extern "C" void* FixedString_FixedString_Move_f9910(char* a1, char* a2);  // 1413f9910
-extern "C" void* FixedString_FixedString_Move_f9700(void* a1, void* a2);  // 1413f9700
-extern "C" void FixedString_Append_59dd0(char* a1, const char* a2, unsigned long long a3);  // 141259dd0
-extern "C" void bnet_FixedString_Append_8bbf0(void* a1, const char* a2, unsigned long long a3);  // 14128bbf0
+extern "C" void* FixedString_FixedString_Move_f9910(char* self, char* a2);  // 1413f9910
+extern "C" void* FixedString_FixedString_Move_f9700(void* dst, void* src);  // 1413f9700
+extern "C" void FixedString_Append_59dd0(char* self, const char* text, unsigned long long length);  // 141259dd0
+extern "C" void bnet_FixedString_Append_8bbf0(void* self, const char* text, unsigned long long length);  // 14128bbf0
 extern "C" void bnet_FixedVector_unsigned_int64_FixedVector_Move(void* dst, void* src);  // 1413fa300
 
 namespace {

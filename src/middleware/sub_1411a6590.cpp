@@ -12,7 +12,7 @@ static_assert(sizeof(Struct_1411a6590_seg) == 0x48, "Struct_1411a6590_seg layout
 }
 extern "C" long long GHeapBitSet2_GetBlockSize(void* p, long long v);  // 1411a64a0
 
-extern "C" long long sub_1411a6590(long long* a1, Struct_1411a6590_seg* seg /* name src: FO4_PDB */, long long ptr /* name src: FO4_PDB */) {
-    long long sh = *a1;
+extern "C" long long sub_1411a6590(long long* allocator /* src: GUESS (low) */, Struct_1411a6590_seg* seg /* name src: FO4_PDB */, long long ptr /* name src: FO4_PDB */) {
+    long long sh = *allocator;
     return GHeapBitSet2_GetBlockSize(&seg->unk40, (ptr - seg->unk38) >> sh) << sh;
 }

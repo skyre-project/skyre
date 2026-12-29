@@ -33,7 +33,7 @@ struct Struct_140f45bb0_this {
 static_assert(sizeof(Struct_140f45bb0_this) == 0x60, "Struct_140f45bb0_this layout");
 }
 struct NiIntersector;
-extern "C" NiIntersector* NiIntersector_ctor(NiIntersector* self, float a2, float a3, float a4, int a5);  // 140f43660
+extern "C" NiIntersector* NiIntersector_ctor(NiIntersector* self, float a2, float a3, float a4, int iterationLimit);  // 140f43660
 extern "C" char DAT_141a51520[];
 extern "C" float DAT_141b5be28;
 extern "C" float NiSqrDistance_Compute_46c30(const void* a, const void* b, void* c, void* d);  // 140f46c30

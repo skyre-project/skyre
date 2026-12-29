@@ -16,7 +16,7 @@ struct Struct_1415e5c60_child {
 };
 static_assert(sizeof(Struct_1415e5c60_child) == 0x68, "Struct_1415e5c60_child layout");
 }
-extern "C" unsigned long long I_bottomBar_FindNthVisibleChild(Struct_1415e56b0* self, long long a2, unsigned* outJ, int* outI);
+extern "C" unsigned long long I_bottomBar_FindNthVisibleChild(Struct_1415e56b0* self, long long target, unsigned* outJ, int* outI);
 // sub_1415f2210 = UI_Button3::SetText (comment only)
 extern "C" unsigned long long UI_Button3_SetText(char* w, const char* text);  // 1415f2210
 extern "C" char* DAT_141b5a398[];

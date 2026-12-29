@@ -4,7 +4,7 @@
 #include "types/BSFadeNode.h"
 #include "types/ClonedObjectCacheNode.h"
 struct BSFadeNode;
-extern "C" void sub_140222340(void* a1, BSFadeNode* a2, unsigned int a3);
+extern "C" void sub_140222340(void* self, BSFadeNode* key, unsigned int count);
 extern "C" void* ClonedObjectCache_GetInstance(char create);  // 140222b20
 
 extern "C" void sub_1402226b0(clib::BSTArray<void>* buffer /* src: GUESS (low) */) {

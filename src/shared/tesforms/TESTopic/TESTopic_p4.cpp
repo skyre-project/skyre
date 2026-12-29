@@ -26,7 +26,7 @@ struct Struct_1403edf40_reentryGuard {
 static_assert(sizeof(Struct_1403edf40_reentryGuard) == 0x8, "Struct_1403edf40_reentryGuard layout");
 }
 extern "C" unsigned int TESFileArray_IndexInArray(void* a, TESFile* b);  // 1401e2690
-extern "C" bool TESDataHandler_ConstructObject(TESDataHandler* param_1, TESFile* param_2, bool param_3, TESForm* param_4, bool param_5);  // 1401c1050
+extern "C" bool TESDataHandler_ConstructObject(TESDataHandler* self, TESFile* file, bool onlyGameForms, TESForm* form, bool allowsNoCell);  // 1401c1050
 extern "C" TESFile* TESForm_GetFile(TESForm* form, int n);  // 1401e5ae0
 extern "C" void TESTopicInfo_SetInfoIndex(TESTopicInfo* a, unsigned short b);  // 1403f2620
 extern "C" unsigned int DAT_14369a278;

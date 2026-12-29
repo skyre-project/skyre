@@ -5,18 +5,18 @@
 
 extern "C" void bnet_Logger_Log_bnet_BdkMemoryLogT(void* a, const char* fmt, ...);  // 1412586a0
 extern "C" void bnet_ReportLog_bdk_memory(void* a, const char* fmt, ...);  // 1412586e0
-extern "C" bool bnet_Logger_GoesToReport(unsigned int a1, unsigned int a2);  // 14128c1a0
+extern "C" bool bnet_Logger_GoesToReport(unsigned int level, unsigned int a2);  // 14128c1a0
 extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
-extern "C" bool bnet_Logger_IsMuted(unsigned int a1, unsigned int a2);  // 14128c360
+extern "C" bool bnet_Logger_IsMuted(unsigned int a1, unsigned int level);  // 14128c360
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
-extern "C" unsigned long long std_vector_Emplace_reallocate_9ece0(unsigned long long* a1, unsigned long long a2, unsigned long long* a3);  // 14139ece0
-extern "C" long long std_vector_Reallocate_a0260(long long* a1, unsigned long long a2);  // 1413a0260
+extern "C" unsigned long long std_vector_Emplace_reallocate_9ece0(unsigned long long* self, unsigned long long place, unsigned long long* item);  // 14139ece0
+extern "C" long long std_vector_Reallocate_a0260(long long* self, unsigned long long capacity);  // 1413a0260
 extern "C" __declspec(noreturn) void std_vector_Xlen_a0400();
-extern "C" int FindJsonMember_e6be0(char* a1, char* a2, void** a3, int a4);  // 1413e6be0
+extern "C" int FindJsonMember_e6be0(char* root, char* path, void** result, int wanted);  // 1413e6be0
 
 extern "C" unsigned int DAT_1420d5024;
 
-extern "C" int sub_1413f1ca0(char* a1, char* a2, unsigned long long* a3) {
+extern "C" int sub_1413f1ca0(char* root /* src: GUESS (medium) */, char* path /* src: GUESS (medium) */, unsigned long long* a3) {
     void* v17;
     unsigned long long v18;
 
@@ -24,7 +24,7 @@ extern "C" int sub_1413f1ca0(char* a1, char* a2, unsigned long long* a3) {
         a3[1] = a3[0];
     a3[3] = 0;
 
-    int res = FindJsonMember_e6be0(a1, a2, &v17, 2);
+    int res = FindJsonMember_e6be0(root, path, &v17, 2);
     if (!res) {
         unsigned long long* p = (unsigned long long*)v17;
         unsigned long long v6 = a3[0];

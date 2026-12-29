@@ -11,11 +11,11 @@ extern "C" bool bnet_Logger_GoesToReport(int a, unsigned int b);  // 14128c1a0
 extern "C" void bnet_Logger_Log_bnet_BdkMemoryLogT(void* a, const char* fmt, ...);  // 1412586a0
 extern "C" void bnet_ReportLog_bdk_memory(void* a, const char* fmt, ...);  // 1412586e0
 
-extern "C" void sub_1412721d0(void* unusedArg /* src: GUESS (low) */, bool a2, const char* a3) {
-    if (!a2 && !bnet_Logger_IsMuted(g_bnet_LogCategory_BdkMemory, 3)) {
+extern "C" void sub_1412721d0(void* unusedArg /* src: GUESS (low) */, bool condition /* src: GUESS (low) */, const char* message /* src: GUESS (low) */) {
+    if (!condition && !bnet_Logger_IsMuted(g_bnet_LogCategory_BdkMemory, 3)) {
         if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(size_t)g_bnet_LogCategory_BdkMemory) <= 3)
-            bnet_Logger_Log_bnet_BdkMemoryLogT((void*)3, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", a3);
+            bnet_Logger_Log_bnet_BdkMemoryLogT((void*)3, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", message);
         if (bnet_Logger_GoesToReport(3, g_bnet_LogCategory_BdkMemory))
-            bnet_ReportLog_bdk_memory((void*)3, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", a3);
+            bnet_ReportLog_bdk_memory((void*)3, "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.", message);
     }
 }

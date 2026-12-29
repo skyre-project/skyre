@@ -5,7 +5,7 @@
 #include "types/TESObjectREFR.h"
 #include "global_names.h"  // global names
 struct TESObjectREFR;
-extern "C" unsigned int* CreateRefHandle(void* param_1, TESObjectREFR* param_2);
+extern "C" unsigned int* CreateRefHandle(void* outHandle, TESObjectREFR* refr);
 extern "C" unsigned int DAT_14219e55c;
 
 // sub_1405304f0  name: BGSHelloEvent::BGSHelloEvent  // src: FO4_PDB (order: between 140530450 and 140530590; same size, bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 139, here 139)

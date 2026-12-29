@@ -142,9 +142,9 @@ extern "C" char vtbl_1418ef390[];
 extern "C" char vtbl_141a2f228[];
 
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
-extern "C" long long GFxLogBase_GFxCharacter_LogScriptWarning(void* a1, const char* a2, ...);  // 140cf67a0
-extern "C" long long GFxMatrix2D_SetIdentity(unsigned long long* a1);  // 140d03aa0
-extern "C" long long GUTF8Util_DecodeString(unsigned short* a1, const char* a2, long long a3);  // 140d04c20
+extern "C" long long GFxLogBase_GFxCharacter_LogScriptWarning(void* self, const char* pfmt, ...);  // 140cf67a0
+extern "C" long long GFxMatrix2D_SetIdentity(unsigned long long* matrix);  // 140d03aa0
+extern "C" long long GUTF8Util_DecodeString(unsigned short* buffer, const char* text, long long numCharacters);  // 140d04c20
 extern "C" unsigned long long* GASStringManager_CreateConstStringNode(char* pool, const char* str, size_t len, unsigned flags);  // 140d09b20
 extern "C" unsigned long long GASString_GetLength(long long* p);  // 140d0a470
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
@@ -153,13 +153,13 @@ extern "C" double GASValue_ToNumber(Val* v, char* env);  // 140d0e090
 extern "C" long long GASValue_ToObject(char* node, long long* ctx);  // 140d0e3b0
 extern "C" long long* GASValue_ToStringImpl(char* v, long long* out, long long ctx, int base, char noMeta);  // 140d0ead0
 extern "C" long long GFxASCharacter_CreateCharacterHandle(long long* p);  // 140d31c90
-extern "C" unsigned long long sub_140d8ed70(char* a1, const char* a2, char* a3);
+extern "C" unsigned long long sub_140d8ed70(char* self, const char* name, char* object);
 extern "C" void* GFxTextDocView_CreateImageSubstitutor(char* self);  // 140d90780
 extern "C" char* GFxShapeWithStyles_ctor_249e0(void* mem, unsigned int flags);  // 140e249e0
 extern "C" void GFxResource_AddRef_26370(void* p);  // 140e26370
 extern "C" void GFxResource_Release_2b2b0(void* p);  // 140e2b2b0
-extern "C" long long GFxShapeWithStyles_SetToImage(char* a1, char* a2, char a3);  // 140e2b960
-extern "C" void Scaleform_Render_Text_DocView_ImageSubstitutor_AddImageDesc(void* a1, void* a2);  // 140e48480
+extern "C" long long GFxShapeWithStyles_SetToImage(char* self, char* pimage, char bilinear);  // 140e2b960
+extern "C" void Scaleform_Render_Text_DocView_ImageSubstitutor_AddImageDesc(void* self, void* a2);  // 140e48480
 
 namespace {
 __forceinline const char* GetPathStr(long long* a1) {
@@ -190,11 +190,11 @@ __forceinline bool GetMemberBuiltin(char* obj20, char* env, const char* name, si
 }
 }
 
-extern "C" void sub_140d96d70(GFxEditTextCharacter* a1, GASFnCall* a2, unsigned int a3, GASValue* a4) {
-    if (!a4 || a4->T != 6)
+extern "C" void sub_140d96d70(GFxEditTextCharacter* a1, GASFnCall* call /* src: GUESS (low) */, unsigned int index /* src: GUESS (low) */, GASValue* description /* src: GUESS (low) */) {
+    if (!description || description->T != 6)
         return;
 
-    long long obj = GASValue_ToObject((char*)a4, (long long*)(void*)a2->Env);
+    long long obj = GASValue_ToObject((char*)description, (long long*)(void*)call->Env);
     char val[32];
     val[0] = 0;
     void* docView = GFxTextDocView_CreateImageSubstitutor((char*)a1->unk118);
@@ -208,12 +208,12 @@ extern "C" void sub_140d96d70(GFxEditTextCharacter* a1, GASFnCall* a2, unsigned 
     char* obj20 = (char*)(obj + 0x20);
 
     unsigned long long* sSubString;
-    if (!GetMemberBuiltin(obj20, (char*)(void*)a2->Env, "subString", 9, &sSubString, val)) {
+    if (!GetMemberBuiltin(obj20, (char*)(void*)call->Env, "subString", 9, &sSubString, val)) {
         GFxLogBase_GFxCharacter_LogScriptWarning(
             &a1->__vftable_GFxLogBase,
             "%s.setImageSubstitutions() failed for #%d element - subString should be specified\n",
             GetPathStr((long long*)a1),
-            a3);
+            index);
         if (substDef.pImageDesc)
             GRefCountNTSImpl_Release(substDef.pImageDesc);
         GASValue_dtor(val);
@@ -221,7 +221,7 @@ extern "C" void sub_140d96d70(GFxEditTextCharacter* a1, GASFnCall* a2, unsigned 
     }
 
     long long subStrObj;
-    GASValue_ToStringImpl(val, &subStrObj, (long long)(void*)a2->Env, -1, 0);
+    GASValue_ToStringImpl(val, &subStrObj, (long long)(void*)call->Env, -1, 0);
     unsigned int len = GASString_GetLength(&subStrObj);
     size_t copyLen = 0x13;
     if (len < 0x13ULL)
@@ -234,7 +234,7 @@ extern "C" void sub_140d96d70(GFxEditTextCharacter* a1, GASFnCall* a2, unsigned 
             &a1->__vftable_GFxLogBase,
             "%s.setImageSubstitutions() failed for #%d element - length of subString should not exceed 15 characters\n",
             GetPathStr((long long*)a1),
-            a3);
+            index);
         ReleaseGASString((unsigned long long*)subStrObj);
         if (substDef.pImageDesc)
             GRefCountNTSImpl_Release(substDef.pImageDesc);
@@ -251,11 +251,11 @@ extern "C" void sub_140d96d70(GFxEditTextCharacter* a1, GASFnCall* a2, unsigned 
     const char* idStr = nullptr;
 
     unsigned long long* sImage;
-    if (GetMemberBuiltin(obj20, (char*)(void*)a2->Env, "image", 5, &sImage, val)) {
-        Struct_140d96d70_imgObj* imgObj = (Struct_140d96d70_imgObj*)GASValue_ToObject(val, (long long*)(void*)a2->Env);
+    if (GetMemberBuiltin(obj20, (char*)(void*)call->Env, "image", 5, &sImage, val)) {
+        Struct_140d96d70_imgObj* imgObj = (Struct_140d96d70_imgObj*)GASValue_ToObject(val, (long long*)(void*)call->Env);
         if (imgObj && (*(unsigned int (**)(long long))(imgObj->unk20 + 0x10))((long long)&imgObj->unk20) == 0x1A) {
             Struct_140d96d70_bmpRes* bmpRes = imgObj->unk68;
-            void* heap = ((Struct_140d96d70_xF0*)(((Struct_140d96d70_unk30*)(void*)a2->Env)->unkF0))->unk520;
+            void* heap = ((Struct_140d96d70_xF0*)(((Struct_140d96d70_unk30*)(void*)call->Env)->unkF0))->unk520;
             void* mem = (*(void* (**)(void*, size_t, size_t))(*(long long*)heap + 0x50))(heap, 0xD0, 0);
             if (mem)
                 imgRes = GFxShapeWithStyles_ctor_249e0(mem, 0x1FF0);
@@ -271,7 +271,7 @@ extern "C" void sub_140d96d70(GFxEditTextCharacter* a1, GASFnCall* a2, unsigned 
                     &a1->__vftable_GFxLogBase,
                     "%s.setImageSubstitutions() failed for #%d element - image has one zero dimension\n",
                     GetPathStr((long long*)a1),
-                    a3);
+                    index);
                 if (imgRes)
                     GFxResource_Release_2b2b0(imgRes);
                 if (substDef.pImageDesc)
@@ -289,7 +289,7 @@ extern "C" void sub_140d96d70(GFxEditTextCharacter* a1, GASFnCall* a2, unsigned 
             &a1->__vftable_GFxLogBase,
             "%s.setImageSubstitutions() failed for #%d element - 'image' is not specified or not a BitmapData\n",
             GetPathStr((long long*)a1),
-            a3);
+            index);
         if (substDef.pImageDesc)
             GRefCountNTSImpl_Release(substDef.pImageDesc);
         GASValue_dtor(val);
@@ -297,33 +297,33 @@ extern "C" void sub_140d96d70(GFxEditTextCharacter* a1, GASFnCall* a2, unsigned 
     }
 
     unsigned long long* sWidth;
-    if (GetMemberBuiltin(obj20, (char*)(void*)a2->Env, "width", 5, &sWidth, val))
-        screenW = GASValue_ToNumber((Val*)val, (char*)(void*)a2->Env) * 20.0;
+    if (GetMemberBuiltin(obj20, (char*)(void*)call->Env, "width", 5, &sWidth, val))
+        screenW = GASValue_ToNumber((Val*)val, (char*)(void*)call->Env) * 20.0;
 
     unsigned long long* sHeight;
-    if (GetMemberBuiltin(obj20, (char*)(void*)a2->Env, "height", 6, &sHeight, val))
-        screenH = GASValue_ToNumber((Val*)val, (char*)(void*)a2->Env) * 20.0;
+    if (GetMemberBuiltin(obj20, (char*)(void*)call->Env, "height", 6, &sHeight, val))
+        screenH = GASValue_ToNumber((Val*)val, (char*)(void*)call->Env) * 20.0;
 
     unsigned long long* sBaseLineX;
-    if (GetMemberBuiltin(obj20, (char*)(void*)a2->Env, "baseLineX", 9, &sBaseLineX, val))
-        baseLineX = GASValue_ToNumber((Val*)val, (char*)(void*)a2->Env) * 20.0;
+    if (GetMemberBuiltin(obj20, (char*)(void*)call->Env, "baseLineX", 9, &sBaseLineX, val))
+        baseLineX = GASValue_ToNumber((Val*)val, (char*)(void*)call->Env) * 20.0;
 
     float baseLineY;
     unsigned long long* sBaseLineY;
-    if (GetMemberBuiltin(obj20, (char*)(void*)a2->Env, "baseLineY", 9, &sBaseLineY, val))
-        baseLineY = GASValue_ToNumber((Val*)val, (char*)(void*)a2->Env) * 20.0;
+    if (GetMemberBuiltin(obj20, (char*)(void*)call->Env, "baseLineY", 9, &sBaseLineY, val))
+        baseLineY = GASValue_ToNumber((Val*)val, (char*)(void*)call->Env) * 20.0;
     else
         baseLineY = origH - 20.0f;
 
     unsigned long long* sId;
-    if (GetMemberBuiltin(obj20, (char*)(void*)a2->Env, "id", 2, &sId, val)) {
+    if (GetMemberBuiltin(obj20, (char*)(void*)call->Env, "id", 2, &sId, val)) {
         long long idStrObj;
-        GASValue_ToStringImpl(val, &idStrObj, (long long)(void*)a2->Env, -1, 0);
+        GASValue_ToStringImpl(val, &idStrObj, (long long)(void*)call->Env, -1, 0);
         idStr = *(const char**)idStrObj;
         ReleaseGASString((unsigned long long*)idStrObj);
     }
 
-    void* heap = ((Struct_140d96d70_xF0*)(((Struct_140d96d70_unk30*)(void*)a2->Env)->unkF0))->unk520;
+    void* heap = ((Struct_140d96d70_xF0*)(((Struct_140d96d70_unk30*)(void*)call->Env)->unkF0))->unk520;
     Struct_140d96d70_desc* desc = (Struct_140d96d70_desc*)(*(void* (**)(void*, size_t, size_t))(*(long long*)heap + 0x50))(heap, 0x48, 0);
     if (desc) {
         desc->unk00 = vtbl_1418ef390;

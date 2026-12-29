@@ -5,10 +5,10 @@ typedef void (*sub_141285400_fn)(void*);
 extern "C" void* DAT_143356368;
 extern "C" sub_141285400_fn DAT_143356370;
 
-extern "C" void sub_141285400(void* unusedArg /* src: GUESS (low) */, void** a2, void** a3) {
+extern "C" void sub_141285400(void* unusedArg /* src: GUESS (low) */, void** begin /* src: GUESS (medium) */, void** end /* src: GUESS (medium) */) {
     (void)unusedArg;
-    if (a2 != a3) {
-        void** p = a2;
+    if (begin != end) {
+        void** p = begin;
         do {
             if (p && *p) {
                 if (g_bnet_ModDetails_dtor_pItem) {
@@ -21,6 +21,6 @@ extern "C" void sub_141285400(void* unusedArg /* src: GUESS (low) */, void** a2,
                 p[2] = 0;
             }
             p += 12;
-        } while (p != a3);
+        } while (p != end);
     }
 }

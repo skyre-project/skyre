@@ -9,7 +9,7 @@ struct Struct_14125a760_a1 {
 };
 static_assert(sizeof(Struct_14125a760_a1) == 0x10, "Struct_14125a760_a1 layout");
 }
-extern "C" void* bnet_std_Functional_ctor_58810(void* dst, void* src, void* a3, unsigned long long a4);  // 141258810
+extern "C" void* bnet_std_Functional_ctor_58810(void* dst, void* src, void* buffer, unsigned long long room);  // 141258810
 
 namespace {
 struct TmpPair {
@@ -21,9 +21,9 @@ struct TmpPair {
 };
 }
 
-extern "C" unsigned long long* sub_14125a760(Struct_14125a760_a1* self /* src: GUESS (medium) */, unsigned long long* out /* src: GUESS (medium) */, void* a3, unsigned long long a4) {
+extern "C" unsigned long long* sub_14125a760(Struct_14125a760_a1* self /* src: GUESS (medium) */, unsigned long long* out /* src: GUESS (medium) */, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     TmpPair t;
-    unsigned long long* v = (unsigned long long*)bnet_std_Functional_ctor_58810(&t, &self->unk08, a3, a4);
+    unsigned long long* v = (unsigned long long*)bnet_std_Functional_ctor_58810(&t, &self->unk08, buffer, room);
     out[0] = v[0];
     out[1] = v[1];
     v[0] = 0;

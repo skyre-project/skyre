@@ -368,7 +368,7 @@ struct Struct_140ce6fd0_a2 {
 };
 static_assert(sizeof(Struct_140ce6fd0_a2) == 0x18, "Struct_140ce6fd0_a2 layout");
 }
-extern "C" bool CompactingStore_Store_QBlockIsValid(void* a1, void* a2);  // 140ce6fd0
+extern "C" bool CompactingStore_Store_QBlockIsValid(void* self, void* a2);  // 140ce6fd0
 namespace {
 // Struct_140ce7100_prevBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ce7100_prevBlock {

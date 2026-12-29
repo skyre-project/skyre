@@ -21,7 +21,7 @@ struct Struct_14124b020_dst {
 };
 static_assert(sizeof(Struct_14124b020_dst) == 0x8, "Struct_14124b020_dst layout");
 }
-extern "C" long long sub_1411ebbb0(void* a1, PathingStreamMasterFileRead* a2);
+extern "C" long long sub_1411ebbb0(void* self, PathingStreamMasterFileRead* a2);
 
 // sub_14124afe0  name: BSNavmeshEdgeExtraInfo::Write  // src: FO4_PDB (BSNavmeshEdgeExtraInfo::Write, exact hash of the masked bytes, unique on both sides)
 // sub_14124afe0: calls vtbl[+0x20] of a2 with *a1, then tail-calls sub_1411ebb70(a1+1, a2).

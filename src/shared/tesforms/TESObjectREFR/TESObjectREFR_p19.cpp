@@ -73,7 +73,7 @@ struct Struct_1402e4d50_node2 {
 extern "C" char DAT_1418293f0[];
 extern "C" char* ExtraDataList_GetOrCreateMissingIDExtra(char* self);  // 1401671c0
 extern "C" void sub_140167c20(void* self, long long* visitor);
-extern "C" void* ExtraDataList_GetActivateData(void* self, TESForm* param_2);  // 1401680a0
+extern "C" void* ExtraDataList_GetActivateData(void* self, TESForm* form);  // 1401680a0
 extern "C" void ExtraDataList_RemoveActivateRecord(BaseExtraList* self, TESObjectREFR* param_2, long long param_3, long long param_4);  // 140168590
 extern "C" char* ExtraDataList_GetActivateRefChildren(void* self);  // 140168b00
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0

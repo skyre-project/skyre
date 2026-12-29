@@ -3,7 +3,7 @@
 
 struct GVClass_141a37e20;
 
-extern "C" GVClass_141a37e20* GASPrototype_GASTextSnapshotObject_GASEnvironment_delete(GVClass_141a37e20* a1, char a2);  // 140dcfeb0
+extern "C" GVClass_141a37e20* GASPrototype_GASTextSnapshotObject_GASEnvironment_delete(GVClass_141a37e20* self, char flags);  // 140dcfeb0
 
 // sub_140dcfe68: returns sub_140dcfeb0 applied to the enclosing object, which sits 0x90 bytes before the pointer it was called with.
 extern "C" GVClass_141a37e20* sub_140dcfe68(char* secondaryThis /* src: GUESS (high) */, char flag /* src: GUESS (medium) (the low byte of rdx, forwarded unchanged) */) {

@@ -2,8 +2,8 @@
 // sub_1414822d0: if (flags & 1) sub_1415a743c(this, 0x10); return this;
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" long long sub_1414822d0(long long a1, char a2) {
-    if ((a2 & 1) != 0)
+extern "C" long long sub_1414822d0(long long a1, char flags /* src: GUESS (medium) */) {
+    if ((flags & 1) != 0)
         ((void (*)(long long, unsigned int))operator_delete_sized)(a1, 0x10u);
     return a1;
 }

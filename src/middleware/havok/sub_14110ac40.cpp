@@ -164,7 +164,7 @@ extern "C" char DAT_141a980a8[];
 extern "C" char str_1419ba240[];
 
 struct Opaque_14110ac40_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" __int64 sub_14110ac40(Struct_14110ac40_a1* a1, Opaque_14110ac40_a2* a2, Struct_1410db0c0* a3) {
+extern "C" __int64 sub_14110ac40(Struct_14110ac40_a1* a1, Opaque_14110ac40_a2* lpCriticalSection /* src: GUESS (medium) */, Struct_1410db0c0* a3) {
     Struct_14110a1b0* o = (Struct_14110a1b0*)a3->unk20;
     __m128i loc[10];
     for (int k = 0; k < 10; k++)
@@ -229,5 +229,5 @@ extern "C" __int64 sub_14110ac40(Struct_14110ac40_a1* a1, Opaque_14110ac40_a2* a
             v27->unk08 = v28 + 0x10;
         }
     }
-    return hkJobQueue_finishJobAndGetNextJob(a2, a3, a3, 0);
+    return hkJobQueue_finishJobAndGetNextJob(lpCriticalSection, a3, a3, 0);
 }

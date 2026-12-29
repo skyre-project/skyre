@@ -402,7 +402,7 @@ extern "C" char* GFxFontCacheManagerImpl_GetGlyphShape(char* cache, char* font, 
                                                        unsigned char fauxItalic, float offx, float offy, unsigned outline, char* log);
 extern "C" void GFxResource_Release_2b2b0(void* p);  // 140e2b2b0
 extern "C" void GMatrix2D_Prepend(float* m, const float* other);  // 140d039e0
-extern "C" void GFxShapeBase_Display_271e0(char* shape, void* params, unsigned long long a3, unsigned long long a4);  // 140e271e0
+extern "C" void GFxShapeBase_Display_271e0(char* shape, void* params, unsigned long long edgeAADisabled, unsigned long long inst);  // 140e271e0
 extern "C" void GRenderer_Cxform_ctor(void* cx);  // 140d6dcf0
 extern "C" void GRenderer_Cxform_Concatenate(float* cx, const float* other);  // 140d6e3e0
 extern "C" void GRenderer_Cxform_Transform(const char* cx, unsigned* out, const unsigned* color);  // 140d6ea60

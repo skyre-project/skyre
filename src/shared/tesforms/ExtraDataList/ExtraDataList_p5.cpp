@@ -142,11 +142,11 @@ struct LockGuard_140173db0 {
 extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
-extern "C" void* ExtraDataList_GetWaterCurrentActionArray(BaseExtraList* a1, bool a2, unsigned int a3);  // 140174330
-extern "C" void* BSCurrent_ActionArray_GetFirstActionOfType(void* a1, int a2, int a3);  // 140fcc8a0
+extern "C" void* ExtraDataList_GetWaterCurrentActionArray(BaseExtraList* self, bool createIfMissing, unsigned int a3);  // 140174330
+extern "C" void* BSCurrent_ActionArray_GetFirstActionOfType(void* self, int key, int start);  // 140fcc8a0
 extern "C" void* BSCurrent_Velocities_SetVel(void* a1, void* a2);  // 140fcb7c0
-extern "C" void* BSCurrent_ActionArray_Add_cc5a0(void* a1, void* a2, void* a3);  // 140fcc5a0
-extern "C" void* BSCurrent_ActionArray_ctor_cc280(void* p, unsigned int a3);  // 140fcc280
+extern "C" void* BSCurrent_ActionArray_Add_cc5a0(void* self, void* a2, void* a3);  // 140fcc5a0
+extern "C" void* BSCurrent_ActionArray_ctor_cc280(void* p, unsigned int index);  // 140fcc280
 namespace {
 struct LockScope {
     char* lock;

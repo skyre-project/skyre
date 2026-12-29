@@ -78,7 +78,7 @@ struct ArrData {
     int n;
     unsigned cap;
 };
-extern "C" int hkpPhantom_fireCollidableAdded(void* a1, void* a2);  // 140b4f280
+extern "C" int hkpPhantom_fireCollidableAdded(void* self, void* a2);  // 140b4f280
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
 extern "C" char DAT_1420bce08[];
 extern "C" unsigned long DAT_14325a844;
@@ -150,9 +150,9 @@ struct ListenerPair {
 
 // sub_140b66080  name: hkpCachingShapePhantom::hkpCachingShapePhantom  // src: EXE (RTTI hkpCachingShapePhantom; stores its vtable into this last (constructor), in no vtable slot)
 // sub_140b66080: hkpCachingShapePhantom ctor (base init, vtable, cache fields zeroed, store a4 at +0x4c)
-char* hkpCachingShapePhantom::ctor(void* a2, char* a3, int flag) {
+char* hkpCachingShapePhantom::ctor(void* a2, char* transform /* src: GUESS (medium) */, int flag) {
     SKD_FN(140b66080);
-    hkpShapePhantom_ctor((hkpShapePhantom*)this, (hkpShape*)a2, (const clib::hkTransformf*)a3);
+    hkpShapePhantom_ctor((hkpShapePhantom*)this, (hkpShape*)a2, (const clib::hkTransformf*)transform);
     *(void**)this = (void*)hkpCachingShapePhantom_vftable;
     this->collisionDetails.data = 0;
     this->collisionDetails.size = 0;

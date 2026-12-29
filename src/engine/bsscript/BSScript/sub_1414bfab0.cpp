@@ -57,11 +57,11 @@ extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 14
 extern "C" void BSFixedString_Release(char** str);  // 140eb1100
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0
 extern "C" void BSScript_ObjectTypeInfo_dtor(char* self);  // 141491e00
-extern "C" void BSScript_Array_dtor(long long a1);  // 14149bce0
+extern "C" void BSScript_Array_dtor(long long self);  // 14149bce0
 extern "C" bool BSScript_Internal_ReadableStringTable_ReadString(char* strtab, void* store, void* out);  // 1414aaa10
-extern "C" bool BSScript_Internal_VirtualMachine_CreateArrayImpl(char* a1, long long* a2, unsigned a3, volatile int** a4);  // 1414bd670
-extern "C" char HashMap_FindOrInsert_c5dd0(char* a1, unsigned long long* a2, volatile int** a3);  // 1414c5dd0
-extern "C" void ReleaseRefCountedObject_cc9e0(void* a1);  // 1414cc9e0
+extern "C" bool BSScript_Internal_VirtualMachine_CreateArrayImpl(char* self, long long* a2, unsigned a3, volatile int** slot);  // 1414bd670
+extern "C" char HashMap_FindOrInsert_c5dd0(char* self, unsigned long long* key, volatile int** value);  // 1414c5dd0
+extern "C" void ReleaseRefCountedObject_cc9e0(void* refObj);  // 1414cc9e0
 extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac

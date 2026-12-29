@@ -75,14 +75,14 @@ extern "C" void std_shared_ptr_dtor_81f80(char* self);  // 141281f80
 extern "C" void* bnet_CriticalSection_ctor(void* cs);  // 1412ed460
 extern "C" bool bnet_AsyncResult_IsSet(char* a);  // 1412ed930
 extern "C" unsigned long long bnet_GetGlobalContext();  // 1412fc5f0
-extern "C" void bnet_Engine_NewSessionUUID(char* a1);  // 1412fdcd0
-extern "C" void** sub_141305ca0(void* a1, void** a2, void* a3);
-extern "C" void** sub_141306020(void* a1, void** a2, void* a3);
-extern "C" long long bnet_Timer_Restart(void* a1);  // 141306c10
+extern "C" void bnet_Engine_NewSessionUUID(char* self);  // 1412fdcd0
+extern "C" void** sub_141305ca0(void* self, void** result, void* callback);
+extern "C" void** sub_141306020(void* task, void** result, void* time);
+extern "C" long long bnet_Timer_Restart(void* self);  // 141306c10
 extern "C" char* std_vector_ctor_09fe0(char* a);  // 141309fe0
 extern "C" void std_vector_dtor_0a340();  // 14130a340
-extern "C" void bnet_AsyncOperation_ctor(void* a1);  // 1413744b0
-extern "C" void bnet_TaskList_ctor(void* a1);  // 141382570
+extern "C" void bnet_AsyncOperation_ctor(void* self);  // 1413744b0
+extern "C" void bnet_TaskList_ctor(void* self);  // 141382570
 extern "C" void DestroyObject_b5dd0(void*** a);  // 1413b5dd0
 extern "C" void DestroyObject_b5de0(void*** a);  // 1413b5de0
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
@@ -159,8 +159,8 @@ struct SharedPtrArgGuard {
 
 }  // namespace
 
-extern "C" void* sub_1413b5100(Struct_1413b5100_a1* self, uint64_t* a2, uint64_t* eventPtr /* src: GUESS (medium) */, uint64_t* a4) {
-    SharedPtrArgGuard arg_guard{a2};
+extern "C" void* sub_1413b5100(Struct_1413b5100_a1* self, uint64_t* pair /* src: GUESS (low) */, uint64_t* eventPtr /* src: GUESS (medium) */, uint64_t* a4) {
+    SharedPtrArgGuard arg_guard{pair};
 
     bnet_TaskList_ctor(self);
     self->unk00 = vtbl_141ae8860;
@@ -224,7 +224,7 @@ extern "C" void* sub_1413b5100(Struct_1413b5100_a1* self, uint64_t* a2, uint64_t
     cb1.f_6d0 = 0;
     cb1.vftable = vtbl_141addbf8;
 
-    sub_141306020((void*)a2[0], handleObj.p, &cb1);
+    sub_141306020((void*)pair[0], handleObj.p, &cb1);
     if (cb1.f_080) {
         if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr) {
             g_bnet_ModDetails_dtor_ptr(cb1.f_080);
@@ -245,7 +245,7 @@ extern "C" void* sub_1413b5100(Struct_1413b5100_a1* self, uint64_t* a2, uint64_t
 
     Struct_1413b5100_v8* globalContext = (Struct_1413b5100_v8*)bnet_GetGlobalContext();
     bnet_Engine_NewSessionUUID(globalContext->unk1A70);
-    bnet_Timer_Restart((void*)a2[0]);
+    bnet_Timer_Restart((void*)pair[0]);
 
     HandleObj requestProxy;
     CallbackBuf cb2;
@@ -269,7 +269,7 @@ extern "C" void* sub_1413b5100(Struct_1413b5100_a1* self, uint64_t* a2, uint64_t
     cb2.f_6d0 = 0;
     cb2.vftable = vtbl_141addbf8;
 
-    sub_141305ca0((void*)a2[0], requestProxy.p, &cb2);
+    sub_141305ca0((void*)pair[0], requestProxy.p, &cb2);
     if (cb2.f_080) {
         if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr) {
             g_bnet_ModDetails_dtor_ptr(cb2.f_080);

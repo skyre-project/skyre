@@ -3,8 +3,8 @@
 #include "types/Struct_140ea30f0.h"
 extern "C" void* FindEntryById(int, int);  // 140ea47c0
 
-extern "C" int sub_140ea4b80(int a1, int* out /* src: GUESS (medium) */) {
-    Struct_140ea30f0* p = (Struct_140ea30f0*)FindEntryById(a1, 0);
+extern "C" int sub_140ea4b80(int handle /* src: GUESS (medium) */, int* out /* src: GUESS (medium) */) {
+    Struct_140ea30f0* p = (Struct_140ea30f0*)FindEntryById(handle, 0);
     if (!p)
         return 0x8001002d;
     *out = p->unk48;

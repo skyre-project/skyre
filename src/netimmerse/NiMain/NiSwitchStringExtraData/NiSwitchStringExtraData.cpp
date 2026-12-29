@@ -76,7 +76,7 @@ struct NiSwitchStringExtraData_140f16660 {
 };
 
 }
-extern "C" void NiStream_LoadCString(NiStream* a2, long long* p);  // 140ee4820
+extern "C" void NiStream_LoadCString(NiStream* self, long long* p);  // 140ee4820
 typedef void* (*AllocFn)(long long);
 extern "C" void sub_140ef9a70_base_unused_decl_guard();
 extern "C" void crt_NiFree(char* a);  // 140eaca30

@@ -14,12 +14,12 @@ static_assert(sizeof(Struct_140c661c0_p) == 0x10, "Struct_140c661c0_p layout");
 extern "C" void ReserveRoundedPow2Capacity(void* self, void* tbl, unsigned int n);  // 140c67ca0
 extern "C" char DAT_1420bce08[];
 
-extern "C" void* sub_140c661c0(Struct_140c661c0_p* self, unsigned int a2) {
+extern "C" void* sub_140c661c0(Struct_140c661c0_p* self, unsigned int numElements /* src: GUESS (medium) */) {
     Struct_140c661c0_p* p = self;
     p->unk0C = -1;
     p->unk00 = 0;
     p->unk08 = 0;
-    if (a2)
-        ReserveRoundedPow2Capacity(self, hkContainerHeapAllocator_s_alloc, a2);
+    if (numElements)
+        ReserveRoundedPow2Capacity(self, hkContainerHeapAllocator_s_alloc, numElements);
     return self;
 }

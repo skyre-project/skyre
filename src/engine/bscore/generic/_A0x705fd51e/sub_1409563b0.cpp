@@ -47,8 +47,8 @@ extern "C" void FxValue_AssignAndInvokeCall(void* ctx, void* val, Provider* prov
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
 extern "C" long long MagicItemList_GetSelectedItem(void* a1);  // 140956c10
-extern "C" int TESShout_GetHighestKnownVariation(TESShout* a1);  // 140387da0
-extern "C" int TESShout_GetHighestVariation(TESShout* a1);  // 140387e20
+extern "C" int TESShout_GetHighestKnownVariation(TESShout* self);  // 140387da0
+extern "C" int TESShout_GetHighestVariation(TESShout* self);  // 140387e20
 extern "C" long long ShoutMastered_NotifyOfShoutMastered();  // 14073e720
 extern "C" long long WordUnlocked_NotifyOfWordUnlocked(char a1);  // 14073e690
 extern "C" void TESForm_SetUnlockedFlag(void* p, bool b);  // 1401e6190

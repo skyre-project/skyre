@@ -19,8 +19,8 @@ extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int el
 extern "C" __int64 hkString_strCpy(char* dst, void* src);  // 140aa5a40
 
 struct Opaque_140ab4cf0_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" __int64 sub_140ab4cf0(Struct_140ab4cf0_a1* self /* src: GUESS (medium) */, Opaque_140ab4cf0_a2* a2) {
-    int textLength = hkString_strLen(a2);
+extern "C" __int64 sub_140ab4cf0(Struct_140ab4cf0_a1* self /* src: GUESS (medium) */, Opaque_140ab4cf0_a2* src /* src: GUESS (medium) */) {
+    int textLength = hkString_strLen(src);
     __int64 r14 = self->unk58;
     int capacity = self->unk5C & 0x3fffffff;
     int textSize = textLength + 1;
@@ -32,5 +32,5 @@ extern "C" __int64 sub_140ab4cf0(Struct_140ab4cf0_a1* self /* src: GUESS (medium
         hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&self->unk50, v8, 1);
     }
     self->unk58 += textSize;
-    return hkString_strCpy((char*)self->unk50 + r14, a2);
+    return hkString_strCpy((char*)self->unk50 + r14, src);
 }

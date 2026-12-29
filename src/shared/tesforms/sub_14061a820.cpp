@@ -15,7 +15,7 @@ struct Struct_14061a820_node {
 static_assert(sizeof(Struct_14061a820_node) == 0x70, "Struct_14061a820_node layout");
 }
 extern "C" void DeallocateFromScrapHeap(void*, void*);  // 140ce3f90
-extern "C" __int64 sub_14061a820(Struct_14061a820*, s64* a2, __int64 a3, unsigned char a4);
+extern "C" __int64 sub_14061a820(Struct_14061a820*, s64* nodeSlot, __int64 a3, unsigned char freeNode);
 
 extern "C" __int64 sub_14061a820(Struct_14061a820* self /* src: GUESS (medium) */, s64* nodeSlot /* src: GUESS (medium) */, __int64 context /* src: GUESS (low) */, unsigned char freeNode /* src: GUESS (medium) */) {
     Struct_14061a820_node* node = (Struct_14061a820_node*)(*nodeSlot);  // src: GUESS (medium)

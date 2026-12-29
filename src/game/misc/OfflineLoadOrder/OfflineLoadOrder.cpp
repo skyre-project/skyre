@@ -85,15 +85,15 @@ static_assert(sizeof(Struct_1415df0c0_hudState) == 0xE8, "Struct_1415df0c0_hudSt
 }
 extern "C" void SendMarketplaceEvent(unsigned code);  // 1415c1c10
 extern "C" void SendMarketplaceEvent_c1cc0(unsigned code, void* a2, void* a3, Opaque_1415c1cc0_extraArg* a4);
-extern "C" void CreationsMenu_ShowDeleteConfirmation(char* a1);  // 1415deba0
-extern "C" void OfflineLoadOrder_FocusLoadOrderBox(OfflineLoadOrder* a1);  // 1415df9a0
-extern "C" void OfflineLoadOrder_SaveIfChanged(char* a1);  // 1415dfaf0
+extern "C" void CreationsMenu_ShowDeleteConfirmation(char* menu);  // 1415deba0
+extern "C" void OfflineLoadOrder_FocusLoadOrderBox(OfflineLoadOrder* self);  // 1415df9a0
+extern "C" void OfflineLoadOrder_SaveIfChanged(char* self);  // 1415dfaf0
 extern "C" void MenuList_ShowNoContentPlaceholder(OfflineLoadOrder* self);  // 1415e0c60
 extern "C" void UI_bottomBar_SetButtonsEnabled(void* self, unsigned char flag);  // 1415e5a00
-extern "C" void ScrollBar_ScrollToNextStep(char* a1);  // 1415ea640
-extern "C" void DescriptionBox_ScrollUp(DescriptionBox* a1);  // 1415ea740
-extern "C" void ScrollBar_StepForward(char* a1);  // 1415ea7d0
-extern "C" void I_detailsPage_StepToPrevIndex(DescriptionBox* a1);  // 1415ea900
+extern "C" void ScrollBar_ScrollToNextStep(char* self);  // 1415ea640
+extern "C" void DescriptionBox_ScrollUp(DescriptionBox* self);  // 1415ea740
+extern "C" void ScrollBar_StepForward(char* self);  // 1415ea7d0
+extern "C" void I_detailsPage_StepToPrevIndex(DescriptionBox* self);  // 1415ea900
 extern "C" unsigned long long UIPageManager_NavigateToPage_ee420(const void** a1, int a2, long long a3, char a4);  // 1415ee420
 extern "C" char DAT_141b59e38[];
 namespace {
@@ -132,8 +132,8 @@ extern "C" ControlBlock_1415e0610* MarketplaceEvent_make_EventHandlerEnabler_Ref
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
-extern "C" void sub_1415e0370(char* a1, int a2, char* a3, int a4);
-extern "C" void OfflineLoadOrder_HandleMessage(char* a1, int a2);  // 1415e03d0
+extern "C" void sub_1415e0370(char* self, int a2, char* a3, int a4);
+extern "C" void OfflineLoadOrder_HandleMessage(char* self, int msgId);  // 1415e03d0
 extern "C" void* UI_element_ctor_e7a50(void* self, void* parent, unsigned arg3, const float* rect);  // 1415e7a50
 extern "C" Bar* StorageSpaceBar_ctor(Bar* self, void* parent);  // 1415f4200
 extern "C" char vtbl_141b58e30[];

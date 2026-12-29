@@ -16,7 +16,7 @@ struct Struct_1413455f0_self {
 static_assert(sizeof(Struct_1413455f0_self) == 0xC8, "Struct_1413455f0_self layout");
 }
 extern "C" char DAT_141ae6478[];
-extern "C" void* bnet_JobShard_ctor_f9660(void* a1);  // 1412f9660
+extern "C" void* bnet_JobShard_ctor_f9660(void* queue);  // 1412f9660
 extern "C" void bnet_JobShard_dtor_f9f20(void* p);  // 1412f9f20
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
 extern "C" void* bnet_CriticalSection_ctor(void* cs);  // 1412ed460

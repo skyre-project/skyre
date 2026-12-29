@@ -10,15 +10,15 @@ struct Struct_141446b80_a1 {
 };
 static_assert(sizeof(Struct_141446b80_a1) == 0x48, "Struct_141446b80_a1 layout");
 }
-extern "C" unsigned int sub_141446b80(Struct_141446b80_a1* self /* src: GUESS (medium) */, unsigned long long a2) {
+extern "C" unsigned int sub_141446b80(Struct_141446b80_a1* self /* src: GUESS (medium) */, unsigned long long chunk /* src: GUESS (low) */) {
     char* unk40 = self->unk40;
     unsigned long long r = (*(unsigned long long (**)(void*))(*(char**)unk40 + 0x50))(unk40);
     unsigned long long rbx = (r & 0x7fff) != 0 ? 1ull : 0ull;
     r = (*(unsigned long long (**)(void*))(*(char**)unk40 + 0x50))(unk40);
     unsigned long long slotCount = rbx + (r >> 15);
-    if (a2 >= slotCount)
+    if (chunk >= slotCount)
         return 0;
-    if (a2 != slotCount - 1)
+    if (chunk != slotCount - 1)
         return 0x8000;
     char* o = self->unk40;
     unsigned int eax = (*(unsigned long long (**)(void*))(*(char**)o + 0x50))(o) & 0x7fff;

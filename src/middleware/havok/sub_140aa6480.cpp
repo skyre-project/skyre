@@ -4,7 +4,7 @@ extern "C" void* hkMapBase_unsigned_long_long_unsigned_long_long_ctor(void* p1, 
 
 struct Opaque_140aa6480_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_140aa6480_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" void* sub_140aa6480(Opaque_140aa6480_a1* object /* src: GUESS (low) */, Opaque_140aa6480_a2* a2, unsigned long long a3) {
-    hkMapBase_unsigned_long_long_unsigned_long_long_ctor(object, a2, a3);
+extern "C" void* sub_140aa6480(Opaque_140aa6480_a1* object /* src: GUESS (low) */, Opaque_140aa6480_a2* buffer /* src: GUESS (medium) */, unsigned long long byteSize /* src: GUESS (medium) */) {
+    hkMapBase_unsigned_long_long_unsigned_long_long_ctor(object, buffer, byteSize);
     return object;
 }

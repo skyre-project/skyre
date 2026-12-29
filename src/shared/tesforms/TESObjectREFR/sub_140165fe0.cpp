@@ -9,7 +9,7 @@ struct BSExtraData;
 // Opaque_14017f180_callbackArg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14017f180_callbackArg;
 
-extern "C" BSExtraData* BaseExtraList_GetExtraByType(void* param_1, unsigned long long param_2);  // 14017e840
+extern "C" BSExtraData* BaseExtraList_GetExtraByType(void* self, unsigned long long typeId);  // 14017e840
 extern "C" void ExtraDataList_RemoveExtra(void* self, void* a, bool b);  // 14017fa30
 extern "C" void BSReadWriteLock_LockForWrite(void* lock);  // 140ce32d0
 extern "C" void BSReadWriteLock_UnlockForWrite(void* lock);  // 140ce3520

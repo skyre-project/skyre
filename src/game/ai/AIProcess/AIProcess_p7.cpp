@@ -124,8 +124,8 @@ extern "C" MemoryManager DAT_14369a810;
 extern "C" TESWorldSpace* TESObjectREFR_GetWorldSpace(TESObjectREFR* self);  // 1402f3e00
 extern "C" bool Actor_CheckBreathTimer(char* t);  // 140673a50
 extern "C" void Actor_SetPathfindingGoal_a56b0(char* self, char** param_2);  // 1406a56b0
-extern "C" void Actor_StopMoving(long long p1, float p2, void* p3, void* p4);  // 1406a6050
-extern "C" void Actor_BuildRequest_a6330(void* a1, void* a2, void* a3, TESObjectCELL* a4, void* a5, float a6, void* a7);  // 1406a6330
+extern "C" void Actor_StopMoving(long long self, float delta, void* p3, void* p4);  // 1406a6050
+extern "C" void Actor_BuildRequest_a6330(void* self, void* requestSlot, void* recordSource, TESObjectCELL* cell, void* anchorForm, float moveSpeed, void* travelFunctor);  // 1406a6330
 extern "C" bool Actor_IsPathingComplete(char* self);  // 1406a6940
 extern "C" bool Actor_DidPathingFail(char* self);  // 1406a69e0
 extern "C" void AIProcess_ClearRunOncePackage(char* self, char*);  // 140722000
@@ -155,8 +155,8 @@ extern "C" float TESObjectREFR_GetDistanceSqFromReference(TESObjectREFR* self, T
 extern "C" unsigned* TESObjectREFR_GetHandle_f60c0(TESObjectREFR* self, unsigned* out);  // 1402f60c0
 extern "C" bool AIProcess_GetCurrentActionComplete(char* a);  // 1406e96e0
 extern "C" void AIProcess_AddToProcedureIndexRunning(AIProcess* self, Actor* arg, int n);  // 1406e9b70
-extern "C" void AIProcess_StopCurrentIdle(AIProcess* param_1, Actor* param_2, char param_3);  // 1406f0e30
-extern "C" unsigned char AIProcess_ProcessGreet_f45c0(AIProcess* p1, Actor* p2, unsigned p3, unsigned p4, long long p5, Opaque_1406f45c0_ctx* p6, unsigned char p7, unsigned char p8, unsigned char p9, unsigned char p10);
+extern "C" void AIProcess_StopCurrentIdle(AIProcess* self, Actor* actor, char instantly);  // 1406f0e30
+extern "C" unsigned char AIProcess_ProcessGreet_f45c0(AIProcess* self, Actor* actor, unsigned p3, unsigned p4, long long form, Opaque_1406f45c0_ctx* p6, unsigned char p7, unsigned char p8, unsigned char p9, unsigned char p10);
 extern "C" bool AIProcess_SetTargetForPackage(AIProcess* self, Actor* arg);  // 1407200b0
 extern "C" bool PlayerCharacter_IsSleepingorResting(char* a);  // 140741350
 extern "C" void AIProcess_SetCurrentActionComplete(AIProcess* self, bool v);  // 1406e96b0
@@ -182,7 +182,7 @@ static_assert(sizeof(Struct_140716510_outData) == 0x18, "Struct_140716510_outDat
 extern "C" void AIProcess_ProcessGuardStartTravelToLocation(__int64, Actor*, __int64);  // 1406eee60
 extern "C" void Actor_HideShield(TESObjectREFR* self, unsigned char flag);  // 140691fe0
 extern "C" TESObjectARMO* Actor_GetCurrentShield(Actor* self);  // 1406ca230
-extern "C" unsigned char Actor_Mount(Actor* a1, void* a2, unsigned char a3);  // 1406d34a0
+extern "C" unsigned char Actor_Mount(Actor* self, void* second, unsigned char a3);  // 1406d34a0
 extern "C" unsigned char AIProcess_GetReadyForFurniture(char* a);  // 140725ba0
 extern "C" void AIProcess_SetMiddleHigh32E(char* a, char* b);  // 140725bc0
 extern "C" void Actor_InitiateMountPackage(Actor* a, void* b);  // 1406abe40
@@ -698,12 +698,12 @@ struct Struct_140729df0_targets {
 static_assert(sizeof(Struct_140729df0_targets) == 0x48, "Struct_140729df0_targets layout");
 }
 extern "C" int TESValueForm_GetFormValue(TESObjectWEAP* f);  // 1401f3560
-extern "C" void TESObjectREFR_SetTargeted(char* self, bool a2);  // 1402e4920
+extern "C" void TESObjectREFR_SetTargeted(char* self, bool on);  // 1402e4920
 extern "C" float TESObjectREFR_GetDistance(char* self, char* o, char a, char b);  // 1402f4120
 extern "C" TESForm* TESObjectREFR_GetOwner(char* self);  // 140300440
 extern "C" void* TESObjectREFR_GetLock(char* self);  // 140301360
 extern "C" bool Actor_CalculateSellsBuysObject(char* self, TESForm* obj, char p3, char p4, char p5, char p6);  // 14067eba0
-extern "C" int TESObjectREFR_GetGoldAmount(char* p1);  // 14068be50
+extern "C" int TESObjectREFR_GetGoldAmount(char* self);  // 14068be50
 extern "C" unsigned char Actor_HasObjects(char* self, void* a, unsigned b, unsigned c, unsigned d, void* e);  // 14068be80
 extern "C" void SortSimpleListByKey(AIProcess* self);  // 1406eb8f0
 extern "C" long long BSSimpleList_SortByKeyAscending(AIProcess* self);  // 1406eb970
@@ -866,7 +866,7 @@ extern "C" void* PackageTarget_GetTargReference(void*, void*);  // 1404a6610
 extern "C" void TESDataHandler_EnumReferencesCloseToPoint(void*, void*, void*, float, void*, float, void*, void*);  // 1401ba6c0
 extern "C" bool Actor_IsHostileToActorWithThreshold(Actor*, void*, unsigned char);  // 14068c110
 extern "C" unsigned long long AIProcess_EnterCombat(AIProcess*, Actor*, void*, long long);  // 1406f5520
-extern "C" char sub_140734ab0(char* a1);
+extern "C" char sub_140734ab0(char* obj);
 extern "C" TESDataHandler* DAT_14219ded8;
 extern "C" int DAT_14209fd58;
 struct BaseExtraList;

@@ -42,6 +42,7 @@ struct Struct_140e28fc0_rdx {
 };
 static_assert(sizeof(Struct_140e28fc0_rdx) == 0x20, "Struct_140e28fc0_rdx layout");
 }
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int sub_140e28fc0(GFxShapeBase* a1, GCompoundShape* a2) {
     GFxShapeBase* p = a1;
     int m1 = -1;
@@ -49,8 +50,8 @@ extern "C" int sub_140e28fc0(GFxShapeBase* a1, GCompoundShape* a2) {
         return m1;
     if ((int)a2->Paths != 1)
         return m1;
-    char* v2 = (char*)a2->Paths_Pages;
-    Struct_140e28fc0_rdx* rdx = (Struct_140e28fc0_rdx*)*(char**)v2;
+    char* pathsPages = (char*)a2->Paths_Pages;
+    Struct_140e28fc0_rdx* rdx = (Struct_140e28fc0_rdx*)*(char**)pathsPages;
     int ebx = rdx->unk10;
     int r8d = rdx->unk14;
     if ((ebx ^ r8d) >= 0)

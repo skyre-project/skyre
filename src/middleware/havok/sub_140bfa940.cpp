@@ -30,12 +30,12 @@ extern "C" unsigned int DAT_14325a844;
 typedef void* (*AllocFn)(void*, unsigned int);
 typedef long long (*FreeFn)(void*, void*, unsigned int);
 
-extern "C" long long sub_140bfa940(Struct_140bfa940_a1* self, int a2) {
+extern "C" long long sub_140bfa940(Struct_140bfa940_a1* self, int newcap /* src: GUESS (medium) */) {
     long long result = (unsigned int)self->unk08;
-    int allocatedCapacity = a2;
-    if ((int)result < a2) {
+    int allocatedCapacity = newcap;
+    if ((int)result < newcap) {
         int doubledCapacity = 2 * (int)result;
-        if (doubledCapacity >= a2)
+        if (doubledCapacity >= newcap)
             allocatedCapacity = doubledCapacity;
         hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkMemoryAllocator* obj = tls->heap;

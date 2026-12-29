@@ -29,8 +29,8 @@ extern "C" void bnet_CriticalSection_Unlock();  // 1412ed4a0
 extern "C" unsigned long long bnet_TaskQueues_GetCount(void* p);  // 1412fe260
 extern "C" void std_vector_Emplace_reallocate_f8870(void* vec, void* pos, void* src);  // 1412f8870
 
-extern "C" unsigned long long sub_141383340(char* a1, unsigned long long* a2) {
-    Struct_141383340_v3* priorityQueue = (Struct_141383340_v3*)(a1 + 0xC8LL * (long long)(*(int (**)(void*))(*(char**)*(void**)a2 + 8))(*(void**)a2));
+extern "C" unsigned long long sub_141383340(char* a1, unsigned long long* item /* src: GUESS (medium) */) {
+    Struct_141383340_v3* priorityQueue = (Struct_141383340_v3*)(a1 + 0xC8LL * (long long)(*(int (**)(void*))(*(char**)*(void**)item + 8))(*(void**)item));
     ((void (*)(void*))bnet_CriticalSection_Lock)(&priorityQueue->unk10);
     ((void (*)(void*))bnet_CriticalSection_Lock)(&priorityQueue->unk50);
     long long laneOffset = (long long)priorityQueue->unk08 << 6;
@@ -39,12 +39,12 @@ extern "C" unsigned long long sub_141383340(char* a1, unsigned long long* a2) {
     unsigned long long* savedLaneVector = (unsigned long long*)laneVector;
     Struct_141383340_v6* object = (Struct_141383340_v6*)savedLaneVector[1];
     if (savedLaneVector[2] == (unsigned long long)object) {
-        std_vector_Emplace_reallocate_f8870(laneVector, object, a2);
+        std_vector_Emplace_reallocate_f8870(laneVector, object, item);
     } else {
-        object->unk00 = a2[0];
-        object->unk08 = a2[1];
-        a2[0] = 0;
-        a2[1] = 0;
+        object->unk00 = item[0];
+        object->unk08 = item[1];
+        item[0] = 0;
+        item[1] = 0;
         savedLaneVector[1] += 0x10;
     }
     ((void (*)(void*))bnet_CriticalSection_Unlock)(laneOffset + (char*)&priorityQueue->unk10);

@@ -40,18 +40,18 @@ extern "C" void* bnet_GetLibrarySettings(void);  // 1412fc810
 extern "C" char* sub_1412fc9e0(char* a);
 extern "C" void* JsonWriter_ctor_ffec0(void* self);  // 1412ffec0
 extern "C" void* JsonText_FromNull(void* a1);  // 1412fff00
-extern "C" unsigned long long JsonText_FromString(void* a1, const char* a2);  // 141300150
+extern "C" unsigned long long JsonText_FromString(void* a1, const char* text);  // 141300150
 extern "C" void JsonWriter_WriteKey(void* out, const void* mid);  // 1413005b0
 extern "C" void JsonWriter_BeginMember(char* self);  // 1413006c0
 extern "C" void JsonWriter_BeginObject(char* self);  // 141301070
 extern "C" void JsonWriter_EndObject(Q* self);  // 1413010b0
 extern "C" Out* bnet_UserRegistry_Find(Out* out, unsigned long long key);  // 1413050d0
-extern "C" const char* bnet_User_GetText_Locked_051c0(void* a1);  // 1413051c0
-extern "C" void* bnet_User_GetPersistentUuid(char* a1);  // 141305620
+extern "C" const char* bnet_User_GetText_Locked_051c0(void* self);  // 1413051c0
+extern "C" void* bnet_User_GetPersistentUuid(char* session);  // 141305620
 extern "C" bool std_shared_ptr_ReleaseAndTest(SP* p);  // 141305bc0
-extern "C" void bnet_Telemetry_WideToJsonText(void* a1, const void* a2, int a3);  // 141327ae0
+extern "C" void bnet_Telemetry_WideToJsonText(void* a1, const void* mid, int a3);  // 141327ae0
 extern "C" void* bnet_FailOperation_27fe0(void* a1, void* a2);  // 141327fe0
-extern "C" void* sub_14132ac30(void* a1, unsigned long long a2, void* a3, void* a4);
+extern "C" void* sub_14132ac30(void* result, unsigned long long account, void* parameter, void* resolver);
 extern "C" long long _Xtime_get_ticks(void);
 
 extern "C" long long DAT_143356368;
@@ -155,8 +155,8 @@ struct EventPayload {
 
 }  // namespace
 
-extern "C" void* sub_14132a7c0(void* a1, unsigned long long a2, const char** a3, void* a4) {
-    SharedGuard sp(a2);
+extern "C" void* sub_14132a7c0(void* a1, unsigned long long account /* src: GUESS (medium) */, const char** a3, void* resolver /* src: GUESS (medium) */) {
+    SharedGuard sp(account);
 
     SP spCopy = {nullptr, nullptr};
     if (sp.val.ctrl) {
@@ -167,7 +167,7 @@ extern "C" void* sub_14132a7c0(void* a1, unsigned long long a2, const char** a3,
 
     if (!std_shared_ptr_ReleaseAndTest(&spCopy)) {
         CallbackTemp cb;
-        void* res = (*(void* (**)(void*, void*))(*(char**)a4 + 0x18))(a4, &cb);
+        void* res = (*(void* (**)(void*, void*))(*(char**)resolver + 0x18))(resolver, &cb);
         bnet_FailOperation_27fe0(a1, res);
         return a1;
     }
@@ -237,7 +237,7 @@ extern "C" void* sub_14132a7c0(void* a1, unsigned long long a2, const char** a3,
     ev.data = jb.c_str();
     ev.ticks = _Xtime_get_ticks();
 
-    sub_14132ac30(a1, a2, &ev, a4);
+    sub_14132ac30(a1, account, &ev, resolver);
 
     return a1;
 }

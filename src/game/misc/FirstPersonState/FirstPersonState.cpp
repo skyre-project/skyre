@@ -149,7 +149,7 @@ extern "C" unsigned DAT_143436028;
 extern "C" float DAT_141b5be28;
 extern "C" float DAT_141b5be2c;
 extern "C" float DAT_141b5be44;
-extern "C" void PlayerCamera_UpdateTargetLooking(char* a1);  // 1408fb2e0
+extern "C" void PlayerCamera_UpdateTargetLooking(char* self);  // 1408fb2e0
 extern "C" bool sub_1407517d0(char* a);
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
@@ -157,19 +157,19 @@ extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void* BGSDefaultObjectManager_ctor(void* self);  // 14031b830
 extern "C" void DestroyDefaultObjectManagerAtExit();  // 14173c080
 extern "C" bool Actor_IsCasting(char* self, long long key);  // 1406d6780
-extern "C" float FirstPersonState_GetInitialPitchOffsetMult(FirstPersonState* a1);  // 1408f5970
+extern "C" float FirstPersonState_GetInitialPitchOffsetMult(FirstPersonState* self);  // 1408f5970
 extern "C" bool NiMatrix3_ToEulerAnglesZXY(float* m, float* a, float* b, float* c);  // 140edf800
 extern "C" float Actor_GetAngleX(char* a);  // 140692ea0
-extern "C" void sub_1408f5c40(float* a1);
-extern "C" void IAnimationGraphManagerHolder_SetGraphVariable(void* p1, void* p2, float p3);  // 1405535a0
+extern "C" void sub_1408f5c40(float* self);
+extern "C" void IAnimationGraphManagerHolder_SetGraphVariable(void* self, void* graphVariableName, float value);  // 1405535a0
 extern "C" char* Actor_QMovementControllerNPC(char* a);  // 1406a51b0
 extern "C" void BSReadWriteLock_LockForRead(unsigned* lock);  // 140ce3250
 extern "C" bool BaseExtraList_HasExtra(BaseExtraList* self, unsigned idx);  // 1401573e0
 extern "C" void BSReadWriteLock_UnlockForRead(void* p);  // 140ce3510
-extern "C" bool PlayerCamera_ApplyCameraCaster(char* a1, float* a2, bool a3);  // 1408fa5d0
-extern "C" float* PlayerCamera_ApplyCameraShake(char* a1, float* a2, float* a3);  // 1408fa2b0
-extern "C" void PlayerCharacter_UpdateISM(char* a1, unsigned short a2, float a3);  // 140746cb0
-extern "C" bool TESCamera_GetCameraRoot(char* a1, void** a2);  // 140558e10
+extern "C" bool PlayerCamera_ApplyCameraCaster(char* self, float* a2, bool a3);  // 1408fa5d0
+extern "C" float* PlayerCamera_ApplyCameraShake(char* self, float* out, float* rot);  // 1408fa2b0
+extern "C" void PlayerCharacter_UpdateISM(char* self, unsigned short slotIndex, float animValue);  // 140746cb0
+extern "C" bool TESCamera_GetCameraRoot(char* self, void** aspRoot);  // 140558e10
 extern "C" void NiAVObject_Update(void* self, void* arg);  // 140ee0930
 extern "C" float crt_powf(float x, float y);  // 1415a98ca
 // powf
@@ -190,7 +190,7 @@ extern "C" void NiQuaternion_FromEulerAnglesXYZ(float* q, float a, float b, floa
 extern "C" void NiQuaternion_FromRotation(float* q, const float* m);  // 140ef9250
 extern "C" char DAT_1420cf010[];
 extern "C" UserEvents* DAT_1432048d0;
-extern "C" bool PlayerControls_IsPOVSwitchAllowed(void* a1);  // 1407ae030
+extern "C" bool PlayerControls_IsPOVSwitchAllowed(void* self);  // 1407ae030
 extern "C" void PlayerCamera_ForceThirdPerson(char* self);  // 1408f8f40
 extern "C" void sub_1408f8ed0(char* self);
 extern "C" float DAT_1420b8658;

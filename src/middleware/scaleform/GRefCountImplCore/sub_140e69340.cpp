@@ -35,25 +35,25 @@ extern "C" void GRefCountImplCore_dtor_f3100(void** a);  // 140cf3100
 extern "C" void crt_global_delete();  // 141177a80
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" char* sub_140e69340(Struct_140e69340_a1* a1, char a2) {
-    sub_140e86b10((char*)&a1->VertexArray);
-    GEdgeAA_dtor_96860((char*)&a1->EdgeAA_Gen);
-    GArrayPagedBase_ClearAndRelease_69420((char*)&a1->unk510);
-    GArrayPagedBase_ClearAndRelease_694b0((char*)&a1->unk4F0);
-    GArrayPagedBase_ClearAndRelease_26fc0((char*)&a1->unk4C8);
-    GTessellator_dtor((char*)&a1->unk130);
-    GArrayPagedBase_ClearAndRelease_26fc0((char*)&a1->unk108);
-    GArrayPagedBase_ClearAndRelease_25250((char*)&a1->unkA8);
-    GArrayPagedBase_ClearAndRelease_251c0((char*)&a1->unk88);
-    GArrayPagedBase_ClearAndRelease_25250((char*)&a1->unk38);
-    GArrayPagedBase_ClearAndRelease_251c0((char*)&a1->unk18);
-    GRefCountImplCore_dtor_f3100((void**)a1);
-    if (a2 & 1) {
-        if (!(a2 & 4)) {
-            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, a1);
-            return (char*)a1;
+extern "C" char* sub_140e69340(Struct_140e69340_a1* self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
+    sub_140e86b10((char*)&self->VertexArray);
+    GEdgeAA_dtor_96860((char*)&self->EdgeAA_Gen);
+    GArrayPagedBase_ClearAndRelease_69420((char*)&self->unk510);
+    GArrayPagedBase_ClearAndRelease_694b0((char*)&self->unk4F0);
+    GArrayPagedBase_ClearAndRelease_26fc0((char*)&self->unk4C8);
+    GTessellator_dtor((char*)&self->unk130);
+    GArrayPagedBase_ClearAndRelease_26fc0((char*)&self->unk108);
+    GArrayPagedBase_ClearAndRelease_25250((char*)&self->unkA8);
+    GArrayPagedBase_ClearAndRelease_251c0((char*)&self->unk88);
+    GArrayPagedBase_ClearAndRelease_25250((char*)&self->unk38);
+    GArrayPagedBase_ClearAndRelease_251c0((char*)&self->unk18);
+    GRefCountImplCore_dtor_f3100((void**)self);
+    if (flags & 1) {
+        if (!(flags & 4)) {
+            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, self);
+            return (char*)self;
         }
-        ((void (*)(char*, int))crt_global_delete)((char*)a1, 0x680);
+        ((void (*)(char*, int))crt_global_delete)((char*)self, 0x680);
     }
-    return (char*)a1;
+    return (char*)self;
 }

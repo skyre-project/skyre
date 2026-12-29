@@ -122,7 +122,7 @@ static_assert(sizeof(Struct_14141b1d0_v4) == 0x4C8, "Struct_14141b1d0_v4 layout"
 }
 
 extern "C" void FixedString_Append_8baf0(char* self, const void* src, unsigned long long n);  // 14128baf0
-extern "C" unsigned long long std_vector_Emplace_reallocate_dbc10(__int64* a1, char* a2, unsigned long long* a3);  // 1412dbc10
+extern "C" unsigned long long std_vector_Emplace_reallocate_dbc10(__int64* self, char* place, unsigned long long* item);  // 1412dbc10
 extern "C" void bnet_CriticalSection_Lock(...);  // 1412ed490
 extern "C" void bnet_CriticalSection_Unlock(...);  // 1412ed4a0
 extern "C" unsigned long long bnet_GetGlobalContext();  // 1412fc5f0

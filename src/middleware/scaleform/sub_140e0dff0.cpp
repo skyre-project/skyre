@@ -19,9 +19,9 @@ struct Struct_140e0dff0_xFFFFFFFFFFFFFFFCull {
 
 extern "C" bool GFxStream_PopulateBuffer(Struct_140d271d0* self, int need);  // 140d78540
 extern "C" void GString_ctor_fc9d0(unsigned long long* out);  // 140cfc9d0
-extern "C" char GFxStream_ReadStringWithLength_79810(Struct_140d271d0* a1, unsigned long long* a2);  // 140d79810
+extern "C" char GFxStream_ReadStringWithLength_79810(Struct_140d271d0* self, unsigned long long* string);  // 140d79810
 extern "C" void GFxLogBase_LogParse_634c0(void*, void*, ...);  // 140d634c0
-extern "C" void* GFx_AddImageFileResource(void* a1, void* a2, unsigned* a3, const char* a4, const char* a5, unsigned short a6, short a7, short a8, unsigned char a9);  // 140e0e950
+extern "C" void* GFx_AddImageFileResource(void* result, void* process, unsigned* resourceId, const char* fileName, const char* exportName, unsigned short format, short targetWidth, short targetHeight, unsigned char flags);  // 140e0e950
 extern "C" void GFxResource_Release_07fb0(void** self);  // 140d07fb0
 extern "C" char DAT_141a3d500[];
 extern "C" char DAT_141b58020[];

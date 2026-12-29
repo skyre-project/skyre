@@ -23,10 +23,10 @@ struct Holder {
 };
 }
 
-extern "C" void** sub_1413af3c0(Struct_1413af3c0_a1* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, void** a3, unsigned long long a4) {
+extern "C" void** sub_1413af3c0(Struct_1413af3c0_a1* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, void** buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     void* p = self->unk08;
     Holder h;
-    void** r = bnet_std_Functional_ctor_aee40(&h, &p, a3, a4);
+    void** r = bnet_std_Functional_ctor_aee40(&h, &p, buffer, room);
     out[0] = r[0];
     out[1] = r[1];
     r[0] = 0;

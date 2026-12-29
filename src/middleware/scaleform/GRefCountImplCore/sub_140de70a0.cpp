@@ -79,6 +79,7 @@ extern "C" __declspec(dllimport) void EnterCriticalSection(LPCRITICAL_SECTION);
 extern "C" __declspec(dllimport) void LeaveCriticalSection(LPCRITICAL_SECTION);
 
 // Constructor-style init of a 0x100-byte table object: sets vtables, zeroes fields, fills 63 slots.
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140de70a0(Struct_140de70a0_self* a1) {
     Struct_140de70a0_self* self = a1;
     unsigned long long foundSlot[9];
@@ -118,7 +119,7 @@ extern "C" void* sub_140de70a0(Struct_140de70a0_self* a1) {
     do {
         void* nativeFunctionName = GFxAmpViewStats_GetNativeFunctionName(functionId);
         v12 = nextKey;
-        char* v5 = (char*)nativeFunctionName;
+        char* str = (char*)nativeFunctionName;
         sub_140de9ca0(&self->unk18, foundSlot, &v12);
         if (!foundSlot[0] || !*(unsigned long long*)foundSlot[0] ||
             (long long)foundSlot[1] > ((Struct_140de70a0_foundSlot*)(*(unsigned long long*)foundSlot[0]))->unk08) {
@@ -139,7 +140,7 @@ extern "C" void* sub_140de70a0(Struct_140de70a0_self* a1) {
             } else {
                 copy = 0;
             }
-            BSFixedString_Set(&copy->unk10, v5);
+            BSFixedString_Set(&copy->unk10, str);
             copy->unk18 = 0;
             copy->unk20 = 0;
             copy->unk28 = 0;

@@ -5,7 +5,7 @@
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
-extern "C" void sub_1414023f0(long long* a1, long long a2, long long a3, long long a4) {
+extern "C" void sub_1414023f0(long long* a1, long long block /* src: GUESS (medium) */, long long size /* src: GUESS (medium) */, long long capacity /* src: GUESS (medium) */) {
     long long v = a1[0];
     if (v) {
         if (g_bnet_ModDetails_dtor_pItem) {
@@ -14,7 +14,7 @@ extern "C" void sub_1414023f0(long long* a1, long long a2, long long a3, long lo
                 ((void (*)(long long))fn)(v);
         }
     }
-    a1[0] = a2;
-    a1[1] = a2 + (a3 << 4);
-    a1[2] = a2 + (a4 << 4);
+    a1[0] = block;
+    a1[1] = block + (size << 4);
+    a1[2] = block + (capacity << 4);
 }

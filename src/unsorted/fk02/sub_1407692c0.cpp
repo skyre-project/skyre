@@ -4,7 +4,7 @@
 #include "types/BSTEventSink.h"
 struct PlayerCharacter;
 
-extern "C" PlayerCharacter* PlayerCharacter_dtor_69500(PlayerCharacter* a1, char a2);  // 140769500
+extern "C" PlayerCharacter* PlayerCharacter_dtor_69500(PlayerCharacter* self, char deleteFlags);  // 140769500
 
 extern "C" PlayerCharacter* sub_1407692c0(BSTEventSink* subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
     return PlayerCharacter_dtor_69500((PlayerCharacter*)((char*)subobject - 0x2B8), deleteFlags);

@@ -3,7 +3,7 @@
 #include "types/CombatMember.h"
 #include "types/TESObjectREFR.h"
 #include "global_names.h"  // global names
-extern "C" unsigned* BSPointerHandleManager_GetHandle(unsigned* param_1, TESObjectREFR* param_2);
+extern "C" unsigned* BSPointerHandleManager_GetHandle(unsigned* outHandle, TESObjectREFR* ref);
 extern "C" unsigned DAT_14219e55c;
 
 // sub_140817cc0  name: CombatMember::CombatMember  // src: LE_MAP (??0CombatMember@@QAE@PAVActor@@@Z, best candidate within its source file (tools: small pool), confidence: low: score 7.8, 2.2 above the next one)

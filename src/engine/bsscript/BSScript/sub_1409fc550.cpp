@@ -86,28 +86,28 @@ extern "C" MemoryManager DAT_14369a810;
 extern "C" void Papyrus_ActiveMagicEffect_AddInventoryEventFilter();  // 1409fba70
 extern "C" void sub_1409fded0(char* a, char* b, char* c);
 extern "C" void sub_1409fdee0(char* a, char* b, char* c);
-extern "C" void* Papyrus_ActiveMagicEffect_GetCasterActor(BSScript__Internal__VirtualMachine* a1, Opaque_1409fbb50_unused2* a2, ActiveEffect* a3);
+extern "C" void* Papyrus_ActiveMagicEffect_GetCasterActor(BSScript__Internal__VirtualMachine* a1, Opaque_1409fbb50_unused2* a2, ActiveEffect* self);
 extern "C" unsigned int sub_1409fbbc0(char* a, char* b, char* c);
-extern "C" char Papyrus_ActiveMagicEffect_RegisterForAnimationEvent(BSScript__Internal__VirtualMachine* a1, unsigned a2, ActiveEffect* a3, TESObjectREFR* a4, void* const* a5);  // 1409fbbe0
-extern "C" char Papyrus_ActiveMagicEffect_RegisterForLOS(BSScript__Internal__VirtualMachine* a1, unsigned int a2, ActiveEffect* a3, Actor* a4, TESObjectREFR* a5);  // 1409fbcc0
+extern "C" char Papyrus_ActiveMagicEffect_RegisterForAnimationEvent(BSScript__Internal__VirtualMachine* self, unsigned stackId, ActiveEffect* a3, TESObjectREFR* obj, void* const* eventName);  // 1409fbbe0
+extern "C" char Papyrus_ActiveMagicEffect_RegisterForLOS(BSScript__Internal__VirtualMachine* self, unsigned int a2, ActiveEffect* a3, Actor* a4, TESObjectREFR* a5);  // 1409fbcc0
 extern "C" void Papyrus_ActiveMagicEffect_RegisterForSingleLOSGain(BSScript__Internal__VirtualMachine* a1, unsigned int a2, ActiveEffect* a3, Actor* a4, TESObjectREFR* a5);  // 1409fbd50
 extern "C" void Papyrus_ActiveMagicEffect_RegisterForSingleLOSLost(BSScript__Internal__VirtualMachine* a1, unsigned int a2, ActiveEffect* a3, Actor* a4, TESObjectREFR* a5);  // 1409fbde0
 extern "C" __int64 Papyrus_ActiveMagicEffect_RegisterForSingleUpdate(BSScript__Internal__VirtualMachine* a1, __int64 a2, ActiveEffect* a3, float a4);  // 1409fbe70
-extern "C" __int64 Papyrus_ActiveMagicEffect_RegisterForSingleUpdateGameTime(BSScript__Internal__VirtualMachine* a1, Opaque_1409fbed0_unusedArg* a2, ActiveEffect* a3, float a4);
-extern "C" void* Papyrus_ActiveMagicEffect_RegisterForSleep(BSScript__Internal__VirtualMachine* a1, Opaque_1409fbf30_unusedArg2* a2, ActiveEffect* a3);
-extern "C" void* Papyrus_ActiveMagicEffect_RegisterForTrackedStatsEvent(BSScript__Internal__VirtualMachine* a1, Opaque_1409fbf80_unused_a2* a2, ActiveEffect* a3);
-extern "C" __int64 Papyrus_ActiveMagicEffect_RegisterForUpdate(BSScript__Internal__VirtualMachine* a1, Opaque_1409fbfd0_unusedArg2* a2, ActiveEffect* a3, float a4);
-extern "C" void* Papyrus_ActiveMagicEffect_RegisterForUpdateGameTime(BSScript__Internal__VirtualMachine* a1, Opaque_1409fc030_reserved* a2, ActiveEffect* a3, float a4);
-extern "C" unsigned Papyrus_ActiveMagicEffect_RemoveAllInventoryEventFilters(BSScript__Internal__VirtualMachine* a1, Opaque_1409fc090_unusedArg* a2, ActiveEffect* a3);
-extern "C" int Papyrus_ActiveMagicEffect_RemoveInventoryEventFilter(BSScript__Internal__VirtualMachine* a1, unsigned int a2, ActiveEffect* a3, TESForm* a4);  // 1409fc0e0
-extern "C" void Papyrus_ActiveMagicEffect_StartObjectProfiling(BSScript__Internal__VirtualMachine* a1, unsigned a2, ActiveEffect* a3);  // 1409fc150
-extern "C" unsigned int Papyrus_ActiveMagicEffect_StopObjectProfiling(BSScript__Internal__VirtualMachine* a1, unsigned int a2, ActiveEffect* a3);  // 1409fc1e0
-extern "C" void Papyrus_ActiveMagicEffect_UnregisterForAnimationEvent(BSScript__Internal__VirtualMachine* a1, unsigned int a2, ActiveEffect* a3, TESObjectREFR* a4, Opaque_1409fc270_eventKey* a5);
-extern "C" __int64 Papyrus_ActiveMagicEffect_UnregisterForLOS(BSScript__Internal__VirtualMachine* a1, unsigned int a2, ActiveEffect* a3, Actor* a4, TESObjectREFR* a5);  // 1409fc350
-extern "C" long long Papyrus_ActiveMagicEffect_UnregisterForSleep(BSScript__Internal__VirtualMachine* a1, Opaque_1409fc3f0_arg2* a2, ActiveEffect* a3);
-extern "C" void* Papyrus_ActiveMagicEffect_UnregisterForTrackedStatsEvent(BSScript__Internal__VirtualMachine* a1, Opaque_1409fc440_unusedArg2* a2, ActiveEffect* a3);
-extern "C" unsigned int Papyrus_ActiveMagicEffect_UnregisterForUpdate(BSScript__Internal__VirtualMachine* a1, Opaque_1409fc490_unused* a2, ActiveEffect* a3);
-extern "C" unsigned int Papyrus_ActiveMagicEffect_UnregisterForUpdateGameTime(BSScript__Internal__VirtualMachine* a1, Opaque_1409fc4e0_unusedArg* a2, ActiveEffect* a3);
+extern "C" __int64 Papyrus_ActiveMagicEffect_RegisterForSingleUpdateGameTime(BSScript__Internal__VirtualMachine* self, Opaque_1409fbed0_unusedArg* a2, ActiveEffect* a3, float a4);
+extern "C" void* Papyrus_ActiveMagicEffect_RegisterForSleep(BSScript__Internal__VirtualMachine* self, Opaque_1409fbf30_unusedArg2* a2, ActiveEffect* a3);
+extern "C" void* Papyrus_ActiveMagicEffect_RegisterForTrackedStatsEvent(BSScript__Internal__VirtualMachine* self, Opaque_1409fbf80_unused_a2* a2, ActiveEffect* a3);
+extern "C" __int64 Papyrus_ActiveMagicEffect_RegisterForUpdate(BSScript__Internal__VirtualMachine* self, Opaque_1409fbfd0_unusedArg2* unusedArg2, ActiveEffect* source, float waitTime);
+extern "C" void* Papyrus_ActiveMagicEffect_RegisterForUpdateGameTime(BSScript__Internal__VirtualMachine* self, Opaque_1409fc030_reserved* a2, ActiveEffect* a3, float a4);
+extern "C" unsigned Papyrus_ActiveMagicEffect_RemoveAllInventoryEventFilters(BSScript__Internal__VirtualMachine* self, Opaque_1409fc090_unusedArg* a2, ActiveEffect* a3);
+extern "C" int Papyrus_ActiveMagicEffect_RemoveInventoryEventFilter(BSScript__Internal__VirtualMachine* self, unsigned int a2, ActiveEffect* a3, TESForm* filter);  // 1409fc0e0
+extern "C" void Papyrus_ActiveMagicEffect_StartObjectProfiling(BSScript__Internal__VirtualMachine* self, unsigned a2, ActiveEffect* a3);  // 1409fc150
+extern "C" unsigned int Papyrus_ActiveMagicEffect_StopObjectProfiling(BSScript__Internal__VirtualMachine* self, unsigned int a2, ActiveEffect* a3);  // 1409fc1e0
+extern "C" void Papyrus_ActiveMagicEffect_UnregisterForAnimationEvent(BSScript__Internal__VirtualMachine* self, unsigned int a2, ActiveEffect* a3, TESObjectREFR* a4, Opaque_1409fc270_eventKey* a5);
+extern "C" __int64 Papyrus_ActiveMagicEffect_UnregisterForLOS(BSScript__Internal__VirtualMachine* self, unsigned int a2, ActiveEffect* a3, Actor* a4, TESObjectREFR* a5);  // 1409fc350
+extern "C" long long Papyrus_ActiveMagicEffect_UnregisterForSleep(BSScript__Internal__VirtualMachine* self, Opaque_1409fc3f0_arg2* a2, ActiveEffect* a3);
+extern "C" void* Papyrus_ActiveMagicEffect_UnregisterForTrackedStatsEvent(BSScript__Internal__VirtualMachine* self, Opaque_1409fc440_unusedArg2* a2, ActiveEffect* a3);
+extern "C" unsigned int Papyrus_ActiveMagicEffect_UnregisterForUpdate(BSScript__Internal__VirtualMachine* self, Opaque_1409fc490_unused* a2, ActiveEffect* a3);
+extern "C" unsigned int Papyrus_ActiveMagicEffect_UnregisterForUpdateGameTime(BSScript__Internal__VirtualMachine* self, Opaque_1409fc4e0_unusedArg* a2, ActiveEffect* a3);
 
 namespace {
 struct THelper {};

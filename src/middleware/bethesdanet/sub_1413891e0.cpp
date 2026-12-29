@@ -35,7 +35,7 @@ static_assert(sizeof(Struct_1413891e0_req) == 0x128, "Struct_1413891e0_req layou
 extern "C" void* (*DAT_143356368)(unsigned int);
 
 extern "C" unsigned long long bnet_GetGlobalContext();  // 1412fc5f0
-extern "C" char* SessionOperation_ctor_b36a0(char* a1, void* a2, unsigned long long* a3, void* a4);  // 1413b36a0
+extern "C" char* SessionOperation_ctor_b36a0(char* self, void* operation, unsigned long long* unk158, void* callback);  // 1413b36a0
 extern "C" void* bnet_DeleteTask_1d770(void* a1);  // 14131d770
 extern "C" void* bnet_AsyncOperationProxy_ctor_ed4b0(void** self, void* op);  // 1412ed4b0
 
@@ -52,12 +52,12 @@ struct Task {
 };
 }
 
-extern "C" void* sub_1413891e0(void** a1, void* a2, void** a3) {
+extern "C" void* sub_1413891e0(void** a1, void* operation /* src: GUESS (medium) */, void** a3) {
     FnPair cbp;
     void* obj = (*(void* (**)(void*, void*))(*(char**)a3 + 0x18))(a3, &cbp);
     unsigned long long key = *(unsigned long long*)(bnet_GetGlobalContext() + 0x1a70) + 0x6b0;
     char* mem = (char*)g_bnet_ModDetails_dtor_pItem(0x168);
-    Struct_1413891e0_req* req = (Struct_1413891e0_req*)SessionOperation_ctor_b36a0(mem, a2, &key, obj);
+    Struct_1413891e0_req* req = (Struct_1413891e0_req*)SessionOperation_ctor_b36a0(mem, operation, &key, obj);
     if (cbp.fn)
         cbp.fn(cbp.p);
     cbp.p = 0;

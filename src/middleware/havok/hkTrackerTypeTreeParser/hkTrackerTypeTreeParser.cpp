@@ -30,24 +30,25 @@ struct TokenRange {
 };
 
 }
-extern "C" unsigned char* hkTrackerTypeTreeParser_parseTokens(void* a1, void* a2, void* a3);
-extern "C" void* hkTrackerTypeTreeParser_parseType_ba580(TokenRange* a1, void* a2);
+extern "C" unsigned char* hkTrackerTypeTreeParser_parseTokens(void* a1, void* str, void* container);
+extern "C" void* hkTrackerTypeTreeParser_parseType_ba580(TokenRange* tokens, void* cache);
 
 // sub_140ab9c00  name: hkTrackerTypeTreeParser::parseNewType  // src: LE_MAP (?parseNewType@hkTrackerTypeTreeParser@@SAPBVhkTrackerTypeTreeNode@@ABUhkSubString@@AAVhkTrackerTypeTreeCache@@@Z, matched by call graph: the one unmatched caller of a matched callee)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140ab9c00: tokenize expression string into stack TokenList and parse via sub_140aba580
 // static
 void* hkTrackerTypeTreeParser::parseNewType(void* a1__p, void* a2__p) {
     SKD_FN(140ab9c00);
-    const StrRange* a1 = (const StrRange*)a1__p;
-    Opaque_140ab9c00_a2* a2 = (Opaque_140ab9c00_a2*)a2__p;
+    const StrRange* str = (const StrRange*)a1__p;
+    Opaque_140ab9c00_a2* cache = (Opaque_140ab9c00_a2*)a2__p;
     TokenList list;
     unsigned char ret /* name src: FO4_PDB */;
-    hkTrackerTypeTreeParser_parseTokens(&ret, (void*)a1, &list);
+    hkTrackerTypeTreeParser_parseTokens(&ret, (void*)str, &list);
 
     TokenRange range;
     range.cur = &list.tokens[0];
     range.end = &list.tokens[list.count - 1];
 
-    Opaque_140ab9c00_node* node = (Opaque_140ab9c00_node*)(hkTrackerTypeTreeParser_parseType_ba580(&range, a2));
+    Opaque_140ab9c00_node* node = (Opaque_140ab9c00_node*)(hkTrackerTypeTreeParser_parseType_ba580(&range, cache));
     return (range.cur == range.end) ? node : 0;
 }

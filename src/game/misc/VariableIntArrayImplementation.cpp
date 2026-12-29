@@ -73,7 +73,7 @@ struct Struct_140c5e330_tls {
 };
 static_assert(sizeof(Struct_140c5e330_tls) == 0x60, "Struct_140c5e330_tls layout");
 }
-extern "C" void* VariableIntArrayImplementation_dtor(VariableIntArrayImplementation* a1);
+extern "C" void* VariableIntArrayImplementation_dtor(VariableIntArrayImplementation* self);
 extern "C" void crt_global_delete(void* block, int size);
 extern "C" unsigned long DAT_14325a844;
 

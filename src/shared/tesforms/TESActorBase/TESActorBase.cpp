@@ -75,15 +75,15 @@ extern "C" char* DAT_143223e18;
 extern "C" void TESActorBaseData_RemoveChangeFlags(char* a, char* b);  // 1401dda00
 extern "C" void TESForm_RemoveChange(char* a, char* b);  // 1401e56b0
 extern "C" bool BGSSaveLoadGame_ShouldRemoveChanges(char* a, char* b);  // 140616e30
-extern "C" void TESActorBaseData_SaveGame(char* self, char* p2);  // 1401dda10
-extern "C" void TESSpellList_SaveGame(char* self, char* p2);  // 1401f2140
-extern "C" void TESAIForm_SaveGame(char* self, char* p2);  // 1401def00
+extern "C" void TESActorBaseData_SaveGame(char* self, char* obj);  // 1401dda10
+extern "C" void TESSpellList_SaveGame(char* self, char* saveBuffer);  // 1401f2140
+extern "C" void TESAIForm_SaveGame(char* self, char* apSaveGameBuffer);  // 1401def00
 extern "C" void BGSSaveGameBuffer_SaveString(char* buf, const char* s, unsigned flags);  // 140639b90
-extern "C" void TESActorBaseData_LoadGame(char* self, char* p2);  // 1401ddaf0
-extern "C" void TESSpellList_LoadGame(char* self, char* p2);  // 1401f2280
-extern "C" void TESAIForm_LoadGame(char* self, char* p2);  // 1401defb0
+extern "C" void TESActorBaseData_LoadGame(char* self, char* loadBuffer);  // 1401ddaf0
+extern "C" void TESSpellList_LoadGame(char* self, char* stream);  // 1401f2280
+extern "C" void TESAIForm_LoadGame(char* self, char* apLoadGameBuffer);  // 1401defb0
 extern "C" char* BGSLoadGameBuffer_LoadStringA_37b30(char* self, char* out);  // 140637b30
-extern "C" long long UpdateTaggedString(char** self, char* p2);  // 14020d150
+extern "C" long long UpdateTaggedString(char** self, char* str);  // 14020d150
 extern "C" char DAT_14369a278[];
 extern "C" void TESActorBase_dtor_cb6e0(void* self);  // 1403cb6e0
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
@@ -134,7 +134,7 @@ extern "C" char DAT_1417df548[];
 extern "C" char DAT_14185e6d0[];
 extern "C" char DAT_1417e1430[];
 struct TESActorBaseData;
-extern "C" void TESActorBaseData_SetFlagBit(TESActorBaseData* self, unsigned int p2, char p3, char p4);  // 1401dd2c0
+extern "C" void TESActorBaseData_SetFlagBit(TESActorBaseData* self, unsigned int flagMask, char setValue, char p4);  // 1401dd2c0
 extern "C" char desc_1420db9f8[];
 extern "C" char desc_1420de2c8[];
 extern "C" char desc_1420df648[];

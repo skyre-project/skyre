@@ -21,12 +21,12 @@ extern "C" void BSReadWriteLock_LockForWrite(volatile unsigned long* lock);  // 
 extern "C" void BSReadWriteLock_UnlockForWrite(char* lock);  // 140ce3520
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" double MovementAgentPathFollowerStandard_GetCurrentNormalizedSpeedAtGoal(void* self);  // 1411d1bb0
-extern "C" long long MovementAgentPathFollowerStandard_SetNextActionParameter(char* a1);  // 1411d2230
-extern "C" void MovementAgentPathFollowerStandard_FlushStoredIdle(void* a1);  // 1411d2350
+extern "C" long long MovementAgentPathFollowerStandard_SetNextActionParameter(char* self);  // 1411d2230
+extern "C" void MovementAgentPathFollowerStandard_FlushStoredIdle(void* self);  // 1411d2350
 extern "C" float IMovementState_DenormalizeSpeed(void** obj, float scale);  // 1411d6ac0
 extern "C" void BSPathingSolution_dtor(char* self);  // 1411d7300
-extern "C" long long BSPathingSolution_FindPointOnPathOnCylinder(MovementAgentPathFollowerStandard* a1, float* a2, float a3, float a4, float a5, char a6, void* a7, void* a8, float a9);  // 1411d8ce0
-extern "C" long long BSPathingSolution_FindClosestPointOnPath(void* a1, void* a2, float a3, void* a4, void* a5);  // 1411d9020
+extern "C" long long BSPathingSolution_FindPointOnPathOnCylinder(MovementAgentPathFollowerStandard* self, float* pos, float a3, float halfHeight, float a5, char forward, void* a7, void* a8, float a9);  // 1411d8ce0
+extern "C" long long BSPathingSolution_FindClosestPointOnPath(void* self, void* a2, float a3, void* a4, void* a5);  // 1411d9020
 extern "C" float BSNavmeshMath_SqrLengthFromVerticalSegment(void* a1, void* a2, float a3);  // 1411fd2a0
 extern "C" void EmptyDtor(void* self);  // 141218890
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c

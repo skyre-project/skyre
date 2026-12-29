@@ -3,11 +3,11 @@
 extern "C" void ScrapHeapAllocator_Dtor();  // 140ce3f60
 extern "C" void sub_140be4330(void* self, bool flag);
 
-extern "C" void sub_140be3130(void* a1) {
+extern "C" void sub_140be3130(void* queue /* src: GUESS (medium) */) {
     try {
-        sub_140be4330(a1, true);
+        sub_140be4330(queue, true);
     } catch (...) {
         throw;
     }
-    ((void (*)(void*))ScrapHeapAllocator_Dtor)(a1);
+    ((void (*)(void*))ScrapHeapAllocator_Dtor)(queue);
 }

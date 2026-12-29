@@ -15,9 +15,9 @@ static_assert(sizeof(Struct_141257fd0_a1) == 0x60, "Struct_141257fd0_a1 layout")
 extern "C" char DAT_141acd618[];
 extern "C" char DAT_141acd8a0[];
 extern "C" void BSPlatform_LogStub(char* s);  // 1412b1cf0
-extern "C" void sub_141291b80(char* a1, char a2);
+extern "C" void sub_141291b80(char* text, char a2);
 extern "C" unsigned long long sub_141290db0(long long a1);
-extern "C" unsigned long long BSPlatform_Mods_UpdateFirstPartyEntitlements(char* a1, char* a2);  // 1412a60a0
+extern "C" unsigned long long BSPlatform_Mods_UpdateFirstPartyEntitlements(char* a1, char* src);  // 1412a60a0
 
 namespace {
 struct FnImpl {

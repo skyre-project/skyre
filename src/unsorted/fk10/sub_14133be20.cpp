@@ -5,7 +5,7 @@
 extern "C" void BSTArray_dtor_85690(void* self);  // 140585690
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" void* bnet_Buffer_dtor_81dd0(void* a1);  // 141281dd0
-extern "C" void bnet_SearchParams_Clear(void* a1);  // 141281fb0
+extern "C" void bnet_SearchParams_Clear(void* self);  // 141281fb0
 extern "C" void* bnet_Buffer_dtor_366c0(void* a1);  // 1413366c0
 
 namespace {

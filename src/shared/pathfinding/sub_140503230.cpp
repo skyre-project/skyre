@@ -69,12 +69,12 @@ struct Rec {
 };
 }
 
-extern "C" void* PathingRequest_ctor_e32b0(void* self, void* a2);  // 1404e32b0
-extern "C" char* NavMeshSearchLOS_ctor(char* a1);  // 1404eea10
+extern "C" void* PathingRequest_ctor_e32b0(void* self, void* aRequest);  // 1404e32b0
+extern "C" char* NavMeshSearchLOS_ctor(char* self);  // 1404eea10
 extern "C" long long NavMeshSearchLOS_dtor(void* p);  // 1404eeb30
-extern "C" bool NavMeshSearchLOS_BuildNodePath(void* a1, void* a2, void* a3, void* a4, void* a5);  // 1404eebc0
+extern "C" bool NavMeshSearchLOS_BuildNodePath(void* self, void* requestPtr, void* a3, void* a4, void* a5);  // 1404eebc0
 struct MemoryManager;
-extern "C" void AStarSearch_GetPathToNode(void*, char* a2, char* a3, char* a4);  // 1404efcf0
+extern "C" void AStarSearch_GetPathToNode(void*, char* node, char* out20, char* out18);  // 1404efcf0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void*** obj, unsigned int n, unsigned int a);  // 140ce09f0
@@ -83,20 +83,20 @@ extern "C" void BSTArrayBase_dtor_e0ca0(...);  // 140ce0ca0
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(...);  // 140ce0f30
-extern "C" void* BSPathingLocation_ctor_b6900(void* self, float* pos, unsigned long long a3, unsigned short a4);  // 1411b6900
+extern "C" void* BSPathingLocation_ctor_b6900(void* self, float* pos, unsigned long long owner, unsigned short a4);  // 1411b6900
 extern "C" void BSPathingLocation_dtor_b6ab0(void* self);  // 1411b6ab0
 extern "C" Rec* BSPathingLocation_assign(Rec* self, const Rec* src);  // 1411b6ae0
 extern "C" char BSPathingLocation_GetNavMeshAndTriangle_b6f20(char* self, void* unused, unsigned short* out);  // 1411b6f20
 extern "C" char BSPathingLocation_ResolveToClosestNavmeshAndTriangle_b7580(char* a);  // 1411b7580
 extern "C" bool BSPathing_BuildPath(void* self, char** movie, long** req);  // 1411b90f0
-extern "C" void* ExpiredNavmeshesAutoReadLock_ctor(void* p1);  // 1411c1260
+extern "C" void* ExpiredNavmeshesAutoReadLock_ctor(void* self);  // 1411c1260
 extern "C" void ReleasePathingReadLock(...);  // 1411c1290
 extern "C" void BSPathingSolution_Clear(void* a);  // 1411d7930
 extern "C" void BSPathingSolution_SetLoadedVirtualNodeIndices(char* a, char* b, char* c);  // 1411d7bc0
 extern "C" unsigned long long BSNavmesh_QNavmeshInfo(char* a);  // 1411deea0
-extern "C" char BSPathingLOSMap_GetUnseenNavMeshAndTriangle(char* self, void** a2, unsigned short* a3);  // 141202f50
-extern "C" HandleRefRecord* BSVirtualPathingNode_ctor_03960(void* a1, unsigned* a2, void* a3);  // 141203960
-extern "C" char BSVirtualPathingNode_SetLocation(Rec* a1, const Rec* a2);  // 141203b50
+extern "C" char BSPathingLOSMap_GetUnseenNavMeshAndTriangle(char* self, void** a2, unsigned short* outOffset);  // 141202f50
+extern "C" HandleRefRecord* BSVirtualPathingNode_ctor_03960(void* self, unsigned* record, void* a3);  // 141203960
+extern "C" char BSVirtualPathingNode_SetLocation(Rec* self, const Rec* a2);  // 141203b50
 
 extern "C" char vtbl_1417e1408[];
 extern "C" char vtbl_1417e16e8[];

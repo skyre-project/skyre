@@ -14,7 +14,7 @@ struct Struct_141433080_a1 {
 static_assert(sizeof(Struct_141433080_a1) == 0x10, "Struct_141433080_a1 layout");
 }
 
-extern "C" void* bnet_std_Functional_ctor_31900(void* out, void* pv, void* a3, unsigned long long a4);  // 141431900
+extern "C" void* bnet_std_Functional_ctor_31900(void* out, void* pv, void* buffer, unsigned long long room);  // 141431900
 
 namespace {
 struct DeferGuard {
@@ -27,10 +27,10 @@ struct DeferGuard {
 };
 }
 
-extern "C" void** sub_141433080(Struct_141433080_a1* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, void* a3, unsigned long long a4) {
+extern "C" void** sub_141433080(Struct_141433080_a1* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     void* tmp = self->unk08;
     DeferGuard g;
-    void** r = (void**)bnet_std_Functional_ctor_31900(&g, &tmp, a3, a4);
+    void** r = (void**)bnet_std_Functional_ctor_31900(&g, &tmp, buffer, room);
     out[0] = r[0];
     out[1] = r[1];
     r[0] = 0;

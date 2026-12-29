@@ -17,11 +17,11 @@ struct Struct_140cbe2c0_a4 {
 static_assert(sizeof(Struct_140cbe2c0_a4) == 0x28, "Struct_140cbe2c0_a4 layout");
 }
 
-extern "C" char* hkDataObject_Value_asArray(char* a1, char* a2);  // 140c5ac30
+extern "C" char* hkDataObject_Value_asArray(char* a1, char* array);  // 140c5ac30
 // arity: both forward rdx and r8 into a virtual call; retail sets rdx = &v21 and r8 = *(void**)a4 once at the entry
 // (+0x1c mov r8,[r9]; +0x22 lea rdx,[rbp-0x20]) and they stay live to each of these calls.
-extern "C" long long hkDataObject_at_5ad50(void** a1, long long a2, void* a3);  // 140c5ad50
-extern "C" long long hkDataObject_at_5ad80(void** a1, long long a2, void* a3);  // 140c5ad80
+extern "C" long long hkDataObject_at_5ad50(void** self, long long a2, void* name);  // 140c5ad50
+extern "C" long long hkDataObject_at_5ad80(void** self, long long valueOut, void* name);  // 140c5ad80
 extern "C" char* hkDataObject_getClass(char** a1, char* a2);  // 140c5ae00
 extern "C" char* sub_140c5b450(char* a);
 extern "C" char* hkDataObject_ctor_5b100(char* a, char* b);  // 140c5b100
@@ -30,7 +30,7 @@ extern "C" void sub_140c5b180(char* a);
 extern "C" void hkDataClass_dtor();  // 140c5b3e0
 extern "C" char* hkDataArray_dtor(char* a);  // 140c5b120
 extern "C" void hkDataWorldCloner_copyArray(void* a, char* b, char* c, int d);  // 140cbdcf0
-extern "C" long long CopyValue_bed30(void* a1, char* a2, char* a3);  // 140cbed30
+extern "C" long long CopyValue_bed30(void* self, char* to, char* from);  // 140cbed30
 
 struct Opaque_140cbe2c0_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 extern "C" long long sub_140cbe2c0(Opaque_140cbe2c0_a1* a1, char* object /* src: GUESS (low) */, char* sourceObject /* src: GUESS (medium) */, Struct_140cbe2c0_a4* memberInfo /* src: GUESS (medium) */) {

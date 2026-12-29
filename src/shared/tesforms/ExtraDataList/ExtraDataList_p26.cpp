@@ -65,8 +65,8 @@ extern "C" void operator_delete_sized(void*, int);  // 1415a743c
 extern "C" char DAT_1417ea7f8[];
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" unsigned int DAT_142077090;
-extern "C" void* ExtraAttachedArrows3D_dtor_7b0d0(void* self, unsigned int a2);  // 14017b0d0
-extern "C" unsigned int ExtraAttachedArrows3D_Add(char* a1, __int64 aw2, BGSProjectile* aw3);  // 14018a010
+extern "C" void* ExtraAttachedArrows3D_dtor_7b0d0(void* self, unsigned int count);  // 14017b0d0
+extern "C" unsigned int ExtraAttachedArrows3D_Add(char* self, __int64 aw2, BGSProjectile* aw3);  // 14018a010
 namespace {
 struct TagScope_140172460 {
     unsigned old;

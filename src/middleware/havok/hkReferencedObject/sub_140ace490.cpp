@@ -32,7 +32,7 @@ struct Map;
 extern "C" char DAT_1420bce08[];
 extern "C" unsigned long DAT_14325a844;
 extern "C" void* hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(void* a, void* b, int c);  // 140aa6960
-extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* p2, unsigned long long key, unsigned long long val);  // 140aa6a60
+extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* alloc, unsigned long long key, unsigned long long val);  // 140aa6a60
 extern "C" void hkReferencedObject_AddReference(char* obj);  // 140aa26b0
 
 extern "C" void* sub_140ace490(Struct_140ace490_a1* self, BSiStateTaggingUtils__BSiStateTaggingStateListener* stateListener) {

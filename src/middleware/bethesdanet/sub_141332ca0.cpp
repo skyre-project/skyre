@@ -43,10 +43,10 @@ extern "C" char DAT_141aefe98[];
 extern "C" char DAT_141aefec0[];
 extern "C" void* (*DAT_143356368)(unsigned int);
 
-extern "C" long long* sub_141332ca0(long long* self, long long* a2, Struct_141332ca0_a3* object /* src: GUESS (low) */, unsigned long long a4) {
+extern "C" long long* sub_141332ca0(long long* self, long long* a2, Struct_141332ca0_a3* object /* src: GUESS (low) */, unsigned long long size /* src: GUESS (low) */) {
     Struct_141332ca0_v4* curObject = (Struct_141332ca0_v4*)object;
     void* deleter;
-    if (a4 < 0x20) {
+    if (size < 0x20) {
         if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkMemory, 0)) {
             if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(unsigned long long)g_bnet_LogCategory_BdkMemory) <= 0)
                 bnet_Logger_Log_bnet_BdkMemoryLogT(nullptr, str_bnetStdFunctionalAllocation, 0x20u);

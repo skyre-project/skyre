@@ -54,12 +54,12 @@ extern "C" void* hkLifoAllocator_allocateFromNewSlab(void* lifo, int n);  // 140
 extern "C" void* hkLifoAllocator_slowBlockFree(void* lifo, char* p, int n);  // 140aa3430
 extern "C" void BSUtilities_GetRotationZToVectorTranspose(float* dir, float* mat);  // 140fddf10
 extern "C" char NiMatrix3_ToEulerAnglesXYZ(float* m, float* a, float* b, float* c);  // 140eddc30
-extern "C" unsigned* TESDataHandler_CreateReferenceAtLocation(char* param_1, unsigned* outRef, char* form, float* pos, float* rot, char* param_6, void* param_7, unsigned long long reuseRef, unsigned long long param_9, long long param_10, char param_11, char param_12);  // 1401bc1c0
+extern "C" unsigned* TESDataHandler_CreateReferenceAtLocation(char* param_1, unsigned* outRef, char* form, float* pos, float* rot, char* cell, void* world, unsigned long long reuseRef, unsigned long long primitive, long long linkedRoom, char isPersistent, char clearsFlag);  // 1401bc1c0
 extern "C" void sub_1402e3ac0(char* self, bool on);
 extern "C" void TESObjectREFR_SetRefPersists(TESObjectREFR* self, char b);  // 1402e4b20
 extern "C" long long TESForm_SetInGameFormFlags(TESForm* self, unsigned short mask, bool set);  // 1401e6b60
 extern "C" void ExtraDataList_SetAshPileRef(char* extra, unsigned* handle);  // 1401672e0
-extern "C" void ExtraDataList_SetExtraFlag(void* self, unsigned param_2, char param_3);  // 1401726c0
+extern "C" void ExtraDataList_SetExtraFlag(void* self, unsigned flags, char set);  // 1401726c0
 extern "C" unsigned* CreateRefHandle(unsigned* out, TESObjectREFR* ref);  // 14017e640
 extern "C" void SkyrimScript_LogFormError(char* item, const char* msg, void* obj, unsigned a4, unsigned a5);  // 1409cf6e0
 extern "C" void* BSScript_GetNoneVariable(void);  // 1409f1e30

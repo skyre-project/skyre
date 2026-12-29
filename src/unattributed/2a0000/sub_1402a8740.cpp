@@ -27,8 +27,8 @@ extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(void* out, uns
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(void* pp);  // 140cddfd0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" NiObject* NiObject_ctor(NiObject* self);  // 140edcbc0
-extern "C" long long NiColorData_ReplaceAnim(NiColorData* a1, void* a2, int a3, int a4);  // 140f61f60
-extern "C" NiColorInterpolator* NiColorInterpolator_ctor_626e0(void** self, void* a2);  // 140f626e0
+extern "C" long long NiColorData_ReplaceAnim(NiColorData* self, void* pkKeys, int uiNumKeys, int eType);  // 140f61f60
+extern "C" NiColorInterpolator* NiColorInterpolator_ctor_626e0(void** self, void* colorData);  // 140f626e0
 
 extern "C" char vtbl_14181fb48[];
 extern "C" unsigned int DAT_1431a5804;

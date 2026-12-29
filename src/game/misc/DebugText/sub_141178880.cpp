@@ -12,9 +12,9 @@ struct GString;
 // Opaque_141178880_owner: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141178880_owner;
 
-extern "C" long long BSScaleformManager_GetTextManager(void* a1, void* a2);  // 141170350
+extern "C" long long BSScaleformManager_GetTextManager(void* self, void* aspTextManager);  // 141170350
 extern "C" unsigned long long* GString_ctor_fc640(GString* self, void* src);  // 140cfc640
-extern "C" DebugText* CreateTextField_815b0(void* a1, void* a2, void* a3, void* a4);  // 1411815b0
+extern "C" DebugText* CreateTextField_815b0(void* self, void* field, void* style, void* base);  // 1411815b0
 extern "C" char* sub_141181d10(void* a);
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
 

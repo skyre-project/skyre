@@ -14,9 +14,9 @@ struct Tmp {
 static_assert(sizeof(Tmp) == 0xf0, "Tmp");
 }
 
-extern "C" bool* sub_140aa83c0(__m128i* a1, bool* out /* src: GUESS (medium) */, __int64 a3) {
+extern "C" bool* sub_140aa83c0(__m128i* a1, bool* out /* src: GUESS (medium) */, __int64 matrix /* src: GUESS (medium) */) {
     Tmp v8;
-    hkMatrixDecomposition_decomposeMatrix((void*)a3, &v8);
+    hkMatrixDecomposition_decomposeMatrix((void*)matrix, &v8);
     bool zf = v8.flag == 0;
     __m128i w1 = v8.w[1];
     *a1 = v8.w[0];

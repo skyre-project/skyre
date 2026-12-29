@@ -12,7 +12,7 @@ struct BSStr {
 
 extern "C" void sub_141288d20(void* dst, const void* src);
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
-extern "C" long long* std_vector_ctor_88600(long long* a1, long long* a2);  // 141288600
+extern "C" long long* std_vector_ctor_88600(long long* self, long long* other);  // 141288600
 extern "C" void dtor_141288c50(void*);
 extern "C" void dtor_1400f9260(void*);
 extern "C" void dtor_141288be0(void*);

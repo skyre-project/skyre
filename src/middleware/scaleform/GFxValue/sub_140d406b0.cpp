@@ -4,9 +4,9 @@
 extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" char DAT_141a2aa60[];
 
-extern "C" void* sub_140d406b0(GVClass_141a2aa60* a1 /* src: EXE (the objects of vtable 141a2aa60 this stores) */, char a2) {
-    a1->__vftable = DAT_141a2aa60;
-    if ((a2 & 1) != 0)
-        ((void (*)(void*, unsigned int))operator_delete_sized)(a1, 8u);
-    return a1;
+extern "C" void* sub_140d406b0(GVClass_141a2aa60* self /* src: EXE (the objects of vtable 141a2aa60 this stores) */, char flags /* src: GUESS (medium) */) {
+    self->__vftable = DAT_141a2aa60;
+    if ((flags & 1) != 0)
+        ((void (*)(void*, unsigned int))operator_delete_sized)(self, 8u);
+    return self;
 }

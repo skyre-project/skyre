@@ -25,6 +25,7 @@ extern "C" void BSFixedString_Release(void* str);  // 140eb1100: BSFixedString d
 extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
 
 // Resolves a record via sub_1412566d0; on miss, builds an array of 0x2a8-byte entries and tears it down.
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1405956a0(char* unusedArg /* src: GUESS (low) */, Struct_1405956a0_a2* a2) {
     (void)unusedArg;
     char* v8 = 0;
@@ -33,16 +34,16 @@ extern "C" void sub_1405956a0(char* unusedArg /* src: GUESS (low) */, Struct_140
         void* h[2];
         unsigned int n[4];
     } arrObj;
-    void*(&v6)[2] = arrObj.h;
+    void*(&contents)[2] = arrObj.h;
     unsigned int(&contentArray)[4] = arrObj.n;
     v8 = 0;
     if (sub_1412566d0(g_pBSPlatform_BSBethesdaPlatform, &v8)) {
         BNETRequester_RequestCuratedList(g_pRequester, 2, v8, *(unsigned int*)a2);
     } else {
-        BSTArrayHeapAllocator_ctor((char*)v6);
+        BSTArrayHeapAllocator_ctor((char*)contents);
         BSTArrayBase_ctor((char*)contentArray);
-        BSPlatform_NotifyUserContentEvent(0x25u, (char*)v6, *(unsigned int*)a2, 0);
-        char* e = (char*)v6[0];
+        BSPlatform_NotifyUserContentEvent(0x25u, (char*)contents, *(unsigned int*)a2, 0);
+        char* e = (char*)contents[0];
         if (e) {
             if (contentArray[0]) {
                 size_t n = contentArray[0];
@@ -52,11 +53,11 @@ extern "C" void sub_1405956a0(char* unusedArg /* src: GUESS (low) */, Struct_140
                     --n;
                 } while (n);
             }
-            BSTArrayHeapAllocator_Deallocate(v6);
+            BSTArrayHeapAllocator_Deallocate(contents);
             contentArray[0] = 0;
         }
         BSTArrayBase_dtor_e0ca0((char*)contentArray);
-        BSTArrayHeapAllocator_dtor(v6);
+        BSTArrayHeapAllocator_dtor(contents);
     }
     BSFixedString_Release(&v8);  // retail 0x14059577e: rcx = &v8 (rsp+0x60), the string sub_1412566d0 filled
     FreeBlockAndNull(&a2->unk08);

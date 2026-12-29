@@ -88,10 +88,10 @@ extern "C" char str_141988c40[];
 extern "C" char str_141988c60[];
 extern "C" char str_141988c70[];
 extern "C" char DAT_1418f4a30[];
-extern "C" void UISaveLoadManager_RegisterCallbacks(void* a1, void* a2);  // 1409908a0
+extern "C" void UISaveLoadManager_RegisterCallbacks(void* self, void* a2);  // 1409908a0
 extern "C" void** GString_ctor_fc860(void** out, const char* str);  // 140cfc860
-extern "C" long long Journal_SystemTab_Accept_Settings(Journal_SystemTab* a1, FxDelegateHandler__CallbackProcessor* a2);  // 1409a8dd0
-extern "C" __int64 Journal_SystemTab_RegisterFxCallbacks(Journal_SystemTab* a1, FxDelegateHandler__CallbackProcessor* a2);  // 1409a81d0
+extern "C" long long Journal_SystemTab_Accept_Settings(Journal_SystemTab* self, FxDelegateHandler__CallbackProcessor* a2);  // 1409a8dd0
+extern "C" __int64 Journal_SystemTab_RegisterFxCallbacks(Journal_SystemTab* self, FxDelegateHandler__CallbackProcessor* processor);  // 1409a81d0
 extern "C" void Journal_SystemTab_RespondTrue();  // 1409a76a0
 extern "C" long long FadeThenMainMenuCallback_Create();  // 1409a6470
 extern "C" char* sub_1409a64f0();
@@ -186,7 +186,7 @@ struct Opaque_1409a78d0_a2;
 struct BGSSaveLoadManager;
 extern "C" void sub_1406233b0(char* a, unsigned char b);
 extern "C" __int64 BGSSaveLoadManager_QueueSaveLoadTask(BGSSaveLoadManager* self, unsigned int cacheKey);  // 140625850
-extern "C" unsigned char MessageBoxMenu_Create_625f0(long long param_1, long long param_2, unsigned char param_3, unsigned param_4, unsigned param_5, long long param_6, ...);  // 1409625f0
+extern "C" unsigned char MessageBoxMenu_Create_625f0(long long self, long long callback, unsigned char isBlocking, unsigned messageType, unsigned messageCode, long long buttonList, ...);  // 1409625f0
 extern "C" unsigned short BSSaveDataEvent_GetResult(char* a);  // 14159b3e0
 extern "C" unsigned short BSSaveDataEvent_GetKind(char* a);  // 14159b3f0
 extern "C" char* sub_14159b4e0(char* a);
@@ -205,11 +205,11 @@ extern "C" unsigned short sub_140cfac60(void* a);
 extern "C" unsigned short sub_140cfac70(void* a);
 struct Journal_SystemTab;
 struct Opaque_1409a7f38_a1;
-extern "C" Journal_SystemTab* Journal_SystemTab_dtor_a7f90(Journal_SystemTab* a1, char a2);  // 1409a7f90
+extern "C" Journal_SystemTab* Journal_SystemTab_dtor_a7f90(Journal_SystemTab* self, char flags);  // 1409a7f90
 extern "C" void Journal_SystemTab_RequestInputMappings();  // 1409a8580
-extern "C" long long Journal_InputMapping_StartRemap(char* a1);  // 1409a8620
+extern "C" long long Journal_InputMapping_StartRemap(char* self);  // 1409a8620
 extern "C" void Journal_InputMapping_ResetToDefaults();  // 1409a8730
-extern "C" char sub_1409a8790(char* a1);
+extern "C" char sub_1409a8790(char* args);
 extern "C" char DAT_141988ea0[];
 extern "C" char DAT_141988eb8[];
 extern "C" char DAT_141988ec8[];

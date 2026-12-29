@@ -13,12 +13,12 @@ static_assert(sizeof(Struct_14117c130_self) == 0xD0, "Struct_14117c130_self layo
 
 extern "C" long long GHeapAllocEngine_Alloc_93770(void* a, void* b, void* c);  // 141193770
 
-extern "C" long long sub_14117c130(Struct_14117c130_self* self, void* a2, void* a3) {
+extern "C" long long sub_14117c130(Struct_14117c130_self* self, void* size /* src: GUESS (medium) */, void* alignSize /* src: GUESS (medium) */) {
     if (!((char*)self)[0xC0])
-        return GHeapAllocEngine_Alloc_93770(self->pEngine, a2, a3);
+        return GHeapAllocEngine_Alloc_93770(self->pEngine, size, alignSize);
     CRITICAL_SECTION* cs = (CRITICAL_SECTION*)&self->unk98;
     EnterCriticalSection(cs);
-    long long r = GHeapAllocEngine_Alloc_93770(self->pEngine, a2, a3);
+    long long r = GHeapAllocEngine_Alloc_93770(self->pEngine, size, alignSize);
     LeaveCriticalSection(cs);
     return r;
 }

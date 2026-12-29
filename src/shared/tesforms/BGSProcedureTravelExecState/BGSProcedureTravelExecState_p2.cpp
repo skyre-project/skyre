@@ -23,14 +23,14 @@ extern "C" float DAT_14209fe00;
 extern "C" float DAT_14209fe18;
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
-extern "C" char BGSProcedureBase_MountOrDismountHorse(char** a1, char a2);  // 14045c650
+extern "C" char BGSProcedureBase_MountOrDismountHorse(char** self, char abMount);  // 14045c650
 extern "C" void* BSTSmartPointer_PathingRequest_assign(char** self, char* n);  // 140467bc0
-extern "C" void BGSProcessContext_SetNodeSucceeded(void* a1);  // 1404965e0
+extern "C" void BGSProcessContext_SetNodeSucceeded(void* self);  // 1404965e0
 extern "C" void* PathingRequest_ctor_e3260(void** self);  // 1404e3260
 extern "C" bool Actor_IsInSittingSleepingState(Actor* self, char force);  // 140679460
 extern "C" bool Actor_SetPathfindingGoal_a56b0(Actor* self, char** param_2);  // 1406a56b0
 extern "C" void Actor_GetCurrentPathingRequest(Actor* self, void* b);  // 1406a5bc0
-extern "C" void Actor_StopMoving(long long p1, float p2, void* p3, void* p4);  // 1406a6050
+extern "C" void Actor_StopMoving(long long self, float delta, void* p3, void* p4);  // 1406a6050
 extern "C" bool Actor_IsPathValid(Actor* self);  // 1406a6920
 extern "C" bool Actor_IsPathingComplete(Actor* self);  // 1406a6940
 extern "C" bool Actor_DidPathingFail(void* self);  // 1406a69e0

@@ -41,7 +41,7 @@ extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb
 extern "C" long long* BSFixedString_ctor_b1090(void* dst, BSStringPool__Entry* src);  // 140eb1090
 extern "C" void BSFixedString_Release(void* p);  // 140eb1100
 extern "C" void* sub_140ec2170(void* out, void* str);
-extern "C" int WriteBTARRecord(BSStorage* a1, void* a2);  // 140ec2310
+extern "C" int WriteBTARRecord(BSStorage* self, void* record);  // 140ec2310
 extern "C" void* BSSystemFileStorage_ctor(BSSystemFileStorage* self, const void* a2, unsigned int mode, unsigned int a4);  // 140ec3260
 extern "C" void BSSystemFileStorage_dtor_c32f0(BSSystemFileStorage* self);  // 140ec32f0
 extern "C" unsigned char BSSystemFileStorage_IsGood(BSSystemFileStorage* a);  // 140ec3320

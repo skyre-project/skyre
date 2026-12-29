@@ -226,7 +226,7 @@ struct Xf {
 }
 // Opaque_140a9f000_arg2: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140a9f000_arg2;
-extern "C" void hkaPose_init(Struct_140a9f000* a1, int a2, long long a3, void** a4);
+extern "C" void hkaPose_init(Struct_140a9f000* a1, int space, long long skeleton, void** pose);
 namespace {
 // Struct_140a9f060_outRecord: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a9f060_outRecord {
@@ -573,7 +573,7 @@ void* hkaPose::calculateBoneModelSpace(int idx /* src: GUESS (high) */) {
 }
 
 // sub_140a9f000  name: hkaPose::hkaPose  // src: LE_MAP (??0hkaPose@@QAE@W4PoseSpace@0@PBVhkaSkeleton@@ABV?$hkArrayBase@VhkQsTransform@@@@@Z, best candidate within its source file (tools: small pool), confidence: low: score 6.8, 2.4 above the next one)
-Struct_140a9f000* hkaPose::Construct_140a9f000(void* arg2__p, unsigned long long value /* src: GUESS (medium) */, void** arg4 /* src: GUESS (low) */) {
+Struct_140a9f000* hkaPose::Construct_140a9f000(void* arg2__p, unsigned long long value /* src: GUESS (medium) */, void** pose /* src: GUESS (low) */) {
     SKD_FN(140a9f000);
     Struct_140a9f000* self /* src: GUESS (medium) */ = (Struct_140a9f000*)this;
     Opaque_140a9f000_arg2* arg2 /* src: GUESS (low) */ = (Opaque_140a9f000_arg2*)arg2__p;
@@ -592,7 +592,7 @@ Struct_140a9f000* hkaPose::Construct_140a9f000(void* arg2__p, unsigned long long
     self->unk40 = 0;
     self->unk48 = 0;
     self->unk4C = 0x80000000u;
-    hkaPose_init(self, (int)(long long)arg2, value, arg4);  // retail forwards rcx/rdx/r8/r9 (src: GUESS (low))
+    hkaPose_init(self, (int)(long long)arg2, value, pose);  // retail forwards rcx/rdx/r8/r9 (src: GUESS (low))
     return self;  // src: GUESS (low)
 }
 

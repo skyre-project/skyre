@@ -17,7 +17,7 @@ struct Struct_14108f110_DAT_1420bce08 {
 static_assert(sizeof(Struct_14108f110_DAT_1420bce08) == 0x28, "Struct_14108f110_DAT_1420bce08 layout");
 }
 
-extern "C" __int64 hkpAabbPhantom_dtor_4e440(char* a1);  // 140b4e440
+extern "C" __int64 hkpAabbPhantom_dtor_4e440(char* self);  // 140b4e440
 extern "C" void crt_global_delete(__int64 aw1);  // 141177a80
 extern "C" void* DAT_1420bce08;
 extern "C" unsigned int DAT_14325a844;

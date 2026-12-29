@@ -4,8 +4,8 @@ extern "C" void bnet_Url_Url_WithFlags(char* self, void* a2, unsigned char kind,
 extern "C" void bnet_Url_AppendPath(char* self, const char* s);  // 1413e5f70
 extern "C" void bnet_Entitlements_Url_AppendIds(char* self, void* a4);  // 14143bd60
 
-extern "C" void* sub_14143beb0(void* self, void* a2, const char* a3, void* a4) {
-    bnet_Url_Url_WithFlags((char*)self, a2, 0x26, a4, 0);
+extern "C" void* sub_14143beb0(void* self, void* text /* src: GUESS (medium) */, const char* a3, void* a4) {
+    bnet_Url_Url_WithFlags((char*)self, text, 0x26, a4, 0);
     bnet_Url_AppendPath((char*)self, a3);
     bnet_Entitlements_Url_AppendIds((char*)self, a4);
     return self;

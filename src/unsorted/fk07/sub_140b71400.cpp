@@ -6,7 +6,7 @@
 // Opaque_140b71400_a2: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140b71400_a2;
 
-extern "C" long long hkpPairCollisionFilter_ResizePairTable(void* a1, void* a2, int a3);  // 140b716a0
+extern "C" long long hkpPairCollisionFilter_ResizePairTable(void* self, void* allocator, int numSlots);  // 140b716a0
 
 namespace {
 struct Key128 {

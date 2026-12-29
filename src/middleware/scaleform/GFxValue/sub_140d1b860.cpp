@@ -136,10 +136,10 @@ struct Obj;
 extern "C" void GHash_GASString_GASFunctionRef_SetRawCapacity(long long* t, long long key, long long n);  // 140d2f520
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" void GHashsetNodeEntry_GHashNode_GASString_GASFunctionRef_ctor(void* a, void* b);  // 140d1c150
-extern "C" void GASFunctionRefBase_Assign(long long* p1, long long* p2);  // 140d16820
+extern "C" void GASFunctionRefBase_Assign(long long* p1, long long* other);  // 140d16820
 extern "C" void GASFunctionRefBase_SetLocalFrame(char* v, char* ref, char weak);  // 140d17890
 
-extern "C" void sub_140d1b860(long long* self, long long a2, Struct_140d1b860_a3* pmemAddr /* src: GUESS (medium) */, unsigned long long key /* src: GUESS (medium) */) {
+extern "C" void sub_140d1b860(long long* self, long long heapOwner /* src: GUESS (medium) */, Struct_140d1b860_a3* pmemAddr /* src: GUESS (medium) */, unsigned long long key /* src: GUESS (medium) */) {
     Struct_140d1b860_v4* tableData = (Struct_140d1b860_v4*)*self;
     long long v8;
     if (tableData) {
@@ -150,7 +150,7 @@ extern "C" void sub_140d1b860(long long* self, long long a2, Struct_140d1b860_a3
     } else {
         v8 = 8;
     }
-    GHash_GASString_GASFunctionRef_SetRawCapacity(self, a2, v8);
+    GHash_GASString_GASFunctionRef_SetRawCapacity(self, heapOwner, v8);
 LABEL_6: {
     unsigned long long slotIndex = (unsigned long long)(((long long*)*self)[1]) & key;
     ++((long long*)*self)[0];

@@ -3,7 +3,7 @@
 #include "types/hkgpConvexHull.h"
 extern "C" char hkgpConvexHullImpl_isPointInside(void* obj, long long x, bool flag, float f);  // 141100150
 
-extern "C" unsigned char* sub_1410f30e0(hkgpConvexHull* self, unsigned char* out /* src: GUESS (medium) */, long long a3, char a4, float value /* src: GUESS (low) */) {
-    *out = (unsigned char)hkgpConvexHullImpl_isPointInside(self->data, a3, a4 != 0, value);
+extern "C" unsigned char* sub_1410f30e0(hkgpConvexHull* self, unsigned char* out /* src: GUESS (medium) */, long long point /* src: GUESS (medium) */, char usePlanes /* src: GUESS (medium) */, float value /* src: GUESS (low) */) {
+    *out = (unsigned char)hkgpConvexHullImpl_isPointInside(self->data, point, usePlanes != 0, value);
     return out;
 }

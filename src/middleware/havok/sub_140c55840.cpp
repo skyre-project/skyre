@@ -32,7 +32,7 @@ struct Struct_140c55840_a1 {
 static_assert(sizeof(Struct_140c55840_a1) == 0x50, "Struct_140c55840_a1 layout");
 }
 
-extern "C" void hkMatrix6_multiplyVector(void* a1, void* a2, void* a3);  // 140cb9b40
+extern "C" void hkMatrix6_multiplyVector(void* result, void* matrix, void* vector);  // 140cb9b40
 extern "C" float DAT_141a16dbc;
 
 namespace {

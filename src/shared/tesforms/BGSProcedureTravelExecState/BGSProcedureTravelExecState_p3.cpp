@@ -17,9 +17,9 @@ struct Struct_1404884f0_self {
 };
 static_assert(sizeof(Struct_1404884f0_self) == 0x28, "Struct_1404884f0_self layout");
 }
-extern "C" long long BGSProcedureTravelExecState_ProcessHigh(BGSProcedureTravelExecState* a1, long long* a2, unsigned char a3);  // 140488980
-extern "C" long long BGSProcedureTravelExecState_ProcessMiddleHigh(BGSProcedureTravelExecState* a1, long long* a2, unsigned char a3);  // 1404893d0
-extern "C" long long BGSProcedureTravelExecState_ProcessLow(BGSProcedureTravelExecState* a1, long long* a2, unsigned char a3);  // 1404899c0
+extern "C" long long BGSProcedureTravelExecState_ProcessHigh(BGSProcedureTravelExecState* self, long long* a2, unsigned char a3);  // 140488980
+extern "C" long long BGSProcedureTravelExecState_ProcessMiddleHigh(BGSProcedureTravelExecState* self, long long* processContext, unsigned char allowRepath);  // 1404893d0
+extern "C" long long BGSProcedureTravelExecState_ProcessLow(BGSProcedureTravelExecState* self, long long* ctxRef, unsigned char a3);  // 1404899c0
 
 // sub_1404884f0  name: BGSProcedureTravelExecState::Init  // src: FO4_PDB (BGSProcedureTravelExecState::Init, tufill sim 0.88)
 // sub_1404884f0: calls a2->vtbl[1](a2), stores result at a1+8, clears a1+0x10, sets dword a1+0x20 = 1, returns result.

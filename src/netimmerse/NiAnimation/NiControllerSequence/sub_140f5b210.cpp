@@ -4,7 +4,7 @@
 #include <windows.h>
 #include <intrin.h>
 
-extern "C" long long NiPointerReleaseRef(volatile long** a1);  // 140f5afa0
+extern "C" long long NiPointerReleaseRef(volatile long** objPtr);  // 140f5afa0
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 extern "C" void operator_delete_array_sized(void* block, unsigned long long size);  // 1415a7f50

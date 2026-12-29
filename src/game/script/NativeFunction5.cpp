@@ -80,7 +80,7 @@ __forceinline void SetType(Slot& s, unsigned t) {
 }
 }
 extern "C" char vtbl_1419a0098[];
-extern "C" long long* BSScript_TypeTraits_TESForm_QTypeInfo(void* a1, BSScript__IVirtualMachine* a2);  // 140a13140
+extern "C" long long* BSScript_TypeTraits_TESForm_QTypeInfo(void* outRef, BSScript__IVirtualMachine* a2);  // 140a13140
 
 // sub_140a29db0  name: BSScript::NF_util::NativeFunction5::NativeFunction5  // src: GUESS (confidence: medium) (calls the NativeFunctionBase ctor with 5 params, sets vtable, stores target, fills four default-arg )
 // flags: -EHs

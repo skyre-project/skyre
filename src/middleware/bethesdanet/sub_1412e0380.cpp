@@ -67,10 +67,10 @@ extern "C" void* UGCCollectionRequest_ctor_51f00(void* self, Struct_1412e0380_sh
 extern "C" void* bnet_DeleteObject_d6fc0(void* a1);  // 1412d6fc0
 extern "C" Struct_1412e0380_engine* bnet_GetGlobalContext();  // 1412fc5f0
 extern "C" void* bnet_Network_StartRequest(void* self, void* result, Struct_1412e0380_owned* request);  // 1413485b0
-extern "C" bool bnet_Logger_IsMuted(unsigned int a1, int a2);  // 14128c360
+extern "C" bool bnet_Logger_IsMuted(unsigned int a1, int level);  // 14128c360
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 extern "C" unsigned int bnet_Logger_GetCategoryLevel(unsigned int a);  // 14128c340
-extern "C" bool bnet_Logger_GoesToReport(int a1, unsigned int a2);  // 14128c1a0
+extern "C" bool bnet_Logger_GoesToReport(int level, unsigned int a2);  // 14128c1a0
 extern "C" void bnet_Log_BDK_Internal(int level, const char* text, ...);  // 1412d7c70
 extern "C" void bnet_ReportLog_bdk_internal(int level, const char* text, ...);  // 1412d7cb0
 

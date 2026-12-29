@@ -15,17 +15,17 @@ static_assert(sizeof(Struct_1412fea40_a1) == 0xB964, "Struct_1412fea40_a1 layout
 }
 
 extern "C" void std_shared_ptr_dtor_81f80(char* self);  // 141281f80
-extern "C" bool bnet_Logger_GoesToReport(int a1, unsigned int a2);  // 14128c1a0
+extern "C" bool bnet_Logger_GoesToReport(int level, unsigned int a2);  // 14128c1a0
 extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
-extern "C" bool bnet_Logger_IsMuted(unsigned int a1, int a2);  // 14128c360
+extern "C" bool bnet_Logger_IsMuted(unsigned int a1, int level);  // 14128c360
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
-extern "C" long long FixedString_FixedString_Format_8d9c0(long long a1, const char* a2, ...);  // 14128d9c0
+extern "C" long long FixedString_FixedString_Format_8d9c0(long long self, const char* format, ...);  // 14128d9c0
 extern "C" unsigned long long GetGlobal_90e90();  // 141290e90
 extern "C" unsigned long long GetGlobal_90ea0();  // 141290ea0
 extern "C" void* GetGlobal_90fe0();  // 141290fe0
-extern "C" void* bnet_StartSessionRequest_f6510(char* a1, int a2, int a3, int a4, char* a5);  // 1412f6510
-extern "C" void bnet_Log_BDK_Engine_State(void* a1, char* a2, ...);  // 1412f8130
-extern "C" void bnet_ReportLog_bdk_engine_state(void* a1, const char* a2, ...);  // 1412f81b0
+extern "C" void* bnet_StartSessionRequest_f6510(char* a1, int event, int text, int a4, char* callback);  // 1412f6510
+extern "C" void bnet_Log_BDK_Engine_State(void* a1, char* format, ...);  // 1412f8130
+extern "C" void bnet_ReportLog_bdk_engine_state(void* a1, const char* format, ...);  // 1412f81b0
 extern "C" void* bnet_GetLibrarySettings(void);  // 1412fc810
 
 extern "C" unsigned int DAT_143351354;

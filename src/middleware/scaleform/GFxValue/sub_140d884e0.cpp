@@ -97,19 +97,19 @@ extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" unsigned long long* GASStringManager_CreateConstStringNode(char* pool, const char* str, size_t len, unsigned flags);  // 140d09b20
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" unsigned char* GASValue_ctor_0baa0(unsigned char* self, long long* src);  // 140d0baa0
-extern "C" GASValue* GASValue_ctor_0bc20(char* a1, void** a2, void* a3);  // 140d0bc20
+extern "C" GASValue* GASValue_ctor_0bc20(char* self, void** str, void* owner);  // 140d0bc20
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" Obj* GASObject_ctor_10ff0(Obj* self, void** src);  // 140d10ff0
-extern "C" void GASObject_SetConstMemberRaw(char* self, char* p2, long long** p3, void* p4);  // 140d13210
-extern "C" void GASPrototypeBase_InitFunctionMembers(unsigned long long p1, long long p2, long long* p3, long long* p4, unsigned long long p5);  // 140d13360
-extern "C" unsigned char GASObject_SetMemberRaw(long long* p1, long long* p2, long long* p3, char* p4, unsigned char* p5);  // 140d14300
+extern "C" void GASObject_SetConstMemberRaw(char* self, char* p2, long long** strings, void* src);  // 140d13210
+extern "C" void GASPrototypeBase_InitFunctionMembers(unsigned long long p1, long long p2, long long* stringContext, long long* tbl, unsigned long long flag);  // 140d13360
+extern "C" unsigned char GASObject_SetMemberRaw(long long* objectInterface, long long* strings, long long* name, char* value, unsigned char* propertyFlags);  // 140d14300
 extern "C" GASCFunctionObject* GASCFunctionObject_ctor_16080(void** self, void** str, void* owner);  // 140d16080
 extern "C" void GHashSetBase_GHashNode_GASBuiltinType_GASClassRegistration_add(long long** pt, void* ctx, void** kv, unsigned long long hash);  // 140d1bc20
 extern "C" unsigned long long GASGlobalContext_GetPrototype(char* self, int key);  // 140d27de0
 extern "C" void LoadVars_Load(char* self);  // 140d87af0
 extern "C" void GASLoadVarsLoaderCtorFunction_GlobalCtor(char* self);  // 140d87ef0
 
-extern "C" long long* sub_140d884e0(Struct_140d884e0_a1* a1, long long* a2) {
+extern "C" long long* sub_140d884e0(Struct_140d884e0_a1* src /* src: GUESS (medium) */, long long* a2) {
     EnvRef envRef;
     void* kv[4];
     unsigned char val[32];
@@ -131,9 +131,9 @@ extern "C" long long* sub_140d884e0(Struct_140d884e0_a1* a1, long long* a2) {
         fnObj = nullptr;
     }
 
-    *(unsigned char*)&a1->unk10 = 0;
-    ((long long*)a1)[0] = (long long)fnObj;
-    ((long long*)a1)[1] = 0;
+    *(unsigned char*)&src->unk10 = 0;
+    ((long long*)src)[0] = (long long)fnObj;
+    ((long long*)src)[1] = 0;
 
     heap = (void*)a2[0xA4];
     Struct_140d884e0_proto* proto = (Struct_140d884e0_proto*)(*(void* (**)(void*, size_t, size_t))(*(char**)heap + 0x50))(heap, 0xB8, 0);
@@ -172,7 +172,7 @@ extern "C" long long* sub_140d884e0(Struct_140d884e0_a1* a1, long long* a2) {
         proto->__vftable = vtbl_141a2e9e0;
         proto->objectInterfaceVtable = vtbl_141a2ea28;
         proto->unk78 = vtbl_141a2ead0;
-        GASObject_SetConstMemberRaw((char*)&proto->unk78, (char*)proto, (long long**)&envRef, a1);
+        GASObject_SetConstMemberRaw((char*)&proto->unk78, (char*)proto, (long long**)&envRef, src);
         *(unsigned char*)&protoSlot = 1;
         proto->__vftable = vtbl_141a2ead8;
         proto->objectInterfaceVtable = vtbl_141a2eb20;
@@ -214,7 +214,7 @@ extern "C" long long* sub_140d884e0(Struct_140d884e0_a1* a1, long long* a2) {
     GASCFunctionObject* globalObj = (GASCFunctionObject*)a2[0xAA];
     *(unsigned char*)&key = 0;
     Struct_140d17a90* globalVtbl = (Struct_140d17a90*)globalObj->objectInterfaceVtable;
-    unsigned char* ctorVal = GASValue_ctor_0baa0(val, (long long*)a1);
+    unsigned char* ctorVal = GASValue_ctor_0baa0(val, (long long*)src);
     (((void (*)(char*, EnvRef*, long long*, unsigned char*, int*))globalVtbl->unk50))(
         (char*)&globalObj->objectInterfaceVtable, &envRef, a2 + 0x21, ctorVal, &key);
     GASValue_dtor((char*)val);
@@ -227,5 +227,5 @@ extern "C" long long* sub_140d884e0(Struct_140d884e0_a1* a1, long long* a2) {
         }
     }
 
-    return (long long*)a1;
+    return (long long*)src;
 }

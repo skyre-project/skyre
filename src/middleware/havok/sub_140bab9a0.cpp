@@ -18,11 +18,11 @@ struct Struct_140bab9a0_a1 {
 static_assert(sizeof(Struct_140bab9a0_a1) == 0x38, "Struct_140bab9a0_a1 layout");
 }
 
-extern "C" long long hkpConstraintUtils_getConstraintPivots(hkpConstraintInstance* a1, __m128* a2, __m128* a3);  // 140bad1e0
+extern "C" long long hkpConstraintUtils_getConstraintPivots(hkpConstraintInstance* constraint, __m128* pivotA, __m128* pivotB);  // 140bad1e0
 extern "C" void hkpConstraintChainInstance_addEntity(hkpConstraintChainInstance* self, char* obj);
-extern "C" unsigned int hkpBallSocketChainData_addConstraintInfoInBodySpace(char* a1, __m128* a2, __m128* a3);  // 140b76920
-extern "C" long long hkArrayBase_hkpBallSocketChainData_ConstraintInfo_insertAt_ac660(int a1, hkMemoryAllocator* a2, int a3, hkpBallSocketChainData__ConstraintInfo* a4);  // 140bac660
-extern "C" void hkpConstraintChainInstance_insertEntityAtFront(char* self, char* a2);  // 140bac850
+extern "C" unsigned int hkpBallSocketChainData_addConstraintInfoInBodySpace(char* self, __m128* pivotInA, __m128* pivotInB);  // 140b76920
+extern "C" long long hkArrayBase_hkpBallSocketChainData_ConstraintInfo_insertAt_ac660(int self, hkMemoryAllocator* alloc, int index, hkpBallSocketChainData__ConstraintInfo* dataConstraintInfo);  // 140bac660
+extern "C" void hkpConstraintChainInstance_insertEntityAtFront(char* self, char* entity);  // 140bac850
 
 extern "C" char DAT_1420bce08[];
 
@@ -33,33 +33,33 @@ struct Pair128 {
 };
 }
 
-extern "C" int sub_140bab9a0(hkpConstraintInstance* a1, hkpConstraintChainInstance* a2, hkpBallSocketChainData* a3) {
+extern "C" int sub_140bab9a0(hkpConstraintInstance* constraint /* src: GUESS (medium) */, hkpConstraintChainInstance* a2, hkpBallSocketChainData* a3) {
     __m128 v11;
     __m128 v12;
     Pair128 pair;
 
-    if ((int)hkpConstraintUtils_getConstraintPivots(a1, &v11, &v12) != 0) {
+    if ((int)hkpConstraintUtils_getConstraintPivots(constraint, &v11, &v12) != 0) {
         return 1;
     }
 
     if (a2->chainedEntities.size == 0) {
-        hkpConstraintChainInstance_addEntity(a2, (char*)a1->entities[0]);
+        hkpConstraintChainInstance_addEntity(a2, (char*)constraint->entities[0]);
     }
 
     char** arr = (char**)a2->chainedEntities.data;
-    char* bodyA = (char*)a1->entities[0];
+    char* bodyA = (char*)constraint->entities[0];
     char* last = arr[a2->chainedEntities.size - 1];
 
     if (last == bodyA) {
         hkpBallSocketChainData_addConstraintInfoInBodySpace((char*)a3, &v11, &v12);
-        hkpConstraintChainInstance_addEntity(a2, (char*)a1->entities[1]);
+        hkpConstraintChainInstance_addEntity(a2, (char*)constraint->entities[1]);
         return 0;
     }
 
-    char* bodyB = (char*)a1->entities[1];
+    char* bodyB = (char*)constraint->entities[1];
     if (last == bodyB) {
         hkpBallSocketChainData_addConstraintInfoInBodySpace((char*)a3, &v12, &v11);
-        hkpConstraintChainInstance_addEntity(a2, (char*)a1->entities[0]);
+        hkpConstraintChainInstance_addEntity(a2, (char*)constraint->entities[0]);
         return 0;
     }
 
@@ -68,7 +68,7 @@ extern "C" int sub_140bab9a0(hkpConstraintInstance* a1, hkpConstraintChainInstan
         pair.a = v12;
         pair.b = v11;
         ((long long (*)(void*, void*, int, void*))hkArrayBase_hkpBallSocketChainData_ConstraintInfo_insertAt_ac660)(&a3->infos, hkContainerHeapAllocator_s_alloc, 0, &pair);
-        hkpConstraintChainInstance_insertEntityAtFront((char*)a2, (char*)a1->entities[1]);
+        hkpConstraintChainInstance_insertEntityAtFront((char*)a2, (char*)constraint->entities[1]);
         return 0;
     }
 
@@ -76,7 +76,7 @@ extern "C" int sub_140bab9a0(hkpConstraintInstance* a1, hkpConstraintChainInstan
         pair.a = v11;
         pair.b = v12;
         ((long long (*)(void*, void*, int, void*))hkArrayBase_hkpBallSocketChainData_ConstraintInfo_insertAt_ac660)(&a3->infos, hkContainerHeapAllocator_s_alloc, 0, &pair);
-        hkpConstraintChainInstance_insertEntityAtFront((char*)a2, (char*)a1->entities[0]);
+        hkpConstraintChainInstance_insertEntityAtFront((char*)a2, (char*)constraint->entities[0]);
         return 0;
     }
 

@@ -93,7 +93,7 @@ static_assert(sizeof(Struct_1410a06a0_v8) == 0x58, "Struct_1410a06a0_v8 layout")
 }
 
 extern "C" void hkArrayUtil_reserveMore(void*** alloc, void* d, int elemSize);  // 140aa3780
-extern "C" void hkpRayHitCollector_shapeKeysFromCdBody(void* p, int n, void* a2);  // 140b3f100
+extern "C" void hkpRayHitCollector_shapeKeysFromCdBody(void* p, int n, void* body);  // 140b3f100
 extern "C" char DAT_1420bce08[];
 
 extern "C" void* sub_1410a06a0(hkpAllRayHitCollector* self, hkpCdBody* body, Struct_1410a06a0_a3* hitInfo /* src: GUESS (medium) */) {

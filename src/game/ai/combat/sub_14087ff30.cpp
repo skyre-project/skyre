@@ -56,7 +56,7 @@ extern "C" unsigned int _tls_index;
 // BSPointerHandle::get
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(void* handle, void* out);  // 1402676c0
 // CombatAnimation::ConstructAndExecute
-extern "C" unsigned int CombatAnimation_ConstructAndExecute_0e4c0(void* a1, int a2);  // 14080e4c0
+extern "C" unsigned int CombatAnimation_ConstructAndExecute_0e4c0(void* self, int formIndex);  // 14080e4c0
 
 namespace {
 struct HandleOrPtr {

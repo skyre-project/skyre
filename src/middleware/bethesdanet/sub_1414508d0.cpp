@@ -16,8 +16,8 @@ static_assert(sizeof(Struct_1414508d0_elem) == 0x5620, "Struct_1414508d0_elem la
 extern "C" void* (*DAT_143356368)(size_t);
 extern "C" void std_vector_Xlen_56480();  // 141456480
 extern "C" void bnet_Catalog_Bundle_ctor(void* a1);  // 1412a1310
-extern "C" void unknown_move_constructor(void* a1, __int64 a2);  // 141452890
-extern "C" long long std_vector_Change_array_555f0(char* a1, char* a2, long long a3, long long a4);  // 1414555f0
+extern "C" void unknown_move_constructor(void* self, __int64 other);  // 141452890
+extern "C" long long std_vector_Change_array_555f0(char* self, char* items, long long size, long long capacity);  // 1414555f0
 extern "C" void sub_141456740(char* a, char* b);
 
 extern "C" __int64 sub_1414508d0(__int64* a1, __int64 a2) {

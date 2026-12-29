@@ -31,9 +31,9 @@ struct Obj;
 
 extern "C" TESForm* BGSDefaultObjectManager_GetDefaultObject(int index);  // 140154440
 extern "C" void ActionInput_dtor_f3900(ActionInput* self);  // 1401f3900
-extern "C" ActionInput* ActionInput_ctor(ActionInput* self, int a2, void* a3, BGSKeyword* a4, void* a5);  // 1401f3a20
+extern "C" ActionInput* ActionInput_ctor(ActionInput* self, int a2, void* refA, BGSKeyword* a4, void* refB);  // 1401f3a20
 extern "C" void* ActionOutput_ctor(void* self);  // 14023fea0
-extern "C" TESObjectREFR* TESObjectREFR_ctor(void* param_1, void* param_2, void* param_3, void* param_4);  // 1402dd7d0
+extern "C" TESObjectREFR* TESObjectREFR_ctor(void* self, void* param_2, void* param_3, void* param_4);  // 1402dd7d0
 extern "C" void TESActionData_Process(char* a);  // 14078db80
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void BSReadWriteLock_LockForWrite(void* lock);  // 140ce32d0

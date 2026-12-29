@@ -162,8 +162,8 @@ struct M3 {
 };
 }
 extern "C" float* NiMatrix3_times(const float* A, float* out, const float* B);  // 1401d6580
-extern "C" char* FixedStrings_ctor(char* a1);  // 140224be0
-extern "C" void NiMatrix3_FromEulerAnglesXYZ(M3* out, float a2, float a3, float a4);  // 140ede280
+extern "C" char* FixedStrings_ctor(char* self);  // 140224be0
+extern "C" void NiMatrix3_FromEulerAnglesXYZ(M3* out, float angleX, float angleY, float angleZ);  // 140ede280
 extern "C" void NiMatrix3_FromEulerAnglesZXY(M3* out, float ax2, float ax3, float ax4);  // 140edf900
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac

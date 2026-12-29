@@ -41,8 +41,8 @@ __forceinline __m128 cross3(__m128 a, __m128 b_d2, __m128 b_c9) {
 
 }  // namespace
 
-extern "C" void sub_140b4f8c0(Struct_140b4f8c0_a1* a1, const __m128* a2, const __m128* a3, const __m128* a4, const __m128* a5) {
-    __m128 v_in = *a5;
+extern "C" void sub_140b4f8c0(Struct_140b4f8c0_a1* a1, const __m128* bodyA /* src: GUESS (low) */, const __m128* bodyB /* src: GUESS (low) */, const __m128* pivot /* src: GUESS (low) */, const __m128* axis /* src: GUESS (low) */) {
+    __m128 v_in = *axis;
     __m128 len_sq = dot3_splat(v_in);
     __m128 zero = _mm_setzero_ps();
     __m128 three = _mm_load_ss(&kFloat_3_copy2);
@@ -83,9 +83,9 @@ extern "C" void sub_140b4f8c0(Struct_140b4f8c0_a1* a1, const __m128* a2, const _
     basis[2] = cross3(b1, b0_d2, b0_c9);
 
     {
-        __m128 r0 = a2[0];
-        __m128 r1 = a2[1];
-        __m128 r2 = a2[2];
+        __m128 r0 = bodyA[0];
+        __m128 r1 = bodyA[1];
+        __m128 r2 = bodyA[2];
         __m128 lo = _mm_unpacklo_ps(r0, r1);
         __m128 hi = _mm_unpackhi_ps(r0, r1);
         __m128 col0 = _mm_movelh_ps(lo, r2);
@@ -103,9 +103,9 @@ extern "C" void sub_140b4f8c0(Struct_140b4f8c0_a1* a1, const __m128* a2, const _
     }
 
     {
-        __m128 r0 = a3[0];
-        __m128 r1 = a3[1];
-        __m128 r2 = a3[2];
+        __m128 r0 = bodyB[0];
+        __m128 r1 = bodyB[1];
+        __m128 r2 = bodyB[2];
         __m128 lo = _mm_unpacklo_ps(r0, r1);
         __m128 hi = _mm_unpackhi_ps(r0, r1);
         __m128 col0 = _mm_movelh_ps(lo, r2);
@@ -122,6 +122,6 @@ extern "C" void sub_140b4f8c0(Struct_140b4f8c0_a1* a1, const __m128* a2, const _
         }
     }
 
-    hkVector4_setTransformedInversePos(reinterpret_cast<__m128*>((char*)&a1->unk60), a2, a4);
-    hkVector4_setTransformedInversePos(reinterpret_cast<__m128*>((char*)&a1->unkA0), a3, a4);
+    hkVector4_setTransformedInversePos(reinterpret_cast<__m128*>((char*)&a1->unk60), bodyA, pivot);
+    hkVector4_setTransformedInversePos(reinterpret_cast<__m128*>((char*)&a1->unkA0), bodyB, pivot);
 }

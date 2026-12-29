@@ -73,7 +73,7 @@ extern "C" void GString_ctor_fc9d0(long long* s);  // 140cfc9d0
 extern "C" void GFxStream_ReadString(char* stream, long long* s);  // 140d795c0
 extern "C" void GFxStream_PopulateBuffer(char* stream, int n);  // 140d78540
 extern "C" void GFxLogBase_LogParse_2b8b0(void* ctx, const char* fmt, ...);  // 140d2b8b0
-extern "C" void GFxLoadProcess_ReadU16(void* a1);  // 140d4faa0
+extern "C" void GFxLoadProcess_ReadU16(void* self);  // 140d4faa0
 extern "C" unsigned long long* GFxDataAllocator_OverflowAlloc(GFxDataAllocator* pool, unsigned long long);  // 140d818b0
 extern "C" void GStringLH_ctor_fd1b0(void* p);  // 140cfd1b0
 extern "C" void GString_assign_fd1f0(void* p, long long* s);  // 140cfd1f0
@@ -82,7 +82,7 @@ extern "C" void BSFixedString_Set(long long* s, char* data);  // 140cfd440
 extern "C" void GArrayDataBase_Reserve_0ecd0(void* arr, void* arr2, unsigned long long n);  // 140e0ecd0
 extern "C" void GString_ctor_fc640(void* dst, long long* src);  // 140cfc640
 extern "C" void GFxResource_Release_07fb0(void* p);  // 140d07fb0
-extern "C" void GFxLoadProcess_AddImportData(Struct_140df8650* a1, void* rec);
+extern "C" void GFxLoadProcess_AddImportData(Struct_140df8650* self, void* rec);
 extern "C" void GArrayDataBase_unsigned_char_Reserve_2d810(void* arr, void* arr2, unsigned long long n);  // 140d2d810
 extern "C" void* DAT_143275ae0;
 extern "C" char str_141a3d240[];

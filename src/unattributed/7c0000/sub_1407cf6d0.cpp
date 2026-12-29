@@ -56,14 +56,14 @@ struct NiAVObject;
 struct TESObjectREFR;
 
 extern "C" void* FixedStrings_GetSingleton(void);  // 1401544f0
-extern "C" void ExtraDataList_AddGroupConstraint(void* self, unsigned param_2, unsigned* param_3, long long param_4, long long param_5, unsigned* param_6, unsigned* param_7, unsigned param_8, float param_9);  // 140174800
+extern "C" void ExtraDataList_AddGroupConstraint(void* self, unsigned param_2, unsigned* param_3, long long param_4, long long param_5, unsigned* vecA, unsigned* vecB, unsigned param_8, float param_9);  // 140174800
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
 extern "C" void* TESObjectCELL_GetbhkWorld(char* self);  // 1402be9b0
 extern "C" char* TESObjectREFR_Get3D2(char* ref);  // 1402ebce0
 extern "C" int PathingRequestFlyAction_GetClassType();  // 1404f5b00
-extern "C" unsigned char IAnimationGraphManagerHolder_GetGraphVariableNiPoint3(void* a1, void* a2, void* a3);  // 140553430
-extern "C" void TaskQueueInterface_QueueHavokConstrainObjectsAndAdd(char* a1, int a2, char* a3, char* a4, char* a5, char* a6, float* a7, float* a8, int a9, float a10, char a11);  // 1406687c0
-extern "C" long long Actor_GetNodeFromBodyPart(char* a1, unsigned int a2);  // 140671b40
+extern "C" unsigned char IAnimationGraphManagerHolder_GetGraphVariableNiPoint3(void* self, void* a2, void* a3);  // 140553430
+extern "C" void TaskQueueInterface_QueueHavokConstrainObjectsAndAdd(char* self, int a2, char* a3, char* a4, char* a5, char* a6, float* pos, float* dir, int a9, float a10, char a11);  // 1406687c0
+extern "C" long long Actor_GetNodeFromBodyPart(char* self, unsigned int key);  // 140671b40
 extern "C" void Actor_Kill(char* s, void* obj, float x, char a, char b);  // 1406779c0
 extern "C" void Actor_GetCurrentPathingRequest(void* self, void* b);  // 1406a5bc0
 extern "C" void Actor_EndDeferredKill(char* a, char* b);  // 1406cc950

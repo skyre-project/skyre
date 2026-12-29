@@ -52,7 +52,7 @@ struct TagScope {
     ~TagScope() { ((ModuleTls*)tls)->allocTag = old; }
 };
 }
-extern "C" void* sub_140f98660(void* a1, NiStream* a2);
+extern "C" void* sub_140f98660(void* a1, NiStream* ioStream);
 extern "C" void NiTextKey_RegisterStreamables(void* elem /* src: GUESS (medium) */, void* context /* src: GUESS (low) */);  // 140f98740
 extern "C" int sub_140f986d0(void* e, NiStream* b);
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c

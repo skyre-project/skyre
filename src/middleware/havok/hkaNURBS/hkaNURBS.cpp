@@ -9,7 +9,7 @@ struct Opaque_140cb1a70_elem;
 extern "C" void* DAT_1420bce08;
 extern "C" char* hkaNURBS_ControlPoint_ctor(void* a, float b, float c, float d, float e);
 extern "C" char* hkaNURBS_ControlPoint_at_b2090(void* a, void* b);
-extern "C" void hkaNURBS_ApproximateCurve_b28b0(int a1, const void* a2, const void* a3, int a4, float a5, void* a6, void* a7, void* a8);
+extern "C" void hkaNURBS_ApproximateCurve_b28b0(int lastPoint, const void* points, const void* parameters, int degree, float tolerance, void* lastControlPoint, void* knots, void* controlPoints);
 // 140cb28b0
 namespace {
 

@@ -75,7 +75,7 @@ extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" int GetDepthStencilTarget_MAIN();  // 141015790
 extern "C" void* ImageSpaceShaderParam_ctor(char* self);  // 14152ae10
-extern "C" long long ImageSpaceEffect_SetEffectCount(ImageSpaceEffect* a1, unsigned n);  // 141553df0
+extern "C" long long ImageSpaceEffect_SetEffectCount(ImageSpaceEffect* self, unsigned n);  // 141553df0
 extern "C" void ImageSpaceTexture_SetTextureRenderTarget(void* self, int a2);  // 141554f40
 extern "C" unsigned long long ImageSpaceTexture_SetTextureDepthBuffer(void* self, unsigned a2);  // 141554f90
 extern "C" void sub_141555130(char* a, unsigned int b);
@@ -154,11 +154,11 @@ __forceinline void mm_free(void* p) {
 }
 
 }
-extern "C" char* BSGraphics_State_FindCameraDataCache(void* a1, uint64_t a2, uint32_t a3);  // 14101ccb0
+extern "C" char* BSGraphics_State_FindCameraDataCache(void* self, uint64_t key, uint32_t flag);  // 14101ccb0
 extern "C" void* D3DXMatrixTranspose_a9c78(void* pOut, const void* pM);  // 1415a9c78
 extern "C" void* D3DXMatrixInverse(void* pOut, float* pDeterminant, const void* pM);  // 1415a9c72
 extern "C" float crt_powf(float x, float y);  // 1415a98ca
-extern "C" void ImageSpaceShaderParam_SetPixelConstant_2b1b0(ImageSpaceShaderParam* a1, uint32_t a2, const void* a3, uint32_t a4);  // 14152b1b0
+extern "C" void ImageSpaceShaderParam_SetPixelConstant_2b1b0(ImageSpaceShaderParam* self, uint32_t index, const void* src, uint32_t size);  // 14152b1b0
 extern "C" char DAT_1433363a0[];
 extern "C" uint64_t DAT_1434364c0;
 extern "C" ShadowSceneNode* DAT_1420d68b0;

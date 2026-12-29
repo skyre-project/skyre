@@ -37,7 +37,7 @@ extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
 
 extern "C" char HashMap_InsertOrAssign_935f0(void* table, void* key, void* val, void* out);  // 1402935f0
 extern "C" void BSScatterTable_dtor(void* table);  // 140293d50
-extern "C" void TESWorldSpace_UnloadGridCell(Struct_140291f50* self, int arg2, int arg3);  // 140292990
+extern "C" void TESWorldSpace_UnloadGridCell(Struct_140291f50* self, int gridX, int gridY);  // 140292990
 
 extern "C" void* vtbl_1417efb40;
 extern "C" void* vtbl_1417e1408;

@@ -112,21 +112,21 @@ struct Struct_140d32800_v83 {
 static_assert(sizeof(Struct_140d32800_v83) == 0x20, "Struct_140d32800_v83 layout");
 }
 extern "C" char* GASEnvironment_GetMovieRoot(char* a);  // 140d27d70
-extern "C" void* GFxKeyboardState_UpdateListeners(char* a1, unsigned short a2, unsigned char a3, unsigned int a4);  // 140ded770
-extern "C" long long GHashSetBase_GHashNode_GFxEventId_GArray_GASValue_findIndex(long long* a1, unsigned int* a2);  // 140d30130
-extern "C" char GFxASCharacter_InvokeEventHandlers(GFxASCharacter* a1, Struct_140d2b700* a2, unsigned int* a3);  // 140d35d60
-extern "C" unsigned long long* GASValueProperty_delete_27890(void* a1, unsigned long long* a2, char** a3);  // 140d27890
-extern "C" char GASValue_GetPropertyValue(unsigned char* a1, char* a2, void* a3, unsigned char* a4);  // 140d0cfe0
+extern "C" void* GFxKeyboardState_UpdateListeners(char* self, unsigned short a2, unsigned char a3, unsigned int a4);  // 140ded770
+extern "C" long long GHashSetBase_GHashNode_GFxEventId_GArray_GASValue_findIndex(long long* a1, unsigned int* event);  // 140d30130
+extern "C" char GFxASCharacter_InvokeEventHandlers(GFxASCharacter* self, Struct_140d2b700* environment, unsigned int* event);  // 140d35d60
+extern "C" unsigned long long* GASValueProperty_delete_27890(void* self, unsigned long long* out, char** a3);  // 140d27890
+extern "C" char GASValue_GetPropertyValue(unsigned char* self, char* environment, void* thisObject, unsigned char* result);  // 140d0cfe0
 extern "C" void GASValue_assign(unsigned char* dst, unsigned char* src);  // 140d0be80
 extern "C" void GASValue_dtor(void* a);  // 140d0be30
-extern "C" long long* GASValue_ToFunction(char* src, long long* dst, void* a3);  // 140d0df40
+extern "C" long long* GASValue_ToFunction(char* src, long long* dst, void* environment);  // 140d0df40
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(void* self);  // 140cf6c80
 extern "C" bool GASEnvironment_IsVerboseAction(Struct_140d2b700* a1);
 extern "C" GFxCharacterHandle* GFxASCharacter_CreateCharacterHandle(GFxASCharacter* p);  // 140d31c90
 extern "C" void GFxLogBase_LogAction(long long a1, const char* fmt, ...);  // 140d2b810
 extern "C" void GASPagedStack_GASValue_32_PushPage(long long* p);  // 140cf6b80
-extern "C" void* GASValue_ctor_0b700(void* p1, void* p2);  // 140d0b700
-extern "C" unsigned char GAS_Invoke_26750(void* a1, unsigned char* a2, long long a3, long long a4, int a5, int a6, long long a7);  // 140d26750
+extern "C" void* GASValue_ctor_0b700(void* dst, void* src);  // 140d0b700
+extern "C" unsigned char GAS_Invoke_26750(void* a1, unsigned char* out, long long a3, long long environment, int a5, int a6, long long methodName);  // 140d26750
 extern "C" void GASPagedStack_GASValue_32_PopPage(long long* p);  // 140cf69d0
 extern "C" void GASStringNode_ReleaseNode(void* o);  // 140d0a7e0
 extern "C" void GRefCountNTSImpl_Release(void* o);  // 140cf3270
@@ -180,6 +180,7 @@ inline void pushVal(char* v5, int v) {
 
 // retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and this is a
 // virtual: its callers may test eax). The value in al is unchanged.
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned int sub_140d32800(GFxASCharacter* self, Struct_140d32800_a2* id) {
     if (self) ++self->RefCount;
     Struct_140d2b700* object = (Struct_140d2b700*)((char* (*)(char*))(*(void***)self)[0xe0 / 8])((char*)self);
@@ -198,19 +199,19 @@ extern "C" unsigned int sub_140d32800(GFxASCharacter* self, Struct_140d32800_a2*
     int index = 0;
     Val v58;
     v58.type = 0;
-    unsigned int v57[4];
+    unsigned int event[4];
     if (((evt - 0x40) & 0xFFFFFFBF) != 0) {
-        v57[0] = ((unsigned int*)id)[0];
-        v57[1] = ((unsigned int*)id)[1];
-        v57[2] = ((unsigned int*)id)[2];
-        v57[3] = ((unsigned int*)id)[3];
+        event[0] = ((unsigned int*)id)[0];
+        event[1] = ((unsigned int*)id)[1];
+        event[2] = ((unsigned int*)id)[2];
+        event[3] = ((unsigned int*)id)[3];
     } else {
-        v57[0] = evt;
-        v57[1] = 0;
-        v57[2] = 0xff000000;
-        ((Struct_140d32800_v57*)v57)->unk0C = 0;
+        event[0] = evt;
+        event[1] = 0;
+        event[2] = 0xff000000;
+        ((Struct_140d32800_v57*)event)->unk0C = 0;
     }
-    long long idx2 = GHashSetBase_GHashNode_GFxEventId_GArray_GASValue_findIndex((long long*)&self->EventHandlers, v57);
+    long long idx2 = GHashSetBase_GHashNode_GFxEventId_GArray_GASValue_findIndex((long long*)&self->EventHandlers, event);
     Struct_140d32800_v13* eventHandler = (Struct_140d32800_v13*)((idx2 < 0) ? 0 : (char*)&((Struct_140d32800_EventHandlers_el*)self->EventHandlers)[idx2].unk20[0]);
     char* handlerList = eventHandler ? (char*)&eventHandler->unk10 : 0;
     if (handlerList && !id->unk0C) {

@@ -9,8 +9,8 @@ struct Struct_141105450_result {
 };
 static_assert(sizeof(Struct_141105450_result) == 0xA8, "Struct_141105450_result layout");
 }
-extern "C" long long hkbBehaviorClient_getCharacterStateById(void* a1, void* a2);  // 141104fb0
-extern "C" long long hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(void* a1, long long a2, unsigned a3);  // 140aa6960
+extern "C" long long hkbBehaviorClient_getCharacterStateById(void* self, void* a2);  // 141104fb0
+extern "C" long long hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(void* table, long long key, unsigned defaultVal);  // 140aa6960
 
 struct Opaque_141105450_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_141105450_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)

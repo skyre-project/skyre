@@ -256,7 +256,7 @@ extern "C" char* BSTArrayBase_ctor(char* self);  // 140ce0970
 extern "C" char BSTArrayBase_InitialReserve(void* sizeField, void* functor, unsigned n, unsigned elemSize);  // 140ce09f0
 extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
-extern "C" bool NavMeshSearchClosePoint_BuildNodePath(long long a1, long long* a2, long long a3, long long a4, long long a5);  // 1404e7920
+extern "C" bool NavMeshSearchClosePoint_BuildNodePath(long long self, long long* navRef, long long query, long long outResult, long long a5);  // 1404e7920
 extern "C" void BSNavmeshMath_RandomPointOnTriangle(const float* a, const float* b, const float* c, float* out);  // 1411fcda0
 namespace {
 struct ScrapArr {  // BSScrapArray
@@ -380,30 +380,30 @@ extern "C" char vtbl_1418dcef8[];
 extern "C" char vtbl_1418dcf38[];
 extern "C" char vtbl_1418dcf48[];
 extern "C" float DAT_141b5be28;
-extern "C" BSPathfindingTemporary* BSPathfindingTemporary_PathingRequest_delete(void* a1, char a2);  // 1404def20
-extern "C" BSPathfindingTemporary* BSPathfindingTemporary_PathingRequestClosePoint_delete(void* a1, char a2);  // 1404def70
+extern "C" BSPathfindingTemporary* BSPathfindingTemporary_PathingRequest_delete(void* self, char freeMemory);  // 1404def20
+extern "C" BSPathfindingTemporary* BSPathfindingTemporary_PathingRequestClosePoint_delete(void* self, char freeFlags);  // 1404def70
 extern "C" void* PathingRequest_ctor_e3260(void** self);  // 1404e3260
 extern "C" void PathingRequest_dtor(void** a);  // 1404e3290
-extern "C" NavMeshSearchSLPoint* NavMeshSearchSLPoint_ctor(void* a1, float* a2, void* a3, void* a4);  // 1404f1170
+extern "C" NavMeshSearchSLPoint* NavMeshSearchSLPoint_ctor(void* self, float* arRequest, void* arHighLevelSolution, void* arBadNodeArray);  // 1404f1170
 extern "C" void NavMeshSearchSLPoint_dtor(void** a);  // 1404f1230
-extern "C" unsigned char NavMeshSearchSLPoint_FindStraightLinePath(void* a1, long long a2, long long a3);  // 1404f1250
+extern "C" unsigned char NavMeshSearchSLPoint_FindStraightLinePath(void* self, long long a2, long long a3);  // 1404f1250
 extern "C" PathingRequestClosePoint* PathingRequestClosePoint_ctor_f2240(char* self);  // 1404f2240
 extern "C" void BSPathingLocation_dtor_b6ab0(Struct_1411b6ab0* self);
 extern "C" Rec* BSPathingLocation_assign(Rec* self, const Rec* src);  // 1411b6ae0
-extern "C" bool BSPathing_Pathfind(Pathing* a1, void* a2, void* a3);  // 1411b9480
-extern "C" void* ExpiredNavmeshesAutoReadLock_ctor(void* p1);  // 1411c1260
+extern "C" bool BSPathing_Pathfind(Pathing* self, void* a2, void* a3);  // 1411b9480
+extern "C" void* ExpiredNavmeshesAutoReadLock_ctor(void* self);  // 1411c1260
 extern "C" void ReleasePathingReadLock(...);  // 1411c1290
 extern "C" void BSPathingRequest_CopyTo(long long src, long long dst);  // 1411cbb10
 extern "C" Struct_1404f9830* BSPathingSolution_ctor(char* self);  // 1411d7270
 extern "C" void BSPathingSolution_dtor(char* self);  // 1411d7300
-extern "C" int BSPathingSolution_FindPointOnPath(void* a1, float a2, float a3, bool a4, long long a5, long long a6, float a7);  // 1411d8c20
+extern "C" int BSPathingSolution_FindPointOnPath(void* self, float sampleParam, float a3, bool a4, long long a5, long long a6, float a7);  // 1411d8c20
 extern "C" void operator_delete_sized(void* p, size_t sz);  // 1415a743c
 namespace {
 struct Rec_1404d8700 {
     char data[0x30];
 };
 }
-extern "C" BSPathfindingTemporary* BSPathfindingTemporary_PathingRequestSafeStraightLine_dtor(void* a1, char a2);  // 1404defd0
+extern "C" BSPathfindingTemporary* BSPathfindingTemporary_PathingRequestSafeStraightLine_dtor(void* self, char flags);  // 1404defd0
 extern "C" PathingRequestSafeStraightLine* PathingRequestSafeStraightLine_ctor_f92a0(char* self);  // 1404f92a0
 extern "C" unsigned char Pathing_FindSafeStraightLinePathPoint_d8200(Pathing* a1, void* a2, void* a3, int a4);  // 1404d8200
 extern "C" char vtbl_1418dceb8[];
@@ -555,10 +555,10 @@ extern "C" void* TESObjectREFR_GetLinkedDoorTeleportPosition(TESObjectREFR* s); 
 extern "C" void BSScrapNavmeshInfoPath_dtor(char* self);  // 14036d610
 extern "C" void BSPathingLocation_ResolveNavMeshInfo_b70b0(char* a);  // 1411b70b0
 extern "C" Struct_14036d610* BSScrapNavmeshInfoPath_ctor(char* self);  // 1411b8d60
-extern "C" float BSPathing_ComputeApproxPathLengthFromInfoSearchResults(void* a1, void* a2, void* a3, void* a4);  // 1411b9f00
+extern "C" float BSPathing_ComputeApproxPathLengthFromInfoSearchResults(void* self, void* startPt, void* endPt, void* path);  // 1411b9f00
 extern "C" void* BSNavmeshInfoSearch_ctor(void* self);  // 1411c7d90
 extern "C" void BSNavmeshInfoSearch_dtor(void** a);  // 1411c7ea0
-extern "C" bool BSNavmeshInfoSearch_Pathfind(char* self, long long p2, unsigned* p3, long long p4, unsigned* p5, long long p6, char* p7, unsigned p8, char p9);  // 1411c8700
+extern "C" bool BSNavmeshInfoSearch_Pathfind(char* self, long long lockData, unsigned* start, long long startMesh, unsigned* goal, long long goalMesh, char* path, unsigned doorLockDisposition, char isReversed);  // 1411c8700
 extern "C" unsigned DAT_14219e55c;
 namespace {
 
@@ -726,7 +726,7 @@ extern "C" float DAT_1420d3d48;
 extern "C" char* DAT_1431eccb8;
 extern "C" unsigned char BSPathingLocation_HasNavMeshData(char* obj /* src: GUESS (low) */);  // 1411b7080
 extern "C" unsigned char BSPathing_FindClosestEdges_b9630(Pathing* ctx /* src: GUESS (low) */, char* self /* src: GUESS (low) */, int flags /* src: GUESS (low) */, void* scrap /* src: GUESS (low) */, float scale /* src: GUESS (low) */, __int64 extra /* src: GUESS (low) */);  // 1411b9630
-extern "C" bool BSPathing_ComputeApproximatePathingDistance(Pathing* a1, float* a2, float* a3, long long a4, void* a5, void* a6);  // 1411ba150
+extern "C" bool BSPathing_ComputeApproximatePathingDistance(Pathing* self, float* startPos, float* endPos, long long a4, void* outDist, void* a6);  // 1411ba150
 struct BSPathing;
 struct MemoryManager;
 namespace {

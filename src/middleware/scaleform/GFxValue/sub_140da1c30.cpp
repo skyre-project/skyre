@@ -26,6 +26,7 @@ extern "C" void GASMatrixObject_GetMatrixTwips(char* m, float* out, char* env); 
 extern "C" long long GASMatrixObject_SetMatrix(char* m, char* env, float* out);  // 140da38b0
 extern "C" char DAT_141a2d4d4[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140da1c30(GASFnCall* fnCall) {
     if (!GASFnCall_CheckThisPtr(fnCall, 0xF)) {
         GASFnCall_ThisPtrError((char*)fnCall, str_Matrix, 0, 0);
@@ -41,15 +42,15 @@ extern "C" long long sub_140da1c30(GASFnCall* fnCall) {
             float translateX = GASValue_ToNumber((Val*)v4, (char*)fnCall->Env);
             char* secondArgument = GASFnCall_Arg((void**)fnCall, 1);
             float translateY = GASValue_ToNumber((Val*)secondArgument, (char*)fnCall->Env);
-            float v9[6];
-            GASMatrixObject_GetMatrixTwips(v3, v9, (char*)fnCall->Env);
-            v9[0] = v9[0] * translateX;
-            v9[1] = v9[1] * translateX;
-            v9[2] = v9[2] * translateX;
-            v9[3] = v9[3] * translateY;
-            v9[4] = v9[4] * translateY;
-            v9[5] = v9[5] * translateY;
-            return GASMatrixObject_SetMatrix(v3, (char*)fnCall->Env, v9);
+            float matrix[6];
+            GASMatrixObject_GetMatrixTwips(v3, matrix, (char*)fnCall->Env);
+            matrix[0] = matrix[0] * translateX;
+            matrix[1] = matrix[1] * translateX;
+            matrix[2] = matrix[2] * translateX;
+            matrix[3] = matrix[3] * translateY;
+            matrix[4] = matrix[4] * translateY;
+            matrix[5] = matrix[5] * translateY;
+            return GASMatrixObject_SetMatrix(v3, (char*)fnCall->Env, matrix);
         }
     }
     return result;

@@ -3,8 +3,8 @@
 
 struct Struct_14130a5b0_a1;
 
-extern "C" void* bnet_Task_delete_0a5b0(Struct_14130a5b0_a1* a1, char a2);
+extern "C" void* bnet_Task_delete_0a5b0(Struct_14130a5b0_a1* self, char flags);
 
-extern "C" void* sub_14130a45c(void* self /* src: GUESS (high) */, char a2 /* src: GUESS (high) */) {
-    return bnet_Task_delete_0a5b0((Struct_14130a5b0_a1*)((char*)self - 0x18), a2);
+extern "C" void* sub_14130a45c(void* self /* src: GUESS (high) */, char flags /* src: GUESS (high) */) {
+    return bnet_Task_delete_0a5b0((Struct_14130a5b0_a1*)((char*)self - 0x18), flags);
 }

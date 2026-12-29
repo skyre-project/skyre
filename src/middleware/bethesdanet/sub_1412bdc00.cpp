@@ -21,23 +21,24 @@ static_assert(sizeof(Struct_1412bdc00_p) == 0x60, "Struct_1412bdc00_p layout");
 // sub_1412bdc00: conditional virtual-call / sub_1412c0450 lookup, refcount release of out-object, then clear a+0x38 child.
 extern "C" void sub_1412c0450(void* a, void* out, void* buf);
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned long long sub_1412bdc00(void* a1, void* a2) {
     unsigned long long rbp = 0xFFFFFFFFFFFFFFFFull;
     if (*(void**)a1 && *((char*)*(void**)a1 + 0xA)) {
-        alignas(8) unsigned char v11_ff[0x40];  // frame_fix: retail frame object v11 (v11,v12), class 25
+        alignas(8) unsigned char v11_ff[0x40];  // frame_fix: retail frame object callback (callback,v12), class 25
         typedef char v11_ff_t[56];
-        v11_ff_t& v11 = *reinterpret_cast<v11_ff_t*>(v11_ff + 0x0);
+        v11_ff_t& callback = *reinterpret_cast<v11_ff_t*>(v11_ff + 0x0);
         typedef long long v12_ff_t;
         v12_ff_t& v12 = *reinterpret_cast<v12_ff_t*>(v11_ff + 0x38);
         v12 = 0;
         void** v5 = (void**)((Struct_1412bdc00_a2*)a2)->unk38;
         if (v5)
-            v12 = (*(long long (**)(void*, void*))(*(char**)v5 + 0))(v5, v11);
+            v12 = (*(long long (**)(void*, void*))(*(char**)v5 + 0))(v5, callback);
         struct {
             Struct_1412bdc00_p* p;
             volatile long* q;
         } out;
-        sub_1412c0450(a1, &out.p, v11);
+        sub_1412c0450(a1, &out.p, callback);
         rbp = out.p->unk58;
         volatile long* v6 = out.q;
         if (v6) {

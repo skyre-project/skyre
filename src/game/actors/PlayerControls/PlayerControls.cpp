@@ -105,9 +105,9 @@ extern "C" void* DAT_143204b30;
 extern "C" char* DAT_14219e5c0;
 extern "C" char DAT_1420b83e8;
 extern "C" void BSTEventSource_MenuOpenCloseEvent_RegisterSink(void* self, void* a2);  // 1403ccde0
-extern "C" void BSTEventSource_RegisterSink(char* a1, long long a2);  // 1405eb480
-extern "C" void BSTEventSource_RegisterSink_44f40(void* a1, void* a2);  // 140644f40
-extern "C" void BSTEventSource_TESFurnitureEvent_RegisterSink(void* a1, unsigned long long a2);  // 1407b49d0
+extern "C" void BSTEventSource_RegisterSink(char* self, long long key);  // 1405eb480
+extern "C" void BSTEventSource_RegisterSink_44f40(void* self, void* entry);  // 140644f40
+extern "C" void BSTEventSource_TESFurnitureEvent_RegisterSink(void* object, unsigned long long key);  // 1407b49d0
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" void dtor_1407ad450(void* p);
@@ -175,20 +175,20 @@ extern "C" char BGSSynchronizedAnimationManager_IsReferenceInSynchronizedScene(c
 struct ControlMap;
 struct Struct_141169d20;
 extern "C" bool Actor_GetKillQueued(Actor* self);  // 140677c40
-extern "C" float PlayerCharacter_GetDialogueViewingOffsetAngle(TESObjectREFR* a1);  // 14074a350
+extern "C" float PlayerCharacter_GetDialogueViewingOffsetAngle(TESObjectREFR* self);  // 14074a350
 extern "C" bool PlayerCharacter_TestAiControlledFromPos(char* a);  // 140756b80
 extern "C" bool PlayerCharacter_TestAiControlledFromPos_56bf0(char* a);  // 140756bf0
-extern "C" void PlayerControls_ProcessLookInput(char* a1, void* a2);  // 1407aeba0
-extern "C" void PlayerControls_RegisterHandler(PlayerControls* a1, void* a2, bool a3);  // 1407af240
-extern "C" void PlayerControls_NotifyHandlers(PlayerControls* a1, InputEvent* a2);  // 1407b0130
+extern "C" void PlayerControls_ProcessLookInput(char* self, void* stick);  // 1407aeba0
+extern "C" void PlayerControls_RegisterHandler(PlayerControls* self, void* item, bool addToSecond);  // 1407af240
+extern "C" void PlayerControls_NotifyHandlers(PlayerControls* self, InputEvent* inputEvent);  // 1407b0130
 extern "C" void NiPoint2_Unitize(void* a1);  // 1407b5480
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 struct BSStringPool__Entry;
-extern "C" bool BSInputManager_IsGamepadConnected(char* a1);  // 140cf9840
+extern "C" bool BSInputManager_IsGamepadConnected(char* self);  // 140cf9840
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0
 extern "C" bool UI_GetMenuOpen_69530(char* self, Struct_141169d20* lookupKey);  // 141169530
-extern "C" int MenuCursor_SetCursorBounds(char* a1, float a2, float a3, float a4, float a5);  // 14117a210
+extern "C" int MenuCursor_SetCursorBounds(char* self, float a2, float a3, float a4, float a5);  // 14117a210
 extern "C" float DAT_1417ed6a8;
 extern "C" __m128 DAT_1417ed6c0;
 extern "C" float DAT_1418121c8;
@@ -214,8 +214,8 @@ extern "C" PlayerCharacter* DAT_143230778;
 extern "C" int DAT_1433363c4;
 extern "C" int DAT_1433363c8;
 extern "C" char* DAT_1431a5690;
-extern "C" bool Actor_GetWantSprinting(char* a1);  // 1406aec50
-extern "C" long long PlayerControls_DoAction(PlayerControls* self, int param_2, unsigned param_3);  // 1407ae440
+extern "C" bool Actor_GetWantSprinting(char* self);  // 1406aec50
+extern "C" long long PlayerControls_DoAction(PlayerControls* self, int action, unsigned priority);  // 1407ae440
 extern "C" void ControlMap_SetUserEventEnabled(ControlMap* self, unsigned mask, bool set, bool mirror);  // 140cefaa0
 extern "C" void sub_140cefb30(char* a);
 extern "C" void ControlMap_LoadStoredControls(char* a);  // 140cefb50

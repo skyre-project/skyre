@@ -14,11 +14,11 @@ struct Rec {
 };
 extern "C" Rec* BSPlatform_ContentId_ContentId_Copy(Rec* dst, const Rec* src);  // 140584b00
 extern "C" void sub_140605140(void* self, int a, __int64 b, void* c);
-extern "C" void sub_140605570(Struct_140605570_a1* a1, int* a2, __int64* records /* src: GUESS (medium) */, Rec* a4) {
+extern "C" void sub_140605570(Struct_140605570_a1* a1, int* a2, __int64* records /* src: GUESS (medium) */, Rec* src /* src: GUESS (medium) */) {
     try {
         char* self = (char*)&a1->unk08;
         Rec v9;
-        Rec* r = BSPlatform_ContentId_ContentId_Copy(&v9, a4);
+        Rec* r = BSPlatform_ContentId_ContentId_Copy(&v9, src);
         sub_140605140(self, *a2, *records, r);
     } catch (...) {
         throw;

@@ -10,8 +10,8 @@ struct Opaque_140ecee10_extra;
 extern "C" void BSResource_Location_DoUnmount();  // 14020bd10
 extern "C" char* BSResource_ScopedGlobalRef_ctor(void* self);  // 140ec7ef0
 extern "C" void sub_140ec7f60(void*);
-extern "C" bool BSResource_GlobalTree_OpenRecordStream(void* a1, void* a2, void* a3);  // 140ec8d00
-extern "C" int BSResource_LocationTree_DoCreateAsyncStream(char* self, void* a2, void* a3, void* a4, bool a5);  // 140ed13b0
+extern "C" bool BSResource_GlobalTree_OpenRecordStream(void* cursor, void* a2, void* outStream);  // 140ec8d00
+extern "C" int BSResource_LocationTree_DoCreateAsyncStream(char* self, void* path, void* a3, void* a4, bool a5);  // 140ed13b0
 extern "C" void* BSResource_ID_ctor(void* self, const void* arg);  // 140ed3e80
 
 extern "C" char DAT_141a44c70[];

@@ -53,16 +53,16 @@ struct Struct_1412fba10_a2 {
 static_assert(sizeof(Struct_1412fba10_a2) == 0xF4, "Struct_1412fba10_a2 layout");
 }
 
-extern "C" long long* bnet_OwnedPointer_assign_59990(long long* a1, long long* a2);  // 141259990
-extern "C" bool bnet_Logger_GoesToReport(int a1, unsigned int a2);  // 14128c1a0
+extern "C" long long* bnet_OwnedPointer_assign_59990(long long* self, long long* other);  // 141259990
+extern "C" bool bnet_Logger_GoesToReport(int level, unsigned int a2);  // 14128c1a0
 extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
-extern "C" bool bnet_Logger_IsMuted(unsigned int a1, int a2);  // 14128c360
+extern "C" bool bnet_Logger_IsMuted(unsigned int a1, int level);  // 14128c360
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
-extern "C" void* bnet_Logger_Start(void* a1, int a2);  // 14128c390
+extern "C" void* bnet_Logger_Start(void* other, int a2);  // 14128c390
 extern "C" void sub_14128e9c0(char* a);
-extern "C" void bnet_Log_BDK_Engine_State(void* a1, char* a2, ...);  // 1412f8130
-extern "C" void bnet_ReportLog_bdk_engine_state(void* a1, const char* a2, ...);  // 1412f81b0
-extern "C" long long* bnet_std_Functional_assign_fa0b0(long long* a1, long long* a2);  // 1412fa0b0
+extern "C" void bnet_Log_BDK_Engine_State(void* a1, char* format, ...);  // 1412f8130
+extern "C" void bnet_ReportLog_bdk_engine_state(void* a1, const char* format, ...);  // 1412f81b0
+extern "C" long long* bnet_std_Functional_assign_fa0b0(long long* target, long long* source);  // 1412fa0b0
 extern "C" void DestroyObject_fd0b0(void*** a);  // 1412fd0b0
 extern "C" void DestroyObject_fd0d0(void*** a);  // 1412fd0d0
 extern "C" int bnet_TomCryptLibrary_Initialize();  // 141388ec0

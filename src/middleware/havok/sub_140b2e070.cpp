@@ -18,14 +18,14 @@ extern "C" long long hkMemoryRouter_getEasyAllocSize(char* a, char* b);  // 140a
 extern "C" void hkMemoryAllocator_SizedHeaderFree(char* a, char* b);  // 140aa3a70
 extern "C" void sub_140c01330(char* a, char* b);
 
-// Walks a per-TLS table of (ptr,arg) pairs under a1, invoking sub_140c01330 on non-null entries, then calls sub_140aa3a70.
-extern "C" long long sub_140b2e070(char* a1) {
+// Walks a per-TLS table of (ptr,arg) pairs under text, invoking sub_140c01330 on non-null entries, then calls sub_140aa3a70.
+extern "C" long long sub_140b2e070(char* text /* src: GUESS (medium) */) {
     hkMemoryRouter* value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    long long blockSize = hkMemoryRouter_getEasyAllocSize((char*)value->heap, a1);
-    int pointerCount = *(int*)(blockSize + (long long)a1 - 4);
+    long long blockSize = hkMemoryRouter_getEasyAllocSize((char*)value->heap, text);
+    int pointerCount = *(int*)(blockSize + (long long)text - 4);
     if (pointerCount) {
         long long remaining = pointerCount;
-        long long entryAddress = blockSize - (long long)(pointerCount * 16 + 4) + (long long)a1;
+        long long entryAddress = blockSize - (long long)(pointerCount * 16 + 4) + (long long)text;
         if (pointerCount > 0) {
             do {
                 Struct_140b2e070_p* p = (Struct_140b2e070_p*)entryAddress;
@@ -37,6 +37,6 @@ extern "C" long long sub_140b2e070(char* a1) {
         }
     }
     hkMemoryRouter* memoryRouter = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    hkMemoryAllocator_SizedHeaderFree((char*)memoryRouter->heap, a1);
+    hkMemoryAllocator_SizedHeaderFree((char*)memoryRouter->heap, text);
     return 0;
 }

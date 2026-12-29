@@ -3,7 +3,7 @@
 #include <stdint.h>
 #include <stddef.h>
 
-extern "C" char* SkipScheme_dbc80(char** a1);  // 1413dbc80
+extern "C" char* SkipScheme_dbc80(char** address);  // 1413dbc80
 
 namespace {
 struct Span {
@@ -12,11 +12,11 @@ struct Span {
 };
 }
 
-extern "C" Span* bnet_PortOf(Span* a1, Span* a2);  // 1413dc0c0
+extern "C" Span* bnet_PortOf(Span* result, Span* address);  // 1413dc0c0
 
-extern "C" char** sub_1413dbe10(char** a1, const Span* a2) {
-    int64_t len = a2->len;
-    char* base = a2->ptr;
+extern "C" char** sub_1413dbe10(char** a1, const Span* url /* src: GUESS (low) */) {
+    int64_t len = url->len;
+    char* base = url->ptr;
     Span cur;
     cur.ptr = base;
     cur.len = len;

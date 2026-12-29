@@ -29,8 +29,8 @@ extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" double GASValue_ToNumber(Val* v, char* env);  // 140d0e090
 extern "C" void crt_security_check_cookie(unsigned long long cookie);  // 1415a89e0
 
-extern "C" void sub_140da8cf0(GASRectangleObject* self, GASEnvironment* a2, double* out /* src: GUESS (medium) */) {
-    char* unkF0 = (char*)(Struct_140db5180**)&a2->StringContext_pContext;
+extern "C" void sub_140da8cf0(GASRectangleObject* self, GASEnvironment* env /* src: GUESS (medium) */, double* out /* src: GUESS (medium) */) {
+    char* unkF0 = (char*)(Struct_140db5180**)&env->StringContext_pContext;
     char vals[4][32];  // retail: one array (x, y, width, height), destroyed back to front
     Obj* constStringNode;
     unsigned long long numberBits;
@@ -64,10 +64,10 @@ extern "C" void sub_140da8cf0(GASRectangleObject* self, GASEnvironment* a2, doub
     if (--((Struct_140da8cf0_v20*)constStringNode)->unk10 == 0)
         GASStringNode_ReleaseNode(constStringNode);
 
-    double h = GASValue_ToNumber((Val*)vals[3], (char*)a2);
-    double w = GASValue_ToNumber((Val*)vals[2], (char*)a2);
-    double y = GASValue_ToNumber((Val*)vals[1], (char*)a2);
-    double x = GASValue_ToNumber((Val*)vals[0], (char*)a2);
+    double h = GASValue_ToNumber((Val*)vals[3], (char*)env);
+    double w = GASValue_ToNumber((Val*)vals[2], (char*)env);
+    double y = GASValue_ToNumber((Val*)vals[1], (char*)env);
+    double x = GASValue_ToNumber((Val*)vals[0], (char*)env);
     out[0] = x;
     out[1] = y;
     out[2] = w + x;

@@ -14,7 +14,7 @@ struct Struct_140bdcbe0_a1 {
 static_assert(sizeof(Struct_140bdcbe0_a1) == 0x58, "Struct_140bdcbe0_a1 layout");
 }
 
-extern "C" char CopyTrimmed(char* Destination, char* Source, unsigned int MaxCount, int a4);  // 140bdcce0
+extern "C" char CopyTrimmed(char* Destination, char* Source, unsigned int MaxCount, int toBytes);  // 140bdcce0
 
 extern "C" char sub_140bdcbe0(Struct_140bdcbe0_a1* a1) {
     uint64_t* ptr = (uint64_t*)a1->unk00;

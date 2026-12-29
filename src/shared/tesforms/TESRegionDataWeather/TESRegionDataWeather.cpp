@@ -55,7 +55,7 @@ extern "C" void TESWeatherList_dtor(void* p);  // 14030a190
 extern "C" void TESRegionData_dtor_4fec0(void** a);  // 14024fec0
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" void TESWeatherList_FlushList(TESRegionDataWeather* p);  // 14030a310
-extern "C" long long sub_14030a880(long long a1);
+extern "C" long long sub_14030a880(long long self);
 // Opaque_1402a5f00_context: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1402a5f00_context;
 namespace {
@@ -66,7 +66,7 @@ struct Struct_14030a310_node {
 };
 static_assert(sizeof(Struct_14030a310_node) == 0x10, "Struct_14030a310_node layout");
 }
-extern "C" void* ForEachAndClearList(void** a1, void* (*a2)(void*, void*), Opaque_1402a5f00_context* a3);
+extern "C" void* ForEachAndClearList(void** list, void* (*callback)(void*, void*), Opaque_1402a5f00_context* a3);
 typedef __int64* (*FreeFn)(void*, int);
 typedef void (*ReleaseFn)(void*, int, int);
 

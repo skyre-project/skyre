@@ -47,7 +47,7 @@ extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0
 extern "C" void BSPathing_EdgeFoundVisitor_dtor_be700(void** a);  // 1411be700
 extern "C" void sub_1411be720(void* a1, const float* a2, float a3, void* a4);
 extern "C" void VelocityObstacle_Utilities_OffsetEdgeList(void* a1, float a2, void* a3);  // 141249050
-extern "C" unsigned BSTSmallArray_AppendRecord(char* a1, unsigned* a2);  // 14124aa60
+extern "C" unsigned BSTSmallArray_AppendRecord(char* self, unsigned* record);  // 14124aa60
 
 namespace {
 struct RefObj {

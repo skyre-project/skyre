@@ -5,10 +5,10 @@ extern "C" void hkConstraintCinfo_SetData(char* a, char* b);  // 141091250
 extern "C" void operator_delete_sized();  // 1415a743c
 
 // hkConstraintCinfo scalar deleting dtor: set vptr, base dtor, optional free(size 0x28)
-extern "C" char* sub_141055210(char* a1, char a2) {
-    *(void**)a1 = hkConstraintCinfo_vftable;
-    hkConstraintCinfo_SetData(a1, 0);
-    if (a2 & 1)
-        ((void (*)(char*, unsigned))operator_delete_sized)(a1, 0x28);
-    return a1;
+extern "C" char* sub_141055210(char* self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
+    *(void**)self = hkConstraintCinfo_vftable;
+    hkConstraintCinfo_SetData(self, 0);
+    if (flags & 1)
+        ((void (*)(char*, unsigned))operator_delete_sized)(self, 0x28);
+    return self;
 }

@@ -57,7 +57,7 @@ extern "C" void** std_shared_ptr_shared_ptr_FromAt18(void* self, void* out);  //
 extern "C" void* bnet_DeleteObject_09e30(void* p);  // 141309e30
 extern "C" void bnet_TaskList_TakeNewTasks_Thunk(void* self);  // 141382d40
 extern "C" void* bnet_DeleteObject_8be50(void* p);  // 14138be50
-extern "C" void* ListenOperation_ctor(void* a1, long long* a2, void* a3, long long* a4, void* a5);  // 141425410
+extern "C" void* ListenOperation_ctor(void* self, long long* shared, void* unk068, long long* topic, void* callback);  // 141425410
 extern "C" void DestroyObject_71040(void*** a);  // 141471040
 extern "C" int64_t _Query_perf_counter();
 extern "C" int64_t _Query_perf_frequency();

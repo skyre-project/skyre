@@ -5,8 +5,8 @@ struct ScrapArr;
 extern "C" bool BSScrapArrayAllocator_Allocate(void* a, int count, int elemSize);  // 140ce1010
 extern "C" bool BSScrapArrayAllocator_Reallocate(void* a, unsigned int minCap, unsigned int n1, unsigned int gap, unsigned int n2, unsigned int elemSize);  // 140ce10a0
 extern "C" void BSPlatform_ContentId_dtor(void* self);  // 14125ad10
-extern "C" void BSScrapArray_ContentId_DestroyElements(Struct_1405adaf0* a1, unsigned a2, unsigned a3);  // 1405adb70
-extern "C" void* sub_1405adaf0(Struct_1405adaf0* a1, unsigned a2, unsigned a3);
+extern "C" void BSScrapArray_ContentId_DestroyElements(Struct_1405adaf0* owner, unsigned startIndex, unsigned count);  // 1405adb70
+extern "C" void* sub_1405adaf0(Struct_1405adaf0* self, unsigned index, unsigned count);
 
 extern "C" bool sub_1405adbf0(Struct_1405adaf0* arr /* src: GUESS (medium) */, unsigned newCount /* src: GUESS (high) */) {
     bool ok = true;  // src: GUESS (medium)

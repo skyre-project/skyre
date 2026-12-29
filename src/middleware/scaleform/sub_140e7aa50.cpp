@@ -10,7 +10,7 @@ struct Struct_140e7aa50_a1 {
 };
 static_assert(sizeof(Struct_140e7aa50_a1) == 0x18, "Struct_140e7aa50_a1 layout");
 }
-extern "C" void GArrayDataBase_GFxLineStyle_Reserve_07180(void* self, __int64 a2, unsigned __int64 n);  // 140e07180
+extern "C" void GArrayDataBase_GFxLineStyle_Reserve_07180(void* self, __int64 heapAddr, unsigned __int64 n);  // 140e07180
 
 extern "C" void sub_140e7aa50(Struct_140e7aa50_a1* self, __int64 pheapAddr /* src: GUESS (medium) */, unsigned __int64 newSize /* src: GUESS (medium) */) {
     unsigned __int64 size = self->unk08;

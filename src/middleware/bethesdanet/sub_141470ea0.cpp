@@ -11,7 +11,7 @@ struct Struct_141470ea0_self {
 static_assert(sizeof(Struct_141470ea0_self) == 0x10, "Struct_141470ea0_self layout");
 }
 
-extern "C" void* bnet_std_Functional_ctor_6ff20(void* ret, void* self, void* a3, unsigned long long a4);  // 14146ff20
+extern "C" void* bnet_std_Functional_ctor_6ff20(void* ret, void* self, void* buffer, unsigned long long room);  // 14146ff20
 
 namespace {
 struct CbGuard {
@@ -23,9 +23,9 @@ struct CbGuard {
 };
 }
 
-extern "C" void* sub_141470ea0(Struct_141470ea0_self* self, void* out, void* a3, unsigned long long a4) {
+extern "C" void* sub_141470ea0(Struct_141470ea0_self* self, void* out, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     CbGuard g;
-    long long* r = (long long*)bnet_std_Functional_ctor_6ff20(&g, &self->unk08, a3, a4);
+    long long* r = (long long*)bnet_std_Functional_ctor_6ff20(&g, &self->unk08, buffer, room);
     long long* o = (long long*)out;
     o[0] = r[0];
     o[1] = r[1];

@@ -16,9 +16,9 @@ static_assert(sizeof(Struct_1408721e0_owner) == 0x8, "Struct_1408721e0_owner lay
 }
 
 extern "C" unsigned int _tls_index;
-extern "C" void CombatBehaviorResource_ClearOwner(CombatBehaviorResource* a1, void* a2);  // 140871ab0
-extern "C" bool CombatBehaviorThread_CheckParent(void* a1, void* a2);  // 1408730a0
-extern "C" bool CombatBehaviorThread_CheckRelated(void* a1, void* a2);  // 1408730d0
+extern "C" void CombatBehaviorResource_ClearOwner(CombatBehaviorResource* self, void* expectedKey);  // 140871ab0
+extern "C" bool CombatBehaviorThread_CheckParent(void* self, void* a2);  // 1408730a0
+extern "C" bool CombatBehaviorThread_CheckRelated(void* self, void* other);  // 1408730d0
 extern "C" void CombatBehaviorThread_Abort(void* self);  // 140873160
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 

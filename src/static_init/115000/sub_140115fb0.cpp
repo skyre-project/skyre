@@ -3,8 +3,8 @@
 // sub_140115fb0: memmove(dst, src, a2 - src); returns dst + (a2 - src)
 extern "C" void* crt_memmove(void*, const void*, unsigned long long);  // 1415a97f2
 
-extern "C" long long sub_140115fb0(const void* Src, long long sourceEnd /* src: GUESS (medium) */, void* a3) {
+extern "C" long long sub_140115fb0(const void* Src, long long sourceEnd /* src: GUESS (medium) */, void* dst /* src: GUESS (medium) */) {
   long long n = sourceEnd - (long long)Src;
-  crt_memmove(a3, Src, (unsigned long long)n);
-  return (long long)a3 + n;
+  crt_memmove(dst, Src, (unsigned long long)n);
+  return (long long)dst + n;
 }

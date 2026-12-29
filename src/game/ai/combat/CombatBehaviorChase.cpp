@@ -103,14 +103,14 @@ extern "C" float DAT_1420a1f00;
 extern "C" void* vtbl_1417fffb8[];
 extern "C" void* vtbl_14195a878[];
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
-extern "C" CombatTargetLocationSearchResult* CombatTargetLocationSearchResult_ctor(CombatTargetLocationSearchResult* a1, void* a2);  // 14085a770
+extern "C" CombatTargetLocationSearchResult* CombatTargetLocationSearchResult_ctor(CombatTargetLocationSearchResult* self, void* search);  // 14085a770
 extern "C" bool CombatTargetMapUtilities_ReserveCurrentLocation(float* a1, TESObjectREFR* a2, volatile long** a3);  // 14085ca40
 extern "C" float CombatUtilities_CalculateDistanceSquared_6a730(void* a, Actor* b);  // 14086a730
 extern "C" void CombatBehaviorThread_Ascend(char* a);  // 140872fa0
-extern "C" void* CreateFindTargetLocationCombatPath_875c0(void* a1, void* a2, void* a3, void* a4, unsigned int a5);  // 1408875c0
+extern "C" void* CreateFindTargetLocationCombatPath_875c0(void* self, void* goalSrc, void* a3, void* policySrc, unsigned int a5);  // 1408875c0
 extern "C" void CombatPath_Start(long long* p);  // 1408d9000
 extern "C" void NiPointerAssign_d9500(long long* p, void* ctrl);  // 1408d9500
-extern "C" char* CombatPathDestinationRef_ctor(char* a1, char* a2, float a3);  // 1408dbce0
+extern "C" char* CombatPathDestinationRef_ctor(char* self, char* target, float radius);  // 1408dbce0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 // 140cde250
 namespace {
@@ -239,10 +239,10 @@ static_assert(sizeof(Struct_1408980d0_ctx) == 0x38, "Struct_1408980d0_ctx layout
 }
 extern "C" Struct_14055f110* ByteBuffer_ReserveAdvance(void** self, void** out, unsigned n);
 extern "C" char BSTHashMap_Insert_644c0(void* a1, unsigned long long* a2, unsigned* a3);  // 1405644c0
-extern "C" char CombatTargetLocationSearchResult_GetResult(char* a1, char** a2);  // 14085a890
+extern "C" char CombatTargetLocationSearchResult_GetResult(char* self, char** outRef);  // 14085a890
 extern "C" bool CombatBehavior_CheckTargetChanged();  // 14086d700
 extern "C" void CombatBehaviorThread_SetStatus(char* a, char* b);  // 1408732d0
-extern "C" bool CombatBehaviorContextFlankingMovement_CheckShouldStop(void* a1, float a2);  // 140896e80
+extern "C" bool CombatBehaviorContextFlankingMovement_CheckShouldStop(void* self, float range);  // 140896e80
 extern "C" void CombatPath_Update(char* s);  // 1408d8da0
 extern "C" void CombatPath_Stop(long long* self);  // 1408d91d0
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0

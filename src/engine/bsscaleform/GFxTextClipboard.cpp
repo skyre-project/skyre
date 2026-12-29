@@ -22,7 +22,7 @@ struct Opaque_140d9d270_wrapperMem;
 extern "C" long long GRefCountNTSImpl_Release(void* p);
 extern "C" void* GFxTextAllocator_ctor(void* a, GMemoryHeap* b, bool c);
 extern "C" long long Scaleform_Render_Text_StyledText_CopyStyledText(void* a, void* b, int c, long long d);
-extern "C" void** GFxStyledText_ctor_3b120(void** t, char* p2);
+extern "C" void** GFxStyledText_ctor_3b120(void** t, char* table);
 extern "C" GMemoryHeap* DAT_143275ae0;
 namespace {
 // Struct_140d9d490_self: a record only this function uses, as far as it is known; src: SHAPE (used as GFxTextClipboard by the code it comes from or goes to, field names from there)
@@ -67,7 +67,7 @@ struct Struct_140d9d530_self {
 };
 static_assert(sizeof(Struct_140d9d530_self) == 0x40, "Struct_140d9d530_self layout");
 }
-extern "C" void GFxWStringBuffer_SetString_2e800(void* self, void* a2, void* a3);
+extern "C" void GFxWStringBuffer_SetString_2e800(void* self, void* a2, void* length);
 
 // sub_140d9d270  name: GFxTextClipboard::SetStyledText  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.830, 2 matched callees agree; declared void GFxTextClipboard::SetStyledText(GFxStyledText *))
 // sub_140d9d270: swap-in new 0x48-based object at this+0x38, wrap 0x88 alloc, call sub_140e3dc20, release wrapper.

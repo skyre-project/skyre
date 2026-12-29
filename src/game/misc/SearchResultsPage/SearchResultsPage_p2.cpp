@@ -40,11 +40,11 @@ typedef unsigned long long u64;
 extern "C" u64* StringInternMap_GetOrInsert(const char* s);  // 1415c0f90
 extern "C" void UIComponent_SetLabelText(UI_Text* self, const char* s);  // 1415f54c0
 extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c
-extern "C" bool sub_1415d0ee0(char* a1, unsigned int a2);
+extern "C" bool sub_1415d0ee0(char* self, unsigned int budget);
 extern "C" void SortContentList(unsigned int a1, unsigned int a2, void* a3);  // 1415e4c80
-extern "C" void GetSortedSearchResults(unsigned int a1, unsigned int a2, void* a3);  // 1415c2260
+extern "C" void GetSortedSearchResults(unsigned int a1, unsigned int a2, void* out);  // 1415c2260
 extern "C" void SearchResultsPage_SetItems(SearchResultsPage* a1, const char* a2, void* a3);  // 141615970
-extern "C" void InfiniteList_SetFocusedIndex(InfiniteList* a1, int a2);  // 141612f70
+extern "C" void InfiniteList_SetFocusedIndex(InfiniteList* self, int newIndex);  // 141612f70
 extern "C" void _invalid_parameter_noinfo_noreturn(void);
 extern "C" char DAT_141b58020[];
 namespace {

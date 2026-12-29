@@ -20,7 +20,7 @@ struct FuncStorage {
 }
 
 extern "C" void std_function_Move_From(void* dest /* src: GUESS (low) */, void* src /* src: GUESS (low) */);  // 141296780
-extern "C" void bnet_AsyncOperationProxy_Cancel(void* a1);  // 1412ed610
+extern "C" void bnet_AsyncOperationProxy_Cancel(void* self);  // 1412ed610
 
 extern "C" void sub_141294800(BSPlatform__BSBNETFile__marketplaceDownload__marketplaceModStream__marketplaceStreamRequest* self /* src: GUESS (medium) */) {
     Struct_141294800_holder* holder = (Struct_141294800_holder*)&self->completionCallback[0];  // src: GUESS (medium) subobject at +0x48, holds a function-like slot at +0x38

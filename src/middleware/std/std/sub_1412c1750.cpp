@@ -65,7 +65,7 @@ struct Guard {
 }
 
 // Builds a searchResultHandler ref-count object in place at a1 and returns it.
-extern "C" char* sub_1412c1750(Struct_1412c1750_a1* self /* src: GUESS (medium) */, Struct_1412c1750_a2* a2, int* a3, long long* a4, char** a5) {
+extern "C" char* sub_1412c1750(Struct_1412c1750_a1* self /* src: GUESS (medium) */, Struct_1412c1750_a2* a2, int* a3, long long* pva /* src: GUESS (low) */, char** a5) {
     self->unk08 = 1;
     self->unk0C = 1;
     self->unk00 = std_Ref_count_obj_BSPlatform_searchResultHandler_vftable;
@@ -82,7 +82,7 @@ extern "C" char* sub_1412c1750(Struct_1412c1750_a1* self /* src: GUESS (medium) 
         g.obj = copy;
     }
     char* v11 = *a5;
-    long long unk48 = *a4;
+    long long unk48 = *pva;
     int unk40 = *a3;
     unk10->unk38 = nullptr;
     if (copy) {

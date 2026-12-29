@@ -6,11 +6,11 @@
 
 struct VObj;
 
-extern "C" long long BNETRequester_StartRequest_f4380(void* a1, unsigned int a2, const void* a3, void* a4);  // 1405f4380
+extern "C" long long BNETRequester_StartRequest_f4380(void* self, unsigned int requestCode, const void* srcName, void* request);  // 1405f4380
 extern "C" bool GFxValue_ObjectInterface_GetMember(void* ctx, void* obj, const void* x, void* var, bool flag);  // 140cf5a40
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, void* t, void* p);  // 140cf6890
 extern "C" bool GFxValue_ObjectInterface_SetMember(void* self, void* slot2, const void* key, void* arg, char resolve);  // 140cf8350
-extern "C" long long BSPlatform_BSBethesdaPlatform_UpdateContentPreference_550a0(char* a1, char* a2, char* a3);  // 1412550a0
+extern "C" long long BSPlatform_BSBethesdaPlatform_UpdateContentPreference_550a0(char* self, char* a2, char* a3);  // 1412550a0
 
 extern "C" long long DAT_1432049c0;
 

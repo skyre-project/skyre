@@ -42,7 +42,7 @@ struct MethodDesc {
 
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" GFxCharacterHandle* GFxASCharacter_CreateCharacterHandle(char* p);  // 140d31c90
-extern "C" char GASAsBroadcaster_BroadcastMessageWithCallback(GASEnvironment* a1, long long* a2, long long a3, long long a4);  // 140db8f90
+extern "C" char GASAsBroadcaster_BroadcastMessageWithCallback(GASEnvironment* environment, long long* pthis, long long eventName, long long pcallback);  // 140db8f90
 extern "C" char off_141A35EA0[];
 
 extern "C" void sub_140dc1100(char* self, GASEnvironment* environment, int mouseIndex, int sdelta, Struct_140dc1100_a5* ptarget) {

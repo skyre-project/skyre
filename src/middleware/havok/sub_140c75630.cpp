@@ -42,13 +42,13 @@ struct Buf5 {
 #pragma pack(pop)
 }
 
-extern "C" unsigned int hkClass_getSignature(hkClass* a1, char a2);  // 140ab20c0
+extern "C" unsigned int hkClass_getSignature(hkClass* self, char signatureFlags);  // 140ab20c0
 extern "C" unsigned long long hkClass_getName(char* a);  // 140ab16c0
 extern "C" void hkCachedHashMap_insert_b5b10(Tab140ab5b10* t, const char* key, void* val);
 extern "C" unsigned long long hkString_strLen(const char* s);  // 140aa5a90
 
-extern "C" __int64 sub_140c75630(hkBinaryPackfileWriter* a1, Struct_140c75630_a2* a2, hkClass* a3, int a4) {
-    unsigned int v7 = hkClass_getSignature(a3, 0);
+extern "C" __int64 sub_140c75630(hkBinaryPackfileWriter* a1, Struct_140c75630_a2* a2, hkClass* klass /* src: GUESS (low) */, int dataStart /* src: GUESS (low) */) {
+    unsigned int v7 = hkClass_getSignature(klass, 0);
     if (a2->unk78 != 0) {
         volatile uint32_t tmp = v7;
         uint8_t b3 = v7 >> 24;
@@ -67,10 +67,10 @@ extern "C" __int64 sub_140c75630(hkBinaryPackfileWriter* a1, Struct_140c75630_a2
     buf.val = v7;
     stream->write(&buf, 5);
 
-    const char* str = (const char*)hkClass_getName((char*)a3);
+    const char* str = (const char*)hkClass_getName((char*)klass);
     void* stream2 = a2->unk28;
     int pos = (*(int (**)(void*))(*(uint64_t*)stream2 + 0x40))(stream2);
-    hkCachedHashMap_insert_b5b10((Tab140ab5b10*)(&a2->unk50), str, (void*)(intptr_t)(pos - a4));
+    hkCachedHashMap_insert_b5b10((Tab140ab5b10*)(&a2->unk50), str, (void*)(intptr_t)(pos - dataStart));
 
     void* stream3 = a2->unk28;
     uint64_t vtbl = *(uint64_t*)stream3;

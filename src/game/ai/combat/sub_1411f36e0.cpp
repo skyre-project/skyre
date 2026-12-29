@@ -43,7 +43,7 @@ static_assert(sizeof(Struct_1411f36e0_node) == 0x18, "Struct_1411f36e0_node layo
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
 extern "C" void BSReadWriteLock_LockForRead(void* lock);  // 140ce3250
 extern "C" void BSReadWriteLock_UnlockForRead(void* p);  // 140ce3510
-extern "C" unsigned int PathingTaskData_GetRayCastPathToNavmesh(PathingTaskData* obj, void* a3, void* a4, void* a5, unsigned char a6);  // 1411f4e90: rdx/r8 forwarded 64-bit (retail mov rdx,r13 / mov r8,r12)
+extern "C" unsigned int PathingTaskData_GetRayCastPathToNavmesh(PathingTaskData* obj, void* a3, void* srcRec, void* a5, unsigned char flag);  // 1411f4e90: rdx/r8 forwarded 64-bit (retail mov rdx,r13 / mov r8,r12)
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 
 namespace {

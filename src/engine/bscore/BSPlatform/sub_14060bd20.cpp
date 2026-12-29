@@ -36,7 +36,7 @@ extern "C" void* BSPlatform_ContentId_ctor_5ac80(void* self);  // 14125ac80
 extern "C" void* BSPlatform_ContentVersion_ctor(void* self, int id, void* a3, void* a4);  // 140ce7930
 extern "C" void* Rec_ctor_e7ac0(void* self, const void* o);  // 140ce7ac0
 extern "C" void FreeBlockAndNull_Member08(void* a);  // 140ce7b10
-extern "C" char sub_14060c340(void* a1, const char* a2, void* a3, void* a4);
+extern "C" char sub_14060c340(void* a1, const char* path, void* out, void* target);
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
 extern "C" void BSPlatform_ContentId_dtor(void* self);  // 14125ad10
 extern "C" bool BSPlatform_ContentId_IsEmpty(const void* key);  // 14125b030
@@ -49,7 +49,7 @@ extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
 extern "C" void sub_14060c550(void* a1, const void* name, void* key, void* rec, void* s, bool b);
-extern "C" void BSPlatform_PopulateContentIDsAndResolve(void* a1);  // 14060c250
+extern "C" void BSPlatform_PopulateContentIDsAndResolve(void* self);  // 14060c250
 extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_141b58020[];

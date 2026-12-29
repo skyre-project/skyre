@@ -67,8 +67,8 @@ struct Frame {
 };
 }  // namespace
 
-extern "C" unsigned long long sub_140d65cc0(GFxSprite* a1, unsigned int a2) {
-    a1->Level = a2;
+extern "C" unsigned long long sub_140d65cc0(GFxSprite* sprite /* src: GUESS (low) */, unsigned int level /* src: GUESS (low) */) {
+    sprite->Level = level;
     Frame f;
     char* it = f.it;
     for (int i = 0; i < 8; ++i) f.v21[i] = 0;
@@ -92,16 +92,16 @@ extern "C" unsigned long long sub_140d65cc0(GFxSprite* a1, unsigned int a2) {
             void* o = f.v18 ? (void*)f.v18 : GMemory_pGlobalHeap;
             p = (*(void* (**)(void*, unsigned long long, unsigned long long, void*))(*(char**)o + 0x48))(o, 0x60, 8, 0);
         }
-        void* r = p ? GLongFormatter_GLongFormatter_Int(p, it, a2) : 0;
+        void* r = p ? GLongFormatter_GLongFormatter_Int(p, it, level) : 0;
         GMsgFormat_AddFormatter(it, (char*)r, 1);
     }
     it[9]++;
     GMsgFormat_FinishFormatD(it);
     GMsgFormat_dtor(it);
-    Struct_140d65cc0_v12* v12 = (Struct_140d65cc0_v12*)GASStringManager_CreateStringNode_09c80(((Struct_140d65cc0_unk258*)a1->ASEnvironment_StringContext_pContext)->unk4F8, f.v21);
+    Struct_140d65cc0_v12* v12 = (Struct_140d65cc0_v12*)GASStringManager_CreateStringNode_09c80(((Struct_140d65cc0_unk258*)sprite->ASEnvironment_StringContext_pContext)->unk4F8, f.v21);
     ++v12->unk10;
     unsigned long long result =
-        ((unsigned long long (*)(char*, char**))a1->vtbl->vfA)((char*)a1, (char**)&v12);
+        ((unsigned long long (*)(char*, char**))sprite->vtbl->vfA)((char*)sprite, (char**)&v12);
     Struct_140d65cc0_v10* v10 = (Struct_140d65cc0_v10*)v12;
     if ((v10->unk10)-- == 1)
         GASStringNode_ReleaseNode((Obj*)v10);

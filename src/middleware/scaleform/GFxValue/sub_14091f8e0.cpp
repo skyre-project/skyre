@@ -16,10 +16,10 @@ extern "C" void CraftingSubMenus_EnchantConstructMenu_SetFilter(void* p, int a, 
 extern "C" void CraftingSubMenus_EnchantConstructMenu_UpdateIngredientList(void* p);  // 1409280e0
 extern "C" long long CraftingSubMenus_EnchantConstructMenu_UpdateEntryList(void* p, void* q, int v);  // 140918960
 
-extern "C" long long sub_14091f8e0(Struct_14091f8e0_a1* a1) {
-    EnchantConstructSelections_Clear(&a1->selected);
-    CraftingSubMenus_EnchantConstructMenu_SetItemPreview(a1, 0);
-    CraftingSubMenus_EnchantConstructMenu_SetFilter(a1, 0x7f, 0);
-    CraftingSubMenus_EnchantConstructMenu_UpdateIngredientList(a1);
-    return CraftingSubMenus_EnchantConstructMenu_UpdateEntryList(a1, &a1->listEntries, 0);
+extern "C" long long sub_14091f8e0(Struct_14091f8e0_a1* self /* src: GUESS (medium) */) {
+    EnchantConstructSelections_Clear(&self->selected);
+    CraftingSubMenus_EnchantConstructMenu_SetItemPreview(self, 0);
+    CraftingSubMenus_EnchantConstructMenu_SetFilter(self, 0x7f, 0);
+    CraftingSubMenus_EnchantConstructMenu_UpdateIngredientList(self);
+    return CraftingSubMenus_EnchantConstructMenu_UpdateEntryList(self, &self->listEntries, 0);
 }

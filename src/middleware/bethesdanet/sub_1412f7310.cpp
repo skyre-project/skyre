@@ -49,9 +49,9 @@ struct Rel {
 
 }  // namespace
 
-extern "C" __int64 sub_1412f7310(__int64 a1, __int64 a2, unsigned long long a3) {
+extern "C" __int64 sub_1412f7310(__int64 a1, __int64 session /* src: GUESS (low) */, unsigned long long callback /* src: GUESS (low) */) {
     Sp sp;
-    bnet_SharedOperation_GetUser(a2, &sp);
+    bnet_SharedOperation_GetUser(session, &sp);
     Rel rel(sp.ctrl);
     Blob b;
     b.v13.m128i_u64[0] = 0;
@@ -60,7 +60,7 @@ extern "C" __int64 sub_1412f7310(__int64 a1, __int64 a2, unsigned long long a3) 
     b.v13.m128i_u64[1] = 0;
     b.v12 = 2;
     unsigned long long ticks = crt_Xtime_get_ticks();
-    bnet_StartSessionRequest_f5e40(a1, 2, sp.p, &b.v11, ticks, a3);
+    bnet_StartSessionRequest_f5e40(a1, 2, sp.p, &b.v11, ticks, callback);
     if (b.v13.m128i_u64[0]) {
         if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
             ((void (*)(unsigned long long))g_bnet_ModDetails_dtor_ptr)(b.v13.m128i_u64[0]);

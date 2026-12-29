@@ -56,14 +56,14 @@ extern "C" char* sub_1404f76b0(char* a, char* b);
 extern "C" unsigned char Actor_GetInjured(Actor* self);  // 140673c80
 extern "C" void Actor_GetCurrentPathingRequest(Actor* self, void* b);  // 1406a5bc0
 extern "C" bool Actor_IsOnFlyingMount(void* self, void* p);  // 1406abb10
-extern "C" unsigned int* Actor_GetMountHandle(char* a1, unsigned int* a2);  // 1406d3120
+extern "C" unsigned int* Actor_GetMountHandle(char* self, unsigned int* outValue);  // 1406d3120
 extern "C" void Actor_Dismount_5db50(void* a, int b);  // 14075db50
-extern "C" void ShowFlyingMountHelpMessage(unsigned int a1);  // 1407625f0
+extern "C" void ShowFlyingMountHelpMessage(unsigned int index);  // 1407625f0
 extern "C" __m128 GetFlyingMountSpeedMult(void);  // 1407627f0
-extern "C" long long PlayerCharacter_SetFlyingMountPatrolLocation(void* a1, char a2);  // 140762b20
+extern "C" long long PlayerCharacter_SetFlyingMountPatrolLocation(void* self, char a2);  // 140762b20
 extern "C" void sub_140763460(long long a1);
 extern "C" bool sub_140763610();
-extern "C" bool ContainsKeyInEitherArray(void* a1, char* a2);  // 140931870
+extern "C" bool ContainsKeyInEitherArray(void* table, char* key);  // 140931870
 extern "C" char* BSPathingLocation_GetCell(char* a);  // 1411b7070
 
 extern "C" float DAT_14191c7c8;

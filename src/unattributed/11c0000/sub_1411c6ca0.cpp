@@ -39,7 +39,7 @@ extern "C" void BSPathingLocation_dtor_b6ab0(void* self);  // 1411b6ab0
 extern "C" bool BSPathingLocation_GetFastNavMeshTriLocation(void* self, void* out);  // 1411b6fc0
 extern "C" unsigned char BSPathingLocation_HasNavMeshData(void* a);  // 1411b7080
 extern "C" void BSPathingLocation_ResolveNavMeshInfo_b70b0(void* a);  // 1411b70b0
-extern "C" bool BSScrapArray_SetSize_c7770(ScrapArr* a, unsigned a2);  // 1411c7770
+extern "C" bool BSScrapArray_SetSize_c7770(ScrapArr* a, unsigned newCount);  // 1411c7770
 
 extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;

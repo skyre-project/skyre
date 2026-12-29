@@ -6,7 +6,7 @@ struct Holder {
     void* (*fn)(void*);
 };
 
-extern "C" bool bnet_TokenUpgradeTask_HasUser(void* a1);  // 1413aa5e0
+extern "C" bool bnet_TokenUpgradeTask_HasUser(void* self);  // 1413aa5e0
 extern "C" void bnet_TaskList_AddTask(char* thisAdj, Holder* h);  // 141382d60
 
 namespace {

@@ -6,10 +6,10 @@
 extern "C" void hkString_strStr();  // 140aa5af0
 extern "C" void* DAT_1420c25b0;
 
-extern "C" bool sub_140b21940(hkbCompiledExpressionSet* a1, Struct_140b21150* a2, int a3) {
+extern "C" bool sub_140b21940(hkbCompiledExpressionSet* a1, Struct_140b21150* expression /* src: GUESS (low) */, int index /* src: GUESS (low) */) {
     bool result = false;
-    if (a3 <= a2->unk08 - 2) {
-        char c = ((char*)a2->unk00)[a3];
+    if (index <= expression->unk08 - 2) {
+        char c = ((char*)expression->unk00)[index];
         char buf[2];
         buf[0] = c;
         buf[1] = 0;

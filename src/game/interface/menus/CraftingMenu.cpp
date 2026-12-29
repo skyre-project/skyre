@@ -220,9 +220,9 @@ extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* 
 extern "C" TESForm* BGSDefaultObjectManager_func();  // 1401c8530
 extern "C" const char* TESForm_GetFullName(void* form);  // 1401e8460
 extern "C" unsigned char TESObjectREFR_IsFurniture_ffa40(char* a);  // 1402ffa40
-extern "C" void sub_140916890(Opaque_140916890_arg0* a1, const char* a2);
+extern "C" void sub_140916890(Opaque_140916890_arg0* a1, const char* src);
 extern "C" void sub_140916970(void* a1, const char* a2);
-extern "C" __int64 CraftingSubMenus_EnchantConstructMenu_RenameItem(void* a1, const char* a2);  // 140922270
+extern "C" __int64 CraftingSubMenus_EnchantConstructMenu_RenameItem(void* self, const char* newName);  // 140922270
 extern "C" void TutorialMenu_OpenTutorialMenu(int param_1);  // 140987240
 extern "C" unsigned long long BSInputDeviceManager_QVkeyboard(char* a);  // 140cf98b0
 extern "C" BSWin32SystemUtility* BSWin32SystemUtility_func(void);  // 141598ef0
@@ -249,13 +249,13 @@ struct Pack {
     short f;
 };
 }
-extern "C" long long IMenu_AdvanceMovie(IMenu* a1, float a2, unsigned int a3);  // 14116ee30
+extern "C" long long IMenu_AdvanceMovie(IMenu* self, float interval, unsigned int currentTime);  // 14116ee30
 extern "C" Inventory3DManager* DAT_1432309f8;
 extern "C" void crt_global_delete(void* block, unsigned int size);  // 141177a80
 extern "C" UIMessageQueue* DAT_1421a05c0;
 extern "C" InterfaceStrings* DAT_1421a05c8;
 extern "C" unsigned int sub_14026eb00(BSFadeNode* self);
-extern "C" void AIProcess_ClearFurniture(long long param_1, Actor* param_2);  // 14071fec0
+extern "C" void AIProcess_ClearFurniture(long long self, Actor* param_2);  // 14071fec0
 namespace {
 struct RelGuard {
     char* ref;  // src: GUESS (low) held object whose refcount is released on scope exit

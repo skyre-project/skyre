@@ -10,11 +10,12 @@ extern "C" void GRefCountImplCore_dtor_f3100(void** a);  // 140cf3100
 extern "C" void GWStringBuffer_dtor(char* a);  // 140e2e500
 extern "C" void GRefCountNTSImpl_Release(void* a);  // 140cf3270
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140d8e3b0(GFxTextClipboard* a1 /* src: SCALEFORM_SDK (vtable 141a2f1f8 objects: the Include GFxTextClipboard layout) */) {
     ((void**)a1)[0] = DAT_141a2f1f8;
-    GFxStyledText* v2 = a1->pStyledText;  // src: SCALEFORM_SDK (GFxTextClipboard::pStyledText, Include)
-    if (v2) {
-        GRefCountNTSImpl_Release(v2);
+    GFxStyledText* styledText = a1->pStyledText;  // src: SCALEFORM_SDK (GFxTextClipboard::pStyledText, Include)
+    if (styledText) {
+        GRefCountNTSImpl_Release(styledText);
         a1->pStyledText = 0;
     }
     GWStringBuffer_dtor((char*)&a1->PlainText);

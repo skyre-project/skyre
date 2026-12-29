@@ -96,11 +96,11 @@ struct E {
     volatile long* p;
 };
 }
-extern "C" long long NiSmartPointerRelease(volatile long** a1);  // 140152030
+extern "C" long long NiSmartPointerRelease(volatile long** smartPtr);  // 140152030
 extern "C" E* NiTNewInterface_NiPointer_NiAVObject_Allocate(unsigned n);  // 140ee3470
 extern "C" void NiStream_ReadLinkID(char* self) noexcept;  // 140ee50f0
-extern "C" void NiMeshPSysData_SetNumGenerations(NiMeshPSysData* a1, unsigned int a2);  // 140fa3800
-extern "C" long long sub_140fa4080(char* a1, unsigned int a2);
+extern "C" void NiMeshPSysData_SetNumGenerations(NiMeshPSysData* self, unsigned int newCount);  // 140fa3800
+extern "C" long long sub_140fa4080(char* self, unsigned int newCount);
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 extern "C" void operator_delete_array_sized(void* p, unsigned long long size) noexcept;  // 1415a7f50
 extern "C" void* vtbl_141a46530[];
@@ -278,7 +278,7 @@ struct Struct_140fa3690_entry {
 };
 static_assert(sizeof(Struct_140fa3690_entry) == 0xF8, "Struct_140fa3690_entry layout");
 }
-extern "C" int NiPSysData_ResolveAddedParticles(void* a1);  // 140fab490
+extern "C" int NiPSysData_ResolveAddedParticles(void* self);  // 140fab490
 struct MemoryManager;
 namespace {
 struct E_140fa3800;

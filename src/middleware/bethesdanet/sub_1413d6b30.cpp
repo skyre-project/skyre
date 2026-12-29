@@ -31,20 +31,20 @@ struct Str {
     }
 };
 
-extern "C" Str* bnet_Request_GetUrlText(char* a1, Str* a2);  // 1413d69e0
+extern "C" Str* bnet_Request_GetUrlText(char* self, Str* a2);  // 1413d69e0
 
 }  // namespace
-extern "C" void sub_1413d6b30(Struct_1413d6b30_a1* a1) {
-    if (a1->unk3B0 > 3) {
-        (*(void (**)(char*, unsigned long long))(*(char**)a1 + 0x80))((char*)a1, 0x1000000000001ULL);
+extern "C" void sub_1413d6b30(Struct_1413d6b30_a1* self /* src: GUESS (medium) */) {
+    if (self->unk3B0 > 3) {
+        (*(void (**)(char*, unsigned long long))(*(char**)self + 0x80))((char*)self, 0x1000000000001ULL);
         return;
     }
     unsigned long long len;
     {
         Str tmp;
-        len = bnet_Request_GetUrlText((char*)a1, &tmp)->len;
+        len = bnet_Request_GetUrlText((char*)self, &tmp)->len;
     }
     if (!len) {
-        (*(void (**)(char*, unsigned long long))(*(char**)a1 + 0x80))((char*)a1, 0x2000000000000ULL);
+        (*(void (**)(char*, unsigned long long))(*(char**)self + 0x80))((char*)self, 0x2000000000000ULL);
     }
 }

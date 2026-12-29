@@ -66,7 +66,7 @@ extern "C" void BSReadWriteLock_UnlockForWrite(char* lock);  // 140ce3520
 extern "C" void BSReadWriteLock_LockForRead(unsigned* lock);  // 140ce3250
 extern "C" void BSReadWriteLock_UnlockForRead(void* p);  // 140ce3510
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
-extern "C" void** RefArray_RemoveAt(char* a1, void** a2, void** a3);  // 140552030
+extern "C" void** RefArray_RemoveAt(char* array, void** outSlot, void** endPtr);  // 140552030
 
 namespace {
 struct WriteLockGuard {

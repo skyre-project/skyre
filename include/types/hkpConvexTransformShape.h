@@ -64,7 +64,7 @@ struct hkpConvexTransformShape : public hkpConvexTransformShapeBase {
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD __int64 calcSizeForSpu_140b3e490(void* a2, int a3); // sub_140b3e490
-    SKD_METHOD void* Construct_140b41880(hkpConvexShape* convexShape, void* a3, int flag); // sub_140b41880
+    SKD_METHOD void* Construct_140b41880(hkpConvexShape* convexShape, void* transform /* src: GUESS (medium) */, int flag); // sub_140b41880
     SKD_METHOD long long getCollisionSpheresImpl_140b41b30(long long sphereBuffer); // sub_140b41b30
     SKD_METHOD long long getAabbImpl_140b41c00(void* a2, float value /* src: GUESS (low) */, void* a4); // sub_140b41c00
     SKD_METHOD char* castRayImpl_140b41c60(char* result, __int64 rayCastInput, void* rayCastOutput); // sub_140b41c60

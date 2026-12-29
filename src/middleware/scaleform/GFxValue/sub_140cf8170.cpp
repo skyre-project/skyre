@@ -42,13 +42,13 @@ struct M128DU {
     }
 };
 
-extern "C" char* GFxCharacterHandle_ResolveCharacter(void* a1, void* a2);  // 140d37030
+extern "C" char* GFxCharacterHandle_ResolveCharacter(void* self, void* poot);  // 140d37030
 extern "C" bool IsMatrix4x4Valid(const float* a1);  // 140d012c0
-extern "C" void GFxCharacter_CreateMatrix3D(char* a1, void** a2);  // 140d31e50
-extern "C" long long GFxMatrix2D_SetIdentity(unsigned long long* a1);  // 140d03aa0
-extern "C" void* GFxASCharacter_GetGeomData(char* a1, char* a2);  // 140d33ab0
+extern "C" void GFxCharacter_CreateMatrix3D(char* self, void** pmat);  // 140d31e50
+extern "C" long long GFxMatrix2D_SetIdentity(unsigned long long* matrix);  // 140d03aa0
+extern "C" void* GFxASCharacter_GetGeomData(char* self, char* a2);  // 140d33ab0
 extern "C" void GMatrix3D_GetEulerAngles(const float* a1, float* a2, float* a3, float* a4);  // 140d00f80
-extern "C" __int64 GFxASCharacter_SetGeomData(char* a1, char* a2);  // 140d375c0
+extern "C" __int64 GFxASCharacter_SetGeomData(char* self, char* geomDataType);  // 140d375c0
 
 extern "C" __m128 DAT_14183f3d0;
 extern "C" double DAT_141987510;

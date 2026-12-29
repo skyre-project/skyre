@@ -26,7 +26,7 @@ struct FactoryArgs {
 };
 }
 
-extern "C" char GMsgFormat_ReplaceFormatter(char* a1, unsigned long long a2, unsigned long long a3, unsigned char a4);  // 140d74140
+extern "C" char GMsgFormat_ReplaceFormatter(char* self, unsigned long long oldf, unsigned long long newf, unsigned char allocated);  // 140d74140
 
 extern "C" void sub_140d73ab0(GResourceFormatter* a1, const StrView* a2) {
     void* obj = nullptr;

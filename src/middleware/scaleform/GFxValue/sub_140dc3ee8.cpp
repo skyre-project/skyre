@@ -4,7 +4,7 @@
 // GVClass_141a36948: the class of the object sub_140dc4050 works on; no fields are used here. src: SHAPE (opaque placeholder, class not known)
 struct GVClass_141a36948;
 
-extern "C" GVClass_141a36948* GASSelectionProto_delete(GVClass_141a36948* a1, char a2);  // 140dc4050
+extern "C" GVClass_141a36948* GASSelectionProto_delete(GVClass_141a36948* self, char flags);  // 140dc4050
 
 extern "C" GVClass_141a36948* sub_140dc3ee8(char* outer /* src: GUESS (high) (rcx, the object that contains the 0x20-byte subobject) */,
                                             char flag /* src: GUESS (low) (rdx, not touched by this function, passed on as is) */) {

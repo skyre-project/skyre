@@ -14,10 +14,10 @@ struct Struct_14057ab40_zstate {
 static_assert(sizeof(Struct_14057ab40_zstate) == 0x820, "Struct_14057ab40_zstate layout");
 }
 
-extern "C" long long inflate_stored_block(char* a1);  // 14057a9b0
-extern "C" int Zlib_ComputeHuffmanCodes(char* a1);  // 140578110
-extern "C" int stbi_parse_huffman_block_79950(char* a1);  // 140579950
-extern "C" int BuildZlibHuffmanTable(void* a1, const void* a2, int a3);  // 14057af20
+extern "C" long long inflate_stored_block(char* inflater);  // 14057a9b0
+extern "C" int Zlib_ComputeHuffmanCodes(char* zb);  // 140578110
+extern "C" int stbi_parse_huffman_block_79950(char* zbuf);  // 140579950
+extern "C" int BuildZlibHuffmanTable(void* a1, const void* sizelist, int num);  // 14057af20
 
 extern "C" const char* DAT_1432049e0;
 extern "C" unsigned char DAT_1432049f0[];

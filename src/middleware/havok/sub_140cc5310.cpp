@@ -14,12 +14,12 @@ struct Struct_140cc5310_a1 {
 static_assert(sizeof(Struct_140cc5310_a1) == 0x38, "Struct_140cc5310_a1 layout");
 }
 
-extern "C" unsigned int BuildFirstTetrahedron(Struct_140cc5310* a1, void* a2, unsigned int* a3);  // 140cc5600
+extern "C" unsigned int BuildFirstTetrahedron(Struct_140cc5310* search, void* result, unsigned int* status);  // 140cc5600
 extern "C" void hkGskPolytope_InitTetrahedron(void* a1);  // 140cc8d50
-extern "C" long long GetSupportingVertex_c6280(Struct_140cc5310* a1, __m128* a2, __m128* a3);  // 140cc6280
+extern "C" long long GetSupportingVertex_c6280(Struct_140cc5310* pair, __m128* direction, __m128* result);  // 140cc6280
 extern "C" unsigned int hkGskPenetration_AddVertex(void* a1, void* a2, void* a3, void* a4, unsigned int* a5);  // 140cc6130
 extern "C" void hkGskPenetration_CalcContactFromFace(Struct_140cc5310* a1, void* a2, void* a3, void* a4);  // 140cc5f90
-extern "C" float HashSeedToUnitFloat(int a1);  // 140cc65e0
+extern "C" float HashSeedToUnitFloat(int seed);  // 140cc65e0
 
 namespace {
 

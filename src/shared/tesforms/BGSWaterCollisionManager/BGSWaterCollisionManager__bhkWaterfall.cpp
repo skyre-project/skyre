@@ -51,7 +51,7 @@ extern "C" char DAT_141827768[];
 extern "C" char DAT_141820b98[];
 extern "C" void BGSWaterCollisionManager_BGSWaterUpdateI_dtor(BGSWaterCollisionManager__BGSWaterUpdateI* baseSubobject /* src: GUESS (low) */);  // 140524ee0
 struct Opaque_1402f8c18_a1;
-extern "C" BGSWaterCollisionManager__bhkWaterfall* BGSWaterCollisionManager_bhkWaterfall_delete(void* a1, char a2);
+extern "C" BGSWaterCollisionManager__bhkWaterfall* BGSWaterCollisionManager_bhkWaterfall_delete(void* self, char flags);
 
 // sub_1402f96a0  name: BGSWaterCollisionManager::bhkWaterfall::`scalar deleting destructor'  // src: LE_MAP (??_GbhkWaterfall@BGSWaterCollisionManager@@UAEPAXI@Z, matched by vtable slot 0x0 of BGSWaterCollisionManager::bhkWaterfall)
 // sub_1402f96a0: flag-driven release/dispatch of object a1 via TLS-held manager vtable.

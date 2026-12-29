@@ -261,7 +261,7 @@ extern "C" unsigned char Actor_GetRequiresIdleStop(Actor* self);  // 140673d00
 extern "C" bool Actor_SetPathfindingGoal_a56b0(Actor* self, char** param_2);  // 1406a56b0
 extern "C" void Actor_GetCurrentPathingRequest(Actor* self, void* b);  // 1406a5bc0
 extern "C" void Actor_StopMoving(Actor* p1, float p2);  // 1406a6050
-extern "C" MovementParameters* Actor_MakeMovementParametersWalk(Actor* a1, void** a2);  // 1406a65b0
+extern "C" MovementParameters* Actor_MakeMovementParametersWalk(Actor* self, void** paramsSlot);  // 1406a65b0
 extern "C" void Actor_ClearLookAtTarget(Actor* self);  // 1406a6c90
 extern "C" char* BSPathingAvoidNodeArray_ctor(char* self);  // 14071b590
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250

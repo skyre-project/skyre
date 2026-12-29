@@ -156,7 +156,7 @@ extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* 
 extern "C" int Actor_GetProcessLevel_af250(char* self);  // 1406af250
 extern "C" unsigned char Actor_IsInCombatantFaction(char* self);  // 1406c8d10
 extern "C" unsigned char Actor_AreCombatTargetsInCombatantFaction(char* self);  // 1406c8d50
-extern "C" unsigned char AIProcess_EnterCombat(AIProcess* p1, Actor* p2, char* p3, long long p4);  // 1406f5520
+extern "C" unsigned char AIProcess_EnterCombat(AIProcess* self, Actor* actor, char* target, long long p4);  // 1406f5520
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void BSTArrayBase_dtor_e0ca0(void* a);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_dtor(void* a);  // 140ce0f30
@@ -170,24 +170,24 @@ extern "C" bool ActorState_DoGetMoveModeBits(char* a, unsigned b);  // 1406e1530
 extern "C" unsigned char Actor_SwimsOnly(char* a);  // 140673ac0
 extern "C" unsigned char Actor_DoesSwim(char* a);  // 140673b00
 extern "C" unsigned char Actor_IsAllowedToSwim(Actor* self);  // 140674540
-extern "C" unsigned char Actor_IsWaitingOnPath(Actor* a1);  // 1406a6960
+extern "C" unsigned char Actor_IsWaitingOnPath(Actor* self);  // 1406a6960
 extern "C" void AIProcess_SetActionHeadtrackTarget(char* a, char* b);  // 1406fe6b0
 extern "C" char** Actor_QMovementControllerNPC(char* a);  // 1406a51b0
 extern "C" float AiFormulas_GetFollowRadiusFudgeForMultipleFollowers(Actor* a1, char* a2);  // 14041d570
 extern "C" float Actor_GetHeight(char* self);  // 140685a30
 extern "C" unsigned char Actor_GetHadTimeToFindPathErrors(char* self);  // 1406af050
 extern "C" void* Pathing_MakePathingLocation_d7410(void* a, void* b, float* c, char* d);  // 1404d7410
-extern "C" void IMovementState_GetDirectionAngles(char* a1, float* a2);  // 1411d6040
+extern "C" void IMovementState_GetDirectionAngles(char* self, float* outAngles);  // 1411d6040
 extern "C" float BSPathingGoal_GetZAngle(char* a, char* b);  // 1411cb160
 extern "C" float GetShortestAngleDifference(float a, float b);  // 1404728f0
-extern "C" void BSPathingGoal_ComputeTargetAngle(char* a1, char* a2, float* a3, float a4, float* a5);  // 1411cb230
+extern "C" void BSPathingGoal_ComputeTargetAngle(char* self, char* origin, float* a3, float zOffset, float* a5);  // 1411cb230
 extern "C" bool Actor_DidPathingFail(char* self);  // 1406a69e0
-extern "C" bool BSPathingLocation_IsCloseTo(char* a1, void* a2, float a3);  // 1411b81a0
+extern "C" bool BSPathingLocation_IsCloseTo(char* self, void* aOtherLoc, float afTolerance);  // 1411b81a0
 extern "C" char* BSPathingLocation_GetCell(void* a);  // 1411b7070
 extern "C" void* Pathing_MakePathingLocation_d71a0(void* self, void* out, char* key);  // 1404d71a0
 extern "C" void BSPathingLocation_dtor_b6ab0(void* self);  // 1411b6ab0
-extern "C" char BGSProcedureBase_MountOrDismountHorse(char** a1, char a2);  // 14045c650
-extern "C" bool BGSAIOperationsMeter_CheckAndLogPermissionForPathing(unsigned* a1);  // 140447930
+extern "C" char BGSProcedureBase_MountOrDismountHorse(char** self, char abMount);  // 14045c650
+extern "C" bool BGSAIOperationsMeter_CheckAndLogPermissionForPathing(unsigned* self);  // 140447930
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
 extern "C" char* PathingRequest_ctor_e3260(void* self);  // 1404e3260
 extern "C" unsigned short ActorState_DoGetMoveMode(char* a);  // 1406e14f0
@@ -195,8 +195,8 @@ extern "C" char ActorState_DoSetMoveMode(char* self, unsigned short v);  // 1406
 extern "C" unsigned BSPathingGoal_SetPointToFace(char* a, char* b, float c, bool d);  // 1411cb430
 extern "C" void BSPathingRequest_SetActorAvoidanceParametersIgnoreOneActor(char* self, int v);  // 1411cbef0
 extern "C" bool Actor_SetPathfindingGoal_a56b0(Actor* self, char** p);  // 1406a56b0
-extern "C" bool Actor_IsPathingComplete(Actor* a1);  // 1406a6940
-extern "C" void Actor_AdjustSpeedForFollowing(char* p1, char* p2, float* p3, float p4, float p5, float p6);  // 140692920
+extern "C" bool Actor_IsPathingComplete(Actor* self);  // 1406a6940
+extern "C" void Actor_AdjustSpeedForFollowing(char* self, char* other, float* outValue, float p4, float p5, float p6);  // 140692920
 extern "C" void sub_140692620(char* self, float v);
 extern "C" long long sub_1406925f0(char* self, float v);
 extern "C" float IMovementState_NormalizeSpeed(char* self, float a2);  // 1411d6a50
@@ -205,7 +205,7 @@ extern "C" float Actor_GetNormalizedDeceleration(char* self);  // 1406861e0
 extern "C" float Actor_GetNormalizedAcceleration(char* self);  // 1406861a0
 extern "C" bool PlayerCharacter_QWarnToLeave(char* a);  // 1407559b0
 extern "C" void PlayerCharacter_SetBusyActivatingTeleportDoor(char* a);  // 1407559d0
-extern "C" unsigned* BSPointerHandleManager_GetHandle(unsigned* a1, char* a2);  // 14017e4b0
+extern "C" unsigned* BSPointerHandleManager_GetHandle(unsigned* outHandle, char* ref);  // 14017e4b0
 extern "C" unsigned char AIProcess_GetGreetingFlag(char* a);  // 1406f5250
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac

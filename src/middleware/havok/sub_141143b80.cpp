@@ -44,6 +44,7 @@ extern "C" void hkgpConvexHull_BuildConfig_ctor(void* a);  // 1410f0e20
 extern "C" void* hkgpConvexHull_ctor(void* a);  // 1410f0e90
 extern "C" unsigned int hkgpConvexHull_getDimensions(char* a);  // 1410f3230
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_141143b80(Struct_141143b80_a1* a1) {
     // splitlocal_fix: retail stack record rsp+0x20..0x30 {v7 +0x0, v8 +0x8, v9 +0xc} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v7[0x0 + 0x10];
@@ -56,14 +57,14 @@ extern "C" char sub_141143b80(Struct_141143b80_a1* a1) {
     using slf_v7_t2 = int;
     slf_v7_t2& v9 = *reinterpret_cast<slf_v7_t2*>(slf_v7 + 0x0 + 0xc);
     static_assert(sizeof(slf_v7_t2) <= 0x4, "splitlocal_fix: v9 overruns its retail slot");
-    unsigned char v10[16];
+    unsigned char config[16];
 
     hkgpMesh_invalidateConvexHull((char*)a1);
     if (a1->unk20 <= 3)
         return 1;
 
-    hkgpConvexHull_BuildConfig_ctor(v10);
-    *(unsigned short*)((Struct_141143b80_v10*)v10)->unk09 = 0x101;
+    hkgpConvexHull_BuildConfig_ctor(config);
+    *(unsigned short*)((Struct_141143b80_v10*)config)->unk09 = 0x101;
 
     hkMemoryRouter* tv = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tv->heap;
@@ -75,7 +76,7 @@ extern "C" char sub_141143b80(Struct_141143b80_a1* a1) {
     v8 = 0;
     v9 = 0x80000000;
     hkgpMesh_fetchPositions_404e0((char*)a1, &v7);
-    hkgpConvexHull_build_f1100(a1->unk100, v7, v8, v10);
+    hkgpConvexHull_build_f1100(a1->unk100, v7, v8, config);
 
     if (hkgpConvexHull_getDimensions((char*)a1->unk100) == 3) {
         v8 = 0;

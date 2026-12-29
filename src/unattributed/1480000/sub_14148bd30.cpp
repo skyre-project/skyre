@@ -44,11 +44,11 @@ struct Stream {
 };
 
 extern "C" int BSStorage_PrepareStreamBuffer(void* s, unsigned long long n);  // 1402fec00: BufferedWriter::EnsureWriteSpace
-extern "C" int Stream_WriteU16(void* self, unsigned short a2);  // 1409bb300: Stream::WriteU16
+extern "C" int Stream_WriteU16(void* self, unsigned short value);  // 1409bb300: Stream::WriteU16
 extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100: BSFixedString::Release
 extern "C" bool BSScript_ObjectBindPolicy_WriteString(void* a1, const char** a2);  // 14148ad20: BSScript_CheckNameAvailable
-extern "C" char sub_14148c4b0(char* a1, Stream** a2);  // BSScript::Internal::SaveVariableEntries
+extern "C" char sub_14148c4b0(char* entries, Stream** streamPtr);  // BSScript::Internal::SaveVariableEntries
 
 namespace {
 struct TempStr {

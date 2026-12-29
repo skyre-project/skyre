@@ -71,7 +71,8 @@ static_assert(__builtin_offsetof(AabbQuery, i10) == 0x10 && __builtin_offsetof(A
 
 struct Opaque_14115ab20_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_14115ab20_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" void* sub_14115ab20(AabbQuery* a1, Opaque_14115ab20_a2* a2, Opaque_14115ab20_a3* a3) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_14115ab20(AabbQuery* a1, Opaque_14115ab20_a2* box /* src: GUESS (medium) */, Opaque_14115ab20_a3* collector /* src: GUESS (medium) */) {
     Struct_14115ab20_v* v = (Struct_14115ab20_v*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_14115ab20_c* c = (Struct_14115ab20_c*)v->unk08;
     if ((unsigned long long)c < v->unk18) {
@@ -81,14 +82,14 @@ extern "C" void* sub_14115ab20(AabbQuery* a1, Opaque_14115ab20_a2* a2, Opaque_14
         v->unk08 = (unsigned long long)&c->unk10;
     }
     int n = 0x80;
-    unsigned long long p2 = a1->q20;
+    unsigned long long primitives = a1->q20;
     __m128 sub = _mm_sub_ps(a1->m40, a1->m30);
-    void* p0 = a1->p0;
+    void* root = a1->p0;
     if (a1->i10 > 0)
         n = a1->i10;
     __m128 v16 = a1->m30;
     __m128 v17 = sub;
-    hkKdTreeAabbQueryUtils_queryAabbInternal(p0, (void*)p2, &v17, &v16, a2, n, 0, a3, 0, 0);
+    hkKdTreeAabbQueryUtils_queryAabbInternal(root, (void*)primitives, &v17, &v16, box, n, 0, collector, 0, 0);
     Struct_14115ab20_r* r = (Struct_14115ab20_r*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_14115ab20_c2* c2 = (Struct_14115ab20_c2*)r->unk08;
     if ((unsigned long long)c2 < r->unk18) {

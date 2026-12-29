@@ -40,22 +40,22 @@ inline char* PushPt(char* out, float x, float y) {
 }
 }
 
-extern "C" long long sub_140e82d90(Struct_140e82d90_a1* self, GCompoundShape* dstShape /* src: GUESS (medium) */, const float* a3, const float* a4, const float* a5, float len1 /* src: GUESS (medium) */, float len2 /* src: GUESS (medium) */) {
-    float vertexX = a4[0];
-    float vertexY = a4[1];
-    float nextDeltaY = a5[1] - vertexY;
+extern "C" long long sub_140e82d90(Struct_140e82d90_a1* self, GCompoundShape* dstShape /* src: GUESS (medium) */, const float* previousVertex /* src: GUESS (medium) */, const float* joinVertex /* src: GUESS (medium) */, const float* nextVertex /* src: GUESS (medium) */, float len1 /* src: GUESS (medium) */, float len2 /* src: GUESS (medium) */) {
+    float vertexX = joinVertex[0];
+    float vertexY = joinVertex[1];
+    float nextDeltaY = nextVertex[1] - vertexY;
     float unk04 = self->unk04;
-    float previousX = a3[0];
+    float previousX = previousVertex[0];
     float epsilon = (len1 + len2) * 0.01f;
-    float previousDeltaY = vertexY - a3[1];
-    float cross = ((a5[0] - a4[0]) * previousDeltaY) - ((a4[0] - a3[0]) * nextDeltaY);
+    float previousDeltaY = vertexY - previousVertex[1];
+    float cross = ((nextVertex[0] - joinVertex[0]) * previousDeltaY) - ((joinVertex[0] - previousVertex[0]) * nextDeltaY);
     float firstOffsetX = (previousDeltaY * unk04) / len1;
-    float firstOffsetY = ((a3[0] - a4[0]) * unk04) / len1;
+    float firstOffsetY = ((previousVertex[0] - joinVertex[0]) * unk04) / len1;
     float secondOffsetX = (nextDeltaY * unk04) / len2;
-    float secondOffsetY = ((a4[0] - a5[0]) * unk04) / len2;
+    float secondOffsetY = ((joinVertex[0] - nextVertex[0]) * unk04) / len2;
     if (cross > 0.0f) {
         float mn = len1 < len2 ? len1 : len2;
-        return GStroker_calcMiter(self, dstShape, a3, a4, a5, firstOffsetX, firstOffsetY, secondOffsetX, secondOffsetY, 1, mn / unk04, epsilon, 0.0f);
+        return GStroker_calcMiter(self, dstShape, previousVertex, joinVertex, nextVertex, firstOffsetX, firstOffsetY, secondOffsetX, secondOffsetY, 1, mn / unk04, epsilon, 0.0f);
     }
     float hx = (secondOffsetY + firstOffsetY) * 0.5f;
     float hy = (secondOffsetX + firstOffsetX) * 0.5f;
@@ -65,24 +65,24 @@ extern "C" long long sub_140e82d90(Struct_140e82d90_a1* self, GCompoundShape* ds
     if (!cut) {
         if (mode >= 0) {
             if (mode <= 2)
-                return GStroker_calcMiter(self, dstShape, a3, a4, a5, firstOffsetX, firstOffsetY, secondOffsetX, secondOffsetY, mode, self->unk14, epsilon, dbevel);
+                return GStroker_calcMiter(self, dstShape, previousVertex, joinVertex, nextVertex, firstOffsetX, firstOffsetY, secondOffsetX, secondOffsetY, mode, self->unk14, epsilon, dbevel);
             if (mode == 3) {
                 GStroker_calcArc(self, dstShape, vertexX, vertexY, firstOffsetX, firstOffsetY, secondOffsetX, secondOffsetY);
                 return 0;
             }
         }
         PushPt((char*)dstShape, vertexX + firstOffsetX, vertexY + firstOffsetY);
-        PushPt((char*)dstShape, secondOffsetX + a4[0], secondOffsetY + a4[1]);
+        PushPt((char*)dstShape, secondOffsetX + joinVertex[0], secondOffsetY + joinVertex[1]);
         return (long long)dstShape->CurrPath;
     }
     float lineStartX = previousX + firstOffsetX;
-    float lineStartY = a3[1] + firstOffsetY;
+    float lineStartY = previousVertex[1] + firstOffsetY;
     float secondStartY = vertexY + secondOffsetY;
     float secondStartX = vertexX + secondOffsetX;
     float firstEndY = vertexY + firstOffsetY;
     float firstEndX = vertexX + firstOffsetX;
-    float secondDeltaY = (a5[1] + secondOffsetY) - secondStartY;
-    float secondDeltaX = (a5[0] + secondOffsetX) - secondStartX;
+    float secondDeltaY = (nextVertex[1] + secondOffsetY) - secondStartY;
+    float secondDeltaX = (nextVertex[0] + secondOffsetX) - secondStartX;
     float denominator = (secondDeltaY * (firstEndX - lineStartX)) - (secondDeltaX * (firstEndY - lineStartY));
     double av = denominator;
     if (av < 0) av = -av;

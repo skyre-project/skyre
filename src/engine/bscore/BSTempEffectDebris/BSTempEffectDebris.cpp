@@ -27,8 +27,8 @@ struct Struct_1404aa490_newHead {
 static_assert(sizeof(Struct_1404aa490_newHead) == 0x10, "Struct_1404aa490_newHead layout");
 }
 extern "C" char DAT_1418d6cc0[];
-extern "C" void BSTempEffectDebris_Init(BSTempEffectDebris* a1, Actor* a2, void* a3, void* a4, void* a5, void* a6, float a7, char a8);  // 1404aaa60
-extern "C" void NiMatrix3_FromEulerAnglesZYX(void* param_1, float param_2, float param_3, float param_4);  // 140ede800
+extern "C" void BSTempEffectDebris_Init(BSTempEffectDebris* self, Actor* a2, void* pos, void* matrix, void* a5, void* a6, float scale, char deferToCache);  // 1404aaa60
+extern "C" void NiMatrix3_FromEulerAnglesZYX(void* self, float param_2, float param_3, float param_4);  // 140ede800
 extern "C" float atan2f_a996c(float, float);  // 1415a996c
 extern "C" void* DAT_143242650;
 extern "C" char DAT_1420b2ed8[];

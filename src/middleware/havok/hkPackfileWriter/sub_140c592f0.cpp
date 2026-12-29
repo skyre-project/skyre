@@ -71,42 +71,43 @@ extern "C" char DAT_14325b1b0[];
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
 extern "C" int hkMapBase_findKey(void* m, unsigned long long key);  // 140aa6700
 extern "C" unsigned int hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(void* m, unsigned long long key, unsigned long long defVal);  // 140aa6960
-extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* p2, unsigned long long key, unsigned long long val);  // 140aa6a60
+extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* alloc, unsigned long long key, unsigned long long val);  // 140aa6a60
 extern "C" void** hkErrStream_ctor(void** self, char* buf, int size);  // 140aa6e90
 extern "C" void hkOstream_dtor_aeed0(void** self);  // 140aaeed0
 extern "C" void* hkOstream_write_char_const(void* self, const char* str);  // 140aaf000
 extern "C" unsigned long long hkClass_getName(char* a);  // 140ab16c0
 extern "C" void hkRelocationInfo_dtor(char* a1);  // 140b32080
-extern "C" int hkPackfileWriter_notDuplicateMetaData(char* a1, char* a2, char* a3);  // 140c59820
-extern "C" int hkPackfileWriter_sectionTagToIndex(char* self, void* a2);  // 140c599f0
-extern "C" __int64 chasePointers(__int64 a1, __int64 a2, __int64 a3, char a4);  // 140c59b30
-extern "C" long long getExactClass(long long a1, char* a2, char* a3);  // 140c59bd0
-extern "C" int hkSerializeMultiMap_insert_59ca0(char* a1, unsigned long long a2, int* a3);  // 140c59ca0
+extern "C" int hkPackfileWriter_notDuplicateMetaData(char* self, char* pointer, char* klass);  // 140c59820
+extern "C" int hkPackfileWriter_sectionTagToIndex(char* self, void* sectionTag);  // 140c599f0
+extern "C" __int64 chasePointers(__int64 object, __int64 objectClass, __int64 relocations, char saveSerializeIgnored);  // 140c59b30
+extern "C" long long getExactClass(long long object, char* declaredClass, char* registry);  // 140c59bd0
+extern "C" int hkSerializeMultiMap_insert_59ca0(char* self, unsigned long long key, int* a3);  // 140c59ca0
 
-extern "C" void sub_140c592f0(hkPackfileWriter* self, unsigned long long object, char* a3, hkVtableClassRegistry* classRegistry, hkPackfileWriter__AddObjectListener* addListener, void* sectionTag) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140c592f0(hkPackfileWriter* self, unsigned long long object, char* declaredClass /* src: GUESS (medium) */, hkVtableClassRegistry* classRegistry, hkPackfileWriter__AddObjectListener* addListener, void* sectionTag) {
     if (hkMapBase_findKey(&self->knownObjects, object) <= self->knownObjects.hashMod)
         return;
 
-    long long klass = getExactClass(object, a3, (char*)classRegistry);
+    long long klass = getExactClass(object, declaredClass, (char*)classRegistry);
     if (klass) {
-        unsigned long long v23 = object;
-        long long v24 = klass;
+        unsigned long long key = object;
+        long long objectClass = klass;
         unsigned long long pointer = object;
         if (addListener) {
-            addListener->addObjectCallback(&v23, &v24);
-            pointer = v23;
-            klass = v24;
+            addListener->addObjectCallback(&key, &objectClass);
+            pointer = key;
+            klass = objectClass;
         }
         if (pointer) {
-            if (hkPackfileWriter_notDuplicateMetaData((char*)self, (char*)pointer, (char*)klass) && (object == v23 || hkMapBase_findKey(&self->knownObjects, v23) > self->knownObjects.hashMod)) {
+            if (hkPackfileWriter_notDuplicateMetaData((char*)self, (char*)pointer, (char*)klass) && (object == key || hkMapBase_findKey(&self->knownObjects, key) > self->knownObjects.hashMod)) {
                 hkMapBase_insert_a6a60((Map*)&self->knownObjects, &hkContainerHeapAllocator_s_alloc, object, self->pendingWrites.size);
-                unsigned long long v10 = v23;
-                if (v23 != object) {
-                    hkMapBase_insert_a6a60((Map*)&self->knownObjects, &hkContainerHeapAllocator_s_alloc, v23, self->pendingWrites.size);
-                    hkMapBase_insert_a6a60((Map*)&self->replacements, &hkContainerHeapAllocator_s_alloc, v23, object);
-                    v10 = v23;
+                unsigned long long v10 = key;
+                if (key != object) {
+                    hkMapBase_insert_a6a60((Map*)&self->knownObjects, &hkContainerHeapAllocator_s_alloc, key, self->pendingWrites.size);
+                    hkMapBase_insert_a6a60((Map*)&self->replacements, &hkContainerHeapAllocator_s_alloc, key, object);
+                    v10 = key;
                 }
-                self->addPendingWrite(v10, (hkClass*)v24, object, a3, sectionTag);
+                self->addPendingWrite(v10, (hkClass*)objectClass, object, declaredClass, sectionTag);
                 char writeSerializedFalse = self->startOptions.writeSerializedFalse;
                 int index = 0;
                 Collector col;
@@ -123,7 +124,7 @@ extern "C" void sub_140c592f0(hkPackfileWriter* self, unsigned long long object,
                 col.bC = 0x80000000u;
                 col.cC = 0x80000000u;
                 col.dC = 0x80000000u;
-                chasePointers(v23, v24, (__int64)&col, writeSerializedFalse);
+                chasePointers(key, objectClass, (__int64)&col, writeSerializedFalse);
                 if (col.count > 0) {
                     long long offset = 0;
                     long long stepOffset = 0;
@@ -135,14 +136,14 @@ extern "C" void sub_140c592f0(hkPackfileWriter* self, unsigned long long object,
                         if (entryCls && unk08) {
                             if (base->unk18 && hkMapBase_findKey(&self->sectionOverrideByPointer, unk08) > self->sectionOverrideByPointer.hashMod) {
                                 unsigned int sectionTagToIndex = hkPackfileWriter_sectionTagToIndex((char*)self, sectionTag);
-                                unsigned int v16 = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(&self->sectionOverrideByPointer, v23, sectionTagToIndex);
-                                hkMapBase_insert_a6a60((Map*)&self->sectionOverrideByPointer, &hkContainerHeapAllocator_s_alloc, unk08, v16);
+                                unsigned int val = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(&self->sectionOverrideByPointer, key, sectionTagToIndex);
+                                hkMapBase_insert_a6a60((Map*)&self->sectionOverrideByPointer, &hkContainerHeapAllocator_s_alloc, unk08, val);
                             }
                             sub_140c592f0(self, unk08, v40_ptr, classRegistry, addListener, sectionTag);
-                            if (v23 != unk08) {
+                            if (key != unk08) {
                                 int idx = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(&self->knownObjects, unk08, 0xFFFFFFFFFFFFFFFFull);
                                 if (idx != -1) {
-                                    hkSerializeMultiMap_insert_59ca0((char*)&self->pwIndexesFromReferencedPointer, v23, &idx);
+                                    hkSerializeMultiMap_insert_59ca0((char*)&self->pwIndexesFromReferencedPointer, key, &idx);
                                 }
                             }
                             offset = stepOffset;
@@ -152,7 +153,7 @@ extern "C" void sub_140c592f0(hkPackfileWriter* self, unsigned long long object,
                         stepOffset = offset;
                     } while (index < col.count);
                 }
-                sub_140c592f0(self, v24, hkClassClass, classRegistry, addListener, g_pszPackfileDataSection);
+                sub_140c592f0(self, objectClass, hkClassClass, classRegistry, addListener, g_pszPackfileDataSection);
                 hkRelocationInfo_dtor((char*)&col);
             }
         } else {
@@ -162,7 +163,7 @@ extern "C" void sub_140c592f0(hkPackfileWriter* self, unsigned long long object,
         void* stream[4];
         char buf[528];
         hkErrStream_ctor(stream, buf, 0x200);
-        unsigned long long v17 = hkClass_getName(a3);
+        unsigned long long v17 = hkClass_getName(declaredClass);
         void* s1 = hkOstream_write_char_const(stream, "Found an un-registered class derived from ");
         void* s2 = hkOstream_write_char_const(s1, (const char*)v17);
         void* s3 = hkOstream_write_char_const(s2, ". Derived class will not be serialized unless added to class registry.\n");
@@ -174,7 +175,7 @@ extern "C" void sub_140c592f0(hkPackfileWriter* self, unsigned long long object,
         ArrData* arr = (ArrData*)&self->objectsWithUnregisteredClass;
         Pair16 item;
         item.first = object;
-        item.second = a3;
+        item.second = declaredClass;
         if (arr->size == (arr->capacityAndFlags & 0x3FFFFFFF)) {
             hkArrayUtil_reserveMore((void***)&hkContainerHeapAllocator_s_alloc, arr, 0x10);
         }

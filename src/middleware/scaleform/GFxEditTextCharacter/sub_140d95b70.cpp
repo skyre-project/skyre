@@ -70,7 +70,7 @@ static_assert(sizeof(Struct_140d95b70_DAT_14183f3d0) == 0x10, "Struct_140d95b70_
 }
 extern "C" unsigned long long GString_GetLength(unsigned long long* p);  // 140cfeb40
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
-extern "C" void Scaleform_Render_Text_DocView_Format(long long param_1);  // 140e4b740
+extern "C" void Scaleform_Render_Text_DocView_Format(long long self);  // 140e4b740
 extern "C" void crt_security_check_cookie(unsigned long long cookie);  // 1415a89e0
 extern "C" void* GFxMatrix2D_SetIdentity(void* p);  // 140d03aa0
 extern "C" void GFxEditTextCharacter_UpdateVariable(GFxEditTextCharacter* p);  // 140d9e690
@@ -80,11 +80,12 @@ extern "C" long long Scaleform_GFx_TextField_UpdateAndGetGeomData(GFxEditTextCha
 extern "C" char DAT_141b58020[];
 extern "C" char DAT_14183f3d0[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140d95b70(GFxEditTextCharacter* self) {
     alignas(8) unsigned char v8_ff[0x20];  // frame_fix: retail frame object v8 (v8), class 20
     typedef char v8_ff_t[16];
     v8_ff_t& state = *reinterpret_cast<v8_ff_t*>(v8_ff + 0x0);  // src: GUESS (medium) (render state buffer passed to vfunc 0x100)
-    alignas(8) unsigned char v11_ff[0x58];  // frame_fix: retail frame object v11 (v11,v12,v13,v14,v15), class 14
+    alignas(8) unsigned char v11_ff[0x58];  // frame_fix: retail frame object v11 (v11,v12,v13,matrix,v15), class 14
     typedef unsigned long long v11_ff_t;
     v11_ff_t& v11 = *reinterpret_cast<v11_ff_t*>(v11_ff + 0x0);
     typedef char v12_ff_t[16];
@@ -92,7 +93,7 @@ extern "C" long long sub_140d95b70(GFxEditTextCharacter* self) {
     typedef unsigned long long v13_ff_t;
     v13_ff_t& v13 = *reinterpret_cast<v13_ff_t*>(v11_ff + 0x18);
     typedef char v14_ff_t[0x28];
-    v14_ff_t& v14 = *reinterpret_cast<v14_ff_t*>(v11_ff + 0x20);
+    v14_ff_t& matrix = *reinterpret_cast<v14_ff_t*>(v11_ff + 0x20);
     typedef char v15_ff_t[16];
     v15_ff_t& v15 = *reinterpret_cast<v15_ff_t*>(v11_ff + 0x48);
     char textSet;  // src: GUESS (medium) (set when the initial definition text was applied)
@@ -132,9 +133,9 @@ extern "C" long long sub_140d95b70(GFxEditTextCharacter* self) {
     ((Struct_140d95b70_state*)state)->unk0C = 0;
     long long result = (*(long long (**)(void*, void*))((((Struct_140d95b70_self*)self)->unk00) + 0x100))(self, state);
     if (self->unkD8 == nullptr) {
-        GFxMatrix2D_SetIdentity(v14);
-        ((Struct_140d95b70_v14*)v14)->unk20 = 0x4059000000000000ULL;
-        ((Struct_140d95b70_v14*)v14)->unk18 = 0;
+        GFxMatrix2D_SetIdentity(matrix);
+        ((Struct_140d95b70_v14*)matrix)->unk20 = 0x4059000000000000ULL;
+        ((Struct_140d95b70_v14*)matrix)->unk18 = 0;
         v13 = 0;
         ((Struct_140d95b70_v12*)v12)->unk00 = *(unsigned long long*)kDefaultScalePercentXY;
         ((Struct_140d95b70_v12*)v12)->unk08 = ((Struct_140d95b70_DAT_14183f3d0*)kDefaultScalePercentXY)->unk08;

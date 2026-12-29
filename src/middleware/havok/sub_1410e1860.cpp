@@ -57,7 +57,7 @@ extern "C" void MemoryManager_SetExternalHavokAllocator(char* a, unsigned long l
 extern "C" void** IMemoryStore_ctor(void** a);  // 140cebd60
 extern "C" void hkFreeListAllocator_initSizeTables(char* a);  // 1410e2ac0
 
-extern "C" char* sub_1410e1860(Struct_1410e1860_a1* self, int a2) {
+extern "C" char* sub_1410e1860(Struct_1410e1860_a1* self, int flags /* src: GUESS (low) */) {
     self->unk00 = hkMemoryAllocator_vftable;
     char* unk08 = (char*)&self->unk08;
     IMemoryStore_ctor((void**)unk08);
@@ -79,7 +79,7 @@ extern "C" char* sub_1410e1860(Struct_1410e1860_a1* self, int a2) {
     self->addressSpaceEnd = 0;
     self->megaBlockPageList = 0;
     self->currMegaBlockPageAlloc = 0;
-    unsigned unkB8 = ((unsigned)a2 + 0x1FFFFF) & 0xFFE00000u;
+    unsigned unkB8 = ((unsigned)flags + 0x1FFFFF) & 0xFFE00000u;
     self->addressSpaceSize = unkB8;
     *(unsigned long long*)((Struct_1410e1860_a1_2*)self)->unkBC = 0;
     *(unsigned long long*)((Struct_1410e1860_a1_2*)self)->unkC4 = 0;

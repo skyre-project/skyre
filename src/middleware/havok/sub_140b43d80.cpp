@@ -8,7 +8,7 @@
 #include "global_names.h"  // global names
 
 extern "C" float DAT_143262a70[];
-extern "C" void hkVector4_setRotatedDir(__m128* a1, const __m128* a2, const __m128* a3);  // 140aa7180
+extern "C" void hkVector4_setRotatedDir(__m128* result, const __m128* columns, const __m128* direction);  // 140aa7180
 extern "C" void hkVector4_setTransformedInversePos(__m128* out, const __m128* M, const __m128* v);  // 140aa7200
 extern "C" void hkVector4_setTransformedPos_a71c0(__m128* dst, const __m128* mat, const __m128* vec);  // 140aa71c0
 
@@ -40,8 +40,8 @@ inline float sum3(__m128 p) {
 inline __m128 bc(float f) { return _mm_shuffle_ps(_mm_set_ss(f), _mm_set_ss(f), 0); }
 }
 
-extern "C" int sub_140b43d80(__m128* a1, unsigned short* a2, unsigned char* a3, __m128* a4, __m128* a5,
-                             void* a6, __m128* a7, __m128* a8) {
+extern "C" int sub_140b43d80(__m128* a1, unsigned short* a2, unsigned char* a3, __m128* a4, __m128* columns /* src: GUESS (medium) */,
+                             void* a6, __m128* mat /* src: GUESS (medium) */, __m128* a8) {
     int type = a1[2].m128_u8[0xA];
     if (type == 6) return 2;
     unsigned int cnt = *a3;
@@ -60,11 +60,11 @@ extern "C" int sub_140b43d80(__m128* a1, unsigned short* a2, unsigned char* a3, 
         }
         if (kNext[e + 1] != v17) e = v17;
     }
-    __m128 r2 = a5[2];
+    __m128 r2 = columns[2];
     __m128 n = *a8;
-    __m128 lo = _mm_unpacklo_ps(a5[0], a5[1]);
+    __m128 lo = _mm_unpacklo_ps(columns[0], columns[1]);
     __m128 e1 = _mm_sub_ps(a1[5], a1[4]);
-    __m128 hi = _mm_unpackhi_ps(a5[0], a5[1]);
+    __m128 hi = _mm_unpackhi_ps(columns[0], columns[1]);
     __m128 c0 = _mm_movelh_ps(lo, r2);
     __m128 c1 = _mm_movehl_ps(c0, lo);
     __m128 t0 = _mm_mul_ps(_mm_shuffle_ps(n, n, 0), c0);
@@ -103,7 +103,7 @@ extern "C" int sub_140b43d80(__m128* a1, unsigned short* a2, unsigned char* a3, 
             float s83 = sum3(v83);
             __m128 v87 = _mm_add_ps(_mm_mul_ps(bc(s83), en), _mm_mul_ps(bc(s84), v82));
             tmp = nrm(v87);
-            hkVector4_setRotatedDir(&res, a5, &tmp);
+            hkVector4_setRotatedDir(&res, columns, &tmp);
             *a8 = res;
             ((float*)a8)[3] = dist;
             return 1;
@@ -117,10 +117,10 @@ extern "C" int sub_140b43d80(__m128* a1, unsigned short* a2, unsigned char* a3, 
         if (hit) {
             __m128 v58 = _mm_add_ps(_mm_mul_ps(cross(fn, en), bc(t[type + 1])), _mm_mul_ps(bc(t[type]), fn));
             res = nrm(v58);
-            hkVector4_setRotatedDir(&res, a5, &res);
+            hkVector4_setRotatedDir(&res, columns, &res);
             if (a1[2].m128_i8[0xB]) {
                 __m128 sg = bc(*(const float*)&kSign[type]);
-                hkVector4_setTransformedInversePos(&v93, a5, a4);
+                hkVector4_setTransformedInversePos(&v93, columns, a4);
                 __m128 v64 = _mm_mul_ps(_mm_sub_ps(v93, a1[3]), _mm_mul_ps(sg, fn));
                 dist = _mm_cvtss_f32(_mm_min_ss(_mm_set_ss(sum3(v64)), _mm_set_ss(dist)));
                 *a8 = res;
@@ -128,7 +128,7 @@ extern "C" int sub_140b43d80(__m128* a1, unsigned short* a2, unsigned char* a3, 
                 return 1;
             }
             (*(void (**)(void*, __m128*))(*(char**)a6 + 0x88))(a6, &v93);
-            hkVector4_setTransformedPos_a71c0(&v93, a7, &v93);
+            hkVector4_setTransformedPos_a71c0(&v93, mat, &v93);
             __m128 v65 = _mm_mul_ps(_mm_sub_ps(*a4, v93), res);
             float d = sum3(v65);
             if (_mm_movemask_ps(bc(d)) & 1) {

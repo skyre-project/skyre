@@ -7,7 +7,7 @@
 #include <intrin.h>
 #include <stdint.h>
 
-extern "C" float* buildLinearJacobian_23430(__m128* a1, __int64 a2, float** a3);  // 140c23430
+extern "C" float* buildLinearJacobian_23430(__m128* constraint, __int64 input, float** next);  // 140c23430
 
 extern "C" float* sub_140b789d0(
     hkpGenericConstraintData* self,

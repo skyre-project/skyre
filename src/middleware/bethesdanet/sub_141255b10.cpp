@@ -21,7 +21,7 @@ static_assert(sizeof(Struct_141255b10_a3) == 0x40, "Struct_141255b10_a3 layout")
 }
 extern "C" long long sub_1412be910(void*, unsigned int, void*);
 
-extern "C" long long sub_141255b10(Struct_141255b10_a1* bethesdaPlatform, unsigned int a2, Struct_141255b10_a3* copy) {
+extern "C" long long sub_141255b10(Struct_141255b10_a1* bethesdaPlatform, unsigned int flags /* src: GUESS (low) */, Struct_141255b10_a3* copy) {
     long long result = -1;
     if (((char*)bethesdaPlatform)[9]) {
         void* p = bethesdaPlatform->unkC8;
@@ -37,7 +37,7 @@ extern "C" long long sub_141255b10(Struct_141255b10_a1* bethesdaPlatform, unsign
                 v12 = (*(long long (**)(void*, void*))(*(char**)unk38))(unk38, buffer);
                 p = bethesdaPlatform->unkC8;
             }
-            result = sub_1412be910(p, a2, buffer);
+            result = sub_1412be910(p, flags, buffer);
         }
     }
     void* function = copy->unk38;

@@ -6,7 +6,7 @@
 #include "types/TESObjectREFR.h"
 #include "types/BSScript__Internal__VirtualMachine.h"
 #include "types/Actor.h"
-extern "C" long long Actor_SetNoBleedoutRecovery(TESObjectREFR* p, char a2);  // 1406c7c50
+extern "C" long long Actor_SetNoBleedoutRecovery(TESObjectREFR* p, char enable);  // 1406c7c50
 
 extern "C" long long sub_140a0d8c0(BSScript__Internal__VirtualMachine* vm /* src: GUESS (low) */, unsigned stackId /* src: GUESS (low) */, Actor* self /* src: GUESS (medium) */, bool arg /* src: GUESS (medium) */) {
     (void)vm;

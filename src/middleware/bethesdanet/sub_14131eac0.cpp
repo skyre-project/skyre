@@ -10,9 +10,9 @@ struct Pair {
 };
 
 extern "C" char DAT_143356368[];
-extern "C" long long bnet_CreateAnonymousOperation_ctor(void* obj, void* pair, long long size, long long a3, long long a4);  // 1413aefa0
+extern "C" long long bnet_CreateAnonymousOperation_ctor(void* obj, void* pair, long long size, long long list, long long callback);  // 1413aefa0
 
-extern "C" long long sub_14131eac0(long long* a1, long long* a2, long long a3, long long a4) {
+extern "C" long long sub_14131eac0(long long* a1, long long* a2, long long list /* src: GUESS (medium) */, long long callback /* src: GUESS (medium) */) {
     void* obj = (*(void* (**)(unsigned int))g_bnet_ModDetails_dtor_pItem)(0x1b8);
     long long sz = *a2 ? *a2 + 8 : 0;
     Pair v = {0, 0};
@@ -23,5 +23,5 @@ extern "C" long long sub_14131eac0(long long* a1, long long* a2, long long a3, l
     }
     v.lo = a1[0];
     v.hi = rc;
-    return bnet_CreateAnonymousOperation_ctor(obj, &v, sz, a3, a4);
+    return bnet_CreateAnonymousOperation_ctor(obj, &v, sz, list, callback);
 }

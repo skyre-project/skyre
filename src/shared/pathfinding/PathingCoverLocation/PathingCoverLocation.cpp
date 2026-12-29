@@ -51,7 +51,7 @@ extern "C" unsigned char Pathing_GetPathingCell(void* a, TESObjectREFR* obj, voi
 extern "C" void* BSPathingLocation_SetLocationAndCell(PathingCoverLocation* self, int* pos, void** refSlot);  // 1411b6cf0
 extern "C" Pathing* DAT_1431df208;
 extern "C" void Pathing_GetPathingCell_daf00(void*, TESObjectCELL*, void*);  // 1404daf00
-extern "C" void Pathing_GetPathingCell_dafd0(Pathing* g, float* a2, long long a3, void** out);  // 1404dafd0
+extern "C" void Pathing_GetPathingCell_dafd0(Pathing* g, float* pos, long long a3, void** out);  // 1404dafd0
 namespace {
 struct Hold {
     void* p;

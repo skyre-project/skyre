@@ -14,7 +14,7 @@ struct Struct_140b00310_a3 {
 };
 static_assert(sizeof(Struct_140b00310_a3) == 0x58, "Struct_140b00310_a3 layout");
 }
-extern "C" bool hkbContext_IsNodeActive(void* a1, unsigned long long a2, void* a3);  // 140acaf10
+extern "C" bool hkbContext_IsNodeActive(void* a1, unsigned long long key, void* a3);  // 140acaf10
 extern "C" void* DAT_143260f70;
 extern "C" char DAT_14325d1b0[];
 extern "C" char DAT_14325cbc0[];

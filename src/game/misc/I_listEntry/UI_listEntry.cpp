@@ -87,7 +87,7 @@ extern "C" char* GFxDrawTextManager_TextParams_ctor(char* self);  // 141180760
 namespace {
 struct TC_141624510;
 }
-extern "C" float* MeasureTextExtent(char* self, float* out, void* p3, float p4, const TC_141624510* p5);  // 141182970
+extern "C" float* MeasureTextExtent(char* self, float* out, void* text, float scale, const TC_141624510* style);  // 141182970
 extern "C" void operator_delete_sized(void* p, u64 sz);  // 1415a743c
 extern "C" u64* StringInternMap_GetOrInsert(const char* s);  // 1415c0f90
 extern "C" void* UI_Text_assign(char* self, char* other);  // 1415f44e0

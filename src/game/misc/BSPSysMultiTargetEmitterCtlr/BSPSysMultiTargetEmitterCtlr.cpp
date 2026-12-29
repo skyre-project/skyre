@@ -35,8 +35,8 @@ struct Struct_140ff52b0_node {
 static_assert(sizeof(Struct_140ff52b0_node) == 0x18, "Struct_140ff52b0_node layout");
 }
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" int NiPSysEmitterCtlr_CopyMembers(char* a1, NiPSysEmitterCtlr* a2, void* a3);  // 140f9a3f0
-extern "C" NiPSysEmitterCtlr* NiPSysEmitterCtlr_ctor_9ba70(void* a1);  // 140f9ba70
+extern "C" int NiPSysEmitterCtlr_CopyMembers(char* self, NiPSysEmitterCtlr* ctlr, void* a3);  // 140f9a3f0
+extern "C" NiPSysEmitterCtlr* NiPSysEmitterCtlr_ctor_9ba70(void* self);  // 140f9ba70
 extern "C" char vtbl_141a70b88[];
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
@@ -129,7 +129,7 @@ struct Struct_140ff53a0_mgr {
 static_assert(sizeof(Struct_140ff53a0_mgr) == 0x162, "Struct_140ff53a0_mgr layout");
 }
 extern "C" uint8_t NiBlendInterpolator_GetHighestWeightedIndex(void* obj);
-extern "C" void BSPSysMultiTargetEmitterCtlr_EmitParticles(void* self, float a2, float a3, float a4, float a5, float a6, float a7);
+extern "C" void BSPSysMultiTargetEmitterCtlr_EmitParticles(void* self, float a2, float a3, float a4, float a5, float a6, float sampleRate);
 extern "C" float crt_fmodf(float x, float y);
 extern "C" float DAT_1417f4248;
 extern "C" uint8_t DAT_141a52960;

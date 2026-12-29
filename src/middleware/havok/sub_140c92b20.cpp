@@ -51,9 +51,9 @@ struct Struct_140c92b20_a3 {
 static_assert(sizeof(Struct_140c92b20_a3) == 0x8, "Struct_140c92b20_a3 layout");
 }
 
-extern "C" uint8_t* hkpBoxBoxCollisionDetection_isValidEdgeEdge(void* a1, float* a2, void* a3);  // 140c92f10
-extern "C" int hkpBoxBoxManifold_addPoint(void* a1, uint64_t a2, uint64_t a3, void* a4);  // 140c90180
-extern "C" void SmallU32Array_RemoveSwapLast(void* a1, int a2);  // 140c901e0
+extern "C" uint8_t* hkpBoxBoxCollisionDetection_isValidEdgeEdge(void* self, float* result, void* point);  // 140c92f10
+extern "C" int hkpBoxBoxManifold_addPoint(void* self, uint64_t bodyA, uint64_t bodyB, void* fcp);  // 140c90180
+extern "C" void SmallU32Array_RemoveSwapLast(void* self, int index);  // 140c901e0
 
 extern "C" float DAT_141805b58;
 extern "C" float DAT_141829400;
@@ -71,13 +71,13 @@ struct alignas(16) ContactQuery {
 };
 }  // namespace
 
-extern "C" void sub_140c92b20(Struct_140c92b20_a1* a1, uint8_t* a2, Struct_140c92b20_a3* a3, float a4) {
+extern "C" void sub_140c92b20(Struct_140c92b20_a1* a1, uint8_t* a2, Struct_140c92b20_a3* fcp /* src: GUESS (medium) */, float a4) {
     int v5 = (int)a2[0x21] - 1;
     if (v5 >= 0) {
-        uint8_t c0 = a3->unk00;
+        uint8_t c0 = fcp->unk00;
         int64_t idx = v5;
         do {
-            if (a2[idx * 4] == c0 && a2[idx * 4 + 1] == a3->unk01) {
+            if (a2[idx * 4] == c0 && a2[idx * 4 + 1] == fcp->unk01) {
                 return;
             }
             --idx;
@@ -86,8 +86,8 @@ extern "C" void sub_140c92b20(Struct_140c92b20_a1* a1, uint8_t* a2, Struct_140c9
 
     ContactQuery q;
     float tmpDist;
-    q.idA = a3->unk00;
-    q.idB = a3->unk01;
+    q.idA = fcp->unk00;
+    q.idB = fcp->unk01;
     q.negSign = 0.0f;
     q.ptA = _mm_setzero_ps();
     q.ptB = _mm_setzero_ps();
@@ -101,7 +101,7 @@ extern "C" void sub_140c92b20(Struct_140c92b20_a1* a1, uint8_t* a2, Struct_140c9
         return;
     }
 
-    uint8_t code = a3->unk00;
+    uint8_t code = fcp->unk00;
     __m128 ptA = q.ptA;
     __m128 ptB = q.ptB;
 
@@ -154,7 +154,7 @@ extern "C" void sub_140c92b20(Struct_140c92b20_a1* a1, uint8_t* a2, Struct_140c9
         return;
     }
 
-    int slot = hkpBoxBoxManifold_addPoint(a2, *(uint64_t*)a1, *((uint64_t*)a1 + 1), a3);
+    int slot = hkpBoxBoxManifold_addPoint(a2, *(uint64_t*)a1, *((uint64_t*)a1 + 1), fcp);
     int64_t slotIdx = slot;
     if (slot < 0) {
         return;
@@ -162,8 +162,8 @@ extern "C" void sub_140c92b20(Struct_140c92b20_a1* a1, uint8_t* a2, Struct_140c9
 
     __m128* out = *(__m128**)a1->unk20;
     if (q.idA <= 2) {
-        uint32_t c = a3->unk00;
-        ((int32_t*)&out[2])[0] = a3->unk02;
+        uint32_t c = fcp->unk00;
+        ((int32_t*)&out[2])[0] = fcp->unk02;
         const __m128* xfB = (const __m128*)a1->unk30;
         __m128 y = _mm_shuffle_ps(ptB, ptB, 0x55);
         __m128 x = _mm_shuffle_ps(ptB, ptB, 0x00);
@@ -179,11 +179,11 @@ extern "C" void sub_140c92b20(Struct_140c92b20_a1* a1, uint8_t* a2, Struct_140c9
         out[1] = _mm_mul_ps(s, xfA[c]);
     } else {
         __m128 y = _mm_shuffle_ps(ptA, ptA, 0x55);
-        int32_t w = a3->unk02;
+        int32_t w = fcp->unk02;
         __m128 x = _mm_shuffle_ps(ptA, ptA, 0x00);
         __m128 z = _mm_shuffle_ps(ptA, ptA, 0xAA);
         if (q.idA <= 6) {
-            int c = (int)a3->unk00 - 4;
+            int c = (int)fcp->unk00 - 4;
             ((int32_t*)&out[2])[0] = w;
             const __m128* xfA = (const __m128*)a1->unk28;
             __m128 xy = _mm_add_ps(_mm_mul_ps(y, xfA[1]), _mm_mul_ps(x, xfA[0]));
@@ -244,9 +244,9 @@ extern "C" void sub_140c92b20(Struct_140c92b20_a1* a1, uint8_t* a2, Struct_140c9
         SmallU32Array_RemoveSwapLast(a2, slotIdx);
     } else {
         *(uint8_t**)a1->unk20 += 0x30;
-        a3->unk02 = *(uint16_t*)&((Struct_140c92b20_a2_el*)a2)[slotIdx].unk02;
+        fcp->unk02 = *(uint16_t*)&((Struct_140c92b20_a2_el*)a2)[slotIdx].unk02;
         ((int32_t*)&out[2])[0] = *(uint16_t*)&((Struct_140c92b20_a2_el*)a2)[slotIdx].unk02;
-        if (a3->unk00 <= 6) {
+        if (fcp->unk00 <= 6) {
             ++a2[0x20];
         }
     }

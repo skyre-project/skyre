@@ -50,16 +50,16 @@ static __forceinline void freeTmp(SmallStr& t) {
         g_bnet_ModDetails_dtor_ptr(t.begin);
 }
 
-extern "C" unsigned long long sub_14141ffa0(WFixed* a1, void* a2, unsigned long long a3) {
+extern "C" unsigned long long sub_14141ffa0(WFixed* a1, void* text /* src: GUESS (medium) */, unsigned long long length /* src: GUESS (medium) */) {
     try {
         a1->len = 0;
         a1->inl[0] = 0;
         unsigned long long r = (unsigned long long)a1->begin;
         a1->end = a1->begin;
-        if (a3) {
+        if (length) {
             SmallStr t;
-            FixedString_ctor_1cf80(&t, a2, a3);
-            unsigned long long n = bnet_Utf8ToWide(0, 0, t.data(), a3);
+            FixedString_ctor_1cf80(&t, text, length);
+            unsigned long long n = bnet_Utf8ToWide(0, 0, t.data(), length);
             if (n == 0xFFFFFFFFFFFFFFFFULL) {
                 reportFail(t);
                 freeTmp(t);
@@ -80,7 +80,7 @@ extern "C" unsigned long long sub_14141ffa0(WFixed* a1, void* a2, unsigned long 
                 wchar_t* dst = a1->begin;
                 if ((a1->cap - a1->begin) == 0)
                     dst = a1->inl;
-                r = bnet_Utf8ToWide(dst, n + 1, t.data(), a3);
+                r = bnet_Utf8ToWide(dst, n + 1, t.data(), length);
                 if (r == 0xFFFFFFFFFFFFFFFFULL)
                     reportFail(t);
                 freeTmp(t);

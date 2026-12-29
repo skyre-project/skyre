@@ -53,8 +53,8 @@ extern "C" char DAT_14369ac98[];
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" unsigned int sub_14101f0a0(unsigned int format);
 extern "C" unsigned long long GetDXGIFormatBitsPerPixel_1f150(int format);  // 14101f150
-extern "C" int CreateTextureWithSRV(void* a1, int a2, int a3, int a4, int a5, int a6, unsigned long long a7, int a8, unsigned char a9, void* a10, void* a11);  // 14101f230
-extern "C" int ComputeSubresourceLayout(unsigned long long width, unsigned long long height, unsigned long long depth, unsigned long long mips, unsigned long long arraySize, int format, unsigned long long maxSize, unsigned long long a8, void* a9, void* a10, void* a11, void* a12, void* a13, void* out);  // 14101fbf0
+extern "C" int CreateTextureWithSRV(void* device, int dimension, int width, int height, int depth, int a6, unsigned long long a7, int format, unsigned char a9, void* initData, void* outHolder);  // 14101f230
+extern "C" int ComputeSubresourceLayout(unsigned long long width, unsigned long long height, unsigned long long depth, unsigned long long mips, unsigned long long arraySize, int format, unsigned long long maxSize, unsigned long long dataSize, void* dataBase, void* outWidth, void* outHeight, void* outDepth, void* outSkipped, void* out);  // 14101fbf0
 extern "C" unsigned int DDSPixelFormatToDXGIFormat(const void* ddspf);  // 14101fed0
 extern "C" void operator_delete_sized(void* p, unsigned long long size) noexcept;  // 1415a743c
 

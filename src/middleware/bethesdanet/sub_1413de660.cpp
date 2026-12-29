@@ -22,9 +22,9 @@ extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
 extern "C" bool bnet_Logger_IsMuted(unsigned int a, unsigned int b);  // 14128c360
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 extern "C" size_t std_vector_unsigned_char_resize(char** a1, size_t a2, void* a3);  // 1412ee950
-extern "C" void bnet_VectorChar_EmplaceReallocate(void* a1, void* a2, const char* a3);  // 1413ddc30
-extern "C" void bnet_FixedVector_char_MoveInlineToHeap(void* a1, size_t a2);  // 1413de0b0
-extern "C" void sub_1413de150(void* a1, size_t a2);
+extern "C" void bnet_VectorChar_EmplaceReallocate(void* self, void* where, const char* val);  // 1413ddc30
+extern "C" void bnet_FixedVector_char_MoveInlineToHeap(void* a1, size_t capacity);  // 1413de0b0
+extern "C" void sub_1413de150(void* self, size_t newCap);
 
 extern "C" unsigned int DAT_1420d5024;
 extern "C" uint64_t DAT_143356368;
@@ -58,11 +58,11 @@ struct FixedVec4000 {
 
 }  // namespace
 
-extern "C" DWORD sub_1413de660(void* a1, FixedVec4000* a2) {
+extern "C" DWORD sub_1413de660(void* handle /* src: GUESS (medium) */, FixedVec4000* a2) {
     FixedVec4000 temp;
     DWORD dwBufferLength = 0;
 
-    WinHttpQueryHeaders(a1, 0x16u, nullptr, nullptr, &dwBufferLength, nullptr);
+    WinHttpQueryHeaders(handle, 0x16u, nullptr, nullptr, &dwBufferLength, nullptr);
     DWORD err = GetLastError();
     if (err != 0x7Au)
         return err;
@@ -120,7 +120,7 @@ extern "C" DWORD sub_1413de660(void* a1, FixedVec4000* a2) {
         if (b != e)
             dst = b;
         if (dst) {
-            if (!WinHttpQueryHeaders(a1, 0x16u, nullptr, dst, &dwBufferLength, nullptr))
+            if (!WinHttpQueryHeaders(handle, 0x16u, nullptr, dst, &dwBufferLength, nullptr))
                 return GetLastError();
         }
     }

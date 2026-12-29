@@ -24,7 +24,7 @@ static_assert(sizeof(Struct_140409c30_vftable) == 0x10, "Struct_140409c30_vftabl
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void** bhkWorldObject_ctor(void** self);  // 141047aa0
 extern "C" bhkRefObject* bhkRefObject_ctor(void** self);  // 141082510
-extern "C" void bhkSimpleShapePhantom_Init(long long* param_1, unsigned int* param_2);  // 141087dc0
+extern "C" void bhkSimpleShapePhantom_Init(long long* self, unsigned int* xform);  // 141087dc0
 
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 

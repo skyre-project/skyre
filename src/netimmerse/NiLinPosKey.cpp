@@ -27,7 +27,7 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memory
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));
 extern "C" void __cdecl sub_140f913a0(void* p);
 extern "C" void __cdecl EmptyFunction_913b0(void* p);
-extern "C" void NiPosKey_LoadBinary(void* elem, NiStream* a1);
+extern "C" void NiPosKey_LoadBinary(void* elem, NiStream* stream);
 extern "C" void NiPosKey_SaveBinary(long long a1, long long a2);
 namespace {
 struct Elem {

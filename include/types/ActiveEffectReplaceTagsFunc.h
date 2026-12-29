@@ -7,5 +7,5 @@
 #include "skd.h"
 
 struct ActiveEffectReplaceTagsFunc {
-    SKD_METHOD const char* sub_1405be4e0(const char* tag, void* a3, const char* globalName); // sub_1405be4e0
+    SKD_METHOD const char* sub_1405be4e0(const char* tag, void* fmt /* src: GUESS (low) */, const char* globalName); // sub_1405be4e0
 };

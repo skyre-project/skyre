@@ -29,17 +29,17 @@ extern "C" void hkpRigidBody_setPosition_4cef0(char* a, const __m128* b, const _
 extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long idx);
 extern "C" unsigned long DAT_14325a844;
 
-extern "C" long long sub_140b4cf50(Struct_140b4cf50_a1* a1, const __m128* a2, const __m128* a3) {
-    Struct_140b4cf50_v3* v3 = (Struct_140b4cf50_v3*)a1->unk10;
+extern "C" long long sub_140b4cf50(Struct_140b4cf50_a1* entity /* src: GUESS (medium) */, const __m128* a2, const __m128* a3) {
+    Struct_140b4cf50_v3* v3 = (Struct_140b4cf50_v3*)entity->unk10;
     if (!v3 || v3->unkF8 == 0) {
-        hkpRigidBody_setPosition_4cef0((char*)a1, a2, a3);
+        hkpRigidBody_setPosition_4cef0((char*)entity, a2, a3);
         return 0;
     }
     struct {
         char v11[8];
         char* v12;
     } fr;
-    fr.v12 = (char*)a1;
+    fr.v12 = (char*)entity;
     fr.v11[0] = 0x19;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tls->heap;
@@ -47,5 +47,5 @@ extern "C" long long sub_140b4cf50(Struct_140b4cf50_a1* a1, const __m128* a2, co
     __m128* v13 = (__m128*)blk;
     *v13 = *a2;
     v13[1] = *a3;
-    return ((long long (*)(char*, char*))hkpWorld_queueOperation)(a1->unk10, fr.v11);
+    return ((long long (*)(char*, char*))hkpWorld_queueOperation)(entity->unk10, fr.v11);
 }

@@ -34,7 +34,7 @@ extern "C" _A0xd9af04ff__StatsStarSelector* StatsStarSelector_ctor(
     void** a7,
     unsigned int a8,
     char a9);
-extern "C" long long* SmartPtr_Assign_82010(long long* a1, long long* a2);  // 140982010
+extern "C" long long* SmartPtr_Assign_82010(long long* dst, long long* src);  // 140982010
 namespace {
 
 struct RefObject {

@@ -23,8 +23,8 @@ static_assert(sizeof(Struct_140d09a50_p) == 0x20, "Struct_140d09a50_p layout");
 }
 #pragma check_stack(on)
 // Resolves a handle via sub_140d05040/sub_140d09ef0, stores the result in *a2, bumps its refcount, returns a2.
-extern "C" void* GASStringManager_CreateStringNode_09ef0(void* p0, void* p1, unsigned long long, void* r9, unsigned long long stk);  // 140d09ef0
-extern "C" void GUTF8Util_EncodeChar(void* out, unsigned long long* v7, unsigned int a3);  // 140d05040
+extern "C" void* GASStringManager_CreateStringNode_09ef0(void* self, void* first, unsigned long long, void* r9, unsigned long long stk);  // 140d09ef0
+extern "C" void GUTF8Util_EncodeChar(void* out, unsigned long long* pIndex, unsigned int ucsChar);  // 140d05040
 
 extern "C" void** sub_140d09a50(void** self, void** out /* src: GUESS (medium) */, unsigned int ch) {
     unsigned long long poffset = 0;

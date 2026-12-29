@@ -2,8 +2,8 @@
 // sub_140e18c40: reads a null-terminated name, header fields, and offset table from a 4KB-paged stream
 #include <stdint.h>
 
-extern "C" long long GFxPathDataDecoder_GArrayPagedLH_POD_ReadUInt30(const char* a1, unsigned int a2, void* a3);  // 140e1e960
-extern "C" void GArrayUnsafeBase_char_GAllocatorGH_POD_char_2_Reserve(void* a1, unsigned long long a2, unsigned long long a3);  // 140e1f050
+extern "C" long long GFxPathDataDecoder_GArrayPagedLH_POD_ReadUInt30(const char* self, unsigned int position, void* out);  // 140e1e960
+extern "C" void GArrayUnsafeBase_char_GAllocatorGH_POD_char_2_Reserve(void* self, unsigned long long capacity, unsigned long long extraTail);  // 140e1f050
 
 namespace {
 

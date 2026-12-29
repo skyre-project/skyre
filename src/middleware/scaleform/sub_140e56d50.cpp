@@ -15,10 +15,10 @@ static_assert(sizeof(Struct_140e56d50_a1) == 0x28, "Struct_140e56d50_a1 layout")
 extern "C" void* GTimer_GetTicks();  // 140df0f70
 extern "C" void BSRandom_SeedState(void*, void*);  // 140e56f10
 
-extern "C" void* sub_140e56d50(Struct_140e56d50_a1* a1) {
-    a1->unk20 = 0x587C4;
-    a1->unk24 = 7;
+extern "C" void* sub_140e56d50(Struct_140e56d50_a1* state /* src: GUESS (medium) */) {
+    state->unk20 = 0x587C4;
+    state->unk24 = 7;
     Opaque_140e56d50_v* v = (Opaque_140e56d50_v*)(GTimer_GetTicks());
-    BSRandom_SeedState(a1, v);
-    return a1;
+    BSRandom_SeedState(state, v);
+    return state;
 }

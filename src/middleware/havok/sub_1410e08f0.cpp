@@ -1,6 +1,6 @@
 // name: hkSolverAllocator::blockAlloc  // src: HAVOK_SDK (vtable slot 0x1 of hkSolverAllocator, declared by hkMemoryAllocator: void* blockAlloc(std::int32_t numBytes))
 #include "types/hkSolverAllocator.h"
-extern "C" long long hkSolverAllocator_allocate(void* a1, unsigned int* a2, bool a3);  // 1410e0c10
+extern "C" long long hkSolverAllocator_allocate(void* self, unsigned int* size, bool useExactSize);  // 1410e0c10
 
 extern "C" long long sub_1410e08f0(hkSolverAllocator* self, int numBytes) {
     if (!numBytes)

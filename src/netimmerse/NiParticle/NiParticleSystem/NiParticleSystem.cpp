@@ -71,7 +71,7 @@ __forceinline char** NewNode() {
     return n;
 }
 }
-extern "C" char NiParticles_RegisterStreamables(NiParticles* a1, NiStream* a2);  // 140f05220
+extern "C" char NiParticles_RegisterStreamables(NiParticles* self, NiStream* stream);  // 140f05220
 extern "C" void NiParticles_SaveBinary(NiParticles* a, NiStream* b);  // 140f05260
 namespace {
 // Struct_140f99390_pkObject: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -255,7 +255,7 @@ struct List {
 }
 struct NiUpdateData;
 extern "C" void NiParticleSystem_UpdateSystemTransform(void*, NiUpdateData*);  // 140f99f40
-extern "C" __int64 BSGeometry_UpdateDownwardPass(BSGeometry* a1, NiUpdateData* a2, unsigned int a3);  // 140efc6e0
+extern "C" __int64 BSGeometry_UpdateDownwardPass(BSGeometry* self, NiUpdateData* a2, unsigned int a3);  // 140efc6e0
 struct BSGeometry;
 extern "C" unsigned int BSGeometry_UpdateSelectedDownwardPass(BSGeometry* a1, NiUpdateData* a2, int a3);  // 140efc720
 extern "C" long long BSGeometry_UpdateRigidDownwardPass(BSGeometry* self, NiUpdateData* rec, int flags);  // 140efc760

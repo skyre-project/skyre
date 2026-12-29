@@ -16,12 +16,12 @@ struct Guard {
 };
 }
 
-extern "C" Proxy* sub_14131f630(Proxy* object /* src: GUESS (low) */, long long a2, long long* a3) {
+extern "C" Proxy* sub_14131f630(Proxy* object /* src: GUESS (low) */, long long mask /* src: GUESS (low) */, long long* a3) {
     Guard g;
     g.st = 0;
-    bnet_AsyncOperationProxy_AsyncOperationProxy_Failed(object, (void*)a2);
+    bnet_AsyncOperationProxy_AsyncOperationProxy_Failed(object, (void*)mask);
     g.st = 1;
-    *(long long*)((char*)*a3 + 0x90) = a2;
+    *(long long*)((char*)*a3 + 0x90) = mask;
     *(long long*)((char*)*a3 + 0x78) = *((long long*)object + 1);
     g.v8 = *a3;
     g.v9 = (void (*)(long long))a3[1];

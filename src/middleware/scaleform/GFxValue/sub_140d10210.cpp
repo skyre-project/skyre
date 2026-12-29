@@ -130,13 +130,13 @@ __forceinline It begin9(long long* slot) {
 }
 }
 
-extern "C" void sub_140d10210(Struct_140d10210_p1* p1, GRefCountCollector_323* p2) {
+extern "C" void sub_140d10210(Struct_140d10210_p1* p1, GRefCountCollector_323* collector /* src: GUESS (low) */) {
     It it = begin6((long long*)&p1->Members);
     for (;;) {
         Struct_140d10210_tbl* tbl;
         if (it.slot == 0 || (tbl = (Struct_140d10210_tbl*)*it.slot) == 0 || *(long long*)&tbl->unk08 < it.idx)
             break;
-        GASValue_ForEachChild_GC_GRefCountBaseGC_323_ScanInUseFunctor((unsigned long long)&((Struct_140d10210_tbl_el*)tbl)[it.idx].unk20[0], (long long)p2);
+        GASValue_ForEachChild_GC_GRefCountBaseGC_323_ScanInUseFunctor((unsigned long long)&((Struct_140d10210_tbl_el*)tbl)[it.idx].unk20[0], (long long)collector);
         long long cnt = ((Struct_140d10210_slot*)(*it.slot))->unk08;
         if (it.idx <= cnt && (it.idx = it.idx + 1, it.idx <= cnt)) {
             long long* e = (long long*)&((Struct_140d10210_slot_el*)(*it.slot))[it.idx].unk10[0];
@@ -148,7 +148,7 @@ extern "C" void sub_140d10210(Struct_140d10210_p1* p1, GRefCountCollector_323* p
         }
     }
 
-    GASFunctionRefBase_ForEachChild_GC_15c20((long long)&p1->unk40, (long long)p2);
+    GASFunctionRefBase_ForEachChild_GC_15c20((long long)&p1->unk40, (long long)collector);
 
     long long* slot2 = (long long*)p1->pWatchpoints;
     if (slot2) {  // swapfixA: retail skips the second table when the slot pointer at +0x58 is null
@@ -158,8 +158,8 @@ extern "C" void sub_140d10210(Struct_140d10210_p1* p1, GRefCountCollector_323* p
             if (it2.slot == 0 || (tbl = (Struct_140d10210_tbl*)*it2.slot) == 0 || *(long long*)&tbl->unk08 < it2.idx)
                 break;
             long long ent = (unsigned long long)&((Struct_140d10210_tbl_el_2*)tbl)[it2.idx];
-            GASFunctionRefBase_ForEachChild_GC_15c20(ent + 0x20, (long long)p2);
-            GASValue_ForEachChild_GC_GRefCountBaseGC_323_ScanInUseFunctor(ent + 0x38, (long long)p2);
+            GASFunctionRefBase_ForEachChild_GC_15c20(ent + 0x20, (long long)collector);
+            GASValue_ForEachChild_GC_GRefCountBaseGC_323_ScanInUseFunctor(ent + 0x38, (long long)collector);
             long long cnt = ((Struct_140d10210_slot_b*)(*it2.slot))->unk08;
             if (it2.idx <= cnt && (it2.idx = it2.idx + 1, it2.idx <= cnt)) {
                 long long* e = &((long long*)(*it2.slot))[(it2.idx * 9 + 2)];
@@ -180,10 +180,10 @@ extern "C" void sub_140d10210(Struct_140d10210_p1* p1, GRefCountCollector_323* p
             (o->unk10 = uVar3 & 0x8fffffff, ((uVar3 & 0x8fffffff) >> 0x1b & 1) != 0)) {
             ((Struct_140d10210_unk18*)o->unk18)->unk08 = o->unk08;
             ((Struct_140d10210_unk08*)o->unk08)->unk18 = o->unk18;
-            o->unk18 = (void*)((GRefCountBaseGC_323*)(*(long long*)&p2->pLastPtr->pRCC))->pPrev;
-            o->unk08 = *(void**)(long long*)&p2->pLastPtr->pNext;
-            *(long long*)(void**)&((GRefCountBaseGC_323*)(*(long long*)&p2->pLastPtr->pRCC))->pPrev = (long long)o;
-            *(long long*)&p2->pLastPtr->pNext = (long long)o;
+            o->unk18 = (void*)((GRefCountBaseGC_323*)(*(long long*)&collector->pLastPtr->pRCC))->pPrev;
+            o->unk08 = *(void**)(long long*)&collector->pLastPtr->pNext;
+            *(long long*)(void**)&((GRefCountBaseGC_323*)(*(long long*)&collector->pLastPtr->pRCC))->pPrev = (long long)o;
+            *(long long*)&collector->pLastPtr->pNext = (long long)o;
         }
     }
 }

@@ -20,10 +20,10 @@ struct TmpGuard {
     }
 };
 }
-extern "C" void* bnet_std_Functional_ctor_02a30(void* out, void* self, void* a3, unsigned long long a4);  // 141302a30
-extern "C" unsigned long long* sub_141306270(Struct_141306270_self* self, unsigned long long* out /* src: GUESS (medium) */, void* a3, unsigned long long a4) {
+extern "C" void* bnet_std_Functional_ctor_02a30(void* out, void* self, void* buffer, unsigned long long room);  // 141302a30
+extern "C" unsigned long long* sub_141306270(Struct_141306270_self* self, unsigned long long* out /* src: GUESS (medium) */, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     TmpGuard g;
-    unsigned long long* functional = (unsigned long long*)bnet_std_Functional_ctor_02a30(&g, &self->unk08, a3, a4);
+    unsigned long long* functional = (unsigned long long*)bnet_std_Functional_ctor_02a30(&g, &self->unk08, buffer, room);
     out[0] = functional[0];
     out[1] = functional[1];
     functional[0] = 0;

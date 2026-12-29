@@ -52,10 +52,10 @@ typedef unsigned long long u64;
 extern "C" unsigned long long hkbRagdollDriver_getRagdoll(char* a);  // 140ac6cb0
 extern "C" char* hkbContext_ctor(char* a, char* b, char* c, char* d, unsigned long long e);  // 140acae30
 extern "C" long long hkbContext_getWorld(void* a);  // 140acae70
-extern "C" long long* hkpWorld_addEntity(long long param_1, long long* param_2, unsigned int param_3);  // 140b54b70
+extern "C" long long* hkpWorld_addEntity(long long self, long long* entity, unsigned int param_3);  // 140b54b70
 extern "C" bool sub_140bda2c0(void* a, unsigned int b);
 extern "C" void hkbRagdollDriver_driveToPose_PoweredController(char* a, float b, void* c, void* d);  // 140ac8590
-extern "C" char* hkbGeneratorOutput_hkbGeneratorOutput_ForCharacter(char* a1, char* a2, unsigned long long a3, char* a4);  // 140bd72c0
+extern "C" char* hkbGeneratorOutput_hkbGeneratorOutput_ForCharacter(char* self, char* character, unsigned long long behaviorGraph, char* a4);  // 140bd72c0
 extern "C" void BShkbAnimationGraph_BlendPoses(BShkbAnimationGraph* a, float b, void* c, unsigned int d);  // 140bccd60
 extern "C" void hkbRagdollDriver_driveToPose(char* a, float b, void* c, void* d);  // 140ac6fb0
 extern "C" void hkMemoryAllocator_SizedHeaderFree(void* a, void* b);  // 140aa3a70
@@ -104,7 +104,8 @@ struct ScrapGuard {
 
 }  // namespace
 
-extern "C" void sub_140bca840(BShkbAnimationGraph* self, float interpolation /* src: GUESS (medium) */, float deltaTime, char* a4) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140bca840(BShkbAnimationGraph* self, float interpolation /* src: GUESS (medium) */, float deltaTime, char* buf /* src: GUESS (low) */) {
     bhkWorld* physicsWorld = self->physicsWorld;
     if (!physicsWorld) return;
 
@@ -125,7 +126,7 @@ extern "C" void sub_140bca840(BShkbAnimationGraph* self, float interpolation /* 
         physicsWorld = self->physicsWorld;
     }
 
-    unsigned int v9 = ((Struct_140bca840_unk40*)(((Struct_140bca840_v8*)ragdollSetup)->unk40))->unk30;
+    unsigned int count = ((Struct_140bca840_unk40*)(((Struct_140bca840_v8*)ragdollSetup)->unk40))->unk30;
     char* physicsRoot = (char*)physicsWorld->GetWorld2();
 
     char context[0x70];
@@ -157,8 +158,8 @@ extern "C" void sub_140bca840(BShkbAnimationGraph* self, float interpolation /* 
         self->ToggleSyncOnUpdate(true);
     }
 
-    if (sub_140bda2c0(self->generatorOutputs[0], v9) || sub_140bda2c0(self->generatorOutputs[1], v9)) {
-        HeapGuard hg((char*)&self->characterInstance, (u64)self->behaviorGraph, a4);
+    if (sub_140bda2c0(self->generatorOutputs[0], count) || sub_140bda2c0(self->generatorOutputs[1], count)) {
+        HeapGuard hg((char*)&self->characterInstance, (u64)self->behaviorGraph, buf);
         u64 ptr = hg.ptr;
         ScrapGuard sg(ptr);
 

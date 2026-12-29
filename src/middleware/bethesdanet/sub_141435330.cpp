@@ -48,10 +48,10 @@ extern "C" void JsonWriter_WriteTextMember(void* self, void* a, void* b);  // 14
 extern "C" void bnet_GetLanguageTag_Thunk();  // 14128f360
 extern "C" void JsonWriter_BeginObject(char* self);  // 141301070
 extern "C" void JsonWriter_EndObject(Q* self);  // 1413010b0
-extern "C" void bnet_Request_AddMaskedField_d4330(long long param_1, void* param_2);  // 1413d4330
+extern "C" void bnet_Request_AddMaskedField_d4330(long long param_1, void* text);  // 1413d4330
 
-extern "C" void* sub_141435330(Struct_141435330_a1* self, Struct_141435330_a2* object /* src: GUESS (low) */, Struct_141435330_a3* a3, long long a4) {
-    SessionTokenRequest_ctor(self, str_externalLogin, true, (void**)a4, 0x10);
+extern "C" void* sub_141435330(Struct_141435330_a1* self, Struct_141435330_a2* object /* src: GUESS (low) */, Struct_141435330_a3* rec /* src: GUESS (low) */, long long callback /* src: GUESS (medium) */) {
+    SessionTokenRequest_ctor(self, str_externalLogin, true, (void**)callback, 0x10);
     self->unk00 = DAT_141b161c8;
     bnet_Request_AddMaskedField_d4330((long long)self, str_token);
     JsonWriter_BeginObject((char*)&self->unk21FB8);
@@ -61,12 +61,12 @@ extern "C" void* sub_141435330(Struct_141435330_a1* self, Struct_141435330_a2* o
     if (object->unk20 == unk10)
         unk10 = &object->unk30;
     JsonWriter_WriteTextMember(&self->unk21FB8, str_token, unk10);
-    if (*((char*)a3->unk04)) {
-        void* languageName = ((void* (*)(unsigned int))bnet_GetLanguageTag_Thunk)(*(unsigned*)a3);
+    if (*((char*)rec->unk04)) {
+        void* languageName = ((void* (*)(unsigned int))bnet_GetLanguageTag_Thunk)(*(unsigned*)rec);
         JsonWriter_WriteTextMember(&self->unk21FB8, str_language, languageName);
     }
     JsonWriter_EndObject((Q*)&self->unk21FB8);
-    if (*((char*)a3->unk04))
-        *((char*)a3->unk04) = 0;
+    if (*((char*)rec->unk04))
+        *((char*)rec->unk04) = 0;
     return self;
 }

@@ -43,8 +43,8 @@ static_assert(sizeof(Struct_1409a2e20_gfxVal) == 0x18, "Struct_1409a2e20_gfxVal 
 }
 
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(void* handle, void* out);  // 14017ebe0
-extern "C" unsigned int* Map_GetVisibleTarget(void* a1, const void* a2, const void* a3, int a4, bool a5);  // 140999780
-extern "C" bool AreMarkersInSameWorld(const void* a1);  // 14099a5a0
+extern "C" unsigned int* Map_GetVisibleTarget(void* result, const void* target, const void* path, int map, bool needsPath);  // 140999780
+extern "C" bool AreMarkersInSameWorld(const void* worlds);  // 14099a5a0
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, void* t, void* p);  // 140cf6890
 
 extern "C" PlayerCharacter* DAT_143230778;

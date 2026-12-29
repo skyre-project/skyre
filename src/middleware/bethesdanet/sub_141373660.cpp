@@ -57,9 +57,9 @@ extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 extern "C" void bnet_Log_BDK_Internal(void* a, const char* fmt, ...);  // 1412d7c70
 extern "C" void bnet_ReportLog_bdk_internal(void* a, const char* fmt, ...);  // 1412d7cb0
 extern "C" void* bnet_DeleteObject_09e30(void* p);  // 141309e30
-extern "C" long long bnet_CommerceResultFromHttpStatus(unsigned int a1, unsigned int a2, long long a3);  // 1413406c0
-extern "C" void DeletePurchaseResult(void** a1);  // 141372b50
-extern "C" void bnet_Request_KeepResponse_73b30(void* a1, void* a2);  // 141373b30
+extern "C" long long bnet_CommerceResultFromHttpStatus(unsigned int status, unsigned int errorCode, long long errorBody);  // 1413406c0
+extern "C" void DeletePurchaseResult(void** answer);  // 141372b50
+extern "C" void bnet_Request_KeepResponse_73b30(void* self, void* response);  // 141373b30
 extern "C" char* bnet_HttpResponse_GetJson(char* self);  // 1413e05f0
 extern "C" unsigned char bnet_HttpResponse_HasError(char* a);  // 1413e0e90
 extern "C" unsigned int FindJsonMemberDefault(char* a, const char* b, void* c);  // 1413e6bd0
@@ -86,20 +86,20 @@ struct DeleterGuard {
 
 }  // namespace
 
-extern "C" void** sub_141373660(void** a1, void** a2, Struct_141373660_a3* a3) {
+extern "C" void** sub_141373660(void** a1, void** a2, Struct_141373660_a3* response /* src: GUESS (medium) */) {
     long long errCode;
     void* respNode = a2;
 
-    bnet_Request_KeepResponse_73b30(a1, a3);
+    bnet_Request_KeepResponse_73b30(a1, response);
     long long status = bnet_CommerceResultFromHttpStatus(
-        a3->status,
-        a3->code,
-        a3->context);
+        response->status,
+        response->code,
+        response->context);
 
-    if (bnet_HttpResponse_HasError((char*)a3)) {
+    if (bnet_HttpResponse_HasError((char*)response)) {
         (*(void (**)(void**, void**, long long))(*(char**)a1 + 0x20))(a1, a2, status);
     } else {
-        char* json = bnet_HttpResponse_GetJson((char*)a3);
+        char* json = bnet_HttpResponse_GetJson((char*)response);
         if (FindJsonMemberDefault(json, "platform.response", &respNode)) {
             (*(void (**)(void**, const char*))(*(char**)a1 + 0x30))(
                 a1, "\"platform.response\" not found in Json");

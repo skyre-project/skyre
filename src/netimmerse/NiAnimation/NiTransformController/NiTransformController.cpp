@@ -143,7 +143,7 @@ struct QuatTransform {
 }
 extern "C" void NiQuaternion_FromRotation(float* q, const float* m);  // 140ef9250
 extern "C" char DAT_14331ebf8[];
-extern "C" void NiTransformData_ReplaceScaleAnim(NiTransformData* a1, void* a2, int a3, int a4);  // 140f70ed0
+extern "C" void NiTransformData_ReplaceScaleAnim(NiTransformData* self, void* a2, int a3, int a4);  // 140f70ed0
 extern "C" char DAT_141a55590[];
 extern "C" char DAT_1420ced98[];
 extern "C" char DAT_1420ceda8[];

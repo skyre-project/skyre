@@ -45,7 +45,7 @@ static_assert(sizeof(Struct_141389400_v8) == 0x1A78, "Struct_141389400_v8 layout
 extern "C" unsigned long long bnet_GetGlobalContext();  // 1412fc5f0
 extern "C" void* bnet_Network_StartRequest(char* self, void* out, void* arg);  // 1413485b0
 extern "C" void* bnet_DeleteObject_ede90(void* p);  // 1412ede90
-extern "C" char* bnet_SessionResumeTokenRequest_ctor(char* a1, void** a2, void** a3);  // 141414380
+extern "C" char* bnet_SessionResumeTokenRequest_ctor(char* self, void** session, void** arguments);  // 141414380
 extern "C" void* (*DAT_143356368)(unsigned int size);
 
 namespace {
@@ -64,12 +64,13 @@ struct Tmp {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_141389400(void* a1, Struct_141389400_a2* object /* src: GUESS (low) */, char* callback /* src: GUESS (medium) */) {
     Guard g;
     Pair pair;
     Tmp t;
 
-    void* v5 = (*(void* (**)(void*, void*))(*(char**)callback + 0x18))(callback, &g);
+    void* arguments = (*(void* (**)(void*, void*))(*(char**)callback + 0x18))(callback, &g);
     char* memory = (char*)g_bnet_ModDetails_dtor_pItem(0x23040);
     pair.p0 = 0;
     pair.p1 = 0;
@@ -80,7 +81,7 @@ extern "C" void* sub_141389400(void* a1, Struct_141389400_a2* object /* src: GUE
     }
     pair.p0 = object->unk00;
     pair.p1 = c;
-    t.v11 = bnet_SessionResumeTokenRequest_ctor(memory, (void**)&pair, (void**)v5);
+    t.v11 = bnet_SessionResumeTokenRequest_ctor(memory, (void**)&pair, (void**)arguments);
     t.v12 = (void (*)(void*))bnet_DeleteObject_ede90;
     Struct_141389400_v8* globalContext = (Struct_141389400_v8*)bnet_GetGlobalContext();
     bnet_Network_StartRequest(globalContext->unk1A70, a1, &t.v11);

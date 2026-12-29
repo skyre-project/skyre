@@ -38,7 +38,7 @@ struct Struct_1414c2e10_container {
 };
 static_assert(sizeof(Struct_1414c2e10_container) == 0x30, "Struct_1414c2e10_container layout");
 }
-extern "C" long long BSTScatterTableBase_KillTable_void_cdecl(char* a1, void (*a2)(char*, char*), bool a3);  // 1414c4d30
+extern "C" long long BSTScatterTableBase_KillTable_void_cdecl(char* self, void (*callback)(char*, char*), bool freeStorage);  // 1414c4d30
 extern "C" char BSTScatterTable_Insert_c5310(char* a1, unsigned* a2, volatile long** a3, char* a4);  // 1414c5310
 extern "C" void EmptyFunction_ca8f0(char* a1, char* a2);  // 1414ca8f0
 

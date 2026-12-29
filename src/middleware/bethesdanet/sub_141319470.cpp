@@ -6,10 +6,10 @@ struct P16 {
 };
 
 extern "C" void* (*DAT_143356368)(unsigned int size);
-extern "C" long long sub_1413a8170(void* obj, P16* lhs, P16* rhs, long long a3, void* a4);
+extern "C" long long sub_1413a8170(void* obj, P16* lhs, P16* rhs, long long list, void* callback);
 
 // Allocates a 0x1D0 object and forwards a copied (refcounted) pair plus *a2 to sub_1413a8170.
-extern "C" long long sub_141319470(unsigned long long* a1, P16* a2, long long a3, void* a4) {
+extern "C" long long sub_141319470(unsigned long long* a1, P16* a2, long long list /* src: GUESS (medium) */, void* callback /* src: GUESS (medium) */) {
     void* obj = g_bnet_ModDetails_dtor_pItem(0x1d0);
     P16 v12 = *a2;
     P16 v11;
@@ -20,5 +20,5 @@ extern "C" long long sub_141319470(unsigned long long* a1, P16* a2, long long a3
     }
     v11.lo = a1[0];
     v11.hi = a1[1];
-    return sub_1413a8170(obj, &v11, &v12, a3, a4);
+    return sub_1413a8170(obj, &v11, &v12, list, callback);
 }

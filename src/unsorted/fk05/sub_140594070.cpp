@@ -66,9 +66,9 @@ extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
-extern "C" int crt_strcmp(const char* a0, const char* a1);  // 1415a990c
+extern "C" int crt_strcmp(const char* lhs, const char* rhs);  // 1415a990c
 extern "C" void* BSPlatform_BSUserContent_ctor_84ba0(void* dst, const void* src);  // 140584ba0
-extern "C" void BSPlatform_NotifyUserContentEvent(unsigned int a1, void* a2, unsigned int a3, bool a4);  // 140587640
+extern "C" void BSPlatform_NotifyUserContentEvent(unsigned int event, void* contents, unsigned int id, bool onlyValid);  // 140587640
 
 namespace {
 struct RefObj {

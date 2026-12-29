@@ -16,10 +16,10 @@ extern "C" void* DAT_1433563a0[];
 extern "C" char DAT_143356568[];
 
 extern "C" void std_string_Tidy_deallocate_0d0f0(char* s);  // 14010d0f0
-extern "C" unsigned long long* Json_Value_ctor_7bad0(unsigned long long* param_1, unsigned long long* param_2);  // 140a7bad0
+extern "C" unsigned long long* Json_Value_ctor_7bad0(unsigned long long* param_1, unsigned long long* other);  // 140a7bad0
 extern "C" void Json_Value_dtor(char* v) noexcept;  // 140a7cbd0
-extern "C" long long Json_Value_at_CStringConst(long long a1, const char* a2);  // 140a7dbb0
-extern "C" long long* Json_Value_asString(char* a1, long long* a2);  // 140a80c60
+extern "C" long long Json_Value_at_CStringConst(long long self, const char* key);  // 140a7dbb0
+extern "C" long long* Json_Value_asString(char* self, long long* result);  // 140a80c60
 extern "C" bool Json_Value_isNull(char* a);  // 140a876a0
 extern "C" bool Json_Value_isString(char* a);  // 140a87720
 extern "C" void operator_delete_sized(void* p, size_t size);  // 1415a743c

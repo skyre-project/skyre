@@ -59,8 +59,8 @@ static_assert(sizeof(Struct_140b7b6e0_entity) == 0x110, "Struct_140b7b6e0_entity
 }
 
 extern "C" unsigned hkStatisticsCollector_getAllocatedSize(void* p, unsigned v);  // 140ab0710
-extern "C" __int64 hkpAgentMachineUtil_calcNnStatistics(unsigned short* a1, void* a2, void* a3);  // 140c25f30
-extern "C" long long hkpAgentMachineUtil_calcNnStatisticsContactMgrsOnly(void* a1p, void* a2p);  // 140c260c0
+extern "C" __int64 hkpAgentMachineUtil_calcNnStatistics(unsigned short* track, void* input, void* collector);  // 140c25f30
+extern "C" long long hkpAgentMachineUtil_calcNnStatisticsContactMgrsOnly(void* track, void* collector);  // 140c260c0
 
 namespace {
 struct hkStatisticsCollectorVtbl {

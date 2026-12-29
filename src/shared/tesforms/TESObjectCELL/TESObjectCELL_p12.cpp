@@ -235,7 +235,7 @@ struct Struct_1402c42d0_self {
 static_assert(sizeof(Struct_1402c42d0_self) == 0x130, "Struct_1402c42d0_self layout");
 }
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
-extern "C" void* BSString_Append_497e0(void* param_1_, const char* param_2);  // 1401497e0
+extern "C" void* BSString_Append_497e0(void* param_1_, const char* src);  // 1401497e0
 extern "C" void sub_1402c40c0(TESForm* a, void* b);
 // Tests whether segment endpoints a2/a3 fall in the grid cell at a1+0x68 (4096-unit tiles), else calls sub_140fccc30 for a clipped range check.
 namespace {
@@ -281,7 +281,7 @@ struct Struct_1402c4a60_self {
 };
 static_assert(sizeof(Struct_1402c4a60_self) == 0x130, "Struct_1402c4a60_self layout");
 }
-extern "C" BSExtraData* BaseExtraList_GetExtraByType(void* param_1, unsigned long long param_2);  // 14017e840
+extern "C" BSExtraData* BaseExtraList_GetExtraByType(void* self, unsigned long long typeId);  // 14017e840
 extern "C" unsigned char TESForm_GetFormTypeFromFormString(unsigned sig);  // 1401e5c10
 extern "C" unsigned DAT_142078250;
 #pragma optimize("t", on)
@@ -353,7 +353,7 @@ extern "C" void MemoryManager_Free_0bac0(void* p);  // 14010bac0
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned int key);  // 1401e5860
 extern "C" int sscanf_d6b20(char* Buffer, const char* Format, ...);  // 1402d6b20
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" void NiMatrix3_FromEulerAnglesXYZ(void* out, float a2, float a3, float a4);  // 140ede280
+extern "C" void NiMatrix3_FromEulerAnglesXYZ(void* out, float angleX, float angleY, float angleZ);  // 140ede280
 extern "C" void* RTDynamicCast_a97da(void* ptr, long offset, void* fromType, void* toType, int isRef);  // 1415a97da
 extern "C" float DAT_1418121c8;
 extern "C" char desc_1420db9f8[];
@@ -498,16 +498,16 @@ struct TESObjectREFR;
 struct V4 {
     char pad[0x10];
 };
-extern "C" BSOcclusionBox* ExtraDataList_GetOcclusionShape(BaseExtraList* p1);  // 14016aa20
+extern "C" BSOcclusionBox* ExtraDataList_GetOcclusionShape(BaseExtraList* self);  // 14016aa20
 extern "C" unsigned long long TESObjectCELL_GetPortalGraph(char* a);  // 1402caec0
 extern "C" char* TESObjectCELL_ActorNode(TESObjectCELL* a);  // 1402d3b90
 extern "C" unsigned long long TESObjectCELL_GetCellNodeChild4(char* a);  // 1402d4580
 extern "C" void TESObjectREFR_SetMultiBoundRef(TESObjectREFR* self, TESObjectREFR* other);  // 140301db0
 extern "C" bool TaskQueueInterface_ShouldUseTaskQueue();  // 1406e49e0
 extern "C" V4* NiPlane_ctor_f7430(V4* v);  // 140ef7430
-extern "C" unsigned long BSPortalGraph_AttachAlwaysRenderChild(char* p1, long long p2);  // 140fda3b0
+extern "C" unsigned long BSPortalGraph_AttachAlwaysRenderChild(char* self, long long handle);  // 140fda3b0
 extern "C" void BSPortalGraph_DetachAlwaysRenderChild(char* self, char* p);  // 140fda4e0
-extern "C" bool BSOcclusionPlane_TestIntersection(float* a1, float* a2);  // 140fe9860
+extern "C" bool BSOcclusionPlane_TestIntersection(float* self, float* point);  // 140fe9860
 namespace {
 
 struct TagScope_1402c9b90 {
@@ -652,13 +652,13 @@ extern "C" TESTrapListener* TESTrapListener_ctor(char* self);  // 1404078c0
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" void sub_140b4e300(void* cinfo, float scale);
 extern "C" void* bhkWorldCinfo_ctor(void** p);  // 141048aa0
-extern "C" void* bhkWorld_ctor(char* self, char* a2);  // 141048b60
+extern "C" void* bhkWorld_ctor(char* self, char* worldCinfo);  // 141048b60
 extern "C" void bhkWorld_SetOrigin(void* a, float* v);  // 141049300
 extern "C" void bhkWorld_AddEntity_4a1f0(void** self, void* arg);  // 14104a1f0
 extern "C" void bhkWorld_AddTrapListener(void** self, void* arg);  // 14104a300
-extern "C" hkpWorld* bhkWorld_AddEntity_4a3c0(char* a1, long long a2);  // 14104a3c0
+extern "C" hkpWorld* bhkWorld_AddEntity_4a3c0(char* self, long long entity);  // 14104a3c0
 extern "C" void* bhkWindListener_ctor(void* self);  // 14105d830
-extern "C" bhkWorldM* bhkWorldM_ctor(char* self, char* p2, V16* p3, V16* p4);  // 141082060
+extern "C" bhkWorldM* bhkWorldM_ctor(char* self, char* base, V16* p3, V16* p4);  // 141082060
 // 141082060
 namespace {
 
@@ -860,7 +860,7 @@ static_assert(sizeof(Struct_1402cf200_owner) == 0x28, "Struct_1402cf200_owner la
 }
 extern "C" unsigned int ExtraDataList_GetCount_648f0(void* self);  // 1401648f0
 extern "C" bool TESContainer_ContainerCanHoldType(char type);  // 1401e0bf0
-extern "C" long long TESObjectREFR_AddReferenceItem(TESObjectREFR* a1, TESObjectREFR* a2, int a3, unsigned char a4, char a5);  // 1402e7b60
+extern "C" long long TESObjectREFR_AddReferenceItem(TESObjectREFR* self, TESObjectREFR* a2, int a3, unsigned char a4, char a5);  // 1402e7b60
 extern "C" void TESObjectREFR_MarkAsPickedUp(TESObjectREFR* p);  // 1402f38a0
 namespace {
 // Struct_1402cf840_held: a record only this function uses, as far as it is known; src: SHAPE (class not known)

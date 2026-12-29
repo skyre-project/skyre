@@ -118,7 +118,7 @@ extern "C" BGSSaveLoadGame* DAT_143223e18;  // class: BGSSaveLoadGame (te: EVID1
 extern "C" char* DAT_14219e588;
 extern "C" float EffectItem_GetMagnitude(void*);  // 1401488a0
 extern "C" int EffectItem_GetDuration(void*);  // 140148960
-extern "C" unsigned* BSPointerHandleManager_GetHandle(unsigned* param_1, TESObjectREFR* param_2);  // 14017e4b0
+extern "C" unsigned* BSPointerHandleManager_GetHandle(unsigned* outHandle, TESObjectREFR* ref);  // 14017e4b0
 extern "C" bool TESForm_IsCreated(char* self);  // 1401e6010
 extern "C" void BGSCreatedObjectManager_IncrementRef(char* self, char* obj);  // 14063f540
 namespace {
@@ -233,7 +233,7 @@ struct Struct_1405bb470_DAT_143211404_DAT_1432113f8 {
 };
 static_assert(sizeof(Struct_1405bb470_DAT_143211404_DAT_1432113f8) == 0x10, "Struct_1405bb470_DAT_143211404_DAT_1432113f8 layout");
 }
-extern "C" bool TESCondition_IsTrue_a6e20(void* p1, TESObjectREFR* p2, void* p3);  // 1404a6e20
+extern "C" bool TESCondition_IsTrue_a6e20(void* self, TESObjectREFR* p2, void* p3);  // 1404a6e20
 extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 extern "C" char DAT_1432113f8[];

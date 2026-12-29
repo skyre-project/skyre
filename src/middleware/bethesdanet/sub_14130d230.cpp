@@ -36,14 +36,14 @@ static_assert(sizeof(Struct_14130d230_ctx) == 0xB572, "Struct_14130d230_ctx layo
 }
 
 extern "C" void std_shared_ptr_dtor_81f80(char* self);  // 141281f80
-extern "C" void bnet_AsyncOperation_SetResponse(char* a1, char* a2);  // 1412f0800
+extern "C" void bnet_AsyncOperation_SetResponse(char* self, char* other);  // 1412f0800
 extern "C" unsigned long long bnet_GetGlobalContext();  // 1412fc5f0
 extern "C" void bnet_Operation_dtor_03f90(void** self);  // 141303f90
 extern "C" char bnet_User_ClearSession_IfSame(char* self, void** a2);  // 141306ae0
 extern "C" unsigned char bnet_Session_TestAndSetDestroyed_Locked(char* a1);  // 1413084b0
-extern "C" void bnet_Session_SetAuthInfo_Locked(char* a1, void** a2);  // 1413090b0
+extern "C" void bnet_Session_SetAuthInfo_Locked(char* self, void** a2);  // 1413090b0
 extern "C" void DestroyObject_0f100(void*** a);  // 14130f100
-extern "C" void* bnet_StartSessionResumeTokenRequest(void* a1, char* a2, char* a3);  // 141389400
+extern "C" void* bnet_StartSessionResumeTokenRequest(void* a1, char* a2, char* callback);  // 141389400
 
 extern "C" void* std_shared_ptr_shared_ptr_FromAt18(void* self, void* out);  // 141305a30
 extern "C" void* std_shared_ptr_shared_ptr_FromAt8(void* self, void* out);  // 1413056d0

@@ -123,14 +123,14 @@ extern "C" void sub_140ebb440(char* a);
 extern "C" int BSThreadStagesManager_SetThreadStage(unsigned idx);  // 140ec1d30
 extern "C" Obj* BSCompoundFrustum_ctor(Obj* self);  // 140ff70f0
 extern "C" void BSCompoundFrustum_dtor(Pair19* p);  // 140ff72a0
-extern "C" void BSCompoundFrustum_CopyMembers(void* a1, void* a2);  // 140ff74e0
+extern "C" void BSCompoundFrustum_CopyMembers(void* self, void* a2);  // 140ff74e0
 extern "C" void BSCompoundFrustum_PrethreadOpList(char* self);  // 140ff9360
-extern "C" void ShadowSceneNode_SetShadowAccumFlag(ShadowSceneNode* a1, BSShadowLight* a2, unsigned int a3, unsigned int a4);  // 14150fe80
-extern "C" void BSCullingProcess_CullingContext_ctor(void* a1);  // 14152b6d0
-extern "C" void FirstListAccumulationJob(Struct_14152bad0* a1);  // 1415386a0
+extern "C" void ShadowSceneNode_SetShadowAccumFlag(ShadowSceneNode* self, BSShadowLight* entry, unsigned int start, unsigned int count);  // 14150fe80
+extern "C" void BSCullingProcess_CullingContext_ctor(void* self);  // 14152b6d0
+extern "C" void FirstListAccumulationJob(Struct_14152bad0* self);  // 1415386a0
 extern "C" void ListAccumulationJob(char* a1);  // 141538830
 extern "C" void ShadowSceneNode_UpdateShadowLights();  // 1415389b0
-extern "C" void BSShadowDirectionalLight_UpdateFullFrustumCulling(void* a1, void* a2, void* a3);  // 14157ed80
+extern "C" void BSShadowDirectionalLight_UpdateFullFrustumCulling(void* self, void* contextTable, void* dispatchArg);  // 14157ed80
 
 extern "C" void* vtbl_1417e1408[];
 extern "C" void* vtbl_1417efb40[];

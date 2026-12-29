@@ -9,8 +9,8 @@ struct hkpMoppAssemblerRescaleCommand;  // src: HAVOK_SDK (no layout known, the 
 extern "C" __int64 hkpMoppDefaultAssembler_recalcRescale(__int64, __int64, __int64, __int64);  // 14112d3f0
 extern "C" __int64 hkpMoppDefaultAssembler_checkAndAddProperties(__int64, __int64, __int64, __int64);  // 14112d620
 
-extern "C" __int64 sub_14112c260(hkpMoppDefaultAssembler* self, Struct_14112c260* a2, hkpMoppAssemblerNodeInfo* a3, hkpMoppAssemblerNodeInfo* a4, hkpMoppAssemblerRescaleCommand* a5) {
-    if (a2->unk3E == 1)
-        hkpMoppDefaultAssembler_recalcRescale((__int64)self, (__int64)a3, (__int64)a4, (__int64)a5);
-    return hkpMoppDefaultAssembler_checkAndAddProperties((__int64)self, (__int64)a2, (__int64)a3, (__int64)a4);
+extern "C" __int64 sub_14112c260(hkpMoppDefaultAssembler* self, Struct_14112c260* node /* src: GUESS (medium) */, hkpMoppAssemblerNodeInfo* reference /* src: GUESS (medium) */, hkpMoppAssemblerNodeInfo* target /* src: GUESS (medium) */, hkpMoppAssemblerRescaleCommand* rescale /* src: GUESS (medium) */) {
+    if (node->unk3E == 1)
+        hkpMoppDefaultAssembler_recalcRescale((__int64)self, (__int64)reference, (__int64)target, (__int64)rescale);
+    return hkpMoppDefaultAssembler_checkAndAddProperties((__int64)self, (__int64)node, (__int64)reference, (__int64)target);
 }

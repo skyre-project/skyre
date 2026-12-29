@@ -44,9 +44,9 @@ static_assert(sizeof(Struct_140769000_entryData) == 0x18, "Struct_140769000_entr
 
 extern "C" unsigned int ExtraDataList_GetCount_648f0(void* self);  // 1401648f0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(void* handle, void* out);  // 14017ebe0
-extern "C" bool TESObjectREFR_ActivateRef(TESObjectREFR* a1, TESObjectREFR* a2, void* a3, long long a4, int a5, bool a6);  // 1402f11b0
+extern "C" bool TESObjectREFR_ActivateRef(TESObjectREFR* self, TESObjectREFR* activator, void* unk10, long long object, int count, bool defaultProcessingOnly);  // 1402f11b0
 extern "C" void BSTEventSource_SendEvent_8ef00(void* self, void* ev);  // 14038ef00
-extern "C" long long MagicCaster_ProcessQuickRelease(MagicCaster* param_1, void* param_2, void* param_3, void* param_4, unsigned char param_5);  // 1405cab50
+extern "C" long long MagicCaster_ProcessQuickRelease(MagicCaster* self, void* spell, void* sourceRef, void* param_4, unsigned char param_5);  // 1405cab50
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 
 extern "C" char* DAT_143230778;

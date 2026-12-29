@@ -316,20 +316,20 @@ __forceinline void release_ref(TESObjectREFR* refObj /* src: GUESS (medium) */) 
 namespace {
 }
 extern "C" char* ExtraDataList_GetFollowerExtra(char* a);  // 140162d00
-extern "C" void ExtraDataList_RemoveFollowerExtra(long long a1);  // 140162d10
-extern "C" void ExtraFollower_RemoveNonFollowers(ExtraFollower* param_1, Actor* param_2);  // 140180a90
+extern "C" void ExtraDataList_RemoveFollowerExtra(long long self);  // 140162d10
+extern "C" void ExtraFollower_RemoveNonFollowers(ExtraFollower* self, Actor* predicateArg);  // 140180a90
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
 extern "C" void* BSDoorHavokController_ReenableDoors();  // 140737d40
 extern "C" unsigned int PlayerCharacter_GetRecentAction(char* a);  // 140756c90
-extern "C" long long LowListIndex_ctor(long long a1, float a2, float a3, char a4, float a5, unsigned int a6);  // 14078b450
+extern "C" long long LowListIndex_ctor(long long self, float a2, float a3, char a4, float a5, unsigned int maxIndex);  // 14078b450
 extern "C" long long BSPrecisionTimer_GetTimer();  // 140ce43d0
-extern "C" float Calendar_GetHour(void* a1);  // 140645fe0
-extern "C" unsigned int Calendar_GetYear(void* a1);  // 140645ef0
-extern "C" unsigned int Calendar_GetMonth(void* a1);  // 140645fa0
-extern "C" char Calendar_GetDay(void* a1);  // 140645fc0
+extern "C" float Calendar_GetHour(void* self);  // 140645fe0
+extern "C" unsigned int Calendar_GetYear(void* self);  // 140645ef0
+extern "C" unsigned int Calendar_GetMonth(void* self);  // 140645fa0
+extern "C" char Calendar_GetDay(void* self);  // 140645fc0
 extern "C" void CommentOnPlayerAction(unsigned int a1, char* a2, float* a3, float a4);  // 140788c60
-extern "C" void ProcessLists_UpdateMiddleHighList(char* a1, void* a2, char* a3, float a4, char a5);  // 14077c5f0
-extern "C" void ProcessLists_DoUpdateLowList(char* a1, bool a2);  // 14077be80
+extern "C" void ProcessLists_UpdateMiddleHighList(char* self, void* budget, char* abortFlag, float deltaTime, char forceReset);  // 14077c5f0
+extern "C" void ProcessLists_DoUpdateLowList(char* self, bool forceUpdate);  // 14077be80
 extern "C" float DAT_141b5be28;
 extern "C" unsigned int DAT_1420b6ec8;
 extern "C" float DAT_1420b7fa0;
@@ -439,7 +439,7 @@ extern "C" float Calendar_GetTimeScale(char* a);  // 140646160
 extern "C" void sub_140675490(char* a);
 extern "C" void Actor_Process(void** self, float delta);  // 140679d50
 extern "C" bool AIProcess_CheckCombatDelayTimer(char* a);  // 1406e98c0
-extern "C" unsigned ProcessLists_AddActorToTempChangeList(long long param_1, long long param_2);  // 1407812e0
+extern "C" unsigned ProcessLists_AddActorToTempChangeList(long long listOwner, long long actor);  // 1407812e0
 extern "C" uint32_t DAT_1421a4280[];
 namespace {
 
@@ -678,8 +678,8 @@ struct Struct_140782350_e {
 static_assert(sizeof(Struct_140782350_e) == 0x68, "Struct_140782350_e layout");
 }
 extern "C" unsigned char ProcessLists_IsEnemyFactionofOtherCrime(void* mgr, char* obj, char* entry);  // 140782550
-extern "C" void TESFaction_SetPCAnEnemy(TESFaction* obj, int a2);  // 1403b4b40
-extern "C" void Actor_SetAngryAtPlayer(Actor* actor, int a2);  // 1406864b0
+extern "C" void TESFaction_SetPCAnEnemy(TESFaction* obj, int on);  // 1403b4b40
+extern "C" void Actor_SetAngryAtPlayer(Actor* actor, int on);  // 1406864b0
 extern "C" void BSSimpleList_delete_7bfd0(void* node, int flags);  // 14017bfd0
 extern "C" ProcessLists* DAT_14219e570;
 namespace {
@@ -758,7 +758,7 @@ extern "C" char* DAT_1431a5720;
 struct Opaque_140783c60_dispatcher;
 // Opaque_140783c60_obj: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140783c60_obj;
-extern "C" unsigned sub_140789400(int a1);
+extern "C" unsigned sub_140789400(int handle);
 extern "C" void BSJobs_JobList_AddJob(char** self, void* a, void* b);  // 140ebb070
 namespace {
 struct RefGuard_140783c60 {

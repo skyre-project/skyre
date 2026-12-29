@@ -39,10 +39,10 @@ struct Struct_140e4cd90_self {
 };
 static_assert(sizeof(Struct_140e4cd90_self) == 0x1D0, "Struct_140e4cd90_self layout");
 }
-extern "C" void Scaleform_Render_Text_DocView_Format(long long param_1);  // 140e4b740
+extern "C" void Scaleform_Render_Text_DocView_Format(long long self);  // 140e4b740
 extern "C" int GFxTextLineBuffer_GetVScrollOffsetInTwips(void* p);  // 140e332c0
-extern "C" void* Scaleform_Render_Text_LineBuffer_FindLineAtYOffset(void* p1, void* p2, float a3);  // 140e32ce0
-extern "C" unsigned long long Scaleform_Render_Text_DocView_GetCursorPosInLineByOffset(GFxTextDocView* a1, unsigned a2, float a3);  // 140e4cf30
+extern "C" void* Scaleform_Render_Text_LineBuffer_FindLineAtYOffset(void* self, void* p2, float keyTime);  // 140e32ce0
+extern "C" unsigned long long Scaleform_Render_Text_DocView_GetCursorPosInLineByOffset(GFxTextDocView* self, unsigned index, float position);  // 140e4cf30
 
 extern "C" long long sub_140e4cd90(GFxTextDocView* self /* src: GUESS (medium) */, float cursorX /* src: GUESS (low) */, float cursorY /* src: GUESS (low) */) {
     struct Ent {

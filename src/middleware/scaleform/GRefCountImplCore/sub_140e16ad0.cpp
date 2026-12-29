@@ -17,7 +17,7 @@ struct Struct_140e16ad0_a1 {
 static_assert(sizeof(Struct_140e16ad0_a1) == 0x88, "Struct_140e16ad0_a1 layout");
 }
 
-extern "C" unsigned int GFxGlyphPathIterator_GArrayUnsafeLH_POD_ReadBounds(void** a1, unsigned int a2);  // 140e1d6e0
+extern "C" unsigned int GFxGlyphPathIterator_GArrayUnsafeLH_POD_ReadBounds(void** self, unsigned int position);  // 140e1d6e0
 extern "C" float DAT_1417f4240;
 extern "C" float DAT_1418121cc;
 extern "C" __m128 DAT_141a3e5f0;

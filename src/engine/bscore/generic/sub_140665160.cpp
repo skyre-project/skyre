@@ -14,7 +14,7 @@ static_assert(sizeof(Struct_140665160_outSlot) == 0x8, "Struct_140665160_outSlot
 
 // name: MemoryManagerFile::InterlockedInit  // src: GUESS (confidence: medium) (interlocked 0->1 claim, sets vtable)
 // Interlocked one-time init of a MemoryManagerFile at self: sets vtable, runs sub-init, returns whether this call won the race.
-extern "C" unsigned int* BSSystemFile_ctor_bfd70(void* self, const void* a2, unsigned int a3, unsigned int a4, bool a5, unsigned long long a6) throw(...);  // 140ebfd70
+extern "C" unsigned int* BSSystemFile_ctor_bfd70(void* self, const void* a2, unsigned int a3, unsigned int a4, bool flag, unsigned long long a6) throw(...);  // 140ebfd70
 extern "C" char DAT_141914a50[];
 extern "C" void IMemoryManagerFile_dtor(void* obj);  // 140cde9c0
 #include <new>

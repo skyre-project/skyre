@@ -5,7 +5,7 @@
 
 // Opaque_1408f60c0_inMatrix: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1408f60c0_inMatrix;
-extern "C" void NiQuaternion_ToRotation(void* param_1, void* param_2);  // 1402fbdf0
+extern "C" void NiQuaternion_ToRotation(void* self, void* rotation);  // 1402fbdf0
 extern "C" bool NiMatrix3_ToEulerAnglesZXY(void* m, void* a, void* b, void* c);  // 140edf800
 
 // sub_1408f60c0  name: FreeCameraState::SetRotation  // src: FO4_PDB (order: between 1408f60a0 and 1408f6630; same size, bytes alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 54, here 54)

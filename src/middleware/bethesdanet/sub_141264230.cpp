@@ -3,7 +3,7 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 
-extern "C" unsigned long long* bnet_RecordC0_delete(unsigned long long* a1, char a2);  // 14126ff30
+extern "C" unsigned long long* bnet_RecordC0_delete(unsigned long long* self, char flags);  // 14126ff30
 extern "C" char std_vector_Buy_73760(unsigned long long* a1, unsigned long long a2, void* a3);  // 141273760
 extern "C" void* std_Uninitialized_copy_0xC0(void* a1, char* a2, char* a3, char* a4);  // 141268ca0
 extern "C" void std_Uninitialized_copy_64d00(char* first, char* last, char* dest);  // 141264d00

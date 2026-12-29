@@ -29,7 +29,7 @@ static_assert(sizeof(Struct_1409b4a70_oldPair) == 0x18, "Struct_1409b4a70_oldPai
 }
 
 extern "C" void BSRecursiveLock_Lock(void* lock, unsigned int spins);  // 1401b4d80
-extern "C" long long SkyrimScript_FragmentSystem_GetOrCreatePackageFragments(void* a1, int a2, void* a3);  // 1409b5ed0
+extern "C" long long SkyrimScript_FragmentSystem_GetOrCreatePackageFragments(void* self, int key, void* slot);  // 1409b5ed0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250: MemoryManager::GetThreadScrapHeap
 struct BSStringPool__Entry;
 extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040

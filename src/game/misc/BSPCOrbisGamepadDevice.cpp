@@ -24,16 +24,16 @@ struct Struct_140e7c350_rgb {
 static_assert(sizeof(Struct_140e7c350_rgb) == 0x10, "Struct_140e7c350_rgb layout");
 }
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-extern "C" void ControlMap_SetGamePadType(void* a1, int a2);  // 140ceed20
+extern "C" void ControlMap_SetGamePadType(void* self, int keyBase);  // 140ceed20
 extern "C" void* DAT_1420ce8a8;
 extern "C" ControlMap* DAT_1431a5690;
 extern "C" __declspec(dllimport) int* _errno(void);
 extern "C" __declspec(dllimport) void _invalid_parameter_noinfo(void);
-extern "C" long long BSInputEventQueue_EnqueueThumbstickEvent(char* a1, int a2, float a3, float a4);  // 140cfb510
-extern "C" float BSGamepadDevice_NormalizeTriggerValue(void* a1, unsigned int a2, float a3);  // 140cfbd40
+extern "C" long long BSInputEventQueue_EnqueueThumbstickEvent(char* self, int a2, float a3, float a4);  // 140cfb510
+extern "C" float BSGamepadDevice_NormalizeTriggerValue(void* self, unsigned int rawValue, float deadzone);  // 140cfbd40
 extern "C" void BSInputDevice_ProcessAnalogButton(BSInputDevice* self, unsigned int key, float step, float prevVal, float curVal);  // 140d6f530
 extern "C" long long BSPCGamepadDeviceHandler_Shutdown_11fd0(BSPCGamepadDeviceHandler* self);  // 140e11fd0
-extern "C" unsigned int scePadClose(unsigned int a1);  // 140e7b0e0
+extern "C" unsigned int scePadClose(unsigned int handle);  // 140e7b0e0
 extern "C" unsigned int scePadReadState(unsigned int a1, char* a2);  // 140e7b860
 extern "C" unsigned char DAT_1420ccd50;
 extern "C" unsigned int DAT_141a40100[];
@@ -50,7 +50,7 @@ struct Block90 {
 }
 extern "C" unsigned int scePadSetVibration(unsigned int deviceHandle /* src: GUESS (medium) */, unsigned char* motorBytes /* src: GUESS (medium) */);  // 140e7be80
 extern "C" long long scePadSetLightBar(unsigned int, void*);  // 140e7bc50
-extern "C" float MapFloatRange(float a1, float a2, float a3, float a4, float a5);  // 140cfbd80
+extern "C" float MapFloatRange(float outMin, float outMax, float inMin, float inMax, float a5);  // 140cfbd80
 
 // sub_140e123f0  name: BSPCOrbisGamepadDevice::~BSPCOrbisGamepadDevice  // src: COMMONLIB (vtable slot 0x0: ~BSPCOrbisGamepadDevice() override)
 // sub_140e123f0: calls sub_140e12230(a1); if (deleteFlags & 1) sub_1415a743c(a1, 0x1f8); returns a1.

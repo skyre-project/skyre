@@ -54,9 +54,9 @@ extern "C" void* GASFnCall_dtor(char* self);  // 140cf3380
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" void GASValue_assign(unsigned char* dst, unsigned char* src);  // 140d0be80
 extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
-extern "C" GFxValueTaggedSlot* GASValue_ResolveFunctionName(char* a1, char* a2, char* a3);  // 140d0d4c0
-extern "C" void GASEnvironment_LogScriptError(char* a1, const char* a2, ...);  // 140d2b910
-extern "C" char* sub_140d0e3b0(Struct_140d0e3b0_a1* a1, GASEnvironment* a2);
+extern "C" GFxValueTaggedSlot* GASValue_ResolveFunctionName(char* self, char* valueTaggedSlot, char* environment);  // 140d0d4c0
+extern "C" void GASEnvironment_LogScriptError(char* self, const char* pfmt, ...);  // 140d2b910
+extern "C" char* sub_140d0e3b0(Struct_140d0e3b0_a1* self, GASEnvironment* environment);
 
 namespace {
 
@@ -85,27 +85,27 @@ struct GetterFrame {
 
 }  // namespace
 
-extern "C" char* sub_140d0e3b0(Struct_140d0e3b0_a1* a1, GASEnvironment* a2) {
-    unsigned char tag = a1->T;
+extern "C" char* sub_140d0e3b0(Struct_140d0e3b0_a1* self /* src: GUESS (medium) */, GASEnvironment* environment /* src: GUESS (medium) */) {
+    unsigned char tag = self->T;
     switch (tag) {
     case 6:
-        return (char*)a1->unk08;
+        return (char*)self->unk08;
     case 8: {
-        char* res = (char*)a1->unk08;
+        char* res = (char*)self->unk08;
         if (res)
             return res;
         return 0;
     }
     case 9:
-        if (a1->T == 9) {
-            Struct_140d0e3b0_scope* scope = (Struct_140d0e3b0_scope*)a2->Target;
+        if (self->T == 9) {
+            Struct_140d0e3b0_scope* scope = (Struct_140d0e3b0_scope*)environment->Target;
             if (scope) {
                 int cnt = scope->unk08 + 1;
                 GFxVal val19;
                 val19.type = 0;
                 scope->unk08 = cnt;
-                if (a1->T == 9) {
-                    Struct_140d0e3b0_inner* inner = (Struct_140d0e3b0_inner*)a1->unk08;
+                if (self->T == 9) {
+                    Struct_140d0e3b0_inner* inner = (Struct_140d0e3b0_inner*)self->unk08;
                     char* getter = (char*)inner->unk20;
                     if (getter) {
                         GFxVal val20;
@@ -116,7 +116,7 @@ extern "C" char* sub_140d0e3b0(Struct_140d0e3b0_a1* a1, GASEnvironment* a2) {
                         frame.resultVal = &val20;
                         frame.zero0 = 0;
                         frame.zero1 = 0;
-                        frame.env = a2;
+                        frame.env = environment;
                         frame.envSub = &scope->unk98;
                         frame.zero2 = 0;
                         (*(void (**)(void*, GetterFrame*, void*, void*))(*(char**)getter + 0x50))(
@@ -125,14 +125,14 @@ extern "C" char* sub_140d0e3b0(Struct_140d0e3b0_a1* a1, GASEnvironment* a2) {
                         GASValue_assign(&val19.type, &val20.type);
                         if (val20.type >= 5u)
                             GASValue_DropRefs(&val20.type);
-                        char* res = sub_140d0e3b0((Struct_140d0e3b0_a1*)(&val19), a2);
+                        char* res = sub_140d0e3b0((Struct_140d0e3b0_a1*)(&val19), environment);
                         if (val19.type >= 5u)
                             GASValue_DropRefs(&val19.type);
                         GRefCountNTSImpl_Release((char*)scope);
                         return res;
                     }
-                    if ((*(unsigned char (**)(char*))(*(char**)a2 + 8))((char*)a2))
-                        GASEnvironment_LogScriptError((char*)a2, "Error: getter method is null.");
+                    if ((*(unsigned char (**)(char*))(*(char**)environment + 8))((char*)environment))
+                        GASEnvironment_LogScriptError((char*)environment, "Error: getter method is null.");
                     if (val19.type >= 5u)
                         GASValue_DropRefs(&val19.type);
                 }
@@ -143,7 +143,7 @@ extern "C" char* sub_140d0e3b0(Struct_140d0e3b0_a1* a1, GASEnvironment* a2) {
         return 0;
     case 11: {
         RefPair rp;
-        GASValue_ResolveFunctionName((char*)a1, (char*)&rp, (char*)a2);
+        GASValue_ResolveFunctionName((char*)self, (char*)&rp, (char*)environment);
         Struct_140d0e3b0_res* res = (Struct_140d0e3b0_res*)rp.a;
         if (res) {
             unsigned char f = rp.flags;

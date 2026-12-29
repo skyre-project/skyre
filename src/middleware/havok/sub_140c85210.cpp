@@ -59,7 +59,7 @@ extern "C" __m128 DAT_1419ba670;
 extern "C" char DAT_141a1a6f0[];  // "TtCapsTriangle"
 extern "C" char DAT_1419c09c0[];
 
-extern "C" void hkpCollideTriangleUtil_setupPointTriangleDistanceCache(__m128* a1, long long a2);  // 140c93f60
+extern "C" void hkpCollideTriangleUtil_setupPointTriangleDistanceCache(__m128* vertices, long long cache);  // 140c93f60
 extern "C" void hkCollideCapsuleUtilCapsVsTri(__m128* seg, float segRadius, __m128* tri, float triRadius, float* plane,
                                               float tolerance, int edgeMode, char* out, uint8_t* feat);
 

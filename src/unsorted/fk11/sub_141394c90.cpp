@@ -16,7 +16,7 @@ struct Struct_141394c90_self {
 static_assert(sizeof(Struct_141394c90_self) == 0x18, "Struct_141394c90_self layout");
 }
 
-extern "C" void* bnet_std_Functional_ctor_8c280(void* a1, void* a2, void* a3, unsigned long long a4);  // 14138c280
+extern "C" void* bnet_std_Functional_ctor_8c280(void* self, void* lambda, void* buffer, unsigned long long room);  // 14138c280
 
 namespace {
 struct RefBlock {

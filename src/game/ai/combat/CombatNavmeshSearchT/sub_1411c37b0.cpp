@@ -67,11 +67,11 @@ struct Struct_1411c37b0_startState {
 static_assert(sizeof(Struct_1411c37b0_startState) == 0x28, "Struct_1411c37b0_startState layout");
 }
 
-extern "C" int CombatNavmeshSearchT_TestTriangleEdgeCrossing(long long param_1, unsigned short param_2, int param_3, void* param_4, void* param_5, void* param_6, char* param_7, char* param_8);  // 1411e52c0
+extern "C" int CombatNavmeshSearchT_TestTriangleEdgeCrossing(long long self, unsigned short param_2, int skipEdge, void* param_4, void* param_5, void* param_6, char* outFlag0, char* outFlag1);  // 1411e52c0
 extern "C" unsigned char BSNavmesh_GetMatchingEdge_e0100(void* d, void* o);  // 1411e0100
 extern "C" bool BSNavmesh_GetEdgeVertices_df7f0(long long self, unsigned short tri, unsigned c, void* out1, void* out2);  // 1411df7f0
 extern "C" void BSNavmeshMath_LineSegmentToLine2DIntersection_fb290(void* e0, void* e1, void* cur, void* tgt, float* t);  // 1411fb290
-extern "C" long long BSNavmesh_ComputeTriangleZForLocation(BSNavmesh* p1, unsigned short p2, float* p3, float* p4);  // 1411e3a50
+extern "C" long long BSNavmesh_ComputeTriangleZForLocation(BSNavmesh* self, unsigned short triIndex, float* query, float* outHeight);  // 1411e3a50
 
 extern "C" char DAT_141824804[];
 extern "C" char DAT_141aca4a0[];

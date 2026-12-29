@@ -25,7 +25,7 @@ struct TypedValue {
     ~TypedValue() { value = 0; }
 };
 
-extern "C" bool Script_ParseParameters(void* tv, const char* data, void* offset, TESObjectREFR* a4, TESObjectREFR* a5, void* a6, void* a7, void* outText);  // 140344ca0: evaluate string expression
+extern "C" bool Script_ParseParameters(void* tv, const char* data, void* offset, TESObjectREFR* a4, TESObjectREFR* a5, void* script, void* ctx, void* outText);  // 140344ca0: evaluate string expression
 extern "C" const char* DAT_1420abc78;
 
 extern "C" bool sub_14034c920(void* /*unused*/, const u8* data /* src: GUESS (medium) */, TESObjectREFR* scriptCtx /* src: GUESS (low) */, Opaque_14034c920_ctxB* ctxB /* src: GUESS (low) */, Script* ctxC /* src: GUESS (low) */, Opaque_14034c920_ctxD* ctxD /* src: GUESS (low) */, void* /*unused*/, u32* offset /* src: GUESS (high) */, BSString* out /* src: GUESS (medium) */) {

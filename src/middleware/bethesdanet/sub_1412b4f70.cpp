@@ -33,7 +33,7 @@ static_assert(sizeof(Struct_1412b4f70_node) == 0x18, "Struct_1412b4f70_node layo
 extern "C" __declspec(thread) int boot_tls2a08;
 
 extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned long long key);  // 140ce2570
-extern "C" char ErrorTextTable_SetText_b71d0(char* a1, int* a2, unsigned long long* a3);  // 1412b71d0
+extern "C" char ErrorTextTable_SetText_b71d0(char* self, int* code, unsigned long long* text);  // 1412b71d0
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
@@ -55,7 +55,7 @@ struct Entry {
 };
 }
 
-extern "C" const char* sub_1412b4f70(int a1) {
+extern "C" const char* sub_1412b4f70(int key /* src: GUESS (medium) */) {
     int epoch = boot_tls2a08;
     Entry* table = (Entry*)DAT_143351730;
 
@@ -421,7 +421,7 @@ extern "C" const char* sub_1412b4f70(int a1) {
     }
 
     const char* result = str_Empty_19;
-    BSCRC32_CRC_4Bytes(&hash, (unsigned int)a1);
+    BSCRC32_CRC_4Bytes(&hash, (unsigned int)key);
 
     char* buckets = (char*)((Struct_1412b4f70_DAT_143352188*)BSPlatform_GetErrorName_map)->unk1818;
     if (buckets) {
@@ -429,7 +429,7 @@ extern "C" const char* sub_1412b4f70(int a1) {
         Struct_1412b4f70_node* node = (Struct_1412b4f70_node*)(buckets + 24ULL * (hash & mask));
         if (node->unk10 != nullptr) {
             char* sentinel = (char*)((Struct_1412b4f70_DAT_143352188*)BSPlatform_GetErrorName_map)->unk10;
-            while (node->unk00 != a1) {
+            while (node->unk00 != key) {
                 node = (Struct_1412b4f70_node*)node->unk10;
                 if ((char*)node == sentinel)
                     return result;

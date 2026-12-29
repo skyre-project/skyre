@@ -198,7 +198,7 @@ struct TESModel;
 typedef void (*NodeFn)(void*, void*);
 extern "C" void* TESForm_dtor_e3350(TESForm* self);  // 1401e3350
 extern "C" void TESModel_dtor_ea9e0(TESModel* self);  // 1401ea9e0
-extern "C" long long* FreeSimpleListNodes(void* a1);  // 140309b50
+extern "C" long long* FreeSimpleListNodes(void* list);  // 140309b50
 extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_dtor();  // 140ce0f30
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c

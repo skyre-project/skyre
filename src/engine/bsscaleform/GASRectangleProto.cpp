@@ -31,14 +31,14 @@ static_assert(sizeof(Struct_140da75e0_a1) == 0x38, "Struct_140da75e0_a1 layout")
 struct Obj;
 extern "C" void* GString_ctor_fc9d0(void* self);
 extern "C" void GString_AppendString_fdd30(void* self, const char* s, long long n);
-extern "C" void* GASStringManager_CreateStringNode_0a130(void* p1, void* p2, unsigned long long p3);
+extern "C" void* GASStringManager_CreateStringNode_0a130(void* self, void* str, unsigned long long len);
 extern "C" void GASStringNode_ReleaseNode(void* o);
 extern "C" void GASValue_dtor(void* a);
 extern "C" bool GASFnCall_CheckThisPtr(GASFnCall* self, int id);
 extern "C" void GASValue_DropRefs(void* self);
 extern "C" void GASFnCall_ThisPtrError(void* a, const void* b, int aw3, int aw4);
 extern "C" long long* GASValue_ToStringImpl(void* v, void* out, GASEnvironment* ctx, int base, char noMeta);
-extern "C" void GASRectangleObject_GetProperties_a8f10(void* a1, void* a2, void* a3);
+extern "C" void GASRectangleObject_GetProperties_a8f10(void* self, void* strings, void* values);
 extern "C" void* DAT_143275ae0;
 struct Obj {
     const char* pData;

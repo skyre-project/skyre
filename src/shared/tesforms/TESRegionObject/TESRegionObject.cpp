@@ -92,7 +92,7 @@ extern "C" int DAT_1431a5414;
 extern "C" int DAT_1431a5418;
 extern "C" int DAT_1431a541c;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" Struct_140258710* TESRegionObjectList_ctor(Struct_140258710* self, bool a2);
+extern "C" Struct_140258710* TESRegionObjectList_ctor(Struct_140258710* self, bool ownsFlag);
 extern "C" void TESRegionObject_ConstrainData(void* p);  // 140258070
 extern "C" void* RTDynamicCast_a97da(void* obj, long offset, void* srcType, void* dstType, int isRef);  // 1415a97da
 namespace {
@@ -206,8 +206,8 @@ struct Struct_140258110_ch {
 };
 static_assert(sizeof(Struct_140258110_ch) == 0x10, "Struct_140258110_ch layout");
 }
-extern "C" TESRegionObject* TESRegionObject_ctor_57590(char* a1, char* a2, char* a3, short a4);
-extern "C" TESRegionObjectList* TESRegionObjectList_Copy(char* a1, char* a2);
+extern "C" TESRegionObject* TESRegionObject_ctor_57590(char* self, char* parent, char* form, short a4);
+extern "C" TESRegionObjectList* TESRegionObjectList_Copy(char* self, char* apCopyInto);
 namespace {
 
 struct ListNode {

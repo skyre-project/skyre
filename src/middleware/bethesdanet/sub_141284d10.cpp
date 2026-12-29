@@ -9,7 +9,7 @@ struct Struct_141284d10_a1 {
 };
 static_assert(sizeof(Struct_141284d10_a1) == 0x10, "Struct_141284d10_a1 layout");
 }
-extern "C" void* bnet_std_Functional_ctor_7f8c0(void* out, void* self, void* a3, unsigned long long a4);  // 14127f8c0
+extern "C" void* bnet_std_Functional_ctor_7f8c0(void* out, void* self, void* buffer, unsigned long long room);  // 14127f8c0
 
 namespace {
 struct Cleanup {
@@ -21,9 +21,9 @@ struct Cleanup {
 };
 }
 
-extern "C" void* sub_141284d10(Struct_141284d10_a1* self /* src: GUESS (medium) */, void* out /* src: GUESS (medium) */, void* a3, unsigned long long a4) {
+extern "C" void* sub_141284d10(Struct_141284d10_a1* self /* src: GUESS (medium) */, void* out /* src: GUESS (medium) */, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     Cleanup c;
-    long long* r = (long long*)bnet_std_Functional_ctor_7f8c0(&c.v, &self->unk08, a3, a4);
+    long long* r = (long long*)bnet_std_Functional_ctor_7f8c0(&c.v, &self->unk08, buffer, room);
     ((long long*)out)[0] = r[0];
     ((long long*)out)[1] = r[1];
     r[0] = 0;

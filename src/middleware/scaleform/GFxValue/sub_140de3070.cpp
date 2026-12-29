@@ -9,8 +9,8 @@ extern "C" void GASGradientBevelFilter_ctor();  // 140de3aa0
 extern "C" char DAT_141a3ad88[];
 extern "C" char DAT_141a3ae10[];
 
-extern "C" void** sub_140de3070(GASBevelFilterCtorFunction* a1, Opaque_140de3070_a2** a2) {
-    GASCFunctionObject_ctor_16080((void**)a1, (void**)a2, (void*)GASGradientBevelFilter_ctor);
+extern "C" void** sub_140de3070(GASBevelFilterCtorFunction* a1, Opaque_140de3070_a2** str /* src: GUESS (medium) */) {
+    GASCFunctionObject_ctor_16080((void**)a1, (void**)str, (void*)GASGradientBevelFilter_ctor);
     ((void**)a1)[0] = DAT_141a3ad88;
     a1->unk20 = DAT_141a3ae10;
     return (void**)a1;

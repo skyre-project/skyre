@@ -99,22 +99,22 @@ extern "C" bool bnet_Library_IsRunning();  // 1412fce70
 extern "C" Out* bnet_UserRegistry_Find(Out* out, unsigned long long key);  // 1413050d0
 extern "C" bool std_shared_ptr_ReleaseAndTest(SP* p);  // 141305bc0
 extern "C" void* bnet_Network_StartRequest(char* self, void* out, void* arg);  // 1413485b0
-extern "C" void* bnet_Mods_SetMediaOrderRequest_ctor(void* a1, void* a2, void* a3, const wchar_t* a4);  // 1413627d0
+extern "C" void* bnet_Mods_SetMediaOrderRequest_ctor(void* self, void* a2, void* mediaIds, const wchar_t* src);  // 1413627d0
 
 extern "C" unsigned int DAT_1420d5040;
 extern "C" void* (*DAT_143356368)(size_t);
 
-extern "C" char* sub_1412de700(char* object /* src: GUESS (low) */, unsigned long long a2, const char** contentIdPtr /* src: GUESS (medium) */, Obj4* a4) {
+extern "C" char* sub_1412de700(char* object /* src: GUESS (low) */, unsigned long long key /* src: GUESS (medium) */, const char** contentIdPtr /* src: GUESS (medium) */, Obj4* a4) {
     if (!bnet_Library_IsRunning()) {
         Holder h;
         bnet_MakeErrorResult_AndQueueCallback_da290(object, (void*)0x1000000000006ULL, a4->vtbl->fn3(a4, &h));
     } else {
         Holder holder;
         a4->vtbl->fn3(a4, &holder);
-        ((Struct_1412de700_ptr*)holder.ptr)->unk4B8 = a2;
+        ((Struct_1412de700_ptr*)holder.ptr)->unk4B8 = key;
 
         Out out;
-        bnet_UserRegistry_Find(&out, a2);
+        bnet_UserRegistry_Find(&out, key);
 
         if (std_shared_ptr_ReleaseAndTest(&SP(out))) {
             if (*contentIdPtr && **contentIdPtr != '\0') {

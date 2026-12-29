@@ -15,14 +15,14 @@ struct Struct_1413e18c0_a1 {
 static_assert(sizeof(Struct_1413e18c0_a1) == 0x250, "Struct_1413e18c0_a1 layout");
 }
 
-extern "C" long long bnet_CountChar(const char* a1, char a2);  // 14128ee10
+extern "C" long long bnet_CountChar(const char* str, char ch);  // 14128ee10
 extern "C" void bnet_FindChar(char* a, char* b, char* c);  // 14128ee70
 extern "C" void bnet_StrStr();  // 14128eea0
-extern "C" void* std_vector_bnet_HttpHeader_Emplace_reallocate(void** a1, long long a2);  // 1413e2410
+extern "C" void* std_vector_bnet_HttpHeader_Emplace_reallocate(void** a1, long long capacity);  // 1413e2410
 extern "C" void std_vector_Xlen_e24f0(void);  // 1413e24f0
-extern "C" void FixedVector_push_back_e2570(void* a1, const void* a2);  // 1413e2570
-extern "C" void HttpResponse_SetHeaderParseError(char* a1, const char* a2);  // 1413e1680
-extern "C" void std_Partition_by_median_guess_unchecked_bnet_HttpHeader(void* a1, void* a2, long long a3, unsigned char a4);  // 1413dfaa0
+extern "C" void FixedVector_push_back_e2570(void* self, const void* item);  // 1413e2570
+extern "C" void HttpResponse_SetHeaderParseError(char* self, const char* text);  // 1413e1680
+extern "C" void std_Partition_by_median_guess_unchecked_bnet_HttpHeader(void* a1, void* a2, long long a3, unsigned char pred);  // 1413dfaa0
 
 extern "C" char DAT_1418024a0[];
 
@@ -43,11 +43,11 @@ struct SmallVec {
 };
 }
 
-extern "C" void sub_1413e18c0(Struct_1413e18c0_a1* a1, char* a2) {
-    if (!a2)
+extern "C" void sub_1413e18c0(Struct_1413e18c0_a1* a1, char* text /* src: GUESS (medium) */) {
+    if (!text)
         return;
 
-    long long nl = bnet_CountChar(a2, '\n');
+    long long nl = bnet_CountChar(text, '\n');
     SmallVec* vec = (SmallVec*)&a1->unk228;
     char* first = vec->first;
     unsigned long long need = nl + 1;
@@ -58,7 +58,7 @@ extern "C" void sub_1413e18c0(Struct_1413e18c0_a1* a1, char* a2) {
         std_vector_bnet_HttpHeader_Emplace_reallocate((void**)vec, need);
     }
 
-    char* cur = a2;
+    char* cur = text;
     unsigned char cmp_arg = 0;
     while (1) {
         char* k_start = cur;
@@ -127,5 +127,5 @@ extern "C" void sub_1413e18c0(Struct_1413e18c0_a1* a1, char* a2) {
     if (vec->first != vec->last)
         vec->last = vec->first;
     vec->count = 0;
-    HttpResponse_SetHeaderParseError((char*)a1, a2);
+    HttpResponse_SetHeaderParseError((char*)a1, text);
 }

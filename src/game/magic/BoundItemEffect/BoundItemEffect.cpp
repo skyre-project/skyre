@@ -140,8 +140,8 @@ extern "C" long long ClearEntryArray_dd9d0(char* a);  // 1406dd9d0
 extern "C" char* ActiveEffect_QEffectSetting(char* a);  // 1405bb090
 extern "C" unsigned long long AIProcess_GetEquippedLeftHand(char* a);  // 1406eb4a0
 extern "C" unsigned long long AIProcess_GetEquippedRightHand(char* a);  // 1406eb4b0
-extern "C" unsigned long long ActorEquipManager_UnequipObject(void* param_1, Actor* param_2, long long param_3, long long param_4, unsigned param_5, long long param_6, unsigned char param_7, unsigned char param_8, unsigned char param_9, unsigned char param_10, long long param_11);  // 1406dcb00
-extern "C" void ActorEquipManager_UnequipSummonedWeapon(long long a1, Actor* a2, char* a3);  // 1406dcfc0
+extern "C" unsigned long long ActorEquipManager_UnequipObject(void* self, Actor* actor, long long item, long long list, unsigned count, long long handSlot, unsigned char queue, unsigned char force, unsigned char silent, unsigned char applyNow, long long slotToReplace);  // 1406dcb00
+extern "C" void ActorEquipManager_UnequipSummonedWeapon(long long self, Actor* a2, char* a3);  // 1406dcfc0
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" void* DAT_1431a42f8;
 namespace {
@@ -163,7 +163,7 @@ extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* 
 extern "C" void* BGSEquipSlot_GetLeftHandSlot();  // 14038fa30
 extern "C" void* BGSEquipSlot_GetRightHandSlot();  // 14038fa40
 extern "C" void* BGSEquipSlot_GetEitherHandSlot();  // 14038fa50
-extern "C" void ActorEquipManager_EquipSummonedWeapon(void* mgr, Actor* a2, void* a3, void* a4, void* a5);  // 1406dc610
+extern "C" void ActorEquipManager_EquipSummonedWeapon(void* mgr, Actor* actor, void* object, void* list, void* slotIn);  // 1406dc610
 extern "C" void sub_140726fa0(char* a, char* b);
 extern "C" void sub_140728520(char* a, void* b);
 namespace {

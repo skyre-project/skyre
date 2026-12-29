@@ -133,7 +133,7 @@ extern "C" char DAT_14331f570[];
 struct BSFadeNode;
 struct TESNPC;
 // BSFaceGenNiNode in sub_140198080: the class is taken from the objects it is assigned from or passed to; src: GUESS (confidence: medium)
-extern "C" void TESNPC_AttachHead(TESNPC* a1, void* a2, void* a3);  // 1403c3cb0
+extern "C" void TESNPC_AttachHead(TESNPC* self, void* ref, void* slot);  // 1403c3cb0
 extern "C" void Actor_CallCurrentProcess_96ba0(void* a, void* aw2);  // 140696ba0
 extern "C" void BSShaderProperty_SetFadeNodeRecurse(void* p1, BSFadeNode* p2);  // 1414e7f80
 // 1414e7f80

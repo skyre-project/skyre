@@ -40,7 +40,7 @@ static_assert(sizeof(Struct_140314630_best) == 0x30, "Struct_140314630_best layo
 
 extern "C" unsigned char TES_IsCellLoaded(TES*, TESObjectCELL* obj, unsigned char flag);  // 1401a2200
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(void* handle, void* out);  // 1402676c0
-extern "C" unsigned char TESObjectREFR_IsDragonCrashMarker(TESObjectREFR* p1);  // 1402e66e0
+extern "C" unsigned char TESObjectREFR_IsDragonCrashMarker(TESObjectREFR* self);  // 1402e66e0
 extern "C" float TESObjectREFR_GetDistanceSqFromPoint(TESObjectREFR* a, void* b);  // 1402f40e0
 extern "C" bool PlayerCharacter_IsValidMountLandingSpot(TESForm* self, void* ref, void* pos);  // 14075d8a0
 

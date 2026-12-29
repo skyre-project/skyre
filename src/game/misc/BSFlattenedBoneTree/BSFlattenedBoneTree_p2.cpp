@@ -123,7 +123,7 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memory
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0
-extern "C" char BSTScatterTable_Insert_f51b0(char* a1, unsigned long long* a2, unsigned* a3);  // 140ef51b0
+extern "C" char BSTScatterTable_Insert_f51b0(char* self, unsigned long long* key, unsigned* value);  // 140ef51b0
 extern "C" void EmptyFunction_f5710();  // 140ef5710
 extern "C" void BSFlattenedBoneTree_BoneRecord_ctor(void* self);  // 140ef5460
 extern "C" void sub_140ef5070(void* self);

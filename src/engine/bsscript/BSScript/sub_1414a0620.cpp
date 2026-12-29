@@ -14,9 +14,9 @@ struct ScriptStackFrameData;
 extern "C" char DAT_14192fba8[];
 extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" unsigned BSTSmallArray_Push_a15a0(char* a1, long long* a2);  // 1414a15a0
+extern "C" unsigned BSTSmallArray_Push_a15a0(char* self, long long* elem);  // 1414a15a0
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* alloc, unsigned cap, unsigned arg);  // 140ce0a20
-extern "C" unsigned long long BSScript_StackFrame_ctor(char* a1, char* a2, int a3);  // 14149c7d0
+extern "C" unsigned long long BSScript_StackFrame_ctor(char* self, char* owner, int count);  // 14149c7d0
 
 namespace {
 

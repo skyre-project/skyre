@@ -2,7 +2,7 @@
 // sub_14082fd88: adjustor thunk (-0x10) to scalar deleting destructor sub_14083b2b0
 #include "types/AutoRegisterCombatMagicCaster.h"
 
-extern "C" AutoRegisterCombatMagicCaster* AutoRegisterCombatMagicCaster_CombatMagicCasterWard_delete(void* a1, char a2);  // 14083b2b0
+extern "C" AutoRegisterCombatMagicCaster* AutoRegisterCombatMagicCaster_CombatMagicCasterWard_delete(void* self, char flags);  // 14083b2b0
 
 extern "C" AutoRegisterCombatMagicCaster* sub_14082fd88(char* subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
     return AutoRegisterCombatMagicCaster_CombatMagicCasterWard_delete(subobject - 0x10, deleteFlags);

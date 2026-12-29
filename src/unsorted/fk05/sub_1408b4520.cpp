@@ -68,12 +68,12 @@ struct ScrapArray;
 
 extern "C" void ActionInput_dtor_f3900(ActionInput* self);  // 1401f3900
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(void* handle, void* out);  // 1402676c0
-extern "C" unsigned int AnimationSystemUtils_UtilsClipData_dtor(void* a1);  // 140547760
+extern "C" unsigned int AnimationSystemUtils_UtilsClipData_dtor(void* self);  // 140547760
 extern "C" void* sub_1405c1270(char* a);  // csfix6: returns a pointer (table load), retail mov r8, rax
 extern "C" void* sub_1405c12a0(ActorMagicCaster* a);
-extern "C" TESActionData* CombatAnimation_Ctor2(void* a1, void* a2, void* a3);  // 14080e0f0
+extern "C" TESActionData* CombatAnimation_Ctor2(void* self, void* a2, void* a3);  // 14080e0f0
 extern "C" bool CombatAnimation_Check(char* a);  // 14080e1a0
-extern "C" char sub_14080e1d0(void* a1, void* a2, void* a3);
+extern "C" char sub_14080e1d0(void* self, void* a2, void* a3);
 extern "C" void BSTArrayBase_dtor_e0ca0(void* a1);  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100

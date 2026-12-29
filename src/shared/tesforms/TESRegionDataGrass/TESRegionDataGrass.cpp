@@ -48,7 +48,7 @@ struct GrassBase {
 };
 }
 extern "C" void TESRegionData_dtor_4fec0(void** a);  // 14024fec0
-extern "C" void TESRegionGrassObjectList_AddTailSimple(char* p1, void** p2);  // 1402547c0
+extern "C" void TESRegionGrassObjectList_AddTailSimple(char* self, void** payload);  // 1402547c0
 extern "C" void ByteSwapUInt32Pair(void* slot);  // 140253f40
 extern "C" void TESRegionGrassObjectList_Clear(void*);  // 140254b60
 extern "C" void TESRegionGrassObjectList_MergeLists(Struct_1402546b0*, float, Opaque_1402503d0_srcSub*, float);  // 140254de0

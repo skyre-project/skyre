@@ -49,10 +49,10 @@ static_assert(sizeof(Struct_140b157b0_body) == 0x128, "Struct_140b157b0_body lay
 extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);  // 140aa3c80
 extern "C" void hkRotation_set(float* out, const float* quat);  // 140aa3f40
 extern "C" void hkRotation_renormalize(void* p);  // 140aa4160
-extern "C" void hkQuaternion_set(unsigned* param_1, float* param_2);  // 140aa4730
+extern "C" void hkQuaternion_set(unsigned* self, float* rotation);  // 140aa4730
 extern "C" void hkpShapePhantom_SetTransform(char* a1, float* a2);  // 140b65e30
-extern "C" char* hkbContext_getWorld(void* a1);  // 140acae70
-extern "C" __m128* hkbContext_getWorldUpWS(void* a1);  // 140acaea0
+extern "C" char* hkbContext_getWorld(void* self);  // 140acae70
+extern "C" __m128* hkbContext_getWorldUpWS(void* self);  // 140acaea0
 extern "C" void hkpWorld_getClosestPoints(void* a1, void* a2, void* a3, void* a4);  // 140b5a190
 extern "C" float acosf_a98fa(float x);  // 1415a98fa
 

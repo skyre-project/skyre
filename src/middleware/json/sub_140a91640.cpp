@@ -26,12 +26,12 @@ struct Struct_140a91640_a1 {
 static_assert(sizeof(Struct_140a91640_a1) == 0x70, "Struct_140a91640_a1 layout");
 }
 extern "C" long long* std_string_assign_0d1b0(long long* self, const void* src, unsigned long long n);  // 14010d1b0
-extern "C" long long* std_write_82b80(long long* param_1, char* param_2);  // 140382b80
+extern "C" long long* std_write_82b80(long long* stream, char* text);  // 140382b80
 extern "C" void Json_StyledStreamWriter_writeCommentBeforeValue(void* self, long long a3);  // 140a93150
 extern "C" void* std_write_78a60(void* self, unsigned char b);  // 140a78a60
 extern "C" void std_Insert_string(void* self, const char* data, unsigned long long n);  // 140a7a870
-extern "C" void Json_StyledStreamWriter_writeValue(void* self, long long a3);  // 140a945b0
-extern "C" void Json_StyledStreamWriter_writeCommentAfterValueOnSameLine(void* self, long long a3);  // 140a929c0
+extern "C" void Json_StyledStreamWriter_writeValue(void* self, long long value);  // 140a945b0
+extern "C" void Json_StyledStreamWriter_writeCommentAfterValueOnSameLine(void* self, long long root);  // 140a929c0
 extern "C" char DAT_141b58020[];
 extern "C" char DAT_141b580c4[];
 

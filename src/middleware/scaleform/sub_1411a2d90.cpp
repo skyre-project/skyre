@@ -20,15 +20,15 @@ extern "C" char DAT_141ab8fb0[];  // clamp message
 extern "C" char DAT_141ab8fd0[];  // zero message
 extern "C" void png_warning_a16f0(void* log, const char* msg);  // 1411a16f0
 
-extern "C" void sub_1411a2d90(void* p1, Struct_1411a3740* p2, double gamma) {
-    if (p1 == 0 || p2 == 0) return;
+extern "C" void sub_1411a2d90(void* readContext /* src: GUESS (medium) */, Struct_1411a3740* p2, double gamma) {
+    if (readContext == 0 || p2 == 0) return;
     double v = gamma;
     if (gamma > DAT_141ab93f8) {
-        png_warning_a16f0(p1, str_LimitingGammaTo2147483);
+        png_warning_a16f0(readContext, str_LimitingGammaTo2147483);
         v = DAT_141ab93f8;
     }
     p2->unk08 |= 1;
     ((Struct_1411a2d90_p2*)p2)->unk2C = v;
     p2->unk140 = (int)(v * kDouble_100000 + kDouble_0p5);
-    if (v == 0.0) png_warning_a16f0(p1, str_SettingGamma0);
+    if (v == 0.0) png_warning_a16f0(readContext, str_SettingGamma0);
 }

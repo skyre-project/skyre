@@ -70,15 +70,15 @@ static_assert(sizeof(Struct_1413cb3d0_sub_e0) == 0x18, "Struct_1413cb3d0_sub_e0 
 }
 
 extern "C" void* bnet_CriticalSection_ctor(void* cs);  // 1412ed460
-extern "C" void** bnet_Operation_ctor(void** a1, void** a2);  // 141303b60
-extern "C" void* std_shared_ptr_shared_ptr_FromAt18(void* a1, void* out_sp);  // 141305a30
+extern "C" void** bnet_Operation_ctor(void** self, void** session);  // 141303b60
+extern "C" void* std_shared_ptr_shared_ptr_FromAt18(void* self, void* out_sp);  // 141305a30
 extern "C" bool bnet_SharedState_HasObject_AtOffset_0x40(char* a);  // 1413084a0
 extern "C" bool sub_141309000(char* a);
 extern "C" char* std_vector_ctor_09fe0(char* a);  // 141309fe0
 extern "C" void std_vector_dtor_0a340();  // 14130a340
-extern "C" void* bnet_AsyncOperation_ctor(void* a1);  // 1413744b0
-extern "C" void* bnet_TaskList_ctor(void* a1);  // 141382570
-extern "C" char bnet_TaskList_CancelAll(long long* a1);  // 141382c70
+extern "C" void* bnet_AsyncOperation_ctor(void* self);  // 1413744b0
+extern "C" void* bnet_TaskList_ctor(void* self);  // 141382570
+extern "C" char bnet_TaskList_CancelAll(long long* self);  // 141382c70
 extern "C" void __cdecl EHVectorConstructorIterator(
     void* ptr,
     unsigned long long size,
@@ -141,8 +141,8 @@ struct TempSharedPtr {
 
 }  // namespace
 
-extern "C" void* sub_1413cb3d0(Struct_1413cb3d0_a1* a1, SharedPtr* a2, void** a3, SharedPtr* a4) {
-    ScopedArgSharedPtr arg2_guard{a2};
+extern "C" void* sub_1413cb3d0(Struct_1413cb3d0_a1* a1, SharedPtr* pair /* src: GUESS (low) */, void** a3, SharedPtr* a4) {
+    ScopedArgSharedPtr arg2_guard{pair};
 
     bnet_TaskList_ctor(a1);
     a1->unk00 = vtbl_141ae8860;
@@ -178,12 +178,12 @@ extern "C" void* sub_1413cb3d0(Struct_1413cb3d0_a1* a1, SharedPtr* a2, void** a3
     sub_120->vtbl = vtbl_141b09ba0;
 
     SharedPtr copy_a2{nullptr, nullptr};
-    RefBlock* rep = a2->rep;
+    RefBlock* rep = pair->rep;
     if (rep) {
         _InterlockedIncrement(&rep->uses);
-        rep = a2->rep;
+        rep = pair->rep;
     }
-    copy_a2.ptr = a2->ptr;
+    copy_a2.ptr = pair->ptr;
     copy_a2.rep = rep;
     bnet_Operation_ctor(reinterpret_cast<void**>((char*)&a1->unk148), reinterpret_cast<void**>(&copy_a2));
 

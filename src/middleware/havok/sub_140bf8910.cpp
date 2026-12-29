@@ -72,11 +72,11 @@ extern "C" unsigned int DAT_14325a8e0;
 extern "C" char DAT_1419c09c0[];
 
 extern "C" void hkString_memCpy(char* a, char* b, char* c);  // 140aa5f70
-extern "C" void hkJobQueue_checkQueueAndReleaseOneWaitingThread(void* a1, int a2, void* a3);  // 140bf9e10
-extern "C" int hkJobQueue_getQueueIndexForJob(char* a1, unsigned char* a2);  // 140bf9f00
-extern "C" hkJobQueue__DynamicData* hkJobQueue_lockQueue(void* a1);  // 140bf9f60
+extern "C" void hkJobQueue_checkQueueAndReleaseOneWaitingThread(void* self, int queueIndex, void* a3);  // 140bf9e10
+extern "C" int hkJobQueue_getQueueIndexForJob(char* a1, unsigned char* job);  // 140bf9f00
+extern "C" hkJobQueue__DynamicData* hkJobQueue_lockQueue(void* queue);  // 140bf9f60
 extern "C" void hkJobQueue_unlockQueue();  // 140bf9f80
-extern "C" long long hkQueue_hkJobQueue_JobQueueEntry_setCapacity(char* a1, int a2);  // 140bfa940
+extern "C" long long hkQueue_hkJobQueue_JobQueueEntry_setCapacity(char* self, int newcap);  // 140bfa940
 
 namespace {
 struct JobItem {

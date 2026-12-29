@@ -124,16 +124,16 @@ extern "C" float sub_1403bf300(char* a, char* b);
 extern "C" bool sub_14060e990(int id);
 extern "C" unsigned long long Actor_GetActorBase(char* a);  // 14069dcd0
 extern "C" void PlayerCharacter_Show1stPerson(char* self, unsigned char b);  // 140748d10
-extern "C" unsigned char MessageBoxMenu_Create_62940(const char** p1, char** p2, bool p3, unsigned int p4, int p5, char* p6);  // 140962940
-extern "C" void RaceSexMenu_ResetPlayer3D(char* a1);  // 14096bcf0
-extern "C" void UI_PostStringMessage(void* a1, const char* a2);  // 140971fd0
+extern "C" unsigned char MessageBoxMenu_Create_62940(const char** self, char** p2, bool p3, unsigned int messageType, int p5, char* p6);  // 140962940
+extern "C" void RaceSexMenu_ResetPlayer3D(char* self);  // 14096bcf0
+extern "C" void UI_PostStringMessage(void* a1, const char* src);  // 140971fd0
 extern "C" void sub_1409720b0();
-extern "C" void* ConfirmAndNameCallback_delete(void* a1, char a2);  // 140972e50
-extern "C" void* ConfirmCloseRaceSexMenuCallback_delete(void* a1, char a2);  // 140972e80
+extern "C" void* ConfirmAndNameCallback_delete(void* self, char deleteFlags);  // 140972e50
+extern "C" void* ConfirmCloseRaceSexMenuCallback_delete(void* self, char flags);  // 140972e80
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void*** obj, unsigned int n, unsigned int a);  // 140ce09f0
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
-extern "C" void ControlMap_SetTextEntryMode(char* a1, unsigned int a2);  // 140cefd60
+extern "C" void ControlMap_SetTextEntryMode(char* self, unsigned int inc);  // 140cefd60
 extern "C" unsigned long long BSInputDeviceManager_QVkeyboard(char* a);  // 140cf98b0
 extern "C" void NiAVObject_Update(void** self, void* arg);  // 140ee0930
 extern "C" BSWin32SystemUtility* BSWin32SystemUtility_func(void);  // 141598ef0
@@ -259,9 +259,9 @@ struct Provider;
 extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
 extern "C" void BSFaceGenManager_ClearModelCache(char* self);  // 1404327b0
 extern "C" void* GFxValue_ctor_75550(char* self);  // 140575550
-extern "C" unsigned GFxValue_Release(char* a1);  // 140575960
+extern "C" unsigned GFxValue_Release(char* self);  // 140575960
 extern "C" long long AppResourceCaching_Resume(void);  // 14063bf70
-extern "C" void** RaceSexMenu_AllowHeadTracking(char* a1);  // 14096b930
+extern "C" void** RaceSexMenu_AllowHeadTracking(char* self);  // 14096b930
 extern "C" void* sub_140971640(char* a1);
 extern "C" void MemoryManager_CleanPools(char* a);  // 140cdd6b0
 extern "C" void MemoryManager_CompactCompactingStore(MemoryManager* self);  // 140cdd740
@@ -269,7 +269,7 @@ extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0
 extern "C" __m128* NiQuaternion_Conjugate(void* self, void* out);  // 140ef8b10
-extern "C" void IMenu_AdvanceMovie(char* self, double t, unsigned a3);  // 14116ee30
+extern "C" void IMenu_AdvanceMovie(char* self, double t, unsigned currentTime);  // 14116ee30
 extern "C" void FxValue_AssignAndInvokeCall(void* ctx, void* val, Provider* prov, void* unused);  // 14117a9d0
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
@@ -355,25 +355,25 @@ struct FxResponseArgs0 {
 
 }
 extern "C" void** GString_ctor_fc860(void** out, const char* str);  // 140cfc860
-extern "C" void PlayMenuAcceptSound(void* a1);  // 140991e00
-extern "C" void RaceSexMenu_ZoomPC(void* a1);  // 1409691e0
-extern "C" unsigned long long RaceSexMenu_ShowVirtualKeyboard(char* a1);  // 140969360
-extern "C" long long RaceSexMenu_ChangeName_69430(void* a1);  // 140969430
+extern "C" void PlayMenuAcceptSound(void* self);  // 140991e00
+extern "C" void RaceSexMenu_ZoomPC(void* self);  // 1409691e0
+extern "C" unsigned long long RaceSexMenu_ShowVirtualKeyboard(char* self);  // 140969360
+extern "C" long long RaceSexMenu_ChangeName_69430(void* self);  // 140969430
 extern "C" void RaceSexMenu_ChangeRace(void* a1);  // 1409694c0
 extern "C" void RaceSexMenu_ChangeSex(void* a1);  // 140969710
 extern "C" void RaceSexMenu_ChangeWeight(void* a1);  // 140969860
-extern "C" void RaceSexMenu_ChangeFaceDetails(char* a1);  // 140969af0
-extern "C" __int64 RaceSexMenu_ChangeMorph(char* a1);  // 140969b80
-extern "C" long long RaceSexMenu_ChangeDoubleMorph(char* a1);  // 140969c10
+extern "C" void RaceSexMenu_ChangeFaceDetails(char* self);  // 140969af0
+extern "C" __int64 RaceSexMenu_ChangeMorph(char* self);  // 140969b80
+extern "C" long long RaceSexMenu_ChangeDoubleMorph(char* self);  // 140969c10
 extern "C" void RaceSexMenu_ChangePreset_69d80(void* a1);  // 140969d80
 extern "C" void RaceSexMenu_ChangeHeadPreset_69ea0(void* a1);  // 140969ea0
-extern "C" void RaceSexMenu_ChangeHeadPart(char* a1);  // 140969ca0
-extern "C" void RaceSexMenu_ChangeHairColorPreset(void* a1);  // 14096a120
+extern "C" void RaceSexMenu_ChangeHeadPart(char* self);  // 140969ca0
+extern "C" void RaceSexMenu_ChangeHairColorPreset(void* self);  // 14096a120
 extern "C" void RaceSexMenu_ChangeTintingMask(void* a1);  // 14096a1e0
-extern "C" void RaceSexMenu_ChangeMask(void* a1);  // 14096a320
-extern "C" void RaceSexMenu_ChangeMaskColor(char* a1);  // 14096a390
+extern "C" void RaceSexMenu_ChangeMask(void* self);  // 14096a320
+extern "C" void RaceSexMenu_ChangeMaskColor(char* self);  // 14096a390
 extern "C" void RaceSexMenu_AcceptCallback();  // 14096a400
-extern "C" void RaceSexMenu_ConfirmDone(void* a1);  // 14096a420
+extern "C" void RaceSexMenu_ConfirmDone(void* self);  // 14096a420
 extern "C" char str_14184ce08[];
 extern "C" char str_14197eed8[];
 extern "C" char str_14197eee0[];
@@ -420,10 +420,10 @@ struct CallbackProcessor {
 
 }
 extern "C" char BSInputManager_IsGamepadConnected(void*);  // 140cf9840
-extern "C" char* Actor_GetLookingAtLocation(void* a1, float* out3);  // 140692c20
+extern "C" char* Actor_GetLookingAtLocation(void* self, float* out3);  // 140692c20
 extern "C" __m128 sincosf_a8050(float x);  // 1415a8050
 extern "C" float* NiMatrix3_times(const float* A, float* out, const float* B);  // 1401d6580
-extern "C" long long AIProcess_SetHeadtrackTarget(void* self, void* obj, float* v3);  // 140723510
+extern "C" long long AIProcess_SetHeadtrackTarget(void* self, void* obj, float* value);  // 140723510
 namespace {
 inline float F(unsigned bits) {
     float f;
@@ -519,7 +519,7 @@ struct Provider_1409694c0 {
     long long p2;
 };
 extern "C" void* AppResourceCaching_Pause();  // 14063bf40
-extern "C" void TESNPC_GenerateFlattenedHeadPartArray(TESNPC* a1, void* a2);  // 1403c39c0
+extern "C" void TESNPC_GenerateFlattenedHeadPartArray(TESNPC* self, void* a2);  // 1403c39c0
 extern "C" void RaceSexMenu_RefreshHeadParts();  // 14096ab10
 extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
 extern "C" char vtbl_14196f3b0[];
@@ -634,7 +634,7 @@ extern "C" void BipedAnim_dtor(BipedAnim* self);  // 140217d30
 extern "C" void BipedAnim_RemoveAllParts(void* self);  // 140217e30
 extern "C" void BSFaceGenNiNode_ApplyMorphToChildren(NiNode* self, unsigned int a, unsigned int b, float d);  // 14043a170
 extern "C" void BSFaceGenUtils_CopyBaseVertsToBackBuffer(BSFaceGenNiNode* param_1);  // 14043d080
-extern "C" void AIProcess_Update3DModel_Impl(AIProcess* param_1, void* param_2);  // 1406f6720
+extern "C" void AIProcess_Update3DModel_Impl(AIProcess* self, void* actor);  // 1406f6720
 extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c
 extern "C" ImageSpaceManager* DAT_1433d40a0;
 namespace {
@@ -719,7 +719,7 @@ namespace {
 struct BSStr_140969ea0;
 }
 extern "C" long long RaceSexMenu_ChangeHeadPreset_6ae30(RaceSexMenu* self, char flag, unsigned int index, unsigned int slot);  // 14096ae30
-extern "C" void UIMessageQueue_AddScaleformEvent(void* a1, void* a2);  // 14116eca0
+extern "C" void UIMessageQueue_AddScaleformEvent(void* src, void* a2);  // 14116eca0
 extern "C" char* BSInputEventPool_AddMouseEvent(void* self, int a, int b, float c, float d, float e, int f);  // 141172c40
 extern "C" void* vtbl_14197eec8[];
 extern "C" const char* DAT_1420af110;
@@ -850,9 +850,9 @@ struct Struct_14096a1e0_group {
 };
 static_assert(sizeof(Struct_14096a1e0_group) == 0x28, "Struct_14096a1e0_group layout");
 }
-extern "C" long long sub_14096c340(RaceSexMenu* a1, unsigned int a2, unsigned int a3);
+extern "C" long long sub_14096c340(RaceSexMenu* self, unsigned int a2, unsigned int a3);
 extern "C" void TESNPC_CalculateBodyTintColor(TESNPC*, void*, void*, bool, bool);  // 1403bfe40
-extern "C" long long BSFaceGenUtils_UpdateBodyTintOnActor(TESForm* a1, void* a2);  // 14043d430
+extern "C" long long BSFaceGenUtils_UpdateBodyTintOnActor(TESForm* self, void* a2);  // 14043d430
 extern "C" long long RaceSexMenu_OnTintingDataChanged(void*);  // 14096be70
 // 14096be70
 namespace {
@@ -1032,8 +1032,8 @@ struct Struct_1409713a0_cur {
 };
 static_assert(sizeof(Struct_1409713a0_cur) == 0x40, "Struct_1409713a0_cur layout");
 }
-extern "C" void* RaceSexMenu_FindNthEntryByByte_73930(TESForm* a1, int a2, int a3, int a4);  // 140973930
-extern "C" Struct_1403c86b0* TESNPC_FindTintLayerById(void* a1, unsigned short a2);
+extern "C" void* RaceSexMenu_FindNthEntryByByte_73930(TESForm* self, int slot, int byteValue, int wantedIndex);  // 140973930
+extern "C" Struct_1403c86b0* TESNPC_FindTintLayerById(void* self, unsigned short id);
 namespace {
 struct PtrArr {
     void** data;

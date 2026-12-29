@@ -28,7 +28,7 @@ static_assert(sizeof(Struct_140dbc700_arr) == 0x10, "Struct_140dbc700_arr layout
 }
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" void GRefCountCollector_323_RemoveFromRoots(GRefCountCollector_323* pool, char* e);  // 140cf6f90
-extern "C" void GASObject_ForEachChild_GC_GRefCountBaseGC_323_ReleaseFunctor(long long p1, GRefCountCollector_323* p2);  // 140d0fee0
+extern "C" void GASObject_ForEachChild_GC_GRefCountBaseGC_323_ReleaseFunctor(long long p1, GRefCountCollector_323* prcc);  // 140d0fee0
 extern "C" void GASFunctionRefBase_ForEachChild_GC_159d0(char** p, char* pool);  // 140d159d0
 
 extern "C" void sub_140dbc700(Struct_140dbc700_self* self, GRefCountCollector_323* pool) {

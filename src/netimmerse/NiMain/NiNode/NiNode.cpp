@@ -344,7 +344,7 @@ typedef void (*VfnQuery)(void*, unsigned char*, unsigned int, unsigned char*);
 extern "C" void BSCRC32_CRC_8Bytes(unsigned*, void*);  // 140ce25f0
 typedef void (*VfnA)(void*, void*);
 extern "C" void* vtbl_141a46520[];
-extern "C" long long NiSmartPointerRelease(volatile long** a1);  // 140152030
+extern "C" long long NiSmartPointerRelease(volatile long** smartPtr);  // 140152030
 extern "C" void CRT_EHVectorDestructorIterator(void*, unsigned long long, unsigned long long, void*);  // 1415a7e5c
 extern "C" void operator_delete_array_sized(void*, unsigned long long);  // 1415a7f50
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
@@ -391,14 +391,14 @@ extern "C" void sub_140f20350(NiNode*);
 extern "C" void NiCollisionData_CreateWorldVertices(void* self);  // 140f23900
 extern "C" void NiCollisionData_CreateWorldNormals();  // 140f23990
 extern "C" void NiCollisionTraversals_CreateWorldNormals(short* node /* src: GUESS (medium) */);  // 140f20540
-extern "C" long long sub_141007a40(NiObject* a1, char* a2);
+extern "C" long long sub_141007a40(NiObject* self, char* a2);
 extern "C" char* NiGeometry_BuildRenderGeometry(char* a, char b);  // 14101b070
 extern "C" BSGeometry* sub_14101b640(NiGeometry* a, char* b, void* c, unsigned int d);
 extern "C" unsigned int sub_140ee0d70(char* a, char* b);
 extern "C" void NiObjectNET_SetName(char* a, char* b);  // 140eeac80
 typedef void* VisitFn;
 extern "C" void* NiObjectNET_GetTypedExtraData(NiNode* p);  // 140fd2f90
-extern "C" void bhkWorld_DoObjectRec(long long* p1, long long p2, VisitFn cb);  // 14104d720
+extern "C" void bhkWorld_DoObjectRec(long long* node, long long ctx, VisitFn cb);  // 14104d720
 extern "C" void* DAT_1420d16f0;
 #pragma pack(push, 1)
 namespace {

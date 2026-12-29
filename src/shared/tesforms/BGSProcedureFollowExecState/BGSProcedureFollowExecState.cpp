@@ -206,7 +206,7 @@ struct SmartPtr {
 };
 
 }
-extern "C" unsigned* CreateRefHandle(unsigned* param_1, TESObjectREFR* param_2);  // 14017e640
+extern "C" unsigned* CreateRefHandle(unsigned* outHandle, TESObjectREFR* refr);  // 14017e640
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" void BGSLoadGameBuffer_LoadDataEndian(char* s, void* dst, unsigned n);  // 140637e70
 extern "C" char* PathingStreamLoadGame_ctor(char* a, char* b);  // 1407abae0
@@ -298,7 +298,7 @@ extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" float DAT_141839e64;
 extern "C" float DAT_141b5be14;
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
-extern "C" char BGSProcedureBase_MountOrDismountHorse(char** a1, char a2);  // 14045c650
+extern "C" char BGSProcedureBase_MountOrDismountHorse(char** self, char abMount);  // 14045c650
 extern "C" void BGSProcessContext_SetNodeSucceeded(char* a);  // 1404965e0
 extern "C" void BGSProcessContext_SetNodeFailed(char* a);  // 140496600
 extern "C" void* PathingRequest_ctor_e3260(void** self);  // 1404e3260
@@ -309,7 +309,7 @@ extern "C" bool Actor_IsPathingComplete(Actor* self);  // 1406a6940
 extern "C" bool Actor_IsMoving(char* self);  // 1406aefa0
 extern "C" void BSPathingGoal_SetPointToFace(void* a1, void* a2, float a3, bool a4);  // 1411cb430
 extern "C" void BSPathingRequest_SetActorAvoidanceParametersIgnoreOneActor(BSPathingRequest* self, int v);  // 1411cbef0
-extern "C" void IMovementState_GetDirectionAngles(void** a1, float* a2);  // 1411d6040
+extern "C" void IMovementState_GetDirectionAngles(void** self, float* outAngles);  // 1411d6040
 namespace {
 
 struct RefHandleGuard {

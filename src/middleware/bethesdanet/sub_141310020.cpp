@@ -21,7 +21,7 @@ struct PairRef {
 };
 }
 
-extern "C" void* sub_141310020(void** a1, void* a2, void* a3) {
+extern "C" void* sub_141310020(void** a1, void* preview /* src: GUESS (medium) */, void* callback /* src: GUESS (medium) */) {
     void* alloc = g_bnet_ModDetails_dtor_pItem(0x23040);
     PairRef v;
     v.p = 0;
@@ -34,5 +34,5 @@ extern "C" void* sub_141310020(void** a1, void* a2, void* a3) {
     void* p = a1[0];
     v.q = q;
     v.p = p;
-    return PurchasePreviewRequest_ctor(alloc, &v, a2, a3);
+    return PurchasePreviewRequest_ctor(alloc, &v, preview, callback);
 }

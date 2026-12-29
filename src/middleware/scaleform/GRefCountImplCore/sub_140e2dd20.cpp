@@ -29,9 +29,9 @@ struct Struct_140e2dd20_a1 {
 static_assert(sizeof(Struct_140e2dd20_a1) == 0xF0, "Struct_140e2dd20_a1 layout");
 }
 
-extern "C" unsigned long long GArrayPagedBase_allocatePage_2ce70(Struct_140e2ce70* a1, unsigned long long a2);
-extern "C" unsigned long long GArrayPagedBase_GRectPacker_RectType_allocatePage(unsigned long long* a1, unsigned long long a2);  // 140e2cf10
-extern "C" void GRectPacker_Pack(void* a1);  // 140e848d0
+extern "C" unsigned long long GArrayPagedBase_allocatePage_2ce70(Struct_140e2ce70* self, unsigned long long pageIndex);
+extern "C" unsigned long long GArrayPagedBase_GRectPacker_RectType_allocatePage(unsigned long long* self, unsigned long long pageIndex);  // 140e2cf10
+extern "C" void GRectPacker_Pack(void* self);  // 140e848d0
 
 namespace {
 struct Item30 {
@@ -63,10 +63,10 @@ struct PageSpan {
 
 extern "C" unsigned int sub_140e2dd20(
     Struct_140e2dd20_a1* a1,
-    Item30** a2,
+    Item30** records /* src: GUESS (low) */,
     unsigned int a3,
-    unsigned int a4,
-    unsigned int a5) {
+    unsigned int end /* src: GUESS (low) */,
+    unsigned int previousResult /* src: GUESS (low) */) {
     unsigned int i = a3;
     a1->unk68 = 0;
     a1->unk88 = 0;
@@ -74,9 +74,9 @@ extern "C" unsigned int sub_140e2dd20(
     a1->unkC8 = 0;
     a1->unkE8 = 0;
 
-    if (a3 < a4) {
+    if (a3 < end) {
         do {
-            Item30* base = *a2;
+            Item30* base = *records;
             Item30* item = &base[i];
             if (item->state == 0xFFFFFFFFu) {
                 float cx = ceilf(item->maxX);
@@ -113,7 +113,7 @@ extern "C" unsigned int sub_140e2dd20(
                 }
             }
             ++i;
-        } while (i < a4);
+        } while (i < end);
     }
 
     GRectPacker_Pack(&a1->unk50);
@@ -131,7 +131,7 @@ extern "C" unsigned int sub_140e2dd20(
                     unsigned int entryIdx = span->start + j;
                     PackedEntry** entryBlocks = (PackedEntry**)a1->unkA0;
                     PackedEntry* e = &entryBlocks[entryIdx >> 8][(uint8_t)entryIdx];
-                    Item30* item = &(*a2)[e->idx];
+                    Item30* item = &(*records)[e->idx];
 
                     float minX = item->minX;
                     float minY = item->minY;
@@ -150,7 +150,7 @@ extern "C" unsigned int sub_140e2dd20(
                     float fy = floorf(minY);
                     ++j;
                     float newMaxY = (uint32_t)(int64_t)(cy - fy) + e->y;
-                    item->page = pageIdx + a5;
+                    item->page = pageIdx + previousResult;
                     item->maxY = newMaxY;
                 } while (j < span->count);
             }
@@ -160,5 +160,5 @@ extern "C" unsigned int sub_140e2dd20(
         } while (p < numPages);
     }
 
-    return a5 + (unsigned int)numPages;
+    return previousResult + (unsigned int)numPages;
 }

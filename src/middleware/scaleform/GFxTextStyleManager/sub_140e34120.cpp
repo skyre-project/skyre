@@ -36,9 +36,9 @@ struct StateObj {
 };
 }
 
-extern "C" bool GFxCSSParser_Parse_wchar_t(StateObj* a1, long long a2, long long a3, CallbackObj* a4, OutBuf* a5);  // 140e36980
+extern "C" bool GFxCSSParser_Parse_wchar_t(StateObj* self, long long text, long long length, CallbackObj* handler, OutBuf* a5);  // 140e36980
 
-extern "C" uint8_t sub_140e34120(Opaque_140e34120_a1* a1, long long a2, s64 a3) {
+extern "C" uint8_t sub_140e34120(Opaque_140e34120_a1* a1, long long text /* src: GUESS (medium) */, s64 length /* src: GUESS (medium) */) {
     CallbackObj cb;
     OutBuf out;
     StateObj st;
@@ -57,7 +57,7 @@ extern "C" uint8_t sub_140e34120(Opaque_140e34120_a1* a1, long long a2, s64 a3) 
     st.f20 = _mm_setzero_si128();
     st.f30 = _mm_setzero_si128();
 
-    uint8_t res = GFxCSSParser_Parse_wchar_t(&st, a2, a3, &cb, &out);
+    uint8_t res = GFxCSSParser_Parse_wchar_t(&st, text, length, &cb, &out);
 
     cb.vtbl = Scaleform_vftable_with_Destruct_348a0;
     GMemoryHeap* alloc1 = GMemory_pGlobalHeap;

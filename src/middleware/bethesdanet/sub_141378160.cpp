@@ -28,8 +28,8 @@ static_assert(sizeof(Struct_141378160_a3) == 0x30, "Struct_141378160_a3 layout")
 extern "C" char DAT_141afb920[];
 extern "C" char DAT_141afb9a8[];
 
-extern "C" void bnet_PlainRequest_ctor_76e60(void* self, long long a2, long long a3);  // 141376e60
-extern "C" long long JsonWriter_ctor_07e40(void* out, void* a3);  // 141407e40
+extern "C" void bnet_PlainRequest_ctor_76e60(void* self, long long params, long long callback);  // 141376e60
+extern "C" long long JsonWriter_ctor_07e40(void* out, void* value);  // 141407e40
 extern "C" void JsonWriter_assign(void* self, long long v);  // 141378d60
 extern "C" void bnet_TextBuffers_Clear(void** self);  // 14128b600
 

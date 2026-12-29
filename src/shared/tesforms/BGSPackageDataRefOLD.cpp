@@ -76,7 +76,7 @@ struct Struct_14044dd90_form {
 };
 static_assert(sizeof(Struct_14044dd90_form) == 0x68, "Struct_14044dd90_form layout");
 }
-extern "C" unsigned* CreateRefHandle(unsigned* param_1, TESObjectREFR* param_2);  // 14017e640
+extern "C" unsigned* CreateRefHandle(unsigned* outHandle, TESObjectREFR* refr);  // 14017e640
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" unsigned int DAT_14219e55c;
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;

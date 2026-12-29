@@ -108,9 +108,9 @@ typedef uint32_t ColorBytes;
 extern "C" long long* std_string_assign_0d1b0(void* self, const void* src, unsigned long long n);  // 14010d1b0
 extern "C" unsigned long long* std_string_append_14530(void* self, const char* ptr, unsigned long long count);  // 140114530
 extern "C" unsigned long long* StringInternMap_GetOrInsert(const char* s);  // 1415c0f90
-extern "C" float* sub_1415d2c20(void* a1, void* a2, void* a3, float a4);
-extern "C" float* DrawMenuText(void* a1, void* a2, void* a3, long long a4, int a5, unsigned int a6);  // 1415d2de0
-extern "C" void sub_141610900(char* a1, ColorBytes a2);
+extern "C" float* sub_1415d2c20(void* result, void* a2, void* a3, float a4);
+extern "C" float* DrawMenuText(void* out, void* bounds, void* a3, long long a4, int a5, unsigned int a6);  // 1415d2de0
+extern "C" void sub_141610900(char* self, ColorBytes a2);
 extern "C" __m128 DAT_141b5c610;
 extern "C" __m128 DAT_141b5c5b0;
 extern "C" __m128i DAT_141b5c0d0;

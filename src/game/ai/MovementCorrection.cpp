@@ -15,8 +15,8 @@ namespace {
 extern "C" void sub_141218db0_dummy_unused(void);
 extern "C" extern float DAT_1420d4398;
 extern "C" float crt_fmodf(float a, float b);
-extern "C" void IMovementState_GetTransform(void* a1, char* a2);
-extern "C" long long IMovementState_GetDirectionVector(void* a1, void* a2, unsigned char a3);
+extern "C" void IMovementState_GetTransform(void* self, char* a2);
+extern "C" long long IMovementState_GetDirectionVector(void* self, void* a2, unsigned char a3);
 extern "C" unsigned MovementUtils_ComputeRotationBetweenDirectionVectors(float* a1, float* a2, float* a3);
 extern "C" float* NiMatrix3_times(const float* A, float* out, const float* B);
 namespace {

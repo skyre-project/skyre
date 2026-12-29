@@ -74,10 +74,10 @@ extern "C" BGSDynamicPersistenceManager* DAT_14219e5b8;
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
 extern "C" void ExtraDataList_AddLargeRefOwnerCell(char* list, TESObjectCELL* cell, int value);  // 1401631a0
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
-extern "C" unsigned BSTArray_Elem12_Append(QueuedPromoteReferencesTask* a1, char* a2);  // 1402041d0
-extern "C" __int64 QueuedPromoteReferencesTask_QueueMe(QueuedPromoteReferencesTask* a1);  // 140204250
+extern "C" unsigned BSTArray_Elem12_Append(QueuedPromoteReferencesTask* self, char* a2);  // 1402041d0
+extern "C" __int64 QueuedPromoteReferencesTask_QueueMe(QueuedPromoteReferencesTask* self);  // 140204250
 extern "C" void BSTScatterTable_Insert_93780(void* a1, unsigned int* a2, void* a3, void* a4);  // 140293780
-extern "C" TESWorldSpace* TESObjectCELL_GetWorldSpace(TESObjectCELL* a1);  // 140294230
+extern "C" TESWorldSpace* TESObjectCELL_GetWorldSpace(TESObjectCELL* self);  // 140294230
 extern "C" unsigned int TESObjectCELL_GetDataXandY(char* a, char* b, char* c);  // 1402bc660
 extern "C" TESObjectCELL* TESWorldSpace_GetSkyCell(char* self);  // 140311640
 extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned long long key);  // 140ce2570

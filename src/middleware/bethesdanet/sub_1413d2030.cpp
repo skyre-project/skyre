@@ -13,14 +13,14 @@ struct Guard {
     ~Guard() {}
 };
 }
-extern "C" void* sub_1413d2030(void* self, void* a2, char* a3) {
+extern "C" void* sub_1413d2030(void* self, void* path /* src: GUESS (medium) */, char* query /* src: GUESS (medium) */) {
     Guard g;
     g.v = 0;
-    bnet_Url_AppendSearchParams(self, a2, a3);
+    bnet_Url_AppendSearchParams(self, path, query);
     g.v = 1;
-    if (a3[0x359]) {
+    if (query[0x359]) {
         void* r8 = str_false;
-        if (a3[0x358])
+        if (query[0x358])
             r8 = str_true;
         bnet_Url_AppendParameter(self, str_download, r8);
     }

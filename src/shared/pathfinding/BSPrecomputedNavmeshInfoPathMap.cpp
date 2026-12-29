@@ -91,7 +91,7 @@ extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);
 extern "C" Struct_14036d610* BSScrapNavmeshInfoPath_ctor(char* self);
 extern "C" void BSNavmeshInfoSearch_ctor(void* self);
 extern "C" void BSNavmeshInfoSearch_dtor(void** a);
-extern "C" bool BSNavmeshInfoSearch_Pathfind(char* self, long long p2, unsigned* p3, long long p4, unsigned* p5, long long p6, char* p7, unsigned p8, char p9);
+extern "C" bool BSNavmeshInfoSearch_Pathfind(char* self, long long lockData, unsigned* start, long long startMesh, unsigned* goal, long long goalMesh, char* path, unsigned doorLockDisposition, char isReversed);
 extern "C" void BSTArray_unsigned_long_long_Assign(void* a, void* b);
 extern "C" void BSTHashMap_Insert_f1c00(void* a, void* b, unsigned* c, void* d);
 extern "C" void EmptyFunction_f1fd0(void* a, void* b);

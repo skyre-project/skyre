@@ -2,7 +2,7 @@
 // Variadic formatter wrapper: formats into a 0x2750-byte stack buffer via sub_140aa5810, then forwards to sub_140aaf830(self->+0x10, buf).
 #include "types/hkOstream.h"
 extern "C" int hkString_vsnprintf(char* buf, int n, const char* fmt, char* ap);  // 140aa5810
-extern "C" void hkOstream_write_hkStringBuf_const(void** p1, const char* p2);  // 140aaf830
+extern "C" void hkOstream_write_hkStringBuf_const(void** sb, const char* p2);  // 140aaf830
 
 extern "C" void sub_140aaf360(hkOstream* self, const char* fmt, ...) {
     char buf[0x2750];

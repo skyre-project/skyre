@@ -7,7 +7,7 @@
 #include "global_names.h"
 
 extern "C" char DAT_141a3fbb0[];
-extern "C" GFxVertexArray* GFxVertexArray_ctor_86aa0(void* a1, void* a2, unsigned int a3, unsigned int a4);  // 140e86aa0
+extern "C" GFxVertexArray* GFxVertexArray_ctor_86aa0(void* self, void* heap, unsigned int format, unsigned int count);  // 140e86aa0
 extern "C" GFxMeshSet* sub_140e63af0(GFxMeshSet* self, float screenPixelSize, float curveError, char edgeAADisabled, char optTriangles) {
     *(void**)self = GFxMeshSet_vftable;
     self->Meshes = 0;

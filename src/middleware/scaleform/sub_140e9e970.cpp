@@ -75,7 +75,7 @@ struct Struct_140e9e970_v21 {
 static_assert(sizeof(Struct_140e9e970_v21) == 0x68, "Struct_140e9e970_v21 layout");
 }
 
-extern "C" long long GFxGlyphSlotQueue_releaseSlot(char* a1, Struct_140ea0ae0* a2);  // 140ea2440
+extern "C" long long GFxGlyphSlotQueue_releaseSlot(char* self, Struct_140ea0ae0* slot);  // 140ea2440
 
 extern "C" long long sub_140e9e970(Struct_140e9e970_a1* glyphCache /* src: GUESS (medium) */, unsigned int textureIndex /* src: GUESS (medium) */, bool a3) {
     Struct_140e9e970_v4* unkAD0 = (Struct_140e9e970_v4*)&glyphCache->unkAD0;

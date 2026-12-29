@@ -32,10 +32,10 @@ struct Struct_140e7e200_ep {
 };
 static_assert(sizeof(Struct_140e7e200_ep) == 0x18, "Struct_140e7e200_ep layout");
 }
-extern "C" long long GFxFontCompactor_SerializeGlyph(void* a1, unsigned char a2);  // 140e7e310
-extern "C" long long GHashSet_UInt16_Add(void* a1, void* a2, void* a3);  // 140e7c510
+extern "C" long long GFxFontCompactor_SerializeGlyph(void* self, unsigned char a2);  // 140e7e310
+extern "C" long long GHashSet_UInt16_Add(void* self, void* heapOwner, void* key);  // 140e7c510
 
-extern "C" long long sub_140e7e200(Struct_140e7e200_a1* a1, unsigned int a2, unsigned int a3, unsigned char a4) {
+extern "C" long long sub_140e7e200(Struct_140e7e200_a1* self /* src: GUESS (medium) */, unsigned int a2, unsigned int a3, unsigned char a4) {
     long long result;
     unsigned long long n;
     unsigned long long cnt;
@@ -48,16 +48,16 @@ extern "C" long long sub_140e7e200(Struct_140e7e200_a1* a1, unsigned int a2, uns
     Struct_140e7e200_ep* ep;
     long long v15;
 
-    result = GFxFontCompactor_SerializeGlyph(a1, a4);
-    n = a1->unk98 - 1;
-    cnt = *(unsigned long long*)&a1->unk98;
+    result = GFxFontCompactor_SerializeGlyph(self, a4);
+    n = self->unk98 - 1;
+    cnt = *(unsigned long long*)&self->unk98;
     if (n < cnt) {
-        blk = ((long long**)a1->unkB0)[(n >> 6)];
+        blk = ((long long**)self->unkB0)[(n >> 6)];
         sp = (unsigned short*)(&((unsigned long long*)blk)[n & 0x3f]);
         v19 = a2;
         sp[0] = a2;
         sp[1] = a3;
-        tbl = (Struct_140e7e200_tbl*)a1->unk90;
+        tbl = (Struct_140e7e200_tbl*)self->unk90;
         if (!tbl)
             goto fail;
         k = ((unsigned char)a2 + 0x1003F * (((unsigned char*)&v19)[1] + 0x150A2C3BULL)) & tbl->unk08;
@@ -74,7 +74,7 @@ extern "C" long long sub_140e7e200(Struct_140e7e200_a1* a1, unsigned int a2, uns
         if (v15 < 0 || (result = (long long)(&((unsigned long long*)tbl)[3 * v15 + 4])) == 0) {
         fail:
             v19 = a2;
-            return GHashSet_UInt16_Add(&a1->unk90, &a1->unk90, &v19);
+            return GHashSet_UInt16_Add(&self->unk90, &self->unk90, &v19);
         }
     }
     return result;

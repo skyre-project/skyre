@@ -3,8 +3,8 @@
 #include <stdint.h>
 #include "skd_ints.h"
 
-extern "C" char* std_vector_Emplace_reallocate_ee7d0(void* a1, void* a2, const char* a3);  // 1412ee7d0
-extern "C" long long std_vector_unsigned_char_reserve(void* a1, long long a2);  // 1412f0d80
+extern "C" char* std_vector_Emplace_reallocate_ee7d0(void* self, void* place, const char* item);  // 1412ee7d0
+extern "C" long long std_vector_unsigned_char_reserve(void* a1, long long capacity);  // 1412f0d80
 extern "C" __declspec(noreturn) void std_vector_Xlen_f0e40();
 
 namespace {

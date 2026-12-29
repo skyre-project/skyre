@@ -58,7 +58,7 @@ struct Struct_14050cec0_slot {
 static_assert(sizeof(Struct_14050cec0_slot) == 0x18, "Struct_14050cec0_slot layout");
 }
 
-extern "C" void* sortLinkedListByKey(void* a1, void* a2);  // 14050cd50
+extern "C" void* sortLinkedListByKey(void* a1, void* listHead);  // 14050cd50
 extern "C" void* sub_14050ee90(void* p, void* node);
 
 extern "C" void* sub_14050cec0(Struct_14050cec0_pool* pool /* src: GUESS (low) */, Struct_14050cec0_ctx* ctx /* src: GUESS (low) */, Opaque_14050cec0_unused* unused /* src: GUESS (low) */) {

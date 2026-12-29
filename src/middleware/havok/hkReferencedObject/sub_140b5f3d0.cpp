@@ -328,7 +328,7 @@ __forceinline void lifoFree(char* ptr, int alignedSize) {
 }
 }  // namespace
 
-extern "C" void sub_140b5f3d0(hkpSimulationIsland* a1, Struct_140b5f3d0_a2* a2, Struct_140b5f3d0_a3* a3, char* a4) {
+extern "C" void sub_140b5f3d0(hkpSimulationIsland* a1, Struct_140b5f3d0_a2* world /* src: GUESS (medium) */, Struct_140b5f3d0_a3* a3, char* a4) {
     int numEntities = *(int*)((char*)a1 + offsetof(hkpSimulationIsland, entities.unk08));
     int allocSize0 = (4 * numEntities + 0x7F) & ~0x7F;
     char* buf0 = lifoAlloc(allocSize0);
@@ -359,7 +359,7 @@ extern "C" void sub_140b5f3d0(hkpSimulationIsland* a1, Struct_140b5f3d0_a2* a2, 
 
     if ((*(uint8_t*)&a1->actionListCleanupNeeded & 0xC) != 0) {
         intptr_t nComps = compSizes.size;
-        if (a2->unk155 != 0) {
+        if (world->unk155 != 0) {
             int sz = (4 * (int)nComps + 0x7F) & ~0x7F;
             int* remap = (int*)lifoAlloc(sz);
             LifoBuf lbRemap;
@@ -372,11 +372,11 @@ extern "C" void sub_140b5f3d0(hkpSimulationIsland* a1, Struct_140b5f3d0_a2* a2, 
             for (int i = 0; i < entCount; ++i) {
                 Struct_140b5f3d0_ent* ent = (Struct_140b5f3d0_ent*)((char**)(*(char**)((char*)a1 + offsetof(hkpSimulationIsland, entities.unk00))))[(size_t)i];
                 int v30 = ent->unk164;
-                if (a2->unk3E6 == (v30 >> 14))
+                if (world->unk3E6 == (v30 >> 14))
                     v30 >>= 7;
                 int v31 = ent->unk162;
                 int v33 = v30 & 0x7F;
-                if (a2->unk3E5 == (v31 >> 14))
+                if (world->unk3E5 == (v31 >> 14))
                     v31 >>= 7;
                 int v34 = v31 & 0x7F;
                 if (v34 > v33)
@@ -417,16 +417,16 @@ extern "C" void sub_140b5f3d0(hkpSimulationIsland* a1, Struct_140b5f3d0_a2* a2, 
                 weights[i] = 0;
             }
             int entCount = *(int*)((char*)a1 + offsetof(hkpSimulationIsland, entities.unk08));
-            if (a2->unk155 != 0) {
+            if (world->unk155 != 0) {
                 for (int i = 0; i < entCount; ++i) {
                     Struct_140b5f3d0_ent* ent = (Struct_140b5f3d0_ent*)((char**)(*(char**)((char*)a1 + offsetof(hkpSimulationIsland, entities.unk00))))[(size_t)i];
                     int cIdx = (*(int**)graph[0])[i];
                     int v63 = ent->unk164;
-                    if (a2->unk3E6 == (v63 >> 14))
+                    if (world->unk3E6 == (v63 >> 14))
                         v63 >>= 7;
                     int v65 = ent->unk162;
                     int v67 = v63 & 0x7F;
-                    if (a2->unk3E5 == (v65 >> 14))
+                    if (world->unk3E5 == (v65 >> 14))
                         v65 >>= 7;
                     int v68 = v65 & 0x7F;
                     if (v68 > v67)
@@ -463,7 +463,7 @@ extern "C" void sub_140b5f3d0(hkpSimulationIsland* a1, Struct_140b5f3d0_a2* a2, 
                     pAct[i] = curId;
                     if (w >= 0) {
                         for (intptr_t j = i + 1; j < nComps; ++j) {
-                            int maxW = a2->unk124;
+                            int maxW = world->unk124;
                             if (w + 10 >= maxW)
                                 break;
                             if (weights[j] >= 0 && w + weights[j] < maxW) {
@@ -481,7 +481,7 @@ extern "C" void sub_140b5f3d0(hkpSimulationIsland* a1, Struct_140b5f3d0_a2* a2, 
             lifoFree((char*)weights, sz);
         }
     } else {
-        if (a2->unk124 == 0) {
+        if (world->unk124 == 0) {
             hkString_memSet((char*)compFlags, nullptr, (char*)(uintptr_t)(unsigned int)(compSizes.size + 1));
         } else {
             intptr_t nComps = compSizes.size;
@@ -496,16 +496,16 @@ extern "C" void sub_140b5f3d0(hkpSimulationIsland* a1, Struct_140b5f3d0_a2* a2, 
                 weights[i] = 0;
             }
             int entCount = *(int*)((char*)a1 + offsetof(hkpSimulationIsland, entities.unk08));
-            if (a2->unk155 != 0) {
+            if (world->unk155 != 0) {
                 for (int i = 0; i < entCount; ++i) {
                     Struct_140b5f3d0_ent* ent = (Struct_140b5f3d0_ent*)((char**)(*(char**)((char*)a1 + offsetof(hkpSimulationIsland, entities.unk00))))[(size_t)i];
                     int cIdx = (*(int**)graph[0])[i];
                     int v63 = ent->unk164;
-                    if (a2->unk3E6 == (v63 >> 14))
+                    if (world->unk3E6 == (v63 >> 14))
                         v63 >>= 7;
                     int v65 = ent->unk162;
                     int v67 = v63 & 0x7F;
-                    if (a2->unk3E5 == (v65 >> 14))
+                    if (world->unk3E5 == (v65 >> 14))
                         v65 >>= 7;
                     int v68 = v65 & 0x7F;
                     if (v68 > v67)
@@ -542,7 +542,7 @@ extern "C" void sub_140b5f3d0(hkpSimulationIsland* a1, Struct_140b5f3d0_a2* a2, 
                     pAct[i] = curId;
                     if (w >= 0) {
                         for (intptr_t j = i + 1; j < nComps; ++j) {
-                            int maxW = a2->unk124;
+                            int maxW = world->unk124;
                             if (w + 10 >= maxW)
                                 break;
                             if (weights[j] >= 0 && w + weights[j] < maxW) {
@@ -583,7 +583,7 @@ extern "C" void sub_140b5f3d0(hkpSimulationIsland* a1, Struct_140b5f3d0_a2* a2, 
                 void** router = (void**)tls->memRouter58;
                 hkpSimulationIsland* raw = (hkpSimulationIsland*)(*(char* (**)(void**, uint64_t))(*(char**)router + 8))(router, 0xB8);
                 raw->memSizeAndFlags = 0xB8;
-                Struct_140b5f3d0_isl* isl = (Struct_140b5f3d0_isl*)hkpSimulationIsland_ctor(raw, (char*)a2);
+                Struct_140b5f3d0_isl* isl = (Struct_140b5f3d0_isl*)hkpSimulationIsland_ctor(raw, (char*)world);
                 isl->unk32 = (isl->unk32 & 0xF5u) | 5u;
                 uint8_t c1 = isl->unk31 ^ (compFlags[i] != 0 ? 4 : 0);
                 isl->unk32 = (isl->unk32 & 0xCFu) | 0x10u;
@@ -671,7 +671,7 @@ extern "C" void sub_140b5f3d0(hkpSimulationIsland* a1, Struct_140b5f3d0_a2* a2, 
             }
 
             char** actions = *(char***)((char*)a1 + offsetof(hkpSimulationIsland, actions.data));
-            char* fixedIsl = a2->unk30;
+            char* fixedIsl = world->unk30;
             intptr_t numActions = *(int*)((char*)a1 + offsetof(hkpSimulationIsland, actions.size));
             *(int*)((char*)a1 + offsetof(hkpSimulationIsland, actions.size)) = 0;
             for (intptr_t i = 0; i < numActions; ++i) {
@@ -705,7 +705,7 @@ extern "C" void sub_140b5f3d0(hkpSimulationIsland* a1, Struct_140b5f3d0_a2* a2, 
                 }
             }
 
-            sub_140b58be0((char*)a2);
+            sub_140b58be0((char*)world);
 
             char* tracks[2];
             tracks[0] = (char*)a1 + offsetof(hkpSimulationIsland, narrowphaseAgentTrack.unk00);
@@ -793,7 +793,7 @@ extern "C" void sub_140b5f3d0(hkpSimulationIsland* a1, Struct_140b5f3d0_a2* a2, 
                 }
             }
 
-            sub_140b58c20((char*)a2);
+            sub_140b58c20((char*)world);
 
             {
                 Struct_140b5f3d0_arrA* arrA = (Struct_140b5f3d0_arrA*)((char*)a1 + offsetof(hkpSimulationIsland, narrowphaseAgentTrack.unk08));

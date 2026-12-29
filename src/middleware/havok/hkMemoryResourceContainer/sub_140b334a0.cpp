@@ -11,7 +11,7 @@ extern "C" void hkOstream_dtor_aeed0(void** self);  // 140aaeed0
 extern "C" void* hkOstream_write_char_const(char* self, const char*);  // 140aaf000
 extern "C" unsigned long long hkClass_getName(char* a);  // 140ab16c0
 extern "C" int hkString_strCmp(unsigned char* a, void* b);  // 140aa58f0
-extern "C" char* hkClass_isSuperClass(char* a1, char* a2, char* a3);  // 140ab1720
+extern "C" char* hkClass_isSuperClass(char* self, char* out, char* a3);  // 140ab1720
 extern "C" char DAT_1420bce00[];
 extern "C" void* DAT_14325a898;
 

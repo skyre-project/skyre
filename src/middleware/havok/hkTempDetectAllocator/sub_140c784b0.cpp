@@ -18,20 +18,20 @@ struct Struct_140c784b0_unk00_el {
 };
 static_assert(sizeof(Struct_140c784b0_unk00_el) == 0x8, "Struct_140c784b0_unk00_el layout");
 }
-extern "C" void hkMapBase_int_int_resizeTable(Struct_140c784b0* self, long long a2, unsigned int newcap);  // 140c78c20
+extern "C" void hkMapBase_int_int_resizeTable(Struct_140c784b0* self, long long allocator, unsigned int newcap);  // 140c78c20
 
-// Hash-table insert (key a3, value a4); grows when 2*count > capacity; returns 1 if key was new.
-extern "C" unsigned int sub_140c784b0(Struct_140c784b0* self /* src: GUESS (medium) */, long long a2, unsigned int a3, unsigned int a4) {
+// Hash-table insert (key key, value a4); grows when 2*count > capacity; returns 1 if key was new.
+extern "C" unsigned int sub_140c784b0(Struct_140c784b0* self /* src: GUESS (medium) */, long long allocator /* src: GUESS (medium) */, unsigned int key /* src: GUESS (low) */, unsigned int a4) {
     unsigned int unk0C = self->unk0C;
     if ((int)((self->unk08 & 0x7fffffffu) * 2) > (int)unk0C)
-        hkMapBase_int_int_resizeTable(self, a2, 2 * unk0C + 2);
+        hkMapBase_int_int_resizeTable(self, allocator, 2 * unk0C + 2);
     int hashMask = self->unk0C;
     unsigned int result = 1;
     char* unk00 = (char*)self->unk00;
-    unsigned int slotIndex = (unsigned int)hashMask & (0x9E3779B1u * a3);
+    unsigned int slotIndex = (unsigned int)hashMask & (0x9E3779B1u * key);
     unsigned int* slot = (unsigned int*)&((Struct_140c784b0_unk00_el_b*)unk00)[(size_t)slotIndex];
     if (*slot != 0xFFFFFFFFu) {
-        while (*slot != a3) {
+        while (*slot != key) {
             slotIndex = (unsigned int)hashMask & (slotIndex + 1);
             slot = (unsigned int*)&((Struct_140c784b0_unk00_el_b*)unk00)[(size_t)slotIndex];
             if (*slot == 0xFFFFFFFFu)
@@ -41,7 +41,7 @@ extern "C" unsigned int sub_140c784b0(Struct_140c784b0* self /* src: GUESS (medi
     }
 LABEL_8:
     self->unk08 += result;
-    ((Struct_140c784b0_unk00_el_b*)unk00)[(size_t)slotIndex].unk00 = a3;
+    ((Struct_140c784b0_unk00_el_b*)unk00)[(size_t)slotIndex].unk00 = key;
     ((Struct_140c784b0_unk00_el*)self->unk00)[(size_t)slotIndex].unk04 = a4;
     return result;
 }

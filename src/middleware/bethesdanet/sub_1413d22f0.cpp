@@ -36,19 +36,19 @@ static_assert(sizeof(Struct_1413d22f0_a3) == 0x340, "Struct_1413d22f0_a3 layout"
 extern "C" void bnet_Logger_Log_bnet_BdkMemoryLogT(void* a, const char* fmt, ...);  // 1412586a0
 extern "C" void bnet_ReportLog_bdk_memory(void* a, const char* fmt, ...);  // 1412586e0
 extern "C" void FixedString_WarnUnless_5a520(void* a1, bool a2, const char* a3);  // 14125a520
-extern "C" bool bnet_Logger_GoesToReport(unsigned int a1, unsigned int a2);  // 14128c1a0
+extern "C" bool bnet_Logger_GoesToReport(unsigned int level, unsigned int a2);  // 14128c1a0
 extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
-extern "C" bool bnet_Logger_IsMuted(unsigned int a1, unsigned int a2);  // 14128c360
+extern "C" bool bnet_Logger_IsMuted(unsigned int a1, unsigned int level);  // 14128c360
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
-extern "C" unsigned long long* FixedString_ctor_34ca0(unsigned long long* a1, unsigned long long* a2);  // 141334ca0
-extern "C" char* ContentListUrl(char* a1, void* a2, unsigned int* a3);  // 1413d20b0
-extern "C" void* GetPlatformName_d2850(unsigned long long a1);  // 1413d2850
-extern "C" int crt_memcpy_s_d2bd0(void* a1, size_t a2, const void* a3, size_t a4);  // 1413d2bd0
+extern "C" unsigned long long* FixedString_ctor_34ca0(unsigned long long* self, unsigned long long* other);  // 141334ca0
+extern "C" char* ContentListUrl(char* result, void* path, unsigned int* query);  // 1413d20b0
+extern "C" void* GetPlatformName_d2850(unsigned long long platform);  // 1413d2850
+extern "C" int crt_memcpy_s_d2bd0(void* to, size_t room, const void* from, size_t size);  // 1413d2bd0
 extern "C" void bnet_Url_AppendParameter(void* a, void* unused, void* c);  // 1413e5fe0
-extern "C" void bnet_Url_AppendQuery(void* a1, char* a2, long long* a3);  // 1413e6020
-extern "C" long long ListWriter_EndList(char* a1);  // 1414061c0
+extern "C" void bnet_Url_AppendQuery(void* a1, char* text, long long* list);  // 1413e6020
+extern "C" long long ListWriter_EndList(char* self);  // 1414061c0
 extern "C" void bnet_QueryArray_Open(void* a1);  // 141406210
-extern "C" void bnet_Url_AppendListItem(void* a1, void* a2);  // 141406350
+extern "C" void bnet_Url_AppendListItem(void* target, void* text);  // 141406350
 
 extern "C" unsigned int DAT_1420d5024;
 extern "C" void* DAT_143356368;
@@ -114,25 +114,25 @@ struct FixedStr200 {
 
 }  // namespace
 
-extern "C" char* sub_1413d22f0(char* a1, void* a2, Struct_1413d22f0_a3* a3) {
+extern "C" char* sub_1413d22f0(char* a1, void* path /* src: GUESS (medium) */, Struct_1413d22f0_a3* query /* src: GUESS (medium) */) {
     RetGuard rg(a1);
-    ContentListUrl(a1, a2, (unsigned int*)a3);
+    ContentListUrl(a1, path, (unsigned int*)query);
     rg.flag = 1;
 
-    if (a3->unk1C0) {
-        TempStr ts((unsigned long long*)&a3->unk160);
+    if (query->unk1C0) {
+        TempStr ts((unsigned long long*)&query->unk160);
         char* val = ts.inline_buf;
         if (ts.q[2] != ts.q[0])
             val = (char*)ts.q[0];
         bnet_Url_AppendParameter(a1, "content_type", val);
     }
 
-    if (a3->unk2A0) {
+    if (query->unk2A0) {
         FixedStr200 fs;
         fs.len = 0;
         fs.buf[0] = 0;
-        size_t n = *(size_t*)&a3->unk1D0;
-        const char* src = (char*)&a3->unk1D8;
+        size_t n = *(size_t*)&query->unk1D0;
+        const char* src = (char*)&query->unk1D8;
         if (src) {
             if (n) {
                 FixedString_WarnUnless_5a520(&fs, true, "Source is bigger than available space on buffer");
@@ -162,23 +162,23 @@ extern "C" char* sub_1413d22f0(char* a1, void* a2, Struct_1413d22f0_a3* a3) {
         bnet_Url_AppendParameter(a1, "text", fs.buf);
     }
 
-    if (a3->unk2A9) {
+    if (query->unk2A9) {
         const char* mp = "false";
-        if (a3->unk2A8)
+        if (query->unk2A8)
             mp = "true";
         bnet_Url_AppendParameter(a1, "marketplace", (void*)mp);
     }
 
-    if (a3->unk2C8) {
+    if (query->unk2C8) {
         JsonArrBuilder jb;
-        unsigned long long* p = (unsigned long long*)a3->unk2B0;
+        unsigned long long* p = (unsigned long long*)query->unk2B0;
         unsigned long long* cur = p;
         unsigned long long* end;
-        if (p == (unsigned long long*)a3->unk2B8) {
-            cur = (unsigned long long*)&a3->unk2D0;
-            end = &((unsigned long long*)a3)[a3->unk2C8 + 0x5aULL];
+        if (p == (unsigned long long*)query->unk2B8) {
+            cur = (unsigned long long*)&query->unk2D0;
+            end = &((unsigned long long*)query)[query->unk2C8 + 0x5aULL];
         } else {
-            end = p + a3->unk2C8;
+            end = p + query->unk2C8;
         }
         size_t idx = 0;
         size_t count = ((uintptr_t)end - (uintptr_t)cur + 7) >> 3;
@@ -196,16 +196,16 @@ extern "C" char* sub_1413d22f0(char* a1, void* a2, Struct_1413d22f0_a3* a3) {
         bnet_Url_AppendQuery(a1, "hardware_platforms", &jb.ptr);
     }
 
-    if (a3->unk330) {
+    if (query->unk330) {
         JsonArrBuilder jb;
-        unsigned long long* p = (unsigned long long*)a3->unk318;
+        unsigned long long* p = (unsigned long long*)query->unk318;
         unsigned long long* cur = p;
         unsigned long long* end;
-        if (p == (unsigned long long*)a3->unk320) {
-            cur = (unsigned long long*)&a3->unk338;
-            end = &((unsigned long long*)a3)[a3->unk330 + 0x67ULL];
+        if (p == (unsigned long long*)query->unk320) {
+            cur = (unsigned long long*)&query->unk338;
+            end = &((unsigned long long*)query)[query->unk330 + 0x67ULL];
         } else {
-            end = p + a3->unk330;
+            end = p + query->unk330;
         }
         for (; cur != end; ++cur) {
             const char* s;

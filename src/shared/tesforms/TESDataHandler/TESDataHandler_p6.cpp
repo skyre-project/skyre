@@ -590,21 +590,21 @@ __forceinline bool LoadByType(TESDataHandler* handler, TESFile* file, unsigned t
 }
 extern "C" void TES_ClearAllCells(TES* tes, char a2, char a3);  // 1401a18f0
 extern "C" void TES_InitVars(TES* tes);  // 1401a0130
-extern "C" void TESFile_LoadTESInfo(TESFile* file, char a2);  // 1401caf90
+extern "C" void TESFile_LoadTESInfo(TESFile* file, char original);  // 1401caf90
 extern "C" void TESFile_GenIndexTable(TESFile* file, void* files, char a3);  // 1401cbaf0
 extern "C" char TESFile_GetChecked(TESFile* file);  // 1401ce510
 extern "C" void TESFile_MastersChanged(TESFile* file);  // 1401cc400
 extern "C" void TESDataHandler_AddCompiledFile(TESDataHandler* self, TESFile* file);  // 1401bdb30
 extern "C" char BSGameDataSystemUtility_IsCCFile(const char* fileName);  // 14159a0a0
 extern "C" void TESDataHandler_RegisterBaseArchivesForFile(const char* fileName);  // 1401c4cb0
-extern "C" char TESFile_OpenTES_ca460(TESFile* file, int a2, char a3);  // 1401ca460
+extern "C" char TESFile_OpenTES_ca460(TESFile* file, int mode, char forceWrite);  // 1401ca460
 extern "C" void TESDataHandler_GenerateDefaultObjects(TESDataHandler* self);  // 1401b72e0
 extern "C" void TESDataHandler_SetMasterFileLargeBuffer(TESDataHandler* self, unsigned int unk);  // 1401c21e0
 extern "C" char TESFile_IsCompiledFile(TESFile* file);  // 1401cc700
 extern "C" void LoadHandler_TESDataHandler_ConstructObjectList(TESDataHandler* self, TESFile* file, char isFirst);  // 1401c0c70
 extern "C" void TESDataHandler_InitAllForms(TESDataHandler* self);  // 1401c3690
 extern "C" TESForm* TES_GetNavMeshInfoMap(TES* tes);  // 1401a9290
-extern "C" void PrecomputedNavmeshInfoPathMap_PrecomputePathsFromRoadMarkers(void* a1);  // 1404c83b0
+extern "C" void PrecomputedNavmeshInfoPathMap_PrecomputePathsFromRoadMarkers(void* self);  // 1404c83b0
 extern "C" char TESFile_SetDependenciesChecked(TESFile* file);  // 1401cc550
 extern "C" TESDataHandler* DAT_14219ded8;
 extern "C" int DAT_1421a36bc;

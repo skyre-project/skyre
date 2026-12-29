@@ -5,9 +5,9 @@
 extern "C" char DAT_141805898[];
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" _A0x3f954fdf__GetArmorInSlotFunctor* sub_140240620(_A0x3f954fdf__GetArmorInSlotFunctor* self, char a2) {
+extern "C" _A0x3f954fdf__GetArmorInSlotFunctor* sub_140240620(_A0x3f954fdf__GetArmorInSlotFunctor* self, char flags /* src: GUESS (medium) */) {
     *(void**)self = InventoryChanges_IItemChangeVisitor_vftable;
-    if ((a2 & 1) != 0)
+    if ((flags & 1) != 0)
         ((void (*)(void*, unsigned int))operator_delete_sized)(self, 0x18);
     return self;
 }

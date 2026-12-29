@@ -15,7 +15,7 @@ struct Mat4x4 {
 };
 }
 
-extern "C" void sub_140aa82f0(const __m128* a1, __m128* a2) {
+extern "C" void sub_140aa82f0(const __m128* a1, __m128* transform /* src: GUESS (medium) */) {
     Mat3x4 scaleMat;
     Mat3x4 prodMat;
     Mat4x4 fullMat;
@@ -41,5 +41,5 @@ extern "C" void sub_140aa82f0(const __m128* a1, __m128* a2) {
     fullMat.r[3] = a1[0];
     fullMat.r[1] = r1;
 
-    hkMatrix4_get_a4580(&fullMat, a2);
+    hkMatrix4_get_a4580(&fullMat, transform);
 }

@@ -32,7 +32,7 @@ struct Struct_14120b910_obj {
 static_assert(sizeof(Struct_14120b910_obj) == 0x8, "Struct_14120b910_obj layout");
 }
 
-extern "C" bool CombatNavmeshSearch_WalkStraightAcrossNavmesh(void* a1, void* a2, void* a3, void* a4);  // 14120c9e0
+extern "C" bool CombatNavmeshSearch_WalkStraightAcrossNavmesh(void* way, void* unused, void* walker, void* end);  // 14120c9e0
 
 namespace {
 

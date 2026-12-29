@@ -43,8 +43,8 @@ struct Struct_14120aff0_start {
 };
 static_assert(sizeof(Struct_14120aff0_start) == 0x28, "Struct_14120aff0_start layout");
 }
-extern "C" long long CombatNavmeshSearch_WalkStraightAcrossNavmesh(long long** a1, long long a2, unsigned char* a3, long long* a4);
-extern "C" long long CheckArcAgainstNavMesh_0d640(void* p, void* a2, void* a3, void* a4, void* a5);
+extern "C" long long CombatNavmeshSearch_WalkStraightAcrossNavmesh(long long** way, long long unused, unsigned char* walker, long long* end);
+extern "C" long long CheckArcAgainstNavMesh_0d640(void* p, void* startLoc, void* startPos, void* dirVec, void* outLoc);
 // 14120d640
 namespace {
 struct Span {
@@ -152,10 +152,10 @@ bool PathSmootherActorWidthCast::DoubleCheckArcAgainstNavMesh(void* start__p, vo
 // sub_14120afc0  name: PathSmootherActorWidthCast::CheckArcAgainstNavMesh  // src: FO4_PDB (PathSmootherActorWidthCast::CheckArcAgainstNavMesh, exact hash of the masked bytes, unique on both sides)
 // fwdwidth fix: retail forwards rdx/r8/r9 (64-bit shuffle) untouched (no 32-bit op) into sub_14120d640 (mov rbx,rdx -> [rbx]; movss [rdi=r8]; [r9+0x10]), which uses it as a 64-bit pointer -- widened from int.
 // sub_14120afc0: spills rcx to a stack local and forwards its address with the remaining args to sub_14120d640
-long long PathSmootherActorWidthCast::CheckArcAgainstNavMesh(void* navMesh__p, float* startPos /* src: GUESS (medium) */, float* endPos /* src: GUESS (medium) */, long long a5) {
+long long PathSmootherActorWidthCast::CheckArcAgainstNavMesh(void* navMesh__p, float* startPos /* src: GUESS (medium) */, float* endPos /* src: GUESS (medium) */, long long outLoc /* src: GUESS (medium) */) {
     SKD_FN(14120afc0);
     s64 value /* src: GUESS (low) */ = (s64)this;
     Opaque_14120afc0_a2* navMesh /* src: GUESS (medium) */ = (Opaque_14120afc0_a2*)navMesh__p;
     s64 spill = value;  // src: GUESS (high) spilled copy whose address is forwarded
-    return ((long long (*)(void* p, void* a2, float* a3, float* a4, long long a5))CheckArcAgainstNavMesh_0d640)(&spill, navMesh, startPos, endPos, a5);
+    return ((long long (*)(void* p, void* a2, float* a3, float* a4, long long outLoc))CheckArcAgainstNavMesh_0d640)(&spill, navMesh, startPos, endPos, outLoc);
 }

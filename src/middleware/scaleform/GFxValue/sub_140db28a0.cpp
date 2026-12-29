@@ -36,7 +36,7 @@ struct Obj {
     int rc;
 };
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
-extern "C" long long* GASString_ToUpper(char*** a1, long long* a2);  // 140d0ac90
+extern "C" long long* GASString_ToUpper(char*** self, long long* out);  // 140d0ac90
 extern "C" bool GASFnCall_CheckThisPtr(GASFnCall* self, int id);  // 140d0c840
 extern "C" void GASValue_DropRefs(GASValue* self);
 extern "C" void GASFnCall_ThisPtrError(char* a, char* b);  // 140d0dd80

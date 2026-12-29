@@ -91,7 +91,7 @@ struct Struct_140882fb0_tbl {
 }
 extern "C" void** ByteBuffer_ReserveAdvance(void** self, void** out, unsigned n);  // 14055f110
 extern "C" char BSTHashMap_Insert_644c0(void* a1, unsigned long long* a2, unsigned* a3);  // 1405644c0
-extern "C" char CombatTargetLocationSearchResult_GetResult(char* a1, char** a2);  // 14085a890
+extern "C" char CombatTargetLocationSearchResult_GetResult(char* self, char** outRef);  // 14085a890
 extern "C" bool CombatBehavior_CheckTargetChanged();  // 14086d700
 extern "C" void CombatBehaviorThread_Ascend(char* a);  // 140872fa0
 extern "C" void CombatBehaviorThread_SetStatus(char* a, char* b);  // 1408732d0

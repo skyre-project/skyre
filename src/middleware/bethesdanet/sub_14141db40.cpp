@@ -12,13 +12,13 @@ static_assert(sizeof(Struct_14141db40_self) == 0x20, "Struct_14141db40_self layo
 }
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" void* sub_14141db40(Struct_14141db40_self* self, char a2) {
+extern "C" void* sub_14141db40(Struct_14141db40_self* self, char flags /* src: GUESS (medium) */) {
     try {
         void (*f)(void*) = *(void (**)(void*))self->unk18;
         if (f)
             f(self->unk10);
         self->unk10 = 0;
-        if (a2 & 1)
+        if (flags & 1)
             ((void (*)(void*, int))operator_delete_sized)(self, 0x20);
     } catch (...) {
         throw;

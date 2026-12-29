@@ -100,7 +100,7 @@ struct BSTEventSource;
 struct TargetEntry;
 struct TrapEntry;
 extern "C" long long BSPrecisionTimer_GetTimer();  // 140ce43d0
-extern "C" void TrapTargetEntry_CalculateTrapPositionAndVelocity(TargetEntry* a1, TrapEntry* a2, __m128* a3, __m128* a4);  // 1404062b0
+extern "C" void TrapTargetEntry_CalculateTrapPositionAndVelocity(TargetEntry* a1, TrapEntry* a2, __m128* arkVelocity, __m128* arkPosition);  // 1404062b0
 extern "C" int BSTEventSource_TESTrapHitEvent_SendEvent(BSTEventSource* self, void* callbackArg);  // 140409000
 extern "C" char DAT_1420ccad8[];
 extern "C" char DAT_14209e468[];

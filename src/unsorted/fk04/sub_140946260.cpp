@@ -62,7 +62,7 @@ struct IAllocatorFunctor {
 };
 }  // namespace
 
-extern "C" int InventoryEntryData_GetSoulLevel(InventoryEntryData* a1);  // 140228bc0
+extern "C" int InventoryEntryData_GetSoulLevel(InventoryEntryData* self);  // 140228bc0
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg) throw(...);  // 140ce0a20
 
 extern "C" void sub_140946260(Struct_140946260_a1* source /* src: GUESS (low) */, Struct_140946260_a2* output /* src: GUESS (low) */) throw(...) {

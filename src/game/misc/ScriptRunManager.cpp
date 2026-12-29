@@ -47,7 +47,7 @@ struct MemoryManager;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" void operator_delete_sized(void* block, unsigned int size);
-extern "C" char ScriptRunner_Run(void* self, Script* a2, __int64 a3, __int64 a4, __int64 a5, char a6, char a7, char a8, float a9);
+extern "C" char ScriptRunner_Run(void* self, Script* script, __int64 a3, __int64 a4, __int64 a5, char a6, char a7, char a8, float a9);
 // 140385b40
 namespace {
 __forceinline void zero_obj(Struct_140386f20_zero_obj_p* p) {
@@ -66,7 +66,7 @@ __forceinline void zero_obj(Struct_140386f20_zero_obj_p* p) {
     p->unk5C = 0;
 }
 }
-extern "C" void ScriptRunner_InitActionList(Struct_140385e90* self, Script* a2, __int64 a3, __int64 a4);
+extern "C" void ScriptRunner_InitActionList(Struct_140385e90* self, Script* script, __int64 a3, __int64 a4);
 namespace {
 __forceinline void init_obj(char* obj_mem /* src: GUESS (medium) */) {
     *(unsigned long long*)(obj_mem + 0x2c) = 0;

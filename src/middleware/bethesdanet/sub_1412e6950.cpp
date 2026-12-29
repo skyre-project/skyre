@@ -58,7 +58,7 @@ extern "C" long long bnet_Mods_ContentSearchRequest_ctor(void* a, SP* b, long lo
 extern "C" void bnet_DeleteObject_d7800(long long a);  // 1412d7800
 extern "C" void* (*DAT_143356368)(unsigned long long);
 
-extern "C" long long sub_1412e6950(long long a1, long long a2, long long a3, char** a4) {
+extern "C" long long sub_1412e6950(long long a1, long long key /* src: GUESS (medium) */, long long filter /* src: GUESS (medium) */, char** a4) {
     if (!bnet_Library_IsRunning(a1)) {
         Holder holder;
         void* r = (*(void* (**)(void*, Holder*))(*a4 + 0x18))(a4, &holder);
@@ -66,9 +66,9 @@ extern "C" long long sub_1412e6950(long long a1, long long a2, long long a3, cha
     } else {
         Holder holder;
         (*(void (**)(void*, Holder*))(*a4 + 0x18))(a4, &holder);
-        ((Struct_1412e6950_h*)holder.h)->unk4C0 = a2;
+        ((Struct_1412e6950_h*)holder.h)->unk4C0 = key;
         SP v19;
-        bnet_UserRegistry_Find(&v19, a2);
+        bnet_UserRegistry_Find(&v19, key);
         SP v23 = {0, 0};
         if (v19.c)
             _InterlockedIncrement(v19.c + 2);
@@ -81,7 +81,7 @@ extern "C" long long sub_1412e6950(long long a1, long long a2, long long a3, cha
             v20 = v19;
             {
                 Holder v21;
-                v21.h = bnet_Mods_ContentSearchRequest_ctor(v12, &v20, a3, &holder);
+                v21.h = bnet_Mods_ContentSearchRequest_ctor(v12, &v20, filter, &holder);
                 v21.rel = bnet_DeleteObject_d7800;
                 Struct_1412e6950_v14* globalContext = (Struct_1412e6950_v14*)bnet_GetGlobalContext();
                 bnet_Network_StartRequest(globalContext->unk1A70, a1, &v21);

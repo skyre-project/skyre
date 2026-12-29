@@ -211,31 +211,31 @@ extern "C" void* vtbl_141a98dd0[];
 extern "C" void* vtbl_141a98db8[];
 extern "C" __declspec(thread) int boot_tls2a08;
 
-extern "C" int hkgpMesh_countParts(hkgpMesh* a1);
+extern "C" int hkgpMesh_countParts(hkgpMesh* self);
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
 extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);  // 140aa3c80
 extern "C" void hkMapBase_unsigned_long_long_unsigned_long_long_reserve(void* m, void* alloc, int count);  // 140aa6d10
 extern "C" unsigned long long hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(void* m, unsigned long long key, unsigned long long defVal);  // 140aa6960
-extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* p2, unsigned long long key, unsigned long long val);  // 140aa6a60
+extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* alloc, unsigned long long key, unsigned long long val);  // 140aa6a60
 extern "C" int hkMapBase_unsigned_long_long_unsigned_long_long_remove_ByKey(char* self, unsigned long long key);  // 140aa6bb0
 extern "C" void hkMapBase_clearAndDeallocate_a66b0(unsigned long long* arr, Alloc140aa66b0* alloc);
 extern "C" void hkMapBase_dtor(void* m);  // 140aa6510
 extern "C" void* hkgpMesh_ctor(void* a1);  // 14113fef0
 extern "C" Struct_141152400* hkgpAbstractMeshDefinitions_List_allocate_520d0(void* self, void* src);  // 1411520d0
-extern "C" long long hkgpAbstractMeshDefinitions_List_allocate_52240(char* a1, char* a2);  // 141152240
-extern "C" void hkgpMesh_computeVertexNormals(void* a1);  // 141146490
+extern "C" long long hkgpAbstractMeshDefinitions_List_allocate_52240(char* self, char* initialValue);  // 141152240
+extern "C" void hkgpMesh_computeVertexNormals(void* self);  // 141146490
 extern "C" void hkgpMesh_buildTriangleTree(char* a1, float a2);  // 141143cd0
-extern "C" bool hkgpMesh_isClosedManifold(void* a1);  // 141140160
+extern "C" bool hkgpMesh_isClosedManifold(void* self);  // 141140160
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
-extern "C" void hkgpMesh_locate(void* a1, void* a2, void* a3, bool a4);  // 141142d30
-extern "C" void hkAabbTree_hkAabbTreeData_hkAabbTreeAabb_u32_queryTreeTree(void* a1, void* a2, void* a3);  // 14113f420
+extern "C" void hkgpMesh_locate(void* mesh, void* point, void* location, bool useTree);  // 141142d30
+extern "C" void hkAabbTree_hkAabbTreeData_hkAabbTreeAabb_u32_queryTreeTree(void* treeA, void* treeB, void* collector);  // 14113f420
 extern "C" int hkGeometryProcessing_checkTrianglesIntersection(__m128* a1, __m128* a2);  // 141120070
 extern "C" char hkgpMesh_rebuildConvexHull(char* a1);  // 141143b80
 extern "C" float hkgpMesh_getConvexHullVolume(char* a1);  // 141143390
 extern "C" void hkgpMesh_copyFrom(void* a1, void* a2);  // 1411437e0
-extern "C" void hkAlgorithm_quickSortRecursive_50530(void* a1, int a2, int a3, unsigned char a4);  // 141150530
-extern "C" void hkgpMesh_simplify(void* a1, void* a2);  // 141142140
+extern "C" void hkAlgorithm_quickSortRecursive_50530(void* arr, int low, int high, unsigned char flag);  // 141150530
+extern "C" void hkgpMesh_simplify(void* self, void* tolerances);  // 141142140
 
 extern "C" int sub_141140bb0(hkgpMesh* a1, ArrData* sets /* name src: FO4_PDB */, bool doSimplify /* name src: FO4_PDB */, bool doConvexHulls /* name src: FO4_PDB */, bool sort /* name src: FO4_PDB */, int hollowPolicy /* name src: FO4_PDB */) {
     int count = hkgpMesh_countParts(a1);

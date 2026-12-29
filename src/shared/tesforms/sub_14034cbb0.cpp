@@ -70,14 +70,14 @@ struct BSStr {
 
 typedef BSStr BSString;
 
-extern "C" int TESDescription_GetDescription(TESDescription* a1, void* a2, void* a3, int a4);  // 1401e1380
+extern "C" int TESDescription_GetDescription(TESDescription* self, void* outStr, void* form, int subRecordType);  // 1401e1380
 extern "C" char* SkipIDTagPrefix(void* p);  // 14020d100
 extern "C" bool BGSMessage_IsValidMessageText(const char* a1);  // 140324370
 extern "C" bool Script_ParseParameters(void* params, const char* data, void* off, TESObjectREFR* a4, TESObjectREFR* a5, void* script, void* ctx, void*);  // 140344ca0
-extern "C" bool Script_BuildMessageBoxStringFromParameters(void* /*unused*/, const void* data, TESObjectREFR* a3, TESObjectREFR* a4, Script* a5, ScriptLocals* a6, void* /*unused*/, void* offset, const char* fmt, void* out);  // 14034c7c0
+extern "C" bool Script_BuildMessageBoxStringFromParameters(void* /*unused*/, const void* data, TESObjectREFR* reference, TESObjectREFR* secondRef, Script* scriptObj, ScriptLocals* locals, void* /*unused*/, void* offset, const char* fmt, void* out);  // 14034c7c0
 extern "C" void SetGlobal_4cba0(unsigned char a);  // 14034cba0
-extern "C" bool TESCondition_IsTrue_a6e20(void* p1, void* p2, void* p3);  // 1404a6e20
-extern "C" unsigned char MessageBoxMenu_Create_625f0(long long param_1, long long param_2, unsigned char param_3, unsigned param_4, unsigned param_5, long long param_6, ...);  // 1409625f0
+extern "C" bool TESCondition_IsTrue_a6e20(void* self, void* p2, void* p3);  // 1404a6e20
+extern "C" unsigned char MessageBoxMenu_Create_625f0(long long self, long long callback, unsigned char isBlocking, unsigned messageType, unsigned messageCode, long long buttonList, ...);  // 1409625f0
 extern "C" void SendHUDMessage_ShowHUDMessage(const char* text, void* ctx, bool dedupe);  // 140991a30
 
 // locals: src: GUESS (confidence: medium) (named from their use)

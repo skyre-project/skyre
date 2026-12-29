@@ -24,7 +24,7 @@ extern "C" char* GASPointObject_ctor_ae910(char* obj, char* ctx);  // 140dae910
 extern "C" void GFxObject_GetPointProperties_aefc0(char* ctx, char* node, double* out);  // 140daefc0
 extern "C" void GASPointObject_SetProperties_af960(char* obj, char* ctx, double* v);  // 140daf960
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
-extern "C" void* GASValue_ctor_0b700(char* p1, char* p2);  // 140d0b700
+extern "C" void* GASValue_ctor_0b700(char* dst, char* src);  // 140d0b700
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" void GASValue_SetAsObject(char* var, char* obj);  // 140d0d6d0
 extern "C" double GASValue_ToNumber(Val* v, char* env);  // 140d0e090

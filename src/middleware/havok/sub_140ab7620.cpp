@@ -13,7 +13,7 @@ struct Struct_140ab7620_obj {
 static_assert(sizeof(Struct_140ab7620_obj) == 0x14, "Struct_140ab7620_obj layout");
 }
 extern "C" unsigned int sub_140ab2590(char* a);
-extern "C" void hkClassEnum_writeSignature(void* a1, char* obj);  // 140ab7660
+extern "C" void hkClassEnum_writeSignature(void* self, char* obj);  // 140ab7660
 extern "C" char DAT_1419bf5a8[];
 
 struct Opaque_140ab7620_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)

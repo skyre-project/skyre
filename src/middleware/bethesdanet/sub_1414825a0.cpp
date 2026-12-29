@@ -2,8 +2,8 @@
 // sub_1414825a0: if (flags & 1) free-style call sub_1415a743c(this, 16); return this
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" void* sub_1414825a0(void* a1, char a2) {
-    if ((a2 & 1) != 0)
-        ((void (*)(void*, int))operator_delete_sized)(a1, 16);
-    return a1;
+extern "C" void* sub_1414825a0(void* self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
+    if ((flags & 1) != 0)
+        ((void (*)(void*, int))operator_delete_sized)(self, 16);
+    return self;
 }

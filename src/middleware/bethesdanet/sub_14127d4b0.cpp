@@ -39,6 +39,7 @@ struct Guard17 {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_14127d4b0(Struct_14127d4b0_a1* self /* src: GUESS (medium) */, unsigned long long* download /* src: GUESS (medium) */) {
     Frame f;
     f.v12 = 0xFFFFFFFFFFFFFFFEull;
@@ -47,9 +48,9 @@ extern "C" void* sub_14127d4b0(Struct_14127d4b0_a1* self /* src: GUESS (medium) 
     if (unk48)
         f.v11 = (*(void* (**)(void*, void*))(*(char**)unk48))(unk48, f.v10);
     unsigned long long content = download[1];
-    void* v5 = (void*)download[3];
-    ((void (*)(void*, void*, void*))BSPlatform_LogOperationResult_Stripped)((void*)download[0], v5, download + 4);
-    unsigned int status = BSPlatform_GetBNetResultFromError(v5);
+    void* key = (void*)download[3];
+    ((void (*)(void*, void*, void*))BSPlatform_LogOperationResult_Stripped)((void*)download[0], key, download + 4);
+    unsigned int status = BSPlatform_GetBNetResultFromError(key);
     if (status || !content) {
         __m128i z = _mm_setzero_si128();
         std_function_call_827c0(f.v10, status, &z);

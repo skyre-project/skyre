@@ -27,7 +27,7 @@ extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" void* vtbl_141a4e6d8[];
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" unsigned int NiPointLight_CopyMembers(NiPointLight* a1, char* a2, void* a3);  // 140efe1a0
+extern "C" unsigned int NiPointLight_CopyMembers(NiPointLight* self, char* pDest, void* kCloning);  // 140efe1a0
 extern "C" NiPointLight* NiPointLight_ctor(char* self);  // 140efe4e0
 namespace {
 

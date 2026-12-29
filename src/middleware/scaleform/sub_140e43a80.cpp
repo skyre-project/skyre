@@ -27,10 +27,10 @@ static_assert(sizeof(Struct_140e43a80_self) == 0x30, "Struct_140e43a80_self layo
 extern "C" void GFxSGMLParser_wchar_t_ParseName(BSScaleformTokenScanner*, void*, void*);  // 140e43c90
 extern "C" void ParseXMLCharacterReference(void*);  // 140e3e040
 
-extern "C" char sub_140e43a80(BSScaleformTokenScanner* self /* src: GUESS (high) */, Opaque_140e43a80_arg2* arg2 /* src: GUESS (low) */, Opaque_140e43a80_arg3* arg3 /* src: GUESS (low) */) {
+extern "C" char sub_140e43a80(BSScaleformTokenScanner* self /* src: GUESS (high) */, Opaque_140e43a80_arg2* outStart /* src: GUESS (low) */, Opaque_140e43a80_arg3* outLen /* src: GUESS (low) */) {
     if ((self->tokenType) != 4)
         return 0;
-    GFxSGMLParser_wchar_t_ParseName(self, arg2, arg3);
+    GFxSGMLParser_wchar_t_ParseName(self, outStart, outLen);
     if (self->unk28 != 0x3e) {
         (self->tokenType) = 1;
         return 0;

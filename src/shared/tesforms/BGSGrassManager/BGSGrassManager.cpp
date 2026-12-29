@@ -54,22 +54,22 @@ struct IAllocatorFunctor {
 extern "C" void* vtbl_1417e1408[];
 extern "C" void* vtbl_1417e16e8[];
 extern "C" unsigned char DAT_1420cf758;
-extern "C" bool ExtraDataList_GetGIDBuffer(long long a1, unsigned long long* a2, unsigned int* a3);  // 1401734d0
+extern "C" bool ExtraDataList_GetGIDBuffer(long long self, unsigned long long* outQword, unsigned int* outDword);  // 1401734d0
 extern "C" void BaseExtraList_RemoveExtraByType_0xb2(char* a);  // 140173530
 extern "C" CellGrassArray* ExtraDataList_GetGrassHandleArray(BaseExtraList* self, char create);  // 140173540
 extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
-extern "C" BSMultiStreamInstanceTriShape* BGSGrassManager_LoadGrassType(Struct_140206b80* a1, void* a2, int a3, int a4, void* a5, void* a6);  // 140209c60
-extern "C" void* CellGrassData_ctor(void* a1);  // 14020a990
+extern "C" BSMultiStreamInstanceTriShape* BGSGrassManager_LoadGrassType(Struct_140206b80* cache, void* srcDesc, int gridX, int gridY, void* outKey, void* outPath);  // 140209c60
+extern "C" void* CellGrassData_ctor(void* storage);  // 14020a990
 extern "C" unsigned int TESObjectCELL_GetDataXandY(char* a, char* b, char* c);  // 1402bc660
-extern "C" bool TESObjectCELL_LoadGrassData(char* a1);  // 1402cb2a0
+extern "C" bool TESObjectCELL_LoadGrassData(char* self);  // 1402cb2a0
 extern "C" char* TESObjectCELL_GetGrassData(TESObjectCELL* self, char* key);  // 1402cb680
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" unsigned char BSTArrayBase_SetAllocSize(unsigned* minp, void*** alloc, unsigned cur, unsigned req, int extra);  // 140ce0c10
 extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 140eb1040
 extern "C" void BSFixedString_Release(void* self);  // 140eb1100
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0
-extern "C" unsigned BSMultiStreamInstanceTriShape_AddGroup_e2ae0(unsigned* a1, char* a2, void* a3);  // 140fe2ae0
-extern "C" long long BSMultiStreamInstanceTriShape_AddGroupQueued_e31b0(unsigned int* a1, char* a2, void* a3, void* a4);  // 140fe31b0
+extern "C" unsigned BSMultiStreamInstanceTriShape_AddGroup_e2ae0(unsigned* self, char* a2, void* a3);  // 140fe2ae0
+extern "C" long long BSMultiStreamInstanceTriShape_AddGroupQueued_e31b0(unsigned int* self, char* a2, void* a3, void* a4);  // 140fe31b0
 extern "C" char* sub_141522230(char* a);
 namespace {
 
@@ -152,10 +152,10 @@ struct IAllocatorFunctor_1402081a0 {
     void* alloc;
 };
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
-extern "C" unsigned BSMultiStreamInstanceTriShape_AddGroup_e2ff0(int* a1, void* a2);  // 140fe2ff0
-extern "C" unsigned long long BSMultiStreamInstanceTriShape_AddGroupQueued_e3610(char* a1, char* a2, unsigned long long a3);  // 140fe3610
+extern "C" unsigned BSMultiStreamInstanceTriShape_AddGroup_e2ff0(int* self, void* stream);  // 140fe2ff0
+extern "C" unsigned long long BSMultiStreamInstanceTriShape_AddGroupQueued_e3610(char* self, char* a2, unsigned long long a3);  // 140fe3610
 extern "C" unsigned int BSIOStreamTraits_Read(char* s, void* a, unsigned b);  // 140fe45a0
-extern "C" BSIStream* BSIStream_ctor_e46b0(void* a1, const char* a2, void* a3);  // 140fe46b0
+extern "C" BSIStream* BSIStream_ctor_e46b0(void* self, const char* name, void* a3);  // 140fe46b0
 extern "C" void BSIStream_dtor(void** self);  // 140fe48a0
 namespace {
 
@@ -424,8 +424,8 @@ static_assert(sizeof(Struct_140209020_a2) == 0x48, "Struct_140209020_a2 layout")
 }
 extern "C" void* GetSharedRandomGenerator();  // 1401ea850
 extern "C" unsigned BSRandom_UnsignedInt(void* rng, unsigned n);  // 140ce44e0
-extern "C" unsigned short ConvertFloatToHalfFloat(float a1);  // 140fde800
-extern "C" float Float16ToFloat32(unsigned short a1);  // 140fde8b0
+extern "C" unsigned short ConvertFloatToHalfFloat(float value);  // 140fde800
+extern "C" float Float16ToFloat32(unsigned short half_bits);  // 140fde8b0
 extern "C" int DAT_142079430;
 extern "C" unsigned DAT_142079394;
 extern "C" float DAT_14331cef0[];

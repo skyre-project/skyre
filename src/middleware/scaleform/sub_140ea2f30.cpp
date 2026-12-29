@@ -2,7 +2,7 @@
 // Per-row byte scale around pivot a8 by float a7 with 0..255 clamp, skipped when a7==1.0 (sub_140ea2f30).
 #include "types/Struct_140ea29b0.h"
 #pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
-extern "C" void sub_140ea2f30(long long a1, Struct_140ea29b0* a2, unsigned int a3, int a4, unsigned int a5, unsigned int a6, float a7, int a8);
+extern "C" void sub_140ea2f30(long long a1, Struct_140ea29b0* img, unsigned int a3, int a4, unsigned int width, unsigned int height, float ratio, int bias);
 
 namespace {
 __forceinline unsigned char scale_px(unsigned char p, int a8, float a7) {

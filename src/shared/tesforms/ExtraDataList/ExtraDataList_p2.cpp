@@ -282,10 +282,10 @@ extern "C" unsigned DAT_142077068;
 extern "C" unsigned DAT_14207706c;
 extern "C" unsigned DAT_142076fd0;
 extern "C" unsigned long long ExtraSayToTopicInfo_GetTopic(char* a);  // 140186f90
-extern "C" char ExtraAliasInstanceArray_FinishLoadGame(char* a1, char* a2);  // 1401884a0
-extern "C" void ExtraInteraction_FinishLoadGame(char* p1, char* p2);  // 14018c320
+extern "C" char ExtraAliasInstanceArray_FinishLoadGame(char* self, char* a2);  // 1401884a0
+extern "C" void ExtraInteraction_FinishLoadGame(char* self, char* p2);  // 14018c320
 extern "C" void sub_14018c850(char* a, char* b);
-extern "C" char ExtraScriptedAnimDependence_FinishLoadGame(char* a1, char* a2);  // 14018cf90
+extern "C" char ExtraScriptedAnimDependence_FinishLoadGame(char* self, char* a2);  // 14018cf90
 extern "C" long long ActiveEffect_FinishLoadActiveEffectList(void* a1, void** a2);  // 1405bc750
 extern "C" TESObjectREFR* BGSLoadFormData_GetReference(char* self);  // 1406374d0
 extern "C" void Actor_SayToCallBack(void* a, char set);  // 1406a1d70

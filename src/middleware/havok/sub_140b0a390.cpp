@@ -7,12 +7,12 @@
 #include "global_names.h"  // global names
 
 extern "C" unsigned int DAT_14325a844;
-extern "C" hkbEventsFromRangeModifier* hkbEventsFromRangeModifier_ctor_09fc0(hkbEventsFromRangeModifier* a1, void* a2);  // 140b09fc0
+extern "C" hkbEventsFromRangeModifier* hkbEventsFromRangeModifier_ctor_09fc0(hkbEventsFromRangeModifier* self, void* eventsFromRangeModifier);  // 140b09fc0
 
-extern "C" hkbEventsFromRangeModifier* sub_140b0a390(hkbEventsFromRangeModifier* a1) {
+extern "C" hkbEventsFromRangeModifier* sub_140b0a390(hkbEventsFromRangeModifier* eventsFromRangeModifier /* src: GUESS (medium) */) {
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tls->heap;
     hkbEventsFromRangeModifier* v3 = (hkbEventsFromRangeModifier*)obj->blockAlloc(0x70);
     v3->memSizeAndFlags = 0x70;
-    return hkbEventsFromRangeModifier_ctor_09fc0(v3, a1);
+    return hkbEventsFromRangeModifier_ctor_09fc0(v3, eventsFromRangeModifier);
 }

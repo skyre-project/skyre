@@ -17,7 +17,7 @@ extern "C" void* QueuedFile_dtor_c79a0(QueuedFile* a);  // 140fc79a0
 extern "C" char DAT_1417e2d08[];
 extern "C" char DAT_1417e2da8[];
 struct BSModelDB__QueuedHandles;
-extern "C" BSModelDB__QueuedHandles* BSModelDB_QueuedHandles_delete_527f0(void* a1, char a2);
+extern "C" BSModelDB__QueuedHandles* BSModelDB_QueuedHandles_delete_527f0(void* self, char freeSelf);
 // Opaque_140fc9cb0_arg4: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140fc9cb0_arg4;
 namespace {

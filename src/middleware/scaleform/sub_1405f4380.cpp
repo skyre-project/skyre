@@ -32,12 +32,12 @@ static_assert(sizeof(Struct_1405f4380_a4) == 0xC, "Struct_1405f4380_a4 layout");
 }
 
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned reserve);  // 14010d710
-extern "C" void BNETRequester_QueueRequestResponse(long long p1, unsigned p2, unsigned char* p3, unsigned p4);  // 1405f6f50
+extern "C" void BNETRequester_QueueRequestResponse(long long p1, unsigned requestCode, unsigned char* srcName, unsigned p4);  // 1405f6f50
 extern "C" void* BSPlatform_ContentId_ContentId_FromPath(void* self, void* b);  // 14125ac30
 extern "C" void BSPlatform_ContentId_dtor(char* self);  // 14125ad10
 extern "C" void* BSWin32SystemUtility_func(void);  // 141598ef0
-extern "C" void BNETRequestList_AddWithText(void* p1, unsigned p2, unsigned char* p3, long long p4, unsigned char* p5);  // 1405f72e0
-extern "C" void BNETRequester_OnRequestDone(int a1, void* a2);  // 1405f9ea0
+extern "C" void BNETRequestList_AddWithText(void* self, unsigned p2, unsigned char* p3, long long p4, unsigned char* src);  // 1405f72e0
+extern "C" void BNETRequester_OnRequestDone(int a1, void* key);  // 1405f9ea0
 extern "C" char DAT_1418efac8[];
 extern "C" char DAT_141b58020[];
 extern "C" long long DAT_1431e0138;
@@ -57,13 +57,13 @@ struct CleanupGuard {
 };
 }
 
-extern "C" long long sub_1405f4380(Struct_1405f4380_a1* self /* src: GUESS (medium) */, unsigned a2, unsigned char* a3, Struct_1405f4380_a4* a4) {
+extern "C" long long sub_1405f4380(Struct_1405f4380_a1* self /* src: GUESS (medium) */, unsigned requestCode /* src: GUESS (medium) */, unsigned char* srcName /* src: GUESS (medium) */, Struct_1405f4380_a4* request /* src: GUESS (medium) */) {
     if (((Struct_140573d00_ret*)(BSWin32SystemUtility_func()))->unk11F == 0) {
-        BNETRequester_QueueRequestResponse((long long)self, a2, a3, 0x30);
+        BNETRequester_QueueRequestResponse((long long)self, requestCode, srcName, 0x30);
         return -1;
     }
     Obj o;
-    BSPlatform_ContentId_ContentId_FromPath(&o, a3);
+    BSPlatform_ContentId_ContentId_FromPath(&o, srcName);
     CleanupGuard g = {&o};
     void* fobj[9];
     void* curFobj;
@@ -88,12 +88,12 @@ extern "C" long long sub_1405f4380(Struct_1405f4380_a1* self /* src: GUESS (medi
     messageText.n = 0;
     char* src2 = o.p2 ? o.p2 : str_Empty_19;
     BSString_Set_0d710(&messageText, src2, 0);
-    long long v11 = (*(long long (**)(long long, void*, void*))a4)(
-        g_pBSPlatform_BSBethesdaPlatform + a4->unk08, contentId, fobj);
+    long long v11 = (*(long long (**)(long long, void*, void*))request)(
+        g_pBSPlatform_BSBethesdaPlatform + request->unk08, contentId, fobj);
     long long result = v11;
     if (v11 == -1)
-        BNETRequester_QueueRequestResponse((long long)self, a2, a3, 2);
+        BNETRequester_QueueRequestResponse((long long)self, requestCode, srcName, 2);
     else
-        BNETRequestList_AddWithText(&self->unk08, a2, a3, v11, a3);
+        BNETRequestList_AddWithText(&self->unk08, requestCode, srcName, v11, srcName);
     return result;
 }

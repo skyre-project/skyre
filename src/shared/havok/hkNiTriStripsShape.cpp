@@ -55,8 +55,8 @@ struct Struct_141084920_dst {
 };
 static_assert(sizeof(Struct_141084920_dst) == 0x40, "Struct_141084920_dst layout");
 }
-extern "C" unsigned int NiTLargeObjectArray_SetAt(char* a1, unsigned long long a2, long long* a3);
-extern "C" char NiTLargeObjectArray_SetSize(void* a1, unsigned int a2);
+extern "C" unsigned int NiTLargeObjectArray_SetAt(char* self, unsigned long long index, long long* src);
+extern "C" char NiTLargeObjectArray_SetSize(void* self, unsigned int newCount);
 
 // sub_141084920  name: hkNiTriStripsShape::CopyShapeData  // src: GUESS (confidence: medium) (copies src fields to dst, releases dst refcounted 16-byte entries, re-appends src entries, so it's a)
 // sub_141084920: copies a1's state into a2 -- a2->+4 = a1->+0xa0; releases a2's refcounted 16-byte entries

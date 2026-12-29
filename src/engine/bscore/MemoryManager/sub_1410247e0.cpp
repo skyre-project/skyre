@@ -8,9 +8,9 @@ struct MemoryManager;
 // Opaque_1410247e0_img: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1410247e0_img;
 
-extern "C" unsigned int DirectX_ScratchImage_Initialize2D(void* a1, int a2, void* a3, void* a4, void* a5, unsigned long long a6);  // 141020e20
+extern "C" unsigned int DirectX_ScratchImage_Initialize2D(void* a1, int kind, void* a3, void* a4, void* a5, unsigned long long size);  // 141020e20
 extern "C" void DirectX_ScratchImage_Release(MemoryManager* p);  // 141021860
-extern "C" void* DirectX_ScratchImage_GetImage(const void* p, unsigned long long a2, unsigned long long a3, unsigned long long a4);  // 141021930
+extern "C" void* DirectX_ScratchImage_GetImage(const void* p, unsigned long long mip, unsigned long long item, unsigned long long slice);  // 141021930
 extern "C" int ConvertTGAPixelsToImage(const void* pSource, unsigned long long size, const void* image, int flags);  // 1410256b0
 extern "C" int DecompressTGA_RLE(const void* pSource, unsigned long long size, const void* image, unsigned int flags);  // 141025be0
 

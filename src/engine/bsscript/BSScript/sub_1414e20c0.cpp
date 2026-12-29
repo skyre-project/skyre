@@ -28,7 +28,7 @@ struct Struct_1414e20c0_self {
 static_assert(sizeof(Struct_1414e20c0_self) == 0x38, "Struct_1414e20c0_self layout");
 }
 
-extern "C" unsigned int BSScript_ObjectTypeInfo_ForEachStateFunction_e23c0(void* a1, const void* a2, void* a3, unsigned int a4);  // 1414e23c0
+extern "C" unsigned int BSScript_ObjectTypeInfo_ForEachStateFunction_e23c0(void* self, const void* key, void* a3, unsigned int a4);  // 1414e23c0
 extern "C" unsigned int sub_1414e20c0(Struct_1414e20c0_self* self /* src: GUESS (medium) */, Struct_1414e20c0_ctx* ctx /* src: GUESS (medium) */, unsigned int pass /* src: GUESS (medium) */);
 extern "C" const char* DAT_1433d3b50;
 

@@ -30,7 +30,7 @@ extern "C" char* DAT_1420bce08;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern "C" void hkCachedHashMap_dtor_b55b0(char* a);  // 140ab55b0
 extern "C" void hkStringPtr_dtor(void* a1, void* a2, void* a3);  // 140aa77d0
-extern "C" void hkLifoAllocator_slowBlockFree(void* a1, long long a2, int a3);  // 140aa3430
+extern "C" void hkLifoAllocator_slowBlockFree(void* self, long long ptr, int size);  // 140aa3430
 
 extern "C" void sub_140adb640(hkReferencedObject* self) {
     hkCachedHashMap_dtor_b55b0((char*)((long long*)self + 4));

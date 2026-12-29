@@ -18,7 +18,7 @@ extern "C" void BSTArrayHeapAllocator_dtor();  // 140ce0f30
 extern "C" void operator_delete_sized(__int64 aw1, unsigned long long) noexcept;  // 1415a743c
 extern "C" void* TESForm_dtor_e3350(TESForm* self);  // 1401e3350
 extern "C" void TESCondition_dtor(void* list);  // 1404a6810
-extern "C" char BGSStoryManagerNodeBase_ClearData(void* a1);  // 140536120
+extern "C" char BGSStoryManagerNodeBase_ClearData(void* self);  // 140536120
 extern "C" char vtbl_1417f5fb0[];
 extern "C" char vtbl_1417f61b0[];
 namespace {

@@ -23,9 +23,9 @@ struct Holder {
 };
 }
 
-extern "C" void* sub_14129f130(Struct_14129f130_self* self, long long* out, void* a3, void* a4) {
+extern "C" void* sub_14129f130(Struct_14129f130_self* self, long long* out, void* buffer /* src: GUESS (medium) */, void* room /* src: GUESS (medium) */) {
     Holder h;
-    long long* v = (long long*)bnet_std_Functional_ctor_9d6d0(&h, &self->unk08, a3, a4);
+    long long* v = (long long*)bnet_std_Functional_ctor_9d6d0(&h, &self->unk08, buffer, room);
     out[0] = v[0];
     out[1] = v[1];
     v[0] = 0;

@@ -28,10 +28,10 @@ struct Struct_141235850_ctrl {
 static_assert(sizeof(Struct_141235850_ctrl) == 0x28, "Struct_141235850_ctrl layout");
 }
 
-extern "C" void IMovementState_GetRotation(void* a1, void* a2);  // 1411d66a0
+extern "C" void IMovementState_GetRotation(void* self, void* a2);  // 1411d66a0
 extern "C" long long MovementUtils_ComputeDirectionFromEulerAngles(long long a1, float* a2);  // 14120e310
 extern "C" long long* BSTSingletonImplicit_QInstance_36cd0(void);  // 141236cd0
-extern "C" void MovementCorrection_SetupCorrectionTargetPosVelAndIdle(void* a1, void* a2, void* a3, void* a4, void* a5, void* a6);  // 141218a40
+extern "C" void MovementCorrection_SetupCorrectionTargetPosVelAndIdle(void* a1, void* block, void* a3, void* a4, void* a5, void* a6);  // 141218a40
 
 extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;

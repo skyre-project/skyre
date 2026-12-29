@@ -17,7 +17,7 @@ struct hkDataWorldNative {
     unsigned char __vftable[0x1];                     // 00  void*
 
     // ---- class methods (classhdr.py) ----
-    SKD_METHOD char* getContents(char* a2);             // sub_140c64120
+    SKD_METHOD char* getContents(char* buf /* src: GUESS (low) */);             // sub_140c64120
     SKD_METHOD long long newObject(char* klass);        // sub_140c641a0
     SKD_METHOD void findAllClasses(void* a2__p);        // sub_140c642b0
     SKD_METHOD void* findClass(void* name /* name src: FO4_PDB */); // sub_140c643e0

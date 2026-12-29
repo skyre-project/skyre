@@ -17,7 +17,7 @@ struct ArgGuard {
 }  // namespace
 
 extern "C" void* BSPlatform_ContentId_ContentId_Copy(void* dst, const void* src);  // 140584b00
-extern "C" long long BSPlatform_BSBethesdaPlatform_CallProvider_ReleaseId(void* a1, void* a2, void* a3);  // 1412568c0
+extern "C" long long BSPlatform_BSBethesdaPlatform_CallProvider_ReleaseId(void* self, void* a2, void* a3);  // 1412568c0
 extern "C" void BSPlatform_ContentId_dtor(void* self);  // 14125ad10
 
 extern "C" void* vtbl_1418f3818;

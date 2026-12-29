@@ -61,7 +61,7 @@ struct BSStr {
 };
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
 extern "C" int* BSPlatform_ContentId_assign(int* dst, int* src);  // 14058ef50
-extern "C" void* GetCreationClubContentId(void* a1, const char* a2);  // 1406041b0
+extern "C" void* GetCreationClubContentId(void* self, const char* path);  // 1406041b0
 extern "C" void BSPlatform_PopulateContentIDsAndResolve_Thunk(__int64 aw1);  // 14060b760
 extern "C" void BSPlatform_ContentId_dtor(char* self);  // 14125ad10
 extern "C" char DAT_141b58020;
@@ -130,15 +130,15 @@ struct IAllocatorFunctor {
 extern "C" char* TESDataHandler_GetListFile(char* self, const char* name);  // 1401bd730
 extern "C" int BSString_Format_c9390(char* self0, const char* fmt, ...);  // 1401c9390
 extern "C" unsigned long long TESFile_CheckMastersPresent(char* self);  // 1401cc4e0
-extern "C" void TESFile_AddToDataHandler(char* a1);  // 1401cc730
-extern "C" void TESFile_StartGroup(char* a1, int a2);  // 1401cc840
+extern "C" void TESFile_AddToDataHandler(char* self);  // 1401cc730
+extern "C" void TESFile_StartGroup(char* self, int a2);  // 1401cc840
 extern "C" unsigned int TESFile_SetChecked(char* a, char* b);  // 1401ce4e0
-extern "C" bool IsPluginFileExtension(const char* a1);  // 14060ba90
+extern "C" bool IsPluginFileExtension(const char* filename);  // 14060ba90
 extern "C" bool BSPlatform_IsCreationClubFile(const char* p);  // 14060bb10
-extern "C" long long sub_140a683f0(char* a1, void* a2, unsigned char a3, unsigned char a4);
-extern "C" unsigned int sub_140a68fd0(char* self, Rec_140608d30* a2);
-extern "C" __int64 IsContentEnabled(char* a1, char* a2);  // 140a69070
-extern "C" void sub_140a6a3a0(void* a1, const Rec_140608d30* a2, const Rec_140608d30* a3, void* a4, InputArray* a5, char a6);
+extern "C" long long sub_140a683f0(char* self, void* a2, unsigned char useAltPath, unsigned char a4);
+extern "C" unsigned int sub_140a68fd0(char* self, Rec_140608d30* rec);
+extern "C" __int64 IsContentEnabled(char* self, char* rec);  // 140a69070
+extern "C" void sub_140a6a3a0(void* a1, const Rec_140608d30* a2, const Rec_140608d30* a3, void* a4, InputArray* list, char a6);
 extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 extern "C" void FreeBlockAndNull_Member08(char* a);  // 140ce7b10
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
@@ -238,9 +238,9 @@ struct Struct_14060a120_entry {
 static_assert(sizeof(Struct_14060a120_entry) == 0x18, "Struct_14060a120_entry layout");
 }
 struct InstalledContent;
-extern "C" long long LoadBSAWithTextures(InstalledContent* a1, void* a2);  // 14060a720
-extern "C" void InstalledContent_RemoveNamedEntry(InstalledContent* a1, void* a2);  // 14060a120
-extern "C" __int64 sub_140a68370(void* a1, void* a2);
+extern "C" long long LoadBSAWithTextures(InstalledContent* owner, void* entry);  // 14060a720
+extern "C" void InstalledContent_RemoveNamedEntry(InstalledContent* self, void* a2);  // 14060a120
+extern "C" __int64 sub_140a68370(void* self, void* a2);
 
 // sub_140607f40  name: InstalledContent::UpdateItemEntries  // src: GUESS (confidence: medium) (iterates self's list at unk40 by unk50 count; copies each entry's key into an item and assigns into )
 // sub_140607f40: updates entries in a list from lookup records

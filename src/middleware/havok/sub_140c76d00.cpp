@@ -13,7 +13,7 @@ struct ArrData {
 }
 
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
-extern "C" unsigned int hkMapBase_insert_78610(char* self, long long a2, unsigned long long key, int val);  // 140c78610
+extern "C" unsigned int hkMapBase_insert_78610(char* self, long long allocator, unsigned long long key, int val);  // 140c78610
 
 extern "C" uint64_t sub_140c76d00(hkPooledAllocator* self, int numBytes) {
     int alignedSize = (numBytes + 3) & ~3;

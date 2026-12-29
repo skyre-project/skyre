@@ -2,7 +2,7 @@
 // Adjustor thunk (-8) to sub_1407db0a0
 #include "types/BSTObjectDictionary.h"
 struct BSTObjectDictionary;
-extern "C" BSTObjectDictionary* BSTObjectDictionary_delete_db0a0(void* a1, char a2);  // 1407db0a0
+extern "C" BSTObjectDictionary* BSTObjectDictionary_delete_db0a0(void* self, char flags);  // 1407db0a0
 
 extern "C" BSTObjectDictionary* sub_1407db028(char* subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
     return BSTObjectDictionary_delete_db0a0(subobject - 8, deleteFlags);

@@ -33,7 +33,7 @@ struct GSysAllocMemoryMap {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void* Construct_141184dd0(void* source /* src: GUESS (medium) */, unsigned long long segmentSize /* src: GUESS (low) */, size_t capacity /* src: GUESS (medium) */, char flag /* src: GUESS (medium) */); // sub_141184dd0
     SKD_METHOD long long Alloc(unsigned long long alignment /* src: GUESS (low) */, unsigned long long requestedSize /* src: GUESS (medium) */); // sub_141184fa0
-    SKD_METHOD long long allocMem(unsigned long long a2 /* src: GUESS (low) */, unsigned long long a3 /* src: GUESS (low) */); // sub_141185a70
+    SKD_METHOD long long allocMem(unsigned long long size /* src: GUESS (low) */, unsigned long long alignment /* src: GUESS (low) */); // sub_141185a70
     SKD_METHOD unsigned int AllocateAtAddress(unsigned long long addr /* src: GUESS (low) */, size_t size /* src: GUESS (medium) */, unsigned long long alignment /* src: GUESS (medium) */); // sub_141185150
     SKD_METHOD bool ReallocInPlace(unsigned long long block /* src: GUESS (high) */, unsigned long long oldSize /* src: GUESS (high) */, unsigned long long newSize /* src: GUESS (high) */, unsigned long long align /* src: GUESS (high) */); // sub_1411853b0
     SKD_METHOD char* allocMem_1411855b0(size_t segmentIndex, size_t size, size_t alignment); // sub_1411855b0

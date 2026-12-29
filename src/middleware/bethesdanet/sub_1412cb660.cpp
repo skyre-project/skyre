@@ -12,7 +12,7 @@ struct Struct_1412cb660_self {
 static_assert(sizeof(Struct_1412cb660_self) == 0x10, "Struct_1412cb660_self layout");
 }
 
-extern "C" void* bnet_std_Functional_ctor_c7460(void* out, void* self, void* a3, unsigned long long a4);  // 1412c7460
+extern "C" void* bnet_std_Functional_ctor_c7460(void* out, void* self, void* buffer, unsigned long long room);  // 1412c7460
 
 namespace {
 struct CbGuard {
@@ -24,9 +24,9 @@ struct CbGuard {
 };
 }
 
-extern "C" void* sub_1412cb660(Struct_1412cb660_self* self, void** out, void* a3, unsigned long long a4) {
+extern "C" void* sub_1412cb660(Struct_1412cb660_self* self, void** out, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     CbGuard g;
-    void** v = (void**)bnet_std_Functional_ctor_c7460(&g, &self->unk08, a3, a4);
+    void** v = (void**)bnet_std_Functional_ctor_c7460(&g, &self->unk08, buffer, room);
     out[0] = v[0];
     out[1] = v[1];
     v[0] = 0;

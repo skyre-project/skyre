@@ -5,7 +5,7 @@
 extern "C" void* DAT_143356368;
 extern "C" long long bnet_ListCuratedRequest_ctor(void* a, unsigned int b, long long c, long long d);  // 141359b30
 
-extern "C" long long sub_1412d8bd0(unsigned int* a1, long long a2, long long a3) {
+extern "C" long long sub_1412d8bd0(unsigned int* a1, long long options /* src: GUESS (medium) */, long long callback /* src: GUESS (medium) */) {
     void* memory = ((void* (*)(unsigned int))g_bnet_ModDetails_dtor_pItem)(0x23040);
-    return bnet_ListCuratedRequest_ctor(memory, *a1, a2, a3);
+    return bnet_ListCuratedRequest_ctor(memory, *a1, options, callback);
 }

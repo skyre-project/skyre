@@ -40,8 +40,8 @@ static_assert(sizeof(Struct_1412a7f80_v4) == 0x19F8, "Struct_1412a7f80_v4 layout
 }
 
 extern "C" void* bnet_DeleteObject_a8f60(void* p);  // 1412a8f60
-extern "C" char* bnet_DocumentStatus_ctor_abbe0(char* a1, char* a2);  // 1412abbe0
-extern "C" long long* bnet_OwnedPointer_assign_acbf0(long long* a1, long long* a2);  // 1412acbf0
+extern "C" char* bnet_DocumentStatus_ctor_abbe0(char* self, char* other);  // 1412abbe0
+extern "C" long long* bnet_OwnedPointer_assign_acbf0(long long* self, long long* other);  // 1412acbf0
 
 extern "C" void* (*DAT_143356368)(size_t);
 extern "C" char vtbl_141ad7d60[];

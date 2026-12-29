@@ -365,9 +365,9 @@ namespace {
 static_assert(sizeof(Struct_1410583d0_rec) == 0x40, "Struct_1410583d0_rec layout");
 }
 extern "C" void BGSWaterCollisionManager_PlaySplashEffects_249c0(float size, float* pos);
-extern "C" void TaskQueueInterface_QueueAddRipple(void* a1, float f, float* v);
+extern "C" void TaskQueueInterface_QueueAddRipple(void* self, float f, float* v);
 extern "C" bool TaskQueueInterface_ShouldUseTaskQueue();
-extern "C" void TaskQueueInterface_QueueWaterSplashEffects(void* a1, float f, float* v);
+extern "C" void TaskQueueInterface_QueueWaterSplashEffects(void* self, float f, float* v);
 extern "C" float bhkRigidBody_GetInverseMass(hkpMotion* self);
 extern "C" float DAT_143204008;
 extern "C" float DAT_1417f423c;

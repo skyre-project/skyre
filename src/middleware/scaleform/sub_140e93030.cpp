@@ -5,7 +5,7 @@
 #include "types/GTessellator__ScanChainType.h"
 #include "types/GTessellator.h"
 
-extern "C" void* GTessellator_startMonotone_92f80(void* a1, unsigned int a2);  // 140e92f80
+extern "C" void* GTessellator_startMonotone_92f80(void* self, unsigned int style);  // 140e92f80
 extern "C" void GTessellator_growMonotoneAndConnect(void* a1, void* a2, unsigned int a3, bool a4);  // 140e91490
 
 extern "C" void sub_140e93030(GTessellator* self, GTessellator__ScanChainType* chain, unsigned int vertex) {

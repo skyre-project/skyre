@@ -101,7 +101,7 @@ extern "C" int FormatString_27190(void* a, const char* fmt, ...);
 extern "C" unsigned int EffectItem_GetArea(char* a);
 extern "C" unsigned char EffectItem_IsHostile(char* a);
 extern "C" TESForm* TESForm_GetFormByEditorID(const char* name);
-extern "C" float Actor_DifficultyLevelAdjustHealthModifier(void* p1, float p2, float p3);
+extern "C" float Actor_DifficultyLevelAdjustHealthModifier(void* self, float value, float delta);
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);
 extern "C" char DAT_141b58020[];
 extern "C" char* DAT_14219dec8;
@@ -174,10 +174,10 @@ __forceinline void ClearString(TagContext* s) {
 
 // sub_1405be4e0  name: ActiveEffectReplaceTagsFunc::operator()  // src: FO4_PDB (order: between 1405bd8f0 and 1405bebb0; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 649, here 959)
 // Magic item description tag formatter (MAG, DUR, AREA, GLOBAL)
-const char* ActiveEffectReplaceTagsFunc::sub_1405be4e0(const char* tag, void* a3, const char* globalName) {
+const char* ActiveEffectReplaceTagsFunc::sub_1405be4e0(const char* tag, void* fmt /* src: GUESS (low) */, const char* globalName) {
     SKD_FN(1405be4e0);
     TagContext* ctx = (TagContext*)this;
-    (void)a3;
+    (void)fmt;
     ClearString(ctx);
 
     if (ctx->activeEffect) {

@@ -2,7 +2,7 @@
 // Layout: types/bhkSerializable.h
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with bhkSerializable.cpp.
 #include "types/bhkSerializable.h"
-extern "C" long long NiCloningProcess_AddCloneMapping(void* a1, void* a2, void* a3);  // 140edc750
+extern "C" long long NiCloningProcess_AddCloneMapping(void* self, void* value, void* owner);  // 140edc750
 
 // sub_141082860  name: bhkSerializable::CopyMembers  // src: LE_MAP (?CopyMembers@bhkSerializable@@IAEXPAV1@AAVNiCloningProcess@@@Z, best candidate within its source file (tools: small pool), confidence: medium: score 9.8, 8.9 above the next one)
 // Forwards to sub_140edc750, runs vtable dispatch on self (0x178, 0x158) and obj (0x170); returns the 0x158 result.

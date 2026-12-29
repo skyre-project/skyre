@@ -19,7 +19,7 @@ static_assert(sizeof(Struct_140a80060_obj) == 0x90, "Struct_140a80060_obj layout
 extern "C" char DAT_1419b3e98[];
 extern "C" char DAT_1419b3e90[];
 extern "C" char DAT_141840168[];
-extern "C" long long* std_write_82b80(long long* param_1, char* param_2);  // 140382b80
+extern "C" long long* std_write_82b80(long long* stream, char* text);  // 140382b80
 extern "C" __declspec(dllimport) void _wassert(const wchar_t* a, const wchar_t* b, unsigned int c);
 extern "C" __declspec(dllimport) void abort(void);
 

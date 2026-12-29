@@ -65,13 +65,13 @@ static_assert(sizeof(Struct_1405b5ff0_p0) == 0x20, "Struct_1405b5ff0_p0 layout")
 struct VObj;
 
 extern "C" int FormatString_27190(void* a, const char* fmt, ...);  // 140127190
-extern "C" bool ContentMenu_GetMovieMember(char* a1, void* a2, char* a3);  // 1405702b0
-extern "C" __int64 ContentMenu_SetImageIndexByName(char* a1, __int64 a2, __int64 a3, char* a4);  // 140570fa0
+extern "C" bool ContentMenu_GetMovieMember(char* a1, void* a2, char* pval);  // 1405702b0
+extern "C" __int64 ContentMenu_SetImageIndexByName(char* menu, __int64 a2, __int64 idx, char* movieObject);  // 140570fa0
 extern "C" void sub_1405710a0(char* a1, char* a2, const char* a3);
 extern "C" void ContentMenu_SetDownloadDefinition(char* a1, char* a2, char* a3);  // 140572cc0
-extern "C" bool BSPlatform_IsErrorResult(unsigned int a1);  // 140591b80
-extern "C" long long BNETRequester_StartRequest_f4ee0(void* a1, unsigned a2, void* a3, bool a4);  // 1405f4ee0
-extern "C" void BNETRequester_SetRequestText(char* a1, long long a2, const char* a3);  // 1405f5fe0
+extern "C" bool BSPlatform_IsErrorResult(unsigned int id);  // 140591b80
+extern "C" long long BNETRequester_StartRequest_f4ee0(void* self, unsigned requestCode, void* srcName, bool flag);  // 1405f4ee0
+extern "C" void BNETRequester_SetRequestText(char* self, long long a2, const char* src);  // 1405f5fe0
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void*** obj, unsigned int n, unsigned int a);  // 140ce09f0
 extern "C" void BSTArrayBase_dtor_e0ca0(void* a);  // 140ce0ca0
@@ -85,7 +85,7 @@ extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, in
 extern "C" bool GFxValue_ObjectInterface_PushBack(void** a, char* obj, void* c);  // 140cf6ab0
 extern "C" char GFxValue_ObjectInterface_RemoveElements(void* unused, char* o, unsigned start, int count);  // 140cf6f40
 extern "C" bool GFxValue_ObjectInterface_SetMember(void** self, char* slot2, void* key, void* arg, char resolve);  // 140cf8350
-extern "C" unsigned char GFxMovieView_CreateString(void* a1, void* a2, char* a3);  // 14116f100
+extern "C" unsigned char GFxMovieView_CreateString(void* view, void* value, char* text);  // 14116f100
 extern "C" void BSPlatform_ContentId_dtor(char* self);  // 14125ad10
 extern "C" void CopyPlatformEntries_AtOffset_0x1f8(char* a, void* out);  // 14125dd10
 extern "C" void BSTArray_assign_Rev_AtOffset_0x210(char* a, void* out);  // 14125dee0

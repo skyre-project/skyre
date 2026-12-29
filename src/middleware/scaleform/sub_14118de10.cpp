@@ -22,6 +22,7 @@ extern "C" void* D3D1xRenderer_LockVertices(Struct_14118b320* self, unsigned int
 extern "C" void* GPrimitiveBufferD3D1x_LockVertices(Struct_14118b320* self, unsigned int a, unsigned int b);  // 14118d610
 extern "C" void* crt_memcpy(void* dst, const void* src, unsigned long long n);  // 1415a97ec
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_14118de10(Struct_14118b320* self /* src: GUESS (medium) */, Struct_14118de10_a2* vertexFormat /* src: GUESS (medium) */) {
     if (self->unk10)
         return 0;
@@ -56,17 +57,17 @@ extern "C" char sub_14118de10(Struct_14118b320* self /* src: GUESS (medium) */, 
         return 1;
     }
     {
-        unsigned int v9 = (self->unk30 == 0x39) ? 2u : 4u;
+        unsigned int stride = (self->unk30 == 0x39) ? 2u : 4u;
         unsigned int unk38 = self->unk38;
         unsigned int unk54 = self->unk54;
-        if (v9 * unk38 > unk54) {
+        if (stride * unk38 > unk54) {
             self->unk88 = 2;
-            self->unk8C = unk54 / (3u * v9);
+            self->unk8C = unk54 / (3u * stride);
             return 1;
         }
-        void* v12 = GPrimitiveBufferD3D1x_LockVertices(self, unk38, v9);
+        void* v12 = GPrimitiveBufferD3D1x_LockVertices(self, unk38, stride);
         if (v12) {
-            crt_memcpy(v12, self->unk20, v9 * self->unk38);
+            crt_memcpy(v12, self->unk20, stride * self->unk38);
             GPrimitiveBufferD3D1x_UnlockAndBindIndices(self);
             self->unk61 = 1;
             goto LABEL_17;

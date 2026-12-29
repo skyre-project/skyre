@@ -15,7 +15,7 @@ struct Struct_1414182f0_a1 {
 static_assert(sizeof(Struct_1414182f0_a1) == 0x18, "Struct_1414182f0_a1 layout");
 }
 
-extern "C" void* std_make_shared_bnet_Subscription_179b0(void* ret, int* v11, void* a2, long long a3, unsigned short* pa4, char* va, char* va1);  // 1414179b0
+extern "C" void* std_make_shared_bnet_Subscription_179b0(void* ret, int* v11, void* a2, long long counter, unsigned short* pa4, char* va, char* va1);  // 1414179b0
 extern "C" void bnet_std_Functional_assign_17e00(void* self, void* pp);  // 141417e00
 extern "C" void bnet_DeleteSubscriptionHolder(void* p);  // 141417720
 extern "C" void* (*DAT_143356368)(unsigned int);
@@ -35,7 +35,7 @@ __forceinline void drop_ref(char* o) {
 }
 }
 
-extern "C" void* sub_1414182f0(Struct_1414182f0_a1* self /* src: GUESS (medium) */, void** a2, long long a3, unsigned short a4, ...) {
+extern "C" void* sub_1414182f0(Struct_1414182f0_a1* self /* src: GUESS (medium) */, void** a2, long long counter /* src: GUESS (medium) */, unsigned short a4, ...) {
     int refCounts[2];
     void* sharedStorage[2];
     char* va = (char*)&a4 + 8;
@@ -47,7 +47,7 @@ extern "C" void* sub_1414182f0(Struct_1414182f0_a1* self /* src: GUESS (medium) 
     self->unk10 = 0;
     refCounts[1] = 1;
 
-    void** newShared = (void**)std_make_shared_bnet_Subscription_179b0(sharedStorage, refCounts, a2, a3, &a4, va, va1);
+    void** newShared = (void**)std_make_shared_bnet_Subscription_179b0(sharedStorage, refCounts, a2, counter, &a4, va, va1);
     void** subscriptionHolder = (void**)g_bnet_ModDetails_dtor_pItem(0x10);
     subscriptionHolder[0] = 0;
     subscriptionHolder[1] = 0;

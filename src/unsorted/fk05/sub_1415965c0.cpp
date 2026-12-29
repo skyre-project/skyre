@@ -27,8 +27,8 @@ struct Struct_1415965c0_a3 {
 static_assert(sizeof(Struct_1415965c0_a3) == 0x8, "Struct_1415965c0_a3 layout");
 }
 
-extern "C" unsigned long BSSystemMonitor_SendClientMessage(void* a1, void* a2);  // 1415945b0
-extern "C" unsigned int BSSystemMonitor_CollectSceneGeometryStats(void* a1, void* a2);  // 1415958a0
+extern "C" unsigned long BSSystemMonitor_SendClientMessage(void* self, void* a2);  // 1415945b0
+extern "C" unsigned int BSSystemMonitor_CollectSceneGeometryStats(void* root, void* stats);  // 1415958a0
 extern "C" __declspec(dllimport) int strcpy_s(char* dst, size_t dstSize, const char* src);
 
 namespace {

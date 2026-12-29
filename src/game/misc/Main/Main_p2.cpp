@@ -38,7 +38,7 @@ extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void HighActorCuller_Destroy_HighActorCuller_On();  // 1417957a0
-extern "C" long long HighActorCuller_Run(char* a1, NiCamera* a2);  // 14073c720
+extern "C" long long HighActorCuller_Run(char* self, NiCamera* src);  // 14073c720
 extern "C" void NiAVObject_Update(void* self, void* arg);  // 140ee0930
 extern "C" char* GetGlobal_37410();  // 141537410
 extern "C" unsigned long long TES_GetWorldSpace(char* a);  // 1401a2610

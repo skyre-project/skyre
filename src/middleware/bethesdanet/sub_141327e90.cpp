@@ -18,10 +18,10 @@ struct Scratch {
 };
 }
 
-extern "C" __int64* sub_141327e90(__int64* object /* src: GUESS (low) */, const char* a2) {
+extern "C" __int64* sub_141327e90(__int64* object /* src: GUESS (low) */, const char* text /* src: GUESS (medium) */) {
     Scratch s;
     JsonWriter_BeginMember((char*)object);
-    long long* escapedText = JsonText_FromString(s.v, a2);
+    long long* escapedText = JsonText_FromString(s.v, text);
     long long textStart = *escapedText;
     if (escapedText[2] == *escapedText)
         textStart = (long long)(escapedText + 4);

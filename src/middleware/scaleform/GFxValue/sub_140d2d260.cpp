@@ -24,10 +24,10 @@ struct Hold {
 };
 }
 
-extern "C" long long sub_140d2d260(GASActionBufferData* self, GFxStream* stream, unsigned int a3) {
-    self->BufferLen = a3;
+extern "C" long long sub_140d2d260(GASActionBufferData* self, GFxStream* stream, unsigned int count /* src: GUESS (low) */) {
+    self->BufferLen = count;
     GMemoryHeap* obj = GMemory_pGlobalHeap;
-    char* pdestBuf = ((char* (*)(void*, char*, unsigned int, int))GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E)(obj, (char*)self, a3, 0);
+    char* pdestBuf = ((char* (*)(void*, char*, unsigned int, int))GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E)(obj, (char*)self, count, 0);
     unsigned int bufferLen = self->BufferLen;
     self->pBuffer = pdestBuf;
     GFxStream_ReadToBuffer((char*)stream, pdestBuf, bufferLen);

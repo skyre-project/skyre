@@ -10,7 +10,7 @@ struct Node1402fa190;
 extern "C" bhkRigidBody* bhkCollisionObject_func(void* self);  // 1402fa190
 extern "C" unsigned long long* hkpWorldObject_GetProperty_47d80(void* out, hkpWorldObject* self, int key);  // 141047d80
 extern "C" long long NiNode_FindCollisionObject(void* self);  // 141052030
-extern "C" void CollectHavokRefObjectsRecursive_53330(void* a1, void* a2);  // 141053330
+extern "C" void CollectHavokRefObjectsRecursive_53330(void* self, void* a2);  // 141053330
 extern "C" char DAT_1420bce08[];
 
 namespace {

@@ -30,26 +30,26 @@ extern "C" long long* std_string_assign_0d1b0(long long* self, const void* src, 
 extern "C" char* std_vector_std_string_Emplace_reallocate_0e7e0(Vec* v, char* where, const void* val);  // 14010e7e0
 extern "C" void DestroyStringRange(long long* first, long long* last, void* alloc);  // 14010ea70
 extern "C" u64* std_string_append_14530(u64* self, const char* ptr, u64 count);  // 140114530
-extern "C" long long* std_write_82b80(long long* param_1, char* param_2);  // 140382b80
-extern "C" long long* std_write_78a60(long long* a1, unsigned char a2);  // 140a78a60
+extern "C" long long* std_write_82b80(long long* stream, char* text);  // 140382b80
+extern "C" long long* std_write_78a60(long long* stream, unsigned char a2);  // 140a78a60
 extern "C" std::ostream* std_Insert_string(std::ostream* os, const char* s, size_t n);  // 140a7a870
 extern "C" char Json_Value_asBool(char* a1);  // 140a80060
 extern "C" double Json_Value_asDouble(char* a1);  // 140a802e0
 extern "C" long long Json_Value_asInt64(char* a1);  // 140a805c0
 extern "C" unsigned long long Json_Value_asUInt64(char* a1);  // 140a80e40
-extern "C" long long* Json_Value_find(long long** a1, const char* a2, const char* a3);  // 140a844e0
+extern "C" long long* Json_Value_find(long long** self, const char* key, const char* end);  // 140a844e0
 extern "C" unsigned long long* Json_Value_getMemberNames(char* a1, unsigned long long* a2);  // 140a85cf0
-extern "C" void* Json_BuiltStyledStreamWriter_pushValue(Json__BuiltStyledStreamWriter* a1, unsigned long long* a2);  // 140a896f0
-extern "C" void Json_BuiltStyledStreamWriter_unindent(void* a1);  // 140a8f7a0
-extern "C" long long* EscapeJsonString(long long* a1, const char* a2, unsigned int a3);  // 140a907f0
-extern "C" long long* Json_valueToString_91120(long long* a1, double d);  // 140a91120
-extern "C" long long* Json_valueToString_91220(long long* a1, long long a2);  // 140a91220
-extern "C" long long* Json_valueToString_91320(long long* a1, unsigned long long a2);  // 140a91320
-extern "C" void Json_BuiltStyledStreamWriter_writeArrayValue(char* a1, char* a2);  // 140a91800
-extern "C" void Json_BuiltStyledStreamWriter_writeValue_92680(Json__BuiltStyledStreamWriter* a1, void* a2);  // 140a92680
-extern "C" void Json_BuiltStyledStreamWriter_writeCommentBeforeValue(void* a1, void* a2);  // 140a92fa0
-extern "C" void sub_140a93840(Json__BuiltStyledStreamWriter* a1, Struct_140a93840_a2* a2);
-extern "C" void* Json_BuiltStyledStreamWriter_writeWithIndent(Json__BuiltStyledStreamWriter* a1, unsigned long long* a2);  // 140a95510
+extern "C" void* Json_BuiltStyledStreamWriter_pushValue(Json__BuiltStyledStreamWriter* self, unsigned long long* a2);  // 140a896f0
+extern "C" void Json_BuiltStyledStreamWriter_unindent(void* self);  // 140a8f7a0
+extern "C" long long* EscapeJsonString(long long* out, const char* text, unsigned int len);  // 140a907f0
+extern "C" long long* Json_valueToString_91120(long long* result, double d);  // 140a91120
+extern "C" long long* Json_valueToString_91220(long long* result, long long value);  // 140a91220
+extern "C" long long* Json_valueToString_91320(long long* result, unsigned long long value);  // 140a91320
+extern "C" void Json_BuiltStyledStreamWriter_writeArrayValue(char* self, char* value);  // 140a91800
+extern "C" void Json_BuiltStyledStreamWriter_writeValue_92680(Json__BuiltStyledStreamWriter* self, void* a2);  // 140a92680
+extern "C" void Json_BuiltStyledStreamWriter_writeCommentBeforeValue(void* a1, void* valueParam);  // 140a92fa0
+extern "C" void sub_140a93840(Json__BuiltStyledStreamWriter* self, Struct_140a93840_a2* a2);
+extern "C" void* Json_BuiltStyledStreamWriter_writeWithIndent(Json__BuiltStyledStreamWriter* self, unsigned long long* a2);  // 140a95510
 
 extern "C" void* DAT_14325a7f0;
 
@@ -147,30 +147,30 @@ __forceinline void WriteWithIndent(char* a1, StdStr& s) {
 
 }  // namespace
 
-extern "C" void sub_140a93840(Json__BuiltStyledStreamWriter* a1, Struct_140a93840_a2* a2) {
+extern "C" void sub_140a93840(Json__BuiltStyledStreamWriter* self /* src: GUESS (medium) */, Struct_140a93840_a2* a2) {
     switch ((signed char)*(char*)&a2->unk08) {
     case 0:
-        Json_BuiltStyledStreamWriter_pushValue(a1, (u64*)&a1->unk98);
+        Json_BuiltStyledStreamWriter_pushValue(self, (u64*)&self->unk98);
         break;
     case 1: {
         StdStr tmp;
         long long v = Json_Value_asInt64((char*)a2);
         long long* s = Json_valueToString_91220((long long*)&tmp, v);
-        Json_BuiltStyledStreamWriter_pushValue(a1, (u64*)s);
+        Json_BuiltStyledStreamWriter_pushValue(self, (u64*)s);
         break;
     }
     case 2: {
         StdStr tmp;
         u64 v = Json_Value_asUInt64((char*)a2);
         long long* s = Json_valueToString_91320((long long*)&tmp, v);
-        Json_BuiltStyledStreamWriter_pushValue(a1, (u64*)s);
+        Json_BuiltStyledStreamWriter_pushValue(self, (u64*)s);
         break;
     }
     case 3: {
         StdStr tmp;
         double v = Json_Value_asDouble((char*)a2);
         long long* s = Json_valueToString_91120((long long*)&tmp, v);
-        Json_BuiltStyledStreamWriter_pushValue(a1, (u64*)s);
+        Json_BuiltStyledStreamWriter_pushValue(self, (u64*)s);
         break;
     }
     case 4: {
@@ -189,21 +189,21 @@ extern "C" void sub_140a93840(Json__BuiltStyledStreamWriter* a1, Struct_140a9384
             }
             StdStr tmp;
             long long* s = EscapeJsonString((long long*)&tmp, str, len);
-            Json_BuiltStyledStreamWriter_pushValue(a1, (u64*)s);
+            Json_BuiltStyledStreamWriter_pushValue(self, (u64*)s);
         } else {
             StdStr empty("", 0);
-            WriteWithIndent((char*)a1, empty);
+            WriteWithIndent((char*)self, empty);
         }
         break;
     }
     case 5: {
         char b = Json_Value_asBool((char*)a2);
         StdStr tmp(b ? "true" : "false");
-        Json_BuiltStyledStreamWriter_pushValue(a1, (u64*)&tmp);
+        Json_BuiltStyledStreamWriter_pushValue(self, (u64*)&tmp);
         break;
     }
     case 6:
-        Json_BuiltStyledStreamWriter_writeArrayValue((char*)a1, (char*)a2);
+        Json_BuiltStyledStreamWriter_writeArrayValue((char*)self, (char*)a2);
         break;
     case 7: {
         StdVec members;
@@ -212,18 +212,18 @@ extern "C" void sub_140a93840(Json__BuiltStyledStreamWriter* a1, Struct_140a9384
         StdStr* end = members.last;
         if (it == end) {
             StdStr emptyObj("{}", 2);
-            WriteWithIndent((char*)a1, emptyObj);
+            WriteWithIndent((char*)self, emptyObj);
         } else {
             {
                 StdStr openBrace("{", 1);
-                Json_BuiltStyledStreamWriter_writeWithIndent(a1, (u64*)&openBrace);
+                Json_BuiltStyledStreamWriter_writeWithIndent(self, (u64*)&openBrace);
             }
-            const char* indentPtr = (const char*)&a1->unk50;
-            if ((u64)a1->unk68 >= 0x10) {
-                indentPtr = (const char*)a1->unk50;
+            const char* indentPtr = (const char*)&self->unk50;
+            if ((u64)self->unk68 >= 0x10) {
+                indentPtr = (const char*)self->unk50;
             }
-            StdStr* indentStr = (StdStr*)&a1->indentString;
-            std_string_append_14530((u64*)indentStr, indentPtr, a1->indentationSize);
+            StdStr* indentStr = (StdStr*)&self->indentString;
+            std_string_append_14530((u64*)indentStr, indentPtr, self->indentationSize);
             StdStr* cur = it;
             for (;;) {
                 const char* p1 = (const char*)cur;
@@ -239,33 +239,33 @@ extern "C" void sub_140a93840(Json__BuiltStyledStreamWriter* a1, Struct_140a9384
                 if (!child) {
                     child = (long long*)Json_Value_nullRef;
                 }
-                Json_BuiltStyledStreamWriter_writeCommentBeforeValue(a1, child);
+                Json_BuiltStyledStreamWriter_writeCommentBeforeValue(self, child);
                 {
                     const char* namePtr = cur->c_str();
                     StdStr quoted;
                     long long* s = EscapeJsonString((long long*)&quoted, namePtr, cur->size);
-                    Json_BuiltStyledStreamWriter_writeWithIndent(a1, (u64*)s);
+                    Json_BuiltStyledStreamWriter_writeWithIndent(self, (u64*)s);
                 }
-                StdStr* colon = (StdStr*)&a1->unk78;
-                std_Insert_string((std::ostream*)a1->sout, colon->c_str(), colon->size);
-                sub_140a93840(a1, (Struct_140a93840_a2*)child);
+                StdStr* colon = (StdStr*)&self->unk78;
+                std_Insert_string((std::ostream*)self->sout, colon->c_str(), colon->size);
+                sub_140a93840(self, (Struct_140a93840_a2*)child);
                 cur += 1;
                 if (cur == end) {
-                    Json_BuiltStyledStreamWriter_writeValue_92680(a1, child);
+                    Json_BuiltStyledStreamWriter_writeValue_92680(self, child);
                     break;
                 }
-                std_write_82b80((long long*)a1->sout, ",");
-                Json_BuiltStyledStreamWriter_writeValue_92680(a1, child);
+                std_write_82b80((long long*)self->sout, ",");
+                Json_BuiltStyledStreamWriter_writeValue_92680(self, child);
             }
-            Json_BuiltStyledStreamWriter_unindent(a1);
+            Json_BuiltStyledStreamWriter_unindent(self);
             {
                 StdStr closeBrace("}", 1);
-                if (((char)a1->unkD8 & 2) == 0 && (u64)a1->indentationSize != 0) {
-                    long long* os = std_write_78a60((long long*)a1->sout, 0x0A);
+                if (((char)self->unkD8 & 2) == 0 && (u64)self->indentationSize != 0) {
+                    long long* os = std_write_78a60((long long*)self->sout, 0x0A);
                     std_Insert_string((std::ostream*)os, indentStr->c_str(), indentStr->size);
                 }
-                std_Insert_string((std::ostream*)a1->sout, closeBrace.c_str(), closeBrace.size);
-                *(char*)&a1->unkD8 &= ~2;
+                std_Insert_string((std::ostream*)self->sout, closeBrace.c_str(), closeBrace.size);
+                *(char*)&self->unkD8 &= ~2;
             }
         }
         break;

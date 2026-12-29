@@ -24,7 +24,7 @@ struct Arg {
 
 extern "C" unsigned char GASEnvironment_GetVariableRaw(char* a, Arg* b);  // 140d28220
 extern "C" unsigned char GASEnvironment_FindVariable(char* a, Arg* b, void* c, void* d);  // 140d24f00
-extern "C" void GASEnvironment_LogScriptError(char* a1, const char* a2, ...);  // 140d2b910
+extern "C" void GASEnvironment_LogScriptError(char* self, const char* pfmt, ...);  // 140d2b910
 extern "C" void* crt_strchr_a97e0(const char* s, int c);  // 1415a97e0
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" void GASValue_assign(unsigned char* dst, unsigned char* src);  // 140d0be80

@@ -2,7 +2,7 @@
 // sub_140e80c30: writes a 1-to-4-byte variable-length encoded unsigned integer to a paged stream
 #include <stdint.h>
 
-extern "C" long long GArrayPagedBase_allocatePage_81170(void* p, unsigned long long a2);  // 140e81170
+extern "C" long long GArrayPagedBase_allocatePage_81170(void* p, unsigned long long page);  // 140e81170
 
 namespace {
 struct PagedBuf {

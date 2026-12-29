@@ -72,12 +72,13 @@ static_assert(sizeof(Struct_140d62090_v14) == 0x14, "Struct_140d62090_v14 layout
 extern "C" unsigned char GFxASCharacter_GetStandardMember(char* self, int id, void* out, long long a4);  // 140d346e0
 extern "C" void GASValue_SetInt(unsigned char* self, int v);  // 140d2e0d0
 extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
-extern "C" char* GASRectangleObject_ctor(char* a1, char* a2);  // 140da7eb0
-extern "C" void GASRectangleObject_SetProperties_a9780(char* a1, char* a2, double* a3);  // 140da9780
+extern "C" char* GASRectangleObject_ctor(char* self, char* environment);  // 140da7eb0
+extern "C" void GASRectangleObject_SetProperties_a9780(char* self, char* environment, double* rect);  // 140da9780
 extern "C" void GASValue_SetAsObject(unsigned char* var, char* obj);  // 140d0d6d0
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" void GASValue_SetAsCharacterHandle(unsigned char* self, void* p);  // 140d0d620
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned char sub_140d62090(GFxSprite* self, int id, unsigned char* out, long long a4) {
     if (GFxASCharacter_GetStandardMember((char*)self, id, out, a4))
         return 1;
@@ -129,12 +130,12 @@ extern "C" unsigned char sub_140d62090(GFxSprite* self, int id, unsigned char* o
             out[0] = 0;
             return 1;
         }
-        Struct_140d62090_v12* v12 = (Struct_140d62090_v12*)getMovie((char*)self);
-        char* heap = v12->unkF0->unk520;
+        Struct_140d62090_v12* environment = (Struct_140d62090_v12*)getMovie((char*)self);
+        char* heap = environment->unkF0->unk520;
         char* o = ((char* (*)(void*, long long, long long))(*(void***)heap)[0xa])(heap, 0x68, 0);
         Struct_140d62090_v14* v14;
         if (o)
-            v14 = (Struct_140d62090_v14*)GASRectangleObject_ctor(o, (char*)v12);
+            v14 = (Struct_140d62090_v14*)GASRectangleObject_ctor(o, (char*)environment);
         else
             v14 = 0;
         const float* f = (const float*)self->pScale9Grid;
@@ -147,7 +148,7 @@ extern "C" unsigned char sub_140d62090(GFxSprite* self, int id, unsigned char* o
         rect[2] = x1;
         rect[0] = x0;
         rect[1] = y / 20.0f;
-        GASRectangleObject_SetProperties_a9780((char*)v14, (char*)v12, rect);
+        GASRectangleObject_SetProperties_a9780((char*)v14, (char*)environment, rect);
         GASValue_SetAsObject(out, (char*)v14);
         if (v14) {
             int c = v14->unk10;

@@ -119,8 +119,8 @@ extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" float DAT_1433378e4;
 extern "C" void** DAT_1420bce08;
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
-extern "C" hkReferencedObject* bhkConvexShape_GetCinfo(bhkRefObject* a1, float* a2);  // 141083d00
-extern "C" long long hkpConvexVerticesShape_getOriginalVertices(char* a1, char* a2);  // 140c3abd0
+extern "C" hkReferencedObject* bhkConvexShape_GetCinfo(bhkRefObject* self, float* out);  // 141083d00
+extern "C" long long hkpConvexVerticesShape_getOriginalVertices(char* self, char* verticesOut);  // 140c3abd0
 extern "C" char* hkpConvexVerticesShape_GetPlaneEquationsAddress(char* a);  // 140c3ac90
 namespace {
 struct TagScope_1410ae460 {
@@ -170,7 +170,7 @@ struct RefObj {
 }
 extern "C" unsigned int DAT_14325a844;
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
-extern "C" __int64 hkpConvexVerticesShape_ctor_3a870(void* a1, void* a2, void* a3, float a4);  // 140c3a870
+extern "C" __int64 hkpConvexVerticesShape_ctor_3a870(void* self, void* vertsIn, void* planeEquations, float radius);  // 140c3a870
 namespace {
 struct TagScope_1410ae700 {
     unsigned old;
@@ -206,7 +206,7 @@ extern "C" void bhkConvexShape_LoadBinary(bhkConvexShape*, BSStream*);  // 14108
 extern "C" long long ReadVector4ArrayEndianAware(NiStream*, void*);  // 141094580
 extern "C" unsigned long long ByteSwapDWordArray(long long buffer, int byteCount, __m128i* saved);  // 141095180
 extern "C" float DAT_141b5bde4;
-extern "C" unsigned int SaveHkVector4Array(NiStream* a1, void* a2);  // 1410944a0
+extern "C" unsigned int SaveHkVector4Array(NiStream* self, void* srcArray);  // 1410944a0
 namespace {
 struct HkArray16 {
     void* data;

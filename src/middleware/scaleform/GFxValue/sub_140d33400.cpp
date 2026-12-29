@@ -42,7 +42,7 @@ extern "C" char DAT_1417f5da0[];
 extern "C" char DAT_141a2a410[];
 extern "C" long long DAT_143275ae0;
 
-extern "C" long long sub_140d33400(GFxSprite* a1, GString* a2);
+extern "C" long long sub_140d33400(GFxSprite* self, GString* ppath);
 extern "C" void GString_AppendString_fdd30(unsigned long long* self, const char* s, long long n);  // 140cfdd30
 extern "C" void GString_Clear(unsigned long long* s);  // 140cfe280
 extern "C" long long GFxASCharacter_CreateCharacterHandle(long long* p);  // 140d31c90

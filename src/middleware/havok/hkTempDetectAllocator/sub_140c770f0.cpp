@@ -55,14 +55,14 @@ extern "C" char str_141a19690[];
 
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" int hkString_snprintf(char* buf, int n, const char* fmt, ...);  // 140aa57b0
-extern "C" __int64 hkStackTracer_CallTree_quit(char* a1);  // 140ab27e0
-extern "C" unsigned int hkStackTracer_CallTree_getCallStack_b29c0(char** a1, int a2, long long* a3, int a4);  // 140ab29c0
-extern "C" HANDLE hkStackTracer_dumpStackTrace(char* a1, unsigned long long* a2, int a3, long long (*a4)(char*, long long), long long a5);  // 140ab2eb0
+extern "C" __int64 hkStackTracer_CallTree_quit(char* self);  // 140ab27e0
+extern "C" unsigned int hkStackTracer_CallTree_getCallStack_b29c0(char** self, int id, long long* addrs, int maxAddrs);  // 140ab29c0
+extern "C" HANDLE hkStackTracer_dumpStackTrace(char* self, unsigned long long* trace, int count, long long (*print)(char*, long long), long long context);  // 140ab2eb0
 extern "C" long long hkMapBase_int_int_hkMapOperations_int_clearAndDeallocate(void* self, hkMemoryAllocator* alloc);  // 140c77e00
 extern "C" long long hkMapBase_clearAndDeallocate_77e50(void* self, hkMemoryAllocator* alloc);  // 140c77e50
 extern "C" long long hkMapBase_clearAndDeallocate_77ef0(void* a1, hkMemoryAllocator* a2);  // 140c77ef0
-extern "C" int hkMapBase_get_780f0(char* a1, int a2, char* a3);  // 140c780f0
-extern "C" unsigned int shouldIgnoreCallstack(void* a1, void* a2, void* a3, int a4);  // 140c79030
+extern "C" int hkMapBase_get_780f0(char* map, int key, char* a3);  // 140c780f0
+extern "C" unsigned int shouldIgnoreCallstack(void* tracer, void* allocator, void* trace, int traceSize);  // 140c79030
 
 extern "C" __int64 sub_140c770f0(hkTempDetectAllocator* a1) {
     int found = 0;

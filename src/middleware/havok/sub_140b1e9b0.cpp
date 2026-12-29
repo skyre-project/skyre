@@ -37,7 +37,7 @@ struct Struct_140b1e9b0_e {
 static_assert(sizeof(Struct_140b1e9b0_e) == 0x52, "Struct_140b1e9b0_e layout");
 }
 extern "C" void* hkStringPtr_ctor_a77f0(void* self, void* a);  // 140aa77f0
-extern "C" bool* hkVector4_isNormalized3(__m128* a1, bool* a2, float a3);  // 140aa7540
+extern "C" bool* hkVector4_isNormalized3(__m128* self, bool* result, float tolerance);  // 140aa7540
 extern "C" float DAT_1417ed698;
 
 struct Opaque_140b1e9b0_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)

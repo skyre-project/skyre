@@ -10,7 +10,7 @@
 struct PlayerCharacter;
 struct TESObjectREFR;
 extern "C" bool Script_ParseParameters(void* params, const char* data, void* off, TESObjectREFR* a4, TESObjectREFR* a5, void* script, void* ctx, void*);  // 140344ca0
-extern "C" long long PlayerCharacter_InterruptSleep(PlayerCharacter* a1);  // 140741580
+extern "C" long long PlayerCharacter_InterruptSleep(PlayerCharacter* self);  // 140741580
 
 extern "C" PlayerCharacter* DAT_143230778;
 

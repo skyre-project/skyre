@@ -15,7 +15,7 @@ struct Struct_1405068c0_leftNode {
 };
 static_assert(sizeof(Struct_1405068c0_leftNode) == 0x20, "Struct_1405068c0_leftNode layout");
 }
-extern "C" void** sub_1405068c0(void* a1, void*** a2);
+extern "C" void** sub_1405068c0(void* a1, void*** listHead);
 
 namespace {
 __forceinline unsigned long long keyOf(void** n /* src: GUESS (medium) list node */) {

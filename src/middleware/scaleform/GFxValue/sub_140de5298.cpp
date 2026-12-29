@@ -3,8 +3,8 @@
 
 struct GVClass_141a3aff0;
 
-extern "C" GVClass_141a3aff0* GASPrototype_GASColorMatrixFilterObject_GASEnvironment_delete(GVClass_141a3aff0* self, char a2);  // 140de52e0
+extern "C" GVClass_141a3aff0* GASPrototype_GASColorMatrixFilterObject_GASEnvironment_delete(GVClass_141a3aff0* self, char flags);  // 140de52e0
 
-extern "C" GVClass_141a3aff0* sub_140de5298(char* self /* src: GUESS (medium) (object whose secondary base sits 0x20 bytes in) */, char a2 /* src: GUESS (medium) (passed through unchanged from rdx) */) {
-    return GASPrototype_GASColorMatrixFilterObject_GASEnvironment_delete(reinterpret_cast<GVClass_141a3aff0*>(self - 0x20), a2);
+extern "C" GVClass_141a3aff0* sub_140de5298(char* self /* src: GUESS (medium) (object whose secondary base sits 0x20 bytes in) */, char flags /* src: GUESS (medium) (passed through unchanged from rdx) */) {
+    return GASPrototype_GASColorMatrixFilterObject_GASEnvironment_delete(reinterpret_cast<GVClass_141a3aff0*>(self - 0x20), flags);
 }

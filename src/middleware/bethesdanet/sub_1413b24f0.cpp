@@ -4,7 +4,7 @@
 #include "global_names.h"  // global names
 extern "C" void* (*DAT_143356368)(unsigned int size);
 extern "C" long long bnet_Session_GameCodeAuthRequest_ctor(void* a, long long b, long long c);  // 1414354e0
-extern "C" long long sub_1413b24f0(long long* a1, long long a2) {
+extern "C" long long sub_1413b24f0(long long* a1, long long callback /* src: GUESS (medium) */) {
     void* v4 = g_bnet_ModDetails_dtor_pItem(0x23048);
-    return bnet_Session_GameCodeAuthRequest_ctor(v4, *a1, a2);
+    return bnet_Session_GameCodeAuthRequest_ctor(v4, *a1, callback);
 }

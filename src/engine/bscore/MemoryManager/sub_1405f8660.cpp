@@ -33,7 +33,7 @@ using ::BSStr;
 extern "C" int crt_memmove_s_0c1d0(void* dest, unsigned long long destSize, const void* src, unsigned long long count);  // 14010c1d0
 extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstSize, const void* src, unsigned long long count);  // 14010c240
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
-extern "C" void BNETRequester_QueueResponse(void* a1, void* a2);  // 1405f7ea0
+extern "C" void BNETRequester_QueueResponse(void* a1, void* pair);  // 1405f7ea0
 extern "C" void sub_1405fd930(void*** a);
 extern "C" void std_Ref_count_obj_Destroy_fdc50(void* self);  // 1405fdc50
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250

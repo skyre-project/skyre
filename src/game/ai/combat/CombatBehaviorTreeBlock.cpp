@@ -8,7 +8,7 @@
 extern "C" char* CombatController_GetState(char* a);  // 14055fc90
 extern "C" void* CombatBehaviorBash_Create();  // 140881210
 extern "C" float sub_1408f2930(char* self);
-extern "C" float sub_1408f2960(void* a1);
+extern "C" float sub_1408f2960(void* self);
 extern "C" float CombatAIFormulas_CalcBashChance(void* a1, void* a2);  // 1408f2b20
 extern "C" float CombatAIFormulas_CalcOffensiveBashChance(void* a1, void* a2);  // 1408f2b80
 extern "C" char vtbl_141959a80[];  // CombatBehaviorContextBlock, from an item of CombatBehaviorEquipContext, CombatBehaviorContextMelee::ATTACK_TYPE

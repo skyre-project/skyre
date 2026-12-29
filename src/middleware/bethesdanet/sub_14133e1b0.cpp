@@ -6,13 +6,13 @@
 
 extern "C" unsigned int DAT_1420d5024;
 extern "C" void bnet_FormatText_Thunk(__int64 aw1, __int64 aw2, __int64 aw3, __int64 aw4);  // 14128f170
-extern "C" bool bnet_Logger_IsMuted(unsigned int a1, int a2);  // 14128c360
+extern "C" bool bnet_Logger_IsMuted(unsigned int a1, int level);  // 14128c360
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
 extern "C" void bnet_Logger_Log_bnet_BdkMemoryLogT(void* a, const char* fmt, ...);  // 1412586a0
-extern "C" bool bnet_Logger_GoesToReport(int a1, unsigned int a2);  // 14128c1a0
+extern "C" bool bnet_Logger_GoesToReport(int level, unsigned int a2);  // 14128c1a0
 extern "C" void bnet_ReportLog_bdk_memory(void* a, const char* fmt, ...);  // 1412586e0
-extern "C" __int64 std_vector_Reallocate_8d7f0(__int64* a1, __int64 a2);  // 14128d7f0
+extern "C" __int64 std_vector_Reallocate_8d7f0(__int64* self, __int64 capacity);  // 14128d7f0
 extern "C" __declspec(noreturn) void std_vector_Xlen_74120();
 
 namespace {

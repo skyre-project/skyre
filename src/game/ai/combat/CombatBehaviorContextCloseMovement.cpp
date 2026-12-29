@@ -60,7 +60,7 @@ struct Struct_140882580_unk158 {
 static_assert(sizeof(Struct_140882580_unk158) == 0x28, "Struct_140882580_unk158 layout");
 }
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
-extern "C" bool CombatTargetLocation_CheckAngle(char* a1, float* a2, float* a3, float a4);  // 140858be0
+extern "C" bool CombatTargetLocation_CheckAngle(char* self, float* from, float* to, float scale);  // 140858be0
 extern "C" float DAT_1420a2410;
 extern "C" __declspec(thread) char* ptr_tls6a0;
 namespace {
@@ -136,7 +136,7 @@ struct RefPair {
 }
 extern "C" __declspec(thread) char* unk_tls6a0;
 extern "C" float DAT_1420a1f48;
-extern "C" bool CombatInventory_CanChangeEquipment(void* a1);  // 140825400
+extern "C" bool CombatInventory_CanChangeEquipment(void* self);  // 140825400
 namespace {
 struct RefObj {
     void** vtbl;

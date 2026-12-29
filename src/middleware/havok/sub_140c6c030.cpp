@@ -2,7 +2,7 @@
 #include <intrin.h>
 #include "global_names.h"  // global names
 
-extern "C" long long hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_insert(void* a1, void* a2, void* a3, unsigned int a4);  // 140c6c060
+extern "C" long long hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_insert(void* a1, void* allocator, void* key, unsigned int a4);  // 140c6c060
 extern "C" char DAT_1420bce08[];
 
 struct Opaque_140c6c030_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)

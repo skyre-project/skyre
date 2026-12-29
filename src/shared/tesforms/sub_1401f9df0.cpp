@@ -51,7 +51,7 @@ static_assert(sizeof(Struct_1401f9df0_node) == 0x40, "Struct_1401f9df0_node layo
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void BSCRC32_CRC_4Bytes(void* out, unsigned long long key);  // 140ce2570
 extern "C" char BSTHashMap_InsertOrUpdate_fcad0(void* self, void* key, void* slot, void* out);  // 1401fcad0
-extern "C" long long sub_1401f9880(void* a1, TESWorldSpace* a2, unsigned int a3, unsigned int a4, void* a5, int a6, int a7);
+extern "C" long long sub_1401f9880(void* cache, TESWorldSpace* a2, unsigned int keyLo, unsigned int keyHi, void* form, int a6, int a7);
 extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_1420791f4[];

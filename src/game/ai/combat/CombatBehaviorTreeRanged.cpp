@@ -7,7 +7,7 @@
 
 struct Actor;
 extern "C" char* CombatController_GetState(char* a);  // 14055fc90
-extern "C" float sub_1408f3380(Actor* a1);
+extern "C" float sub_1408f3380(Actor* self);
 extern "C" char vtbl_1418ed1c0[];  // CombatBehaviorContextRanged, from an item of CombatBehaviorEquipContext
 extern "C" char vtbl_1418ed3d0[];  // CombatBehaviorRangedAttack
 extern "C" char vtbl_1418ed530[];  // condition: the chance from a float function of the attacker

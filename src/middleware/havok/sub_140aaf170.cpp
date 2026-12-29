@@ -6,7 +6,7 @@
 
 extern "C" char DAT_1419bf198[];
 extern "C" int hkString_snprintf(char* buf, int n, const char* fmt, ...);  // 140aa57b0
-extern "C" void hkOstream_write_hkStringBuf_const(void** p1, const char* p2);  // 140aaf830
+extern "C" void hkOstream_write_hkStringBuf_const(void** sb, const char* p2);  // 140aaf830
 
 extern "C" char* sub_140aaf170(hkOstream* a1, float f) {
     char buf[0x2728];

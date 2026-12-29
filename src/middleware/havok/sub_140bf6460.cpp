@@ -99,10 +99,10 @@ extern "C" DWORD DAT_14325a844;
 
 typedef void* (*VFn)(void*, float, void*, void*, void*, void*);
 
-extern "C" void* sub_140bf6460(hkaDefaultAnimationControl* self, char* a2, char* floatSlots /* src: GUESS (medium) */, hkaChunkCache* chunkCache /* src: LE_MAP */) {
+extern "C" void* sub_140bf6460(hkaDefaultAnimationControl* self, char* poseB /* src: GUESS (medium) */, char* floatSlots /* src: GUESS (medium) */, hkaChunkCache* chunkCache /* src: LE_MAP */) {
     if ((void*)self->mapper == 0) {
         char* animation = *(char**)&self->binding->animation;
-        return ((VFn)(*(void**)(*(char**)animation + 0x18)))(animation, self->localTime, a2, a2, floatSlots, chunkCache);
+        return ((VFn)(*(void**)(*(char**)animation + 0x18)))(animation, self->localTime, poseB, poseB, floatSlots, chunkCache);
     }
     Struct_140bf6460_v9* v9 = (Struct_140bf6460_v9*)*(char**)&self->binding->animation;
     int unk18 = v9->unk18;
@@ -129,14 +129,14 @@ extern "C" void* sub_140bf6460(hkaDefaultAnimationControl* self, char* a2, char*
             long long trackIndex = idx++;
             short sidx = ((short*)(*(char**)&self->mapper->dstTrackToBoneIndices.data))[trackIndex];
             Struct_140bf6460_src* src = (Struct_140bf6460_src*)((Struct_140bf6460_data_el*)skeleton->referencePose.data)[(long long)sidx].unk00;
-            Struct_140bf6460_dst* dst = (Struct_140bf6460_dst*)&((Struct_hkbBehaviorGraph_rootGenerator_el_2*)a2)[trackIndex];
+            Struct_140bf6460_dst* dst = (Struct_140bf6460_dst*)&((Struct_hkbBehaviorGraph_rootGenerator_el_2*)poseB)[trackIndex];
             *(__m128*)dst = *(__m128*)src;
             (*(__m128*)&dst->unk10) = *(__m128*)src->unk10;
             *(__m128*)&dst->unk20 = *(__m128*)src->unk20;
         } while ((int)idx < size);
     }
 
-    hkaSkeletonMapperUtils_mapPoseLocalSpace(mapper->mapper, current, a2, mapper->srcBoneToTrackIndices.data, mapper->dstBoneToTrackIndices.data, *(unsigned char*)&self->binding->blendHint == 1);
+    hkaSkeletonMapperUtils_mapPoseLocalSpace(mapper->mapper, current, poseB, mapper->srcBoneToTrackIndices.data, mapper->dstBoneToTrackIndices.data, *(unsigned char*)&self->binding->blendHint == 1);
 
     hkMemoryRouter* result = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int v24 = (v15 + 0xF) & 0xFFFFFFF0;

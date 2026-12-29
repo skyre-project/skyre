@@ -88,7 +88,7 @@ extern "C" bool bnet_Library_IsRunning(void* a1);  // 1412fce70
 extern "C" void* bnet_MakeOperation_AndQueueCallback_da3f0(void* a1, unsigned long long code, void* uptr);  // 1412da3f0
 extern "C" Out* bnet_UserRegistry_Find(Out* out, unsigned long long key);  // 1413050d0
 extern "C" bool std_shared_ptr_ReleaseAndTest(SP* p);  // 141305bc0
-extern "C" char* bnet_Mods_GetStatsTimeSeriesRequest_ctor(void* mem, SP* sp, void* a3, UniquePtr* uptr);  // 141352c20
+extern "C" char* bnet_Mods_GetStatsTimeSeriesRequest_ctor(void* mem, SP* sp, void* query, UniquePtr* uptr);  // 141352c20
 extern "C" void* bnet_DeleteObject_d70c0(void* p);  // 1412d70c0
 extern "C" unsigned long long bnet_GetGlobalContext();  // 1412fc5f0
 extern "C" void* bnet_Network_StartRequest(char* self, void* out, void* arg);  // 1413485b0
@@ -112,7 +112,7 @@ struct RawAllocHolder {
 
 }  // namespace
 
-extern "C" void* sub_1412e0fd0(void* a1, unsigned long long a2, const char** a3, void* a4) {
+extern "C" void* sub_1412e0fd0(void* a1, unsigned long long key /* src: GUESS (medium) */, const char** query /* src: GUESS (medium) */, void* a4) {
     if (!bnet_Library_IsRunning(a1)) {
         UniquePtr tmp;
         UniquePtr* res = (*(UniquePtr * (**)(void*, UniquePtr*))(*(char**)a4 + 0x18))(a4, &tmp);
@@ -120,18 +120,18 @@ extern "C" void* sub_1412e0fd0(void* a1, unsigned long long a2, const char** a3,
     } else {
         UniquePtr req;
         (*(UniquePtr * (**)(void*, UniquePtr*))(*(char**)a4 + 0x18))(a4, &req);
-        ((Struct_1412e0fd0_ptr*)req.ptr)->unk4C0 = a2;
+        ((Struct_1412e0fd0_ptr*)req.ptr)->unk4C0 = key;
 
         Out sp;
-        bnet_UserRegistry_Find(&sp, a2);
+        bnet_UserRegistry_Find(&sp, key);
 
         SP spCopy1(sp);
         if (std_shared_ptr_ReleaseAndTest(&spCopy1)) {
-            if (*a3 && **a3 != '\0') {
+            if (*query && **query != '\0') {
                 void* mem = g_bnet_ModDetails_dtor_pItem(0x23040);
                 RawAllocHolder holder(mem);
                 SP spCopy2(sp);
-                char* task = bnet_Mods_GetStatsTimeSeriesRequest_ctor(mem, &spCopy2, a3, &req);
+                char* task = bnet_Mods_GetStatsTimeSeriesRequest_ctor(mem, &spCopy2, query, &req);
                 UniquePtr taskPtr(task, &bnet_DeleteObject_d70c0);
                 Struct_1412e0fd0_ctx* ctx = (Struct_1412e0fd0_ctx*)bnet_GetGlobalContext();
                 bnet_Network_StartRequest(ctx->unk1A70, a1, &taskPtr);

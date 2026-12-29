@@ -29,12 +29,12 @@ struct Obj;
 }
 
 extern "C" BSExtraData* ExtraDataList_Add(void* self, BSExtraData* arg);  // 14017e0e0
-extern "C" BSExtraData* BaseExtraList_GetExtraByType(void* param_1, unsigned long long param_2);  // 14017e840
+extern "C" BSExtraData* BaseExtraList_GetExtraByType(void* self, unsigned long long typeId);  // 14017e840
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(void* handle, void* out);  // 14017ebe0
-extern "C" void BaseExtraList_RemoveExtraByType(void* param_1, unsigned long long param_2);  // 14017f8b0
-extern "C" __int64 ExtraRefrPath_SetupTranslation(char* a1, int* a2, float* a3, int* a4, float* a5, float a6, float a7);  // 14018b260
+extern "C" void BaseExtraList_RemoveExtraByType(void* self, unsigned long long type);  // 14017f8b0
+extern "C" __int64 ExtraRefrPath_SetupTranslation(char* self, int* srcInts, float* srcAngles, int* dstInts, float* targetAngles, float a6, float a7);  // 14018b260
 extern "C" void BSTEventSource_Notify(void* self, void* a2);  // 1402d5130
-extern "C" bool TESObjectCELL_AddMovingRef(TESObjectCELL* a1, void* a2);  // 1402d8ef0
+extern "C" bool TESObjectCELL_AddMovingRef(TESObjectCELL* self, void* a2);  // 1402d8ef0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
 extern "C" char vtbl_1417ea738[];

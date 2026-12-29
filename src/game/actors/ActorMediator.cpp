@@ -14,7 +14,7 @@ struct BGSActionData;
 struct BSAnimationGraphEvent;
 struct IAnimationGraphManagerHolder;
 struct TESActionData;
-extern "C" unsigned long long ActorMediator_DoAction(ActorMediator* param_1, void* param_2, unsigned long long param_3, BGSActionData* param_4);  // 1406dfbc0
+extern "C" unsigned long long ActorMediator_DoAction(ActorMediator* self, void* ref, unsigned long long param_3, BGSActionData* param_4);  // 1406dfbc0
 extern "C" BGSActionData* BGSAnimationSequencer_TriggerNextAnim(const BSAnimationGraphEvent* a, void* b);  // 1401f3c40
 extern "C" char DAT_1418277a8[];
 extern "C" void* DAT_143230a38;

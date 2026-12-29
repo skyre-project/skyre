@@ -52,7 +52,7 @@ struct Fn {
 }
 
 extern "C" unsigned char bnet_Library_IsRunning(void* a);  // 1412fce70
-extern "C" void bnet_UploadChunkRequest_ctor_42b60(void* out, void* p1, void* p2, void* p3, void* p4, bool b1, bool b2);  // 141342b60
+extern "C" void bnet_UploadChunkRequest_ctor_42b60(void* out, void* str, void* p2, void* p3, void* p4, bool b1, bool b2);  // 141342b60
 extern "C" void* bnet_WinHttpTransport_Create(void* a1, long long a2, long long a3, long long a4, void* a5);  // 141343350
 extern "C" void bnet_DeleteObject_d7080(void* p);  // 1412d7080
 extern "C" void* bnet_GetLibrarySettings(void);  // 1412fc810

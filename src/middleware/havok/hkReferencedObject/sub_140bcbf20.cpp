@@ -13,10 +13,11 @@ static_assert(sizeof(Struct_140bcbf20_a1) == 0x168, "Struct_140bcbf20_a1 layout"
 }
 extern "C" void* hkbCharacter_accessPoseLocal(char* self);  // 140ad7d00
 extern "C" void SetBoneNodeTransforms(void* a, char* b, int);  // 140bdfa20
-extern "C" unsigned short sub_140bcbf20(Struct_140bcbf20_a1* self /* src: GUESS (medium) */, unsigned short a2) {
-    if (a2) {
-        void* v4 = hkbCharacter_accessPoseLocal((char*)&self->unkC0);
-        SetBoneNodeTransforms(v4, (char*)&self->unk160, a2);
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" unsigned short sub_140bcbf20(Struct_140bcbf20_a1* self /* src: GUESS (medium) */, unsigned short numBones /* src: GUESS (medium) */) {
+    if (numBones) {
+        void* pose = hkbCharacter_accessPoseLocal((char*)&self->unkC0);
+        SetBoneNodeTransforms(pose, (char*)&self->unk160, numBones);
     }
-    return a2;
+    return numBones;
 }

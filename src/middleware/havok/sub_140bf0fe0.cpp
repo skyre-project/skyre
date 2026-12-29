@@ -123,6 +123,7 @@ struct alignas(16) Blk {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140bf0fe0(Struct_140bf0fe0_a1* self, float t, Struct_140bf0fe0_a3* poseLocalSpace, __m128* worldFromModel, long long stressOut) {
     Blk b;
     int index = 0;
@@ -178,9 +179,9 @@ extern "C" void* sub_140bf0fe0(Struct_140bf0fe0_a1* self, float t, Struct_140bf0
     void* r = hkaKeyFrameHierarchyUtility_applyKeyFrame(t, &b, &self->unk20, unk00, stressOut);
     int alignedSize = (0x30 * unk20 + 0x7F) & 0xFFFFFF80;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    int v26 = (alignedSize + 0xF) & 0xFFFFFFF0;
-    if (alignedSize > tls->stack.slabSize || current + v26 != (char*)tls->stack.cur || (char*)tls->stack.firstNonLifoEnd == current)
-        hkLifoAllocator_slowBlockFree(tls, current, v26);
+    int size = (alignedSize + 0xF) & 0xFFFFFFF0;
+    if (alignedSize > tls->stack.slabSize || current + size != (char*)tls->stack.cur || (char*)tls->stack.firstNonLifoEnd == current)
+        hkLifoAllocator_slowBlockFree(tls, current, size);
     else
         tls->stack.cur = current;
     if ((int)flag >= 0) {

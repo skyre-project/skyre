@@ -55,16 +55,16 @@ static_assert(sizeof(Struct_1409ae710_cached) == 0x30, "Struct_1409ae710_cached 
 struct Opaque_1409aee80_listSrc;
 extern "C" char DAT_14198a548[];
 extern "C" char DAT_1420bc9d8[];
-extern "C" unsigned long long BSTEventSource_BSAnimationGraphEvent_AddEventSink(long long* param_1, long long param_2);  // 1402fe580
+extern "C" unsigned long long BSTEventSource_BSAnimationGraphEvent_AddEventSink(long long* self, long long sink);  // 1402fe580
 extern "C" char DAT_143258ee8[];
 extern "C" void SkyrimScript_AnimCallbackMgr_ProcessAnimationEvent(void* a, void* b, BSAnimationGraphEvent* c);  // 1409afce0
 #include <stdint.h>
 #include "global_names.h"  // global names
-extern "C" bool BSTHashMap_FindAndAssignRef(char* self, unsigned long long* a2, long long* a3);  // 1409b16c0
+extern "C" bool BSTHashMap_FindAndAssignRef(char* self, unsigned long long* key, long long* outValue);  // 1409b16c0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" __int64 SkyrimScript_Internal_CallbackList_ctor(void* p, void* x, unsigned y, unsigned long long z);  // 1409b0d60
 extern "C" char BSTHashMap_BSFixedString_BSTSmartPointer_CallbackList_Insert(char* self, unsigned long long* a2, void** a3, long long* a4);  // 1409b08e0
-extern "C" unsigned sub_1409b1290(char* self, long** a2);
+extern "C" unsigned sub_1409b1290(char* self, long** srcPtr);
 extern "C" unsigned int DAT_14369a278;
 extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
@@ -144,9 +144,9 @@ static_assert(sizeof(Struct_1409aeb20_cur) == 0x18, "Struct_1409aeb20_cur layout
 }
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" FixedStrings* FixedStrings_GetSingleton(void);  // 1401544f0
-extern "C" unsigned int SkyrimScript_Internal_CallbackList_ReceivedEvent(void* a1);  // 1409adbb0
-extern "C" void SkyrimScript_Internal_CallbackList_ReceivedGraphDead(void* a1);  // 1409add90
-extern "C" long long BSTHashMap_erase(void* a1, BSAnimationGraphEvent* a2);  // 1409b2150
+extern "C" unsigned int SkyrimScript_Internal_CallbackList_ReceivedEvent(void* self);  // 1409adbb0
+extern "C" void SkyrimScript_Internal_CallbackList_ReceivedGraphDead(void* self);  // 1409add90
+extern "C" long long BSTHashMap_erase(void* self, BSAnimationGraphEvent* keyPtr);  // 1409b2150
 extern "C" void* sub_1409b22c0(void* self, void* out, void* range);
 namespace {
 

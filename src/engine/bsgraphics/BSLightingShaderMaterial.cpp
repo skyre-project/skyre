@@ -47,7 +47,7 @@ struct Mat {
 }
 // sub_141524a30: forwards the global pair to sub_141563fc0, clears the second global, returns the result.
 struct BSShaderMaterial_141524a30;
-extern "C" unsigned long BSShaderProperty_ReleaseMaterial(void* param_1, BSShaderMaterial_141524a30* param_2, void* param_3, void* param_4);
+extern "C" unsigned long BSShaderProperty_ReleaseMaterial(void* table, BSShaderMaterial_141524a30* handle, void* param_3, void* param_4);
 
 // sub_1404b4a00  name: BSLightingShaderMaterial::~BSLightingShaderMaterial  // src: COMMONLIB (vtable slot 0x0: ~BSLightingShaderMaterial() override)
 // sub_1404b4a00 -- BSLightingShaderMaterial scalar deleting destructor (vtable slot 0): base dtor, then sized free (0xa0) if bit 0 of flags.

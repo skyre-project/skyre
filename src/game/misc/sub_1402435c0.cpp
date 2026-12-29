@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_1402435c0_baseDirArg) == 0x8, "Struct_1402435c0_base
 
 extern "C" char* BSResource_PrepareName(void* dst, unsigned long long size, const char* a, const void* b);  // 140ecdeb0
 extern "C" void* BSResource_GetLocationRoot(void* a1, char a2);  // 140ece4c0
-extern "C" BSOStream* BSOStream_ctor_e4900(void* a1, const char* a2, void* a3);  // 140fe4900
+extern "C" BSOStream* BSOStream_ctor_e4900(void* self, const char* name, void* a3);  // 140fe4900
 extern "C" long long BSOStream_dtor(void* self);  // 140fe4af0
 extern "C" bool sub_140243f50(void* a1, void* a2, bool a3, unsigned int a4, bool a5);
 

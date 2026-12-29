@@ -1,6 +1,6 @@
 // name: NiMorphData::VectorDeletingDtor  // src: GUESS (confidence: medium) (array-form dtor loop over 0x20-byte elements gated by flags&2, frees block when flags&1)
 // vector deleting dtor helper: runs element dtors (flags&2 array form) and frees (flags&1)
-extern "C" long long NiMorphData_MorphTarget_dtor(void* a1);  // 140f81930
+extern "C" long long NiMorphData_MorphTarget_dtor(void* self);  // 140f81930
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 extern "C" void operator_delete_array_sized(void* block, unsigned long long size);  // 1415a7f50

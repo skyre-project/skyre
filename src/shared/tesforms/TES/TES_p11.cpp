@@ -94,7 +94,7 @@ extern "C" {
 void* NiObject_Clone_dc850(void*);  // NiObject::Clone
 void EHVectorConstructorIterator(void*, u64, u64, void*, void*);  // _eh_vector_constructor_iterator_
 extern "C" void* NiPointer_ctor_7b040(void* self);  // 14017b040
-extern "C" long long NiSmartPointerRelease(void* a1);  // 140152030
+extern "C" long long NiSmartPointerRelease(void* smartPtr);  // 140152030
 }
 struct RegNode : MMObj {
     u64 src;

@@ -172,7 +172,7 @@ static_assert(sizeof(Struct_140ecf090_lookupKey) == 0x8, "Struct_140ecf090_looku
 struct Opaque_140ecf090_cacheObj;
 extern "C" char* BSResource_ScopedTableAccess_ctor(void* self);  // 140ec7e70
 extern "C" void sub_140ec7ee0(void* self);
-extern "C" void BSResource_Table_FindOrCreateRecord(void* a1, void* a2, void* a3);  // 140ec83d0
+extern "C" void BSResource_Table_FindOrCreateRecord(void* self, void* key, void* stream);  // 140ec83d0
 extern "C" unsigned int BSResource_RegisterLocation_cd6d0(void* a1, void* a2, void* a3);  // 140ecd6d0
 extern "C" bool BSResource_ExtensionToDB_GetDB(void* self, unsigned int key, void* out);  // 140ed2250
 namespace {

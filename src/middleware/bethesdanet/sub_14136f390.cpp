@@ -61,7 +61,7 @@ extern "C" char str_141b0d650[];
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
-extern "C" void* sub_14136f390(Struct_14134b2f0* self, unsigned long long* a2, Struct_14136f390_a3* a3, unsigned long long* a4) {
+extern "C" void* sub_14136f390(Struct_14134b2f0* self, unsigned long long* rec /* src: GUESS (low) */, Struct_14136f390_a3* a3, unsigned long long* a4) {
     unsigned long long v20[506];
     unsigned long long tokenSession[2];
     unsigned long long userSession[2];
@@ -100,27 +100,27 @@ extern "C" void* sub_14136f390(Struct_14134b2f0* self, unsigned long long* a2, S
     bnet_Request_AddStandardHeaders(self);
     tokenSession[0] = 0;
     tokenSession[1] = 0;
-    sessionBlock = (Struct_14136f390_v10p*)a2[1];
+    sessionBlock = (Struct_14136f390_v10p*)rec[1];
     if (sessionBlock) {
         _InterlockedIncrement((volatile long*)&sessionBlock->unk08);
     }
-    tokenSession[0] = a2[0];
-    tokenSession[1] = a2[1];
+    tokenSession[0] = rec[0];
+    tokenSession[1] = rec[1];
     bnet_Request_AddSessionToken(self, tokenSession, false);
     bnet_Request_AddNumberHeader(self);
     bnet_Request_AddGameSessionHeader(self);
     userSession[0] = 0;
     userSession[1] = 0;
-    sessionBlock = (Struct_14136f390_v10p*)a2[1];
+    sessionBlock = (Struct_14136f390_v10p*)rec[1];
     if (sessionBlock) {
         _InterlockedIncrement((volatile long*)&sessionBlock->unk08);
     }
-    userSession[0] = a2[0];
-    userSession[1] = a2[1];
+    userSession[0] = rec[0];
+    userSession[1] = rec[1];
     bnet_Request_AddPersistentUserIdHeader(self, userSession);
     bnet_Request_AddHeader_d4050(self, str_ApplicationJson);
     WritePreferenceRequest(a3, &self->unk21FB8);
-    controlBlock = (volatile long*)a2[1];
+    controlBlock = (volatile long*)rec[1];
     if (controlBlock) {
         if (_InterlockedExchangeAdd(controlBlock + 2, -1) == 1) {
             (**(void (***)(volatile long*))controlBlock)(controlBlock);

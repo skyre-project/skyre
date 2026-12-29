@@ -8,9 +8,9 @@ struct MovementAgentPathFollowerStandard;
 struct Opaque_1411dae00_outState;
 
 extern "C" float* BSPathingSpline_ctor(void* p);  // 1411dc620
-extern "C" void BSPathingSpline_SetKeys(void* param_1, void* param_2, void* param_3, void* param_4, void* param_5);  // 140190410
-extern "C" bool PathCurve_FindParameterAtDistance(void* p, void* a2, float a3, float a4, char a5, void* a6, void* a7, float a8);  // 1411b5fa0
-extern "C" char* BSPathingSolution_GetLastNode(MovementAgentPathFollowerStandard* a1);  // 1411dcbd0
+extern "C" void BSPathingSpline_SetKeys(void* self, void* startPoint, void* endPoint, void* startTangent, void* endTangent);  // 140190410
+extern "C" bool PathCurve_FindParameterAtDistance(void* p, void* targetPtr, float tIn, float dist, char forward, void* outT, void* outPoint, float tol);  // 1411b5fa0
+extern "C" char* BSPathingSolution_GetLastNode(MovementAgentPathFollowerStandard* self);  // 1411dcbd0
 
 namespace {
 struct Node {

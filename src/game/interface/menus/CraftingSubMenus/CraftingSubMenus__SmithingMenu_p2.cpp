@@ -38,7 +38,7 @@ extern "C" void* DAT_1420afde8;
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);
 extern "C" unsigned int BSTArray_AppendStringSlot(void* arr, const void* src);
 extern "C" BGSSoundDescriptorForm* TESAudio_GetNoActivationSound(void);
-extern "C" unsigned char MessageBoxMenu_QueueMessage(void* param_1);
+extern "C" unsigned char MessageBoxMenu_QueueMessage(void* self);
 extern "C" void SendHUDMessage_ShowHUDMessage(const char* text, void* ctx, bool dedupe);
 struct IMessageBoxCallback;
 struct InventoryEntryData;

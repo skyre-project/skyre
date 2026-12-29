@@ -71,10 +71,10 @@ extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 1401
 extern "C" unsigned int TESForm_SetInitialized(char* a, char* b);  // 1401e60b0
 extern "C" void TESForm_LoadForm(char* a, char* b);  // 1401e6900
 extern "C" char* TESRegionPointList_ctor(char* a, char* b);  // 1402599b0
-extern "C" char TESRegionPointList_LoadPoints(char* a1, TESFile* a2);  // 140259ae0
+extern "C" char TESRegionPointList_LoadPoints(char* self, TESFile* apFile);  // 140259ae0
 extern "C" void TESRegionPointList_SetDistanceInsideAtMax(char* a, unsigned int b);  // 140259d50
 extern "C" char TESRegionPointList_Validate(TESRegion* self, char checkMinCount);  // 14025ab40
-extern "C" void TESWorldSpace_SetHasBorderRegion(TESWorldSpace* a1, bool a2);  // 14030dc50
+extern "C" void TESWorldSpace_SetHasBorderRegion(TESWorldSpace* self, bool set);  // 14030dc50
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(unsigned long long* out, unsigned long long size, unsigned long long align);  // 140cddf40
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(unsigned long long* pp);  // 140cddfd0
 namespace {

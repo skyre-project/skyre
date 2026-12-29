@@ -125,12 +125,12 @@ extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
 
 extern "C" void BSRecursiveLock_Lock(void* lock, unsigned int spins);  // 1401b4d80
 extern "C" void BSCRC32_CRC_4Bytes(void* out, unsigned long long key);  // 140ce2570
-extern "C" void ReleaseEntryArray_b7200(void* a1);  // 1409b7200
+extern "C" void ReleaseEntryArray_b7200(void* self);  // 1409b7200
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
-extern "C" bool BSTScrapHashMap_Erase(void* a1, void* a2);  // 1409b91a0
-extern "C" void ReleaseRefCountedObject_b90e0(void* a1);  // 1409b90e0
+extern "C" bool BSTScrapHashMap_Erase(void* table, void* key);  // 1409b91a0
+extern "C" void ReleaseRefCountedObject_b90e0(void* self);  // 1409b90e0
 extern "C" void BSTSmartPointerIntrusiveRefCount_Release_b9000(void* self);  // 1409b9000
-extern "C" void ClearSharedEntryArray(void* a1);  // 1409b7100
+extern "C" void ClearSharedEntryArray(void* arr);  // 1409b7100
 
 namespace {
 // refcounted value: {long rc; ...; payload at +0x10}; last release runs the payload dtor and sized-frees 0x38 bytes

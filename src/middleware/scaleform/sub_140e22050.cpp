@@ -158,18 +158,18 @@ struct PathContainer;
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" void GRefCountNTSImpl_Release(RefCountObj* self);  // 140cf3270
-extern "C" void GFxScale9GridInfo_Scale9Grid_TransformPoint(float* a1, float* x, float* y);  // 140deefe0
-extern "C" void* GFxPathData_EdgesIterator_ctor(void* a1, GFxPathData__PathsIterator* a2);  // 140e24520
+extern "C" void GFxScale9GridInfo_Scale9Grid_TransformPoint(float* self, float* x, float* y);  // 140deefe0
+extern "C" void* GFxPathData_EdgesIterator_ctor(void* self, GFxPathData__PathsIterator* pathDataPathsIterator);  // 140e24520
 extern "C" char* GFxRenderGenStroker_ctor(char* a1);  // 140e247d0
 extern "C" unsigned char GFxShape_CheckCurveCrossing(float x0, float y0, float x1, float y1, float x2, float y2, float px, float py);  // 140e26a70
 extern "C" char GFxPathData_PathsIterator_EdgesIterator_GetEdge(DecodeState* s, DecodeOut* out, char half);  // 140e27bd0
-extern "C" short GFxPathData_PathsIterator_SkipComplex(void* a1);  // 140e2bc10
-extern "C" unsigned long long GArrayPagedBase_allocatePage_2bf20(void* a1, unsigned long long a2);  // 140e2bf20
-extern "C" long long GCompoundShape_AddCurve(long long* a1, float a2, float a3, float a4, float a5);  // 140e62780
-extern "C" long long GCompoundShape_BeginPath_629a0(long long a1, int a2, int a3, int a4, float a5, float a6);  // 140e629a0
+extern "C" short GFxPathData_PathsIterator_SkipComplex(void* self);  // 140e2bc10
+extern "C" unsigned long long GArrayPagedBase_allocatePage_2bf20(void* a1, unsigned long long idx);  // 140e2bf20
+extern "C" long long GCompoundShape_AddCurve(long long* self, float controlX, float controlY, float endX, float endY);  // 140e62780
+extern "C" long long GCompoundShape_BeginPath_629a0(long long shape, int lStyle, int rStyle, int lineStyle, float startX, float startY);  // 140e629a0
 extern "C" unsigned int GCompoundShape_ctor(char* a);  // 140e62ae0
 extern "C" bool GCompoundShape_PointInShape(const PathContainer* a1, float x, float y, bool nonZero);  // 140e630a0
-extern "C" void GCompoundShape_SetCurveTolerance(float* a1, float a2);  // 140e636a0
+extern "C" void GCompoundShape_SetCurveTolerance(float* dst, float value);  // 140e636a0
 extern "C" void sub_140e84130(void* stroker, void* srcPath, void* dstPath, bool closed);
 
 extern "C" bool sub_140e22050(char* a1, Struct_140e22050_v6* a2, float* a3, float a4, float a5) {

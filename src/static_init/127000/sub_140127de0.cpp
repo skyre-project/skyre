@@ -26,13 +26,13 @@ struct Struct_140127de0_v6 {
 static_assert(sizeof(Struct_140127de0_v6) == 0x10, "Struct_140127de0_v6 layout");
 }
 
-extern "C" long long sub_1415d5110(const char* a1, long long* a2, float a3, float a4);
+extern "C" long long sub_1415d5110(const char* name, long long* ownerSlot, float a3, float a4);
 extern "C" long long DAT_14369acd0;
 
-extern "C" void sub_140127de0(MemoryManager* self, void** a2, int a3, int a4) {
-    if (*a2) {
-        _InterlockedExchangeAdd((long*)((char*)*a2 + 8), 1);
-        void* local = *a2;
+extern "C" void sub_140127de0(MemoryManager* self, void** payload /* src: GUESS (low) */, int a3, int a4) {
+    if (*payload) {
+        _InterlockedExchangeAdd((long*)((char*)*payload + 8), 1);
+        void* local = *payload;
         long long r = sub_1415d5110(*(const char**)self, (long long*)&local, (float)a3, (float)a4);
         *(long long*)&self->allowOtherContextAllocs = r;
         if (r) {
@@ -42,7 +42,7 @@ extern "C" void sub_140127de0(MemoryManager* self, void** a2, int a3, int a4) {
             g_InitStaticBuffer200_ptr = v + 1;
         }
     }
-    Struct_140127de0_v6* object = (Struct_140127de0_v6*)*a2;
+    Struct_140127de0_v6* object = (Struct_140127de0_v6*)*payload;
     if (object && _InterlockedExchangeAdd((long*)&object->unk08, -1) == 1) {
         if (object)
             ((PolymorphicObject*)object)->DeletingDtor(1);

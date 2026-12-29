@@ -31,7 +31,7 @@ struct Struct_140c9ae20_a3 {
 static_assert(sizeof(Struct_140c9ae20_a3) == 0x18, "Struct_140c9ae20_a3 layout");
 }
 
-extern "C" void CalculateContactFrame(Struct_140c9ae20* a1, float a2, char* a3);  // 140c9c590
+extern "C" void CalculateContactFrame(Struct_140c9ae20* motion, float fraction, char* frame);  // 140c9c590
 extern "C" float findTimeOfDistance(long long a1, float* a2, __m128* a3, float a4, float a5, float a6, float a7, int a8,
                                     __m128* a9);
 
@@ -45,7 +45,8 @@ inline __m128 crossish(__m128 a, __m128 b) {
 }
 }
 
-extern "C" void sub_140c9ae20(Struct_140c9ae20* object /* src: GUESS (low) */, float* a2, Struct_140c9ae20_a3* a3) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140c9ae20(Struct_140c9ae20* object /* src: GUESS (low) */, float* goal /* src: GUESS (medium) */, Struct_140c9ae20_a3* hit /* src: GUESS (low) */) {
     alignas(16) char buffer[0x130];
     unsigned unk18 = object->unk18;
     float unk90 = object->unk90;
@@ -72,31 +73,31 @@ extern "C" void sub_140c9ae20(Struct_140c9ae20* object /* src: GUESS (low) */, f
         const __m128 positionB = *(__m128*)((Struct_140c9ae20_v37*)buffer)->unk120;
         for (; remaining >= 0; ++unk10, --remaining) {
             __m128 vertex = *unk10;
-            float smallestSeparation = *a2;
+            float smallestSeparation = *goal;
             __m128 normalProducts = _mm_mul_ps(_mm_sub_ps(vertex, centerA), v19);
-            float v23 = (_mm_shuffle_ps(normalProducts, normalProducts, 0xAA).m128_f32[0] + _mm_shuffle_ps(v19, v19, 0xFF).m128_f32[0]) +
+            float nearDistance = (_mm_shuffle_ps(normalProducts, normalProducts, 0xAA).m128_f32[0] + _mm_shuffle_ps(v19, v19, 0xFF).m128_f32[0]) +
                         (_mm_shuffle_ps(normalProducts, normalProducts, 0x55).m128_f32[0] + normalProducts.m128_f32[0]);
-            if (v23 > (smallestSeparation + movedDistance))
+            if (nearDistance > (smallestSeparation + movedDistance))
                 continue;
             __m128 armA = _mm_sub_ps(vertex, positionA);
             __m128 armB = _mm_sub_ps(vertex, positionB);
             __m128 velocityProducts = _mm_mul_ps(
                 _mm_sub_ps(_mm_sub_ps(crossish(angularVelocityA, armA), velocityDifference), crossish(angularVelocityB, armB)), v19);
             float v27 = dot3w(velocityProducts);
-            if (((v23 - smallestSeparation) + (v27 * remainingFraction)) > (((remainingFraction * 0.5f) * remainingFraction) * object->unk24))
+            if (((nearDistance - smallestSeparation) + (v27 * remainingFraction)) > (((remainingFraction * 0.5f) * remainingFraction) * object->unk24))
                 continue;
-            if (v23 >= smallestSeparation) {
+            if (nearDistance >= smallestSeparation) {
                 ++unk18;
                 __m128 keptVertex = *unk10;
                 *unk10 = *cursor;
                 *cursor = keptVertex;
-                cursor->m128_f32[3] = v23;
+                cursor->m128_f32[3] = nearDistance;
                 ++cursor;
-                float separationTarget = a2[1];
+                float separationTarget = goal[1];
                 float unk28 = object->unk28;
-                float v32 = ((v23 - separationTarget) * 2.0f) * unk28;
+                float v32 = ((nearDistance - separationTarget) * 2.0f) * unk28;
                 if (v32 <= (remainingFraction * remainingFraction)) {
-                    float addedTime = ((a2[0] - separationTarget) * 2.0f) * unk28;
+                    float addedTime = ((goal[0] - separationTarget) * 2.0f) * unk28;
                     float length = sqrtf(v32);
                     float velocityTime = unk28 * v27;
                     if (v27 < 0.0f) {
@@ -108,8 +109,8 @@ extern "C" void sub_140c9ae20(Struct_140c9ae20* object /* src: GUESS (low) */, f
                     }
                     if (length <= remainingFraction) {
                         addedTime = sqrtf(addedTime) + length;
-                        if (!(addedTime > a2[2]))
-                            addedTime = a2[2];
+                        if (!(addedTime > goal[2]))
+                            addedTime = goal[2];
                         addedTime = addedTime + unk90;
                         if (curFindTimeOfDistance >= addedTime)
                             curFindTimeOfDistance = addedTime;
@@ -118,11 +119,11 @@ extern "C" void sub_140c9ae20(Struct_140c9ae20* object /* src: GUESS (low) */, f
             } else if (unk90 != object->unk90) {
                 int bits;
                 memcpy(&bits, &v27, 4);
-                time = findTimeOfDistance((long long)object, a2, unk10, v6prev, unk90, unk10->m128_f32[3], v23, bits, (__m128*)a3);
+                time = findTimeOfDistance((long long)object, goal, unk10, v6prev, unk90, unk10->m128_f32[3], nearDistance, bits, (__m128*)hit);
             } else {
-                *(float*)a3 = unk90;
+                *(float*)hit = unk90;
                 time = unk90;
-                *(__m128*)a3->unk10 = *unk10;
+                *(__m128*)hit->unk10 = *unk10;
             }
         }
         if (unk90 > time)

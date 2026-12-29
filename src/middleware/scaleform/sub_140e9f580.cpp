@@ -3,7 +3,7 @@
 
 #include <cstddef>
 
-extern "C" long long sub_140e9e970(void* a1, unsigned int a2, bool a3);
+extern "C" long long sub_140e9e970(void* glyphCache, unsigned int textureIndex, bool a3);
 
 namespace {
 // Struct_140e9f580_self: the fields this function reads from its object (unk<offset>), size is the known prefix; src: SHAPE (class not known)

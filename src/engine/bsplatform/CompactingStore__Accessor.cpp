@@ -13,7 +13,7 @@ struct Struct_140ce4880_dst {
 };
 static_assert(sizeof(Struct_140ce4880_dst) == 0x10, "Struct_140ce4880_dst layout");
 }
-extern "C" long long CompactingStore_Accessor_BeginStoreBlockAccess(long long v, long long* a2);
+extern "C" long long CompactingStore_Accessor_BeginStoreBlockAccess(long long v, long long* apStoreBlock);
 namespace {
 // Struct_140ce48c0_held: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ce48c0_held {

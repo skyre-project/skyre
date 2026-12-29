@@ -19,8 +19,8 @@ extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" char vtbl_141a57da0[];
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" unsigned int NiBSplineFloatInterpolator_CopyMembers(char* a1, char* a2, char* a3);  // 140f7a420
-extern "C" NiBSplineFloatInterpolator* NiBSplineFloatInterpolator_ctor_7a6c0(void* a1, void* a2, int a3, void* a4);  // 140f7a6c0
+extern "C" unsigned int NiBSplineFloatInterpolator_CopyMembers(char* self, char* pkDest, char* kCloning);  // 140f7a420
+extern "C" NiBSplineFloatInterpolator* NiBSplineFloatInterpolator_ctor_7a6c0(void* self, void* pkData, int kFloatCPHandle, void* pkBasisData);  // 140f7a6c0
 namespace {
 // Saves the allocation tag and restores it on scope exit.
 struct TagScope {

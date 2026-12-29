@@ -54,10 +54,10 @@ struct Ent {
 };
 }
 
-extern "C" long long sub_140e629a0(long long a1, int lStyle /* src: GUESS (medium) */, int rStyle /* src: GUESS (medium) */, int lineStyle /* src: GUESS (medium) */, float startX /* src: GUESS (medium) */, float startY /* src: GUESS (medium) */) {
-    Struct_140e629a0_self* self = (Struct_140e629a0_self*)a1;
+extern "C" long long sub_140e629a0(long long shape /* src: GUESS (medium) */, int lStyle /* src: GUESS (medium) */, int rStyle /* src: GUESS (medium) */, int lineStyle /* src: GUESS (medium) */, float startX /* src: GUESS (medium) */, float startY /* src: GUESS (medium) */) {
+    Struct_140e629a0_self* self = (Struct_140e629a0_self*)shape;
     Ent e;
-    e.q0 = a1;
+    e.q0 = shape;
     e.d2 = 0;
     e.d3 = *(int*)&self->unk08;
     e.d4 = lStyle;

@@ -22,7 +22,7 @@ struct Struct_1411c6ff0_table {
 static_assert(sizeof(Struct_1411c6ff0_table) == 0x10, "Struct_1411c6ff0_table layout");
 }
 
-extern "C" unsigned char BSNavmesh_GetMatchingTri_df950(void* a1, int a2, int a3, void* a4, void* a5);  // 1411df950
+extern "C" unsigned char BSNavmesh_GetMatchingTri_df950(void* self, int a2, int a3, void* outPtr, void* a5);  // 1411df950
 
 namespace {
 struct RefGuard {

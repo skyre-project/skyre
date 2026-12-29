@@ -6,7 +6,7 @@
 extern "C" void* vtbl_1417e1408[];
 extern "C" void* vtbl_1417efb40[];
 
-extern "C" char* BSScrapArray_16_bytes_ctor(char* a1, unsigned int a2);  // 140bd6f50
+extern "C" char* BSScrapArray_16_bytes_ctor(char* self, unsigned int size);  // 140bd6f50
 extern "C" char* BSScrapArray_BSScrapArray_WithCapacity(char* p, unsigned int n);  // 140bd6fd0
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void*** obj, unsigned int n, unsigned int a);  // 140ce09f0

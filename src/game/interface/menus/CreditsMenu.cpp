@@ -71,8 +71,8 @@ extern "C" char DAT_1418f0428[];
 extern "C" BSScaleformManager* DAT_14369b060;
 extern "C" float DAT_141b5be20;
 extern "C" void GRefCountImplCore_dtor_f3100(void** a);  // 140cf3100
-extern "C" void PostUIMessage(void* a1, int a2, int a3);  // 14116ec00
-extern "C" void UIMessageQueue_AddScaleformEvent(void* a1, void* a2);  // 14116eca0
+extern "C" void PostUIMessage(void* src, int type, int value);  // 14116ec00
+extern "C" void UIMessageQueue_AddScaleformEvent(void* src, void* a2);  // 14116eca0
 extern "C" void IMenu_dtor_6ed80(void** self);  // 14116ed80
 extern "C" char* BSInputEventPool_AddMouseEvent(void* self, int entryKind, int entryFlags, float x, float y, float z, int entryParam);  // 141172c40
 extern "C" char vtbl_141974498[];
@@ -118,8 +118,8 @@ struct CreditsMenuObj : BaseIMenu, BaseGFxFH {
 };
 }
 extern "C" FixedStrings* FixedStrings_GetSingleton(void);  // 1401544f0
-extern "C" void CreditsMenu_SendCreditsText(void* a1, void* a2, void* a3);  // 140929910
-extern "C" void CreditsMenu_AppendTextFileToHtml(void* a1, void* a2, void* a3, void* a4);  // 140929a80
+extern "C" void CreditsMenu_SendCreditsText(void* self, void* a2, void* path);  // 140929910
+extern "C" void CreditsMenu_AppendTextFileToHtml(void* self, void* sinkA, void* sinkB, void* path);  // 140929a80
 extern "C" void SendUIMessage_On_5ab50();  // 14095ab50
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
@@ -195,8 +195,8 @@ struct BSResourceNiBinaryStream;
 struct Opaque_140929910_ctx;
 extern "C" unsigned char GFxValue_ObjectInterface_Invoke(void* self, void* slot2, long long extra, const char* name, void* recs, unsigned int count, char resolve);  // 140cf6160
 extern "C" BSResourceNiBinaryStream* BSResourceNiBinaryStream_ctor_011e0(void* self, const void* path, bool a3, void* a4);  // 140f011e0
-extern "C" void BSResourceNiBinaryStream_dtor_014c0(void* param_1);  // 140f014c0
-extern "C" unsigned int BSResourceNiBinaryStream_GetLine(BSResourceNiBinaryStream* a1, void* a2, int a3, int a4);  // 140f01720
+extern "C" void BSResourceNiBinaryStream_dtor_014c0(void* self);  // 140f014c0
+extern "C" unsigned int BSResourceNiBinaryStream_GetLine(BSResourceNiBinaryStream* self, void* dst, int maxLen, int terminator);  // 140f01720
 // 140f01720
 namespace {
 struct FileStream {

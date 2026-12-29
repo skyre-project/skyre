@@ -218,8 +218,8 @@ struct Struct_140b7e9f0_a1 {
 };
 static_assert(sizeof(Struct_140b7e9f0_a1) == 0x30, "Struct_140b7e9f0_a1 layout");
 }
-extern "C" unsigned __int64 hkpWorldCallbackUtil_fireContactPointAdded(void* a1, void* a2);  // 140b6c830
-extern "C" unsigned __int64 hkpEntityCallbackUtil_fireContactPointAddedInternal(void* a1, void* a2);  // 140b68ab0
+extern "C" unsigned __int64 hkpWorldCallbackUtil_fireContactPointAdded(void* world, void* event);  // 140b6c830
+extern "C" unsigned __int64 hkpEntityCallbackUtil_fireContactPointAddedInternal(void* entity, void* event);  // 140b68ab0
 namespace {
 struct ContactEvent {
     uint64_t a2;
@@ -474,23 +474,24 @@ int hkpReportContactMgr::addToiImpl_140b7e8c0(void* a2, void* a3, void* a4, void
 }
 
 // sub_140b7e9f0  name: hkpReportContactMgr::removeToiImpl  // src: HAVOK_SDK (vtable slot 0x8 of hkpReportContactMgr, declared by hkpContactMgr: void removeToiImpl(hkpConstraintOwner* constraintOwner, hkpContactPointProperties* properties))
-// sub_140b7e9f0: init 0x30-byte frame {0xFFFF, a3, v3, v4, a1, a2}, call sub_140b6c9a0(v3->+0x10, &f), then conditionally sub_140b68c30 on v3 and v4.
+// locals: src: GUESS (confidence: medium) (named from their use)
+// sub_140b7e9f0: init 0x30-byte frame {0xFFFF, a3, entity, v4, a1, a2}, call sub_140b6c9a0(entity->+0x10, &f), then conditionally sub_140b68c30 on entity and v4.
 unsigned __int64 hkpReportContactMgr::removeToiImpl_140b7e9f0(__int64 a2, __int64 a3) {
     SKD_FN(140b7e9f0);
     Struct_140b7e9f0_a1* a1 = (Struct_140b7e9f0_a1*)this;
     Frame f;
-    Struct_140b7e9f0_v3* v3 = (Struct_140b7e9f0_v3*)a1->unk20;
+    Struct_140b7e9f0_v3* entity = (Struct_140b7e9f0_v3*)a1->unk20;
     Struct_140b7e9f0_v4* v4 = (Struct_140b7e9f0_v4*)a1->unk28;
-    __int64 v5 = v3->unk10;
+    __int64 world = entity->unk10;
     f.w = 0xFFFF;
     f.a1 = (__int64)a1;
     f.a2 = a2;
     f.a3 = a3;
-    f.v3 = (__int64)v3;
+    f.v3 = (__int64)entity;
     f.v4 = (__int64)v4;
-    unsigned __int64 result = ((unsigned __int64 (*)(__int64 a, __int64 b))hkpWorldCallbackUtil_fireContactPointRemoved)(v5, (__int64)&f);
-    if (v3->unk298 != 0)
-        result = ((unsigned __int64 (*)(__int64 a, __int64 b))hkpEntityCallbackUtil_fireContactPointRemovedInternal)((__int64)v3, (__int64)&f);
+    unsigned __int64 result = ((unsigned __int64 (*)(__int64 a, __int64 b))hkpWorldCallbackUtil_fireContactPointRemoved)(world, (__int64)&f);
+    if (entity->unk298 != 0)
+        result = ((unsigned __int64 (*)(__int64 a, __int64 b))hkpEntityCallbackUtil_fireContactPointRemovedInternal)((__int64)entity, (__int64)&f);
     if (v4->unk298 != 0)
         return ((unsigned __int64 (*)(__int64 a, __int64 b))hkpEntityCallbackUtil_fireContactPointRemovedInternal)((__int64)v4, (__int64)&f);
     return result;

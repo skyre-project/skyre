@@ -12,16 +12,16 @@ struct HashTable {
 };
 }
 
-extern "C" void ScaleformHashTable_Rehash(HashTable** a1, void* a2, uint64_t a3);  // 140debed0
+extern "C" void ScaleformHashTable_Rehash(HashTable** tableSlot, void* allocCtx, uint64_t requestedCount);  // 140debed0
 
-extern "C" void sub_140de81e0(HashTable** table /* src: GUESS (low) */, Opaque_140de81e0_a2* a2) {
+extern "C" void sub_140de81e0(HashTable** table /* src: GUESS (low) */, Opaque_140de81e0_a2* allocCtx /* src: GUESS (medium) */) {
     HashTable* t = *table;
     if (!t) {
-        ScaleformHashTable_Rehash(table, a2, 8);
+        ScaleformHashTable_Rehash(table, allocCtx, 8);
         return;
     }
     uint64_t mask = t->mask;
     if (5 * t->count > 4 * mask + 4) {
-        ScaleformHashTable_Rehash(table, a2, 2 * mask + 2);
+        ScaleformHashTable_Rehash(table, allocCtx, 2 * mask + 2);
     }
 }

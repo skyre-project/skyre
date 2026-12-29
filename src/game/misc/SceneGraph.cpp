@@ -22,7 +22,7 @@ struct BSSceneGraph;
 struct NiCamera;
 struct TES;
 struct TESWorldSpace;
-extern "C" BSSceneGraph* BSSceneGraph_ctor(BSSceneGraph* a1, const char* a2, bool a3, void* a4);  // 140ff46b0
+extern "C" BSSceneGraph* BSSceneGraph_ctor(BSSceneGraph* self, const char* namePrefix, bool a3, void* cameraRef);  // 140ff46b0
 extern "C" void BSShaderUtil_SetCameraFOV(BSSceneGraph* self, float f, char flag, NiCamera* obj, char b);  // 141516f90
 extern "C" void dtor_140ff47e0(void*);
 extern "C" char vtbl_141914b00[];

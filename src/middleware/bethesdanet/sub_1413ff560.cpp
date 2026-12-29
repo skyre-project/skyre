@@ -32,18 +32,18 @@ struct CtxV {
 };
 }
 
-extern "C" void sub_1413ff560(char* a1, Struct_1413ff560_a2* a2, char* out /* src: GUESS (medium) */, char* object /* src: GUESS (low) */) {
+extern "C" void sub_1413ff560(char* json /* src: GUESS (low) */, Struct_1413ff560_a2* bundle /* src: GUESS (low) */, char* out /* src: GUESS (medium) */, char* object /* src: GUESS (low) */) {
     CtxV v8;
     const char* v9;
     *(unsigned long long*)out = 0;
-    v8.a1 = a1;
+    v8.a1 = json;
     v8.a4 = object;
     v8.a3 = out;
     v8.name = "ConvertCuratedListBundleData";
-    if (!ReadJsonUInt64(&v8, "order", &a2->unkAC70, 0, 0))
+    if (!ReadJsonUInt64(&v8, "order", &bundle->unkAC70, 0, 0))
         return;
-    if (!((unsigned int (*)(char*, char*, char*))FindJsonMemberDefault)(a1, "data", (char*)&v9)) {
-        bnet_Mods_ConvertBundle(v9, (char*)a2, out, object);
+    if (!((unsigned int (*)(char*, char*, char*))FindJsonMemberDefault)(json, "data", (char*)&v9)) {
+        bnet_Mods_ConvertBundle(v9, (char*)bundle, out, object);
         return;
     }
     FixedText512_Format(object, "%s: \"%s\" not found in JSON", "ConvertCuratedListBundleData", "data");

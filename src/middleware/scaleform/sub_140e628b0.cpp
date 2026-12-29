@@ -17,14 +17,14 @@ struct Rec {
 };
 }
 
-extern "C" long long sub_140e628b0(GCompoundShape* self, int a2, int a3, int a4) {
+extern "C" long long sub_140e628b0(GCompoundShape* self, int leftStyle /* src: GUESS (low) */, int rightStyle /* src: GUESS (low) */, int lineStyle /* src: GUESS (low) */) {
     Rec r;
     r.p = self;
     r.z = 0;
     r.h = *(int*)&self->Vertices;
-    r.a = a2;
-    r.b = a3;
-    r.c = a4;
+    r.a = leftStyle;
+    r.b = rightStyle;
+    r.c = lineStyle;
 
     unsigned long long n = *(unsigned long long*)&self->Paths;
     unsigned long long blk = n >> 6;
@@ -42,13 +42,13 @@ extern "C" long long sub_140e628b0(GCompoundShape* self, int a2, int a3, int a4)
     *(void**)&self->CurrPath = blocks2[m >> 6] + ((m & 0x3f) << 5);
     long long result = (long long)self->Paths_Pages;
 
-    if (a2 >= 0) {
-        if (a2 < self->MinStyle) self->MinStyle = a2;
-        if (a2 > self->MaxStyle) self->MaxStyle = a2;
+    if (leftStyle >= 0) {
+        if (leftStyle < self->MinStyle) self->MinStyle = leftStyle;
+        if (leftStyle > self->MaxStyle) self->MaxStyle = leftStyle;
     }
-    if (a3 >= 0) {
-        if (a3 < self->MinStyle) self->MinStyle = a3;
-        if (a3 > self->MaxStyle) self->MaxStyle = a3;
+    if (rightStyle >= 0) {
+        if (rightStyle < self->MinStyle) self->MinStyle = rightStyle;
+        if (rightStyle > self->MaxStyle) self->MaxStyle = rightStyle;
     }
     return result;
 }

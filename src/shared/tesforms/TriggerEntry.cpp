@@ -32,12 +32,12 @@ extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* 
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" void TESObjectREFR_SetExtraValueType0D_ExtraList(char* a, char* b);  // 1402e7b40
 extern "C" void* BGSDefaultObjectManager_ctor(void** self);  // 14031b830
-extern "C" char TriggerEntry_HandleCollidableInTrigger(char* a1, char* a2, char** a3);  // 140406d80
-extern "C" __int64 sub_1404072e0(Struct_1404066c0* a1);
-extern "C" void BSTArrayBase_dtor_086e0(void* a1);  // 1404086e0
-extern "C" void BSTEventSource_SendEvent_09240(void* a1, void* a2);  // 140409240
-extern "C" void sub_140409900(void* a1, char** a2, char** a3);
-extern "C" __int64 Actor_HandleMustStopTrigger(__int64 a1);  // 1406d70b0
+extern "C" char TriggerEntry_HandleCollidableInTrigger(char* self, char* a2, char** a3);  // 140406d80
+extern "C" __int64 sub_1404072e0(Struct_1404066c0* list);
+extern "C" void BSTArrayBase_dtor_086e0(void* self);  // 1404086e0
+extern "C" void BSTEventSource_SendEvent_09240(void* src, void* evt);  // 140409240
+extern "C" void sub_140409900(void* self, char** a2, char** a3);
+extern "C" __int64 Actor_HandleMustStopTrigger(__int64 self);  // 1406d70b0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" long long BSPrecisionTimer_GetTimer();  // 140ce43d0
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c

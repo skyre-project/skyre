@@ -21,12 +21,12 @@ extern "C" char DAT_143331f40[];
 
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" char* BSDynamicTriShape_ctor_fd540(void* self, unsigned long long a2, unsigned int a3, int a4, unsigned int a5);  // 140efd540
-extern "C" unsigned long long BSDynamicTriShape_LockDynamicDataForRead(void* p1);  // 140efd6b0
+extern "C" char* BSDynamicTriShape_ctor_fd540(void* self, unsigned long long a2, unsigned int vertexCount, int triangleCount, unsigned int dynamicDataSize);  // 140efd540
+extern "C" unsigned long long BSDynamicTriShape_LockDynamicDataForRead(void* self);  // 140efd6b0
 extern "C" unsigned int BSDynamicTriShape_Unlock(void* self);  // 140efd710
 extern "C" void NiBound_ComputeFromData(void* out, int n, void* p);  // 140efe640
-extern "C" unsigned long long* BSGraphics_Renderer_DrawInstancedTriShape(void* a1, void* a2, int a3, unsigned long long a4, int a5, const void* a6, unsigned int a7);  // 14100c2f0
-extern "C" unsigned long long BSGraphics_BuildVertexDescAndPackStreams(unsigned int a1, NiPoint3* a2, const char* a3, const char* a4, const void* a5, const void* a6, const void* a7, const void* a8, const void* a9, const void* a10, const void* a11, const void* a12, const void* a13, void* a14, void* a15, const void* a16, unsigned int a17, void* a18, unsigned int a19);  // 141015ca0
+extern "C" unsigned long long* BSGraphics_Renderer_DrawInstancedTriShape(void* self, void* a2, int flag, unsigned long long a4, int a5, const void* a6, unsigned int count);  // 14100c2f0
+extern "C" unsigned long long BSGraphics_BuildVertexDescAndPackStreams(unsigned int count, NiPoint3* pos, const char* firstTexCoords, const char* secondTexCoords, const void* norm, const void* tang, const void* bitangent, const void* clr, const void* weights, const void* boneIdx, const void* a11, const void* a12, const void* a13, void* dst, void* inoutSize, const void* idx, unsigned int flags, void* altDst, unsigned int altStride);  // 141015ca0
 
 namespace {
 struct Obj180 {

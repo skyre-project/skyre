@@ -18,8 +18,8 @@ struct Struct_140e206d0_obj {
 };
 static_assert(sizeof(Struct_140e206d0_obj) == 0x88, "Struct_140e206d0_obj layout");
 }
-extern "C" char* GFxSwfPathData_PathsIterator_ctor(char* a1, char* a2);  // 140e24b00
-extern "C" void GFxSwfPathData_PathsIterator_ReadNext(char* a1);  // 140e2a5f0
+extern "C" char* GFxSwfPathData_PathsIterator_ctor(char* self, char* shapeBase);  // 140e24b00
+extern "C" void GFxSwfPathData_PathsIterator_ReadNext(char* self);  // 140e2a5f0
 extern "C" void GFxSwfPathData_PathsIterator_EdgesIterator_GetEdge(void* iter, void* out, int flag);  // 140e27e20
 
 namespace {
@@ -41,13 +41,13 @@ inline float maxf(float a, float b) { return a > b ? a : b; }
 inline long long stateWord(char* obj) { return *(long long*)&((Struct_140e206d0_obj*)obj)->unk34[0]; }
 }  // namespace
 
-extern "C" long long sub_140e206d0(char* a1, float* a2) {
+extern "C" long long sub_140e206d0(char* shapeBase /* src: GUESS (medium) */, float* a2) {
     alignas(16) char obj[0x88];
     a2[0] = 1.0e10f;
     a2[1] = 1.0e10f;
     a2[2] = -1.0e10f;
     a2[3] = -1.0e10f;
-    GFxSwfPathData_PathsIterator_ctor(obj, a1);
+    GFxSwfPathData_PathsIterator_ctor(obj, shapeBase);
     long long result = stateWord(obj);
     while ((char)result != 1) {
         if ((char)result == 2) {

@@ -49,7 +49,7 @@ extern "C" char DAT_1417e16e8[];
 extern "C" char DAT_1417e1408[];
 extern "C" char DAT_141b58020[];
 
-extern "C" unsigned sub_1401117d0(Struct_1401117d0_a1* object /* src: GUESS (low) */, Struct_1401117d0_a2* a2) {
+extern "C" unsigned sub_1401117d0(Struct_1401117d0_a1* object /* src: GUESS (low) */, Struct_1401117d0_a2* newEntry /* src: GUESS (low) */) {
     void* v9[6];
     unsigned index;
     try {
@@ -62,14 +62,14 @@ extern "C" unsigned sub_1401117d0(Struct_1401117d0_a1* object /* src: GUESS (low
         elem->unk08 = 0;
         char* unk18 = str_Empty_19;
         char* unk00 = str_Empty_19;
-        if (a2->unk00)
-            unk00 = (char*)a2->unk00;
+        if (newEntry->unk00)
+            unk00 = (char*)newEntry->unk00;
         BSString_Set_0d710((BSStr*)elem, unk00, 0);
-        elem->unk10 = a2->unk10;
+        elem->unk10 = newEntry->unk10;
         elem->unk18 = 0;
         elem->unk20 = 0;
-        if (a2->unk18)
-            unk18 = (char*)a2->unk18;
+        if (newEntry->unk18)
+            unk18 = (char*)newEntry->unk18;
         BSString_Set_0d710((BSStr*)&elem->unk18, unk18, 0);
     } catch (...) {
         throw;

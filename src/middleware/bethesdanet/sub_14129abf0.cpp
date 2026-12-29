@@ -7,7 +7,7 @@
 #include <stdint.h>
 #include <stddef.h>
 
-extern "C" void* bnet_std_Functional_ctor_99390(void* guard, void* pp, void* a3, unsigned long long a4);  // 141299390
+extern "C" void* bnet_std_Functional_ctor_99390(void* guard, void* pp, void* buffer, unsigned long long room);  // 141299390
 
 namespace {
 struct MoveGuard {
@@ -19,10 +19,10 @@ struct MoveGuard {
 };
 }
 
-extern "C" void** sub_14129abf0(void* unusedArg /* src: GUESS (low) */, void** out /* src: GUESS (medium) */, void* a3, unsigned long long a4) {
+extern "C" void** sub_14129abf0(void* unusedArg /* src: GUESS (low) */, void** out /* src: GUESS (medium) */, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     MoveGuard g;
     void** savedOut = out;
-    void** functional = (void**)bnet_std_Functional_ctor_99390(&g, &savedOut, a3, a4);
+    void** functional = (void**)bnet_std_Functional_ctor_99390(&g, &savedOut, buffer, room);
     out[0] = functional[0];
     out[1] = functional[1];
     functional[0] = 0;

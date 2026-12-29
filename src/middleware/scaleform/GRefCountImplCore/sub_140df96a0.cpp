@@ -23,7 +23,7 @@ extern "C" long RefCountImpl_AddRef(char* self);  // 140cf31e0
 extern "C" void RefCountImpl_Release(RefObj* p);  // 140cf3250
 extern "C" void GFxLogBase_LogError_FromSubobject(char* p, void* a, ...);  // 140d4c270
 
-extern "C" GFile* sub_140df96a0(GFxLoadStates* self, const char* a2, int a3, void* unusedArg /* src: GUESS (low) */) {
+extern "C" GFile* sub_140df96a0(GFxLoadStates* self, const char* path /* src: GUESS (low) */, int flags /* src: GUESS (low) */, void* unusedArg /* src: GUESS (low) */) {
     (void)unusedArg;
     __int64 stateLog = 0;
     long long nullLog;
@@ -32,8 +32,8 @@ extern "C" GFile* sub_140df96a0(GFxLoadStates* self, const char* a2, int a3, voi
     if (!(void*)bindStates->pFileOpener) {
         Struct_140df96a0_v7* log = (Struct_140df96a0_v7*)self->pLog;
         if (log) {
-            if (!(a3 & 0x200000))
-                GFxLogBase_LogError_FromSubobject((char*)&log->unk18, "Error: GFxLoader failed to open '%s', GFxFileOpener not installed\n", (void*)a2);
+            if (!(flags & 0x200000))
+                GFxLogBase_LogError_FromSubobject((char*)&log->unk18, "Error: GFxLoader failed to open '%s', GFxFileOpener not installed\n", (void*)path);
         }
         return nullptr;
     }
@@ -41,7 +41,7 @@ extern "C" GFile* sub_140df96a0(GFxLoadStates* self, const char* a2, int a3, voi
     char* reloadedLog;
     unsigned char cleanupFlags;
     __int64 result;
-    if (a3 & 0x200000) {
+    if (flags & 0x200000) {
         heldLog = (char*)nullLog;
         reloadedLog = 0;
         cleanupFlags = 1;
@@ -57,7 +57,7 @@ extern "C" GFile* sub_140df96a0(GFxLoadStates* self, const char* a2, int a3, voi
         cleanupFlags = 2;
     }
     result = (*(__int64 (**)(void*, const char*, void*, int, int))(*(char**)(void*)bindStates->pFileOpener + 0x18))(
-        (void*)bindStates->pFileOpener, a2, reloadedLog, 0x21, 0x1B6);
+        (void*)bindStates->pFileOpener, path, reloadedLog, 0x21, 0x1B6);
     if (cleanupFlags & 2) {
         cleanupFlags &= ~2u;
         if (heldLog)

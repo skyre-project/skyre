@@ -70,17 +70,17 @@ extern "C" char* DAT_143230a10;
 extern "C" char DAT_1432313f0[];
 
 extern "C" void BSTEventSource_AddEventSink(void* self, void* sink);  // 1401b5440
-extern "C" long long TESDataHandler_UpdateAutoCalcNPCs(void* a1);  // 1401b7260
+extern "C" long long TESDataHandler_UpdateAutoCalcNPCs(void* self);  // 1401b7260
 extern "C" void sub_14024a0e0();
 extern "C" void* ScreenSplatter_Init(void* a1);  // 14024c550
 extern "C" bhkCollisionFilter* CollisionLayerTable_Rebuild(void);  // 1403fd820
-extern "C" void BSTEventSource_PositionPlayerEvent_RegisterSink(void* a1, void* a2);  // 1404b8a50
+extern "C" void BSTEventSource_PositionPlayerEvent_RegisterSink(void* self, void* key);  // 1404b8a50
 extern "C" void BSTEventSource_CellAttachDetachEvent_RegisterSink(void* self, unsigned long long item);  // 140663430
-extern "C" void sub_140663730(void* a1, BSTEventSink* a2);
-extern "C" void BSTEventSource_TESSleepStartEvent_RegisterSink(void* a1, long long a2);  // 1406638b0
-extern "C" void BSTEventSource_TESSleepStopEvent_RegisterSink(void* a1, void* a2);  // 140663a30
-extern "C" void sub_140663bb0(void* self, void* a2);
-extern "C" void sub_140663d30(char* a1, void* a2);
+extern "C" void sub_140663730(void* self, BSTEventSink* key);
+extern "C" void BSTEventSource_TESSleepStartEvent_RegisterSink(void* self, long long entry);  // 1406638b0
+extern "C" void BSTEventSource_TESSleepStopEvent_RegisterSink(void* list, void* item);  // 140663a30
+extern "C" void sub_140663bb0(void* self, void* item);
+extern "C" void sub_140663d30(char* self, void* target);
 extern "C" void sub_14066ecb0();
 extern "C" long long sub_1407371a0(void* a1);
 extern "C" long long sub_1407c5060();

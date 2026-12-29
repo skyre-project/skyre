@@ -220,12 +220,12 @@ struct ScrapHeap;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(void* p);  // 140ce0970
 extern "C" char BSTArrayBase_InitialReserve(void* arr, void* functor, unsigned int cap, unsigned int elem);  // 140ce09f0
-extern "C" void BSScript_UnlinkedTypes_InstructionStream_ForEachInstruction(void* a1, void* visitor);  // 1414d85d0
+extern "C" void BSScript_UnlinkedTypes_InstructionStream_ForEachInstruction(void* self, void* visitor);  // 1414d85d0
 extern "C" void BSScript_Variable_GetInt(void* item, void* out);  // 1414a21c0
 extern "C" unsigned long long BSScript_ByteCode_Argument_WriteBitStream(void* bw, void* item, unsigned int a, unsigned int b);  // 1414a25e0
 extern "C" void BSScript_ByteCode_PackedInstructionStream_ctor(void* out, i64 buf, unsigned bits, unsigned width, int a, int b);  // 1414a37a0
-extern "C" long long BSScript_ByteCode_PackedInstructionStream_Adopt(BSScript__ByteCode__PackedInstructionStream* a2, void* v);  // 1414a3170
-extern "C" unsigned char BSScript_UnlinkedTypes_InstructionStream_Clear(void* a1);  // 1414d7570
+extern "C" long long BSScript_ByteCode_PackedInstructionStream_Adopt(BSScript__ByteCode__PackedInstructionStream* self, void* v);  // 1414a3170
+extern "C" unsigned char BSScript_UnlinkedTypes_InstructionStream_Clear(void* self);  // 1414d7570
 extern "C" void BSScript_ByteCode_PackedInstructionStream_dtor(BSScript__ByteCode__PackedInstructionStream* v);  // 1414a3150
 extern "C" char vtbl_141b2d220[];
 extern "C" char vtbl_1417efb40[];

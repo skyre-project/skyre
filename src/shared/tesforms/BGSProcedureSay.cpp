@@ -51,7 +51,7 @@ static_assert(sizeof(Struct_140482fb0_arg2) == 0x10, "Struct_140482fb0_arg2 layo
 
 typedef uint64_t u64;
 extern "C" unsigned long long sub_14016e090(void* self);
-extern "C" void* sub_14016e0c0(void* p1);
+extern "C" void* sub_14016e0c0(void* self);
 extern "C" uint32_t* BSPointerHandleManager_GetHandle(uint32_t* outHandle, TESObjectREFR* ref);  // 14017e4b0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
 extern "C" char* BGSPackageDataTopic_GetTopicInfo(char* a, char* b, char* c, void* d);  // 140454530
@@ -62,7 +62,7 @@ extern "C" void DialogueItem_FirstResponse(char* self);  // 1405ec750
 extern "C" void DialogueItem_RunResult(char* self, unsigned a, bool b);  // 1405ec7b0
 extern "C" bool Actor_GetEssential(Actor* self, bool alt);  // 140674000
 extern "C" unsigned Actor_GetCurrentProcessType(Actor* self);  // 140675520
-extern "C" u64* AIProcess_ClearGreetingInfoData(AIProcess* a1);  // 1406f3e70
+extern "C" u64* AIProcess_ClearGreetingInfoData(AIProcess* self);  // 1406f3e70
 extern "C" void AIProcess_ClearLipAnim(AIProcess* self, Actor* other);  // 1406f6130
 extern "C" void AIProcess_SetActionHeadtrackTarget(char* a, char* b);  // 1406fe6b0
 extern "C" bool PlayerCharacter_IsSleepingorResting(char* a);  // 140741350

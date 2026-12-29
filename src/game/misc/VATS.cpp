@@ -114,7 +114,7 @@ struct Struct_1406de5c0;
 extern "C" void PlayerControls_SetupHeldStatesForForceRelease(long long p);  // 1407ae8b0
 extern "C" void SendHUDMessage_PushHUDMode(const char* name);  // 140935090
 extern "C" void SendHUDMessage_PopHUDMode(const char* name);  // 1409350a0
-extern "C" unsigned long long ActorEquipManager_UnequipObject(Struct_1406de5c0* param_1, Actor* param_2, TESBoundObject* param_3, BaseExtraList* param_4, unsigned param_5, long long param_6, unsigned char param_7, unsigned char param_8, unsigned char param_9, unsigned char param_10, s64 param_11);  // 1406dcb00
+extern "C" unsigned long long ActorEquipManager_UnequipObject(Struct_1406de5c0* self, Actor* actor, TESBoundObject* item, BaseExtraList* list, unsigned count, long long handSlot, unsigned char queue, unsigned char force, unsigned char silent, unsigned char applyNow, s64 slotToReplace);  // 1406dcb00
 extern "C" PlayerCharacter* DAT_143230778;
 extern "C" long long DAT_1431a5478;
 extern "C" long long DAT_1431a5698;

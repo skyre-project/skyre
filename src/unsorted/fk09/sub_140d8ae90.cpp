@@ -93,16 +93,16 @@ extern "C" uint64_t GString_BernsteinHashFunctionCIS(const uint8_t* str, size_t 
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" char* GASFnCall_Arg(Struct_140d0c7f0* self, int depth);
 extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
-extern "C" char* GASValue_ToObject(char* a1, char* a2);  // 140d0e3b0
+extern "C" char* GASValue_ToObject(char* self, char* environment);  // 140d0e3b0
 extern "C" long long* GASValue_ToStringImpl(char* v, long long* out, long long ctx, int base, char noMeta);  // 140d0ead0
-extern "C" unsigned long long* GHashsetCachedNodeEntry_ctor(unsigned long long* a1, unsigned long long* a2);  // 140d8c630
+extern "C" unsigned long long* GHashsetCachedNodeEntry_ctor(unsigned long long* dst, unsigned long long* src);  // 140d8c630
 extern "C" unsigned long long GHashsetCachedNodeEntry_GStringLH_HashNode_GStringLH_HashNode_NodeHashF_Clear(void* self);  // 140d8fa70
 extern "C" void* GFxTextDocView_CreateImageSubstitutor(char* self);  // 140d90780
-extern "C" char* GFxShapeWithStyles_ctor_249e0(void* a1, unsigned int a2);  // 140e249e0
+extern "C" char* GFxShapeWithStyles_ctor_249e0(void* self, unsigned int bitFlags);  // 140e249e0
 extern "C" long GFxResource_AddRef_26370(void* a1);  // 140e26370
-extern "C" void GFxResource_Release_2b2b0(void* a1);  // 140e2b2b0
-extern "C" long long GFxShapeWithStyles_SetToImage(char* a1, char* a2, char a3);  // 140e2b960
-extern "C" void GFxTextDocView_ImageSubstitutor_RemoveImageDesc(long long* a1, long long a2);  // 140e4f830
+extern "C" void GFxResource_Release_2b2b0(void* shape);  // 140e2b2b0
+extern "C" long long GFxShapeWithStyles_SetToImage(char* self, char* pimage, char bilinear);  // 140e2b960
+extern "C" void GFxTextDocView_ImageSubstitutor_RemoveImageDesc(long long* records, long long key);  // 140e4f830
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140d8ae90(Struct_140d0c7f0* call /* src: GUESS (medium) */) {

@@ -15,7 +15,7 @@
 // Opaque_141621be0_buf: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141621be0_buf;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" char AnimatedFloat_Update(char* p, float a2);  // 1415ed0f0
+extern "C" char AnimatedFloat_Update(char* p, float dt);  // 1415ed0f0
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 namespace {

@@ -26,7 +26,7 @@ struct Struct_140c56250_a1 {
 static_assert(sizeof(Struct_140c56250_a1) == 0x38, "Struct_140c56250_a1 layout");
 }
 
-extern "C" char* hkpTriangleUtil_isDegenerate(char* a1, __m128* a2, __m128* a3, __m128* a4, float a5);  // 140b3e920
+extern "C" char* hkpTriangleUtil_isDegenerate(char* result, __m128* a2, __m128* a3, __m128* a4, float tolerance);  // 140b3e920
 extern "C" float DAT_1420c2d38;
 
 extern "C" uint32_t sub_140c56250(Struct_140c56250_a1* a1, uint32_t a2) {

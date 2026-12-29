@@ -37,19 +37,19 @@ struct Struct_141375500_a1 {
 static_assert(sizeof(Struct_141375500_a1) == 0x11F0, "Struct_141375500_a1 layout");
 }
 
-extern "C" bool bnet_Logger_GoesToReport(unsigned int a1, unsigned int a2);  // 14128c1a0
+extern "C" bool bnet_Logger_GoesToReport(unsigned int level, unsigned int a2);  // 14128c1a0
 extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
-extern "C" bool bnet_Logger_IsMuted(unsigned int a1, unsigned int a2);  // 14128c360
+extern "C" bool bnet_Logger_IsMuted(unsigned int a1, unsigned int level);  // 14128c360
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 extern "C" void bnet_HttpTransport_ReleaseBuffers(char* self);  // 1413435c0
-extern "C" void bnet_Log_BDK_Network_74e30(unsigned int a1, wchar_t* a2, ...);  // 141374e30
-extern "C" void bnet_ReportLog_bdk_network_74e70(void* a1, wchar_t* a2, ...);  // 141374e70
+extern "C" void bnet_Log_BDK_Network_74e30(unsigned int level, wchar_t* format, ...);  // 141374e30
+extern "C" void bnet_ReportLog_bdk_network_74e70(void* level, wchar_t* format, ...);  // 141374e70
 extern "C" void bnet_WinHttpFileTransport_CloseRequestHandle(char* a1);  // 141375120
 extern "C" unsigned long long bnet_GetNetwork_B618_7b480();  // 14137b480
 extern "C" void sub_1413da870(char* a);
-extern "C" int bnet_WinHttp_ReadHeaders(void* a1, void* a2);  // 1413de660
-extern "C" long long HttpResponse_ctor(char* a1, long long a2, char* a3, long long a4, long long a5, unsigned long long* a6);  // 1413dfd20
-extern "C" char* bnet_HttpResponse_FindHeader(void* a1, const void* a2);  // 1413e0d00
+extern "C" int bnet_WinHttp_ReadHeaders(void* handle, void* a2);  // 1413de660
+extern "C" long long HttpResponse_ctor(char* self, long long unk00, char* headers, long long content, long long contentLength, unsigned long long* unk0);  // 1413dfd20
+extern "C" char* bnet_HttpResponse_FindHeader(void* self, const void* str);  // 1413e0d00
 extern "C" void crt_report_rangecheckfailure(void);  // 1415a8630
 extern "C" void crt_security_check_cookie(unsigned long long cookie);  // 1415a89e0
 

@@ -169,7 +169,7 @@ static_assert(sizeof(Struct_1401b5930_holder) == 0x438, "Struct_1401b5930_holder
 extern "C" NiNode* TESObjectCELL_Get3D(TESObjectCELL* cell);  // 1402be360
 extern "C" void TESObjectCELL_CullNonMarkerNodeMarkers(TESObjectCELL* cell, unsigned char flag);  // 1402c72b0
 using namespace h11;
-extern "C" void bhkWorld_ProcessBatchAdds(bhkWorld* self, char a2, long long a3);  // 14104dfe0
+extern "C" void bhkWorld_ProcessBatchAdds(bhkWorld* self, char mode, long long a3);  // 14104dfe0
 extern "C" void BSTArrayBase_ctor(void* sz);  // 140ce0970
 extern "C" void BSTArrayBase_InitialReserve(void* sz, void* functor, int count, int elem);  // 140ce09f0
 extern "C" long long* GridCellArray_Get(void* grid, uint x, uint y);  // 140227120
@@ -456,7 +456,7 @@ struct Set;
 extern "C" void ExtraDataList_SetPersistentCell(char* self, long long x);  // 140161ed0
 extern "C" long long* BSTSmartPointer_TESObjectREFR_assign(long long* self, TESObjectREFR* p);  // 14017be10
 extern "C" bool TESObjectCELL_GetPersistentCell(char* a);  // 1402bb140
-extern "C" void TESObjectCELL_RemoveReference_bfe20(long long* param_1, TESObjectREFR* param_2);  // 1402bfe20
+extern "C" void TESObjectCELL_RemoveReference_bfe20(long long* self, TESObjectREFR* ref);  // 1402bfe20
 extern "C" void TESObjectCELL_Lock(char* a);  // 1402cbed0
 extern "C" unsigned BSRecursiveLock_Unlock_cbef0(char* self);  // 1402cbef0
 extern "C" void BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_Add(long long* self, TESObjectREFR* val);  // 1402db7c0

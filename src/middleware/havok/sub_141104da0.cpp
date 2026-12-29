@@ -41,13 +41,13 @@ struct Frame {
 }
 
 struct Opaque_141104da0_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" void* sub_141104da0(Struct_141104da0_a1* display /* src: GUESS (medium) */, void* a2, Opaque_141104da0_a3* a3, const char* a4, int a5) {
+extern "C" void* sub_141104da0(Struct_141104da0_a1* display /* src: GUESS (medium) */, void* a2, Opaque_141104da0_a3* a3, const char* src /* src: GUESS (medium) */, int a5) {
     Frame f;
     f.vt = hkbSetNodePropertyCommand_vftable;
     f.flags = 0x1ffff;
     hkStringPtr_ctor_a76c0((char*)&f.o1);
     hkStringPtr_ctor_a76c0((char*)&f.o2);
-    hkStringBuf_ctor_ad370((char*)&f.s, a4);
+    hkStringBuf_ctor_ad370((char*)&f.s, src);
     if (hkStringBuf_startsWith((char*)&f.s, DAT_141a97e90))
         hkStringBuf_chompStart((char*)&f.s, 2);
     f.a2 = a2;

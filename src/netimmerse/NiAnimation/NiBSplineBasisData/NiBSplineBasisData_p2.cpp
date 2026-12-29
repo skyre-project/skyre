@@ -5,7 +5,7 @@
 #include "types/NiCloningProcess.h"
 #include "types/NiAVObject.h"
 #include <intrin.h>
-extern "C" long long NiCloningProcess_AddCloneMapping(void* a1, void* a2, void* a3);
+extern "C" long long NiCloningProcess_AddCloneMapping(void* self, void* value, void* owner);
 
 // sub_140f76960  name: NiBSplineBasisData::CopyMembers  // src: FO4_PDB (order: between 140f76860 and 140f769a0; bytes partly alike, no other candidate close, 2 direct neighbours paired; FO4 size 80, here 48)
 // Calls the base routine, then copies two 16-byte blocks from src to dst (offsets 0x10 and 0x20).

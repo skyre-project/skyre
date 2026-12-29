@@ -87,7 +87,7 @@ static_assert(sizeof(Struct_140fd72c0_slot) == 0x18, "Struct_140fd72c0_slot layo
 
 extern "C" void BSResource_DAP_Deallocate(void* p);  // 140ecf9a0
 extern "C" void ReturnItemToSlotTable(unsigned long long base, unsigned long long item);  // 140fd47d0
-extern "C" long long sub_140fd7060(char* a1);
+extern "C" long long sub_140fd7060(char* self);
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 extern "C" void EmptyFunction_d7570(void*);  // 140fd7570
 extern "C" void EmptyFunction_d75a0(void*);  // 140fd75a0

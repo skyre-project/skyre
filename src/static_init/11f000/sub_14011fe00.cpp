@@ -4,8 +4,8 @@
 // sub_14011fe00: memmove(a3, Src, a2 - Src) and return a3 + (a2 - Src).
 extern "C" void* crt_memmove(void*, const void*, unsigned __int64);  // 1415a97f2
 
-extern "C" char* sub_14011fe00(const char* Src, const char* a2, char* a3) {
+extern "C" char* sub_14011fe00(const char* Src, const char* a2, char* dst /* src: GUESS (medium) */) {
     ptrdiff_t n = a2 - Src;
-    crt_memmove(a3, Src, (unsigned __int64)n);
-    return a3 + n;
+    crt_memmove(dst, Src, (unsigned __int64)n);
+    return dst + n;
 }

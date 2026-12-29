@@ -25,9 +25,10 @@ extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" void GASObject_Set_proto(void** self, long long* ctx, char* ref);  // 140cf8630
 extern "C" void** GASObject_ctor_10f50(void** self, char* ctx);  // 140d10f50
 extern "C" unsigned long long GASGlobalContext_GetPrototype(char* self, int key);  // 140d27de0
-extern "C" GASObject* GASEnvironment_OperatorNew_2c5e0(void* ctx, char* prov, void* key, unsigned a4, unsigned a5);  // 140d2c5e0
+extern "C" GASObject* GASEnvironment_OperatorNew_2c5e0(void* ctx, char* prov, void* key, unsigned argumentCount, unsigned firstArgument);  // 140d2c5e0
 extern "C" void GASTransformObject_SetTarget(GASTransformObject* self, void* a);  // 140dab6c0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void** sub_140daa200(GASTransformObject* self, GASEnvironment* environment, void* pcharacter) {
     GASObject_ctor_10f50((void**)self, (char*)environment);
     ((void**)self)[0] = DAT_141a31db0;
@@ -42,12 +43,12 @@ extern "C" void** sub_140daa200(GASTransformObject* self, GASEnvironment* enviro
     GASObject_Set_proto(&self->unk20, (long long*)&environment->StringContext_pContext, (char*)protoObj);
 
     GASObject* object = GASEnvironment_OperatorNew_2c5e0(environment, ((Struct_140daa200_unkF0*)(*(int64_t*)&environment->StringContext_pContext))->unk528, ((Struct_140daa200_unkF0*)(*(int64_t*)&environment->StringContext_pContext))->unk78, 0, 0xFFFFFFFF);
-    Struct_140cf42d0* p8 = (Struct_140cf42d0*)self->Matrix;
-    if (p8) {
-        int c = p8->unk10;
+    Struct_140cf42d0* matrix = (Struct_140cf42d0*)self->Matrix;
+    if (matrix) {
+        int c = matrix->unk10;
         if (c & 0x3ffffff) {
-            p8->unk10 = c - 1;
-            GRefCountBaseGC_323_ReleaseInternal((char*)p8);
+            matrix->unk10 = c - 1;
+            GRefCountBaseGC_323_ReleaseInternal((char*)matrix);
         }
     }
     *(void**)&self->Matrix = object;
@@ -64,12 +65,12 @@ extern "C" void** sub_140daa200(GASTransformObject* self, GASEnvironment* enviro
     self->ColorTransform = matrixObject;
 
     GASObject* colorTransform = GASEnvironment_OperatorNew_2c5e0(environment, ((Struct_140daa200_unkF0*)(*(int64_t*)&environment->StringContext_pContext))->unk528, ((Struct_140daa200_unkF0*)(*(int64_t*)&environment->StringContext_pContext))->unk88, 0, 0xFFFFFFFF);
-    Struct_140cf42d0* p16 = (Struct_140cf42d0*)self->PixelBounds;
-    if (p16) {
-        int c = p16->unk10;
+    Struct_140cf42d0* pixelBounds = (Struct_140cf42d0*)self->PixelBounds;
+    if (pixelBounds) {
+        int c = pixelBounds->unk10;
         if (c & 0x3ffffff) {
-            p16->unk10 = c - 1;
-            GRefCountBaseGC_323_ReleaseInternal((char*)p16);
+            pixelBounds->unk10 = c - 1;
+            GRefCountBaseGC_323_ReleaseInternal((char*)pixelBounds);
         }
     }
     *(void**)&self->PixelBounds = colorTransform;

@@ -31,17 +31,17 @@ struct Struct_141084250_data {
 static_assert(sizeof(Struct_141084250_data) == 0x30, "Struct_141084250_data layout");
 }
 
-extern "C" void hkVector4_setTransformedPos_a71c0(__m128* a1, __m128* a2, __m128* a3);  // 140aa71c0
+extern "C" void hkVector4_setTransformedPos_a71c0(__m128* dst, __m128* mat, __m128* vec);  // 140aa71c0
 
 extern "C" float DAT_1417fde5c;
 extern "C" __m128 DAT_141a04870;
 extern "C" __m128 DAT_141a04880;
 
-extern "C" void sub_141084250(char* a1, __m128* a2) {
-    *(__m128*)&((Struct_141084250_a0*)a1)->unk30[0] = a2[0];
-    *(__m128*)&((Struct_141084250_a0*)a1)->unk40[0] = a2[1];
-    *(__m128*)&((Struct_141084250_a0*)a1)->unk50[0] = a2[2];
-    *(__m128*)&((Struct_141084250_a0*)a1)->unk60[0] = a2[3];
+extern "C" void sub_141084250(char* a1, __m128* mat /* src: GUESS (medium) */) {
+    *(__m128*)&((Struct_141084250_a0*)a1)->unk30[0] = mat[0];
+    *(__m128*)&((Struct_141084250_a0*)a1)->unk40[0] = mat[1];
+    *(__m128*)&((Struct_141084250_a0*)a1)->unk50[0] = mat[2];
+    *(__m128*)&((Struct_141084250_a0*)a1)->unk60[0] = mat[3];
     uint32_t count = *(uint32_t*)&((Struct_141084250_a0*)a1)->unkBC;
     *(__m128*)&((Struct_141084250_a0*)a1)->unk70[0] = kVec4_3p40282e38_3p40282e38_3p40282e38_0;
     *(__m128*)&((Struct_141084250_a0*)a1)->unk80[0] = kVec4_Neg3p40282e38_Neg3p40282e38_Neg3p40282e38_0;
@@ -67,7 +67,7 @@ extern "C" void sub_141084250(char* a1, __m128* a2) {
                     __m128 tmp = _mm_shuffle_ps(v13, v13, 0xD2);
                     tmp = _mm_move_ss(tmp, _mm_set_ss(z * scale));
                     v13 = _mm_mul_ps(_mm_shuffle_ps(tmp, tmp, 0xC9), *(__m128*)&((Struct_141084250_a0*)a1)->unk90[0]);
-                    hkVector4_setTransformedPos_a71c0(&v14, a2, &v13);
+                    hkVector4_setTransformedPos_a71c0(&v14, mat, &v13);
                     p += 3;
                     *(__m128*)&((Struct_141084250_a0*)a1)->unk70[0] = _mm_min_ps(*(__m128*)&((Struct_141084250_a0*)a1)->unk70[0], v14);
                     *(__m128*)&((Struct_141084250_a0*)a1)->unk80[0] = _mm_max_ps(*(__m128*)&((Struct_141084250_a0*)a1)->unk80[0], v14);

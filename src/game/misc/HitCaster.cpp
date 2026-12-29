@@ -11,7 +11,7 @@ struct Struct_1403ff300_mgr {
 };
 static_assert(sizeof(Struct_1403ff300_mgr) == 0x50, "Struct_1403ff300_mgr layout");
 }
-extern "C" void* hkpAllCdPointCollector_ctor_ff530(char* self, float a2, unsigned int a3);
+extern "C" void* hkpAllCdPointCollector_ctor_ff530(char* self, float radius, unsigned int filterInfo);
 extern "C" void* bhkCharacterPointCollector_Allocate(unsigned long long size);
 extern "C" __declspec(thread) unsigned int core1_tlsAllocTag;
 extern "C" float DAT_14209e2f0;

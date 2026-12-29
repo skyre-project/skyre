@@ -2,8 +2,8 @@
 #include <stdint.h>
 #include <new>
 
-extern "C" void** bnet_AsyncOperationProxy_ctor_b3440(void** a1, void** a2);  // 1412b3440
-extern "C" void std_function_Reset_move_b4000(char* a1, char* a2);  // 1412b4000
+extern "C" void** bnet_AsyncOperationProxy_ctor_b3440(void** self, void** other);  // 1412b3440
+extern "C" void std_function_Reset_move_b4000(char* self, char* other);  // 1412b4000
 extern "C" int64_t crt_Xtime_get_ticks();  // 1415a6ede
 extern "C" void dtor_1412b29c0(void*);
 
@@ -54,7 +54,7 @@ struct UploadProgressReq : MidPart {
 };
 }  // namespace
 
-extern "C" void* sub_1412b29c0(void* self, uint64_t a2, void** a3, char* a4) {
+extern "C" void* sub_1412b29c0(void* self, uint64_t size /* src: GUESS (low) */, void** req /* src: GUESS (low) */, char* a4) {
     __assume(self != nullptr);
-    return new (self) UploadProgressReq(a2, a3, a4);
+    return new (self) UploadProgressReq(size, req, a4);
 }

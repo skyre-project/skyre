@@ -32,7 +32,7 @@ struct Struct_140d114d0_a2 {
 };
 static_assert(sizeof(Struct_140d114d0_a2) == 0x20, "Struct_140d114d0_a2 layout");
 }
-extern "C" void* GASValue_ctor_0b700(char* p1, char* p2);  // 140d0b700
+extern "C" void* GASValue_ctor_0b700(char* dst, char* src);  // 140d0b700
 extern "C" void GASFunctionRefBase_SetLocalFrame(char* v, char* ref, char weak);  // 140d17890
 
 extern "C" GASObject__Watchpoint* sub_140d114d0(GASObject__Watchpoint* self, Struct_140d114d0_a2* object /* src: GUESS (low) */) {

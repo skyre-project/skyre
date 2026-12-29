@@ -4,8 +4,8 @@
 #include <stddef.h>
 #include "global_names.h"  // global names
 
-extern "C" int bnet_JsonReader_ReadStrings(void* a1, void* a2, void* a3);  // 14142ab10
-extern "C" void std_vector_dtor_2b770(void** a1);  // 14142b770
+extern "C" int bnet_JsonReader_ReadStrings(void* document, void* path, void* result);  // 14142ab10
+extern "C" void std_vector_dtor_2b770(void** self);  // 14142b770
 extern "C" void FixedVector_clear_2b920(void* p);  // 14142b920
 
 extern "C" void* DAT_143356368;
@@ -82,9 +82,9 @@ struct SmallVec {
 
 }  // namespace
 
-extern "C" unsigned int sub_141429650(void** a1, void* a2, SmallVec* a3) {
+extern "C" unsigned int sub_141429650(void** a1, void* path /* src: GUESS (medium) */, SmallVec* a3) {
     SmallVec tmp;
-    int err = bnet_JsonReader_ReadStrings(*a1, a2, &tmp);
+    int err = bnet_JsonReader_ReadStrings(*a1, path, &tmp);
     unsigned int res;
     if (err == 0) {
         res = 0;

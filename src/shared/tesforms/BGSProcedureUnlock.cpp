@@ -25,7 +25,7 @@ namespace {
 // Opaque_140476d70_manager: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140476d70_manager;
 extern "C" char vtbl_1418c8e50[];
-extern "C" long long BGSProcedureLockUnlockExecState_Process(void* a1, void* a2);  // 140476fd0
+extern "C" long long BGSProcedureLockUnlockExecState_Process(void* self, void* a2);  // 140476fd0
 extern "C" void* BGSProcedureTreeExecStateFactory_QInstance(void);  // 14045adc0
 extern "C" unsigned long long BSTScatterTable_Lookup_5d070(char* self, unsigned long long* keyPtr);  // 14045d070
 extern "C" char DAT_1431ec898[];

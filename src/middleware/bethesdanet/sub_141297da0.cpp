@@ -89,19 +89,19 @@ extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor();  // 140ce0f30
 extern "C" void bnet_Logger_Log_bnet_BdkMemoryLogT(void* a, const char* fmt, ...);  // 1412586a0
 extern "C" void bnet_ReportLog_bdk_memory(void* a, const char* fmt, ...);  // 1412586e0
-extern "C" u64 std_vector_void_Insert_reallocate(u64* a1, u64 pos, u64* a3);  // 1412655f0
-extern "C" unsigned long long std_vector_Emplace_reallocate_65960(unsigned long long* a1, unsigned long long a2, unsigned long long* a3);  // 141265960
-extern "C" long long* std_vector_vector_Copy_6cb90(long long* a1, long long* a2);  // 14126cb90
-extern "C" char* bnet_FixedVector_unsigned_int64_CopyInline(char* a1, char* a2);  // 14126f490
-extern "C" long long FixedString_Assign_OrWarn_70450(void* a1, const char* a2);  // 141270450
-extern "C" long long std_vector_Reallocate_73a30(long long* a1, long long a2);  // 141273a30
+extern "C" u64 std_vector_void_Insert_reallocate(u64* a1, u64 pos, u64* item);  // 1412655f0
+extern "C" unsigned long long std_vector_Emplace_reallocate_65960(unsigned long long* self, unsigned long long place, unsigned long long* item);  // 141265960
+extern "C" long long* std_vector_vector_Copy_6cb90(long long* a1, long long* other);  // 14126cb90
+extern "C" char* bnet_FixedVector_unsigned_int64_CopyInline(char* self, char* a2);  // 14126f490
+extern "C" long long FixedString_Assign_OrWarn_70450(void* self, const char* text);  // 141270450
+extern "C" long long std_vector_Reallocate_73a30(long long* self, long long capacity);  // 141273a30
 extern "C" __declspec(noreturn) void std_vector_Xlen_74300();
 extern "C" void* bnet_Optional_Get_Checked4(void* a1);  // 14127a8a0
-extern "C" bool bnet_Logger_GoesToReport(int a1, unsigned int a2);  // 14128c1a0
+extern "C" bool bnet_Logger_GoesToReport(int level, unsigned int a2);  // 14128c1a0
 extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
-extern "C" bool bnet_Logger_IsMuted(unsigned int a1, int a2);  // 14128c360
+extern "C" bool bnet_Logger_IsMuted(unsigned int a1, int level);  // 14128c360
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
-extern "C" char bnet_FixedString_Append_9a650(unsigned long long* a1, const char* a2);  // 14129a650
+extern "C" char bnet_FixedString_Append_9a650(unsigned long long* self, const char* text);  // 14129a650
 extern "C" __int64 bnet_Optional_Get_Checked120(__int64 a1);  // 14129ac70
 extern "C" void* bnet_Optional_Get_Checked40(void* a1);  // 14129ace0
 extern "C" __int64 bnet_Optional_Get_Checked68(__int64 a1);  // 14129ad50

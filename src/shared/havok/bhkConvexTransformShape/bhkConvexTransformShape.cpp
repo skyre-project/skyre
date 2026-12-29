@@ -161,7 +161,7 @@ extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" float DAT_1433378e4;
 extern "C" __m128 DAT_14325a850[4];
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
-extern "C" hkReferencedObject* bhkConvexShape_GetCinfo(bhkRefObject* a1, float* a2);  // 141083d00
+extern "C" hkReferencedObject* bhkConvexShape_GetCinfo(bhkRefObject* self, float* out);  // 141083d00
 namespace {
 struct TagScope_1410ace60 {
     unsigned old;
@@ -213,7 +213,7 @@ struct TagScope_1410acfd0 {
 };
 }
 extern "C" long long bhkShape_CopyMembers(bhkShape* a, bhkShape* b, void* c);  // 141082e70
-extern "C" char bhkShape_CanShare(bhkShape* a1, float* a2);  // 141082ee0
+extern "C" char bhkShape_CanShare(bhkShape* self, float* a2);  // 141082ee0
 extern "C" void bhkShape_AdjustRefCount(char* a, char b);  // 141082f90
 // engine TLS +0x768
 namespace {

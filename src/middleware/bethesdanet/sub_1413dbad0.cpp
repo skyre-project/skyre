@@ -11,10 +11,10 @@ struct Struct_1413dbad0_self {
 };
 static_assert(sizeof(Struct_1413dbad0_self) == 0x21FC0, "Struct_1413dbad0_self layout");
 }
-extern "C" void bnet_Request_ctor_d3800(void* self, long long a3, unsigned short a4, long long a5, int a2, unsigned char a6, unsigned char z1, unsigned char z2);  // 1413d3800
+extern "C" void bnet_Request_ctor_d3800(void* self, long long a3, unsigned short a4, long long path, int a2, unsigned char a6, unsigned char z1, unsigned char z2);  // 1413d3800
 extern "C" char DAT_141b0c4b0[];
-extern "C" void* sub_1413dbad0(Struct_1413dbad0_self* self, int a2, long long a3, unsigned short a4, long long a5, unsigned char a6) {
-    bnet_Request_ctor_d3800(self, a3, a4, a5, a2, a6, 0, 0);
+extern "C" void* sub_1413dbad0(Struct_1413dbad0_self* self, int a2, long long a3, unsigned short a4, long long path /* src: GUESS (medium) */, unsigned char a6) {
+    bnet_Request_ctor_d3800(self, a3, a4, path, a2, a6, 0, 0);
     self->unk21FB8 = 0;
     self->unk00 = DAT_141b0c4b0;
     return self;

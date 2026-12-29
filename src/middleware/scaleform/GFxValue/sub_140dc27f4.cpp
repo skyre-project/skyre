@@ -6,6 +6,6 @@ struct GVClass_141a36378;
 // Declared with the one argument retail sets (rcx); rdx is not touched by this function.
 extern "C" GVClass_141a36378* GASExternalInterfaceProto_delete(GVClass_141a36378* a1);  // 140dc2960
 
-extern "C" GVClass_141a36378* sub_140dc27f4(GVClass_141a36378* a1 /* src: GUESS (high) */) {
-    return GASExternalInterfaceProto_delete((GVClass_141a36378*)((char*)a1 - 0x20));
+extern "C" GVClass_141a36378* sub_140dc27f4(GVClass_141a36378* self /* src: GUESS (high) */) {
+    return GASExternalInterfaceProto_delete((GVClass_141a36378*)((char*)self - 0x20));
 }

@@ -96,11 +96,11 @@ extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" unsigned* Actor_GetActorHandle(char* obj, unsigned* out);  // 140687400
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle, char** out);  // 14018ff80
 struct BSStringPool__Entry;
-extern "C" bool Actor_ComputeMovementType(Actor* a1, char* a2, char* a3);  // 1406ae380
+extern "C" bool Actor_ComputeMovementType(Actor* self, char* a2, char* a3);  // 1406ae380
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" float NiPoint3_GetZAngleFromVector(float* v);  // 140edbdc0
-extern "C" bool Actor_IsRunning(Actor* a1);  // 1406742a0
-extern "C" void MovementHandlerAgentSprintActionTrigger_DoSprintAction(char* a1, bool a2);  // 1407a61e0
+extern "C" bool Actor_IsRunning(Actor* self);  // 1406742a0
+extern "C" void MovementHandlerAgentSprintActionTrigger_DoSprintAction(char* self, bool sprinting);  // 1407a61e0
 extern "C" float DAT_1420b8188;
 extern "C" float DAT_1420b81a0;
 extern "C" float DAT_1420b81b8;
@@ -158,7 +158,7 @@ struct ActionInput;
 extern "C" void* BSFixedString_ctor_f3330(void* out);  // 1401f3330
 struct ActionInput_1407a61e0;
 extern "C" void ActionInput_dtor_f3900(ActionInput_1407a61e0* self);  // 1401f3900
-extern "C" void* ActionInput_ctor(ActionInput_1407a61e0* self, unsigned int a2, void* a3, void* a4, void* a5);  // 1401f3a20
+extern "C" void* ActionInput_ctor(ActionInput_1407a61e0* self, unsigned int a2, void* refA, void* a4, void* refB);  // 1401f3a20
 extern "C" void* BGSDefaultObjectManager_ctor(void** self);  // 14031b830
 extern "C" void TESActionData_Process(char* a);  // 14078db80
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930

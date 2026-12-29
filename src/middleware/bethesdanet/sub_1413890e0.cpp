@@ -4,7 +4,7 @@
 extern "C" long long bnet_SessionUpgradeRequest_ctor(void* a, void* b, void* c);  // 141414f30
 extern "C" void* (*DAT_143356368)(unsigned int);
 
-extern "C" long long sub_1413890e0(void** a1, void* a2) {
+extern "C" long long sub_1413890e0(void** a1, void* callback /* src: GUESS (medium) */) {
     void* v = g_bnet_ModDetails_dtor_pItem(0x23040);
-    return bnet_SessionUpgradeRequest_ctor(v, *a1, a2);
+    return bnet_SessionUpgradeRequest_ctor(v, *a1, callback);
 }

@@ -9,7 +9,7 @@ extern "C" WOut* bnet_Request_BuildAgentText(WOut* out);  // 141349950
 extern "C" unsigned long long wcslen16(const unsigned short* s);  // 14128ebf0
 extern "C" void* DAT_143356370;
 extern "C" void* DAT_143356368;
-extern "C" void* sub_1413cfd30(char* a1) {
+extern "C" void* sub_1413cfd30(char* self /* src: GUESS (medium) */) {
     // FixedString<wchar_t, 48>: begin, end, cap, count + 0x30-wchar inline buffer (0x80 bytes, retail rsp+0x30).
     struct Str {
         unsigned long long a, b, c, d;
@@ -27,7 +27,7 @@ extern "C" void* sub_1413cfd30(char* a1) {
     const unsigned short* name = (const unsigned short*)L"X-BNET-Agent";
     unsigned long long n = wcslen16(name);
     FixedStringW_48_Append((long long*)&s, name, n);
-    bnet_Request_AddHeader_49860(a1, &s, v2);
+    bnet_Request_AddHeader_49860(self, &s, v2);
     void* result = g_bnet_ModDetails_dtor_ptr;
     if (s.a) {
         if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr) {

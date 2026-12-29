@@ -1,16 +1,16 @@
 // name: bnet::JsonParser::ParseNumber  // src: GUESS (confidence: medium) (Parses a signed decimal float string (via jReadParam scanner); returns 0.0 on scan failure)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Parses a signed decimal float string (via sub_141475500 scanner); returns 0.0 on scan failure.
-extern "C" void jReadParam(char* a1, char* a2, int* out, int* a3, void* a5);  // 141475500
+extern "C" void jReadParam(char* text, char* query, int* out, int* queryArguments, void* a5);  // 141475500
 
-extern "C" double sub_141475cc0(char* a1, char* a2, int* a3) {
+extern "C" double sub_141475cc0(char* text /* src: GUESS (medium) */, char* query /* src: GUESS (medium) */, int* queryArguments /* src: GUESS (medium) */) {
     struct Out {
         int ok;
         int pad[3];
         char* p;
     } o;
     o.p = 0;
-    jReadParam(a1, a2, &o.ok, a3, 0);
+    jReadParam(text, query, &o.ok, queryArguments, 0);
     if (!o.ok)
         return 0.0;
     char* cursor = o.p;

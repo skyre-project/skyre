@@ -23,7 +23,7 @@ struct CSGuard {
 };
 }
 
-extern "C" __int64 sub_14133e500(Struct_14133e500_self* self, __int64 a2, __int64 a3) {
+extern "C" __int64 sub_14133e500(Struct_14133e500_self* self, __int64 bytes /* src: GUESS (low) */, __int64 size /* src: GUESS (low) */) {
     CSGuard g;
     g.cs = (char*)&self->unk08;
     if (g.cs)
@@ -33,9 +33,9 @@ extern "C" __int64 sub_14133e500(Struct_14133e500_self* self, __int64 a2, __int6
         r = 0x2000000000016LL;
     } else {
         void* obj = self->unk00;
-        if (obj && a2 && a3) {
+        if (obj && bytes && size) {
             ((char*)self)[0x40] = 1;
-            r = (*(__int64 (**)(void*, __int64, __int64))(*(char**)obj))(obj, a2, a3);
+            r = (*(__int64 (**)(void*, __int64, __int64))(*(char**)obj))(obj, bytes, size);
         } else {
             r = 0x1000000000001LL;
         }

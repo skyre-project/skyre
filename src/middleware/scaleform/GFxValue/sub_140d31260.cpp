@@ -30,7 +30,7 @@ static_assert(sizeof(Struct_140d31260_v3) == 0x18, "Struct_140d31260_v3 layout")
 struct Obj;
 
 extern "C" void GString_AppendString_fdd30(unsigned long long* self, const char* s, long long n);  // 140cfdd30
-extern "C" void** GASStringManager_CreateStringNode_0a130(long long p1, char* p2, unsigned long long p3);  // 140d0a130
+extern "C" void** GASStringManager_CreateStringNode_0a130(long long self, char* str, unsigned long long len);  // 140d0a130
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" void GString_ctor_fc9d0(unsigned long long* p);  // 140cfc9d0
 extern "C" void GFxASCharacter_GetAbsolutePath(void* self, unsigned long long* s);  // 140d33400

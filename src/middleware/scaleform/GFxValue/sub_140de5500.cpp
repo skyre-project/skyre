@@ -28,14 +28,14 @@ extern "C" GASBitmapFilterObject* GASBitmapFilterObject_ctor(void*, void*, int, 
 extern "C" char DAT_141a3af00[];
 extern "C" char DAT_141a3af48[];
 
-extern "C" GASObject* sub_140de5500(GASColorMatrixFilterCtorFunction* a1, GASEnvironment* a2) {
-    GASEnvironment* self = a2;
+extern "C" GASObject* sub_140de5500(GASColorMatrixFilterCtorFunction* a1, GASEnvironment* environment /* src: GUESS (medium) */) {
+    GASEnvironment* self = environment;
     Struct_140de5500_x* x = (Struct_140de5500_x*)(*(int64_t*)&self->StringContext_pContext);
     void* mm = x->unk520;
     void* r = (*(void* (**)(void*, unsigned int, int))(*(char**)mm + 0x50))(mm, 0x108, 0);
     GVClass_141a3af00* p = (GVClass_141a3af00*)r;
     if (r) {
-        GASBitmapFilterObject_ctor(r, a2, 6, 0);
+        GASBitmapFilterObject_ctor(r, environment, 6, 0);
         *(void**)p = GASColorMatrixFilterObject_vftable;
         p->unk20 = GASColorMatrixFilterObject_vftable_GASObjectInterface;
         return (GASObject*)r;

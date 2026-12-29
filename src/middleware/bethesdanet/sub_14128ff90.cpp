@@ -31,10 +31,10 @@ struct Holder {
 };
 }
 
-extern "C" unsigned int sub_14128ff90(unsigned long long a1) {
+extern "C" unsigned int sub_14128ff90(unsigned long long key /* src: GUESS (medium) */) {
     Holder h;
     unsigned int language;
-    bnet_UserRegistry_Find((Out*)&h, a1);
+    bnet_UserRegistry_Find((Out*)&h, key);
     if (h.p)
         language = bnet_User_GetLanguage_Locked(h.p);
     else

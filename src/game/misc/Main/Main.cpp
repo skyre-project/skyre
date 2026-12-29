@@ -569,23 +569,23 @@ static __forceinline void* NewSub140() {
 typedef unsigned char undefined1;
 typedef unsigned long long undefined8;
 typedef long long longlong;
-extern "C" char* TES_ctor(char* self, void* arg2, void* arg3, void* arg4, char* arg5, void* arg6);  // 14019ef60
+extern "C" char* TES_ctor(char* self, void* apPathname, void* apRoot, void* apLODLandRoot, char* apSkyArg, void* apLODWaterRoot);  // 14019ef60
 extern "C" void TES_InitializeWater(void* self);  // 1401a01c0
 extern "C" void TES_PreloadForms(char* self);  // 1401a8ab0
 extern "C" char* TESDataHandler_GetListFile(char* self, const char* name);  // 1401bd730
-extern "C" bool TESDataHandler_CompileFiles(longlong param_1, char param_2);  // 1401bec90
-extern "C" undefined1 TESDataHandler_SortAndLoadPluginsFromPluginsFile(longlong param_1, char param_2);  // 1401bfa80
+extern "C" bool TESDataHandler_CompileFiles(longlong self, char flag);  // 1401bec90
+extern "C" undefined1 TESDataHandler_SortAndLoadPluginsFromPluginsFile(longlong self, char keepActive);  // 1401bfa80
 extern "C" unsigned int TESFile_SetChecked(char* a, char* b);  // 1401ce4e0
-extern "C" char* BGSDecalManager_ctor(char* a1);  // 1401feba0
+extern "C" char* BGSDecalManager_ctor(char* self);  // 1401feba0
 extern "C" void BGSDynamicPersistenceManager_Create();  // 1402043d0
 extern "C" void EmptyFunction_0dfa0();  // 14020dfa0
 extern "C" void* sub_1402963c0();
-extern "C" char* sub_14043e330(char* a1);
+extern "C" char* sub_14043e330(char* self);
 extern "C" void BSTreeManager_SetCullingCamera(char* a, unsigned long long b);  // 14043e4e0
 extern "C" void BSTempEffectSimpleDecal_PreloadDecalData();  // 1404b0f70
-extern "C" void* BGSStoryEventManager_ctor_33f40(char* a1);  // 140533f40
-extern "C" void* BGSStoryTeller_ctor(char* a1);  // 140539f70
-extern "C" long long InstalledContent_Init(void* a1);  // 140607ee0
+extern "C" void* BGSStoryEventManager_ctor_33f40(char* self);  // 140533f40
+extern "C" void* BGSStoryTeller_ctor(char* self);  // 140539f70
+extern "C" long long InstalledContent_Init(void* self);  // 140607ee0
 extern "C" unsigned int sub_140611380();
 extern "C" __int64 sub_14063e3f0();
 extern "C" void Main_CreatePlayerCharacter();  // 14065d250
@@ -594,7 +594,7 @@ extern "C" void CombatManager_Init();  // 140851710
 extern "C" void MemoryManager_CleanCompactingStore(char* self, unsigned char a);  // 140cdd6d0
 extern "C" void NiAVObject_Update(void** self, void* arg);  // 140ee0930
 extern "C" void*** BSSystemUtilitiesStrings_QInstance(void);  // 14159db80
-extern "C" void BSSystemUtilitiesStrings_SetString(char* a1, int a2, const char* a3);  // 14159dcc0
+extern "C" void BSSystemUtilitiesStrings_SetString(char* self, int slotIndex, const char* src);  // 14159dcc0
 extern "C" char vtbl_1419142d8[];
 extern "C" const char* DAT_1420ac260;
 extern "C" const char* DAT_1420ac6f8;
@@ -715,18 +715,18 @@ extern "C" void sub_140ebb440(void* a);
 extern "C" void BSCullingProcess_GatherRenderableRoots();  // 14065e610
 extern "C" void BSJobs_JobList_AddJob(void* self, void* a, void* b, void* c);  // 140ebb070
 extern "C" void BSJobs_JobList_Submit(void* a, Struct_140ebb1b0* b, Opaque_140ebb1b0_c* c);
-extern "C" void Main_DrawWorld_UpdateWater(void* a1);  // 140657930
+extern "C" void Main_DrawWorld_UpdateWater(void* self);  // 140657930
 extern "C" void TaskGroupHandle_Wait(char* a);  // 140ebb1d0
 extern "C" long long ShadowSceneNode_ProcessAllQueuedLights(long long a1);  // 14150e040
-extern "C" void Main_QueueListAccumulationJobs(void* a1);  // 141537fd0
-extern "C" __int64 sub_140658700(Main* a1, char a2);
-extern "C" void PlayerCamera_GetCameraPosition_f8c10(PlayerCamera* a1, void* a2);  // 1408f8c10
-extern "C" void* PlayerCharacter_AdjustFirstPersonLight(char* a1, float* a2);  // 1407550d0
+extern "C" void Main_QueueListAccumulationJobs(void* newRef);  // 141537fd0
+extern "C" __int64 sub_140658700(Main* self, char doUpdate);
+extern "C" void PlayerCamera_GetCameraPosition_f8c10(PlayerCamera* self, void* out);  // 1408f8c10
+extern "C" void* PlayerCharacter_AdjustFirstPersonLight(char* self, float* delta);  // 1407550d0
 extern "C" void BSGraphics_UpdateCameraState();  // 141537460
-extern "C" void sub_14101cb50(void* a1, NiCamera* a2, unsigned char a3, void* a4);
+extern "C" void sub_14101cb50(void* owner, NiCamera* a2, unsigned char keyByte, void* a4);
 extern "C" int BSThreadStagesManager_SetThreadStage(unsigned idx);  // 140ec1d30
-extern "C" void UpdatePreviousFrameHistory(void* a1);  // 14101ca60
-extern "C" void BSGraphics_State_SetCameraData(void* a1, NiCamera* a2, unsigned int a3);  // 14101c660
+extern "C" void UpdatePreviousFrameHistory(void* self);  // 14101ca60
+extern "C" void BSGraphics_State_SetCameraData(void* self, NiCamera* key, unsigned int flags);  // 14101c660
 extern "C" void DrawWorld_RenderShadowCasters();  // 141538430
 extern "C" void* GetGlobal_37410();  // 141537410
 extern "C" int* BSGraphics_GetVolumetricLightingDefaults();  // 141530c50
@@ -736,21 +736,21 @@ extern "C" void RenderDepth(unsigned char a1, unsigned char a2);  // 141538fa0
 extern "C" void BSGraphics_State_UpdateCameraData(unsigned char a1);  // 141539a70
 extern "C" void Precipitation_UpdateOcclusionMask_Thunk();  // 14153a630
 extern "C" void EmptyFunction_30e50(unsigned int a1);  // 141530e50
-extern "C" void sub_14065f910(Holder* a1);
+extern "C" void sub_14065f910(Holder* holder);
 extern "C" void PrepareMainDepthPrepass();  // 141537f60
 extern "C" unsigned int ImageSpaceEffectTemporalAA_GetHistoryTarget();  // 14153c900
 extern "C" void BSGraphics_Renderer_SetRenderTarget(void* unused, unsigned slot, int v, int mode, char flush);  // 1410155b0
-extern "C" __int64 BSGraphics_Renderer_ClearRenderTargetViewNone(char* a1);  // 14100a4c0
+extern "C" __int64 BSGraphics_Renderer_ClearRenderTargetViewNone(char* self);  // 14100a4c0
 extern "C" float BSGraphics_Renderer_RestorePreviousClearColor(char* a);  // 14100a460
 extern "C" void Main_RenderWorld(unsigned char a1);  // 141539f10
 extern "C" unsigned int sub_1415209f0(char* a);
 extern "C" char sub_14153a640();
 extern "C" void sub_141520c90(char* a, unsigned int b);
 extern "C" DWORD sub_141537a80();
-extern "C" void Main_RenderFirstPersonView(unsigned char a1, unsigned char a2);  // 141537b10
+extern "C" void Main_RenderFirstPersonView(unsigned char a1, unsigned char useAltBlend);  // 141537b10
 extern "C" long long sub_1415376b0();
 extern "C" void TaskQueueInterface_SetThreadBit(bool set);  // 1406e4a90
-extern "C" void sub_1415436b0(void* a1, void* a2);
+extern "C" void sub_1415436b0(void* state, void* a2);
 extern "C" long long sub_14153ac00(unsigned a1);
 extern "C" long long sub_14153abb0();
 extern "C" __int64 Main_PostRenderCleanup();  // 14153a5b0
@@ -761,20 +761,20 @@ struct LNode {
 };
 extern "C" int TES_UpdateCurrentGridCell(TES* self, float* pos, u8 doFlag);  // 1401a0630
 extern "C" unsigned long long TES_GetWorldSpace(char* a);  // 1401a2610
-extern "C" void TES_ResetAllMultiBoundNodes(TES* a1, char* a2, char* a3, bool a4);  // 1401a9df0
-extern "C" void* sub_1401ff5e0(char* a1);
-extern "C" void BGSDynamicPersistenceManager_DemoteQueuedActors(unsigned long long a1);  // 140204dd0
+extern "C" void TES_ResetAllMultiBoundNodes(TES* self, char* cullProcess, char* a3, bool a4);  // 1401a9df0
+extern "C" void* sub_1401ff5e0(char* self);
+extern "C" void BGSDynamicPersistenceManager_DemoteQueuedActors(unsigned long long self);  // 140204dd0
 extern "C" void ScreenSplatter_Update(char* a1);  // 14024c9e0
 extern "C" void SleepManager_RunSleep();  // 14024ddd0
 extern "C" long long ImageSpaceModifierInstanceForm_UpdateCrossFade(long long a1, long long a2);  // 1402a4270
-extern "C" volatile signed __int32** NiPointer_ImageSpaceModifierInstance_assign(volatile signed __int32** a1, volatile signed __int32** a2);  // 1402a5410
+extern "C" volatile signed __int32** NiPointer_ImageSpaceModifierInstance_assign(volatile signed __int32** dst, volatile signed __int32** src);  // 1402a5410
 extern "C" LNode* BSSimpleList_delete_a5460(LNode* self, unsigned flags);  // 1402a5460
 extern "C" void CheckWithinMultiBoundTask_DoAttachments();  // 1402f6d40
-extern "C" void* TESWorldSpace_GetParentWorld(unsigned long long a1, unsigned int a2);  // 14030e050
+extern "C" void* TESWorldSpace_GetParentWorld(unsigned long long self, unsigned int idx);  // 14030e050
 extern "C" void ScriptLocals_ClearOptimizations();  // 140342a00
 extern "C" void Script_RunDelayedScriptActionsOnReferences();  // 140346090
 extern "C" void Script_ClearOptimizations();  // 140346440
-extern "C" void BSTreeManager_Update(char* a1, char* a2, char a3);  // 14043f1a0
+extern "C" void BSTreeManager_Update(char* self, char* a2, char a3);  // 14043f1a0
 extern "C" void* BSPathManager_GetSingleton(void);  // 1404d45c0
 extern "C" int sub_14055a0d0();
 extern "C" void sub_1405d9500(char* a);
@@ -785,74 +785,74 @@ extern "C" DWORD JobListManager_WaitForJobCompletion();  // 14060eb80
 extern "C" void JobListManager_WaitForAllJobLists();  // 14060ebd0
 extern "C" void* AppResourceCaching_Pause();  // 14063bf40
 extern "C" long long AppResourceCaching_Resume();  // 14063bf70
-extern "C" long long BGSImpactManager_CleanCollisionSoundHistory(char* a1, int a2);  // 140642750
-extern "C" long long Calendar_Update(long long a1, float a2);  // 140645d60
-extern "C" DWORD GarbageCollector_Update(char* a1);  // 14064e8a0
-extern "C" void Main_OnIdle_MemoryCleanup(char* a1);  // 140659620
+extern "C" long long BGSImpactManager_CleanCollisionSoundHistory(char* self, int a2);  // 140642750
+extern "C" long long Calendar_Update(long long self, float timeDelta);  // 140645d60
+extern "C" DWORD GarbageCollector_Update(char* self);  // 14064e8a0
+extern "C" void Main_OnIdle_MemoryCleanup(char* self);  // 140659620
 extern "C" long long Main_OnIdle_UpdateTimer(void);  // 140659d10
-extern "C" void Main_PerformGameReset(void* a1);  // 14065b6c0
+extern "C" void Main_PerformGameReset(void* self);  // 14065b6c0
 extern "C" long long Main_UpdateComplexCount();  // 14065c730
-extern "C" int SemaphoreHolder_Release(void* a1);  // 1406670a0
-extern "C" DWORD sub_140667100(void* a1);
-extern "C" void sub_140667270(void* a1);
+extern "C" int SemaphoreHolder_Release(void* self);  // 1406670a0
+extern "C" DWORD sub_140667100(void* self);
+extern "C" void sub_140667270(void* queues);
 extern "C" void TaskQueueInterface_SaveAndSetThreadBit(char* a);  // 1406e4b60
 extern "C" void sub_1406e4c00(char* a);
-extern "C" void PlayerCharacter_HandlePositionPlayerRequest(void* a1);  // 140743090
+extern "C" void PlayerCharacter_HandlePositionPlayerRequest(void* self);  // 140743090
 extern "C" bool PlayerCharacter_TestDragonRideTargetLocked(char* a);  // 14075a640
-extern "C" int* sub_14075dd90(PlayerCharacter* a1);
+extern "C" int* sub_14075dd90(PlayerCharacter* self);
 extern "C" void ProcessLists_ChangeProcessLevelTempList(char* self);  // 14077abd0
 extern "C" void ProcessLists_UpdateFollowerTempList(char* self);  // 14077b2a0
 extern "C" void ProcessLists_ProcessInitPackageLocationsQueue_7d7b0(char* self);  // 14077d7b0
 extern "C" int Actor_PruneInvalidHandles(void* self);  // 14077df10
-extern "C" unsigned long ProcessLists_ProcessInitPackageLocationsQueue_7e050(char* a1);  // 14077e050
-extern "C" unsigned sub_140784e70(char* a1, float a2);
+extern "C" unsigned long ProcessLists_ProcessInitPackageLocationsQueue_7e050(char* self);  // 14077e050
+extern "C" unsigned sub_140784e70(char* self, float a2);
 extern "C" void ProcessLists_UpdateInterfaceTempEffects(char* self, float a2);  // 140784fb0
-extern "C" void sub_1407d85a0(void* a1, unsigned int a2);
+extern "C" void sub_1407d85a0(void* queue, unsigned int target);
 extern "C" void sub_1407ed390(char* a);
-extern "C" long long sub_1407f7ce0(void* a1);
+extern "C" long long sub_1407f7ce0(void* self);
 extern "C" unsigned int sub_1407f8400(char* a1);
 extern "C" void CombatManager_UpdateMainThread(char* self, char skipExtra);  // 140851a00
 extern "C" void Console_ExecuteQueuedCommand();  // 14090a2d0
-extern "C" void UIMessageQueue_CaptureSharedState(void* a1);  // 140935fb0
+extern "C" void UIMessageQueue_CaptureSharedState(void* self);  // 140935fb0
 extern "C" char MainMenu_OpenMainMenu(unsigned char a1);  // 14095a8f0
 extern "C" void EmptyFunction_83e30();  // 140983e30
 extern "C" void EmptyFunction_83e40();  // 140983e40
 extern "C" void SendHUDMessage_ShowHUDMessage(const char* text, void* ctx, bool dedupe);  // 140991a30
 extern "C" void* GetConsoleCommandQueue();  // 140992740
-extern "C" void* Console_ProcessConsoleCommandQueue(void* a1);  // 1409928f0
-extern "C" void SkyrimVM_Update(long long a1, float a2);  // 1409d7450
-extern "C" void sub_1409d8410(long long a1, float a2);
-extern "C" long long SkyrimVM_DispatchPostRenderCalls(long long a1, float a2);  // 1409d8520
+extern "C" void* Console_ProcessConsoleCommandQueue(void* list);  // 1409928f0
+extern "C" void SkyrimVM_Update(long long self, float budget);  // 1409d7450
+extern "C" void sub_1409d8410(long long self, float budget);
+extern "C" long long SkyrimVM_DispatchPostRenderCalls(long long self, float a2);  // 1409d8520
 extern "C" void EmptyFunction_66a80();  // 140a66a80
 extern "C" void sub_140cdd4d0(char* a, char* b);
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" void ScrapHeap_SetKeepPages(char* a);  // 140cdfe00
 extern "C" void ScrapHeap_ClearKeepPages(char* a);  // 140cdfe10
-extern "C" void* CompactingStore_BatchDeallocateOperation_ctor(void* a1);  // 140ce7260
-extern "C" void CompactingStore_BatchDeallocateOperation_dtor(long long a1);  // 140ce72b0
-extern "C" __int64 BSInputDeviceManager_PollInputDevices(char* a1, float a2);  // 140cf95f0
-extern "C" int BSThreadStagesManager_Reset(void* a1);  // 140ec1c40
+extern "C" void* CompactingStore_BatchDeallocateOperation_ctor(void* self);  // 140ce7260
+extern "C" void CompactingStore_BatchDeallocateOperation_dtor(long long self);  // 140ce72b0
+extern "C" __int64 BSInputDeviceManager_PollInputDevices(char* self, float deltaTime);  // 140cf95f0
+extern "C" int BSThreadStagesManager_Reset(void* self);  // 140ec1c40
 extern "C" void BSThreadStagesManager_WaitOnThreadStage(char* a, char* b);  // 140ec1dd0
 extern "C" void QueueArchiveRegistrationTask(long long a1, long long a2, long long a3, long long a4);  // 140ecf540
 extern "C" void ReleaseGlobalObjectArray(void);  // 140ecf6d0
 extern "C" void sub_140ecf760();
 extern "C" void ResortPendingEntries_On();  // 140ecf900
 extern "C" DWORD ProcessDeferredReleaseQueue();  // 140eec5f0
-extern "C" char IOManager_UpdateQueue(char* a1);  // 140fc68c0
+extern "C" char IOManager_UpdateQueue(char* self);  // 140fc68c0
 extern "C" void bhkWorld_IncRefCount(char* a);  // 14104df50
 extern "C" void bhkWorld_StopBatchingAdds(char* self, char a2);  // 14104df60
 extern "C" void sub_14104e020(char* a);
-extern "C" void bhkWorld_EndDeferredOperation(char* a, char a2);  // 14104e030
+extern "C" void bhkWorld_EndDeferredOperation(char* a, char full);  // 14104e030
 extern "C" void EmptyFunction_82490();  // 141082490
-extern "C" unsigned UI_ProcessMessages(char* a1);  // 141169d20
-extern "C" void UI_AdvanceMenus(char* a1);  // 14116aa10
-extern "C" DWORD MoviePlayer_StartSequence(void* a1, void* a2, char a3, unsigned int a4);  // 1411b2560
-extern "C" void BSMusicManager_Update(void* a1);  // 1411b48b0
+extern "C" unsigned UI_ProcessMessages(char* self);  // 141169d20
+extern "C" void UI_AdvanceMenus(char* self);  // 14116aa10
+extern "C" DWORD MoviePlayer_StartSequence(void* self, void* a2, char letterBoxed, unsigned int a4);  // 1411b2560
+extern "C" void BSMusicManager_Update(void* self);  // 1411b48b0
 extern "C" void BSPathManager_Update(Struct_1411f2e50* objRef, int pool);  // 1411f3950
-extern "C" void BSPlatform_BSBethesdaPlatform_Update(char* a1);  // 141252f10
-extern "C" void ImageSpaceManager_ResetToBaseData_eec10(char* a1);  // 1414eec10
+extern "C" void BSPlatform_BSBethesdaPlatform_Update(char* self);  // 141252f10
+extern "C" void ImageSpaceManager_ResetToBaseData_eec10(char* self);  // 1414eec10
 extern "C" void ImageSpaceManager_FinishApplyModifiers(char* a);  // 1414eed00
-extern "C" void** ShadowSceneNode_UpdateOcclusionPlaneVisibility(char* a1, NiCamera* a2);  // 141510b60
+extern "C" void** ShadowSceneNode_UpdateOcclusionPlaneVisibility(char* self, NiCamera* a2);  // 141510b60
 extern "C" void Main_UpdateFOV(float x);  // 141537a20
 extern "C" void sub_14154af70(char* a);
 extern "C" void sub_1415993c0(void*** a);

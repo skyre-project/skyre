@@ -23,7 +23,7 @@ struct Struct_1412beae0_a2 {
 static_assert(sizeof(Struct_1412beae0_a2) == 0x40, "Struct_1412beae0_a2 layout");
 }
 
-extern "C" __int64 sub_1412beae0(Struct_1412beae0_a1* a1, Struct_1412beae0_a2* a2) {
+extern "C" __int64 sub_1412beae0(Struct_1412beae0_a1* a1, Struct_1412beae0_a2* buf /* src: GUESS (low) */) {
     __int64 v3 = -1;
     alignas(8) unsigned char v8_ff[0x40];  // frame_fix: retail frame object v8 (v8,v9), class 25
     typedef char v8_ff_t[56];
@@ -36,7 +36,7 @@ extern "C" __int64 sub_1412beae0(Struct_1412beae0_a1* a1, Struct_1412beae0_a2* a
                 char* v4 = *(char**)a1->unk08;
                 if (v4) {
                     v9 = 0;
-                    void* obj = a2->unk38;
+                    void* obj = buf->unk38;
                     if (obj)
                         v9 = (*(__int64 (**)(void*, char*))(*(char**)obj + 0))(obj, v8);
                     v3 = (*(__int64 (**)(void*, char*))(*(char**)v4 + 0x68))(v4, v8);
@@ -44,11 +44,11 @@ extern "C" __int64 sub_1412beae0(Struct_1412beae0_a1* a1, Struct_1412beae0_a2* a
             }
         }
     }
-    void* obj2 = a2->unk38;
+    void* obj2 = buf->unk38;
     if (obj2) {
-        bool notSelf = (obj2 != (void*)a2);
+        bool notSelf = (obj2 != (void*)buf);
         (*(void (**)(void*, bool))(*(char**)obj2 + 0x20))(obj2, notSelf);
-        a2->unk38 = 0;
+        buf->unk38 = 0;
     }
     return v3;
 }

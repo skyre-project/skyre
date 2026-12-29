@@ -75,10 +75,10 @@ struct Struct_140e89ca0_a4 {
 static_assert(sizeof(Struct_140e89ca0_a4) == 0xE0, "Struct_140e89ca0_a4 layout");
 }
 
-extern "C" long long GStrokerAA_addTriangle(char* a1, unsigned int a2, unsigned int a3, int a4);  // 140e87b80
-extern "C" unsigned int GStrokerAA_addVertex(void* a1, float a2, float a3, int a4);  // 140e87bf0
-extern "C" void GStrokerAA_calcBevelJoin(char* a1, float* a2, char* a3, char* a4, int a5);  // 140e87db0
-extern "C" void GStrokerAA_calcRoundJoin(char* a1, float* a2, char* a3, char* a4);  // 140e8a7f0
+extern "C" long long GStrokerAA_addTriangle(char* self, unsigned int firstVertex, unsigned int secondVertex, int thirdVertex);  // 140e87b80
+extern "C" unsigned int GStrokerAA_addVertex(void* self, float a2, float a3, int id);  // 140e87bf0
+extern "C" void GStrokerAA_calcBevelJoin(char* self, float* a2, char* a3, char* a4, int a5);  // 140e87db0
+extern "C" void GStrokerAA_calcRoundJoin(char* self, float* vertex, char* strokerAAWidthsType, char* joinParamType);  // 140e8a7f0
 
 extern "C" void sub_140e89ca0(GStrokerAA* self, float* vertex /* src: GUESS (medium) */, GStrokerAA__WidthsType* strokerAAWidthsType, GStrokerAA__JoinParamType* joinParamType, int lineJoin) {
     unsigned char isOverlapping = (unsigned char)joinParamType->overlapThis | (unsigned char)joinParamType->overlapPrev;

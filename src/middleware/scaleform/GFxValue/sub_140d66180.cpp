@@ -3,7 +3,7 @@
 #include "types/GFxSprite.h"
 #include <windows.h>
 #include "types/GFxMovieRoot.h"
-extern "C" GFxMovieRoot* GFxSprite_SetMask(GFxSprite* a1, char* a2);  // 140d66070
+extern "C" GFxMovieRoot* GFxSprite_SetMask(GFxSprite* self, char* ch);  // 140d66070
 extern "C" unsigned int sub_140d66180(GFxSprite* self, GFxSprite* a2 /* src: SCALEFORM_SDK (declared GFxSprite *) */) {
     if (self->pMaskCharacter && !((bool (*)(void*))self->vtbl->vf2D)(self) && self->pMaskCharacter) {
         GFxSprite_SetMask(self, 0);

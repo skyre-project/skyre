@@ -78,7 +78,7 @@ static_assert(sizeof(Struct_140df00a0_a4) == 0x10, "Struct_140df00a0_a4 layout")
 }
 
 extern "C" char DAT_1420cce50[];
-extern "C" unsigned int GFxDisplayContextFilters_CopyFilterStateFrom(void* a1, void* a2);  // 140defef0
+extern "C" unsigned int GFxDisplayContextFilters_CopyFilterStateFrom(void* self, void* state);  // 140defef0
 
 namespace {
 struct RectF {
@@ -113,9 +113,9 @@ __forceinline RectF TargetRect(char* a1) {
 }
 }
 
-extern "C" long long sub_140df00a0(GFxDisplayContext* a1, GFxDisplayContextFilters* a2, GFxCharacter* a3, Struct_140df00a0_a4* a4, bool a5) {
+extern "C" long long sub_140df00a0(GFxDisplayContext* a1, GFxDisplayContextFilters* state /* src: GUESS (medium) */, GFxCharacter* a3, Struct_140df00a0_a4* rec /* src: GUESS (low) */, bool a5) {
     (void)(void*)a3;
-    unsigned count = a4->unk08;
+    unsigned count = rec->unk08;
     void* r = (void*)((GFxRenderConfig*)((void*)a1->pRenderConfig))->pRenderer;
     if ((void*)a1->pRealParentMatrix3D)
         ((void (*)(void*, void*))VT(r)[0xb8 / 8])(r, (void*)a1->pRealParentMatrix3D);
@@ -128,7 +128,7 @@ extern "C" long long sub_140df00a0(GFxDisplayContext* a1, GFxDisplayContextFilte
         unsigned last = flag ? count : count - 1;
         unsigned i = 0;
         do {
-            Struct_140df00a0_f* f = &a4->unk00[(unsigned long long)i];
+            Struct_140df00a0_f* f = &rec->unk00[(unsigned long long)i];
             unsigned char type;
             bool bigBlur = false;
             if (f->unk0C > 1.0f || f->unk10 > 1.0f) {
@@ -237,5 +237,5 @@ extern "C" long long sub_140df00a0(GFxDisplayContext* a1, GFxDisplayContextFilte
         Release((char*)a1->pFilterRTT);
         a1->pFilterRTT = 0;
     }
-    return GFxDisplayContextFilters_CopyFilterStateFrom(&a1->IsInPrePass, a2);
+    return GFxDisplayContextFilters_CopyFilterStateFrom(&a1->IsInPrePass, state);
 }

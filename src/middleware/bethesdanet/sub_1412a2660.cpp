@@ -29,14 +29,14 @@ __forceinline void ReleaseSlot(char* self, unsigned off) {
 }
 }
 
-extern "C" void* sub_1412a2660(void* a1, char flags) {
-    Struct_1412a2660_self* self = (Struct_1412a2660_self*)a1;
+extern "C" void* sub_1412a2660(void* item /* src: GUESS (medium) */, char flags) {
+    Struct_1412a2660_self* self = (Struct_1412a2660_self*)item;
     bnet_FixedVector_0x60_dtor(&self->unk5E0);
     bnet_FixedVector_0x60_dtor(&self->unk2C0);
     ReleaseSlot((char*)self, 0x1c0);
     ReleaseSlot((char*)self, 0xa0);
     ReleaseSlot((char*)self, 0x8);
     if ((flags & 1) != 0)
-        ((void (*)(void*, unsigned))operator_delete_sized)(a1, 0x900);
-    return a1;
+        ((void (*)(void*, unsigned))operator_delete_sized)(item, 0x900);
+    return item;
 }

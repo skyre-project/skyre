@@ -22,7 +22,7 @@ extern "C" long long DAT_143356368;
 extern "C" void* DAT_143356370;
 
 #pragma strict_gs_check(on)
-extern "C" void* sub_14135e8a0(char* a1) {
+extern "C" void* sub_14135e8a0(char* self /* src: GUESS (medium) */) {
     unsigned long long v9[1016];
     WOut* v2 = bnet_Request_BuildAgentText((WOut*)v9);
     Str t;
@@ -33,7 +33,7 @@ extern "C" void* sub_14135e8a0(char* a1) {
     t.b = 0;
     unsigned long long n = wcslen16(wstr_XBNETAgent);
     FixedStringW_48_Append((long long*)&t, (const unsigned short*)wstr_XBNETAgent, n);
-    bnet_Request_AddHeader_49860(a1, &t, v2);
+    bnet_Request_AddHeader_49860(self, &t, v2);
     void* r = g_bnet_ModDetails_dtor_ptr;
     if (t.a) {
         if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr) {

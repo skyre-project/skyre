@@ -442,10 +442,10 @@ extern "C" void* DAT_143203fe0;
 extern "C" unsigned char BGSWaterAudio_IsSoundNode(void* mgr, void* obj);  // 140524050
 extern "C" void BGSWaterAudio_RegisterWaterAudioEmitter(void* mgr, void* obj, void* v);  // 140523ac0
 extern "C" void TESWaterSystem_AddWater(void* mgr, BSGeometry* obj, void* a, int b, void* c, unsigned char d, unsigned char e);  // 14052afb0
-extern "C" unsigned long long DoAddWater_call(BSFadeNode*, void** p2);  // 14052e640
+extern "C" unsigned long long DoAddWater_call(BSFadeNode*, void** ctx);  // 14052e640
 extern "C" void BGSWaterAudio_UnRegisterWaterAudioEmitter(void* mgr, void* obj);  // 140523d60
-extern "C" unsigned int BSVisit_TraverseScenegraphAVObjects_DoRemoveWater(BSFadeNode*, void* p2);  // 14052e790
-extern "C" long long NiAVObject_ReleaseCollisionObject(char* a1, NiAVObject* a2);  // 1406bbab0
+extern "C" unsigned int BSVisit_TraverseScenegraphAVObjects_DoRemoveWater(BSFadeNode*, void* visitContext);  // 14052e790
+extern "C" long long NiAVObject_ReleaseCollisionObject(char* a1, NiAVObject* self);  // 1406bbab0
 extern "C" unsigned int BSVisit_TraverseScenegraphObjects_b8b20(NiNode*, void* a2);  // 1406b8b20
 extern "C" void ScatterMapU8_Set(void* map, void* pkey, void* pflag, void* pout);  // 140edcdd0
 extern "C" char vtbl_1417fffb8[];
@@ -526,7 +526,7 @@ extern "C" unsigned int DAT_14369a278;
 extern "C" unsigned char DAT_1420d684d;
 extern "C" void BSShaderUtil_GenerateModelSpaceFromWorldSpaceVector(float* p1, float* p2, void* p3);  // 141515490
 extern "C" float crt_cosf(float x);  // 1415a98e8
-extern "C" void sub_1415343e0(void* p1, void* p2);
+extern "C" void sub_1415343e0(void* self, void* ctx);
 extern "C" void BSShaderProperty_SetFadeNodeRecurse(void* p1, BSFadeNode* p2);  // 1414e7f80
 namespace {
 struct TagScope_141533d80 {

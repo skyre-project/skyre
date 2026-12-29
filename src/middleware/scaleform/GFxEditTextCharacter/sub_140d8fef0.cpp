@@ -33,18 +33,18 @@ static_assert(sizeof(Struct_140d8fef0_unk118) == 0x18, "Struct_140d8fef0_unk118 
 
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" void GRefCountNTSImpl_Release(void* a1);  // 140cf3270
-extern "C" void GString_ctor_fc9d0(unsigned long long* a1);  // 140cfc9d0
+extern "C" void GRefCountNTSImpl_Release(void* self);  // 140cf3270
+extern "C" void GString_ctor_fc9d0(unsigned long long* self);  // 140cfc9d0
 extern "C" void GString_assign_fd1f0(unsigned long long* self, unsigned long long* src);  // 140cfd1f0
 extern "C" void GString_Clear(unsigned long long* s);  // 140cfe280
 extern "C" unsigned long long GString_GetLength(unsigned long long* p);  // 140cfeb40
 extern "C" void GFxTextFormat_dtor(char* self);  // 140d403b0
-extern "C" long long GRangeDataArray_UrlZone_InsertRange(long long* a1, long long a2, long long a3, char* a4);  // 140d94ad0
-extern "C" void GArray_Resize(long long* a1, unsigned long long a2);  // 140d992c0
-extern "C" long long* GFxTextParagraph_FormatRunIterator_times(long long* a1);  // 140e3b9a0
-extern "C" void sub_140e3bc00(long long* a1);
+extern "C" long long GRangeDataArray_UrlZone_InsertRange(long long* self, long long start, long long length, char* data);  // 140d94ad0
+extern "C" void GArray_Resize(long long* self, unsigned long long size);  // 140d992c0
+extern "C" long long* GFxTextParagraph_FormatRunIterator_times(long long* cursor);  // 140e3b9a0
+extern "C" void sub_140e3bc00(long long* self);
 extern "C" char* Create_3dac0(char* a1, long long a2, long long a3);  // 140e3dac0
-extern "C" void GParagraph_GetIterator(void* a1, long long* a2);  // 140e405b0
+extern "C" void GParagraph_GetIterator(void* self, long long* a2);  // 140e405b0
 
 namespace {
 struct IterObj {

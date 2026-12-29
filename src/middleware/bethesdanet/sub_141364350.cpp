@@ -61,7 +61,7 @@ extern "C" char DAT_141af7748[];
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
-extern "C" void* sub_141364350(Struct_141364350_a1* self, void** a2, void** pathParts /* src: GUESS (medium) */, const wchar_t* contentType /* src: GUESS (medium) */) {
+extern "C" void* sub_141364350(Struct_141364350_a1* self, void** pair /* src: GUESS (low) */, void** pathParts /* src: GUESS (medium) */, const wchar_t* contentType /* src: GUESS (medium) */) {
     void* v18[506];
     void* copy[2];
     Struct_141364350_v8* url;
@@ -90,12 +90,12 @@ extern "C" void* sub_141364350(Struct_141364350_a1* self, void** a2, void** path
     copy[0] = 0;
     copy[1] = 0;
     {
-        Struct_141364350_c* c = (Struct_141364350_c*)a2[1];
+        Struct_141364350_c* c = (Struct_141364350_c*)pair[1];
         if (c) {
             _InterlockedIncrement((volatile long*)&c->unk08);
-            c = (Struct_141364350_c*)a2[1];
+            c = (Struct_141364350_c*)pair[1];
         }
-        copy[0] = a2[0];
+        copy[0] = pair[0];
         copy[1] = c;
     }
     bnet_Request_AddSessionToken(self, copy, false);
@@ -106,7 +106,7 @@ extern "C" void* sub_141364350(Struct_141364350_a1* self, void** a2, void** path
     JsonWriter_WriteTextMember(&self->unk21FB8, str_filename, pathParts[2]);
     JsonWriter_WriteTextMember(&self->unk21FB8, str_checksumMd5, pathParts[3]);
     JsonWriter_EndObject(&self->unk21FB8);
-    controlBlock = (volatile long*)a2[1];
+    controlBlock = (volatile long*)pair[1];
     if (controlBlock) {
         if (_InterlockedExchangeAdd(controlBlock + 2, -1) == 1) {
             (**(void (***)(volatile long*))controlBlock)(controlBlock);

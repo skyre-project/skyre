@@ -118,7 +118,7 @@ extern "C" unsigned char DAT_142079330;
 extern "C" unsigned char DAT_14219e5f6;
 struct BSTempEffectSimpleDecal;
 extern "C" const float DAT_142079288;
-extern "C" BSTempEffectSimpleDecal* BSTempEffectSimpleDecal_ctor_b0900(void* self, void* v7, float f, void* obj);  // 1404b0900
+extern "C" BSTempEffectSimpleDecal* BSTempEffectSimpleDecal_ctor_b0900(void* self, void* node, float f, void* obj);  // 1404b0900
 extern "C" void BSTArray_InsertAddRef(void* self, BSTempEffectSimpleDecal* rec);  // 140201ba0
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long ms);
 namespace {

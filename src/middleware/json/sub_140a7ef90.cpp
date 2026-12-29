@@ -11,8 +11,8 @@ extern "C" void* MemoryManager_Allocate_0b9f0(u64 size);  // 14010b9f0
 extern "C" void operator_delete_sized(void* p, u64 size);  // 1415a743c
 extern "C" void std_deque_Xlen_7f960(void* self);  // 140a7f960
 
-extern "C" void sub_140a7ef90(u64* a1, u64 a2) {
-    u64 oldsz = a1[2];
+extern "C" void sub_140a7ef90(u64* deque /* src: GUESS (medium) */, u64 a2) {
+    u64 oldsz = deque[2];
     u64 n = 1;
     if (oldsz) n = oldsz;
     u64 grow;
@@ -20,11 +20,11 @@ extern "C" void sub_140a7ef90(u64* a1, u64 a2) {
         grow = n - oldsz;
         if (grow >= a2 && n >= 8) break;
         if (0xFFFFFFFFFFFFFFFULL - n < n)
-            std_deque_Xlen_7f960(a1);
+            std_deque_Xlen_7f960(deque);
         n *= 2;
     }
     u64 bytes = 8 * n;
-    u64 half = a1[3] >> 1;
+    u64 half = deque[3] >> 1;
     u64* nm;
     bool big = false;
     if (n <= 0x1FFFFFFFFFFFFFFFULL) {
@@ -50,15 +50,15 @@ extern "C" void sub_140a7ef90(u64* a1, u64 a2) {
     }
 
     u64 half8 = 8 * half;
-    u64 tail = 8 * a1[2] - half8;
-    memmove(&nm[half], (const void*)(a1[1] + half8), tail);
-    const void* old = (const void*)a1[1];
+    u64 tail = 8 * deque[2] - half8;
+    memmove(&nm[half], (const void*)(deque[1] + half8), tail);
+    const void* old = (const void*)deque[1];
     char* dst = (char*)&nm[half] + tail;
     char* zero;
     u64 zbytes;
     if (half > grow) {
         memmove(dst, old, 8 * grow);
-        memmove(nm, (const void*)(8 * grow + a1[1]), half8 - 8 * grow);
+        memmove(nm, (const void*)(8 * grow + deque[1]), half8 - 8 * grow);
         zero = (char*)nm + half8 - 8 * grow;
         zbytes = 8 * grow;
     } else {
@@ -68,9 +68,9 @@ extern "C" void sub_140a7ef90(u64* a1, u64 a2) {
         zero = (char*)nm;
     }
     memset(zero, 0, zbytes);
-    char* oldmap = (char*)a1[1];
+    char* oldmap = (char*)deque[1];
     if (oldmap) {
-        u64 sz = 8 * a1[2];
+        u64 sz = 8 * deque[2];
         if (sz >= 0x1000) {
             char* raw = *(char**)(oldmap - 8);
             sz += 0x27;
@@ -79,6 +79,6 @@ extern "C" void sub_140a7ef90(u64* a1, u64 a2) {
         }
         operator_delete_sized(oldmap, sz);
     }
-    a1[1] = (u64)nm;
-    a1[2] += grow;
+    deque[1] = (u64)nm;
+    deque[2] += grow;
 }

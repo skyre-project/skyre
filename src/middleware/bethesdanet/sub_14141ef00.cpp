@@ -27,7 +27,7 @@ struct HeaderList {
 };
 }  // namespace
 
-extern "C" void* MakeAgentString(void* a1);  // 14141c5b0
+extern "C" void* MakeAgentString(void* outText);  // 14141c5b0
 extern "C" unsigned long long wcslen16(const unsigned short* s);  // 14128ebf0
 extern "C" unsigned long long bnet_StringLength(const void* s);  // 14128eb90
 extern "C" void bnet_GetLanguageTag_Thunk();  // 14128f360
@@ -35,16 +35,16 @@ extern "C" char* sub_1412fc600(char* a);
 extern "C" void* bnet_GetLibrarySettings(void);  // 1412fc810
 extern "C" char* sub_1412fc970(char* a);
 extern "C" unsigned int bnet_LibrarySettings_GetPlatform(char* a);  // 1412fc9a0
-extern "C" unsigned int sub_141305310(char* a1);
-extern "C" unsigned int bnet_UserHandle_GetLanguage(char* a1);  // 141305530
+extern "C" unsigned int sub_141305310(char* self);
+extern "C" unsigned int bnet_UserHandle_GetLanguage(char* self);  // 141305530
 extern "C" char* sub_141305600(char* a);
-extern "C" char* bnet_GetCountryCode(unsigned int a1);  // 141317430
-extern "C" void* FixedStringW_FixedStringW_Copy_1d140(void* a1, void* a2);  // 14141d140
-extern "C" void* FixedStringW_FixedStringW_FromChar(void* a1, void* a2);  // 14141d1f0
+extern "C" char* bnet_GetCountryCode(unsigned int country);  // 141317430
+extern "C" void* FixedStringW_FixedStringW_Copy_1d140(void* self, void* a2);  // 14141d140
+extern "C" void* FixedStringW_FixedStringW_FromChar(void* self, void* a2);  // 14141d1f0
 extern "C" void std_vector_dtor_1d710(long long* a1);  // 14141d710
-extern "C" unsigned long long FixedStringW_AssignFromChar(WFixed* a1, void* a2, unsigned long long a3);  // 14141ffa0
+extern "C" unsigned long long FixedStringW_AssignFromChar(WFixed* a1, void* text, unsigned long long length);  // 14141ffa0
 extern "C" unsigned long long bnet_HeaderArray_Add(unsigned long long* a1, unsigned long long* a2);  // 141420e60
-extern "C" const char* bnet_GetShortPlatformName(int a1);  // 14146ed40
+extern "C" const char* bnet_GetShortPlatformName(int platform);  // 14146ed40
 
 extern "C" uint64_t DAT_143356368;
 extern "C" void (*DAT_143356370)(void*);

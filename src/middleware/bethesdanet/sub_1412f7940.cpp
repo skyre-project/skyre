@@ -21,7 +21,7 @@ extern "C" void* (*DAT_143356368)(size_t);
 extern "C" char DAT_141ae6c30[];
 extern "C" void* bnet_Thread_Start(void*, void*, int, void*);  // 141385700
 
-extern "C" void* sub_1412f7940(Struct_1412f7940_lpParameter* lpParameter, void* a2, void* argument /* src: GUESS (medium) */, void* a4, int nPriority, void* a6) {
+extern "C" void* sub_1412f7940(Struct_1412f7940_lpParameter* lpParameter, void* a2, void* argument /* src: GUESS (medium) */, void* affinity /* src: GUESS (medium) */, int nPriority, void* a6) {
     void** unk00 = (void**)g_bnet_ModDetails_dtor_pItem(0x18);
     unk00[0] = DAT_141ae6c30;
     unk00[1] = a2;
@@ -29,6 +29,6 @@ extern "C" void* sub_1412f7940(Struct_1412f7940_lpParameter* lpParameter, void* 
     lpParameter->unk00 = unk00;
     ((void**)lpParameter)[1] = 0;
     lpParameter->unk10 = 0;
-    ((void**)lpParameter)[3] = bnet_Thread_Start(lpParameter, a4, nPriority, a6);
+    ((void**)lpParameter)[3] = bnet_Thread_Start(lpParameter, affinity, nPriority, a6);
     return lpParameter;
 }

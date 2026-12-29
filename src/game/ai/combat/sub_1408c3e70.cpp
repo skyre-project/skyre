@@ -26,7 +26,7 @@ static_assert(sizeof(Struct_1408c3e70_GetSlot0_tls) == 0x160, "Struct_1408c3e70_
 struct TESObjectREFR;
 
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(void* handle, void* out);  // 1402676c0
-extern "C" float CombatNavmeshSearchT_Distance(TESObjectREFR* a1, void* a2, float t);  // 14086a460
+extern "C" float CombatNavmeshSearchT_Distance(TESObjectREFR* first, void* second, float t);  // 14086a460
 extern "C" void sub_1408f36d0(void* actor, void* outMin, void* outMax);
 
 extern "C" float DAT_1420a15b8;

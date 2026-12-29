@@ -12,7 +12,7 @@ struct Opaque_141497e10_initData;
 
 extern "C" void BSScript_BoundScript_DecRef(void* self);  // 140630200
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" int* BSScript_BoundScript_ctor(void* self, void* a2, unsigned int a3, unsigned int a4, void* a5);  // 141498a40
+extern "C" int* BSScript_BoundScript_ctor(void* self, void* a2, unsigned int a3, unsigned int a4, void* srcEntries);  // 141498a40
 
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;

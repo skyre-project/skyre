@@ -17,7 +17,7 @@ static_assert(sizeof(Struct_140de0970_a1) == 0x6C, "Struct_140de0970_a1 layout")
 }
 
 extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
-extern "C" char GASValue_SetNumber(unsigned char* a1, double a2);  // 140d2e430
+extern "C" char GASValue_SetNumber(unsigned char* self, double number);  // 140d2e430
 extern "C" void GASObjectInterface_GetMember(char* a, char* b);  // 140d12890
 extern "C" float DAT_141b5bf6c;
 

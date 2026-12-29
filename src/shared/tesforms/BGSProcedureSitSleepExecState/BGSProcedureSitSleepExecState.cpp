@@ -122,10 +122,10 @@ extern "C" u64 BGSPackageDataList_GetByUID(char* self, unsigned char b);  // 140
 extern "C" u64 DAT_1431ec6a0;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
-extern "C" unsigned int TESObjectREFR_GetFirstFreeMarkerIndex(long long param_1, Actor* param_2, char param_3);  // 1402ff700
+extern "C" unsigned int TESObjectREFR_GetFirstFreeMarkerIndex(long long self, Actor* targetRef, char param_3);  // 1402ff700
 extern "C" unsigned char TESObjectREFR_IsFurniture_ffa40(char* a);  // 1402ffa40
 extern "C" void BGSProcedureActivateExecState_GetPathingRequest(void* self, void* out);  // 14045f4d0
-extern "C" void BGSProcedureSitSleepExecState_ProcessActivate(BGSProcedureSitSleepExecState* a1, void* a2);  // 140487600
+extern "C" void BGSProcedureSitSleepExecState_ProcessActivate(BGSProcedureSitSleepExecState* self, void* context);  // 140487600
 extern "C" void BGSProcessContext_SetNodeSucceeded(char* a);  // 1404965e0
 extern "C" void BGSProcessContext_SetNodeFailed(char* a);  // 140496600
 extern "C" void Actor_InitiateMovementBlockedPackage(void** self);  // 140680db0
@@ -252,12 +252,12 @@ struct Pair_1404871b0 {
 }
 typedef uint64_t u64;
 extern "C" float DAT_141b5be80;
-extern "C" bool TESObjectREFR_SetMarkerReserved(long long* self, unsigned int p2, long long p3, char p4, char p5);  // 1402ff520
-extern "C" BGSAIWorldLocationPointRadius* BGSAIWorldLocationPointRadius_Create_48ee0(unsigned int* a1, TESObjectCELL* a2, TESWorldSpace* a3, float a4, int a5);  // 140448ee0
+extern "C" bool TESObjectREFR_SetMarkerReserved(long long* self, unsigned int p2, long long targetRef, char allowCreate, char allowMismatch);  // 1402ff520
+extern "C" BGSAIWorldLocationPointRadius* BGSAIWorldLocationPointRadius_Create_48ee0(unsigned int* point, TESObjectCELL* cell, TESWorldSpace* worldSpace, float radius, int a5);  // 140448ee0
 extern "C" unsigned int BGSProcedureActivateExecState_Init(char* a, char* b, char* c, char* d, unsigned long long e, unsigned char f);  // 14045f280
-extern "C" unsigned int* AIProcess_GetFurnitureEntryPosition(void* a1);  // 140725330
-extern "C" float AIProcess_GetFurnitureEntryAngle(void* a1);  // 140725380
-extern "C" unsigned char AIProcess_CalculateFurnitureEntryPointandAnimation(long long param_1, long long* param_2);  // 140725400
+extern "C" unsigned int* AIProcess_GetFurnitureEntryPosition(void* self);  // 140725330
+extern "C" float AIProcess_GetFurnitureEntryAngle(void* self);  // 140725380
+extern "C" unsigned char AIProcess_CalculateFurnitureEntryPointandAnimation(long long self, long long* param_2);  // 140725400
 extern "C" void AIProcess_SetFurniture(char* a, char* b, char* c);  // 140726fe0
 namespace {
 
@@ -310,8 +310,8 @@ __forceinline void RunActivate(BGSProcedureActivateExecState* activate, void* up
 // sub_140487c10: BGSProcedureSitSleepExecState ctor-like init; releases held refs, optional sized free via sub_1415a743c.
 typedef unsigned long long u64;
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-extern "C" long long* BGSProcedureSitSleepExecState_ProcessHigh(BGSProcedureSitSleepExecState* a1, long long** a2);  // 140486dd0
-extern "C" long long* BGSProcedureSitSleepExecState_ProcessLow(BGSProcedureSitSleepExecState* a1, long long** a2);  // 1404871b0
+extern "C" long long* BGSProcedureSitSleepExecState_ProcessHigh(BGSProcedureSitSleepExecState* self, long long** a2);  // 140486dd0
+extern "C" long long* BGSProcedureSitSleepExecState_ProcessLow(BGSProcedureSitSleepExecState* self, long long** a2);  // 1404871b0
 
 // sub_140486810  name: BGSProcedureSitSleepExecState::InitSit  // src: FO4_PDB (BGSProcedureSitSleepExecState::InitSit, obj order: same position between paired neighbours, sim 1.00)
 unsigned long long BGSProcedureSitSleepExecState::InitSit(unsigned long long newValue /* src: GUESS (low) */) {

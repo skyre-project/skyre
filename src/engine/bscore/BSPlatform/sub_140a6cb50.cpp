@@ -89,14 +89,14 @@ extern "C" void FreeBlockAndNull(void* pp);  // 14010d6a0
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
 extern "C" int FormatString_27190(void* a, const char* fmt, ...);  // 140127190
 extern "C" void BSTArray_BSFixedString_dtor(void* self);  // 1401c6510
-extern "C" char BSTArray_BSFixedString_assign(void* a1, void* a2);  // 140581c10
+extern "C" char BSTArray_BSFixedString_assign(void* src, void* dst);  // 140581c10
 extern "C" void* BSPlatform_ContentId_ContentId_Copy(void* dst, const void* src);  // 140584b00
 extern "C" int* BSPlatform_ContentId_assign(void* dst, void* src);  // 14058ef50
 extern "C" void sub_1406040c0(void* a1, void* a2, void* a3);
-extern "C" char* InitContentCatalogEntry(void* a1, void* a2, void* a3, const char* a4, void* a5, void* a6, void* a7, unsigned char a8);  // 140a6dbd0
-extern "C" long long ContentCatalog_Load(void* a1);  // 140a6eb30
-extern "C" void* BSPlatform_FindEntryByNameAndKey(void* a1, void* a2);  // 140a6ff20
-extern "C" void sub_140a70130(void* a1, unsigned int a2, unsigned int a3, void* a4);
+extern "C" char* InitContentCatalogEntry(void* self, void* src, void* a3, const char* name, void* list, void* a6, void* a7, unsigned char a8);  // 140a6dbd0
+extern "C" long long ContentCatalog_Load(void* self);  // 140a6eb30
+extern "C" void* BSPlatform_FindEntryByNameAndKey(void* self, void* record);  // 140a6ff20
+extern "C" void sub_140a70130(void* recArray, unsigned int startIndex, unsigned int count, void* srcRecord);
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
 extern "C" void BSTArrayBase_dtor_e0ca0(void*);  // 140ce0ca0

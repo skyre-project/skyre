@@ -87,7 +87,7 @@ extern "C" char* bnet_Mods_UpdateMediaRequest_ctor(void* mem, SP* sp, const char
 extern "C" unsigned int DAT_1420d5040;
 extern "C" void* (*DAT_143356368)(size_t);
 
-extern "C" char* sub_1412e4010(char* a1, unsigned long long a2, const char** a3, void* a4) {
+extern "C" char* sub_1412e4010(char* a1, unsigned long long key /* src: GUESS (medium) */, const char** media /* src: GUESS (medium) */, void* a4) {
     if (!bnet_Library_IsRunning()) {
         Holder h;
         Holder* res = (*(Holder * (**)(void*, Holder*))(*(char**)a4 + 0x18))(a4, &h);
@@ -95,15 +95,15 @@ extern "C" char* sub_1412e4010(char* a1, unsigned long long a2, const char** a3,
     } else {
         Holder h;
         (*(Holder * (**)(void*, Holder*))(*(char**)a4 + 0x18))(a4, &h);
-        ((Struct_1412e4010_ptr*)h.ptr)->unk4B8 = a2;
+        ((Struct_1412e4010_ptr*)h.ptr)->unk4B8 = key;
 
         Out sp;
-        bnet_UserRegistry_Find(&sp, a2);
+        bnet_UserRegistry_Find(&sp, key);
 
         if (std_shared_ptr_ReleaseAndTest(&SP(sp))) {
-            if (*a3 && **a3 != '\0') {
+            if (*media && **media != '\0') {
                 void* mem = g_bnet_ModDetails_dtor_pItem(0x23040);
-                char* obj = bnet_Mods_UpdateMediaRequest_ctor(mem, &SP(sp), a3, &h);
+                char* obj = bnet_Mods_UpdateMediaRequest_ctor(mem, &SP(sp), media, &h);
                 Holder h2(obj, &bnet_DeleteObject_d7500);
                 Struct_1412e4010_ctx* ctx = (Struct_1412e4010_ctx*)bnet_GetGlobalContext();
                 bnet_Network_StartRequest(ctx->unk1A70, a1, &h2);

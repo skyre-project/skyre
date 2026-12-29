@@ -10,15 +10,16 @@ extern "C" void* std_vector_Change_array_55540(char* a, char* b, long long c, lo
 extern "C" char* ReturnArgument_55a00(char* a);  // 141455a00
 extern "C" void sub_141456740(char* a, char* b);
 
-extern "C" void* sub_141455a90(long long* object /* src: GUESS (low) */, long long a2) {
-    long long v4 = (object[1] - object[0]) / 0x1938;
-    void* v5 = g_bnet_ModDetails_dtor_pItem(0x1938 * a2);
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_141455a90(long long* object /* src: GUESS (low) */, long long capacity /* src: GUESS (medium) */) {
+    long long size = (object[1] - object[0]) / 0x1938;
+    void* records = g_bnet_ModDetails_dtor_pItem(0x1938 * capacity);
     try {
-        std_Uninitialized_move_52180((void*)object[0], (void*)object[1], v5, object);
+        std_Uninitialized_move_52180((void*)object[0], (void*)object[1], records, object);
     } catch (...) {
         char* newBuffer = ReturnArgument_55a00((char*)object);
-        sub_141456740(newBuffer, (char*)v5);
+        sub_141456740(newBuffer, (char*)records);
         throw;
     }
-    return std_vector_Change_array_55540((char*)object, (char*)v5, v4, a2);
+    return std_vector_Change_array_55540((char*)object, (char*)records, size, capacity);
 }

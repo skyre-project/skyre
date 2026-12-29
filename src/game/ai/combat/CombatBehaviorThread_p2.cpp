@@ -128,10 +128,10 @@ extern "C" unsigned int _tls_index;
 extern "C" void* DAT_1432543f0;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
 extern "C" bool Actor_CanBash(char* self);  // 1406cbb70
-extern "C" unsigned char CombatDialogueManager_StartDialogue_16f90(void* param_1, CombatController* param_2, unsigned param_3, unsigned param_4, unsigned char param_5);  // 140816f90
+extern "C" unsigned char CombatDialogueManager_StartDialogue_16f90(void* self, CombatController* request, unsigned param_3, unsigned param_4, unsigned char param_5);  // 140816f90
 extern "C" void CombatBehaviorThread_Ascend(char* a);  // 140872fa0
 extern "C" void CombatBehaviorThread_SetStatus(char* a, char* b);  // 1408732d0
-extern "C" char sub_1408b7d60(char* a1);
+extern "C" char sub_1408b7d60(char* self);
 namespace {
 struct HandleOrPtr {
     unsigned int handle;
@@ -338,9 +338,9 @@ struct Struct_14055dfa0_actorState {
 static_assert(sizeof(Struct_14055dfa0_actorState) == 0xE0, "Struct_14055dfa0_actorState layout");
 }
 extern "C" bool Actor_IsAttackReady(void* self);  // 1406cbab0
-extern "C" bool CombatState_CheckTargetEngaged(void* a1);  // 140856750
+extern "C" bool CombatState_CheckTargetEngaged(void* self);  // 140856750
 extern "C" bool CombatProjectileAimController_CheckRange(char* a);  // 14080ba70
-extern "C" unsigned char CombatAnimation_ConstructAndExecute_0e4c0(char* a1, int a2);  // 14080e4c0
+extern "C" unsigned char CombatAnimation_ConstructAndExecute_0e4c0(char* self, int formIndex);  // 14080e4c0
 extern "C" __declspec(thread) char* tls_6a0;
 namespace {
 struct HandleSlot {

@@ -31,7 +31,7 @@ struct Buf {
 typedef void* (*FnP)(void*);
 }
 
-extern "C" void* sub_14139d700(char* a1) {
+extern "C" void* sub_14139d700(char* self /* src: GUESS (medium) */) {
     ScopeGuard g;
     void* v9[1016];
     WOut* r = bnet_Request_BuildAgentText((WOut*)v9);
@@ -43,7 +43,7 @@ extern "C" void* sub_14139d700(char* a1) {
     v5.hi = 0;
     unsigned long long n = wcslen16(wstr_XBNETAgent);
     FixedStringW_48_Append((long long*)&v5, wstr_XBNETAgent, n);
-    bnet_Request_AddHeader_49860(a1, &v5, r);
+    bnet_Request_AddHeader_49860(self, &v5, r);
     void* res = g_bnet_ModDetails_dtor_ptr;
     if (v5.lo) {
         if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr) {

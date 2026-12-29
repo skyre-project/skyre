@@ -15,8 +15,8 @@ struct BSStr;
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
 extern "C" Rec* BSPlatform_ContentId_ContentId_Copy(Rec* dst, const Rec* src);  // 140584b00
 extern "C" int* BSPlatform_ContentId_assign(int* dst, int* src);  // 14058ef50
-extern "C" void* GetCreationClubContentId(void* a1, const char* a2);  // 1406041b0
-extern "C" bool sub_140a6d1e0(void* a1, void* a2, unsigned int* a3);
+extern "C" void* GetCreationClubContentId(void* self, const char* path);  // 1406041b0
+extern "C" bool sub_140a6d1e0(void* self, void* a2, unsigned int* dst);
 extern "C" Rec* BSPlatform_ContentVersion_ctor(Rec* self, int id, void* a3, void* a4);  // 140ce7930
 extern "C" void FreeBlockAndNull_Member08(char* a);  // 140ce7b10
 extern "C" void* BSPlatform_ContentId_ctor_5ac80(void* self);  // 14125ac80

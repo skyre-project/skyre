@@ -124,7 +124,7 @@ extern "C" void BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 1
 
 }
 extern "C" char NiDefaultAVObjectPalette_Insert(void* self, unsigned long long* a2, long long* p);  // 140f004d0
-extern "C" char sub_140f01050(void* self, unsigned long long* a2, long long* p);
+extern "C" char sub_140f01050(void* self, unsigned long long* key, long long* p);
 
 // sub_140eff690  name: NiDefaultAVObjectPalette::CreateClone  // src: COMMONLIB (vtable slot 0x17: NiObject* CreateClone([[maybe_unused]] NiCloningProcess& a_cloning) override)
 // Allocates and initialises a 0x48-byte AV-object palette (slot array of 24-byte entries), calls sub_140f0a8f0 with it, under a TLS tag scope.

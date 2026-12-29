@@ -66,8 +66,8 @@ struct Struct_1414e9670_entry {
 };
 static_assert(sizeof(Struct_1414e9670_entry) == 0x18, "Struct_1414e9670_entry layout");
 }
-extern "C" float* NiQuaternion_ctor_f8a60(float* a1, float s, float* a3);  // 140ef8a60
-extern "C" void NiQuaternion_Slerp(__m128* a1, float a2, float* a3, float* a4);  // 140ef8b30
+extern "C" float* NiQuaternion_ctor_f8a60(float* self, float s, float* a3);  // 140ef8a60
+extern "C" void NiQuaternion_Slerp(__m128* self, float a2, float* qFrom, float* qTo);  // 140ef8b30
 extern "C" float GetWindNoise(float x, int mode);  // 14043fdb0
 extern "C" char DAT_1420b0a80[];
 extern "C" float DAT_1431e7728;
@@ -86,7 +86,7 @@ extern "C" MemoryManager DAT_14369a810;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void BSShaderProperty_SetFadeNodeRecurse(void* p1, unsigned long long p2);  // 1414e7f80
 extern "C" void sub_1414e8810();
-extern "C" void BSTArray_BSTreeBone_Assign(void* p1, void* p2);  // 1414e9930
+extern "C" void BSTArray_BSTreeBone_Assign(void* src, void* dst);  // 1414e9930
 extern "C" bool BSTArrayHeapAllocator_Allocate(void** arr, unsigned want, int elemSize);  // 140ce0cd0
 extern "C" bool BSTArrayHeapAllocator_Reallocate(void** arr, unsigned want, unsigned front, unsigned gap, unsigned tail, unsigned elemSz);  // 140ce0d50
 extern "C" void NiStream_ReadLinkID(char* self) noexcept;  // 140ee50f0

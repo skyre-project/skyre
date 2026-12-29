@@ -7,7 +7,7 @@
 #include "types/TESObjectREFR.h"
 struct TESObjectREFR;
 extern "C" bool Script_ParseParameters(void* params, const char* data, void* off, TESObjectREFR* a4, TESObjectREFR* a5, void* script, void* ctx, void*);  // 140344ca0
-extern "C" char IsNullPackageData_Condition(TESObjectREFR* a1, unsigned char a2, int a3, long long* a4);  // 14033cd10
+extern "C" char IsNullPackageData_Condition(TESObjectREFR* a1, unsigned char a2, int a3, long long* outValue);  // 14033cd10
 
 extern "C" char sub_14036beb0(SCRIPT_PARAMETER* apParameters /* name src: FO4_PDB */, SCRIPT_FUNCTION__ScriptData* apCompiledParams /* name src: FO4_PDB */, TESObjectREFR* apRefObject /* name src: FO4_PDB */, TESObjectREFR* apContainer /* name src: FO4_PDB */, Script* apScript /* name src: FO4_PDB */, ScriptLocals* apScriptLocals /* name src: FO4_PDB */, double* afReturnValue /* name src: FO4_PDB */, int* auiOffset /* name src: FO4_PDB */) {
     unsigned char outByte = 0xFF;  // src: GUESS (medium) out-byte passed to ParseParameters

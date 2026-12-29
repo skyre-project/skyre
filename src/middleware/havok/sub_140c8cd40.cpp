@@ -15,7 +15,7 @@ struct Struct_VCall_a3 {
 }
 
 extern "C" void* hkpShapeCollectionAgent_ctor(void* obj, void* a, void* b, void* c, void* d);  // 140c8e460
-extern "C" void* hkpConvexListAgent_ctor(void* a1, long long* a2, long long* a3, long long* a4, void* a5);  // 140c8c8f0
+extern "C" void* hkpConvexListAgent_ctor(void* self, long long* bodyA, long long* bodyB, long long* input, void* mgr);  // 140c8c8f0
 extern "C" void* hkpGskfAgent_ctor(void* self, void*, void*, void*);  // 140cc3720
 extern "C" unsigned long DAT_14325a844;
 extern "C" char DAT_141a19958[];

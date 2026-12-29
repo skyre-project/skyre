@@ -27,7 +27,7 @@ struct Frame {
 };
 }
 
-extern "C" void* sub_14135d7f0(char* a1) {
+extern "C" void* sub_14135d7f0(char* self /* src: GUESS (medium) */) {
     Frame f;
     WOut* v2 = bnet_Request_BuildAgentText((WOut*)f.v9);
     f.a = 0;
@@ -37,7 +37,7 @@ extern "C" void* sub_14135d7f0(char* a1) {
     f.b = 0;
     unsigned long long n = wcslen16(wstr_XBNETAgent);
     FixedStringW_48_Append((long long*)&f.a, (const unsigned short*)wstr_XBNETAgent, n);
-    bnet_Request_AddHeader_49860(a1, &f.a, v2);
+    bnet_Request_AddHeader_49860(self, &f.a, v2);
     void* result = g_bnet_ModDetails_dtor_ptr;
     if (f.a) {
         if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr) {

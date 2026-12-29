@@ -10,11 +10,11 @@ struct Struct_141284260_a1 {
 };
 static_assert(sizeof(Struct_141284260_a1) == 0x10, "Struct_141284260_a1 layout");
 }
-extern "C" void* bnet_CallbackParams_ctor_80f40(void* buf, void* a2);  // 141280f40
+extern "C" void* bnet_CallbackParams_ctor_80f40(void* buf, void* other);  // 141280f40
 extern "C" void* BSPlatform_TitleStorage_DownloadData_DownloadByChunk_7d4b0(void* self, void* p);  // 14127d4b0
 
-extern "C" void* sub_141284260(Struct_141284260_a1* self /* src: GUESS (medium) */, void* a2) {
+extern "C" void* sub_141284260(Struct_141284260_a1* self /* src: GUESS (medium) */, void* other /* src: GUESS (medium) */) {
     char paramsStorage[0x450];
-    void* callbackParams = bnet_CallbackParams_ctor_80f40(paramsStorage, a2);
+    void* callbackParams = bnet_CallbackParams_ctor_80f40(paramsStorage, other);
     return BSPlatform_TitleStorage_DownloadData_DownloadByChunk_7d4b0(&self->unk08, callbackParams);
 }

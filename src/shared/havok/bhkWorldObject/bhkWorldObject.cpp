@@ -182,7 +182,7 @@ static_assert(sizeof(Struct_141047980_v6) == 0x28, "Struct_141047980_v6 layout")
 struct NiStream;
 extern "C" void* DAT_1420bce08[];
 extern "C" long long hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);  // 140aa3c80
-extern "C" unsigned long long ByteSwapDWordArray(void* a1, int a2, void* a3);  // 141095180
+extern "C" unsigned long long ByteSwapDWordArray(void* buffer, int byteCount, void* a3);  // 141095180
 // 141095180
 namespace {
 struct TagScope_141047980 {

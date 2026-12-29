@@ -19,7 +19,7 @@ struct Struct_141387e90_cs {
 static_assert(sizeof(Struct_141387e90_cs) == 0x18, "Struct_141387e90_cs layout");
 }
 extern "C" void bnet_CriticalSection_Unlock();  // 1412ed4a0
-extern "C" unsigned long long* bnet_SharedState_Lock_87a70(unsigned long long* a1, unsigned long long* a2);  // 141387a70
+extern "C" unsigned long long* bnet_SharedState_Lock_87a70(unsigned long long* a1, unsigned long long* out);  // 141387a70
 
 // retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and this is a
 // virtual: its callers may test eax). The value in al is unchanged.

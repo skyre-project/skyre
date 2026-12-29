@@ -66,7 +66,7 @@ extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* 
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" int crt_atexit(void (*fn)());  // 1415a7930
-extern "C" char* FixedStrings_ctor(char* a1);  // 140224be0
+extern "C" char* FixedStrings_ctor(char* self);  // 140224be0
 extern "C" void AtExit_FixedStrings();  // 14173cf60
 extern "C" unsigned long long BSUtilities_GetObjectByName(void* obj, void* key, bool fallback);  // 140fddac0
 extern "C" void BSReadWriteLock_LockForRead(unsigned* lock);  // 140ce3250

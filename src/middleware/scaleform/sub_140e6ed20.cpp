@@ -85,12 +85,12 @@ static_assert(sizeof(Struct_140e6ed20_a3) == 0xFE8, "Struct_140e6ed20_a3 layout"
 
 extern "C" __declspec(dllimport) void EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void LeaveCriticalSection(void* cs);
-extern "C" long long GFxFontCacheManagerImpl_setRenderer(char* a1, char* a2);  // 140e73970
-extern "C" void* GFxBatchPackageData_delete(void* a1, char a2);  // 140e6df20
+extern "C" long long GFxFontCacheManagerImpl_setRenderer(char* self, char* renderer);  // 140e73970
+extern "C" void* GFxBatchPackageData_delete(void* a1, char flags);  // 140e6df20
 extern "C" void GArrayData_Resize_70440(char* self, unsigned long long n);  // 140e70440
-extern "C" void GArrayData_Resize_704e0(unsigned long long* a1, unsigned long long a2);  // 140e704e0
-extern "C" void GFxGlyphRasterCache_UpdateTextures(unsigned int* a1, void* a2);  // 140e9f7c0
-extern "C" void GFxFontCacheManagerImpl_fillBatchPackage(GFxFontCacheManagerImpl* a1, char* a2, long long a3, GFxDisplayContext* a4, long long a5, long long a6, long long a7, int a8);
+extern "C" void GArrayData_Resize_704e0(unsigned long long* self, unsigned long long size);  // 140e704e0
+extern "C" void GFxGlyphRasterCache_UpdateTextures(unsigned int* self, void* ren);  // 140e9f7c0
+extern "C" void GFxFontCacheManagerImpl_fillBatchPackage(GFxFontCacheManagerImpl* a1, char* pmemAddr, long long a3, GFxDisplayContext* a4, long long a5, long long a6, long long a7, int a8);
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 namespace {
@@ -119,53 +119,53 @@ inline char* NewPayload(char* heap) {
 }
 }  // namespace
 
-extern "C" long long* sub_140e6ed20(GFxFontCacheManagerImpl* a1, GMemoryHeap* a2, Struct_140e6ed20_a3* a3, GFxTextLineBuffer__Iterator* a4, GFxDisplayContext* a5, long long a6, GFxLineBufferGeometry* a7,
-                                    GFxTextFieldParam* a8, int a9) {
-    EnterCriticalSection(&a1->unkEB0);
-    if (!a2) a2 = (GMemoryHeap*)(int64_t)a1->pHeap;
-    GFxFontCacheManagerImpl_setRenderer((char*)a1, ((Struct_140e6ed20_unk68*)(void*)a5->pRenderConfig)->unk18);
+extern "C" long long* sub_140e6ed20(GFxFontCacheManagerImpl* cache /* src: GUESS (low) */, GMemoryHeap* a2, Struct_140e6ed20_a3* pkg /* src: GUESS (low) */, GFxTextLineBuffer__Iterator* linesIt /* src: GUESS (low) */, GFxDisplayContext* a5, long long offset /* src: GUESS (low) */, GFxLineBufferGeometry* geom /* src: GUESS (low) */,
+                                    GFxTextFieldParam* a8, int numGlyphs /* src: GUESS (low) */) {
+    EnterCriticalSection(&cache->unkEB0);
+    if (!a2) a2 = (GMemoryHeap*)(int64_t)cache->pHeap;
+    GFxFontCacheManagerImpl_setRenderer((char*)cache, ((Struct_140e6ed20_unk68*)(void*)a5->pRenderConfig)->unk18);
     bool fresh = false;
-    if (!a3) {
+    if (!pkg) {
         fresh = true;
-    } else if ((long long*)a3->unk18 != (long long*)a1) {
-        Struct_140e6f050* old = (Struct_140e6f050*)a3->unk10;
+    } else if ((long long*)pkg->unk18 != (long long*)cache) {
+        Struct_140e6f050* old = (Struct_140e6f050*)pkg->unk10;
         if (old) GFxBatchPackageData_delete(old, 1);
         fresh = true;
     }
     if (fresh) {
-        a3 = (Struct_140e6ed20_a3*)a1->unk70;
-        if (a3) {
-            a1->unk70 = a3->unk00;
+        pkg = (Struct_140e6ed20_a3*)cache->unk70;
+        if (pkg) {
+            cache->unk70 = pkg->unk00;
         } else {
-            unsigned int used = a1->unk68;
+            unsigned int used = cache->unk68;
             if (used >= 0x7F) {
                 unsigned int flags = 0xC2;
                 typedef long long* (*PageAlloc)(void* self, long long heap, long long size, unsigned int* f);
-                a3 = (Struct_140e6ed20_a3*)((PageAlloc)(*(void***)GMemory_pGlobalHeap)[0x70 / 8])(GMemory_pGlobalHeap, a1->unk78, 0xFE8, &flags);
-                a3->unkFE0 = 0;
-                Struct_140e708c0* tail = (Struct_140e708c0*)a1->unk60;
+                pkg = (Struct_140e6ed20_a3*)((PageAlloc)(*(void***)GMemory_pGlobalHeap)[0x70 / 8])(GMemory_pGlobalHeap, cache->unk78, 0xFE8, &flags);
+                pkg->unkFE0 = 0;
+                Struct_140e708c0* tail = (Struct_140e708c0*)cache->unk60;
                 if (tail)
-                    tail->unkFE0 = (long long)a3;
+                    tail->unkFE0 = (long long)pkg;
                 else
-                    *(int64_t*)&a1->BatchPackageStorage = (long long)a3;
-                a1->unk60 = (long long)a3;
-                a1->unk68 = 1;
+                    *(int64_t*)&cache->BatchPackageStorage = (long long)pkg;
+                cache->unk60 = (long long)pkg;
+                cache->unk68 = 1;
             } else {
-                a3 = (Struct_140e6ed20_a3*)&((Struct_140e71250_unk70_el*)a1->unk60)[used];
-                a1->unk68 = used + 1;
+                pkg = (Struct_140e6ed20_a3*)&((Struct_140e71250_unk70_el*)cache->unk60)[used];
+                cache->unk68 = used + 1;
             }
         }
-        a3->unk18 = (long long)a1;
-        a3->unk10 = (long long)NewPayload((char*)a2);
-        Struct_140e708c0* head = (Struct_140e708c0*)((long long*)a1 + 0x10);
-        a3->unk00 = head->unk00;
-        a3->unk08 = (long long)head;
-        ((long long*)head->unk00)[1] = (long long)a3;
-        head->unk00 = (long long)a3;
+        pkg->unk18 = (long long)cache;
+        pkg->unk10 = (long long)NewPayload((char*)a2);
+        Struct_140e708c0* head = (Struct_140e708c0*)((long long*)cache + 0x10);
+        pkg->unk00 = head->unk00;
+        pkg->unk08 = (long long)head;
+        ((long long*)head->unk00)[1] = (long long)pkg;
+        head->unk00 = (long long)pkg;
     } else {
-        Struct_140e6ed20* payload = (Struct_140e6ed20*)a3->unk10;
+        Struct_140e6ed20* payload = (Struct_140e6ed20*)pkg->unk10;
         if (payload) {
-            if (a9) {
+            if (numGlyphs) {
                 void* v15 = payload->unk38;
                 if (v15) ((void (*)(void*, void*, long long))(*(void***)v15)[0xE8 / 8])(v15, &payload->unk38, 3);
                 payload->unk38 = 0;
@@ -187,11 +187,11 @@ extern "C" long long* sub_140e6ed20(GFxFontCacheManagerImpl* a1, GMemoryHeap* a2
                 *(unsigned short*)&payload->unk70 = 0;
             }
         } else {
-            a3->unk10 = (long long)NewPayload((char*)a2);
+            pkg->unk10 = (long long)NewPayload((char*)a2);
         }
     }
-    GFxFontCacheManagerImpl_fillBatchPackage(a1, (char*)a3->unk10, (long long)a4, a5, a6, (long long)a7, (long long)a8, a9);
-    GFxGlyphRasterCache_UpdateTextures((unsigned int*)((long long*)a1 + 0x12), ((Struct_140e6ed20_unk68*)(void*)a5->pRenderConfig)->unk18);
-    LeaveCriticalSection(&a1->unkEB0);
-    return (long long*)a3;
+    GFxFontCacheManagerImpl_fillBatchPackage(cache, (char*)pkg->unk10, (long long)linesIt, a5, offset, (long long)geom, (long long)a8, numGlyphs);
+    GFxGlyphRasterCache_UpdateTextures((unsigned int*)((long long*)cache + 0x12), ((Struct_140e6ed20_unk68*)(void*)a5->pRenderConfig)->unk18);
+    LeaveCriticalSection(&cache->unkEB0);
+    return (long long*)pkg;
 }

@@ -21,13 +21,13 @@ static_assert(sizeof(Struct_140d589f0_v5) == 0x70, "Struct_140d589f0_v5 layout")
 }
 
 extern "C" GFxSprite* GFx_SpriteGetTarget(char* self);  // 140d606c0
-extern "C" char* GASFnCall_Arg(char* a1, int a2);  // 140d0c7f0
-extern "C" char* GASValue_ToObject(char* a1, char* a2);  // 140d0e3b0
-extern "C" long long GFxMatrix2D_SetIdentity(unsigned long long* a1);  // 140d03aa0
-extern "C" float* GASMatrixObject_GetMatrixTwips(char* a1, float* a2, char* a3);  // 140da2a90
-extern "C" bool GASValue_ToBool(char* p1, long long p2);  // 140d0dde0
-extern "C" void* GFxSprite_AcquirePath(GFxSprite* a1, unsigned char a2);  // 140d5b600
-extern "C" __int64 GFxDrawingContext_SetBitmapFill(char* a1, int a2, void* a3, void* a4);  // 140e072d0
+extern "C" char* GASFnCall_Arg(char* self, int depth);  // 140d0c7f0
+extern "C" char* GASValue_ToObject(char* self, char* environment);  // 140d0e3b0
+extern "C" long long GFxMatrix2D_SetIdentity(unsigned long long* matrix);  // 140d03aa0
+extern "C" float* GASMatrixObject_GetMatrixTwips(char* self, float* out, char* env);  // 140da2a90
+extern "C" bool GASValue_ToBool(char* p1, long long environment);  // 140d0dde0
+extern "C" void* GFxSprite_AcquirePath(GFxSprite* self, unsigned char newShapeFlag);  // 140d5b600
+extern "C" __int64 GFxDrawingContext_SetBitmapFill(char* self, int fillType, void* pimageRes, void* mtx);  // 140e072d0
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 
 namespace {

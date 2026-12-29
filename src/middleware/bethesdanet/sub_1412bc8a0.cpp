@@ -20,10 +20,10 @@ struct Guard {
 
 extern "C" void* bnet_std_Functional_ctor_bafe0(void* a, void* b, void* c, unsigned long long d);  // 1412bafe0
 
-extern "C" unsigned long long* sub_1412bc8a0(void* unusedArg /* src: GUESS (low) */, unsigned long long* out /* src: GUESS (medium) */, void* a3, unsigned long long a4) {
+extern "C" unsigned long long* sub_1412bc8a0(void* unusedArg /* src: GUESS (low) */, unsigned long long* out /* src: GUESS (medium) */, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     Guard g;
     unsigned long long* savedOut = out;
-    unsigned long long* functional = (unsigned long long*)bnet_std_Functional_ctor_bafe0(&g, &savedOut, a3, a4);
+    unsigned long long* functional = (unsigned long long*)bnet_std_Functional_ctor_bafe0(&g, &savedOut, buffer, room);
     out[0] = functional[0];
     out[1] = functional[1];
     functional[0] = 0;

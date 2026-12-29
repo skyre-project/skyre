@@ -30,7 +30,7 @@ static_assert(sizeof(Struct_140b6cdb0_o18) == 0x2B8, "Struct_140b6cdb0_o18 layou
 extern "C" unsigned long DAT_14325a8e0;
 extern "C" char DAT_1419f5888[];
 extern "C" char DAT_1419c09c0[];
-extern "C" unsigned int hkpSimulation_integrateInternal(void* a1, void* a2);  // 140b6e1b0
+extern "C" unsigned int hkpSimulation_integrateInternal(void* self, void* a2);  // 140b6e1b0
 
 namespace {
 __forceinline void prof_tag(void* tag) {

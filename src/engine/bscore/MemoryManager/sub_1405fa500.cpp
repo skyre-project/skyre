@@ -63,7 +63,7 @@ extern "C" char DAT_141b58020[];
 extern "C" bool BNETRequestList_Take(void* self, void* a, void* key);  // 1405f7950
 extern "C" void* BSStringRecord_InitEmpty(void* key);  // 1405fbe40
 extern "C" void BNETRequester_QueueResponse(void* self, void* v);  // 1405f7ea0
-extern "C" void* LegalDocumentListRequestResponse_Create(void* ret, void* key, const void* name, void* flag, void* a3);  // 1405fb6a0
+extern "C" void* LegalDocumentListRequestResponse_Create(void* ret, void* key, const void* name, void* flag, void* list);  // 1405fb6a0
 extern "C" void FreeBlockAndNull(void* pp);  // 14010d6a0
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
 

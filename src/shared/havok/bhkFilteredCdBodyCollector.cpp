@@ -34,7 +34,7 @@ extern "C" void bhkFilteredCdBodyCollector_dtor(void* a);  // 14109f070
 extern "C" void crt_global_delete(void* block, int size);  // 141177a80
 extern "C" unsigned int DAT_14325a844;
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
-extern "C" unsigned long long hkpAllCdBodyPairCollector_addCdBodyPair(void* a1, void* a2, void* a3);  // 140b3b0d0
+extern "C" unsigned long long hkpAllCdBodyPairCollector_addCdBodyPair(void* self, void* bodyA, void* bodyB);  // 140b3b0d0
 namespace {
 struct TagScope {
     unsigned old;

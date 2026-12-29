@@ -40,7 +40,7 @@ struct Bucket {
 };
 }
 
-extern "C" bool sub_140cefd90(ControlMap* a1, char** a2, int a3, void* a4) {
+extern "C" bool sub_140cefd90(ControlMap* a1, char** key /* src: GUESS (low) */, int a3, void* a4) {
     intptr_t idx = a3;
     Entry local;
     bool result;
@@ -58,7 +58,7 @@ extern "C" bool sub_140cefd90(ControlMap* a1, char** a2, int a3, void* a4) {
             Entry* end = count ? (b->data + count) : nullptr;
             if (cur == end)
                 break;
-            if (cur->str == *a2) {
+            if (cur->str == *key) {
                 BSFixedString_assign_b11e0(&local.str, &cur->str);
                 uint32_t v8 = cur->field8;
                 local.field8 = v8;

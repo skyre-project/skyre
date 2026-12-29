@@ -25,9 +25,9 @@ extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" long long* GASValue_ToStringImpl(char* v, long long* out, long long ctx, int base, char noMeta);  // 140d0ead0
 extern "C" long long* GASValue_ToFunction(char* src, long long* dst, long long env);  // 140d0df40
-extern "C" void GASFunctionRefBase_Assign(long long* p1, long long* p2);  // 140d16820
+extern "C" void GASFunctionRefBase_Assign(long long* p1, long long* other);  // 140d16820
 extern "C" void* GASEnvironment_GetCollector(void* a1);  // 140d277d0
-extern "C" void* GASValue_ctor_0b9a0(char* a1, long long* a2, long long* a3, char* a4, long long a5);  // 140d0b9a0
+extern "C" void* GASValue_ctor_0b9a0(char* self, long long* getter, long long* setter, char* pheap, long long pCC);  // 140d0b9a0
 
 namespace {
 // Stack object: {first, second, flags}, 0x18 bytes, filled/consumed by sub_140d0df40 / sub_140d16820.

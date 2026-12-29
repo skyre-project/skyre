@@ -39,7 +39,7 @@ struct CtlGuard {
 };
 }
 
-extern "C" unsigned sub_1412be3a0(void* a1, Struct_1412be3a0_a2* a2) {
+extern "C" unsigned sub_1412be3a0(void* self /* src: GUESS (medium) */, Struct_1412be3a0_a2* a2) {
     char* elems = a2->unk00;
     if (elems) {
         unsigned cnt = a2->unk10;
@@ -54,7 +54,7 @@ extern "C" unsigned sub_1412be3a0(void* a1, Struct_1412be3a0_a2* a2) {
         BSTArrayHeapAllocator_Deallocate((void**)a2);
         a2->unk10 = 0;
     }
-    char* a1p = *(char**)a1;
+    char* a1p = *(char**)self;
     if (!a1p || !a1p[0xa])
         return 2;
     void* f[9];
@@ -62,7 +62,7 @@ extern "C" unsigned sub_1412be3a0(void* a1, Struct_1412be3a0_a2* a2) {
     f[1] = a2;
     f[7] = f;
     CtlRes res;
-    BSPlatform_BNet_UserContentManager_QuerySubscribed(a1, &res, f);
+    BSPlatform_BNet_UserContentManager_QuerySubscribed(self, &res, f);
     CtlGuard g = {&res};
     Struct_1412bdab0* o = (Struct_1412bdab0*)res.obj;
     if (o->unk70) {

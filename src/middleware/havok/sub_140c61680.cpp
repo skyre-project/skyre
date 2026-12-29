@@ -22,16 +22,16 @@ struct Struct_140c61680_v8 {
 static_assert(sizeof(Struct_140c61680_v8) == 0x10, "Struct_140c61680_v8 layout");
 }
 struct Map;
-extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* p2, unsigned long long key, unsigned long long val);  // 140aa6a60
+extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* alloc, unsigned long long key, unsigned long long val);  // 140aa6a60
 extern "C" unsigned long long hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(void* m, unsigned long long key, unsigned long long val);  // 140aa6960
-extern "C" long long hkSerializeMultiMap_allocNode_60b70(char* a1);  // 140c60b70
+extern "C" long long hkSerializeMultiMap_allocNode_60b70(char* self);  // 140c60b70
 extern "C" char DAT_1420bce08[];
 
-extern "C" int sub_140c61680(Struct_140c61680_a1* self, unsigned long long a2, unsigned long long* a3) {
-    int v6 = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(&self->unk10, a2, 0xFFFFFFFFFFFFFFFFULL);
+extern "C" int sub_140c61680(Struct_140c61680_a1* self, unsigned long long key /* src: GUESS (medium) */, unsigned long long* a3) {
+    int v6 = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(&self->unk10, key, 0xFFFFFFFFFFFFFFFFULL);
     int nodeIndex = hkSerializeMultiMap_allocNode_60b70((char*)self);
     Struct_140c61680_v8* entry = &((Struct_140c61680_v8*)(*(char**)self))[(long long)nodeIndex];
     entry->unk00 = *a3;
     entry->unk08 = v6;
-    return hkMapBase_insert_a6a60((Map*)&self->unk10, hkContainerHeapAllocator_s_alloc, a2, (unsigned long long)(long long)nodeIndex);
+    return hkMapBase_insert_a6a60((Map*)&self->unk10, hkContainerHeapAllocator_s_alloc, key, (unsigned long long)(long long)nodeIndex);
 }

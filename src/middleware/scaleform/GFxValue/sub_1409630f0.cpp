@@ -21,7 +21,7 @@ struct Provider;
 
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
 extern "C" void* GFxValue_ctor_75550(char* self);  // 140575550
-extern "C" unsigned GFxValue_Release(char* a1);  // 140575960
+extern "C" unsigned GFxValue_Release(char* self);  // 140575960
 extern "C" long RefCountImpl_AddRef(char* self);  // 140cf31e0
 extern "C" void GFxValue_ObjectInterface_ObjectAddRef(void* /*unused*/, char* tag, int* obj);  // 140cf6830
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
@@ -55,8 +55,8 @@ struct EHGuard {
 
 }  // namespace
 
-extern "C" char sub_1409630f0(Struct_1409630f0_a1* a1, const char* a2) {
-    if (!a1 || !a2)
+extern "C" char sub_1409630f0(Struct_1409630f0_a1* a1, const char* src /* src: GUESS (medium) */) {
+    if (!a1 || !src)
         return 0;
 
     IMenu* mgr = (IMenu*)g_pMessageBoxMenu;
@@ -75,7 +75,7 @@ extern "C" char sub_1409630f0(Struct_1409630f0_a1* a1, const char* a2) {
         reinterpret_cast<void(__cdecl*)(void*)>(&GFxValue_Release));
     resp.index = 1;
 
-    BSString_Set_0d710(reinterpret_cast<BSStr*>((char*)&a1->unk10), a2, 0);
+    BSString_Set_0d710(reinterpret_cast<BSStr*>((char*)&a1->unk10), src, 0);
     const char* str = str_Empty_19;
     if (a1->unk10)
         str = (const char*)a1->unk10;

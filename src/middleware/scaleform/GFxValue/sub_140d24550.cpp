@@ -105,9 +105,9 @@ static_assert(sizeof(Struct_140d24550_table) == 0x18, "Struct_140d24550_table la
 }
 
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
-extern "C" long long* GASString_plus_08f80(long long* a1, long long* a2, const char* a3);  // 140d08f80
+extern "C" long long* GASString_plus_08f80(long long* self, long long* result, const char* text);  // 140d08f80
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
-extern "C" long long* GASValue_ToFunction(char* src, long long* dst, void* a3);  // 140d0df40: a3: retail r8, passed through to sub_140d0d4c0
+extern "C" long long* GASValue_ToFunction(char* src, long long* dst, void* environment);  // 140d0df40: a3: retail r8, passed through to sub_140d0d4c0
 extern "C" long long GASValue_ToObject(char* node, long long* ctx);  // 140d0e3b0
 
 namespace {
@@ -146,7 +146,7 @@ __forceinline void ReleaseRefPair(RefPair& r) {
 
 }  // namespace
 
-extern "C" long long* sub_140d24550(GASGlobalContext* a1, GASEnvironment* a2, GASEnvironment* a3, char* a4) {
+extern "C" long long* sub_140d24550(GASGlobalContext* a1, GASEnvironment* a2, GASEnvironment* environment /* src: GUESS (medium) */, char* a4) {
     int flags = 0;
     if (!a4) {
         Struct_140d24550_v* v = (Struct_140d24550_v*)((Struct_140d24550_a1*)a1)->unk180;
@@ -204,7 +204,7 @@ extern "C" long long* sub_140d24550(GASGlobalContext* a1, GASEnvironment* a2, GA
             bool matched;
             if ((vt == 8 || vt == 0xB) &&
                 (flags |= 1,
-                 *(GASValue_ToFunction(entryVal, (long long*)&ref, a3)) == target)) {
+                 *(GASValue_ToFunction(entryVal, (long long*)&ref, environment)) == target)) {
                 matched = true;
             } else {
                 matched = false;
@@ -220,7 +220,7 @@ extern "C" long long* sub_140d24550(GASGlobalContext* a1, GASEnvironment* a2, GA
                 return (long long*)a2;
             }
         } else {
-            if (vt == 6 && GASValue_ToObject(entryVal, (long long*)a3) == target) {
+            if (vt == 6 && GASValue_ToObject(entryVal, (long long*)environment) == target) {
                 Struct_140d24550_v* v = (Struct_140d24550_v*)entryBase->unk18;
                 a2->__vftable = v;
                 ++v->unk10;
@@ -228,12 +228,12 @@ extern "C" long long* sub_140d24550(GASGlobalContext* a1, GASEnvironment* a2, GA
             }
             unsigned char vt2 = *(unsigned char*)entryVal;
             if (vt2 == 8 || vt2 == 0xB) {
-                GASValue_ToFunction(entryVal, (long long*)&ref, a3);
+                GASValue_ToFunction(entryVal, (long long*)&ref, environment);
                 char* obj = ref.p0 + 0x20;
                 val[0] = 0;
                 if ((*(unsigned char (**)(char*, char*, char*, char*))(*(char**)obj + 0x58))(
-                        obj, (char*)&(void*)a3->StringContext_pContext, (char*)((Struct_140d24550_a1*)a1)->unk278, val) &&
-                    val[0] == 6 && GASValue_ToObject(val, (long long*)a3) == target) {
+                        obj, (char*)&(void*)environment->StringContext_pContext, (char*)((Struct_140d24550_a1*)a1)->unk278, val) &&
+                    val[0] == 6 && GASValue_ToObject(val, (long long*)environment) == target) {
                     GASString_plus_08f80(&entryBase->unk18, (long long*)a2, ".prototype");
                     GASValue_dtor(val);
                     ReleaseRefPair(ref);

@@ -16,7 +16,7 @@ struct Opaque_1407a15e0_extra;
 
 extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
-extern "C" unsigned int BSTArray_Add_a20d0(void* a1, void* a2);  // 1407a20d0
+extern "C" unsigned int BSTArray_Add_a20d0(void* array, void* elem);  // 1407a20d0
 
 namespace {
 struct StrHolder {

@@ -30,14 +30,15 @@ extern "C" void GFxMatrix2D_SetIdentity(void* a);  // 140d03aa0
 extern "C" void GFxSprite_AddDisplayObject(char* a, void* b, char* c, long long d, long long e, int f, int g, long long h, long long i);  // 140d5b9b0
 extern "C" GMemoryHeap* DAT_143275ae0;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140d47580(GFxPlaceObject* self, GFxSprite* sprite) {
     unsigned long long buf[3] = {0, 0, 0};
     char buffer[32];
-    // splitlocal_fix: retail stack record rsp+0x88..0xb0 {v10 +0x0, v11 +0x18, v12 +0x1c, v13 +0x20} as ONE object (were separate locals)
+    // splitlocal_fix: retail stack record rsp+0x88..0xb0 {matrix +0x0, v11 +0x18, v12 +0x1c, v13 +0x20} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v10[0x8 + 0x30];
     using slf_v10_t0 = unsigned long long[3];
-    slf_v10_t0& v10 = *reinterpret_cast<slf_v10_t0*>(slf_v10 + 0x8 + 0x0);
-    static_assert(sizeof(slf_v10_t0) <= 0x18, "splitlocal_fix: v10 overruns its retail slot");
+    slf_v10_t0& matrix = *reinterpret_cast<slf_v10_t0*>(slf_v10 + 0x8 + 0x0);
+    static_assert(sizeof(slf_v10_t0) <= 0x18, "splitlocal_fix: matrix overruns its retail slot");
     using slf_v10_t1 = volatile int;
     slf_v10_t1& clipDepth = *reinterpret_cast<slf_v10_t1*>(slf_v10 + 0x8 + 0x18);
     static_assert(sizeof(slf_v10_t1) <= 0x4, "splitlocal_fix: v11 overruns its retail slot");
@@ -51,7 +52,7 @@ extern "C" long long sub_140d47580(GFxPlaceObject* self, GFxSprite* sprite) {
     blendMode = 0;
     characterId = 0x40000;
     GRenderer_Cxform_ctor(buffer);
-    GFxMatrix2D_SetIdentity(v10);
+    GFxMatrix2D_SetIdentity(matrix);
     (*(void (**)(void*, void*))(*(char**)self + 0x40))(self, buf);
     Struct_140d47580_v5* environment = (Struct_140d47580_v5*)((char* (*)(GFxSprite*))sprite->vtbl->vf1C)(sprite);
     GFxSprite_AddDisplayObject((char*)sprite, buf, (char*)&environment->unkF0->unk10, 0, 0, -1, 4, 0, 0);

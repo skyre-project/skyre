@@ -21,7 +21,7 @@ extern "C" MemoryManager DAT_14369a810;
 #include "global_names.h"  // global names
 extern "C" int DAT_14369ac98;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" void BSLightingShaderMaterialBase_CopyMembers(long long param_1, long long param_2);  // 1415237e0
+extern "C" void BSLightingShaderMaterialBase_CopyMembers(long long self, long long param_2);  // 1415237e0
 namespace {
 // Swaps a refcounted NiPointer at self+off with the one at src+off, adjusting refcounts.
 __forceinline void swapRef(char* self /* src: GUESS (high) */, char* src /* src: GUESS (high) */, long off /* src: GUESS (high) */) {

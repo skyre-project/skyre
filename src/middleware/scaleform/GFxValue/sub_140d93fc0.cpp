@@ -35,9 +35,9 @@ struct Struct_140d93fc0_v12 {
 static_assert(sizeof(Struct_140d93fc0_v12) == 0x14, "Struct_140d93fc0_v12 layout");
 }
 // sub_140d93fc0: resolve a ref handle via a4 path, addref result into *a2, release old handle (vcall +0x60 on last ref)
-extern "C" void** GASStringManager_CreateStringNode_0a130(long long p1, char* p2, unsigned long long p3);  // 140d0a130
-extern "C" void* GFxTextDocView_GetHtml(long long p1, void* p2);  // 140e4d600
-extern "C" Struct_140d9e690* GFxTextDocView_GetText(long long p1, void* p2);  // 140e4de40
+extern "C" void** GASStringManager_CreateStringNode_0a130(long long self, char* str, unsigned long long len);  // 140d0a130
+extern "C" void* GFxTextDocView_GetHtml(long long self, void* value);  // 140e4d600
+extern "C" Struct_140d9e690* GFxTextDocView_GetText(long long self, void* p2);  // 140e4de40
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" long long* sub_140d93fc0(GFxEditTextCharacter* self, GASEnvironment* environment, GASEnvironment* object /* src: GUESS (low) */, char a4) {

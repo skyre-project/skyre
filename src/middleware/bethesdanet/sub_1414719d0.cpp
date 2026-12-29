@@ -20,7 +20,7 @@ extern "C" void* DAT_143356368;
 extern "C" void (*DAT_143356370)(void*);
 
 extern "C" int bnet_JsonNode_ReadStringView(void* a, void* b, unsigned long long* out);  // 1413e71d0
-extern "C" void FixedString_Append_71740(unsigned long long* a1, const char* a2, unsigned long long a3);  // 141471740
+extern "C" void FixedString_Append_71740(unsigned long long* self, const char* text, unsigned long long length);  // 141471740
 extern "C" int bnet_ParseLanguage(const char* s);  // 141301ba0
 extern "C" unsigned long long bnet_StringLength(const char* s);  // 14128eb90
 extern "C" void FixedString_Append_8baf0(char* self, const void* src, unsigned long long n);  // 14128baf0

@@ -168,9 +168,9 @@ struct Entry12 {
 };
 }
 extern "C" char* DAT_1432045f0;
-extern "C" uint32_t* BShkbAnimationGraph_GetProjectDBEntry(BShkbAnimationGraph* a1, unsigned short a2);  // 140bd0660
+extern "C" uint32_t* BShkbAnimationGraph_GetProjectDBEntry(BShkbAnimationGraph* self, unsigned short slotIndex);  // 140bd0660
 extern "C" void sub_140be90e0(AnimationFileManagerSingleton* a1, void* a2);
-extern "C" void BSResource_EntryQueue_Push_c8620(char* base, long long p2, unsigned int p3);  // 140bc8620
+extern "C" void BSResource_EntryQueue_Push_c8620(char* base, long long node, unsigned int selector);  // 140bc8620
 namespace {
 struct TagScope_140be8940 {
     unsigned old;

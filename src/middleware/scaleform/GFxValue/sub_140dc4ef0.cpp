@@ -13,11 +13,12 @@ extern "C" void GASEnvironment_GetMovieRoot(char* a);  // 140d27d70
 extern "C" char* GASFnCall_Arg(char* self, int idx);  // 140d0c7f0
 extern "C" int GFxMovieRoot_GetControllerMaskByFocusGroup(void* p, int v);  // 140d48170
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140dc4ef0(GASFnCall* fnCall) {
     GASValue* resultValue = fnCall->Result;
     GASValue_DropRefs((unsigned char*)resultValue);
     resultValue->T = 0;
-    Opaque_140dc4ef0_v3* v3 = (Opaque_140dc4ef0_v3*)((void* (*)(void*))GASEnvironment_GetMovieRoot)(fnCall->Env);
+    Opaque_140dc4ef0_v3* bytes = (Opaque_140dc4ef0_v3*)((void* (*)(void*))GASEnvironment_GetMovieRoot)(fnCall->Env);
     int v5;
     if (fnCall->NArgs < 1) {
         v5 = 0;
@@ -25,7 +26,7 @@ extern "C" char sub_140dc4ef0(GASFnCall* fnCall) {
         Opaque_140dc4ef0_v4* focusGroupArg = (Opaque_140dc4ef0_v4*)(GASFnCall_Arg((char*)fnCall, 0));
         v5 = ((long long (*)(char*, long long))GASValue_ToUInt32)((char*)focusGroupArg, (long long)fnCall->Env);
     }
-    int byteMatchMask = GFxMovieRoot_GetControllerMaskByFocusGroup(v3, v5);
+    int byteMatchMask = GFxMovieRoot_GetControllerMaskByFocusGroup(bytes, v5);
     GASValue* resultValueAgain = fnCall->Result;
     double savedByteMatchMask = byteMatchMask;
     if (resultValueAgain->T >= 5)

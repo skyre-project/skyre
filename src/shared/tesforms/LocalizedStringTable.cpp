@@ -52,11 +52,11 @@ static_assert(sizeof(Struct_140211cf0_obj) == 0x18, "Struct_140211cf0_obj layout
 }
 extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
 extern "C" void** BSAutoLock_BSSpinLock_ctor(void** guard, volatile unsigned long* lock);  // 140199fa0
-extern "C" unsigned char TagifyString(const char** a1, int a2);  // 140211ff0
+extern "C" unsigned char TagifyString(const char** entry, int fileIndex);  // 140211ff0
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(unsigned long long* out, unsigned long long size, unsigned long long align);  // 140cddf40
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(unsigned long long* pp);  // 140cddfd0
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0
-extern "C" void BSFixedStringCS_Set(long long* param_1, char* param_2);  // 140eb1430
+extern "C" void BSFixedStringCS_Set(long long* dst, char* str);  // 140eb1430
 extern "C" unsigned char sub_1402103b0(int a, int b, unsigned* out);
 extern "C" char DAT_1421a3e98[];
 extern "C" char* DAT_142079540;

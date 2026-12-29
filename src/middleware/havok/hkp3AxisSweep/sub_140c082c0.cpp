@@ -246,17 +246,17 @@ extern "C" __m128 DAT_1420c6f10;
 extern "C" __m128 DAT_1420c6f40;
 
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
-extern "C" long long hkContainerTempAllocator_Allocator_bufAlloc(long long a1, long long a2);  // 140aa3b00
+extern "C" long long hkContainerTempAllocator_Allocator_bufAlloc(long long a1, long long reqNumBytesInOut);  // 140aa3b00
 extern "C" __int64 hkContainerTempAllocator_Allocator_bufFree(__int64 a1, __int64 a2, unsigned int a3);  // 140aa3b30
-extern "C" long long hkp3AxisSweep_collide1Axis_10610(long long a1, char* a2, unsigned long long a3, void* a4);  // 140c10610
-extern "C" __int64 hkp3AxisSweep_hkpBpAxis_mergeInsert(ArrData* a1, char* a2, int a3, char* a4, int a5);  // 140c10af0
-extern "C" char* hkp3AxisSweep_LowerBoundEndpoint(void* a1, char* a2, char* a3, unsigned short a4);  // 140c10c60
-extern "C" void hkAlgorithm_quickSortRecursive_12350(char* a1, int a2, int a3, unsigned char a4);  // 140c12350
-extern "C" void hkp3AxisSweep_mergeNewEndPointsX(ArrData* a1, char* a2, unsigned long long a3, char* a4, int a5);  // 140c121a0
-extern "C" void hkp3AxisSweep_mergeNewEndPointsY(ArrData* a1, char* a2, unsigned long long a3, char* a4, int a5);  // 140c11fc0
-extern "C" void hkp3AxisSweep_mergeNewEndPointsZ(ArrData* a1, char* a2, unsigned long long a3, char* a4, int a5);  // 140c120b0
-extern "C" void hkRadixSort_sort16(void* a1, int a2, void* a3);  // 140c53cd0
-extern "C" void hkp3AxisSweep_collide1Axis_102c0(void* a1, char* a2, int a3, char* a4, int a5, int a6, void* a7);  // 140c102c0
+extern "C" long long hkp3AxisSweep_collide1Axis_10610(long long self, char* nodes, unsigned long long numNodes, void* pairs);  // 140c10610
+extern "C" __int64 hkp3AxisSweep_hkpBpAxis_mergeInsert(ArrData* self, char* a2, int axis, char* newEndPoints, int numNewEndPoints);  // 140c10af0
+extern "C" char* hkp3AxisSweep_LowerBoundEndpoint(void* context, char* begin, char* end, unsigned short key);  // 140c10c60
+extern "C" void hkAlgorithm_quickSortRecursive_12350(char* points, int first, int last, unsigned char less);  // 140c12350
+extern "C" void hkp3AxisSweep_mergeNewEndPointsX(ArrData* axis, char* nodes, unsigned long long newSize, char* added, int numAdded);  // 140c121a0
+extern "C" void hkp3AxisSweep_mergeNewEndPointsY(ArrData* axis, char* nodes, unsigned long long newSize, char* added, int numAdded);  // 140c11fc0
+extern "C" void hkp3AxisSweep_mergeNewEndPointsZ(ArrData* axis, char* nodes, unsigned long long newSize, char* added, int numAdded);  // 140c120b0
+extern "C" void hkRadixSort_sort16(void* data, int numObjects, void* buffer);  // 140c53cd0
+extern "C" void hkp3AxisSweep_collide1Axis_102c0(void* self, char* a2, int a3, char* a4, int a5, int a6, void* a7);  // 140c102c0
 
 namespace {
 typedef char*(__fastcall* AllocFn)(void***, int*);
@@ -272,7 +272,7 @@ __forceinline void hkFree(void*** alloc, void* p, unsigned int bytes) {
 }
 
 struct Opaque_140c082c0_a4;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" void sub_140c082c0(__m128* a1, Struct_140c082c0_a2* a2, int* a3, Opaque_140c082c0_a4* a4) {
+extern "C" void sub_140c082c0(__m128* a1, Struct_140c082c0_a2* a2, int* a3, Opaque_140c082c0_a4* pairs /* src: GUESS (medium) */) {
     if (a3[2] < 1)
         return;
 
@@ -703,8 +703,8 @@ extern "C" void sub_140c082c0(__m128* a1, Struct_140c082c0_a2* a2, int* a3, Opaq
     if (hKeys1Cap >= 0)
         hkFree(&hkContainerTempAllocator_s_alloc, hKeys1, (hKeys1Cap & 0x3FFFFFFFu) * 4);
 
-    hkp3AxisSweep_collide1Axis_10610((long long)a1, sortedNew, (unsigned)count, a4);
-    hkp3AxisSweep_collide1Axis_102c0(a1, sortedNew, count, sortedHits, hCount, 0, a4);
+    hkp3AxisSweep_collide1Axis_10610((long long)a1, sortedNew, (unsigned)count, pairs);
+    hkp3AxisSweep_collide1Axis_102c0(a1, sortedNew, count, sortedHits, hCount, 0, pairs);
 
     if (sortedHitsCap >= 0)
         hkFree(&hkContainerTempAllocator_s_alloc, sortedHits, (sortedHitsCap & 0x3FFFFFFFu) * 0x18);

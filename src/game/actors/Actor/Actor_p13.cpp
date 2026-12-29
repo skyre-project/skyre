@@ -124,7 +124,7 @@ extern "C" void BSPathingLocation_dtor_b6ab0(void* a);  // 1411b6ab0
 extern "C" int PathingCell_GetClassType(void);  // 1404dffe0
 extern "C" TESForm* PathingCell_GetWorldSpace(char* s);  // 1404e0270
 extern "C" TESObjectCELL* PathingCell_GetCell(char* self);  // 1404e0340
-extern "C" unsigned Actor_WarpTo(Actor* param_1, long long param_2, float param_3, float param_4, long long param_5, long long param_6, char param_7);  // 140677370
+extern "C" unsigned Actor_WarpTo(Actor* self, long long pos, float heading, float param_4, long long destCell, long long destWorldspace, char param_7);  // 140677370
 extern "C" bool Actor_IsBeingRidden(Actor* self);  // 1406be200
 extern "C" long long DAT_1431df300;
 extern "C" void Actor_InitiateMovementBlockedPackage(void** self);  // 140680db0
@@ -306,10 +306,10 @@ extern "C" void ActorMover_IsPathingComplete(ActorMover* p);  // 140791800
 extern "C" void sub_140756ba0(void* p, char flag);
 extern "C" char* TESPackage_CreatePackage(unsigned id);  // 140496a80
 extern "C" void PackageLocation_ctor_a3370(void* p);  // 1404a3370
-extern "C" void PackageLocation_SetLocReference(void* p, TESObjectREFR* a2);  // 1404a36b0
+extern "C" void PackageLocation_SetLocReference(void* p, TESObjectREFR* owner);  // 1404a36b0
 extern "C" void PackageTarget_ctor(void* p);  // 1404a5820
 extern "C" void PackageTarget_SetTargType(void* p, int v);  // 1404a5bd0
-extern "C" void PackageTarget_SetTargReference(void* p, TESObjectREFR* a2);  // 1404a5c40
+extern "C" void PackageTarget_SetTargReference(void* p, TESObjectREFR* apRef);  // 1404a5c40
 extern "C" void AIProcess_ComputeLastTimeProcessed(void* p);  // 1406e8370
 extern "C" void Actor_ClearPath(Actor* p);  // 1406a61f0
 extern "C" void AIProcess_ResetMiddleHighHeadOffset(AIProcess* p);  // 140728710
@@ -378,13 +378,13 @@ extern "C" Pathing* DAT_1431df208;
 extern "C" char DAT_143350988[];
 extern "C" float DAT_14209fed8;
 extern "C" char DAT_14191c7f0[];
-extern "C" bool AIProcess_GetCachedMovementType(AIProcess* a1, void* a2);  // 140701250
-extern "C" bool Actor_ComputeCurrentMovementType(char* a1, unsigned* a2);  // 1406ae5c0
+extern "C" bool AIProcess_GetCachedMovementType(AIProcess* self, void* a2);  // 140701250
+extern "C" bool Actor_ComputeCurrentMovementType(char* self, unsigned* a2);  // 1406ae5c0
 extern "C" void sub_140702560(char* a, void* a2);
 extern "C" int MovementMessageMovementTypeChange_GetType_a73f0();  // 1407a73f0
-extern "C" unsigned char sub_140797c60(char* a1, unsigned int a2);
+extern "C" unsigned char sub_140797c60(char* self, unsigned int a2);
 extern "C" void* MovementMessageMovementTypeChange_ctor(void* self, void* a2, void* a3);  // 1407a7340
-extern "C" void MovementMessageMovementTypeChange_dtor(void** a1);  // 1407a73a0
+extern "C" void MovementMessageMovementTypeChange_dtor(void** self);  // 1407a73a0
 namespace {
 struct Dt18 {
     unsigned long long q[8];
@@ -449,7 +449,7 @@ struct Opaque_1406af270_outPosB;
 struct ScrapArray;
 extern "C" char desc_143350a38[];
 extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
-extern "C" unsigned char sub_1403b98d0(Actor* a1, TESIdleForm* a2, void* a3, unsigned a4);
+extern "C" unsigned char sub_1403b98d0(Actor* self, TESIdleForm* source, void* a3, unsigned a4);
 extern "C" char MovementControllerNPC_InitMovementParams(Actor* a, void* b, void* c, char* rec);  // 140799110
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
@@ -517,7 +517,7 @@ extern "C" unsigned Date_GetDaysInMonth(int idx);  // 140223420
 extern "C" void TESPackage_RebuildProcedureTypeIfNecessary(char* entry, void* a7);  // 14049e730
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" int BGSEquipType_GetEquipTypeID(char* p);  // 1401d74a0
-extern "C" unsigned char IAnimationGraphManagerHolder_SetGraphVariableInt(void* p1, void* p2, unsigned int p3);  // 140553580
+extern "C" unsigned char IAnimationGraphManagerHolder_SetGraphVariableInt(void* self, void* p2, unsigned int value);  // 140553580
 extern "C" unsigned long long AIProcess_GetEquippedLeftHand(char* a);  // 1406eb4a0
 extern "C" unsigned long long AIProcess_GetEquippedRightHand(char* a);  // 1406eb4b0
 struct BGSSaveLoadGame;

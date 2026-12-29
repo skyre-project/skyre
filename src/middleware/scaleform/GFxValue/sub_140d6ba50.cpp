@@ -35,11 +35,11 @@ struct Struct_140d6ba50_v8 {
 };
 static_assert(sizeof(Struct_140d6ba50_v8) == 0x80, "Struct_140d6ba50_v8 layout");
 }
-extern "C" __int64 GFxLogBase_GFxLog_LogScriptError(__int64 a1, const char* a2, ...);  // 140d0a640
-extern "C" void* GASValue_ctor_0b700(char* p1, char* p2);  // 140d0b700
+extern "C" __int64 GFxLogBase_GFxLog_LogScriptError(__int64 self, const char* format, ...);  // 140d0a640
+extern "C" void* GASValue_ctor_0b700(char* dst, char* src);  // 140d0b700
 extern "C" long long GASValue_ToObject(char* node, long long* ctx);  // 140d0e3b0
-extern "C" void GArrayDataBase_Reserve_6d440(void** a1, void* a2, unsigned long long a3);  // 140d6d440
-extern "C" void GASArrayObject_Resize(char* a1, int a2);  // 140d6d6a0
+extern "C" void GArrayDataBase_Reserve_6d440(void** self, void* pheapAddr, unsigned long long newCapacity);  // 140d6d440
+extern "C" void GASArrayObject_Resize(char* self, int newLength);  // 140d6d6a0
 
 extern "C" void sub_140d6ba50(Struct_140cf42d0* self, GASEnvironment* a2, GASValue* environment, long long value) {
     (void)value;

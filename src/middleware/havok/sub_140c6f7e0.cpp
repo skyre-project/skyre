@@ -19,9 +19,9 @@ extern "C" void* hkCachedHashMap_getWithDefault(void* a, void* b, void* c);  // 
 extern "C" void hkCachedHashMap_insert_b5b10(Tab140ab5b10* t, const char* key, void* val);
 extern "C" unsigned long DAT_14325a844;
 
-extern "C" void* sub_140c6f7e0(Struct_140c6f7e0_a1* a1, void* a2) {
-    char* v2 = (char*)&a1->unk110;
-    void* result = hkCachedHashMap_getWithDefault(v2, a2, 0);
+extern "C" void* sub_140c6f7e0(Struct_140c6f7e0_a1* reader /* src: GUESS (low) */, void* key /* src: GUESS (medium) */) {
+    char* v2 = (char*)&reader->unk110;
+    void* result = hkCachedHashMap_getWithDefault(v2, key, 0);
     if (!result) {
         hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkMemoryAllocator* alloc = tls->heap;
@@ -37,7 +37,7 @@ extern "C" void* sub_140c6f7e0(Struct_140c6f7e0_a1* a1, void* a2) {
         } else {
             v6 = 0;
         }
-        hkCachedHashMap_insert_b5b10((Tab140ab5b10*)v2, (const char*)a2, v6);
+        hkCachedHashMap_insert_b5b10((Tab140ab5b10*)v2, (const char*)key, v6);
         return v6;
     }
     return result;

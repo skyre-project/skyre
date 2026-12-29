@@ -92,20 +92,20 @@ struct ActionArray {
 };
 }
 
-extern "C" void GRefCountNTSImpl_Release(void* a1);  // 140cf3270
+extern "C" void GRefCountNTSImpl_Release(void* self);  // 140cf3270
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" void** GASObjectInterface_ToSprite_14810(void** self);  // 140d14810
-extern "C" GASActionBuffer* GASActionBuffer_ctor(char* a1, void** a2, char* a3);  // 140d1c1c0
-extern "C" int sub_140d1edf0(void* a1);
-extern "C" unsigned long long* GASValueProperty_delete_27890(void* a1, unsigned long long* a2, char** a3);  // 140d27890
-extern "C" void* GFxMovieRoot_ActionQueueType_InsertEntry(char* a1, int a2);  // 140d4aca0
-extern "C" __int64 GFxSprite_AddActionBuffer(char* a1, char* a2, int a3);  // 140d5b920
+extern "C" GASActionBuffer* GASActionBuffer_ctor(char* self, void** stringContext, char* pbufferData);  // 140d1c1c0
+extern "C" int sub_140d1edf0(void* keyEvent);
+extern "C" unsigned long long* GASValueProperty_delete_27890(void* self, unsigned long long* out, char** a3);  // 140d27890
+extern "C" void* GFxMovieRoot_ActionQueueType_InsertEntry(char* a1, int kind);  // 140d4aca0
+extern "C" __int64 GFxSprite_AddActionBuffer(char* self, char* actionBuffer, int prio);  // 140d5b920
 extern "C" void GFxButtonCharacter_RecreateCharacters(GFxButtonCharacter* a1);  // 140dda760
 
 // retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and this is a
 // virtual: its callers may test eax). The value in al is unchanged.
-extern "C" unsigned int sub_140dd8cb0(GFxButtonCharacter* a1, GFxEventId* a2) {
+extern "C" unsigned int sub_140dd8cb0(GFxButtonCharacter* a1, GFxEventId* keyEvent /* src: GUESS (medium) */) {
     uint16_t flags96 = a1->Flags;
     if ((flags96 & 0x100) != 0)
         return 0;
@@ -118,8 +118,8 @@ extern "C" unsigned int sub_140dd8cb0(GFxButtonCharacter* a1, GFxEventId* a2) {
         return 0;
 
     bool handled = false;
-    if (a2->RollOverCnt == 0) {
-        uint32_t evType = a2->Id;
+    if (keyEvent->RollOverCnt == 0) {
+        uint32_t evType = keyEvent->Id;
         switch (evType) {
         case 0x400:
         case 0x8000:
@@ -142,7 +142,7 @@ extern "C" unsigned int sub_140dd8cb0(GFxButtonCharacter* a1, GFxEventId* a2) {
             return 0;
         }
 
-        uint32_t evType2 = a2->Id;
+        uint32_t evType2 = keyEvent->Id;
         int keyCode = 0;
         int mask = 0;
         if (evType2 == 0x2000) {
@@ -160,7 +160,7 @@ extern "C" unsigned int sub_140dd8cb0(GFxButtonCharacter* a1, GFxEventId* a2) {
         } else if (evType2 == 0x1000) {
             mask = 0x40;
         } else if (evType2 == 0x20000) {
-            keyCode = sub_140d1edf0(a2);
+            keyCode = sub_140d1edf0(keyEvent);
         }
 
         GFxButtonCharacter_RecreateCharacters(a1);
@@ -211,7 +211,7 @@ extern "C" unsigned int sub_140dd8cb0(GFxButtonCharacter* a1, GFxEventId* a2) {
     if (root) {
         char** envPtr = (char**)&root->unkF0;
         unsigned long long strObj = 0;
-        GASValueProperty_delete_27890(a2, &strObj, envPtr);
+        GASValueProperty_delete_27890(keyEvent, &strObj, envPtr);
         Struct_140dd8cb0_strPtr* strPtr = (Struct_140dd8cb0_strPtr*)strObj;
         if (strPtr->unk18 > 0) {
             char localBuf[40];
@@ -222,7 +222,7 @@ extern "C" unsigned int sub_140dd8cb0(GFxButtonCharacter* a1, GFxEventId* a2) {
                 Struct_140dd8cb0_mgr* mgr = (Struct_140dd8cb0_mgr*)((char* (*)(char*))((const GFxButtonCharacter_vtbl*)a1->__vftable)->GetMovieRoot)((char*)a1);
                 Struct_140d4aca0* qentry = (Struct_140d4aca0*)GFxMovieRoot_ActionQueueType_InsertEntry((char*)&mgr->unk2510, 4);
                 if (qentry) {
-                    __m128i evCopy = _mm_loadu_si128((const __m128i*)a2);
+                    __m128i evCopy = _mm_loadu_si128((const __m128i*)keyEvent);
                     qentry->unk08 = 2;
                     a1->RefCount += 1;
                     void* old10 = qentry->unk10;

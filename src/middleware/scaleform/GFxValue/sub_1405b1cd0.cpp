@@ -29,16 +29,16 @@ extern "C" char* DAT_143210eb0;
 extern "C" void* DAT_1432111a8;
 extern "C" char DAT_143211220[];
 
-extern "C" bool ContentMenu_GetMovieMember(char* a1, void* a2, char* a3);  // 1405702b0
-extern "C" bool ContentMenu_SetMovieMember(void* a1, void* a2, void* a3);  // 1405702f0
-extern "C" long long ContentMenu_AddImageToObject(char* a1, char* a2, char* a3);  // 1405709d0
+extern "C" bool ContentMenu_GetMovieMember(char* a1, void* a2, char* pval);  // 1405702b0
+extern "C" bool ContentMenu_SetMovieMember(void* movieObject, void* key, void* a3);  // 1405702f0
+extern "C" long long ContentMenu_AddImageToObject(char* menu, char* a2, char* movieObject);  // 1405709d0
 extern "C" void ContentMenu_SetDownloadDefinition(char* a1, void* a2, void* a3);  // 140572cc0
 extern "C" Rec* BSPlatform_ContentId_ContentId_Copy(Rec* dst, const Rec* src);  // 140584b00
-extern "C" unsigned char InstalledContent_HasEntry(char* a1, char* a2);  // 1406081b0
+extern "C" unsigned char InstalledContent_HasEntry(char* self, char* a2);  // 1406081b0
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
 extern "C" bool GFxValue_ObjectInterface_SetMember(void** self, char* slot2, void* key, void* arg, char resolve);  // 140cf8350
-extern "C" unsigned char GFxMovieView_CreateString(void* a1, void* a2, char* a3);  // 14116f100
-extern "C" __int64 sub_141256c10(char* a1, Rec* a2);
+extern "C" unsigned char GFxMovieView_CreateString(void* view, void* value, char* text);  // 14116f100
+extern "C" __int64 sub_141256c10(char* self, Rec* id);
 
 namespace {
 

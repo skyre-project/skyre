@@ -19,7 +19,7 @@ static_assert(sizeof(Struct_140a83e70_obj) == 0x90, "Struct_140a83e70_obj layout
 extern "C" char DAT_1419b3e98[];
 extern "C" char DAT_1419b3e90[];
 extern "C" char DAT_141840168[];
-extern "C" long long* std_write_82b80(long long* param_1, char* param_2);  // 140382b80
+extern "C" long long* std_write_82b80(long long* stream, char* text);  // 140382b80
 extern "C" void crt_security_check_cookie(unsigned long long cookie);  // 1415a89e0
 extern "C" void* crt_memcpy(void* dst, const void* src, unsigned long long n);  // 1415a97ec
 extern "C" void std_string_ctor_0cb60(void* out, const char* msg);  // 14010cb60
@@ -32,18 +32,19 @@ extern "C" char DAT_1417c85a8[];  // import slot (initdata/import_thunks.cpp)
 extern "C" char DAT_1417c8640[];  // import slot (initdata/import_thunks.cpp)
 extern "C" char DAT_1417c8778[];  // import slot (initdata/import_thunks.cpp)
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned int* sub_140a83e70(void* Src, unsigned int Size) {
-    unsigned long long v2;
+    unsigned long long size;
     unsigned int actualLength;
     unsigned int* newString;
     unsigned int* result;
-    unsigned long long v13[4];
+    unsigned long long msg[4];
     alignas(16) char store[0x110];
     char* frame = store + 0xC;  // the stream object (frame + 4) 16-aligned
     Struct_140a83e70_obj* obj = (Struct_140a83e70_obj*)(frame + 4);
     int* savedFrame = (int*)frame;
 
-    v2 = Size;
+    size = Size;
     if (Size > 0x7FFFFFFAu) {
         obj->unk00 = std_basic_ostringstream_char_vbtable;
         ((void (*)(void*))(*(void**)import_0_basic_ios_DU_char_traits_D_std_std_IEAA_XZ))(&obj->unk88);
@@ -66,11 +67,11 @@ extern "C" unsigned int* sub_140a83e70(void* Src, unsigned int Size) {
     newString = (unsigned int*)malloc(actualLength);
     result = newString;
     if (!newString) {
-        std_string_ctor_0cb60(v13, "in Json::Value::duplicateAndPrefixStringValue(): Failed to allocate string value buffer");
-        Json_throwLogicError(v13);
+        std_string_ctor_0cb60(msg, "in Json::Value::duplicateAndPrefixStringValue(): Failed to allocate string value buffer");
+        Json_throwLogicError(msg);
     }
-    *newString = v2;
-    crt_memcpy(newString + 1, Src, v2);
+    *newString = size;
+    crt_memcpy(newString + 1, Src, size);
     *((char*)result + (actualLength - 1)) = 0;
     return result;
 }

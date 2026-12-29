@@ -41,7 +41,7 @@ struct Struct_140d5a340_a2 {
 };
 static_assert(sizeof(Struct_140d5a340_a2) == 0x58, "Struct_140d5a340_a2 layout");
 }
-extern "C" void GFxASCharacter_ctor(char* self, long long a3, void* a5, int* a6);  // 140d302f0
+extern "C" void GFxASCharacter_ctor(char* self, long long pbindingDefImpl, void* pparent, int* id);  // 140d302f0
 extern "C" void GFxResource_AddRef_077d0(void* p);  // 140d077d0
 extern "C" void GASEnvironment_ctor(void* p);  // 140d59c80
 extern "C" void GFxSprite_SetScale9Grid(GFxSprite* self, void* p);  // 140d66c10
@@ -57,9 +57,9 @@ extern "C" char DAT_141a2bb80[];
 extern "C" char DAT_141a2be78[];
 extern "C" char DAT_141a2be88[];
 
-extern "C" GFxSprite* sub_140d5a340(GFxSprite* self, Struct_140d5a340_a2* a2, long long a3, GFxMovieRoot* a4, char* a5, int* a6, bool a7) {
+extern "C" GFxSprite* sub_140d5a340(GFxSprite* self, Struct_140d5a340_a2* a2, long long pbindingDefImpl /* src: GUESS (medium) */, GFxMovieRoot* a4, char* pparent /* src: GUESS (medium) */, int* a6, bool a7) {
     int v6 = *a6;
-    GFxASCharacter_ctor((char*)self, a3, a5, &v6);
+    GFxASCharacter_ctor((char*)self, pbindingDefImpl, pparent, &v6);
     *(void**)self = DAT_141a2bb80;
     self->unk18 = DAT_141a2be78;
     self->unk98 = DAT_141a2be88;
@@ -101,8 +101,8 @@ extern "C" GFxSprite* sub_140d5a340(GFxSprite* self, Struct_140d5a340_a2* a2, lo
     self->unk348 = flags;
 
     bool mism = false;
-    if (a5 && !a7 && (*(long long (**)(char*))(*(char**)a5 + 0xB8))(a5) != a3) mism = true;
-    if (a7 || !a5 || mism) {
+    if (pparent && !a7 && (*(long long (**)(char*))(*(char**)pparent + 0xB8))(pparent) != pbindingDefImpl) mism = true;
+    if (a7 || !pparent || mism) {
         Struct_140d5a340_sentinel* sentinel = (Struct_140d5a340_sentinel*)&self->pRoot->RootMovieDefNodes;
         Struct_140d5a340* it = (Struct_140d5a340*)sentinel->unk08;
         while ((char*)it != (char*)sentinel) {

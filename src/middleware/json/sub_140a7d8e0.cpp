@@ -11,17 +11,17 @@ struct Struct_140a7d8e0_a2 {
 };
 static_assert(sizeof(Struct_140a7d8e0_a2) == 0x20, "Struct_140a7d8e0_a2 layout");
 }
-extern "C" long long Json_Value_find(long long a1, long long* a2, char* p);  // 140a844e0
+extern "C" long long Json_Value_find(long long self, long long* key, char* p);  // 140a844e0
 extern "C" long long DAT_14325a7f0;
 
-extern "C" long long sub_140a7d8e0(long long a1, Struct_140a7d8e0_a2* object /* src: GUESS (low) */) {
+extern "C" long long sub_140a7d8e0(long long self /* src: GUESS (medium) */, Struct_140a7d8e0_a2* object /* src: GUESS (low) */) {
     Struct_140a7d8e0_a2* unk00 = object;
     if ((unsigned long long)object->unk18 >= 0x10ULL)
         unk00 = (Struct_140a7d8e0_a2*)object->unk00;
     long long unk10 = object->unk10;
     if ((unsigned long long)object->unk18 >= 0x10ULL)
         object = (Struct_140a7d8e0_a2*)object->unk00;
-    long long r = Json_Value_find(a1, (long long*)object, (char*)unk00 + unk10);
+    long long r = Json_Value_find(self, (long long*)object, (char*)unk00 + unk10);
     if (!r)
         return Json_Value_nullRef;
     return r;

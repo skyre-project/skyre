@@ -149,7 +149,7 @@ extern "C" void Inventory3DManager_UnloadInventoryItem(char* a);  // 14093e1c0
 extern "C" void Inventory3DManager_UnloadModel(char* a, char* b);  // 14093eb20
 extern "C" char TESForm_IsCreated(char* a);  // 1401e6010
 struct ProcessLists;
-extern "C" void BGSCreatedObjectManager_DecrementRef(long long param_1, long long* param_2);  // 14063f650
+extern "C" void BGSCreatedObjectManager_DecrementRef(long long owner, long long* form);  // 14063f650
 extern "C" void BSReadWriteLock_LockForWrite(volatile unsigned long* lock);  // 140ce32d0
 extern "C" void BSReadWriteLock_UnlockForWrite(char* lock);  // 140ce3520
 extern "C" long long MenuControls_UnregisterHandler(void* a, void* b);  // 14095f580
@@ -167,13 +167,13 @@ struct LockGuard {
 }
 extern "C" unsigned char DAT_143257cd8;
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
-extern "C" char* sub_14093e6b0(char* a1, TESForm* a2);
+extern "C" char* sub_14093e6b0(char* self, TESForm* obj);
 extern "C" void ExtraDataList_SetCount(char* p, int a);  // 140160760
 extern "C" void ProcessLists_KillInterfaceTempEffects(ProcessLists* self);  // 140785240
-extern "C" void Inventory3DManager_SetupItemForDisplay(char* a1, char* a2, char* a3);  // 14093ec80
+extern "C" void Inventory3DManager_SetupItemForDisplay(char* self, char* a2, char* a3);  // 14093ec80
 extern "C" unsigned char BSModelDB_GetCached(char* p, void** slot);  // 140fc93d0
 extern "C" void TESModelTextureSwap_SwapTextures(TESModelTextureSwap* a, NiNode* b);  // 1401ed800
-extern "C" void ExtraDataList_DuplicateExtraListForContainer(char* list, char* a3);  // 14015a520
+extern "C" void ExtraDataList_DuplicateExtraListForContainer(char* list, char* source);  // 14015a520
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
 extern "C" void BSQueuedResourceCollectionBase_ctor_c8380(void* p, int a, int b);  // 140fc8380
 extern "C" void BSTArrayBase_ctor(void* p);  // 140ce0970
@@ -197,7 +197,7 @@ struct TagScope {
 extern "C" IOManager* DAT_14331f570;
 extern "C" ProcessLists* DAT_14219e570;
 extern "C" void BaseExtraList_RemoveAll(char* self, unsigned char flag);  // 140156a90
-extern "C" unsigned long long IOManager_TryCancelTask(long long* param_1, long long* param_2, void* param_3);  // 140fc2f60
+extern "C" unsigned long long IOManager_TryCancelTask(long long* self, long long* param_2, void* param_3);  // 140fc2f60
 extern "C" bool BSInputManager_QUsingGamepad(char* self);  // 140cf97b0
 extern "C" UserEvents* DAT_1432048d0;
 extern "C" void* DAT_143204b30;

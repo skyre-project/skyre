@@ -120,7 +120,7 @@ static __forceinline long long scan8(char* bound, float* planes) {  // src: GUES
 }
 
 }
-extern "C" char BSMultiBoundAABB_CompletelyWithinFrustum(void* a1, void* a2);  // 140fcf0a0
+extern "C" char BSMultiBoundAABB_CompletelyWithinFrustum(void* self, void* a2);  // 140fcf0a0
 namespace {
 __forceinline float& FLD(char* p, int off) { return *(float*)(p + off); }
 }

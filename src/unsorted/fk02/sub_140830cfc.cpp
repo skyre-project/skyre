@@ -1,7 +1,7 @@
 // name: [thunk]:AutoRegisterCombatMagicCaster<CombatMagicCasterCloak>::`scalar deleting destructor'`adjustor{40}'  // src: EXE (adjustor thunk: takes 40 off this and jumps to sub_140843370; RTTI: vtable slot 0 of the AutoRegisterCombatMagicCaster<CombatMagicCasterCloak> base at +28)
 // Adjuster thunk for sub_140843370 (-0x28)
 #include "types/AutoRegisterCombatMagicCaster.h"
-extern "C" AutoRegisterCombatMagicCaster* AutoRegisterCombatMagicCaster_CombatMagicCasterCloak_delete(void* a1, char a2);  // 140843370
+extern "C" AutoRegisterCombatMagicCaster* AutoRegisterCombatMagicCaster_CombatMagicCasterCloak_delete(void* self, char flags);  // 140843370
 
 extern "C" AutoRegisterCombatMagicCaster* sub_140830cfc(char* subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
     return AutoRegisterCombatMagicCaster_CombatMagicCasterCloak_delete(subobject - 0x28, deleteFlags);

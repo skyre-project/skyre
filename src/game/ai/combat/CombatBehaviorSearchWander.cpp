@@ -68,11 +68,11 @@ extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
 extern "C" PathingLockData* PathingLockData_ctor_e2480(char* self, unsigned* idp, unsigned char flag);  // 1404e2480
-extern "C" void* CombatSearchLockData_delete(void* a1, char a2);  // 1408cbf60
-extern "C" long long CombatPath_Create_cdfe0(Actor* a1, int* a2, void* a3, void* a4, unsigned int a5);  // 1408cdfe0
+extern "C" void* CombatSearchLockData_delete(void* self, char releaseFlag);  // 1408cbf60
+extern "C" long long CombatPath_Create_cdfe0(Actor* self, int* srcSnap, void* srcBytes, void* a4, unsigned int a5);  // 1408cdfe0
 extern "C" void CombatPath_Start(long long* p);  // 1408d9000
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" long long BSPathingLOSMap_dtor(char* a1);  // 141202c70
+extern "C" long long BSPathingLOSMap_dtor(char* self);  // 141202c70
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 // 1415a743c
 namespace {

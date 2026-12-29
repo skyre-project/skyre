@@ -31,9 +31,9 @@ struct RefObj;
 struct QW;
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" unsigned int DAT_14325a844;
-extern "C" NiCollisionObject* bhkNiCollisionObject_Getbhk(char* a1);  // 1403fca90
+extern "C" NiCollisionObject* bhkNiCollisionObject_Getbhk(char* self);  // 1403fca90
 extern "C" void hkReferencedObject_RemoveReference(hkReferencedObject* obj);  // 140aa2770
-extern "C" void* bhkLiquidAction_SetTargetObject(bhkLiquidAction* a1, void* a2);  // 1410bddf0
+extern "C" void* bhkLiquidAction_SetTargetObject(bhkLiquidAction* self, void* key);  // 1410bddf0
 extern "C" void* hkLiquidAction_ctor(void* self, void* aw2, void* aw3);  // 1410ede80
 namespace {
 struct TagScope {

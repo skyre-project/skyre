@@ -57,7 +57,7 @@ struct RefGuard {
 struct CII;
 extern "C" void CombatInventoryItem_dtor_2cd30(void* self);  // 14082cd30
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-extern "C" CII* CombatInventoryItemShout_dtor(CII* a1, char a2);  // 14083bc10
+extern "C" CII* CombatInventoryItemShout_dtor(CII* self, char flags);  // 14083bc10
 
 // sub_14082ef90  name: CombatInventoryItemShout::GetMagic  // src: COMMONLIB (vtable slot 0x16: MagicItem* GetMagic() override)
 // sub_14082ef90: return table[sub_140387e20(a1->+0x10)] qword at +0x68 (stride 0x18), or 0 if a1->+0x10 is null.

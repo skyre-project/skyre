@@ -56,11 +56,11 @@ static_assert(sizeof(Struct_1407f0330_targetData) == 0x18, "Struct_1407f0330_tar
 struct Obj;
 extern "C" void BGSEntryPoint_HandleEntryPoint(int id_, Obj* obj, ...);  // 14038cff0
 extern "C" void TESHavokUtilities_PopTemporaryMass(char* a1);  // 140405b00
-extern "C" void bhkRefObject_UnregisterCollisionListener(char* a1);  // 140405be0
-extern "C" bool TESHavokUtilities_IsNonSelfDamagingThrownObject(char* a1);  // 140405c30
+extern "C" void bhkRefObject_UnregisterCollisionListener(char* self);  // 140405be0
+extern "C" bool TESHavokUtilities_IsNonSelfDamagingThrownObject(char* self);  // 140405c30
 extern "C" float TESHavokUtilities_GetNonSelfDamagingThrownObjectSource(char* a1);  // 140405c60
-extern "C" NiNode* Actor_GetClosestBone(void* a1, float* a2, float* a3);  // 140697030
-extern "C" int Actor_GetDamageLocation(char* self, char* p2);  // 1406972a0
+extern "C" NiNode* Actor_GetClosestBone(void* self, float* startPos, float* dirIn);  // 140697030
+extern "C" int Actor_GetDamageLocation(char* self, char* candidate);  // 1406972a0
 extern "C" uint32_t DAT_14219e55c;
 extern "C" uint32_t DAT_143230774;
 extern "C" float DAT_1420ab3c0;
@@ -68,7 +68,7 @@ extern "C" Obj* DAT_143230778;
 extern "C" float DAT_141b5be00;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
 extern "C" BGSBodyPartData* Actor_GetBodyPartData(char* obj);  // 140671af0
-extern "C" float Actor_DifficultyLevelAdjustHealthModifier(void* p1, float p2, float p3);  // 1406892f0
+extern "C" float Actor_DifficultyLevelAdjustHealthModifier(void* self, float value, float delta);  // 1406892f0
 extern "C" void CombatFormulas_CheckDismemberOrExplode(void* self, void* p, unsigned n, int a, int b, bool c, char* d, bool* e);  // 140420060
 
 // sub_1407ef9e0  name: HitData::HitData  // src: LE_MAP (??0HitData@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)

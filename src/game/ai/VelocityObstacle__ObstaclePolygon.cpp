@@ -44,8 +44,8 @@ struct Vec3 {
     float x, y, z;
 };
 }
-extern "C" bool VelocityObstacle_Polygon_GetSide(void* a1, void* a2);
-extern "C" unsigned int VelocityObstacle_Polygon_CheckRay_47310(void* a1, const void* a2, const void* a3, char a4, void* out);
+extern "C" bool VelocityObstacle_Polygon_GetSide(void* self, void* point);
+extern "C" unsigned int VelocityObstacle_Polygon_CheckRay_47310(void* self, const void* segStart, const void* segEnd, char forwardOnly, void* out);
 // sub_1412482a0: returns 0 if this+0xA0 != 0, else calls sub_141247310 with a 2x-offset vector (bool 1).
 namespace {
 }

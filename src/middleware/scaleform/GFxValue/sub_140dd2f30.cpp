@@ -12,7 +12,7 @@ struct Struct_140dd2f30_self {
 static_assert(sizeof(Struct_140dd2f30_self) == 0xA8, "Struct_140dd2f30_self layout");
 }
 extern "C" GMemoryHeap* DAT_143275ae0;
-extern "C" __int64 GASObject_Finalize_GC(void* a1);  // 140d125c0
+extern "C" __int64 GASObject_Finalize_GC(void* self);  // 140d125c0
 
 extern "C" __int64 sub_140dd2f30(void* object /* src: GUESS (low) */) {
     Struct_140dd2f30_self* self = (Struct_140dd2f30_self*)object;

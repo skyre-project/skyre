@@ -15,7 +15,7 @@ struct IAllocatorFunctor {
 extern "C" char vtbl_1417e16e8[];
 
 extern "C" void** BSTSmartPointer_MenuItemData_Set(void** self, void* p);  // 14091c7c0
-extern "C" __int64 ClearList(char* a1);  // 14091f830
+extern "C" __int64 ClearList(char* self);  // 14091f830
 extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 

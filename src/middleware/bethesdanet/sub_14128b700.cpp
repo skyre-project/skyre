@@ -3,7 +3,7 @@
 // sub_14128b700: move-assign type-erased functor (inline-buffer clone via vtable slot 3, then release source)
 #include <windows.h>
 
-extern "C" long long* bnet_OwnedPointer_assign_8b860(long long* a1, long long* a2);  // 14128b860
+extern "C" long long* bnet_OwnedPointer_assign_8b860(long long* self, long long* other);  // 14128b860
 
 namespace {
 struct Tmp {
@@ -15,10 +15,10 @@ struct Tmp {
 };
 }
 
-extern "C" long long* sub_14128b700(long long* object /* src: GUESS (low) */, long long* a2) {
-    if (object != a2) {
-        long long* sourceCallable = *(long long**)a2;
-        if (sourceCallable && sourceCallable == a2 + 2) {
+extern "C" long long* sub_14128b700(long long* object /* src: GUESS (low) */, long long* other /* src: GUESS (medium) */) {
+    if (object != other) {
+        long long* sourceCallable = *(long long**)other;
+        if (sourceCallable && sourceCallable == other + 2) {
             {
                 Tmp t;
                 void** vt = *(void***)sourceCallable;
@@ -26,16 +26,16 @@ extern "C" long long* sub_14128b700(long long* object /* src: GUESS (low) */, lo
                     sourceCallable, t.f, object + 2, 0x60, -2);
                 bnet_OwnedPointer_assign_8b860(object, r);
             }
-            void (*function)(void*) = (void (*)(void*))a2[1];
-            a2[1] = 0;
-            void* count = (void*)a2[0];
-            a2[0] = 0;
+            void (*function)(void*) = (void (*)(void*))other[1];
+            other[1] = 0;
+            void* count = (void*)other[0];
+            other[0] = 0;
             if (function) {
                 function(count);
                 function(nullptr);
             }
         } else {
-            bnet_OwnedPointer_assign_8b860(object, a2);
+            bnet_OwnedPointer_assign_8b860(object, other);
         }
     }
     return object;

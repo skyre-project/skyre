@@ -4,15 +4,16 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 
-extern "C" void makeOBBUsingAxes(uint64_t a1, int a2, int a3, float* a4, __m128* a5, void* a6);  // 141115c60
+extern "C" void makeOBBUsingAxes(uint64_t vertices, int count, int stride, float* halfExtents, __m128* axes, void* center);  // 141115c60
 
 extern "C" float DAT_141b5be60;
 extern "C" float DAT_141b5be14;
 
-extern "C" float sub_141114f30(uint64_t a1, int a2, int a3, const __m128* a4) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" float sub_141114f30(uint64_t vertices /* src: GUESS (medium) */, int count /* src: GUESS (medium) */, int stride /* src: GUESS (medium) */, const __m128* a4) {
     __m128 v38_vec;
     __m128 v39;
-    __m128 v40[3];
+    __m128 axes[3];
 
     __m128 v4 = a4[0];
     __m128 v5 = a4[1];
@@ -28,7 +29,7 @@ extern "C" float sub_141114f30(uint64_t a1, int a2, int a3, const __m128* a4) {
     __m128 mask1 = _mm_cmpeq_ss(len_sq1, zero);
     __m128 nr1 = _mm_mul_ss(_mm_mul_ss(half, rsqrt1), _mm_sub_ss(three, _mm_mul_ss(_mm_mul_ss(len_sq1, rsqrt1), rsqrt1)));
     __m128 inv1 = _mm_andnot_ps(mask1, nr1);
-    v40[0] = _mm_mul_ps(v4, _mm_shuffle_ps(inv1, inv1, 0x00));
+    axes[0] = _mm_mul_ps(v4, _mm_shuffle_ps(inv1, inv1, 0x00));
 
     __m128 d = _mm_mul_ps(v5, v4);
     __m128 dot = _mm_add_ss(_mm_shuffle_ps(d, d, 0xAA), _mm_add_ss(_mm_shuffle_ps(d, d, 0x55), d));
@@ -41,7 +42,7 @@ extern "C" float sub_141114f30(uint64_t a1, int a2, int a3, const __m128* a4) {
     __m128 mask2 = _mm_cmpeq_ss(len_sq2, zero);
     __m128 nr2 = _mm_mul_ss(_mm_mul_ss(half, rsqrt2), _mm_sub_ss(three, _mm_mul_ss(_mm_mul_ss(len_sq2, rsqrt2), rsqrt2)));
     __m128 inv2 = _mm_andnot_ps(mask2, nr2);
-    v40[1] = _mm_mul_ps(v19, _mm_shuffle_ps(inv2, inv2, 0x00));
+    axes[1] = _mm_mul_ps(v19, _mm_shuffle_ps(inv2, inv2, 0x00));
 
     __m128 v29 = a4[1];
     __m128 c1 = _mm_mul_ps(_mm_shuffle_ps(v29, v29, 0xD2), _mm_shuffle_ps(v4, v4, 0xC9));
@@ -55,9 +56,9 @@ extern "C" float sub_141114f30(uint64_t a1, int a2, int a3, const __m128* a4) {
     __m128 mask3 = _mm_cmpeq_ss(len_sq3, zero);
     __m128 nr3 = _mm_mul_ss(_mm_mul_ss(half, rsqrt3), _mm_sub_ss(three, _mm_mul_ss(_mm_mul_ss(len_sq3, rsqrt3), rsqrt3)));
     __m128 inv3 = _mm_andnot_ps(mask3, nr3);
-    v40[2] = _mm_mul_ps(v30, _mm_shuffle_ps(inv3, inv3, 0x00));
+    axes[2] = _mm_mul_ps(v30, _mm_shuffle_ps(inv3, inv3, 0x00));
 
-    float* v38 = reinterpret_cast<float*>(&v38_vec);
-    makeOBBUsingAxes(a1, a2, a3, v38, v40, &v39);
-    return (v38[1] * v38[0]) * v38[2];
+    float* halfExtents = reinterpret_cast<float*>(&v38_vec);
+    makeOBBUsingAxes(vertices, count, stride, halfExtents, axes, &v39);
+    return (halfExtents[1] * halfExtents[0]) * halfExtents[2];
 }

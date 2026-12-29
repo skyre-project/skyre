@@ -5,9 +5,9 @@
 #include "global_names.h"  // global names
 
 extern "C" float DAT_1417ed698;
-extern "C" __int64 hkLineSegmentUtil_closestLineSegLineSeg(__m128* a1, __m128* a2, __m128* a3, __m128* a4, __m128* a5);  // 140c01870
-extern "C" void hkpGsk_reduceDimensionExtended(void* a1);  // 140c979e0
-extern "C" unsigned int hkCalculatePenetrationDepth(long long a1, long long a2, void* a3, float a4, long long a5, long long a6, long long a7, int a8, long long a9);  // 140cc4c40
+extern "C" __int64 hkLineSegmentUtil_closestLineSegLineSeg(__m128* startA, __m128* directionA, __m128* startB, __m128* directionB, __m128* result);  // 140c01870
+extern "C" void hkpGsk_reduceDimensionExtended(void* self);  // 140c979e0
+extern "C" unsigned int hkCalculatePenetrationDepth(long long shapeA, long long shapeB, void* transform, float tolerance, long long cacheA, long long cacheB, long long collisionOut, int a8, long long resultOut);  // 140cc4c40
 
 namespace {
 struct SimplexCache {
@@ -25,7 +25,7 @@ struct SimplexCache {
 };
 }  // namespace
 
-extern "C" void sub_140c97d30(SimplexCache* a1, long long a2, long long a3, __m128* a4) {
+extern "C" void sub_140c97d30(SimplexCache* a1, long long shapeA /* src: GUESS (medium) */, long long shapeB /* src: GUESS (medium) */, __m128* transform /* src: GUESS (medium) */) {
     int countB = a1->countB;
     int numVerts = 4;
 
@@ -79,9 +79,9 @@ extern "C" void sub_140c97d30(SimplexCache* a1, long long a2, long long a3, __m1
 
     __m128 outDir[3];
     if (hkCalculatePenetrationDepth(
-            a2,
-            a3,
-            a4,
+            shapeA,
+            shapeB,
+            transform,
             kFloat_0p0001,
             (long long)a1->vertsA,
             (long long)a1->vertsBLocal,
@@ -120,10 +120,10 @@ extern "C" void sub_140c97d30(SimplexCache* a1, long long a2, long long a3, __m1
             a1->vertsBLocal[0] = a1->vertsBLocal[cB - 1];
         }
 
-        __m128 col0 = a4[0];
-        __m128 col1 = a4[1];
-        __m128 col2 = a4[2];
-        __m128 col3 = a4[3];
+        __m128 col0 = transform[0];
+        __m128 col1 = transform[1];
+        __m128 col2 = transform[2];
+        __m128 col3 = transform[3];
         for (intptr_t i = a1->countB - 1; i >= 0; --i) {
             __m128 v = a1->vertsBLocal[i];
             __m128 x = _mm_mul_ps(_mm_shuffle_ps(v, v, 0x00), col0);

@@ -2,7 +2,7 @@
 // sub_14155ae90: forwards DAT_1432309d8 and DAT_1434868f0 to sub_141563fc0, clears DAT_1434868f0, returns its result.
 #include "global_names.h"  // global names
 struct BSShaderMaterial;
-extern "C" unsigned long BSShaderProperty_ReleaseMaterial(void* param_1, BSShaderMaterial* param_2, void* param_3, void* param_4);  // 141563fc0
+extern "C" unsigned long BSShaderProperty_ReleaseMaterial(void* table, BSShaderMaterial* handle, void* param_3, void* param_4);  // 141563fc0
 extern "C" long long DAT_1432309d8;
 extern "C" void* DAT_1434868f0;
 

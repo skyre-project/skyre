@@ -67,37 +67,37 @@ struct RayCastCollectorStack {
 };
 }  // namespace
 
-extern "C" void sub_14115bd20(void* object /* src: GUESS (low) */, Struct_14115bd20_a2* a2, char* a3, hkpFixedBufferRayHitCollector* rayHitCollector) {
+extern "C" void sub_14115bd20(void* object /* src: GUESS (low) */, Struct_14115bd20_a2* start /* src: GUESS (medium) */, char* a3, hkpFixedBufferRayHitCollector* rayHitCollector) {
     if (!object)
         return;
 
     RayCastCollectorStack collector;
-    void* unk30 = a2->unk30;
+    void* unk30 = start->unk30;
     collector.vftable_base = vtbl_141a98828;
     collector.vftable_0 = vtbl_141a98840;
     collector.vftable_1 = vtbl_141a98868;
     collector.vftable_2 = vtbl_141a98880;
-    uint32_t unk24 = a2->unk24;
+    uint32_t unk24 = start->unk24;
     collector.earlyOutHitFrac = kFloat_1_copy10;
     collector.hit = 0;
     collector.collidable0 = unk30;
     collector.collidable1 = unk30;
     collector.output = a3;
     collector.filterInfo = unk24;
-    collector.input1 = a2;
-    collector.input0 = a2;
+    collector.input1 = start;
+    collector.input0 = start;
 
     Struct_14115bd20_v7* copy = 0;
-    if (a2->unk20)
+    if (start->unk20)
         copy = (Struct_14115bd20_v7*)a3;
     if (copy)
         collector.shapeKeyPtr = &copy->unk20;
     else
         collector.shapeKeyPtr = 0;
 
-    if (a2->unk40) {
+    if (start->unk40) {
         if (rayHitCollector) {
-            rayHitCollector->capacity = a2->unk38;
+            rayHitCollector->capacity = start->unk38;
             *(uint32_t*)&rayHitCollector->earlyOutHitFraction = 0x3F800000;
             (*(void**)rayHitCollector) = vtbl_141a987e8;
             *(void**)&rayHitCollector->rayCastOutputBase = unk30;
@@ -114,5 +114,5 @@ extern "C" void sub_14115bd20(void* object /* src: GUESS (low) */, Struct_14115b
         collector.fixedCollector = 0;
     }
 
-    hkKdTree_castRayIterative(&object, object, a2, &a2->unk10, &collector.vftable_0);
+    hkKdTree_castRayIterative(&object, object, start, &start->unk10, &collector.vftable_0);
 }

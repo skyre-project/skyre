@@ -31,6 +31,7 @@ struct Tmp {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned int sub_140b60b40(ahkpWorld* self, hkpEntity* a2, ArrData* a3) {
     hkpSimulationIsland* v4 = a2->simulationIsland;
     unsigned int v8 = 0;
@@ -38,12 +39,12 @@ extern "C" unsigned int sub_140b60b40(ahkpWorld* self, hkpEntity* a2, ArrData* a
     if (a2->actions.size) {
         long long v9 = 0;
         do {
-            char* v10 = *(char**)((char*)a2->actions.data + v9);
+            char* action = *(char**)((char*)a2->actions.data + v9);
             Tmp t;
             t.a.data = (void**)t.buf;
             t.a.size = 0;
             t.a.cap = 0x80000010;
-            (*(void (**)(void*, void*))(*(char**)v10 + 0x20))(v10, &t.a);
+            (*(void (**)(void*, void*))(*(char**)action + 0x20))(action, &t.a);
             int v11 = 0;
             if (t.a.size <= 0)
                 goto L8;
@@ -60,9 +61,9 @@ extern "C" unsigned int sub_140b60b40(ahkpWorld* self, hkpEntity* a2, ArrData* a
         L8:
             if (a3->size == (a3->cap & 0x3fffffff))
                 hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, a3, 8);
-            a3->data[a3->size++] = v10;
-            hkReferencedObject_AddReference(v10);
-            hkpSimulationIsland_RemoveAction(v4, v10);
+            a3->data[a3->size++] = action;
+            hkReferencedObject_AddReference(action);
+            hkpSimulationIsland_RemoveAction(v4, action);
             *(char*)&v4->actionListCleanupNeeded &= 0xdf;
             *(char*)&v4->actionListCleanupNeeded |= 0x10;
             if (v4->dirtyListIndex == 0xFFFF) {

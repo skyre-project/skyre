@@ -107,11 +107,11 @@ struct EhGuard {
 extern "C" TESForm* TESForm_CreateDuplicateForm(TESForm* p, unsigned char a2, char* a3);  // 1401e51a0
 extern "C" long long crt_NiMalloc(long long id);  // 140eac790
 extern "C" void crt_NiFree(char* a);  // 140eaca30
-extern "C" void TESForm_LoadData(char* form, TESFile* rec, char* a3, unsigned short a4);  // 1401e37d0
+extern "C" void TESForm_LoadData(char* form, TESFile* rec, char* dst, unsigned short dstMax);  // 1401e37d0
 extern "C" void TESForm_LoadForm(char* a, char* b);  // 1401e6900
 extern "C" unsigned long long GetGlobal_18010();  // 140318010
-extern "C" long long BGSCameraPathManager_AddLoadedPath(char* a1, BGSCameraPath* a2);  // 140318020
-extern "C" void TESCondition_Load(void** a1, TESFile* a2);  // 1404a6870
+extern "C" long long BGSCameraPathManager_AddLoadedPath(char* self, BGSCameraPath* a2);  // 140318020
+extern "C" void TESCondition_Load(void** self, TESFile* apFile);  // 1404a6870
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(unsigned long long* out, unsigned long long size, unsigned long long align);  // 140cddf40
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(unsigned long long* pp);  // 140cddfd0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
@@ -161,7 +161,7 @@ extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" TESFile* TESForm_GetFile(TESForm* form, int n);  // 1401e5ae0
 extern "C" unsigned int TESForm_SetInitialized(char* a, char* b);  // 1401e60b0
 extern "C" void TESForm_AddCompileIndex(unsigned* hdr, TESFile* ctx);  // 1401e6d00
-extern "C" __int64 TESCondition_InitItem(void** a1, TESForm* a2);  // 1404a6940
+extern "C" __int64 TESCondition_InitItem(void** self, TESForm* apOwner);  // 1404a6940
 extern "C" char desc_1420db9f8[];
 extern "C" char desc_1420e6720[];
 extern "C" uint8_t DAT_1421a3788;

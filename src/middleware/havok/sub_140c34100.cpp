@@ -83,8 +83,8 @@ struct ArrData {
 };
 struct KeyStream;
 
-extern "C" void hkpCollidable_BoundingVolumeData_ctor(void* a1);  // 140b3b520
-extern "C" char* hkpListShape_ctor_3ffa0(char* a1, char* a2, int a3, int a4);  // 140b3ffa0
+extern "C" void hkpCollidable_BoundingVolumeData_ctor(void* self);  // 140b3b520
+extern "C" char* hkpListShape_ctor_3ffa0(char* self, char* shapeArray, int numShapes, int reference);  // 140b3ffa0
 extern "C" int32_t* hkpCollectionCollectionAgent3_process_midphase(void** a1, int32_t* a2, KeyStream* a3);  // 140c32bf0
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
 

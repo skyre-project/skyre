@@ -31,6 +31,7 @@ struct Rec {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned long long sub_140c67630(Struct_140c66710* self /* src: GUESS (medium) */, __m128i* a2, __m128i* object /* src: GUESS (low) */, int a4) {
     int copy = 0;
     int sum = 0;
@@ -55,11 +56,11 @@ extern "C" unsigned long long sub_140c67630(Struct_140c66710* self /* src: GUESS
     v17 = *a2;
     hkSerializeMultiMap_hkDataObject_Handle_Copier_PointerPatch_hkMap_removeKey(&self->unk10, &v17);
     __m128i saved = *object;
-    long long v13 = object->m128i_i64[1];
+    long long node = object->m128i_i64[1];
     v17 = saved;
     int isReferenced = 0;
-    if (*hkClass_hasVtable((char*)v13, (bool*)&hasVtable)) {
-        if (*hkClass_isSuperClass(hkReferencedObjectClass, (bool*)&isSubclass, (void*)v13))
+    if (*hkClass_hasVtable((char*)node, (bool*)&hasVtable)) {
+        if (*hkClass_isSuperClass(hkReferencedObjectClass, (bool*)&isSubclass, (void*)node))
             isReferenced = 1;
     }
     ((int*)&valuePair)[1] = a4;

@@ -165,7 +165,7 @@ extern "C" void BSTArrayBase_dtor_e0ca0(void* a);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_dtor();  // 140ce0f30
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* alloc, unsigned cap, unsigned arg);  // 140ce0a20
-extern "C" char* BSTArray_unsigned_int_ctor_ddb70(char* a1, char* a2);  // 1403ddb70
+extern "C" char* BSTArray_unsigned_int_ctor_ddb70(char* dst, char* srcArr);  // 1403ddb70
 namespace {
 struct TagScope {
     unsigned old;
@@ -189,7 +189,7 @@ extern "C" void** BSAutoLock_BSSpinLock_ctor(void** guard, volatile unsigned lon
 extern "C" void sub_14019d530(void* obj, void* ref);
 extern "C" IOManager* DAT_14331f570;
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
-extern "C" void sub_1403da3d0(char* a1);
+extern "C" void sub_1403da3d0(char* self);
 extern "C" char DAT_1417e16e8[];
 extern "C" char DAT_1417e1408[];
 namespace {

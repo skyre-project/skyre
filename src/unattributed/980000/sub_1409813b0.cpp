@@ -39,7 +39,7 @@ static_assert(sizeof(Struct_1409813b0_graph) == 0x38, "Struct_1409813b0_graph la
 
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
 extern "C" void Actor_HasPerk(void* a, BGSPerk* b);  // 14069f920
-extern "C" void PlayerCharacter_DoRemovePerk(PlayerCharacter* p1, void* p2, char p3);  // 14075bd70
+extern "C" void PlayerCharacter_DoRemovePerk(PlayerCharacter* self, void* form, char remove);  // 14075bd70
 extern "C" bool BSScatterTable_Insert_46780(void* self, unsigned long long* key, unsigned char* val);  // 140446780
 
 extern "C" PlayerCharacter* DAT_143230778;  // class: PlayerCharacter (te: singleton (methods retail calls on it + heap scan))

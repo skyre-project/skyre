@@ -2,7 +2,7 @@
 // sub_140e13550: Scaleform hash table insert with coalesced chaining
 #include <stdint.h>
 
-extern "C" void* GHashSetBase_void_SetRawCapacity(void** a1, void* a2, unsigned long long a3);  // 140e15110
+extern "C" void* GHashSetBase_void_SetRawCapacity(void** table, void* heapOwner, unsigned long long count);  // 140e15110
 
 namespace {
 struct Entry {
@@ -18,24 +18,24 @@ struct Table {
 };
 }  // namespace
 
-extern "C" uint64_t sub_140e13550(void** a1, void* a2, const unsigned long long* a3, uint64_t a4) {
-    Table* t = (Table*)*a1;
+extern "C" uint64_t sub_140e13550(void** table /* src: GUESS (medium) */, void* heapOwner /* src: GUESS (medium) */, const unsigned long long* a3, uint64_t hash /* src: GUESS (low) */) {
+    Table* t = (Table*)*table;
     uint64_t newCap;
     if (!t) {
         newCap = 8;
-        GHashSetBase_void_SetRawCapacity(a1, a2, newCap);
+        GHashSetBase_void_SetRawCapacity(table, heapOwner, newCap);
     } else {
         uint64_t mask = t->sizeMask;
         if (t->entryCount * 5 > mask * 4 + 4) {
             newCap = mask * 2 + 2;
-            GHashSetBase_void_SetRawCapacity(a1, a2, newCap);
+            GHashSetBase_void_SetRawCapacity(table, heapOwner, newCap);
         }
     }
 
-    t = (Table*)*a1;
-    uint64_t index = a4 & t->sizeMask;
+    t = (Table*)*table;
+    uint64_t index = hash & t->sizeMask;
     t->entryCount++;
-    t = (Table*)*a1;
+    t = (Table*)*table;
 
     Entry* e = &t->entries[index];
     uint64_t next = e->nextInChain;

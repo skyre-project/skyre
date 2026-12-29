@@ -23,8 +23,8 @@ extern "C" void* vtbl_1417e16e8;
 extern "C" char* DAT_14219ded8;
 
 extern "C" char* TESDataHandler_GetListFile(char* self, const char* name);  // 1401bd730
-extern "C" bool WritePluginsFile(void* a1, void* a2, void* a3, unsigned long long written_slot);  // 1401c0550
-extern "C" void ArchiveManager_OpenMasterArchives_c09c0(NameArray* a1, bool a2, void* unused_r8, void* unused_r9);  // 1401c09c0
+extern "C" bool WritePluginsFile(void* pluginList, void* a2, void* a3, unsigned long long written_slot);  // 1401c0550
+extern "C" void ArchiveManager_OpenMasterArchives_c09c0(NameArray* names, bool onlyStarred, void* unused_r8, void* unused_r9);  // 1401c09c0
 extern "C" unsigned long long TESFile_CheckMastersPresent(char* self);  // 1401cc4e0
 extern "C" unsigned int TESFile_SetChecked(char* a, char* b);  // 1401ce4e0
 extern "C" bool TESFile_GetChecked(char* a);  // 1401ce510

@@ -18,7 +18,7 @@ extern "C" void BSTArray_BSPathingGoal_BSTArrayHeapAllocator_dtor(void* p);  // 
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-extern "C" void CombatPath_BuildRequest(void* param_1, void* param_2, void* param_3, void* param_4);  // 1408da190
+extern "C" void CombatPath_BuildRequest(void* self, void* param_2, void* resolveFlags, void* resolveContext);  // 1408da190
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
 extern "C" MemoryManager DAT_14369a810;

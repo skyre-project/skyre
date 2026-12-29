@@ -29,13 +29,13 @@ extern "C" char vtbl_141b4ee28[];
 extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
-extern "C" BSCullingProcess* BSCullingProcess_ctor(BSCullingProcess* p, unsigned int a2);  // 140fed6e0
+extern "C" BSCullingProcess* BSCullingProcess_ctor(BSCullingProcess* p, unsigned int owner);  // 140fed6e0
 extern "C" void* NiPlane_ctor_f7430(void* v);  // 140ef7430
 extern "C" char DAT_141b4ee28[];
 extern "C" void BSCompoundFrustum_GetActivePlaneState(BSCompoundFrustum*, void*, unsigned);  // 140ff91e0
 extern "C" long long BSParabolicCullingProcess_ProcessObject(BSCullingProcess*, NiAVObject*, unsigned);  // 141586f50
 extern "C" long long BSCompoundFrustum_SetActivePlaneState(BSCompoundFrustum*, void*, unsigned);  // 140ff9230
-extern "C" void NiAVObject_Cull(NiAVObject* node /* src: GUESS (low) */, BSCullingProcess* visitor /* src: GUESS (low) */, unsigned int a3);  // 140ee0f30
+extern "C" void NiAVObject_Cull(NiAVObject* node /* src: GUESS (low) */, BSCullingProcess* visitor /* src: GUESS (low) */, unsigned int bucketIndex);  // 140ee0f30
 struct IAllocatorFunctor;
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" char* BSGraphics_GetThreadRenderContext();  // 141555990

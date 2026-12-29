@@ -35,7 +35,7 @@ extern "C" TESForm* BGSDefaultObjectManager_GetDefaultObject(int index);  // 140
 extern "C" void ActionInput_dtor_f3900(ActionInput* self);  // 1401f3900
 extern "C" void* ActionOutput_ctor(void* self);  // 14023fea0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(void* handle, void* out);  // 1402676c0
-extern "C" unsigned long long ActorMediator_DoAction(ActorMediator* param_1, void* param_2, unsigned long long param_3, BGSActionData* param_4);  // 1406dfbc0
+extern "C" unsigned long long ActorMediator_DoAction(ActorMediator* self, void* ref, unsigned long long param_3, BGSActionData* param_4);  // 1406dfbc0
 struct BSStringPool__Entry;
 extern "C" void AIProcess_SetMiddleHigh_SummonedCreature(char* a, char* b);  // 140727280
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100

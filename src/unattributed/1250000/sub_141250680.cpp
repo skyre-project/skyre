@@ -39,7 +39,7 @@ struct Struct_141250680_cur {
 static_assert(sizeof(Struct_141250680_cur) == 0x5008, "Struct_141250680_cur layout");
 }
 
-extern "C" void sub_141250870(Struct_141250680* a1, char a2);
+extern "C" void sub_141250870(Struct_141250680* a1, char releaseBlock);
 extern "C" void DeallocateFromScrapHeap(void* a, void* aw2);  // 140ce3f90
 
 namespace {

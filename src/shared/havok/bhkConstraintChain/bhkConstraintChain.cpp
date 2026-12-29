@@ -165,7 +165,7 @@ struct TagScope {
     }
 };
 }
-extern "C" __int64 bhkConstraint_RegisterStreamables(bhkConstraint* a1, __int64 a2);  // 141091700
+extern "C" __int64 bhkConstraint_RegisterStreamables(bhkConstraint* self, __int64 a2);  // 141091700
 extern "C" char DAT_141a8e490[];
 extern "C" int DAT_14333acc8;
 extern "C" void* bhkConstraint_dtor_91830(bhkConstraint* self);  // 141091830
@@ -202,10 +202,10 @@ struct TagScope_1410ed3a0 {
 };
 }
 extern "C" void* DAT_14325a898;
-extern "C" void* hkOstream_hkOstream_FromMemory(char* a1, void* a2, unsigned int a3, unsigned char a4);  // 140aaed20
+extern "C" void* hkOstream_hkOstream_FromMemory(char* self, void* stream, unsigned int cap, unsigned char flag);  // 140aaed20
 extern "C" void hkOstream_dtor_aeed0(void** self);  // 140aaeed0
 extern "C" void* hkOstream_write_char_const(char* self, const char* str);  // 140aaf000
-extern "C" __int64 bhkWorld_GetFixedhkpRigidBody(char* a1);  // 14104b6d0
+extern "C" __int64 bhkWorld_GetFixedhkpRigidBody(char* self);  // 14104b6d0
 extern "C" void bhkWorld_LockForWrite(char* a);  // 14104fce0
 extern "C" void bhkWorld_UnlockForWrite(char* a);  // 14104fd00
 namespace {

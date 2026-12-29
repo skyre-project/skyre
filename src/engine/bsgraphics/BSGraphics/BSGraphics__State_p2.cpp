@@ -61,7 +61,7 @@ struct Mat {
     __m128 r[4];
 };
 extern "C" Mat __vectorcall MatrixMultiply(Mat a, const float* b);  // 1404ae420
-extern "C" void BSGraphics_State_CalculateCameraViewProj(void* a1, void* a2, void* a3, void* a4, const void* a5, const void* a6, const void* a7, void* a8);  // 14101d400
+extern "C" void BSGraphics_State_CalculateCameraViewProj(void* unused, void* basisOut, void* projOut, void* resultOut, const void* axisZ, const void* axisY, const void* axisX, void* bounds);  // 14101d400
 extern "C" __m128 DAT_141b54650;
 extern "C" __m128 DAT_141b547d0;
 extern "C" __m128 DAT_141b54950;

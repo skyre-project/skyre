@@ -544,7 +544,7 @@ extern "C" void ExtraDataList_RemoveSayToInfoExtra(void* a);  // 14016edb0
 extern "C" void* sub_14016e0c0(BaseExtraList* self);
 extern "C" void DialogueItem_RunResult(void* a, int b, unsigned);  // 1405ec7b0
 extern "C" void BGSScene_SetCurrentActionComplete(void* a, void* b, int c);  // 1403a8980
-extern "C" void MenuTopicManager_SetLastSpeaker(char* self, char* a2);  // 1405f09d0
+extern "C" void MenuTopicManager_SetLastSpeaker(char* self, char* src);  // 1405f09d0
 extern "C" unsigned* CreateRefHandle(unsigned* outHandle, TESObjectREFR* refr);  // 14017e640
 extern "C" int BSSoundHandle_GetDuration(void* o);  // 140cc9990
 extern "C" bool BSSoundHandle_IsValid(void* o);  // 140cc9730
@@ -628,14 +628,14 @@ struct BipedPtr {
 };
 }
 extern "C" void ActionInput_dtor_f3900(void* self);  // 1401f3900
-extern "C" void* ActionInput_ctor(void* self, unsigned int a2, void* a3, void* a4, void* a5);  // 1401f3a20
+extern "C" void* ActionInput_ctor(void* self, unsigned int a2, void* refA, void* a4, void* refB);  // 1401f3a20
 extern "C" void* ActionOutput_ctor(void* self);  // 14023fea0
 extern "C" void TaskQueueInterface_QueueActorSetPosition(void* a, char* obj, float* v, float f, unsigned char c);  // 140668bd0
-extern "C" void Actor_SetHeading_740b0(void* self, float a2);  // 1406740b0
+extern "C" void Actor_SetHeading_740b0(void* self, float angle);  // 1406740b0
 extern "C" bool TaskQueueInterface_ShouldUseTaskQueue();  // 1406e49e0
 extern "C" bool TESActionData_Process(void* a);  // 14078db80
 extern "C" void BSFixedString_Release(void* self);  // 140eb1100
-extern "C" void NiMatrix3_FromEulerAnglesXYZ(float* out, float a2, float a3, float a4);  // 140ede280
+extern "C" void NiMatrix3_FromEulerAnglesXYZ(float* out, float angleX, float angleY, float angleZ);  // 140ede280
 extern "C" char vtbl_1418058c0[];
 extern "C" char vtbl_1418058f8[];
 extern "C" float DAT_141b5bdc4;
@@ -799,14 +799,14 @@ extern "C" TESForm* ExtraDataList_GetLevCreaOriginalBase(void* self);  // 140169
 extern "C" void InventoryEntryData_dtor(Owner* self);  // 140228110
 extern "C" char ItemChange_GetWorn(char* self);  // 140228d30
 extern "C" char* InventoryChanges_GetOwnerContainer(char* a);  // 1402310d0
-extern "C" char TESObjectACTI_GetCanInteract(TESForm* a1, char* a2);  // 14027a090
-extern "C" unsigned int TESObjectREFR_GetFirstFreeMarkerIndex(TESObjectREFR* param_1, Actor* param_2, char param_3);  // 1402ff700
+extern "C" char TESObjectACTI_GetCanInteract(TESForm* self, char* a2);  // 14027a090
+extern "C" unsigned int TESObjectREFR_GetFirstFreeMarkerIndex(TESObjectREFR* self, Actor* targetRef, char param_3);  // 1402ff700
 extern "C" void ObjectListItem_ctor(void* a);  // 1404511d0
 extern "C" char* ObjectListItem_dtor_50da0(char* a);  // 140450da0
 extern "C" unsigned int PackageTarget_GetTargType(char* a);  // 1404a5b10
 extern "C" TESForm* PackageTarget_GetTargObject(char* a);  // 1404a5b20
 extern "C" unsigned int PackageTarget_GetTargObjectType(char* a);  // 1404a5b40
-extern "C" bool Actor_CanChildUseObject(Actor* a1, TESObjectREFR* a2);  // 1406a03d0
+extern "C" bool Actor_CanChildUseObject(Actor* self, TESObjectREFR* refr);  // 1406a03d0
 extern "C" char* DAT_1431df300;
 extern "C" char vtbl_1418f9168[];
 extern "C" char vtbl_1417efb40[];
@@ -880,7 +880,7 @@ extern "C" unsigned long long Actor_GetCharController(char* a);  // 140675310
 extern "C" float Actor_GetHeight(void** self);  // 140685a30
 extern "C" void* NiPick_ctor(char* self, unsigned short cap, unsigned short w);  // 140f1f810
 extern "C" void NiPick_dtor(char* self);  // 140f1f8d0
-extern "C" unsigned long long NiPick_PickObjects(int* param_1, void* param_2, void* param_3, char param_4);  // 140f1f920
+extern "C" unsigned long long NiPick_PickObjects(int* self, void* param_2, void* param_3, char resetCount);  // 140f1f920
 extern "C" void sub_140f1fb50(char* self, char flag);
 extern "C" bool bhkCharacterController_CheckInsideOfObject(unsigned long long a);  // 1410663f0
 extern "C" float DAT_14185c194;
@@ -1004,7 +1004,7 @@ struct WorldLockGuard {
     }
 };
 }
-extern "C" float Actor_GetActorWidthOrRefDiameter(void* a1);  // 140685970
+extern "C" float Actor_GetActorWidthOrRefDiameter(void* self);  // 140685970
 extern "C" float NiPoint3_GetZAngleFromVector(float* v);  // 140edbdc0
 extern "C" char sub_14085bfa0(void* owner, int id, int* in, float* window);
 extern "C" void* Pathing_MakePathingLocation_d71a0(void* self, void* out, Actor* key);  // 1404d71a0
@@ -1072,7 +1072,7 @@ extern "C" float BGSExplosion_GetOuterRadius(const BGSExplosion* p);  // 1402612
 extern "C" TESForm* MagicItem_GetAVEffect(void* obj);  // 140150aa0
 extern "C" int TESShout_GetHighestVariation(void* obj);  // 140387e20
 extern "C" void CombatUtilities_CalculateItemRanges(Actor* self, char* form, float* outFloor, float* outClamp, char* extraForm);  // 14086aca0
-extern "C" void CombatPath_BuildRequest(long long* param_1, void* param_2, void* param_3, void* param_4);  // 1408da190
+extern "C" void CombatPath_BuildRequest(long long* self, void* param_2, void* resolveFlags, void* resolveContext);  // 1408da190
 extern "C" void CombatPath_SetSpeed_d95e0(void* self, int mode);  // 1408d95e0
 extern "C" char DAT_141969dd8[];
 extern "C" void BSPathingGoal_SetPointToFace(void* self, void* a, float f, bool b);  // 1411cb430
@@ -1114,7 +1114,7 @@ extern "C" void ExtraDataList_SetReferenceHandle(char* list, const RefHandle* ha
 extern "C" unsigned* ExtraDataList_GetContainerReferenceHandle(void* a, unsigned* out);  // 140164c80
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
 extern "C" bool TESContainer_ContainerCanHoldType(char type);  // 1401e0bf0
-extern "C" bool InventoryChanges_RemoveReference(long long** self, TESObjectREFR* obj, long long arg3, char flag);  // 140230cc0
+extern "C" bool InventoryChanges_RemoveReference(long long** self, TESObjectREFR* obj, long long forceMode, char flag);  // 140230cc0
 extern "C" long long TESObjectREFR_GetDisplayFullName(TESObjectREFR* p1, void* p2, void* p3, void* p4);  // 1402f08d0
 extern "C" void HUDMenu_ShowPlayerItemMessage(TESBoundObject* item, unsigned n, bool added, bool notify, const char* name);  // 140935d60
 extern "C" void SendUIMessage_SendInventoryUpdateMessage(char* a, void* b);  // 14098dea0
@@ -1199,9 +1199,9 @@ extern "C" char DAT_1419a8128[];
 namespace {
 struct Obj_140a5d370 {};
 }
-extern "C" DWORD TES_LockHavokUpdateMT(void* a1, char a2);  // 1401a1830
+extern "C" DWORD TES_LockHavokUpdateMT(void* self, char a2);  // 1401a1830
 extern "C" unsigned char TES_IsCellLoaded(long long, TESObjectCELL* obj, unsigned char flag);  // 1401a2200
-extern "C" unsigned Actor_WarpTo(long long* param_1, long long param_2, float param_3, float param_4, long long param_5, long long param_6, char param_7);  // 140677370
+extern "C" unsigned Actor_WarpTo(long long* self, long long pos, float heading, float param_4, long long destCell, long long destWorldspace, char param_7);  // 140677370
 extern "C" unsigned int PlayerCharacter_RequestPositionPlayer(char* a, char* b);  // 140743e50
 extern "C" void NiAVObject_Update(NiAVObject* self, void* arg);  // 140ee0930
 extern "C" void bhkNiCollisionObject_ResetSim(void* p1, unsigned char p2);  // 14106b550

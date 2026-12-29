@@ -14,24 +14,24 @@ struct Struct_140e251c0_a1 {
 static_assert(sizeof(Struct_140e251c0_a1) == 0x20, "Struct_140e251c0_a1 layout");
 }
 extern "C" GMemoryHeap* DAT_143275ae0;
-extern "C" unsigned long long sub_140e251c0(Struct_140e251c0_a1* a1) {
-    unsigned long long cnt = a1->unk08;
+extern "C" unsigned long long sub_140e251c0(Struct_140e251c0_a1* points /* src: GUESS (medium) */) {
+    unsigned long long cnt = points->unk08;
     if (cnt) {
-        void** p = (void**)a1->unk18 + (cnt - 1);
+        void** p = (void**)points->unk18 + (cnt - 1);
         do {
-            --a1->unk08;
+            --points->unk08;
             GMemoryHeap* obj = GMemory_pGlobalHeap;
             obj->vtbl->Free(obj, *p);
             p--;
-        } while (a1->unk08);
-        void* arr = (void*)a1->unk18;
-        a1->unk08 = 0xFFFFFFFFFFFFFFFFull;
+        } while (points->unk08);
+        void* arr = (void*)points->unk18;
+        points->unk08 = 0xFFFFFFFFFFFFFFFFull;
         GMemoryHeap* obj2 = GMemory_pGlobalHeap;
         obj2->vtbl->Free(obj2, arr);
     }
-    a1->unk10 = 0;
-    a1->unk08 = 0;
-    a1->unk00 = 0;
-    a1->unk18 = 0;
+    points->unk10 = 0;
+    points->unk08 = 0;
+    points->unk00 = 0;
+    points->unk18 = 0;
     return 0;
 }

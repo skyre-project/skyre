@@ -17,6 +17,7 @@ static_assert(sizeof(Struct_1412d94c0_v7) == 0xC, "Struct_1412d94c0_v7 layout");
 extern "C" void* (*DAT_143356368)(unsigned int);
 extern "C" void* bnet_Mods_PurchaseRequest_ctor_72fc0(void*, void*, void*, void*);  // 141372fc0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_1412d94c0(void** a1, void** priceIdPtr /* src: GUESS (medium) */, void* a3) {
     void* pair[2];
     void* v6 = g_bnet_ModDetails_dtor_pItem(0x23040);
@@ -28,8 +29,8 @@ extern "C" void* sub_1412d94c0(void** a1, void** priceIdPtr /* src: GUESS (mediu
         controlBlock = (Struct_1412d94c0_v7*)a1[1];
     }
     void* sessionObject = *a1;
-    void* v10 = *priceIdPtr;
+    void* priceId = *priceIdPtr;
     pair[1] = controlBlock;
     pair[0] = sessionObject;
-    return bnet_Mods_PurchaseRequest_ctor_72fc0(v6, pair, v10, a3);
+    return bnet_Mods_PurchaseRequest_ctor_72fc0(v6, pair, priceId, a3);
 }

@@ -407,16 +407,16 @@ extern "C" int DAT_1433d3e90;
 extern "C" unsigned int DAT_141b49710;
 extern "C" void BSShadowLight_ReturnShadowmaps(BSShadowLight* self);  // 14155c990
 extern "C" char BSTArrayBase_InitialReserve(void* sizeBlock, void*** functor, unsigned int n, unsigned int a);  // 140ce09f0
-extern "C" void BSCullingProcess_CullingContext_ctor(void* a1);  // 14152b6d0
+extern "C" void BSCullingProcess_CullingContext_ctor(void* self);  // 14152b6d0
 extern "C" char* sub_140ebb430(char* a, void* b);
 extern "C" void sub_140ebb440(char* a);
 extern "C" void BSJobs_JobList_AddJob(void* self, void* a, void* b, void* c);  // 140ebb070
 extern "C" void BSJobs_JobList_Submit(void* a, Struct_140ebb1b0* b, Opaque_140ebb1b0_c* c);
 extern "C" void TaskGroupHandle_Wait(void* a);  // 140ebb1d0
-extern "C" void* sub_14152bb50(char* a1);
+extern "C" void* sub_14152bb50(char* self);
 extern "C" void FlushAlphaGroupQueueJob(char* a);  // 14152bb40
-extern "C" void BSCullingProcess_Process_2b740(char* a1, int a2, unsigned int a3);  // 14152b740
-extern "C" void sub_14153af90(char* a1);
+extern "C" void BSCullingProcess_Process_2b740(char* self, int mode, unsigned int a3);  // 14152b740
+extern "C" void sub_14153af90(char* self);
 extern "C" void* vtbl_1417efb40[];
 extern "C" char* DAT_143436030;
 namespace {

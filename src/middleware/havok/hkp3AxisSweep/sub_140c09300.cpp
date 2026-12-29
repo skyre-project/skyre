@@ -136,7 +136,7 @@ extern "C" char DAT_1420bce00[];
 extern "C" char DAT_1420bce08[];
 
 extern "C" void hkp3AxisSweep_updateNodesAfterDelete_11390(void* a1, uint8_t* a2, int a3, const uint16_t* a4);  // 140c11390
-extern "C" long long sub_140c10f90(hkp3AxisSweep* a1, unsigned int a2);
+extern "C" long long sub_140c10f90(hkp3AxisSweep* self, unsigned int a2);
 extern "C" void hkp3AxisSweep_hkpBpAxis_remove(void* arr, int a, int b);  // 140c10a60
 extern "C" int hkArrayUtil_reserveMore(void***, ArrData*, int);  // 140aa3780
 extern "C" void hkArrayUtil_reserve(void***, ArrData*, int, int);  // 140aa36f0

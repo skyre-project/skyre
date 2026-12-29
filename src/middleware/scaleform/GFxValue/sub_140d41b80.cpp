@@ -90,11 +90,12 @@ static_assert(sizeof(Struct_140d41b80_v17) == 0x10, "Struct_140d41b80_v17 layout
 struct Obj;
 extern "C" char DAT_143275ae0[];
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
-extern "C" void GASFunctionRefBase_Assign(long long* p1, long long* p2);  // 140d16820
+extern "C" void GASFunctionRefBase_Assign(long long* p1, long long* other);  // 140d16820
 extern "C" void GHashSetBase_GPtr_GFxVideoProvider_add(long long* a, long long* b, long long** c, long long);  // 140d3d460
 extern "C" void GFxMovieRoot_InvokeAliasInfo_assign(long long* a, long long* b);  // 140d404f0
 extern "C" char GFxMovieRoot_InvokeAliasInfo_dtor(long long* p);  // 140d40430
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140d41b80(GFxMovieRoot* self, long long* alias /* src: GUESS (medium) */, unsigned int* pthisChar /* src: GUESS (medium) */, GASObject* pthisObj /* src: GUESS (medium) */, long long* func /* src: GUESS (medium) */) {
     long long* invokeAliases;
     Struct_140d41b80_obj* obj;
@@ -105,13 +106,13 @@ extern "C" char sub_140d41b80(GFxMovieRoot* self, long long* alias /* src: GUESS
     Struct_140d41b80_v18* entryNode;
     Struct_140d41b80_v19* foundEntry;
     Struct_140d41b80_v20* unk18;
-    long long* v23[2];
-    // retail stack record rsp+0x30..0x58: {v24 = {a4, a3} +0x0, v25 = GFxValue +0x10, v26 +0x20} as ONE object. The
-    // entry passed on as v24 is read whole: sub_140d404f0 copies its +0x10 value, sub_140d40430 reads +0x10/+0x18/+0x20.
+    long long* key[2];
+    // retail stack record rsp+0x30..0x58: {invokeAliasInfo = {a4, a3} +0x0, v25 = GFxValue +0x10, v26 +0x20} as ONE object. The
+    // entry passed on as invokeAliasInfo is read whole: sub_140d404f0 copies its +0x10 value, sub_140d40430 reads +0x10/+0x18/+0x20.
     // (fix 2026-10-27: the splitlocal_fix rewrite grouped only v25/v26 -- v25 is itself address-taken -- and moved them
-    // away from v24, which the old separate declarations had kept adjacent by luck -> crash in sub_140d40430.)
+    // away from invokeAliasInfo, which the old separate declarations had kept adjacent by luck -> crash in sub_140d40430.)
     alignas(16) unsigned char slf_v24[0x30];
-    long long(&v24)[2] = *reinterpret_cast<long long(*)[2]>(slf_v24 + 0x0);
+    long long(&invokeAliasInfo)[2] = *reinterpret_cast<long long(*)[2]>(slf_v24 + 0x0);
     long long(&functionHolder)[2] = *reinterpret_cast<long long(*)[2]>(slf_v24 + 0x10);
     char& functionFlags = *reinterpret_cast<char*>(slf_v24 + 0x20);
     if (self->pInvokeAliases == nullptr) {
@@ -123,14 +124,14 @@ extern "C" char sub_140d41b80(GFxMovieRoot* self, long long* alias /* src: GUESS
     functionHolder[0] = 0;
     functionHolder[1] = 0;
     if (pthisObj) pthisObj->RefCount = ((unsigned int)(*(int32_t*)&pthisObj->RefCount) + 1) & 0x8fffffff;
-    v24[0] = (long long)pthisObj;
+    invokeAliasInfo[0] = (long long)pthisObj;
     if (pthisChar) ++*pthisChar;
-    v24[1] = (long long)pthisChar;
+    invokeAliasInfo[1] = (long long)pthisChar;
     GASFunctionRefBase_Assign(functionHolder, func);
     invokeAliases = (long long*)self->pInvokeAliases;
     obj = (Struct_140d41b80_obj*)*alias;
-    v23[0] = alias;
-    v23[1] = v24;
+    key[0] = alias;
+    key[1] = invokeAliasInfo;
     aliasTable = (Struct_140d41b80_v12*)*invokeAliases;
     unk14 = obj->unk14;
     if (!aliasTable) goto L20;
@@ -154,10 +155,10 @@ extern "C" char sub_140d41b80(GFxMovieRoot* self, long long* alias /* src: GUESS
         unk18 = (Struct_140d41b80_v20*)foundEntry->unk18;
         if ((unk18->unk10)-- == 1) GASStringNode_ReleaseNode((Obj*)unk18);
         foundEntry->unk18 = (long long)obj;
-        GFxMovieRoot_InvokeAliasInfo_assign((long long*)&foundEntry->unk20, v24);
+        GFxMovieRoot_InvokeAliasInfo_assign((long long*)&foundEntry->unk20, invokeAliasInfo);
     } else {
     L20:
-        GHashSetBase_GPtr_GFxVideoProvider_add(invokeAliases, invokeAliases, v23, obj->unk14);
+        GHashSetBase_GPtr_GFxVideoProvider_add(invokeAliases, invokeAliases, key, obj->unk14);
     }
-    return GFxMovieRoot_InvokeAliasInfo_dtor(v24);
+    return GFxMovieRoot_InvokeAliasInfo_dtor(invokeAliasInfo);
 }

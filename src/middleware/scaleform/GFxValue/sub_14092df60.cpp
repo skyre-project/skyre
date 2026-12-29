@@ -23,10 +23,10 @@ extern "C" char DAT_141971bc8[];
 
 extern "C" unsigned int TESObjectREFR_GetRaceShieldBipedObject(char* a);  // 1402e5ba0
 extern "C" unsigned int Actor_GetCurrentVoiceState(char* a);  // 1406d9250
-extern "C" long long ActorEquipManager_ToggleEquipSpell(char* a1, char* a2, TESBoundObject* a3, char* a4);  // 1406dd410
-extern "C" unsigned long long ActorEquipManager_ToggleEquipShout(char* a1, char* a2, TESBoundObject* a3);  // 1406dd510
+extern "C" long long ActorEquipManager_ToggleEquipSpell(char* self, char* actor, TESBoundObject* a3, char* a4);  // 1406dd410
+extern "C" unsigned long long ActorEquipManager_ToggleEquipShout(char* self, char* a2, TESBoundObject* a3);  // 1406dd510
 extern "C" void ActorEquipManager_ToggleEquipItem(void* a, void* b, char* c, long long d, bool e);  // 1406dd100
-extern "C" void AIProcess_Update3DModel_Impl(long long param_1, long long* param_2);  // 1406f6720
+extern "C" void AIProcess_Update3DModel_Impl(long long self, long long* actor);  // 1406f6720
 extern "C" unsigned char BGSBipedObjectForm_FillsBipedSlot(char* a, unsigned int b);  // 1401d2170
 extern "C" void sub_1407416b0(void* a);
 extern "C" void SendUIMessage_SendInventoryUpdateMessage(char* a, void* b);  // 14098dea0

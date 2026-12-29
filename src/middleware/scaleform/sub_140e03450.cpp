@@ -2,7 +2,7 @@
 // sub_140e03450: Scaleform HashSetBase::add (4-byte key, 24-byte node)
 #include <stdint.h>
 
-extern "C" void* GHashSetBase_unsigned_int_setRawCapacity(unsigned long long* a1, long long a2, unsigned long long a3);  // 140e066a0
+extern "C" void* GHashSetBase_unsigned_int_setRawCapacity(unsigned long long* self, long long pheapAddr, unsigned long long newSize);  // 140e066a0
 
 namespace {
 struct Entry {

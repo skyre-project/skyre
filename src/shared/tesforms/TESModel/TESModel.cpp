@@ -205,10 +205,10 @@ struct TagScope_1401ead10 {
 extern "C" void TESFile_GetChunkData(void*, void*);  // 1401cdf30
 extern "C" void TESModel_LoadModelChildDataChunkIntoArrays_eaf50(void*, void*, void*, void*, TESFile*);  // 1401eaf50
 struct Holder;
-extern "C" void* TESModelDB_TESQueuedHandles_dtor_528e0(void* a1, char a2);  // 1401528e0
+extern "C" void* TESModelDB_TESQueuedHandles_dtor_528e0(void* self, char flags);  // 1401528e0
 extern "C" BGSAddonNode* TESDataHandler_GetAddonNode(Holder* self, unsigned int index);  // 1401ba9d0
 extern "C" void TESModelDB_TESQueuedHandles_AddRequest(void* self, void* obj, void* x);  // 1401d1790
-extern "C" unsigned long long TESModel_QueueTextures(char* a1, char* a2, int a3);  // 1401eb7e0
+extern "C" unsigned long long TESModel_QueueTextures(char* self, char* slot, int a3);  // 1401eb7e0
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" void QueuedFile_QueueMe(char* self);  // 140fc7a60
 extern "C" void* BSQueuedResourceCollectionBase_ctor_c8380(char* self, unsigned char prio, void* arg);  // 140fc8380

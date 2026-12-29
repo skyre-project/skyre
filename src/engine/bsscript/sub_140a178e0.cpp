@@ -16,7 +16,7 @@ struct Struct_140a178e0_loc {
 static_assert(sizeof(Struct_140a178e0_loc) == 0x50, "Struct_140a178e0_loc layout");
 }
 
-extern "C" BGSLocation* BGSLocation_FindLocationWithKeyword(BGSLocation* p1, const BGSKeyword* p2);  // 140299bd0
+extern "C" BGSLocation* BGSLocation_FindLocationWithKeyword(BGSLocation* head, const BGSKeyword* apKeyword);  // 140299bd0
 extern "C" bool BSTScatterTable_Insert_18370(void* a1, const void* a2, const void* a3, void* a4);  // 140a18370
 extern "C" long long BSScript_ClearEntries(void* a1);  // 140a18520
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0

@@ -116,7 +116,7 @@ extern "C" void hkpConstraintConstructionKit_restoreStrength(char* self);  // 14
 extern "C" void hkpConstraintConstructionKit_end(char* self);  // 140b8c710
 extern "C" void bhkWorld_Add_49ef0(char* self, char* obj);  // 141049ef0
 extern "C" bool bhkWorld_Remove_4aa10(char* self, char* item);  // 14104aa10
-extern "C" unsigned long long NiAVObject_SetCollisionFilterInfoRecursive(long long* param_1, unsigned int* param_2);  // 1410547e0
+extern "C" unsigned long long NiAVObject_SetCollisionFilterInfoRecursive(long long* self, unsigned int* tagBits);  // 1410547e0
 extern "C" void bhkRigidBody_RemoveActCon(bhkRigidBody* self, long long value);  // 141059170
 extern "C" void hkConstraintCinfo_SetData(char* a, char* b);  // 141091250
 extern "C" void hkBallAndSocketConstraintCinfo_CreateData(char* t);  // 1410b5d30

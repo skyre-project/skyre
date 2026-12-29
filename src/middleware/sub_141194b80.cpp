@@ -3,7 +3,7 @@
 #include "types/GHeapSegment.h"
 #include "types/Struct_141193720.h"
 extern "C" unsigned long long GHeapAllocEngine_calcDynaSize(Struct_141193720* self);  // 141195170
-extern "C" GHeapSegment* GHeapAllocEngine_allocSegmentBitSet_94a80(Struct_141193720* self, unsigned long long a2, unsigned long long a3, unsigned long long a4, char* a5);  // 141194a80
+extern "C" GHeapSegment* GHeapAllocEngine_allocSegmentBitSet_94a80(Struct_141193720* self, unsigned long long size, unsigned long long a3, unsigned long long a4, char* limHandlerOK);  // 141194a80
 
 extern "C" GHeapSegment* sub_141194b80(Struct_141193720* self, unsigned long long size, unsigned long long alignSize, char* limHandlerOK) {
     unsigned long long v = GHeapAllocEngine_calcDynaSize(self);

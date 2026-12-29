@@ -15,8 +15,8 @@ struct Struct_14117be40_p {
 static_assert(sizeof(Struct_14117be40_p) == 0x8C0, "Struct_14117be40_p layout");
 }
 extern "C" void GSysAllocWrapper_ctor(void*, void*);  // 14117bf10
-extern "C" void GHeapStarter_ctor(void* p, void* a1, long long, long long);  // 141190450
-extern "C" void GHeapBookkeeper_ctor(void* p, void* a1, long long);  // 1411928c0
+extern "C" void GHeapStarter_ctor(void* p, void* sysAlloc, long long, long long);  // 141190450
+extern "C" void GHeapBookkeeper_ctor(void* p, void* sysAlloc, long long);  // 1411928c0
 extern "C" void* GLock_ctor(void* cs, unsigned spin);  // 140d6eb10
 extern "C" void* DAT_1433408b0;
 extern "C" void* DAT_14333fdf0;

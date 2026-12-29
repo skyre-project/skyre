@@ -129,14 +129,14 @@ struct NiCamera;
 extern "C" int GetDepthStencilTarget_MAIN();  // 141015790
 extern "C" __int64 ImageSpaceManager_RenderEffect_ee060(ImageSpaceManager* self, unsigned index, unsigned value0, unsigned value1, ImageSpaceShaderParam* hookArg);  // 1414ee060
 extern "C" long long BSGraphics_Renderer_SubmitAccumulator(NiCamera* camera, BSShaderAccumulator* accumulator, unsigned int flags);  // 141515230
-extern "C" long long BSShaderAccumulator_RenderFirstPersonView_End(void* a1, bool a2);  // 1415212d0
+extern "C" long long BSShaderAccumulator_RenderFirstPersonView_End(void* self, bool forced);  // 1415212d0
 extern "C" unsigned int LocalMapCamera_RenderGridCells(void* a1, void* a2, unsigned int a3);  // 1402492f0
 extern "C" void LocalMapCamera_CullSceneChildren(void* a1, TESObjectCELL* a2);  // 140249690
-extern "C" void sub_14043f9e0(void* a1, unsigned int a2);
-extern "C" void BSGraphics_Renderer_SetClearColor(void* a1, float a2, float a3, float a4, float a5);  // 14100a3f0
+extern "C" void sub_14043f9e0(void* self, unsigned int activeIndex);
+extern "C" void BSGraphics_Renderer_SetClearColor(void* self, float a2, float a3, float a4, float a5);  // 14100a3f0
 extern "C" void BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(void* a1, int a2, unsigned int a3, unsigned int a4, char a5);  // 141015670
 extern "C" void BSShaderManager_SetRenderMode(unsigned int a1);  // 1414ec290
-extern "C" void BSCullingProcess_Process_2b740(void* a1, unsigned int a2, unsigned int a3);  // 14152b740
+extern "C" void BSCullingProcess_Process_2b740(void* self, unsigned int mode, unsigned int a3);  // 14152b740
 extern "C" float DAT_141b5be28;
 extern "C" uint8_t DAT_142079f48;
 extern "C" uint8_t DAT_1420d663c;
@@ -412,10 +412,10 @@ static_assert(sizeof(Struct_1410187b0_obj) == 0x140, "Struct_1410187b0_obj layou
 typedef uint64_t u64;
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" void NiBound_ComputeFromData(void* out, int n, void* p);  // 140efe640
-extern "C" void* BSGraphics_Renderer_CreateDynamicLineShape(void* a1, void* a2, int a3, unsigned long long a4, int a5, long long a6, int a7);  // 14100d270
-extern "C" unsigned long BSDynamicLines_Unlock(BSDynamicLines* a1);  // 141571490
-extern "C" unsigned long long BSGraphics_BuildVertexDescAndPackStreams(unsigned int a1, NiPoint3* a2, const char* a3, const char* a4, const void* a5, const void* a6, const void* a7, const void* a8, const void* a9, const void* a10, const void* a11, const void* a12, const void* a13, void* a14, void* a15, const void* a16, unsigned int a17, void* a18, unsigned int a19);  // 141015ca0
-extern "C" void* BSDynamicLines_ctor_71260(void* self, unsigned long long a2, unsigned int a3, int a4, unsigned int a5);  // 141571260
+extern "C" void* BSGraphics_Renderer_CreateDynamicLineShape(void* self, void* a2, int a3, unsigned long long a4, int a5, long long a6, int a7);  // 14100d270
+extern "C" unsigned long BSDynamicLines_Unlock(BSDynamicLines* self);  // 141571490
+extern "C" unsigned long long BSGraphics_BuildVertexDescAndPackStreams(unsigned int count, NiPoint3* pos, const char* firstTexCoords, const char* secondTexCoords, const void* norm, const void* tang, const void* bitangent, const void* clr, const void* weights, const void* boneIdx, const void* a11, const void* a12, const void* a13, void* dst, void* inoutSize, const void* idx, unsigned int flags, void* altDst, unsigned int altStride);  // 141015ca0
+extern "C" void* BSDynamicLines_ctor_71260(void* self, unsigned long long a2, unsigned int vertexCount, int lineCount, unsigned int vertexFlags);  // 141571260
 extern "C" char* LockAndGetBuffer_170(BSDynamicLines* self);  // 1415713c0
 // 1415713c0
 namespace {
@@ -466,14 +466,14 @@ extern "C" unsigned int DAT_143435c60;
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void NiTArray_SetSize(PtrArr16* a, unsigned newCap);  // 14150b8f0
 extern "C" void* ImageSpaceShaderParam_ctor(char* self);  // 14152ae10
-extern "C" void ImageSpaceShaderParam_SetPixelConstant_2b1b0(ImageSpaceShaderParam* self, unsigned int a2, void* a3, unsigned int a4);  // 14152b1b0
-extern "C" void sub_14152eeb0(NiAVObject* a1);
-extern "C" char sub_14152ff50(char* a1, char* a2, char* a3);
-extern "C" long long ImageSpaceEffect_SetEffectCount(char* a1, unsigned n);  // 141553df0
-extern "C" __int64 ImageSpaceEffect_SetEffect(char* a1, unsigned int a2, __int64 a3, ImageSpaceShaderParam* a4, unsigned int a5);  // 141554150
+extern "C" void ImageSpaceShaderParam_SetPixelConstant_2b1b0(ImageSpaceShaderParam* self, unsigned int index, void* src, unsigned int size);  // 14152b1b0
+extern "C" void sub_14152eeb0(NiAVObject* self);
+extern "C" char sub_14152ff50(char* a1, char* self, char* state);
+extern "C" long long ImageSpaceEffect_SetEffectCount(char* self, unsigned n);  // 141553df0
+extern "C" __int64 ImageSpaceEffect_SetEffect(char* self, unsigned int slot, __int64 a3, ImageSpaceShaderParam* a4, unsigned int a5);  // 141554150
 extern "C" unsigned long long ImageSpaceTexture_SetTextureDepthBuffer(void* self, unsigned a2);  // 141554f90
 extern "C" void sub_141555130(char* a, unsigned int b);
-extern "C" long long BSImagespaceShader_Render_64e30(ImageSpaceEffect* a1, BSTriShape* a2, ImageSpaceShaderParam* a3);  // 141564e30
+extern "C" long long BSImagespaceShader_Render_64e30(ImageSpaceEffect* self, BSTriShape* shape, ImageSpaceShaderParam* param);  // 141564e30
 // 141564e30
 namespace {
 
@@ -625,7 +625,7 @@ extern "C" long BSGraphics_Create3DTexture(void* a1, unsigned int slot, void* a3
 extern "C" void BSGraphics_DispatchVolumetricLightingCompute(void* a1, void* a2, unsigned int a3, unsigned int a4, unsigned int a5);  // 1415416a0
 extern "C" void BSGraphics_FillVolumetricLightingNoise(Struct_1415312d0* a1, long long a2, long long a3);  // 141532730
 extern "C" unsigned long long BSGraphics_VolumetricLightingUpdateConstants(void* a1, NiCamera* a2);  // 141531b30
-extern "C" long long BSGraphics_Renderer_SetComputeConstants(void* a1, const void* a2, unsigned int a3);  // 141010570
+extern "C" long long BSGraphics_Renderer_SetComputeConstants(void* self, const void* a2, unsigned int count);  // 141010570
 extern "C" void BSGraphics_Renderer_CSSetBufferUAV(void* self, unsigned int idx, void* p);  // 14100f6e0
 extern "C" void BSGraphics_UpdateCachedShaderConstant(void* self, unsigned int idx, int v);  // 14100f8b0
 extern "C" void BSGraphics_Renderer_SetCSTextureMode(void* self, unsigned int a, int b, int c);  // 14100f850
@@ -633,7 +633,7 @@ extern "C" void sub_14100f760(void* self, unsigned int idx, BSGraphicsMappedReso
 extern "C" void BSGraphics_Renderer_CSSetBufferSRV(void* self, unsigned int idx, void* v);  // 14100f7a0
 extern "C" void BSGraphics_State_SetShaderResourceSlot(BSGraphics__State* self, unsigned int idx, void* v);  // 14100f720
 extern "C" int BSGraphics_Renderer_CSSetStructuredBufferUAV(void* self, int idx, long long v);  // 14100f660
-extern "C" unsigned int BSGraphics_State_FlushDeferredState(char a1);  // 141010de0
+extern "C" unsigned int BSGraphics_State_FlushDeferredState(char keepOnly400);  // 141010de0
 // 141010de0
 namespace {
 typedef void (*VDraw)(char*, unsigned, unsigned, unsigned, unsigned);
@@ -703,8 +703,8 @@ struct BSImagespaceShaderISApplyVolumetricLighting;
 extern "C" unsigned int Return1_157a0();  // 1410157a0
 extern "C" int* BSGraphics_GetVolumetricLightingDefaults();  // 141530c50
 extern "C" float GetVLTemporalAccumulationFactor();  // 141530d70
-extern "C" long long BSImagespaceShader_Render_65090(void* a1, void* a2);  // 141565090
-extern "C" void sub_14158ac80(BSImagespaceShaderISApplyVolumetricLighting* a1, void* a2);
+extern "C" long long BSImagespaceShader_Render_65090(void* self, void* a2);  // 141565090
+extern "C" void sub_14158ac80(BSImagespaceShaderISApplyVolumetricLighting* self, void* a2);
 extern "C" bool DAT_143331f72;
 extern "C" unsigned long long DAT_143332b00;
 extern "C" unsigned long long DAT_1433346c8;
@@ -1384,7 +1384,7 @@ long long BSGraphics::CreateRenderTarget(char* rtTable /* src: GUESS (medium) */
 // sub_1410187b0  name: BSGraphics::CreateVertexBuffer  // src: GUESS (confidence: medium) (allocates 0x178-byte object, packs vertex data via scrap heap, locks and fills buffer)
 // sub_1410187b0: allocates and initializes a 0x178-byte geometry/vertex buffer object via scrap heap packing
 // static
-void* BSGraphics::CreateVertexBuffer(unsigned int flags /* src: GUESS (medium) */, int mode /* src: GUESS (low) */, long long srcData /* src: GUESS (low) */, unsigned int vertexCount /* src: GUESS (medium) */, float* verts /* src: GUESS (medium) */, long long a6, long long a7, long long a8, long long a9, long long a10, long long a11, long long a12, long long a13, long long a14, long long a15, long long a16) {
+void* BSGraphics::CreateVertexBuffer(unsigned int flags /* src: GUESS (medium) */, int mode /* src: GUESS (low) */, long long srcData /* src: GUESS (low) */, unsigned int vertexCount /* src: GUESS (medium) */, float* verts /* src: GUESS (medium) */, long long firstTexCoords /* src: GUESS (medium) */, long long secondTexCoords /* src: GUESS (medium) */, long long norm /* src: GUESS (medium) */, long long tang /* src: GUESS (medium) */, long long bitangent /* src: GUESS (medium) */, long long clr /* src: GUESS (medium) */, long long weights /* src: GUESS (medium) */, long long boneIdx /* src: GUESS (medium) */, long long a14, long long a15, long long a16) {
     SKD_FN(1410187b0);
     if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
@@ -1393,7 +1393,7 @@ void* BSGraphics::CreateVertexBuffer(unsigned int flags /* src: GUESS (medium) *
     unsigned int size = 0;  // src: GUESS (medium)
     float* pVerts = verts;  // src: GUESS (medium)
     unsigned long long desc = BSGraphics_BuildVertexDescAndPackStreams(
-        vertexCount, (NiPoint3*)pVerts, (const char*)a6, (const char*)a7, (const void*)a8, (const void*)a9, (const void*)a10, (const void*)a11, (const void*)a12, (const void*)a13, (const void*)a14, (const void*)a15, (const void*)a16,
+        vertexCount, (NiPoint3*)pVerts, (const char*)firstTexCoords, (const char*)secondTexCoords, (const void*)norm, (const void*)tang, (const void*)bitangent, (const void*)clr, (const void*)weights, (const void*)boneIdx, (const void*)a14, (const void*)a15, (const void*)a16,
         nullptr, &size, nullptr, flags, nullptr, 0);
 
     unsigned int elemSize = (unsigned int)(desc >> 2) & 0x3C;  // src: GUESS (low)
@@ -1406,7 +1406,7 @@ void* BSGraphics::CreateVertexBuffer(unsigned int flags /* src: GUESS (medium) *
         extra = nullptr;
 
     BSGraphics_BuildVertexDescAndPackStreams(
-        vertexCount, (NiPoint3*)pVerts, (const char*)a6, (const char*)a7, (const void*)a8, (const void*)a9, (const void*)a10, (const void*)a11, (const void*)a12, (const void*)a13, (const void*)a14, (const void*)a15, (const void*)a16,
+        vertexCount, (NiPoint3*)pVerts, (const char*)firstTexCoords, (const char*)secondTexCoords, (const void*)norm, (const void*)tang, (const void*)bitangent, (const void*)clr, (const void*)weights, (const void*)boneIdx, (const void*)a14, (const void*)a15, (const void*)a16,
         buf, &size, nullptr, flags, extra, elemSize);
 
     ((Struct_1410187b0_obj*)obj)->unk138 = BSGraphics_Renderer_CreateDynamicLineShape(BSGraphics_gRenderer, buf, size, desc, vertexCount, srcData, mode * 2);

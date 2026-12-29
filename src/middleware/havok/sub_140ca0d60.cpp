@@ -10,15 +10,15 @@ struct Pair {
 }
 
 extern "C" int64_t sub_140ca0d60(
-    const uint32_t* a1,
-    int a2,
-    const uint32_t* a3,
-    int a4,
+    const uint32_t* listA /* src: GUESS (low) */,
+    int countA /* src: GUESS (low) */,
+    const uint32_t* listB /* src: GUESS (low) */,
+    int countB /* src: GUESS (low) */,
     Pair* outPairs,
     int maxPairs,
     uint32_t* outSkipped) {
-    const uint32_t* pA = a1 + 6;
-    const uint32_t* pB = a3 + 6;
+    const uint32_t* pA = listA + 6;
+    const uint32_t* pB = listB + 6;
     *outSkipped = 0;
     Pair* end = outPairs + maxPairs;
     Pair* cur = outPairs;
@@ -82,9 +82,9 @@ extern "C" int64_t sub_140ca0d60(
                     q += 32;
                 } while (q[-9] < maxB0);
             }
-            --a4;
+            --countB;
             pB += 8;
-            if (a4 <= 0)
+            if (countB <= 0)
                 break;
         } else {
             uint32_t maxA0 = pA[-2];
@@ -142,9 +142,9 @@ extern "C" int64_t sub_140ca0d60(
                     q += 32;
                 } while (q[-9] < maxA0);
             }
-            --a2;
+            --countA;
             pA += 8;
-            if (a2 <= 0)
+            if (countA <= 0)
                 break;
         }
     }

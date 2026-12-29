@@ -35,8 +35,8 @@ extern "C" void sub_140c31000(char* a, char* b, char* c, char* d, unsigned long 
 extern "C" int32_t* hkpCollectionCollectionAgent3_process_midphase(void** a1, int32_t* a2, KeyStream* a3);  // 140c32bf0
 extern "C" unsigned int* hkpCollectionCollectionAgent3_process_postMidphase(void** a1, unsigned int* a2, void* a3, void* a4);  // 140c33050
 extern "C" char* hkpCollectionCollectionAgent3_process(const CollInput* a1, void* a2, char* a3, void* a4, void* a5);  // 140c33280
-extern "C" void hkpCollectionCollectionAgent3_updateFilter(char* a1, char* a2, long long* a3, long long* a4, long long a5, long long a6, long long a7);  // 140c337b0
-extern "C" long long hkpCollectionCollectionAgent3_calcStatistics(void* a1, void* a2, void* a3, void* a4);  // 140c33830
+extern "C" void hkpCollectionCollectionAgent3_updateFilter(char* a1, char* agentData, long long* bodyA, long long* bodyB, long long input, long long contactMgr, long long constraintOwner);  // 140c337b0
+extern "C" long long hkpCollectionCollectionAgent3_calcStatistics(void* a1, void* agentData, void* input, void* collector);  // 140c33830
 extern "C" void sub_140c33890(char* a, char* b, char* c);
 extern "C" void hkpAgent_WarpTime_338b0(void* a1, void* a2, float a3, float a4);  // 140c338b0
 

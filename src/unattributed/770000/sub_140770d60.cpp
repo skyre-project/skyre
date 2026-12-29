@@ -10,7 +10,7 @@
 struct Opaque_140770d60_item;
 
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0: BSAutoLock<BSSpinLock>::BSAutoLock
-extern "C" unsigned int BSTArray_Push_69cc0(void* a1, void* a2);  // 140769cc0
+extern "C" unsigned int BSTArray_Push_69cc0(void* array, void* value);  // 140769cc0
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 
 namespace {

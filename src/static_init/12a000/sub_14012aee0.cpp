@@ -6,6 +6,6 @@ extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int s
 extern "C" char DAT_14369ae88[];
 extern "C" char* DAT_14369ae78;
 
-extern "C" void sub_14012aee0(Opaque_14012aee0_a1* array /* src: GUESS (medium) */, int a2, int a3, int a4) {
-    BSTArrayBase_MoveItems(g_TESFileContainer_KillAll_BSTArrayBase, g_pEntry_3, a2, a3, a4, 8);
+extern "C" void sub_14012aee0(Opaque_14012aee0_a1* array /* src: GUESS (medium) */, int dstIdx /* src: GUESS (medium) */, int srcIdx /* src: GUESS (medium) */, int count /* src: GUESS (medium) */) {
+    BSTArrayBase_MoveItems(g_TESFileContainer_KillAll_BSTArrayBase, g_pEntry_3, dstIdx, srcIdx, count, 8);
 }

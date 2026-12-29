@@ -114,7 +114,7 @@ static_assert(sizeof(Struct_1413ae3c0_errorText) == 0x210, "Struct_1413ae3c0_err
 }  // namespace
 
 extern "C" long long sub_1413ae8e0(void* self, void* response);
-extern "C" long long bnet_ResultFromCoreError(int param_1, int param_2, unsigned long long param_3);  // 1413401a0
+extern "C" long long bnet_ResultFromCoreError(int status, int code, unsigned long long errorBody);  // 1413401a0
 extern "C" bool bnet_HttpResponse_HasError(const void* self);  // 1413e0e90
 extern "C" char* bnet_HttpResponse_GetJson(char* self);  // 1413e05f0
 extern "C" int FindJsonMemberDefault(const void* json, const char* name, const void** value);  // 1413e6bd0
@@ -124,7 +124,7 @@ extern "C" unsigned int bnet_Logger_GetCategoryLevel(unsigned int a);  // 14128c
 extern "C" bool bnet_Logger_GoesToReport(unsigned int a, unsigned int b);  // 14128c1a0
 extern "C" void bnet_Log_BDK_Internal(int level, const char* text, ...);  // 1412d7c70
 extern "C" void bnet_ReportLog_bdk_internal(int level, const char* text, ...);  // 1412d7cb0
-extern "C" void bnet_Account_ConvertInfoResult(char* a1, void* a2, uint64_t* a3, char* a4);  // 14142f3a0
+extern "C" void bnet_Account_ConvertInfoResult(char* a1, void* a2, uint64_t* a3, char* buf);  // 14142f3a0
 extern "C" void* bnet_Account_DeleteAccountInfoResponse_adba0(void* a1);  // 1413adba0
 
 extern "C" void* (*DAT_143356368)(unsigned long long size);  // bnet allocator

@@ -75,9 +75,9 @@ struct Struct_140fa0b70_node {
 };
 static_assert(sizeof(Struct_140fa0b70_node) == 0x18, "Struct_140fa0b70_node layout");
 }
-extern "C" void NiSingleInterpController_CopyMembers(NiSingleInterpController* a1, NiSingleInterpController* a2, void* a3);  // 140f62de0
+extern "C" void NiSingleInterpController_CopyMembers(NiSingleInterpController* self, NiSingleInterpController* pkDest, void* a3);  // 140f62de0
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0
-extern "C" void* NiStream_LoadCStringAsFixedString(NiStream* a1, void* a2);  // 140ee4af0
+extern "C" void* NiStream_LoadCStringAsFixedString(NiStream* self, void* fixedStrOut);  // 140ee4af0
 struct BSStringPool__Entry;
 extern "C" char DAT_141a60568[];
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100

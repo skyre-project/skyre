@@ -39,7 +39,7 @@
 #include "types/BGSSaveGameBuffer.h"
 #include "types/CombatState.h"
 extern "C" void CombatManager_AddLocalActor(char* self, TESObjectREFR* obj);  // 140853180
-extern "C" void SpectatorPackage_AddThreatFromActorToCombatTarget(char* self, Actor* a2);  // 1407c1530
+extern "C" void SpectatorPackage_AddThreatFromActorToCombatTarget(char* self, Actor* actor);  // 1407c1530
 namespace {
 // Struct_140851200_base_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140851200_base_2 {
@@ -183,9 +183,9 @@ struct IAllocatorFunctor {
     void* alloc;
 };
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
-extern "C" void Actor_UpdateLowMovement(void* a1, float a2);  // 14067be00
-extern "C" unsigned char Actor_IsPathing(void* a1);  // 1406a6980
-extern "C" __int64 sub_1408547e0(int* a1);
+extern "C" void Actor_UpdateLowMovement(void* self, float deltaTime);  // 14067be00
+extern "C" unsigned char Actor_IsPathing(void* self);  // 1406a6980
+extern "C" __int64 sub_1408547e0(int* rec);
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" char vtbl_1417e1408[];
@@ -273,7 +273,7 @@ struct Struct_140852560_owner_el {
 };
 static_assert(sizeof(Struct_140852560_owner_el) == 0xC, "Struct_140852560_owner_el layout");
 }
-extern "C" bool Actor_GetShouldHelp(Actor* a1, Actor* a2);  // 14068c6b0
+extern "C" bool Actor_GetShouldHelp(Actor* viewer, Actor* target);  // 14068c6b0
 // 14068c6b0
 namespace {
 
@@ -291,7 +291,7 @@ struct RefGuard_140852560 {
 
 }
 struct NiTPrimitiveArray;
-extern "C" bool CombatManager_GetWanttoHelpGroup(NiTPrimitiveArray* a1, Actor* a2, Actor* a3);  // 140852560
+extern "C" bool CombatManager_GetWanttoHelpGroup(NiTPrimitiveArray* self, Actor* actor, Actor* groupOwner);  // 140852560
 // 140852560
 namespace {
 struct RefGuard_140852730 {
@@ -371,9 +371,9 @@ extern "C" unsigned Actor_RequestDetectionLevel(char* self, Actor* b, int c);  /
 extern "C" float Actor_CalculateCombatStrength(char* self, float x);  // 1406c9130
 extern "C" bool CombatGroup_IsTarget_18c50(char* self, void* key);  // 140818c50
 extern "C" bool CombatGroup_GetTargetLost(Struct_14081b810* self, char* obj);  // 14081a790
-extern "C" __int64 CombatGroup_FindFirstRefInRadius(Struct_14081b810* a1, char* a2, float a3);
+extern "C" __int64 CombatGroup_FindFirstRefInRadius(Struct_14081b810* self, char* player, float radius);
 extern "C" unsigned char CombatGroup_IsFleeing(char* a);  // 14081d000
-extern "C" float CombatGroup_GetMemberCombatStrength(char* a1, char* a2);  // 14081f830
+extern "C" float CombatGroup_GetMemberCombatStrength(char* self, char* target);  // 14081f830
 extern "C" float DAT_1417e2820;
 extern "C" float DAT_1417f4248;
 extern "C" float DAT_1420a5078;
@@ -413,7 +413,7 @@ static_assert(sizeof(Struct_140853270_tbl) == 0x30, "Struct_140853270_tbl layout
 }
 extern "C" void BSReadWriteLock_LockForWrite(void* lock);  // 140ce32d0
 extern "C" void BSReadWriteLock_UnlockForWrite(void* lock);  // 140ce3520
-extern "C" unsigned int* BSPointerHandleManager_GetHandle(void* a1, TESObjectREFR* a2);  // 14017e4b0
+extern "C" unsigned int* BSPointerHandleManager_GetHandle(void* outHandle, TESObjectREFR* ref);  // 14017e4b0
 extern "C" void BSCRC32_CRC_4Bytes(void* out, unsigned long long key);  // 140ce2570
 extern "C" __declspec(dllimport) int* _errno(void);
 extern "C" __declspec(dllimport) void _invalid_parameter_noinfo(void);
@@ -529,16 +529,16 @@ static_assert(sizeof(Struct_140853c70_p) == 0x28, "Struct_140853c70_p layout");
 struct Opaque_140853c70_nullVal;
 struct Map;
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
-extern "C" void* BSScrapArray_dtor_ba3b0(void* a1);  // 1406ba3b0
-extern "C" __int64 BSScrapArray_dtor_ba450(char* a1);  // 1406ba450
+extern "C" void* BSScrapArray_dtor_ba3b0(void* self);  // 1406ba3b0
+extern "C" __int64 BSScrapArray_dtor_ba450(char* self);  // 1406ba450
 extern "C" void* BSScrapArray_dtor_ba500(char* a1);  // 1406ba500
-extern "C" __int64 BSTScatterTableBase_dtor(char* a1);  // 1406ba980
+extern "C" __int64 BSTScatterTableBase_dtor(char* container);  // 1406ba980
 extern "C" void AITimer_LoadGame(float* self, BGSLoadGameBuffer* stream);  // 140736f20
-extern "C" void AITimeStamp_LoadGame(float* a1, BGSLoadGameBuffer* a2);  // 140736ff0
+extern "C" void AITimeStamp_LoadGame(float* self, BGSLoadGameBuffer* apLoadGameBuffer);  // 140736ff0
 extern "C" void* CombatGroup_ctor(void* self, int id);  // 1408180a0
 extern "C" void CombatGroup_LoadGame(void* self, BGSLoadGameBuffer* stream);  // 1408201b0
 extern "C" bool BSTScatterTable_int_T_insert_or_assign(Map* m, const int* key, void* const* val);  // 140854650
-extern "C" void CombatThreatMap_LoadGame(char* a1, BGSLoadGameBuffer* a2);  // 140864f00
+extern "C" void CombatThreatMap_LoadGame(char* self, BGSLoadGameBuffer* a2);  // 140864f00
 extern "C" long long crt_NiMalloc(long long id);  // 140eac790
 extern "C" void* RTDynamicCast_a97da(void* ptr, long offset, void* fromType, void* toType, int isRef);  // 1415a97da
 extern "C" char DAT_1420b6e20[];
@@ -848,9 +848,9 @@ static_assert(sizeof(Struct_140853970_record) == 0x68, "Struct_140853970_record 
 extern "C" unsigned DAT_14369a278;
 extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer* self, const void* src, unsigned n, unsigned m, unsigned z);  // 140639f00
 extern "C" void BGSSaveGameBuffer_WriteVariableSizedInt(BGSSaveGameBuffer* self, unsigned long long v, unsigned long long off, void* a4);  // 140639de0
-extern "C" void CombatThreatMap_SaveGame(void* a1, BGSSaveGameBuffer* a2, void* a3, void* a4);  // 140864dd0
+extern "C" void CombatThreatMap_SaveGame(void* self, BGSSaveGameBuffer* saveBuf, void* a3, void* a4);  // 140864dd0
 extern "C" unsigned long long BGSSaveGameBuffer_SaveFormID_39b00(BGSSaveGameBuffer* self, void* other, unsigned z);  // 140639b00
-extern "C" void AITimeStamp_SaveGame(float* a1, BGSSaveGameBuffer* a2);  // 140736f90
+extern "C" void AITimeStamp_SaveGame(float* self, BGSSaveGameBuffer* buf);  // 140736f90
 extern "C" void AITimer_SaveGame(float* self, BGSSaveGameBuffer* stream);  // 140736e90
 extern "C" void CombatGroup_SaveGame(void* entry, BGSSaveGameBuffer* buf, void* a3, void* a4);  // 14081fac0
 // 14081fac0

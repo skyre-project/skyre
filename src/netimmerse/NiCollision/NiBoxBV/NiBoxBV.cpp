@@ -12,7 +12,7 @@
 #include <intrin.h>
 extern "C" void NiBoundingVolume_LoadBinary();  // 140f25b30
 extern "C" void NiBox_LoadBinary(void* a, NiStream* b);  // 140f43540
-extern "C" void NiBox_SaveBinary(long long a1, NiStream* a2);  // 140f435d0
+extern "C" void NiBox_SaveBinary(long long self, NiStream* stream);  // 140f435d0
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" char DAT_141a50e70[];

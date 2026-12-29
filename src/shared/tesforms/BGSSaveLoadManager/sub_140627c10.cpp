@@ -51,7 +51,7 @@ extern "C" void BGSSaveLoadFileEntry_PopulateFileEntryData(BGSSaveLoadFileEntry*
 extern "C" void BGSSaveLoadManager_DestroyMembers(void*);  // 140614570
 extern "C" void RevertUIFromBadSave();  // 140627b20
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
-extern "C" unsigned char MessageBoxMenu_Create_625f0(long long param_1, long long param_2, unsigned char param_3, unsigned param_4, unsigned param_5, long long param_6, ...);  // 1409625f0
+extern "C" unsigned char MessageBoxMenu_Create_625f0(long long self, long long callback, unsigned char isBlocking, unsigned messageType, unsigned messageCode, long long buttonList, ...);  // 1409625f0
 extern "C" __declspec(dllimport) int strcpy_s(char*, unsigned long long, const char*);
 extern "C" char DAT_141b58020[];
 extern "C" char DAT_1420b5560[];

@@ -145,12 +145,12 @@ extern "C" TES* DAT_1432303b8;
 extern "C" unsigned int DAT_14320358c;
 extern "C" unsigned int DAT_143203590;
 extern "C" unsigned BGSBtoDB_Request(long long* a1, char* a2, int a3, short a4, short a5);  // 140504da0
-extern "C" bool BGSTerrainNode_UpdateTerrain(Struct_140517800* a1, void* a2, bool a3, bool a4);  // 140517da0
-extern "C" bool BGSTerrainNode_UpdateBlocks(Struct_140517800* a1, void* a2, bool a3, bool a4, bool a5, bool a6);  // 140518070
-extern "C" bool BGSTerrainNode_UpdateTrees(char* a1, void* a2, bool a3, bool a4);  // 1405183c0
-extern "C" void BGSTerrainNode_UpdateBlockVisibility(Struct_140517800* a1);  // 140518fa0
-extern "C" char BGSTerrainNode_CheckNodeVisible(char* a1, TESObjectCELL* a2, char a3);  // 140519e30
-extern "C" void QueuedHandleSmartPtr_Assign_1a180(void* a1, void* a2);  // 14051a180
+extern "C" bool BGSTerrainNode_UpdateTerrain(Struct_140517800* self, void* aViewPosition, bool abNodeVisibleStrict, bool abNodeVisibleLoose);  // 140517da0
+extern "C" bool BGSTerrainNode_UpdateBlocks(Struct_140517800* self, void* a2, bool a3, bool a4, bool a5, bool a6);  // 140518070
+extern "C" bool BGSTerrainNode_UpdateTrees(char* self, void* aViewPosition, bool abNodeVisibleStrict, bool abNodeVisibleLoose);  // 1405183c0
+extern "C" void BGSTerrainNode_UpdateBlockVisibility(Struct_140517800* self);  // 140518fa0
+extern "C" char BGSTerrainNode_CheckNodeVisible(char* self, TESObjectCELL* cell, char a3);  // 140519e30
+extern "C" void QueuedHandleSmartPtr_Assign_1a180(void* dstSlot, void* srcSlot);  // 14051a180
 // QueuedHandleSmartPtr_Assign_14051a180
 namespace {
 struct TagScope {
@@ -191,10 +191,10 @@ extern "C" char* DAT_143203350;
 extern "C" float DAT_143203580;
 extern "C" float DAT_143203594;
 extern "C" unsigned int BGSBtrDB_Request(void** a1, void** a2, int a3, unsigned short a4, short a5);  // 1405108c0
-extern "C" void BGSTerrainNode_UnloadData(Struct_140517800* a1, unsigned int a2);  // 1405186a0
-extern "C" unsigned long long BGSTerrainNode_UpdateWaterVisibility(Struct_140517800* a1, NiNode* a2);  // 140518d40
-extern "C" void QueuedHandleSmartPtr_Assign_1a3f0(Struct_1405108c0* a1, void* a2);  // 14051a3f0
-extern "C" float BGSTerrainNode_GetRangeSq(Struct_140517800* a1, float* a2);  // 14051a6e0
+extern "C" void BGSTerrainNode_UnloadData(Struct_140517800* self, unsigned int aeDataToUnload);  // 1405186a0
+extern "C" unsigned long long BGSTerrainNode_UpdateWaterVisibility(Struct_140517800* self, NiNode* node);  // 140518d40
+extern "C" void QueuedHandleSmartPtr_Assign_1a3f0(Struct_1405108c0* dst, void* srcSlot);  // 14051a3f0
+extern "C" float BGSTerrainNode_GetRangeSq(Struct_140517800* self, float* point);  // 14051a6e0
 extern "C" unsigned char BGSTerrainUpdateManager_RequestExistence(char* a, char* b, char* c);  // 14051b540
 namespace {
 struct TagScope_140517da0 {
@@ -236,8 +236,8 @@ struct TagScope_140518070 {
 }
 extern "C" void BGSDistantTreeBlock_Detach_Thunk(char* obj);  // 14050b540
 extern "C" void BSResourceDeferredQueue_Flush(char* self, unsigned char flag);  // 14050e550
-extern "C" void BGSDistantTreeBlock_UpdateTreeVisibility(char* a1);  // 14050bc80
-extern "C" long long BGSDistantTreeBlock_UpdateShaderProperties(char* a1);  // 14050bc00
+extern "C" void BGSDistantTreeBlock_UpdateTreeVisibility(char* self);  // 14050bc80
+extern "C" long long BGSDistantTreeBlock_UpdateShaderProperties(char* self);  // 14050bc00
 extern "C" long long BGSBttDB_Request(void* a1, char* a2, int a3, unsigned short a4, short a5);  // 14050aab0
 extern "C" void sub_14051a7e0(char* old);
 extern "C" float DAT_14320357c;
@@ -326,7 +326,7 @@ struct Struct_140518ad0_self {
 };
 static_assert(sizeof(Struct_140518ad0_self) == 0x48, "Struct_140518ad0_self layout");
 }
-extern "C" bool BGSTerrainNode_GetPointIsInNode(char* a1, float* a2);  // 140518a30
+extern "C" bool BGSTerrainNode_GetPointIsInNode(char* self, float* point);  // 140518a30
 extern "C" long long BGSTerrainNode_GetChunkForPoint(Struct_140518ad0_self* self, float* aPoint, unsigned char abMapChunk);
 namespace {
 // Struct_140518bb0_vtable: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -355,8 +355,8 @@ struct Struct_140518fa0_unk160_el {
 };
 static_assert(sizeof(Struct_140518fa0_unk160_el) == 0x14, "Struct_140518fa0_unk160_el layout");
 }
-extern "C" bool TESWorldSpace_IsGridCellLoaded(void* a1, int a2, int a3);  // 140291cf0
-extern "C" bool TESObjectCELL_QCanHideLOD(TESObjectCELL* a1);  // 1402c5ce0
+extern "C" bool TESWorldSpace_IsGridCellLoaded(void* a1, int gridX, int gridY);  // 140291cf0
+extern "C" bool TESObjectCELL_QCanHideLOD(TESObjectCELL* self);  // 1402c5ce0
 extern "C" unsigned int GetNumSegments(char* a);  // 14051a6c0
 extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned long long key);  // 140ce2570
 extern "C" void BSReadWriteLock_LockForRead(unsigned* lock);  // 140ce3250
@@ -365,7 +365,7 @@ extern "C" void BSSubIndexTriShape_ResetSegmentTable(char* a);  // 140ff6780
 extern "C" void BSSubIndexTriShape_UpdateSegmentActiveFlag(char* a, unsigned int b);  // 140ff6800
 extern "C" void sub_140ff6830(char* a, char* b);
 extern "C" void sub_140ff6850(char* a);
-extern "C" BSDistantObjectLargeRefExtraData* BSSubIndexTriShape_GetDistantObjectLargeRefExtraData(char* a1);  // 140ff6da0
+extern "C" BSDistantObjectLargeRefExtraData* BSSubIndexTriShape_GetDistantObjectLargeRefExtraData(char* self);  // 140ff6da0
 extern "C" unsigned int DAT_1431df4d0[];
 extern "C" __declspec(thread) unsigned char tls_flag_5d8;
 namespace {
@@ -524,7 +524,7 @@ struct Struct_140519810_slot3 {
 static_assert(sizeof(Struct_140519810_slot3) == 0x10, "Struct_140519810_slot3 layout");
 }
 extern "C" void sub_14050bf50(char* a, unsigned char b);
-extern "C" long long BGSTerrainNode_Show(BGSTerrainNode*, unsigned char a2);  // 140519810
+extern "C" long long BGSTerrainNode_Show(BGSTerrainNode*, unsigned char flag);  // 140519810
 namespace {
 // Struct_1405175a0_children: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405175a0_children {

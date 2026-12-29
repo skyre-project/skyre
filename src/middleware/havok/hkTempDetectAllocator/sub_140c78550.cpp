@@ -35,19 +35,19 @@ struct Val24 {
 };
 }
 
-extern "C" __int64 hkMapBase_int_resizeTable(void* a1, void* a2, int a3);  // 140c78d10
+extern "C" __int64 hkMapBase_int_resizeTable(void* self, void* allocator, int wantedSlots);  // 140c78d10
 
 struct Opaque_140c78550_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" uint32_t sub_140c78550(Struct_140c78550_a1* a1, Opaque_140c78550_a2* a2, uint32_t a3, const Val24* a4) {
-    int count = a1->unk08 & 0x7FFFFFFF;
-    int mask = a1->unk0C;
+extern "C" uint32_t sub_140c78550(Struct_140c78550_a1* map /* src: GUESS (low) */, Opaque_140c78550_a2* allocator /* src: GUESS (medium) */, uint32_t a3, const Val24* key /* src: GUESS (low) */) {
+    int count = map->unk08 & 0x7FFFFFFF;
+    int mask = map->unk0C;
     if (count * 2 > mask) {
-        hkMapBase_int_resizeTable(a1, a2, mask * 2 + 2);
+        hkMapBase_int_resizeTable(map, allocator, mask * 2 + 2);
     }
 
-    uint32_t curMask = a1->unk0C;
+    uint32_t curMask = map->unk0C;
     uint32_t isNew = 1;
-    char* data = (char*)a1->unk00;
+    char* data = (char*)map->unk00;
     uint32_t idx = (a3 * 0x9E3779B1u) & curMask;
     uint32_t* slot = (uint32_t*)&((Struct_140c78550_data_el*)data)[(uint64_t)idx];
 
@@ -62,9 +62,9 @@ extern "C" uint32_t sub_140c78550(Struct_140c78550_a1* a1, Opaque_140c78550_a2* 
     }
 
 insert:
-    *(uint32_t*)&a1->unk08 += isNew;
+    *(uint32_t*)&map->unk08 += isNew;
     uint64_t byteOff = (uint64_t)idx << 5;
     *(uint32_t*)(data + byteOff) = a3;
-    *(Val24*)&((Struct_140c78550_unk00*)((char*)a1->unk00 + byteOff))->unk08[0] = *a4;
+    *(Val24*)&((Struct_140c78550_unk00*)((char*)map->unk00 + byteOff))->unk08[0] = *key;
     return isNew;
 }

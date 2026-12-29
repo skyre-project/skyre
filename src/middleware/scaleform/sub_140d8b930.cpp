@@ -34,14 +34,14 @@ struct Struct_140d8b930_v5 {
 };
 static_assert(sizeof(Struct_140d8b930_v5) == 0x10, "Struct_140d8b930_v5 layout");
 }
-extern "C" void GASObject_ForEachChild_GC(long long p1, GRefCountCollector_323* p2);  // 140d0fbb0
-extern "C" long long GASFunctionRefBase_ForEachChild_GC_15850(long long p1, long long p2);  // 140d15850
+extern "C" void GASObject_ForEachChild_GC(long long p1, GRefCountCollector_323* collector);  // 140d0fbb0
+extern "C" long long GASFunctionRefBase_ForEachChild_GC_15850(long long pair, long long ctx);  // 140d15850
 
-extern "C" long long sub_140d8b930(Struct_140d8b930_p* p, GRefCountCollector_323* a2) {
+extern "C" long long sub_140d8b930(Struct_140d8b930_p* p, GRefCountCollector_323* collector /* src: GUESS (medium) */) {
     Struct_140d8b930_result* result;
-    GASObject_ForEachChild_GC((long long)p, a2);
-    GASFunctionRefBase_ForEachChild_GC_15850((long long)&p->unk80, (long long)a2);
-    result = (Struct_140d8b930_result*)GASFunctionRefBase_ForEachChild_GC_15850((long long)&p->unk98, (long long)a2);
+    GASObject_ForEachChild_GC((long long)p, collector);
+    GASFunctionRefBase_ForEachChild_GC_15850((long long)&p->unk80, (long long)collector);
+    result = (Struct_140d8b930_result*)GASFunctionRefBase_ForEachChild_GC_15850((long long)&p->unk98, (long long)collector);
     Struct_140d8b930_v5* v5 = (Struct_140d8b930_v5*)p->unkB0;
     if (v5) {
         unsigned long long v6 = v5->unk08;
@@ -50,11 +50,11 @@ extern "C" long long sub_140d8b930(Struct_140d8b930_p* p, GRefCountCollector_323
             if (result) {
                 unsigned v = --result->unk10;
                 if ((v & 0x8000000u) == 0) {
-                    result->unk18 = (long long)((GRefCountBaseGC_323*)(*(long long*)&a2->pLastPtr->pRCC))->pPrev;
-                    result->unk08 = (long long)a2->pLastPtr->pNext;
-                    *(long long*)&((GRefCountBaseGC_323*)(*(long long*)&a2->pLastPtr->pRCC))->pPrev = (long long)result;
-                    *(long long*)&a2->pLastPtr->pNext = (long long)result;
-                    a2->pLastPtr = (GRefCountBaseGC_323*)result;
+                    result->unk18 = (long long)((GRefCountBaseGC_323*)(*(long long*)&collector->pLastPtr->pRCC))->pPrev;
+                    result->unk08 = (long long)collector->pLastPtr->pNext;
+                    *(long long*)&((GRefCountBaseGC_323*)(*(long long*)&collector->pLastPtr->pRCC))->pPrev = (long long)result;
+                    *(long long*)&collector->pLastPtr->pNext = (long long)result;
+                    collector->pLastPtr = (GRefCountBaseGC_323*)result;
                     result->unk10 |= 0x8000000u;
                 }
             }

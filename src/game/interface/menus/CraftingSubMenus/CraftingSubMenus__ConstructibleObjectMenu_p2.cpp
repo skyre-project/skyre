@@ -43,7 +43,7 @@ extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int res
 extern "C" unsigned int BSTArray_AppendStringSlot(void* arr, const void* src);  // 1401447d0
 extern "C" long RefCountImpl_AddRef(void* p);  // 140cf31e0
 extern "C" void* BSTSmartPointer_IMessageBoxCallback_assign(void* a, IMessageBoxCallback* b);  // 14091c770
-extern "C" unsigned char MessageBoxMenu_QueueMessage(void* param_1);  // 140962a90
+extern "C" unsigned char MessageBoxMenu_QueueMessage(void* self);  // 140962a90
 extern "C" void SendHUDMessage_ShowHUDMessage(const char* text, void* ctx, bool dedupe);  // 140991a30
 extern "C" BGSSoundDescriptorForm* TESAudio_GetNoActivationSound(void);  // 1405e9ae0
 extern "C" void UIUtils_PlayMenuSound_92170(BGSSoundDescriptorForm* p1);  // 140992170

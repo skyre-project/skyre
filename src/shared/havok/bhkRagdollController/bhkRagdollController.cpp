@@ -135,9 +135,9 @@ extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" void NiAVObject_Update(void** self, void* arg);  // 140ee0930
 extern "C" bool bhkWorld_SetMotion(void* obj, int value, unsigned char b, char force, unsigned char extra);  // 14104cb90
 extern "C" long long NiNode_FindCollisionObject(char* self);  // 141052030
-extern "C" __int64 SetCollisionEnabledRecursive(unsigned char a1, void* a2);  // 141052750
-extern "C" int sub_14107a2a0(void* a1, void* a2);
-extern "C" void ResetPose(void* a1, void* a2, unsigned char a3, unsigned int a4);  // 14107c220
+extern "C" __int64 SetCollisionEnabledRecursive(unsigned char enable, void* obj);  // 141052750
+extern "C" int sub_14107a2a0(void* obj, void* ctx);
+extern "C" void ResetPose(void* root, void* pose, unsigned char enable, unsigned int motionType);  // 14107c220
 extern "C" void bhkRagdollController_dtor_6c670(void* p);  // 14106c670
 extern "C" void crt_global_delete(void* block, unsigned int size);  // 141177a80
 extern "C" int DAT_14369ac98;

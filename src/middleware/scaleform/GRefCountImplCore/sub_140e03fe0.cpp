@@ -14,8 +14,8 @@ struct Struct_140e03fe0_unk68 {
 static_assert(sizeof(Struct_140e03fe0_unk68) == 0x20, "Struct_140e03fe0_unk68 layout");
 }
 extern "C" void GFxMatrix2D_SetIdentity(void* p);  // 140d03aa0
-extern "C" long long GFxFillStyle_GetGradientFillTexture(unsigned char* a1, long long* out, GFxDisplayContext* a2, float a3, void* a4);  // 140e05020
-extern "C" long long GFxFillStyle_GetImageFillTexture(GFxFillStyle* a1, long long* out, GFxDisplayContext* a2, float a3, void* a4);
+extern "C" long long GFxFillStyle_GetGradientFillTexture(unsigned char* self, long long* out, GFxDisplayContext* a2, float scaleMultiplier, void* s9gImgAdjust);  // 140e05020
+extern "C" long long GFxFillStyle_GetImageFillTexture(GFxFillStyle* self, long long* out, GFxDisplayContext* a2, float scaleMultiplier, void* s9gImgAdjust);
 
 extern "C" long long sub_140e03fe0(GFxFillStyle* self, GFxDisplayContext* a2, float scaleMultiplier, GMatrix2D* s9gImgAdjust) {
     char* obj = ((Struct_140e03fe0_unk68*)(void*)a2->pRenderConfig)->unk18;

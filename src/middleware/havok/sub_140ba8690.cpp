@@ -10,11 +10,11 @@ extern "C" void crt_global_delete();  // 141177a80
 extern "C" unsigned int DAT_14325a844;
 extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long);
 
-extern "C" hkpMountedBallGun* sub_140ba8690(hkpMountedBallGun* a1, unsigned char a2) {
-    hkpBallGun_dtor_a70a0(a1, a2);
-    if ((a2 & 1) == 0)
+extern "C" hkpMountedBallGun* sub_140ba8690(hkpMountedBallGun* a1, unsigned char flags /* src: GUESS (medium) */) {
+    hkpBallGun_dtor_a70a0(a1, flags);
+    if ((flags & 1) == 0)
         return a1;
-    if ((a2 & 4) != 0) {
+    if ((flags & 4) != 0) {
         ((void (*)(void*, unsigned int))crt_global_delete)(a1, 0x80);
         return a1;
     }

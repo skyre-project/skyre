@@ -17,7 +17,7 @@ static_assert(sizeof(Struct_1415e3d60_node) == 0x18, "Struct_1415e3d60_node layo
 struct Opaque_1415e3ad0_owner;
 extern "C" void MemoryManager_ShutdownGlobalObjectRegistry();  // 1415e3f40
 extern "C" void* std_tree_CreateHeadNode();  // 140128ec0
-extern "C" unsigned long long sub_1415e3ad0(Opaque_1415e3ad0_owner* a1, const char*** a2, int a3);
+extern "C" unsigned long long sub_1415e3ad0(Opaque_1415e3ad0_owner* a1, const char*** a2, int mode);
 extern "C" void* DAT_14369acd0;
 extern "C" void* DAT_14369b048;
 extern "C" void* DAT_14369b050;

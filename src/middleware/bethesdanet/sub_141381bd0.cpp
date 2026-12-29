@@ -59,14 +59,14 @@ static_assert(sizeof(Struct_141381bd0_v9) == 0x6D8, "Struct_141381bd0_v9 layout"
 
 extern "C" void bnet_Logger_Log_bnet_BdkMemoryLogT(void* a, const char* fmt, ...);  // 1412586a0
 extern "C" void bnet_ReportLog_bdk_memory(void* a, const char* fmt, ...);  // 1412586e0
-extern "C" bool bnet_Logger_GoesToReport(int a1, unsigned int a2);  // 14128c1a0
+extern "C" bool bnet_Logger_GoesToReport(int level, unsigned int a2);  // 14128c1a0
 extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
-extern "C" bool bnet_Logger_IsMuted(unsigned int a1, int a2);  // 14128c360
+extern "C" bool bnet_Logger_IsMuted(unsigned int a1, int level);  // 14128c360
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 extern "C" unsigned long long bnet_StringLength(const char* s);  // 14128eb90
-extern "C" void FixedString_Append_f5ae0(unsigned long long* a1, const char* a2, unsigned long long a3);  // 1412f5ae0
+extern "C" void FixedString_Append_f5ae0(unsigned long long* self, const char* text, unsigned long long length);  // 1412f5ae0
 extern "C" void* bnet_DeleteObject_09e30(void* p);  // 141309e30
-extern "C" long long bnet_ResultFromCoreError(int param_1, int param_2, unsigned long long param_3);  // 1413401a0
+extern "C" long long bnet_ResultFromCoreError(int status, int code, unsigned long long errorBody);  // 1413401a0
 extern "C" void bnet_SessionRequest_StoreErrorMessage(void* a1, void* a2);  // 141381e40
 extern "C" unsigned char bnet_HttpResponse_HasError(char* a);  // 1413e0e90
 

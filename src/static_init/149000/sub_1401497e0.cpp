@@ -26,10 +26,10 @@ extern "C" int crt_memmove_s_0c1d0(void* dest, unsigned long long destSize, cons
 void crt_memcpy_s_0c240(void* dst, unsigned long long count, const char* src, unsigned long long n);  // plain append
 }
 
-extern "C" void* sub_1401497e0(void* param_1_, const char* param_2) {
+extern "C" void* sub_1401497e0(void* param_1_, const char* src /* src: GUESS (medium) */) {
     Struct_1401497e0_string* string = (Struct_1401497e0_string*)param_1_;
-    if (param_2 == 0) return param_1_;
-    unsigned long long addedLength = cstrlen(param_2);
+    if (src == 0) return param_1_;
+    unsigned long long addedLength = cstrlen(src);
     unsigned short storedLength = string->length;
     unsigned long long length = (storedLength == 0xffff) ? cstrlen(string->text) : (unsigned long long)storedLength;
     unsigned short storedCapacity = string->capacity;
@@ -49,7 +49,7 @@ extern "C" void* sub_1401497e0(void* param_1_, const char* param_2) {
     unsigned long long lengthField = (unsigned long long)storedLength;
     char* chars = string->text;
     if (chars == 0) {
-        BSString_Set_0d710(string, (void*)param_2, 0);
+        BSString_Set_0d710(string, (void*)src, 0);
         return param_1_;
     }
     unsigned long long copyLength = lengthField;
@@ -57,23 +57,23 @@ extern "C" void* sub_1401497e0(void* param_1_, const char* param_2) {
         copyLength = 0xffff;
         lengthField = cstrlen(chars);
     }
-    if ((const char*)param_2 < chars + (lengthField & 0xffffffff)) {
+    if ((const char*)src < chars + (lengthField & 0xffffffff)) {
         lengthField = copyLength;
         if ((short)copyLength == -1) lengthField = cstrlen(chars);
-        if (chars + (lengthField & 0xffffffff) <= param_2 + (addedLength & 0xffffffff)) {
+        if (chars + (lengthField & 0xffffffff) <= src + (addedLength & 0xffffffff)) {
             int iVar3 = BSString_GetLength_49ae0(string);
             unsigned int uVar4 = (unsigned int)BSString_GetLength_49ae0(string);
-            crt_memmove_s_0c1d0(chars + uVar4, capacity - (unsigned int)iVar3, param_2, addedLength & 0xffffffff);
+            crt_memmove_s_0c1d0(chars + uVar4, capacity - (unsigned int)iVar3, src, addedLength & 0xffffffff);
             goto store_len;
         }
     }
-    if (chars != param_2) {
+    if (chars != src) {
         lengthField = copyLength;
         if ((short)copyLength == -1) {
             copyLength = cstrlen(chars);
             lengthField = cstrlen(chars);
         }
-        crt_memcpy_s_0c240(chars + (lengthField & 0xffffffff), capacity - (unsigned int)copyLength, param_2, addedLength & 0xffffffff);
+        crt_memcpy_s_0c240(chars + (lengthField & 0xffffffff), capacity - (unsigned int)copyLength, src, addedLength & 0xffffffff);
     }
 store_len:
     {

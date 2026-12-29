@@ -68,10 +68,10 @@ extern "C" char* MersenneTwister_ctor(void* a);  // 140ce4400
 extern "C" unsigned int BSRandom_UnsignedInt(void* rng, unsigned int n);  // 140ce44e0
 extern "C" void BSGraphics_Renderer_SetRenderTarget(void* unused, unsigned int slot, int v, int mode, char flush);  // 1410155b0
 extern "C" unsigned int ImageSpaceEffectTemporalAA_GetHistoryTarget();  // 14153c900
-extern "C" long long ReleaseRefCountedSlot_54ed0(void* a1);  // 141554ed0
+extern "C" long long ReleaseRefCountedSlot_54ed0(void* refSlot);  // 141554ed0
 extern "C" void ImageSpaceTexture_SetTextureRenderTarget(void* self, int a2);  // 141554f40
-extern "C" long long BSImagespaceShader_Render_65090(void* a1, void* a2);  // 141565090
-extern "C" void sub_14158c2a0(BSImagespaceShaderISSILRawInd* a1, void* a2);
+extern "C" long long BSImagespaceShader_Render_65090(void* self, void* a2);  // 141565090
+extern "C" void sub_14158c2a0(BSImagespaceShaderISSILRawInd* self, void* record);
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c

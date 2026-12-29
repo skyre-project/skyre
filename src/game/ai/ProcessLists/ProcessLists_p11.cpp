@@ -96,7 +96,7 @@ extern "C" char* TESObjectREFR_GetEnableStateChildList(char* a);  // 1403033d0
 extern "C" unsigned long long Actor_GetActorBase(char* a);  // 14069dcd0
 extern "C" float AIProcess_GetGreetingTimer(AIProcess* a);  // 1406f6fa0
 extern "C" void AIProcess_FadeAndDisable(void* self, char* actor);  // 1406fe110
-extern "C" void sub_14078b520(void** a1);
+extern "C" void sub_14078b520(void** owner);
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void operator_delete_sized(void* p, unsigned long long size) noexcept;  // 1415a743c
 extern "C" float DAT_1417ed6a8;

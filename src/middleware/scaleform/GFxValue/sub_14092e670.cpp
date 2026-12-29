@@ -12,10 +12,10 @@ struct Struct_14092e670_a1 {
 };
 }
 
-extern "C" unsigned char Actor_HasSpell(void* a1, TESForm* a2, long long a3);  // 1406d7710
+extern "C" unsigned char Actor_HasSpell(void* self, TESForm* spell, long long a3);  // 1406d7710
 extern "C" unsigned char Actor_HasShout(void* a1, void* a2);  // 1406d7750
 extern "C" unsigned FavoritesMenu_AddItem(void* a1, void* a2, void* a3);  // 14092e280
-extern "C" unsigned int Actor_GetEquipState(char* a1, TESForm* a2, long long a3, long long a4);  // 140940fc0
+extern "C" unsigned int Actor_GetEquipState(char* actor, TESForm* form, long long rightHand, long long leftHand);  // 140940fc0
 extern "C" char MagicFavorites_GetHotkeyIndex(void* self, void* a2);  // 140951260
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* pObj, void* val, void* data);  // 140cf6890
 extern "C" bool GFxValue_ObjectInterface_PushBack(void** a, char* obj, void* c);  // 140cf6ab0
@@ -72,9 +72,9 @@ struct GFxValue {
 
 }  // namespace
 
-extern "C" int sub_14092e670(void*** a1, TESForm* a2, long long a3) {
-    if ((a2->formType == 0x16 && Actor_HasSpell(g_pPlayer, a2, a3)) ||
-        (a2->formType == 0x77 && Actor_HasShout(g_pPlayer, a2))) {
+extern "C" int sub_14092e670(void*** a1, TESForm* form /* src: GUESS (low) */, long long a3) {
+    if ((form->formType == 0x16 && Actor_HasSpell(g_pPlayer, form, a3)) ||
+        (form->formType == 0x77 && Actor_HasShout(g_pPlayer, form))) {
         GFxValue obj;
         GFxValue val;
 
@@ -82,22 +82,22 @@ extern "C" int sub_14092e670(void*** a1, TESForm* a2, long long a3) {
         (*(void(__fastcall**)(void*, GFxValue*, void*, void*, int))(*(char**)view + 0x68))(
             view, &obj, nullptr, nullptr, 0);
 
-        val.SetString(a2->GetFullName());
+        val.SetString(form->GetFullName());
         obj.SetMember("text", &val);
 
         int idx = ((Struct_14092e670_a1*)a1[1])->unk10;
         val.SetNumber(idx);
         obj.SetMember("index", &val);
 
-        double equipState = (double)(int)Actor_GetEquipState((char*)g_pPlayer, a2, 0, 0);
+        double equipState = (double)(int)Actor_GetEquipState((char*)g_pPlayer, form, 0, 0);
         val.SetNumber(equipState);
         obj.SetMember("equipState", &val);
 
-        double hotkey = (double)(signed char)MagicFavorites_GetHotkeyIndex(g_pMagicFavorites, a2);
+        double hotkey = (double)(signed char)MagicFavorites_GetHotkeyIndex(g_pMagicFavorites, form);
         val.SetNumber(hotkey);
         obj.SetMember("hotkey", &val);
 
-        FavoritesMenu_AddItem(a1[1], a2, nullptr);
+        FavoritesMenu_AddItem(a1[1], form, nullptr);
         GFxValue_ObjectInterface_PushBack((void**)a1[2][0], (char*)a1[2][2], &obj);
     }
     return 1;

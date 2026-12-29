@@ -14,7 +14,7 @@ static_assert(sizeof(Struct_140df97a0_self_2) == 0x50, "Struct_140df97a0_self_2 
 }
 namespace {
 }
-extern "C" long long GFxStream_ReadRgba(void* a1, void* a2);  // 140d79300
+extern "C" long long GFxStream_ReadRgba(void* self, void* out);  // 140d79300
 extern "C" int64_t GFxStream_ReadRgb(char* s, unsigned char* out);  // 140d79230
 
 // sub_140df97a0  name: Scaleform::GFx::LoadProcess::ReadRgbaTag  // src: FO4_PDB (Scaleform::GFx::LoadProcess::ReadRgbaTag, Diaphora partial match (Same rare KOKA hash, ratio 0.710), agrees with candidate rank 1)

@@ -105,7 +105,7 @@ struct Struct_140864270_target {
 static_assert(sizeof(Struct_140864270_target) == 0x60, "Struct_140864270_target layout");
 }
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
-extern "C" void CombatThreat_UpdateThreatDirection(char* self, char* a2);  // 140863f50
+extern "C" void CombatThreat_UpdateThreatDirection(char* self, char* projectile);  // 140863f50
 extern "C" void BSReadWriteLock_LockForWrite(volatile unsigned long* lock);  // 140ce32d0
 extern "C" void BSReadWriteLock_UnlockForWrite(char* lock);  // 140ce3520
 extern "C" void* BSTHashMap_EraseIterator_660d0(char* self, void* out, void* in);  // 1408660d0
@@ -172,7 +172,7 @@ struct Struct_140864600_target {
 };
 static_assert(sizeof(Struct_140864600_target) == 0xF0, "Struct_140864600_target layout");
 }
-extern "C" void CombatThreatMap_AddThreat_64fc0(void* self, void* a2, float a3, float a4, float a5);  // 140864fc0
+extern "C" void CombatThreatMap_AddThreat_64fc0(void* self, void* key, float a3, float a4, float weight);  // 140864fc0
 extern "C" char DAT_1419430f8[];
 extern "C" float DAT_1417ed6a8;
 namespace {
@@ -251,7 +251,7 @@ struct ScatterTable;
 struct FilterContext;
 extern "C" void Actor_BuildCollisionCapsule(Actor* self, const void* diff, void* bounds);  // 140566ce0
 extern "C" float Actor_GetAimHeading(Actor* self);  // 1406add10
-extern "C" bool sub_1408655b0(void* a1, void* a2);
+extern "C" bool sub_1408655b0(void* scatter, void* ctx);
 extern "C" uint32_t DAT_1432049b4;
 extern "C" uint32_t DAT_1432049a4;
 extern "C" float DAT_14331c458;

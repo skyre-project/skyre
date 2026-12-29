@@ -157,8 +157,8 @@ extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" char* BSTArrayBase_ctor(char* self);  // 140ce0970
 extern "C" char vtbl_1417efb40[];
 extern "C" char vtbl_1417e1408[];
-extern "C" __int64 LEVELED_OBJECT_dtor(char* a1);  // 1401e8790
-extern "C" void LEVELED_OBJECT_ctor(char* a1);  // 1401ea700
+extern "C" __int64 LEVELED_OBJECT_dtor(char* self);  // 1401e8790
+extern "C" void LEVELED_OBJECT_ctor(char* self);  // 1401ea700
 namespace {
 struct Elem {
     uint64_t f0;

@@ -28,7 +28,7 @@ struct Variant {
     ~Variant();
 };
 
-extern "C" unsigned char GameScript_AnimCallbackMgr_AddLatent(void* a1, void* a2, BSScript__Internal__VirtualMachine* a3, unsigned int a4);  // 1409af0d0
+extern "C" unsigned char GameScript_AnimCallbackMgr_AddLatent(void* self, void* entrySrc, BSScript__Internal__VirtualMachine* a3, unsigned int a4);  // 1409af0d0
 extern "C" void SkyrimScript_LogFormError(const TESForm* item, const void* a2, BSScript__IVirtualMachine* obj, int a4, unsigned int a5);  // 1409cf6e0
 extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100

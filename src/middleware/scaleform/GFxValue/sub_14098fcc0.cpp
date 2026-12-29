@@ -65,11 +65,11 @@ static_assert(sizeof(Struct_14098fcc0_a1) == 0x68, "Struct_14098fcc0_a1 layout")
 struct VObj;
 
 extern "C" int BSString_Format_c9390(char* self0, const char* fmt, ...);  // 1401c9390
-extern "C" bool sub_140614880(BGSSaveLoadFileEntry* a1);
-extern "C" bool sub_1406148c0(BGSSaveLoadFileEntry* a1);
+extern "C" bool sub_140614880(BGSSaveLoadFileEntry* self);
+extern "C" bool sub_1406148c0(BGSSaveLoadFileEntry* self);
 extern "C" char* BGSSaveLoadManager_GetSaveFileList(char* a);  // 1406239f0
-extern "C" void SendSaveLoadBatchCompleteEvent(void* a1, bool a2, unsigned int a3, unsigned int a4);  // 140991670
-extern "C" char GFxValue_ObjectInterface_GetElement(void** a1, void* a2, int a3, void* a4);  // 140cf5820
+extern "C" void SendSaveLoadBatchCompleteEvent(void* menu, bool isFinished, unsigned int processed, unsigned int total);  // 140991670
+extern "C" char GFxValue_ObjectInterface_GetElement(void** a1, void* a2, int a3, void* tag);  // 140cf5820
 extern "C" bool GFxValue_ObjectInterface_GetMember(void** ctx, VObj* obj, void* x, char* var, bool flag);  // 140cf5a40
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
 extern "C" bool GFxValue_ObjectInterface_SetMember(void** self, char* slot2, void* key, void* arg, char resolve);  // 140cf8350
@@ -144,7 +144,7 @@ struct FormattedBuf {
 
 }  // namespace
 
-extern "C" void sub_14098fcc0(Struct_14098fcc0_a1* a1, void** a2, bool a3) {
+extern "C" void sub_14098fcc0(Struct_14098fcc0_a1* a1, void** menu /* src: GUESS (medium) */, bool a3) {
     if (!a1->unk61)
         return;
     if ((a1->unk38 & 0x8F) != 7)
@@ -232,7 +232,7 @@ extern "C" void sub_14098fcc0(Struct_14098fcc0_a1* a1, void** a2, bool a3) {
 
     if (a3 && a1->unk58 == 0) {
         GFxValue panel;
-        void* view = *a2;
+        void* view = *menu;
         (*(void (**)(void*, GFxValue*, const char*))(*(char**)view + 0x88))(
             view, &panel, "QuestJournalFader.Menu_mc.SystemFader.Page_mc.SaveLoadPanel");
         if ((panel.Type & 0x8F) != 0) {
@@ -246,6 +246,6 @@ extern "C" void sub_14098fcc0(Struct_14098fcc0_a1* a1, void** a2, bool a3) {
     }
 
     Struct_14098fcc0_mgrEnd* mgrEnd = (Struct_14098fcc0_mgrEnd*)BGSSaveLoadManager_GetSaveFileList(pSaveLoadManager);
-    SendSaveLoadBatchCompleteEvent(a2, a1->unk58 == 0, a1->unk50, mgrEnd->unk10);
+    SendSaveLoadBatchCompleteEvent(menu, a1->unk58 == 0, a1->unk50, mgrEnd->unk10);
     a1->unk58 = GetTickCount();
 }

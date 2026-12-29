@@ -381,7 +381,7 @@ struct Struct_1407df980_refList {
 static_assert(sizeof(Struct_1407df980_refList) == 0x200, "Struct_1407df980_refList layout");
 }
 extern "C" TESObjectREFR* TESHavokUtilities_FindCollidableRef(void* a);  // 140404740
-extern "C" unsigned int* CreateRefHandle(void* param_1, TESObjectREFR* param_2);  // 14017e640
+extern "C" unsigned int* CreateRefHandle(void* outHandle, TESObjectREFR* refr);  // 14017e640
 extern "C" unsigned int DAT_14219e55c;
 // Opaque_1407dfa20_v6: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1407dfa20_v6;
@@ -402,7 +402,7 @@ struct Struct_1407dfa20_v8 {
 static_assert(sizeof(Struct_1407dfa20_v8) == 0x18, "Struct_1407dfa20_v8 layout");
 }
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(void* handle, void* out);  // 14017ebe0
-extern "C" long long MagicTarget_FindEffect_d2d40(char* a1, long long a2, long long a3);  // 1405d2d40
+extern "C" long long MagicTarget_FindEffect_d2d40(char* self, long long a2, long long a3);  // 1405d2d40
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 // 140ce0980
 namespace {

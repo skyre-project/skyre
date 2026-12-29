@@ -16,19 +16,19 @@ static_assert(sizeof(Struct_141123d50_a1) == 0x20, "Struct_141123d50_a1 layout")
 }
 extern "C" char DAT_1420bce08[];
 
-extern "C" void sub_141123d50(Struct_141123d50_a1* a1) {
-    unsigned v1 = a1->unk1C;
-    a1->unk18 = 0;
+extern "C" void sub_141123d50(Struct_141123d50_a1* nodes /* src: GUESS (low) */) {
+    unsigned v1 = nodes->unk1C;
+    nodes->unk18 = 0;
     if ((int)v1 >= 0) {
-        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(a1->unk10, 4 * v1);
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(nodes->unk10, 4 * v1);
     }
-    a1->unk10 = 0;
-    a1->unk1C = 0x80000000;
-    unsigned c = a1->unk0C;
-    a1->unk08 = 0;
+    nodes->unk10 = 0;
+    nodes->unk1C = 0x80000000;
+    unsigned c = nodes->unk0C;
+    nodes->unk08 = 0;
     if ((int)c >= 0) {
-        ((void (*)(hkMemoryAllocator*, void*, unsigned))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, a1->unk00, 0x30 * (c & 0x3FFFFFFF));
+        ((void (*)(hkMemoryAllocator*, void*, unsigned))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, nodes->unk00, 0x30 * (c & 0x3FFFFFFF));
     }
-    a1->unk0C = 0x80000000;
-    a1->unk00 = 0;
+    nodes->unk0C = 0x80000000;
+    nodes->unk00 = 0;
 }

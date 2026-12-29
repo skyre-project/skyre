@@ -42,7 +42,7 @@ struct Opaque_141020dc0_ptrA;
 struct Opaque_141020dc0_ptrC;
 // Opaque_141020dc0_ptrB: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141020dc0_ptrB;
-extern "C" int DirectX_ScratchImage_Initialize2D(Struct_141020dc0* a1, int a2, void* a3, int a4, void* a5, void* a6);  // 141020e20
+extern "C" int DirectX_ScratchImage_Initialize2D(Struct_141020dc0* a1, int kind, void* a3, int a4, void* a5, void* size);  // 141020e20
 // Opaque_141021140_allocParam: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141021140_allocParam;
 namespace {

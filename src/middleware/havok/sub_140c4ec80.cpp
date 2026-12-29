@@ -8,9 +8,9 @@ struct ArrData {
     int count;
     unsigned cap;
 };
-// Ensures capacity as needed and zero-fills bytes of a growable byte array up to the (a1-1) mask.
-extern "C" char* sub_140c4ec80(int a1, ArrData* object /* src: GUESS (low) */) {
-    int i = a1 - 1;
+// Ensures capacity as needed and zero-fills bytes of a growable byte array up to the (alignment-1) mask.
+extern "C" char* sub_140c4ec80(int alignment /* src: GUESS (medium) */, ArrData* object /* src: GUESS (low) */) {
+    int i = alignment - 1;
     char* result;
     for (; (i & object->count) != 0; ++object->count) {
         if (object->count == (int)(object->cap & 0x3fffffff))

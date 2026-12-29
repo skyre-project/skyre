@@ -16,7 +16,7 @@ struct ArchiveFile;
 
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250: MemoryManager::GetThreadScrapHeap
 extern "C" void* ArchiveFile_ctor(ArchiveFile* self, const char* name, Archive* arch, unsigned int offset, unsigned int size, int nameMode);  // 140eb9840: ArchiveFile::ArchiveFile
-extern "C" void* CompressedArchiveFile_ctor(char* t, void* a2, void* a3, void* a4, int a5, int a6);  // 140eb9f70: CompressedArchiveFile::CompressedArchiveFile
+extern "C" void* CompressedArchiveFile_ctor(char* t, void* fileName, void* archive, void* a4, int a5, int a6);  // 140eb9f70: CompressedArchiveFile::CompressedArchiveFile
 
 extern "C" Archive* DAT_1433017f0[18];
 extern "C" MemoryManager DAT_14369a810;

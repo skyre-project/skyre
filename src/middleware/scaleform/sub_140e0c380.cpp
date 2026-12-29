@@ -16,7 +16,7 @@ struct Struct_140e0c380_rec {
 static_assert(sizeof(Struct_140e0c380_rec) == 0x18, "Struct_140e0c380_rec layout");
 }
 
-extern "C" void* GFxDataAllocator_OverflowAlloc(GFxDataAllocator* a1, unsigned long long a2);  // 140d818b0
+extern "C" void* GFxDataAllocator_OverflowAlloc(GFxDataAllocator* self, unsigned long long bytes);  // 140d818b0
 extern "C" void sub_140d4f8b0(void*, void*);  // BSScaleformValue::AssignFromSource
 extern "C" void GFxLogBase_LogParse_2b8b0(void*, void*, ...);  // 140d2b8b0
 extern "C" long long BSScaleform_AppendArrayElement(void*, void*);  // 140e0e8c0: BSScaleform_AppendArrayElement

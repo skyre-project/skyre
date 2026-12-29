@@ -56,11 +56,11 @@ extern "C" void TESCondition_dtor(Node** list);  // 1404a6810
 extern "C" void TESCondition_ClearAllConditionItems(void* p);  // 1404a6d90
 extern "C" void TESContainer_dtor_e0000(void* p);  // 1401e0000
 extern "C" char* ContainerItemExtra_ctor(char* a);  // 140155d10
-extern "C" bool ContainerItemExtra_Load(char* a1, char* a2);  // 140155d30
-extern "C" char* TESContainer_AddObject(void* a1, void* a2);  // 1401e0610
+extern "C" bool ContainerItemExtra_Load(char* self, char* file);  // 140155d30
+extern "C" char* TESContainer_AddObject(void* self, void* record);  // 1401e0610
 extern "C" unsigned int TESForm_SetInitialized(char* a, char* b);  // 1401e60b0
 extern "C" void TESForm_LoadForm(char* a, char* b);  // 1401e6900
-extern "C" void TESCondition_Load(void** a1, char* a2);  // 1404a6870
+extern "C" void TESCondition_Load(void** self, char* apFile);  // 1404a6870
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(unsigned long long* out, unsigned long long size, unsigned long long align);  // 140cddf40
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(unsigned long long* pp);  // 140cddfd0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250

@@ -33,7 +33,7 @@ struct Struct_1410b0390_a2 {
 static_assert(sizeof(Struct_1410b0390_a2) == 0x34, "Struct_1410b0390_a2 layout");
 }
 extern "C" float hkpCylinderShape_GetCylRadius(void* a);  // 140b42a40
-extern "C" hkReferencedObject* bhkConvexShape_GetCinfo(bhkRefObject* a1, void* a2);  // 141083d00
+extern "C" hkReferencedObject* bhkConvexShape_GetCinfo(bhkRefObject* self, void* out);  // 141083d00
 
 namespace {
 struct Float4 {

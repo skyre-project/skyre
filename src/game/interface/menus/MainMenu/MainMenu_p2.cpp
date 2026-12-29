@@ -123,12 +123,12 @@ extern "C" long long GFxValue_ObjectInterface_ObjectRelease(void* unused, char* 
 extern "C" void GFxValue_ObjectInterface_ObjectAddRef(void* unused, char* tag, int* obj);  // 140cf6830
 extern "C" bool GFxValue_ObjectInterface_SetMember(void** self, char* slot2, void* key, void* arg, char resolve);  // 140cf8350
 extern "C" long RefCountImpl_AddRef(char* self);  // 140cf31e0
-extern "C" long long SetMessageOfTheDayReceiver(char* a1, void** a2);  // 1406000e0
+extern "C" long long SetMessageOfTheDayReceiver(char* object, void** movie);  // 1406000e0
 extern "C" long long BNetLogin_StartWithoutCallback_0f4f0();  // 14060f4f0
 extern "C" long long sub_14095ce80();
 extern "C" long long ControlMap_SetTextEntryMode(char* obj, char flag);  // 140cefd60
 extern "C" unsigned long long BSInputDeviceManager_QVkeyboard(char* a);  // 140cf98b0
-extern "C" bool MainMenu_SetKeyboardText(void* a1, const char* a2);  // 14095dfb0
+extern "C" bool MainMenu_SetKeyboardText(void* a1, const char* src);  // 14095dfb0
 extern "C" char DAT_143258258[];
 extern "C" char DAT_143258260[];
 extern "C" char DAT_143258268[];
@@ -323,7 +323,7 @@ struct TagScope {
 }
 extern "C" unsigned int GetGlobal_7b9b0(long long);  // 14057b9b0
 struct MemoryManager;
-extern "C" unsigned char MessageBoxMenu_QueueMessage(void* param_1);  // 140962a90
+extern "C" unsigned char MessageBoxMenu_QueueMessage(void* self);  // 140962a90
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" unsigned int BSTArray_AppendStringSlot(void* arr, const void* src);  // 1401447d0
 extern "C" int crt_memmove_s_0c1d0(void* dest, unsigned long long destSize, const void* src, unsigned long long count);  // 14010c1d0

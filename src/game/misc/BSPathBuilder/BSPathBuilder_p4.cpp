@@ -42,7 +42,7 @@ struct IAllocatorFunctor;
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
 extern "C" void BSPathingLocation_SetLocation(void* out, void* src);  // 1411b6bf0
 extern "C" unsigned long long BSPathingLocation_GetBestNavMeshInfo(void* a);  // 1411b6dc0
-extern "C" unsigned char BSVirtualPathingNode_IsVirtualTeleportDoorNode(void* p1);  // 141203bc0
+extern "C" unsigned char BSVirtualPathingNode_IsVirtualTeleportDoorNode(void* self);  // 141203bc0
 extern "C" long long BSPathingLocation_ctor_b6600(char* out, char* src);  // 1411b6600
 extern "C" void BSPathingLocation_dtor_b6ab0(void* p);  // 1411b6ab0
 extern "C" void* BSPathBuilder_ctor_03cd0(void* a, void* b, const NiPoint3* c);  // 141203cd0

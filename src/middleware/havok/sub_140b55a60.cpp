@@ -24,7 +24,7 @@ struct Struct_140b55a60_ent {
 };
 static_assert(sizeof(Struct_140b55a60_ent) == 0x88, "Struct_140b55a60_ent layout");
 }
-extern "C" long long hkpWorld_removeActionImmediately(ahkpWorld* self, void* a2);  // 140b55e60
+extern "C" long long hkpWorld_removeActionImmediately(ahkpWorld* self, void* action);  // 140b55e60
 extern "C" void hkpWorldOperationUtil_removeConstraintImmediately(hkpWorld* self, void* ent, int f);  // 140b5ea10
 extern "C" void hkpConstraintInstance_setFixedRigidBodyPointersToZero(void* ent, hkpWorld* self);  // 140b643b0
 

@@ -49,7 +49,7 @@ struct PrimArr {
 }
 extern "C" char DAT_14182ce30[];
 extern "C" int DAT_1431e0170;
-extern "C" void NiTLargeArray_SetSize_4afc0(NiFormArray* p1, unsigned int p2);  // 14024afc0
+extern "C" void NiTLargeArray_SetSize_4afc0(NiFormArray* self, unsigned int newCapacity);  // 14024afc0
 extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
 
 // sub_140317d20  name: NiFormArray::`scalar deleting destructor'  // src: LE_MAP (??_GNiFormArray@@UAEPAXI@Z, matched by vtable slot 0x0 of NiFormArray)

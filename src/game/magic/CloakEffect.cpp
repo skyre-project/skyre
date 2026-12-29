@@ -61,7 +61,7 @@ struct ScrapArray {
 }
 extern "C" char* ActiveEffect_QEffectSetting(char* a);  // 1405bb090
 extern "C" void MagicTarget_IPostCreationModification_dtor(void** a);  // 1405d1ac0
-extern "C" void ProcessLists_GetActorsWithinRangeOfReference(Actor* a1, __int64 a2, float a3, __int64 a4, char a5);  // 140787b80
+extern "C" void ProcessLists_GetActorsWithinRangeOfReference(Actor* self, __int64 actor, float a3, __int64 a4, char a5);  // 140787b80
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void*** obj, unsigned int n, unsigned int a);  // 140ce09f0
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0

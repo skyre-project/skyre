@@ -19,7 +19,7 @@ static_assert(sizeof(Struct_140890f50_refSlot0) == 0x10, "Struct_140890f50_refSl
 // Opaque_140890f50_context: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140890f50_context;
 
-extern "C" void CombatPathBuilderStandard_ctor(void* self, void* ref, void* a2);  // 1408e00c0
+extern "C" void CombatPathBuilderStandard_ctor(void* self, void* ref, void* arspSolution);  // 1408e00c0
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct CombatPathBuilderOpen;

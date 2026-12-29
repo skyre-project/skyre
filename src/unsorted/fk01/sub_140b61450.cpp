@@ -165,14 +165,14 @@ struct Swept;
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" void hkString_memSet(char* a, char* b, char* c);  // 140aa5f90
 extern "C" void hkpEntity_setCachedShapeData(hkpEntity* self, hkpWorld* p2, char* p3);  // 140b4b670
-extern "C" long long hkpRigidBody_createDynamicRigidMotion(int a1, float* a2, long long a3, float a4, float* a5, long long a6, int a7, int a8, char* a9);  // 140b4db00
+extern "C" long long hkpRigidBody_createDynamicRigidMotion(int motionType, float* position, long long rotation, float mass, float* inertiaLocal, long long centreOfMassLocal, int maxLinearVelocity, int maxAngularVelocity, char* memory);  // 140b4db00
 extern "C" long long* hkpMotion_ctor_4f2f0(hkpMotion* self);  // 140b4f2f0
 extern "C" float bhkRigidBody_GetInverseMass(hkpMotion* self);  // 140b4f4b0
 extern "C" __int64 hkpMotion_getMotionStateAndVelocitiesAndDeactivationType(hkpMotion* self, hkpMotion* a2);  // 140b4f650
-extern "C" void hkpPrismaticConstraintData_ctor_4f6a0(void* a1, void* a2);  // 140b4f6a0
+extern "C" void hkpPrismaticConstraintData_ctor_4f6a0(void* self, void* a2);  // 140b4f6a0
 extern "C" float hkpWorld_getCurrentPsiTime(char* a);  // 140b5b3b0
 extern "C" long long* hkpKeyframedRigidMotion_ctor_66f80(hkpMaxSizeMotion* self, void* a, void* b);  // 140b66f80
-extern "C" void** hkpKeyframedRigidMotion_dtor_66fd0(void** a1);  // 140b66fd0
+extern "C" void** hkpKeyframedRigidMotion_dtor_66fd0(void** self);  // 140b66fd0
 extern "C" long long* hkpFixedRigidMotion_ctor_68f30(long long* self, void* a, void* b);  // 140b68f30
 extern "C" void hkSweptTransformUtil_freezeMotionState_02dc0(float time, Swept* s);  // 140c02dc0
 extern "C" void* crt_memcpy(void* dst, const void* src, size_t size);  // 1415a97ec

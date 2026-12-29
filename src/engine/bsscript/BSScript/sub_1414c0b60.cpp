@@ -32,7 +32,7 @@ extern "C" void BSScript_Object_Dtor(void* r);  // 14148e1a0
 extern "C" bool BSScript_Object_LoadObject(void* r, const BSStorage* a2, const BSScript__IVMSaveLoadInterface* a3, BSScript__IVirtualMachine* a4, void* a5, void* a6);  // 14148e8a0
 extern "C" unsigned int BSScript_Object_IncRef(BSScript__Object* p);  // 14148eeb0
 extern "C" int BSScript_Object_DecRef(BSScript__Object* self);  // 14148ef60
-extern "C" unsigned char BSTBTree_Insert(void* a1, void* a2);  // 1414c8db0
+extern "C" unsigned char BSTBTree_Insert(void* self, void* a2);  // 1414c8db0
 
 namespace {
 

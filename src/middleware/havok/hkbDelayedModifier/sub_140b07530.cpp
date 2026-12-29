@@ -9,11 +9,11 @@
 extern "C" void hkbModifierWrapper_ctor_07380(void* self, hkbEventDrivenModifier* other);  // 140b07380
 extern "C" char DAT_1419df960[];
 
-extern "C" void* sub_140b07530(hkbDelayedModifier* a1, hkbEventDrivenModifier* a2) {
-    hkbModifierWrapper_ctor_07380(a1, a2);
+extern "C" void* sub_140b07530(hkbDelayedModifier* a1, hkbEventDrivenModifier* mod /* src: GUESS (medium) */) {
+    hkbModifierWrapper_ctor_07380(a1, mod);
     (*(void**)a1) = hkbDelayedModifier_vftable;
-    *(unsigned int*)&a1->delaySeconds = a2->activateEventId;
-    *(unsigned int*)&a1->durationSeconds = a2->deactivateEventId;
+    *(unsigned int*)&a1->delaySeconds = mod->activateEventId;
+    *(unsigned int*)&a1->durationSeconds = mod->deactivateEventId;
     *(unsigned int*)&a1->secondsElapsed = 0;
     *(unsigned char*)&a1->isActive = 0;
     return a1;

@@ -18,10 +18,10 @@ struct RefObj {
 };
 
 extern "C" char* LipSynchAnim_LoadFromStream(void* self);  // 1402431c0
-extern "C" unsigned int BSResource_AcquireOrCreateEntry(void* a1, BSResourceEntry* a2, void* a3, void* a4, void* a5);  // 140246670
+extern "C" unsigned int BSResource_AcquireOrCreateEntry(void* unusedCtx, BSResourceEntry* holder, void* a3, void* factory, void* outRef);  // 140246670
 extern "C" bool AtomicSmartPointer_CompareExchange(BSResourceEntry* self, void* a, void* b);  // 140247c10
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
-extern "C" BSIStream* BSIStream_ctor_e47a0(void* self, void* a2);  // 140fe47a0
+extern "C" BSIStream* BSIStream_ctor_e47a0(void* self, void* objRef);  // 140fe47a0
 extern "C" void BSIStream_dtor(void* self);  // 140fe48a0
 
 namespace {

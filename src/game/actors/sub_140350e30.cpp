@@ -28,12 +28,12 @@ struct Opaque_140350e30_magicCaster;
 extern "C" bool Script_ParseParameters(void* params, const char* data, void* off, TESObjectREFR* a4, TESObjectREFR* a5, void* script, void* ctx, void*);  // 140344ca0
 extern "C" unsigned char CombatController_IsTarget(void* combatController, void* actor);  // 1405610d0: retail passes rdx = the target (2026-11-12)
 extern "C" void CombatController_SetInactive(void* self, char v);  // 140562740
-extern "C" bool MagicCaster_CastSpell(MagicCaster* param_1, MagicItem* param_2, Actor* param_3, unsigned char param_4);  // 1405ca260
+extern "C" bool MagicCaster_CastSpell(MagicCaster* self, MagicItem* spell, Actor* target, unsigned char flags);  // 1405ca260
 extern "C" TESFaction* Actor_GetCrimeTrackingFaction(Actor* self);  // 14067ea40
 extern "C" void Actor_SetPlayerResistingArrest(Actor* unused, char on, TESFaction* obj);  // 1406844b0
 extern "C" bool Actor_IsinDialogue(Actor* self);  // 1406a15e0
-extern "C" unsigned long long AIProcess_EnterCombat(AIProcess* p1, Actor* p2, Actor* p3, void* p4);  // 1406f5520
-extern "C" void* AIProcess_GetCurrentPackageSpell(void* p1);  // 14071fe20
+extern "C" unsigned long long AIProcess_EnterCombat(AIProcess* self, Actor* actor, Actor* target, void* p4);  // 1406f5520
+extern "C" void* AIProcess_GetCurrentPackageSpell(void* self);  // 14071fe20
 extern "C" bool PlayerCharacter_IsSleepingorResting(PlayerCharacter* a);  // 140741350
 extern "C" long long PlayerCharacter_InterruptSleep(PlayerCharacter* a);  // 140741580
 extern "C" void* RTDynamicCast_a97da(void* ptr, long vfDelta, void* srcType, void* dstType, int isReference);  // 1415a97da

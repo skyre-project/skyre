@@ -43,10 +43,11 @@ static_assert(sizeof(Struct_140d0a930_rbx) == 0x10, "Struct_140d0a930_rbx layout
 }
 
 extern "C" void** GString_ctor_fc860(void** out, const char* str);  // 140cfc860
-extern "C" unsigned long long* GString_ToLower(unsigned long long* param_1, unsigned long long* param_2);  // 140cff5f0
-extern "C" void** GASStringManager_CreateStringNode_0a130(GASStringManager* p1, char* p2, unsigned long long p3);  // 140d0a130
+extern "C" unsigned long long* GString_ToLower(unsigned long long* srcStr, unsigned long long* dstStr);  // 140cff5f0
+extern "C" void** GASStringManager_CreateStringNode_0a130(GASStringManager* self, char* str, unsigned long long len);  // 140d0a130
 extern "C" GMemoryHeap* DAT_143275ae0;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140d0a930(long long* self) {
     Struct_140d0a930_rbx* rbx = (Struct_140d0a930_rbx*)*self;
     if (rbx->unk08 == nullptr) {
@@ -56,7 +57,7 @@ extern "C" void sub_140d0a930(long long* self) {
         if (_InterlockedExchangeAdd(&((GString__DataDesc*)(sourceText & ~3ULL))->RefCount, -1) == 1)
             GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)(sourceText & ~3ULL));
         GASStringManager* rsi = (GASStringManager*)*(char**)((unsigned long long)rbx & ~0x7FFULL);
-        const char* v4 = ((GString__DataDesc*)(v8 & ~3ULL))->Data;
+        const char* str = ((GString__DataDesc*)(v8 & ~3ULL))->Data;
         Struct_140d0a930_v5* unk40;
         if (((v8 & ~3ULL) + 0xC) == 0) {
             unk40 = (Struct_140d0a930_v5*)(void*)rsi->pEmptyStringNode;
@@ -64,11 +65,11 @@ extern "C" void sub_140d0a930(long long* self) {
             unsigned long long n = -1;
             do
                 ++n;
-            while (v4[n]);
-            unk40 = (Struct_140d0a930_v5*)GASStringManager_CreateStringNode_0a130(rsi, (char*)v4, n);
+            while (str[n]);
+            unk40 = (Struct_140d0a930_v5*)GASStringManager_CreateStringNode_0a130(rsi, (char*)str, n);
         }
-        void* v6 = (void*)rsi->pEmptyStringNode;
-        if (unk40 != v6) {
+        void* emptyStringNode = (void*)rsi->pEmptyStringNode;
+        if (unk40 != emptyStringNode) {
             rbx->unk08 = unk40;
             if (unk40 != (void*)rbx)
                 ++unk40->unk10;

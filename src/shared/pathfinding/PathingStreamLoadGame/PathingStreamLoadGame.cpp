@@ -34,8 +34,8 @@ static_assert(sizeof(Struct_1407ac130_cache) == 0x60, "Struct_1407ac130_cache la
 }
 extern "C" unsigned DAT_14324feb4;
 extern "C" int BSCRC32_GenerateCRC_e2240(unsigned* out, const char* s, int mode);  // 140ce2240
-extern "C" char sub_1407acbf0(PathingStreamLoadGame* a1, void** a2);
-extern "C" void PathingDataMap_SetValue(void* cache, uint64_t* key, void** a2);  // 1407acf60
+extern "C" char sub_1407acbf0(PathingStreamLoadGame* self, void** outPtr);
+extern "C" void PathingDataMap_SetValue(void* cache, uint64_t* key, void** value);  // 1407acf60
 extern "C" unsigned int _tls_index;
 namespace {
 struct RefObj {
@@ -65,8 +65,8 @@ struct CacheArray {
     uint32_t size;
 };
 }
-extern "C" char sub_1407acda0(PathingStreamLoadGame* a1, void** a2);
-extern "C" void sub_1407ad0c0(void* cache, uint64_t* key, void** a2);
+extern "C" char sub_1407acda0(PathingStreamLoadGame* self, void** outRef);
+extern "C" void sub_1407ad0c0(void* cache, uint64_t* key, void** refPtr);
 extern "C" void BSPathingSolution_dtor(char* self);  // 1411d7300
 extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c
 namespace {

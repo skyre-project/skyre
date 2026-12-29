@@ -13,18 +13,18 @@ struct Struct_1413e7fa0_str {
 static_assert(sizeof(Struct_1413e7fa0_str) == 0x28, "Struct_1413e7fa0_str layout");
 }
 
-extern "C" void FixedString_Append_70cc0(unsigned long long* a1, const void* a2, unsigned long long a3);  // 141270cc0
+extern "C" void FixedString_Append_70cc0(unsigned long long* self, const void* text, unsigned long long length);  // 141270cc0
 extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 extern "C" void bnet_Log_BDK_Internal(void* a, const char* fmt, ...);  // 1412d7c70
 extern "C" void bnet_ReportLog_bdk_internal(void* a, const char* fmt, ...);  // 1412d7cb0
 extern "C" char* FixedText512_Format(char* buf, const char* fmt, ...);  // 1413a06d0
 
-extern "C" bool bnet_Logger_GoesToReport(unsigned int a1, unsigned int a2);  // 14128c1a0
-extern "C" bool bnet_Logger_IsMuted(unsigned int a1, unsigned int a2);  // 14128c360
-extern "C" int bnet_Json_CollectStrings_6(void* a1, const char* a2, void* a3);  // 1413f2020
-extern "C" unsigned long long* bnet_FixedVector_0x60_6_emplace_back(void* a1);  // 141404af0
-extern "C" void std_vector_reserve_05e20(void* a1, unsigned long long a2);  // 141405e20
+extern "C" bool bnet_Logger_GoesToReport(unsigned int level, unsigned int a2);  // 14128c1a0
+extern "C" bool bnet_Logger_IsMuted(unsigned int a1, unsigned int level);  // 14128c360
+extern "C" int bnet_Json_CollectStrings_6(void* root, const char* path, void* a3);  // 1413f2020
+extern "C" unsigned long long* bnet_FixedVector_0x60_6_emplace_back(void* extra);  // 141404af0
+extern "C" void std_vector_reserve_05e20(void* a1, unsigned long long newCount);  // 141405e20
 
 extern "C" unsigned int DAT_1420d5040;
 extern "C" unsigned long long DAT_143356368;
@@ -79,16 +79,16 @@ struct JsonCtx {
 
 }  // namespace
 
-extern "C" bool sub_1413e7fa0(JsonCtx* a1, const char* a2, OutVec* a3, bool a4, bool a5) {
+extern "C" bool sub_1413e7fa0(JsonCtx* a1, const char* path /* src: GUESS (medium) */, OutVec* extra /* src: GUESS (medium) */, bool a4, bool a5) {
     SmallVecPairs temp;
     bool result;
 
-    int err = bnet_Json_CollectStrings_6(a1->node, a2, &temp);
+    int err = bnet_Json_CollectStrings_6(a1->node, path, &temp);
     if (!err) {
-        unsigned long long cap = (a3->begin == a3->end) ? 6ULL : (unsigned long long)(a3->cap - a3->begin);
+        unsigned long long cap = (extra->begin == extra->end) ? 6ULL : (unsigned long long)(extra->cap - extra->begin);
         unsigned long long n = temp.count;
         if (n > cap) {
-            std_vector_reserve_05e20(a3, n);
+            std_vector_reserve_05e20(extra, n);
             n = temp.count;
         }
         StrPair* b = temp.begin;
@@ -98,7 +98,7 @@ extern "C" bool sub_1413e7fa0(JsonCtx* a1, const char* a2, OutVec* a3, bool a4, 
         for (; cur != stop; ++cur) {
             unsigned long long len = cur->len;
             const void* ptr = cur->ptr;
-            Struct_1413e7fa0_str* str = (Struct_1413e7fa0_str*)bnet_FixedVector_0x60_6_emplace_back(a3);
+            Struct_1413e7fa0_str* str = (Struct_1413e7fa0_str*)bnet_FixedVector_0x60_6_emplace_back(extra);
             ((unsigned long long*)str)[3] = 0;
             *(char*)&str->unk20 = 0;
             ((unsigned long long*)str)[1] = ((unsigned long long*)str)[0];
@@ -108,7 +108,7 @@ extern "C" bool sub_1413e7fa0(JsonCtx* a1, const char* a2, OutVec* a3, bool a4, 
     } else {
         if (err == 0x22) {
             if (!a5) {
-                FixedText512_Format(a1->errBuf, "%s: \"%s\" was null in JSON", a1->name, a2);
+                FixedText512_Format(a1->errBuf, "%s: \"%s\" was null in JSON", a1->name, path);
                 *a1->errCode = 0x1000000010002ULL;
                 if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
                     if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkInternal) <= 1)
@@ -118,13 +118,13 @@ extern "C" bool sub_1413e7fa0(JsonCtx* a1, const char* a2, OutVec* a3, bool a4, 
                 }
             }
         } else if (!a4) {
-            FixedText512_Format(a1->errBuf, "%s: \"%s\" not found in JSON", a1->name, a2);
+            FixedText512_Format(a1->errBuf, "%s: \"%s\" not found in JSON", a1->name, path);
             *a1->errCode = 0x1000000010001ULL;
             if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
                 if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkInternal) <= 1)
-                    bnet_Log_BDK_Internal((void*)1, "JSON response error in %s: \"%s\" not found", a1->name, a2);
+                    bnet_Log_BDK_Internal((void*)1, "JSON response error in %s: \"%s\" not found", a1->name, path);
                 if (bnet_Logger_GoesToReport(1, g_bnet_LogCategory_BdkInternal))
-                    bnet_ReportLog_bdk_internal((void*)1, "JSON response error in %s: \"%s\" not found", a1->name, a2);
+                    bnet_ReportLog_bdk_internal((void*)1, "JSON response error in %s: \"%s\" not found", a1->name, path);
             }
         }
         result = false;

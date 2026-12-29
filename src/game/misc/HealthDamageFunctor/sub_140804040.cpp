@@ -19,7 +19,7 @@ struct Struct_140804040_obj {
 static_assert(sizeof(Struct_140804040_obj) == 0x1D8, "Struct_140804040_obj layout");
 }
 
-extern "C" bool Projectile_Manager_Find(void* param_1, void* param_2);  // 1405d0510
+extern "C" bool Projectile_Manager_Find(void* handle, void* slot);  // 1405d0510
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 
 namespace {

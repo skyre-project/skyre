@@ -26,7 +26,7 @@ extern "C" uint32_t DAT_14369aff0;
 extern "C" float DAT_141b5bde0;
 
 extern "C" void* __cdecl crt_memmove(void* dst, const void* src, unsigned long long size);  // 1415a97f2
-extern "C" long long UpdateChildren_0aa90(char* a1, float a2);  // 14160aa90
+extern "C" long long UpdateChildren_0aa90(char* self, float a2);  // 14160aa90
 
 namespace {
 

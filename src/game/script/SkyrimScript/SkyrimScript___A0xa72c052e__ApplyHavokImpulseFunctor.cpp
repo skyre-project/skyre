@@ -86,7 +86,7 @@ extern "C" void* BSScript_GetNoneVariable(void);  // 1409f1e30
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(Lifo* self, int n0);  // 140aa31a0
 extern "C" void hkLifoAllocator_slowBlockFree(Lifo* self, void* ptr, unsigned int size);  // 140aa3430
 extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);  // 140aa3c80
-extern "C" void CollectHavokRefObjectsRecursive_53330(NiAVObject* a1, char* a2);  // 141053330
+extern "C" void CollectHavokRefObjectsRecursive_53330(NiAVObject* self, char* a2);  // 141053330
 extern "C" void BSScript_Variable_Assign(unsigned long long* dst, unsigned long long* src);  // 141491b00
 namespace {
 
@@ -176,7 +176,7 @@ struct RetGuard {
 
 }
 extern "C" bool SkyrimScript_SaveObjectReferenceHandle(void* a1, void* a2);  // 1409d1ad0
-extern "C" int BinaryWriter_WriteFloat(void* a1, float v);  // 140a29800
+extern "C" int BinaryWriter_WriteFloat(void* self, float v);  // 140a29800
 extern "C" unsigned char SkyrimScript_LoadObjectReferenceHandle(void* a, void* b);  // 1409d1b80
 extern "C" SkyrimVM* DAT_1421a36e0;
 extern "C" void SkyrimScript_DelayFunctor_dtor_b2650(void** a);  // 1409b2650

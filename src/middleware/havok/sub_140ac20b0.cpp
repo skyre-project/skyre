@@ -38,6 +38,7 @@ extern "C" void* hkLifoAllocator_allocateFromNewSlab(Lifo* self, int n0);  // 14
 extern "C" void hkString_strNcpy(char* a, char* b, char* c);  // 140aa5a70
 extern "C" void hkLifoAllocator_slowBlockFree(Lifo* self, char* p, int n);  // 140aa3430
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" hkMemoryTracker__TypeDefinition* sub_140ac20b0(hkMemoryTracker* self, hkSubString* name /* src: FO4_PDB */ /* name src: FO4_PDB */) {
     int nameLength = *(int*)&name->end - *(int*)name;
     hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
@@ -52,9 +53,9 @@ extern "C" hkMemoryTracker__TypeDefinition* sub_140ac20b0(hkMemoryTracker* self,
     current[*(int*)&name->end - *(int*)name] = 0;
     long long result = (long long)self->findTypeDefinition(current);
     hkMemoryRouter* memoryRouter = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    int v11 = (v6 + 0xF) & (int)0xFFFFFFF0;
-    if (v6 > memoryRouter->stack.slabSize || current + v11 != (char*)memoryRouter->stack.cur || (char*)memoryRouter->stack.firstNonLifoEnd == current)
-        hkLifoAllocator_slowBlockFree((Lifo*)memoryRouter, current, v11);
+    int size = (v6 + 0xF) & (int)0xFFFFFFF0;
+    if (v6 > memoryRouter->stack.slabSize || current + size != (char*)memoryRouter->stack.cur || (char*)memoryRouter->stack.firstNonLifoEnd == current)
+        hkLifoAllocator_slowBlockFree((Lifo*)memoryRouter, current, size);
     else
         memoryRouter->stack.cur = current;
     return (hkMemoryTracker__TypeDefinition*)result;

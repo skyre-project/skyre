@@ -110,7 +110,7 @@ extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* alloc, u
 extern "C" unsigned Actor_ClampMovementModeForMount(void* self, unsigned mode);  // 14075e1b0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void QueuedFile_QueueMe(void* self);  // 140fc7a60
-extern "C" void AnimationObjects_DestroyEntries(void* a1, unsigned int a2, unsigned int a3);  // 1407d9000
+extern "C" void AnimationObjects_DestroyEntries(void* table, unsigned int index, unsigned int count);  // 1407d9000
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 // 140ce0980
 namespace {
@@ -206,7 +206,7 @@ extern "C" char* DAT_1431a5690;
 extern "C" unsigned int DAT_143230774;
 extern "C" void* DAT_143242650;
 extern "C" void TaskQueueInterface_QueueNodeDetach(void* a, BSFadeNode* obj);  // 140667ad0
-extern "C" void ScaleHandsIfFemale(char* a1, char* a2, float a3);  // 1407d90f0
+extern "C" void ScaleHandsIfFemale(char* self, char* node, float a3);  // 1407d90f0
 extern "C" void ControlMap_SetUserEventEnabled(ControlMap* self, unsigned int mask, bool set, bool mirror);  // 140cefaa0
 // 140cefaa0
 namespace {
@@ -367,7 +367,7 @@ struct TESObjectANIO;
 struct TESObjectREFR;
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned int key);  // 1401e5860
 extern "C" void* RTDynamicCast_a97da(void* obj, long off, void* from, void* to, int isRef);  // 1415a97da
-extern "C" unsigned int* CreateRefHandle(void* param_1, TESObjectREFR* param_2);  // 14017e640
+extern "C" unsigned int* CreateRefHandle(void* outHandle, TESObjectREFR* refr);  // 14017e640
 extern "C" unsigned int AnimationObjects_QueueAnimationObject(void* self, void* key, TESObjectANIO* p);  // 1407d7dc0
 extern "C" void AnimationObjects_DrawAnimationObject(void* self, void* key, TESObjectANIO* p);  // 1407d8080
 extern "C" int DAT_14219e55c;

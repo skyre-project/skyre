@@ -12,7 +12,7 @@ extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
-extern "C" void* SphereSphere_Support(void* out, const void* a1, const void* a2, const void* dir);  // 14056b160
+extern "C" void* SphereSphere_Support(void* out, const void* sphereA, const void* sphereB, const void* dir);  // 14056b160
 extern "C" char GJKDoSimplex(void* arr, void* dir);  // 1405695b0
 extern "C" char DAT_1420ced48[];
 extern "C" char DAT_1417efb40[];

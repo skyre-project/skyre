@@ -47,8 +47,8 @@ extern "C" void* hkLifoAllocator_allocateFromNewSlab(Lifo* self, int n0);  // 14
 extern "C" void hkLifoAllocator_slowBlockFree(Lifo* self, void* p, int n);  // 140aa3430
 extern "C" void hkMemoryAllocator_SizedHeaderFree(void* heap, void* p);  // 140aa3a70
 extern "C" void hkString_memCpy(char* a, char* b, char* c);  // 140aa5f70
-extern "C" void __fastcall hkbRagdollDriver_saveRagdollPoseHiResLocal(Struct_140ac8b80* a1, unsigned long long a2, unsigned long long a3);  // 140ac9dd0
-extern "C" unsigned int* hkbRagdollDriver_updateRagdollPoseWS(char* a1);  // 140aca000
+extern "C" void __fastcall hkbRagdollDriver_saveRagdollPoseHiResLocal(Struct_140ac8b80* self, unsigned long long context, unsigned long long output);  // 140ac9dd0
+extern "C" unsigned int* hkbRagdollDriver_updateRagdollPoseWS(char* self);  // 140aca000
 extern "C" void hkbRagdollDriver_discardRagdollPoseWS(char* self);  // 140aca2d0
 extern "C" void hkbRagdollDriver_mapRagdollPoseToHighRes(
     Struct_140ac8b80* self,
@@ -69,15 +69,15 @@ __forceinline bool IsPositive(float v) {
 }
 }  // namespace
 
-extern "C" void sub_140ac8b80(Struct_140ac8b80* a1, unsigned long long a2, void** a3) {
-    if (a1->unk88 && a1->unkC6) {
-        if (!a1->unkC8 && !a1->unkC7) {
-            hkbRagdollDriver_saveRagdollPoseHiResLocal(a1, a2, (unsigned long long)a3);
-            if (a1->unk10 > a1->unkC0) {
-                hkbRagdollDriver_discardRagdollPoseWS((char*)a1);
-                if (a1->unkA0) {
+extern "C" void sub_140ac8b80(Struct_140ac8b80* driver /* src: GUESS (low) */, unsigned long long inOut /* src: GUESS (medium) */, void** a3) {
+    if (driver->unk88 && driver->unkC6) {
+        if (!driver->unkC8 && !driver->unkC7) {
+            hkbRagdollDriver_saveRagdollPoseHiResLocal(driver, inOut, (unsigned long long)a3);
+            if (driver->unk10 > driver->unkC0) {
+                hkbRagdollDriver_discardRagdollPoseWS((char*)driver);
+                if (driver->unkA0) {
                     Struct_140ac8b80_anim* anim = (Struct_140ac8b80_anim*)*a3;
-                    float ratio = a1->unkC0 / a1->unk10;
+                    float ratio = driver->unkC0 / driver->unk10;
                     int count = (anim->unk04 > 2) ? anim->unk32 : 0;
                     Lifo* tls = (Lifo*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
                     int byteCount = (count * 3) << 4;
@@ -94,7 +94,7 @@ extern "C" void sub_140ac8b80(Struct_140ac8b80* a1, unsigned long long a2, void*
                     char* dst = (char*)*a3 + ((Struct_140ac8b80_a3*)(*a3))->unk34;
                     hkaSkeletonUtils_blendPoses(
                         count,
-                        (long long)a1->unkA0,
+                        (long long)driver->unkA0,
                         (long long)dst,
                         ratio,
                         (__m128*)buf);
@@ -106,21 +106,21 @@ extern "C" void sub_140ac8b80(Struct_140ac8b80* a1, unsigned long long a2, void*
                         buf + releaseAligned == (char*)tls2->stack.cur &&
                         (char*)tls2->stack.firstNonLifoEnd != buf) {
                         tls2->stack.cur = buf;
-                        *(unsigned long long*)&a1->unkB4 = 0;
+                        *(unsigned long long*)&driver->unkB4 = 0;
                         return;
                     }
                     hkLifoAllocator_slowBlockFree((Lifo*)tls2, buf, releaseAligned);
                 }
             }
-            *(unsigned long long*)&a1->unkB4 = 0;
+            *(unsigned long long*)&driver->unkB4 = 0;
         } else {
-            void* oldBuf = a1->unkA0;
+            void* oldBuf = driver->unkA0;
             if (oldBuf) {
                 Lifo* tls = (Lifo*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
                 hkMemoryAllocator_SizedHeaderFree(tls->m_heap, oldBuf);
-                a1->unkA0 = nullptr;
+                driver->unkA0 = nullptr;
             }
-            hkbRagdollDriver_updateRagdollPoseWS((char*)a1);
+            hkbRagdollDriver_updateRagdollPoseWS((char*)driver);
             Struct_140ac8b80_anim* anim = (Struct_140ac8b80_anim*)*a3;
             float f6 = 0.0f;
             float f7 = 0.0f;
@@ -131,21 +131,21 @@ extern "C" void sub_140ac8b80(Struct_140ac8b80* a1, unsigned long long a2, void*
             if (state > 6 && IsPositive(anim->unk78)) {
                 f6 = anim->unk78;
             }
-            if (!a1->unkCA && !a1->unkCB) {
+            if (!driver->unkCA && !driver->unkCB) {
                 hkbRagdollDriver_mapRagdollPoseToHighRes(
-                    a1,
-                    a2,
+                    driver,
+                    inOut,
                     (char**)a3,
                     f7,
                     f6,
                     true,
-                    a1->unk56 == 2,
+                    driver->unk56 == 2,
                     -1,
                     -1,
                     -1);
             }
-            a1->unkB4 = f7;
-            a1->unkB8 = f6;
+            driver->unkB4 = f7;
+            driver->unkB8 = f6;
         }
     }
 }

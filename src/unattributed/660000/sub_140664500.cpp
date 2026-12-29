@@ -15,8 +15,8 @@ static_assert(sizeof(Struct_140664500_lockOwner) == 0x8, "Struct_140664500_lockO
 }
 
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
-extern "C" unsigned BSTArray_Push_62140(char* a1, unsigned long long* a2);  // 140662140
-extern "C" void BSTArrayBase_EraseRange_640d0(BSTEventSource* p, int a2, unsigned int a3);  // 1406640d0
+extern "C" unsigned BSTArray_Push_62140(char* array, unsigned long long* value);  // 140662140
+extern "C" void BSTArrayBase_EraseRange_640d0(BSTEventSource* p, int dstIdx, unsigned int count);  // 1406640d0
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 
 extern "C" void sub_140664500(BSTEventSource* self, NavMeshObstacleManager* item /* src: GUESS (medium) */) {

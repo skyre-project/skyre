@@ -71,15 +71,15 @@ extern "C" void InventoryEntryData_dtor(Owner* self);  // 140228110
 extern "C" void* InventoryEntryData_GetFavoriteExtraList(char* self);  // 140228c60
 extern "C" void* InventoryEntryData_GetWornExtra(char* s, char flag);  // 140228e10
 extern "C" unsigned int InventoryEntryData_GetCountDelta(char* a);  // 140228e80
-extern "C" char* ItemChange_GetDisplayFullName(void** param_1);  // 140229670
+extern "C" char* ItemChange_GetDisplayFullName(void** self);  // 140229670
 extern "C" void** TESObjectREFR_GetInventoryChanges(char* a);  // 14022b2c0
-extern "C" ll* InventoryChanges_GetInventoryItemAt(void** param_1, unsigned int param_2);  // 140238940
-extern "C" unsigned int Actor_GetEquipState(char* a1, char* a2, long long a3, long long a4);  // 140940fc0
+extern "C" ll* InventoryChanges_GetInventoryItemAt(void** self, unsigned int linearIdx);  // 140238940
+extern "C" unsigned int Actor_GetEquipState(char* actor, char* form, long long rightHand, long long leftHand);  // 140940fc0
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
 extern "C" bool GFxValue_ObjectInterface_PushBack(void** a, char* obj, void* c);  // 140cf6ab0
 extern "C" bool GFxValue_ObjectInterface_SetMember(void** self, char* slot2, const char* key, void* arg, char resolve);  // 140cf8350
-extern "C" unsigned char GFxMovieView_CreateString(void* a1, void* a2, char* a3);  // 14116f100
+extern "C" unsigned char GFxMovieView_CreateString(void* view, void* value, char* text);  // 14116f100
 extern "C" void operator_delete_sized(void* p, size_t size);  // 1415a743c
 
 namespace {
@@ -133,7 +133,8 @@ struct IAllocatorFunctor {
 
 }  // namespace
 
-extern "C" ll* sub_14092d3d0(Struct_14092d3d0_a1* a1, Struct_14092d3d0_a2* a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" ll* sub_14092d3d0(Struct_14092d3d0_a1* a1, Struct_14092d3d0_a2* entryList /* src: GUESS (low) */) {
     void** inv = TESObjectREFR_GetInventoryChanges(g_pPlayer);
     ll* v4 = InventoryChanges_GetInventoryItemAt(inv, 0);
     unsigned int i = 1;
@@ -142,9 +143,9 @@ extern "C" ll* sub_14092d3d0(Struct_14092d3d0_a1* a1, Struct_14092d3d0_a2* a2) {
 
     char Buffer[1024];
     do {
-        void* v6 = InventoryEntryData_GetFavoriteExtraList((char*)v4);
-        void* v7 = TESForm_GetFormByNumericID(((Struct_14092d3d0_a0*)(*(char**)v4))->unk14);
-        bool ok = (v6 && v7);
+        void* favoriteExtraList = InventoryEntryData_GetFavoriteExtraList((char*)v4);
+        void* formByNumericID = TESForm_GetFormByNumericID(((Struct_14092d3d0_a0*)(*(char**)v4))->unk14);
+        bool ok = (favoriteExtraList && formByNumericID);
         if (ok) {
             ll v11 = *v4;
             char* v12 = Buffer;
@@ -194,7 +195,7 @@ extern "C" ll* sub_14092d3d0(Struct_14092d3d0_a1* a1, Struct_14092d3d0_a2* a2) {
                 elem[1] = (ll)v4;
             }
 
-            GFxValue_ObjectInterface_PushBack((void**)a2->unk00, (char*)a2->unk10, &v28);
+            GFxValue_ObjectInterface_PushBack((void**)entryList->unk00, (char*)entryList->unk10, &v28);
         } else {
             InventoryEntryData_dtor((Owner*)v4);
             operator_delete_sized(v4, 0x18);

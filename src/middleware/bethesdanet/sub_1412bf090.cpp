@@ -91,20 +91,20 @@ static_assert(sizeof(Struct_1412bf090_v9) == 0x40, "Struct_1412bf090_v9 layout")
 extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 extern "C" void bnet_Logger_Log_bnet_BdkMemoryLogT(void* a, const char* fmt, ...);  // 1412586a0
 extern "C" void bnet_ReportLog_bdk_memory(void* a, const char* fmt, ...);  // 1412586e0
-extern "C" void* bnet_Buffer_Close_6ded0(void** a1);  // 14126ded0
-extern "C" void FixedString_Assign_OrWarn_70690(char* a1, char* a2);  // 141270690
-extern "C" void FixedString_Append_71270(char* a1, const char* a2, unsigned long long a3);  // 141271270
-extern "C" long long bnet_FixedVector_push_back_74a60(long long* a1, long long* a2);  // 141274a60
-extern "C" void* bnet_Buffer_Close_81c30(void** a1);  // 141281c30
+extern "C" void* bnet_Buffer_Close_6ded0(void** self);  // 14126ded0
+extern "C" void FixedString_Assign_OrWarn_70690(char* a1, char* text);  // 141270690
+extern "C" void FixedString_Append_71270(char* self, const char* text, unsigned long long length);  // 141271270
+extern "C" long long bnet_FixedVector_push_back_74a60(long long* self, long long* item);  // 141274a60
+extern "C" void* bnet_Buffer_Close_81c30(void** self);  // 141281c30
 extern "C" void* bnet_Buffer_dtor_81dd0(void** a1);  // 141281dd0
-extern "C" void* bnet_Buffer_Close_81e30(void** a1);  // 141281e30
-extern "C" void bnet_SearchParams_Clear(char* a1);  // 141281fb0
+extern "C" void* bnet_Buffer_Close_81e30(void** self);  // 141281e30
+extern "C" void bnet_SearchParams_Clear(char* self);  // 141281fb0
 extern "C" char* bnet_Optional_value_84170(char* a1);  // 141284170
 extern "C" void* bnet_Optional_value_841e0(char* a1);  // 1412841e0
 extern "C" void std_shared_ptr_dtor_84e80(void** self);  // 141284e80
-extern "C" bool bnet_Logger_GoesToReport(unsigned int a1, unsigned int a2);  // 14128c1a0
+extern "C" bool bnet_Logger_GoesToReport(unsigned int level, unsigned int a2);  // 14128c1a0
 extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
-extern "C" bool bnet_Logger_IsMuted(unsigned int a1, unsigned int a2);  // 14128c360
+extern "C" bool bnet_Logger_IsMuted(unsigned int a1, unsigned int level);  // 14128c360
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 extern "C" unsigned long long bnet_StringLength(const char* s);  // 14128eb90
 extern "C" void BSPlatform_BSAsyncRequestMap_SetRequestName(void* a, const char* name, unsigned long long unused3, unsigned long long unused4);  // 1412b1d50
@@ -113,11 +113,11 @@ extern "C" unsigned char BSPlatform_BSAsyncRequestMap_Add(long long a, unsigned 
 extern "C" unsigned long long sub_1412b4b20();
 extern "C" void sub_1412b71c0();
 extern "C" void std_vector_0x60_assign(void* a1, uint64_t a2, uint64_t a3, uint8_t a4);  // 1412c1dc0
-extern "C" long long std_optional_dtor_c1fa0(long long* a1);  // 1412c1fa0
+extern "C" long long std_optional_dtor_c1fa0(long long* self);  // 1412c1fa0
 extern "C" void DestroyObject_c2570(void*** a);  // 1412c2570
-extern "C" long long bnet_FixedVector_push_back_c3b90(long long* a1, long long a2);  // 1412c3b90
+extern "C" long long bnet_FixedVector_push_back_c3b90(long long* self, long long text);  // 1412c3b90
 extern "C" unsigned int sub_1412e28b0();
-extern "C" long long bnet_Mods_SearchPlayerContent(long long a1, long long a2, long long a3, char** a4);  // 1412e6950
+extern "C" long long bnet_Mods_SearchPlayerContent(long long a1, long long key, long long filter, char** a4);  // 1412e6950
 
 extern "C" void* vtbl_141ad1848[];
 extern "C" void* vtbl_141ad18c8[];

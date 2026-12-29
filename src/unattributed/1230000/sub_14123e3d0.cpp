@@ -11,7 +11,7 @@ struct Struct_14123e3d0_rec {
 };
 static_assert(sizeof(Struct_14123e3d0_rec) == 0x8, "Struct_14123e3d0_rec layout");
 }
-extern "C" int AStarSearch_GetOrCreateAStarNode(BSPathSmootherPOVSearch* self, unsigned long long a2, float z, void* pair, void* out);  // 14123d240
+extern "C" int AStarSearch_GetOrCreateAStarNode(BSPathSmootherPOVSearch* self, unsigned long long key, float z, void* pair, void* out);  // 14123d240
 extern "C" void AStarQueue_BSPathSmootherPOVNode_BSPathSmootherPOVLink_AddNode(void* self, void* rec);  // 14123e2a0
 
 extern "C" long long sub_14123e3d0(BSPathSmootherPOVSearch* self /* src: GUESS (medium) */, unsigned long long key /* src: GUESS (low) */, long long pairSecond /* src: GUESS (low) */, float value /* src: GUESS (low) */) {

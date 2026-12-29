@@ -6,7 +6,7 @@
 // Opaque_140e11990_target: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140e11990_target;
 
-extern "C" long long ResizeImageNearest(void* a1, int a2, int a3, int a4, int sz, long long a5, int a6, int a7, int a8, int cnt, void* fn);  // 140e0f2e0
+extern "C" long long ResizeImageNearest(void* target, int targetWidth, int targetHeight, int targetPitch, int sz, long long source, int sourceWidth, int sourceHeight, int sourcePitch, int cnt, void* fn);  // 140e0f2e0
 extern "C" void CopyPixel1();  // 140e11200
 extern "C" void CopyPixel3();  // 140e11210
 extern "C" void CopyPixel4();  // 140e11230

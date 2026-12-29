@@ -41,7 +41,7 @@ struct Struct_140e82060_v15 {
 static_assert(sizeof(Struct_140e82060_v15) == 0x10, "Struct_140e82060_v15 layout");
 }
 extern "C" float crt_logf(float);  // 1415a993c
-extern "C" void GFxFontCompactor_ContourKeyHashType_add(long long* p, long long a2, void* k, unsigned int n);  // 140e7ce90
+extern "C" void GFxFontCompactor_ContourKeyHashType_add(long long* p, long long heapOwner, void* k, unsigned int n);  // 140e7ce90
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" unsigned long long* sub_140e82060(unsigned long long* self, long long pheapAddr /* src: GUESS (medium) */, unsigned long long newSize /* src: GUESS (medium) */) {

@@ -11,7 +11,7 @@ struct Struct_140ba1510_offset {
 };
 }
 
-extern "C" char hkpCharacterProxy_triggerVolumeTouched(void* a1, unsigned long long a2, void* a3);  // 140ba1490
+extern "C" char hkpCharacterProxy_triggerVolumeTouched(void* self, unsigned long long triggerVolume, void* a3);  // 140ba1490
 
 namespace {
 struct PtrList {
@@ -28,14 +28,14 @@ struct EntryList {
 }
 
 struct Opaque_140ba1510_a4;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" void sub_140ba1510(ahkpCharacterProxy* self, PtrList* a2, EntryList* a3, Opaque_140ba1510_a4* a4, float a5) {
-    int64_t count = a3->size;
+extern "C" void sub_140ba1510(ahkpCharacterProxy* self, PtrList* ptrArr /* src: GUESS (low) */, EntryList* entryArr /* src: GUESS (low) */, Opaque_140ba1510_a4* trigArr /* src: GUESS (low) */, float a5) {
+    int64_t count = entryArr->size;
     int64_t i = 0;
     if (count > 0) {
         int64_t offset = 0;
         do {
-            if (a5 > ((Struct_140ba1510_offset*)((char*)(a3->data) + offset))->unk1C) {
-                hkpCharacterProxy_triggerVolumeTouched(self, a2->data[i], a4);
+            if (a5 > ((Struct_140ba1510_offset*)((char*)(entryArr->data) + offset))->unk1C) {
+                hkpCharacterProxy_triggerVolumeTouched(self, ptrArr->data[i], trigArr);
             }
             ++i;
             offset += 0x40;

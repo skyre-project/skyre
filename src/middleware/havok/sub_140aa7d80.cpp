@@ -41,64 +41,64 @@ inline __m128 lerpSub(const __m128& a, const __m128& b, __m128 t, const __m128& 
 }
 }
 
-// Splits a transform interpolation (a1) into up to N linear/slerp steps; output in a2 (hkQsTransform-like blocks)
-extern "C" void sub_140aa7d80(__m128* a1, __m128* a2) {
-    *(__m128**)a2 = a1;
-    hkTransform_setInverse(a2 + 0x16, a1);
-    float w0 = ((const float*)(a1 + 5))[3] * 0.0f;
+// Splits a transform interpolation (transform) into up to N linear/slerp steps; output in outBuf (hkQsTransform-like blocks)
+extern "C" void sub_140aa7d80(__m128* transform /* src: GUESS (medium) */, __m128* outBuf /* src: GUESS (low) */) {
+    *(__m128**)outBuf = transform;
+    hkTransform_setInverse(outBuf + 0x16, transform);
+    float w0 = ((const float*)(transform + 5))[3] * 0.0f;
     __m128 t0 = _mm_shuffle_ps(_mm_set_ss(w0), _mm_set_ss(w0), 0);
-    __m128 q0 = nlerp(a1[6], a1[7], t0);
+    __m128 q0 = nlerp(transform[6], transform[7], t0);
     __m128 vq = q0;
-    hkRotation_set((float*)(a2 + 0x12), (const float*)&vq);
-    a2[0x15] = lerpSub(a1[4], a1[5], t0, a1[8], a2 + 0x12);
+    hkRotation_set((float*)(outBuf + 0x12), (const float*)&vq);
+    outBuf[0x15] = lerpSub(transform[4], transform[5], t0, transform[8], outBuf + 0x12);
 
-    float v16 = ((const float*)(a1 + 5))[3];
+    float v16 = ((const float*)(transform + 5))[3];
     if (!(v16 < 0.0f || v16 > 0.0f)) {  // ucomiss ZF: equal or unordered
-        ((int*)(a2 + 0x11))[0] = 0;
+        ((int*)(outBuf + 0x11))[0] = 0;
         return;
     }
-    float v17 = ((const float*)(a1 + 9))[3];
+    float v17 = ((const float*)(transform + 9))[3];
     float one = F(kFloat_1_copy10);
     float inv = one / v16;
     float v20;
     if (!(v17 > F(kFloat_0p3926991))) {
-        a2[1] = a2[0x12];
-        a2[2] = a2[0x13];
-        a2[3] = a2[0x14];
-        a2[4] = a2[0x15];
+        outBuf[1] = outBuf[0x12];
+        outBuf[2] = outBuf[0x13];
+        outBuf[3] = outBuf[0x14];
+        outBuf[4] = outBuf[0x15];
         v20 = v17 * v17;
     } else if (!(v17 > F(kFloat_0p7853982))) {
-        float a4w = ((const float*)(a1 + 4))[3];
+        float a4w = ((const float*)(transform + 4))[3];
         float tt = ((inv * F(kFloat_0p5_copy3) + a4w) - a4w) * v16;
         __m128 t = _mm_shuffle_ps(_mm_set_ss(tt), _mm_set_ss(tt), 0);
-        __m128 q = nlerp(a1[6], a1[7], t);
-        hkRotation_set((float*)(a2 + 1), (const float*)&q);
-        a2[4] = lerpSub(a1[4], a1[5], t, a1[8], a2 + 1);
+        __m128 q = nlerp(transform[6], transform[7], t);
+        hkRotation_set((float*)(outBuf + 1), (const float*)&q);
+        outBuf[4] = lerpSub(transform[4], transform[5], t, transform[8], outBuf + 1);
         v20 = (v17 * v17) * F(kFloat_0p25);
     } else {
         v20 = 0.0f;
-        ((int*)(a2 + 0x11))[0] = 0;
+        ((int*)(outBuf + 0x11))[0] = 0;
         float v29 = v17 * 2.5464789867401123f + one;
         float step = one / v29;
         float k = one;
         if (v29 > one) {
-            float a4w = ((const float*)(a1 + 4))[3];
-            float a5w = ((const float*)(a1 + 5))[3];
+            float a4w = ((const float*)(transform + 4))[3];
+            float a5w = ((const float*)(transform + 5))[3];
             do {
-                int n = ((int*)(a2 + 0x11))[0];
-                __m128* blk = a2 + 4 * (long long)n;
-                ((int*)(a2 + 0x11))[0] = n + 1;
+                int n = ((int*)(outBuf + 0x11))[0];
+                __m128* blk = outBuf + 4 * (long long)n;
+                ((int*)(outBuf + 0x11))[0] = n + 1;
                 float tt = (((k * step) * inv) + a4w - a4w) * a5w;
                 __m128 t = _mm_shuffle_ps(_mm_set_ss(tt), _mm_set_ss(tt), 0);
-                __m128 q = nlerp(a1[6], a1[7], t);
+                __m128 q = nlerp(transform[6], transform[7], t);
                 hkRotation_set((float*)(blk + 1), (const float*)&q);
                 k = k + F(kFloat_2_copy2);
-                blk[4] = lerpSub(a1[4], a1[5], t, a1[8], blk + 1);
+                blk[4] = lerpSub(transform[4], transform[5], t, transform[8], blk + 1);
                 ((int*)(blk + 4))[3] = 0x3f8a8c15;
             } while (k < v29);
         }
         return;
     }
-    ((int*)(a2 + 0x11))[0] = 1;
-    ((float*)(a2 + 4))[3] = one / (one - v20 * F(kFloat_0p5_copy3));
+    ((int*)(outBuf + 0x11))[0] = 1;
+    ((float*)(outBuf + 4))[3] = one / (one - v20 * F(kFloat_0p5_copy3));
 }

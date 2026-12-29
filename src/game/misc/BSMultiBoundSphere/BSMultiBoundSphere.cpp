@@ -39,7 +39,7 @@ extern "C" void BSMultiBoundShape_LoadBinary();  // 140fe4f10
 extern "C" void NiPoint3_SaveBinary(char* dst, NiStream* ctx);  // 140edc070
 extern "C" void BSMultiBoundShape_SaveBinary();  // 140fe4f50
 extern "C" void BSMultiBoundShape_IsEqual();  // 140fe4f60
-extern "C" void BSMultiBoundAABB_GetVertices(float* a1, float* a2);  // 140fcead0
+extern "C" void BSMultiBoundAABB_GetVertices(float* self, float* a2);  // 140fcead0
 namespace {
 struct Corners8 {
     __m128 v[6];

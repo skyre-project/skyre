@@ -39,18 +39,19 @@ struct RcHold {
 };
 }
 
-extern "C" void** sub_141387480(Struct_141387480_a1* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, void* a3, unsigned long long a4) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void** sub_141387480(Struct_141387480_a1* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     Fn fn;
-    void* v11[2];
-    v11[0] = self->unk08;
+    void* lambda[2];
+    lambda[0] = self->unk08;
     Ctl* c = (Ctl*)self->unk18;
     if (c) {
         _InterlockedIncrement(&c->use);
         c = (Ctl*)self->unk18;
     }
-    v11[1] = self->unk10;
+    lambda[1] = self->unk10;
     RcHold g = {c};
-    void** r = bnet_std_Functional_ctor_86200(&fn, v11, a3, a4);
+    void** r = bnet_std_Functional_ctor_86200(&fn, lambda, buffer, room);
     out[0] = r[0];
     out[1] = r[1];
     r[0] = 0;

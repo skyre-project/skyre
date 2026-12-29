@@ -11,12 +11,12 @@ struct Struct_140d0bc20_a2 {
 }
 extern "C" GASCFunctionObject* GASCFunctionObject_ctor_16080(void** self, void** str, void* owner);  // 140d16080
 
-extern "C" GASValue* sub_140d0bc20(GASValue* self, void** a2, void* a3) {
+extern "C" GASValue* sub_140d0bc20(GASValue* self, void** str /* src: GUESS (medium) */, void* owner /* src: GUESS (medium) */) {
     self->T = 8;
-    char* obj = (char*)((Struct_140d0bc20_a2*)(*a2))->unk520;
+    char* obj = (char*)((Struct_140d0bc20_a2*)(*str))->unk520;
     void* v = (*(void* (**)(void*, int))(*(char**)obj + 0x50))(obj, 0x70);
     if (v)
-        v = GASCFunctionObject_ctor_16080((void**)v, a2, a3);
+        v = GASCFunctionObject_ctor_16080((void**)v, str, owner);
     self->unk08 = v;
     self->unk18 = 0;
     self->unk10 = 0;

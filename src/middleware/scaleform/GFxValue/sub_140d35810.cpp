@@ -49,16 +49,17 @@ static_assert(sizeof(Struct_140d35810_self) == 0x38, "Struct_140d35810_self layo
 extern "C" void crt_security_check_cookie(unsigned long long cookie);  // 1415a89e0
 extern "C" void* GFxCharacter_GetLocalMatrix3D(void* self, void* buf);  // 140d33d30
 extern "C" void MultiplyMatrix4x4(void* dst, void* a, void* b);  // 140d015b0
-extern "C" void sub_140d35810(GFxCharacter* a1, GMatrix3D* a2);
+extern "C" void sub_140d35810(GFxCharacter* a1, GMatrix3D* product);
 
-extern "C" void sub_140d35810(GFxCharacter* a1, GMatrix3D* a2) {
-    GFxCharacter* self = a1;
-    GMatrix3D* out = a2;
-    void* v4 = self->pParent;
-    if (v4) {
-        sub_140d35810((GFxCharacter*)v4, out);
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140d35810(GFxCharacter* node /* src: GUESS (low) */, GMatrix3D* product /* src: GUESS (medium) */) {
+    GFxCharacter* self = node;
+    GMatrix3D* out = product;
+    void* parent = self->pParent;
+    if (parent) {
+        sub_140d35810((GFxCharacter*)parent, out);
         char buf[64];
-        void* v5 = GFxCharacter_GetLocalMatrix3D(a1, buf);
+        void* v5 = GFxCharacter_GetLocalMatrix3D(node, buf);
         __m128 t0 = _mm_loadu_ps(&out->M_[0][0]);
         __m128 t1 = _mm_loadu_ps(&out->M_[1][0]);
         __m128 t2 = _mm_loadu_ps(&out->M_[2][0]);
@@ -68,10 +69,10 @@ extern "C" void sub_140d35810(GFxCharacter* a1, GMatrix3D* a2) {
         v10[1] = t1;
         v10[2] = t2;
         v10[3] = t3;
-        MultiplyMatrix4x4(a2, v5, v10);
+        MultiplyMatrix4x4(product, v5, v10);
     } else {
         char buf[64];
-        Struct_140d35810_v9* v9 = (Struct_140d35810_v9*)GFxCharacter_GetLocalMatrix3D(a1, buf);
+        Struct_140d35810_v9* v9 = (Struct_140d35810_v9*)GFxCharacter_GetLocalMatrix3D(node, buf);
         _mm_storeu_ps(&out->M_[0][0], _mm_loadu_ps(&((Struct_140d35810_out_2*)v9)->unk00));
         _mm_storeu_ps(&out->M_[1][0], _mm_loadu_ps(&v9->unk10));
         _mm_storeu_ps(&out->M_[2][0], _mm_loadu_ps(&v9->unk20));

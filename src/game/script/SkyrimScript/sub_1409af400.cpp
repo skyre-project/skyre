@@ -40,7 +40,7 @@ static_assert(sizeof(Struct_1409af400_entryObj) == 0x28, "Struct_1409af400_entry
 // Opaque_1409af400_createdOut: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1409af400_createdOut;
 
-extern "C" bool RegisterAnimationCallbackSink(void* a1, unsigned int key, void* out);  // 1409afdc0
+extern "C" bool RegisterAnimationCallbackSink(void* self, unsigned int key, void* out);  // 1409afdc0
 extern "C" bool BSTHashMap_FindAndAssignRef(void* p, void* key, void* out);  // 1409b16c0
 extern "C" void* SkyrimScript_Internal_CallbackList_ctor(void* mm, void* p, int n, void* key);  // 1409b0d60
 extern "C" char BSTHashMap_BSFixedString_BSTSmartPointer_CallbackList_Insert(void* self, void* key, void* out, void* out2);  // 1409b08e0
@@ -48,7 +48,7 @@ extern "C" char BSTHashMap_BSFixedString_BSTSmartPointer_CallbackList_Insert(voi
 #include "global_names.h"  // global names
 struct MemoryManager;
 struct SkyrimScript__Internal__CallbackList;
-extern "C" long long SkyrimScript_Internal_CallbackList_AddEvent(SkyrimScript__Internal__CallbackList* obj, void* a3);  // 1409b1300
+extern "C" long long SkyrimScript_Internal_CallbackList_AddEvent(SkyrimScript__Internal__CallbackList* obj, void* key);  // 1409b1300
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;

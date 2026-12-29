@@ -2,7 +2,7 @@
 // Reconstructs sub_1412a2b50 (functor-wrapped invocation of sub_1412a06c0)
 #include <stdint.h>
 
-extern "C" void** bnet_std_Functional_ctor_a06c0(void** a1, void** a2, void** a3, unsigned long long a4);  // 1412a06c0
+extern "C" void** bnet_std_Functional_ctor_a06c0(void** self, void** lambda, void** buffer, unsigned long long room);  // 1412a06c0
 
 namespace {
 struct TempResult {
@@ -38,10 +38,10 @@ struct FunctorArg {
 };
 }  // namespace
 
-extern "C" void** sub_1412a2b50(char* a1, void** out /* src: GUESS (medium) */, void** a3, unsigned long long a4) {
+extern "C" void** sub_1412a2b50(char* a1, void** out /* src: GUESS (medium) */, void** buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     FunctorArg arg(a1);
     TempResult tmp;
-    void** res = bnet_std_Functional_ctor_a06c0((void**)&tmp, (void**)&arg, a3, a4);
+    void** res = bnet_std_Functional_ctor_a06c0((void**)&tmp, (void**)&arg, buffer, room);
     out[0] = res[0];
     out[1] = res[1];
     res[0] = nullptr;

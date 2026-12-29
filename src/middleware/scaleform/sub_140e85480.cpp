@@ -54,7 +54,7 @@ struct Struct_140e85480_v11 {
 };
 static_assert(sizeof(Struct_140e85480_v11) == 0x18, "Struct_140e85480_v11 layout");
 }
-extern "C" long long GRasterizer_line(char* a1, int a2, int a3, int a4, int a5);  // 140e86560
+extern "C" long long GRasterizer_line(char* self, int a2, int a3, int a4, int a5);  // 140e86560
 
 extern "C" long long sub_140e85480(char* self, Struct_140e85480_a2* shape /* src: GUESS (medium) */, float scaleX /* src: GUESS (medium) */, float scaleY /* src: GUESS (medium) */, float transX /* src: GUESS (medium) */, float transY /* src: GUESS (medium) */, int activeStyle /* src: GUESS (medium) */) {
     unsigned* rasterizer = (unsigned*)self;

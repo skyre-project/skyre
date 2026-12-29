@@ -235,7 +235,7 @@ extern "C" void bnet_CriticalSection_Unlock(void* cs);  // 1412ed4a0
 extern "C" void bnet_TaskList_AddTask(char* thisAdj, Holder* h);  // 141382d60
 extern "C" void* bnet_DeleteObject_5d1c0(void* p);  // 14145d1c0
 extern "C" SharedPair* sub_14145fec0(void* out, void* tag, void* a1, void* z, void* pA1);
-extern "C" SharedPair* sub_1414600a0(void* out, void* tag, void* a1, void* z, void* pA1);
+extern "C" SharedPair* sub_1414600a0(void* out, void* tag, void* queue, void* z, void* pA1);
 extern "C" void* bnet_Composite_bnet_ta_ThreadSafe_ctor(void* p);  // 141460280
 extern "C" void bnet_SharedStateHolder_Release(void** a1);  // 14146c0b0
 extern "C" void* sub_14147c510(void* p);

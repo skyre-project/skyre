@@ -42,7 +42,7 @@ __forceinline int Call4(char* o, char* d, int* p) {
     return ((StreamFn)((NiBinaryStream*)o)->_readFn)(o, d, 4, p, 1);
 }
 }
-extern "C" void NiColorA_SaveBinary_f32b0(float* value /* src: GUESS (low) */, NiStream* a2);  // 140ef32b0
+extern "C" void NiColorA_SaveBinary_f32b0(float* value /* src: GUESS (low) */, NiStream* niStream);  // 140ef32b0
 extern "C" __declspec(dllimport) int __cdecl rand(void);
 extern "C" __int64 NiParticleSystem_InitializeNewParticle(NiParticleSystem* self, unsigned short w, void* p);  // 140f999c0
 extern "C" float DAT_1420cf0b0;

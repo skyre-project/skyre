@@ -85,7 +85,7 @@ extern "C" char DAT_141b58020[];
 extern "C" long long* std_string_assign_0d1b0(long long* self, const void* src, unsigned long long n);  // 14010d1b0
 extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
-extern "C" long long MakeContentImageName(char* a1, unsigned char c, Str* out);  // 14058a840
+extern "C" long long MakeContentImageName(char* exc, unsigned char c, Str* out);  // 14058a840
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0(void* a);  // 140ce0ca0
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
@@ -97,11 +97,11 @@ extern "C" void BSPlatform_ContentId_dtor(char* self);  // 14125ad10
 extern "C" void BSPlatform_BSContentDetails_GetRecords150(void* a1, void* a2);  // 1412760c0
 extern "C" void BSPlatform_BSContentDetails_GetNamePairs180(void* a1, void* a2);  // 1412766f0
 extern "C" void operator_delete_sized(__int64 aw1, unsigned long long size);  // 1415a743c
-extern "C" long long sub_1415bf470(char* a1, char* a2);
+extern "C" long long sub_1415bf470(char* self, char* form);
 extern "C" void* sub_1415bf520(void* self, void* a2);
-extern "C" long long sub_1415bf550(char* a1, void* a2);
-extern "C" void AddUniqueStringEntry(Struct_1415bf5f0* a1, const EntryData* a2);
-extern "C" void AddStringIfUnique(void* a1, const char* a2);  // 1415bf850
+extern "C" long long sub_1415bf550(char* self, void* a2);
+extern "C" void AddUniqueStringEntry(Struct_1415bf5f0* self, const EntryData* entry);
+extern "C" void AddStringIfUnique(void* owner, const char* text);  // 1415bf850
 extern "C" __declspec(dllimport) void _invalid_parameter_noinfo_noreturn();
 
 namespace {

@@ -34,15 +34,15 @@ static_assert(sizeof(Struct_140a8cae0_a1) == 0xC0, "Struct_140a8cae0_a1 layout")
 }
 typedef unsigned long long u64;
 
-extern "C" char Json_Reader_readToken(char* a1, char* a2);  // 140a8c060
-extern "C" char* GetLastSegmentedElement(char* a1);  // 140a81a30
-extern "C" void* Json_Value_setComment(char* a1, char* a2, u64 a3, int a4);  // 140a8eab0
+extern "C" char Json_Reader_readToken(char* a1, char* token);  // 140a8c060
+extern "C" char* GetLastSegmentedElement(char* container);  // 140a81a30
+extern "C" void* Json_Value_setComment(char* self, char* text, u64 length, int placement);  // 140a8eab0
 extern "C" long long* std_string_assign_0d1b0(long long* self, const void* src, u64 n);  // 14010d1b0
 extern "C" long long* std_string_ctor_0cb60(long long* self, const char* s);  // 14010cb60
-extern "C" char Json_Reader_readObject(char* a1, char* tok);  // 140a8b2d0
+extern "C" char Json_Reader_readObject(char* self, char* tok);  // 140a8b2d0
 extern "C" char Json_Reader_readArray(char* a1, char* tok);  // 140a89cd0
 extern "C" char Json_Reader_decodeString_831d0(char* a1, char* tok, void* decoded);  // 140a831d0
-extern "C" char Json_Reader_decodeNumber_828b0(char* a1, char* tok, void* decoded);  // 140a828b0
+extern "C" char Json_Reader_decodeNumber_828b0(char* parser, char* tok, void* decoded);  // 140a828b0
 extern "C" unsigned int* Json_Value_duplicateAndPrefixStringValue(void* Src, unsigned int Size);  // 140a83e70
 extern "C" void Json_Value_dtor(char* v);  // 140a7cbd0
 extern "C" char Json_Reader_addError(char* a1, void* msg, void* tok, long long a4);  // 140a7fd90

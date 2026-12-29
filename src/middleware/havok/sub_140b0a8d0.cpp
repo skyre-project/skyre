@@ -71,7 +71,7 @@ extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long);
 extern "C" unsigned int DAT_14325a8e0;
 extern "C" char DAT_1419c09c0[];
 extern "C" char* hkbFootIkDriver_getInternalLegData(char* a);  // 140ad4290
-extern "C" void setFootIkControls(void* a1, void* a2, void* a3, unsigned int a4);  // 140b27890
+extern "C" void setFootIkControls(void* self, void* output, void* legs, unsigned int numLegs);  // 140b27890
 
 struct Opaque_140b0a8d0_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 extern "C" uint64_t* sub_140b0a8d0(hkbFootIkControlsModifier* self, char** context /* name src: FO4_PDB */, Opaque_140b0a8d0_a3* inOut /* name src: FO4_PDB */) {

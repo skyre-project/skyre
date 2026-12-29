@@ -102,7 +102,7 @@ static_assert(sizeof(Struct_1405d90c0_self) == 0x58, "Struct_1405d90c0_self layo
 }
 extern "C" uint32_t* BSPointerHandleManager_GetHandle(uint32_t* outHandle, TESObjectREFR* ref);  // 14017e4b0
 extern "C" void MagicCaster_PrepareCastingSounds(long long* self, MagicItem* arg);  // 1405cd900
-extern "C" void MagicCaster_CastSpellImmediate(void* self, MagicItem* a2, bool a3, TESObjectREFR* a4, float a5, bool a6, float a7);  // 1405ca500
+extern "C" void MagicCaster_CastSpellImmediate(void* self, MagicItem* spell, bool noHitEffectArt, TESObjectREFR* target, float effectiveness, bool hostileEffectivenessOnly, float overrideMagnitude);  // 1405ca500
 extern "C" void MagicCaster_PlayReleaseSound(void* self, MagicItem* arg);  // 1405ceea0
 extern "C" long long NonActorMagicCaster_Manager_Add(long long a, long long b);  // 1405d92b0
 extern "C" unsigned int DAT_14219e55c;

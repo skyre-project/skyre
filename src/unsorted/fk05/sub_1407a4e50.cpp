@@ -19,8 +19,8 @@ extern "C" float DAT_1420b80e0;
 
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
 extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(void* rec);  // 140ce2900
-extern "C" float crt_fmodf(float a0, float a1);  // 1415a988e
-extern "C" void* sub_1407a5390(void* a1, void* a2, void* a3);
+extern "C" float crt_fmodf(float numerator, float denominator);  // 1415a988e
+extern "C" void* sub_1407a5390(void* a1, void* list, void* info);
 
 namespace {
 

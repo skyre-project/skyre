@@ -59,7 +59,7 @@ static_assert(sizeof(Struct_140fca770_slotBase) == 0x38, "Struct_140fca770_slotB
 }
 extern "C" void BSResource_EntryDB_FreeLoadRequest(void* pool, unsigned long long obj);  // 14020b8d0
 extern "C" void BSResource_DAP_Deallocate(void* p);  // 140ecf9a0
-extern "C" long long BSResource_EntryDB_ClearEntries(void* a1);  // 140fca510
+extern "C" long long BSResource_EntryDB_ClearEntries(void* self);  // 140fca510
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 extern "C" void EmptyFunction_caa10(void*);  // 140fcaa10
 extern "C" void EmptyFunction_caa40(void*);  // 140fcaa40

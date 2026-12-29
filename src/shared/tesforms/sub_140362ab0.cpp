@@ -112,12 +112,12 @@ extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
 extern "C" bool TES_IsCoordInLoadedArea(char* self, float* pos);  // 1401a2050
 extern "C" void* TES_Pick_a6f80(TES* self, void* arg);  // 1401a6f80
-extern "C" unsigned int* TESDataHandler_CreateReferenceAtLocation(uint64_t param_1, unsigned int* outRef, void* form, float* pos, unsigned int* rot, void* param_6, void* param_7, void* reuseRef, long long param_9, long long param_10, char param_11, char param_12);  // 1401bc1c0
+extern "C" unsigned int* TESDataHandler_CreateReferenceAtLocation(uint64_t param_1, unsigned int* outRef, void* form, float* pos, unsigned int* rot, void* cell, void* world, void* reuseRef, long long primitive, long long linkedRoom, char isPersistent, char clearsFlag);  // 1401bc1c0
 extern "C" void* ReturnZero_e8550(void* a1);  // 1401e8550
-extern "C" void TESLeveledList_CalculateCurrentFormList(long long* param_1, unsigned short param_2, unsigned short param_3, long long param_4, int param_5, unsigned char param_6);  // 1401e90f0
-extern "C" float TESBoundObject_GetBoundSize(const int16_t* a1);  // 140277a80
+extern "C" void TESLeveledList_CalculateCurrentFormList(long long* self, unsigned short reqLevel, unsigned short count, long long outList, int param_5, unsigned char param_6);  // 1401e90f0
+extern "C" float TESBoundObject_GetBoundSize(const int16_t* self);  // 140277a80
 extern "C" void NiPoint3_Unitize(float* p);  // 1402b6540
-extern "C" void TESObjectREFR_SetHealth(char* self, float a2);  // 1402ffc80
+extern "C" void TESObjectREFR_SetHealth(char* self, float newValue);  // 1402ffc80
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void*** obj, unsigned int n, unsigned int a);  // 140ce09f0
 extern "C" void BSTArrayBase_dtor_e0ca0(void* a);  // 140ce0ca0

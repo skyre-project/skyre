@@ -13,7 +13,7 @@ static_assert(sizeof(Struct_1413255f0_v7) == 0xC, "Struct_1413255f0_v7 layout");
 }
 extern "C" void* (*DAT_143356368)(unsigned int);
 extern "C" long long bnet_Entitlements_SearchRequest_ctor_cd870(void*, void*, void*, void*);  // 1413cd870
-extern "C" long long sub_1413255f0(void** a1, void* a2, void* a3) {
+extern "C" long long sub_1413255f0(void** a1, void* options /* src: GUESS (medium) */, void* callback /* src: GUESS (medium) */) {
     void* obj = g_bnet_ModDetails_dtor_pItem(0x23040);
     Struct_1413255f0_v7* controlBlock = (Struct_1413255f0_v7*)a1[1];
     struct {
@@ -27,5 +27,5 @@ extern "C" long long sub_1413255f0(void** a1, void* a2, void* a3) {
     void* sessionObject = a1[0];
     copy.first = sessionObject;
     copy.second = controlBlock;
-    return bnet_Entitlements_SearchRequest_ctor_cd870(obj, &copy, a2, a3);
+    return bnet_Entitlements_SearchRequest_ctor_cd870(obj, &copy, options, callback);
 }

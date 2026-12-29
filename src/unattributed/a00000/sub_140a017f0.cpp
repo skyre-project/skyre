@@ -13,7 +13,7 @@ struct Variant;
 extern "C" void* DAT_143259048;
 extern "C" char DAT_141995760[];
 extern "C" char DAT_141995778[];
-extern "C" char SkyrimScript_PathingCallbackMgr_AddLatent(void* g, int v, BSScript__Internal__VirtualMachine* a1, unsigned a2);  // 1409c1d40
+extern "C" char SkyrimScript_PathingCallbackMgr_AddLatent(void* g, int v, BSScript__Internal__VirtualMachine* owner, unsigned a2);  // 1409c1d40
 extern "C" void SkyrimScript_LogFormError(const TESForm* item, const void* a2, BSScript__IVirtualMachine* obj, int a4, unsigned int a5);  // 1409cf6e0
 extern "C" void BSScript_Variable_Cleanup(void* v);  // 141491a00
 

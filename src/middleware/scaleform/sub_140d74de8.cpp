@@ -8,7 +8,7 @@ namespace {
 
 struct GVClass_141a2d440;
 
-extern "C" GVClass_141a2d440* GSemaphoreWaitableIncrement_delete(GVClass_141a2d440* a1, char a2);  // 140d74fe0
+extern "C" GVClass_141a2d440* GSemaphoreWaitableIncrement_delete(GVClass_141a2d440* self, char flags);  // 140d74fe0
 
 extern "C" GVClass_141a2d440* sub_140d74de8(char* self /* src: GUESS (high) */, char flag /* src: GUESS (low) (passed through unchanged to sub_140d74fe0) */) {
     return GSemaphoreWaitableIncrement_delete((GVClass_141a2d440*)(self - 0x18), flag);

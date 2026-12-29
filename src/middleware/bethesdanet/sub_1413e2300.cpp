@@ -11,17 +11,17 @@ struct Struct_1413e2300_a1 {
 static_assert(sizeof(Struct_1413e2300_a1) == 0xC, "Struct_1413e2300_a1 layout");
 }
 
-extern "C" void sub_1413e2300(Struct_1413e2300_a1* self /* src: GUESS (medium) */, int a2) {
+extern "C" void sub_1413e2300(Struct_1413e2300_a1* self /* src: GUESS (medium) */, int status /* src: GUESS (low) */) {
     int* dst = &self->unk08;
-    if (a2 >= 100 && a2 < 200) {
+    if (status >= 100 && status < 200) {
         *dst = 0;
-    } else if (a2 >= 200 && a2 < 300) {
+    } else if (status >= 200 && status < 300) {
         *dst = 1;
-    } else if (a2 >= 300 && a2 < 400) {
+    } else if (status >= 300 && status < 400) {
         *dst = 2;
-    } else if (a2 >= 400 && a2 < 500) {
+    } else if (status >= 400 && status < 500) {
         *dst = 3;
-    } else if (a2 >= 500 && a2 < 600) {
+    } else if (status >= 500 && status < 600) {
         *dst = 4;
     } else {
         *dst = 5;

@@ -15,11 +15,12 @@ extern "C" char DAT_141af1cc8[];
 extern "C" void* (*DAT_143356368)(unsigned int);
 extern "C" void* bnet_Thread_Start(void*, unsigned long long, int, const char*);  // 141385700
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void** sub_1413449e0(Struct_1413449e0_self* self, long long* functionPtr /* src: GUESS (medium) */, long long* argumentPtr /* src: GUESS (medium) */, unsigned long long* a4, int* a5, const char* a6) {
-    unsigned long long v6 = *a4;
+    unsigned long long affinity = *a4;
     long long argument = *argumentPtr;
     long long function = *functionPtr;
-    int v9 = *a5;
+    int priority = *a5;
     void** copy = (void**)g_bnet_ModDetails_dtor_pItem(0x18);
     copy[0] = bnet_JobThread_Function_vftable;
     copy[1] = (void*)function;
@@ -27,6 +28,6 @@ extern "C" void** sub_1413449e0(Struct_1413449e0_self* self, long long* function
     ((void**)self)[0] = copy;
     ((void**)self)[1] = 0;
     self->unk10 = 0;
-    ((void**)self)[3] = bnet_Thread_Start(self, v6, v9, a6);
+    ((void**)self)[3] = bnet_Thread_Start(self, affinity, priority, a6);
     return (void**)self;
 }

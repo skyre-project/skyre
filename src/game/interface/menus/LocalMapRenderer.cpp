@@ -59,7 +59,7 @@ struct Arg {
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);
 extern "C" char* BSTArrayBase_ctor(char* a);
 extern "C" void sub_1402482b0(char* a);
-extern "C" void LocalMapRenderer_SetupFogOfWar(char* a1);
+extern "C" void LocalMapRenderer_SetupFogOfWar(char* self);
 extern "C" char* sub_14116f410(char* a);
 namespace {
 // Struct_140992f30_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -83,7 +83,7 @@ static_assert(sizeof(Struct_140992f30_prevHandler) == 0x10, "Struct_140992f30_pr
 }
 namespace {
 }
-extern "C" long long BSScaleformExternalTexture_SetTextureRenderTarget(char* a1, char** a2, int a3);
+extern "C" long long BSScaleformExternalTexture_SetTextureRenderTarget(char* self, char** a2, int value);
 extern "C" void MenuControls_RegisterHandler(char* a, char* b);
 extern "C" void LocalMapCamera_SetMinFrustum(char* a, float b, float c);
 extern "C" float LocalMapCamera_SetExtents(char* a, char* b, char* c);

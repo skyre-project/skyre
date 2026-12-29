@@ -54,6 +54,7 @@ extern "C" char* GASFnCall_Arg(char* self, int idx);  // 140d0c7f0
 extern "C" void GASStringProto_StringSplit_Impl(long long* out, char* a, long long b, long long c, int d);  // 140db3d00
 extern "C" char DAT_14183dd78[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140db23a0(GASFnCall* self) {
     if (GASFnCall_CheckThisPtr(self, 8)) {
         long long thisPtr = (long long)self->ThisPtr;
@@ -62,10 +63,10 @@ extern "C" void sub_140db23a0(GASFnCall* self) {
         ++v4->unk10;
         int v5 = self->NArgs;
         if (v5 >= 1) {
-            GASEnvironment* v6 = self->Env;
+            GASEnvironment* env = self->Env;
             char* v7 = GASFnCall_Arg((char*)self, 0);
             Struct_140db23a0_v16* v16 = 0;
-            GASValue_ToStringImpl(v7, (long long*)&v16, (long long)v6, -1, 0);
+            GASValue_ToStringImpl(v7, (long long*)&v16, (long long)env, -1, 0);
             char* copy = (char*)v16;
             ++v16->unk10;
             if (--v4->unk10 == 0)

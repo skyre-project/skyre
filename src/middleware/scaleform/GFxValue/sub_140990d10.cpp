@@ -9,17 +9,17 @@ extern "C" float DAT_1420baf14;
 extern "C" float DAT_1420baf18;
 extern "C" unsigned DAT_1420baf10;
 
-extern "C" long long sub_140990d10(s64 a1, BGSSaveLoadFileEntry* a2) {
-    if (!a2)
+extern "C" long long sub_140990d10(s64 a1, BGSSaveLoadFileEntry* entry /* src: GUESS (medium) */) {
+    if (!entry)
         return 0;
-    a2->PopulateFileEntryData();
-    float x = a2->currentExperience;
-    float y = a2->requiredExperience;
-    a2->PopulateFileEntryData();
-    unsigned v = a2->characterLevel;
+    entry->PopulateFileEntryData();
+    float x = entry->currentExperience;
+    float y = entry->requiredExperience;
+    entry->PopulateFileEntryData();
+    unsigned v = entry->characterLevel;
     g_noCreationsDownloadedCallback_Run_float = x;
     g_noCreationsDownloadedCallback_Run_float_2 = y;
     g_noCreationsDownloadedCallback_Run_int = v;
-    BGSSaveLoadManager_PostLoadEntryRequest(pSaveLoadManager, a2);
+    BGSSaveLoadManager_PostLoadEntryRequest(pSaveLoadManager, entry);
     return 0;
 }

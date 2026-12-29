@@ -7,9 +7,9 @@ extern "C" char DAT_141aea368[];
 extern "C" void bnet_AuthInfo_ctor_1a7e0(void* self, void* arg);  // 14131a7e0
 extern "C" void* bnet_DeleteObject_1a4d0(void* self);  // 14131a4d0
 
-extern "C" void* sub_14131b370(void* a1, void** out /* src: GUESS (medium) */) {
+extern "C" void* sub_14131b370(void* other /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */) {
     char* memory = (char*)g_bnet_ModDetails_dtor_pItem(0x458);
-    bnet_AuthInfo_ctor_1a7e0(memory, a1);
+    bnet_AuthInfo_ctor_1a7e0(memory, other);
     *(void**)memory = bnet_SteamExternalAuthInfo_vftable;
     *out = memory;
     out[1] = (void*)bnet_DeleteObject_1a4d0;

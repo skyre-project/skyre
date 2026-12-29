@@ -35,13 +35,13 @@ struct Struct_140636260_ctx {
 static_assert(sizeof(Struct_140636260_ctx) == 0x10, "Struct_140636260_ctx layout");
 }
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned int key);
-extern "C" long long BGSSaveLoadStatsMap_SaveForm(void* a1, TESForm* a2, unsigned int a3, BGSSaveGameBuffer* a4);
-extern "C" unsigned int BGSSaveLoadStatsMap_GetCompressedSize(void* a1, FormSaveRecord* a2);
-extern "C" unsigned int BGSSaveFormBuffer_GetOverhead(void* a1);
-extern "C" unsigned int BGSUnloadedFormBuffer_GetDataSize(void* a1);
-extern "C" unsigned int BGSUnloadedFormBuffer_GetUncompressedSize(void* a1);
-extern "C" int BGSUnloadedFormBuffer_GetOverhead(void* a1);
-extern "C" void BGSSaveLoadStatsMap_AddForm(void* a1, int a2, TESForm* a3, unsigned int a4, int a5, unsigned int a6, int a7, unsigned int a8, unsigned int a9, char a10, char a11);
+extern "C" long long BGSSaveLoadStatsMap_SaveForm(void* self, TESForm* request, unsigned int a3, BGSSaveGameBuffer* outRecord);
+extern "C" unsigned int BGSSaveLoadStatsMap_GetCompressedSize(void* self, FormSaveRecord* in);
+extern "C" unsigned int BGSSaveFormBuffer_GetOverhead(void* self);
+extern "C" unsigned int BGSUnloadedFormBuffer_GetDataSize(void* self);
+extern "C" unsigned int BGSUnloadedFormBuffer_GetUncompressedSize(void* self);
+extern "C" int BGSUnloadedFormBuffer_GetOverhead(void* self);
+extern "C" void BGSSaveLoadStatsMap_AddForm(void* self, int a2, TESForm* a3, unsigned int key, int a5, unsigned int a6, int a7, unsigned int a8, unsigned int a9, char a10, char a11);
 extern "C" unsigned int DAT_1420b55c0[];
 namespace {
 struct Entry {

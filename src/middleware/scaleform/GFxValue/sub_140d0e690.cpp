@@ -94,6 +94,7 @@ __forceinline void Rel(char* o) {
 }
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" Value* sub_140d0e690(Value* self, Value* environment, GASEnvironment* hint) {
     // v29: {obj a @0, obj b @8, flags @0x10}; also reused as a Value in the tail paths
     struct Pair {
@@ -213,9 +214,9 @@ extern "C" Value* sub_140d0e690(Value* self, Value* environment, GASEnvironment*
         if (self->type == 6) {
             Struct_140d0e690_v23* typeNode = (Struct_140d0e690_v23*)self->a;
             if (typeNode) {
-                char* v24 = (*(char* (**)(char*, char*))(typeNode->unk20 + 8))((char*)&typeNode->unk20, (char*)hint);
-                if (v24) {
-                    Struct_140d0e690_v25* stringNode = (Struct_140d0e690_v25*)GASStringManager_CreateStringNode_09c80(((Struct_140d0e690_unkF0*)(*(int64_t*)&hint->StringContext_pContext))->unk4F8, v24);
+                char* str = (*(char* (**)(char*, char*))(typeNode->unk20 + 8))((char*)&typeNode->unk20, (char*)hint);
+                if (str) {
+                    Struct_140d0e690_v25* stringNode = (Struct_140d0e690_v25*)GASStringManager_CreateStringNode_09c80(((Struct_140d0e690_unkF0*)(*(int64_t*)&hint->StringContext_pContext))->unk4F8, str);
                     bool z = (stringNode->unk10)++ == 0xFFFFFFFFu;
                     P.b = (char*)stringNode;
                     *(unsigned char*)&P = 5;

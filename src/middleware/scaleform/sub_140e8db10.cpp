@@ -55,15 +55,15 @@ static_assert(sizeof(Struct_140e8db10_v5) == 0x18, "Struct_140e8db10_v5 layout")
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" unsigned char* sub_140e8e180(Struct_140e8db10* self, unsigned int idx, unsigned char val);
-extern "C" void GArrayUnsafeBase_Reserve_8e020(void** a1, unsigned long long a2, unsigned long long a3);  // 140e8e020
-extern "C" void GArrayUnsafeBase_Reserve_8df70(unsigned long long* a1, unsigned long long a2, unsigned long long a3);  // 140e8df70
-extern "C" void GPodBVector_ReserveAndClear(long long* a1, unsigned long long a2, long long a3);  // 140e8e0d0
-extern "C" unsigned long long GTessellator_perceiveStyles(Struct_140e8db10* a1, unsigned long long* a2);  // 140e92260
+extern "C" void GArrayUnsafeBase_Reserve_8e020(void** self, unsigned long long capacity, unsigned long long extraTail);  // 140e8e020
+extern "C" void GArrayUnsafeBase_Reserve_8df70(unsigned long long* self, unsigned long long capacity, unsigned long long extraTail);  // 140e8df70
+extern "C" void GPodBVector_ReserveAndClear(long long* self, unsigned long long count, long long extraCount);  // 140e8e0d0
+extern "C" unsigned long long GTessellator_perceiveStyles(Struct_140e8db10* self, unsigned long long* edges);  // 140e92260
 extern "C" void GTessellator_optimizeDirection(Struct_140e8db10* a1);  // 140e91e80
-extern "C" void GTessellator_prepareChainsAndScanbeams(Struct_140e8db10* a1);  // 140e92360
+extern "C" void GTessellator_prepareChainsAndScanbeams(Struct_140e8db10* self);  // 140e92360
 extern "C" int sub_140e91620(char* a1, float y0, float y1, unsigned start, unsigned count);
-extern "C" void GTessellator_processInterior(Struct_140e8db10* a1, float y0, float y1, unsigned flags);  // 140e925f0
-extern "C" void GTessellator_sweepScanbeam(char* a1, void* arr, float y);  // 140e93170
+extern "C" void GTessellator_processInterior(Struct_140e8db10* self, float y0, float y1, unsigned flags);  // 140e925f0
+extern "C" void GTessellator_sweepScanbeam(char* self, void* arr, float y);  // 140e93170
 
 namespace {
 inline float vertY(char* a1, unsigned idx) {

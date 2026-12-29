@@ -5,7 +5,7 @@
 #include <stddef.h>
 #include <new>
 
-extern "C" void GArrayDataBase_Reserve_0ee10(void* a1, void* a2, unsigned long long a3);  // 140e0ee10
+extern "C" void GArrayDataBase_Reserve_0ee10(void* self, void* pheapAddr, unsigned long long newCapacity);  // 140e0ee10
 extern "C" void* GFxTextureGlyph_assign(void* a1, void* a2);  // 140e184d0
 
 extern "C" char vtbl_1418ef390[];

@@ -53,11 +53,11 @@ struct Frame {
 }
 // Opaque_140504f90_outPtr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140504f90_outPtr;
-extern "C" long long BGSBtoDB_DBTraits_ArgsType_ctor(void* a1, long long a2, short a3, short a4);
+extern "C" long long BGSBtoDB_DBTraits_ArgsType_ctor(void* self, long long owner, short a3, short a4);
 extern "C" unsigned int BGSBtoDB_Request(void* a1, void* a2, int a3, short a4, short a5);
 extern "C" unsigned int BSResource_EntryDB_LoadEntry_07d00(void* a1, const char* a2, void* a3, void* a4, void* a5);
-extern "C" void BSResource_IOManager_FinishTaskTransition(void* a1, void* a2);
-extern "C" int BSQueuedResourceCollection_ProcessDeferredJobs(void* param_1, long long param_2, long long param_3, long long param_4);
+extern "C" void BSResource_IOManager_FinishTaskTransition(void* ioManager, void* taskEntry);
+extern "C" int BSQueuedResourceCollection_ProcessDeferredJobs(void* self, long long context, long long param_3, long long param_4);
 extern "C" bool ReturnFalse_cdbb0();
 extern "C" char DAT_14331b50c;
 extern "C" unsigned int _tls_index;

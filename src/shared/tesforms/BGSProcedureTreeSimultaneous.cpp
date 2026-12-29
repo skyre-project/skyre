@@ -42,12 +42,12 @@ struct Opaque_14048b9c0_itemVal;
 
 extern "C" void BGSProcedureTreeBranch_dtor(void*);  // 14048a880
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-extern "C" long long ApplyFlagOverrides(long long** a1, char* a2);  // 14048cfd0
-extern "C" char BGSProcessContext_SetNodeSucceeded(void* a1);  // 1404965e0
+extern "C" long long ApplyFlagOverrides(long long** a1, char* treeProc);  // 14048cfd0
+extern "C" char BGSProcessContext_SetNodeSucceeded(void* self);  // 1404965e0
 extern "C" char* ConditionCheckParams_ctor(char* a);  // 1404a6630
 extern "C" void ConditionCheckParams_InitFromForm(char* self, char* form);  // 1404a6710
-extern "C" bool TESCondition_IsTrue_a6e70(void* a1, void* a2);  // 1404a6e70
-extern "C" void* AIProcess_GetActorPackage(long long a1);  // 1407220d0
+extern "C" bool TESCondition_IsTrue_a6e70(void* self, void* context);  // 1404a6e70
+extern "C" void* AIProcess_GetActorPackage(long long self);  // 1407220d0
 extern "C" bool BSTArrayBase_InsertUninitialized(unsigned* count, void** alloc, char* data, unsigned cap, unsigned index, int elem);  // 140ce0ab0
 extern "C" char vtbl_1417e1408[];
 extern "C" char vtbl_1417e16e8[];
@@ -90,8 +90,8 @@ struct DispatchArg {
 
 }
 extern "C" unsigned long long BGSPackageFlagOverrides_Load(char* out, TESFile* self);  // 14045b8b0
-extern "C" __int64 BGSPackageFlagOverrides_Load_DEPRECATED(char* a1, TESFile* a2);  // 14045b990
-extern "C" void BGSProcedureTreeBranch_Load(char* a1, TESFile* a2);  // 14048aca0
+extern "C" __int64 BGSPackageFlagOverrides_Load_DEPRECATED(char* self, TESFile* file);  // 14045b990
+extern "C" void BGSProcedureTreeBranch_Load(char* self, TESFile* mod);  // 14048aca0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;

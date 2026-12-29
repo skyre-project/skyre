@@ -14,7 +14,7 @@ struct Struct_1404da720_navMeshesOut {
 static_assert(sizeof(Struct_1404da720_navMeshesOut) == 0x20, "Struct_1404da720_navMeshesOut layout");
 }
 
-extern "C" bool Pathing_CollectPotentialNavmeshesNearPosition(void* a1, float a2, void* a3, char a4);  // 1404dbef0
+extern "C" bool Pathing_CollectPotentialNavmeshesNearPosition(void* pos, float halfExtent, void* scrap, char findOne);  // 1404dbef0
 
 // Forwarding thunk: (self, location, radius, navMeshesOut) -> sub_1404dbef0(location, radius, navMeshesOut, 0).
 // The callee is Pathing::CollectPotentialNavmeshesNearPosition; the trailing 0 is its last flag.

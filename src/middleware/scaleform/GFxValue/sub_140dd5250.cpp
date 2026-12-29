@@ -44,7 +44,7 @@ struct Struct_140dd5250_v6 {
 static_assert(sizeof(Struct_140dd5250_v6) == 0x10, "Struct_140dd5250_v6 layout");
 }
 
-extern "C" void GRefCountNTSImpl_Release(void* a1);  // 140cf3270
+extern "C" void GRefCountNTSImpl_Release(void* self);  // 140cf3270
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" bool sub_140dd5250(GFxIMEManager* self, GFxASCharacter* asCharacter) {

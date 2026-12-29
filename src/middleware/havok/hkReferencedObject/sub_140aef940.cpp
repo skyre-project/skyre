@@ -119,7 +119,7 @@ __forceinline void tt_mark(const char* name) {
 
 struct Opaque_140aef940_p7;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_140aef940_p5;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" void sub_140aef940(hkbStateMachine* p1, hkbBehaviorGraph* p2, void* p3, Struct_140aef940_p4* p4, Opaque_140aef940_p5* p5, long long* p6, Opaque_140aef940_p7* p7,
+extern "C" void sub_140aef940(hkbStateMachine* key /* src: GUESS (medium) */, hkbBehaviorGraph* p2, void* p3, Struct_140aef940_p4* p4, Opaque_140aef940_p5* table /* src: GUESS (medium) */, long long* p6, Opaque_140aef940_p7* nodeInfos /* src: GUESS (medium) */,
                               long long p8, Struct_140aef940_p9* p9) {
     tt_mark(str_TtcollectActiveNodesLeafFirst);
     Struct_140aef940_lVar9* lVar9 = p9->unk18;
@@ -127,7 +127,7 @@ extern "C" void sub_140aef940(hkbStateMachine* p1, hkbBehaviorGraph* p2, void* p
     unsigned long long saved18 = lVar9->unk18;
     bool saved20 = lVar9->unk20 != 0;
     p9->unk10 = p8;
-    hkbUtils_collectActiveNodesLeafFirstInternal(p1, (long long*)p9, p9->unk00->unk58, p6, p7, p8, (long long*)p4, p5, false);
+    hkbUtils_collectActiveNodesLeafFirstInternal(key, (long long*)p9, p9->unk00->unk58, p6, nodeInfos, p8, (long long*)p4, table, false);
     int nodes = p4->unk08;
     *(unsigned char*)(p4->unk00 + 0x87 + (long long)(nodes - 1) * 0x90) = 0;
     if (p6 != nullptr) {

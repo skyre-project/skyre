@@ -16,7 +16,7 @@ struct PlayerCamera;
 extern "C" char* DAT_1431a5690;
 extern "C" char* DAT_1431a5478;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(void* handle, void* out);  // 14017ed00
-extern "C" void SitSleepIdleHandlerHelper_SetActorSitSleepState(AIProcess* mgr, Actor* actor, int state, void* arg4, unsigned int val);  // 1407246a0
+extern "C" void SitSleepIdleHandlerHelper_SetActorSitSleepState(AIProcess* mgr, Actor* actor, int state, void* handle, unsigned int val);  // 1407246a0
 extern "C" unsigned int* AIProcess_GetOccupiedFurniture(AIProcess* self, void* out);  // 140725300
 extern "C" void PlayerCamera_StopFurnitureMode(PlayerCamera* self, bool force);  // 1408f9710
 extern "C" char UIUtils_ShowCraftingMenu(TESObjectREFR* a1);  // 140992200

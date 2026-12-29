@@ -37,7 +37,7 @@ static_assert(sizeof(Struct_140cf5ff0_v4) == 0x60, "Struct_140cf5ff0_v4 layout")
 
 extern "C" char DAT_141a23588[];
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
-extern "C" void GASUserDefinedFunctionObject_InvokeImpl(char* a1, GASFnCall* a2);  // 140cf63c0
+extern "C" void GASUserDefinedFunctionObject_InvokeImpl(char* a1, GASFnCall* fnCall);  // 140cf63c0
 extern "C" void GASFnCall_dtor(char* p);  // 140cf3380
 
 namespace {

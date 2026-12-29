@@ -47,7 +47,7 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memory
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
 extern "C" UI_Dialog* UI_Dialog_ctor(UI_Dialog* self);  // 141607fb0
-extern "C" void UI_DialogDownloadCC_CreateChildWidgets(void* unused, void* a1, const char* a2);  // 14160fea0
+extern "C" void UI_DialogDownloadCC_CreateChildWidgets(void* unused, void* bounds, const char* label);  // 14160fea0
 extern "C" void* std_vector_EmplaceReallocate_2f9c0(void* a, void* b, void* c);  // 14012f9c0
 
 extern "C" UI_DialogDownloadCC* sub_1416107d0(float* outPos /* src: GUESS (low) */, unsigned char* outFlags /* src: GUESS (low) */) {

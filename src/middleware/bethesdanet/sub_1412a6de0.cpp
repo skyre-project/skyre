@@ -140,18 +140,19 @@ struct EntitlementArray : ArrayAlloc, ArrayBase {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1412a6de0(void* unusedArg /* src: GUESS (low) */, uint64_t* a2) {
     uint64_t* currentAnswer = a2;
     uint64_t v3 = a2[0];
     uint64_t copy = v3;
     uint64_t* entitlements = (uint64_t*)a2[1];
-    uint64_t v5 = a2[3];
-    BSPlatform_LogOperationResult_Stripped(v3, v5, a2 + 4);
+    uint64_t key = a2[3];
+    BSPlatform_LogOperationResult_Stripped(v3, key, a2 + 4);
     void* asyncRequestMap = BSPlatform_BSAsyncRequestMap_Find(v3);
     if (asyncRequestMap) {
         Struct_1412a6de0_v21* typedRequest = (Struct_1412a6de0_v21*)RTDynamicCast_a97da(asyncRequestMap, 0, desc_14217baf8, desc_1421816e0, 0);
         if (typedRequest) {
-            int status = BSPlatform_GetBNetResultFromError(v5);
+            int status = BSPlatform_GetBNetResultFromError(key);
             int curStatus = status;
             EntitlementArray arr;
             if (entitlements && !status) {

@@ -4,7 +4,7 @@
 #include <stdint.h>
 struct AutoRegisterCombatMagicCaster;
 
-extern "C" AutoRegisterCombatMagicCaster* AutoRegisterCombatMagicCaster_CombatMagicCasterBoundItem_delete(void* a1, char a2);  // 140849830
+extern "C" AutoRegisterCombatMagicCaster* AutoRegisterCombatMagicCaster_CombatMagicCasterBoundItem_delete(void* self, char freeFlags);  // 140849830
 
 extern "C" AutoRegisterCombatMagicCaster* sub_140831864(char* subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
     return AutoRegisterCombatMagicCaster_CombatMagicCasterBoundItem_delete(subobject - 0x28, deleteFlags);

@@ -365,7 +365,7 @@ typedef char (*VFn3)(void*, float*, void*, void*);
 extern "C" char DAT_141b5c5f0[];
 extern "C" char DAT_141b582f0[];
 extern "C" void* DAT_14369aea8;
-extern "C" void DrawMenuImage(void* a1, void** a2);  // 1415d38f0
+extern "C" void DrawMenuImage(void* src, void** refOut);  // 1415d38f0
 namespace {
 struct Ctx {
     void* arr;
@@ -393,11 +393,11 @@ extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunc
 extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
-extern "C" float* MeasureTextExtent(char* self, float* out, void* p3, float p4, const TC* p5);  // 141182970
-extern "C" void UIImageListMenu_UpdateImageLayout(void* a1, float a2, void* a3);  // 1415c41f0
+extern "C" float* MeasureTextExtent(char* self, float* out, void* text, float scale, const TC* style);  // 141182970
+extern "C" void UIImageListMenu_UpdateImageLayout(void* self, float a2, void* a3);  // 1415c41f0
 extern "C" long long RecordCache_GetTexture(unsigned long long key);  // 1415e3c30
-extern "C" char AnimatedFloat_Update(char* p, float a2);  // 1415ed0f0
-extern "C" long long UI_image_SetTexture(void* a1, void* a2);  // 1415f5aa0
+extern "C" char AnimatedFloat_Update(char* p, float dt);  // 1415ed0f0
+extern "C" long long UI_image_SetTexture(void* self, void* a2);  // 1415f5aa0
 extern "C" char vtbl_1417efb40[];
 extern "C" char vtbl_141b59880[];
 extern "C" char vtbl_141b599b8[];
@@ -1075,18 +1075,18 @@ extern "C" void** std_vector_Insert_one(char* v, void** out, void** where, void*
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" char* UI_detailsPage_OnSale_ctor(void* self, void* parent);  // 1415c2e00
 extern "C" void sub_1415c32d0(Likes* self);
-extern "C" void sub_1415c5cf0(void* a1);
-extern "C" void sub_1415c9a40(Struct_1415c6540* a1, Opaque_1415c9a40_ctx* a2, char**** a3, int a4);
-extern "C" void* IDetailsPage_HandleCreationsRequest(Struct_1415c5d40* a1, Opaque_1415c9b00_unusedArg* a2, char**** a3, int a4);
-extern "C" void sub_1415c9cc0(char* a1, Opaque_1415c9cc0_ctx* a2, char**** a3, int a4);
+extern "C" void sub_1415c5cf0(void* page);
+extern "C" void sub_1415c9a40(Struct_1415c6540* self, Opaque_1415c9a40_ctx* a2, char**** a3, int a4);
+extern "C" void* IDetailsPage_HandleCreationsRequest(Struct_1415c5d40* self, Opaque_1415c9b00_unusedArg* unusedArg, char**** a3, int a4);
+extern "C" void sub_1415c9cc0(char* self, Opaque_1415c9cc0_ctx* a2, char**** a3, int a4);
 extern "C" void UI_detailsPage_SetTextStyle(void* unused, char* obj, void* unused2, int a, int b);  // 1415cbf60
 extern "C" long long* MarketplaceEvent_make_EventHandler(long long* out, unsigned a, long long* b, unsigned c);  // 1415e49d0
 extern "C" UI_Text3* UI_Text3_ctor(UI_Text3* self, void* a2, Str* s, void* /*a4*/, const Rect* r);  // 1415e8bd0
-extern "C" void* DescriptionBox_ctor_eb390(char* a1, void* a2, unsigned a3, const __m128* a4);  // 1415eb390
+extern "C" void* DescriptionBox_ctor_eb390(char* self, void* parent, unsigned a3, const __m128* a4);  // 1415eb390
 extern "C" void UI_Button3_AddCallback(UI_Button3* self, Fn* src);  // 1415f1e80
 extern "C" void UI_Button3_SetText(char* self, const char* text);  // 1415f2210
 extern "C" char* UI_Button3_ctor(char* self, void* a2, void* a3, const Rect16* r);  // 1415f2370
-extern "C" void StorageSpaceBar_InitLayout(char* a1);  // 1415f3850
+extern "C" void StorageSpaceBar_InitLayout(char* self);  // 1415f3850
 extern "C" Bar* StorageSpaceBar_ctor(Bar* self, UI_page* parent);  // 1415f4200
 extern "C" void UIComponent_SetLabelText(UI_Text* self, const char* s);  // 1415f54c0
 extern "C" char* UI_image_ctor(char* self, void* a2);  // 1415f5e30

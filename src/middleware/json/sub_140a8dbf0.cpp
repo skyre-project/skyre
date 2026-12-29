@@ -36,9 +36,9 @@ extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 1401
 extern "C" void std_deque_T_Growmap(void* self, unsigned int n);  // 140a7f170
 extern "C" void Json_OurReader_ErrorInfo_dtor(void* node);  // 140a7c690
 
-extern "C" void sub_140a8dbf0(Struct_140a8dbf0_a1* self /* src: GUESS (medium) */, unsigned long long a2) {
+extern "C" void sub_140a8dbf0(Struct_140a8dbf0_a1* self /* src: GUESS (medium) */, unsigned long long size /* src: GUESS (low) */) {
     unsigned long long i = self->unk20;
-    for (; i < a2; self->unk20 = i) {
+    for (; i < size; self->unk20 = i) {
         unsigned long long unk10 = self->unk10;
         if (unk10 <= i + 1) {
             std_deque_T_Growmap(self, 1u);
@@ -63,7 +63,7 @@ extern "C" void sub_140a8dbf0(Struct_140a8dbf0_a1* self /* src: GUESS (medium) *
         *(unsigned char*)&newError->unk18 = 0;
         i = self->unk20 + 1;
     }
-    for (; a2 < i; i = self->unk20) {
+    for (; size < i; i = self->unk20) {
         Json_OurReader_ErrorInfo_dtor(*(void**)(((unsigned long long*)self->unk08)[(self->unk10 - 1) & (self->unk18 - 1 + i)]));
         if (self->unk20-- == 1)
             self->unk18 = 0;

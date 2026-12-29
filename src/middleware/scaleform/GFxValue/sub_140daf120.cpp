@@ -19,13 +19,13 @@ extern "C" void GASValue_assign(unsigned char* dst, unsigned char* src);  // 140
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" void GASObjectInterface_GetMember(char* a, char* b);  // 140d12890
 
-extern "C" char sub_140daf120(GASPointObject* a1, GASEnvironment* a2, GASString* a3, GASValue* a4) {
-    if ((unsigned long long)a3->pNode != ((Struct_140daf120_unkF0*)(*(int64_t*)&a2->StringContext_pContext))->unk4F0) {
+extern "C" char sub_140daf120(GASPointObject* a1, GASEnvironment* environment /* src: GUESS (medium) */, GASString* a3, GASValue* dst /* src: GUESS (medium) */) {
+    if ((unsigned long long)a3->pNode != ((Struct_140daf120_unkF0*)(*(int64_t*)&environment->StringContext_pContext))->unk4F0) {
         typedef char (*tailfn)(char*, char*);
-        return ((tailfn)&GASObjectInterface_GetMember)((char*)a1, (char*)a2);
+        return ((tailfn)&GASObjectInterface_GetMember)((char*)a1, (char*)environment);
     }
     double v[2];
-    GASPointObject_GetProperties_af2a0((char*)a1 - 0x20, (char*)a2, &v[0]);
+    GASPointObject_GetProperties_af2a0((char*)a1 - 0x20, (char*)environment, &v[0]);
     alignas(8) unsigned char v8_ff[0x20];  // frame_fix: retail frame object v8 (v8,v9), class 20
     typedef unsigned char v8_ff_t[8];
     v8_ff_t& v8 = *reinterpret_cast<v8_ff_t*>(v8_ff + 0x0);
@@ -34,7 +34,7 @@ extern "C" char sub_140daf120(GASPointObject* a1, GASEnvironment* a2, GASString*
     v8[0] = 3;
     v9 = crt_sqrt(v[0] * v[0] + v[1] * v[1]);
     (void)v9;
-    GASValue_assign((unsigned char*)a4, v8);
+    GASValue_assign((unsigned char*)dst, v8);
     GASValue_dtor((char*)v8);
     return 1;
 }

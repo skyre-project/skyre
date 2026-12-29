@@ -91,13 +91,13 @@ struct Struct_140563850_self {
 extern "C" float DAT_14324430c;
 extern "C" void** BSAutoLock_BSSpinLock_ctor(void** guard, volatile unsigned long* lock);  // 140199fa0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
-extern "C" unsigned char CombatController_CheckShouldUpdate(char* a1);  // 1405606e0
-extern "C" void CombatController_SetTarget(CombatController* a1);  // 1405610f0
+extern "C" unsigned char CombatController_CheckShouldUpdate(char* self);  // 1405606e0
+extern "C" void CombatController_SetTarget(CombatController* self);  // 1405610f0
 extern "C" void CombatController_UpdateAimLocation(CombatController* self);  // 140563b50
-extern "C" long long sub_140563dc0(char* a1);
-extern "C" void sub_140824260(uint64_t* a1);
-extern "C" void CombatState_Update(char* a1);  // 140855c70
-extern "C" long long CombatBehaviorController_Update(char* a1);  // 14086db90
+extern "C" long long sub_140563dc0(char* self);
+extern "C" void sub_140824260(uint64_t* self);
+extern "C" void CombatState_Update(char* self);  // 140855c70
+extern "C" long long CombatBehaviorController_Update(char* self);  // 14086db90
 namespace {
 struct HandleGuard {
     char* p;
@@ -202,7 +202,7 @@ extern "C" void CombatInventory_Init(void* p);  // 140823ef0
 extern "C" int CombatGroup_GetTargetDetectionLevel(void* p, char* q);  // 14081a600
 extern "C" void ScriptEventSourceHolder_SendCombatEvent(HighProcessData* p, char** q, char** r, unsigned n);  // 1405651c0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
-extern "C" unsigned char CombatDialogueManager_StartDialogue_16f90(void* param_1, CombatController* param_2, unsigned param_3, unsigned param_4, unsigned char param_5);  // 140816f90
+extern "C" unsigned char CombatDialogueManager_StartDialogue_16f90(void* self, CombatController* request, unsigned param_3, unsigned param_4, unsigned char param_5);  // 140816f90
 extern "C" void* DAT_1432543f0;
 // Opaque_1405617a0_cmp: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1405617a0_cmp;
@@ -259,11 +259,11 @@ struct BGSSaveGameBuffer;
 struct VObj;
 extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer* self, const void* src, unsigned n, unsigned elementSize, unsigned flags);  // 140639f00
 extern "C" void AITimer_SaveGame(float* self, BGSSaveGameBuffer* stream);  // 140736e90
-extern "C" void CombatBlackboard_SaveGame(Struct_140563540* a1, BGSSaveGameBuffer* a2, void* a3, void* a4);  // 140810470
-extern "C" void CombatInventory_SaveGame(void* a1, BGSSaveGameBuffer* a2);  // 140825510
+extern "C" void CombatBlackboard_SaveGame(Struct_140563540* self, BGSSaveGameBuffer* saveBuf, void* a3, void* a4);  // 140810470
+extern "C" void CombatInventory_SaveGame(void* self, BGSSaveGameBuffer* saveBuffer);  // 140825510
 extern "C" void CombatObject_Save(BGSSaveGameBuffer* stream, VObj* obj);  // 140854fa0
-extern "C" void CombatState_SaveGame(void* a1, BGSSaveGameBuffer* a2);  // 140857130
-extern "C" __int64 CombatBehaviorController_SaveGame(char* a1, BGSSaveGameBuffer* a2);  // 14086e5d0
+extern "C" void CombatState_SaveGame(void* self, BGSSaveGameBuffer* saveBuf);  // 140857130
+extern "C" __int64 CombatBehaviorController_SaveGame(char* self, BGSSaveGameBuffer* buf);  // 14086e5d0
 namespace {
 
 struct PtrArray {
@@ -356,12 +356,12 @@ static_assert(sizeof(Struct_140561fd0_self) == 0xC8, "Struct_140561fd0_self layo
 extern "C" void BSTArray_NiPointer_CombatArea_BSTArrayHeapAllocator_SetSize(void* arr, unsigned int count);  // 140565370
 extern "C" Actor* BGSLoadFormData_GetActor(char* s);  // 140637520
 extern "C" void AITimer_LoadGame(float* self, BGSLoadGameBuffer* stream);  // 140736f20
-extern "C" void CombatBlackboard_LoadGame(char* a1, BGSLoadGameBuffer* a2);  // 140810590
-extern "C" void CombatInventory_LoadGame(char* a1, BGSLoadGameBuffer* a2);  // 140825900
+extern "C" void CombatBlackboard_LoadGame(char* self, BGSLoadGameBuffer* loadBuf);  // 140810590
+extern "C" void CombatInventory_LoadGame(char* self, BGSLoadGameBuffer* apLoadGameBuffer);  // 140825900
 extern "C" void* FindEntryByKey_541f0(void* mgr, unsigned int id);  // 1408541f0
 extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuffer* stream);  // 140855090
-extern "C" void CombatState_LoadGame(char* a1, BGSLoadGameBuffer* a2);  // 140857470
-extern "C" void CombatBehaviorController_LoadGame(char* a1, BGSLoadGameBuffer* a2);  // 14086e7a0
+extern "C" void CombatState_LoadGame(char* self, BGSLoadGameBuffer* stream);  // 140857470
+extern "C" void CombatBehaviorController_LoadGame(char* self, BGSLoadGameBuffer* stream);  // 14086e7a0
 extern "C" bool BSTArrayHeapAllocator_Allocate(void** arr, unsigned want, int elemSize);  // 140ce0cd0
 extern "C" bool BSTArrayHeapAllocator_Reallocate(void** arr, unsigned want, unsigned front, unsigned gap, unsigned tail, unsigned elemSz);  // 140ce0d50
 extern "C" void* DAT_143254a78;
@@ -677,7 +677,7 @@ static_assert(sizeof(Struct_140563b50_subObj) == 0x158, "Struct_140563b50_subObj
 struct Actor;
 extern "C" void Actor_SetLookAtTarget_a6b20(void* self, void* p, float a, float b, float e);  // 1406a6b20
 extern "C" void Actor_ClearLookAtTarget(Actor* self);  // 1406a6c90
-extern "C" float Actor_GetMaximumAimHeadingAngle(char* a1);  // 1406ade00
+extern "C" float Actor_GetMaximumAimHeadingAngle(char* self);  // 1406ade00
 extern "C" unsigned int CombatAimController_CalculatePriority(CombatAimController* self, unsigned int arg);  // 14080a290
 extern "C" float Actor_GetNormalizedAngleAcceleration(void* self);  // 140686220
 extern "C" float DAT_1418121c8;
@@ -774,7 +774,7 @@ struct Opaque_14055fee0_p0;
 struct Opaque_14055fee0_p2;
 // Opaque_14055fee0_p3: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14055fee0_p3;
-extern "C" unsigned* BSPointerHandleManager_GetHandle(unsigned* param_1, TESObjectREFR* param_2);  // 14017e4b0
+extern "C" unsigned* BSPointerHandleManager_GetHandle(unsigned* outHandle, TESObjectREFR* ref);  // 14017e4b0
 extern "C" void CombatController_SetInactive(char* self, char v);  // 140562740
 extern "C" void CombatController_StartBehaviorController(char* self);  // 140563850
 extern "C" void CombatController_AddCombatArea(char* self, char* obj);  // 140563ef0
@@ -1147,9 +1147,9 @@ struct RefGuard_140560bf0 {
 }
 struct NiTPrimitiveArray;
 extern "C" bool CombatGroup_AddTarget(void* self, Actor* target);  // 140818870
-extern "C" unsigned long long CombatGroup_AddMember(void* param_1, Actor* param_2);  // 140818f00
+extern "C" unsigned long long CombatGroup_AddMember(void* self, Actor* newObj);  // 140818f00
 extern "C" bool CombatGroup_FindRecordByKey(void* self, Actor* key);  // 1408192f0
-extern "C" unsigned long long CombatGroup_IncrementAttackerCount(void* a1, Actor* a2);  // 140819800
+extern "C" unsigned long long CombatGroup_IncrementAttackerCount(void* self, Actor* a2);  // 140819800
 extern "C" int* CombatManager_CreateCombatGroup(NiTPrimitiveArray* self);  // 140854230
 namespace {
 
@@ -1210,7 +1210,7 @@ __forceinline HandleOrPtr GetSecond(char* a1) {
 struct CombatAreaHoldPosition;
 struct CombatController;
 struct MemoryManager;
-extern "C" CombatAreaHoldPosition* CombatAreaReference_ctor(CombatAreaHoldPosition* a1, CombatController* a2, const void* a3, float a4);  // 14080f690
+extern "C" CombatAreaHoldPosition* CombatAreaReference_ctor(CombatAreaHoldPosition* self, CombatController* ownerController, const void* a3, float standardRadius);  // 14080f690
 extern "C" float DAT_1420a4168;
 extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;

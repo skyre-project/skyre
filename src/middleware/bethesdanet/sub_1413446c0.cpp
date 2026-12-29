@@ -5,7 +5,7 @@ extern "C" void* bnet_Thread_Start(void*, void*, int, void*);  // 141385700
 extern "C" char DAT_143356368[];
 extern "C" char DAT_141af1cc8[];
 
-extern "C" void** sub_1413446c0(void** self, void* a2, void* a3, void* a4, int nPriority, void* a6) {
+extern "C" void** sub_1413446c0(void** self, void* a2, void* a3, void* affinity /* src: GUESS (medium) */, int nPriority, void* a6) {
     void** copy = (void**)(*(void* (**)(unsigned int))g_bnet_ModDetails_dtor_pItem)(0x18u);
     copy[0] = bnet_JobThread_Function_vftable;
     copy[1] = a2;
@@ -13,6 +13,6 @@ extern "C" void** sub_1413446c0(void** self, void* a2, void* a3, void* a4, int n
     self[0] = copy;
     self[1] = 0;
     *((unsigned int*)self + 4) = 0;
-    self[3] = bnet_Thread_Start(self, a4, nPriority, a6);
+    self[3] = bnet_Thread_Start(self, affinity, nPriority, a6);
     return self;
 }

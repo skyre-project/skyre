@@ -93,7 +93,7 @@ extern "C" void hkpWorld_executePendingOperations(char* a);  // 140b5c3e0
 extern "C" void hkpWorld_executePendingBodyOperations(char* a);  // 140b5c400
 extern "C" void hkpWorldOperationUtil_removeEntitySI(hkpWorld* self, char* a);  // 140b5e890
 extern "C" void hkpEntity_FireEntityRemovedCallbacks(void* e);  // 140b680b0
-extern "C" void hkpWorldCallbackUtil_fireEntityRemoved(hkpWorld* param_1, void* param_2);  // 140b6a160
+extern "C" void hkpWorldCallbackUtil_fireEntityRemoved(hkpWorld* self, void* entity);  // 140b6a160
 extern "C" void hkpTypedBroadPhaseDispatcher_removePairs(char* tbl, char** pair, int n);  // 140c042b0
 
 extern "C" char str_1419ba240[];

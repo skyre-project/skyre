@@ -35,8 +35,8 @@ extern "C" void RefCountImpl_Release(void*);  // 140cf3250
 extern "C" void GRefCountNTSImpl_Release(void*);  // 140cf3270
 extern "C" void crt_global_delete();  // 141177a80
 
-// Object teardown: resets vtables, releases child list/members, optionally frees (flags a2).
-extern "C" void* sub_140e18ac0(Struct_140e18ac0_self* a1, char a2) {
+// Object teardown: resets vtables, releases child list/members, optionally frees (flags flags).
+extern "C" void* sub_140e18ac0(Struct_140e18ac0_self* a1, char flags /* src: GUESS (medium) */) {
     Struct_140e18ac0_self* self = a1;
     self->__vftable = GFxFontResource_vftable;
     if (self->HandlerArrayFlag == 0) {
@@ -64,8 +64,8 @@ extern "C" void* sub_140e18ac0(Struct_140e18ac0_self* a1, char a2) {
     if (r)
         RefCountImpl_Release(r);
     self->__vftable = GFxResource_vftable;
-    if (a2 & 1) {
-        if (!(a2 & 4)) {
+    if (flags & 1) {
+        if (!(flags & 4)) {
             GMemoryHeap* g = GMemory_pGlobalHeap;
             g->vtbl->Free(g, self);
             return a1;

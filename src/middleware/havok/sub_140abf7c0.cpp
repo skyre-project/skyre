@@ -5,11 +5,12 @@ extern "C" char* sub_140abf740(void* a, char* b, char* c);
 extern "C" void hkMapBase_unsigned_long_long_remove_Slot(void* a, char* b);  // 140abf820
 
 struct Opaque_140abf7c0_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" int sub_140abf7c0(Opaque_140abf7c0_a1* self, unsigned char* a2) {
-    char* v3 = hkCachedHashMap_findKey_bf190(self, (char*)a2);
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" int sub_140abf7c0(Opaque_140abf7c0_a1* self, unsigned char* key /* src: GUESS (medium) */) {
+    char* index = hkCachedHashMap_findKey_bf190(self, (char*)key);
     bool v5;
-    if (!*sub_140abf740(self, (char*)&v5, v3))
+    if (!*sub_140abf740(self, (char*)&v5, index))
         return 1;
-    hkMapBase_unsigned_long_long_remove_Slot(self, v3);
+    hkMapBase_unsigned_long_long_remove_Slot(self, index);
     return 0;
 }

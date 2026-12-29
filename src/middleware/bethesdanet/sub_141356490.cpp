@@ -54,9 +54,9 @@ struct Struct_141356490_v9 {
 static_assert(sizeof(Struct_141356490_v9) == 0x4D0, "Struct_141356490_v9 layout");
 }
 
-extern "C" bool bnet_Logger_GoesToReport(int a1, unsigned int a2);  // 14128c1a0
+extern "C" bool bnet_Logger_GoesToReport(int level, unsigned int a2);  // 14128c1a0
 extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
-extern "C" bool bnet_Logger_IsMuted(unsigned int a1, int a2);  // 14128c360
+extern "C" bool bnet_Logger_IsMuted(unsigned int a1, int level);  // 14128c360
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 extern "C" void bnet_Log_BDK_Internal(void* a, const char* fmt, ...);  // 1412d7c70
 extern "C" void bnet_ReportLog_bdk_internal(void* a, const char* fmt, ...);  // 1412d7cb0
@@ -64,7 +64,7 @@ extern "C" void* bnet_DeleteObject_09e30(void* p);  // 141309e30
 extern "C" long long bnet_Mods_MapError(int status, int code, void* ctx);  // 14133fbb0
 extern "C" void* bnet_Mods_DeleteCollectionResponse(char* a1);  // 14134d780
 extern "C" char* bnet_Mods_CollectionInfo_ctor(char* a1);  // 14134d980
-extern "C" char* bnet_Mods_MediaInfo_ctor(char* a1);  // 14134ddb0
+extern "C" char* bnet_Mods_MediaInfo_ctor(char* author);  // 14134ddb0
 extern "C" long long bnet_Mods_CollectionRequest_StoreErrorMessage(unsigned long long* a1, char* a2);  // 14134ee40
 extern "C" char* bnet_HttpResponse_GetJson(char* self);  // 1413e05f0
 extern "C" unsigned char bnet_HttpResponse_HasError(char* a);  // 1413e0e90

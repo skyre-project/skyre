@@ -15,7 +15,7 @@ struct Struct_14129b230_self {
 static_assert(sizeof(Struct_14129b230_self) == 0x10, "Struct_14129b230_self layout");
 }
 
-extern "C" void* bnet_std_Functional_ctor_99290(void* tmp, void* src, void* a3, void* a4);  // 141299290
+extern "C" void* bnet_std_Functional_ctor_99290(void* tmp, void* src, void* buffer, void* room);  // 141299290
 
 namespace {
 struct Guard {
@@ -28,9 +28,9 @@ struct Guard {
 };
 }
 
-extern "C" void* sub_14129b230(Struct_14129b230_self* self, void* out, void* a3, void* a4) {
+extern "C" void* sub_14129b230(Struct_14129b230_self* self, void* out, void* buffer /* src: GUESS (medium) */, void* room /* src: GUESS (medium) */) {
     Guard g;
-    void** v = (void**)bnet_std_Functional_ctor_99290(&g, &self->unk08, a3, a4);
+    void** v = (void**)bnet_std_Functional_ctor_99290(&g, &self->unk08, buffer, room);
     ((void**)out)[0] = v[0];
     ((void**)out)[1] = v[1];
     v[0] = 0;

@@ -94,8 +94,8 @@ struct M128DU {
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
 extern "C" void* CombatPath_ctor(void* self, void* src);  // 1408d8ba0
 extern "C" void CombatPath_Start(long long* p);  // 1408d9000
-extern "C" void CombatPath_SetSpeed_d95e0(void* p, unsigned int a2);  // 1408d95e0
-extern "C" void CombatPath_BuildRequest(long long* param_1, void* param_2, void* param_3, void* param_4);  // 1408da190
+extern "C" void CombatPath_SetSpeed_d95e0(void* p, unsigned int speedIndex);  // 1408d95e0
+extern "C" void CombatPath_BuildRequest(long long* self, void* param_2, void* resolveFlags, void* resolveContext);  // 1408da190
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 
 extern "C" unsigned int DAT_14369a278;

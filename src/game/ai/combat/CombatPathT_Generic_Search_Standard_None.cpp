@@ -73,7 +73,7 @@ struct Struct_1408cd1e0_request {
 static_assert(sizeof(Struct_1408cd1e0_request) == 0x160, "Struct_1408cd1e0_request layout");
 }
 extern "C" void CombatPath_Stop(CombatPath* self);  // 1408d91d0
-extern "C" void CombatPath_dtor_d8c20(unsigned long long* p1, void* p2, void* p3, void* p4);  // 1408d8c20
+extern "C" void CombatPath_dtor_d8c20(unsigned long long* self, void* p2, void* p3, void* p4);  // 1408d8c20
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
@@ -107,7 +107,7 @@ struct DtorGuard {
     ~DtorGuard() { PathingStreamSaveGame_dtor(p); }
 };
 }
-extern "C" void* CombatPathingGoalPolicySearch_LoadGame(char* a1, BGSLoadGameBuffer* a2);  // 1408c9b10
+extern "C" void* CombatPathingGoalPolicySearch_LoadGame(char* self, BGSLoadGameBuffer* apLoadGameBuffer);  // 1408c9b10
 namespace {
 struct V8Guard {
     void* v[4];

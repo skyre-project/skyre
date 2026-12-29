@@ -4,7 +4,7 @@
 #include "global_names.h"  // global names
 
 extern "C" char DAT_1420bce08[];
-extern "C" void hkAabbTree_collectNodes_35390(void* a1, short a2, int a3, void* a4);  // 141135390
+extern "C" void hkAabbTree_collectNodes_35390(void* self, short firstNode, int a3, void* a4);  // 141135390
 
 namespace {
 struct OutRec {

@@ -43,8 +43,8 @@ static_assert(sizeof(Struct_14035de50_effectRef) == 0x128, "Struct_14035de50_eff
 extern "C" void* TESObjectREFR_GetBaseFullName(void* a);  // 1402f0b30
 extern "C" bool Script_ParseParameters(char* params, char* data, unsigned* off, TESObjectREFR* a4, long long a5, Script* script, char* ctx, ...);  // 140344ca0
 extern "C" float ConsoleLog_PrintLine(ConsoleLog* a, void* b, ...);  // 14090f1b0
-extern "C" int ProcessLists_FinishShaderEffect(ProcessLists* a1, TESObjectREFR* a2, TESEffectShader* a3);  // 140785310
-extern "C" int ProcessLists_FinishModelEffect(ProcessLists* a1, TESObjectREFR* a2, BGSArtObject* a3);  // 140785420
+extern "C" int ProcessLists_FinishShaderEffect(ProcessLists* self, TESObjectREFR* a2, TESEffectShader* a3);  // 140785310
+extern "C" int ProcessLists_FinishModelEffect(ProcessLists* self, TESObjectREFR* a2, BGSArtObject* a3);  // 140785420
 
 extern "C" float DAT_1417e2820;
 extern "C" char* DAT_143230778;

@@ -72,7 +72,7 @@ extern "C" unsigned long long Actor_GetCharController(char* a);  // 140675310
 extern "C" float Actor_GetHeight(void** self);  // 140685a30
 extern "C" void* NiPick_ctor(char* self, unsigned short cap, unsigned short w);  // 140f1f810
 extern "C" void NiPick_dtor(char* self);  // 140f1f8d0
-extern "C" unsigned long long NiPick_PickObjects(int* param_1, void* param_2, void* param_3, char param_4);  // 140f1f920
+extern "C" unsigned long long NiPick_PickObjects(int* self, void* param_2, void* param_3, char resetCount);  // 140f1f920
 extern "C" void sub_140f1fb50(char* self, char flag);
 extern "C" bool bhkCharacterController_CheckInsideOfObject(unsigned long long a);  // 1410663f0
 extern "C" float DAT_14185c194;

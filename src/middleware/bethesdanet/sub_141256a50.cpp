@@ -21,9 +21,9 @@ struct Struct_141256a50_a3 {
 static_assert(sizeof(Struct_141256a50_a3) == 0x40, "Struct_141256a50_a3 layout");
 }
 
-extern "C" __int64 BSPlatform_Mods_UpdateCollection(void* self, __int64 a2, void* buf);  // 1412c5740
+extern "C" __int64 BSPlatform_Mods_UpdateCollection(void* self, __int64 source, void* buf);  // 1412c5740
 
-extern "C" __int64 sub_141256a50(Struct_141256a50_a1* self /* src: GUESS (medium) */, __int64 a2, Struct_141256a50_a3* object /* src: GUESS (low) */) {
+extern "C" __int64 sub_141256a50(Struct_141256a50_a1* self /* src: GUESS (medium) */, __int64 source /* src: GUESS (medium) */, Struct_141256a50_a3* object /* src: GUESS (low) */) {
     __int64 result = -1;
     if (((char*)self)[9]) {
         if (self->unkE0) {
@@ -35,7 +35,7 @@ extern "C" __int64 sub_141256a50(Struct_141256a50_a1* self /* src: GUESS (medium
             if (unk38) {
                 copy = (*(__int64 (**)(void*, void*))(*(char**)unk38 + 0))(unk38, b);
             }
-            result = BSPlatform_Mods_UpdateCollection(self->unkE0, a2, b);
+            result = BSPlatform_Mods_UpdateCollection(self->unkE0, source, b);
         }
     }
     char* function = object->unk38;

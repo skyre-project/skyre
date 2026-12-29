@@ -24,7 +24,7 @@ struct Val {};
 
 extern "C" bool GASFnCall_CheckThisPtr(GASFnCall* self, int id);  // 140d0c840
 extern "C" void GASFnCall_ThisPtrError(char* a, char* b, __int64 aw3, __int64 aw4);  // 140d0dd80
-extern "C" Val* GASFnCall_Arg(void* a1, int idx);  // 140d0c7f0
+extern "C" Val* GASFnCall_Arg(void* self, int idx);  // 140d0c7f0
 extern "C" double GASValue_ToNumber(Val* v, char* env);  // 140d0e090
 extern "C" unsigned char IsLeapYear_bd660(int year);  // 140dbd660
 extern "C" long long GASDateObject_UpdateLocal(Struct_140dbb650* p);  // 140dbdd00

@@ -30,7 +30,7 @@ static_assert(sizeof(Struct_140d6cc80_a1) == 0x18, "Struct_140d6cc80_a1 layout")
 }
 
 struct Obj;
-extern "C" void GArrayDataBase_GASString_Reserve(long long* a1, long long a2, unsigned long long a3);  // 140d00720
+extern "C" void GArrayDataBase_GASString_Reserve(long long* self, long long pheapAddr, unsigned long long newCapacity);  // 140d00720
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 
 extern "C" long long sub_140d6cc80(Struct_140d6cc80_a1* a1, long long* a2) {

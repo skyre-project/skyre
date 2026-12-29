@@ -133,16 +133,16 @@ struct ActionInput {};
 struct ScrapArray {};
 }
 extern "C" void ActionInput_dtor_f3900(ActionInput* self);  // 1401f3900
-extern "C" char* FixedStrings_ctor(char* a1);  // 140224be0
-extern "C" void* PlayerCharacter_GetItemCount(void* a1, TESBoundObject* a2);  // 1402e8630
-extern "C" unsigned AnimationSystemUtils_UtilsClipData_dtor(long long* a1);  // 140547760
+extern "C" char* FixedStrings_ctor(char* self);  // 140224be0
+extern "C" void* PlayerCharacter_GetItemCount(void* self, TESBoundObject* a2);  // 1402e8630
+extern "C" unsigned AnimationSystemUtils_UtilsClipData_dtor(long long* self);  // 140547760
 extern "C" void AIProcess_SetHigh_ActivationHeight(char* a, float b);  // 1406f4580
-extern "C" void* CombatAnimation_ctor(void* a1, void* a2, void* a3, int a4);  // 14080e020
+extern "C" void* CombatAnimation_ctor(void* self, void* a2, void* a3, int actionIndex);  // 14080e020
 extern "C" unsigned char CombatAnimation_Check(char* a);  // 14080e1a0
 extern "C" void CombatAnimation_Execute(void*** a);  // 14080e1c0
-extern "C" float sub_14080e3d0(char* a1, void* a2);
-extern "C" float CombatAnimation_GetLength(char* a1);  // 14080e450
-extern "C" void CombatInventory_ForceEquipmentUpdate(void* a1);  // 140825180
+extern "C" float sub_14080e3d0(char* self, void* a2);
+extern "C" float CombatAnimation_GetLength(char* self);  // 14080e450
+extern "C" void CombatInventory_ForceEquipmentUpdate(void* self);  // 140825180
 extern "C" void CombatBehaviorAccessors_Fail();  // 1408728f0
 extern "C" void BSTArrayBase_dtor_e0ca0(void* a);  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0

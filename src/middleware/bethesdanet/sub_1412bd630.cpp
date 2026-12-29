@@ -29,7 +29,7 @@ extern "C" void std_Xbad_function_call();  // 1415a6bb3
 extern "C" char DAT_14217baf8[];
 extern "C" char DAT_14217e940[];
 
-extern "C" unsigned int sub_1412bd630(unsigned long long a1, unsigned long long a2) {
+extern "C" unsigned int sub_1412bd630(unsigned long long a1, unsigned long long key /* src: GUESS (medium) */) {
     BSPlatform_LogOperationResult_Stripped();
     void* result = BSPlatform_BSAsyncRequestMap_Find(a1);
     if (result) {
@@ -38,7 +38,7 @@ extern "C" unsigned int sub_1412bd630(unsigned long long a1, unsigned long long 
         if (typedRequest && typedRequest->unk80) {
             unsigned long long resultValue[3];
             resultValue[0] = a1;
-            int status = BSPlatform_GetBNetResultFromError(a2);
+            int status = BSPlatform_GetBNetResultFromError(key);
             void* unk80 = boolRequest->unk80;
             int savedStatus = status;
             if (!unk80) {

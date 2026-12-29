@@ -147,15 +147,15 @@ extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);
 extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);  // 140aa3c80
 extern "C" void hkString_memSet(char* a, char* b, char* c);  // 140aa5f90
 extern "C" __int64 hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(Map* m, unsigned long long key, unsigned long long defVal);  // 140aa6960
-extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* p2, unsigned long long key, unsigned long long val);  // 140aa6a60
+extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* alloc, unsigned long long key, unsigned long long val);  // 140aa6a60
 extern "C" long long hkpLinkedCollidable_getCollisionEntriesSorted(char* self, Arr16* a2);  // 140c03870
 extern "C" void sub_1410db270(char* self, void* arr, int count, void* a4, OutInfo* info, int zero);
-extern "C" void hkpContinuousSimulation_collideEntitiesOfOneIslandNarrowPhaseContinuous_toiOnly(char* self, char** a2, int a3, void* a4, void* a5);  // 1410d63d0
+extern "C" void hkpContinuousSimulation_collideEntitiesOfOneIslandNarrowPhaseContinuous_toiOnly(char* self, char** a2, int a3, void* input, void* a5);  // 1410d63d0
 
-extern "C" void sub_1410dbf30(hkpMultiThreadedSimulation* a1, char** a2, int a3, hkpProcessCollisionInput* a4, Map* a5) {
+extern "C" void sub_1410dbf30(hkpMultiThreadedSimulation* a1, char** a2, int a3, hkpProcessCollisionInput* input /* src: GUESS (medium) */, Map* table /* src: GUESS (medium) */) {
     intptr_t count = a3;
     if (a1->unk128 == nullptr) {
-        hkpContinuousSimulation_collideEntitiesOfOneIslandNarrowPhaseContinuous_toiOnly((char*)a1, a2, count, a4, &a1->unk50);
+        hkpContinuousSimulation_collideEntitiesOfOneIslandNarrowPhaseContinuous_toiOnly((char*)a1, a2, count, input, &a1->unk50);
         return;
     }
 
@@ -235,9 +235,9 @@ extern "C" void sub_1410dbf30(hkpMultiThreadedSimulation* a1, char** a2, int a3,
                             }
                             ((void**)arr41.data)[arr41.size++] = *(void**)(base + offset);
                         } else {
-                            if (!hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(a5, item->unk13C, 0)) {
+                            if (!hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(table, item->unk13C, 0)) {
                                 hkReferencedObject_AddReference((char*)item);
-                                hkMapBase_insert_a6a60(a5, &hkContainerHeapAllocator_s_alloc, item->unk13C, (uintptr_t)item);
+                                hkMapBase_insert_a6a60(table, &hkContainerHeapAllocator_s_alloc, item->unk13C, (uintptr_t)item);
                             }
                         }
                     }
@@ -247,7 +247,7 @@ extern "C" void sub_1410dbf30(hkpMultiThreadedSimulation* a1, char** a2, int a3,
     }
 
     if (arr41.size != 0) {
-        sub_1410db270((char*)a1, arr41.data, arr41.size, a4, &info, 0);
+        sub_1410db270((char*)a1, arr41.data, arr41.size, input, &info, 0);
     }
 
     arr38.size = 0;

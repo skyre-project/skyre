@@ -5,7 +5,7 @@
 
 extern "C" char DAT_141a98340[];
 // hkpMoppShapeMediator vftable
-extern "C" void* sub_141116650(hkpMoppShapeMediator* a1, hkpShapeContainer* a2);
+extern "C" void* sub_141116650(hkpMoppShapeMediator* self, hkpShapeContainer* shape);
 
 extern "C" void* sub_141116650(hkpMoppShapeMediator* self, hkpShapeContainer* shape) {
     *(unsigned int*)&self->memSizeAndFlags = 0x1ffff;

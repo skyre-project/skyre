@@ -100,7 +100,7 @@ extern "C" void* ObjectiveState_GetEventSource();  // 14039c340
 extern "C" void sub_1403d0740(void* owner, bool v);
 extern "C" void TESQuest_GetVisibleObjectives(void* owner, void* arr, void* skip);  // 1403d0070
 extern "C" void QuestStatus_NotifyOfQuestStatus(TESQuest* owner, int v);  // 1403cdf10
-extern "C" char* SkipIDTagPrefix(void* a1);  // 14020d100
+extern "C" char* SkipIDTagPrefix(void* text);  // 14020d100
 extern "C" unsigned char sub_14074ac80(void* mgr);
 extern "C" void PlayerCharacter_UpdateInstancedQuestObjective(void* mgr, void* node, int v);  // 14074a8a0
 extern "C" PlayerCharacter* DAT_143230778;
@@ -196,7 +196,7 @@ extern "C" char vtbl_1417e1408[];
 extern "C" char vtbl_1417efb40[];
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(void* handle, void* out);  // 14017ed00
 extern "C" bool TestBit0(void* a);  // 1403e2ba0
-extern "C" bool TESCondition_IsTrue_a6e70(TESCondition* a1, ConditionEvalContext* a2);  // 1404a6e70
+extern "C" bool TESCondition_IsTrue_a6e70(TESCondition* self, ConditionEvalContext* context);  // 1404a6e70
 extern "C" void PlayerCharacter_BuildPathToTarget(TESObjectREFR* a, Actor* obj, void* list, unsigned char flag);  // 14074b720
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20

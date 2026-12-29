@@ -91,10 +91,10 @@ struct Obj;
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" char* GRenderer_Cxform_ctor(char* a);  // 140d6dcf0
 extern "C" void GFxMatrix2D_SetIdentity(void* p);  // 140d03aa0
-extern "C" void GFxPlaceObject2_UnpackBase(char* a1, void* ctx, unsigned char a3);  // 140d544e0
-extern "C" GFxMovieRoot* GFxSprite_MoveDisplayObject(char* a1, unsigned long long a2);  // 140d63650
-extern "C" long long GFxSprite_ReplaceDisplayObject_651f0(void* a1, void* a2, void* a3);  // 140d651f0
-extern "C" void GFxSprite_AddDisplayObject(char* a2, void* ctx, void* v19, long long v27, long long z5, int m1, int four, long long z8, long long z9);  // 140d5b9b0
+extern "C" void GFxPlaceObject2_UnpackBase(char* self, void* ctx, unsigned char version);  // 140d544e0
+extern "C" GFxMovieRoot* GFxSprite_MoveDisplayObject(char* self, unsigned long long position);  // 140d63650
+extern "C" long long GFxSprite_ReplaceDisplayObject_651f0(void* self, void* position, void* name);  // 140d651f0
+extern "C" void GFxSprite_AddDisplayObject(char* self, void* ctx, void* name, long long peventHandlers, long long z5, int m1, int four, long long z8, long long z9);  // 140d5b9b0
 extern "C" char* GASStringManager_CreateStringNode_09c80(char* o, long long k);  // 140d09c80
 extern "C" GMemoryHeap* DAT_143275ae0;
 

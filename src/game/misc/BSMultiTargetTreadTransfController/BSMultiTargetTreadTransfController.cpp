@@ -83,7 +83,7 @@ struct TagScope {
     ~TagScope() { *slot = old; }
 };
 }
-extern "C" void BSMultiTargetTreadTransfController_AllocateStorage(char* a1, unsigned short a2, unsigned short a3);  // 140f5f380
+extern "C" void BSMultiTargetTreadTransfController_AllocateStorage(char* self, unsigned short interpCount, unsigned short linkCount);  // 140f5f380
 extern "C" void dtor_140f5faf0(void* self);
 extern "C" char vtbl_141a52f98[];
 namespace {
@@ -111,7 +111,7 @@ extern "C" float DAT_1420cf250;
 extern "C" float DAT_1420cf254;
 extern "C" float DAT_1420cf258;
 extern "C" char DAT_14331dde8[];
-extern "C" void NiQuaternion_Slerp(__m128* a1, float a2, float* a3, float* a4);  // 140ef8b30
+extern "C" void NiQuaternion_Slerp(__m128* self, float a2, float* qFrom, float* qTo);  // 140ef8b30
 namespace {
 struct UpdateData {
     float f0;

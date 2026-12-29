@@ -105,7 +105,7 @@ typedef const char* (*VName)(char*);
 extern "C" void SetGlobal_e9770(bool enter);  // 1405e9770
 extern "C" void BipedAnim_dtor(void* p);  // 140217d30
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
-extern "C" void BipedAnim_AttachBipedAmmo(void* h, TESForm* a2);  // 14021ad80
+extern "C" void BipedAnim_AttachBipedAmmo(void* h, TESForm* form);  // 14021ad80
 extern "C" void Actor_AdjustArrowsInQuiver(void* o, void* hp, char*);  // 1406c8690
 extern "C" void Actor_InitLightingPropertyPtr(void* o, void* ctx);  // 140672750
 extern "C" char DAT_1431df300[];

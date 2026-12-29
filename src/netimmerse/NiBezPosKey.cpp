@@ -221,14 +221,14 @@ bool NiBezPosKey::Insert(float keyT /* src: GUESS (medium) */, void* arrPtr__p, 
         Vec3 curOut = {0.0f, 0.0f, 0.0f};
 
         Key64* next = &newArr[insertAt + 1];  // src: GUESS (medium) (next key)
-        float p2x = next->val.x;
+        float startSlope = next->val.x;
         float p2y = next->val.y;
         float p2z = next->val.z;
         float nextTime = next->t;
         Vec3 nextIn = next->inTan;
 
         // tangent solve per axis
-        NiInterpScalar_AdjustBezier(p0x, prevTime, &prevOut.x, p2x, nextTime, &nextIn.x, curTime, p1x, &curIn.x, &curOut.x);
+        NiInterpScalar_AdjustBezier(p0x, prevTime, &prevOut.x, startSlope, nextTime, &nextIn.x, curTime, p1x, &curIn.x, &curOut.x);
         NiInterpScalar_AdjustBezier(p0y, prevTime, &prevOut.y, p2y, nextTime, &nextIn.y, curTime, p1y, &curIn.y, &curOut.y);
         NiInterpScalar_AdjustBezier(p0z, prevTime, &prevOut.z, p2z, nextTime, &nextIn.z, curTime, p1z, &curIn.z, &curOut.z);
 

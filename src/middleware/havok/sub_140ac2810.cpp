@@ -23,9 +23,9 @@ struct Struct_140ac2810_entry {
 static_assert(sizeof(Struct_140ac2810_entry) == 0x10, "Struct_140ac2810_entry layout");
 }
 
-extern "C" void* hkTrackerLayoutCalculator_getHandler(char* a1, int* a2);  // 140ac25a0
-extern "C" long long hkTrackerLayoutCalculator_getLayout(long long a1, unsigned long long a2);  // 140ac2720
-extern "C" unsigned long long hkTrackerLayoutCalculator_calcTypeInfo(char* a1, unsigned int* a2, char* a3);  // 140ac3330
+extern "C" void* hkTrackerLayoutCalculator_getHandler(char* a1, int* name);  // 140ac25a0
+extern "C" long long hkTrackerLayoutCalculator_getLayout(long long a1, unsigned long long type);  // 140ac2720
+extern "C" unsigned long long hkTrackerLayoutCalculator_calcTypeInfo(char* self, unsigned int* type, char* typeInfo);  // 140ac3330
 
 extern "C" void sub_140ac2810(char* a1, unsigned int* a2, hkTrackerSnapshot* a3, uint64_t a4, void* a5) {
     unsigned int type = *a2;

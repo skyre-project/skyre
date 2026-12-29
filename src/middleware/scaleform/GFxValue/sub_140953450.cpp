@@ -16,23 +16,24 @@ extern "C" void BGSEquipSlot_GetLeftHandSlot();  // 14038fa30
 extern "C" void BGSEquipSlot_GetRightHandSlot();  // 14038fa40
 extern "C" long long FavoritesMenu_ActivateSelectedEntry(void* a, long long b);  // 140954550
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140953450(FxDelegateArgs* self) {
-    Struct_140953450_v1* v1 = (Struct_140953450_v1*)self->_handler;
-    if (!*(unsigned char*)&v1->unk60)
-        return FavoritesMenu_ActivateSelectedEntry(v1, 0);
+    Struct_140953450_v1* handler = (Struct_140953450_v1*)self->_handler;
+    if (!*(unsigned char*)&handler->unk60)
+        return FavoritesMenu_ActivateSelectedEntry(handler, 0);
     if (self->_numArgs == 0)
-        return FavoritesMenu_ActivateSelectedEntry(v1, 0);
+        return FavoritesMenu_ActivateSelectedEntry(handler, 0);
     GFxValue* v2 = self->_args;
     unsigned int f = v2->Type;
     if ((unsigned char)(f & 0x8f) != 3)
-        return FavoritesMenu_ActivateSelectedEntry(v1, 0);
+        return FavoritesMenu_ActivateSelectedEntry(handler, 0);
     double d = *(double*)&(*(void**)&v2->Value);
     if (d == 0.0) {
         long long r = ((long long (*)())BGSEquipSlot_GetRightHandSlot)();
-        return FavoritesMenu_ActivateSelectedEntry(v1, r);
+        return FavoritesMenu_ActivateSelectedEntry(handler, r);
     } else if (d == 1.0) {
         long long r = ((long long (*)())BGSEquipSlot_GetLeftHandSlot)();
-        return FavoritesMenu_ActivateSelectedEntry(v1, r);
+        return FavoritesMenu_ActivateSelectedEntry(handler, r);
     }
     return f & 0x8f;
 }

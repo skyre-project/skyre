@@ -92,9 +92,9 @@ extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int el
 extern "C" void** hkErrStream_ctor(void** self, char* buf, int size);  // 140aa6e90
 extern "C" void hkOstream_dtor_aeed0(void** self);  // 140aaeed0
 extern "C" void* hkOstream_write_char_const(void* self, const char* msg);  // 140aaf000
-extern "C" void* hkgpConvexHullImpl_reset(char* a1, char a2);  // 141100be0
+extern "C" void* hkgpConvexHullImpl_reset(char* a1, char flag);  // 141100be0
 extern "C" void sub_141101630(char* a, char* b);
-extern "C" void hkAlgorithm_quickSortRecursive_f8e20(void* data, int left, int right, unsigned char a4);  // 1410f8e20
+extern "C" void hkAlgorithm_quickSortRecursive_f8e20(void* data, int left, int right, unsigned char cmpLess);  // 1410f8e20
 extern "C" unsigned char hkgpConvexHullImpl_flushPending(Struct_1410f67e0* self);  // 1410fd5b0
 extern "C" void hkgpConvexHullImpl_buildIndices(Struct_1410f67e0* self);  // 1410f5ad0
 extern "C" void hkgpConvexHullImpl_buildMassProperties(Struct_1410f67e0* self);
@@ -119,20 +119,20 @@ extern "C" float DAT_141b5c098;
 extern "C" __m128 DAT_1417f3db0;
 extern "C" __m128 DAT_1419bb0f0;
 
-extern "C" int sub_1410fa090(Struct_1410f67e0* a1, __m128* a2, int a3, unsigned char a4, __m128* a5) {
-    int64_t count64 = a3;
-    if (a3 != 0 && (((uintptr_t)a2 & 0xF) != 0)) {
+extern "C" int sub_1410fa090(Struct_1410f67e0* hull /* src: GUESS (low) */, __m128* points /* src: GUESS (medium) */, int cmpLess /* src: GUESS (medium) */, unsigned char isFlat /* src: GUESS (medium) */, __m128* source /* src: GUESS (medium) */) {
+    int64_t count64 = cmpLess;
+    if (cmpLess != 0 && (((uintptr_t)points & 0xF) != 0)) {
         ArrData tempArr;
         tempArr.data = nullptr;
         tempArr.size = 0;
         tempArr.capacityAndFlags = 0x80000000;
-        if (a3 > 0) {
-            int req = a3 < 0 ? 0 : a3;
+        if (cmpLess > 0) {
+            int req = cmpLess < 0 ? 0 : cmpLess;
             hkArrayUtil_reserve(&hkContainerHeapAllocator_s_alloc, &tempArr, req, 16);
         }
-        tempArr.size = a3;
-        if (a3 > 0) {
-            const float* src = (const float*)a2 + 2;
+        tempArr.size = cmpLess;
+        if (cmpLess > 0) {
+            const float* src = (const float*)points + 2;
             int64_t rem = count64;
             do {
                 __m128 v11 = _mm_load_ss(src + 1);
@@ -143,11 +143,11 @@ extern "C" int sub_1410fa090(Struct_1410f67e0* a1, __m128* a2, int a3, unsigned 
                 __m128 lo = _mm_unpacklo_ps(v14, v12);
                 __m128 hi = _mm_unpacklo_ps(v13, v11);
                 __m128 res = _mm_unpacklo_ps(lo, hi);
-                *(__m128*)((char*)tempArr.data + ((const char*)src - 8 - (const char*)a2) - 16) = res;
+                *(__m128*)((char*)tempArr.data + ((const char*)src - 8 - (const char*)points) - 16) = res;
                 --rem;
             } while (rem != 0);
         }
-        int ret = sub_1410fa090(a1, (__m128*)tempArr.data, a3, a4, a5);
+        int ret = sub_1410fa090(hull, (__m128*)tempArr.data, cmpLess, isFlat, source);
         tempArr.size = 0;
         if (tempArr.capacityAndFlags >= 0) {
             (*(void(__fastcall**)(void***, void*, unsigned int))((Struct_1410fa090_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20)(
@@ -158,34 +158,34 @@ extern "C" int sub_1410fa090(Struct_1410f67e0* a1, __m128* a2, int a3, unsigned 
         return ret;
     }
 
-    hkgpConvexHullImpl_reset((char*)a1, a4);
-    if (a3 <= 0) {
-        if (a1->unk1B8 != -1) {
-            if (a1->unk09)
-                hkgpConvexHullImpl_buildIndices(a1);
-            if (a1->unk0A)
-                hkgpConvexHullImpl_buildMassProperties(a1);
+    hkgpConvexHullImpl_reset((char*)hull, isFlat);
+    if (cmpLess <= 0) {
+        if (hull->unk1B8 != -1) {
+            if (hull->unk09)
+                hkgpConvexHullImpl_buildIndices(hull);
+            if (hull->unk0A)
+                hkgpConvexHullImpl_buildMassProperties(hull);
         }
-        return a1->unk1B8;
+        return hull->unk1B8;
     }
 
     VertexNode uninitNode = {};
     int dim = 3;
     float half = kFloat_0p5_copy3;
-    if (a5) {
-        *(__m128*)((Struct_1410fa090_a1*)a1)->unk100 = a5[16];
-        *(__m128*)((Struct_1410fa090_a1*)a1)->unk110 = a5[17];
-        *(__m128*)((Struct_1410fa090_a1*)a1)->unk120 = a5[18];
-    } else if (a1->unk0C) {
-        *(__m128*)((Struct_1410fa090_a1*)a1)->unk100 = _mm_setzero_ps();
-        *(__m128*)((Struct_1410fa090_a1*)a1)->unk110 = kVec4_1_1_1_0;
-        *(__m128*)((Struct_1410fa090_a1*)a1)->unk120 = kVec4_1_1_1_0;
+    if (source) {
+        *(__m128*)((Struct_1410fa090_a1*)hull)->unk100 = source[16];
+        *(__m128*)((Struct_1410fa090_a1*)hull)->unk110 = source[17];
+        *(__m128*)((Struct_1410fa090_a1*)hull)->unk120 = source[18];
+    } else if (hull->unk0C) {
+        *(__m128*)((Struct_1410fa090_a1*)hull)->unk100 = _mm_setzero_ps();
+        *(__m128*)((Struct_1410fa090_a1*)hull)->unk110 = kVec4_1_1_1_0;
+        *(__m128*)((Struct_1410fa090_a1*)hull)->unk120 = kVec4_1_1_1_0;
     } else {
-        __m128 minV = a2[0];
+        __m128 minV = points[0];
         __m128 maxV = minV;
-        if (a3 > 1) {
-            const __m128* p = a2 + 1;
-            uint64_t rem = (unsigned int)(a3 - 1);
+        if (cmpLess > 1) {
+            const __m128* p = points + 1;
+            uint64_t rem = (unsigned int)(cmpLess - 1);
             do {
                 minV = _mm_min_ps(minV, *p);
                 maxV = _mm_max_ps(maxV, *p);
@@ -227,47 +227,47 @@ extern "C" int sub_1410fa090(Struct_1410f67e0* a1, __m128* a2, int a3, unsigned 
         __m128 center = _mm_add_ps(span, minBuf);
         __m128 spanW = _mm_shuffle_ps(span, _mm_unpackhi_ps(span, kVec4_1_copy3), 0xC4);
         __m128 rcp1 = _mm_rcp_ps(spanW);
-        *(__m128*)((Struct_1410fa090_a1*)a1)->unk100 = center;
-        *(__m128*)((Struct_1410fa090_a1*)a1)->unk110 = _mm_sub_ps(_mm_add_ps(rcp1, rcp1), _mm_mul_ps(_mm_mul_ps(rcp1, spanW), rcp1));
-        a1->unk10C = 0;
-        a1->unk11C = 0;
-        __m128 scaled = _mm_mul_ps(_mm_load_ps(k_141a979c0), *(__m128*)((Struct_1410fa090_a1*)a1)->unk110);
-        *(__m128*)((Struct_1410fa090_a1*)a1)->unk110 = scaled;
+        *(__m128*)((Struct_1410fa090_a1*)hull)->unk100 = center;
+        *(__m128*)((Struct_1410fa090_a1*)hull)->unk110 = _mm_sub_ps(_mm_add_ps(rcp1, rcp1), _mm_mul_ps(_mm_mul_ps(rcp1, spanW), rcp1));
+        hull->unk10C = 0;
+        hull->unk11C = 0;
+        __m128 scaled = _mm_mul_ps(_mm_load_ps(k_141a979c0), *(__m128*)((Struct_1410fa090_a1*)hull)->unk110);
+        *(__m128*)((Struct_1410fa090_a1*)hull)->unk110 = scaled;
         __m128 scaledW = _mm_shuffle_ps(scaled, _mm_unpackhi_ps(scaled, kVec4_1_copy3), 0xC4);
         __m128 rcp2 = _mm_rcp_ps(scaledW);
-        *(__m128*)((Struct_1410fa090_a1*)a1)->unk120 = _mm_sub_ps(_mm_add_ps(rcp2, rcp2), _mm_mul_ps(_mm_mul_ps(rcp2, scaledW), rcp2));
+        *(__m128*)((Struct_1410fa090_a1*)hull)->unk120 = _mm_sub_ps(_mm_add_ps(rcp2, rcp2), _mm_mul_ps(_mm_mul_ps(rcp2, scaledW), rcp2));
     }
 
-    if (a3 - 1 < 3)
-        dim = a3 - 1;
-    a1->unk1B8 = dim;
-    *(__m128*)((Struct_1410fa090_a1*)a1)->unkE0 = kVec4_Zero_copy2;
-    if (a4) {
-        a1->unk1B8 = 2;
+    if (cmpLess - 1 < 3)
+        dim = cmpLess - 1;
+    hull->unk1B8 = dim;
+    *(__m128*)((Struct_1410fa090_a1*)hull)->unkE0 = kVec4_Zero_copy2;
+    if (isFlat) {
+        hull->unk1B8 = 2;
     } else {
-        *(__m128*)((Struct_1410fa090_a1*)a1)->unkF0 = kVec4_Zero_copy2;
-        if (a3 > 1)
-            *(__m128*)((Struct_1410fa090_a1*)a1)->unkE0 = _mm_sub_ps(a2[1], a2[0]);
-        if (a3 > 2) {
+        *(__m128*)((Struct_1410fa090_a1*)hull)->unkF0 = kVec4_Zero_copy2;
+        if (cmpLess > 1)
+            *(__m128*)((Struct_1410fa090_a1*)hull)->unkE0 = _mm_sub_ps(points[1], points[0]);
+        if (cmpLess > 2) {
             float thresh = kFloat_0p0001;
             int i32 = 0;
             for (int64_t i = 0; i < count64; ++i, ++i32) {
                 int j32 = i32 + 1;
-                __m128 pi = a2[i];
-                if (j32 < a3) {
+                __m128 pi = points[i];
+                if (j32 < cmpLess) {
                     int64_t j = j32;
                     do {
                         int64_t k = j + 1;
-                        __m128 d1 = _mm_sub_ps(a2[j], pi);
+                        __m128 d1 = _mm_sub_ps(points[j], pi);
                         int k32 = j32 + 1;
-                        if (k32 < a3) {
+                        if (k32 < cmpLess) {
                             __m128 d1_yzx = _mm_shuffle_ps(d1, d1, 0xD2);
                             __m128 d1_zxy = _mm_shuffle_ps(d1, d1, 0xC9);
                             do {
-                                __m128 curN = *(__m128*)((Struct_1410fa090_a1*)a1)->unkF0;
+                                __m128 curN = *(__m128*)((Struct_1410fa090_a1*)hull)->unkF0;
                                 __m128 curSq = _mm_mul_ps(curN, curN);
-                                __m128 d2 = _mm_sub_ps(a2[k], pi);
-                                count64 = a3;
+                                __m128 d2 = _mm_sub_ps(points[k], pi);
+                                count64 = cmpLess;
                                 __m128 cr = _mm_sub_ps(
                                     _mm_mul_ps(_mm_shuffle_ps(d2, d2, 0xD2), d1_zxy),
                                     _mm_mul_ps(_mm_shuffle_ps(d2, d2, 0xC9), d1_yzx));
@@ -275,26 +275,26 @@ extern "C" int sub_1410fa090(Struct_1410f67e0* a1, __m128* a2, int a3, unsigned 
                                 float lenCr = _mm_cvtss_f32(_mm_shuffle_ps(crSq, crSq, 0xAA)) + (_mm_cvtss_f32(_mm_shuffle_ps(crSq, crSq, 0x55)) + _mm_cvtss_f32(crSq));
                                 float lenCur = _mm_cvtss_f32(_mm_shuffle_ps(curSq, curSq, 0xAA)) + (_mm_cvtss_f32(_mm_shuffle_ps(curSq, curSq, 0x55)) + _mm_cvtss_f32(curSq));
                                 if (lenCr > lenCur) {
-                                    *(__m128*)((Struct_1410fa090_a1*)a1)->unkF0 = cr;
+                                    *(__m128*)((Struct_1410fa090_a1*)hull)->unkF0 = cr;
                                     if (lenCr > thresh) {
-                                        k32 = a3;
+                                        k32 = cmpLess;
                                         k = count64;
-                                        j32 = a3;
+                                        j32 = cmpLess;
                                         j = count64;
-                                        i32 = a3;
+                                        i32 = cmpLess;
                                         i = count64;
                                     }
                                 }
                                 ++k32;
                                 ++k;
-                            } while (k32 < a3);
+                            } while (k32 < cmpLess);
                         }
                         ++j32;
                         ++j;
-                    } while (j32 < a3);
+                    } while (j32 < cmpLess);
                 }
             }
-            __m128 nrm = *(__m128*)((Struct_1410fa090_a1*)a1)->unkF0;
+            __m128 nrm = *(__m128*)((Struct_1410fa090_a1*)hull)->unkF0;
             __m128 nSq = _mm_mul_ps(nrm, nrm);
             __m128 sumXY = _mm_add_ss(_mm_shuffle_ps(nSq, nSq, 0x55), nSq);
             __m128 sumXYZ = _mm_add_ss(_mm_shuffle_ps(nSq, nSq, 0xAA), sumXY);
@@ -303,29 +303,29 @@ extern "C" int sub_1410fa090(Struct_1410f67e0* a1, __m128* a2, int a3, unsigned 
             if (_mm_movemask_ps(_mm_shuffle_ps(negLen, negLen, 0)) & 1) {
                 __m128 rsq = _mm_rsqrt_ps(lenSq);
                 __m128 nr = _mm_mul_ps(_mm_sub_ps(kVec4_3, _mm_mul_ps(_mm_mul_ps(rsq, lenSq), rsq)), _mm_mul_ps(rsq, hkQuadRealHalf));
-                *(__m128*)((Struct_1410fa090_a1*)a1)->unkF0 = _mm_mul_ps(_mm_shuffle_ps(nr, nr, 0), nrm);
+                *(__m128*)((Struct_1410fa090_a1*)hull)->unkF0 = _mm_mul_ps(_mm_shuffle_ps(nr, nr, 0), nrm);
             } else {
-                *(__m128*)((Struct_1410fa090_a1*)a1)->unkF0 = kVec4_1_0_0_0;
+                *(__m128*)((Struct_1410fa090_a1*)hull)->unkF0 = kVec4_1_0_0_0;
             }
-            __m128 d0 = _mm_mul_ps(a2[0], *(__m128*)((Struct_1410fa090_a1*)a1)->unkF0);
+            __m128 d0 = _mm_mul_ps(points[0], *(__m128*)((Struct_1410fa090_a1*)hull)->unkF0);
             __m128 dXY = _mm_add_ss(_mm_shuffle_ps(d0, d0, 0x55), d0);
             __m128 dXYZ = _mm_add_ss(_mm_shuffle_ps(d0, d0, 0xAA), dXY);
             __m128 wPlane = _mm_sub_ps(kVec4_Zero, _mm_shuffle_ps(dXYZ, dXYZ, 0));
-            a1->unkFC = _mm_cvtss_f32(wPlane);
+            hull->unkFC = _mm_cvtss_f32(wPlane);
         }
     }
 
-    ArrData* vtxArr = (ArrData*)&a1->unk50;
+    ArrData* vtxArr = (ArrData*)&hull->unk50;
     vtxArr->size = 0;
     int cap = vtxArr->capacityAndFlags & 0x3FFFFFFF;
-    if (cap < a3) {
+    if (cap < cmpLess) {
         int newCap = cap * 2;
-        if (a3 >= newCap)
-            newCap = a3;
+        if (cmpLess >= newCap)
+            newCap = cmpLess;
         hkArrayUtil_reserve(&hkContainerHeapAllocator_s_alloc, vtxArr, newCap, 0x40);
     }
     int oldSize = vtxArr->size;
-    int diff = a3 - oldSize;
+    int diff = cmpLess - oldSize;
     if (diff > 0) {
         VertexNode* p = (VertexNode*)vtxArr->data + oldSize;
         for (int64_t c = diff; c > 0; --c, ++p) {
@@ -335,15 +335,15 @@ extern "C" int sub_1410fa090(Struct_1410f67e0* a1, __m128* a2, int a3, unsigned 
             }
         }
     }
-    vtxArr->size = a3;
+    vtxArr->size = cmpLess;
 
-    if (a3 > 0) {
+    if (cmpLess > 0) {
         float maxQ = k_14182aea8;
         float minQ = k_141a979b4;
         float negHalf = kFloat_Neg0p5;
-        for (int idx = 0; idx < a3; ++idx) {
-            __m128 pt = a2[idx];
-            __m128 qf = _mm_mul_ps(_mm_sub_ps(pt, *(__m128*)((Struct_1410fa090_a1*)a1)->unk100), *(__m128*)((Struct_1410fa090_a1*)a1)->unk110);
+        for (int idx = 0; idx < cmpLess; ++idx) {
+            __m128 pt = points[idx];
+            __m128 qf = _mm_mul_ps(_mm_sub_ps(pt, *(__m128*)((Struct_1410fa090_a1*)hull)->unk100), *(__m128*)((Struct_1410fa090_a1*)hull)->unk110);
             float qx_f = _mm_cvtss_f32(qf);
             float adjX = half;
             if (qx_f > maxQ) {
@@ -388,24 +388,24 @@ extern "C" int sub_1410fa090(Struct_1410f67e0* a1, __m128* a2, int a3, unsigned 
             dst->field30 = uninitNode.field30;
             dst->pad2C = 0;
             dst->field34 = -1;
-            if (a1->unk08) {
+            if (hull->unk08) {
                 *(uint32_t*)&((Struct_1410fa090_pos*)(&dst->pos))->unk0C = (uint32_t)idx | 0x3F000000u;
             }
         }
     }
 
-    if (!a4 && a1->unk0B) {
+    if (!isFlat && hull->unk0B) {
         int sz = vtxArr->size;
         if (sz > 1) {
-            hkAlgorithm_quickSortRecursive_f8e20(vtxArr->data, 0, sz - 1, a3);
+            hkAlgorithm_quickSortRecursive_f8e20(vtxArr->data, 0, sz - 1, cmpLess);
         }
     }
 
-    unsigned char lowCountByte = a3;
+    unsigned char lowCountByte = cmpLess;
     while (true) {
-        int curDim = a1->unk1B8;
+        int curDim = hull->unk1B8;
         if (curDim == 0) {
-            PoolBlock* blk = (PoolBlock*)a1->unk20;
+            PoolBlock* blk = (PoolBlock*)hull->unk20;
             if (!blk || !blk->freeList) {
                 blk = (PoolBlock*)(*(void*(__fastcall**)(void***, int))((Struct_1410fa090_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk08)(&hkContainerHeapAllocator_s_alloc, 0xA20);
                 PoolNode* fl = nullptr;
@@ -416,8 +416,8 @@ extern "C" int sub_1410fa090(Struct_1410f67e0* a1, __m128* a2, int a3, unsigned 
                 blk->freeList = fl;
                 blk->usedCount = 0;
                 blk->prevBlock = nullptr;
-                blk->nextBlock = (PoolBlock*)a1->unk20;
-                a1->unk20 = blk;
+                blk->nextBlock = (PoolBlock*)hull->unk20;
+                hull->unk20 = blk;
                 if (blk->nextBlock)
                     blk->nextBlock->prevBlock = blk;
             }
@@ -433,11 +433,11 @@ extern "C" int sub_1410fa090(Struct_1410f67e0* a1, __m128* a2, int a3, unsigned 
             nd->field30 = uninitNode.field30;
             nd->field34 = -1;
             nd->prev = nullptr;
-            nd->next = (PoolNode*)a1->unk28;
+            nd->next = (PoolNode*)hull->unk28;
             if (nd->next)
                 nd->next->prev = nd;
-            ++a1->unk30;
-            a1->unk28 = nd;
+            ++hull->unk30;
+            hull->unk28 = nd;
 
             VertexNode* src = (VertexNode*)vtxArr->data;
             nd->pos = src->pos;
@@ -453,10 +453,10 @@ extern "C" int sub_1410fa090(Struct_1410f67e0* a1, __m128* a2, int a3, unsigned 
         if (curDim == 1) {
             int64_t minIdx = 0;
             int64_t maxIdx = 0;
-            if (a3 > 1) {
-                __m128 dir = *(__m128*)((Struct_1410fa090_a1*)a1)->unkE0;
+            if (cmpLess > 1) {
+                __m128 dir = *(__m128*)((Struct_1410fa090_a1*)hull)->unkE0;
                 VertexNode* base = (VertexNode*)vtxArr->data;
-                for (int64_t i = 1; i < a3; ++i) {
+                for (int64_t i = 1; i < cmpLess; ++i) {
                     __m128 pCur = _mm_mul_ps(base[i].pos, dir);
                     __m128 pMin = _mm_mul_ps(base[minIdx].pos, dir);
                     float dCur = _mm_cvtss_f32(_mm_shuffle_ps(pCur, pCur, 0xAA)) + (_mm_cvtss_f32(_mm_shuffle_ps(pCur, pCur, 0x55)) + _mm_cvtss_f32(pCur));
@@ -486,11 +486,11 @@ extern "C" int sub_1410fa090(Struct_1410f67e0* a1, __m128* a2, int a3, unsigned 
             int32_t f34Max = nMax->field34;
 
             if (qxMin == qxMax && qyMin == qyMax) {
-                a1->unk1B8 = 0;
+                hull->unk1B8 = 0;
                 continue;
             }
 
-            PoolBlock* blk1 = (PoolBlock*)a1->unk20;
+            PoolBlock* blk1 = (PoolBlock*)hull->unk20;
             if (!blk1 || !blk1->freeList) {
                 blk1 = (PoolBlock*)(*(void*(__fastcall**)(void***, int))((Struct_1410fa090_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk08)(&hkContainerHeapAllocator_s_alloc, 0xA20);
                 PoolNode* fl = nullptr;
@@ -501,8 +501,8 @@ extern "C" int sub_1410fa090(Struct_1410f67e0* a1, __m128* a2, int a3, unsigned 
                 blk1->freeList = fl;
                 blk1->usedCount = 0;
                 blk1->prevBlock = nullptr;
-                blk1->nextBlock = (PoolBlock*)a1->unk20;
-                a1->unk20 = blk1;
+                blk1->nextBlock = (PoolBlock*)hull->unk20;
+                hull->unk20 = blk1;
                 if (blk1->nextBlock)
                     blk1->nextBlock->prevBlock = blk1;
             }
@@ -518,13 +518,13 @@ extern "C" int sub_1410fa090(Struct_1410f67e0* a1, __m128* a2, int a3, unsigned 
             nd1->field30 = uninitNode.field30;
             nd1->field34 = -1;
             nd1->prev = nullptr;
-            nd1->next = (PoolNode*)a1->unk28;
+            nd1->next = (PoolNode*)hull->unk28;
             if (nd1->next)
                 nd1->next->prev = nd1;
-            ++a1->unk30;
-            a1->unk28 = nd1;
+            ++hull->unk30;
+            hull->unk28 = nd1;
 
-            PoolBlock* blk2 = (PoolBlock*)a1->unk20;
+            PoolBlock* blk2 = (PoolBlock*)hull->unk20;
             if (!blk2 || !blk2->freeList) {
                 blk2 = (PoolBlock*)(*(void*(__fastcall**)(void***, int))((Struct_1410fa090_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk08)(&hkContainerHeapAllocator_s_alloc, 0xA20);
                 PoolNode* fl = nullptr;
@@ -535,8 +535,8 @@ extern "C" int sub_1410fa090(Struct_1410f67e0* a1, __m128* a2, int a3, unsigned 
                 blk2->freeList = fl;
                 blk2->usedCount = 0;
                 blk2->prevBlock = nullptr;
-                blk2->nextBlock = (PoolBlock*)a1->unk20;
-                a1->unk20 = blk2;
+                blk2->nextBlock = (PoolBlock*)hull->unk20;
+                hull->unk20 = blk2;
                 if (blk2->nextBlock)
                     blk2->nextBlock->prevBlock = blk2;
             }
@@ -552,11 +552,11 @@ extern "C" int sub_1410fa090(Struct_1410f67e0* a1, __m128* a2, int a3, unsigned 
             nd2->field30 = uninitNode.field30;
             nd2->field34 = -1;
             nd2->prev = nullptr;
-            nd2->next = (PoolNode*)a1->unk28;
+            nd2->next = (PoolNode*)hull->unk28;
             if (nd2->next)
                 nd2->next->prev = nd2;
-            ++a1->unk30;
-            a1->unk28 = nd2;
+            ++hull->unk30;
+            hull->unk28 = nd2;
 
             nd1->pos = posMin;
             nd1->qx = qxMin;
@@ -583,7 +583,7 @@ extern "C" int sub_1410fa090(Struct_1410f67e0* a1, __m128* a2, int a3, unsigned 
             int hullCount = 0;
             int64_t hullIdx = 0;
 
-            __m128 absN = _mm_and_ps(_mm_and_ps(*(__m128*)((Struct_1410fa090_a1*)a1)->unkF0, kMask_AllA_copy2), kMask_FFF0_copy2);
+            __m128 absN = _mm_and_ps(_mm_and_ps(*(__m128*)((Struct_1410fa090_a1*)hull)->unkF0, kMask_AllA_copy2), kMask_FFF0_copy2);
             __m128 m1 = _mm_max_ps(_mm_shuffle_ps(absN, absN, 0x4E), absN);
             __m128 m2 = _mm_max_ps(m1, _mm_shuffle_ps(m1, m1, 0xB1));
             int axis = (0xAA50 >> (2 * _mm_movemask_ps(_mm_cmple_ps(m2, absN)))) & 3;
@@ -608,7 +608,7 @@ extern "C" int sub_1410fa090(Struct_1410f67e0* a1, __m128* a2, int a3, unsigned 
                 hkAlgorithm_quickSortRecursive_f8e20(vtxArr->data, 0, vtxArr->size - 1, lowCountByte);
             }
 
-            int maxHull = 2 * a3;
+            int maxHull = 2 * cmpLess;
             int hCap = hullArr.capacityAndFlags & 0x3FFFFFFF;
             if (hCap < maxHull) {
                 int req = hCap * 2;
@@ -689,7 +689,7 @@ extern "C" int sub_1410fa090(Struct_1410f67e0* a1, __m128* a2, int a3, unsigned 
 
             bool retry = false;
             if (hullCount <= 3) {
-                __m128 absN2 = _mm_and_ps(_mm_and_ps(*(__m128*)((Struct_1410fa090_a1*)a1)->unkF0, kMask_AllA_copy2), kMask_FFF0_copy2);
+                __m128 absN2 = _mm_and_ps(_mm_and_ps(*(__m128*)((Struct_1410fa090_a1*)hull)->unkF0, kMask_AllA_copy2), kMask_FFF0_copy2);
                 __m128 m1_2 = _mm_max_ps(_mm_shuffle_ps(absN2, absN2, 0x4E), absN2);
                 __m128 m2_2 = _mm_max_ps(m1_2, _mm_shuffle_ps(m1_2, m1_2, 0xB1));
                 int axis2 = (0xAA50 >> (2 * _mm_movemask_ps(_mm_cmple_ps(m2_2, absN2)))) & 3;
@@ -710,7 +710,7 @@ extern "C" int sub_1410fa090(Struct_1410f67e0* a1, __m128* a2, int a3, unsigned 
                         v->qz = tmp;
                     }
                 }
-                a1->unk1B8 = 1;
+                hull->unk1B8 = 1;
                 retry = true;
             } else {
                 sub_141101630((char*)vtxArr, (char*)&hullArr);
@@ -734,7 +734,7 @@ extern "C" int sub_1410fa090(Struct_1410f67e0* a1, __m128* a2, int a3, unsigned 
                 }
                 vtxArr->size = newSz;
 
-                __m128 absN2 = _mm_and_ps(_mm_and_ps(*(__m128*)((Struct_1410fa090_a1*)a1)->unkF0, kMask_AllA_copy2), kMask_FFF0_copy2);
+                __m128 absN2 = _mm_and_ps(_mm_and_ps(*(__m128*)((Struct_1410fa090_a1*)hull)->unkF0, kMask_AllA_copy2), kMask_FFF0_copy2);
                 __m128 m1_2 = _mm_max_ps(_mm_shuffle_ps(absN2, absN2, 0x4E), absN2);
                 __m128 m2_2 = _mm_max_ps(m1_2, _mm_shuffle_ps(m1_2, m1_2, 0xB1));
                 int axis2 = (0xAA50 >> (2 * _mm_movemask_ps(_mm_cmple_ps(m2_2, absN2)))) & 3;
@@ -757,7 +757,7 @@ extern "C" int sub_1410fa090(Struct_1410f67e0* a1, __m128* a2, int a3, unsigned 
                 }
 
                 for (int i = 0; i < vtxArr->size; ++i) {
-                    PoolBlock* blk = (PoolBlock*)a1->unk20;
+                    PoolBlock* blk = (PoolBlock*)hull->unk20;
                     if (!blk || !blk->freeList) {
                         blk = (PoolBlock*)(*(void*(__fastcall**)(void***, int))((Struct_1410fa090_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk08)(&hkContainerHeapAllocator_s_alloc, 0xA20);
                         PoolNode* fl = nullptr;
@@ -768,8 +768,8 @@ extern "C" int sub_1410fa090(Struct_1410f67e0* a1, __m128* a2, int a3, unsigned 
                         blk->usedCount = 0;
                         blk->freeList = fl;
                         blk->prevBlock = nullptr;
-                        blk->nextBlock = (PoolBlock*)a1->unk20;
-                        a1->unk20 = blk;
+                        blk->nextBlock = (PoolBlock*)hull->unk20;
+                        hull->unk20 = blk;
                         if (blk->nextBlock)
                             blk->nextBlock->prevBlock = blk;
                     }
@@ -785,11 +785,11 @@ extern "C" int sub_1410fa090(Struct_1410f67e0* a1, __m128* a2, int a3, unsigned 
                     nd->field30 = uninitNode.field30;
                     nd->field34 = -1;
                     nd->prev = nullptr;
-                    nd->next = (PoolNode*)a1->unk28;
+                    nd->next = (PoolNode*)hull->unk28;
                     if (nd->next)
                         nd->next->prev = nd;
-                    ++a1->unk30;
-                    a1->unk28 = nd;
+                    ++hull->unk30;
+                    hull->unk28 = nd;
 
                     VertexNode* src = (VertexNode*)vtxArr->data + i;
                     nd->pos = src->pos;
@@ -816,23 +816,23 @@ extern "C" int sub_1410fa090(Struct_1410f67e0* a1, __m128* a2, int a3, unsigned 
             continue;
         }
         if (curDim == 3) {
-            if (hkgpConvexHullImpl_flushPending(a1))
+            if (hkgpConvexHullImpl_flushPending(hull))
                 break;
-            if (!a1->unk00) {
-                a1->unk1B8 = -1;
+            if (!hull->unk00) {
+                hull->unk1B8 = -1;
                 break;
             }
-            a1->unk1B8 = 2;
+            hull->unk1B8 = 2;
             continue;
         }
         break;
     }
 
-    if (a1->unk1B8 != -1) {
-        if (a1->unk09)
-            hkgpConvexHullImpl_buildIndices(a1);
-        if (a1->unk0A)
-            hkgpConvexHullImpl_buildMassProperties(a1);
+    if (hull->unk1B8 != -1) {
+        if (hull->unk09)
+            hkgpConvexHullImpl_buildIndices(hull);
+        if (hull->unk0A)
+            hkgpConvexHullImpl_buildMassProperties(hull);
     }
-    return a1->unk1B8;
+    return hull->unk1B8;
 }

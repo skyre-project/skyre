@@ -7,7 +7,7 @@
 extern "C" __declspec(dllimport) void free(void* block);
 extern "C" __declspec(dllimport) void _wassert(const wchar_t* message, const wchar_t* file, unsigned line);
 extern "C" __declspec(dllimport) __declspec(noreturn) void abort(void);
-extern "C" long long std_write_82b80(void* a1, const char* a2);
+extern "C" long long std_write_82b80(void* stream, const char* text);
 extern "C" char* Json_duplicateStringValue(const void* Src, unsigned long long Size);
 extern "C" void* vtbl_141840168[];
 extern "C" void* vtbl_1419b3e90[];

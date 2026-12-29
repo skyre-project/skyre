@@ -4,7 +4,7 @@ struct Opaque_1408fc458_a1;
 
 struct BleedoutCameraState;
 
-extern "C" void* BleedoutCameraState_dtor_fc4f0(BleedoutCameraState* a1, unsigned int a2);  // 1408fc4f0
+extern "C" void* BleedoutCameraState_dtor_fc4f0(BleedoutCameraState* self, unsigned int flags);  // 1408fc4f0
 
 extern "C" void* sub_1408fc458(Opaque_1408fc458_a1* self, unsigned int flags) {
     return BleedoutCameraState_dtor_fc4f0(reinterpret_cast<BleedoutCameraState*>((char*)self - 0x20), flags);

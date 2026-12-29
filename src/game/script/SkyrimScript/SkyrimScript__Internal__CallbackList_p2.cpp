@@ -58,7 +58,7 @@ extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" SkyrimVM* DAT_1421a36e0;
 extern "C" void BSScript_Variable_Cleanup(void* v);  // 141491a00
 extern "C" void ReleaseRefCountedArrayEntries_b1540(void* p, char b);  // 1409b1540
-extern "C" void SkyrimVM_SendAnimationEventUnregisteredEvent(void* a1, uint64_t a2, uint32_t a3, void* a4);  // 1409e12d0
+extern "C" void SkyrimVM_SendAnimationEventUnregisteredEvent(void* self, uint64_t handle, uint32_t formId, void* eventArgs);  // 1409e12d0
 extern "C" long long EmptyFunction_b1860(void*, void*);  // 1409b1860
 extern "C" void BSFixedString_Release(void* p);  // 140eb1100
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c

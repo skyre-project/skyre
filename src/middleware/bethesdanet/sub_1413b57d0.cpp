@@ -28,10 +28,10 @@ struct MoveGuard {
 };
 }
 
-extern "C" unsigned __int64* sub_1413b57d0(Struct_1413b57d0_a1* self /* src: GUESS (medium) */, unsigned __int64* out /* src: GUESS (medium) */, void* a3, unsigned __int64 a4) {
+extern "C" unsigned __int64* sub_1413b57d0(Struct_1413b57d0_a1* self /* src: GUESS (medium) */, unsigned __int64* out /* src: GUESS (medium) */, void* buffer /* src: GUESS (medium) */, unsigned __int64 room /* src: GUESS (medium) */) {
     MoveGuard g;
     void* unk08 = self->unk08;
-    unsigned __int64* functional = (unsigned __int64*)bnet_std_Functional_ctor_b4f00(&g, &unk08, a3, a4);
+    unsigned __int64* functional = (unsigned __int64*)bnet_std_Functional_ctor_b4f00(&g, &unk08, buffer, room);
     out[0] = functional[0];
     out[1] = functional[1];
     functional[0] = 0;

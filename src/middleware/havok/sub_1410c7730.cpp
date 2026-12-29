@@ -37,9 +37,9 @@ struct Struct_1410c7730_a1 {
 static_assert(sizeof(Struct_1410c7730_a1) == 0xC, "Struct_1410c7730_a1 layout");
 }
 
-extern "C" char CheckConstraintType(Struct_1410c74b0* a1, char a2);  // 1410c75a0
+extern "C" char CheckConstraintType(Struct_1410c74b0* constraint, char warn);  // 1410c75a0
 extern "C" void* crt_accessConstraintPivotA(Struct_1410c74b0* self);  // 1410c73d0
-extern "C" void* crt_accessConstraintPivotB(Struct_1410c74b0* a1);
+extern "C" void* crt_accessConstraintPivotB(Struct_1410c74b0* constraint);
 extern "C" void hkVector4_setTransformedInversePos(__m128* out, const __m128* M, const __m128* v);  // 140aa7200
 extern "C" void** hkErrStream_ctor(void** self, char* buf, int size);  // 140aa6e90
 extern "C" void hkOstream_dtor_aeed0(void** self);  // 140aaeed0

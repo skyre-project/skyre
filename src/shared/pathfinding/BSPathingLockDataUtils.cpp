@@ -28,7 +28,7 @@ struct ScrapArray {
 extern "C" char* BSTArrayBase_ctor(char* self);
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);
 extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);
-extern "C" unsigned char BSNavmesh_GetClosedDoorInfoForTriangle(BSNavmesh* a1, unsigned short a2, char* a3);
+extern "C" unsigned char BSNavmesh_GetClosedDoorInfoForTriangle(BSNavmesh* self, unsigned short key, char* a3);
 
 // sub_1411b8e30  name: BSPathingLockDataUtils::CanActorOpenClosedDoorsOnNavmeshTriangle  // src: LE_MAP (?CanActorOpenClosedDoorsOnNavmeshTriangle@BSPathingLockDataUtils@@YA_NAAVBSNavmesh@@GABV?$BSTSmartPointer@VBSPathingLockData@@UBSTSmartPointerIntrusiveRefCount@@@@AAM@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 unsigned char BSPathingLockDataUtils::CanActorOpenClosedDoorsOnNavmeshTriangle(unsigned short key /* src: GUESS (low) */, unsigned long long* visitorRef /* src: GUESS (medium) */, float* accum /* src: GUESS (medium) */) {

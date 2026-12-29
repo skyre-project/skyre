@@ -69,7 +69,7 @@ extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, u
 extern "C" BSPlatform__BSUserContent* BSUserContentCollection_ctor_5d0a0(void* self, long long a2, int aw3, int aw4);  // 14125d0a0
 extern "C" void BSPlatform_BSUserContent_dtor_5d0f0(void* self);  // 14125d0f0
 extern "C" char BSPlatform_BSUserContent_IsDownloaded(void* self);  // 14125d340
-extern "C" bool bnet_IsForThisPlatform(const void* a1);  // 1412b4760
+extern "C" bool bnet_IsForThisPlatform(const void* platforms);  // 1412b4760
 extern "C" void* BSPlatform_BSUserContent_ctor_84ba0(void* dst, const void* src);  // 140584ba0
 
 namespace {

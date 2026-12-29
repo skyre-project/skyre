@@ -35,14 +35,14 @@ struct BSStr {
 }
 
 extern "C" void* BGSDefaultObjectManager_GetDefaultObject(int index);  // 140154440
-extern "C" char TESDescription_GetDescription(char* a1, BSStr* a2, char* a3, int a4);  // 1401e1380
+extern "C" char TESDescription_GetDescription(char* self, BSStr* outStr, char* form, int subRecordType);  // 1401e1380
 extern "C" long long BGSListForm_GetItemAtIndex_20210(char* self, unsigned idx);  // 140320210
 extern "C" unsigned int BGSListForm_QSizeOfArray(char* a);  // 140320390
 extern "C" unsigned char GFxValue_ObjectInterface_Invoke(void** self, char* slot2, long long extra, const char* name, char* recs, unsigned count, char resolve);  // 140cf6160
 extern "C" void GFxValue_ObjectInterface_ObjectAddRef(void* /*unused*/, char* tag, int* obj);  // 140cf6830
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
 extern "C" bool GFxValue_ObjectInterface_SetMember(void** self, char* slot2, void* key, void* arg, char resolve);  // 140cf8350
-extern "C" bool BSInputManager_IsGamepadConnected(char* a1);  // 140cf9840
+extern "C" bool BSInputManager_IsGamepadConnected(char* self);  // 140cf9840
 
 extern "C" char* DAT_143204b30;
 extern "C" char DAT_14369a810[];

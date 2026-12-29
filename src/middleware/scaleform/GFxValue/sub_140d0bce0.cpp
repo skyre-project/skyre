@@ -12,14 +12,14 @@ struct Struct_140d0bce0_v6 {
 };
 static_assert(sizeof(Struct_140d0bce0_v6) == 0x10, "Struct_140d0bce0_v6 layout");
 }
-extern "C" void* GASValue_ctor_0b700(char* p1, char* p2);  // 140d0b700
+extern "C" void* GASValue_ctor_0b700(char* dst, char* src);  // 140d0b700
 extern "C" void GASEnvironment_GetMovieRoot(char* a);  // 140d27d70
 extern "C" void* GFxCharacterHandle_ResolveCharacter(void* a, void* b);  // 140d37030
 
-extern "C" void** sub_140d0bce0(GASValueGuard* self, void* a2, GASValue* value) {
+extern "C" void** sub_140d0bce0(GASValueGuard* self, void* environment /* src: GUESS (low) */, GASValue* value) {
     void* poot;
     Struct_140d0bce0_v6* character;
-    *(void**)&self->pEnv = a2;
+    *(void**)&self->pEnv = environment;
     GASValue_ctor_0b700(&self->Value_T, (char*)value);
     if (value->T == 7) {
         if (self->pEnv && value->unk08) {

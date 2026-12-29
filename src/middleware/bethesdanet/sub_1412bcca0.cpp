@@ -1,7 +1,7 @@
 // name: bnet_std::Functional::CopyableCallable::Call_1412bcca0  // src: EXE (RTTI: vtable slot 1 of bnet_std::detail::FunctionImpl<>::CopyableCallable<> and 1 more)
 // sub_1412bcca0: copy 0x20-byte arg block into a frame, two sub-object inits, store a qword, call sub_1412bd630.
 extern "C" char* FixedString_511_FixedString_Move(char* self, char* other);  // 1412811d0
-extern "C" bool BSPlatform_OnRequestDone_Bool(unsigned long long a1, unsigned long long a2);  // 1412bd630
+extern "C" bool BSPlatform_OnRequestDone_Bool(unsigned long long a1, unsigned long long key);  // 1412bd630
 
 namespace {
 struct Frame {

@@ -54,7 +54,7 @@ static_assert(sizeof(Struct_14039a950_found2) == 0x20, "Struct_14039a950_found2 
 struct Opaque_14039a950_fallback1;
 // Opaque_14039a950_fallback2: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14039a950_fallback2;
-extern "C" const BGSRelationship* BGSRelationship_GetRelationship(void* p1, const TESNPC* p2);  // 1403a5290
+extern "C" const BGSRelationship* BGSRelationship_GetRelationship(void* self, const TESNPC* otherForm);  // 1403a5290
 extern "C" TESActorBase* Actor_GetActorBase(Actor* a);  // 14069dcd0
 namespace {
 struct Ref {

@@ -115,7 +115,7 @@ extern "C" void hkReferencedObject_AddReference(char* obj);  // 140aa26b0
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
 extern "C" void* hkString_strDup_a5e80(void* self);  // 140aa5e80
-extern "C" long long hkClassMemberAccessor_ctor_b0160(long long a1, unsigned long long* a2, long long a3);  // 140ab0160
+extern "C" long long hkClassMemberAccessor_ctor_b0160(long long a1, unsigned long long* var, long long memberName);  // 140ab0160
 extern "C" char* hkClassMemberAccessor_asCstring(char* a, char* b);  // 140ab0220
 extern "C" unsigned long long hkClassMember_getClass(char* a);  // 140ab1040
 extern "C" int hkClassMember_getCstyleArraySize(char* a);  // 140ab1060
@@ -128,11 +128,12 @@ extern "C" unsigned int hkClass_getDescribedVersion(char* a);  // 140ab2140
 extern "C" unsigned long long hkClass_getAttribute(char* a, char* b);  // 140ab2380
 extern "C" void* hkCachedHashMap_getWithDefault(void* a, void* b, void* c);  // 140ab5ab0
 extern "C" void hkCachedHashMap_insert_b5b10(Tab140ab5b10* t, const char* key, void* val);
-extern "C" void* hkDataClassDict_ctor(void* a1, hkDataWorldDict* a2, void* a3, int a4);  // 140c5d7c0
+extern "C" void* hkDataClassDict_ctor(void* self, hkDataWorldDict* dataWorldDict, void* a3, int a4);  // 140c5d7c0
 extern "C" void hkDataWorldDict_ObjectTracker_trackClass(void* a, void* b);  // 140c63c40
 extern "C" void** hkDataWorldDict_ObjectTracker_internClassNameHandle(char* tab, void* out, unsigned long long key);  // 140c61840
 extern "C" int GetDataObjectType(unsigned int a, unsigned int b, void* c, unsigned int d);  // 140c65fb0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" hkDataClassImpl* sub_140c5bd50(hkDataWorldDict* self, hkClass* klass /* name src: FO4_PDB */) {
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* alloc = tls->heap;
@@ -171,10 +172,10 @@ extern "C" hkDataClassImpl* sub_140c5bd50(hkDataWorldDict* self, hkClass* klass 
         char* curObject = (char*)object;
         if ((object->unk1C & 0x400) == 0) {
             unsigned int unk19 = object->unk19;
-            unsigned int v20 = object->unk18;
-            unsigned int v21 = hkClassMember_getCstyleArraySize((char*)object);
-            unsigned long long v22 = hkClassMember_getClass((char*)object);
-            int dataObjectType = GetDataObjectType(v20, unk19, (void*)v22, v21);
+            unsigned int type = object->unk18;
+            unsigned int tupleSize = hkClassMember_getCstyleArraySize((char*)object);
+            unsigned long long itemClass = hkClassMember_getClass((char*)object);
+            int dataObjectType = GetDataObjectType(type, unk19, (void*)itemClass, tupleSize);
             curObject = (char*)object;
             unk18 = dataObjectType;
             if (hkClassMember_getClass((char*)object)) {

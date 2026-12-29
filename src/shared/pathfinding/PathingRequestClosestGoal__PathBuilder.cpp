@@ -42,8 +42,8 @@ extern "C" void BSPathingRequest_CopyTo(BSPathingRequest* src, BSPathingRequest*
 extern "C" void* BSPathingSolution_ctor(void* self);  // 1411d7270
 extern "C" void BSPathingSolution_dtor(MovementControllerAI* self);  // 1411d7300
 extern "C" float BSPathingSolution_ComputeDetailedPathLength(void* self);  // 1411d8080
-extern "C" long long BSPathingSolution_CopyTo(void* a1, void* a2);  // 1411d9f40
-extern "C" bool PathingRequestClosestGoal_PathBuilder_BuildPathToGoal(void* a1, void* a2, void* a3);  // 1404f2d70
+extern "C" long long BSPathingSolution_CopyTo(void* self, void* a2);  // 1411d9f40
+extern "C" bool PathingRequestClosestGoal_PathBuilder_BuildPathToGoal(void* self, void* request, void* solution);  // 1404f2d70
 extern "C" float DAT_1417ed6a8;
 namespace {
 struct ObjB0 {

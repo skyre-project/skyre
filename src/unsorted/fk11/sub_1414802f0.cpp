@@ -117,9 +117,9 @@ struct UniquePtr {
 }  // namespace
 
 extern "C" void* (*DAT_143356368)(size_t);
-extern "C" bool bnet_SocketHolder_IsClosed(void* a1);  // 14147b3c0
+extern "C" bool bnet_SocketHolder_IsClosed(void* handle);  // 14147b3c0
 extern "C" void std_shared_ptr_dtor_84e80(void** self);  // 141284e80
-extern "C" void** bnet_AsyncOperationProxy_ctor_b3440(void** a1, void** a2);  // 1412b3440
+extern "C" void** bnet_AsyncOperationProxy_ctor_b3440(void** self, void** other);  // 1412b3440
 extern "C" void bnet_JobQueueSet_Push_dd9e0(char** self, long long* rec);  // 1412dd9e0
 extern "C" void* bnet_AsyncOperationProxy_ctor_ed4b0(void** self, Op* op);  // 1412ed4b0
 extern "C" Proxy* bnet_AsyncOperationProxy_AsyncOperationProxy_Failed(Proxy* self, void* p);  // 1412ed530

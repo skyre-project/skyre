@@ -23,7 +23,7 @@ struct Struct_141137120_a1 {
 };
 static_assert(sizeof(Struct_141137120_a1) == 0x28, "Struct_141137120_a1 layout");
 }
-extern "C" void hkAabbTree_hkAabbTreeData_hkAabbTreeAabb16_u32_unlinkLeaf(void* a1, unsigned int a2, unsigned int* out);  // 141137660
+extern "C" void hkAabbTree_hkAabbTreeData_hkAabbTreeAabb16_u32_unlinkLeaf(void* self, unsigned int leaf, unsigned int* out);  // 141137660
 extern "C" void hkAabbTreeNodeManager_releaseNode_Thunk_35950();  // 141135950
 
 extern "C" long long sub_141137120(Struct_141137120_a1* self, unsigned int leafIdx /* src: GUESS (medium) */) {

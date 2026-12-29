@@ -54,8 +54,8 @@ static_assert(sizeof(Struct_140bf8be0_slot) == 0x5C, "Struct_140bf8be0_slot layo
 
 extern "C" DWORD DAT_14325a844;
 
-extern "C" long long hkQueue_hkJobQueue_JobQueueEntry_setCapacity(char* a1, int a2);  // 140bfa940
-extern "C" void** hkSemaphoreBusyWait_ctor(void** a1, LONG a2, LONG a3);  // 140c03bd0
+extern "C" long long hkQueue_hkJobQueue_JobQueueEntry_setCapacity(char* self, int newcap);  // 140bfa940
+extern "C" void** hkSemaphoreBusyWait_ctor(void** self, LONG initialCount, LONG maxCount);  // 140c03bd0
 extern "C" void sub_140c03c00(char* a);
 
 namespace {

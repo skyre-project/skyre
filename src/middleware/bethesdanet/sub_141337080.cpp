@@ -44,7 +44,7 @@ sub_14125a110_forward:;
 }
 }  // namespace
 
-extern "C" void FixedString_Append_5a110(void* a1, const char* a2, size_t a3);  // 14125a110
+extern "C" void FixedString_Append_5a110(void* a1, const char* from, size_t len);  // 14125a110
 extern "C" void* CopyConstructItemRange(const Struct_141337080_item* first, const Struct_141337080_item* last, Struct_141337080_item* to);  // 141334390
 extern "C" Struct_141337080_item* ItemVector_CopyItems(Struct_141337080_vector* self, const Struct_141337080_item* first,
                                                        const Struct_141337080_item* last, Struct_141337080_item* to);

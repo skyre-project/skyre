@@ -14,9 +14,9 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" ControlMap* DAT_1431a5690;
 extern "C" void ControlMap_SetGamePadType(void*, int);  // 140ceed20
 extern "C" void* crt_memset(void*, int, unsigned long long);  // 1415a97f8
-extern "C" long long BSInputEventQueue_EnqueueThumbstickEvent(void* a1, int a2, float a3, float a4);  // 140cfb510
-extern "C" float* BSGamepadDevice_ProcessThumbstickValue(BSGamepadDevice* a1, long long a2, long long a3, float a4, float a5, void* a6, void* a7);  // 140cfbbf0
-extern "C" float BSGamepadDevice_NormalizeTriggerValue(BSGamepadDevice* a1, int a2, float a3);  // 140cfbd40
+extern "C" long long BSInputEventQueue_EnqueueThumbstickEvent(void* self, int a2, float a3, float a4);  // 140cfb510
+extern "C" float* BSGamepadDevice_ProcessThumbstickValue(BSGamepadDevice* self, long long thumbX, long long thumbY, float rampMin, float rampMax, void* outX, void* outY);  // 140cfbbf0
+extern "C" float BSGamepadDevice_NormalizeTriggerValue(BSGamepadDevice* self, int rawValue, float deadzone);  // 140cfbd40
 extern "C" void BSInputDevice_ProcessAnalogButton(BSInputDevice* self, unsigned int key, float step, float prevVal, float curVal);  // 140d6f530
 extern "C" long long BSPCGamepadDeviceHandler_Shutdown_11fd0(BSPCGamepadDeviceHandler* self);  // 140e11fd0
 extern "C" unsigned int sub_140ea30e0(unsigned int dwUserIndex, void* pState);

@@ -9,7 +9,7 @@ extern "C" const char DAT_141b588fc[];
 extern "C" const char DAT_141ae7030[];
 extern "C" const char DAT_1419b6820[];
 
-extern "C" char sub_141300c80(char* self, const char* a2) {
+extern "C" char sub_141300c80(char* self, const char* text /* src: GUESS (medium) */) {
     struct Flag {
         int v5;
         char v6;
@@ -19,7 +19,7 @@ extern "C" char sub_141300c80(char* self, const char* a2) {
     f.v6 = 0;
     bnet_FixedVector_push_back_013c0(self + 0x1020, &f.v5);
     bnet_FixedString_Append_00740(self, "\"");
-    bnet_FixedString_Append_00740(self, a2);
+    bnet_FixedString_Append_00740(self, text);
     bnet_FixedString_Append_00740(self, "\": ");
     return bnet_FixedString_Append_00740(self, "[ ");
 }

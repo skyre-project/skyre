@@ -8,7 +8,7 @@
 #include "types/GFxMovieDataDef.h"
 #pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
-extern "C" float crt_ceilf(float a0);  // 1415a9ad4: ceilf import thunk
+extern "C" float crt_ceilf(float value);  // 1415a9ad4: ceilf import thunk
 
 extern "C" float sub_140d80450(GFxMovieDefImpl* self) {
     Struct_140d7bd60* r = (Struct_140d7bd60*)*(char**)&self->pBindData->pDataDef->pData;

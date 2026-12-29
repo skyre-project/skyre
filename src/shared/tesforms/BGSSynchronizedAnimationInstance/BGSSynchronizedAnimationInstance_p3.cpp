@@ -15,7 +15,7 @@ struct Struct_BGSSynchronizedAnimationInstance_unk28_el {
 };
 }
 
-extern "C" void VATS_QuitVATSPlayback(VATS* a1, bool a2, bool a3, bool a4);
+extern "C" void VATS_QuitVATSPlayback(VATS* self, bool forceUpdate, bool compact, bool a4);
 extern "C" VATS* DAT_1431a5720;
 extern "C" unsigned int DAT_143230774;
 extern "C" PlayerCharacter* DAT_143230778;

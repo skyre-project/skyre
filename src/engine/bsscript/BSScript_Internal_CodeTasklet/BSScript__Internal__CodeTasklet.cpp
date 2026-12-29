@@ -260,34 +260,34 @@ extern "C" void BSScript_Variable_Assign(unsigned long long* dst, unsigned long 
 extern "C" void BSScript_ErrorLogger_PostError_99d90(char* self, void* a, unsigned kind);  // 141499d90
 extern "C" void BSScript_FormatError_9ab10(Struct_14149e920* frameCtx, const char* message, int sevLevel, char* dst, unsigned BufferCount);  // 14149ab10
 extern "C" unsigned long long BSScript_ByteCode_Argument_ReadBitStream(unsigned* param_1, long long* param_2, unsigned param_3, unsigned param_4);  // 1414a23a0
-extern "C" void BSScript_Internal_VirtualMachine_QueueReturn(char* a1, char* a2);  // 1414b9b10
-extern "C" int sub_1414b9dc0(char* a1, char* a2);
-extern "C" int BSScript_Internal_VirtualMachine_AttemptFunctionCall(char* a1, char* a2, void* a3, bool a4);  // 1414ba380
-extern "C" bool BSScript_Internal_VirtualMachine_AttemptFunctionReturn(char* a1, char* a2, char a3, char a4);  // 1414bae50
-extern "C" void BSScript_Internal_CodeTasklet_HandleIAdd(char* a1, OW* a2);  // 1414cfd70
-extern "C" void BSScript_Internal_CodeTasklet_HandleFAdd(char* a1, OW* a2);  // 1414d0030
-extern "C" void BSScript_Internal_CodeTasklet_HandleISubtract(char* a1, OW* a2);  // 1414d0310
-extern "C" void BSScript_Internal_CodeTasklet_HandleFSubtract(char* a1, OW* a2);  // 1414d05d0
-extern "C" void BSScript_Internal_CodeTasklet_HandleIMultiply(char* a1, OW* a2);  // 1414d08b0
-extern "C" void BSScript_Internal_CodeTasklet_HandleFMultiply(char* a1, OW* a2);  // 1414d0b70
-extern "C" void BSScript_Internal_CodeTasklet_HandleIDivide(char* a1, OW* a2);  // 1414d0e50
-extern "C" void BSScript_Internal_CodeTasklet_HandleFDivide(char* a1, OW* a2);  // 1414d1120
-extern "C" void BSScript_Internal_CodeTasklet_HandleIMod(char* a1, OW* a2);  // 1414d1410
-extern "C" void BSScript_Internal_CodeTasklet_HandleINegate(char* a1, OW* a2);  // 1414d1820
-extern "C" void BSScript_Internal_CodeTasklet_HandleFNegate(char* a1, OW* a2);  // 1414d1a10
-extern "C" void BSScript_Internal_CodeTasklet_HandleCompareLTE(char* a1, OW* a2);  // 1414d23f0
-extern "C" void BSScript_Internal_CodeTasklet_HandleCompareGTE(char* a1, OW* a2);  // 1414d29b0
-extern "C" void BSScript_Internal_CodeTasklet_HandleStrCat(char* a1, OW* a2);  // 1414d3140
-extern "C" void BSScript_Internal_CodeTasklet_HandleArrayCreate(char* a1, OW* a2);  // 1414d3470
-extern "C" void BSScript_Internal_CodeTasklet_HandleArrayLength(char* a1, OW* a2);  // 1414d3850
-extern "C" void BSScript_Internal_CodeTasklet_HandleArrayGetElement(char* a1, OW* a2);  // 1414d3a80
-extern "C" void BSScript_Internal_CodeTasklet_HandleArraySetElement(char* a1, OW* a2);  // 1414d3df0
-extern "C" void BSScript_Internal_CodeTasklet_OpArrayFindElement(char* a1, OW* a2, bool a3);  // 1414d4020
+extern "C" void BSScript_Internal_VirtualMachine_QueueReturn(char* self, char* req);  // 1414b9b10
+extern "C" int sub_1414b9dc0(char* self, char* other);
+extern "C" int BSScript_Internal_VirtualMachine_AttemptFunctionCall(char* self, char* stack, void* callInfo, bool a4);  // 1414ba380
+extern "C" bool BSScript_Internal_VirtualMachine_AttemptFunctionReturn(char* self, char* frame, char useParent, char defer);  // 1414bae50
+extern "C" void BSScript_Internal_CodeTasklet_HandleIAdd(char* self, OW* akArgStream);  // 1414cfd70
+extern "C" void BSScript_Internal_CodeTasklet_HandleFAdd(char* self, OW* a2);  // 1414d0030
+extern "C" void BSScript_Internal_CodeTasklet_HandleISubtract(char* self, OW* stream);  // 1414d0310
+extern "C" void BSScript_Internal_CodeTasklet_HandleFSubtract(char* self, OW* a2);  // 1414d05d0
+extern "C" void BSScript_Internal_CodeTasklet_HandleIMultiply(char* self, OW* a2);  // 1414d08b0
+extern "C" void BSScript_Internal_CodeTasklet_HandleFMultiply(char* self, OW* stream);  // 1414d0b70
+extern "C" void BSScript_Internal_CodeTasklet_HandleIDivide(char* self, OW* cursor);  // 1414d0e50
+extern "C" void BSScript_Internal_CodeTasklet_HandleFDivide(char* self, OW* stream);  // 1414d1120
+extern "C" void BSScript_Internal_CodeTasklet_HandleIMod(char* self, OW* cursor);  // 1414d1410
+extern "C" void BSScript_Internal_CodeTasklet_HandleINegate(char* self, OW* cursor);  // 1414d1820
+extern "C" void BSScript_Internal_CodeTasklet_HandleFNegate(char* self, OW* stream);  // 1414d1a10
+extern "C" void BSScript_Internal_CodeTasklet_HandleCompareLTE(char* self, OW* a2);  // 1414d23f0
+extern "C" void BSScript_Internal_CodeTasklet_HandleCompareGTE(char* self, OW* insn);  // 1414d29b0
+extern "C" void BSScript_Internal_CodeTasklet_HandleStrCat(char* self, OW* a2);  // 1414d3140
+extern "C" void BSScript_Internal_CodeTasklet_HandleArrayCreate(char* self, OW* a2);  // 1414d3470
+extern "C" void BSScript_Internal_CodeTasklet_HandleArrayLength(char* self, OW* stream);  // 1414d3850
+extern "C" void BSScript_Internal_CodeTasklet_HandleArrayGetElement(char* self, OW* stream);  // 1414d3a80
+extern "C" void BSScript_Internal_CodeTasklet_HandleArraySetElement(char* self, OW* stream);  // 1414d3df0
+extern "C" void BSScript_Internal_CodeTasklet_OpArrayFindElement(char* self, OW* cursor, bool fromEnd);  // 1414d4020
 extern "C" bool BSScript_Internal_CodeTasklet_SetVariable_d45c0(BSScript__Internal__CodeTasklet* self, int* op, unsigned long long* src, bool allowNone, bool indexed, int index);  // 1414d45c0
-extern "C" char BSScript_Internal_CodeTasklet_CastAndSetVariable(long long* a1, void* a2, void* a3);  // 1414d4cc0
-extern "C" unsigned long long BSScript_Internal_CodeTasklet_ConvertArgument(long long param_1, unsigned* param_2, unsigned long long param_3);  // 1414d54c0
-extern "C" bool BSScript_Internal_CodeTasklet_IsTrue(BSScript__Internal__CodeTasklet* a1, unsigned* a2);  // 1414d5d40
-extern "C" void BSScript_Internal_CodeTasklet_SetupFromStack(char* a1, OW* a2);  // 1414d6330
+extern "C" char BSScript_Internal_CodeTasklet_CastAndSetVariable(long long* self, void* a2, void* a3);  // 1414d4cc0
+extern "C" unsigned long long BSScript_Internal_CodeTasklet_ConvertArgument(long long self, unsigned* arg, unsigned long long jsonOut);  // 1414d54c0
+extern "C" bool BSScript_Internal_CodeTasklet_IsTrue(BSScript__Internal__CodeTasklet* self, unsigned* variant);  // 1414d5d40
+extern "C" void BSScript_Internal_CodeTasklet_SetupFromStack(char* self, OW* a2);  // 1414d6330
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
@@ -387,7 +387,7 @@ extern "C" __int64 BSScript_ByteCode_Argument_SkipBitStream(__int64* stream, uns
 extern "C" char BSScript_Variant_IsObjectRef(void* a5, void* obj);  // 1414d66d0
 extern "C" bool BSScript_Variant_IsNoneOrNullObject(unsigned long long* variant);  // 1414d65f0
 extern "C" unsigned* BSScript_Variable_AsObjectReference(unsigned* typeCodePtr);  // 141490780
-extern "C" long long BSTSmartPointer_CopyAssign(long long a1, void* a2);  // 1414d6680
+extern "C" long long BSTSmartPointer_CopyAssign(long long holder, void* dest);  // 1414d6680
 extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
 extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
 extern "C" void BSScript_ObjectTypeInfo_dtor(void* p);  // 141491e00
@@ -866,7 +866,7 @@ struct Pair {
 };
 }
 struct Variant_1414d3090;
-extern "C" char BSScript_Internal_CodeTasklet_ReturnFromFunction(BSScript__Internal__CodeTasklet* a1, void* v4, void* a2);  // 1414cfa90
+extern "C" char BSScript_Internal_CodeTasklet_ReturnFromFunction(BSScript__Internal__CodeTasklet* self, void* arReturnValue, void* arOutNextInstruction);  // 1414cfa90
 #pragma pack(push, 1)
 namespace {
 struct LocPack {

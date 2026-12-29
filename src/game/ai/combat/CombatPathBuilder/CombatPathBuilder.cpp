@@ -170,7 +170,7 @@ extern "C" void BSPathingLocation_dtor_b6ab0(void*);  // 1411b6ab0
 extern "C" void BSPathingSolution_dtor(char* self);  // 1411d7300
 extern "C" void IPathBuilder_dtor(void** a);  // 141204410
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-extern "C" unsigned char BSVirtualPathingNode_IsVirtualTeleportDoorNode(char* p1);  // 141203bc0
+extern "C" unsigned char BSVirtualPathingNode_IsVirtualTeleportDoorNode(char* self);  // 141203bc0
 extern "C" void CombatPathingRequest_FinishedBuilding(void* a, void* b);  // 1408e4e80
 extern "C" void BSPathing_AdjustPathStartTangent(void* g, void* a, void* b);  // 1411be520
 extern "C" void BSPathing_AdjustPathEndTangent(void* g, void* a, void* b);  // 1411be5f0
@@ -181,13 +181,13 @@ extern "C" void* DAT_1431ec8d8;
 extern "C" float DAT_1420a0e98;
 extern "C" float DAT_1418121c8;
 struct ScrapArray;
-extern "C" bool Pathing_FindConnectedNavmeshes(void* a1, void* a2, long long a3);  // 1404daaa0
-extern "C" void ArrayQuickSortRecursive_e2670(__int64 a1, __int64 a2, unsigned int a3, unsigned int a4);  // 1408e2670
+extern "C" bool Pathing_FindConnectedNavmeshes(void* self, void* a2, long long a3);  // 1404daaa0
+extern "C" void ArrayQuickSortRecursive_e2670(__int64 container, __int64 a2, unsigned int first, unsigned int last);  // 1408e2670
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0
-extern "C" unsigned char BSPathing_FindClosestEdges_b9630(void* a1, void* a2, unsigned int a3, void* a4, float a5, void* a6);  // 1411b9630
+extern "C" unsigned char BSPathing_FindClosestEdges_b9630(void* self, void* queryPos, unsigned int maxResults, void* a4, float maxDist, void* a6);  // 1411b9630
 namespace {
 
 struct RefObject {
@@ -266,12 +266,12 @@ struct ScrapArray_1408df780 {
     unsigned int size;
     unsigned int pad1C;
 };
-extern "C" unsigned char CombatPathBuilderUtilities_SmoothPath(CombatPathBuilder* a1, char* a2, char* a3, char* a4);  // 1408e2460
+extern "C" unsigned char CombatPathBuilderUtilities_SmoothPath(CombatPathBuilder* self, char* a2, char* a3, char* a4);  // 1408e2460
 extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void*** obj, unsigned int n, unsigned int a);  // 140ce09f0
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" char* BSPathingLocation_ctor_b6600(char* out, char* src);  // 1411b6600
 extern "C" char* BSPathingLocation_ctor(char* out, char* src);  // 1411b66b0
-extern "C" void* BSPathBuilder_ctor_03cd0(void* a1, void* a2, unsigned int* a3);  // 141203cd0
+extern "C" void* BSPathBuilder_ctor_03cd0(void* self, void* arLocation, unsigned int* arTangent);  // 141203cd0
 extern "C" void* vtbl_1417e1408[];
 extern "C" void* vtbl_1417e16e8[];
 extern "C" void* vtbl_1417efb40[];
@@ -335,11 +335,11 @@ struct IAllocatorFunctor_1408dfd20 {
 };
 }
 extern "C" char vtbl_1418defb8[];
-extern "C" unsigned PathBuilderFlight_AppendWaypoint(char* a1, void* a2);  // 1404f3a10
-extern "C" void BSPathingSolution_Clear(void* a1);  // 1411d7930
-extern "C" void* BSVirtualPathingNode_ctor_03770(void* a1, unsigned int* a2);  // 141203770
-extern "C" void* BSVirtualPathingNode_ctor_03890(void* a1, void* a2, unsigned int* a3, void* a4);  // 141203890
-extern "C" void* BSVirtualPathingNode_ctor_03960(void* a1, unsigned* a2, void* a3);  // 141203960
+extern "C" unsigned PathBuilderFlight_AppendWaypoint(char* self, void* src);  // 1404f3a10
+extern "C" void BSPathingSolution_Clear(void* self);  // 1411d7930
+extern "C" void* BSVirtualPathingNode_ctor_03770(void* self, unsigned int* apNavMeshInfo);  // 141203770
+extern "C" void* BSVirtualPathingNode_ctor_03890(void* self, void* a2, unsigned int* src, void* a4);  // 141203890
+extern "C" void* BSVirtualPathingNode_ctor_03960(void* self, unsigned* record, void* a3);  // 141203960
 namespace {
 struct Elem30 {
     float x;
@@ -409,9 +409,9 @@ struct Guard2 {
     ~Guard2() { IPathSmootherRayCast_dtor_0aaa0(p); }
 };
 }
-extern "C" unsigned char CombatPathBuilder_FindCloseEdges(CombatPathBuilder* a1, void* a2, float a3, char* a4);  // 1408def00
-extern "C" bool CombatUtils_IsWithinCylinder(void* a1, void* a2, float a3, float a4);  // 14086a3f0
-extern "C" char* BSPathingLocation_ctor_b6900(char* self, unsigned* a2, char* a3, unsigned short a4);  // 1411b6900
+extern "C" unsigned char CombatPathBuilder_FindCloseEdges(CombatPathBuilder* self, void* a2, float a3, char* a4);  // 1408def00
+extern "C" bool CombatUtils_IsWithinCylinder(void* pointA, void* pointB, float a3, float radius);  // 14086a3f0
+extern "C" char* BSPathingLocation_ctor_b6900(char* self, unsigned* src, char* owner, unsigned short a4);  // 1411b6900
 namespace {
 
 struct Elem {

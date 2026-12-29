@@ -17,7 +17,7 @@ struct Transform64 {
 }
 
 extern "C" NiAVObject* bhkWorldObject_GetAVObject(void* t, int key);  // 141048140
-extern "C" long long bhkRefObject_SetTransform(void* a1, void* a2);  // 1410873f0
+extern "C" long long bhkRefObject_SetTransform(void* self, void* transform);  // 1410873f0
 extern "C" void bhkRefObject_SetPosition(void* self, void* arg);  // 141087480
 
 extern "C" char DAT_143338b38;

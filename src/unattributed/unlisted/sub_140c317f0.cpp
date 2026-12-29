@@ -14,7 +14,7 @@ struct Struct_140c317f0_rec {
 };
 static_assert(sizeof(Struct_140c317f0_rec) == 0x10, "Struct_140c317f0_rec layout");
 }
-extern "C" void hkPredGskAgent3_commitPotential(Opaque_140c2fa40_unused* a1, unsigned char* a2, unsigned short a3);
+extern "C" void hkPredGskAgent3_commitPotential(Opaque_140c2fa40_unused* unused, unsigned char* table, unsigned short value);
 
 // Only forwards when the flag byte at offset 0xb has bit 0x20 set.
 extern "C" void sub_140c317f0(Opaque_140c2fa40_unused* ctx /* src: GUESS (low) */, Struct_140c317f0_rec* rec /* src: GUESS (low) */, unsigned short arg /* src: GUESS (low) */) {

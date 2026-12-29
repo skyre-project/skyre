@@ -6,6 +6,6 @@ struct Opaque_140d41320_a1;
 
 extern "C" void* GFxMovieRoot_delete(Opaque_140d41320_a1* a1 /* src: GUESS (high) */, unsigned long long a2 /* src: GUESS (medium) (the caller's rdx, passed through unchanged) */);
 
-extern "C" void* sub_140d40630(char* a1 /* src: GUESS (high) */, unsigned long long a2 /* src: GUESS (medium) (the caller's rdx, passed through unchanged) */) {
-    return GFxMovieRoot_delete((Opaque_140d41320_a1*)(a1 - 0x10), a2);
+extern "C" void* sub_140d40630(char* self /* src: GUESS (high) */, unsigned long long flags /* src: GUESS (medium) (the caller's rdx, passed through unchanged) */) {
+    return GFxMovieRoot_delete((Opaque_140d41320_a1*)(self - 0x10), flags);
 }

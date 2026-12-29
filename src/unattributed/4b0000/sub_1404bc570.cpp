@@ -143,7 +143,7 @@ extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
 extern "C" unsigned* TESObjectREFR_GetTeleport(char* ref);  // 140301090
 extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
-extern "C" char NavMesh_CheckNavMeshAgainstNeighbors(NavMesh* a1);  // 1404bddc0
+extern "C" char NavMesh_CheckNavMeshAgainstNeighbors(NavMesh* self);  // 1404bddc0
 extern "C" void BSNavmesh_CreateGrid(char* bsnav);  // 1411e1040
 
 namespace {

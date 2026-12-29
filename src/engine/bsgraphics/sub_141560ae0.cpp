@@ -14,14 +14,14 @@ struct BSShader;
 // Opaque_141560ae0_src: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141560ae0_src;
 extern "C" void sub_141578e10(void* self);
-extern "C" long long BSShader_SetupGeometry(void* self, BSShader* v7, unsigned char a2, unsigned int a3);  // 141562270
+extern "C" long long BSShader_SetupGeometry(void* self, BSShader* shader, unsigned char a2, unsigned int flags);  // 141562270
 extern "C" char* NiSkinPartition_Partition_ctor(void* p);  // 140f07490
 extern "C" void NiSkinPartition_Partition_ReleaseBuffers(void* p);  // 140f074d0
 extern "C" void BSBatchRenderer_Draw(BSRenderPass* self);  // 14155f050
 extern "C" void* AllocateDynamicBufferRange(void* flt, unsigned idx, void* out);  // 14100c560
 extern "C" long long sub_14100c6a0(void* flt, void* buf);
 extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstSize, const void* src, unsigned long long count);  // 14010c240
-extern "C" unsigned long long BSDynamicTriShape_LockDynamicDataForRead(void* p1);  // 140efd6b0
+extern "C" unsigned long long BSDynamicTriShape_LockDynamicDataForRead(void* self);  // 140efd6b0
 extern "C" unsigned int BSDynamicTriShape_Unlock(void* self);  // 140efd710
 extern "C" char DAT_143331f40[];
 

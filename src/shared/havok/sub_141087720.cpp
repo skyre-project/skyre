@@ -27,7 +27,7 @@ struct Struct_141087720_a1 {
 }
 struct HavokCachedTransform;
 
-extern "C" unsigned long long bhkWorldObject_GetCollisionFilterInfo(bhkRefObject* a1, HavokCachedTransform* a2);  // 1410484b0
+extern "C" unsigned long long bhkWorldObject_GetCollisionFilterInfo(bhkRefObject* self, HavokCachedTransform* out);  // 1410484b0
 
 extern "C" __m128* sub_141087720(bhkRefObject* self, char* out /* src: GUESS (medium) */) {
     __m128 row0;  // src: GUESS (medium)

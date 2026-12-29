@@ -119,11 +119,11 @@ struct Opaque_140f96400_ctx;
 extern "C" void NiQuaternion_Squad(void*, float, float*, float*, float*, float*);  // 140ef8f90
 struct NiQuaternion;
 extern "C" char* NiQuaternion_ctor_f8a30(void* a, float b, float c, float d, float e);  // 140ef8a30
-extern "C" float* NiQuaternion_plus(const void* a1, void* a2, const void* a3);  // 140ef8ad0
-extern "C" void* NiQuaternion_minus(void* a1, void* a2, void* a3);  // 140ef8af0
+extern "C" float* NiQuaternion_plus(const void* a1, void* out, const void* a3);  // 140ef8ad0
+extern "C" void* NiQuaternion_minus(void* a1, void* out, void* a3);  // 140ef8af0
 extern "C" NiQuaternion* NiQuaternion_UnitInverse(void* a1, void* a2);  // 140ef8d30
 extern "C" void* NiQuaternion_Log(void* a1, const NiQuaternion* a2);  // 140ef8d70
-extern "C" NiQuaternion* NiQuaternion_multiply_f96e0(void* a1, void* a2, void* a3);  // 140ef96e0
+extern "C" NiQuaternion* NiQuaternion_multiply_f96e0(void* self, void* a2, void* rhs);  // 140ef96e0
 extern "C" char* NiQuaternion_Exp(void* a1, void* a2);  // 140f0a820
 // 140f0a820
 namespace {

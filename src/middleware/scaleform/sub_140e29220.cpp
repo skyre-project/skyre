@@ -105,8 +105,8 @@ struct Struct_140e29220_r12 {
 };
 static_assert(sizeof(Struct_140e29220_r12) == 0x8, "Struct_140e29220_r12 layout");
 }
-extern "C" unsigned long long GFxPathAllocator_AllocMemoryBlock(char* a1, unsigned int a2, unsigned int a3);  // 140e26770
-extern "C" unsigned long long GFxPathAllocator_AllocPath(char* a1, unsigned int a2, unsigned int a3, unsigned int a4);  // 140e26820
+extern "C" unsigned long long GFxPathAllocator_AllocMemoryBlock(char* self, unsigned int sizeForCurrentPage, unsigned int sizeInNewPage);  // 140e26770
+extern "C" unsigned long long GFxPathAllocator_AllocPath(char* self, unsigned int edgesSize, unsigned int pathSize, unsigned int edgeSize);  // 140e26820
 
 namespace {
 inline unsigned int bitLength(unsigned int v) {
@@ -119,14 +119,14 @@ inline unsigned int bitLength(unsigned int v) {
 }
 }  // namespace
 
-extern "C" void sub_140e29220(Struct_140e29220_a1* a1, Struct_140e29220_a2* a2, Struct_140e29220_a3* a3) {
-    unsigned int bits = bitLength(a1->unk04 | a1->unk00 | a1->unk08);
+extern "C" void sub_140e29220(Struct_140e29220_a1* path /* src: GUESS (medium) */, Struct_140e29220_a2* a2, Struct_140e29220_a3* a3) {
+    unsigned int bits = bitLength(path->unk04 | path->unk00 | path->unk08);
     Struct_140e29220_r12* r12;
     unsigned int ebp = 0;
-    if (a1->unk45) {
+    if (path->unk45) {
         r12 = (Struct_140e29220_r12*)GFxPathAllocator_AllocMemoryBlock((char*)a2, 1, 1);
         r12->unk00 = 0;
-    } else if (bits > 8 || a1->unk44 > 0x10 || (ebp = a1->unk38) > 4) {
+    } else if (bits > 8 || path->unk44 > 0x10 || (ebp = path->unk38) > 4) {
         unsigned int esi = 2;
         unsigned int v19 = 1;
         unsigned char v20;
@@ -141,8 +141,8 @@ extern "C" void sub_140e29220(Struct_140e29220_a1* a1, Struct_140e29220_a2* a2, 
         } else {
             v20 = 2;
         }
-        unsigned int cl = a1->unk44;
-        unsigned int r8d = a1->unk38;
+        unsigned int cl = path->unk44;
+        unsigned int r8d = path->unk38;
         if (cl > 0x10 || r8d > 0xffff) {
             v20 |= 8;
             esi = 4;
@@ -155,24 +155,24 @@ extern "C" void sub_140e29220(Struct_140e29220_a1* a1, Struct_140e29220_a2* a2, 
             v24 = ((r8d + 0x1f) >> 5) << 2;
         else
             v24 = ((r8d + 0xf) >> 4) * 2;
-        unsigned int size = r9d + 2 * esi * (a1->unk40 + 2 * a1->unk3C + 1) + v24;
+        unsigned int size = r9d + 2 * esi * (path->unk40 + 2 * path->unk3C + 1) + v24;
         r12 = (Struct_140e29220_r12*)GFxPathAllocator_AllocPath((char*)a2, size, v19, esi);
         r12->unk00 = v20;
         Struct_140e29220_r8p* r8p = (Struct_140e29220_r8p*)(((unsigned long long)r12 + v19) & (0 - (unsigned long long)v19));
         if (v19 == 1) {
-            ((unsigned char*)r8p)[0] = *(unsigned char*)a1;
-            ((unsigned char*)r8p)[1] = *(unsigned char*)&a1->unk04;
-            *(unsigned char*)&r8p->unk02 = *(unsigned char*)&a1->unk08;
+            ((unsigned char*)r8p)[0] = *(unsigned char*)path;
+            ((unsigned char*)r8p)[1] = *(unsigned char*)&path->unk04;
+            *(unsigned char*)&r8p->unk02 = *(unsigned char*)&path->unk08;
         } else if (v19 == 2) {
-            r8p->unk00 = *(unsigned short*)a1;
-            r8p->unk02 = *(unsigned short*)&a1->unk04;
-            r8p->unk04 = *(unsigned short*)&a1->unk08;
+            r8p->unk00 = *(unsigned short*)path;
+            r8p->unk02 = *(unsigned short*)&path->unk04;
+            r8p->unk04 = *(unsigned short*)&path->unk08;
         } else if (v19 == 4) {
-            *(unsigned int*)r8p = a1->unk00;
-            *(unsigned int*)&r8p->unk04 = a1->unk04;
-            r8p->unk08 = a1->unk08;
+            *(unsigned int*)r8p = path->unk00;
+            *(unsigned int*)&r8p->unk04 = path->unk04;
+            r8p->unk08 = path->unk08;
         }
-        unsigned int v26 = a1->unk38;
+        unsigned int v26 = path->unk38;
         Struct_140e29220_p* p =
             (Struct_140e29220_p*)(((unsigned long long)r8p + 3 * v19 + esi - 1) & (0 - (unsigned long long)esi));
         if (esi == 2) {
@@ -180,13 +180,13 @@ extern "C" void sub_140e29220(Struct_140e29220_a1* a1, Struct_140e29220_a2* a2, 
                 *(unsigned short*)p = v26;
                 p = (Struct_140e29220_p*)&p->unk02;
             }
-            *(unsigned short*)p = a1->unk0C;
-            p->unk02 = a1->unk10;
+            *(unsigned short*)p = path->unk0C;
+            p->unk02 = path->unk10;
             p = (Struct_140e29220_p*)&p->unk04;
             unsigned short* flagw = 0;
             unsigned int bit = 0;
             unsigned int k = 0;
-            if (a1->unk38) {
+            if (path->unk38) {
                 do {
                     if ((k & 0xf) == 0) {
                         flagw = (unsigned short*)p;
@@ -195,32 +195,32 @@ extern "C" void sub_140e29220(Struct_140e29220_a1* a1, Struct_140e29220_a2* a2, 
                         *flagw = 0;
                     }
                     unsigned long long off = 0x14ULL * k;
-                    Struct_140e29220_rec* rec = (Struct_140e29220_rec*)(a1->unk20 + off);
+                    Struct_140e29220_rec* rec = (Struct_140e29220_rec*)(path->unk20 + off);
                     if (rec->unk10 == 0) {
                         *(unsigned short*)p = *(unsigned short*)rec;
-                        p->unk02 = *(unsigned short*)&((Struct_140e29220_unk20*)((char*)a1->unk20 + off))->unk04;
+                        p->unk02 = *(unsigned short*)&((Struct_140e29220_unk20*)((char*)path->unk20 + off))->unk04;
                         p = (Struct_140e29220_p*)&p->unk04;
                         *flagw |= (unsigned short)bit;
                     }
-                    *(unsigned short*)p = *(unsigned short*)&((Struct_140e29220_unk20*)((char*)a1->unk20 + off))->unk08;
+                    *(unsigned short*)p = *(unsigned short*)&((Struct_140e29220_unk20*)((char*)path->unk20 + off))->unk08;
                     ++k;
                     bit += bit;
-                    p->unk02 = *(unsigned short*)&((Struct_140e29220_unk20*)((char*)a1->unk20 + off))->unk0C;
+                    p->unk02 = *(unsigned short*)&((Struct_140e29220_unk20*)((char*)path->unk20 + off))->unk0C;
                     p = (Struct_140e29220_p*)&p->unk04;
-                } while (k < a1->unk38);
+                } while (k < path->unk38);
             }
         } else {
             if (v26 >= 0x10) {
                 *(unsigned int*)p = v26;
                 p = (Struct_140e29220_p*)&p->unk04;
             }
-            *(unsigned int*)p = *(unsigned int*)&a1->unk0C;
-            p->unk04 = *(unsigned int*)&a1->unk10;
+            *(unsigned int*)p = *(unsigned int*)&path->unk0C;
+            p->unk04 = *(unsigned int*)&path->unk10;
             ++p;
             unsigned int* flagw = 0;
             unsigned int bit = 0;
             unsigned int k = 0;
-            if (a1->unk38) {
+            if (path->unk38) {
                 do {
                     if ((k & 0x1f) == 0) {
                         flagw = (unsigned int*)p;
@@ -229,19 +229,19 @@ extern "C" void sub_140e29220(Struct_140e29220_a1* a1, Struct_140e29220_a2* a2, 
                         *flagw = 0;
                     }
                     unsigned long long off = 0x14ULL * k;
-                    Struct_140e29220_rec* rec = (Struct_140e29220_rec*)(a1->unk20 + off);
+                    Struct_140e29220_rec* rec = (Struct_140e29220_rec*)(path->unk20 + off);
                     if (rec->unk10 == 0) {
                         *(unsigned int*)p = *(unsigned int*)rec;
-                        p->unk04 = ((Struct_140e29220_unk20*)((char*)a1->unk20 + off))->unk04;
+                        p->unk04 = ((Struct_140e29220_unk20*)((char*)path->unk20 + off))->unk04;
                         ++p;
                         *flagw |= bit;
                     }
-                    *(unsigned int*)p = ((Struct_140e29220_unk20*)((char*)a1->unk20 + off))->unk08;
+                    *(unsigned int*)p = ((Struct_140e29220_unk20*)((char*)path->unk20 + off))->unk08;
                     ++k;
                     bit += bit;
-                    p->unk04 = ((Struct_140e29220_unk20*)((char*)a1->unk20 + off))->unk0C;
+                    p->unk04 = ((Struct_140e29220_unk20*)((char*)path->unk20 + off))->unk0C;
                     ++p;
-                } while (k < a1->unk38);
+                } while (k < path->unk38);
             }
         }
         ebp = 0;
@@ -249,33 +249,33 @@ extern "C" void sub_140e29220(Struct_140e29220_a1* a1, Struct_140e29220_a2* a2, 
         unsigned char flags = 0;
         unsigned char hdr = 2 * (((unsigned char)ebp - 1) & 3);
         r12 = (Struct_140e29220_r12*)GFxPathAllocator_AllocPath(
-            (char*)a2, 4 * (a1->unk40 + 2 * a1->unk3C) + 4, 1, 2);
+            (char*)a2, 4 * (path->unk40 + 2 * path->unk3C) + 4, 1, 2);
         unsigned char k = 0;
         unsigned char bit = 1;
-        r12->unk01 = *(unsigned char*)a1;
+        r12->unk01 = *(unsigned char*)path;
         unsigned short* j = (unsigned short*)(((unsigned long long)&r12->unk05[0]) & ~1ULL);
-        r12->unk02 = *(unsigned char*)&a1->unk04;
-        r12->unk03 = *(unsigned char*)&a1->unk08;
-        j[0] = a1->unk0C;
-        j[1] = a1->unk10;
+        r12->unk02 = *(unsigned char*)&path->unk04;
+        r12->unk03 = *(unsigned char*)&path->unk08;
+        j[0] = path->unk0C;
+        j[1] = path->unk10;
         j += 2;
-        if (a1->unk38) {
+        if (path->unk38) {
             do {
                 unsigned long long off = 0x14ULL * k;
-                Struct_140e29220_rec* rec = (Struct_140e29220_rec*)(a1->unk20 + off);
+                Struct_140e29220_rec* rec = (Struct_140e29220_rec*)(path->unk20 + off);
                 if (rec->unk10 == 0) {
                     j[0] = *(unsigned short*)rec;
-                    j[1] = *(unsigned short*)&((Struct_140e29220_unk20*)((char*)a1->unk20 + off))->unk04;
+                    j[1] = *(unsigned short*)&((Struct_140e29220_unk20*)((char*)path->unk20 + off))->unk04;
                     j += 2;
-                    rec = (Struct_140e29220_rec*)(a1->unk20 + off);
+                    rec = (Struct_140e29220_rec*)(path->unk20 + off);
                     flags |= bit;
                 }
                 ++k;
                 j[0] = rec->unk08;
                 bit += bit;
-                j[1] = *(unsigned short*)&((Struct_140e29220_unk20*)((char*)a1->unk20 + off))->unk0C;
+                j[1] = *(unsigned short*)&((Struct_140e29220_unk20*)((char*)path->unk20 + off))->unk0C;
                 j += 2;
-            } while (k < a1->unk38);
+            } while (k < path->unk38);
         }
         r12->unk00 = ((flags & 0xf) << 3) | hdr | 1;
         ebp = 0;
@@ -286,11 +286,11 @@ extern "C" void sub_140e29220(Struct_140e29220_a1* a1, Struct_140e29220_a2* a2, 
             a3->unk10 = (unsigned short)(unsigned long long)r12 - a2->unk08;
             a3->unk00 = (unsigned long long)r12;
         }
-        if (a1->unk45)
+        if (path->unk45)
             ++a3->unk0C;
         ++a3->unk08;
     }
-    *(unsigned long long*)&a1->unk3C = 0;
-    a1->unk38 = ebp;
-    a1->unk45 = 0;
+    *(unsigned long long*)&path->unk3C = 0;
+    path->unk38 = ebp;
+    path->unk45 = 0;
 }

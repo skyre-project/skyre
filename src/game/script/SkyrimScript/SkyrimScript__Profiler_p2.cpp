@@ -224,7 +224,7 @@ struct MemoryManager;
 struct SkyrimScript__Profiler;
 extern "C" char BSTScatterTable_InsertOrUpdate_c4d20(SkyrimScript__Profiler* a1, void* a2, void* a3);  // 1409c4d20
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" long long PathConcat(void* a1, const char* a2, const char* a3, bool a4, int a5, unsigned int a6);  // 140ff9ac0
+extern "C" long long PathConcat(void* entry, const char* entryName, const char* basePath, bool a4, int a5, unsigned int bufferSize);  // 140ff9ac0
 extern "C" __declspec(dllimport) int __cdecl isalnum(int c);
 extern "C" const char* off_1420bca30;
 namespace {
@@ -297,7 +297,7 @@ struct Struct_1409c3640_self {
 };
 static_assert(sizeof(Struct_1409c3640_self) == 0xC8, "Struct_1409c3640_self layout");
 }
-extern "C" unsigned char BSTHashMap_Erase_c6040(void* self, void* a2);  // 1409c6040
+extern "C" unsigned char BSTHashMap_Erase_c6040(void* self, void* keyPtr);  // 1409c6040
 namespace {
 struct Guard_1409c3640 {  // src: GUESS (medium)
     void* owner;  // src: GUESS (medium)

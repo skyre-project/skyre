@@ -45,22 +45,23 @@ static_assert(sizeof(Struct_140e70130_node) == 0x20, "Struct_140e70130_node layo
 
 extern "C" void GFxBatchPackageData_delete(void* p, int flag);  // 140e6df20
 
-extern "C" void sub_140e70130(GFxFontCacheManagerImpl* self, GFxBatchPackage* a2) {
-    GFxBatchPackage* node = a2;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140e70130(GFxFontCacheManagerImpl* self, GFxBatchPackage* pkg /* src: GUESS (low) */) {
+    GFxBatchPackage* node = pkg;
     Struct_140e70130_base* base = (Struct_140e70130_base*)self;
     EnterCriticalSection((LPCRITICAL_SECTION)&base->unkEB0);
     if (node) {
-        void* v4 = node->Package;
+        void* package = node->Package;
         if ((void*)node->Owner == self) {
-            if (v4)
-                GFxBatchPackageData_delete(v4, 1);
+            if (package)
+                GFxBatchPackageData_delete(package, 1);
             *(ULONG_PTR*)&((Struct_140e70130_node_b*)(*(unsigned long long*)node))->unk08[0] = ((Struct_140e70130_node_2*)node)->unk08;
             *(ULONG_PTR*)((Struct_140e70130_node_2*)node)->unk08 = *(unsigned long long*)node;
             (*(unsigned long long*)node) = *(ULONG_PTR*)&base->unk70;
             *(ULONG_PTR*)&base->unk70 = (ULONG_PTR)node;
         } else {
-            if (v4)
-                GFxBatchPackageData_delete(v4, 1);
+            if (package)
+                GFxBatchPackageData_delete(package, 1);
             node->Package = 0;
         }
     }

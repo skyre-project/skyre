@@ -26,7 +26,7 @@ static_assert(sizeof(Struct_140d5ce20_entry) == 0x60, "Struct_140d5ce20_entry la
 
 extern "C" char DAT_141b580c4[];
 extern "C" unsigned short sub_140d483a0(char* a);
-extern "C" char* GFxTimelineSnapshot_Add(Struct_140d5b7b0* a1, int a2);
+extern "C" char* GFxTimelineSnapshot_Add(Struct_140d5b7b0* self, int a2);
 
 extern "C" char* sub_140d5ce20(char* self /* src: GUESS (medium) */, Struct_140d5b7b0* table /* src: GUESS (medium) */, int entryValue /* src: GUESS (low) */) {
     Struct_140d5ce20_entry* entry;  // src: GUESS (medium)

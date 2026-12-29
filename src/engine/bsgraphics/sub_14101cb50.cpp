@@ -83,7 +83,7 @@ static_assert(sizeof(Struct_14101cb50_newRec) == 0x288, "Struct_14101cb50_newRec
 struct IAllocatorFunctor;
 
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
-extern "C" unsigned int BSGraphics_State_FillCameraTransformRecord(BSGraphics__State* a1, void* a2, NiCamera* a3, unsigned char a4, unsigned char a5);  // 14101e4e0
+extern "C" unsigned int BSGraphics_State_FillCameraTransformRecord(BSGraphics__State* self, void* rec, NiCamera* src, unsigned char a4, unsigned char a5);  // 14101e4e0
 extern "C" char vtbl_1417e16e8[];
 extern "C" char vtbl_1417e1408[];
 

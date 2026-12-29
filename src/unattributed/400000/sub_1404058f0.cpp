@@ -30,7 +30,7 @@ struct Node1402fa190;
 extern "C" bhkNiCollisionObject* bhkCollisionObject_GetbhkCollisionObject(void* self);  // 1401900a0
 extern "C" bhkRigidBody* bhkCollisionObject_func(void* self);
 extern "C" float bhkRigidBody_GetInverseMass(void* p);  // 140b4f4b0
-extern "C" float sub_1404058f0(NiObject* a1);
+extern "C" float sub_1404058f0(NiObject* self);
 
 extern "C" float sub_1404058f0(NiObject* self /* src: GUESS (high) */) {
     float mass = 0.0f;  // src: GUESS (medium)

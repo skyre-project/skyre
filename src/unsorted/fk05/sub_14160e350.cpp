@@ -95,9 +95,9 @@ struct RectF {
 }
 
 extern "C" char* DAT_14369ade0;
-extern "C" float* MeasureTextExtent(char* self, float* out, void* p3, float p4, const TC* p5);  // 141182970
-extern "C" float sub_1415f5080(char* a1);
-extern "C" float UIText_MeasureSelectedString_f50e0(char* a1);  // 1415f50e0
+extern "C" float* MeasureTextExtent(char* self, float* out, void* text, float scale, const TC* style);  // 141182970
+extern "C" float sub_1415f5080(char* self);
+extern "C" float UIText_MeasureSelectedString_f50e0(char* self);  // 1415f50e0
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_14160e350(Struct_14160e350_a1* layoutState /* src: GUESS (medium) */) {

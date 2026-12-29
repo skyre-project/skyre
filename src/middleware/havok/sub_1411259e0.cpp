@@ -140,10 +140,10 @@ extern "C" char vtbl_141a98770[];
 extern "C" char vtbl_141a98788[];
 extern "C" char DAT_1419c09c0[];
 
-extern "C" unsigned int hkJobQueue_finishJobAndGetNextJob(void* lpCriticalSection, unsigned char* a2, void* a3, int a4);  // 140bf9980
+extern "C" unsigned int hkJobQueue_finishJobAndGetNextJob(void* lpCriticalSection, unsigned char* oldJob, void* jobOut, int waitStatus);  // 140bf9980
 extern "C" void hkAabbTree_linearCast_39f00(void* a1, void* a2, void* a3, void* a4, float a5, void* a6, int a7);  // 141139f00
-extern "C" void hkAabbTreeQueryUtils_castAabb(void* a1, void* a2, void* a3, void* a4, float a5, void* a6, int a7);  // 141139950
-extern "C" void sub_14115b250(void* a1, void* a2, void* a3, void* a4, float a5);
+extern "C" void hkAabbTreeQueryUtils_castAabb(void* tree, void* unused, void* cast, void* collector, float radius, void* leavesOut, int maxLeaves);  // 141139950
+extern "C" void sub_14115b250(void* result, void* tree, void* input, void* collector, float tolerance);
 
 namespace {
 struct FixedBufferCollector {
@@ -199,6 +199,7 @@ struct LinearCastCollector {
 }  // namespace
 
 struct Opaque_1411259e0_lpCriticalSection;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned int sub_1411259e0(Opaque_1411259e0_lpCriticalSection* lpCriticalSection, Struct_1411259e0_a2* a2) {
     Struct_1411259e0_tls* tls = (Struct_1411259e0_tls*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_1411259e0_cur* cur = (Struct_1411259e0_cur*)tls->unk08;
@@ -317,12 +318,12 @@ extern "C" unsigned int sub_1411259e0(Opaque_1411259e0_lpCriticalSection* lpCrit
                     hkAabbTree_linearCast_39f00(p50, &aabb, &castIn, &collector.vftable2, 0.0f, 0, 0);
                     hkAabbTreeQueryUtils_castAabb(a2->unk58, &aabb, &castIn, &collector.vftable3, 0.0f, 0, 0);
                 }
-                void* p60 = a2->unk60;
-                if (p60 != 0) {
+                void* tree = a2->unk60;
+                if (tree != 0) {
                     castIn.from = center;
                     castIn.to = endPt;
                     castIn.halfExtents = ext;
-                    sub_14115b250(&dummyOut, p60, &castIn, &collector.vftable1, 0.0f);
+                    sub_14115b250(&dummyOut, tree, &castIn, &collector.vftable1, 0.0f);
                 }
             }
             ++i;

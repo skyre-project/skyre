@@ -71,11 +71,11 @@ extern "C" unsigned int DAT_14325a844;
 extern "C" void hkpRigidBodyCinfo_ctor(void* info);  // 140b69bd0
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" char* hkpSphereShape_ctor(hkpSphereShape* self, float radius);  // 140b3a8f0
-extern "C" long long* hkpWorld_addEntity(long long param_1, long long* param_2, unsigned int param_3);  // 140b54b70
+extern "C" long long* hkpWorld_addEntity(long long self, long long* entity, unsigned int param_3);  // 140b54b70
 extern "C" unsigned char* hkpWorld_RemoveEntity(char* s, unsigned char* out, char* o);  // 140b54d10
 extern "C" void hkQueue_hkpRigidBody_setCapacity(long long* a1, int a2);  // 140ba7640
-extern "C" long long hkpInertiaTensorComputer_setShapeVolumeMassProperties(long long a1, float a2, void* a3);  // 140badb60
-extern "C" unsigned int hkpFirstPersonGun_sweepSphere(void* world, __m128* p1, float f, __m128* p2, __m128* out);  // 140ba6bf0
+extern "C" long long hkpInertiaTensorComputer_setShapeVolumeMassProperties(long long shape, float mass, void* bodyInfo);  // 140badb60
+extern "C" unsigned int hkpFirstPersonGun_sweepSphere(void* world, __m128* start, float f, __m128* end, __m128* out);  // 140ba6bf0
 extern "C" void hkpFirstPersonGun_CalcAimVelocity(__m128* pos, __m128* b, __m128* c, float f, __m128* outVel);  // 140ba6de0
 
 extern "C" void sub_140ba83a0(hkpMountedBallGun* a1, __m128* a2, __m128* a3) {

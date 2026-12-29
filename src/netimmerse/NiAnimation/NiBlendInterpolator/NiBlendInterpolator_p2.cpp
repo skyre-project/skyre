@@ -40,7 +40,7 @@ extern "C" void EHVectorConstructorIterator(void* p, unsigned long long elemSize
                                             void (*ctor)(void*), void (*dtor)(void*));
 extern "C" void NiBlendInterpolator_InterpArrayItem_ctor(void*);  // 140f5d440
 extern "C" void NiPointer_DecRefAndRelease(void*);  // 140f5d460
-extern "C" NiObject* NiStream_ResolveLinkID(NiStream* a2);  // 140ee5310
+extern "C" NiObject* NiStream_ResolveLinkID(NiStream* self);  // 140ee5310
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 namespace {

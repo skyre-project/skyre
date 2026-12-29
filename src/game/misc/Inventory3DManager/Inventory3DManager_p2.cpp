@@ -104,19 +104,19 @@ extern "C" M3 DAT_1420ced98;
 extern "C" UI3DSceneManager* DAT_143230a00;
 extern "C" i64 DAT_14332fe68;
 extern "C" bool RemoveScabbard_237f0(long long* node);  // 1402237f0
-extern "C" __int64 Inventory3DManager_UnloadModel(Inventory3DManager* a1, __int64 a2);  // 14093eb20
+extern "C" __int64 Inventory3DManager_UnloadModel(Inventory3DManager* self, __int64 a2);  // 14093eb20
 extern "C" void sub_14093f480(char* a1, __int64 a2, __int64 a3, void* a4, int a5, float a6);
-extern "C" void BSTSmallArray_LoadedInventoryModel_7_DestroyItems(char* a1, unsigned int a2, unsigned int a3);  // 14093f8d0
+extern "C" void BSTSmallArray_LoadedInventoryModel_7_DestroyItems(char* container, unsigned int index, unsigned int count);  // 14093f8d0
 extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
-extern "C" void NiMatrix3_FromEulerAnglesXYZ(M3* out, float a2, float a3, float a4);  // 140ede280
+extern "C" void NiMatrix3_FromEulerAnglesXYZ(M3* out, float angleX, float angleY, float angleZ);  // 140ede280
 extern "C" void NiAVObject_Update(NiAVObject* self, void* arg);  // 140ee0930
 extern "C" NiExtraData* NiObjectNET_GetExtraData(char* self, i64* keyPtr);  // 140eeae90
 extern "C" bool bhkWorld_SetMotion(void* obj, int value, unsigned char b, char force, unsigned char extra);  // 14104cb90
 extern "C" void ExtraDataList_SetCount(char* self, unsigned short v);  // 140160760
-extern "C" void* BGSMenuDisplayObject_GetFormAsMenuDisplayObject(TESForm* a1);  // 1401d90d0
+extern "C" void* BGSMenuDisplayObject_GetFormAsMenuDisplayObject(TESForm* apForm);  // 1401d90d0
 extern "C" void TESModelTextureSwap_SwapTextures(TESModelTextureSwap* src, long long dst);  // 1401ed800
-extern "C" void ExtraDataList_LockedReset(char* a1, unsigned char a2);  // 140242020
-extern "C" char* TESObjectREFR_GetTESModel(char* p1);  // 1402eebe0
+extern "C" void ExtraDataList_LockedReset(char* self, unsigned char flag);  // 140242020
+extern "C" char* TESObjectREFR_GetTESModel(char* self);  // 1402eebe0
 extern "C" NiObject* NiObject_Clone_dc850(void** self);  // 140edc850
 // NiObject::Clone
 namespace {
@@ -179,9 +179,9 @@ struct Entry {
 
 }
 extern "C" float* NiTransform_times(float* A, float* out, float* B);  // 1403059a0
-extern "C" void NiMatrix3_FromEulerAnglesZYX(unsigned int* param_1, float param_2, float param_3, float param_4);  // 140ede800
+extern "C" void NiMatrix3_FromEulerAnglesZYX(unsigned int* self, float param_2, float param_3, float param_4);  // 140ede800
 extern "C" float NiTransform_MakeIdentity(char* a);  // 140ef5b60
-extern "C" Struct_140352f10* SendUIMessage_6eb60(char* a1, int a2, char a3);  // 14116eb60
+extern "C" Struct_140352f10* SendUIMessage_6eb60(char* a1, int msgType, char payloadFlag);  // 14116eb60
 extern "C" InterfaceStrings* DAT_1421a05c8;  // class: InterfaceStrings (src: COMMONLIB InterfaceStrings::Singleton; layout checked against the original constructor)
 extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;

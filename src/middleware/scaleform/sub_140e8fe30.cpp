@@ -63,9 +63,9 @@ struct Struct_140e8fe30_v16 {
 };
 static_assert(sizeof(Struct_140e8fe30_v16) == 0x20, "Struct_140e8fe30_v16 layout");
 }
-extern "C" char* GTessellator_startMonotone_92f80(char* a1, int a2);  // 140e92f80
-extern "C" __int64 GTessellator_replaceMonotone_92900(GTessellator* a1, GTessellator__ScanChainType* a2, unsigned int a3);  // 140e92900
-extern "C" long long GTessellator_growMonotone(GTessellator* a1, unsigned long long* a2, int a3);  // 140e91320
+extern "C" char* GTessellator_startMonotone_92f80(char* self, int style);  // 140e92f80
+extern "C" __int64 GTessellator_replaceMonotone_92900(GTessellator* self, GTessellator__ScanChainType* a2, unsigned int style);  // 140e92900
+extern "C" long long GTessellator_growMonotone(GTessellator* self, unsigned long long* tessellatorMonotoneType, int vertex);  // 140e91320
 
 namespace {
 struct B32 {

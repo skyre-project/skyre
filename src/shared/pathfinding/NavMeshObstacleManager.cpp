@@ -227,7 +227,7 @@ extern "C" char vtbl_1417efb40[];
 extern "C" char DAT_1431ecc80[];
 extern "C" unsigned long long TESObjectCELL_GetNavMeshArray(char* a);  // 1402bcd60
 extern "C" void** NavMeshArray_GetNavMeshByIndex(char* self, void** out, unsigned idx);  // 1402d46a0
-extern "C" unsigned BSTArray_AppendRecord24(char* a1, char* a2);  // 1404d3a50
+extern "C" unsigned BSTArray_AppendRecord24(char* array, char* record);  // 1404d3a50
 extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void*** obj, unsigned int n, unsigned int a);  // 140ce09f0
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
@@ -236,7 +236,7 @@ extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0
 extern "C" void BSReadWriteLock_LockForWrite(volatile unsigned long* lock);  // 140ce32d0
 extern "C" void BSReadWriteLock_UnlockForWrite(char* lock);  // 140ce3520
 extern "C" unsigned long long BSNavmesh_QNavmeshInfo(char* a);  // 1411deea0
-extern "C" bool BSNavmesh_GetMatchingEdge_e0010(char* a1, char* a2);  // 1411e0010
+extern "C" bool BSNavmesh_GetMatchingEdge_e0010(char* self, char* out);  // 1411e0010
 namespace {
 struct LockGuard {
     char* lock;

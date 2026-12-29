@@ -88,7 +88,7 @@ extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" float DAT_141b5be28;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" NiPSysSphericalCollider* NiPSysSphericalCollider_ctor(void* a1, float a2, int a3, int a4, long long a5, long long a6, float a7);  // 140fba4c0
+extern "C" NiPSysSphericalCollider* NiPSysSphericalCollider_ctor(void* self, float a2, int a3, int a4, long long a5, long long a6, float radius);  // 140fba4c0
 namespace {
 struct TagScope {
     unsigned old;
@@ -127,7 +127,7 @@ extern "C" char DAT_14331c480[];
 extern "C" char DAT_14331c490[];
 extern "C" char DAT_14331c4a0[];
 extern "C" long long NiPSysCollider_Update(NiPSysCollider* collider /* src: GUESS (medium) */, float extraFloat /* src: GUESS (low) */, NiPSysData* particleData /* src: GUESS (low) */, unsigned short index /* src: GUESS (low) */, int* ctx /* src: GUESS (low) */, int ctxFlags /* src: GUESS (low) */, void* extra /* src: GUESS (low) */);  // 140fc1f30
-extern "C" bool NiTransform_IsDifferent(const float* a1, const float* a2);  // 140ef5bc0
+extern "C" bool NiTransform_IsDifferent(const float* self, const float* a2);  // 140ef5bc0
 extern "C" float NiTransform_MakeIdentity(char* a);  // 140ef5b60
 extern "C" float* NiTransform_times(float* A, float* out, float* B);  // 1403059a0
 namespace {

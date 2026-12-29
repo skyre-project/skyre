@@ -49,18 +49,18 @@ struct Struct_1412ecb80_obj {
 static_assert(sizeof(Struct_1412ecb80_obj) == 0x20, "Struct_1412ecb80_obj layout");
 }
 
-extern "C" long long Json_Value_at_CStringConst(long long a1, const char* a2);  // 140a7dbb0
-extern "C" long long Json_Value_ctor_7bad0(long long a1, long long a2);  // 140a7bad0
+extern "C" long long Json_Value_at_CStringConst(long long self, const char* key);  // 140a7dbb0
+extern "C" long long Json_Value_ctor_7bad0(long long a1, long long other);  // 140a7bad0
 extern "C" bool Json_Value_isNull(char* a);  // 140a876a0
 extern "C" bool Json_Value_isObject(char* a);  // 140a87700
 extern "C" bool Json_Value_isString(char* a);  // 140a87720
 extern "C" unsigned long long* Json_Value_getMemberNames(char* a1, unsigned long long* a2);  // 140a85cf0
-extern "C" long long* Json_Value_asString(char* a1, long long* a2);  // 140a80c60
+extern "C" long long* Json_Value_asString(char* self, long long* result);  // 140a80c60
 extern "C" void Json_Value_dtor(char* v);  // 140a7cbd0
 extern "C" void std_string_Tidy_deallocate_0d0f0(char* s);  // 14010d0f0
 extern "C" void vector_Tidy_Thunk(void* vec);  // 14010ca40
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned reserve);  // 14010d710
-extern "C" void* FindByName_ed340(char* a1);  // 1412ed340
+extern "C" void* FindByName_ed340(char* name);  // 1412ed340
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" void MemoryManager_OneTimeInit(char* mm, volatile int* once);  // 140cde810
 extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
@@ -115,9 +115,9 @@ __forceinline void FreeStr(Str32& s) {
 }
 }
 
-extern "C" bool sub_1412ecb80(long long a1, const char* a2, Struct_1412ecb80_a3* a3) {
+extern "C" bool sub_1412ecb80(long long translator /* src: GUESS (low) */, const char* key /* src: GUESS (medium) */, Struct_1412ecb80_a3* a3) {
     Node n88;
-    Json_Value_ctor_7bad0((long long)&n88, Json_Value_at_CStringConst(a1, a2));
+    Json_Value_ctor_7bad0((long long)&n88, Json_Value_at_CStringConst(translator, key));
     if (!Json_Value_isNull(n88.b) && Json_Value_isObject(n88.b) == 1) {
         unsigned long long vec[3];
         Json_Value_getMemberNames(n88.b, vec);

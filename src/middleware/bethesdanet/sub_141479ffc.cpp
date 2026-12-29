@@ -6,6 +6,6 @@ struct Opaque_141479f40_self;
 
 extern "C" char* bnet_Task_dtor_79f40(Opaque_141479f40_self* self /* src: GUESS (high) */, char a2 /* src: GUESS (high) */);
 
-extern "C" char* sub_141479ffc(char* self /* src: GUESS (high) */, char a2 /* src: GUESS (high) */) {
-    return bnet_Task_dtor_79f40((Opaque_141479f40_self*)(self - 0x18), a2);
+extern "C" char* sub_141479ffc(char* self /* src: GUESS (high) */, char flags /* src: GUESS (high) */) {
+    return bnet_Task_dtor_79f40((Opaque_141479f40_self*)(self - 0x18), flags);
 }

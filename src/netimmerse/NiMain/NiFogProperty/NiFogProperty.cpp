@@ -27,12 +27,12 @@ extern "C" MemoryManager DAT_14369a810;
 #include "global_names.h"  // global names
 extern "C" int DAT_14369ac98;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" long long NiCloningProcess_AddCloneMapping(long long a1, long long a2, char* a3);  // 140edc750
+extern "C" long long NiCloningProcess_AddCloneMapping(long long self, long long value, char* owner);  // 140edc750
 extern "C" void NiProperty_CopyMembers();  // 140ef2650
 extern "C" void NiProperty_LoadBinary(__int64, __int64);  // 140ef2660
 extern "C" __int64 NiColor_LoadBinary(__int64, NiStream*);  // 140ef2f10
 extern "C" void NiProperty_SaveBinary(char*, char*);  // 140ef2690
-extern "C" int NiColor_SaveBinary(char* a1, NiStream* a2);  // 140ef2fd0
+extern "C" int NiColor_SaveBinary(char* self, NiStream* stream);  // 140ef2fd0
 extern "C" char DAT_141a4d850[];
 extern "C" double DAT_14331d6f0;
 extern "C" unsigned int DAT_14331d6f8;

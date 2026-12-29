@@ -12,7 +12,7 @@ struct Struct_140d3ab10_r {
 };
 static_assert(sizeof(Struct_140d3ab10_r) == 0x98, "Struct_140d3ab10_r layout");
 }
-extern "C" long long GFxDisplayList_FindDisplayIndex(void* a1, int);  // 140d3ada0
+extern "C" long long GFxDisplayList_FindDisplayIndex(void* self, int);  // 140d3ada0
 
 extern "C" void* sub_140d3ab10(GFxDisplayList* self, int depth) {
     long long v = GFxDisplayList_FindDisplayIndex(self, depth);

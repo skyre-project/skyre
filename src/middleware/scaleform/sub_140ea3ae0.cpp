@@ -70,50 +70,51 @@ extern "C" void* crt_memset(void*, int, size_t);  // 1415a97f8
 extern "C" char DAT_143276910[];
 extern "C" char DAT_14327f7f0[];
 
-extern "C" long long sub_140ea3ae0(int a1, Struct_140ea4c40* padData /* src: GUESS (medium) */) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_140ea3ae0(int handle /* src: GUESS (medium) */, Struct_140ea4c40* padData /* src: GUESS (medium) */) {
     int r = libpadGiantLock();
     if (r != 0) return r;
     Struct_140ea3ae0_v5* cursor = (Struct_140ea3ae0_v5*)g_scePad_StoreInputState_data;
-    while (!*(char*)cursor || cursor->unk08 != a1) {
+    while (!*(char*)cursor || cursor->unk08 != handle) {
         ++cursor;
         if ((char*)cursor >= g_scePad_CreateHandle_flag) {
             libpadGiantUnlock();
             return 0;
         }
     }
-    Struct_140ea3ae0* v6 = (Struct_140ea3ae0*)ARRAY_ELEMENT(Struct_140ea3ae0_cursor_el, ((Struct_140ea3ae0_cursor_h*)cursor)->unk150, cursor->unk140);
-    crt_memset(v6, 0, 0x88);
+    Struct_140ea3ae0* dataOut = (Struct_140ea3ae0*)ARRAY_ELEMENT(Struct_140ea3ae0_cursor_el, ((Struct_140ea3ae0_cursor_h*)cursor)->unk150, cursor->unk140);
+    crt_memset(dataOut, 0, 0x88);
     int unk19 = 0;
-    v6->unk00 = padData->unk00;
-    v6->unk0C = padData->unk0C;
-    v6->unk10 = padData->unk10;
-    v6->unk11 = padData->unk11;
-    v6->unk12 = padData->unk12;
-    v6->unk13 = padData->unk13;
-    v6->unk14 = padData->unk14;
-    v6->unk15 = padData->unk15;
-    v6->unk16 = padData->unk08;
-    v6->unk80 = padData->unk09;
-    v6->unk17 = padData->unk26;
+    dataOut->unk00 = padData->unk00;
+    dataOut->unk0C = padData->unk0C;
+    dataOut->unk10 = padData->unk10;
+    dataOut->unk11 = padData->unk11;
+    dataOut->unk12 = padData->unk12;
+    dataOut->unk13 = padData->unk13;
+    dataOut->unk14 = padData->unk14;
+    dataOut->unk15 = padData->unk15;
+    dataOut->unk16 = padData->unk08;
+    dataOut->unk80 = padData->unk09;
+    dataOut->unk17 = padData->unk26;
     signed char unk27 = padData->unk27;
     if (unk27 >= 0) {
         unk19 = 1;
-        v6->unk1A = unk27 & 0x7F;
-        v6->unk1C = padData->unk2A;
-        v6->unk1E = padData->unk2C;
+        dataOut->unk1A = unk27 & 0x7F;
+        dataOut->unk1C = padData->unk2A;
+        dataOut->unk1E = padData->unk2C;
     }
     signed char unk28 = padData->unk28;
     if (unk28 >= 0) {
         long long touchId = unk19;
         unk19 = unk19 + 1;
         long long touchOffset = 6 * touchId;
-        ((char*)v6)[touchOffset + 0x1A] = unk28 & 0x7F;
-        *(uint16_t*)&((Struct_140ea3ae0_v6*)((char*)v6 + touchOffset))->unk1C = padData->unk2E;
-        *(uint16_t*)&((Struct_140ea3ae0_v6_el*)((Struct_140ea3ae0_v6_h*)v6)->unk1E)[touchId].unk00 = padData->unk30;
+        ((char*)dataOut)[touchOffset + 0x1A] = unk28 & 0x7F;
+        *(uint16_t*)&((Struct_140ea3ae0_v6*)((char*)dataOut + touchOffset))->unk1C = padData->unk2E;
+        *(uint16_t*)&((Struct_140ea3ae0_v6_el*)((Struct_140ea3ae0_v6_h*)dataOut)->unk1E)[touchId].unk00 = padData->unk30;
     }
-    v6->unk18 = 0;
-    v6->unk19 = unk19;
-    sub_140ea4c40(cursor, v6, padData);
+    dataOut->unk18 = 0;
+    dataOut->unk19 = unk19;
+    sub_140ea4c40(cursor, dataOut, padData);
     int nextWriteIndex = cursor->unk140 + 1;
     if (cursor->unk138 >= 0x40) {
         int unk140 = nextWriteIndex % 0x40;
@@ -123,7 +124,7 @@ extern "C" long long sub_140ea3ae0(int a1, Struct_140ea4c40* padData /* src: GUE
         cursor->unk140 = nextWriteIndex % 0x40;
         ++cursor->unk138;
     }
-    cursor->unk148 = (char*)v6;
+    cursor->unk148 = (char*)dataOut;
     libpadGiantUnlock();
     return 0;
 }

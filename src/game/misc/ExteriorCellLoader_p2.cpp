@@ -30,7 +30,7 @@ static_assert(sizeof(Struct_1402a2030_cur) == 0x18, "Struct_1402a2030_cur layout
 struct IOManager;
 extern "C" void BSReadWriteLock_LockForWrite(void* lock);
 extern "C" void BSReadWriteLock_UnlockForWrite(void* lock);
-extern "C" unsigned long long IOManager_TryCancelTask(IOManager* param_1, BSTask* param_2, void* param_3);
+extern "C" unsigned long long IOManager_TryCancelTask(IOManager* self, BSTask* param_2, void* param_3);
 extern "C" char** BSTHashMap_RemoveAndAdvance(char* T, char** out, char** it);
 extern "C" IOManager* DAT_14331f570;
 extern "C" unsigned int DAT_14369a278;

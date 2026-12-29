@@ -17,10 +17,10 @@ struct Struct_1414e23c0_ctx {
 };
 static_assert(sizeof(Struct_1414e23c0_ctx) == 0x18, "Struct_1414e23c0_ctx layout");
 }
-extern "C" long long BSScript_StateTypeCheck_call(void* a1, long long a2);  // 1414e3d00
-extern "C" ScriptObjectTypeEntry* BSScript_ObjectTypeInfo_FindLinkedState(BSScript__ObjectTypeInfo* a1, const char* a2);  // 1414966d0
+extern "C" long long BSScript_StateTypeCheck_call(void* self, long long a2);  // 1414e3d00
+extern "C" ScriptObjectTypeEntry* BSScript_ObjectTypeInfo_FindLinkedState(BSScript__ObjectTypeInfo* self, const char* key);  // 1414966d0
 extern "C" void* DAT_1433d3b50;
-extern "C" unsigned int sub_1414e23c0(Struct_141492010*, const char** a2, Struct_1414e23c0_ctx* a3, unsigned int a4);
+extern "C" unsigned int sub_1414e23c0(Struct_141492010*, const char** key, Struct_1414e23c0_ctx* a3, unsigned int a4);
 
 extern "C" unsigned int sub_1414e23c0(Struct_141492010* self /* src: GUESS (medium) */, const char** key /* src: GUESS (medium) */, Struct_1414e23c0_ctx* ctx /* src: GUESS (low) */, unsigned int mode /* src: GUESS (low) */) {
     unsigned int status = 1;  // src: GUESS (low)

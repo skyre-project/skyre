@@ -65,12 +65,12 @@ static_assert(sizeof(Struct_14061a250_refHandle) == 0x8, "Struct_14061a250_refHa
 
 extern "C" uint32_t* BSPointerHandleManager_GetHandle(uint32_t* outHandle, TESObjectREFR* ref);  // 14017e4b0
 extern "C" bool TESDataHandler_IsFormIDCreated(char* a, char* b);  // 1401c3680
-extern "C" unsigned long long TESObjectREFR_MoveToEditorLocation(long long* param_1, void* param_2, char param_3);  // 1402dfbd0
+extern "C" unsigned long long TESObjectREFR_MoveToEditorLocation(long long* self, void* param_2, char forceCommit);  // 1402dfbd0
 extern "C" bool TESObjectREFR_GetRefPersists(char* a);  // 1402e4ac0
 extern "C" void TESObjectREFR_GetBaseFullName(char* a);  // 1402f0b30
 extern "C" void SaveGameWarning(void* a, ...);  // 140614100
-extern "C" void BGSSaveLoadGame_DeleteForm(long long a1, TESForm* a2);  // 140617f50
-extern "C" void* BSTScatterTable_InsertOrAssign_1abb0(void* a1, unsigned* a2, unsigned* a3, void* a4);  // 14061abb0
+extern "C" void BGSSaveLoadGame_DeleteForm(long long a1, TESForm* apForm);  // 140617f50
+extern "C" void* BSTScatterTable_InsertOrAssign_1abb0(void* table, unsigned* key, unsigned* value, void* a4);  // 14061abb0
 
 extern "C" PlayerCharacter* DAT_143230778;
 extern "C" char* DAT_14219ded8;

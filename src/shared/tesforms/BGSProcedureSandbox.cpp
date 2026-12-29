@@ -166,7 +166,7 @@ static_assert(sizeof(Struct_14047d660_pkgData) == 0xB8, "Struct_14047d660_pkgDat
 }
 
 extern "C" TESObjectREFR* ExtraDataList_GetLinkedRef(char* self, long long param_2);  // 140167450
-extern "C" void* ExtraDataList_GetPatrolRefData(void* p1);  // 14016d980
+extern "C" void* ExtraDataList_GetPatrolRefData(void* self);  // 14016d980
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
 struct Struct_14044bcd0;
 extern "C" long long BGSProcedureBase_ParameterArray_GetParam(void* self, unsigned index, Struct_14044bcd0* ctx);  // 14045c380
@@ -216,7 +216,7 @@ __forceinline float CheckPropFloat(char* base, unsigned int idx, long long ctx, 
 }
 extern "C" unsigned char TESObjectREFR_IsFurniture_ffa40(char* a);  // 1402ffa40
 extern "C" void BGSProcedureSandboxExecState_PickProcedure(char* a, char** b, char* c, bool d);  // 14047fff0
-extern "C" unsigned char Actor_PutActorInChairBedQuick(char* a1, char* a2, unsigned int a3);  // 140678b10
+extern "C" unsigned char Actor_PutActorInChairBedQuick(char* self, char* target, unsigned int a3);  // 140678b10
 namespace {
 struct RefGuard_14047d950 {  // src: GUESS (low) scope guard that releases the refcounted object in p
     char* p;  // src: GUESS (low) refcounted object released on scope exit
@@ -234,7 +234,7 @@ extern "C" long long BGSVisitProceduresInitActorLocation_SetInitialRef(char* a, 
 extern "C" char* DAT_14219e5c0;
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" char DAT_1418cf7c0[];
-extern "C" unsigned long long BSTScatterTable_InsertOrAssign_5c9f0(long long param_1, long long* param_2, long long* param_3);  // 14045c9f0
+extern "C" unsigned long long BSTScatterTable_InsertOrAssign_5c9f0(long long self, long long* key, long long* value);  // 14045c9f0
 extern "C" void* ProcedureFactory_GetSingleton(void);  // 14045d250
 extern "C" char** BSFixedString_ctor_b0f90(char** out /* src: GUESS (medium) output slot for the string */, const char* str /* src: GUESS (medium) literal "Sandbox" */);  // 140eb0f90
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100

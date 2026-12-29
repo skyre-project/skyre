@@ -6,6 +6,6 @@ extern "C" long long hkArrayBase_hkGeometry_Triangle_spliceInto(void*, void*, in
 
 // fwdwidth fix: retail forwards rcx/rdx untouched (no 32-bit op) into sub_140ca4700 (mov r14,rcx; mov r10,rdx; [rcx+8]/[rcx+0xc] array size/cap), which uses it as a 64-bit pointer -- widened from int.
 struct Opaque_140ca46e0_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" long long sub_140ca46e0(Opaque_140ca46e0_a1* self, hkMemoryAllocator* alloc, int a3, hkGeometry__Triangle* geometryTriangle, int numElems) {
-    return hkArrayBase_hkGeometry_Triangle_spliceInto(self, alloc, a3, 0, (long long)geometryTriangle, numElems);
+extern "C" long long sub_140ca46e0(Opaque_140ca46e0_a1* self, hkMemoryAllocator* alloc, int index /* src: GUESS (medium) */, hkGeometry__Triangle* geometryTriangle, int numElems) {
+    return hkArrayBase_hkGeometry_Triangle_spliceInto(self, alloc, index, 0, (long long)geometryTriangle, numElems);
 }

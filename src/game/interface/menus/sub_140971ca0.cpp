@@ -31,10 +31,10 @@ extern "C" char DAT_1417e1408[];
 extern "C" unsigned long long Actor_GetActorBase(void* a);  // 14069dcd0
 extern "C" bool BipedAnim_IsFaceBonesObject(BipedAnim* self, int idx);  // 14021cb30
 extern "C" bool sub_14021cb60(BipedAnim* base, int idx);
-extern "C" int TESActorBase_GetSex(TESNPC* a1);  // 1403afeb0
+extern "C" int TESActorBase_GetSex(TESNPC* self);  // 1403afeb0
 extern "C" int BSModelDB_Request(const char* name, void* a, void* b, unsigned int c);  // 140fc8e80
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
-extern "C" void NiPointer_Release_9adc0(void* a1);  // 14019adc0
+extern "C" void NiPointer_Release_9adc0(void* objSlot);  // 14019adc0
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 
 namespace {

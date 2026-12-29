@@ -8,7 +8,7 @@
 
 extern "C" long long* std_string_assign_0d1b0(void* self, const void* src, unsigned long long n);  // 14010d1b0
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
-extern "C" void UI_Text2_SetText(UI_Text2* a1p, void* a2p);  // 141608810
+extern "C" void UI_Text2_SetText(UI_Text2* a1p, void* other);  // 141608810
 extern "C" void _invalid_parameter_noinfo_noreturn();
 extern "C" char DAT_141b5c0d0[];
 

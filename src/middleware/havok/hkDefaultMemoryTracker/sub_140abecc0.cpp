@@ -18,10 +18,10 @@ static_assert(sizeof(Struct_140abecc0_node) == 0x20, "Struct_140abecc0_node layo
 }
 
 extern "C" void* hkFreeList_addSpace(void* p);  // 140abbf50
-extern "C" unsigned long long hkMapBase_insert_a6a60(void* m, void* p2, unsigned long long key, unsigned long long val);  // 140aa6a60
+extern "C" unsigned long long hkMapBase_insert_a6a60(void* m, void* alloc, unsigned long long key, unsigned long long val);  // 140aa6a60
 extern "C" void* DAT_14325bb10;
 
-extern "C" hkDefaultMemoryTracker__ClassAlloc* sub_140abecc0(hkDefaultMemoryTracker* self, void* a2, void* a3, unsigned long long a4, int a5) {
+extern "C" hkDefaultMemoryTracker__ClassAlloc* sub_140abecc0(hkDefaultMemoryTracker* self, void* a2, void* a3, unsigned long long key /* src: GUESS (medium) */, int a5) {
     Struct_140abecc0_node* node;
     EnterCriticalSection((LPCRITICAL_SECTION)&self->criticalSection);
     node = (Struct_140abecc0_node*)self->classAllocFreeList.free;
@@ -40,10 +40,10 @@ extern "C" hkDefaultMemoryTracker__ClassAlloc* sub_140abecc0(hkDefaultMemoryTrac
     node->unk18 = a5;
     node->unk00 = a2;
     node->unk08 = a3;
-    node->unk10 = a4;
-    hkMapBase_insert_a6a60(&self->classAllocMap, hkDefaultMemoryTrackerAllocator_s_allocator, a4, (unsigned long long)node);
+    node->unk10 = key;
+    hkMapBase_insert_a6a60(&self->classAllocMap, hkDefaultMemoryTrackerAllocator_s_allocator, key, (unsigned long long)node);
     if (self->trackingEnabled)
-        hkMapBase_insert_a6a60(&self->createdMap, hkDefaultMemoryTrackerAllocator_s_allocator, a4, (unsigned long long)node);
+        hkMapBase_insert_a6a60(&self->createdMap, hkDefaultMemoryTrackerAllocator_s_allocator, key, (unsigned long long)node);
     LeaveCriticalSection((LPCRITICAL_SECTION)&self->criticalSection);
     return (hkDefaultMemoryTracker__ClassAlloc*)node;
 }

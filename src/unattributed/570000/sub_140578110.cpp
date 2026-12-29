@@ -4,7 +4,7 @@
 #include <string.h>
 #include "global_names.h"  // global names
 
-extern "C" int BuildZlibHuffmanTable(void* a1, const void* a2, int a3);  // 14057af20
+extern "C" int BuildZlibHuffmanTable(void* a1, const void* sizelist, int num);  // 14057af20
 extern "C" long long ReadHuffmanSymbol(void* a1, void* a2);  // 14057b270
 
 extern "C" const unsigned char DAT_1420b4198[];

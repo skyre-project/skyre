@@ -25,8 +25,8 @@ static_assert(sizeof(Struct_140d1c340_p) == 0x568, "Struct_140d1c340_p layout");
 extern "C" char DAT_1418ef390[];
 extern "C" char DAT_141a28d08[];
 extern "C" char DAT_141a28d10[];
-extern "C" void GASStringBuiltinManager_ctor(void* self, void* a2);  // 140d77bb0
-extern "C" void GASGlobalContext_Init(void* self, void* a2);  // 140d28d60
+extern "C" void GASStringBuiltinManager_ctor(void* self, void* stringManager);  // 140d77bb0
+extern "C" void GASGlobalContext_Init(void* self, void* proot);  // 140d28d60
 
 extern "C" void* sub_140d1c340(GASGlobalContext* self, GFxMovieRoot* proot, void* strMgr /* src: GUESS (medium) */) {
     Struct_140d1c340_p* p = (Struct_140d1c340_p*)self;

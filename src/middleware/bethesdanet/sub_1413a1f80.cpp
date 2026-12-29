@@ -27,7 +27,7 @@ static_assert(sizeof(Struct_1413a1f80_owner) == 0x23030, "Struct_1413a1f80_owner
 }
 
 // FixedString::Append: adds a text up to its terminator; src: GUESS (confidence: high) (the messages name the class FixedString)
-extern "C" void FixedString_Append_28a50(char* a1, const char* a2);  // 141328a50
+extern "C" void FixedString_Append_28a50(char* self, const char* text);  // 141328a50
 
 extern "C" void sub_1413a1f80(Struct_1413a1f80_owner* self /* src: GUESS (high) */, const char* text /* src: GUESS (high) */) {
     Struct_1413a1f80_session* session = self->session;

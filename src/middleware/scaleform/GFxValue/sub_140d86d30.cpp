@@ -33,6 +33,7 @@ extern "C" long long GASFnCall_Arg(char* self, int idx);  // 140d0c7f0
 extern "C" void GFxMovieRoot_AddVarLoadQueueEntry_43350(void* a, char* b, char* c, int d);  // 140d43350
 extern "C" char DAT_141a2d580[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140d86d30(GASFnCall* fnCall) {
     if (fnCall->NArgs == 0) {
         GASValue* resultValue = fnCall->Result;
@@ -54,9 +55,9 @@ extern "C" void sub_140d86d30(GASFnCall* fnCall) {
     long long urlText;
     GASValue_ToStringImpl((char*)resultValueAgain, &urlText, environment, -1, 0);
     v6->unk68 = 0;
-    char* v8 = *(char**)urlText;
-    void* v9 = GASEnvironment_GetMovieRoot((char*)fnCall->Env);
-    GFxMovieRoot_AddVarLoadQueueEntry_43350(v9, (char*)v6, v8, 0);
+    char* varName = *(char**)urlText;
+    void* movieRoot = GASEnvironment_GetMovieRoot((char*)fnCall->Env);
+    GFxMovieRoot_AddVarLoadQueueEntry_43350(movieRoot, (char*)v6, varName, 0);
     GASValue* v10 = fnCall->Result;
     GASValue_DropRefs((unsigned char*)v10);
     v10->T = 2;

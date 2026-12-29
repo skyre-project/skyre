@@ -64,12 +64,12 @@ struct Struct_140d59f20_a1 {
 };
 static_assert(sizeof(Struct_140d59f20_a1) == 0xB8, "Struct_140d59f20_a1 layout");
 }
-extern "C" void GASObject_ctor_10ff0(char* self, void** a2);  // 140d10ff0
-extern "C" void GASMovieClipObject_Set_proto(char* sub20, void** a2, void* a3);  // 140d672c0
-extern "C" void GASObject_SetConstMemberRaw(char* sub78, char* self, void** a2, void* a4);  // 140d13210
-extern "C" void GASPrototypeBase_InitFunctionMembers(char* sub78, char* self, void** a2, void* tbl, unsigned char* flag);  // 140d13360
-extern "C" void GASMovieClipObject_SetMemberCommon(char* self, void** a2, char* p, void* val);  // 140d66250
-extern "C" void GASObject_SetMemberRaw(char* sub20, void** a2, char* p, void* val, unsigned char* flag);  // 140d14300
+extern "C" void GASObject_ctor_10ff0(char* self, void** src);  // 140d10ff0
+extern "C" void GASMovieClipObject_Set_proto(char* sub20, void** stringContext, void* protoObj);  // 140d672c0
+extern "C" void GASObject_SetConstMemberRaw(char* sub78, char* self, void** strings, void* src);  // 140d13210
+extern "C" void GASPrototypeBase_InitFunctionMembers(char* sub78, char* self, void** stringContext, void* tbl, unsigned char* flag);  // 140d13360
+extern "C" void GASMovieClipObject_SetMemberCommon(char* self, void** stringContext, char* p, void* val);  // 140d66250
+extern "C" void GASObject_SetMemberRaw(char* sub20, void** strings, char* p, void* val, unsigned char* flag);  // 140d14300
 extern "C" long long GASStringManager_CreateConstStringNode(void* strMgr, const char* s, unsigned long long, int flags);  // 140d09b20
 extern "C" void GASStringNode_ReleaseNode(void* o);  // 140d0a7e0
 extern "C" void GASValue_dtor(void* v);  // 140d0be30

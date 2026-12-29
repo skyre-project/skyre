@@ -43,17 +43,17 @@ static_assert(sizeof(Struct_141478170_a2) == 0x240, "Struct_141478170_a2 layout"
 
 extern "C" int FindJsonMemberDefault(char* a, char* b, char* c);  // 1413e6bd0
 extern "C" int bnet_JsonNode_ReadStringView(void* a, void* b, unsigned long long* out);  // 1413e71d0
-extern "C" bool bnet_Json_ReadString_Required(char** p1, void* p2, void* p3, bool p4, bool p5);  // 1413ee540
+extern "C" bool bnet_Json_ReadString_Required(char** p1, void* p2, void* p3, bool optional, bool nullable);  // 1413ee540
 extern "C" void UnescapeJsonText_06b80(const char* const* a1, void* a2, __int64 aw3, __int64 aw4);  // 141406b80
-extern "C" long long ReadJsonEnum_38460(const char** a1, char* a2, long long (*a3)(char*, char*), int* a4, bool a5);  // 141438460
-extern "C" char ReadJsonString_38650(const char** a1, const char* a2, char* a3, char a4, char a5);  // 141438650
-extern "C" char ReadJsonString_389a0(char** a1, char* a2, void* a3, char a4, char a5);  // 1414389a0
-extern "C" char ReadJsonBool(void** a1, const char* a2, char* a3, char a4, char a5);  // 141447b10
-extern "C" char bnet_Json_ReadNumberMember(void** a1, const char* a2, long long* a3, char a4, char a5);  // 141448370
-extern "C" void ConvertCurrencyInfo_4b3e0(const char* a1, long long* a2, char* a3, const char* a4);  // 14144b3e0
-extern "C" unsigned char ReadJsonEnum_4e660(const char** a1, char* a2, __int64 (*a3)(char*, char*), int* a4, char a5);  // 14144e660
+extern "C" long long ReadJsonEnum_38460(const char** context, char* name, long long (*convert)(char*, char*), int* out, bool optional);  // 141438460
+extern "C" char ReadJsonString_38650(const char** context, const char* name, char* out, char optional, char nullable);  // 141438650
+extern "C" char ReadJsonString_389a0(char** context, char* name, void* out, char optional, char nullable);  // 1414389a0
+extern "C" char ReadJsonBool(void** context, const char* name, char* out, char optional, char nullable);  // 141447b10
+extern "C" char bnet_Json_ReadNumberMember(void** a1, const char* str, long long* a3, char a4, char a5);  // 141448370
+extern "C" void ConvertCurrencyInfo_4b3e0(const char* json, long long* currency, char* error, const char* request);  // 14144b3e0
+extern "C" unsigned char ReadJsonEnum_4e660(const char** context, char* name, __int64 (*convert)(char*, char*), int* out, char optional);  // 14144e660
 extern "C" void* bnet_Entitlements_ParseMode(void* a1, const char* a2);  // 1414732e0
-extern "C" void* bnet_VCCS_Fulfillment_ItemDetailsTypeStringToEnum(void* a1, const char* a2);  // 1414788d0
+extern "C" void* bnet_VCCS_Fulfillment_ItemDetailsTypeStringToEnum(void* result, const char* name);  // 1414788d0
 
 namespace {
 struct ConvCtx {

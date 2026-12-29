@@ -15,29 +15,29 @@ static_assert(sizeof(Struct_140903200_a1) == 0x18, "Struct_140903200_a1 layout")
 }
 extern "C" int sub_140940190(long long ctx, long long a, long long b);
 
-extern "C" void sub_140903200(Struct_140903200_a1* a1, s64 a2, unsigned int lo, unsigned int hi) {
+extern "C" void sub_140903200(Struct_140903200_a1* items /* src: GUESS (low) */, s64 ascending /* src: GUESS (medium) */, unsigned int lo, unsigned int hi) {
     while (lo < hi) {
         unsigned int i = lo;
         unsigned int j = hi;
-        s64 pivot = a1->unk00 + 8LL * lo;
+        s64 pivot = items->unk00 + 8LL * lo;
         while (i < j) {
-            if (sub_140940190(a2, a1->unk00 + 8LL * j, pivot) <= 0) {
-                if (sub_140940190(a2, a1->unk00 + 8LL * i, pivot) <= 0) {
+            if (sub_140940190(ascending, items->unk00 + 8LL * j, pivot) <= 0) {
+                if (sub_140940190(ascending, items->unk00 + 8LL * i, pivot) <= 0) {
                     ++i;
                     continue;
                 }
-                s64 t = ((long long*)a1->unk00)[i];
-                ((long long*)a1->unk00)[i] = ((long long*)a1->unk00)[j];
-                ((long long*)a1->unk00)[j] = t;
+                s64 t = ((long long*)items->unk00)[i];
+                ((long long*)items->unk00)[i] = ((long long*)items->unk00)[j];
+                ((long long*)items->unk00)[j] = t;
             } else {
                 --j;
             }
         }
-        s64 t = ((long long*)a1->unk00)[lo];
-        ((long long*)a1->unk00)[lo] = ((long long*)a1->unk00)[j];
-        ((long long*)a1->unk00)[j] = t;
-        if (j) sub_140903200(a1, a2, lo, j - 1);
-        if (j >= a1->unk10 - 1) break;
+        s64 t = ((long long*)items->unk00)[lo];
+        ((long long*)items->unk00)[lo] = ((long long*)items->unk00)[j];
+        ((long long*)items->unk00)[j] = t;
+        if (j) sub_140903200(items, ascending, lo, j - 1);
+        if (j >= items->unk10 - 1) break;
         lo = j + 1;
     }
 }

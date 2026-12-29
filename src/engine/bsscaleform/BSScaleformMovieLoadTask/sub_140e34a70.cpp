@@ -42,11 +42,11 @@ static_assert(sizeof(Struct_140e34a70_base) == 0x10, "Struct_140e34a70_base layo
 
 extern "C" void GString_assign_fd1f0(void* self, void* src);  // 140cfd1f0
 extern "C" long long Scaleform_String_BernsteinHashFunction(const void* str, long long len, long long seed);  // 140cfe210
-extern "C" long long GFxTextStyleManager_StringIntHashMap_FindIndex(const char* a1, void* a2);  // 140e34580
+extern "C" long long GFxTextStyleManager_StringIntHashMap_FindIndex(const char* self, void* a2);  // 140e34580
 extern "C" void GFxTextParagraphFormat_FreeTabStops(void* self);  // 140dfeaf0
 extern "C" void GFxTextFormat_dtor(void* self);  // 140d403b0
-extern "C" unsigned long long sub_140e34a20(void* a1);
-extern "C" void* Construct_34650(void* a1, void* a2);  // 140e34650
+extern "C" unsigned long long sub_140e34a20(void* taggedRef);
+extern "C" void* Construct_34650(void* dst, void* src);  // 140e34650
 
 extern "C" GMemoryHeap* DAT_143275ae0;
 

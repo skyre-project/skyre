@@ -15,7 +15,7 @@ extern "C" unsigned long long bnet_GetGlobalContext();  // 1412fc5f0
 extern "C" void sub_14141b470(void*, unsigned long long, unsigned long long, void*, void*, unsigned long long);
 extern "C" char DAT_141afe630[];
 
-extern "C" unsigned long long sub_1413951a0(unsigned long long* a1, unsigned long long proxyOut /* src: GUESS (medium) */, unsigned long long a3) {
+extern "C" unsigned long long sub_1413951a0(unsigned long long* a1, unsigned long long proxyOut /* src: GUESS (medium) */, unsigned long long callback /* src: GUESS (low) */) {
     Struct_1413951a0_base* base = (Struct_1413951a0_base*)bnet_GetGlobalContext();
     unsigned long long r8 = *a1;
     void* systems[2];
@@ -23,6 +23,6 @@ extern "C" unsigned long long sub_1413951a0(unsigned long long* a1, unsigned lon
     systems[1] = (void*)8;
     unsigned long long obj = base->unk1A70 + 0xccf0;
     unsigned long long emptyOptions = 0;
-    sub_14141b470((void*)obj, proxyOut, r8, systems, &emptyOptions, a3);
+    sub_14141b470((void*)obj, proxyOut, r8, systems, &emptyOptions, callback);
     return proxyOut;
 }

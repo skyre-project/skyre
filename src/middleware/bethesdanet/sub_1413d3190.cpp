@@ -16,8 +16,8 @@ static_assert(sizeof(Struct_1413d3190_a1) == 0x1380, "Struct_1413d3190_a1 layout
 
 extern "C" void* FixedString_33_ctor(void* a1, void* a2);  // 1412dc0e0
 extern "C" unsigned long long bnet_StringLength(const char* s);  // 14128eb90
-extern "C" char FixedString_Assign_e6e40(unsigned long long* a1, const char* a2, unsigned long long a3);  // 1412e6e40
-extern "C" long long bnet_FixedVector_push_back_ea460(long long* a1, void* a2);  // 1412ea460
+extern "C" char FixedString_Assign_e6e40(unsigned long long* self, const char* text, unsigned long long length);  // 1412e6e40
+extern "C" long long bnet_FixedVector_push_back_ea460(long long* self, void* header);  // 1412ea460
 
 extern "C" void* DAT_143356368;
 extern "C" void (*DAT_143356370)(void*);

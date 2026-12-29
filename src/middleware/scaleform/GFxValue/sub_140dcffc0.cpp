@@ -4,9 +4,9 @@
 extern "C" char DAT_141a37d20[];
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" void* sub_140dcffc0(GVClass_141a37d20* a1 /* src: EXE (the objects of vtable 141a37d20 this stores) */, char a2) {
-    a1->__vftable = GFxStaticTextSnapshotData_GlyphVisitor_vftable;
-    if ((a2 & 1) != 0)
-        ((void (*)(void*, unsigned int))operator_delete_sized)(a1, 0x68);
-    return a1;
+extern "C" void* sub_140dcffc0(GVClass_141a37d20* self /* src: EXE (the objects of vtable 141a37d20 this stores) */, char flags /* src: GUESS (medium) */) {
+    self->__vftable = GFxStaticTextSnapshotData_GlyphVisitor_vftable;
+    if ((flags & 1) != 0)
+        ((void (*)(void*, unsigned int))operator_delete_sized)(self, 0x68);
+    return self;
 }

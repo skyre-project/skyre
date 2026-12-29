@@ -93,7 +93,7 @@ extern "C" unsigned char BSTArrayBase_SetAllocSize(unsigned* minp, void*** alloc
 // BSTArray::Resize
 extern "C" void BSTArray_ObjectListItem_BSTArrayHeapAllocator_SetSize(char* arr, unsigned n);  // 140453620
 // ObjectListItem::CopyConstructRange
-extern "C" long long BSTArray_ConstructItems(char** a1, unsigned int a2, unsigned int a3, char* a4);  // 1404529c0
+extern "C" long long BSTArray_ConstructItems(char** listBase, unsigned int startIndex, unsigned int count, char* src);  // 1404529c0
 
 namespace {
 struct Functor {

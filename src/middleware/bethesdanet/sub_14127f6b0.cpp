@@ -29,7 +29,7 @@ extern "C" char DAT_141ad1b70[];
 extern "C" char DAT_141ad1b98[];
 extern "C" unsigned int DAT_1420d5024;
 extern "C" void* (*DAT_143356368)(unsigned long long);
-extern "C" void std_function_Reset_move_85900(void* a1, void* a2);  // 141285900
+extern "C" void std_function_Reset_move_85900(void* self, void* other);  // 141285900
 extern "C" bool bnet_Logger_IsMuted(unsigned int a, int b);  // 14128c360
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340

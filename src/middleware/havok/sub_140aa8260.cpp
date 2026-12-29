@@ -21,7 +21,7 @@ static_assert(sizeof(Struct_140aa8260_a1) == 0x14, "Struct_140aa8260_a1 layout")
 
 extern "C" void hkRotation_set(float* out, const float* quat);  // 140aa3f40
 
-extern "C" void sub_140aa8260(Struct_140aa8260_a1* a1, Struct_140aa8260_a2* a2) {
-    hkRotation_set((float*)a2, &a1->unk10);
-    *(__m128*)&a2->unk30 = *(__m128*)a1;
+extern "C" void sub_140aa8260(Struct_140aa8260_a1* a1, Struct_140aa8260_a2* transform /* src: GUESS (low) */) {
+    hkRotation_set((float*)transform, &a1->unk10);
+    *(__m128*)&transform->unk30 = *(__m128*)a1;
 }

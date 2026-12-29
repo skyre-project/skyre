@@ -119,14 +119,14 @@ extern "C" void bhkTriSampledHeightFieldBvTreeShape_dtor_93430(bhkTriSampledHeig
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" char DAT_141866068[];
 extern "C" int DAT_143337ab0;
-extern "C" long long bhkBvTreeShape_CopyMembers(bhkBvTreeShape* a1, bhkMoppBvTreeShape* a2, void* a3);  // 14108a0e0
+extern "C" long long bhkBvTreeShape_CopyMembers(bhkBvTreeShape* self, bhkMoppBvTreeShape* a2, void* a3);  // 14108a0e0
 typedef unsigned long long u64;
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" __m128 DAT_14181fe60;
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
-extern "C" long long bhkBvTreeShape_CopyCinfo(bhkRefObject* a1, void* a2);  // 14108a330
+extern "C" long long bhkBvTreeShape_CopyCinfo(bhkRefObject* self, void* a2);  // 14108a330
 extern "C" unsigned long long hkpTriSampledHeightFieldCollection_GetHeightfield(char* a);  // 140b4a980
 namespace {
 struct TagScope {
@@ -185,8 +185,8 @@ extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" void hkBaseObject_dtor_46df0(void** a);  // 140b46df0
 extern "C" void hkpSampledHeightFieldShape_ctor(void* p, void* q, int n);  // 140b46cd0
 extern "C" void* hkpCompressedSampledHeightFieldShape_ctor_48490(void* self, void* src);  // 140b48490
-extern "C" char* hkpTriSampledHeightFieldCollection_ctor(hkpTriSampledHeightFieldCollection* a1, char* a2, float a3);  // 140b4a3b0
-extern "C" char* hkpTriSampledHeightFieldBvTreeShape_ctor(hkpTriSampledHeightFieldBvTreeShape* a1, char* a2, char a3);  // 140b49920
+extern "C" char* hkpTriSampledHeightFieldCollection_ctor(hkpTriSampledHeightFieldCollection* self, char* a2, float a3);  // 140b4a3b0
+extern "C" char* hkpTriSampledHeightFieldBvTreeShape_ctor(hkpTriSampledHeightFieldBvTreeShape* self, char* shape, char a3);  // 140b49920
 extern "C" long long hkpMeshWeldingUtility_computeWeldingInfo(void* a1, void* a2, int a3, unsigned char a4, unsigned char a5);  // 140b37940
 extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long idx);
 extern "C" unsigned long DAT_14325a844;
@@ -206,7 +206,7 @@ struct ShapeBuf {
 };
 }
 extern "C" long long bhkBvTreeShape_LoadBinary(bhkBvTreeShape* self /* src: GUESS (medium) */, BSStream* inRecord /* src: GUESS (medium) */);  // 141089f30
-extern "C" __int64 bhkBvTreeShape_SaveBinary(bhkBvTreeShape* a1, NiStream* a2);  // 14108a040
+extern "C" __int64 bhkBvTreeShape_SaveBinary(bhkBvTreeShape* self, NiStream* stream);  // 14108a040
 struct MemoryManager;
 struct Opaque_141093470_a2;
 struct bhkRefObject;

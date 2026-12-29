@@ -50,14 +50,14 @@ struct Vec60 {
 };
 }
 
-extern "C" Elem60* sub_1413f5750(Vec60* a1, Elem60* a2) {
-    intptr_t idx = a2 - a1->first;
-    intptr_t old_size = a1->last - a1->first;
+extern "C" Elem60* sub_1413f5750(Vec60* alloc /* src: GUESS (medium) */, Elem60* a2) {
+    intptr_t idx = a2 - alloc->first;
+    intptr_t old_size = alloc->last - alloc->first;
     if (old_size == 0x2AAAAAAAAAAAAAALL) {
         std_vector_Xlen_04240();
     }
     size_t new_size = (size_t)old_size + 1;
-    size_t old_cap = a1->end - a1->first;
+    size_t old_cap = alloc->end - alloc->first;
     size_t new_cap;
     if (old_cap <= 0x2AAAAAAAAAAAAAAULL - (old_cap >> 1)) {
         new_cap = old_cap + (old_cap >> 1);
@@ -97,32 +97,32 @@ extern "C" Elem60* sub_1413f5750(Vec60* a1, Elem60* a2) {
         *(uint64_t*)((Struct_1413f5750_new_elem*)new_elem)->unk50 = 0;
         *(uint64_t*)((Struct_1413f5750_new_elem*)new_elem)->unk58 = 0;
 
-        Elem60* old_last = a1->last;
-        Elem60* old_first = a1->first;
+        Elem60* old_last = alloc->last;
+        Elem60* old_first = alloc->first;
         if (a2 == old_last) {
-            UninitializedMove(old_first, old_last, new_vec, a1);
+            UninitializedMove(old_first, old_last, new_vec, alloc);
         } else {
-            UninitializedMove(old_first, a2, new_vec, a1);
+            UninitializedMove(old_first, a2, new_vec, alloc);
             destroy_start = new_vec;
-            UninitializedMove(a2, a1->last, next_elem, a1);
+            UninitializedMove(a2, alloc->last, next_elem, alloc);
         }
     } catch (...) {
-        DestroyRange_028e0(a1, destroy_start, next_elem);
-        sub_1414046b0((char*)a1, (char*)new_vec);
+        DestroyRange_028e0(alloc, destroy_start, next_elem);
+        sub_1414046b0((char*)alloc, (char*)new_vec);
         throw;
     }
 
-    if (a1->first) {
-        std_Destroy_range_0x60_f43f0(a1->first, a1->last);
+    if (alloc->first) {
+        std_Destroy_range_0x60_f43f0(alloc->first, alloc->last);
         if (g_bnet_ModDetails_dtor_pItem) {
             if (g_bnet_ModDetails_dtor_ptr) {
-                g_bnet_ModDetails_dtor_ptr(a1->first);
+                g_bnet_ModDetails_dtor_ptr(alloc->first);
             }
         }
     }
 
-    a1->first = new_vec;
-    a1->last = new_vec + new_size;
-    a1->end = (Elem60*)((char*)new_vec + alloc_bytes);
-    return a1->first + idx;
+    alloc->first = new_vec;
+    alloc->last = new_vec + new_size;
+    alloc->end = (Elem60*)((char*)new_vec + alloc_bytes);
+    return alloc->first + idx;
 }

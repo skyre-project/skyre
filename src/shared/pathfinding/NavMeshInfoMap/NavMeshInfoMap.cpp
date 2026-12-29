@@ -236,7 +236,7 @@ struct Locker {
 extern "C" char DAT_1420b31a8;
 extern "C" char DAT_1420b3040;
 extern "C" float DAT_1418d95b0;
-extern "C" char* PathingCell_GetParentSpace(char* a1);  // 1404e0230
+extern "C" char* PathingCell_GetParentSpace(char* self);  // 1404e0230
 extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned long long key);  // 140ce2570
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" void BSTScatterTableKernel_NoOpFunctor_9d020(void* a, void* b);  // 14029d020

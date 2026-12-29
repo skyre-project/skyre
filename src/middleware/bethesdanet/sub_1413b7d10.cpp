@@ -43,7 +43,7 @@ struct ScratchBuf {
 };
 }
 
-extern "C" void sub_1413b7d10(void* a1) {
+extern "C" void sub_1413b7d10(void* self /* src: GUESS (medium) */) {
     ScratchBuf buf;
     void* v2 = bnet_Request_BuildAgentText(&buf);
     WideStr t;
@@ -55,5 +55,5 @@ extern "C" void sub_1413b7d10(void* a1) {
     const unsigned short* hdr = (const unsigned short*)L"X-BNET-Agent";
     unsigned long long n = wcslen16(hdr);
     FixedStringW_48_Append(&t, hdr, n);
-    bnet_Request_AddHeader_49860(a1, &t, v2);
+    bnet_Request_AddHeader_49860(self, &t, v2);
 }

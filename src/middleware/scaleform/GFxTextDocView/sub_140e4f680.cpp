@@ -20,8 +20,8 @@ static_assert(sizeof(Struct_140e4f680_self) == 0x1C8, "Struct_140e4f680_self lay
 }
 
 // Wrapper: resolves string length (if a3 == -1), forwards to sub_140e43af0, then vtable[1](this, 0x106).
-extern "C" void Reset_3ccc0(char* p1);  // 140e3ccc0
-extern "C" void GFxStyledText_ParseHtml(void* p1, char* p2, long long p3, void* p4, unsigned char p5, unsigned char p6, void* p7, void* p8, void* p9);  // 140e43af0
+extern "C" void Reset_3ccc0(char* self);  // 140e3ccc0
+extern "C" void GFxStyledText_ParseHtml(void* p1, char* src, long long charCount, void* p4, unsigned char p5, unsigned char p6, void* p7, void* p8, void* p9);  // 140e43af0
 
 extern "C" long long sub_140e4f680(GFxTextDocView* self /* src: GUESS (high) */,
                                    char* str /* src: GUESS (medium) */,

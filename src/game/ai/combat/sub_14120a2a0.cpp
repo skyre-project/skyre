@@ -42,7 +42,7 @@ static_assert(sizeof(Struct_14120a2a0_arr) == 0x10, "Struct_14120a2a0_arr layout
 extern "C" char vtbl_1418defb8[];
 extern "C" char vtbl_1417e1408[];
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
-extern "C" HandleRefRecord* BSVirtualPathingNode_ctor_03890(void* a1, void* a2, const NiPoint3* a3, void* a4);  // 141203890
+extern "C" HandleRefRecord* BSVirtualPathingNode_ctor_03890(void* self, void* a2, const NiPoint3* src, void* a4);  // 141203890
 
 namespace {
 struct AllocF {

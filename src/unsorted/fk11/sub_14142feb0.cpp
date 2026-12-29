@@ -37,9 +37,9 @@ struct Buf;
 }
 
 extern "C" void FixedString_Append_8baf0(char* self, const void* src, unsigned long long n);  // 14128baf0
-extern "C" bool bnet_Logger_GoesToReport(int a1, int a2);  // 14128c1a0
+extern "C" bool bnet_Logger_GoesToReport(int level, int a2);  // 14128c1a0
 extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
-extern "C" bool bnet_Logger_IsMuted(int a1, int a2);  // 14128c360
+extern "C" bool bnet_Logger_IsMuted(int a1, int level);  // 14128c360
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 extern "C" uint64_t bnet_StringLength(const char* str);  // 14128eb90
 extern "C" void bnet_Log_BDK_Internal(void* a, const char* fmt, ...);  // 1412d7c70
@@ -47,15 +47,15 @@ extern "C" void bnet_ReportLog_bdk_internal(void* a, const char* fmt, ...);  // 
 extern "C" int bnet_ParseLanguage(const char* s);  // 141301ba0
 extern "C" void UnescapeJsonText_bf730(char* a1, Buf* a2, __int64 aw3, __int64 aw4);  // 1413bf730
 extern "C" int bnet_JsonNode_ReadStringView(void* a, void* b, unsigned long long* out);  // 1413e71d0
-extern "C" char ReadJsonString_ee180(void** a1, char* a2, void* a3, char a4, char a5);  // 1413ee180
-extern "C" bool bnet_Json_ReadString_Required(char** p1, void* p2, void* p3, bool p4, bool p5);  // 1413ee540
-extern "C" char ReadJsonString_ee900(const char** a1, char* a2, void* a3, bool a4, bool a5);  // 1413ee900
+extern "C" char ReadJsonString_ee180(void** context, char* name, void* out, char optional, char nullable);  // 1413ee180
+extern "C" bool bnet_Json_ReadString_Required(char** p1, void* p2, void* p3, bool optional, bool nullable);  // 1413ee540
+extern "C" char ReadJsonString_ee900(const char** context, char* name, void* out, bool optional, bool nullable);  // 1413ee900
 extern "C" void UnescapeJsonText_eff90(char** a1, unsigned long long* a2, void* a3, void* a4);  // 1413eff90
-extern "C" bool ReadJsonObject_2c680(char** a1, const char* a2, void (*a3)(long long, long long, const char*, const char*), long long a4);  // 14142c680
-extern "C" void bnet_Account_ConvertExternalAccountInfo(void* a1, char* a2, unsigned long long* a3, void* a4);  // 14142ef70
+extern "C" bool ReadJsonObject_2c680(char** context, const char* name, void (*convert)(long long, long long, const char*, const char*), long long out);  // 14142c680
+extern "C" void bnet_Account_ConvertExternalAccountInfo(void* a1, char* a2, unsigned long long* out, void* a4);  // 14142ef70
 extern "C" int bnet_SessionType_AccountScopeStringToEnum(const char* String1);  // 1414305f0
-extern "C" char ReadJsonTime(void** a1, const char* a2, unsigned long long* a3, char a4, char a5);  // 141447fc0
-extern "C" char ReadJsonTimeFromNow(char** a1, const char* a2, long long* a3, char a4);  // 141448790
+extern "C" char ReadJsonTime(void** context, const char* name, unsigned long long* out, char optional, char nullable);  // 141447fc0
+extern "C" char ReadJsonTimeFromNow(char** context, const char* name, long long* out, char optional);  // 141448790
 
 extern "C" unsigned int DAT_1420d5040;
 extern "C" uint64_t DAT_143356368;

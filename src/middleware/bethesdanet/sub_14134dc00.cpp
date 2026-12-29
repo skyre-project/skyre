@@ -48,9 +48,9 @@ extern "C" void bnet_Request_AddNumberHeader(void* self);  // 1413d3e90
 extern "C" void bnet_Request_AddGameSessionHeader(void* self);  // 1413d3e40
 extern "C" void bnet_Request_AddPersistentUserIdHeader(void* self, SP* sp);  // 1413d3f00
 extern "C" void bnet_Request_AddHeader_d4050(void* a, void* b);  // 1413d4050
-extern "C" void ProductManifest_SerializeToJson(void* self, void* a3);  // 14134e9b0
+extern "C" void ProductManifest_SerializeToJson(void* self, void* manifest);  // 14134e9b0
 
-extern "C" void* sub_14134dc00(Struct_14134dc00* self, void** a2, void* a3, void** a4) {
+extern "C" void* sub_14134dc00(Struct_14134dc00* self, void** a2, void* manifest /* src: GUESS (medium) */, void** callback /* src: GUESS (low) */) {
     void* v15;
     SP s1;
     SP s2;
@@ -59,10 +59,10 @@ extern "C" void* sub_14134dc00(Struct_14134dc00* self, void** a2, void* a3, void
     bnet_Request_ctor_d39a0(self, 0xA, str_ugcmodsV2Collection_2, 1, 0, 0);
     self->unk00 = bnet_Mods_CollectionRequest_Base_vftable;
     JsonWriter_ctor_ffec0(&self->unk21FB8);
-    self->unk23028 = a4[0];
-    self->unk23030 = a4[1];
-    a4[0] = 0;
-    a4[1] = 0;
+    self->unk23028 = callback[0];
+    self->unk23030 = callback[1];
+    callback[0] = 0;
+    callback[1] = 0;
     self->unk23038 = 0;
     bnet_Request_AddAgentHeader_4e500(self);
     v15 = wstr_ApplicationJson;
@@ -98,7 +98,7 @@ extern "C" void* sub_14134dc00(Struct_14134dc00* self, void** a2, void* a3, void
     }
     bnet_Request_AddPersistentUserIdHeader(self, &s2);
     bnet_Request_AddHeader_d4050(self, str_ApplicationJson);
-    ProductManifest_SerializeToJson(self, a3);
+    ProductManifest_SerializeToJson(self, manifest);
 
     controlBlock = (Struct_14134dc00_v10*)a2[1];
     if (controlBlock) {

@@ -22,7 +22,7 @@ struct Struct_1410ede20_refObj {
 };
 static_assert(sizeof(Struct_1410ede20_refObj) == 0x40, "Struct_1410ede20_refObj layout");
 }
-extern "C" void sub_141093370(bhkRefObject* a1, void* a2);
+extern "C" void sub_141093370(bhkRefObject* self, void* output);
 
 // body: MUDCRAB (unmapped/support/FreeFunction_10ede20.cpp)
 extern "C" void sub_1410ede20(bhkRefObject* self, Struct_141093370* outExtents /* src: GUESS (low) */) {

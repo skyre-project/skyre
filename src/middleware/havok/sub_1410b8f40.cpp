@@ -39,8 +39,8 @@ extern "C" void hkRotation_renormalize(void* p);  // 140aa4160
 extern "C" void sub_140b657f0(char* a, char* b);
 extern "C" void sub_140b65810(char* a, char* b);
 extern "C" void sub_140b65840(char* a, char* b);
-extern "C" int hkConstraintCinfo_LoadBinary(char* a1, NiStream* a2);  // 141091110
-extern "C" void* hkConstraintCinfo_LoadMotor(void* a1, NiStream* a2);  // 1410912f0
+extern "C" int hkConstraintCinfo_LoadBinary(char* self, NiStream* stream);  // 141091110
+extern "C" void* hkConstraintCinfo_LoadMotor(void* a1, NiStream* stream);  // 1410912f0
 
 extern "C" __m128 DAT_141867590;
 extern "C" float DAT_141b5be14;
@@ -75,20 +75,20 @@ __forceinline void NormalizeVec(char* ptr, __m128 half, __m128 three, __m128 zer
 }
 }
 
-extern "C" void sub_1410b8f40(hkRagdollConstraintCinfo* a1, BSStream* a2) {
+extern "C" void sub_1410b8f40(hkRagdollConstraintCinfo* a1, BSStream* stream /* src: GUESS (medium) */) {
     int elemSize;
 
-    hkConstraintCinfo_LoadBinary((char*)a1, (NiStream*)a2);
+    hkConstraintCinfo_LoadBinary((char*)a1, (NiStream*)stream);
     Struct_1410b8f40_v4* v4 = (Struct_1410b8f40_v4*)a1->unk08;
 
-    ReadStream((char*)a2, (char*)&v4->unk30, 0x40, &elemSize);
-    ReadStream((char*)a2, (char*)&v4->unk70, 0x40, &elemSize);
-    ReadStream((char*)a2, (char*)&v4->unk14C, 0x4, &elemSize);
-    ReadStream((char*)a2, (char*)&v4->unk15C, 0x4, &elemSize);
-    ReadStream((char*)a2, (char*)&v4->unk160, 0x4, &elemSize);
-    ReadStream((char*)a2, (char*)&v4->unk134, 0x4, &elemSize);
-    ReadStream((char*)a2, (char*)&v4->unk138, 0x4, &elemSize);
-    ReadStream((char*)a2, (char*)&v4->unk128, 0x4, &elemSize);
+    ReadStream((char*)stream, (char*)&v4->unk30, 0x40, &elemSize);
+    ReadStream((char*)stream, (char*)&v4->unk70, 0x40, &elemSize);
+    ReadStream((char*)stream, (char*)&v4->unk14C, 0x4, &elemSize);
+    ReadStream((char*)stream, (char*)&v4->unk15C, 0x4, &elemSize);
+    ReadStream((char*)stream, (char*)&v4->unk160, 0x4, &elemSize);
+    ReadStream((char*)stream, (char*)&v4->unk134, 0x4, &elemSize);
+    ReadStream((char*)stream, (char*)&v4->unk138, 0x4, &elemSize);
+    ReadStream((char*)stream, (char*)&v4->unk128, 0x4, &elemSize);
 
     if (v4->unk128 == 0.0f)
         *(uint32_t*)&v4->unk128 = 0x41200000;
@@ -102,22 +102,22 @@ extern "C" void sub_1410b8f40(hkRagdollConstraintCinfo* a1, BSStream* a2) {
     NormalizeVec((char*)&v4->unk80, half, three, zero);
     NormalizeVec((char*)&v4->unk70, half, three, zero);
 
-    if (a2->header.version > 0x1Du) {
-        char* v56 = (char*)hkConstraintCinfo_LoadMotor(a1, (NiStream*)a2);
+    if (stream->header.version > 0x1Du) {
+        char* v56 = (char*)hkConstraintCinfo_LoadMotor(a1, (NiStream*)stream);
         sub_140b657f0((char*)v4, v56);
         sub_140b65840((char*)v4, v56);
         sub_140b65810((char*)v4, v56);
         if (v56) {
-            ReadStream((char*)a2, (char*)&v4->unkC2, 0x1, &elemSize);
+            ReadStream((char*)stream, (char*)&v4->unkC2, 0x1, &elemSize);
             hkReferencedObject_RemoveReference((RefObj*)v56);
         }
     }
 
-    uint32_t ver = a2->header.version;
+    uint32_t ver = stream->header.version;
     if (ver < 0x2Fu) {
         _mm_storeu_ps((float*)&v4->unk60, _mm_mul_ps(_mm_loadu_ps((const float*)&v4->unk60), kVec4_0p1));
         _mm_storeu_ps((float*)&v4->unkA0, _mm_mul_ps(_mm_loadu_ps((const float*)&v4->unkA0), kVec4_0p1));
-        ver = a2->header.version;
+        ver = stream->header.version;
     }
 
     if (ver < 0x36u && v4->unk128 == kFloat_100)

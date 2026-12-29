@@ -19,10 +19,10 @@ struct Map {
 }
 
 struct Opaque_140aa6a60_p2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" unsigned long long sub_140aa6a60(Map* m, Opaque_140aa6a60_p2* p2, unsigned long long key, unsigned long long val) {
+extern "C" unsigned long long sub_140aa6a60(Map* m, Opaque_140aa6a60_p2* alloc /* src: GUESS (medium) */, unsigned long long key, unsigned long long val) {
     unsigned mk = m->mask;
     if (((m->count & 0x7fffffff) * 2) > (int)mk)
-        hkMapBase_unsigned_long_long_unsigned_long_long_resizeTable(m, p2, mk * 2 + 2);
+        hkMapBase_unsigned_long_long_unsigned_long_long_resizeTable(m, alloc, mk * 2 + 2);
     unsigned mask = m->mask;
     Entry* es = m->entries;
     int fresh = 1;

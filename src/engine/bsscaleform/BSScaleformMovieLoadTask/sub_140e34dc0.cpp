@@ -17,7 +17,7 @@ struct Struct_140e34dc0_buffer {
 static_assert(sizeof(Struct_140e34dc0_buffer) == 0x18, "Struct_140e34dc0_buffer layout");
 }
 
-extern "C" void GArrayDataBase_Reserve_37760(void* a1, void* a2, unsigned long long a3);  // 140e37760
+extern "C" void GArrayDataBase_Reserve_37760(void* arr, void* a2, unsigned long long newCount);  // 140e37760
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 // buffer layout: [0] = data pointer, [1] = size, [2] = capacity (inferred from accesses)

@@ -153,12 +153,12 @@ extern "C" void EmptyFunction_94540();  // 140d94540
 extern "C" void GASStyleSheetCtorFunction_Register();  // 140e561f0
 extern "C" void GASCFunctionObject_ctor_16080(char* self, void* ctx, void* fn);  // 140d16080
 extern "C" void GASNameFunction_AddConstMembers(char* sub20, void* ctx, void* tbl, unsigned char flags);  // 140d1d920
-extern "C" char* GASGlobalContext_GetPrototype(char* a2, int x);  // 140d27de0
-extern "C" char* GASTextFieldProto_ctor(char* p, void* ctx, char* x, char* a1);  // 140d8c8e0
+extern "C" char* GASGlobalContext_GetPrototype(char* self, int x);  // 140d27de0
+extern "C" char* GASTextFieldProto_ctor(char* p, void* ctx, char* x, char* constructor);  // 140d8c8e0
 extern "C" void GHashSetBase_GHashNode_GASBuiltinType_GASClassRegistration_add(char* tbl, char* tbl2, void* pair, unsigned long long hash);  // 140d1bc20
 extern "C" void GHashSetBase_GHashNode_GASString_GPtr_GASObject_Add(char* tbl, char* tbl2, void* pair, unsigned long long);  // 140d1b680
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(void* o);  // 140cf6c80
-extern "C" void* GASValue_ctor_0baa0(void* tmp, GASFunctionRef* a1);  // 140d0baa0
+extern "C" void* GASValue_ctor_0baa0(void* tmp, GASFunctionRef* src);  // 140d0baa0
 extern "C" void GASValue_dtor(void* v);  // 140d0be30
 
 extern "C" char vtbl_141a2fa10[];

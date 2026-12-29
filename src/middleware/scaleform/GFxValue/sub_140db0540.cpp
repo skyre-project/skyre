@@ -16,19 +16,19 @@ static_assert(sizeof(Struct_140db0540_prov) == 0x530, "Struct_140db0540_prov lay
 }
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" void GASValue_SetAsObject(char* var, char* obj);  // 140d0d6d0
-extern "C" GASObject* GASEnvironment_OperatorNew_2c5e0(void* ctx, char* prov, void* key, unsigned a4, unsigned a5);  // 140d2c5e0
+extern "C" GASObject* GASEnvironment_OperatorNew_2c5e0(void* ctx, char* prov, void* key, unsigned argumentCount, unsigned firstArgument);  // 140d2c5e0
 extern "C" void GASRectangleObject_SetProperties_a9780(void* obj, char* ctx, double* rect);  // 140da9780
 
-extern "C" char* sub_140db0540(GASStageCtorFunction* a1, GASEnvironment* a2, float* a3) {
+extern "C" char* sub_140db0540(GASStageCtorFunction* a1, GASEnvironment* environment /* src: GUESS (medium) */, float* a3) {
     double v[4];
     *(char*)a1 = 0;
-    Struct_140db0540_prov* prov = (Struct_140db0540_prov*)(void*)a2->StringContext_pContext;
-    GASObject* rbx = GASEnvironment_OperatorNew_2c5e0(a2, prov->unk528, &prov->unk88, 0, 0xFFFFFFFF);
+    Struct_140db0540_prov* prov = (Struct_140db0540_prov*)(void*)environment->StringContext_pContext;
+    GASObject* rbx = GASEnvironment_OperatorNew_2c5e0(environment, prov->unk528, &prov->unk88, 0, 0xFFFFFFFF);
     v[0] = a3[0];
     v[1] = a3[1];
     v[2] = a3[2];
     v[3] = a3[3];
-    GASRectangleObject_SetProperties_a9780(rbx, (char*)a2, v);
+    GASRectangleObject_SetProperties_a9780(rbx, (char*)environment, v);
     GASValue_SetAsObject((char*)a1, (char*)rbx);
     if (rbx) {
         unsigned eax = (unsigned int)(int32_t)rbx->RefCount;

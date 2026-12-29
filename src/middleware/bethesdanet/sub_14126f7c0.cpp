@@ -5,11 +5,11 @@
 #include <stddef.h>
 #include "global_names.h"  // global names
 
-extern "C" void* std_Uninitialized_copy_0x800(void* a1, void* a2, void* a3, void* a4);  // 141268b20
-extern "C" void* bnet_FullObj_delete(void* a1, char a2);  // 14126fe60
-extern "C" char std_vector_Buy_73610(long long* a1, unsigned long long a2);  // 141273610
+extern "C" void* std_Uninitialized_copy_0x800(void* a1, void* a2, void* end, void* a4);  // 141268b20
+extern "C" void* bnet_FullObj_delete(void* a1, char flags);  // 14126fe60
+extern "C" char std_vector_Buy_73610(long long* self, unsigned long long capacity);  // 141273610
 extern "C" void std_vector_Xlen_74260();  // 141274260
-extern "C" void* std_copy_64be0(void* a1, void* a2, void* a3);  // 141264be0
+extern "C" void* std_copy_64be0(void* first, void* last, void* to);  // 141264be0
 
 extern "C" long long DAT_143356368;
 extern "C" void (*DAT_143356370)(void*);

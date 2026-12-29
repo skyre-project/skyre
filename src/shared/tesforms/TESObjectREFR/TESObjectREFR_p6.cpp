@@ -42,22 +42,22 @@ static_assert(sizeof(Struct_1401c2be0_aiProcess) == 0xD8, "Struct_1401c2be0_aiPr
 }
 struct TESDataHandler;
 using namespace h11;
-extern "C" long long InventoryChanges_GetObjectInList(Q a0, Q a1, Q a2, Q a3);  // 140234120
-extern "C" unsigned long long TESObjectREFR_GetHandle_f60c0(Q a0, Q a1);  // 1402f60c0
-extern "C" unsigned long long ExtraDataList_GetOriginalReference(Q a0, Q a1);  // 1401642a0
+extern "C" long long InventoryChanges_GetObjectInList(Q self, Q key, Q a2, Q refKey);  // 140234120
+extern "C" unsigned long long TESObjectREFR_GetHandle_f60c0(Q self, Q out);  // 1402f60c0
+extern "C" unsigned long long ExtraDataList_GetOriginalReference(Q self, Q out);  // 1401642a0
 extern "C" unsigned long long TESObjectREFR_GetExtraOwnerForm_ExtraList(Q a0);  // 140300730
-extern "C" long long MemoryManager_Allocate_0b9f0(Q a0);  // 14010b9f0
-extern "C" unsigned long long InventoryEntryData_ctor(Q a0, Q a1, Q a2);  // 140227ef0
-extern "C" unsigned long long ExtraDataList_ctor(Q a0);  // 140157420
-extern "C" unsigned long long ExtraDataList_DuplicateExtraListForContainer(Q a0, Q a1);  // 14015a520
-extern "C" unsigned long long ExtraDataList_SetOriginalReferenceExtra(Q a0, Q a1);  // 140164150
-extern "C" unsigned long long ExtraDataList_RemoveOwnership(Q a0);  // 14016e800
-extern "C" unsigned long long ItemChange_AddExtraDataHead(Q a0, Q a1, Q a2);  // 140228290
-extern "C" short ExtraDataList_GetCount_648f0(Q a0);  // 1401648f0
+extern "C" long long MemoryManager_Allocate_0b9f0(Q size);  // 14010b9f0
+extern "C" unsigned long long InventoryEntryData_ctor(Q self, Q entryList, Q a2);  // 140227ef0
+extern "C" unsigned long long ExtraDataList_ctor(Q self);  // 140157420
+extern "C" unsigned long long ExtraDataList_DuplicateExtraListForContainer(Q self, Q source);  // 14015a520
+extern "C" unsigned long long ExtraDataList_SetOriginalReferenceExtra(Q self, Q ahRef);  // 140164150
+extern "C" unsigned long long ExtraDataList_RemoveOwnership(Q self);  // 14016e800
+extern "C" unsigned long long ItemChange_AddExtraDataHead(Q self, Q newNode, Q mergeExisting);  // 140228290
+extern "C" short ExtraDataList_GetCount_648f0(Q self);  // 1401648f0
 extern "C" unsigned long long InventoryEntryData_SetCountDelta(Q a0, Q a1);  // 14022a560
-extern "C" unsigned long long InventoryChanges_AddChangeItem(Q a0, Q a1, Q a2);  // 14022cd20
-extern "C" long long ExtraDataList_GetInventoryChanges(Q a0);  // 140164c20
-extern "C" unsigned long long InventoryChanges_CreateCopyofList(Q a0, Q a1, Q a2, Q a3);  // 14023d080
+extern "C" unsigned long long InventoryChanges_AddChangeItem(Q self, Q entry, Q deleteEntry);  // 14022cd20
+extern "C" long long ExtraDataList_GetInventoryChanges(Q self);  // 140164c20
+extern "C" unsigned long long InventoryChanges_CreateCopyofList(Q self, Q a1, Q targetRef, Q skipQuestItems);  // 14023d080
 extern "C" TESDataHandler* DAT_14219ded8;
 namespace {
 // Struct_1402eee20_out: a record only this function uses, as far as it is known; src: SHAPE (class not known)

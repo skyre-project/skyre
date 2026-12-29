@@ -113,7 +113,7 @@ struct CounterGuard {
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void SpinLock_Acquire(void);  // 141082bf0
 extern "C" void SpinLock_Release(void);  // 141082ca0
-extern "C" void sub_141058280(void* self, void* obj, void* a2);
+extern "C" void sub_141058280(void* self, void* obj, void* state);
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" unsigned int DAT_14369a278;
@@ -130,7 +130,7 @@ extern "C" char DAT_1419ba520[];
 extern "C" float DAT_141b5be60;
 extern "C" float DAT_141b5be14;
 extern "C" void hkRotation_set(float* out, const float* quat);  // 140aa3f40
-extern "C" void bhkSerializable_PostInit(char* a1, char* a2);  // 141082bd0
+extern "C" void bhkSerializable_PostInit(char* self, char* a2);  // 141082bd0
 extern "C" char DAT_1419ba670[];
 extern "C" char DAT_1419ba510[];
 extern "C" void crt_global_delete(void* block, unsigned int size);  // 141177a80

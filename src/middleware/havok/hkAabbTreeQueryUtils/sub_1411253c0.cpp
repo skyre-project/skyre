@@ -4,9 +4,9 @@ extern "C" char DAT_141a98640[];
 extern "C" void operator_delete_sized();  // 1415a743c
 
 // Collector scalar deleting dtor: set vtable, free (size 8) if flag bit 0 set, return this.
-extern "C" void** sub_1411253c0(void** a1, char a2) {
-    *a1 = hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb16_unsigned_short_Collector_vftable;
-    if ((a2 & 1) != 0)
-        ((void (*)(void*, unsigned))operator_delete_sized)(a1, 8);
-    return a1;
+extern "C" void** sub_1411253c0(void** self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
+    *self = hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb16_unsigned_short_Collector_vftable;
+    if ((flags & 1) != 0)
+        ((void (*)(void*, unsigned))operator_delete_sized)(self, 8);
+    return self;
 }

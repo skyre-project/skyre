@@ -71,10 +71,10 @@ extern "C" void GASValue_SetAsObject(char* var, char* obj);  // 140d0d6d0
 extern "C" void GASFnCall_ThisPtrError(char* a, const char* b, int c, int d);  // 140d0dd80
 extern "C" double GASValue_ToNumber(Val* v, char* env);  // 140d0e090
 extern "C" long long GASValue_ToObject(char* node, long long* ctx);  // 140d0e3b0
-extern "C" void** GASRectangleObject_ctor(void** a1, char* a2);  // 140da7eb0
-extern "C" long long GFxObject_GetRectangleProperties(char* a1, char* a2, char* a3);  // 140da8620
-extern "C" void GASRectangleObject_GetProperties_a8cf0(char* a1, char* a2, double* a3);  // 140da8cf0
-extern "C" void GASRectangleObject_SetProperties_a9780(char* a1, char* a2, double* a3);  // 140da9780
+extern "C" void** GASRectangleObject_ctor(void** self, char* environment);  // 140da7eb0
+extern "C" long long GFxObject_GetRectangleProperties(char* environment, char* a2, char* a3);  // 140da8620
+extern "C" void GASRectangleObject_GetProperties_a8cf0(char* self, char* env, double* out);  // 140da8cf0
+extern "C" void GASRectangleObject_SetProperties_a9780(char* self, char* environment, double* rect);  // 140da9780
 extern "C" long long GASRectangleObject_SetProperties_a9970(char* a1, void** a2, char* a3);  // 140da9970
 
 namespace {

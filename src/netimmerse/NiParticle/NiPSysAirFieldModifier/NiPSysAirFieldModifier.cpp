@@ -58,7 +58,7 @@ struct CloneObj {
 }
 extern "C" void ReadNiPoint3(char* dst, NiStream* ctx);  // 140edbfb0
 extern "C" void NiPoint3_SaveBinary(char* dst, NiStream* ctx);  // 140edc070
-extern "C" NiPSysFieldModifier* NiPSysFieldModifier_ctor_c1110(NiPSysFieldModifier* a1, const char* a2, void* a3, float a4, float a5, char a6, float a7);  // 140fc1110
+extern "C" NiPSysFieldModifier* NiPSysFieldModifier_ctor_c1110(NiPSysFieldModifier* self, const char* name, void* a3, float a4, float a5, char a6, float a7);  // 140fc1110
 extern "C" char DAT_141a61728[];
 extern "C" float DAT_141b5be28;
 extern "C" int DAT_1420cf488;

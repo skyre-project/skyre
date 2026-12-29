@@ -7,7 +7,7 @@
 #include "types/Struct_g_DestroyReferenceArray_data_el.h"
 struct TESObjectCELL;
 
-extern "C" char TESObjectCELL_UpdateHandleListRef(TESObjectCELL* self, float a2, void* a3);  // 1402b9e10
+extern "C" char TESObjectCELL_UpdateHandleListRef(TESObjectCELL* self, float deltaTime, void* a3);  // 1402b9e10
 
 extern "C" float DAT_14219e5f0;
 extern "C" char* DAT_1431df168;

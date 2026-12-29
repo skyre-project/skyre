@@ -302,6 +302,7 @@ __forceinline static char* getExt(char* v9) {
     return e;
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140d66250(GASMovieClipObject* self, void** stringContext, GASString* name, GASValue* value) {
     long long result;
     Struct_140d66250_v9* targetCharacter = 0;
@@ -364,16 +365,16 @@ L15:
                 if (--textNode->unk10 == 0)
                     GASStringNode_ReleaseNode(textNode);
             } else if ((char*)node == (char*)globalContext->unk4D0) {
-                char* v23 = (*(GetCtx*)((Struct_140d66250_unk00*)targetCharacter->unk00)->unkE0)((char*)targetCharacter);
-                double numberValue = GASValue_ToNumber(value, v23);
+                char* env = (*(GetCtx*)((Struct_140d66250_unk00*)targetCharacter->unk00)->unkE0)((char*)targetCharacter);
+                double numberValue = GASValue_ToNumber(value, env);
                 Struct_140d66250_v25* numberStorage = (Struct_140d66250_v25*)getExt((char*)targetCharacter);
                 float unk08 = numberValue;
                 numberStorage->unk08 = unk08;
                 targetCharacter->unk340->unk6C |= 2;
                 targetCharacter->unk340->unk58 = (char*)&targetCharacter->unk340->unk08;
             } else if ((char*)node == (char*)globalContext->unk4D8) {
-                char* v28 = (*(GetCtx*)((Struct_140d66250_unk00*)targetCharacter->unk00)->unkE0)((char*)targetCharacter);
-                Struct_140d66250_v30* arrayObject = (Struct_140d66250_v30*)GASValue_ToObject(value, v28);
+                char* environment = (*(GetCtx*)((Struct_140d66250_unk00*)targetCharacter->unk00)->unkE0)((char*)targetCharacter);
+                Struct_140d66250_v30* arrayObject = (Struct_140d66250_v30*)GASValue_ToObject(value, environment);
                 if (arrayObject) {
                     arrayObject->unk10 = (arrayObject->unk10 + 1) & 0x8fffffffu;
                     typedef int (*TypeFn)(char*);

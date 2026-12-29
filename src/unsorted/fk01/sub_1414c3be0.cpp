@@ -20,7 +20,7 @@ struct Opaque_1414c3be0_ctx8;
 struct Stream;
 
 extern "C" int BSStorage_PrepareStreamBuffer(void* s, unsigned long long n);  // 1402fec00
-extern "C" bool BSScript_Internal_IFuncCallQuery_WriteQuery(BSScript__Internal__IFuncCallQuery* a1, void* a2, void* a3);  // 1414dd8f0
+extern "C" bool BSScript_Internal_IFuncCallQuery_WriteQuery(BSScript__Internal__IFuncCallQuery* self, void* stream, void* ctx);  // 1414dd8f0
 
 namespace {
 

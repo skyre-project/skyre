@@ -12,7 +12,7 @@ struct Struct_1410f8e20_pArr_el {
 };
 }
 
-extern "C" int sub_1410f8e20(char* base, unsigned a2, int a3, unsigned char a4);
+extern "C" int sub_1410f8e20(char* base, unsigned a2, int a3, unsigned char cmpLess);
 
 namespace {
 static inline bool keyLess(const int* a, const int* b) {

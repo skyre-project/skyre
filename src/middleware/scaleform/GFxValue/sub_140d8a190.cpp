@@ -43,6 +43,7 @@ extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" void GASRectangleObject_SetProperties_a9780(char* a, char* b, double* c);  // 140da9780
 extern "C" char* GASRectangleObject_ctor(char* a, char* b);  // 140da7eb0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140d8a190(GASFnCall* self /* src: GUESS (medium) */) {
     char* unk10 = (char*)(void*)self->ThisPtr;
     if (!unk10)
@@ -71,12 +72,12 @@ extern "C" void sub_140d8a190(GASFnCall* self /* src: GUESS (medium) */) {
         else
             rectangleObject = 0;
         char* unk30 = (char*)(Struct_140d192f0*)self->Env;
-        double v14[4];
-        v14[0] = (double)charRect[0] / 20.0;
-        v14[2] = (double)charRect[2] / 20.0;
-        v14[1] = (double)charRect[1] / 20.0;
-        v14[3] = (double)charRect[3] / 20.0;
-        GASRectangleObject_SetProperties_a9780((char*)rectangleObject, unk30, v14);
+        double rect[4];
+        rect[0] = (double)charRect[0] / 20.0;
+        rect[2] = (double)charRect[2] / 20.0;
+        rect[1] = (double)charRect[1] / 20.0;
+        rect[3] = (double)charRect[3] / 20.0;
+        GASRectangleObject_SetProperties_a9780((char*)rectangleObject, unk30, rect);
         GASValue_SetAsObject(((char*)(uint64_t)self->Result), (char*)rectangleObject);
         if (rectangleObject) {
             unsigned int refCount = rectangleObject->unk10;

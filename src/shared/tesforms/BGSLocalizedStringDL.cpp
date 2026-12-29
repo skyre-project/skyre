@@ -29,7 +29,7 @@ extern "C" void MemoryManager_AutoScrapBuffer_dtor(void* pp);
 extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);
 extern "C" void BSFixedString_Release(void* str);
 extern "C" LocalizedStringTable* BGSLocalizedStrings_GetOrCreateStringTable(void* map, void* name, const char* ext, unsigned char cache);
-extern "C" void StringFileInfo_ResolveID_11980(LocalizedStringTable* a1, unsigned int a2, void* a3, unsigned int a4);
+extern "C" void StringFileInfo_ResolveID_11980(LocalizedStringTable* table, unsigned int id, void* buf, unsigned int bufCap);
 extern "C" void TESFile_GetChunkData(TESFile* a, void* b);
 extern "C" char DAT_142079548[];
 extern "C" const char* DAT_142079528;

@@ -51,7 +51,7 @@ extern "C" char DAT_141b58020[];
 extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" char* GStringBuffer_ctor_fcaa0(char* a, char* b);  // 140cfcaa0
 extern "C" void sub_140cfd1d0(char* a);
-extern "C" void** GASStringManager_CreateStringNode_0a130(long long p1, char* p2, unsigned long long p3);  // 140d0a130
+extern "C" void** GASStringManager_CreateStringNode_0a130(long long self, char* str, unsigned long long len);  // 140d0a130
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" void GASValue_DropRefs(GASValue* self);
 extern "C" double GASValue_ToNumber(Val* v, char* env);  // 140d0e090

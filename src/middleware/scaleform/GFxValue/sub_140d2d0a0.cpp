@@ -21,6 +21,7 @@ struct Vec16 {
 
 extern "C" void GArrayDataBase_Reserve_175c0(void*, void*, unsigned long long);  // 140d175c0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140d2d0a0(Struct_140d2d0a0_a1* self, void* value /* src: GUESS (medium) */) {
     Vec16* unk08 = (Vec16*)self->unk08;
     if (!unk08) {
@@ -40,8 +41,8 @@ extern "C" void* sub_140d2d0a0(Struct_140d2d0a0_a1* self, void* value /* src: GU
     unsigned long long newSize = size + 1;
     if (newSize >= size) {
         if (newSize >= capacity) {
-            unsigned long long v8 = newSize + (newSize >> 2);
-            GArrayDataBase_Reserve_175c0(unk08, unk08, v8);
+            unsigned long long newCapacity = newSize + (newSize >> 2);
+            GArrayDataBase_Reserve_175c0(unk08, unk08, newCapacity);
         }
     } else if (newSize < (capacity >> 1)) {
         GArrayDataBase_Reserve_175c0(unk08, unk08, size + 1);

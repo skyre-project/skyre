@@ -41,30 +41,30 @@ extern "C" void png_read_finish_row(void* a);  // 1411ab3f0
 extern "C" void png_error(void* a, const char* msg);  // 1411a14b0
 extern "C" void png_do_read_transformations(void* a);  // 14119e4b0
 
-extern "C" void sub_141198920(Struct_141198920* p1, char* p2, char* p3) {
-    if (p1 == 0) return;
-    if ((*(unsigned char*)&p1->unk150 & 0x40) == 0) png_read_start_row((char*)p1);
+extern "C" void sub_141198920(Struct_141198920* png /* src: GUESS (medium) */, char* row /* src: GUESS (medium) */, char* p3) {
+    if (png == 0) return;
+    if ((*(unsigned char*)&png->unk150 & 0x40) == 0) png_read_start_row((char*)png);
     // outcome: 0 = default (row fill), 1 = break (normal tail), 2 = tail-with-cond, 3 = early return
     int outcome = 0;
     bool bVar6 = false;
-    if (p1->unk253 == 0 || (*(unsigned char*)&p1->unk154 & 2) == 0) {
+    if (png->unk253 == 0 || (*(unsigned char*)&png->unk154 & 2) == 0) {
         outcome = 0;
     } else {
-        unsigned char mode = p1->unk254;
+        unsigned char mode = png->unk254;
         switch (mode) {
         case 0:
-            outcome = ((*(unsigned char*)&p1->unk1F0 & 7) == 0) ? 0 : 1;
+            outcome = ((*(unsigned char*)&png->unk1F0 & 7) == 0) ? 0 : 1;
             break;
         case 1:
-            if ((*(unsigned char*)&p1->unk1F0 & 7) == 0) {
-                bVar6 = p1->unk1D4 < 5;
+            if ((*(unsigned char*)&png->unk1F0 & 7) == 0) {
+                bVar6 = png->unk1D4 < 5;
                 outcome = bVar6 ? 1 : 0;
             } else {
                 outcome = 1;
             }
             break;
         case 2:
-            if ((p1->unk1F0 & 7) == 4) {
+            if ((png->unk1F0 & 7) == 4) {
                 outcome = 0;
                 break;
             }
@@ -72,39 +72,39 @@ extern "C" void sub_141198920(Struct_141198920* p1, char* p2, char* p3) {
                 outcome = 3;
                 break;
             }
-            bVar6 = (p1->unk1F0 & 4) == 0;
+            bVar6 = (png->unk1F0 & 4) == 0;
             outcome = 2;
             break;
         case 3:
-            if ((*(unsigned char*)&p1->unk1F0 & 3) == 0) {
-                bVar6 = p1->unk1D4 < 3;
+            if ((*(unsigned char*)&png->unk1F0 & 3) == 0) {
+                bVar6 = png->unk1D4 < 3;
                 outcome = bVar6 ? 1 : 0;
             } else {
                 outcome = 1;
             }
             break;
         case 4:
-            if ((p1->unk1F0 & 3) != 2) {
+            if ((png->unk1F0 & 3) != 2) {
                 if (p3 == 0) {
                     outcome = 3;
                     break;
                 }
-                bVar6 = (p1->unk1F0 & 2) == 0;
+                bVar6 = (png->unk1F0 & 2) == 0;
                 outcome = 2;
             } else {
                 outcome = 0;
             }
             break;
         case 5:
-            if ((*(unsigned char*)&p1->unk1F0 & 1) == 0) {
-                bVar6 = p1->unk1D4 < 2;
+            if ((*(unsigned char*)&png->unk1F0 & 1) == 0) {
+                bVar6 = png->unk1D4 < 2;
                 outcome = bVar6 ? 1 : 0;
             } else {
                 outcome = 1;
             }
             break;
         case 6:
-            outcome = ((*(unsigned char*)&p1->unk1F0 & 1) == 0) ? 3 : 0;
+            outcome = ((*(unsigned char*)&png->unk1F0 & 1) == 0) ? 3 : 0;
             break;
         default:
             outcome = 0;
@@ -112,102 +112,102 @@ extern "C" void sub_141198920(Struct_141198920* p1, char* p2, char* p3) {
         }
     }
     if (outcome == 3) {
-        png_read_finish_row(p1);
+        png_read_finish_row(png);
         return;
     }
     if (outcome == 1 || outcome == 2) {
-        unsigned char mode = p1->unk254;
+        unsigned char mode = png->unk254;
         if (outcome == 1) bVar6 = (p3 == 0);
-        if (!bVar6) png_combine_row(p1, p3, DAT_141ab81c0[mode]);
-        png_read_finish_row(p1);
+        if (!bVar6) png_combine_row(png, p3, DAT_141ab81c0[mode]);
+        png_read_finish_row(png);
         return;
     }
     // default path: fill the row buffers from the stream and run the transforms
-    if ((*(unsigned char*)&p1->unk14C & 4) == 0) png_error(p1, "Invalid attempt to read row data");
-    p1->unk168 = (unsigned long long)p1->unk200;
-    p1->unk170 = p1->unk1E8;
+    if ((*(unsigned char*)&png->unk14C & 4) == 0) png_error(png, "Invalid attempt to read row data");
+    png->unk168 = (unsigned long long)png->unk200;
+    png->unk170 = png->unk1E8;
     do {
-        if (p1->unk160 == 0) {
-            int iVar4 = p1->unk234;
+        if (png->unk160 == 0) {
+            int iVar4 = png->unk234;
             while (iVar4 == 0) {
-                png_crc_finish(p1, 0);
+                png_crc_finish(png, 0);
                 unsigned char local8[8];
-                png_read_data_a18c0(p1, local8, 4);
-                unsigned int uVar3 = png_get_uint_31(p1, local8);
-                p1->unk234 = uVar3;
-                png_reset_crc(p1);
-                png_crc_read_a7d20(p1, &p1->unk24C, 4);
-                if (p1->unk24C != 0x54414449) png_error(p1, "Not enough image data");
-                iVar4 = p1->unk234;
+                png_read_data_a18c0(png, local8, 4);
+                unsigned int uVar3 = png_get_uint_31(png, local8);
+                png->unk234 = uVar3;
+                png_reset_crc(png);
+                png_crc_read_a7d20(png, &png->unk24C, 4);
+                if (png->unk24C != 0x54414449) png_error(png, "Not enough image data");
+                iVar4 = png->unk234;
             }
-            unsigned int uVar5 = *(unsigned int*)&p1->unk1B8;
-            if ((unsigned long long)(unsigned int)p1->unk234 < p1->unk1B8)
-                uVar5 = p1->unk234;
-            p1->unk158 = p1->unk1B0;
-            p1->unk160 = uVar5;
-            png_crc_read_a7d20(p1, (void*)p1->unk1B0, uVar5);
-            p1->unk234 = p1->unk234 - p1->unk160;
+            unsigned int uVar5 = *(unsigned int*)&png->unk1B8;
+            if ((unsigned long long)(unsigned int)png->unk234 < png->unk1B8)
+                uVar5 = png->unk234;
+            png->unk158 = png->unk1B0;
+            png->unk160 = uVar5;
+            png_crc_read_a7d20(png, (void*)png->unk1B0, uVar5);
+            png->unk234 = png->unk234 - png->unk160;
         }
-        int iVar4 = inflate_95710(&p1->unk158, 1);
+        int iVar4 = inflate_95710(&png->unk158, 1);
         if (iVar4 == 1) {
-            if (p1->unk170 != 0 || p1->unk160 != 0 || p1->unk234 != 0)
-                png_error(p1, "Extra compressed data");
-            p1->unk14C = p1->unk14C | 8;
-            p1->unk150 = p1->unk150 | 0x20;
+            if (png->unk170 != 0 || png->unk160 != 0 || png->unk234 != 0)
+                png_error(png, "Extra compressed data");
+            png->unk14C = png->unk14C | 8;
+            png->unk150 = png->unk150 | 0x20;
             break;
         }
         if (iVar4 != 0) {
-            const char* zlibMessage = ((Struct_141198920_p1*)p1)->unk178;  // z_stream::msg
-            png_error(p1, zlibMessage ? zlibMessage : "Decompression error");
+            const char* zlibMessage = ((Struct_141198920_p1*)png)->unk178;  // z_stream::msg
+            png_error(png, zlibMessage ? zlibMessage : "Decompression error");
         }
-    } while (p1->unk170 != 0);
-    int iVar4 = p1->unk1EC;
-    p1->unk230 = p1->unk256;
-    p1->unk232 = p1->unk25A;
-    p1->unk231 = p1->unk257;
-    unsigned char bVar1 = p1->unk259;
-    p1->unk233 = bVar1;
-    p1->unk228 = iVar4;
+    } while (png->unk170 != 0);
+    int iVar4 = png->unk1EC;
+    png->unk230 = png->unk256;
+    png->unk232 = png->unk25A;
+    png->unk231 = png->unk257;
+    unsigned char bVar1 = png->unk259;
+    png->unk233 = bVar1;
+    png->unk228 = iVar4;
     unsigned int uVar5;
     if (bVar1 < 8)
         uVar5 = ((unsigned int)bVar1 * (unsigned int)iVar4 + 7) >> 3;
     else
         uVar5 = (unsigned int)(bVar1 >> 3) * (unsigned int)iVar4;
-    p1->unk22C = uVar5;
-    char cVar2 = *(char*)p1->unk200;
+    png->unk22C = uVar5;
+    char cVar2 = *(char*)png->unk200;
     if (cVar2 != 0)
-        png_read_filter_row(p1, &p1->unk228, ((Struct_141198920_unk200*)p1->unk200)->unk01, ((Struct_141198920_unk200*)p1->unk1F8)->unk01, (unsigned char)cVar2);
-    png_crc_read_a7020(p1, p1->unk1F8, p1->unk200, p1->unk1E4 + 1);
-    if ((p1->unk410 & 4) != 0 && p1->unk418 == '@')
-        png_do_read_intrapixel(&p1->unk228, ((Struct_141198920_unk200*)p1->unk200)->unk01);
-    if ((int)p1->unk154 != 0 || (p1->unk150 & 0x400000) != 0) png_do_read_transformations(p1);
+        png_read_filter_row(png, &png->unk228, ((Struct_141198920_unk200*)png->unk200)->unk01, ((Struct_141198920_unk200*)png->unk1F8)->unk01, (unsigned char)cVar2);
+    png_crc_read_a7020(png, png->unk1F8, png->unk200, png->unk1E4 + 1);
+    if ((png->unk410 & 4) != 0 && png->unk418 == '@')
+        png_do_read_intrapixel(&png->unk228, ((Struct_141198920_unk200*)png->unk200)->unk01);
+    if ((int)png->unk154 != 0 || (png->unk150 & 0x400000) != 0) png_do_read_transformations(png);
     unsigned int fillv;
-    if (p1->unk253 == 0 || (*(unsigned char*)&p1->unk154 & 2) == 0) {
-        if (p2 != 0) png_combine_row(p1, p2, 0xff);
+    if (png->unk253 == 0 || (*(unsigned char*)&png->unk154 & 2) == 0) {
+        if (row != 0) png_combine_row(png, row, 0xff);
         if (p3 == 0) {
-            png_read_finish_row(p1);
-            if (p1->unk2F8 != 0)
-                ((void (*)(void*, unsigned int, unsigned int))p1->unk2F8)(p1, p1->unk1F0,
-                                                                          p1->unk254);
+            png_read_finish_row(png);
+            if (png->unk2F8 != 0)
+                ((void (*)(void*, unsigned int, unsigned int))png->unk2F8)(png, png->unk1F0,
+                                                                          png->unk254);
             return;
         }
         fillv = 0xff;
     } else {
-        if (p1->unk254 < 6) png_do_read_interlace(p1);
-        if (p3 != 0) png_combine_row(p1, p3, DAT_141ab81c0[p1->unk254]);
-        if (p2 == 0) {
-            png_read_finish_row(p1);
-            if (p1->unk2F8 != 0)
-                ((void (*)(void*, unsigned int, unsigned int))p1->unk2F8)(p1, p1->unk1F0,
-                                                                          p1->unk254);
+        if (png->unk254 < 6) png_do_read_interlace(png);
+        if (p3 != 0) png_combine_row(png, p3, DAT_141ab81c0[png->unk254]);
+        if (row == 0) {
+            png_read_finish_row(png);
+            if (png->unk2F8 != 0)
+                ((void (*)(void*, unsigned int, unsigned int))png->unk2F8)(png, png->unk1F0,
+                                                                          png->unk254);
             return;
         }
-        fillv = DAT_141ab81a0[p1->unk254];
-        p3 = p2;
+        fillv = DAT_141ab81a0[png->unk254];
+        p3 = row;
     }
-    png_combine_row(p1, p3, fillv);
-    png_read_finish_row(p1);
-    if (p1->unk2F8 != 0)
-        ((void (*)(void*, unsigned int, unsigned int))p1->unk2F8)(p1, p1->unk1F0,
-                                                                  p1->unk254);
+    png_combine_row(png, p3, fillv);
+    png_read_finish_row(png);
+    if (png->unk2F8 != 0)
+        ((void (*)(void*, unsigned int, unsigned int))png->unk2F8)(png, png->unk1F0,
+                                                                  png->unk254);
 }

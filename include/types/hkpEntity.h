@@ -82,7 +82,7 @@ struct hkpEntity : public hkpWorldObject {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void* addContactListener(bhkObstacleDeactivationListener* val); // sub_140b4ad60
     SKD_METHOD void AddContactListener(void* v);        // sub_140b4aea0
-    SKD_METHOD void RemoveContactListener(long long a2); // sub_140b4af40
+    SKD_METHOD void RemoveContactListener(long long listener /* src: GUESS (low) */); // sub_140b4af40
     SKD_METHOD void Activate();                         // sub_140b4aff0
     SKD_METHOD unsigned ProcessFloatingSettle(float dt, float tm); // sub_140526950
     SKD_METHOD Struct_140403b60* getEntityListeners();  // sub_1404041b0

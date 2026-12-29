@@ -39,7 +39,7 @@ static_assert(sizeof(Struct_14093f8d0_container) == 0x10, "Struct_14093f8d0_cont
 }
 // sub_14093f8d0: walk a count of 0x20-byte entries, release refcounted slot at +0x10 and call sub_14063f650 on matching names.
 extern "C" bool TESForm_IsCreated(char* self);  // 1401e6010
-extern "C" void BGSCreatedObjectManager_DecrementRef(void* param_1, AlchemyItem* param_2);  // 14063f650
+extern "C" void BGSCreatedObjectManager_DecrementRef(void* owner, AlchemyItem* form);  // 14063f650
 extern "C" long long DAT_14219e588;
 
 extern "C" void sub_14093f8d0(Struct_14093f8d0_container* container /* src: GUESS (medium) */, unsigned int index /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */) {

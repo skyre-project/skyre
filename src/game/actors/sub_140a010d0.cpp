@@ -10,7 +10,7 @@ struct Actor;
 // Opaque_140a010d0_unk1: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140a010d0_unk1;
 
-extern "C" void sub_1406a9c90(Actor* a1, void* a2, void* a3, void* a4, float a5, float a6);
+extern "C" void sub_1406a9c90(Actor* self, void* a2, void* a3, void* a4, float a5, float a6);
 
 extern "C" float DAT_1418121c8;
 

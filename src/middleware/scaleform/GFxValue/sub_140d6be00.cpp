@@ -18,11 +18,11 @@ static_assert(sizeof(Struct_140d6be00_strObj) == 0x20, "Struct_140d6be00_strObj 
 
 extern "C" int isdigit_a991e(int c);  // 1415a991e
 extern "C" int crt_atoi_a98be(const char* s);  // 1415a98be
-extern "C" void GASArrayObject_SetElement(char* a1, int a2, unsigned char* a3);  // 140d6d860
+extern "C" void GASArrayObject_SetElement(char* a1, int a2, unsigned char* src);  // 140d6d860
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
-extern "C" char GASObject_DeleteMember(char* a1, char* a2, unsigned long long* a3);  // 140d12240
+extern "C" char GASObject_DeleteMember(char* self, char* stringContext, unsigned long long* name);  // 140d12240
 
-extern "C" char sub_140d6be00(GASArrayObject* a1, GASStringContext* a2, GASString* a3) {
+extern "C" char sub_140d6be00(GASArrayObject* a1, GASStringContext* stringContext /* src: GUESS (medium) */, GASString* a3) {
     GASStringNode* strObj = a3->pNode;
     if (strObj->Size != 0 && isdigit_a991e(*(char*)strObj->pData)) {
         const char* s = *(const char**)a3->pNode;
@@ -49,5 +49,5 @@ extern "C" char sub_140d6be00(GASArrayObject* a1, GASStringContext* a2, GASStrin
         GASValue_dtor((char*)buf);
         return 1;
     }
-    return GASObject_DeleteMember((char*)a1, (char*)a2, (unsigned long long*)a3);
+    return GASObject_DeleteMember((char*)a1, (char*)stringContext, (unsigned long long*)a3);
 }

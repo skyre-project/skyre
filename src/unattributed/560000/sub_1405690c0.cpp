@@ -10,7 +10,7 @@ struct Struct_1405690c0_a2 {
 };
 static_assert(sizeof(Struct_1405690c0_a2) == 0x14, "Struct_1405690c0_a2 layout");
 }
-extern "C" float GetSquaredConeDistance(float* a1, float* a2);  // 140566020
+extern "C" float GetSquaredConeDistance(float* cone, float* point);  // 140566020
 
 extern "C" bool sub_1405690c0(float* cone /* src: GUESS (low) */, Struct_1405690c0_a2* sphere /* src: GUESS (low) */) {
     float limit = GetSquaredConeDistance(cone, (float*)&sphere->unk04);  // src: GUESS (low) returned threshold from helper

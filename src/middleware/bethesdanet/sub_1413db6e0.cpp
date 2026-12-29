@@ -17,7 +17,7 @@ static_assert(sizeof(Struct_1413db6e0_p) == 0x28, "Struct_1413db6e0_p layout");
 }
 
 extern "C" __declspec(dllimport) long CoCreateGuid(GUID* g);
-extern "C" void FixedString_FixedString_Format_db880(void* a1, const char* fmt, ...);  // 1413db880: printf-style: 16 byte values
+extern "C" void FixedString_FixedString_Format_db880(void* self, const char* fmt, ...);  // 1413db880: printf-style: 16 byte values
 
 extern "C" void* sub_1413db6e0(void* self) {
     GUID guid;

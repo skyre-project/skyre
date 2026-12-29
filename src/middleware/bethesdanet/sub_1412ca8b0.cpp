@@ -5,7 +5,7 @@
 
 extern "C" char* FixedString_511_FixedString_Move(char* self, char* other);  // 1412811d0
 extern "C" int BSPlatform_GetBNetResultFromError(long long a);  // 1412b4840
-extern "C" unsigned long long BSPlatform_BSAsyncRequest_Finish_c6490(unsigned long long a1, void* a2, int a3, unsigned long long a4);  // 1412c6490
+extern "C" unsigned long long BSPlatform_BSAsyncRequest_Finish_c6490(unsigned long long operation, void* unknown, int result, unsigned long long error);  // 1412c6490
 
 namespace {
 struct Hdr {

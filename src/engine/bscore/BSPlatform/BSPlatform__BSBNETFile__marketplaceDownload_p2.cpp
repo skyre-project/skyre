@@ -17,8 +17,8 @@ extern "C" int crt_memmove_s_0c1d0(void* dest, unsigned long long destSize, cons
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void MemoryManager_Deallocate_de6a0(MemoryManager* self, void* p, bool aligned);  // 140cde6a0
 extern "C" void MemoryManager_OneTimeInit(MemoryManager* self, void* once);  // 140cde810
-extern "C" void BSPlatform_BSBNETFile_download_Clear(BSPlatform__BSBNETFile__download* a1, bool a2, void* a3, unsigned long long a4);  // 141292e50
-extern "C" int crt_memcpy_s_96c70(void* a1, unsigned long long a2, const void* a3, unsigned long long a4);  // 141296c70
+extern "C" void BSPlatform_BSBNETFile_download_Clear(BSPlatform__BSBNETFile__download* self, bool a2, void* a3, unsigned long long a4);  // 141292e50
+extern "C" int crt_memcpy_s_96c70(void* to, unsigned long long room, const void* from, unsigned long long size);  // 141296c70
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" const char DAT_141b58020[];

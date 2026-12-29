@@ -73,9 +73,9 @@ struct TempObj {
 };
 }
 
-extern "C" long long* sub_1413a2990(long long* a1, long long* a2, long long a3, long long a4, char* a5, long long* a6) {
-    FlagGuard fg = {a5};
-    SpGuard sg = {a2};
+extern "C" long long* sub_1413a2990(long long* a1, long long* pair /* src: GUESS (low) */, long long a3, long long a4, char* flag /* src: GUESS (low) */, long long* a6) {
+    FlagGuard fg = {flag};
+    SpGuard sg = {pair};
     bnet_Request_ctor_d39a0(a1, 0x13, "/wallet/serverless/credit", 1, 0, 0);
     *a1 = (long long)bnet_Wallet_ServerlessRequest_Base_vftable;
     char* json = (char*)(a1 + 0x43F7);
@@ -91,11 +91,11 @@ extern "C" long long* sub_1413a2990(long long* a1, long long* a2, long long a3, 
     *a1 = (long long)DAT_141b01f78;
     bnet_Request_AddStandardHeaders(a1);
     long long sp[2] = {0, 0};
-    long long ctrl = a2[1];
+    long long ctrl = pair[1];
     if (ctrl)
         _InterlockedIncrement((volatile long*)(ctrl + 8));
-    sp[0] = a2[0];
-    sp[1] = a2[1];
+    sp[0] = pair[0];
+    sp[1] = pair[1];
     bnet_Request_AddSessionToken(a1, sp, 0);
     sub_1413d4070(a1);
     bnet_Request_AddHeader_d4050(a1, "application/json");
@@ -117,8 +117,8 @@ extern "C" long long* sub_1413a2990(long long* a1, long long* a2, long long a3, 
         FixedString_Append_8b8d0(json, (s.cap == (long long)s.data) ? (void*)&s.inl : (void*)s.data);
     }
     JsonWriter_WriteNumberMember(json, "amount", a3);
-    if (a5[1])
-        JsonWriter_WriteKeyAndText(json, "global_wallet", a5[0] ? "true" : "false");
+    if (flag[1])
+        JsonWriter_WriteKeyAndText(json, "global_wallet", flag[0] ? "true" : "false");
     JsonWriter_EndObject(json);
     return a1;
 }

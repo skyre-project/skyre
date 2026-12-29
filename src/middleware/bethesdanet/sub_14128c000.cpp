@@ -10,11 +10,11 @@ extern "C" char DAT_1420d4ff0[];
 extern "C" char DAT_1420d5024[];
 extern "C" char DAT_143351380[];
 
-extern "C" void sub_14128c000(void* unusedArg /* src: GUESS (low) */, char a2, const char* a3) {
-    if (!a2 && !reinterpret_cast<unsigned char (*)(char*)>(sub_141258690)((char*)3)) {
+extern "C" void sub_14128c000(void* unusedArg /* src: GUESS (low) */, char condition /* src: GUESS (low) */, const char* message /* src: GUESS (low) */) {
+    if (!condition && !reinterpret_cast<unsigned char (*)(char*)>(sub_141258690)((char*)3)) {
         if (*(long long*)g_bnet_Logger_pCallback && ((int*)g_bnet_LogCategoryLevels)[*(int*)g_bnet_LogCategory_BdkMemory] <= 3)
-            bnet_Logger_Log_bnet_BdkMemoryLogT((void*)3, str_FixedStringWarningAddBNETFIXEDSTRING, a3);
+            bnet_Logger_Log_bnet_BdkMemoryLogT((void*)3, str_FixedStringWarningAddBNETFIXEDSTRING, message);
         if (reinterpret_cast<unsigned char (*)(char*)>(sub_1412584b0)((char*)3))
-            bnet_ReportLog_bdk_memory((void*)3, str_FixedStringWarningAddBNETFIXEDSTRING, a3);
+            bnet_ReportLog_bdk_memory((void*)3, str_FixedStringWarningAddBNETFIXEDSTRING, message);
     }
 }

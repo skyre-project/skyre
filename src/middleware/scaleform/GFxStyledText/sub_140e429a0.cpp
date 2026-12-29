@@ -4,7 +4,7 @@
 #include "types/GFxStyledText.h"
 #include "types/BSTask.h"
 
-extern "C" long long GFxStyledText_InsertString_429d0(BSTask* a1, unsigned short* a2, unsigned long long a3, unsigned long long a4, int a5, void* a6, void* a7);  // 140e429d0
+extern "C" long long GFxStyledText_InsertString_429d0(BSTask* self, unsigned short* text, unsigned long long position, unsigned long long length, int newLinePolicy, void* textFormat, void* paragraphFormat);  // 140e429d0
 
 // fwdwidth fix: retail forwards rdx/r8/r9 untouched (no 32-bit op) into sub_140e429d0 (cmp word [r15],si on rdx), which uses it as a 64-bit pointer -- widened from int.
 extern "C" long long sub_140e429a0(GFxStyledText* self /* src: GUESS (high) */, unsigned short* str /* src: GUESS (low) */, u64 param3 /* src: GUESS (low) */, u64 param4 /* src: GUESS (low) */, int param5 /* src: GUESS (low) */) {

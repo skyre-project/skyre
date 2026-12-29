@@ -21,7 +21,7 @@ struct Struct_141484220_a1 {
 static_assert(sizeof(Struct_141484220_a1) == 0x1A0, "Struct_141484220_a1 layout");
 }
 
-extern "C" long long sub_14130a960(void** a1);
+extern "C" long long sub_14130a960(void** self);
 extern "C" void bnet_JobQueueSet_Push_dd9e0(char** self, long long* rec);  // 1412dd9e0
 
 namespace {

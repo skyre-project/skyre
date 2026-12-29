@@ -5,7 +5,7 @@
 
 extern "C" void std_vector_assign_0x380(long long* a1, char* a2, char* a3);  // 141264070
 extern "C" void* bnet_CatalogRecord_CatalogRecord_Copy(void* a1, void* a2);  // 14126d8d0
-extern "C" void bnet_FixedVector_clear_747a0(void* a1p);  // 1412747a0
+extern "C" void bnet_FixedVector_clear_747a0(void* self);  // 1412747a0
 
 namespace {
 struct EmptyTag {

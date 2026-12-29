@@ -7,30 +7,30 @@
 // Opaque_140d01410_a1: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140d01410_a1;
 
-extern "C" float GMatrix3D_Cofactor(void* a1, const float* a2, int r, int c);  // 140d008f0
+extern "C" float GMatrix3D_Cofactor(void* self, const float* pa, int r, int c);  // 140d008f0
 extern "C" __m128 DAT_1420cce10;
 extern "C" __m128 DAT_1420cce20;
 extern "C" __m128 DAT_1420cce30;
 extern "C" __m128 DAT_1420cce40;
 
-extern "C" void sub_140d01410(Opaque_140d01410_a1* a1, float* a2, const float* a3) {
+extern "C" void sub_140d01410(Opaque_140d01410_a1* self /* src: GUESS (medium) */, float* a2, const float* matrix /* src: GUESS (low) */) {
     float cof[16];
     float* p = cof;
     for (int i = 0; i < 4; ++i) {
         for (int j = 0; j < 4; ++j) {
-            *p++ = GMatrix3D_Cofactor(a1, a3, i, j);
+            *p++ = GMatrix3D_Cofactor(self, matrix, i, j);
         }
     }
 
-    float det = ((cof[0] * a3[0] + 0.0f) + cof[1] * a3[1]) + cof[2] * a3[2] + cof[3] * a3[3];
+    float det = ((cof[0] * matrix[0] + 0.0f) + cof[1] * matrix[1]) + cof[2] * matrix[2] + cof[3] * matrix[3];
     if (det == 0.0f) {
         _mm_storeu_ps(a2 + 0, g_GMatrix3D_MatrixInverse_vector);
         _mm_storeu_ps(a2 + 4, DAT_1420cce20);
         _mm_storeu_ps(a2 + 8, DAT_1420cce30);
         _mm_storeu_ps(a2 + 12, DAT_1420cce40);
-        a2[12] = -a3[12];
-        a2[13] = -a3[13];
-        a2[14] = -a3[14];
+        a2[12] = -matrix[12];
+        a2[13] = -matrix[13];
+        a2[14] = -matrix[14];
     } else {
         float invDet = 1.0f / det;
         for (int i = 0; i < 4; ++i) {

@@ -278,12 +278,12 @@ extern "C" char* DoorTeleportData_GetTeleportPosition(char* a);  // 140191880
 extern "C" TESForm* DoorTeleportData_GetTeleportCell(int* self);  // 1401918a0
 extern "C" void* DoorTeleportData_GetTeleportWorldSpace(unsigned* idp);  // 140191a00
 extern "C" bool TESObjectDOOR_TestFlagsBit3(char* a);  // 140283170
-extern "C" void BSScatterTable_Visit(void* a1, void* a2);  // 1402c3060
+extern "C" void BSScatterTable_Visit(void* self, void* a2);  // 1402c3060
 extern "C" void TESObjectREFR_GetTeleport(char* a);  // 140301090
 extern "C" void sub_140310d70(char* a);
 extern "C" void* PathingDoor_dtor_e0dc0(void* p);  // 1404e0dc0
-extern "C" PathingDoor* PathingDoor_ctor(void* a1, int a2);  // 1404e0e00
-extern "C" BSPathfindingTemporary* BSPathfindingTemporary_PathingDoor_delete(void* a1, char a2);  // 1404e5c10
+extern "C" PathingDoor* PathingDoor_ctor(void* self, int a2);  // 1404e0e00
+extern "C" BSPathfindingTemporary* BSPathfindingTemporary_PathingDoor_delete(void* self, char flags);  // 1404e5c10
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" void* vtbl_1417e1408[];
 extern "C" void* vtbl_141835d38[];

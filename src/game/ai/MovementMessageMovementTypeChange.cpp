@@ -6,7 +6,7 @@
 #include <intrin.h>
 #include "global_names.h"  // global names
 struct MovementMessage;
-extern "C" void* MovementTypeData_ctor(void* self, void* a2);  // 1407a74f0
+extern "C" void* MovementTypeData_ctor(void* self, void* src);  // 1407a74f0
 struct BSStringPool__Entry;
 extern "C" char DAT_1419310a0[];
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100

@@ -43,8 +43,8 @@ extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
 extern "C" unsigned char BSTArrayBase_SetAllocSize(unsigned* minp, void* alloc, unsigned cur, unsigned req, int extra);  // 140ce0c10
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" unsigned char GetSetting_bLoadCollatedAnimTextData_Animation();  // 140549d00
-extern "C" unsigned BSResource_OpenFileAtLocation(void* loc, void** pout, bool flag, void* p4);  // 140eceac0
-extern "C" long long* BSResourceNiBinaryStream_ctor_012f0(long long* stream, long long* handle, char p3, char p4);  // 140f012f0
+extern "C" unsigned BSResource_OpenFileAtLocation(void* loc, void** pout, bool flag, void* context);  // 140eceac0
+extern "C" long long* BSResourceNiBinaryStream_ctor_012f0(long long* stream, long long* handle, char writeMode, char buffered);  // 140f012f0
 extern "C" void BSResourceNiBinaryStream_dtor_014c0(long long* stream);  // 140f014c0
 extern "C" unsigned int BSResourceNiBinaryStream_GetLine(char* stream, char* buf, unsigned long long n, int term);  // 140f01720
 extern "C" const char* StripTrailingWhitespace(const char* s);  // 140ce7730
@@ -53,8 +53,8 @@ extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140
 #include "global_names.h"  // global names
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" bool ReadClipGeneratorData_41e60(char* a1, char* a2, char* a3, unsigned char* a4, int a5);  // 140541e60
-extern "C" bool ReadBoundAnimData_41600(char* a1, char* a2, char* a3, int a4);  // 140541600
+extern "C" bool ReadClipGeneratorData_41e60(char* self, char* records, char* a3, unsigned char* outFlag, int a5);  // 140541e60
+extern "C" bool ReadBoundAnimData_41600(char* self, char* a2, char* a3, int maxLines);  // 140541600
 extern "C" void* sub_140540780(char* a1, void* a2);
 extern "C" bool SplitPathExtension(const char* path, void* out1, void* out2);  // 140ec10e0
 extern "C" char BSScatterTable_Insert_40a50(char* table, char** key, char** entry, char* inserted);  // 140540a50
@@ -62,11 +62,11 @@ extern "C" void BSTArray_BSFixedString_dtor(clib::BSTArray<void>* self);  // 140
 extern "C" void BSTArray_dtor_40f60(char* p);  // 140540f60
 extern "C" void BSTArrayBase_Destroy_eb420(char* p);  // 1403eb420
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-extern "C" bool BShkbUtils_BuildResourcePath(const char* p1, const void* p2, char* p3);  // 140ec0e50
+extern "C" bool BShkbUtils_BuildResourcePath(const char* p1, const void* src, char* p3);  // 140ec0e50
 extern "C" unsigned long long AnimationSystemUtils_BuildFileArrayFromDirectoryFile(const char* a1, char* a2);  // 140549460
 extern "C" bool BSString_Assign_9ebc0(char* self, const char* src, unsigned want);  // 14019ebc0
 extern "C" unsigned short SplitPathAtLastSeparator(long long src, char* p2, char* p3);  // 140ec0f70
-extern "C" char* BSString_Append_bacf0(char* p1, const char* p2);  // 1403bacf0
+extern "C" char* BSString_Append_bacf0(char* self, const char* src);  // 1403bacf0
 extern "C" void AnimationClipDataSingleton_dtor_410e0(void* self);  // 1405410e0
 extern "C" char DAT_1418e8db8[];
 namespace {

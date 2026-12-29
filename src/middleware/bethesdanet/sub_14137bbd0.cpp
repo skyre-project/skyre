@@ -17,7 +17,7 @@ struct Struct_14137bbd0_q {
 };
 static_assert(sizeof(Struct_14137bbd0_q) == 0x21, "Struct_14137bbd0_q layout");
 }
-extern "C" void FixedString_Append_70cc0(unsigned long long* a1, const void* a2, unsigned long long a3);  // 141270cc0
+extern "C" void FixedString_Append_70cc0(unsigned long long* self, const void* text, unsigned long long length);  // 141270cc0
 
 extern "C" void* sub_14137bbd0(void* self, Struct_14137bbd0_q* q) {
     Struct_14137bbd0_p* p = (Struct_14137bbd0_p*)self;

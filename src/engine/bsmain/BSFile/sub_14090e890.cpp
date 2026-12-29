@@ -45,11 +45,11 @@ struct BSFile {
 
 extern "C" void FreeBlockAndNull(void* pp);  // 14010d6a0
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
-extern "C" long long ConsoleHotkey_ctor(void* a1, const char* a2, const char* a3, char a4);  // 14090cac0
-extern "C" void* ConsoleMacro_ctor(void* a1, const char* a2, const char* a3, unsigned char a4);  // 14090cc00
-extern "C" char* Console_HotkeyRecord_assign(void* a1, void* a2);  // 14090ce50
-extern "C" unsigned int BSTArray_AllocateEntry(void* a1);  // 14090d120
-extern "C" unsigned int BSTArray_AppendZeroedElement(void* a1);  // 14090d1a0
+extern "C" long long ConsoleHotkey_ctor(void* rec, const char* name, const char* alias, char flags);  // 14090cac0
+extern "C" void* ConsoleMacro_ctor(void* mem, const char* name, const char* fmt, unsigned char flag);  // 14090cc00
+extern "C" char* Console_HotkeyRecord_assign(void* dstData, void* srcData);  // 14090ce50
+extern "C" unsigned int BSTArray_AllocateEntry(void* array);  // 14090d120
+extern "C" unsigned int BSTArray_AppendZeroedElement(void* self);  // 14090d1a0
 extern "C" unsigned int FindIndexByNameCI(const char* String2);  // 14090d470
 extern "C" unsigned int FindEntryIndexByName(const char* String2);  // 14090d500
 extern "C" BSFile* BSFile_ctor_be730(BSFile* self, const char* name, int mode, unsigned long long a4, char a5);  // 140ebe730
@@ -57,8 +57,8 @@ extern "C" NiFile* BSFile_Close_beb50(BSFile* self);  // 140ebeb50
 extern "C" unsigned char BSFile_Open(BSFile* self, void*, char textMode);  // 140ebece0
 extern "C" unsigned int BSFile_GetLine(BSFile* self, void* buf, unsigned int size, unsigned short delim);  // 140ebf590
 extern "C" char* StripTrailingWhitespace(void* s);  // 140ce7730
-extern "C" void ConsoleMacros_Sort(void* a1, void* a2, unsigned int a3, unsigned int a4);  // 14090c150
-extern "C" void ConsoleHotkeys_Sort(void* a1, void* a2, unsigned int a3, unsigned int a4);  // 14090bc40
+extern "C" void ConsoleMacros_Sort(void* macros, void* compare, unsigned int first, unsigned int last);  // 14090c150
+extern "C" void ConsoleHotkeys_Sort(void* hotkeys, void* compare, unsigned int first, unsigned int last);  // 14090bc40
 
 extern "C" unsigned char DAT_1420ba958;
 extern "C" char* DAT_143256038;

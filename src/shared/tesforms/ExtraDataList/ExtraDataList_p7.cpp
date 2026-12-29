@@ -200,7 +200,7 @@ struct AutoLock_140163cf0 {
     }
 };
 }
-extern "C" void BaseExtraList_RemoveExtraByType(long long param_1, unsigned long long param_2);  // 14017f8b0
+extern "C" void BaseExtraList_RemoveExtraByType(long long self, unsigned long long type);  // 14017f8b0
 namespace {
 struct LockGuard_140172ad0 {
     char* p;

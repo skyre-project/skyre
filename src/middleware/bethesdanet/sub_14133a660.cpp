@@ -23,9 +23,9 @@ struct Guard {
 };
 }
 
-extern "C" void* sub_14133a660(void* a1, void* a2) {
+extern "C" void* sub_14133a660(void* a1, void* other /* src: GUESS (medium) */) {
     Guard g;
-    Struct_14133a660_v* v = (Struct_14133a660_v*)bnet_CallbackParams_ctor_34ba0(&g, a2);
+    Struct_14133a660_v* v = (Struct_14133a660_v*)bnet_CallbackParams_ctor_34ba0(&g, other);
     ProcessUserContentListRequest(((void**)v)[0], ((void**)v)[1], ((void**)v)[3], &v->unk20, str_FindBundlesAsync);
     void* result = ((void**)v)[2];
     if (result)

@@ -110,10 +110,10 @@ struct Struct_14109ab10_rcx_340 {
 static_assert(sizeof(Struct_14109ab10_rcx_340) == 0x18, "Struct_14109ab10_rcx_340 layout");
 }
 struct hkpRigidBody;
-extern "C" void hkVector4_setRotatedDir(__m128* a1, void* a2, void* a3);  // 140aa7180
-extern "C" void hkpRigidBody_setPosition_4ce90(hkpRigidBody* a1, void* a2);  // 140b4ce90
+extern "C" void hkVector4_setRotatedDir(__m128* result, void* columns, void* direction);  // 140aa7180
+extern "C" void hkpRigidBody_setPosition_4ce90(hkpRigidBody* entity, void* a2);  // 140b4ce90
 extern "C" unsigned long long hkpCharacterRigidBody_getRigidBody(char* a);  // 140b98910
-extern "C" long long hkpCharacterRigidBody_setLinearVelocity(char* a1, __m128* a2, float a3);  // 140b99710
+extern "C" long long hkpCharacterRigidBody_setLinearVelocity(char* self, __m128* velocity, float timestep);  // 140b99710
 extern "C" void bhkWorld_LockForWrite(char* a);  // 14104fce0
 extern "C" void bhkWorld_UnlockForWrite(char* a);  // 14104fd00
 extern "C" __m128 DAT_1417f3db0;
@@ -178,8 +178,8 @@ struct VirtualLockGuard {
 };
 
 }
-extern "C" void hkQuaternion_set(unsigned* param_1, float* param_2);  // 140aa4730
-extern "C" long long hkpCharacterRigidBody_setAngularVelocity(ahkpCharacterRigidBody* a1, __m128* a2);  // 140b997c0
+extern "C" void hkQuaternion_set(unsigned* self, float* rotation);  // 140aa4730
+extern "C" long long hkpCharacterRigidBody_setAngularVelocity(ahkpCharacterRigidBody* self_, __m128* a2);  // 140b997c0
 extern "C" __m128 DAT_1417ed6c0;
 extern "C" __m128 DAT_141864da0;
 extern "C" __m128 DAT_1418ea790;

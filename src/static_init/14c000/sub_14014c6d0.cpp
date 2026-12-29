@@ -3,16 +3,16 @@
 #include <stdint.h>
 #include <stddef.h>
 
-extern "C" long long* BSSimpleList_dtor_4c550(long long* a1);  // 14014c550
-extern "C" void** BGSKeywordForm_dtor_d8600(void** a1);  // 1401d8600
+extern "C" long long* BSSimpleList_dtor_4c550(long long* list);  // 14014c550
+extern "C" void** BGSKeywordForm_dtor_d8600(void** self);  // 1401d8600
 extern "C" void BaseFormComponent_dtor_d8f60(void** a);  // 1401d8f60
 extern "C" void* TESForm_dtor_e3350(void** self);  // 1401e3350
 extern "C" void TESCondition_dtor(void* list);  // 1404a6810
-extern "C" void TESCondition_ClearAllConditionItems(void** a1);  // 1404a6d90
+extern "C" void TESCondition_ClearAllConditionItems(void** self);  // 1404a6d90
 extern "C" void BSTArrayBase_dtor_e0ca0(void* a1);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* a1);  // 140ce0f30
-extern "C" float BSFixedString_Release(void* a1);  // 140eb1100
+extern "C" float BSFixedString_Release(void* str);  // 140eb1100
 extern "C" void operator_delete_sized(void* p, size_t size) noexcept;  // 1415a743c
 
 extern "C" char vtbl_1417df548[];

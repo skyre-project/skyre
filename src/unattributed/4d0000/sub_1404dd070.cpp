@@ -15,8 +15,8 @@ static_assert(sizeof(Struct_1404dd070_child) == 0x30, "Struct_1404dd070_child la
 
 // Opaque_1404dd070_childList: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1404dd070_childList;
-extern "C" bool sub_1404dd070(Struct_1404dd070* a1, void** a2);
-extern "C" unsigned AddUniqueRefToArray_dec50(void** a1, Struct_1404dd070* a2);  // 1404dec50
+extern "C" bool sub_1404dd070(Struct_1404dd070* record, void** ctx);
+extern "C" unsigned AddUniqueRefToArray_dec50(void** arrayRef, Struct_1404dd070* a2);  // 1404dec50
 extern "C" void* DAT_1431ecc58;
 
 extern "C" bool sub_1404dd070(Struct_1404dd070* record /* src: GUESS (medium) */, void** ctx /* src: GUESS (medium) */) {

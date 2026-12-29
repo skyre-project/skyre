@@ -79,7 +79,7 @@ static_assert(sizeof(Struct_1405ddae0_self) == 0x20, "Struct_1405ddae0_self layo
 }
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
-extern "C" unsigned int FindExplosionFunctor_call(char* a1, long long* a2);  // 1405dd770
+extern "C" unsigned int FindExplosionFunctor_call(char* list, long long* match);  // 1405dd770
 extern "C" char* DAT_143211948;
 extern "C" unsigned int DAT_14219e55c;
 namespace {

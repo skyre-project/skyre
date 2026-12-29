@@ -13,8 +13,8 @@
 extern "C" void hkpWorldObject_ctor_5dc00(hkpWorldObject* self, unsigned long long);  // 140b5dc00
 extern "C" char DAT_1419ebce8[];
 
-extern "C" hkpAabbPhantom* sub_140b51560(hkpAabbPhantom* self, u64 a2) {
-    hkpWorldObject_ctor_5dc00(self, a2);
+extern "C" hkpAabbPhantom* sub_140b51560(hkpAabbPhantom* self, u64 flags /* src: GUESS (low) */) {
+    hkpWorldObject_ctor_5dc00(self, flags);
     self->overlapListeners.capacityAndFlags = 0x80000000u;
     self->overlapListeners.data = 0;
     self->overlapListeners.size = 0;

@@ -52,7 +52,7 @@ struct IAllocatorFunctor;
 extern "C" char DAT_1417e16e8[];
 extern "C" char DAT_1417e1408[];
 
-extern "C" unsigned AsyncResult_Wait(char* a1);  // 14129c100
+extern "C" unsigned AsyncResult_Wait(char* result);  // 14129c100
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 140eb1040
 

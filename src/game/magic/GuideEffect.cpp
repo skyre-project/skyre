@@ -53,8 +53,8 @@ struct Struct_1405c7e80_target1 {
 static_assert(sizeof(Struct_1405c7e80_target1) == 0x60, "Struct_1405c7e80_target1 layout");
 }
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
-extern "C" void FindClosestTrackedRefToPlayer(char* a1, void* a2);  // 1405c82a0
-extern "C" unsigned* PlayerCharacter_QPlayerMarkerTrackingRef(char* a1, unsigned* a2);  // 14074cbb0
+extern "C" void FindClosestTrackedRefToPlayer(char* a1, void* best);  // 1405c82a0
+extern "C" unsigned* PlayerCharacter_QPlayerMarkerTrackingRef(char* self, unsigned* outValue);  // 14074cbb0
 extern "C" void SendHUDMessage_ShowHUDMessage(const char* text, void* ctx, bool dedupe);  // 140991a30
 extern "C" PlayerCharacter* DAT_143230778;
 extern "C" const char* DAT_1420abab0;
@@ -216,8 +216,8 @@ extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunc
 extern "C" bool BSPathing_BuildPath(void* self, char** movie, long** req);  // 1411b90f0
 extern "C" void* BSPathingSolution_ctor(char* self);  // 1411d7270
 extern "C" void BSPathingSolution_dtor(char* self);  // 1411d7300
-extern "C" int BSPathingSolution_FindPointOnPath(void* a1, float a2, float a3, bool a4, long long a5, long long a6, float a7);  // 1411d8c20
-extern "C" bool BSPathingSolution_FindTangentOnPath(char* a1, float a2, char* a3);  // 1411d8d80
+extern "C" int BSPathingSolution_FindPointOnPath(void* self, float sampleParam, float a3, bool a4, long long a5, long long a6, float a7);  // 1411d8c20
+extern "C" bool BSPathingSolution_FindTangentOnPath(char* self, float param, char* a3);  // 1411d8d80
 namespace {
 
 struct RefObj1 {

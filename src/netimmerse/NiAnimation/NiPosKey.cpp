@@ -10,12 +10,12 @@
 #include <windows.h>
 #include "global_names.h"  // global names
 #include <stdint.h>
-extern "C" void NiAnimationKey_LoadBinary(char* a1, NiStream* a2);
+extern "C" void NiAnimationKey_LoadBinary(char* self, NiStream* a2);
 extern "C" void ReadNiPoint3(char* dst, NiStream* ctx);
 struct NiStream;
 extern "C" int NiAnimationKey_SaveBinary(void* a, void* b);
 extern "C" void NiPoint3_SaveBinary(void* dst, NiStream* ctx);
-extern "C" bool FloatEqualsByPtr(float* a1, float* a2);
+extern "C" bool FloatEqualsByPtr(float* left, float* right);
 typedef void (*InterpFn)(float t, char* k0, char* k1, float* out);
 extern "C" InterpFn DAT_14331e070[];
 extern "C" char DAT_14331e190[];

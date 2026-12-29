@@ -33,7 +33,7 @@ extern "C" long long CheckEmailRequest_ctor(void* self, long long a, void* b);  
 extern "C" void bnet_DeleteObject_ede90(long long);  // 1412ede90
 extern "C" void* (*DAT_143356368)(unsigned int);
 
-extern "C" char* sub_141320bb0(char* a1, long long a2, char* a3) {
+extern "C" char* sub_141320bb0(char* a1, long long path /* src: GUESS (medium) */, char* a3) {
     bool t = bnet_Library_IsRunning();
     char* vt = *(char**)a3;
     if (!t) {
@@ -46,7 +46,7 @@ extern "C" char* sub_141320bb0(char* a1, long long a2, char* a3) {
     void* rb = (*(void* (**)(void*, void*))(vt + 0x18))(a3, &h15);
     void* alloc = g_bnet_ModDetails_dtor_pItem(0x23040);
     Slot s;
-    s.val = CheckEmailRequest_ctor(alloc, a2, rb);
+    s.val = CheckEmailRequest_ctor(alloc, path, rb);
     s.fn = bnet_DeleteObject_ede90;
     Struct_141320bb0_m* m = (Struct_141320bb0_m*)bnet_GetGlobalContext();
     bnet_Network_StartRequest(m->unk1A70, a1, &s);

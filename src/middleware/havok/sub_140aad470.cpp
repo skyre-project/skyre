@@ -12,7 +12,7 @@ struct Struct_140aad470_p {
 };
 static_assert(sizeof(Struct_140aad470_p) == 0x18, "Struct_140aad470_p layout");
 }
-extern "C" void* hkStringBuf_appendJoin(void* self, const char* a2, const char* a3, const char* a4, long long a5, long long a6, long long a7);  // 140aae040
+extern "C" void* hkStringBuf_appendJoin(void* self, const char* s0, const char* s1, const char* s2, long long s3, long long s4, long long s5);  // 140aae040
 
 extern "C" void* sub_140aad470(Struct_140aad470_p* a1, long long s0 /* name src: FO4_PDB */, long long s1 /* name src: FO4_PDB */, long long s2 /* name src: FO4_PDB */, long long s3 /* name src: FO4_PDB */, long long s4 /* name src: FO4_PDB */, long long s5 /* name src: FO4_PDB */) {
     Struct_140aad470_p* p = a1;

@@ -22,9 +22,9 @@ struct CleanupGuard {
 };
 }
 
-extern "C" __int64* sub_1413ab050(Struct_1413ab050_self* self, __int64* out, char* a3, unsigned long long a4) {
+extern "C" __int64* sub_1413ab050(Struct_1413ab050_self* self, __int64* out, char* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     CleanupGuard g;
-    __int64* v = bnet_std_Functional_ctor_a7090(&g, &self->unk08, a3, a4);
+    __int64* v = bnet_std_Functional_ctor_a7090(&g, &self->unk08, buffer, room);
     out[0] = v[0];
     out[1] = v[1];
     v[0] = 0;

@@ -2,10 +2,10 @@
 // sub_140145990 -- AlchemyItem::~AlchemyItem()
 #include "types/AlchemyItem.h"
 
-extern "C" void MagicItem_dtor_500c0(char* a1);  // 1401500c0
-extern "C" void EnchantmentItem_ClearData_51700(char* param_1);  // 140151700
+extern "C" void MagicItem_dtor_500c0(char* self);  // 1401500c0
+extern "C" void EnchantmentItem_ClearData_51700(char* self);  // 140151700
 extern "C" void* BGSDestructibleObjectForm_dtor_d26f0(void** self);  // 1401d26f0
-extern "C" void** BGSMessageIcon_dtor_d91a0(void** a1);  // 1401d91a0
+extern "C" void** BGSMessageIcon_dtor_d91a0(void** self);  // 1401d91a0
 extern "C" void BaseFormComponent_dtor_db6d0(void** a);  // 1401db6d0
 extern "C" void TESForm_ClearData();  // 1401e36b0
 extern "C" void BGSModelMaterialSwap_dtor(void** self);  // 1401ecd30

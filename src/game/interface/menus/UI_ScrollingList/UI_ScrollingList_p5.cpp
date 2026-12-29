@@ -72,7 +72,7 @@ static_assert(sizeof(Struct_14161b0c0_child) == 0x58, "Struct_14161b0c0_child la
 }
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 extern "C" void UI_element_SetVisible(char* a, unsigned char b);  // 1415e7770
-extern "C" char AnimatedFloat_Update(char* p, float a2);  // 1415ed0f0
+extern "C" char AnimatedFloat_Update(char* p, float dt);  // 1415ed0f0
 extern "C" void UI_listEntry_MoveCenterTo(void* a, float x, float y);  // 141622d50
 extern "C" char vtbl_141b59b80[];
 namespace {

@@ -132,7 +132,7 @@ typedef unsigned long long u64;
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);
 extern "C" void** BSAutoLock_BSSpinLock_ctor(void** guard, volatile unsigned long* lock);
-extern "C" char ScatterTable_Insert_f5080(clib::BSTScatterTableBody* a1, unsigned* a2, unsigned long long* a3);
+extern "C" char ScatterTable_Insert_f5080(clib::BSTScatterTableBody* self, unsigned* key, unsigned long long* value);
 extern "C" char BSTScatterTable_BSFixedString_u64_InsertOrAssign_f5210(char* map, u64* key, u64* val, void* unused);
 extern "C" void BSTArray_Destroy_f5680(char* self);
 extern "C" bool HashMap_Find(char* self, unsigned long long* key, unsigned long long* out);

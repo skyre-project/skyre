@@ -24,7 +24,7 @@ struct VObj;
 }
 extern "C" void CombatObject_Save(BGSSaveGameBuffer* stream, void* obj);  // 140854fa0
 extern "C" void CombatPathingGoalPolicyFindTargetLocation_SaveGame(void* a, void* b);  // 14085d1f0
-extern "C" void CombatPathingSearchPolicyStandard_SaveGame(void* a1, BGSSaveGameBuffer* a2);  // 1408e44b0
+extern "C" void CombatPathingSearchPolicyStandard_SaveGame(void* self, BGSSaveGameBuffer* buf);  // 1408e44b0
 
 // sub_140895270  name: CombatPathingRequestGeneric<CombatPathingGoalPolicyFlank,CombatPathingSearchPolicyFlank>::SaveGame  // src: LE_MAP (?SaveGame@?$CombatPathingRequestGeneric@VCombatPathingGoalPolicyFlank@@VCombatPathingSearchPolicyFlank@@@@UBEXPAVBGSSaveGameBuffer@@@Z, matched by vtable slot 0xb of ?$CombatPathingRequestGeneric@VCombatPathingGoalPolicyFlank@@VCombatPathingSearchPolicyFlank@@)
 // sub_140895270: serializes base class and member sub-objects to stream

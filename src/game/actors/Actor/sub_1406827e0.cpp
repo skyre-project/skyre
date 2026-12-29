@@ -41,7 +41,7 @@ extern "C" unsigned DAT_14219e55c;
 extern "C" char* DAT_14219e570;
 
 extern "C" void ExtraDataList_AddToPlayerCrimeList(char* list, void* item, float time);  // 140161c50
-extern "C" unsigned* BSPointerHandleManager_GetHandle(unsigned* param_1, TESObjectREFR* param_2);  // 14017e4b0
+extern "C" unsigned* BSPointerHandleManager_GetHandle(unsigned* outHandle, TESObjectREFR* ref);  // 14017e4b0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
 extern "C" unsigned* BSPointerHandleManagerInterface_GetHandle(unsigned* out, TESObjectREFR* obj);  // 140240f50
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
@@ -54,7 +54,7 @@ extern "C" TESFaction* Actor_GetCrimeTrackingFaction(TESObjectREFR* self);  // 1
 extern "C" void Actor_SetAngryAtPlayer(Actor* self, unsigned char on);  // 1406864b0
 extern "C" void Actor_AddFactionMinorCrime(long long self, unsigned a2);  // 14069c810
 extern "C" void ProcessLists_AlertWitnesses(char* self, Ctx* ctx);  // 1406b8570
-extern "C" unsigned long long AIProcess_EnterCombat(long long p1, long long p2, Actor* p3, long long p4);  // 1406f5520
+extern "C" unsigned long long AIProcess_EnterCombat(long long self, long long actor, Actor* target, long long p4);  // 1406f5520
 extern "C" void AIProcess_CallforHelp(char* self, TESObjectREFR* actor, char* ev);  // 1406f5820
 extern "C" void AIProcess_SetCrimeReaction(char* a, char* b);  // 140701320
 extern "C" void AIProcess_SetMiddleHigh_PickPocketed(char* a, unsigned char b);  // 140720420

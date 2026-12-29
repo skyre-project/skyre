@@ -24,7 +24,7 @@ extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
 extern "C" void TESFile_GetChunkData(TESFile* a, void* b);  // 1401cdf30
 extern "C" bool TESFile_QDelocalized(void* a);  // 1401ce650
 extern "C" LocalizedStringTable* BGSLocalizedStrings_GetOrCreateStringTable(void* map, void* name, const char* ext, unsigned char cache);  // 1402102a0
-extern "C" void StringFileInfo_ResolveID(LocalizedStringTable* a1, int a2, void* a3);  // 140211cf0
+extern "C" void StringFileInfo_ResolveID(LocalizedStringTable* self, int a2, void* outStr);  // 140211cf0
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(void* out, unsigned long long size, unsigned long long align);  // 140cddf40
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(void* pp);  // 140cddfd0
 extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb0f90

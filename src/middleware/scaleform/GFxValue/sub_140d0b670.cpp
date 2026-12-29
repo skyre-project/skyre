@@ -12,7 +12,7 @@ struct Struct_140d0b670_a1 {
 static_assert(sizeof(Struct_140d0b670_a1) == 0x10, "Struct_140d0b670_a1 layout");
 }
 
-extern "C" void GASFunctionRefBase_ForEachChild_GC_15c20(void* a1, void* a2);  // 140d15c20
+extern "C" void GASFunctionRefBase_ForEachChild_GC_15c20(void* pair, void* ctx);  // 140d15c20
 
 namespace {
 struct GCNode {
@@ -38,10 +38,10 @@ __forceinline bool TestBit27(uint32_t v) {
 }
 }  // namespace
 
-extern "C" void sub_140d0b670(Struct_140d0b670_a1* a1, GCContext* a2) {
+extern "C" void sub_140d0b670(Struct_140d0b670_a1* a1, GCContext* collector /* src: GUESS (low) */) {
     uint8_t t = *(uint8_t*)a1;
     if (t == 8) {
-        GASFunctionRefBase_ForEachChild_GC_15c20(&a1->unk08, a2);
+        GASFunctionRefBase_ForEachChild_GC_15c20(&a1->unk08, collector);
         return;
     }
     GCNode* node;
@@ -64,10 +64,10 @@ extern "C" void sub_140d0b670(Struct_140d0b670_a1* a1, GCContext* a2) {
         if (TestBit27(newRc)) {
             node->prev->next = node->next;
             node->next->prev = node->prev;
-            node->prev = a2->list->head->prev;
-            node->next = a2->list->head;
-            a2->list->head->prev = node;
-            a2->list->head = node;
+            node->prev = collector->list->head->prev;
+            node->next = collector->list->head;
+            collector->list->head->prev = node;
+            collector->list->head = node;
         }
     }
 }

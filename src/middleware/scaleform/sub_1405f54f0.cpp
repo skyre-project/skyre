@@ -20,32 +20,33 @@ struct Struct_1405f54f0_a1 {
 };
 static_assert(sizeof(Struct_1405f54f0_a1) == 0x10, "Struct_1405f54f0_a1 layout");
 }
-extern "C" void BNETRequester_QueueRequestResponse(long long p1, unsigned p2, unsigned char* p3, unsigned p4);  // 1405f6f50
+extern "C" void BNETRequester_QueueRequestResponse(long long p1, unsigned requestCode, unsigned char* srcName, unsigned p4);  // 1405f6f50
 extern "C" void BNETRequestList_Add(char* self, unsigned id, void* a, void* b);  // 1405f7140
 extern "C" void* BSWin32SystemUtility_func(void);  // 141598ef0
-extern "C" long long BSPlatform_BSBethesdaPlatform_Mods_Purchase(void* p1, void* p2, void* p3, void* p4);  // 141254890
-extern "C" void BNETRequester_OnRequestDone(int a1, void* a2);  // 1405f9ea0
+extern "C" long long BSPlatform_BSBethesdaPlatform_Mods_Purchase(void* self, void* p2, void* p3, void* p4);  // 141254890
+extern "C" void BNETRequester_OnRequestDone(int a1, void* key);  // 1405f9ea0
 extern "C" char DAT_1418efac8[];
 extern "C" char DAT_141b58020[];
 extern "C" void* DAT_1431e0138;
 
-extern "C" unsigned long long sub_1405f54f0(Struct_1405f54f0_a1* self /* src: GUESS (medium) */, unsigned a2, Struct_1405869a0* a3, long long a4) {
-    unsigned char* t = (unsigned char*)a3->unk18;
-    unsigned char* v4 = t ? t : (unsigned char*)str_Empty_19;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" unsigned long long sub_1405f54f0(Struct_1405f54f0_a1* self /* src: GUESS (medium) */, unsigned requestCode /* src: GUESS (medium) */, Struct_1405869a0* key /* src: GUESS (low) */, long long a4) {
+    unsigned char* t = (unsigned char*)key->unk18;
+    unsigned char* srcName = t ? t : (unsigned char*)str_Empty_19;
     if (*(char*)&((Struct_140573d00_ret*)(BSWin32SystemUtility_func()))->unk11F) {
         void* callbackStorage[8];
         callbackStorage[0] = std_Func_impl_no_alloc_void_cdecl_BSPlatform_BNetResult_unsigned_int64_void_BSPlatform_BNetResult_unsigned_int;
         callbackStorage[1] = (void*)BNETRequester_OnRequestDone;
         callbackStorage[7] = callbackStorage;
-        long long result = BSPlatform_BSBethesdaPlatform_Mods_Purchase(g_pBSPlatform_BSBethesdaPlatform, a3, (void*)a4, callbackStorage);
+        long long result = BSPlatform_BSBethesdaPlatform_Mods_Purchase(g_pBSPlatform_BSBethesdaPlatform, key, (void*)a4, callbackStorage);
         if (result == -1) {
-            BNETRequester_QueueRequestResponse((long long)self, a2, v4, 2);
+            BNETRequester_QueueRequestResponse((long long)self, requestCode, srcName, 2);
         } else {
-            BNETRequestList_Add((char*)&self->unk08, a2, v4, (void*)result);
+            BNETRequestList_Add((char*)&self->unk08, requestCode, srcName, (void*)result);
         }
         return result;
     } else {
-        BNETRequester_QueueRequestResponse((long long)self, a2, v4, 0x30);
+        BNETRequester_QueueRequestResponse((long long)self, requestCode, srcName, 0x30);
         return 0xFFFFFFFFFFFFFFFFull;
     }
 }

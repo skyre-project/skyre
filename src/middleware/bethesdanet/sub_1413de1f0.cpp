@@ -90,11 +90,11 @@ extern "C" bool bnet_Logger_IsMuted(unsigned int a, unsigned int b);  // 14128c3
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 extern "C" unsigned long long wcslen16(const unsigned short* s);  // 14128ebf0
 extern "C" unsigned long long bnet_GetGlobalContext();  // 1412fc5f0
-extern "C" void* bnet_FindClientCertificate(char* a1, long long* a2);  // 1412fc620
+extern "C" void* bnet_FindClientCertificate(char* self, long long* error);  // 1412fc620
 extern "C" void* bnet_GetLibrarySettings(void);  // 1412fc810
 extern "C" void sub_1412fd790(char* a, char* b);
 extern "C" bool sub_1412fe130(char* a);
-extern "C" void FixedString_Append_dde60(long long* a1, const unsigned short* a2, unsigned long long a3);  // 1413dde60
+extern "C" void FixedString_Append_dde60(long long* self, const unsigned short* text, unsigned long long length);  // 1413dde60
 extern "C" long long bnet_ErrorFromLastWindowsError(void);  // 1413e2fc0
 
 extern "C" __declspec(dllimport) void* __stdcall WinHttpOpenRequest(
@@ -158,6 +158,7 @@ struct HeaderFixedWString {
 };
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_1413de1f0(
     Struct_1413de1f0_a1* a1,
     Struct_1413de1f0_a2* a2,
@@ -181,11 +182,11 @@ extern "C" long long sub_1413de1f0(
     }
 
     if (a2->unk10 && !a1->unk21F98) {
-        char* v14 = (char*)bnet_GetLibrarySettings();
-        if (sub_1412fe130(v14)) {
+        char* librarySettings = (char*)bnet_GetLibrarySettings();
+        if (sub_1412fe130(librarySettings)) {
             long long certErr = 0;
-            Struct_1413de1f0_v15* v15 = (Struct_1413de1f0_v15*)bnet_GetGlobalContext();
-            void* certCtx = bnet_FindClientCertificate(v15->unk1A70, &certErr);
+            Struct_1413de1f0_v15* globalContext = (Struct_1413de1f0_v15*)bnet_GetGlobalContext();
+            void* certCtx = bnet_FindClientCertificate(globalContext->unk1A70, &certErr);
             void* curHandle = *a5;
             if (!certCtx) {
                 if (curHandle) {

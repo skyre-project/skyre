@@ -61,7 +61,7 @@ extern "C" void** DAT_1420bce08;
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
 extern "C" unsigned long long sub_1411111b0(char* a);
-extern "C" void hkAlgorithm_quickSortRecursive_111e0(char* a1, int a2, int a3, unsigned char a4);  // 1411111e0
+extern "C" void hkAlgorithm_quickSortRecursive_111e0(char* records, int first, int last, unsigned char compare);  // 1411111e0
 extern "C" void hkAlgorithm_quickSortRecursive_141112f0(char* a1, int a2, int a3, unsigned char a4);  // 1411112f0
 
 extern "C" void sub_14110e160(Struct_14110e160_a1* a1) {

@@ -2,9 +2,9 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140c6fe10: flag-driven predicate over a1 (flags 0x10 / 0x20 / switch on kind).
 #include <stdint.h>
-extern "C" unsigned int hkDataObject_Value_getType(long long* a1);  // 140c5acb0
-extern "C" char* hkDataObject_Value_asArray(char* a1, char* a2);  // 140c5ac30
-extern "C" char* hkDataObject_Value_asObject(char** a1, char* a2);  // 140c5ac60
+extern "C" unsigned int hkDataObject_Value_getType(long long* self);  // 140c5acb0
+extern "C" char* hkDataObject_Value_asArray(char* a1, char* array);  // 140c5ac30
+extern "C" char* hkDataObject_Value_asObject(char** self, char* a2);  // 140c5ac60
 extern "C" void hkRefPtr_Release(char* a);  // 140c5aa10
 extern "C" void hkDataArray_dtor(char* a);  // 140c5b120
 extern "C" unsigned int hkDataObject_isNull(char* a);  // 140c5ae30

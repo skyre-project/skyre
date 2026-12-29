@@ -20,10 +20,10 @@ struct Guard {
 };
 }
 // move-out helper: takes the pair at self+8 into *dst, zeroing the source, then runs the guard cleanup
-extern "C" void** sub_1412d3040(Struct_1412d3040_a1* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, void** a3, unsigned long long a4) {
+extern "C" void** sub_1412d3040(Struct_1412d3040_a1* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, void** buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     Guard g;
     void* in = self->unk08;
-    void** r = bnet_std_Functional_ctor_d0b40(&g, &in, a3, a4);
+    void** r = bnet_std_Functional_ctor_d0b40(&g, &in, buffer, room);
     out[0] = r[0];
     out[1] = r[1];
     r[0] = 0;

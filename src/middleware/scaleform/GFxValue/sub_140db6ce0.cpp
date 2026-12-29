@@ -10,10 +10,11 @@ extern "C" double GASValue_ToNumber(Val* v, char* env);  // 140d0e090
 extern "C" double crt_sin(double x);  // 1415a9a4a
 extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140db6ce0(GASFnCall* self /* src: GUESS (medium) */) {
     char* v2 = GASFnCall_Arg((char*)self, 0);
-    double v3 = GASValue_ToNumber((Val*)v2, (char*)self->Env);
-    double sine = crt_sin(v3);
+    double angle = GASValue_ToNumber((Val*)v2, (char*)self->Env);
+    double sine = crt_sin(angle);
     GASValue* resultValue = self->Result;
     if (resultValue->T >= 5u)
         GASValue_DropRefs((unsigned char*)resultValue);

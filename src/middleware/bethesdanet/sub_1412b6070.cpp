@@ -540,7 +540,7 @@ static_assert(sizeof(Struct_1412b6070_entry) == 0x18, "Struct_1412b6070_entry la
 extern "C" __declspec(thread) int boot_tls2a08;
 
 extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned long long key);  // 140ce2570
-extern "C" char ErrorTextTable_SetText_b73f0(char* a1, int* a2, unsigned long long* a3);  // 1412b73f0
+extern "C" char ErrorTextTable_SetText_b73f0(char* self, int* code, unsigned long long* text);  // 1412b73f0
 extern "C" const char* BNetErrorCodeToString(long long key);  // 141326980
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
@@ -554,8 +554,9 @@ extern "C" char DAT_143354438[];
 extern "C" int DAT_143355c58;
 extern "C" char DAT_1420d5dc0[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" const char* sub_1412b6070(int a1) {
-    long long v2 = a1;
+    long long code = a1;
     int epoch = boot_tls2a08;
 
     if (BSPlatform_GetErrorDescription_table_guard > epoch) {
@@ -925,22 +926,22 @@ extern "C" const char* sub_1412b6070(int a1) {
     }
 
     unsigned int hash;
-    BSCRC32_CRC_4Bytes(&hash, v2);
+    BSCRC32_CRC_4Bytes(&hash, code);
 
     char* table = (char*)((Struct_1412b6070_DAT_143354438*)BSPlatform_GetErrorDescription_map)->unk1818;
     if (!table)
-        return BNetErrorCodeToString(v2);
+        return BNetErrorCodeToString(code);
 
     unsigned int mask = ((Struct_1412b6070_DAT_143354438*)BSPlatform_GetErrorDescription_map)->unk04 - 1;
     Struct_1412b6070_entry* entry = (Struct_1412b6070_entry*)(table + 0x18ULL * (hash & mask));
     if (!entry->unk10)
-        return BNetErrorCodeToString(v2);
+        return BNetErrorCodeToString(code);
 
     void* sentinel = ((Struct_1412b6070_DAT_143354438*)BSPlatform_GetErrorDescription_map)->unk10;
-    while (entry->unk00 != (int)v2) {
+    while (entry->unk00 != (int)code) {
         entry = (Struct_1412b6070_entry*)entry->unk10;
         if (entry == sentinel)
-            return BNetErrorCodeToString(v2);
+            return BNetErrorCodeToString(code);
     }
     return entry->unk08;
 }

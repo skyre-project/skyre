@@ -51,9 +51,9 @@ struct BSStr {
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
 extern "C" int EffectItem_GetDuration(void* a);  // 140148960
 extern "C" unsigned char EffectItem_IsHostile(char* a);  // 1401489c0
-extern "C" void* BSString_Append_497e0(void* param_1_, const char* param_2);  // 1401497e0
+extern "C" void* BSString_Append_497e0(void* param_1_, const char* src);  // 1401497e0
 extern "C" unsigned int BSString_GetLength_49ae0(void* self);  // 140149ae0
-extern "C" void TESDescription_GetDescriptionFormatted(void* a1, void* a2, void* a3, void* a4, void* a5, int a6);  // 1401e1530
+extern "C" void TESDescription_GetDescriptionFormatted(void* self, void* a2, void* a3, void* a4, void* a5, int a6);  // 1401e1530
 extern "C" const char* TESForm_GetFullName(TESForm* form);  // 1401e8460
 extern "C" unsigned* TESObjectREFR_GetHandle_f60c0(char* src, unsigned* out);  // 1402f60c0
 extern "C" char* ActiveEffect_QEffectSetting(char* a);  // 1405bb090
@@ -61,7 +61,7 @@ extern "C" void ItemCardUpdater_BuildEffectsString(void* a1, void* a2, void* a3)
 extern "C" void ItemCard_ExpandSurvivalTags(void* a1);  // 140949980
 extern "C" void BSTScatterTable_InsertOrAssign_54e70(void* self, void* key, void* val, void* out);  // 140954e70
 extern "C" void BSTScatterTable_Insert_55010(void* self, void* key, void* val, void* out);  // 140955010
-extern "C" MagicItemData* MagicItemData_Create(void* a1, SpellItem* a2, void* a3);  // 1409567f0
+extern "C" MagicItemData* MagicItemData_Create(void* owner, SpellItem* a2, void* a3);  // 1409567f0
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
 extern "C" bool GFxValue_ObjectInterface_SetMember(void** self, char* slot2, void* key, void* arg, char resolve);  // 140cf8350

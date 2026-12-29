@@ -63,16 +63,16 @@ extern "C" void BSTArrayBase_dtor_e0ca0(void* a);  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0
 extern "C" float BSFixedString_Release(void* self);  // 140eb1100
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0
-extern "C" void* BSScript_Variable_FromArray(char* a1, void** a2);  // 141490a30
+extern "C" void* BSScript_Variable_FromArray(char* self, void** src);  // 141490a30
 extern "C" void BSScript_Variable_Cleanup(Variant* v);  // 141491a00
 extern "C" void BSScript_Variable_Assign(unsigned long long* dst, unsigned long long* src);  // 141491b00
 extern "C" void BSScript_ObjectTypeInfo_dtor(char* self);  // 141491e00
-extern "C" void* BSScript_ObjectTypeInfo_GetProperty(void* a1, void* a2, void** a3, char a4);  // 141492270
-extern "C" void BSScript_SimpleValue_dtor(long long a1);  // 141497120
-extern "C" char BSScript_BoundScript_SimpleValue_AsArray(unsigned short* a1, char* a2);  // 141497700
-extern "C" void BSScript_Array_dtor(long long a1);  // 14149bce0
+extern "C" void* BSScript_ObjectTypeInfo_GetProperty(void* self, void* visited, void** a3, char deferred);  // 141492270
+extern "C" void BSScript_SimpleValue_dtor(long long self);  // 141497120
+extern "C" char BSScript_BoundScript_SimpleValue_AsArray(unsigned short* self, char* dstArray);  // 141497700
+extern "C" void BSScript_Array_dtor(long long self);  // 14149bce0
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
-extern "C" bool SkyrimScript_ConvertPropertyFunctor_ConvertSimpleValueToVar(PropertyBindContext* a1, void* a2, uint64_t a3, void** a4, bool a5, Variant* a6);  // 1409c0dc0
+extern "C" bool SkyrimScript_ConvertPropertyFunctor_ConvertSimpleValueToVar(PropertyBindContext* context, void* value, uint64_t type, void** property, bool isElement, Variant* result);  // 1409c0dc0
 extern "C" void BSTScatterTable_Insert_bf8f0(void* a1, void** a2, Variant* a3, void* a4);  // 1409bf8f0
 
 extern "C" MemoryManager DAT_14369a810;

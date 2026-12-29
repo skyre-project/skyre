@@ -6,9 +6,9 @@
 #include "global_names.h"  // global names
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" void sub_140d82030(Struct_140d81970* self /* src: GUESS (medium) */, unsigned long long a2, unsigned long long a3) {
+extern "C" void sub_140d82030(Struct_140d81970* self /* src: GUESS (medium) */, unsigned long long heapOwner /* src: GUESS (low) */, unsigned long long capacity /* src: GUESS (low) */) {
     unsigned long long unk00 = self->unk00;
-    if (a3 == 0) {
+    if (capacity == 0) {
         if (unk00) {
             void* mm = GMemory_pGlobalHeap;
             ((GMemoryHeap*)mm)->vtbl->Free((GMemoryHeap*)mm, (void*)(unk00));
@@ -19,7 +19,7 @@ extern "C" void sub_140d82030(Struct_140d81970* self /* src: GUESS (medium) */, 
         self->unk10 = 0;
         return;
     }
-    unsigned long long unk10 = (a3 + 3) & ~3ULL;
+    unsigned long long unk10 = (capacity + 3) & ~3ULL;
     unsigned long long byteCount = 8 * unk10;
     if (unk00) {
         void* mm = GMemory_pGlobalHeap;
@@ -29,6 +29,6 @@ extern "C" void sub_140d82030(Struct_140d81970* self /* src: GUESS (medium) */, 
     }
     int allocInfo = 0x108;
     void* mm = GMemory_pGlobalHeap;
-    self->unk00 = (unsigned long long)((GMemoryHeap*)mm)->vtbl->AllocAutoHeap_E((GMemoryHeap*)mm, (const void*)a2, byteCount, &allocInfo);
+    self->unk00 = (unsigned long long)((GMemoryHeap*)mm)->vtbl->AllocAutoHeap_E((GMemoryHeap*)mm, (const void*)heapOwner, byteCount, &allocInfo);
     self->unk10 = unk10;
 }

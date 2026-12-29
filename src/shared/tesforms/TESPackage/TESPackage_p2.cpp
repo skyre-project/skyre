@@ -207,11 +207,11 @@ extern "C" void* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" void* TESForm_GetFile(TESForm* form, int n);  // 1401e5ae0
 extern "C" unsigned int TESForm_SetInitialized(char* a, char* b);  // 1401e60b0
 extern "C" void TESForm_AddCompileIndex(unsigned* hdr, long long ctx);  // 1401e6d00
-extern "C" void TESPackage_CalculateProcedureType(long long* param_1, long long param_2);  // 14049c530
-extern "C" void PackageEventAction_InitItem(unsigned* a1, TESForm* a2);  // 1404a24d0
-extern "C" void PackageLocation_SetLocType(PackageLocation* a1, unsigned int a2);  // 1404a3490
-extern "C" void PackageTarget_SetTargType(void* a1, unsigned int a2);  // 1404a5bd0
-extern "C" void PackageTarget_InitItem(char* a1, TESForm* a2);  // 1404a5ec0
+extern "C" void TESPackage_CalculateProcedureType(long long* self, long long apLinkedRef);  // 14049c530
+extern "C" void PackageEventAction_InitItem(unsigned* self, TESForm* form);  // 1404a24d0
+extern "C" void PackageLocation_SetLocType(PackageLocation* self, unsigned int type);  // 1404a3490
+extern "C" void PackageTarget_SetTargType(void* self, unsigned int typeTag);  // 1404a5bd0
+extern "C" void PackageTarget_InitItem(char* self, TESForm* form);  // 1404a5ec0
 extern "C" char desc_1420db9f8[];
 extern "C" char desc_1420de3a8[];
 extern "C" __declspec(thread) int unk_tls774;

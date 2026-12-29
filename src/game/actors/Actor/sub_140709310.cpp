@@ -118,43 +118,43 @@ extern "C" char DAT_14331c458[];
 extern "C" char DAT_14331c45c[];
 extern "C" char DAT_14331c460[];
 
-extern "C" char FleePackage_UpdateAvoidedRefList(char* a1, Actor* a2);  // 1407ba500
+extern "C" char FleePackage_UpdateAvoidedRefList(char* self, Actor* a2);  // 1407ba500
 extern "C" bool ActorState_DoGetMoveModeBits(char* a, unsigned b);  // 1406e1530
-extern "C" unsigned* PackageTarget_GetTargReference(char* a1, unsigned* a2);  // 1404a6610
+extern "C" unsigned* PackageTarget_GetTargReference(char* self, unsigned* out);  // 1404a6610
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
-extern "C" bool FleePackage_ShouldShutDown(Struct_1407ba6b0* a1);
+extern "C" bool FleePackage_ShouldShutDown(Struct_1407ba6b0* self);
 extern "C" unsigned* CreateRefHandle(unsigned* out, TESObjectREFR* ref);  // 14017e640
-extern "C" unsigned* FleePackage_GetClosestAvoidedRef(char* a1, unsigned* a2, unsigned* a3);  // 1407ba7e0
+extern "C" unsigned* FleePackage_GetClosestAvoidedRef(char* self, unsigned* outHandle, unsigned* a3);  // 1407ba7e0
 extern "C" unsigned int PackageTarget_GetTargValue(char* a);  // 1404a5ba0
 extern "C" long long TESPackage_GetLocationRadius(char* self, Actor* a2);  // 14049a4b0
 extern "C" bool PlayerCharacter_IsImportantConversationRunning(char* a);  // 140756930
-extern "C" unsigned char AIProcess_ProcessGreet_f45c0(AIProcess* p1, Actor* p2, unsigned p3, unsigned p4, char* p5, Opaque_1406f45c0_ctx* p6, unsigned char p7, unsigned char p8, unsigned char p9, unsigned char p10);
+extern "C" unsigned char AIProcess_ProcessGreet_f45c0(AIProcess* self, Actor* actor, unsigned p3, unsigned p4, char* form, Opaque_1406f45c0_ctx* p6, unsigned char p7, unsigned char p8, unsigned char p9, unsigned char p10);
 extern "C" float GetRandomFloatInRange(float a, float b);  // 14041fa20
 extern "C" bool Actor_DidPathingFail(char* self);  // 1406a69e0
-extern "C" unsigned char Actor_IsWaitingOnPath(Actor* a1);  // 1406a6960
-extern "C" unsigned int FleePackage_SetRefFleeTo(char* a1, long long a2);  // 1407bad70
-extern "C" long long FleePackage_SetTeleportDoor(char* a1, long long a2);  // 1407bb140
+extern "C" unsigned char Actor_IsWaitingOnPath(Actor* self);  // 1406a6960
+extern "C" unsigned int FleePackage_SetRefFleeTo(char* self, long long refr);  // 1407bad70
+extern "C" long long FleePackage_SetTeleportDoor(char* self, long long ref);  // 1407bb140
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
 extern "C" void* Pathing_MakePathingLocation_d71a0(void* self, void* out, Actor* key);  // 1404d71a0
 extern "C" void* BSPathingLocation_assign(void* self, const void* src);  // 1411b6ae0
 extern "C" void BSPathingLocation_dtor_b6ab0(void* self);  // 1411b6ab0
-extern "C" char* FleePackage_CreateAvoidNodeArray(char* a1);  // 1407bb190
+extern "C" char* FleePackage_CreateAvoidNodeArray(char* self);  // 1407bb190
 extern "C" void BSTArray_dtor_6cf60(char* self);  // 14046cf60
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 extern "C" void BSPathingRequest_SetActorAvoidanceParametersAllActors(char* a);  // 1411cbeb0
 extern "C" bool Actor_SetPathfindingGoal_a56b0(Actor* self, char** p);  // 1406a56b0
 extern "C" unsigned char Actor_SetPathfindingFlee(Actor* a, char** b);  // 1406a5b00
 extern "C" bool Actor_CanMove(Actor* self);  // 1406878c0
-extern "C" bool FleePackage_FindTeleportDoor(char* self, TESObjectREFR* a2, char* a3);  // 1407ba3f0
-extern "C" bool Actor_IsPathValid(Actor* a1);  // 1406a6920
+extern "C" bool FleePackage_FindTeleportDoor(char* self, TESObjectREFR* ref, char* a3);  // 1407ba3f0
+extern "C" bool Actor_IsPathValid(Actor* self);  // 1406a6920
 extern "C" char** Actor_QMovementControllerNPC(char* a);  // 1406a51b0
-extern "C" bool Actor_IsPathingComplete(Actor* a1);  // 1406a6940
+extern "C" bool Actor_IsPathingComplete(Actor* self);  // 1406a6940
 extern "C" int PackageLocation_GetLocType(char* a);  // 1404a3480
 extern "C" void PackageLocation_GetCell(char* a);  // 1404a35f0
 extern "C" unsigned* AIProcess_GetGenericLocation(char* a, unsigned* b);  // 1406ea950
 extern "C" char* TESObjectREFR_GetTeleport(char* a);  // 140301090
-extern "C" int ResolveHandleToBaseRef(unsigned* a1, void* a2);  // 140191aa0
-extern "C" void* Pathing_MakePathingLocation_d7630(void* a1, void* a2, void* a3);  // 1404d7630
+extern "C" int ResolveHandleToBaseRef(unsigned* entry, void* outRef);  // 140191aa0
+extern "C" void* Pathing_MakePathingLocation_d7630(void* self, void* outHandle, void* pos);  // 1404d7630
 extern "C" void* BSPathingRequest_SetDestination(char* self, const void* a2);  // 14071f990
 extern "C" unsigned char Actor_SetPathfindingGoal_a57e0(Actor* self, void* a, TESObjectCELL* b, TESWorldSpace* c, float d, Opaque_1406a57e0_e* e);
 

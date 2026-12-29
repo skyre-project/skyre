@@ -6,7 +6,7 @@
 #include <windows.h>
 #include "global_names.h"  // global names
 extern "C" long long I_bottomBar_UpdateLayout(void* self);  // 1415e4ea0
-extern "C" void I_bottomBar_ResetButtonComponentModes(UI_bottomBar* a1);  // 1415e4f90
+extern "C" void I_bottomBar_ResetButtonComponentModes(UI_bottomBar* self);  // 1415e4f90
 extern "C" char DAT_141b59790[];
 extern "C" char DAT_141b5aaf0[];
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);

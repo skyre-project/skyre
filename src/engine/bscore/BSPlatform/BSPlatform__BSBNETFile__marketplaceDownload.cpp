@@ -92,8 +92,8 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memory
 extern "C" Storage* BSSystemFileStorage_ctor(Storage* self, void* a2, unsigned mode, unsigned a4);  // 140ec3260
 extern "C" unsigned char BSSystemFileStorage_IsGood(char* a);  // 140ec3320
 extern "C" void std_shared_ptr_dtor_84e80(void** self);  // 141284e80
-extern "C" void** BSPlatform_BSBNETFile_DownloadContext_dtor(void** a1, char a2);  // 141294680
-extern "C" DownloadResult* BSPlatform_BSBNETFile_unknown_DownloadFile_95f90(DownloadResult* ret, const char* a2, void* a3);  // 141295f90
+extern "C" void** BSPlatform_BSBNETFile_DownloadContext_dtor(void** self, char flags);  // 141294680
+extern "C" DownloadResult* BSPlatform_BSBNETFile_unknown_DownloadFile_95f90(DownloadResult* ret, const char* address, void* download);  // 141295f90
 struct BSPlatform__BSAsyncRequestBase;
 extern "C" void BSPlatform_BSAsyncRequestMap_SetRequestName(void* a, const char* name, unsigned long long unused3, unsigned long long unused4);  // 1412b1d50
 extern "C" void** BSAsyncRequestBase_ctor(BSPlatform__BSAsyncRequestBase* self, void** initArg);  // 1412b1fc0
@@ -152,7 +152,7 @@ struct BSStr_141296270 {
 };
 }
 extern "C" void* BSPlatform_BSBNETFile_unknown_DownloadFile_96100(void* out, const char* str, void* data);  // 141296100
-extern "C" void std_function_Move_From(void* a1, void* a2);  // 141296780
+extern "C" void std_function_Move_From(void* dst, void* src);  // 141296780
 extern "C" char vtbl_141ad3d90[];
 extern "C" char vtbl_141ad3db0[];
 extern "C" char str_141b58020[];

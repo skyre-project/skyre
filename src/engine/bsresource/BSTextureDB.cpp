@@ -71,9 +71,9 @@ static_assert(sizeof(Struct_140fd39a0_node) == 0x10, "Struct_140fd39a0_node layo
 }
 extern "C" void sub_14020c310();
 extern "C" unsigned BSResource_FinishJob(char* a1, char* a2);  // 140508860
-extern "C" int BSQueuedResourceCollection_ProcessDeferredJobs(long long* param_1, long long param_2, long long param_3, long long param_4);  // 140ecd910
+extern "C" int BSQueuedResourceCollection_ProcessDeferredJobs(long long* self, long long context, long long param_3, long long param_4);  // 140ecd910
 extern "C" bool ReturnFalse_cdbb0();  // 140ecdbb0
-extern "C" unsigned sub_140fd4870(char* a1, long long a2, char* a3, long long* a4, long long a5);
+extern "C" unsigned sub_140fd4870(char* table, long long a2, char* entry, long long* mostRecent, long long a5);
 extern "C" char DAT_14331b50c;
 extern "C" __declspec(thread) void* boot_tls888;
 // module TLS +0x888: a function pointer

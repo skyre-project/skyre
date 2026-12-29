@@ -37,7 +37,7 @@ struct Obj;
 extern "C" Actor* MagicTarget_GetTargetAsActor(Obj* p);  // 1405d26e0
 extern "C" unsigned char EffectItem_IsHostile(char* a);  // 1401489c0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
-extern "C" void Actor_HandleKillBlowRecharge(Actor* self, Actor* p2, void* p3, void* p4, int p5);  // 1406d9c70
+extern "C" void Actor_HandleKillBlowRecharge(Actor* self, Actor* record, void* sourceObject, void* p4, int p5);  // 1406d9c70
 extern "C" unsigned long long AIProcess_GetEquippedLeftHand(char* a);  // 1406eb4a0
 extern "C" unsigned long long AIProcess_GetEquippedRightHand(char* a);  // 1406eb4b0
 extern "C" float DAT_141b5be28;

@@ -30,9 +30,9 @@ extern "C" void ProcessUserContentListRequest(void* a, void* b, void* c, void* d
 extern "C" char DAT_141af0268[];
 extern "C" char DAT_141b58020[];
 
-extern "C" void* sub_14133a500(Struct_14133a500_a1* self /* src: GUESS (medium) */, void* a2) {
+extern "C" void* sub_14133a500(Struct_14133a500_a1* self /* src: GUESS (medium) */, void* other /* src: GUESS (medium) */) {
     char paramsStorage[1120];
-    Struct_14133a500_v3* callbackParams = (Struct_14133a500_v3*)bnet_CallbackParams_ctor_34ba0(paramsStorage, a2);
+    Struct_14133a500_v3* callbackParams = (Struct_14133a500_v3*)bnet_CallbackParams_ctor_34ba0(paramsStorage, other);
     const char* v4 = str_SearchBundlesAsync;
     unsigned short unk10 = self->unk10;
     unsigned long long index;

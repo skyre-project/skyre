@@ -65,12 +65,12 @@ struct Obj;
 extern "C" char DAT_141a2c950[];
 extern "C" char DAT_141a2c9d8[];
 extern "C" char DAT_141a2c480[];
-extern "C" char GASArrayCtorFunction_GlobalCtor(char* a1);  // 140d6c540
+extern "C" char GASArrayCtorFunction_GlobalCtor(char* call);  // 140d6c540
 extern "C" GASCFunctionObject* GASCFunctionObject_ctor_16080(void** self, void** str, void* owner);  // 140d16080
 extern "C" unsigned long long* GASStringManager_CreateConstStringNode(char* pool, const char* str, size_t len, unsigned flags);  // 140d09b20
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
-extern "C" unsigned char GASObject_SetMemberRaw(long long* p1, long long* p2, long long* p3, char* p4, unsigned char* p5);  // 140d14300
+extern "C" unsigned char GASObject_SetMemberRaw(long long* objectInterface, long long* strings, long long* name, char* value, unsigned char* propertyFlags);  // 140d14300
 
 extern "C" unsigned long long* sub_140d6a930(GASArrayCtorFunction* self, long long* stringContext /* src: GUESS (medium) */) {
     GASCFunctionObject_ctor_16080((void**)self, (void**)stringContext, (void*)GASArrayCtorFunction_GlobalCtor);

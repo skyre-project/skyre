@@ -24,7 +24,7 @@ struct Struct_141128c20_a2 {
 static_assert(sizeof(Struct_141128c20_a2) == 0xC, "Struct_141128c20_a2 layout");
 }
 
-extern "C" int IntersectPlanes(void* a2, int a3, int a4, int v6, void* out);  // 141128a70
+extern "C" int IntersectPlanes(void* planes, int a3, int a4, int v6, void* out);  // 141128a70
 extern "C" char DAT_141a98a30[];
 extern "C" char DAT_141864da0[];
 extern "C" char DAT_1419e3fa0[];

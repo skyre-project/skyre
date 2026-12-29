@@ -17,7 +17,7 @@ extern "C" void bnet_Messages_Message_InitMembers(void* elem);  // 14137cbe0
 extern "C" char* FixedText512_Format(char* buf, const char* fmt, ...);  // 1413a06d0
 extern "C" int bnet_Json_CollectElements_2(void* json, const char* key, void* outVec);  // 14140e940
 extern "C" void fk11_VectorEmplaceReallocate(void* vec, void* endPtr);  // 14140f700
-extern "C" long long std_vector_bnet_Messages_Message_emplace_back(void* a1);  // 141410420
+extern "C" long long std_vector_bnet_Messages_Message_emplace_back(void* list);  // 141410420
 extern "C" void bnet_FixedVector_bnet_Messages_Message_MoveInlineToHeap(void* vec, uint64_t newCap);  // 141411ac0
 extern "C" void* bnet_FixedVector_bnet_Messages_Message_back(void* vec);  // 141412240
 extern "C" void std_vector_reserve_12c60(void* vec, uint64_t count);  // 141412c60
@@ -68,24 +68,24 @@ struct TempJsonArrayVec {
 
 extern "C" bool sub_14140cb00(
     char** a1,
-    const char* a2,
+    const char* path /* src: GUESS (medium) */,
     void (*a3)(uint64_t, void*, char*, char*),
-    TargetFixedVec* a4,
+    TargetFixedVec* list /* src: GUESS (medium) */,
     bool a5,
     bool a6) {
     TempJsonArrayVec tempVec;
-    int err = bnet_Json_CollectElements_2(a1[1], a2, &tempVec);
+    int err = bnet_Json_CollectElements_2(a1[1], path, &tempVec);
     if (err == 0) {
         uint64_t curCap;
-        if (a4->begin == a4->end) {
+        if (list->begin == list->end) {
             curCap = 2;
         } else {
-            curCap = a4->cap - a4->begin;
+            curCap = list->cap - list->begin;
         }
 
         uint64_t reqCount = tempVec.count;
         if (reqCount > curCap) {
-            std_vector_reserve_12c60(a4, reqCount);
+            std_vector_reserve_12c60(list, reqCount);
             reqCount = tempVec.count;
         }
 
@@ -105,14 +105,14 @@ extern "C" bool sub_14140cb00(
         }
 
         for (;;) {
-            Elem18C0* vecEnd = a4->end;
-            if (a4->begin == vecEnd) {
-                uint64_t nextCount = a4->count + 1;
+            Elem18C0* vecEnd = list->end;
+            if (list->begin == vecEnd) {
+                uint64_t nextCount = list->count + 1;
                 if (nextCount <= 2) {
-                    Elem18C0* slot = &a4->storage[nextCount - 1];
+                    Elem18C0* slot = &list->storage[nextCount - 1];
                     memset(slot, 0, sizeof(Elem18C0));
                     bnet_Messages_Message_InitMembers(slot);
-                    ++a4->count;
+                    ++list->count;
                 } else {
                     if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkMemory, 3)) {
                         if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkMemory) <= 3) {
@@ -128,22 +128,22 @@ extern "C" bool sub_14140cb00(
                                 "FixedVector size exceeded original capacity, memory will be allocated");
                         }
                     }
-                    bnet_FixedVector_bnet_Messages_Message_MoveInlineToHeap(a4, nextCount);
-                    std_vector_bnet_Messages_Message_emplace_back(a4);
-                    a4->count = a4->end - a4->begin;
+                    bnet_FixedVector_bnet_Messages_Message_MoveInlineToHeap(list, nextCount);
+                    std_vector_bnet_Messages_Message_emplace_back(list);
+                    list->count = list->end - list->begin;
                 }
             } else {
-                if (a4->cap == vecEnd) {
-                    fk11_VectorEmplaceReallocate(a4, vecEnd);
+                if (list->cap == vecEnd) {
+                    fk11_VectorEmplaceReallocate(list, vecEnd);
                 } else {
                     memset(vecEnd, 0, sizeof(Elem18C0));
                     bnet_Messages_Message_InitMembers(vecEnd);
-                    ++a4->end;
+                    ++list->end;
                 }
-                a4->count = a4->end - a4->begin;
+                list->count = list->end - list->begin;
             }
 
-            void* elem = bnet_FixedVector_bnet_Messages_Message_back(a4);
+            void* elem = bnet_FixedVector_bnet_Messages_Message_back(list);
             a3(*it, elem, a1[2], a1[3]);
             if (*(uint64_t*)a1[2] != 0) {
                 break;
@@ -154,7 +154,7 @@ extern "C" bool sub_14140cb00(
         }
     } else if (err == 0x22) {
         if (!a6) {
-            FixedText512_Format(a1[3], "%s: \"%s\" was null in JSON", a1[0], a2);
+            FixedText512_Format(a1[3], "%s: \"%s\" was null in JSON", a1[0], path);
             *(uint64_t*)a1[2] = 0x1000000010002ULL;
             if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
                 if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkInternal) <= 1) {
@@ -167,14 +167,14 @@ extern "C" bool sub_14140cb00(
         }
     } else {
         if (!a5) {
-            FixedText512_Format(a1[3], "%s: \"%s\" not found in JSON", a1[0], a2);
+            FixedText512_Format(a1[3], "%s: \"%s\" not found in JSON", a1[0], path);
             *(uint64_t*)a1[2] = 0x1000000010001ULL;
             if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
                 if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkInternal) <= 1) {
-                    bnet_Log_BDK_Internal((void*)1, "JSON response error in %s: \"%s\" not found", a1[0], a2);
+                    bnet_Log_BDK_Internal((void*)1, "JSON response error in %s: \"%s\" not found", a1[0], path);
                 }
                 if (bnet_Logger_GoesToReport(1, g_bnet_LogCategory_BdkInternal)) {
-                    bnet_ReportLog_bdk_internal((void*)1, "JSON response error in %s: \"%s\" not found", a1[0], a2);
+                    bnet_ReportLog_bdk_internal((void*)1, "JSON response error in %s: \"%s\" not found", a1[0], path);
                 }
             }
         }

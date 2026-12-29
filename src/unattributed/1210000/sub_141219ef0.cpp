@@ -49,7 +49,7 @@ static_assert(sizeof(Struct_141219ef0_src) == 0x88, "Struct_141219ef0_src layout
 }
 
 extern "C" float* NiMatrix3_times(const void* A, void* out, const void* B);  // 1401d6580
-extern "C" void IMovementState_GetTransform(void* a1, NiTransform* a2);  // 1411d66f0
+extern "C" void IMovementState_GetTransform(void* self, NiTransform* a2);  // 1411d66f0
 extern "C" void MovementUtils_ComputeRotationBetweenDirectionVectors(const float* a1, const float* a2, float* a3);  // 14120f240
 
 extern "C" float DAT_1420ced98[9];

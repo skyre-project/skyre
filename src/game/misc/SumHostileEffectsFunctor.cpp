@@ -8,7 +8,7 @@ struct Effect;
 struct EffectSetting;
 struct PlayerCharacter;
 extern "C" unsigned char EffectItem_IsHostile(Effect* a);  // 1401489c0
-extern "C" float EffectItem_GetCost(Effect* param_1, PlayerCharacter* param_2);  // 140148a60
+extern "C" float EffectItem_GetCost(Effect* self, PlayerCharacter* playerCharacter);  // 140148a60
 extern "C" void EffectSetting_IsTrue_Conditions(EffectSetting* a, void* b, void* c);  // 14014b890
 extern "C" float EffectItem_GetMagnitude(void* a);  // 1401488a0
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c

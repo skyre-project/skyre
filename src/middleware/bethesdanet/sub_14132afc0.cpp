@@ -26,7 +26,7 @@ static_assert(sizeof(Struct_14132afc0_a2) == 0x18, "Struct_14132afc0_a2 layout")
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" char BSPlatform_BSBethesdaPlatform_IsAvailable(char* self);  // 141252f90
 extern "C" unsigned BSPlatform_BSAsyncRequestMap_Wait(unsigned long long key);  // 1412b2be0
-extern "C" unsigned long long BSPlatform_StartPagedAuthorContentSearch(void* self, unsigned int a2, void* func);  // 14132eb40
+extern "C" unsigned long long BSPlatform_StartPagedAuthorContentSearch(void* self, unsigned int flag, void* func);  // 14132eb40
 
 extern "C" void* vtbl_141aefa58[];
 
@@ -51,7 +51,7 @@ struct TempFunc {
 };
 }  // namespace
 
-extern "C" unsigned int sub_14132afc0(Struct_14132afc0_a1* a1, Struct_14132afc0_a2* a2) {
+extern "C" unsigned int sub_14132afc0(Struct_14132afc0_a1* self /* src: GUESS (medium) */, Struct_14132afc0_a2* a2) {
     unsigned int res = 2;
     char* cur = a2->unk00;
     if (cur) {
@@ -69,7 +69,7 @@ extern "C" unsigned int sub_14132afc0(Struct_14132afc0_a1* a1, Struct_14132afc0_
         a2->unk10 = 0;
     }
 
-    if (!BSPlatform_BSBethesdaPlatform_IsAvailable(a1->unk08)) {
+    if (!BSPlatform_BSBethesdaPlatform_IsAvailable(self->unk08)) {
         return 5;
     }
 
@@ -83,7 +83,7 @@ extern "C" unsigned int sub_14132afc0(Struct_14132afc0_a1* a1, Struct_14132afc0_
     tmp.impl = nullptr;
     tmp.impl = ((void*(__fastcall*)(void*, void*))vtbl_141aefa58[0])(&fn.vptr, &tmp);
 
-    unsigned long long handle = BSPlatform_StartPagedAuthorContentSearch(a1, 0, &tmp);
+    unsigned long long handle = BSPlatform_StartPagedAuthorContentSearch(self, 0, &tmp);
     if (fn.impl) {
         void** vt = *(void***)fn.impl;
         ((void(__fastcall*)(void*, bool))vt[4])(fn.impl, fn.impl != (void*)&fn.vptr);

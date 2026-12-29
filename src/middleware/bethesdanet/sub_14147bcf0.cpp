@@ -43,9 +43,9 @@ extern "C" void bnet_Log_BDK_Network_f8170(void* ctx, const char* fmt, ...);  //
 extern "C" void bnet_ReportLog_bdk_network_f81e0(void* ctx, const char* fmt, ...);  // 1412f81e0
 extern "C" long long bnet_ErrorFromLastWinSockError(void);  // 1413e2fe0
 extern "C" u64 ErrorFromWinSock(int code);  // 1413e3200
-extern "C" __int64 ResolveHost(__int64 a1, __int64 a2, __int64* a3, const wchar_t* a4);  // 14147b410
-extern "C" unsigned long long ConnectOperation_Fail(unsigned long long* a1, unsigned long long a2, long long a3);  // 14147b5e0
-extern "C" void* FixedString_FixedString_Format_7c280(void* a1, void* a2, ...);  // 14147c280
+extern "C" __int64 ResolveHost(__int64 self, __int64 result, __int64* url, const wchar_t* service);  // 14147b410
+extern "C" unsigned long long ConnectOperation_Fail(unsigned long long* self, unsigned long long a2, long long text);  // 14147b5e0
+extern "C" void* FixedString_FixedString_Format_7c280(void* self, void* format, ...);  // 14147c280
 
 namespace {
 
@@ -91,7 +91,7 @@ struct ScopedAddrInfo {
 
 }  // namespace
 
-extern "C" void sub_14147bcf0(Struct_14147bcf0_a1* a1, Struct_14147bcf0_a2* a2, unsigned short a3) {
+extern "C" void sub_14147bcf0(Struct_14147bcf0_a1* a1, Struct_14147bcf0_a2* rec /* src: GUESS (low) */, unsigned short a3) {
     *(u64*)a1->unk40 = socket(2, 1, 0);
     if (*(u64*)a1->unk40 == ~0ULL) {
         long long err = bnet_ErrorFromLastWinSockError();
@@ -104,16 +104,16 @@ extern "C" void sub_14147bcf0(Struct_14147bcf0_a1* a1, Struct_14147bcf0_a2* a2, 
             bnet_Log_BDK_Network_f8170(
                 (void*)1,
                 "Socket - Starting Get Addr Info (url= %.*ls, port= %d)",
-                a2->unk08,
-                (const wchar_t*)a2->unk00,
+                rec->unk08,
+                (const wchar_t*)rec->unk00,
                 (unsigned int)a3);
         }
         if (bnet_Logger_GoesToReport(1, g_bnet_WebSocketJob_CheckReceiveFrame_index)) {
             bnet_ReportLog_bdk_network_f81e0(
                 (void*)1,
                 "Socket - Starting Get Addr Info (url= %.*ls, port= %d)",
-                a2->unk08,
-                (const wchar_t*)a2->unk00,
+                rec->unk08,
+                (const wchar_t*)rec->unk00,
                 (unsigned int)a3);
         }
     }
@@ -127,8 +127,8 @@ extern "C" void sub_14147bcf0(Struct_14147bcf0_a1* a1, Struct_14147bcf0_a2* a2, 
     }
 
     __int64 urlView[2];
-    urlView[0] = (long long)a2->unk00;
-    urlView[1] = *(__int64*)((__int64)a2 + 8);
+    urlView[0] = (long long)rec->unk00;
+    urlView[1] = *(__int64*)((__int64)rec + 8);
 
     ScopedAddrInfo addrResult;
     ResolveHost((__int64)a1, (__int64)&addrResult, urlView, portPtr);

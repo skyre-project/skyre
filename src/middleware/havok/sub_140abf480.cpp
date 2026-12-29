@@ -7,11 +7,11 @@ extern "C" char* sub_140abf500(char* a, char* b);
 extern "C" void hkCachedHashMap_insert_bf570(char* a, char* b, char* c);  // 140abf570
 extern "C" char* sub_140abf740(char* a, char* b, char* c);
 
-extern "C" char* sub_140abf480(char* self, char* a2, char* a3) {
+extern "C" char* sub_140abf480(char* self, char* key /* src: GUESS (medium) */, char* a3) {
     char v8;
-    char* v6 = hkCachedHashMap_findKey_bf190(self, a2);
+    char* v6 = hkCachedHashMap_findKey_bf190(self, key);
     if (*sub_140abf740(self, &v8, v6))
         return sub_140abf500(self, v6);
-    hkCachedHashMap_insert_bf570(self, a2, a3);
+    hkCachedHashMap_insert_bf570(self, key, a3);
     return a3;
 }

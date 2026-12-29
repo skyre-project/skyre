@@ -15,11 +15,11 @@ extern "C" void bnet_Request_AddStandardHeaders(void* req);  // 1413d4000
 extern "C" void bnet_Request_AddHeader_d4050(void* a, void* b);  // 1413d4050
 extern "C" void sub_1413d4070();
 extern "C" void JsonWriter_ctor_ffec0(char* self);  // 1412ffec0
-extern "C" void bnet_Request_AddHeader_d4890(void* self, void* a2);  // 1413d4890
+extern "C" void bnet_Request_AddHeader_d4890(void* self, void* token);  // 1413d4890
 extern "C" void bnet_Request_AddHeader_d41b0(void* self, void* a2);  // 1413d41b0
 extern "C" void* bnet_GetPlatformName(int id);  // 141309ae0
 
-extern "C" void* sub_141373ed0(Struct_14134dc00* self, void* a2, void** a3) {
+extern "C" void* sub_141373ed0(Struct_14134dc00* self, void* token /* src: GUESS (medium) */, void** a3) {
     unsigned char b = 1;
     unsigned char a = 0;
     bnet_Request_ctor_d39a0(self, 0xA, "/ugcmods/v2/update_first_party_entitlements", 1, a, b);
@@ -35,7 +35,7 @@ extern "C" void* sub_141373ed0(Struct_14134dc00* self, void* a2, void** a3) {
     bnet_Request_AddHeader_49740((char*)self, L"Accept", &v9);
     self->unk00 = DAT_141afa9d8;
     bnet_Request_AddStandardHeaders(self);
-    bnet_Request_AddHeader_d4890(self, a2);
+    bnet_Request_AddHeader_d4890(self, token);
     bnet_Request_AddHeader_d4050(self, "application/json");
     void* platformName = bnet_GetPlatformName(1);
     bnet_Request_AddHeader_d41b0(self, platformName);

@@ -2,7 +2,7 @@
 // Thunk: r = sub_140ad7d00(*a2); tail-jump sub_140b29c00(a1, a5, r, a3, a4).
 #include "types/hkbBlendingTransitionEffect.h"
 extern "C" void* hkbCharacter_accessPoseLocal(char* self);  // 140ad7d00
-extern "C" void* TthkbBlendingTransitionEffectUtils_generateInternal(void* a1, float a2, void* a3, void* a4, void* a5);  // 140b29c00
+extern "C" void* TthkbBlendingTransitionEffectUtils_generateInternal(void* self, float timeOffset, void* a3, void* outputPair, void* a5);  // 140b29c00
 
 struct Opaque_140b1b9c0_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_140b1b9c0_a4;  // src: SHAPE (opaque placeholder: the pointer is only passed on)

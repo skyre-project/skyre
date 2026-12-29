@@ -9,8 +9,8 @@ struct Opaque_140d5b3a0_a1;
 
 extern "C" void* GFxSprite_delete(Opaque_140d5b3a0_a1* a1 /* src: GUESS (high) */, unsigned char a2 /* src: GUESS (high) */);
 
-extern "C" void* sub_140d5b094(Opaque_140d5b094_base* subobject /* src: GUESS (high) */, unsigned char a2 /* src: GUESS (high) */) {
+extern "C" void* sub_140d5b094(Opaque_140d5b094_base* subobject /* src: GUESS (high) */, unsigned char flags /* src: GUESS (high) */) {
     // The subobject sits 0x18 bytes into its owner.
     char* owner = reinterpret_cast<char*>(subobject) - 0x18;
-    return GFxSprite_delete(reinterpret_cast<Opaque_140d5b3a0_a1*>(owner), a2);
+    return GFxSprite_delete(reinterpret_cast<Opaque_140d5b3a0_a1*>(owner), flags);
 }

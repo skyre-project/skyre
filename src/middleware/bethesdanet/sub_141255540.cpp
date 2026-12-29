@@ -20,27 +20,27 @@ static_assert(sizeof(Struct_141255540_a2) == 0x40, "Struct_141255540_a2 layout")
 }
 extern "C" long long BSPlatform_BSBethesdaPlatform_QueryAuthoredContent_bde20(void* a, void* b);  // 1412bde20
 
-extern "C" long long sub_141255540(Struct_141255540_a1* a1, Struct_141255540_a2* a2) {
+extern "C" long long sub_141255540(Struct_141255540_a1* platform /* src: GUESS (low) */, Struct_141255540_a2* callback /* src: GUESS (low) */) {
     long long v4 = -1;
     alignas(16) char buf[64];  // (fix 2026-10-27 split-local: retail buf @rsp+0x28 size 0x40 as ONE object)
     try {
-        if (((char*)a1)[9]) {
-            char* c = a1->unkC8;
+        if (((char*)platform)[9]) {
+            char* c = platform->unkC8;
             if (c) {
                 volatile long long& v10 = *reinterpret_cast<volatile long long*>(buf + 0x38);
                 v10 = 0;
-                char* o = a2->unk38;
+                char* o = callback->unk38;
                 if (o) {
                     v10 = (*(long long (**)(void*, void*))(*(char**)o))(o, buf);
-                    c = a1->unkC8;
+                    c = platform->unkC8;
                 }
                 v4 = BSPlatform_BSBethesdaPlatform_QueryAuthoredContent_bde20(c, buf);
             }
         }
-        char* v = a2->unk38;
+        char* v = callback->unk38;
         if (v) {
-            (*(void (**)(void*, bool))(*(char**)v + 0x20))(v, v != (char*)a2);
-            a2->unk38 = 0;
+            (*(void (**)(void*, bool))(*(char**)v + 0x20))(v, v != (char*)callback);
+            callback->unk38 = 0;
         }
     } catch (...) {
         throw;

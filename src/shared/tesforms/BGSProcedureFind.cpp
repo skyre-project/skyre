@@ -61,7 +61,7 @@ static_assert(sizeof(Struct_1404682f0_link) == 0x18, "Struct_1404682f0_link layo
 
 extern "C" char* DAT_14219e5c0;
 extern "C" void* ExtraDataList_GetInventoryChanges(void* self);  // 140164c20
-extern "C" unsigned* CreateRefHandle(unsigned* param_1, TESObjectREFR* param_2);  // 14017e640
+extern "C" unsigned* CreateRefHandle(unsigned* outHandle, TESObjectREFR* refr);  // 14017e640
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
 extern "C" void InventoryChanges_VisitItems(void* self, void* cb, void* ud, unsigned flags);  // 14023e550
 extern "C" unsigned* TESObjectREFR_GetHandle_f60c0(char* src, unsigned* out);  // 1402f60c0
@@ -71,11 +71,11 @@ extern "C" void BGSAIOperationsMeter_LogEnumRefs(char* a);  // 140447980
 extern "C" char* ObjectListItem_dtor_50da0(char* a);  // 140450da0
 extern "C" void* ObjectListItem_ctor(char* a);  // 1404511d0
 extern "C" bool BGSPackageDataObjectList_IsEmpty(char* a);  // 140451fe0
-extern "C" void BGSPackageDataObjectList_SortedInsert(char* a1, char* a2);  // 140451ff0
-extern "C" void BGSPackageDataObjectList_Clear(void* a1);  // 140452140
-extern "C" void BGSPackageDataObjectList_Randomize(char* a1);  // 1404521a0
+extern "C" void BGSPackageDataObjectList_SortedInsert(char* self, char* entry);  // 140451ff0
+extern "C" void BGSPackageDataObjectList_Clear(void* self);  // 140452140
+extern "C" void BGSPackageDataObjectList_Randomize(char* self);  // 1404521a0
 extern "C" char* BGSProcedureBase_ParameterArray_GetParam(char* self, unsigned idx, void* p3);  // 14045c380
-extern "C" char BGSProcedureFind_EvaluateReferenceforFind(char* a1, void* a2);  // 140468a20
+extern "C" char BGSProcedureFind_EvaluateReferenceforFind(char* self, void* searchData);  // 140468a20
 extern "C" char sub_140469070(long long* a1, long long* a2);
 extern "C" void BGSProcessContext_SetNodeSucceeded(void* a);  // 1404965e0
 extern "C" void BGSProcessContext_SetNodeFailed(char* a);  // 140496600

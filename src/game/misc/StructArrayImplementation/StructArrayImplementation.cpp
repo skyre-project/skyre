@@ -158,7 +158,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern "C" unsigned long DAT_14325a844;
 extern "C" char DAT_141a18618[];
 extern "C" void hkDataArrayImpl_set(void* obj, unsigned int a2, void* arg);  // 140c62bd0
-extern "C" int StructArrayImplementation_find(void* self, long long a2);  // 140c5eb90
+extern "C" int StructArrayImplementation_find(void* self, long long name);  // 140c5eb90
 
 // sub_140c5d6c0  name: StructArrayImplementation::StructArrayImplementation  // src: LE_MAP (??0StructArrayImplementation@@QAE@PAVhkMemoryAllocator@@PBVhkDataClassDict@@H@Z, Diaphora SE-LE pick (sharded run), its LE name = the FO4 name (name key); FO4 side agrees: FO4 candidate rank 1)
 // locals: src: GUESS (confidence: low) (named from their use)

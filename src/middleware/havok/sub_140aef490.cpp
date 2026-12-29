@@ -22,9 +22,9 @@ extern "C" char* hkbBehaviorGraph_getNodeClone_ce660(char* a, void* b);  // 140a
 extern "C" int hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(char* a, char* b, long long c);  // 140aa6960
 
 struct Opaque_140aef490_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" char* sub_140aef490(char* a1, Opaque_140aef490_a2* a2) {
+extern "C" char* sub_140aef490(char* a1, Opaque_140aef490_a2* node /* src: GUESS (low) */) {
     Struct_140aeef80* rbx = (Struct_140aeef80*)((Struct_140aef490_a1*)(*(char**)a1))->unk58;
-    char* rax = hkbBehaviorGraph_getNodeClone_ce660((char*)rbx, a2);
+    char* rax = hkbBehaviorGraph_getNodeClone_ce660((char*)rbx, node);
     int idx = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault((char*)rbx->unkA0, rax, -1);
     return (char*)&((Struct_140aef490_unk98_el*)(*(char**)(rbx->unk98)))[(long long)idx];
 }

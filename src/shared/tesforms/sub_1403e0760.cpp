@@ -9,7 +9,7 @@ struct Opaque_1403e0760_callback;
 struct Opaque_1403e0760_context;
 
 extern "C" void operator_delete_sized(void*, unsigned long long) noexcept;  // 1415a743c
-extern "C" void sub_1403e0760(void* a1, Opaque_1403e0760_callback* a2, Opaque_1403e0760_context* a3);
+extern "C" void sub_1403e0760(void* head, Opaque_1403e0760_callback* callback, Opaque_1403e0760_context* context);
 
 namespace {
 struct ListNode {

@@ -13,7 +13,7 @@ struct Struct_1411ebcb0_owner {
 };
 static_assert(sizeof(Struct_1411ebcb0_owner) == 0x10, "Struct_1411ebcb0_owner layout");
 }
-extern "C" char sub_1411eb040(BSPathingStreamRead* a2, void* a1);
+extern "C" char sub_1411eb040(BSPathingStreamRead* self, void* outPtr);
 // sub_1411ebc10 -- navmesh triangle/edge reference is valid: u32 @+0 nonzero and u16 @+4 != 0xFFFF.
 namespace {
 // Struct_1411ebc10_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)

@@ -9,7 +9,7 @@
 // Opaque_141334750_a1: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141334750_a1;
 
-extern "C" void std_vector_Change_array_85160(void* a1, void* a2, unsigned long long a3, unsigned long long a4);  // 141285160
+extern "C" void std_vector_Change_array_85160(void* vector, void* items, unsigned long long size, unsigned long long capacity);  // 141285160
 extern "C" __declspec(noreturn) void std_vector_Xlen_85a20();
 extern "C" void* (*DAT_143356368)(size_t);
 extern "C" void (*DAT_143356370)(void*, size_t);

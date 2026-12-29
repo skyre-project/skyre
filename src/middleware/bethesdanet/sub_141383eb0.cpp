@@ -42,31 +42,32 @@ static_assert(sizeof(Struct_141383eb0_p) == 0x930, "Struct_141383eb0_p layout");
 }
 
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
-extern "C" void bnet_ServerAddress_ctor(char* a1);  // 141384130
+extern "C" void bnet_ServerAddress_ctor(char* self);  // 141384130
 extern "C" void bnet_ServerAddress_dtor(char* a1);  // 1412f9f40
-extern "C" unsigned long long bnet_StringLength(void* a1);  // 14128eb90
-extern "C" void FixedStringW_Assign_84e20(void* a1, void* a2, unsigned long long a3);  // 141384e20
-extern "C" char bnet_Endpoint_Set(const void* a1, short a2, int a3, char* a4);  // 141385380
-extern "C" char bnet_ServerAddress_Set(void* Buf1, unsigned short a2, char* a3);  // 1413851e0
+extern "C" unsigned long long bnet_StringLength(void* str);  // 14128eb90
+extern "C" void FixedStringW_Assign_84e20(void* a1, void* text, unsigned long long length);  // 141384e20
+extern "C" char bnet_Endpoint_Set(const void* address, short port, int kind, char* endpoint);  // 141385380
+extern "C" char bnet_ServerAddress_Set(void* Buf1, unsigned short port, char* self);  // 1413851e0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_141383eb0(char* a1, Struct_141383eb0_a2* a2) {
     try {
         EHVectorConstructorIterator(a1, 0x448, 0x14, (void(__cdecl*)(void*))bnet_ServerAddress_ctor, (void(__cdecl*)(void*))bnet_ServerAddress_dtor);
         Struct_141383eb0_p* p = (Struct_141383eb0_p*)&a2->unk820;
         unsigned long long i = 0;
         do {
-            Struct_141383eb0_v6* v6 = (Struct_141383eb0_v6*)(a1 + 0x448LL * (int)i);
+            Struct_141383eb0_v6* endpoint = (Struct_141383eb0_v6*)(a1 + 0x448LL * (int)i);
             if (*((char*)((Struct_141383eb0_p_2*)p)->unk108)) {
                 unsigned int ebp = p->unk104;
                 unsigned short r14 = p->unk100;
                 unsigned long long n = bnet_StringLength(p);
-                FixedStringW_Assign_84e20(&v6->unk220, p, n + 1);
-                bnet_Endpoint_Set((char*)p - 0x810, r14, ebp, (char*)v6);
+                FixedStringW_Assign_84e20(&endpoint->unk220, p, n + 1);
+                bnet_Endpoint_Set((char*)p - 0x810, r14, ebp, (char*)endpoint);
             } else {
                 unsigned short bp = p->unk100;
                 unsigned long long n = bnet_StringLength(p);
-                FixedStringW_Assign_84e20(&v6->unk220, p, n + 1);
-                bnet_ServerAddress_Set((char*)p - 0x810, bp, (char*)v6);
+                FixedStringW_Assign_84e20(&endpoint->unk220, p, n + 1);
+                bnet_ServerAddress_Set((char*)p - 0x810, bp, (char*)endpoint);
             }
             ++i;
             ++p;

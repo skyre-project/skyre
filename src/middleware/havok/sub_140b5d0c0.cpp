@@ -39,7 +39,7 @@ struct Struct_140b5d0c0_rsi {
 };
 static_assert(sizeof(Struct_140b5d0c0_rsi) == 0x110, "Struct_140b5d0c0_rsi layout");
 }
-extern "C" void* hkpPhysicsSystem_addConstraint(void* a1, char* a2);  // 140b7aee0
+extern "C" void* hkpPhysicsSystem_addConstraint(void* self, char* constraint);  // 140b7aee0
 
 // Walks nested child-pointer lists on a1 and calls sub_140b7aee0 for entries whose resolved tag != 0x19.
 struct Opaque_140b5d0c0_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)

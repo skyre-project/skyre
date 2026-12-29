@@ -164,8 +164,8 @@ struct PlayerControls;
 struct ProcessLists;
 extern "C" unsigned* TESObjectREFR_GetHandle_f60c0(TESObjectREFR* src, unsigned* out);  // 1402f60c0
 extern "C" bool TESObjectREFR_SetMarkerReserved(TESForm* self, unsigned int slotIndex, Actor* targetRef, char allowCreate, char allowMismatch);  // 1402ff520
-extern "C" void AIProcess_ClearFurniture(long long param_1, Actor* param_2);  // 14071fec0
-extern "C" unsigned char AIProcess_CalculateFurnitureEntryPointandAnimation(long long param_1, long long* param_2);  // 140725400
+extern "C" void AIProcess_ClearFurniture(long long self, Actor* param_2);  // 14071fec0
+extern "C" unsigned char AIProcess_CalculateFurnitureEntryPointandAnimation(long long self, long long* param_2);  // 140725400
 extern "C" void AIProcess_SetFurniture(char* a, char* b, char* c);  // 140726fe0
 extern "C" unsigned* AIProcess_GetOccupiedFurniture(AIProcess* self, unsigned* out);  // 140725300
 extern "C" int DAT_14219e55c;
@@ -254,10 +254,10 @@ inline __m128 mk(float x, float y, float z) {
     return _mm_shuffle_ps(a, a, 0xC9);
 }
 }
-extern "C" void* MovementParameters_delete(void* a1, char a2);  // 1404726d0
+extern "C" void* MovementParameters_delete(void* self, char deleteFlags);  // 1404726d0
 extern "C" void* PathingRequest_ctor_e3260(void** self);  // 1404e3260
 extern "C" bool Actor_SetPathfindingGoal_a56b0(Actor* self, char** param_2);  // 1406a56b0
-extern "C" unsigned BSPathEventManager_AddRequest(char* a1, unsigned long long a2);  // 141211840
+extern "C" unsigned BSPathEventManager_AddRequest(char* self, unsigned long long hashKey);  // 141211840
 extern "C" char* DAT_1432309f0;
 extern "C" void* vtbl_1418cc528[];
 namespace {
@@ -356,7 +356,7 @@ extern "C" unsigned char Actor_HasInteraction(Actor* self);  // 1406bdf20
 extern "C" bool TESObjectREFR_GetInteraction(Actor* self, long long* p);  // 1402e6710
 extern "C" bool RefrInteraction_IsInteractionTarget_8c670(char* self, TESObjectREFR* handle);  // 14078c670
 extern "C" unsigned char AIProcess_QTalkingtoPC(char* a);  // 1406f5180
-extern "C" unsigned* AIProcess_GetDoorActivated(AIProcess* a1, unsigned* a2);  // 1406ff1b0
+extern "C" unsigned* AIProcess_GetDoorActivated(AIProcess* self, unsigned* outHandle);  // 1406ff1b0
 extern "C" float NiPoint3_GetZAngleFromVector(float* v);  // 140edbdc0
 extern "C" unsigned char Actor_Request360LOS(Actor* self, Actor* a, unsigned b);  // 1406a2460
 namespace {

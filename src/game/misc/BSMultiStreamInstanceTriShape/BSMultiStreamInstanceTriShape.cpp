@@ -94,7 +94,7 @@ struct NiCloningProcess;
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" long long BSTriShape_CopyMembers(BSTriShape* self, BSTriShape* dst, NiCloningProcess* ctx);  // 140ef1ba0
 extern "C" BSTriShape* BSTriShape_ctor_f2250(BSTriShape* self);  // 140ef2250
-extern "C" void BSTriShape_dtor_f2290(void* a1);  // 140ef2290
+extern "C" void BSTriShape_dtor_f2290(void* self);  // 140ef2290
 extern "C" void BSTArrayHeapAllocator_dtor();  // 140ce0f30
 namespace {
 

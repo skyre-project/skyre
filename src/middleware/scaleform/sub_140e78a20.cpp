@@ -60,15 +60,15 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" char vtbl_1418ef390[];
 extern "C" char vtbl_141a3ff90[];
 
-extern "C" GFxScale9GridInfo* GFxCharacter_CreateScale9Grid(char* a1, float a2);  // 140d31ec0
-extern "C" void GFxScale9GridInfo_Compute(void* a1);  // 140dedb80
-extern "C" float* GFxScale9GridInfo_AdjustBounds(void* a1, float* a2, float* a3);  // 140deda30
-extern "C" void GCompoundShape_SetCurveTolerance(void* a1, float a2);  // 140e636a0
-extern "C" __int64 GFxShapeBase_ApplyScale9Grid(char* a1, float* a2);  // 140e26920
-extern "C" bool GCompoundShape_PointInShape(void* a1, float a2, float a3, void* a4);  // 140e630a0
+extern "C" GFxScale9GridInfo* GFxCharacter_CreateScale9Grid(char* self, float pixelScale);  // 140d31ec0
+extern "C" void GFxScale9GridInfo_Compute(void* self);  // 140dedb80
+extern "C" float* GFxScale9GridInfo_AdjustBounds(void* self, float* result, float* rect);  // 140deda30
+extern "C" void GCompoundShape_SetCurveTolerance(void* dst, float value);  // 140e636a0
+extern "C" __int64 GFxShapeBase_ApplyScale9Grid(char* shape, float* grid);  // 140e26920
+extern "C" bool GCompoundShape_PointInShape(void* a1, float a2, float a3, void* nonZero);  // 140e630a0
 extern "C" unsigned int GCompoundShape_ctor(char* a);  // 140e62ae0
-extern "C" __int64 GFxMorphCharacterDef_Path_AddForTessellation(char* a1, void* a2);  // 140e784b0
-extern "C" void GRefCountNTSImpl_Release(void* a1);  // 140cf3270
+extern "C" __int64 GFxMorphCharacterDef_Path_AddForTessellation(char* self, void* shape);  // 140e784b0
+extern "C" void GRefCountNTSImpl_Release(void* self);  // 140cf3270
 
 namespace {
 struct RectF {

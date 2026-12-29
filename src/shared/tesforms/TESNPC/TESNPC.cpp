@@ -537,28 +537,28 @@ extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" void BSFixedString_Release_On_3dc30(void);  // 14173dc30
-extern "C" long long CreatureSounds_dtor(long long a1);  // 1403aee80
+extern "C" long long CreatureSounds_dtor(long long buckets);  // 1403aee80
 extern "C" void TESNPC_ClearHead(TESNPC* key);  // 1403c14a0
 extern "C" void BSTArrayBase_dtor_e0ca0(void* a);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(clib::BSTArray<void>* arrayHolder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* a);  // 140ce0f30
 struct ArrSlot;
 extern "C" __int64 BGSAttackDataForm_CopyComponent(char* self, BaseFormComponent* form);  // 1401d1ac0
-extern "C" void BGSDestructibleObjectForm_CopyComponent(char* a1, BaseFormComponent* a2);  // 1401d2af0
-extern "C" unsigned long long BGSKeywordForm_CopyComponent(char* a1, BaseFormComponent* a2);  // 1401d86b0
-extern "C" void** BGSOverridePackCollection_CopyComponent(void** a1, BaseFormComponent* a2);  // 1401dab00
-extern "C" __int64 BGSPerkRankArray_CopyComponent(char* a1, BaseFormComponent* a2);  // 1401db120
+extern "C" void BGSDestructibleObjectForm_CopyComponent(char* self, BaseFormComponent* rhs);  // 1401d2af0
+extern "C" unsigned long long BGSKeywordForm_CopyComponent(char* self, BaseFormComponent* rhs);  // 1401d86b0
+extern "C" void** BGSOverridePackCollection_CopyComponent(void** self, BaseFormComponent* rhs);  // 1401dab00
+extern "C" __int64 BGSPerkRankArray_CopyComponent(char* self, BaseFormComponent* rhs);  // 1401db120
 struct MemoryManager;
 struct TESActorBaseData;
 struct ShadowSceneNode;
-extern "C" __int64 TESActorBaseData_CopyComponent(void* a1, void* a2);  // 1401dc660
+extern "C" __int64 TESActorBaseData_CopyComponent(void* self, void* apCopyFC);  // 1401dc660
 extern "C" void TESActorBaseData_SetFlagBit(TESActorBaseData* self, unsigned int flagMask, char setValue, char notifyOwner);  // 1401dd2c0
-extern "C" void* TESAIForm_CopyComponent(void* a1, BaseFormComponent* a2);  // 1401de830
-extern "C" char TESContainer_CopyComponent(char* a1, BaseFormComponent* a2);  // 1401e0060
-extern "C" void* TESFullName_CopyComponent(void* a1, BaseFormComponent* a2);  // 1401e82d0
-extern "C" long long TESRaceForm_CopyComponent(void* a1, BaseFormComponent* a2);  // 1401ef750
-extern "C" void TESSpellList_CopyComponent(void* a1, BaseFormComponent* a2);  // 1401f0af0
-extern "C" void* CreatureSounds_Copy(char* a1, ArrSlot** a2);  // 1403af080
+extern "C" void* TESAIForm_CopyComponent(void* self, BaseFormComponent* rhs);  // 1401de830
+extern "C" char TESContainer_CopyComponent(char* self, BaseFormComponent* rhs);  // 1401e0060
+extern "C" void* TESFullName_CopyComponent(void* self, BaseFormComponent* rhs);  // 1401e82d0
+extern "C" long long TESRaceForm_CopyComponent(void* self, BaseFormComponent* apCopyFC);  // 1401ef750
+extern "C" void TESSpellList_CopyComponent(void* self, BaseFormComponent* rhs);  // 1401f0af0
+extern "C" void* CreatureSounds_Copy(char* self, ArrSlot** a2);  // 1403af080
 namespace {
 struct Block2C {
     uint64_t a[5];
@@ -588,17 +588,17 @@ extern "C" void* vtbl_1417e1408[];
 extern "C" void* vtbl_1417efb40[];
 extern "C" PlayerCharacter* DAT_143230778;
 extern "C" void BGSAttackDataForm_SetAttackDataMap(char* self, void* next);  // 1401d1d50
-extern "C" int TESActorBase_GetSex(void* a1);  // 1403afeb0
+extern "C" int TESActorBase_GetSex(void* self);  // 1403afeb0
 extern "C" void TESNPC_CalculateBodyTintColor(TESNPC* self, float* out, char* effect, bool recompute, bool arg5);  // 1403bfe40
 extern "C" void TESNPC_GenerateFlattenedHeadPartArray(long long param_1, void** param_2, void* param_3, void* param_4);  // 1403c39c0
-extern "C" void TESNPC_CopyHeadPartsFrom(void* param_1, long long param_2, unsigned long long param_3, long long* param_4, unsigned* param_5);  // 1403c5960
+extern "C" void TESNPC_CopyHeadPartsFrom(void* self, long long srcEntries, unsigned long long count, long long* arrayData, unsigned* arrayCount);  // 1403c5960
 extern "C" int VisitNodeTreeRecursive_cb8b0(long long* ctx, char* node);  // 1403cb8b0
 extern "C" float RaceTintingTemplateEntry_GetDefaultTintingValue(char* t);  // 1403cc660
 extern "C" bool TESRace_GetIsVampire(char* t);  // 1403e89d0
 extern "C" void BSFaceGenUtils_DuplicateFaceTintData(Struct_1403be3c0* src, char* dest);  // 14043cc90
 extern "C" unsigned long long Actor_GetActorBase(char* a);  // 14069dcd0
-extern "C" void SetAlternateTintingTextureArray(long long a1, long long a2);  // 14073f430
-extern "C" char* GetActiveTintingTextureArray(char* a1);  // 14073f650
+extern "C" void SetAlternateTintingTextureArray(long long owner, long long src);  // 14073f430
+extern "C" char* GetActiveTintingTextureArray(char* self);  // 14073f650
 extern "C" char* BSTArrayBase_ctor(char* self);  // 140ce0970
 extern "C" char BSTArrayBase_InitialReserve(void*, void*** obj, unsigned int n, unsigned int a);  // 140ce09f0
 extern "C" char* BSTArrayHeapAllocator_ctor(char* self);  // 140ce0cb0
@@ -787,12 +787,12 @@ extern "C" void AIProcess_SetTargetActivated(Actor* a, bool b);  // 1406ea920
 extern "C" float AIProcess_GetAwarePlayerTimer(void* a);  // 1406f35b0
 extern "C" char* AIProcess_GetSubtitleItem(void* a);  // 1406f4030
 extern "C" void AIProcess_SetHigh_TalkingToPC(char* a, bool b);  // 1406f51a0
-extern "C" unsigned long long AIProcess_EnterCombat(long long p1, long long p2, long long p3, long long p4);  // 1406f5520
+extern "C" unsigned long long AIProcess_EnterCombat(long long self, long long actor, long long target, long long p4);  // 1406f5520
 extern "C" int* AIProcess_GetLastExtDoorActivated(void* a, void* b);  // 1406f6de0
 extern "C" void sub_140702600(char* a, char* b, char* c);
 extern "C" unsigned char AIProcess_GetPickpocketed(char* a);  // 140720400
-extern "C" void VATS_QuitVATSPlayback(char* a1, bool a2, bool a3, bool a4);  // 140806b40
-extern "C" long long ContainerMenu_OpenContainerMenu(char* a1, int a2);  // 140911fb0
+extern "C" void VATS_QuitVATSPlayback(char* self, bool forceUpdate, bool compact, bool a4);  // 140806b40
+extern "C" long long ContainerMenu_OpenContainerMenu(char* self, int a2);  // 140911fb0
 extern "C" void QueueUIStringMessage(long long a);  // 14098e180
 extern "C" unsigned long long DialogueMenuUtils_ShowDialogueText(DialogueSoundQueueNode* a1);  // 14098e280
 extern "C" void SendHUDMessage_ShowHUDMessage(const char* text, void* ctx, bool dedupe);  // 140991a30
@@ -808,26 +808,26 @@ extern "C" float DAT_14185f4d0;
 extern "C" MenuTopicManager* DAT_1431df408;
 extern "C" int DAT_14219e55c;
 extern "C" TESFaction* Actor_GetCrimeTrackingFaction(TESObjectREFR* self);  // 14067ea40
-extern "C" unsigned char AIProcess_ProcessGreet_f45c0(long long p1, Actor* p2, unsigned p3, unsigned p4, long long p5, void* p6, unsigned char p7, unsigned char p8, unsigned char p9, unsigned char p10);  // 1406f45c0
-extern "C" long long TESContainer_InitItem(char* a1, TESBoundObject* a2);  // 1401e01d0
+extern "C" unsigned char AIProcess_ProcessGreet_f45c0(long long self, Actor* actor, unsigned p3, unsigned p4, long long form, void* p6, unsigned char p7, unsigned char p8, unsigned char p9, unsigned char p10);  // 1406f45c0
+extern "C" long long TESContainer_InitItem(char* self, TESBoundObject* a2);  // 1401e01d0
 extern "C" void sub_1401de8d0(char* a, char* b);
-extern "C" void* TESRaceForm_InitComponent(void* a1, TESForm* a2);  // 1401ef7a0
+extern "C" void* TESRaceForm_InitComponent(void* self, TESForm* form);  // 1401ef7a0
 extern "C" void TESActorBaseData_InitComponent(void* self, TESNPC* ctx);  // 1401dc840
 extern "C" void TESSpellList_InitComponent(char* self, TESForm* form);  // 1401f0e80
-extern "C" void BGSDestructibleObjectForm_ResolveDestructionStages(char* p1, char* p2);  // 1401d2dc0
-extern "C" long long BGSSkinForm_InitComponent(char* a1, TESForm* a2);  // 1401db940
+extern "C" void BGSDestructibleObjectForm_ResolveDestructionStages(char* self, char* form);  // 1401d2dc0
+extern "C" long long BGSSkinForm_InitComponent(char* self, TESForm* form);  // 1401db940
 extern "C" void BGSKeywordForm_InitComponent(char* a1, char* a2);  // 1401d89d0
-extern "C" long long BGSAttackDataForm_InitItem(long long a1, long long a2);  // 1401d1ba0
-extern "C" long long BGSOverridePackCollection_InitItem(unsigned* a1, TESNPC* a2);  // 1401dacd0
-extern "C" void BGSPerkRankArray_InitItem(char* self, TESNPC* p2);  // 1401db360
+extern "C" long long BGSAttackDataForm_InitItem(long long self, long long race);  // 1401d1ba0
+extern "C" long long BGSOverridePackCollection_InitItem(unsigned* self, TESNPC* a2);  // 1401dacd0
+extern "C" void BGSPerkRankArray_InitItem(char* self, TESNPC* context);  // 1401db360
 extern "C" TESFile* TESForm_GetFile(char* form, int n);  // 1401e5ae0
 extern "C" void TESForm_AddCompileIndex(unsigned* hdr, TESFile* ctx);  // 1401e6d00
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" void* TESCombatStyle_GetDefaultCombatStyle();  // 140269db0
 extern "C" unsigned long long TESActorBaseData_QBaseTemplateForm(char* a);  // 1401dcb20
 extern "C" unsigned int TESForm_SetInitialized(char* a, char* b);  // 1401e60b0
-extern "C" void sub_1403b0090(TESForm* a1, char a2);
-extern "C" void TESForm_ResolveFormReferenceSlots(char* a1, TESNPC* a2);  // 1403aefc0
+extern "C" void sub_1403b0090(TESForm* self, char enable);
+extern "C" void TESForm_ResolveFormReferenceSlots(char* slots, TESNPC* form);  // 1403aefc0
 extern "C" void DebugPrint_Stripped_1fe70(const char* fmt, const char* npcName, unsigned npcId, unsigned swatch,
                                           const char* raceName, unsigned raceId);
 extern "C" char* DAT_1431e0538;
@@ -897,16 +897,16 @@ extern "C" __declspec(thread) unsigned boot_tls670;
 extern "C" void Actor_UpdateMagic(char* self, float param_2);  // 1406d7850
 extern "C" void sub_140237be0(char* owner);
 extern "C" bool AIProcess_SetCurrentAmmo(AIProcess* self, InventoryEntryData* rec);  // 140720cd0
-extern "C" u32 AIProcess_SetCurrentWeapon(char* param_1, long long* param_2, bool param_3, void* param_4);  // 140720740
+extern "C" u32 AIProcess_SetCurrentWeapon(char* self, long long* weaponEntry, bool isLeftHand, void* param_4);  // 140720740
 extern "C" bool BGSSaveLoadGame_GetChange(void* a, char* b, int c);  // 140616dc0
 extern "C" char* ExtraDataList_GetInventoryChanges(char* self);  // 140164c20
-extern "C" u16 TESActorBaseData_func(const void* a1);  // 1401dd3b0
+extern "C" u16 TESActorBaseData_func(const void* self);  // 1401dd3b0
 extern "C" char Actor_IsHorse(Actor* self);  // 1406ab8e0
-extern "C" char* TESForm_GetBipedModel(char* a1);  // 1401d21c0
+extern "C" char* TESForm_GetBipedModel(char* self);  // 1401d21c0
 extern "C" char* sub_14068aae0(char* t, int a);
 extern "C" bool BGSBipedObjectForm_FillsMatchingBipedSlots(char* a1, char* a2);  // 1401d2160
-extern "C" char** InventoryChanges_GetBestArmor(char* a1, char* a2, u32 a3, bool a4);  // 140236360
-extern "C" void ActorEquipManager_EquipObject_dc310(void* param_1, long long param_2, long long param_3, BaseExtraList* param_4, u32 param_5, long long param_6, u8 param_7, u8 param_8, u8 param_9, u8 param_10);  // 1406dc310
+extern "C" char** InventoryChanges_GetBestArmor(char* self, char* candidate, u32 slot, bool a4);  // 140236360
+extern "C" void ActorEquipManager_EquipObject_dc310(void* self, long long actor, long long form, BaseExtraList* filterRef, u32 param_5, long long handler, u8 param_7, u8 param_8, u8 param_9, u8 param_10);  // 1406dc310
 extern "C" void InventoryEntryData_dtor(void* self);  // 140228110
 extern "C" u8 AIProcess_QFarGeometry(char* a);  // 140701e40
 extern "C" char** InventoryChanges_GetBestWeapon(char* self, char* actor, float* outScore, int kind, int slot, bool tryCached);  // 140235ab0
@@ -939,11 +939,11 @@ extern "C" void NiPointer_Release_9adc0(void* a);  // 14019adc0
 extern "C" int BSModelDB_Request(const char* name, void* a, void* b, unsigned c);  // 140fc8e80
 extern "C" void BSModelDB_ReleaseEntry(void* node);  // 14020c650
 extern "C" u8 AIProcess_Test3DUpdateFlags(char* a, int b);  // 140724660
-extern "C" u8 TESNPC_QueueHead(char* a1, char** a2, char** a3);  // 1403c2ec0
-extern "C" u32 QueueNiRefObjectForDeferredRelease(char** a1);  // 140eec430
-extern "C" u32 TESRace_CreateHead(TESRace* a1, char** a2, TESNPC* a3, bool a4, bool a5);  // 1403e7d10
+extern "C" u8 TESNPC_QueueHead(char* self, char** nodeOut, char** streamOut);  // 1403c2ec0
+extern "C" u32 QueueNiRefObjectForDeferredRelease(char** slotRef);  // 140eec430
+extern "C" u32 TESRace_CreateHead(TESRace* self, char** a2, TESNPC* a3, bool a4, bool a5);  // 1403e7d10
 extern "C" void RecurseAndAddObjectsToPalette(void* a, void* b);  // 140eff550
-extern "C" bool BucketTable_InsertOrAssign(char* self, u64* a2, char** a3);  // 1403cae40
+extern "C" bool BucketTable_InsertOrAssign(char* self, u64* key, char** valueRef);  // 1403cae40
 extern "C" void Character_SetFaceGenData(Actor* self, void* form, void* ext);  // 14073a160
 extern "C" void Actor_CallCurrentProcess_96ba0(char* a, void* b);  // 140696ba0
 extern "C" void BipedAnim_LoadBipedParts(void* biped, float f, char flag);  // 140218e50
@@ -956,7 +956,7 @@ typedef void (*VFnode)(char*, char*, u8);
 
 }
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* functor, unsigned cap, unsigned arg);  // 140ce0a20
-extern "C" int TESNPC_VisitNodeTree(void* a1, void* ctx);  // 1403ca030
+extern "C" int TESNPC_VisitNodeTree(void* self, void* ctx);  // 1403ca030
 namespace {
 struct ScrapArr_1403c5bd0 {  // 0x20 bytes: BSScrapArray (data +8, capacity +0x10, size +0x18)
     void* a;
@@ -977,7 +977,7 @@ struct Ctx {
 }
 extern "C" char* sub_1403aee50(char* a);
 extern "C" TESForm* BGSDefaultObjectManager_GetDefaultObject(int index);  // 140154440
-extern "C" float TESActorBase_GetActorValue(char* a1, int a2);  // 1403b00c0
+extern "C" float TESActorBase_GetActorValue(char* self, int fieldId);  // 1403b00c0
 extern "C" int32_t DAT_1420a12a0;
 extern "C" long long DAT_1431e0548;
 extern "C" long long DAT_1431e0550;

@@ -52,14 +52,14 @@ extern "C" void bnet_Url_AppendPath(char* self, const char* s);  // 1413e5f70
 extern "C" void JsonWriter_ctor_ffec0(void* self);  // 1412ffec0
 extern "C" void bnet_Request_AddAgentHeader_4bbd0(void* self);  // 14134bbd0
 
-extern "C" char* sub_14134b2f0(Struct_14134b2f0* self, unsigned long long* a2, unsigned long long* a3, unsigned long long* a4) {
+extern "C" char* sub_14134b2f0(Struct_14134b2f0* self, unsigned long long* session /* src: GUESS (low) */, unsigned long long* parameter /* src: GUESS (low) */, unsigned long long* callback /* src: GUESS (low) */) {
     unsigned long long v17[506];
     const wchar_t* v12;
     unsigned long long copy[2];
     volatile int st = 0;
 
-    const char* s0 = (const char*)a3[0];
-    const char* s1 = (const char*)a3[1];
+    const char* s0 = (const char*)parameter[0];
+    const char* s1 = (const char*)parameter[1];
     Struct_14134b2f0_v7* url = (Struct_14134b2f0_v7*)bnet_Url_ctor((char*)v17, "/ugcmods/v2/content");
     st = 1;
     bnet_Url_AppendPath((char*)v17, s0);
@@ -72,10 +72,10 @@ extern "C" char* sub_14134b2f0(Struct_14134b2f0* self, unsigned long long* a2, u
 
     self->unk00 = bnet_Mods_CollectionMediaRequest_Base_vftable;
     JsonWriter_ctor_ffec0(&(*(unsigned char*)&self->unk21FB8));
-    (self->unk23028) = a4[0];
-    (self->unk23030) = a4[1];
-    a4[0] = 0;
-    a4[1] = 0;
+    (self->unk23028) = callback[0];
+    (self->unk23030) = callback[1];
+    callback[0] = 0;
+    callback[1] = 0;
     (self->unk23038) = 0;
     bnet_Request_AddAgentHeader_4bbd0(self);
 
@@ -95,11 +95,11 @@ extern "C" char* sub_14134b2f0(Struct_14134b2f0* self, unsigned long long* a2, u
 
     copy[0] = 0;
     copy[1] = 0;
-    Struct_14134b2f0_rcp* rcp = (Struct_14134b2f0_rcp*)a2[1];
+    Struct_14134b2f0_rcp* rcp = (Struct_14134b2f0_rcp*)session[1];
     if (rcp)
         _InterlockedIncrement((volatile long*)&rcp->unk08);
-    rcp = (Struct_14134b2f0_rcp*)a2[1];
-    copy[0] = a2[0];
+    rcp = (Struct_14134b2f0_rcp*)session[1];
+    copy[0] = session[0];
     copy[1] = (unsigned long long)rcp;
     SP tmp;
     tmp.p = (void*)copy[0];
@@ -108,7 +108,7 @@ extern "C" char* sub_14134b2f0(Struct_14134b2f0* self, unsigned long long* a2, u
 
     bnet_Request_AddHeader_d4050(self, str_ApplicationJson);
 
-    volatile long* controlBlock = (volatile long*)a2[1];
+    volatile long* controlBlock = (volatile long*)session[1];
     if (controlBlock) {
         if (_InterlockedExchangeAdd(controlBlock + 2, -1) == 1) {
             (*(void (**)(volatile long*))(*(char**)controlBlock))(controlBlock);

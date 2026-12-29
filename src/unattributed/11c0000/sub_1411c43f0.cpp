@@ -26,7 +26,7 @@ extern "C" char* BSTArrayBase_ctor(void* scrap);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0(void* scrap);  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
 extern "C" bool BSPathingLocation_ResolveNavMeshInfo_b70b0(void* a);  // 1411b70b0
-extern "C" bool sub_1411c4560(long long a1, void* elem, void* a2, float a3, void* a4);
+extern "C" bool sub_1411c4560(long long filter, void* elem, void* pos, float radius, void* visitor);
 extern "C" void* DAT_1431eccb8;
 
 namespace {

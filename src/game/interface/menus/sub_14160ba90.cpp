@@ -54,7 +54,7 @@ static_assert(sizeof(Struct_14160ba90_self) == 0x38, "Struct_14160ba90_self layo
 struct TC;
 
 extern "C" char* DAT_14369ade0;
-extern "C" float* MeasureTextExtent(void* self, void* out, const void* p3, float p4, const void* p5);  // 141182970
+extern "C" float* MeasureTextExtent(void* self, void* out, const void* text, float scale, const void* style);  // 141182970
 
 extern "C" unsigned __int64 sub_14160ba90(Struct_14160ba90_self* self /* src: GUESS (high) */, float posX /* src: GUESS (medium) */, float posY /* src: GUESS (medium) */) {
     u64 childIndex = 0;  // src: GUESS (high) loop counter

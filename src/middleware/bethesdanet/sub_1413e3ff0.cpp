@@ -4,8 +4,8 @@
 extern "C" unsigned long long wcslen16(void*);  // 14128ebf0
 extern "C" void* FixedString_Assign_Wide_e4c10(void*, void*, unsigned long long);  // 1413e4c10
 
-extern "C" void* sub_1413e3ff0(void* self, void* a2) {
-    unsigned long long textLength = wcslen16(a2);
-    FixedString_Assign_Wide_e4c10(self, a2, textLength + 1);
+extern "C" void* sub_1413e3ff0(void* self, void* str /* src: GUESS (medium) */) {
+    unsigned long long textLength = wcslen16(str);
+    FixedString_Assign_Wide_e4c10(self, str, textLength + 1);
     return self;
 }

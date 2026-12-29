@@ -8,13 +8,13 @@ extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 extern "C" void bnet_Log_BDK_Network_f8170(void* ctx, const char* fmt, ...);  // 1412f8170
 extern "C" void bnet_ReportLog_bdk_network_f81e0(void* ctx, const char* fmt, ...);  // 1412f81e0
-extern "C" void FixedString_Append_93440(long long* a1, const char* a2, unsigned long long a3);  // 141393440
+extern "C" void FixedString_Append_93440(long long* self, const char* text, unsigned long long length);  // 141393440
 extern "C" void sub_14146e8c0();
 extern "C" void crt_security_check_cookie(unsigned long long cookie);  // 1415a89e0
 
-extern "C" bool bnet_Logger_IsMuted(unsigned int a1, unsigned int a2);  // 14128c360
-extern "C" bool bnet_Logger_GoesToReport(unsigned int a1, unsigned int a2);  // 14128c1a0
-extern "C" void bnet_NotificationFrame_ctor(void* a1, void* a2);  // 14141d250
+extern "C" bool bnet_Logger_IsMuted(unsigned int a1, unsigned int level);  // 14128c360
+extern "C" bool bnet_Logger_GoesToReport(unsigned int level, unsigned int a2);  // 14128c1a0
+extern "C" void bnet_NotificationFrame_ctor(void* self, void* other);  // 14141d250
 
 extern "C" __declspec(dllimport) int* _errno();
 extern "C" __declspec(dllimport) void _invalid_parameter_noinfo();
@@ -66,8 +66,8 @@ struct FrameMsg {
 
 }  // namespace
 
-extern "C" void* sub_14141f4e0(char* a1, Span* a2) {
-    size_t v4 = a2->len;
+extern "C" void* sub_14141f4e0(char* a1, Span* bytes /* src: GUESS (low) */) {
+    size_t v4 = bytes->len;
     if (v4 < 4) {
         if (!bnet_Logger_IsMuted(g_bnet_WebSocketJob_CheckReceiveFrame_index, 1)) {
             if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_WebSocketJob_CheckReceiveFrame_index) <= 1) {
@@ -79,7 +79,7 @@ extern "C" void* sub_14141f4e0(char* a1, Span* a2) {
         }
         a1[0x7f8] = 0;
     } else {
-        const uint16_t* p1 = (const uint16_t*)a2->ptr;
+        const uint16_t* p1 = (const uint16_t*)bytes->ptr;
         uint16_t raw_sys;
         if (p1) {
             raw_sys = *p1;
@@ -93,10 +93,10 @@ extern "C" void* sub_14141f4e0(char* a1, Span* a2) {
         Span next1;
         next1.ptr = (const char*)(p1 + 1);
         next1.len = (const char*)p1 + v4 - next1.ptr;
-        *a2 = next1;
+        *bytes = next1;
         uint16_t sys = call_ntohs(raw_sys);
 
-        const uint16_t* p2 = (const uint16_t*)a2->ptr;
+        const uint16_t* p2 = (const uint16_t*)bytes->ptr;
         uint16_t raw_msg;
         if (p2) {
             raw_msg = *p2;
@@ -109,12 +109,12 @@ extern "C" void* sub_14141f4e0(char* a1, Span* a2) {
         }
         Span next2;
         next2.ptr = (const char*)(p2 + 1);
-        next2.len = (const char*)p2 + a2->len - next2.ptr;
-        *a2 = next2;
+        next2.len = (const char*)p2 + bytes->len - next2.ptr;
+        *bytes = next2;
         uint16_t msg = call_ntohs(raw_msg);
 
-        size_t rem_len = a2->len;
-        const char* rem_ptr = a2->ptr;
+        size_t rem_len = bytes->len;
+        const char* rem_ptr = bytes->ptr;
         if (!bnet_Logger_IsMuted(g_bnet_WebSocketJob_CheckReceiveFrame_index, 1)) {
             if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_WebSocketJob_CheckReceiveFrame_index) <= 1) {
                 int clen = (rem_len > 0x7fffffff) ? 0x7fffffff : (int)rem_len;

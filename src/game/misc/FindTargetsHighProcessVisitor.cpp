@@ -49,7 +49,7 @@ struct Struct_1407ef530_sourceRef {
 static_assert(sizeof(Struct_1407ef530_sourceRef) == 0xC8, "Struct_1407ef530_sourceRef layout");
 }
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(void* handle, void* out);  // 1402676c0
-extern "C" char MagicTarget_IsSpellTarget(MagicTarget* p1, SpellItem* p2);  // 1405d1470
+extern "C" char MagicTarget_IsSpellTarget(MagicTarget* self, SpellItem* target);  // 1405d1470
 extern "C" bool Actor_GetHostileToActor(Actor* self, Actor* other);  // 14068c9d0
 extern "C" NonActorMagicCaster* NonActorMagicCaster_ctor_d8d20(void* p);  // 1405d8d20
 extern "C" void* NonActorMagicCaster_dtor_d8e10(void* p);  // 1405d8e10

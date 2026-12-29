@@ -82,7 +82,7 @@ extern "C" char DAT_1419c09c0[];
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned int);
 extern "C" void hkbRotateCharacterModifierUtils_modifyInternal(void* a, void* b, void* c, void* d);  // 140b29250
 
-extern "C" void* sub_140b17330(hkbRotateCharacterModifier* a1, void** context /* name src: FO4_PDB */, void** inOut /* name src: FO4_PDB */) {
+extern "C" void* sub_140b17330(hkbRotateCharacterModifier* modifier /* src: GUESS (medium) */, void** context /* name src: FO4_PDB */, void** inOut /* name src: FO4_PDB */) {
     Struct_140b17330_value* value = (Struct_140b17330_value*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140b17330_cur* cur = (Struct_140b17330_cur*)value->unk08;
     if ((unsigned long long)cur < value->unk18) {
@@ -94,7 +94,7 @@ extern "C" void* sub_140b17330(hkbRotateCharacterModifier* a1, void** context /*
     Struct_140b17330_o* o = (Struct_140b17330_o*)*context;
     Struct_140b17330_p* p = (Struct_140b17330_p*)o->unk50;
     Struct_140b17330_obj* obj = (Struct_140b17330_obj*)*inOut;
-    hkbRotateCharacterModifierUtils_modifyInternal(a1,
+    hkbRotateCharacterModifierUtils_modifyInternal(modifier,
                                                    o->unk88,
                                                    p->unk40 + 0x30,
                                                    (char*)obj + obj->unk14);

@@ -39,11 +39,11 @@ extern "C" void sub_1412b3770(void* a, void* b);
 extern "C" void std_function_Reset_move_b4000(void* a, void* b);  // 1412b4000
 extern "C" void OwnedBuffer_assign(void* a, void* b);  // 1412b3700
 
-extern "C" void* sub_1412b2390(void* object /* src: GUESS (low) */, void* a2) {
+extern "C" void* sub_1412b2390(void* object /* src: GUESS (low) */, void* other /* src: GUESS (medium) */) {
     Struct_1412b2390_p1* p1 = (Struct_1412b2390_p1*)object;
-    Struct_1412b2390_p2* p2 = (Struct_1412b2390_p2*)a2;
-    if (object != a2) {
-        sub_1412b3770(object, a2);
+    Struct_1412b2390_p2* p2 = (Struct_1412b2390_p2*)other;
+    if (object != other) {
+        sub_1412b3770(object, other);
         if ((char*)&p1->unk48 != (char*)&p2->unk48) {
             void* unk80 = p1->unk80;
             if (unk80) {

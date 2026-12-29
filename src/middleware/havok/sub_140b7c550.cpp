@@ -95,6 +95,7 @@ struct hkAabb {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" hkpBroadPhaseBorder* sub_140b7c550(hkpBroadPhaseBorder* a1, char* a2, int a3, char a4) {
     (*(void**)a1) = vtbl_1419f5f60;
     ((Struct_140b7c550_a1*)a1)->unk10 = vtbl_1419f5f90;
@@ -166,11 +167,11 @@ extern "C" hkpBroadPhaseBorder* sub_140b7c550(hkpBroadPhaseBorder* a1, char* a2,
     hkMemoryRouter* tls3 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Struct_140b7c550_m3* m3 = (Struct_140b7c550_m3*)(char*)tls3->heap->blockAlloc(0x130);
     m3->unk08 = 0x130;
-    hkpWorldObject* p3 = (hkpWorldObject*)hkpAabbPhantom_ctor_4e380((char*)m3, (const float*)&aabb, 0);
-    p3->collidable.broadPhaseHandle.type = 3;
-    hkpPhantom_addPhantomOverlapListener((char*)p3, (long long)(&((Struct_140b7c550_a1*)a1)->unk18));
-    *(char**)&a1->phantoms[3] = (char*)p3;
-    hkpWorld_AddPhantom(a2, p3);
+    hkpWorldObject* ent = (hkpWorldObject*)hkpAabbPhantom_ctor_4e380((char*)m3, (const float*)&aabb, 0);
+    ent->collidable.broadPhaseHandle.type = 3;
+    hkpPhantom_addPhantomOverlapListener((char*)ent, (long long)(&((Struct_140b7c550_a1*)a1)->unk18));
+    *(char**)&a1->phantoms[3] = (char*)ent;
+    hkpWorld_AddPhantom(a2, ent);
 
     aabb.m_max = maxAll;
     aabb.m_min = _mm_unpacklo_ps(_mm_unpacklo_ps(minP, maxZ), _mm_unpacklo_ps(minY, _mm_setzero_ps()));

@@ -81,14 +81,14 @@ struct Obj;
 typedef unsigned long long u64;
 
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
-extern "C" void* GASValue_ctor_0b700(char* p1, char* p2);  // 140d0b700
+extern "C" void* GASValue_ctor_0b700(char* dst, char* src);  // 140d0b700
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" void GASValue_assign(unsigned char* dst, unsigned char* src);  // 140d0be80
 extern "C" long long* GASValue_ToDebugString(char* v, long long* out, long long ctx);  // 140d0df10
 extern "C" long long GASValue_ToObjectInterface(char* v, long long ctx);  // 140d0e5f0
-extern "C" long long GASEnvironment_FindLocal(char* a1, u64* a2);  // 140d248c0
+extern "C" long long GASEnvironment_FindLocal(char* environment, u64* name);  // 140d248c0
 extern "C" void GFxLogBase_LogAction(long long a1, const char* fmt, ...);  // 140d2b810
-extern "C" void GASEnvironment_LogScriptError(char* a1, const char* a2, ...);  // 140d2b910
+extern "C" void GASEnvironment_LogScriptError(char* self, const char* pfmt, ...);  // 140d2b910
 extern "C" const char* crt_strchr_a97e0(const char* s, int c);  // 1415a97e0
 extern "C" void GASEnvironment_FindVariable(void* env, void* ctx, int a, long long* ref);  // 140d24f00
 

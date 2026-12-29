@@ -19,7 +19,7 @@ extern "C" u64 DAT_1420da488;
 extern "C" i64 DAT_143356368;
 extern "C" void* DAT_143356370;
 
-extern "C" void sub_1413557e0(char* a1) {
+extern "C" void sub_1413557e0(char* self /* src: GUESS (medium) */) {
     struct Frame {
         u64 pad0[6];
         i64 v5[2];
@@ -38,7 +38,7 @@ extern "C" void sub_1413557e0(char* a1) {
     f.v5[1] = 0;
     u64 n = wcslen16((const unsigned short*)wstr_XBNETAgent);
     FixedStringW_48_Append(f.v5, (const unsigned short*)wstr_XBNETAgent, n);
-    bnet_Request_AddHeader_49860(a1, f.v5, (void*)rbxw);
+    bnet_Request_AddHeader_49860(self, f.v5, (void*)rbxw);
     if (f.v5[0]) {
         if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
             ((void (*)(u64))g_bnet_ModDetails_dtor_ptr)(f.v5[0]);

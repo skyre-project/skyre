@@ -29,7 +29,7 @@ static_assert(sizeof(Struct_140d0ab60_v9) == 0x14, "Struct_140d0ab60_v9 layout")
 }
 
 extern "C" int Scaleform_UTF8Util_DecodeNextChar_Advance0(char** p);  // 140d048a0
-extern "C" void** GASStringManager_CreateStringNode_0a130(long long p1, char* p2, unsigned long long p3);  // 140d0a130
+extern "C" void** GASStringManager_CreateStringNode_0a130(long long self, char* str, unsigned long long len);  // 140d0a130
 
 extern "C" __int64* sub_140d0ab60(char*** a1, __int64* a2, int a3, int a4) {
     char** v4 = *a1;

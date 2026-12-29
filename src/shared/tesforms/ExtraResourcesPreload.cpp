@@ -28,7 +28,7 @@ struct Struct_140184d90_resourceRef {
 };
 static_assert(sizeof(Struct_140184d90_resourceRef) == 0x10, "Struct_140184d90_resourceRef layout");
 }
-extern "C" void BSTaskManager_CancelTask(BSTaskManager* param_1, BSTask* param_2, void* p3, unsigned long long p4);  // 140fc2e10
+extern "C" void BSTaskManager_CancelTask(BSTaskManager* self, BSTask* task, void* p3, unsigned long long p4);  // 140fc2e10
 extern "C" char DAT_1417ed470[];
 extern "C" char DAT_1417e5f20[];
 extern "C" long long DAT_14331f570;

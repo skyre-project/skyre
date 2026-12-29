@@ -27,7 +27,7 @@ static_assert(sizeof(Struct_1405f6ab0_a1) == 0x20, "Struct_1405f6ab0_a1 layout")
 }
 
 extern "C" unsigned char FileStreamRequests_Cancel(char* a);  // 1405fe6a0
-extern "C" void* BNETRequester_DeleteRequest(void* p, char a2);  // 1405fcc20
+extern "C" void* BNETRequester_DeleteRequest(void* p, char freeFlag);  // 1405fcc20
 extern "C" void BNETRequestList_AppendCancelled(char* key, void* pair, char* out);  // 1405fccb0
 extern "C" void BSPlatform_BSBethesdaPlatform_CancelRequest_Thunk(char* a, char* b);  // 141257f70
 extern "C" char* DAT_1431e0138;
@@ -42,8 +42,8 @@ struct CsGuard {
 };
 }
 
-extern "C" unsigned char sub_1405f6ab0(Struct_1405f3c30* self /* src: GUESS (medium) */, char* a2) {
-    unsigned char r = FileStreamRequests_Cancel(a2);
+extern "C" unsigned char sub_1405f6ab0(Struct_1405f3c30* self /* src: GUESS (medium) */, char* handle /* src: GUESS (low) */) {
+    unsigned char r = FileStreamRequests_Cancel(handle);
     if (r)
         return r;
     CsGuard g;
@@ -54,7 +54,7 @@ extern "C" unsigned char sub_1405f6ab0(Struct_1405f3c30* self /* src: GUESS (med
     Struct_1405f3e70* previousEntry = 0;
     unsigned char result;
     if (unk08) {
-        while ((char*)unk08->unk30 != a2) {
+        while ((char*)unk08->unk30 != handle) {
             previousEntry = unk08;
             unk08 = (Struct_1405f3e70*)unk08->unk48;
             if (!unk08)

@@ -38,15 +38,16 @@ extern "C" void hkMapBase_dtor();  // 140aa6510
 struct hkIArchive;
 extern "C" void** hkIArchive_dtor_c0580(hkIArchive* a1);  // 140cc0580
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" __int64 sub_140c68b90(Struct_140c68b90_self* a1) {
     Struct_140c68b90_self* self = a1;
     int i = self->unk58;
     if (i < self->unk50) {
         long long off = 8LL * i;
         do {
-            void* v4 = *(void**)(off + (char*)self->unk48);
+            void* text = *(void**)(off + (char*)self->unk48);
             hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-            hkMemoryAllocator_SizedHeaderFree(Value->heap, v4);
+            hkMemoryAllocator_SizedHeaderFree(Value->heap, text);
             i++;
             off += 8;
         } while (i < self->unk50);

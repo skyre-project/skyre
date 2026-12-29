@@ -20,7 +20,7 @@ struct Struct_140927e40_a1 {
 }
 
 extern "C" const char* TESForm_GetFullName(void* form);  // 1401e8460
-extern "C" void CraftingSubMenus_CraftingSubMenu_UpdateIngredients(char* a1, long long a2, long long* a3, char a4);  // 140927d50
+extern "C" void CraftingSubMenus_CraftingSubMenu_UpdateIngredients(char* self, long long a2, long long* a3, char showAll);  // 140927d50
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
 extern "C" bool GFxValue_ObjectInterface_PushBack(void** a, char* obj, void* c);  // 140cf6ab0
 extern "C" bool GFxValue_ObjectInterface_SetMember(void** self, char* slot2, void* key, void* arg, char resolve);  // 140cf8350

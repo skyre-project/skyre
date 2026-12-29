@@ -56,7 +56,7 @@ extern "C" char DAT_1419c0800[];
 extern "C" char DAT_141a04d08[];
 extern "C" char* hkStringPtr_ctor_a77c0(char* subobject /* src: GUESS (high) */);  // 140aa77c0
 extern "C" unsigned int DAT_14325a844;
-extern "C" void* BSSpeedSamplerModifier_ctor_bbae0(BSSpeedSamplerModifier* obj, BSSpeedSamplerModifier* a1);  // 140bbbae0
+extern "C" void* BSSpeedSamplerModifier_ctor_bbae0(BSSpeedSamplerModifier* obj, BSSpeedSamplerModifier* mod);  // 140bbbae0
 extern "C" void* sub_140bb9d0_dummy_unused_guard_(void);
 extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long);
 extern "C" unsigned long DAT_14325a8e0;

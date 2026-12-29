@@ -119,7 +119,7 @@ extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned long long key);  // 1
 extern "C" void BSScript_Object_UnlockForRunning(void* rcx, void* rdx);  // 14148f380
 extern "C" unsigned* BSScript_Variable_AsObjectReference(unsigned* p);  // 141490780
 extern "C" void BSScript_Stack_Dtor(char* self);  // 14149e350
-extern "C" char BSScript_Stack_PopFrame(Struct_14149c7d0* a1);  // 14149e420
+extern "C" char BSScript_Stack_PopFrame(Struct_14149c7d0* self);  // 14149e420
 extern "C" bool BSScript_Internal_IFuncCallQuery_ReadQuery(void* stream, void* a2, BSScript__IVirtualMachine* vm, bool* outValid, void* outPtr);  // 1414ddbb0
 extern "C" void operator_delete_sized(void* p, size_t size);  // 1415a743c
 

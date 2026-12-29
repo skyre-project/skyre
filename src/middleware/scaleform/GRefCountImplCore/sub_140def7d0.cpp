@@ -59,7 +59,7 @@ static_assert(sizeof(Struct_140def7d0_p) == 0xE8, "Struct_140def7d0_p layout");
 extern "C" char DAT_1420cce50[];
 extern "C" char DAT_1420cd868[];
 extern "C" void GFxMatrix2D_SetIdentity(void* p);  // 140d03aa0
-extern "C" void GFxDisplayContext_Init(void* self, __int64 a2, __int64 a3, __int64 a4, float a5, void* a6);  // 140df07d0
+extern "C" void GFxDisplayContext_Init(void* self, __int64 pstate, __int64 plib, __int64 pbinding, float pixelScale, void* viewportMatrix);  // 140df07d0
 
 extern "C" void* sub_140def7d0(GFxDisplayContext* self, __int64 pstate, __int64 plib, __int64 pbinding, float pixelScale, void* viewportMatrix, void* pstat, unsigned char isprepass) {
     GFxDisplayContext* p = self;

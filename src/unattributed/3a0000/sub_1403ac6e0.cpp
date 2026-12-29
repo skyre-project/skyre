@@ -46,11 +46,11 @@ struct Struct_1403ac6e0_self {
 static_assert(sizeof(Struct_1403ac6e0_self) == 0x40, "Struct_1403ac6e0_self layout");
 }
 extern "C" void TESObjectREFR_SetCurrentSceneActionComplete(TESObjectREFR* self, int arg);  // 1402e6ab0
-extern "C" unsigned long TESPackage_InitializeChosenPackage(TESPackage* param_1, Actor* param_2, void* param_3, void* param_4);  // 14049db00
-extern "C" unsigned char Actor_IsInDialoguewithPlayer(Actor* p1);  // 140672e00
+extern "C" unsigned long TESPackage_InitializeChosenPackage(TESPackage* self, Actor* actor, void* param_3, void* param_4);  // 14049db00
+extern "C" unsigned char Actor_IsInDialoguewithPlayer(Actor* self);  // 140672e00
 extern "C" void AIProcess_SetCurrentPackage(AIProcess* self, TESPackage* a, Actor* b);  // 1406e9970
-extern "C" void AIProcess_SetupNewPackage(AIProcess* param_1);  // 1406f3ef0
-extern "C" long long* AIProcess_ClearCurrentDataforProcess(void* param_1, Actor* param_2, long long param_3, long long param_4);  // 140726820
+extern "C" void AIProcess_SetupNewPackage(AIProcess* self);  // 1406f3ef0
+extern "C" long long* AIProcess_ClearCurrentDataforProcess(void* self, Actor* actor, long long param_3, long long param_4);  // 140726820
 extern "C" char DAT_1420b7dc0[];
 
 extern "C" long long sub_1403ac6e0(Struct_1403ac6e0_self* self, Struct_1403ac6e0_param2* param2 /* src: GUESS (low) */, Actor* actor /* src: GUESS (medium) */) {

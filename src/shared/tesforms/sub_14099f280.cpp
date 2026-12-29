@@ -60,8 +60,8 @@ extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle
 extern "C" void MapMarkerData_dtor(void** self);  // 1401908c0
 extern "C" bool MapMarkerData_GetVisible(char* a);  // 140190b00
 extern "C" char* TESObjectREFR_GetMapMarkerData(char* a);  // 140301120
-extern "C" TESFullName* TESFullName_ctor_95970(void* a1, void* a2);  // 140995970
-extern "C" char* sub_140999120(char* a1, int* a2, void* a3, int a4);
+extern "C" TESFullName* TESFullName_ctor_95970(void* self, void* other);  // 140995970
+extern "C" char* sub_140999120(char* record, int* srcId, void* a3, int value);
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 
 extern "C" float DAT_143258c90;

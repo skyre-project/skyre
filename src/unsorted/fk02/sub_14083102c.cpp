@@ -4,7 +4,7 @@
 #include <stdint.h>
 struct AutoRegisterCombatMagicCaster;
 
-extern "C" AutoRegisterCombatMagicCaster* AutoRegisterCombatMagicCaster_CombatMagicCasterLight_delete(AutoRegisterCombatMagicCaster* a1, char a2);  // 140845440
+extern "C" AutoRegisterCombatMagicCaster* AutoRegisterCombatMagicCaster_CombatMagicCasterLight_delete(AutoRegisterCombatMagicCaster* self, char flags);  // 140845440
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" AutoRegisterCombatMagicCaster* sub_14083102c(char* object /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {

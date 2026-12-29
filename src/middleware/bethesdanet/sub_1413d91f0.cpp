@@ -76,23 +76,24 @@ extern "C" unsigned long long bnet_GetGlobalContext();  // 1412fc5f0
 extern "C" Out* bnet_UserRegistry_Find(Out* out, unsigned long long key);  // 1413050d0
 extern "C" void* bnet_Network_StartRequest(char* self, void* out, void* arg);  // 1413485b0
 extern "C" void* bnet_DeleteObject_d7ef0(void* p);  // 1413d7ef0
-extern "C" long long* bnet_client_MakeErrorResult_d86b0(long long* a1, long long a2, long long* a3);  // 1413d86b0
-extern "C" void* bnet_Catalog_ItemRequest_ctor(char* a1, void** a2, char* a3, bool a4, uint64_t* a5);  // 141442f70
+extern "C" long long* bnet_client_MakeErrorResult_d86b0(long long* result, long long error, long long* callback);  // 1413d86b0
+extern "C" void* bnet_Catalog_ItemRequest_ctor(char* self, void** a2, char* a3, bool includeDetails, uint64_t* a5);  // 141442f70
 
 extern "C" char* (*DAT_143356368)(size_t);
 extern "C" uint64_t DAT_143359f80;
 
-extern "C" long long* sub_1413d91f0(long long* a1, unsigned long long a2, char* a3, void* a4) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long* sub_1413d91f0(long long* a1, unsigned long long key /* src: GUESS (medium) */, char* a3, void* a4) {
     if (!bnet_Library_IsRunning()) {
         UniqueGuard g2;
-        long long* v10 = (*(long long* (**)(void*, UniqueGuard*))(*(uint64_t*)a4 + 0x18))(a4, &g2);
-        bnet_client_MakeErrorResult_d86b0(a1, 0x1000000000006LL, v10);
+        long long* callback = (*(long long* (**)(void*, UniqueGuard*))(*(uint64_t*)a4 + 0x18))(a4, &g2);
+        bnet_client_MakeErrorResult_d86b0(a1, 0x1000000000006LL, callback);
     } else {
         UniqueGuard g1;
         (*(void (**)(void*, UniqueGuard*))(*(uint64_t*)a4 + 0x18))(a4, &g1);
-        ((Struct_1413d91f0_ptr*)g1.ptr)->unk4C0 = a2;
+        ((Struct_1413d91f0_ptr*)g1.ptr)->unk4C0 = key;
         OutGuard og;
-        bnet_UserRegistry_Find(&og.val, a2);
+        bnet_UserRegistry_Find(&og.val, key);
         if (g_bnet_Catalog_NoSession == og.val.ptr) {
             bnet_client_MakeErrorResult_d86b0(a1, 0x3000000000000LL, (long long*)&g1);
         } else {

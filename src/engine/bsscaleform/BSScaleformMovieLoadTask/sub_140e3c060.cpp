@@ -22,7 +22,7 @@ struct Struct_140e3c060_prevNode {
 static_assert(sizeof(Struct_140e3c060_prevNode) == 0x40, "Struct_140e3c060_prevNode layout");
 }
 
-extern "C" StyledTextContextRecord* GFxStyledText_GetAllocator(void* p1);  // 140e3e8f0
+extern "C" StyledTextContextRecord* GFxStyledText_GetAllocator(void* self);  // 140e3e8f0
 extern "C" void GArrayDataBase_ResizeNoConstruct(void* v, void* a, unsigned long long n);  // 140e44f80
 extern "C" long long Scaleform_Render_Text_Paragraph_ctor(void* a, void* b, StyledTextContextRecord* c);  // 140e3b390
 

@@ -6,7 +6,7 @@ struct GVClass_141a3b0e8;
 
 extern "C" GVClass_141a3b0e8* GASColorMatrixFilterProto_delete(GVClass_141a3b0e8* self /* src: GUESS (high) */, char a2 /* src: GUESS (high) */);  // 140de5450
 
-extern "C" GVClass_141a3b0e8* sub_140de52bc(char* self /* src: GUESS (high) */, char a2 /* src: GUESS (high) */) {
+extern "C" GVClass_141a3b0e8* sub_140de52bc(char* self /* src: GUESS (high) */, char flags /* src: GUESS (high) */) {
     // Pass the second argument through unchanged, as the retail jump does.
-    return GASColorMatrixFilterProto_delete(reinterpret_cast<GVClass_141a3b0e8*>(self - 0x108), a2);
+    return GASColorMatrixFilterProto_delete(reinterpret_cast<GVClass_141a3b0e8*>(self - 0x108), flags);
 }

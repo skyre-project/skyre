@@ -24,8 +24,8 @@ struct ScrapArray {
 };
 
 extern "C" Struct_140650a90* BSPathManager_GetSingleton(void);  // 1404d45c0
-extern "C" char BSTArray_CopyTo_f3240(void* a1, void* a2);  // 1404f3240
-extern "C" void CombatRayCastPath_BuildPath_deb50(void* a1, void* a2);  // 1408deb50
+extern "C" char BSTArray_CopyTo_f3240(void* src, void* dst);  // 1404f3240
+extern "C" void CombatRayCastPath_BuildPath_deb50(void* self, void* a2);  // 1408deb50
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
@@ -36,7 +36,7 @@ extern "C" BSWin32TaskletManager* BSTaskletManager_QInstance(void);  // 140ec387
 extern "C" void* BSPathingLocation_ctor_b65c0(void* self);  // 1411b65c0
 extern "C" void BSPathingLocation_dtor_b6ab0(void* self);  // 1411b6ab0
 extern "C" void* BSPathingLocation_assign(void* self, const void* src);  // 1411b6ae0
-extern "C" unsigned int BSPathManager_GetRayCastPath(void* a1, void* a2, void* a3, void* a4, void* a5);  // 1411f3580
+extern "C" unsigned int BSPathManager_GetRayCastPath(void* ownerPtr, void* keyPtr, void* a3, void* a4, void* a5);  // 1411f3580
 
 namespace {
 

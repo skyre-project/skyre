@@ -3,7 +3,7 @@
 #include "types/hkpSuspendInactiveAgentsUtil.h"
 #include "skd_derived.h"
 
-extern "C" void* hkpSuspendInactiveAgentsUtil_dtor_a5f30(hkpSuspendInactiveAgentsUtil* a1, char a2);  // 1410a5f30
+extern "C" void* hkpSuspendInactiveAgentsUtil_dtor_a5f30(hkpSuspendInactiveAgentsUtil* self, char flags);  // 1410a5f30
 
 extern "C" void* sub_1410a5d98(hkpWorldDeletionListener* self, char flags) {
     return hkpSuspendInactiveAgentsUtil_dtor_a5f30(SKD_DERIVED(hkpSuspendInactiveAgentsUtil, self), flags);

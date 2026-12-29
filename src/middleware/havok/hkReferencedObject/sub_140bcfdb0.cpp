@@ -213,14 +213,14 @@ struct RefGuard {
 
 extern "C" void hkReferencedObject_AddReference(char* obj);  // 140aa26b0
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
-extern "C" void BShkbAnimationGraph_DestroyGeneratorOutputs(long long* a1);  // 140bcc4b0
+extern "C" void BShkbAnimationGraph_DestroyGeneratorOutputs(long long* self);  // 140bcc4b0
 extern "C" void BShkbAnimationGraph_ReadPoseFromNodes(void* a1);  // 140bd02f0
-extern "C" unsigned int BShkbUtils_RemoveControllersRecursive(void* a1, void* a2);  // 140bd6ce0
-extern "C" bool ReplaceRagdoll(void* a1, void* a2);  // 140bdb9d0
+extern "C" unsigned int BShkbUtils_RemoveControllersRecursive(void* self, void* a2);  // 140bd6ce0
+extern "C" bool ReplaceRagdoll(void* self, void* fadeNode);  // 140bdb9d0
 extern "C" void* sub_140bdcdb0(void* a1, unsigned int a2, void* a3);
 extern "C" void BShkbUtils_FindNodesByNames(void* a1, void* a2, void* a3);  // 140bdf620
 extern "C" void BShkbUtils_SetupBoneLODArray(void* a1, void* a2, unsigned short a3, void* a4);  // 140bdf7c0
-extern "C" long long BShkbUtils_RemoveControllersFunctor_call(void* a1, char* a2);  // 140bdfee0
+extern "C" long long BShkbUtils_RemoveControllersFunctor_call(void* a1, char* pkNode);  // 140bdfee0
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" unsigned char BSTArrayBase_SetAllocSize(unsigned* minp, void*** alloc, unsigned cur, unsigned req, int extra);  // 140ce0c10
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
@@ -253,6 +253,7 @@ __forceinline RefGuard GetSub88(char* p) {
 }
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140bcfdb0(BShkbAnimationGraph* self, volatile long* rootObject /* src: GUESS (medium) */) {
     volatile long* v2 = rootObject;
     volatile BSFadeNode* old = self->rootNode;
@@ -364,10 +365,10 @@ extern "C" void sub_140bcfdb0(BShkbAnimationGraph* self, volatile long* rootObje
             if (ragdollSetup) {
                 uint32_t unk60 = ragdollSetup->unk60;
                 {
-                    void* v52[2];
-                    v52[0] = &vtbl_1417e16e8;
-                    v52[1] = arr;
-                    BSTArrayBase_SetAllocSize(&arr->unk10, (void***)v52, arr->unk08, unk60, 8);
+                    void* arFunctor[2];
+                    arFunctor[0] = &vtbl_1417e16e8;
+                    arFunctor[1] = arr;
+                    BSTArrayBase_SetAllocSize(&arr->unk10, (void***)arFunctor, arr->unk08, unk60, 8);
                 }
                 uint32_t index = 0;
                 if (unk60) {

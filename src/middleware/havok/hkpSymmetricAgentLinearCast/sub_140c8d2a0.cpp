@@ -31,11 +31,11 @@ extern "C" char hkpConvexListAgent_processCollision(void*, void*, void*, void*, 
 extern "C" char DAT_1418ea790[];
 
 struct Opaque_140c8d2a0_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" char sub_140c8d2a0(Opaque_140c8d2a0_a1* a1, hkpCdBody* a2, hkpCdBody* a3, hkpProcessCollisionInput* a4, __m128* a5) {
-    __m128* v5 = *(__m128**)a5;
-    float v6 = a5[0x303].m128_f32[0];
-    char r = hkpConvexListAgent_processCollision(a1, a3, a2, a4, a5);
-    if ((unsigned long long)v5 < *(unsigned long long*)a5) {
+extern "C" char sub_140c8d2a0(Opaque_140c8d2a0_a1* a1, hkpCdBody* bodyB /* src: GUESS (medium) */, hkpCdBody* bodyA /* src: GUESS (medium) */, hkpProcessCollisionInput* input /* src: GUESS (medium) */, __m128* output /* src: GUESS (medium) */) {
+    __m128* v5 = *(__m128**)output;
+    float v6 = output[0x303].m128_f32[0];
+    char r = hkpConvexListAgent_processCollision(a1, bodyA, bodyB, input, output);
+    if ((unsigned long long)v5 < *(unsigned long long*)output) {
         __m128* p = v5 + 1;
         do {
             __m128 x = _mm_load_ps((float*)p);
@@ -45,12 +45,12 @@ extern "C" char sub_140c8d2a0(Opaque_140c8d2a0_a1* a1, hkpCdBody* a2, hkpCdBody*
             __m128 y = _mm_load_ps((float*)p);
             _mm_store_ps((float*)p, _mm_xor_ps(y, *(__m128*)kMask_SSS0));
             p += 3;
-        } while ((unsigned long long)(p - 1) < *(unsigned long long*)a5);
+        } while ((unsigned long long)(p - 1) < *(unsigned long long*)output);
     }
-    if (v6 != a5[0x303].m128_f32[0]) {
-        __m128 m = _mm_load_ps((float*)((Struct_140c8d2a0_a5*)a5)->unk3020);
-        _mm_store_ps((float*)((Struct_140c8d2a0_a5*)a5)->unk3020, _mm_xor_ps(m, *(__m128*)kMask_SSS0));
-        Struct_140c8d2a0_b* b = (Struct_140c8d2a0_b*)a5;
+    if (v6 != output[0x303].m128_f32[0]) {
+        __m128 m = _mm_load_ps((float*)((Struct_140c8d2a0_a5*)output)->unk3020);
+        _mm_store_ps((float*)((Struct_140c8d2a0_a5*)output)->unk3020, _mm_xor_ps(m, *(__m128*)kMask_SSS0));
+        Struct_140c8d2a0_b* b = (Struct_140c8d2a0_b*)output;
         unsigned char dl = ((unsigned char*)b)[0x3048];
         unsigned char cl = ((unsigned char*)b)[0x304a];
         unsigned char al = cl & 0xF;

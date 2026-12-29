@@ -13,7 +13,7 @@ struct Struct_140dc0f60_rc {
 static_assert(sizeof(Struct_140dc0f60_rc) == 0x28, "Struct_140dc0f60_rc layout");
 }
 extern "C" char DAT_141a35ea0[];
-extern "C" char GASAsBroadcaster_BroadcastMessageWithCallback(GASEnvironment* a1, long long* a2, long long a3, long long a4);  // 140db8f90
+extern "C" char GASAsBroadcaster_BroadcastMessageWithCallback(GASEnvironment* environment, long long* pthis, long long eventName, long long pcallback);  // 140db8f90
 
 namespace {
 struct Args {
@@ -26,7 +26,7 @@ struct Args {
 };
 }
 
-extern "C" char sub_140dc0f60(char* a1, GASEnvironment* a2, int a3) {
+extern "C" char sub_140dc0f60(char* a1, GASEnvironment* environment /* src: GUESS (medium) */, int a3) {
     Args args;
     args.a = a3;
     args.z0 = 0;
@@ -34,10 +34,10 @@ extern "C" char sub_140dc0f60(char* a1, GASEnvironment* a2, int a3) {
     args.z1 = 0;
     args.f = 0;
     args.vt = GASMouseCtorFunction_LocalInvokeCallback_vftable;
-    long long r8 = (long long)(*(int64_t*)&a2->StringContext_pContext) + 0x358;
+    long long r8 = (long long)(*(int64_t*)&environment->StringContext_pContext) + 0x358;
     args.tag = 0x69;
     char* p = (char*)&rc->unk20;
     if (!rc)
         p = 0;
-    return GASAsBroadcaster_BroadcastMessageWithCallback(a2, (long long*)p, r8, (long long)&args);
+    return GASAsBroadcaster_BroadcastMessageWithCallback(environment, (long long*)p, r8, (long long)&args);
 }

@@ -32,14 +32,14 @@ struct TagScope {
 };
 }
 
-extern "C" long long sub_1410cf530(char* a1, char* a2) {
+extern "C" long long sub_1410cf530(char* newChild /* src: GUESS (medium) */, char* a2) {
     long long unk08 = 0;
     {
         TagScope tag;
-        unsigned int constraintType = (*(unsigned int (**)(char*))(*(char**)a1 + 0x58))(a1);
+        unsigned int constraintType = (*(unsigned int (**)(char*))(*(char**)newChild + 0x58))(newChild);
         Struct_1410cf530_v8* ofType = (Struct_1410cf530_v8*)bhkConstraintManager_GetInfo(constraintType);
         if (ofType) {
-            hkConstraintCinfo_SetData((char*)ofType, a1);
+            hkConstraintCinfo_SetData((char*)ofType, newChild);
             (*(void (**)(char*, int, char*))(*(char**)ofType + 8))((char*)ofType, 0, a2);
             unk08 = ofType->unk08;
             hkReferencedObject_AddReference((char*)unk08);

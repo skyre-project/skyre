@@ -164,8 +164,8 @@ extern "C" bool NiCapsuleBV_CapsuleCapsuleTestIntersect(float a1, __int64 a2, fl
 extern "C" bool NiCapsuleBV_CapsuleTriTestIntersect(float t, char* a2, float* a3, float* a4, float* a5, float* a6, float* a7);
 extern "C" NiHalfSpaceBV* NiHalfSpaceBV_CreateFromStream(long long a1);
 extern "C" void sub_140f3a090(void);
-extern "C" bool sub_140f3a140(float a1, float* a2, float* a3, float* a4, float* a5);
-extern "C" bool NiHalfSpaceBV_TestMovingCapsule(float a1, float* a2, float* a3, float* a4, float* a5);
+extern "C" bool sub_140f3a140(float a1, float* box, float* pointA, float* boxAxes, float* pointB);
+extern "C" bool NiHalfSpaceBV_TestMovingCapsule(float time, float* plane, float* planeVelocity, float* capsule, float* capsuleVelocity);
 extern "C" void sub_140f3a3c0(void);
 extern "C" bool NiHalfSpaceBV_HalfSpaceTriTestIntersect(float a1, float* a2, float* a3, float* a4, float* a5, float* a6, float* a7);
 extern "C" NiSphereBV* NiSphereBV_CreateFromStream(Opaque_140f3bd60_arg* a1);
@@ -178,7 +178,7 @@ extern "C" char NiUnionBV_UnionOtherTestIntersect(float x, char* a2, Opaque_140f
 extern "C" char NiUnionBV_UnionUnionTestIntersect(float a1, char* a2, Opaque_140f3dd60_ctx* a3, char* a4, char* a5);
 extern "C" char NiUnionBV_UnionTriTestIntersect(float x, void* a2, Opaque_140f25dc0_arg3* a3, Opaque_140f25dc0_arg4* a4, Opaque_140f3de30_arg5* a5, Opaque_140f3de30_arg6* a6, Opaque_140f3de30_arg7* a7);
 extern "C" void sub_140f3e480(void);
-extern "C" char* sub_140f3e4c0(float a1, unsigned int* a2);
+extern "C" char* sub_140f3e4c0(float value, unsigned int* src);
 extern "C" NiBoxBV* sub_140f3e560(unsigned short a1, Opaque_140f3e560_source* a2);
 extern "C" unsigned char DAT_14331dcd0;
 extern "C" unsigned long long DAT_14331dcd8;

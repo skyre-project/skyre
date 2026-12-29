@@ -17,7 +17,7 @@ extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 extern "C" void crt_security_check_cookie(unsigned long long cookie);  // 1415a89e0
 extern "C" void bnet_SharedOperation_GetUser(long long a, void* out);  // 141305700
-extern "C" void bnet_StartSessionRequest_f5e40(long long a1, long long, long long v5, void* v13, long long ticks, void* a3);  // 1412f5e40
+extern "C" void bnet_StartSessionRequest_f5e40(long long a1, long long, long long session, void* v13, long long ticks, void* a3);  // 1412f5e40
 extern "C" long long crt_Xtime_get_ticks();  // 1415a6ede
 
 namespace {

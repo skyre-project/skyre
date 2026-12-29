@@ -10,7 +10,7 @@
 struct Opaque_14073af80_eventSink;
 
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
-extern "C" void BSTArray_PushBack_3b220(void* a1, void** a2);  // 14073b220
+extern "C" void BSTArray_PushBack_3b220(void* self, void** value);  // 14073b220
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 
 namespace {

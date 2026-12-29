@@ -26,14 +26,14 @@ struct Val {
 extern "C" double GASNumberUtil_NaN();  // 140d0b210
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" void GASValue_assign(unsigned char* dst, unsigned char* src);  // 140d0be80
-extern "C" char* GASFnCall_Arg(void* a1, unsigned int idx);  // 140d0c7f0
+extern "C" char* GASFnCall_Arg(void* self, unsigned int idx);  // 140d0c7f0
 extern "C" bool GASFnCall_CheckThisPtr(void** self, int id);  // 140d0c840
 extern "C" void GASFnCall_ThisPtrError(char* a, char* b, ...);  // 140d0dd80
 extern "C" double GASValue_ToNumber(Val* v, char* env);  // 140d0e090
 extern "C" long long GASValue_ToObject(char* node, long long* ctx);  // 140d0e3b0
-extern "C" void GASRectangleObject_GetProperties_a8f10(char* a1, char* a2, char* a3);  // 140da8f10
+extern "C" void GASRectangleObject_GetProperties_a8f10(char* self, char* strings, char* values);  // 140da8f10
 extern "C" long long GASRectangleObject_SetProperties_a9970(char* a1, void** a2, char* a3);  // 140da9970
-extern "C" long long GFxObject_GetPointProperties_af0a0(char* a1, char* a2, char* a3);  // 140daf0a0
+extern "C" long long GFxObject_GetPointProperties_af0a0(char* environment, char* a2, char* a3);  // 140daf0a0
 
 namespace {
 struct GASVal {

@@ -12,7 +12,7 @@ extern "C" void bnet_Logger_Log_bnet_BdkMemoryLogT(void* a, const char* fmt, ...
 extern "C" void bnet_ReportLog_bdk_memory(void* a, const char* fmt, ...);  // 1412586e0
 extern "C" void FixedString_resize_68070(unsigned long long* p, unsigned long long n);  // 141268070
 extern "C" void FixedString_WarnUnless_71dd0(void* a1, bool a2, const char* a3);  // 141271dd0
-extern "C" int crt_memcpy_s_74d70(void* a1, size_t a2, const void* a3, size_t a4);  // 141274d70
+extern "C" int crt_memcpy_s_74d70(void* to, size_t room, const void* from, size_t size);  // 141274d70
 
 extern "C" char DAT_141acd328[];
 extern "C" char DAT_141acd380[];

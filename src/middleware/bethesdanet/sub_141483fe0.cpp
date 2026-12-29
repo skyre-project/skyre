@@ -19,7 +19,7 @@ static_assert(sizeof(Struct_141483fe0_a1) == 0x78, "Struct_141483fe0_a1 layout")
 }
 
 extern "C" long long bnet_AsyncOperationProxy_GetResult(long long* a1);  // 1412ed840
-extern "C" long long bnet_AsyncOperationProxy_IsPending(char* a1);  // 1412ed8d0
+extern "C" long long bnet_AsyncOperationProxy_IsPending(char* self);  // 1412ed8d0
 extern "C" void bnet_JobQueueSet_Push_dd9e0(char** self, long long* rec);  // 1412dd9e0
 
 namespace {

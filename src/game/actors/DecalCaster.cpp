@@ -217,7 +217,7 @@ struct Struct_14105dd10_self {
 };
 static_assert(sizeof(Struct_14105dd10_self) == 0x228, "Struct_14105dd10_self layout");
 }
-extern "C" void hkpWorld_LinearCast(hkpWorld* param_1, void* param_2, void* param_3, void* param_4, void* param_5);
+extern "C" void hkpWorld_LinearCast(hkpWorld* self, void* param_2, void* param_3, void* param_4, void* param_5);
 
 // sub_14105e0a0  name: DecalCaster::GetPenetrations  // src: LE_MAP (?GetPenetrations@DecalCaster@@QAEXPAVbhkWorld@@ABVNiPoint3@@AAVhkpCdBodyPairCollector@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_14105e0a0 -- forward a scaled vector to the +0x220 handle and then post the call to the target (virtual +0x138 of

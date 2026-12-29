@@ -116,21 +116,21 @@ struct ScrapArray {
 
 extern "C" NavMeshSearchMaxCost* NavMeshSearchMaxCost_ctor(void* self, void* a2, void* a3, void* a4);  // 1404f0140
 extern "C" void NavMeshSearchMaxCost_dtor(void** a);  // 1404f01c0
-extern "C" uint8_t NavMeshSearchMaxCost_BuildNodePath(char* a1, uint64_t* a2, char* a3, char* a4, char* a5);  // 1404f01e0
-extern "C" unsigned BSPathingSolution_AddVirtualPathingNode(char* a1, float* a2, void* a3);  // 1404fae40
+extern "C" uint8_t NavMeshSearchMaxCost_BuildNodePath(char* self, uint64_t* a2, char* refr, char* a4, char* a5);  // 1404f01e0
+extern "C" unsigned BSPathingSolution_AddVirtualPathingNode(char* a1, float* pos, void* a3);  // 1404fae40
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void*** obj, unsigned int n, unsigned int a);  // 140ce09f0
 extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0
-extern "C" unsigned* BSPathingLocation_ctor_b6950(unsigned* param_1, unsigned* param_2, long long param_3, long long param_4);  // 1411b6950
+extern "C" unsigned* BSPathingLocation_ctor_b6950(unsigned* self, unsigned* point, long long param_3, long long param_4);  // 1411b6950
 extern "C" void BSPathingLocation_dtor_b6ab0(void* self);  // 1411b6ab0
 extern "C" char BSPathingLocation_GetNavMeshAndTriangle_b6f20(char* self, void* unused, unsigned short* out);  // 1411b6f20
 extern "C" char* BSPathingLocation_GetCell(char* a);  // 1411b7070
 extern "C" bool BSPathingLocation_ResolveNavMeshInfo_b70b0(char* a);  // 1411b70b0
 extern "C" bool BSPathingLocation_ResolveToClosestNavmeshAndTriangle_b7580(char* a);  // 1411b7580
-extern "C" bool BSPathing_Pathfind(void* a1, void* a2, void* a3);  // 1411b9480
-extern "C" bool BSPathing_PathSmoother_SplitWaterAndLedges(void* a1, void* a2, void* a3, float* a4, float* a5, void* a6, void* a7);  // 1411becf0
-extern "C" void* ExpiredNavmeshesAutoReadLock_ctor(void* p1);  // 1411c1260
+extern "C" bool BSPathing_Pathfind(void* self, void* a2, void* a3);  // 1411b9480
+extern "C" bool BSPathing_PathSmoother_SplitWaterAndLedges(void* self, void* owner, void* a3, float* a4, float* a5, void* a6, void* a7);  // 1411becf0
+extern "C" void* ExpiredNavmeshesAutoReadLock_ctor(void* self);  // 1411c1260
 extern "C" void ReleasePathingReadLock(void);  // 1411c1290
 extern "C" void BSPathingSolution_SetLoadedVirtualNodeIndices(char* a, char* b, char* c);  // 1411d7bc0
 extern "C" unsigned long long BSNavmesh_QNavmeshInfo(char* a);  // 1411deea0

@@ -38,10 +38,10 @@ static_assert(sizeof(Struct_140e3dac0_obj) == 0x48, "Struct_140e3dac0_obj layout
 
 extern "C" void GFxTextFormat_dtor(void* self);  // 140d403b0
 extern "C" unsigned long long GFxTextAllocator_AllocateParagraphFormat(void* self, void* key);  // 140dfe0d0
-extern "C" unsigned long long GFxTextAllocator_AllocateTextFormat(long long param_1, int* param_2);  // 140dfe290
+extern "C" unsigned long long GFxTextAllocator_AllocateTextFormat(long long table, int* key);  // 140dfe290
 extern "C" void GFxTextParagraphFormat_FreeTabStops(void* self);  // 140dfeaf0
-extern "C" StyledTextContextRecord* GFxStyledText_GetAllocator(void* p1);  // 140e3e8f0
-extern "C" unsigned long long* Scaleform_Render_Text_StyledText_CopyStyledText(void* a1, BSTask* obj, unsigned long long a2, unsigned long long a3);  // 140e3dc20
+extern "C" StyledTextContextRecord* GFxStyledText_GetAllocator(void* self);  // 140e3e8f0
+extern "C" unsigned long long* Scaleform_Render_Text_StyledText_CopyStyledText(void* self, BSTask* obj, unsigned long long startPos, unsigned long long endPos);  // 140e3dc20
 
 extern "C" char DAT_1418ef390[];
 extern "C" char DAT_141a3ed20[];
@@ -56,7 +56,7 @@ struct KeyBlk {
 };
 }
 
-extern "C" char* sub_140e3dac0(char* self /* src: GUESS (low) */, long long arg2 /* src: GUESS (low) */, long long arg3 /* src: GUESS (low) */) {
+extern "C" char* sub_140e3dac0(char* self /* src: GUESS (low) */, long long startPos /* src: GUESS (low) */, long long endPos /* src: GUESS (low) */) {
     StyledTextContextRecord* parent = GFxStyledText_GetAllocator(self);  // src: GUESS (medium)
     Struct_140e3dac0_obj* obj = (Struct_140e3dac0_obj*)(*(unsigned long long (**)(void*, unsigned long long, void*))(*(char**)parent->textBuffer + 0x50))(parent->textBuffer, 0x48, 0);  // src: GUESS (medium) Alloc(size, info=0): retail xor r8d
     if (obj) {
@@ -100,6 +100,6 @@ extern "C" char* sub_140e3dac0(char* self /* src: GUESS (low) */, long long arg2
     } else {
         obj = 0;
     }
-    Scaleform_Render_Text_StyledText_CopyStyledText(self, (BSTask*)obj, arg2, arg3);
+    Scaleform_Render_Text_StyledText_CopyStyledText(self, (BSTask*)obj, startPos, endPos);
     return (char*)obj;
 }

@@ -11,7 +11,7 @@ struct Struct_1408e0290_a1_el {
 };
 }
 // sub_14120a470: radius/height proximity test of a4 against record a3 in a2; returns 0 (miss), 1, or 2.
-extern "C" unsigned char BSVirtualPathingNode_IsVirtualTeleportDoorNode(void* p1);  // 141203bc0
+extern "C" unsigned char BSVirtualPathingNode_IsVirtualTeleportDoorNode(void* self);  // 141203bc0
 
 extern "C" long long sub_14120a470(BSPathingRequest* self, Struct_141204a20* container /* src: GUESS (low) */, unsigned int index /* src: GUESS (medium) */, float* pos /* src: GUESS (medium) */, float radius /* src: GUESS (medium) */) {
     if (container->lastLoadedVirtualNodeIndex != (int)index)

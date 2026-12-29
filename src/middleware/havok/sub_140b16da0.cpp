@@ -17,19 +17,19 @@ static_assert(sizeof(Struct_140b16da0_v) == 0x18, "Struct_140b16da0_v layout");
 }
 
 extern "C" DWORD DAT_14325a844;
-extern "C" hkbPoweredRagdollControlsModifier* hkbPoweredRagdollControlsModifier_ctor_169f0(hkbPoweredRagdollControlsModifier* p, char* a1);  // 140b169f0
+extern "C" hkbPoweredRagdollControlsModifier* hkbPoweredRagdollControlsModifier_ctor_169f0(hkbPoweredRagdollControlsModifier* p, char* mod);  // 140b169f0
 
-extern "C" hkbPoweredRagdollControlsModifier* sub_140b16da0(hkbPoweredRagdollControlsModifier* a1) {
+extern "C" hkbPoweredRagdollControlsModifier* sub_140b16da0(hkbPoweredRagdollControlsModifier* mod /* src: GUESS (medium) */) {
     Struct_140b16da0_v* v;
-    if (a1->variableBindingSet ||
-        ((v = (Struct_140b16da0_v*)a1->boneWeights) != 0 && v->unk10) ||
-        ((v = (Struct_140b16da0_v*)a1->bones) != 0 && v->unk10)) {
+    if (mod->variableBindingSet ||
+        ((v = (Struct_140b16da0_v*)mod->boneWeights) != 0 && v->unk10) ||
+        ((v = (Struct_140b16da0_v*)mod->bones) != 0 && v->unk10)) {
         hkMemoryRouter* value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkbPoweredRagdollControlsModifier* p = (hkbPoweredRagdollControlsModifier*)(char*)value->heap->blockAlloc(0x90);
         p->memSizeAndFlags = 0x90;
-        return hkbPoweredRagdollControlsModifier_ctor_169f0(p, (char*)a1);
+        return hkbPoweredRagdollControlsModifier_ctor_169f0(p, (char*)mod);
     }
-    a1->cloneState = 3;
-    a1->AddReference();
-    return a1;
+    mod->cloneState = 3;
+    mod->AddReference();
+    return mod;
 }

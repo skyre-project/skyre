@@ -61,7 +61,7 @@ extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 141
 extern "C" __declspec(dllimport) void _invalid_parameter_noinfo_noreturn();
 extern "C" char* std_function_ctor_abb60(char* dst, char* src);  // 1412abb60
 extern "C" void** std_Func_impl_no_alloc_New_ab560(void** a1);  // 1412ab560
-extern "C" unsigned long long BSPlatform_Mods_UpdateFirstPartyEntitlements(char* a1, char* a2);  // 1412a60a0
+extern "C" unsigned long long BSPlatform_Mods_UpdateFirstPartyEntitlements(char* a1, char* src);  // 1412a60a0
 extern "C" long long BSPlatform_BSAsyncRequestMap_Remove_Thunk(char* a, long long b);  // 141257f80
 
 namespace {
@@ -75,22 +75,22 @@ struct Closure {
 };  // lambda {a3, std::function}
 }
 
-extern "C" long long sub_1412a6630(Struct_1412a6630_a1* self /* src: GUESS (medium) */, long long unusedArg /* src: GUESS (low) */, long long a3, long long a4, long long a5) {
+extern "C" long long sub_1412a6630(Struct_1412a6630_a1* self /* src: GUESS (medium) */, long long unusedArg /* src: GUESS (low) */, long long key /* src: GUESS (medium) */, long long error /* src: GUESS (medium) */, long long documents /* src: GUESS (medium) */) {
     char** v7 = (char**)self;
-    EmptyFunction_b1eb0(a3, a4, a5);
-    void* result = BSPlatform_BSAsyncRequestMap_Find(a3);
+    EmptyFunction_b1eb0(key, error, documents);
+    void* result = BSPlatform_BSAsyncRequestMap_Find(key);
     if (!result)
         return 0;
     Struct_1412a6630_v9* typedRequest = (Struct_1412a6630_v9*)RTDynamicCast_a97da(result, 0, desc_14217baf8, desc_14217e940, 0);
     if (typedRequest) {
         long long saved = 0;
-        if (a4 != 0x3000000000003LL)
-            saved = a4;
+        if (error != 0x3000000000003LL)
+            saved = error;
         int status = BSPlatform_GetBNetResultFromError(saved);
         if (status) {
             char* unk80 = typedRequest->unk80;
             if (unk80) {
-                long long copy = a3;
+                long long copy = key;
                 unsigned long long noError = (unsigned)status;
                 (*(void (**)(char*, void*, void*))(*(char**)unk80 + 0x10))(unk80, &noError, &copy);
             }
@@ -149,7 +149,7 @@ extern "C" long long sub_1412a6630(Struct_1412a6630_a1* self /* src: GUESS (medi
                 f1.ptr = (*(void* (**)(char*, void*))(*(char**)cb))(cb, f1.space);
             Closure L;
             Fn f2;
-            L.a3 = a3;
+            L.a3 = key;
             std_function_ctor_abb60((char*)&L.f, (char*)&f1);
             f2.ptr = nullptr;
             f2.ptr = std_Func_impl_no_alloc_New_ab560((void**)&L);
@@ -160,7 +160,7 @@ extern "C" long long sub_1412a6630(Struct_1412a6630_a1* self /* src: GUESS (medi
             if (BSPlatform_Mods_UpdateFirstPartyEntitlements((char*)v7, f2.space) == 0xFFFFFFFFFFFFFFFFULL) {
                 char* unk80 = boolRequest->unk80;
                 if (unk80) {
-                    long long copy = a3;
+                    long long copy = key;
                     unsigned long long noError = 0;
                     (*(void (**)(char*, void*, void*))(*(char**)unk80 + 0x10))(unk80, &noError, &copy);
                 }
@@ -169,5 +169,5 @@ extern "C" long long sub_1412a6630(Struct_1412a6630_a1* self /* src: GUESS (medi
                 (*(void (**)(void*, bool))(*(char**)f1.ptr + 0x20))(f1.ptr, f1.ptr != (void*)f1.space);
         }
     }
-    return BSPlatform_BSAsyncRequestMap_Remove_Thunk(*v7, a3);
+    return BSPlatform_BSAsyncRequestMap_Remove_Thunk(*v7, key);
 }

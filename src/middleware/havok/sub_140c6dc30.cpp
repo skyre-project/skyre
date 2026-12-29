@@ -40,12 +40,13 @@ extern "C" char DAT_141a18eb8[];
 
 struct hkXmlStreamParser;
 struct hkStreamReader;
-extern "C" void* hkXmlStreamParser_ctor(hkXmlStreamParser* a1, hkStreamReader* a2);  // 140cc0c90
+extern "C" void* hkXmlStreamParser_ctor(hkXmlStreamParser* a1, hkStreamReader* reader);  // 140cc0c90
 extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
 extern "C" Struct_140ab59a0* hkCachedHashMap_ctor_b5560(void** out);  // 140ab5560
 extern "C" int hkString_strLen(const char* s);  // 140aa5a90
 extern "C" void* Reader_getString(void* self, void* range);  // 140c6e3f0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140c6dc30(Struct_140c6dc30_self* a1, hkStreamReader* sr /* src: FO4_PDB */ /* name src: FO4_PDB */, hkDataWorld* cont /* src: FO4_PDB */ /* name src: FO4_PDB */) {
     Struct_140c6dc30_self* self = a1;
     hkXmlStreamParser_ctor((hkXmlStreamParser*)a1, sr);
@@ -87,9 +88,9 @@ extern "C" void* sub_140c6dc30(Struct_140c6dc30_self* a1, hkStreamReader* sr /* 
 
     self->unkE0 = 2;
 
-    void* v7[3];
-    v7[0] = str_0000;
-    v7[1] = str_0000 + (long long)hkString_strLen(str_0000);
-    self->unk138 = Reader_getString(a1, v7);
+    void* text[3];
+    text[0] = str_0000;
+    text[1] = str_0000 + (long long)hkString_strLen(str_0000);
+    self->unk138 = Reader_getString(a1, text);
     return a1;
 }

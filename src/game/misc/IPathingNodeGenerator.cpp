@@ -4,7 +4,7 @@
 #include "types/Struct_1411b6ab0.h"
 #include "types/IPathingNodeGenerator.h"
 #include "global_names.h"  // global names
-extern "C" char* BSPathingLocation_ctor_b6760(void* buf, void* a2);  // 1411b6760
+extern "C" char* BSPathingLocation_ctor_b6760(void* buf, void* arLoc);  // 1411b6760
 extern "C" unsigned int BSTArray_Add_42160(void* a, void* b, void* c);  // 141242160
 extern "C" char DAT_141acaf68[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c

@@ -36,9 +36,9 @@ extern "C" long long DAT_141afbde8;
 extern "C" void bnet_StreamTask_ctor(void* self, void** a2, unsigned long long a3, unsigned long long a4, long long a5, long long a6);  // 14137a4f0
 
 // fwdwidth fix: retail forwards rdx/r8/r9 untouched (no 32-bit op) into sub_14137a4f0 (mov rsi,rdx -> mov rax,[rsi]; r8/r9 u64), which uses it as a 64-bit pointer -- widened from int.
-extern "C" void* sub_141374f40(void* self, void** a2, unsigned long long a3, unsigned long long a4, long long a5) {
+extern "C" void* sub_141374f40(void* self, void** request /* src: GUESS (low) */, unsigned long long buffer /* src: GUESS (low) */, unsigned long long size /* src: GUESS (low) */, long long a5) {
     Struct_141374f40_p* p = (Struct_141374f40_p*)self;
-    bnet_StreamTask_ctor(self, a2, a3, a4, kUnknownFileSize, a5);
+    bnet_StreamTask_ctor(self, request, buffer, size, kUnknownFileSize, a5);
     p->unk210 = 1;
     p->unk218 = 0;
     p->unk220 = 0;

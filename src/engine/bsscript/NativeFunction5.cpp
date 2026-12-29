@@ -46,7 +46,7 @@ struct Variant;
 extern "C" unsigned BSScript_Stack_GetPageForFrame(Struct_14149c7d0* self, unsigned long long addr);  // 14149e7f0
 extern "C" unsigned long long BSScript_TypeTraits_TESObjectREFR_GetFromStackFrame(unsigned long long* self, unsigned int idx, unsigned int tag);  // 1409fdfd0
 extern "C" long long BSScript_TypeTraits_BGSKeyword_ExtractFromVariable(int* a1);  // 140a164e0
-extern "C" long long BSScript_TypeTraits_BGSLocation_GetFromStackFrame(char* a1, unsigned a2, unsigned a3);  // 140a165c0
+extern "C" long long BSScript_TypeTraits_BGSLocation_GetFromStackFrame(char* self, unsigned index, unsigned a3);  // 140a165c0
 namespace {
 struct Variant_140a166e0;
 }

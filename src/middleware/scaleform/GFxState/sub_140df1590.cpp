@@ -42,7 +42,7 @@ extern "C" void GRefCountImplCore_dtor_f3100(void** a);  // 140cf3100
 extern "C" void GLock_dtor();  // 140d6eb90
 extern "C" void crt_global_delete();  // 141177a80
 
-extern "C" void* sub_140df1590(Struct_140df1590_self* a1, char a2) {
+extern "C" void* sub_140df1590(Struct_140df1590_self* a1, char flags /* src: GUESS (medium) */) {
     Struct_140df1590_self* self = a1;
     self->unk00 = GFxMeshCache_vftable;
     {
@@ -79,8 +79,8 @@ extern "C" void* sub_140df1590(Struct_140df1590_self* a1, char a2) {
     }
     self->unk20 = GMemoryHeap_LimitHandler_vftable;
     GRefCountImplCore_dtor_f3100((void**)a1);
-    if (a2 & 1) {
-        if (!(a2 & 4)) {
+    if (flags & 1) {
+        if (!(flags & 4)) {
             GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, a1);
             return a1;
         }

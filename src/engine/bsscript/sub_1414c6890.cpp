@@ -14,7 +14,7 @@ static_assert(sizeof(Struct_1414c6890_base) == 0x20, "Struct_1414c6890_base layo
 struct ScrapArray;
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
-extern "C" long long BSScript_Internal_FunctionMessage_dtor(void* a1);  // 1414c7950
+extern "C" long long BSScript_Internal_FunctionMessage_dtor(void* self);  // 1414c7950
 
 extern "C" void sub_1414c6890(ScrapArray* self /* src: GUESS (medium) */) {
     Struct_1414c6890_base* base = (Struct_1414c6890_base*)self;  // src: GUESS (low)

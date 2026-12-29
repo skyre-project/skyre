@@ -5,7 +5,7 @@
 #include <windows.h>
 #include "global_names.h"  // global names
 
-extern "C" void hkStackTracer_CallTree_quit(void* a1);  // 140ab27e0
+extern "C" void hkStackTracer_CallTree_quit(void* self);  // 140ab27e0
 extern "C" void hkStackTracer_CallTree_dtor();  // 140ab27d0
 extern "C" __int64 RefCountedObject_Release(void*);  // 140aa2890
 extern "C" void* DAT_14325a8f0;

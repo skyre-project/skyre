@@ -8,13 +8,13 @@ extern "C" int hkGskPenetration_UpdateBounds(Struct_140cc6130* a1, __m128* a2, i
 extern "C" int hkGskPolytope_FindHorizon(int* a1, char* a2, __m128* a3, int* a4, void** a5);  // 140cc8be0
 extern "C" int hkGskPolytope_ConnectHorizon(int* a1, int a2, void* a3, __m128* a4);  // 140cc8500
 
-extern "C" int sub_140cc6130(const __m128* a1, int* a2, Struct_140cc6130* a3, __m128* a4, int* a5) {
-    __m128 n = *(const __m128*)a3;
-    __m128 p = *a4;
+extern "C" int sub_140cc6130(const __m128* search /* src: GUESS (low) */, int* polytope /* src: GUESS (low) */, Struct_140cc6130* face /* src: GUESS (low) */, __m128* vertex /* src: GUESS (low) */, int* status /* src: GUESS (low) */) {
+    __m128 n = *(const __m128*)face;
+    __m128 p = *vertex;
 
-    __m128 d0 = _mm_sub_ps(p, *(const __m128*)a3->unk10);
-    __m128 d1 = _mm_sub_ps(p, *(const __m128*)a3->unk30);
-    __m128 d2 = _mm_sub_ps(p, *(const __m128*)a3->unk50);
+    __m128 d0 = _mm_sub_ps(p, *(const __m128*)face->unk10);
+    __m128 d1 = _mm_sub_ps(p, *(const __m128*)face->unk30);
+    __m128 d2 = _mm_sub_ps(p, *(const __m128*)face->unk50);
 
     __m128 lo = _mm_unpacklo_ps(d0, d1);
     __m128 hi = _mm_unpackhi_ps(d0, d1);
@@ -28,27 +28,27 @@ extern "C" int sub_140cc6130(const __m128* a1, int* a2, Struct_140cc6130* a3, __
             _mm_mul_ps(_mm_shuffle_ps(n, n, 0x00), row0)),
         _mm_mul_ps(row2, _mm_shuffle_ps(n, n, 0xAA)));
 
-    if ((_mm_movemask_ps(_mm_cmplt_ps(dots, a1[4])) & 7) != 0) {
-        *a5 = 0;
+    if ((_mm_movemask_ps(_mm_cmplt_ps(dots, search[4])) & 7) != 0) {
+        *status = 0;
         return 1;
     }
 
     void* v16 = nullptr;
     int v15 = 0;
-    a2[0] = 0x33D6BF95;
-    a2[1] = 0x7F7FFFEE;
+    polytope[0] = 0x33D6BF95;
+    polytope[1] = 0x7F7FFFEE;
 
-    int r = hkGskPenetration_UpdateBounds(a3, a4, a2, a2 + 1);
-    a3->unk74 = r;
-    if (r == 1 && hkGskPolytope_FindHorizon(a2, (char*)a3, a4, &v15, &v16) == 0) {
-        if (a2[3] - a2[4] + 100 < v15) {
-            *a5 = 2;
+    int r = hkGskPenetration_UpdateBounds(face, vertex, polytope, polytope + 1);
+    face->unk74 = r;
+    if (r == 1 && hkGskPolytope_FindHorizon(polytope, (char*)face, vertex, &v15, &v16) == 0) {
+        if (polytope[3] - polytope[4] + 100 < v15) {
+            *status = 2;
             return 1;
         }
-        int res = hkGskPolytope_ConnectHorizon(a2, v15, v16, a4);
+        int res = hkGskPolytope_ConnectHorizon(polytope, v15, v16, vertex);
         if (!res)
             return 0;
     }
-    *a5 = 3;
+    *status = 3;
     return 1;
 }

@@ -35,7 +35,7 @@ struct M3 {
     uint32_t r2;
 };
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" void NiMatrix3_FromEulerAnglesXYZ(void* out, float a2, float a3, float a4);  // 140ede280
+extern "C" void NiMatrix3_FromEulerAnglesXYZ(void* out, float angleX, float angleY, float angleZ);  // 140ede280
 extern "C" bool BSMultiBoundOBB_IsRotationAxisAligned(void* a);  // 140fd0af0
 extern "C" BSMultiBoundShape* BSMultiBoundShape_ctor(BSMultiBoundShape* self);  // 140fe4fb0
 extern "C" __m128 DAT_1417ed6c0;

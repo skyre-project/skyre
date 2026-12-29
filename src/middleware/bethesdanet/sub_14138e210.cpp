@@ -14,7 +14,7 @@ static_assert(sizeof(Struct_14138e210_v17) == 0x28, "Struct_14138e210_v17 layout
 }
 
 extern "C" void std_vector_Xlen_9b870();  // 14139b870
-extern "C" void std_Destroy_range_0x20(void* a1, void** a2, void** a3);  // 1413093e0
+extern "C" void std_Destroy_range_0x20(void* a1, void** a2, void** last);  // 1413093e0
 extern "C" void std_Uninitialized_move_Element_8fd00(char* a, char* b, char* c, char* d, unsigned long long e);  // 14138fd00
 extern "C" void sub_14139ba40(char* a, char* b);
 extern "C" void* (*DAT_143356368)(unsigned long long);

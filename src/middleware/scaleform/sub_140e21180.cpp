@@ -26,13 +26,13 @@ static_assert(sizeof(Struct_140e21180_a1) == 0x70, "Struct_140e21180_a1 layout")
 extern "C" float DAT_141b5be28;
 extern "C" float DAT_1417ed69c;
 
-extern "C" GFxScale9GridInfo* GFxCharacter_CreateScale9Grid(char* a1, float a2);  // 140d31ec0
-extern "C" void GFxScale9GridInfo_Compute(void* a1);  // 140dedb80
-extern "C" float* GFxScale9GridInfo_AdjustBounds(void* a1, float* a2, float* a3);  // 140deda30
-extern "C" bool sub_140d313e0(char* a1, float a2, float a3);
+extern "C" GFxScale9GridInfo* GFxCharacter_CreateScale9Grid(char* self, float pixelScale);  // 140d31ec0
+extern "C" void GFxScale9GridInfo_Compute(void* self);  // 140dedb80
+extern "C" float* GFxScale9GridInfo_AdjustBounds(void* self, float* result, float* rect);  // 140deda30
+extern "C" bool sub_140d313e0(char* self, float a2, float a3);
 extern "C" bool GFxShapeBase_PointInShape_GFxPathData(char* a1, void* a2, void* a3, float a4, float a5);  // 140e22050
 extern "C" void sub_140d37710(char* a, float b, float c, char* d);
-extern "C" void GRefCountNTSImpl_Release(void* a1);  // 140cf3270
+extern "C" void GRefCountNTSImpl_Release(void* self);  // 140cf3270
 
 namespace {
 struct HitTestCtx {

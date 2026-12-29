@@ -47,7 +47,7 @@ extern "C" unsigned DAT_1420b3c64;
 extern "C" unsigned DAT_1420b3c68;
 extern "C" unsigned DAT_1420b3c6c;
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
-extern "C" long long FormToSoundDescriptor_BGSSoundDescriptorForm(TESForm* p, long long a2);  // 140559d00
+extern "C" long long FormToSoundDescriptor_BGSSoundDescriptorForm(TESForm* p, long long outPtr);  // 140559d00
 struct Opaque_140559790_extra;
 extern "C" TESForm* BGSAudio_FindSoundForm(Struct_1401bb0c0* p);  // 140559b30
 struct BSAudioManager;

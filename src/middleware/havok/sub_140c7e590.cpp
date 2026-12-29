@@ -56,7 +56,7 @@ static_assert(sizeof(Struct_140c7e590_v9) == 0x10, "Struct_140c7e590_v9 layout")
 
 extern "C" unsigned int DAT_14325a844;
 extern "C" char DAT_141a19df8[];
-extern "C" void* hkpBvTreeAgent_ctor(void* obj, void* a4);  // 140c7d920
+extern "C" void* hkpBvTreeAgent_ctor(void* obj, void* contactMgr);  // 140c7d920
 
 struct Opaque_140c7e590_a4;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 extern "C" void* sub_140c7e590(Struct_140c7e590_a1* bodyA, Struct_140c7e590_a2* bodyB, void* input, Opaque_140c7e590_a4* mgr) {

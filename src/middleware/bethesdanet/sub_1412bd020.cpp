@@ -24,13 +24,13 @@ static_assert(sizeof(Struct_1412bd020_v3) == 0x20, "Struct_1412bd020_v3 layout")
 }
 extern "C" void BSPlatform_LogOperationResult_Stripped();  // 1412b1ec0
 extern "C" bool BSPlatform_BSAsyncRequestMap_Remove(unsigned long long key);  // 1412b2ef0
-extern "C" void* bnet_CallbackParams_ctor_bbda0(void* buf, void* a2);  // 1412bbda0
+extern "C" void* bnet_CallbackParams_ctor_bbda0(void* buf, void* other);  // 1412bbda0
 extern "C" int BSPlatform_GetBNetResultFromError(unsigned long long key);  // 1412b4840
 extern "C" void std_Xbad_function_call();  // 1415a6bb3
 
-extern "C" long long sub_1412bd020(Struct_1412bd020_a1* self /* src: GUESS (medium) */, void* a2) {
+extern "C" long long sub_1412bd020(Struct_1412bd020_a1* self /* src: GUESS (medium) */, void* other /* src: GUESS (medium) */) {
     char paramsStorage[0x450];
-    Struct_1412bd020_v3* callbackParams = (Struct_1412bd020_v3*)bnet_CallbackParams_ctor_bbda0(paramsStorage, a2);
+    Struct_1412bd020_v3* callbackParams = (Struct_1412bd020_v3*)bnet_CallbackParams_ctor_bbda0(paramsStorage, other);
     ((void (*)(unsigned long long, unsigned long long, char*))BSPlatform_LogOperationResult_Stripped)(
         callbackParams->unk00, callbackParams->unk10, (char*)&callbackParams->unk18);
     BSPlatform_BSAsyncRequestMap_Remove(callbackParams->unk00);

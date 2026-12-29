@@ -40,10 +40,10 @@ struct IAllocatorFunctor {
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
 extern "C" FixedStrings* FixedStrings_GetSingleton(void);  // 1401544f0
 extern "C" void ExtraDataList_SetInteraction(char* self, long long* p);  // 1401739a0
-extern "C" char TESObjectREFRSync_Add(char* a1, char* a2, long long a3, long long a4, char a5);  // 140304e80
-extern "C" long long Actor_GetNodeFromBodyPart(char* a1, unsigned int a2);  // 140671b40
+extern "C" char TESObjectREFRSync_Add(char* self, char* a2, long long a3, long long a4, char a5);  // 140304e80
+extern "C" long long Actor_GetNodeFromBodyPart(char* self, unsigned int key);  // 140671b40
 extern "C" unsigned* Actor_GetCollisionFilter(char* self, unsigned* out);  // 140690be0
-extern "C" unsigned char sub_140bc0e70(char* a1, void* a2, char* a3);
+extern "C" unsigned char sub_140bc0e70(char* self, void* a2, char* a3);
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 140eb1040
 

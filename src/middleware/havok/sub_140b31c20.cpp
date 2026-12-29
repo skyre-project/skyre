@@ -21,12 +21,12 @@ struct Pair {
 };
 }
 
-extern "C" int sub_140b31c20(char* a1, int a2, char* a3, ArrData* object /* src: GUESS (low) */) {
+extern "C" int sub_140b31c20(char* a1, int fromOffset /* src: GUESS (low) */, char* a3, ArrData* object /* src: GUESS (low) */) {
     char* stream = (char*)hkOArchive_getStreamWriter(a3);
     objectCopierPadUp(stream, 2);
     char* v9 = (char*)hkOArchive_getStreamWriter(a3);
     Pair pair;
-    pair.lo = a2;
+    pair.lo = fromOffset;
     pair.hi = (*(int (**)(void*))(*(char**)v9 + 0x40))(v9);
     if (object->size == (int)(object->cap & 0x3fffffff))
         hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, object, 8);

@@ -54,10 +54,10 @@ static_assert(sizeof(Struct_14132f7e0_a2) == 0x28, "Struct_14132f7e0_a2 layout")
 }
 
 extern "C" void BSPlatform_LogOperationResult_Stripped();  // 1412b1ec0
-extern "C" unsigned int BSPlatform_GetBNetResultFromError(const void* a1);  // 1412b4840
+extern "C" unsigned int BSPlatform_GetBNetResultFromError(const void* key);  // 1412b4840
 extern "C" void* bnet_Optional_Get_Checked(void* a1);  // 14133a0c0
 extern "C" bool sub_14133d1a0(void* a1, void* a2);
-extern "C" unsigned long long BSPlatform_pagedPlayerContentSearchBundles_Start(void* a1);  // 14133cb80
+extern "C" unsigned long long BSPlatform_pagedPlayerContentSearchBundles_Start(void* search);  // 14133cb80
 extern "C" __declspec(noreturn) void std_Xbad_function_call();
 
 namespace {

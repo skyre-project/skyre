@@ -5,9 +5,9 @@
 extern "C" void* (*DAT_143356368)(unsigned long long);
 extern "C" void (*DAT_143356370)(void*);
 
-extern "C" long long sub_1412f0d80(long long* a1, long long a2) {
+extern "C" long long sub_1412f0d80(long long* a1, long long capacity /* src: GUESS (medium) */) {
     long long used = a1[1] - *a1;
-    char* dst = (char*)g_bnet_ModDetails_dtor_pItem(a2);
+    char* dst = (char*)g_bnet_ModDetails_dtor_pItem(capacity);
     try {
         char* src = (char*)*a1;
         long long n = a1[1] - *a1;
@@ -24,9 +24,9 @@ extern "C" long long sub_1412f0d80(long long* a1, long long a2) {
             g_bnet_ModDetails_dtor_ptr((void*)*a1);
         *a1 = (long long)dst;
         a1[1] = (long long)dst + used;
-        a1[2] = (long long)dst + a2;
+        a1[2] = (long long)dst + capacity;
     } catch (...) {
         throw;
     }
-    return (long long)dst + a2;
+    return (long long)dst + capacity;
 }

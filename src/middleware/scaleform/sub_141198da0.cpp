@@ -2,7 +2,7 @@
 // sub_141198da0: writes multiple PNG rows via sub_141198920.
 #include <stdint.h>
 
-extern "C" void png_read_row(char* p1, char* p2, char* p3);  // 141198920
+extern "C" void png_read_row(char* png, char* row, char* p3);  // 141198920
 
 extern "C" void sub_141198da0(char* png_ptr, char** row, char** display_row, uint32_t num_rows) {
     if (!png_ptr)

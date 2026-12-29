@@ -57,10 +57,10 @@ typedef void (*ReleaseFn)(void* payload);
 extern "C" ReleaseFn DAT_14331e730[];
 extern "C" unsigned char DAT_14331eb86[];
 extern "C" char DAT_14331eb80[];
-extern "C" void NiAnimationKey_CopySequence(int a1, int a2, char* a3, unsigned a4, float hi, float lo, void** a7, int* a8);  // 140f602e0
-extern "C" void NiTransformData_ReplaceRotAnim(char* a1, __int64 a2, unsigned a3, int a4);  // 140f70d00
-extern "C" __int64 NiTransformData_ReplacePosAnim(char* a1, __int64 a2, int a3, int a4);  // 140f70df0
-extern "C" void NiTransformData_ReplaceScaleAnim(char* a1, void* a2, int a3, int a4);  // 140f70ed0
+extern "C" void NiAnimationKey_CopySequence(int a1, int chanType, char* data, unsigned count, float hi, float lo, void** outPtr, int* outCount);  // 140f602e0
+extern "C" void NiTransformData_ReplaceRotAnim(char* self, __int64 slotPtr, unsigned slotWord, int slotTag);  // 140f70d00
+extern "C" __int64 NiTransformData_ReplacePosAnim(char* self, __int64 payload, int count, int type);  // 140f70df0
+extern "C" void NiTransformData_ReplaceScaleAnim(char* self, void* a2, int a3, int a4);  // 140f70ed0
 namespace {
 struct RefObj {
     Struct_140f710d0_vftable* vftable;

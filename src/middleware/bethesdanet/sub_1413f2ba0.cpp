@@ -20,10 +20,10 @@ static_assert(sizeof(Struct_1413f2ba0_a2) == 0x5758, "Struct_1413f2ba0_a2 layout
 }
 extern "C" void bnet_Mods_ContentInfo_ContentInfo_Move(void*, void*);  // 1413fadc0
 
-extern "C" void* sub_1413f2ba0(Struct_1413f2ba0_a1* self, Struct_1413f2ba0_a2* a2) {
-    bnet_Mods_ContentInfo_ContentInfo_Move(self, a2);
+extern "C" void* sub_1413f2ba0(Struct_1413f2ba0_a1* self, Struct_1413f2ba0_a2* src /* src: GUESS (medium) */) {
+    bnet_Mods_ContentInfo_ContentInfo_Move(self, src);
     unsigned long long* d = &self->unk5750;
-    unsigned long long* s = &a2->unk5750;
+    unsigned long long* s = &src->unk5750;
     d[0] = 0;
     d[1] = 0;
     d[2] = 0;

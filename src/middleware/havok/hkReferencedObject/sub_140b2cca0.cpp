@@ -92,17 +92,17 @@ struct Context40 {
 };
 }  // namespace
 
-extern "C" char* hkClass_isSuperClass(char* a1, char* a2, char* a3);  // 140ab1720
+extern "C" char* hkClass_isSuperClass(char* self, char* out, char* a3);  // 140ab1720
 extern "C" char* hkbContext_ctor(char* a, char* b, char* c, char* d, unsigned long long e);  // 140acae30
-extern "C" void hkbUtils_collectNodesLeafFirst(long long a1, long long a2, int a3, long long a4, long long a5);  // 140aef720
-extern "C" void hkbBehaviorLinkingUtils_compileExpressionConditions(void* a1, long long* a2);  // 140b2d810
+extern "C" void hkbUtils_collectNodesLeafFirst(long long node, long long graph, int flags, long long nodeInfos, long long context);  // 140aef720
+extern "C" void hkbBehaviorLinkingUtils_compileExpressionConditions(void* context, long long* transitions);  // 140b2d810
 
 extern "C" void* DAT_1420bce08;
 extern "C" char DAT_14325dfb0[];
 extern "C" char DAT_143260380[];
 extern "C" void* DAT_143260f70;
 
-extern "C" void sub_140b2cca0(Struct_140b2cca0_a1* a1, char a2) {
+extern "C" void sub_140b2cca0(Struct_140b2cca0_a1* graph /* src: GUESS (medium) */, char a2) {
     hkArray90 arr;
     Context40 ctx;
     char v21;
@@ -113,8 +113,8 @@ extern "C" void sub_140b2cca0(Struct_140b2cca0_a1* a1, char a2) {
     arr.capacityAndFlags = 0x80000000;
 
     int flags = a2 ? 0 : 4;
-    void* ptr80 = a1->unk80;
-    ((void (*)(void*, void*, int, void*, long long))hkbUtils_collectNodesLeafFirst)(ptr80, a1, flags, &arr, 0);
+    void* ptr80 = graph->unk80;
+    ((void (*)(void*, void*, int, void*, long long))hkbUtils_collectNodesLeafFirst)(ptr80, graph, flags, &arr, 0);
     hkbContext_ctor(ctx.base, 0, 0, 0, 0);
 
     int64_t count = arr.size;

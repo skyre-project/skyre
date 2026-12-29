@@ -89,11 +89,11 @@ static_assert(sizeof(Struct_1411eb1f0_arr) == 0x20, "Struct_1411eb1f0_arr layout
 extern "C" char DAT_1418d9768[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" void BSTArray_ConstructDefaultItems_9aad0(char** a1, unsigned int a2, unsigned int a3);  // 14079aad0
-extern "C" void DestroyRecordRange_9aba0(void** a1, unsigned int a2, unsigned int a3);  // 14079aba0
+extern "C" void DestroyRecordRange_9aba0(void** base, unsigned int index, unsigned int count);  // 14079aba0
 extern "C" bool BSTArrayHeapAllocator_Allocate(void** arr, unsigned want, int elemSize);  // 140ce0cd0
 extern "C" bool BSTArrayHeapAllocator_Reallocate(void** arr, unsigned want, unsigned front, unsigned gap, unsigned tail, unsigned elemSz);  // 140ce0d50
 extern "C" void BSPathingLocation_dtor_b6ab0(void* self);  // 1411b6ab0
-extern "C" __int64 BSPathingLocation_Read(char* a1, char* a2);  // 1411b81e0
+extern "C" __int64 BSPathingLocation_Read(char* self, char* aStream);  // 1411b81e0
 namespace {
 struct ArrayHeader {
     char* data;
@@ -120,7 +120,7 @@ extern "C" char DAT_1420b32ac[];
 struct ScrapArr;
 extern "C" bool BSScrapArrayAllocator_Allocate(ScrapArr* a, int count, int elemSize);  // 140ce1010
 extern "C" bool BSScrapArrayAllocator_Reallocate(ScrapArr* a, unsigned minCap, unsigned n1, unsigned gap, unsigned n2, unsigned elemSize);  // 140ce10a0
-extern "C" void ReleaseRefCountedRange_c6f70(long long param_1, unsigned int param_2, unsigned int param_3);  // 1411c6f70
+extern "C" void ReleaseRefCountedRange_c6f70(long long param_1, unsigned int start, unsigned int count);  // 1411c6f70
 extern "C" void sub_1411eb040(void* self, void* slot);
 
 // sub_1404c1d80  name: BSPathingStreamRead::`scalar deleting destructor'  // src: FO4_PDB (BSPathingStreamRead::`scalar deleting destructor', vtable sim 0.73)

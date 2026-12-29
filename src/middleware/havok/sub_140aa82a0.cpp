@@ -3,9 +3,9 @@
 // sub_140aa82a0: forwards (a1, &local, a2) to sub_140aa83c0 and returns its result.
 #include <windows.h>
 
-extern "C" long long hkQsTransform_setFromTransform_ReportSkew(long long a1, void* out, long long a2);  // 140aa83c0
+extern "C" long long hkQsTransform_setFromTransform_ReportSkew(long long a1, void* out, long long matrix);  // 140aa83c0
 
-extern "C" long long sub_140aa82a0(long long a1, long long a2) {
+extern "C" long long sub_140aa82a0(long long a1, long long matrix /* src: GUESS (medium) */) {
     char hadSkew;
-    return hkQsTransform_setFromTransform_ReportSkew(a1, &hadSkew, a2);
+    return hkQsTransform_setFromTransform_ReportSkew(a1, &hadSkew, matrix);
 }

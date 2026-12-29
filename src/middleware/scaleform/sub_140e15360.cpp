@@ -4,11 +4,11 @@
 #include "global_names.h"  // global names
 extern "C" void GFxResource_Release_07fb0(void** self);  // 140d07fb0
 extern "C" GMemoryHeap* DAT_143275ae0;
-extern "C" long long sub_140e15360(GFxResourceBinding* a1) {
-    long long result = (long long)a1->pResources;
+extern "C" long long sub_140e15360(GFxResourceBinding* binding /* src: GUESS (low) */) {
+    long long result = (long long)binding->pResources;
     if (result) {
-        unsigned n = a1->ResourceCount;
-        long long* v4 = (long long*)a1->pResources;
+        unsigned n = binding->ResourceCount;
+        long long* v4 = (long long*)binding->pResources;
         long long cnt = n;
         if (n) {
             do {
@@ -18,8 +18,8 @@ extern "C" long long sub_140e15360(GFxResourceBinding* a1) {
             } while (cnt);
         }
         GMemoryHeap* obj = GMemory_pGlobalHeap;
-        result = ((long long (*)(void*, void*))obj->vtbl->Free)(obj, a1->pResources);
-        a1->pResources = 0;
+        result = ((long long (*)(void*, void*))obj->vtbl->Free)(obj, binding->pResources);
+        binding->pResources = 0;
     }
     return result;
 }

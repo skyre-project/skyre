@@ -3,8 +3,8 @@
 
 struct GVClass_141a30a48;
 
-extern "C" GVClass_141a30a48* GASColorProto_delete(GVClass_141a30a48* a1, char a2);  // 140da02c0
+extern "C" GVClass_141a30a48* GASColorProto_delete(GVClass_141a30a48* self, char flags);  // 140da02c0
 
-extern "C" GVClass_141a30a48* sub_140da0128(char* subobject /* src: GUESS (high) */, char a2 /* src: GUESS (high) (passed through in dl) */) {
-    return GASColorProto_delete(reinterpret_cast<GVClass_141a30a48*>(subobject - 0x20), a2);
+extern "C" GVClass_141a30a48* sub_140da0128(char* subobject /* src: GUESS (high) */, char flags /* src: GUESS (high) (passed through in dl) */) {
+    return GASColorProto_delete(reinterpret_cast<GVClass_141a30a48*>(subobject - 0x20), flags);
 }

@@ -38,8 +38,8 @@ struct M128DU {
     }
 };
 
-extern "C" void GFxSwfPathData_PathsIterator_ReadNext(void* a1);  // 140e2a5f0
-extern "C" int64_t GFxSwfPathData_EdgesIterator_CalcEdgesCount(void* a1);  // 140e26980
+extern "C" void GFxSwfPathData_PathsIterator_ReadNext(void* self);  // 140e2a5f0
+extern "C" int64_t GFxSwfPathData_EdgesIterator_CalcEdgesCount(void* self);  // 140e26980
 
 namespace {
 struct IterState {

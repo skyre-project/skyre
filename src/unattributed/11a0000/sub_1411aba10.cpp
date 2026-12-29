@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_1411aba10_outKeyword) == 0x280, "Struct_1411aba10_ou
 extern "C" unsigned long long DAT_1420da488;
 struct PngReadContext;
 extern "C" int crt_sprintf(char* dst, const char* fmt, ...);  // 140226ba0
-extern "C" long long png_malloc_warn(PngReadContext* self, unsigned a2);  // 1411a6fd0
+extern "C" long long png_malloc_warn(PngReadContext* self, unsigned size);  // 1411a6fd0
 extern "C" void crt_security_check_cookie(unsigned long long cookie);  // 1415a89e0
 extern "C" int png_warning_a16f0(PngReadContext* self, const char* msg);  // 1411a16f0
 extern "C" void png_free(void* self, void* p);  // 1411a6ee0

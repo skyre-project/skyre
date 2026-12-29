@@ -34,9 +34,9 @@ struct Opaque_1416047d0_p;
 // Opaque_1415c1cc0_extraArg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1415c1cc0_extraArg;
 
-extern "C" void* std_vector_ctor_1cc90(void* a1, const void* a2);  // 14011cc90
+extern "C" void* std_vector_ctor_1cc90(void* self, const void* other);  // 14011cc90
 extern "C" void SendMarketplaceEvent_c1cc0(unsigned int code, const void* a2, void* a3, void* a4);  // 1415c1cc0
-extern "C" void DispatchUIEventForItems(void* a1, void* a2, const void* a3);  // 1415c15f0
+extern "C" void DispatchUIEventForItems(void* a1, void* items, const void* last);  // 1415c15f0
 extern "C" unsigned long long UIPageManager_NavigateToPage_ee420(const void* a1, int a2, long long a3, char a4);  // 1415ee420
 
 namespace {

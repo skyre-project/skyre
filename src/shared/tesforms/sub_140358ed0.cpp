@@ -9,7 +9,7 @@
 struct Actor;
 struct TESObjectREFR;
 extern "C" bool Script_ParseParameters(char* params, char* data, unsigned* off, TESObjectREFR* a4, long long a5, Script* script, char* ctx, ...);  // 140344ca0
-extern "C" char GetCrime_Condition(TESObjectREFR* a1, Actor* a2, int a3, void* a4);  // 140335530
+extern "C" char GetCrime_Condition(TESObjectREFR* self, Actor* refB, int a3, void* outValue);  // 140335530
 
 extern "C" char sub_140358ed0(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (low) */, TESObjectREFR* form /* src: GUESS (medium) */, TESObjectREFR* extra4 /* src: GUESS (low) */, Script* script /* src: GUESS (low) */, ScriptLocals* ctx /* src: GUESS (low) */, double* resultBuf /* src: GUESS (medium) */, unsigned* offset /* src: GUESS (low) */) {
     Actor* parsedForm = 0;  // src: GUESS (medium) (filled by ParseParameters)

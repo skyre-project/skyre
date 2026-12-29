@@ -8,10 +8,10 @@ extern "C" unsigned int DAT_14325a844;
 extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long);
 extern "C" hkbAttachmentModifier* hkbAttachmentModifier_ctor_05560(hkbAttachmentModifier*, long long);  // 140b05560
 
-extern "C" long long sub_140b05800(long long a1) {
+extern "C" long long sub_140b05800(long long mod /* src: GUESS (medium) */) {
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* heap = tls->heap;
     hkbAttachmentModifier* r = (hkbAttachmentModifier*)heap->blockAlloc(0xC8);
     r->memSizeAndFlags = 0xC8;
-    return (long long)hkbAttachmentModifier_ctor_05560(r, a1);
+    return (long long)hkbAttachmentModifier_ctor_05560(r, mod);
 }

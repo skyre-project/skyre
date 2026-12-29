@@ -30,8 +30,8 @@ inline float& F(char* p /* src: GUESS (low) */, long long o /* src: GUESS (low) 
 inline int& I(char* p /* src: GUESS (low) */, long long o /* src: GUESS (low) */) { return *(int*)(p + o); }
 }
 extern "C" float DAT_1420d94b8;
-extern "C" void* NiPlane_ctor_f74f0(void* param_1, void* param_2, void* param_3, void* param_4);  // 140ef74f0
-extern "C" void* NiPlane_ctor_f74a0(void* param_1, const NiPoint3* param_2, const NiPoint3* param_3);  // 140ef74a0
+extern "C" void* NiPlane_ctor_f74f0(void* self, void* param_2, void* param_3, void* param_4);  // 140ef74f0
+extern "C" void* NiPlane_ctor_f74a0(void* self, const NiPoint3* normal, const NiPoint3* point);  // 140ef74a0
 namespace {
 struct Vec3 {
     float x;

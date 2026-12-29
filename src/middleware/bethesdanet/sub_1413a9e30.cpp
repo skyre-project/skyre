@@ -23,11 +23,11 @@ struct Tmp {
 };
 }
 
-extern "C" long long* sub_1413a9e30(Struct_1413a9e30_a1* self /* src: GUESS (medium) */, long long* out /* src: GUESS (medium) */, long long a3, unsigned long long a4) {
+extern "C" long long* sub_1413a9e30(Struct_1413a9e30_a1* self /* src: GUESS (medium) */, long long* out /* src: GUESS (medium) */, long long buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     Tmp t;
     __m128i v = _mm_loadu_si128((__m128i*)&self->unk08);
     _mm_storeu_si128((__m128i*)&t, v);
-    long long* p = bnet_std_Functional_ctor_a7090(&t, &v, a3, a4);
+    long long* p = bnet_std_Functional_ctor_a7090(&t, &v, buffer, room);
     out[0] = p[0];
     out[1] = p[1];
     p[0] = 0;

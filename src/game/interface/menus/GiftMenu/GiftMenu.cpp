@@ -185,16 +185,16 @@ extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
 extern "C" void* GFxValue_ctor_75550(char* self);  // 140575550
-extern "C" unsigned GFxValue_Release(char* a1);  // 140575960
-extern "C" void ItemList_ClearItems(char* a1);  // 140904f70
-extern "C" void GiftMenu_SetCategoriesList(IMenu* a1);  // 140930100
-extern "C" void GiftMenu_UpdatePlayerInfo(IMenu* a1);  // 140930290
-extern "C" void GiftMenu_UpdateItemList(char* a1);  // 140930390
-extern "C" unsigned char Inventory3DManager_ToggleItemZoom(char* a1);  // 14093e2a0
-extern "C" unsigned char ItemMenu_InvokeSelectCategory(char* a1, double a2);  // 140942370
-extern "C" double GetItemCategoryIndex(void* a1);  // 140942450
-extern "C" void* ItemCard_ctor(char* a1, void** a2);  // 140947110
-extern "C" void Menu_SendUserEvent(void* a1, unsigned char a2);  // 14098e7b0
+extern "C" unsigned GFxValue_Release(char* self);  // 140575960
+extern "C" void ItemList_ClearItems(char* self);  // 140904f70
+extern "C" void GiftMenu_SetCategoriesList(IMenu* self);  // 140930100
+extern "C" void GiftMenu_UpdatePlayerInfo(IMenu* self);  // 140930290
+extern "C" void GiftMenu_UpdateItemList(char* self);  // 140930390
+extern "C" unsigned char Inventory3DManager_ToggleItemZoom(char* self);  // 14093e2a0
+extern "C" unsigned char ItemMenu_InvokeSelectCategory(char* a1, double category);  // 140942370
+extern "C" double GetItemCategoryIndex(void* filterName);  // 140942450
+extern "C" void* ItemCard_ctor(char* outRec, void** srcRef);  // 140947110
+extern "C" void Menu_SendUserEvent(void* a1, unsigned char flag);  // 14098e7b0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" bool BSTArrayBase_InsertUninitialized(unsigned* count, void** alloc, char* data, unsigned cap, unsigned index, int elem);  // 140ce0ab0
 extern "C" long RefCountImpl_AddRef(char* self);  // 140cf31e0

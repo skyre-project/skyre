@@ -21,11 +21,11 @@ struct Holder {
 };
 }
 
-extern "C" void* bnet_std_detail_FunctionImpl_Copyable_CopyableCallable_ctor(void* out, void* src, void* a3, unsigned long long a4);  // 14127f480
+extern "C" void* bnet_std_detail_FunctionImpl_Copyable_CopyableCallable_ctor(void* out, void* src, void* buffer, unsigned long long room);  // 14127f480
 
-extern "C" void* sub_141284b90(Struct_141284b90_self* self, void** out, void* a3, unsigned long long a4) {
+extern "C" void* sub_141284b90(Struct_141284b90_self* self, void** out, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     Holder h;
-    void** v = (void**)bnet_std_detail_FunctionImpl_Copyable_CopyableCallable_ctor(&h, &self->unk08, a3, a4);
+    void** v = (void**)bnet_std_detail_FunctionImpl_Copyable_CopyableCallable_ctor(&h, &self->unk08, buffer, room);
     out[0] = v[0];
     out[1] = v[1];
     v[0] = 0;

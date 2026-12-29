@@ -25,9 +25,9 @@ struct IAllocatorFunctor {
     void* alloc;
 };
 
-extern "C" void MovementControllerActiveSetDescription_AddAgent(void* a1, void* a2, void* a3, void* a4);  // 1407a15e0
-extern "C" unsigned BSTArray_Add_a2010(unsigned* a1, char* a2);  // 1407a2010
-extern "C" unsigned BSTArray_Add_a20d0(unsigned* a1, void* const* a2);  // 1407a20d0
+extern "C" void MovementControllerActiveSetDescription_AddAgent(void* self, void* a2, void* a3, void* a4);  // 1407a15e0
+extern "C" unsigned BSTArray_Add_a2010(unsigned* array, char* element);  // 1407a2010
+extern "C" unsigned BSTArray_Add_a20d0(unsigned* array, void* const* elem);  // 1407a20d0
 extern "C" void* MovementHandlerAgentPlayerControls_GetAgentType_a3f10(void);  // 1407a3f10
 extern "C" void* MovementHandlerAgentPlayerControlsActionTrigger_GetAgentType_a56f0(void);  // 1407a56f0
 extern "C" void* MovementTweenerAgentAnimationDriven_GetAgentType_aad00(void);  // 1407aad00
@@ -38,7 +38,7 @@ extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(int* rec);  // 140ce29
 extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 140eb1040
 extern "C" float BSFixedString_Release(void* a);  // 140eb1100
 extern "C" void* MovementPathManagerArbiter_GetStaticName(void);  // 1411d34e0
-extern "C" bool BSPathingStreamSimpleBufferWrite_DoWrite_ebaf0(char* a1, char** a2);  // 1411ebaf0
+extern "C" bool BSPathingStreamSimpleBufferWrite_DoWrite_ebaf0(char* self, char** text);  // 1411ebaf0
 extern "C" void* MovementPostUpdateArbiter_GetArbiterType_1b970(void);  // 14121b970
 extern "C" char** MovementTweenerAgentFixedDelta_QClassAgentType();  // 141222350
 extern "C" MovementHandlerArbiter* MovementHandlerArbiter_GetSingleton();  // 141223840

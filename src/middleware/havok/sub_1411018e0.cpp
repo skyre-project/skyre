@@ -10,7 +10,7 @@ struct ArrData {
 
 extern "C" char DAT_1420bce08[];
 extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
-extern "C" unsigned int hkpTransformCollapseUtil_collapseTransforms_019a0(ArrData* d, void* a2, void* a3);  // 1411019a0
+extern "C" unsigned int hkpTransformCollapseUtil_collapseTransforms_019a0(ArrData* d, void* options, void* results);  // 1411019a0
 
 struct Opaque_1411018e0_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_1411018e0_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)

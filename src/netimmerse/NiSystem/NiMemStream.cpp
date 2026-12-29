@@ -25,12 +25,12 @@ extern "C" char DAT_141b4af08[];
 extern "C" void operator_delete_sized(char*, unsigned long long);  // 1415a743c
 struct Opaque_14156aab0_fn1;
 struct Opaque_14156aab0_fn2;
-extern "C" __int64 sub_14156a7d0(char* a1, void* a2, unsigned a3, unsigned* a4, unsigned a5);
+extern "C" __int64 sub_14156a7d0(char* stream, void* dst, unsigned want, unsigned* a4, unsigned a5);
 extern "C" unsigned sub_14156a860(long long a1, const void* a2, unsigned a3, unsigned* a4, unsigned a5);
 extern "C" void* crt_memcpy(void* dst, const void* src, unsigned long long n);
 struct NiMemStream;
 extern "C" void SwapEndianFieldRecords(void* p, unsigned int total, void* sizes, unsigned int count);
-extern "C" unsigned int NiMemStream_DoWrite(NiMemStream* a1, const void* p, unsigned int n);
+extern "C" unsigned int NiMemStream_DoWrite(NiMemStream* self, const void* p, unsigned int n);
 
 // sub_14156a900  name: NiMemStream::NiMemStream  // src: LE_MAP (??0NiMemStream@@QAE@PBXI@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_14156a900 -- NiMemStream ctor over an existing buffer

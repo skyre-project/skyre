@@ -28,7 +28,7 @@ static_assert(sizeof(Struct_1403402a0_src) == 0x10, "Struct_1403402a0_src layout
 
 extern "C" char DAT_1431dfb28[];
 extern "C" unsigned int FindNameIndexCaseInsensitive(void* a, const void* b);  // 141493090
-extern "C" char sub_141491e50(void* a1, void* a2, bool a3);
+extern "C" char sub_141491e50(void* self, void* key, bool a3);
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 namespace {

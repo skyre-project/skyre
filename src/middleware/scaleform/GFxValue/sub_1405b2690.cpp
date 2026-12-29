@@ -8,8 +8,8 @@ struct VObj;
 extern "C" bool GFxValue_ObjectInterface_GetMember(void** ctx, VObj* obj, void* x, char* var, bool flag);  // 140cf5a40
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
 extern "C" bool GFxValue_ObjectInterface_SetMember(void** self, char* slot2, void* key, void* arg, char resolve);  // 140cf8350
-extern "C" long long BNETRequester_StartRequest_f4380(long long a1, unsigned a2, unsigned char* a3, void* a4);  // 1405f4380
-extern "C" long long BSPlatform_BSBethesdaPlatform_UpdateContentPreference_54e20(char* a1, char* a2, char* a3);  // 141254e20
+extern "C" long long BNETRequester_StartRequest_f4380(long long self, unsigned requestCode, unsigned char* srcName, void* request);  // 1405f4380
+extern "C" long long BSPlatform_BSBethesdaPlatform_UpdateContentPreference_54e20(char* self, char* a2, char* a3);  // 141254e20
 extern "C" long long DAT_1432049c0;
 
 namespace {

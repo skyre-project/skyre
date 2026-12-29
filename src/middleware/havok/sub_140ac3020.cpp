@@ -14,13 +14,13 @@ struct OutSlot {
 extern "C" long long hkTrackerLayoutCalculator_calcMemberNames_c3ee0(long long, long long, void*, long long, long long);  // 140ac3ee0
 extern "C" char DAT_1420bce00[];
 
-extern "C" long long sub_140ac3020(long long a1, long long a2, long long a3, long long namesOffset /* name src: FO4_PDB */) {
+extern "C" long long sub_140ac3020(long long a1, long long type /* src: GUESS (medium) */, long long a3, long long namesOffset /* name src: FO4_PDB */) {
     OutSlot s;
     s.p = &s.c;
     s.b = 0x80000080;
     s.a = 1;
     s.c = 0;
-    long long result = hkTrackerLayoutCalculator_calcMemberNames_c3ee0(a1, a2, &s.p, a3, namesOffset);
+    long long result = hkTrackerLayoutCalculator_calcMemberNames_c3ee0(a1, type, &s.p, a3, namesOffset);
     s.a = 0;
     if (s.b >= 0)
         return ((long long (*)(hkMemoryAllocator*, char*, unsigned))(*(const hkMemoryAllocator_vtbl**)hkContainerTempAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerTempAllocator_s_alloc, s.p, s.b & 0x3FFFFFFF);

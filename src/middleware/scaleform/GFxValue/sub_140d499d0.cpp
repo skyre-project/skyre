@@ -93,13 +93,13 @@ struct Struct_140d499d0_a2 {
 };
 static_assert(sizeof(Struct_140d499d0_a2) == 0x18, "Struct_140d499d0_a2 layout");
 }
-extern "C" void GFxKeyboardState_SetKeyDown(char* pad, int a2, char a3, char a4);  // 140ded650
+extern "C" void GFxKeyboardState_SetKeyDown(char* pad, int keyCode, char asciiCode, char specialKeys);  // 140ded650
 extern "C" void GFxKeyboardState_SetKeyToggled(char* pad, int id, char flag);  // 140ded6c0
-extern "C" void GFxKeyboardState_SetKeyUp(char* pad, int a2, char a3, char a4);  // 140ded6f0
+extern "C" void GFxKeyboardState_SetKeyUp(char* pad, int keyCode, char asciiCode, char specialKeys);  // 140ded6f0
 extern "C" void RefCountImpl_Release(void* p);  // 140cf3250
 extern "C" int GFxIME_HandleKoreanMessages(GFxMovieRoot* a1, char* a2);  // 140e00fc0
-extern "C" void GFxMovieRoot_OnMovieFocus(GFxMovieRoot* a1, int a2);  // 140d4c8a0
-extern "C" void GFxInputEventsQueue_AddCharTyped(char* a1, int a2, char a3);  // 140d417f0
+extern "C" void GFxMovieRoot_OnMovieFocus(GFxMovieRoot* self, int enable);  // 140d4c8a0
+extern "C" void GFxInputEventsQueue_AddCharTyped(char* a1, int wch, char ctrl);  // 140d417f0
 
 namespace {
 typedef char (*Vf1b0)(void* self);

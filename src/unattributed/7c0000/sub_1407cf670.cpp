@@ -4,7 +4,7 @@
 #include "types/Actor.h"
 #include "global_names.h"  // global names
 extern "C" bool TaskQueueInterface_ShouldUseTaskQueue();  // 1406e49e0
-extern "C" void TaskQueueInterface_QueueTask_68780(void* g, Actor* a1, bool a2);  // 140668780
+extern "C" void TaskQueueInterface_QueueTask_68780(void* g, Actor* arg, bool flag);  // 140668780
 extern "C" void* DAT_143242650;
 
 extern "C" void sub_1407cf670(Actor* target /* src: GUESS (low) */, bool flag /* src: GUESS (low) */) {

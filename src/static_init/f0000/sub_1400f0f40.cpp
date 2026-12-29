@@ -6,7 +6,7 @@
 #include "global_names.h"  // global names
 
 extern "C" void* MovementAgentActorState_GetStateName(void);  // 1411ca860
-extern "C" unsigned long long BSTScatterTable_InsertOrAssign_a3560(long long param_1, long long* param_2, long long* param_3);  // 1407a3560
+extern "C" unsigned long long BSTScatterTable_InsertOrAssign_a3560(long long self, long long* key, long long* value);  // 1407a3560
 extern "C" void MovementAgent_RegisterSaveType(char c, void* a);  // 141220170
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
@@ -26,8 +26,9 @@ extern "C" long long DAT_14324f730;
 extern "C" void* DAT_143350910;
 extern "C" unsigned int DAT_14369a278;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_1400f0f40(void) {
-    void* v0 = MovementAgentActorState_GetStateName();
+    void* stateName = MovementAgentActorState_GetStateName();
     try {
         DAT_143350910 = (void*)AutoRegisterFactory_BSTDerivedCreator_MovementAgentActorState_MovementAgent_BSTCreateFactoryManager_BSFixedStr;
         unsigned int idx = g_tls_index;
@@ -45,9 +46,9 @@ extern "C" long long sub_1400f0f40(void) {
             }
         }
         long long* v4 = (long long*)&DAT_143350910;
-        BSTScatterTable_InsertOrAssign_a3560((long long)MovementControllerAI_LoadSet_static_data_4, (long long*)v0, (long long*)&v4);
+        BSTScatterTable_InsertOrAssign_a3560((long long)MovementControllerAI_LoadSet_static_data_4, (long long*)stateName, (long long*)&v4);
         DAT_143350910 = (void*)AutoRegisterMovementAgentCreator_MovementAgentActorState_vftable;
-        MovementAgent_RegisterSaveType((char)0x0A, v0);
+        MovementAgent_RegisterSaveType((char)0x0A, stateName);
     } catch (...) {
         throw;
     }

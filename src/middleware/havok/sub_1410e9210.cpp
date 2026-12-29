@@ -59,7 +59,7 @@ extern "C" void hkpCompressedMeshShape_Chunk_getVertices(void* p, float f, void*
 extern "C" long long hkGeometryUtility_CreateGeometryFromHull(void* a, void* b);  // 1411132b0
 
 struct Opaque_1410e9210_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" long long sub_1410e9210(Struct_1410e9210_a1* self /* src: GUESS (medium) */, int a2, Opaque_1410e9210_a3* a3) {
+extern "C" long long sub_1410e9210(Struct_1410e9210_a1* self /* src: GUESS (medium) */, int a2, Opaque_1410e9210_a3* geometryOut /* src: GUESS (medium) */) {
     char* unkB8 = (char*)self->unkB8;
     // splitlocal_fix: retail stack record rsp+0x40..0x70 {v17 +0x0, v18 +0x10, v19 +0x20} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v17[0x0 + 0x30];
@@ -95,7 +95,7 @@ extern "C" long long sub_1410e9210(Struct_1410e9210_a1* self /* src: GUESS (medi
     v14.q = slot.q;
     v14.a = slot.a;
     v14.b = 0x10;
-    long long result = hkGeometryUtility_CreateGeometryFromHull(&v14, a3);
+    long long result = hkGeometryUtility_CreateGeometryFromHull(&v14, geometryOut);
     slot.a = 0;
     if (slot.b >= 0)
         return ((long long (*)(hkMemoryAllocator*, long long, unsigned int))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, slot.q, ((unsigned int)slot.b & 0x3fffffffu) << 4);

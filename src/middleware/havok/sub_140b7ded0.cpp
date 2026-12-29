@@ -14,14 +14,15 @@ extern "C" unsigned int DAT_14325a844;
 extern "C" __declspec(dllimport) void* TlsGetValue(unsigned int);
 extern "C" unsigned int GetAllocationBucketSize(unsigned int);  // 140b8cc40
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void** sub_140b7ded0(hkpSimpleContactConstraintData* self) {
     hkpSimpleContactConstraintAtom* v1 = self->atom;
     *(void**)self = hkpSimpleContactConstraintData_vftable;
     if (v1) {
-        unsigned int v3 = GetAllocationBucketSize(v1->sizeOfAllAtoms);
+        unsigned int allocationBucketSize = GetAllocationBucketSize(v1->sizeOfAllAtoms);
         hkMemoryRouter* value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkMemoryAllocator* obj = value->heap;
-        obj->blockFree(v1, v3);
+        obj->blockFree(v1, allocationBucketSize);
     }
     int v5 = self->idMgrA.values.capacityAndFlags;
     self->idMgrA.values.size = 0;

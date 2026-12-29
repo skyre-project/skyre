@@ -63,16 +63,16 @@ struct Struct_140d96340_v6 {
 };
 static_assert(sizeof(Struct_140d96340_v6) == 0x14, "Struct_140d96340_v6 layout");
 }
-extern "C" long long GFxEditTextCharacter_TextDocumentListener_BroadcastMessage(char* a1);  // 140d8f260
+extern "C" long long GFxEditTextCharacter_TextDocumentListener_BroadcastMessage(char* self);  // 140d8f260
 extern "C" char* GASEnvironment_GetMovieRoot(char* a);  // 140d27d70
-extern "C" void GArrayDataBase_GASValue_ResizeNoConstruct(long long* a1, long long a2, unsigned long long a3);  // 140d65850
+extern "C" void GArrayDataBase_GASValue_ResizeNoConstruct(long long* self, long long pheapAddr, unsigned long long newSize);  // 140d65850
 extern "C" unsigned long long* GASStringManager_CreateConstStringNode(char* pool, const char* str, size_t len, unsigned flags);  // 140d09b20
-extern "C" void* GASValue_ctor_0b700(char* p1, char* p2);  // 140d0b700
+extern "C" void* GASValue_ctor_0b700(char* dst, char* src);  // 140d0b700
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" void GASStringNode_ReleaseNode(void* o);  // 140d0a7e0
-extern "C" GFxTaggedValueSlot* GASValue_ctor_0bc90(void* a1, long long a2);  // 140d0bc90
-extern "C" void* GFxMovieRoot_ActionQueueType_InsertEntry(char* a1, int a2);  // 140d4aca0
-extern "C" unsigned long long* GArray_GASValue_assign(unsigned long long* a1, unsigned long long* a2);  // 140d5afc0
+extern "C" GFxTaggedValueSlot* GASValue_ctor_0bc90(void* self, long long asCharacter);  // 140d0bc90
+extern "C" void* GFxMovieRoot_ActionQueueType_InsertEntry(char* a1, int kind);  // 140d4aca0
+extern "C" unsigned long long* GArray_GASValue_assign(unsigned long long* self, unsigned long long* other);  // 140d5afc0
 extern "C" long long GArray_GASValue_2_GArrayDefaultPolicy_dtor(char* self);  // 140d3f180
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270

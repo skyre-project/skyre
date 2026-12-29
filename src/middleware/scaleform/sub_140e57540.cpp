@@ -77,7 +77,7 @@ extern "C" void RefCountImpl_AddRef(void* p);  // 140cf31e0
 extern "C" void RefCountImpl_Release(void* p);  // 140cf3250
 
 // Hash-table insert/update (linear probing, 0x20-byte slots, -2 = empty), returns the stored ptr.
-extern "C" long long sub_140e57540(Struct_140e5b0c0* self /* src: GUESS (medium) */, unsigned long long a2, Struct_140e57540_a3* object /* src: GUESS (low) */, unsigned long long a4) {
+extern "C" long long sub_140e57540(Struct_140e5b0c0* self /* src: GUESS (medium) */, unsigned long long heapOwner /* src: GUESS (medium) */, Struct_140e57540_a3* object /* src: GUESS (low) */, unsigned long long a4) {
     long long result;
     unsigned long long v8;
     Struct_140e57540_v4* unk00 = (Struct_140e57540_v4*)self->unk00;
@@ -89,7 +89,7 @@ extern "C" long long sub_140e57540(Struct_140e5b0c0* self /* src: GUESS (medium)
     } else {
         v8 = 8;
     }
-    GHashSetBase_setRawCapacity_62250(self, a2, v8);
+    GHashSetBase_setRawCapacity_62250(self, heapOwner, v8);
 L6: {
     unsigned long long homeSlot = ((Struct_140e57540_unk00*)self->unk00)->unk08 & a4;
     ++*(unsigned long long*)self->unk00;

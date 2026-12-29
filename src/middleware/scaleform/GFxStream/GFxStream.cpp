@@ -9,7 +9,7 @@
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 #include "types/Struct_140cfe3d0.h"
-extern "C" void GArrayDataBase_char_Reserve(void* a1, void* a2, unsigned long long a3);
+extern "C" void GArrayDataBase_char_Reserve(void* self, void* pheapAddr, unsigned long long newCapacity);
 extern "C" bool GFxStream_PopulateBuffer(void* self, int need);
 extern "C" GMemoryHeap* DAT_143275ae0;
 namespace {

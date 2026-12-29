@@ -34,7 +34,7 @@ struct Tmp {
 };
 }
 
-extern "C" void** sub_141283e30(Struct_141283e30_a1* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, void* a3, unsigned long long a4) {
+extern "C" void** sub_141283e30(Struct_141283e30_a1* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     Ctrl* c = (Ctrl*)self->unk10;
     if (c) {
         _InterlockedIncrement(&c->use);
@@ -46,7 +46,7 @@ extern "C" void** sub_141283e30(Struct_141283e30_a1* self /* src: GUESS (medium)
     Pair src = {self->unk08, c};
     {
         Tmp t;
-        void** copyableCallable = (void**)bnet_std_detail_FunctionImpl_Copyable_CopyableCallable_ctor(&t, &src, a3, a4);
+        void** copyableCallable = (void**)bnet_std_detail_FunctionImpl_Copyable_CopyableCallable_ctor(&t, &src, buffer, room);
         out[0] = copyableCallable[0];
         out[1] = copyableCallable[1];
         copyableCallable[0] = 0;

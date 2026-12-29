@@ -3,22 +3,22 @@
 #include <stdint.h>
 #include <xmmintrin.h>
 
-extern "C" float getVolumeFromAxes(void* a1, int a2, int a3, void* a4);  // 141114f30
-extern "C" void hkGeometryUtils_MakeAxes(void* a1, void* a2, float a3, void* a4);  // 141116490
+extern "C" float getVolumeFromAxes(void* vertices, int count, int stride, void* a4);  // 141114f30
+extern "C" void hkGeometryUtils_MakeAxes(void* start, void* change, float parameter, void* axes);  // 141116490
 
 struct Opaque_141115390_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_141115390_a4;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_141115390_a6;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" float sub_141115390(Opaque_141115390_a1* a1, int a2, int a3, Opaque_141115390_a4* a4, float a5, Opaque_141115390_a6* a6, int a7) {
+extern "C" float sub_141115390(Opaque_141115390_a1* vertices /* src: GUESS (medium) */, int a2, int stride /* src: GUESS (medium) */, Opaque_141115390_a4* start /* src: GUESS (medium) */, float step /* src: GUESS (low) */, Opaque_141115390_a6* change /* src: GUESS (medium) */, int a7) {
     __m128 temp[3];
     float x_low = 0.0f;
     float f_mid = 0.0f;
     float f_high = 0.0f;
-    float x_mid = a5;
+    float x_mid = step;
 
-    float f_low = getVolumeFromAxes(a1, a2, a3, a4);
-    hkGeometryUtils_MakeAxes(a4, a6, x_mid, temp);
-    float f_init = getVolumeFromAxes(a1, a2, a3, temp);
+    float f_low = getVolumeFromAxes(vertices, a2, stride, start);
+    hkGeometryUtils_MakeAxes(start, change, x_mid, temp);
+    float f_init = getVolumeFromAxes(vertices, a2, stride, temp);
 
     float f_first = f_init;
     int i = 0;
@@ -29,8 +29,8 @@ extern "C" float sub_141115390(Opaque_141115390_a1* a1, int a2, int a3, Opaque_1
         if (a7 > 0) {
             do {
                 x_high *= 1.2f;
-                hkGeometryUtils_MakeAxes(a4, a6, x_high, temp);
-                float f_new = getVolumeFromAxes(a1, a2, a3, temp);
+                hkGeometryUtils_MakeAxes(start, change, x_high, temp);
+                float f_new = getVolumeFromAxes(vertices, a2, stride, temp);
                 f_high = f_new;
                 if (f_mid < f_new)
                     break;
@@ -46,8 +46,8 @@ extern "C" float sub_141115390(Opaque_141115390_a1* a1, int a2, int a3, Opaque_1
         if (a7 > 0) {
             do {
                 x_mid *= 0.5f;
-                hkGeometryUtils_MakeAxes(a4, a6, x_mid, temp);
-                float f_new = getVolumeFromAxes(a1, a2, a3, temp);
+                hkGeometryUtils_MakeAxes(start, change, x_mid, temp);
+                float f_new = getVolumeFromAxes(vertices, a2, stride, temp);
                 f_mid = f_new;
                 if (f_new < f_low && f_new < f_first)
                     break;
@@ -68,8 +68,8 @@ extern "C" float sub_141115390(Opaque_141115390_a1* a1, int a2, int a3, Opaque_1
             float d_right = x_high - x_mid;
             if (d_left > d_right) {
                 float x_test = x_mid - d_left * 0.38196602f;
-                hkGeometryUtils_MakeAxes(a4, a6, x_test, temp);
-                float f_test = getVolumeFromAxes(a1, a2, a3, temp);
+                hkGeometryUtils_MakeAxes(start, change, x_test, temp);
+                float f_test = getVolumeFromAxes(vertices, a2, stride, temp);
                 if (f_test < f_mid) {
                     x_high = x_mid;
                     f_mid = f_test;
@@ -79,8 +79,8 @@ extern "C" float sub_141115390(Opaque_141115390_a1* a1, int a2, int a3, Opaque_1
                 }
             } else {
                 float x_test = d_right * 0.38196602f + x_mid;
-                hkGeometryUtils_MakeAxes(a4, a6, x_test, temp);
-                float f_test = getVolumeFromAxes(a1, a2, a3, temp);
+                hkGeometryUtils_MakeAxes(start, change, x_test, temp);
+                float f_test = getVolumeFromAxes(vertices, a2, stride, temp);
                 if (f_test < f_mid) {
                     x_low = x_mid;
                     f_mid = f_test;

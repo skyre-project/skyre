@@ -2,10 +2,10 @@
 // Variadic wrapper: forwards (a1, a2, &first_vararg) to sub_1414478c0 and returns a1.
 #include <stdint.h>
 
-extern "C" void FixedString_Format_478c0(void* a1, const char* a2, char* va);  // 1414478c0
+extern "C" void FixedString_Format_478c0(void* self, const char* format, char* va);  // 1414478c0
 
-extern "C" void* sub_141447890(void* self, const char* a2, ...) {
-    char* va = (char*)&a2 + sizeof(void*);
-    FixedString_Format_478c0(self, a2, va);
+extern "C" void* sub_141447890(void* self, const char* format /* src: GUESS (medium) */, ...) {
+    char* va = (char*)&format + sizeof(void*);
+    FixedString_Format_478c0(self, format, va);
     return self;
 }

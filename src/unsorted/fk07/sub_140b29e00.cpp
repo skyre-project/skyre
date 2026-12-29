@@ -26,7 +26,7 @@ static_assert(sizeof(Struct_140b29e00_a1) == 0x90, "Struct_140b29e00_a1 layout")
 
 extern "C" void hkbGeneratorTransitionEffectUtils_getCappedBlendInAndBlendOutDuration(void* a1, void* out1, void* out2);  // 140b29ef0
 extern "C" void CopyRecordDataPlanes_Thunk(void* aw1, void* aw2);  // 140aeca70
-extern "C" void hkbGeneratorOutput_Blend(void* p1, void* p2, float t, void* p4);  // 140aed200
+extern "C" void hkbGeneratorOutput_Blend(void* pose, void* p2, float t, void* p4);  // 140aed200
 
 namespace {
 __forceinline float sse_max(float a, float b) {

@@ -19,15 +19,15 @@ struct Sub141375460Rec {
 
 extern "C" void bnet_JobQueueSet_Push_dd9e0(char** self, long long* rec);  // 1412dd9e0
 
-extern "C" int sub_141375460(Struct_141375460_self* self, long long a2) {
+extern "C" int sub_141375460(Struct_141375460_self* self, long long error /* src: GUESS (medium) */) {
     unsigned char* flag = (unsigned char*)&self->unk160;
     char result = *flag;
     *flag = 1;
     if (!result) {
         Sub141375460Rec r;
         void* obj = self->unk168;
-        (*(void (**)(void*, long long*, long long))(*(char**)obj + 0x20))(obj, (long long*)&r, a2);
-        (*(void (**)(void*, long long))(*(char**)self + 0x28))(self, a2);
+        (*(void (**)(void*, long long*, long long))(*(char**)obj + 0x20))(obj, (long long*)&r, error);
+        (*(void (**)(void*, long long))(*(char**)self + 0x28))(self, error);
         bnet_JobQueueSet_Push_dd9e0((char**)&self->unk1A0, (long long*)&r);
         result = (char)(long long)r.fn;
         if (r.fn)

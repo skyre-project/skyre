@@ -4,9 +4,9 @@
 #include "global_names.h"  // global names
 
 extern "C" void* (*DAT_143356368)(unsigned int);
-extern "C" __int64 bnet_Mods_MediaUploadRequest_ctor_64350(void* obj, void* pair, __int64 a2, __int64 a3);  // 141364350
+extern "C" __int64 bnet_Mods_MediaUploadRequest_ctor_64350(void* obj, void* pair, __int64 pathParts, __int64 contentType);  // 141364350
 
-extern "C" __int64 sub_1412d9270(__int64* a1, __int64 a2, __int64 a3) {
+extern "C" __int64 sub_1412d9270(__int64* a1, __int64 pathParts /* src: GUESS (medium) */, __int64 contentType /* src: GUESS (medium) */) {
     struct Pair {
         __int64 p;
         __int64 q;
@@ -20,5 +20,5 @@ extern "C" __int64 sub_1412d9270(__int64* a1, __int64 a2, __int64 a3) {
     }
     v.p = *a1;
     v.q = q;
-    return bnet_Mods_MediaUploadRequest_ctor_64350(obj, &v, a2, a3);
+    return bnet_Mods_MediaUploadRequest_ctor_64350(obj, &v, pathParts, contentType);
 }

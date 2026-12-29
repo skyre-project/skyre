@@ -18,9 +18,9 @@ static_assert(sizeof(Struct_1413f6620_elem) == 0x5768, "Struct_1413f6620_elem la
 
 extern "C" void* (*DAT_143356368)(unsigned long long);
 extern "C" void* crt_memset(void* dst, int c, size_t n);  // 1415a97f8
-extern "C" char* bnet_Mods_ContentBase_ctor(char* a1);  // 14134f4e0
+extern "C" char* bnet_Mods_ContentBase_ctor(char* self);  // 14134f4e0
 extern "C" long long std_Uninitialized_move_0x5768(char* first, char* last, char* dest, void* alloc);  // 1413f8c80
-extern "C" long long std_vector_Change_array_025c0(long long* a1, long long a2, long long a3, long long a4);  // 1414025c0
+extern "C" long long std_vector_Change_array_025c0(long long* vector, long long items, long long size, long long capacity);  // 1414025c0
 extern "C" __declspec(noreturn) void std_vector_Xlen_04340();
 
 extern "C" char* sub_1413f6620(long long* self, char* where) {

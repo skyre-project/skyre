@@ -55,8 +55,8 @@ struct Struct_140dc7aa0_ctx {
 };
 static_assert(sizeof(Struct_140dc7aa0_ctx) == 0x60, "Struct_140dc7aa0_ctx layout");
 }
-extern "C" void GASObject_ForEachChild_GC(long long p1, long long p2);  // 140d0fbb0
-extern "C" long long GASFunctionRefBase_ForEachChild_GC_15850(void* p1, long long p2);  // 140d15850
+extern "C" void GASObject_ForEachChild_GC(long long p1, long long collector);  // 140d0fbb0
+extern "C" long long GASFunctionRefBase_ForEachChild_GC_15850(void* pair, long long ctx);  // 140d15850
 
 extern "C" long long sub_140dc7aa0(long long* owner /* src: GUESS (low) */, Struct_140dc7aa0_ctx* ctx /* src: GUESS (low) */) {
     Struct_140dc7aa0_entry* entry;  // src: GUESS (medium)

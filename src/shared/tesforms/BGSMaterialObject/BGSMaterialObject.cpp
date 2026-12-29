@@ -54,7 +54,7 @@ static_assert(sizeof(Struct_140321200_arr) == 0x18, "Struct_140321200_arr layout
 }
 extern "C" void TESModel_dtor_ea9e0(void** self);  // 1401ea9e0
 extern "C" void BSTArray_Clear(clib::BSTArray<void>* arr, bool freeHolder);  // 140321e60
-extern "C" void BSMaterialObject_dtor_34110(void* a1);  // 141534110
+extern "C" void BSMaterialObject_dtor_34110(void* self);  // 141534110
 namespace {
 struct RefObj {
     void** vtbl;

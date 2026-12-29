@@ -158,9 +158,9 @@ struct M3 {
     float m[9];
 };
 }
-extern "C" void NiMatrix3_FromEulerAnglesXYZ(M3* out, float a2, float a3, float a4);  // 140ede280
+extern "C" void NiMatrix3_FromEulerAnglesXYZ(M3* out, float angleX, float angleY, float angleZ);  // 140ede280
 extern "C" void NiQuaternion_FromRotation(float* q, const float* m);  // 140ef9250
-extern "C" char bhkRigidBody_SetMotionType(bhkRefObject* a1, int a2);  // 1410586b0
+extern "C" char bhkRigidBody_SetMotionType(bhkRefObject* self, int newState);  // 1410586b0
 extern "C" void NiQuaternion_ToRotation(float* q, float* dst);  // 1402fbdf0
 extern "C" void bhkNiCollisionObject_ForceNoSync(bhkNiCollisionObject* self);  // 14106b580
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* alloc, unsigned cap, unsigned arg);  // 140ce0a20

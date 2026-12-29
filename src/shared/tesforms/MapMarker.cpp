@@ -31,7 +31,7 @@ struct Struct_14099a1a0_entry {
 };
 static_assert(sizeof(Struct_14099a1a0_entry) == 0x10, "Struct_14099a1a0_entry layout");
 }
-extern "C" TESObjectREFR* TESObjectREFR_ctor(void* param_1, void* param_2, void* param_3, void* param_4);  // 1402dd7d0
+extern "C" TESObjectREFR* TESObjectREFR_ctor(void* self, void* param_2, void* param_3, void* param_4);  // 1402dd7d0
 struct MemoryManager;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" unsigned int DAT_143258c08;
@@ -51,12 +51,12 @@ extern "C" __declspec(thread) unsigned int core1_tlsAllocTag;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(void* handle, void* out);  // 14017ebe0
 extern "C" TESFullName* MapMarkerData_ctor(TESFullName* self);  // 140190870
 extern "C" void MapMarkerData_dtor(void* self);  // 1401908c0
-extern "C" __int64 MapMarkerData_SetLocationName(__int64 a1, __int64 a2);  // 140190aa0
+extern "C" __int64 MapMarkerData_SetLocationName(__int64 self, __int64 a2);  // 140190aa0
 extern "C" void MapMarkerData_SetVisible(void* self, char flag);  // 140190b10
 extern "C" unsigned int MapMarkerData_SetMarkerType(void* a, void* b);  // 140190bd0
 extern "C" void* BGSLocalizedString_ctor(void* self);  // 14020d030
 extern "C" void TESObjectREFR_SetLocationOnReference(void* self, const void* pos);  // 1402f0ef0
-extern "C" TESFullName* TESFullName_ctor_95970(void* a1, void* a2);  // 140995970
+extern "C" TESFullName* TESFullName_ctor_95970(void* self, void* other);  // 140995970
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
 extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
 // 140eb1040

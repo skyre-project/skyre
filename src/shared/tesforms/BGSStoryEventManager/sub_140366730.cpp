@@ -13,7 +13,7 @@ struct BGSLocation;
 struct TESObjectREFR;
 extern "C" bool Script_ParseParameters(char* params, char* data, unsigned* off, TESObjectREFR* a4, long long a5, Script* script, long long ctx, ...);  // 140344ca0
 extern "C" void* BGSStoryEventManager_func();  // 14036dc90
-extern "C" void* BGSScriptEvent_ctor(void* p, BGSKeyword* v10, BGSLocation* l40, TESObjectREFR* l48, TESObjectREFR* l50, int l54, int l58);  // 1405303c0
+extern "C" void* BGSScriptEvent_ctor(void* p, BGSKeyword* apKeyword, BGSLocation* l40, TESObjectREFR* l48, TESObjectREFR* l50, int l54, int l58);  // 1405303c0
 extern "C" unsigned DAT_1420b3a6c;
 
 extern "C" char sub_140366730(SCRIPT_PARAMETER* apParameters /* name src: FO4_PDB */, SCRIPT_FUNCTION__ScriptData* apCompiledParams /* name src: FO4_PDB */, TESObjectREFR* parseArg3 /* src: GUESS (low) */, TESObjectREFR* apContainer /* name src: FO4_PDB */, Script* apScript /* name src: FO4_PDB */, ScriptLocals* apScriptLocals /* name src: FO4_PDB */, double* unk7 /* src: GUESS (low) */, int* auiOffset /* name src: FO4_PDB */) {

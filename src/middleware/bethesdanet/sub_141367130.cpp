@@ -14,20 +14,20 @@ extern "C" void JsonWriter_ctor_ffec0(void* self);  // 1412ffec0
 extern "C" void bnet_Request_AddAgentHeader_676f0(void* self);  // 1413676f0
 extern "C" void bnet_Request_AddHeader_49740(char* self, void* /*unused*/, void** src);  // 141349740
 
-extern "C" void* sub_141367130(Struct_14134dc00* self, int a2, void* a3, int a4, void* a5, unsigned char a6, unsigned char a7) {
+extern "C" void* sub_141367130(Struct_14134dc00* self, int method /* src: GUESS (low) */, void* address /* src: GUESS (low) */, int a4, void* callback /* src: GUESS (low) */, unsigned char a6, unsigned char a7) {
     try {
-        bnet_Request_ctor_d39a0(self, a2, a3, a4, a6, a7);
+        bnet_Request_ctor_d39a0(self, method, address, a4, a6, a7);
         self->unk00 = bnet_Mods_SearchContentListRequest_Base_vftable;
         JsonWriter_ctor_ffec0(&self->unk21FB8);
-        void** src = (void**)a5;
+        void** src = (void**)callback;
         self->unk23028 = src[0];
         self->unk23030 = src[1];
         src[0] = 0;
         src[1] = 0;
         self->unk23038 = 0;
         bnet_Request_AddAgentHeader_676f0(self);
-        a5 = wstr_ApplicationJson;
-        bnet_Request_AddHeader_49740((char*)self, wstr_Accept, &a5);
+        callback = wstr_ApplicationJson;
+        bnet_Request_AddHeader_49740((char*)self, wstr_Accept, &callback);
     } catch (...) {
         throw;
     }

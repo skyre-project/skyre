@@ -16,7 +16,7 @@ struct TESObjectREFR;
 
 struct VObj;
 
-extern "C" void ExtraDataList_RemoveScriptedAnimDependentRefr(BaseExtraList* a1, TESObjectREFR* a2);  // 14016e710
+extern "C" void ExtraDataList_RemoveScriptedAnimDependentRefr(BaseExtraList* self, TESObjectREFR* a2);  // 14016e710
 extern "C" void SkyrimScript_LogFormError(const TESForm* item, const void* a2, BSScript__IVirtualMachine* obj, int a4, unsigned int a5);  // 1409cf6e0
 extern "C" void BSAnimationGraphManager_RemoveDependentManager_c0fb0(void* a, void* b);  // 140bc0fb0
 extern "C" char DAT_1419ab900[];

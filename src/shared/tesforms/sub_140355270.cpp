@@ -13,7 +13,7 @@ struct TESObjectREFR;
 struct PlayerCharacter;
 
 extern "C" bool Script_ParseParameters(void* params, const char* data, void* off, TESObjectREFR* a4, TESObjectREFR* a5, void* script, void* ctx, void*);  // 140344ca0
-extern "C" char GetIsClass_Condition(TESObjectREFR* ctx, TESClass* v, void* zero, void* a7);  // 1403336f0
+extern "C" char GetIsClass_Condition(TESObjectREFR* ctx, TESClass* v, void* zero, void* outValue);  // 1403336f0
 extern "C" PlayerCharacter* DAT_143230778;
 
 // Script::ParseParameters(params, data, off, ...) fills parsedArgs; on success the first value goes to sub_1403336f0.

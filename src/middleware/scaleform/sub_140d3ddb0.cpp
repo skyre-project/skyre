@@ -59,29 +59,30 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" void RefCountImpl_Release(RefObj* p);  // 140cf3250
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
-extern "C" RefObj* GFxCharacterHandle_ResolveCharacter(void* a1, void* a2);  // 140d37030
-extern "C" void* GFxMoviePreloadTask_ctor(void* a1, void* a2, void* a3, bool a4, bool a5);  // 140d3e620
+extern "C" RefObj* GFxCharacterHandle_ResolveCharacter(void* self, void* poot);  // 140d37030
+extern "C" void* GFxMoviePreloadTask_ctor(void* moviePreloadTask, void* src, void* url, bool stripped, bool quietOpen);  // 140d3e620
 
-extern "C" GFxLoadQueueEntryMT_LoadMovie* sub_140d3ddb0(GFxLoadQueueEntryMT_LoadMovie* a1, Struct_140d3db60* a2, GFxMovieRoot* a3) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" GFxLoadQueueEntryMT_LoadMovie* sub_140d3ddb0(GFxLoadQueueEntryMT_LoadMovie* a1, Struct_140d3db60* a2, GFxMovieRoot* poot /* src: GUESS (medium) */) {
     *(void**)&a1->pQueueEntry = a2;
     a1->pNext = nullptr;
     *(void**)a1 = vtbl_141a2ad40;
     a1->pPrev = nullptr;
-    *(void**)&a1->pMovieRoot = a3;
+    *(void**)&a1->pMovieRoot = poot;
     a1->pPreloadTask = 0;
     a1->pNewChar = nullptr;
     a1->pOldChar = 0;
     a1->NewCharId = 0x10001;
 
-    GFxLoadQueueEntry* v5 = a1->pQueueEntry;
+    GFxLoadQueueEntry* queueEntry = a1->pQueueEntry;
     bool flag = false;
     a1->CharSwitched = 0;
     a1->BytesLoaded = 0;
     a1->FirstFrameLoaded = 0;
 
-    void* v7 = (void*)v5->pCharacter;
-    if (v7) {
-        RefObj* obj = GFxCharacterHandle_ResolveCharacter(v7, a3);
+    void* character = (void*)queueEntry->pCharacter;
+    if (character) {
+        RefObj* obj = GFxCharacterHandle_ResolveCharacter(character, poot);
         if (obj) {
             ++obj->refCount;
             void* sub = (*(void* (**)(RefObj*))((Struct_140d3ddb0_vftable*)obj->vftable)->unkB8)(obj);
@@ -90,17 +91,17 @@ extern "C" GFxLoadQueueEntryMT_LoadMovie* sub_140d3ddb0(GFxLoadQueueEntryMT_Load
             GRefCountNTSImpl_Release(obj);
         }
     } else {
-        uint32_t key = v5->Level;
+        uint32_t key = queueEntry->Level;
         if (key != 0xFFFFFFFF) {
-            uint64_t count = a3->MovieLevels_Size;
-            RefObj* found = FindByKey((KeyValPair*)a3->MovieLevels, count, key);
+            uint64_t count = poot->MovieLevels_Size;
+            RefObj* found = FindByKey((KeyValPair*)poot->MovieLevels, count, key);
             RefObj* target = nullptr;
             if (found) {
-                target = FindByKey((KeyValPair*)a3->MovieLevels, count, key);
+                target = FindByKey((KeyValPair*)poot->MovieLevels, count, key);
                 goto query_target;
             }
             if (count) {
-                KeyValPair* data = (KeyValPair*)a3->MovieLevels;
+                KeyValPair* data = (KeyValPair*)poot->MovieLevels;
                 uint32_t i = 0;
                 uint64_t idx = 0;
                 while (data[idx].key != 0) {

@@ -11,9 +11,9 @@ struct Opaque_141198720_row_pointers;
 struct Opaque_141198720_v10_slot;
 
 extern "C" void png_free_data(char* mgr, PngInfo* obj, unsigned mask, int idx);  // 141196d20
-extern "C" void png_read_end(long long p1, unsigned long long p2);  // 141197bf0
+extern "C" void png_read_end(long long self, unsigned long long info);  // 141197bf0
 extern "C" void png_read_image(char* self, void** list);  // 141197e80
-extern "C" void png_read_info(long long p1, unsigned long long p2);  // 141197f10
+extern "C" void png_read_info(long long self, unsigned long long info);  // 141197f10
 extern "C" void sub_1411a0e50(char* a);
 extern "C" void sub_1411a1050(char* a);
 extern "C" void sub_1411a1060(char* a);

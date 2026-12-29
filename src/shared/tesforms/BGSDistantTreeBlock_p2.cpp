@@ -52,7 +52,7 @@ struct Struct_14050c6d0_src {
 };
 static_assert(sizeof(Struct_14050c6d0_src) == 0x18, "Struct_14050c6d0_src layout");
 }
-extern "C" unsigned long BGSTerrainManager_SetNeedsImmediateUpdate(long long param_1, int* param_2, int* param_3);  // 140516500
+extern "C" unsigned long BGSTerrainManager_SetNeedsImmediateUpdate(long long self, int* cellX, int* cellY);  // 140516500
 extern "C" unsigned int DAT_14369a278;
 namespace {
 struct TagScope {

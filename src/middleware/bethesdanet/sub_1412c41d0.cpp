@@ -61,7 +61,7 @@ extern "C" void BSPlatform_BSAsyncRequestMap_SetRequestName(void* a, const char*
 extern "C" void std_shared_ptr_dtor_84e80(void** self);  // 141284e80
 extern "C" void BSPlatform_ContentId_dtor(char* self);  // 14125ad10
 
-extern "C" long long sub_1412c41d0(Struct_1412c41d0_a1* self /* src: GUESS (medium) */, char* object /* src: GUESS (low) */, Struct_1412c41d0_a3* a3) {
+extern "C" long long sub_1412c41d0(Struct_1412c41d0_a1* self /* src: GUESS (medium) */, char* object /* src: GUESS (low) */, Struct_1412c41d0_a3* src /* src: GUESS (medium) */) {
     unsigned long long result = 0xFFFFFFFFFFFFFFFFull;
     void* preferenceInfo[4];
     void* res[2];
@@ -102,18 +102,18 @@ extern "C" long long sub_1412c41d0(Struct_1412c41d0_a1* self /* src: GUESS (medi
             bp->unk470 = unk470;
             void** asyncRequest = nullptr;
             if (unk470)
-                asyncRequest = BSPlatform_BSAsyncRequest_ctor_99a70((void**)unk470, res, (void**)a3);
+                asyncRequest = BSPlatform_BSAsyncRequest_ctor_99a70((void**)unk470, res, (void**)src);
             BSPlatform_BSAsyncRequestMap_Add(result, (unsigned long long)asyncRequest);
             ((void (*)(void*, const char*))BSPlatform_BSAsyncRequestMap_SetRequestName)((void*)result, str_bnetModsUpdateContentPreference);
         }
         std_shared_ptr_dtor_84e80(callbackHolder);
     }
     BSPlatform_ContentId_dtor(object);
-    char* unk38 = a3->unk38;
+    char* unk38 = src->unk38;
     if (unk38) {
-        bool isHeapFunction = unk38 != (char*)a3;
+        bool isHeapFunction = unk38 != (char*)src;
         (*(void (**)(void*, bool))(*(char**)unk38 + 0x20))(unk38, isHeapFunction);
-        a3->unk38 = nullptr;
+        src->unk38 = nullptr;
     }
     return result;
 }

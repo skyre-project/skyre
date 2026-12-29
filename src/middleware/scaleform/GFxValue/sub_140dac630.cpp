@@ -15,16 +15,17 @@ extern "C" char DAT_141a322b8[];
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 // Object init/teardown: set vtables, release members at +0x70/+0x68, base cleanup, optional free.
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140dac630(GASBitmapData* self, char flags) {
     GASBitmapData* p = self;
     (*(void**)p) = GASBitmapData_vftable;
     p->unk20 = GASBitmapData_vftable_GASObjectInterface;
-    Opaque_140dac630_v4* v4 = (Opaque_140dac630_v4*)(p->pMovieDef);
-    if (v4)
-        GFxResource_Release_07fb0((void**)v4);
-    Opaque_140dac630_v5* v5 = (Opaque_140dac630_v5*)(p->pImageRes);
-    if (v5)
-        GFxResource_Release_07fb0((void**)v5);
+    Opaque_140dac630_v4* movieDef = (Opaque_140dac630_v4*)(p->pMovieDef);
+    if (movieDef)
+        GFxResource_Release_07fb0((void**)movieDef);
+    Opaque_140dac630_v5* imageRes = (Opaque_140dac630_v5*)(p->pImageRes);
+    if (imageRes)
+        GFxResource_Release_07fb0((void**)imageRes);
     GASObject_dtor((char*)p);
     if ((flags & 1) != 0) {
         if ((flags & 4) == 0) {

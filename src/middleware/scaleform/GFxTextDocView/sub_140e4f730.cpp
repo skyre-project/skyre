@@ -17,9 +17,9 @@ struct Struct_140e4f730_unk00 {
 static_assert(sizeof(Struct_140e4f730_unk00) == 0x10, "Struct_140e4f730_unk00 layout");
 }
 
-extern "C" void Reset_3ccc0(char* p1);  // 140e3ccc0
-extern "C" unsigned long long crt_wcslen(unsigned short* p1);  // 140cfc570
-extern "C" void GStyledText_ParseHtml(char* p1, unsigned short* p2, unsigned long long p3, long long* p4, char p5, char p6, long long p7, long long p8, long long p9);  // 140e43bd0
+extern "C" void Reset_3ccc0(char* self);  // 140e3ccc0
+extern "C" unsigned long long crt_wcslen(unsigned short* str);  // 140cfc570
+extern "C" void GStyledText_ParseHtml(char* self, unsigned short* phtml, unsigned long long htmlSize, long long* pimgInfoArr, char multiline, char condenseWhite, long long pstyleMgr, long long defTxtFmt, long long defParaFmt);  // 140e43bd0
 
 extern "C" long long sub_140e4f730(GFxTextDocView* self /* src: GUESS (high) */, unsigned short* name /* src: GUESS (medium) */, unsigned long long nameLength /* src: GUESS (medium) */, char flagArg /* src: GUESS (low) */, long long* outParam /* src: GUESS (low) */, GFxTextStyleManager* context1 /* src: GUESS (low) */, GFxTextFormat* context2 /* src: GUESS (low) */, GFxTextParagraphFormat* context3 /* src: GUESS (low) */) {
     // Object at +0x10 is a child pointer; header types it as uint64, so it is read via offset.

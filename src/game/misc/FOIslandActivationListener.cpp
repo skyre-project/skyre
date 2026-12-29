@@ -117,15 +117,15 @@ extern "C" void* TESObjectREFR_FindReferenceFor3D(void* node);  // 1402eece0
 extern "C" void TESHavokUtilities_PopTemporaryMass(char* a1);  // 140405b00
 extern "C" unsigned long long ExtraDataList_GetModelSwap(void* self);  // 14016fbd0
 extern "C" char* NiObjectNET_GetTypedExtraData(void* p);  // 140fd2f90
-extern "C" void TaskQueueInterface_QueueTask_68440(char* a1, char* a2);  // 140668440
+extern "C" void TaskQueueInterface_QueueTask_68440(char* self, char* obj);  // 140668440
 extern "C" unsigned long long TESObjectCELL_GetCellNodeChild4(char* a);  // 1402d4580
 extern "C" void TESObjectCELL_AttachReference3D(TESObjectCELL* param_1, long long* param_2, int param_3);  // 1402d77d0
 extern "C" unsigned char sub_1402e3c40(char* a);
-extern "C" long long sub_140ee0fb0(char* a1);
-extern "C" unsigned TaskQueueInterface_QueueCellTransformChildTask(char* a1, NiAVObject* a2, char a3);  // 1406676f0
+extern "C" long long sub_140ee0fb0(char* self);
+extern "C" unsigned TaskQueueInterface_QueueCellTransformChildTask(char* self, NiAVObject* queuedNode, char useAltSet);  // 1406676f0
 extern "C" bool ExtraDataList_GetExtraFlag(char* self, unsigned mask);  // 140172810
 extern "C" char bhkRigidBody_SetMotionType(bhkRefObject* self, int newState);  // 1410586b0
-extern "C" void bhkNiCollisionObject_SetTransform(char* a1, char* a2);  // 14106b160
+extern "C" void bhkNiCollisionObject_SetTransform(char* self, char* a2);  // 14106b160
 extern "C" char DAT_143337678[];
 extern "C" char* DAT_143242650;
 extern "C" int DAT_1433d3d9c;

@@ -44,7 +44,7 @@ extern "C" void* bnet_DeleteObject_d71c0(void* p);  // 1412d71c0
 extern "C" long long* bnet_GetCallbackQueue(long long* out);  // 14133f250
 extern "C" void bnet_JobQueueSet_Push_dd9e0(char** self, long long* rec);  // 1412dd9e0
 extern "C" Proxy* bnet_AsyncOperationProxy_AsyncOperationProxy_Failed(Proxy* self, void* p);  // 1412ed530
-extern "C" char* bnet_Mods_LookupContentRequest_ctor(char* a1, char* a2, char* a3);  // 1413569e0
+extern "C" char* bnet_Mods_LookupContentRequest_ctor(char* self, char* legacyId, char* a3);  // 1413569e0
 extern "C" unsigned long long bnet_GetGlobalContext();  // 1412fc5f0
 extern "C" void* bnet_Network_StartRequest(char* self, void* out, void* arg);  // 1413485b0
 extern "C" char DAT_143356368[];

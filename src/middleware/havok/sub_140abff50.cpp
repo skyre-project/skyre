@@ -49,9 +49,10 @@ extern "C" void** DAT_1420bce08;
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
 extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);  // 140aa3c80
 extern "C" int hkMapBase_findKey(Map* m, unsigned long long key);  // 140aa6700
-extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* p2, unsigned long long key, unsigned long long val);  // 140aa6a60
-extern "C" hkTrackerTypeLayout* hkTrackerLayoutCalculator_getLayout(long long a1, unsigned long long a2);  // 140ac2720
+extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* alloc, unsigned long long key, unsigned long long val);  // 140aa6a60
+extern "C" hkTrackerTypeLayout* hkTrackerLayoutCalculator_getLayout(long long a1, unsigned long long type);  // 140ac2720
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140abff50(Struct_140abff50_v8* scanSnapshot, unsigned long long rootBlock, Map* dontFollowMap, hkScanReportUtil__FollowFilter* filter, Map* parentMap) {
     Map* map = parentMap;
     Struct_140abff50_v8* curScanSnapshot = scanSnapshot;
@@ -83,21 +84,21 @@ extern "C" void sub_140abff50(Struct_140abff50_v8* scanSnapshot, unsigned long l
             if (v15 >= 0) {
                 unsigned long long* slot = base + v15;
                 do {
-                    unsigned long long v17 = *slot;
-                    if (v17) {
-                        if (hkMapBase_findKey(map, v17) > map->limit) {
-                            if (!dontFollowMap || hkMapBase_findKey(dontFollowMap, v17) > dontFollowMap->limit) {
+                    unsigned long long key = *slot;
+                    if (key) {
+                        if (hkMapBase_findKey(map, key) > map->limit) {
+                            if (!dontFollowMap || hkMapBase_findKey(dontFollowMap, key) > dontFollowMap->limit) {
                                 int memberIndex = -1;
                                 if (v13 && !v13->fullScan) {
                                     memberIndex = v15 % v13->members.size;
                                 }
                                 typedef unsigned char*(__fastcall * PredFn)(void*, void*, unsigned long long, unsigned long long, long long, long long, int);
-                                if (!filter || *(*(PredFn**)filter)[1](filter, &parentMap, (unsigned long long)block, v17, i, (long long)v13, memberIndex)) {
-                                    hkMapBase_insert_a6a60(map, &hkContainerHeapAllocator_s_alloc, v17, (unsigned long long)block);
+                                if (!filter || *(*(PredFn**)filter)[1](filter, &parentMap, (unsigned long long)block, key, i, (long long)v13, memberIndex)) {
+                                    hkMapBase_insert_a6a60(map, &hkContainerHeapAllocator_s_alloc, key, (unsigned long long)block);
                                     if (stack.size == (stack.capAndFlags & 0x3FFFFFFF)) {
                                         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, &stack, 8);
                                     }
-                                    stack.data[stack.size] = v17;
+                                    stack.data[stack.size] = key;
                                     ++stack.size;
                                 }
                             }

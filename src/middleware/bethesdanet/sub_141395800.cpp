@@ -23,8 +23,8 @@ static_assert(sizeof(Struct_141395800_a1) == 0x318, "Struct_141395800_a1 layout"
 
 extern "C" void std_shared_ptr_dtor_84e80(void** self);  // 141284e80
 extern "C" void DestroyObject_98750(void*** a);  // 141398750
-extern "C" void* WeakPtr_Lock_13320(void* a1, void* a2);  // 141413320
-extern "C" void* bnet_Notifications_StartListSystem(long long* a1, void* a2, void* a3, const void* a4, long long a5, long long a6);  // 14141b640
+extern "C" void* WeakPtr_Lock_13320(void* self, void* out);  // 141413320
+extern "C" void* bnet_Notifications_StartListSystem(long long* a1, void* a2, void* a3, const void* systems, long long a5, long long a6);  // 14141b640
 
 extern "C" char* DAT_141afe630[];
 extern "C" char DAT_141afe670[];

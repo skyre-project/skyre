@@ -4,12 +4,12 @@
 extern "C" void* (*DAT_143356368)(unsigned long long);
 extern "C" void std_vector_Xlen_74300(void*);  // 141274300
 
-extern "C" long long* sub_14126cb90(long long* a1, long long* a2) {
+extern "C" long long* sub_14126cb90(long long* a1, long long* other /* src: GUESS (medium) */) {
     unsigned long long i = 0;
     a1[0] = 0;
     a1[1] = 0;
     a1[2] = 0;
-    long long n = (a2[1] - a2[0]) >> 3;
+    long long n = (other[1] - other[0]) >> 3;
     if (n) {
         if ((unsigned long long)n > 0x1FFFFFFFFFFFFFFFULL)
             std_vector_Xlen_74300(a1);
@@ -19,11 +19,11 @@ extern "C" long long* sub_14126cb90(long long* a1, long long* a2) {
         a1[1] = (long long)p;
         unsigned long long* q = (unsigned long long*)a1[0];
         a1[2] = (long long)q + (long long)bytes;
-        unsigned long long cnt = (unsigned long long)(a2[1] - a2[0] + 7) >> 3;
-        if (a2[0] > a2[1])
+        unsigned long long cnt = (unsigned long long)(other[1] - other[0] + 7) >> 3;
+        if (other[0] > other[1])
             cnt = 0;
         if (cnt) {
-            long long d = a2[0] - (long long)q;
+            long long d = other[0] - (long long)q;
             do {
                 *q = *(unsigned long long*)((char*)q + d);
                 ++q;

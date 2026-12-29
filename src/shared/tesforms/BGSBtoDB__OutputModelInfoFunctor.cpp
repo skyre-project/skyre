@@ -69,7 +69,7 @@ namespace {
 extern "C" char DAT_1420b3328[];
 extern "C" char* DAT_1431eeb80;
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
-extern "C" unsigned int NiBinaryStream_PutS(void* a1, char* a2);  // 140eae250
+extern "C" unsigned int NiBinaryStream_PutS(void* self, char* pBuffer);  // 140eae250
 extern "C" void BSResource_EntryQueue_Push(char* base, char* val, unsigned int param3);  // 140509820
 namespace {
 struct NodeGuard {

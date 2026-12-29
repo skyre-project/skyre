@@ -61,26 +61,26 @@ struct Struct_1413d17c0_v8 {
 static_assert(sizeof(Struct_1413d17c0_v8) == 0xCB8, "Struct_1413d17c0_v8 layout");
 }
 
-extern "C" bool bnet_Logger_GoesToReport(int a1, unsigned int a2);  // 14128c1a0
+extern "C" bool bnet_Logger_GoesToReport(int level, unsigned int a2);  // 14128c1a0
 extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
-extern "C" bool bnet_Logger_IsMuted(unsigned int a1, int a2);  // 14128c360
+extern "C" bool bnet_Logger_IsMuted(unsigned int a1, int level);  // 14128c360
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 extern "C" void bnet_Log_BDK_Internal(void* a, const char* fmt, ...);  // 1412d7c70
 extern "C" void bnet_ReportLog_bdk_internal(void* a, const char* fmt, ...);  // 1412d7cb0
-extern "C" void FixedString_Append_faf40(char* a1, const char* a2, unsigned long long a3);  // 1412faf40
+extern "C" void FixedString_Append_faf40(char* self, const char* text, unsigned long long length);  // 1412faf40
 extern "C" void* bnet_DeleteObject_09e30(void* p);  // 141309e30
-extern "C" long long bnet_ResultFromCoreError(int param_1, int param_2, unsigned long long param_3);  // 1413401a0
-extern "C" char* bnet_FixedString_assign_4b6e0(char* a1, char* a2);  // 14134b6e0
+extern "C" long long bnet_ResultFromCoreError(int status, int code, unsigned long long errorBody);  // 1413401a0
+extern "C" char* bnet_FixedString_assign_4b6e0(char* self, char* other);  // 14134b6e0
 extern "C" void bnet_Entitlements_CombinedItem_ctor(void* a1);  // 1413ceff0
 extern "C" void sub_1413d0e60(void** a1);
-extern "C" char* FixedString_assign_d0f00(char* a1, char* a2);  // 1413d0f00
-extern "C" char* assign_d10c0(char* a1, char* a2);  // 1413d10c0
-extern "C" char* assign_d11b0(char* a1, char* a2);  // 1413d11b0
-extern "C" void sub_1413d1c50(void* a1, void* a2);
+extern "C" char* FixedString_assign_d0f00(char* self, char* other);  // 1413d0f00
+extern "C" char* assign_d10c0(char* self, char* other);  // 1413d10c0
+extern "C" char* assign_d11b0(char* self, char* other);  // 1413d11b0
+extern "C" void sub_1413d1c50(void* client, void* reply);
 extern "C" char* bnet_HttpResponse_GetJson(char* self);  // 1413e05f0
 extern "C" unsigned char bnet_HttpResponse_HasError(char* a);  // 1413e0e90
 extern "C" void FindJsonMemberDefault(char* a, char* b, char* c);  // 1413e6bd0
-extern "C" char ConvertConsumeResponse(const char* a1, long long a2, char* a3, const char* a4, char a5);  // 14143a520
+extern "C" char ConvertConsumeResponse(const char* json, long long out, char* error, const char* request, char hasNoDate);  // 14143a520
 
 extern "C" unsigned int DAT_1420d5040;
 
@@ -140,17 +140,18 @@ struct ErrorBuf {
 
 }  // namespace
 
-extern "C" uint64_t* sub_1413d17c0(Struct_1413d17c0_a1* a1, uint64_t* a2, Struct_14137dbe0* a3) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" uint64_t* sub_1413d17c0(Struct_1413d17c0_a1* client /* src: GUESS (medium) */, uint64_t* a2, Struct_14137dbe0* reply /* src: GUESS (medium) */) {
     const char* resp_json = (const char*)a2;
-    sub_1413d1c50(a1, a3);
-    long long v6 = bnet_ResultFromCoreError(a3->unk0C, a3->unk10, a3->unk1E30);
-    if (bnet_HttpResponse_HasError((char*)a3)) {
-        (*(void(__fastcall**)(uint64_t*, uint64_t*, long long))(*(uint64_t*)a1 + 0x20))((uint64_t*)a1, a2, v6);
+    sub_1413d1c50(client, reply);
+    long long v6 = bnet_ResultFromCoreError(reply->unk0C, reply->unk10, reply->unk1E30);
+    if (bnet_HttpResponse_HasError((char*)reply)) {
+        (*(void(__fastcall**)(uint64_t*, uint64_t*, long long))(*(uint64_t*)client + 0x20))((uint64_t*)client, a2, v6);
     } else {
-        char* v7 = bnet_HttpResponse_GetJson((char*)a3);
+        char* json = bnet_HttpResponse_GetJson((char*)reply);
         typedef unsigned int(__fastcall * fn_1413e6bd0)(char*, const char*, const char**);
-        if (((fn_1413e6bd0)(void*)&FindJsonMemberDefault)(v7, "platform.response", &resp_json)) {
-            (*(void(__fastcall**)(uint64_t*, const char*))(*(uint64_t*)a1 + 0x30))((uint64_t*)a1, "\"platform.response\" not found in Json");
+        if (((fn_1413e6bd0)(void*)&FindJsonMemberDefault)(json, "platform.response", &resp_json)) {
+            (*(void(__fastcall**)(uint64_t*, const char*))(*(uint64_t*)client + 0x30))((uint64_t*)client, "\"platform.response\" not found in Json");
             if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
                 if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkInternal) <= 1) {
                     bnet_Log_BDK_Internal((void*)1, "JSON response error in ConsumeRequest: \"platform.response\" not found");
@@ -159,7 +160,7 @@ extern "C" uint64_t* sub_1413d17c0(Struct_1413d17c0_a1* a1, uint64_t* a2, Struct
                     bnet_ReportLog_bdk_internal((void*)1, "JSON response error in ConsumeRequest: \"platform.response\" not found");
                 }
             }
-            (*(void(__fastcall**)(uint64_t*, uint64_t*, long long))(*(uint64_t*)a1 + 0x20))((uint64_t*)a1, a2, 0x1000000010001LL);
+            (*(void(__fastcall**)(uint64_t*, uint64_t*, long long))(*(uint64_t*)client + 0x20))((uint64_t*)client, a2, 0x1000000010001LL);
         } else {
             ResponseData data;
             long long err_code = 0;
@@ -169,12 +170,12 @@ extern "C" uint64_t* sub_1413d17c0(Struct_1413d17c0_a1* a1, uint64_t* a2, Struct
 
             ConvertConsumeResponse(resp_json, (long long)&data, (char*)&err_code, (const char*)&err_buf, 0);
             if (err_code) {
-                (*(void(__fastcall**)(uint64_t*, char*))(*(uint64_t*)a1 + 0x30))((uint64_t*)a1, err_buf.msg);
-                (*(void(__fastcall**)(uint64_t*, uint64_t*, long long))(*(uint64_t*)a1 + 0x20))((uint64_t*)a1, a2, err_code);
+                (*(void(__fastcall**)(uint64_t*, char*))(*(uint64_t*)client + 0x30))((uint64_t*)client, err_buf.msg);
+                (*(void(__fastcall**)(uint64_t*, uint64_t*, long long))(*(uint64_t*)client + 0x20))((uint64_t*)client, a2, err_code);
             } else {
-                Struct_1413d17c0_ptr* ptr = (Struct_1413d17c0_ptr*)a1->unk23028;
+                Struct_1413d17c0_ptr* ptr = (Struct_1413d17c0_ptr*)client->unk23028;
                 ptr->unk878 = v6;
-                Struct_1413d17c0_v8* v8 = (Struct_1413d17c0_v8*)a1->unk23028;
+                Struct_1413d17c0_v8* v8 = (Struct_1413d17c0_v8*)client->unk23028;
                 v8->unk80 = data.f0;
                 assign_d10c0((char*)&v8->unk88, data.f8);
                 assign_d11b0((char*)&v8->unkF0, data.f70);
@@ -195,8 +196,8 @@ extern "C" uint64_t* sub_1413d17c0(Struct_1413d17c0_a1* a1, uint64_t* a2, Struct
                 FixedString_assign_d0f00((char*)&v8->unk7E8, (char*)&data.f760 + 8);
                 bnet_FixedString_assign_4b6e0((char*)&v8->unk830, (char*)&data.f7B0);
                 v8->unkCB0 = 1;
-                uint64_t v9 = (uint64_t)a1->unk23028;
-                a1->unk23028 = 0;
+                uint64_t v9 = (uint64_t)client->unk23028;
+                client->unk23028 = 0;
                 a2[0] = v9;
                 a2[1] = (uint64_t)&bnet_DeleteObject_09e30;
             }

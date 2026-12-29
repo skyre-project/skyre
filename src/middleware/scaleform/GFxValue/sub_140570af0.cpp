@@ -57,11 +57,11 @@ namespace {
 struct VObj;
 }
 
-extern "C" long long ContentMenu_SetImageLoadState_740e0(char* a1, unsigned char a2, long long a3, char* a4);  // 1405740e0
+extern "C" long long ContentMenu_SetImageLoadState_740e0(char* menu, unsigned char loadState, long long a3, char* pargs);  // 1405740e0
 extern "C" void sub_140576420(char* a);
 extern "C" char* ImageLoader_FindSlotByName(char* a1, const char* a2);  // 140576d30
 extern "C" void* sub_140576f50(char* a1, void* a2, const char* a3, const char* a4, unsigned int a5, void* a6, char* a7);
-extern "C" unsigned __int64 BNETRequester_StartRequest_f6070(long long a1, unsigned a2, unsigned char* a3, long long a4, void* a5, long long* a6, unsigned a7);  // 1405f6070
+extern "C" unsigned __int64 BNETRequester_StartRequest_f6070(long long self, unsigned requestCode, unsigned char* srcName, long long src, void* fileRequest, long long* a6, unsigned a7);  // 1405f6070
 extern "C" bool GFxValue_ObjectInterface_GetMember(void** ctx, VObj* obj, void* x, char* var, bool flag);  // 140cf5a40
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
 extern "C" bool GFxValue_ObjectInterface_SetMember(void** self, char* slot2, void* key, void* arg, char resolve);  // 140cf8350

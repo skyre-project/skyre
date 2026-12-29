@@ -8,8 +8,8 @@ extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor();  // 140ce0f30
 extern "C" unsigned int AppendMatchingStrings(const char* a, void* b, void* c);  // 140a76f60
-extern "C" char SetContentEntryEnabled(void* a1, char a2);  // 140a77390
-extern "C" long long RefreshActivePlugins(void* a1);  // 140a6a940
+extern "C" char SetContentEntryEnabled(void* self, char flag);  // 140a77390
+extern "C" long long RefreshActivePlugins(void* owner);  // 140a6a940
 
 namespace {
 struct ArrA {

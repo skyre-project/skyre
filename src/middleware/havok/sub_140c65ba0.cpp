@@ -35,6 +35,7 @@ extern "C" int GetDataObjectType(int a, unsigned int b, unsigned long long c, in
 extern "C" char DAT_141a18ae8[];
 extern "C" unsigned long DAT_14325a844;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" hkDataArrayImpl* /* src: LE_MAP */ sub_140c65ba0(hkDataArrayNative* self /* src: GUESS (medium) */, long long name /* name src: FO4_PDB */) {
     hkClassMember* member = hkClass_getMemberByName((char*)self->unk30, name);
     long long unk18 = (long long)self->unk18 + member->offset;
@@ -46,8 +47,8 @@ extern "C" hkDataArrayImpl* /* src: LE_MAP */ sub_140c65ba0(hkDataArrayNative* s
     hkMemoryAllocator* mm = tls->heap;
     Struct_140c65ba0_v9* result = (Struct_140c65ba0_v9*)mm->blockAlloc(0x40);
     *(unsigned short*)&result->unk08 = 0x40;
-    int v10 = hkClassMember_getCstyleArraySize((char*)member);
-    unsigned long long v11 = hkClassMember_getClass((char*)member);
+    int tupleSize = hkClassMember_getCstyleArraySize((char*)member);
+    unsigned long long itemClass = hkClassMember_getClass((char*)member);
     char* unk10 = (char*)self->unk10;
     int unk24 = self->unk24;
     int unk20 = self->unk20;
@@ -58,9 +59,9 @@ extern "C" hkDataArrayImpl* /* src: LE_MAP */ sub_140c65ba0(hkDataArrayNative* s
     result->unk08 = 0xFFFF;
     result->unk18 = unk18;
     result->unk28 = v7;
-    result->unk30 = v11;
-    result->unk3C = v10;
-    int dataObjectType = GetDataObjectType(0x16, v7, v11, v10);
+    result->unk30 = itemClass;
+    result->unk3C = tupleSize;
+    int dataObjectType = GetDataObjectType(0x16, v7, itemClass, tupleSize);
     if (dataObjectType <= 0x10)
         result->unk38 = 0x10;
     else

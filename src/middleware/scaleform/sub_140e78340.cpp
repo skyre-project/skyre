@@ -16,7 +16,7 @@ extern "C" void GArray_GFxFillStyle_dtor_25070(void* p);  // 140e25070
 extern "C" void GArrayDataBase_dtor_78250(void* p);  // 140e78250
 extern "C" void GFxShapeWithStyles_dtor(void* p);  // 140e254e0
 
-extern "C" void* sub_140e78340(GFxMorphCharacterDef* self, char a2) {
+extern "C" void* sub_140e78340(GFxMorphCharacterDef* self, char flags /* src: GUESS (medium) */) {
     GFxMorphCharacterDef* p = self;
     *(char**)p = GFxMorphCharacterDef_vftable;
     GFxResource_Release_2b2b0(p->pShape2);
@@ -28,8 +28,8 @@ extern "C" void* sub_140e78340(GFxMorphCharacterDef* self, char a2) {
     GArray_GFxFillStyle_dtor_25070(&p->Shape1FillStyles);
     GFxShapeWithStyles_dtor(&p->Shape);
     *(char**)p = GFxResource_vftable;
-    if ((a2 & 1) != 0) {
-        if ((a2 & 4) == 0) {
+    if ((flags & 1) != 0) {
+        if ((flags & 4) == 0) {
             GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, self);
             return self;
         }

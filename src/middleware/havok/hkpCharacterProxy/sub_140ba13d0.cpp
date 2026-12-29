@@ -3,7 +3,7 @@
 #include "types/ahkpCharacterProxy.h"
 #include <stdint.h>
 
-extern "C" void hkpCharacterProxy_triggerVolumeTouched(void* a1, void* elem, void* a3);  // 140ba1490
+extern "C" void hkpCharacterProxy_triggerVolumeTouched(void* self, void* elem, void* a3);  // 140ba1490
 
 namespace {
 struct Arr {
@@ -12,11 +12,11 @@ struct Arr {
 };
 }
 
-extern "C" void sub_140ba13d0(ahkpCharacterProxy* self, Arr* A, void* a3) {
-    Arr* B = (Arr*)a3;
+extern "C" void sub_140ba13d0(ahkpCharacterProxy* self, Arr* A, void* trigArr /* src: GUESS (low) */) {
+    Arr* B = (Arr*)trigArr;
     long long na0 = A->n;
     for (long long i = 0; i < na0; ++i)
-        hkpCharacterProxy_triggerVolumeTouched(self, (void*)A->data[i], a3);
+        hkpCharacterProxy_triggerVolumeTouched(self, (void*)A->data[i], trigArr);
     long long j = 0;
     long long nb = B->n;
     if (nb > 0) {

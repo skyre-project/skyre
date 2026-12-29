@@ -33,8 +33,8 @@ static_assert(sizeof(Struct_140d70e00_a1) == 0x68, "Struct_140d70e00_a1 layout")
 }
 
 extern "C" char vtbl_141a2d200[];
-extern "C" void GMsgFormat_MakeString(GMsgFormat* a1);  // 140d72bc0
-extern "C" void sub_140d70e00(Struct_140d70e00_a1* a1);
+extern "C" void GMsgFormat_MakeString(GMsgFormat* self);  // 140d72bc0
+extern "C" void sub_140d70e00(Struct_140d70e00_a1* queue);
 
 namespace {
 

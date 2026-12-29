@@ -81,21 +81,21 @@ struct Val;
 
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" long long GUTF8Util_DecodeString(unsigned short* a1, const char* a2, long long a3);  // 140d04c20
+extern "C" long long GUTF8Util_DecodeString(unsigned short* buffer, const char* text, long long numCharacters);  // 140d04c20
 extern "C" unsigned long long GASString_GetLength(long long* p);  // 140d0a470
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
-extern "C" char* GASFnCall_Arg(char* a1, unsigned int a2);  // 140d0c7f0
+extern "C" char* GASFnCall_Arg(char* self, unsigned int depth);  // 140d0c7f0
 extern "C" double GASValue_ToNumber(Val* v, char* env);  // 140d0e090
 extern "C" long long* GASValue_ToStringImpl(char* v, long long* out, long long ctx, int base, char noMeta);  // 140d0ead0
 extern "C" void* GFxTextFormat_Release(char* self);  // 140d98ce0
 extern "C" void GFxTextParagraphFormat_Release(int* self);  // 140d98d10
 extern "C" unsigned long long StyledText_GetTextLength(unsigned long long* a1);  // 140e40800
-extern "C" bool GFxStyledText_GetTextAndParagraphFormat(unsigned long long* a1, unsigned long long* a2, unsigned long long* a3, unsigned long long a4);  // 140e41ca0
-extern "C" long long GDocView_ReplaceTextA(char* self, const unsigned short* a2, unsigned long long a3, unsigned long long a4, unsigned long long a5);  // 140e4f8e0
+extern "C" bool GFxStyledText_GetTextAndParagraphFormat(unsigned long long* table, unsigned long long* outValue, unsigned long long* outPtr, unsigned long long key);  // 140e41ca0
+extern "C" long long GDocView_ReplaceTextA(char* self, const unsigned short* text, unsigned long long a3, unsigned long long a4, unsigned long long a5);  // 140e4f8e0
 extern "C" void GFxTextDocView_SetParagraphFormat(char* self, void* a2, unsigned long long a3, unsigned long long a4);  // 140e4fe00
 extern "C" void GFxTextDocView_SetTextFormat(char* self, void* a2, unsigned long long a3, unsigned long long a4);  // 140e50030
 extern "C" unsigned long long GFxTextEditorKit_GetCursorPos(char* a);  // 140e51d30
-extern "C" char GFxTextEditorKit_SetCursorPos(char* a1, unsigned long long a2, bool a3);  // 140e536d0
+extern "C" char GFxTextEditorKit_SetCursorPos(char* self, unsigned long long cursor, bool notify);  // 140e536d0
 
 extern "C" void sub_140d89af0(GASFnCall* a1) {
     void* obj = (void*)(*(int64_t*)&a1->ThisPtr);

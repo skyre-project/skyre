@@ -2,7 +2,7 @@
 // sub_140b518e4: adjustor thunk (-0x28) to sub_140b52200
 #include "types/hkpPairCollisionFilter.h"
 #include "skd_derived.h"
-extern "C" void* hkpPairCollisionFilter_dtor_52200(hkpPairCollisionFilter* a1, char a2);  // 140b52200
+extern "C" void* hkpPairCollisionFilter_dtor_52200(hkpPairCollisionFilter* self, char flags);  // 140b52200
 
 extern "C" void* sub_140b518e4(hkpRayCollidableFilter* self, char flags) {
     return hkpPairCollisionFilter_dtor_52200(SKD_DERIVED(hkpPairCollisionFilter, self), flags);

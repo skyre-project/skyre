@@ -3,8 +3,8 @@
 
 struct GVClass_141a385d0;
 
-extern "C" GVClass_141a385d0* GASPrototype_GASIme_GASEnvironment_delete(GVClass_141a385d0* a1, char a2);  // 140dd1a00
+extern "C" GVClass_141a385d0* GASPrototype_GASIme_GASEnvironment_delete(GVClass_141a385d0* self, char flags);  // 140dd1a00
 
-extern "C" GVClass_141a385d0* sub_140dd19b8(GVClass_141a385d0* a1 /* src: GUESS (high) */, char a2 /* src: GUESS (high) (passed through unchanged) */) {
-    return GASPrototype_GASIme_GASEnvironment_delete((GVClass_141a385d0*)((char*)a1 - 0x20), a2);
+extern "C" GVClass_141a385d0* sub_140dd19b8(GVClass_141a385d0* self /* src: GUESS (high) */, char flags /* src: GUESS (high) (passed through unchanged) */) {
+    return GASPrototype_GASIme_GASEnvironment_delete((GVClass_141a385d0*)((char*)self - 0x20), flags);
 }

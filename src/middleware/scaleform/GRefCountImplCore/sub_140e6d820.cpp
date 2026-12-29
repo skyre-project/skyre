@@ -37,7 +37,7 @@ static_assert(sizeof(Struct_140e6d820_p) == 0x60, "Struct_140e6d820_p layout");
 }
 extern "C" char DAT_1418ef390[];
 extern "C" char DAT_141a3fd58[];
-extern "C" void GFxFontCacheManager_InitManager(void* self, void* a2, unsigned char a4);  // 140e6fd00
+extern "C" void GFxFontCacheManager_InitManager(void* self, void* config, unsigned char debugHeap);  // 140e6fd00
 
 extern "C" void* sub_140e6d820(GFxFontCacheManager* self, Opaque_140e6d820_a2* config, bool enableDynamicCache, unsigned char debugHeap) {
     GFxFontCacheManager* p = self;

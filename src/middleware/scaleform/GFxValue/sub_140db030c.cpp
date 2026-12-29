@@ -4,7 +4,7 @@
 // Opaque_140db03d0_a1: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140db03d0_a1;
 
-extern "C" void* GASStageCtorFunction_delete(Opaque_140db03d0_a1* a1, char a2);
+extern "C" void* GASStageCtorFunction_delete(Opaque_140db03d0_a1* self, char flags);
 
 extern "C" void* sub_140db030c(char* object /* src: GUESS (high) */, char flag /* src: GUESS (high) */) {
     return GASStageCtorFunction_delete((Opaque_140db03d0_a1*)(object - 0x20), flag);

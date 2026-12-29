@@ -16,7 +16,7 @@ struct Opaque_140e47980_ownedAt30;
 struct Opaque_140e47980_ownedAt48;
 
 extern "C" void GRefCountImplCore_dtor_f3100(void* a);  // 140cf3100
-extern "C" void Scaleform_Render_Text_LineBuffer_RemoveLines(void* param_1, unsigned int param_2, unsigned int param_3);  // 140e33810
+extern "C" void Scaleform_Render_Text_LineBuffer_RemoveLines(void* self, unsigned int start, unsigned int count);  // 140e33810
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
 extern "C" void RefCountImpl_Release(void* p);  // 140cf3250
 extern "C" void GFxResource_Release_2b2b0(void* p);  // 140e2b2b0

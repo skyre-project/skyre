@@ -20,15 +20,15 @@ static_assert(sizeof(Struct_1401314f0_p) == 0x40, "Struct_1401314f0_p layout");
 }
 extern "C" char* std_vector_function_Emplace_reallocate(void* v, char* where, const void* val);  // 140131960
 
-// Vector-style append of a 0x40-byte record: tail-insert if at end, else fill slot via vfunc on a2+0x38 and bump begin.
-extern "C" void sub_1401314f0(Struct_140131480* self, Struct_1401314f0_a2* a2) {
+// Vector-style append of a 0x40-byte record: tail-insert if at end, else fill slot via vfunc on val+0x38 and bump begin.
+extern "C" void sub_1401314f0(Struct_140131480* self, Struct_1401314f0_a2* val /* src: GUESS (medium) */) {
     Struct_1401314f0_p* p = (Struct_1401314f0_p*)*(char**)&self->unk08;
     if (*(char**)&self->unk10 == (char*)p) {
-        std_vector_function_Emplace_reallocate((void*)self, (char*)p, a2);
+        std_vector_function_Emplace_reallocate((void*)self, (char*)p, val);
         return;
     }
     p->unk38 = 0;
-    void** unk38 = (void**)a2->unk38;
+    void** unk38 = (void**)val->unk38;
     if (unk38)
         p->unk38 = (*(void* (**)(void*, void*))(*(char**)unk38))(unk38, p);
     *(char**)&self->unk08 += 0x40;

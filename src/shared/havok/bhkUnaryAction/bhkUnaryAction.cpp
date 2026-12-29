@@ -100,7 +100,7 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 extern "C" void NiStream_ReadLinkID(char* self) noexcept;  // 140ee50f0
 struct NiStream;
 extern "C" void* NiStream_GetObjectFromLinkID(NiStream* stream /* src: GUESS (medium) */);  // 140ee5390
-extern "C" __int64 bhkSerializable_SaveBinary(bhkSerializable* a1, NiStream* a2);  // 1410827d0
+extern "C" __int64 bhkSerializable_SaveBinary(bhkSerializable* self, NiStream* stream);  // 1410827d0
 extern "C" void* bhkAction_dtor_93160(bhkAction* self);  // 141093160
 extern "C" char DAT_1418654c8[];
 extern "C" int DAT_143337a50;
@@ -145,7 +145,7 @@ struct Struct_141090d30_entry {
 static_assert(sizeof(Struct_141090d30_entry) == 0x18, "Struct_141090d30_entry layout");
 }
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);
-extern "C" long long bhkSerializable_CopyMembers(bhkSerializable* a1, bhkSerializable* a2, void* a3);
+extern "C" long long bhkSerializable_CopyMembers(bhkSerializable* self, bhkSerializable* a2, void* a3);
 
 // sub_1403f9410  name: bhkUnaryAction::~bhkUnaryAction  // src: COMMONLIB (vtable slot 0x0: ~bhkUnaryAction() override)
 // sub_1403f9410: call sub_141090bb0(this); if (flags & 1) sub_1415a743c(this, 0x20); return this

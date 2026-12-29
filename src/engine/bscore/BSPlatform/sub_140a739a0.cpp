@@ -40,10 +40,10 @@ struct IAllocatorFunctor {
 extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
 extern "C" void BSTArray_BSFixedString_dtor(char** self);  // 1401c6510
-extern "C" char BSTArray_BSFixedString_assign(BSTArr* a1, BSTArr* a2);  // 140581c10
+extern "C" char BSTArray_BSFixedString_assign(BSTArr* src, BSTArr* dst);  // 140581c10
 extern "C" Rec* BSPlatform_ContentId_ContentId_Copy(Rec* dst, const Rec* src);  // 140584b00
 extern "C" int* BSPlatform_ContentId_assign(int* dst, int* src);  // 14058ef50
-extern "C" bool IsPluginFileExtension(const char* a1);  // 14060ba90
+extern "C" bool IsPluginFileExtension(const char* filename);  // 14060ba90
 extern "C" Struct_140a6de20* UserContentItem_ctor(Struct_140a6de20* dst, Struct_140a6de20* src);
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void*** obj, unsigned int n, unsigned int a);  // 140ce09f0

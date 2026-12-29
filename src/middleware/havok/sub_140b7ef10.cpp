@@ -39,13 +39,13 @@ struct Struct_140b7ef10_e1 {
 static_assert(sizeof(Struct_140b7ef10_e1) == 0x168, "Struct_140b7ef10_e1 layout");
 }
 
-extern "C" char* hkpWorldAgentUtil_getIslandFromAgentEntry(char* a1, hkpSimulationIsland* a2, char* a3);  // 140b7f030
+extern "C" char* hkpWorldAgentUtil_getIslandFromAgentEntry(char* entry, hkpSimulationIsland* islandA, char* islandB);  // 140b7f030
 extern "C" long long hkAgentNnMachine_DestroyAgent(long long a1, long long a2, long long a3);  // 140c058e0
 
-extern "C" uint64_t sub_140b7ef10(hkpAgentNnEntry* a1) {
-    hkpLinkedCollidable* p1 = a1->collidable[0];
+extern "C" uint64_t sub_140b7ef10(hkpAgentNnEntry* entry /* src: GUESS (medium) */) {
+    hkpLinkedCollidable* p1 = entry->collidable[0];
     Struct_140b7ef10_e1* e1 = (Struct_140b7ef10_e1*)(((char*)p1) + (int64_t)p1->ownerOffset);
-    hkpLinkedCollidable* p2 = a1->collidable[1];
+    hkpLinkedCollidable* p2 = entry->collidable[1];
     Struct_140b7ef10_e1* e2 = (Struct_140b7ef10_e1*)(((char*)p2) + (int64_t)p2->ownerOffset);
 
     hkpSimulationIsland* isl1 = (hkpSimulationIsland*)e1->unk130;
@@ -59,21 +59,21 @@ extern "C" uint64_t sub_140b7ef10(hkpAgentNnEntry* a1) {
         if (e2->unk160 == 5) {
             chosen = (Struct_140b7ef10_chosen*)isl1;
         } else {
-            chosen = (Struct_140b7ef10_chosen*)hkpWorldAgentUtil_getIslandFromAgentEntry((char*)a1, isl1, isl2);
+            chosen = (Struct_140b7ef10_chosen*)hkpWorldAgentUtil_getIslandFromAgentEntry((char*)entry, isl1, isl2);
             *(char*)&isl1->actionListCleanupNeeded = (*(char*)&isl1->actionListCleanupNeeded & ~2) | 1;
             char* curIsl2 = (char*)e2->unk130;
             curIsl2[0x31] = (curIsl2[0x31] & ~2) | 1;
         }
     }
 
-    char* list = ((char)a1->nnTrackType == 2) ? (char*)&chosen->unk98 : (char*)&chosen->unk78;
+    char* list = ((char)entry->nnTrackType == 2) ? (char*)&chosen->unk98 : (char*)&chosen->unk78;
     Struct_140b7ef10_unk20* unk20 = (Struct_140b7ef10_unk20*)chosen->unk20;
-    hkpContactMgr* cb = a1->contactMgr;
+    hkpContactMgr* cb = entry->contactMgr;
 
     typedef long long (*FnC058E0)(long long, long long, long long, void*);
     ((FnC058E0)hkAgentNnMachine_DestroyAgent)(
         (long long)list,
-        (long long)a1,
+        (long long)entry,
         unk20->unkD8,
         chosen);
 

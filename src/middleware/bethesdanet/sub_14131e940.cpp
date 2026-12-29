@@ -3,7 +3,7 @@
 // sub_14131e940: calls the 0x23040 accessor, then tail-calls sub_1413bb4f0(acc, *a1, a2).
 #include "global_names.h"  // global names
 extern "C" void* (*DAT_143356368)(unsigned int);
-extern "C" void* bnet_Account_RecoverUsernameRequest_ctor(char* a1, void* a2, void** a3);  // 1413bb4f0
+extern "C" void* bnet_Account_RecoverUsernameRequest_ctor(char* self, void* a2, void** a3);  // 1413bb4f0
 
 extern "C" void* sub_14131e940(void** a1, void** a2) {
     void* memory = g_bnet_ModDetails_dtor_pItem(0x23040);

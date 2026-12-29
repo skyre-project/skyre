@@ -49,7 +49,7 @@ struct Struct_1406409e0_container {
 static_assert(sizeof(Struct_1406409e0_container) == 0x30, "Struct_1406409e0_container layout");
 }
 
-extern "C" void TESDataHandler_ReleaseForm(void* param_1, TESForm* param_2);  // 1401b6ea0
+extern "C" void TESDataHandler_ReleaseForm(void* self, TESForm* pKill);  // 1401b6ea0
 extern "C" void EmptyFunction_41120();  // 140641120
 extern "C" char* DAT_14219ded8;
 extern "C" int DAT_14369ac98;

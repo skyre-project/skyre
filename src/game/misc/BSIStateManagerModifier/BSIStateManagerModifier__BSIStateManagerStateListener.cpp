@@ -21,7 +21,7 @@ extern "C" char DAT_141820b98[];
 extern "C" unsigned long DAT_14325a844;
 extern "C" void crt_global_delete(void* block, int size);  // 141177a80
 extern "C" void* hkbBehaviorGraph_getNodeClone_ce3b0(char* self, char* o);  // 140ace3b0
-extern "C" long long BSIStateManagerModifier_OnStateEntry(char* self, long long* a2, long long a3);  // 140bb2d60
+extern "C" long long BSIStateManagerModifier_OnStateEntry(char* self, long long* a2, long long arStateMachine);  // 140bb2d60
 
 // sub_140bafbb0  name: BSIStateManagerModifier::BSIStateManagerStateListener::~BSIStateManagerStateListener  // src: GUESS (confidence: medium) (deleting dtor: resets vtable, flag bit 1 frees the object)
 BSIStateManagerModifier__BSIStateManagerStateListener* BSIStateManagerModifier__BSIStateManagerStateListener::Destruct_140bafbb0(char flags /* src: GUESS (medium) */) {

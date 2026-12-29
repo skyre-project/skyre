@@ -142,9 +142,9 @@ static __forceinline void TakeCallable(Struct_141467dc0_callable* dst, Struct_14
 
 extern "C" Opaque_141467dc0_proxy* sub_141467dc0(Struct_141467dc0_service* self /* src: GUESS (high) */,
                                                  Opaque_141467dc0_proxy* out /* src: GUESS (high) */,
-                                                 void* arg3 /* src: GUESS (low) */,
+                                                 void* text /* src: GUESS (low) */,
                                                  uint16_t arg4 /* src: GUESS (low) */,
-                                                 void* arg5 /* src: GUESS (low) */,
+                                                 void* urlText /* src: GUESS (low) */,
                                                  Struct_141467dc0_pair* key /* src: GUESS (low) */,
                                                  uint64_t* id /* src: GUESS (low) */,
                                                  Struct_141467dc0_factory* factory /* src: GUESS (medium) */) {
@@ -189,7 +189,7 @@ extern "C" Opaque_141467dc0_proxy* sub_141467dc0(Struct_141467dc0_service* self 
     session.ctrl = self->unk2108.ctrl;
 
     Struct_141467dc0_operation* operation = (Struct_141467dc0_operation*)bnet_WebSocketJob_ctor(
-        memory, owner, &session, arg3, arg4, arg5, &keyCopy, &extra, &callback);
+        memory, owner, &session, text, arg4, urlText, &keyCopy, &extra, &callback);
 
     // destroy the callback left over after the call
     if (callback.storage.buffer) {

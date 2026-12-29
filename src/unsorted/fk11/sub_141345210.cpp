@@ -23,7 +23,7 @@ struct Struct_141345210_a1 {
 static_assert(sizeof(Struct_141345210_a1) == 0x18, "Struct_141345210_a1 layout");
 }
 
-extern "C" void std_vector_Change_array_851d0(void* a1, void* a2, unsigned long long a3, unsigned long long a4);  // 1412851d0
+extern "C" void std_vector_Change_array_851d0(void* self, void* items, unsigned long long size, unsigned long long capacity);  // 1412851d0
 extern "C" __declspec(noreturn) void std_vector_Xlen_85a40();
 extern "C" void* (*DAT_143356368)(size_t);
 extern "C" void (*DAT_143356370)(void*, size_t);

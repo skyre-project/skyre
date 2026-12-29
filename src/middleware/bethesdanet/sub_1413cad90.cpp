@@ -4,7 +4,7 @@
 extern "C" void* (*DAT_143356368)(unsigned int);
 extern "C" long long bnet_SessionResumeRequest_ctor(void* blk, void* a, long long b);  // 141414190
 
-extern "C" long long sub_1413cad90(void** a1, long long a2) {
+extern "C" long long sub_1413cad90(void** a1, long long callback /* src: GUESS (medium) */) {
     void* v4 = g_bnet_ModDetails_dtor_pItem(0x23048);
-    return bnet_SessionResumeRequest_ctor(v4, *a1, a2);
+    return bnet_SessionResumeRequest_ctor(v4, *a1, callback);
 }

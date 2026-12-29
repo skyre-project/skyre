@@ -26,7 +26,7 @@ struct Guard {
     }
 };
 }
-extern "C" unsigned long long bhkShape_GetCinfo(bhkRefObject* a1, void* a2);  // 141082fb0
+extern "C" unsigned long long bhkShape_GetCinfo(bhkRefObject* self, void* outValue);  // 141082fb0
 
 // sub_1410873f0  name: bhkRefObject::SetTransform  // src: GUESS (confidence: medium) (forwards transform to hkpShapePhantom::SetTransform on referencedObject, wrapped by owner hooks)
 // sub_1410873f0: if a1->+0x10 = p, call sub_14104fce0(p->+0x430) when set, sub_140b65e30(p,b), then sub_14104fd00(p->+0x430) when set.

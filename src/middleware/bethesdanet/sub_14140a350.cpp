@@ -13,17 +13,17 @@ struct Struct_14140a350_a5 {
 static_assert(sizeof(Struct_14140a350_a5) == 0x18, "Struct_14140a350_a5 layout");
 }
 
-extern "C" unsigned int ReadJsonBase64(void* a1, void* a2, long long* a3);  // 1413e6570
-extern "C" void SetConversionError(char* a1, void* a2);  // 1414097e0
-extern "C" bool bnet_Logger_IsMuted(unsigned int a1, unsigned int a2);  // 14128c360
+extern "C" unsigned int ReadJsonBase64(void* json, void* name, long long* bytes);  // 1413e6570
+extern "C" void SetConversionError(char* self, void* key);  // 1414097e0
+extern "C" bool bnet_Logger_IsMuted(unsigned int a1, unsigned int level);  // 14128c360
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
-extern "C" bool bnet_Logger_GoesToReport(unsigned int a1, unsigned int a2);  // 14128c1a0
+extern "C" bool bnet_Logger_GoesToReport(unsigned int level, unsigned int a2);  // 14128c1a0
 extern "C" void bnet_Log_BDK_Internal(void* a, const char* fmt, ...);  // 1412d7c70
 extern "C" void bnet_ReportLog_bdk_internal(void* a, const char* fmt, ...);  // 1412d7cb0
-extern "C" long long std_vector_unsigned_char_reserve(long long* a1, long long a2);  // 1412f0d80
+extern "C" long long std_vector_unsigned_char_reserve(long long* a1, long long capacity);  // 1412f0d80
 extern "C" __declspec(noreturn) void std_vector_Xlen_f0e40();
-extern "C" int crt_memcpy_s_0ba30(void* a1, size_t a2, const void* a3, size_t a4);  // 14140ba30
+extern "C" int crt_memcpy_s_0ba30(void* to, size_t room, const void* from, size_t size);  // 14140ba30
 
 extern "C" unsigned int DAT_1420d5040;
 extern "C" void* DAT_143356368;
@@ -52,9 +52,9 @@ struct LocalBuffer {
 };
 }
 
-extern "C" void sub_14140a350(void* a1, void* a2, int64_t* a3, uint64_t* a4, Struct_14140a350_a5* a5) {
+extern "C" void sub_14140a350(void* json /* src: GUESS (medium) */, void* a2, int64_t* a3, uint64_t* a4, Struct_14140a350_a5* a5) {
     LocalBuffer buf;
-    unsigned int err = ReadJsonBase64(a1, a2, (long long*)&buf.begin);
+    unsigned int err = ReadJsonBase64(json, a2, (long long*)&buf.begin);
     if (err != 0x21) {
         if (err != 0) {
             SetConversionError((char*)a5, a2);

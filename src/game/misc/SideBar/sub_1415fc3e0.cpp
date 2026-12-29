@@ -60,7 +60,7 @@ static_assert(sizeof(Struct_1415fc3e0_vec) == 0x18, "Struct_1415fc3e0_vec layout
 }
 
 extern "C" long long* std_string_assign_0d1b0(void* self, const void* src, unsigned long long n);  // 14010d1b0
-extern "C" void* std_vector_std_string_Emplace_reallocate_0e5e0(void* a1, void* a2, void* a3);  // 14010e5e0
+extern "C" void* std_vector_std_string_Emplace_reallocate_0e5e0(void* self, void* where, void* value);  // 14010e5e0
 extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c
 extern "C" __declspec(dllimport) __declspec(noreturn) void _invalid_parameter_noinfo_noreturn();
 extern "C" __m128i DAT_141b5c0d0;

@@ -9,13 +9,13 @@
 // hkpMultiThreadedSimulation in sub_1410da270: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 extern "C" unsigned int DAT_14325a844;
-extern "C" long long hkpMultiThreadedSimulation_ctor(void* obj, long long a1);  // 1410d9f90
+extern "C" long long hkpMultiThreadedSimulation_ctor(void* obj, long long world);  // 1410d9f90
 
-extern "C" long long sub_1410da270(long long a1) {
+extern "C" long long sub_1410da270(long long world /* src: GUESS (medium) */) {
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* mm = tls->heap;
     unsigned int sz = 0x1C0;
     hkpMultiThreadedSimulation* v3 = (hkpMultiThreadedSimulation*)mm->blockAlloc(sz);
     v3->memSizeAndFlags = sz;
-    return hkpMultiThreadedSimulation_ctor(v3, a1);
+    return hkpMultiThreadedSimulation_ctor(v3, world);
 }

@@ -8,7 +8,7 @@
 extern "C" char DAT_1417fffb8[];
 extern "C" long DAT_14331c620;
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-extern "C" long long NiObject_RegisterStreamables(NiObject* a1, NiStream* a2);  // 140edc7b0
+extern "C" long long NiObject_RegisterStreamables(NiObject* self, NiStream* stream);  // 140edc7b0
 
 // sub_140f009d0  name: NiAVObjectPalette::~NiAVObjectPalette  // src: COMMONLIB (vtable slot 0x0: ~NiAVObjectPalette() override = default)
 NiAVObjectPalette* NiAVObjectPalette::DeletingDtor(unsigned int freeFlags /* src: GUESS (medium) */) {

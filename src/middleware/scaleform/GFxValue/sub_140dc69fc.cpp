@@ -4,6 +4,6 @@
 // sub_140dc6ac0: the function this thunk forwards to; its second argument is the one the caller left in rdx.
 extern "C" char* GASAmpMarker_delete(char* a1 /* src: GUESS (high) */, unsigned long long a2 /* src: GUESS (high) (rdx, passed through as received) */);  // 140dc6ac0
 
-extern "C" char* sub_140dc69fc(char* a1 /* src: GUESS (high) */, unsigned long long a2 /* src: GUESS (high) (rdx, passed through as received) */) {
-    return GASAmpMarker_delete(a1 - 0x20, a2);
+extern "C" char* sub_140dc69fc(char* self /* src: GUESS (high) */, unsigned long long flags /* src: GUESS (high) (rdx, passed through as received) */) {
+    return GASAmpMarker_delete(self - 0x20, flags);
 }

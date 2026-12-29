@@ -97,15 +97,15 @@ extern "C" void hkString_memCpy(char* a, char* b, char* c);  // 140aa5f70
 extern "C" void hkMapBase_dtor();  // 140aa6510
 extern "C" void hkMapBase_clearAndDeallocate_a66b0(unsigned long long* arr, Alloc140aa66b0* alloc);
 extern "C" unsigned long long hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(void* m, unsigned long long key, unsigned long long defVal);  // 140aa6960
-extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* p2, unsigned long long key, unsigned long long val);  // 140aa6a60
-extern "C" hkOstream* hkOstream_ctor_aedb0(void* a1, void* a2);  // 140aaedb0
+extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* alloc, unsigned long long key, unsigned long long val);  // 140aa6a60
+extern "C" hkOstream* hkOstream_ctor_aedb0(void* self, void* array);  // 140aaedb0
 extern "C" void hkOstream_dtor_aeed0(void** self);  // 140aaeed0
 extern "C" unsigned long long hkClass_getName(char* a);  // 140ab16c0
 extern "C" bool* hkClass_hasVtable(char* node, bool* out);  // 140ab1cd0
 extern "C" char* hkStructureLayout_ctor(char* a, char* b);  // 140b2f450
-extern "C" void hkObjectCopier_ctor(void* a1, void* a2, void* a3, unsigned int a4);  // 140b2fc50
+extern "C" void hkObjectCopier_ctor(void* self, void* layoutIn, void* layoutOut, unsigned int flags);  // 140b2fc50
 extern "C" void hkObjectCopier_dtor_2fc90(void** a);  // 140b2fc90
-extern "C" bool hkObjectCopier_copyObject(void* a1, unsigned long long a2, void* a3, void* a4, void* a5, void* a6);  // 140b2fcb0
+extern "C" bool hkObjectCopier_copyObject(void* self, unsigned long long dataIn, void* typeIn, void* dataOut, void* typeOut, void* relocations);  // 140b2fcb0
 extern "C" void hkRelocationInfo_dtor(char* a1);  // 140b32080
 
 extern "C" char* sub_140b2da30(

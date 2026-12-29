@@ -96,12 +96,12 @@ extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2
 extern "C" unsigned long long hkString_strLen(const char* s);  // 140aa5a90
 extern "C" void hkVector4_setTransformedInversePos(__m128* out, const __m128* M, const __m128* v);  // 140aa7200
 extern "C" unsigned long long hkbRagdollDriver_getRagdoll(char* a);  // 140ac6cb0
-extern "C" char* hkbContext_getWorld(void* a1);  // 140acae70
-extern "C" void hkbSenseHandleModifier_filterCandidates(void* a1, void* a2, unsigned a3, void* a4);  // 140b18c60
-extern "C" void hkbClosestLocalFrameCollector_ctor(void* a1, const char* a2);  // 140b279a0
-extern "C" void hkbClosestLocalFrameCollector_setRigidBody(void* a1, void* a2);  // 140b27b50
+extern "C" char* hkbContext_getWorld(void* self);  // 140acae70
+extern "C" void hkbSenseHandleModifier_filterCandidates(void* a1, void* a2, unsigned infoA, void* results);  // 140b18c60
+extern "C" void hkbClosestLocalFrameCollector_ctor(void* self, const char* frameName);  // 140b279a0
+extern "C" void hkbClosestLocalFrameCollector_setRigidBody(void* self, void* a2);  // 140b27b50
 extern "C" void hkbClosestLocalFrameCollector_setMinimumDistance(char* a, float b);  // 140b27b90
-extern "C" __int64 hkpWorld_lock(__int64 a1);  // 140b58b50
+extern "C" __int64 hkpWorld_lock(__int64 self);  // 140b58b50
 extern "C" void hkpWorld_unlock(char* a);  // 140b58b80
 
 extern "C" float DAT_141867468;

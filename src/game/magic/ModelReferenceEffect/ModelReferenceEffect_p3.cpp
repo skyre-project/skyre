@@ -112,15 +112,15 @@ extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle
 extern "C" void** NiPointer_NiAVObject_assign(void** self, void* p);  // 14019b940
 extern "C" unsigned char BGSArtObjectCloneTask_PollAvailableState(char* a);  // 14025d200
 extern "C" char IAnimationGraphManagerHolder_LoadAnimationGraphManager_53160(char** a, char** b);  // 140553160
-extern "C" unsigned char IAnimationGraphManagerHolder_SetAnimationGraphTargets_53cb0(void* a1, void* a2);  // 140553cb0
-extern "C" bool SimpleAnimationGraphManagerHolder_CreateBackgroundSimpleManager(SimpleAnimationGraphManagerHolder* a1, void* a2, BSFadeNode* a3, unsigned int a4);  // 140556360
+extern "C" unsigned char IAnimationGraphManagerHolder_SetAnimationGraphTargets_53cb0(void* self, void* value);  // 140553cb0
+extern "C" bool SimpleAnimationGraphManagerHolder_CreateBackgroundSimpleManager(SimpleAnimationGraphManagerHolder* self, void* a2, BSFadeNode* a3, unsigned int a4);  // 140556360
 extern "C" bool SimpleAnimationGraphManagerHolder_HasAnimationLoadingTask(char* a);  // 1405564d0
 extern "C" unsigned char SimpleAnimationGraphManagerHolder_IsAnimationLoadingComplete(char* a);  // 1405564e0
 extern "C" void SimpleAnimationGraphManagerHolder_ClearAnimationLoadingTask(char* self);  // 140556500
 extern "C" char* BGSLoadFormData_ctor(char* a);  // 140637370
 extern "C" char* BGSLoadGameBuffer_ctor(char* a);  // 140637820
 extern "C" void BGSLoadGameBuffer_dtor(void** self);  // 140637850
-extern "C" void BGSLoadGameSubBuffer_CreateLoadFormData(void** param_1, long long param_2, void* param_3);  // 140638680
+extern "C" void BGSLoadGameSubBuffer_CreateLoadFormData(void** self, long long recordPtr, void* refr);  // 140638680
 extern "C" void IAnimationStreamRead_dtor(void** a);  // 1407d92c0
 struct BSStringPool__Entry;
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90

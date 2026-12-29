@@ -37,7 +37,7 @@ struct Struct_1404de010_ctx {
 static_assert(sizeof(Struct_1404de010_ctx) == 0x8, "Struct_1404de010_ctx layout");
 }
 
-extern "C" char BSTScatterTable_Insert_de100(clib::BSTScatterTableBody* a1, unsigned* a2, void** a3);  // 1404de100
+extern "C" char BSTScatterTable_Insert_de100(clib::BSTScatterTableBody* map, unsigned* key, void** value);  // 1404de100
 extern "C" void BSReadWriteLock_LockForRead(void* lock);  // 140ce3250
 extern "C" void BSReadWriteLock_UnlockForRead(void* p);  // 140ce3510
 

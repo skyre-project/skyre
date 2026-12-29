@@ -25,7 +25,7 @@ extern "C" void std_allocator_construct(void* a, void* b, void* c);  // 1412bbc6
 extern "C" void std_Destroy_range_0x88_bbbd0(void* a, void* b, void* c, void* d);  // 1412bbbd0
 extern "C" void std_Destroy_range_bb990(void* a, void* b, void* c);  // 1412bb990
 
-extern "C" __int64 sub_1412bba10(__int64* object /* src: GUESS (low) */, __int64 a2, __int64 a3) {
+extern "C" __int64 sub_1412bba10(__int64* object /* src: GUESS (low) */, __int64 a2, __int64 source /* src: GUESS (medium) */) {
     __int64 insertOffset = 0x88 * ((a2 - object[0]) / 0x88);
     __int64 usedBytes = object[1] - object[0];
     if (usedBytes / 0x88 == 0x1E1E1E1E1E1E1E1LL)
@@ -46,7 +46,7 @@ extern "C" __int64 sub_1412bba10(__int64* object /* src: GUESS (low) */, __int64
     Struct_1412bba10_v13* v13 = (Struct_1412bba10_v13*)(v12 + insertOffset);
     char* copy;
     try {
-        std_allocator_construct(object, v13, (void*)a3);
+        std_allocator_construct(object, v13, (void*)source);
         copy = (char*)v13;
         __int64 oldEnd = object[1];
         __int64 oldBegin = object[0];

@@ -44,22 +44,22 @@ struct Rec {
 };
 }
 
-extern "C" char sub_140a7fd90(Struct_140a7fd90_a1* a1, Struct_140a7fd90_a2* a2, unsigned long long* a3, long long a4) {
+extern "C" char sub_140a7fd90(Struct_140a7fd90_a1* parser /* src: GUESS (low) */, Struct_140a7fd90_a2* msg /* src: GUESS (medium) */, unsigned long long* tok /* src: GUESS (medium) */, long long a4) {
     Rec r;
     r.s.size = 0;
     r.s.cap = 0xF;
     r.s.buf[0] = 0;
-    r.lo = a3[0];
-    r.hi = a3[1];
-    r.b = a3[2];
-    if ((void*)&r.s != (void*)a2) {
-        void* src = a2;
-        if ((size_t)a2->unk18 >= 0x10)
-            src = a2->unk00;
-        std_string_assign_0d1b0(&r.s, src, (size_t)a2->unk10);
+    r.lo = tok[0];
+    r.hi = tok[1];
+    r.b = tok[2];
+    if ((void*)&r.s != (void*)msg) {
+        void* src = msg;
+        if ((size_t)msg->unk18 >= 0x10)
+            src = msg->unk00;
+        std_string_assign_0d1b0(&r.s, src, (size_t)msg->unk10);
     }
     r.c = a4;
-    std_deque_Json_Reader_ErrorInfo_push_back((char*)&a1->errors, &r);
+    std_deque_Json_Reader_ErrorInfo_push_back((char*)&parser->errors, &r);
     if (r.s.cap >= 0x10) {
         size_t n = r.s.cap + 1;
         void* p = r.s.p;

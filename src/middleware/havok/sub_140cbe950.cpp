@@ -29,13 +29,13 @@ struct ArrData {
 
 extern "C" char* hkDataObject_getClass(char** a1, char* a2);  // 140c5ae00
 extern "C" void hkDataClass_dtor();  // 140c5b3e0
-extern "C" long long hkDataWorldCloner_cloneMember(void* a1, char* a2, char* a3, char* a4);  // 140cbe2c0
-extern "C" long long hkDataWorldCloner_getClassMemberInfos(void* a1, ArrData* a2, char* a3, char* a4);  // 140cbe730
+extern "C" long long hkDataWorldCloner_cloneMember(void* a1, char* a2, char* sourceObject, char* memberInfo);  // 140cbe2c0
+extern "C" long long hkDataWorldCloner_getClassMemberInfos(void* self, ArrData* dstInfos, char* dstClass, char* srcClass);  // 140cbe730
 
 extern "C" void** DAT_1420bce00;
 
 struct Opaque_140cbe950_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" void sub_140cbe950(Opaque_140cbe950_a1* a1, char** a2, char** a3) {
+extern "C" void sub_140cbe950(Opaque_140cbe950_a1* a1, char** a2, char** sourceObject /* src: GUESS (medium) */) {
     uint64_t tmp78;
     uint64_t tmp20;
     ArrData arr;
@@ -45,14 +45,14 @@ extern "C" void sub_140cbe950(Opaque_140cbe950_a1* a1, char** a2, char** a3) {
     arr.data = nullptr;
     arr.size = 0;
 
-    char* r = hkDataObject_getClass(a3, (char*)&tmp20);
+    char* r = hkDataObject_getClass(sourceObject, (char*)&tmp20);
     hkDataWorldCloner_getClassMemberInfos(a1, &arr, (char*)&tmp78, r);
 
     auto fn3e0 = reinterpret_cast<void (*)(void*)>(&hkDataClass_dtor);
     fn3e0(&tmp20);
 
     for (int i = 0; i < arr.size; ++i) {
-        hkDataWorldCloner_cloneMember(a1, (char*)a2, (char*)a3, (char*)&((Struct_140cbe950_data_el*)arr.data)[(intptr_t)i]);
+        hkDataWorldCloner_cloneMember(a1, (char*)a2, (char*)sourceObject, (char*)&((Struct_140cbe950_data_el*)arr.data)[(intptr_t)i]);
     }
 
     uint32_t cap = arr.capAndFlags;

@@ -116,7 +116,7 @@ struct QsT {
 
 extern "C" void hkaSkeletonMapper_mapSimpleBone(unsigned mode, QsT* out, QsT* xform, QsT* in);  // 140bef2e0
 extern "C" void sub_140bee3b0(QsT* pose, void* refPose, short* remap, int n, QsT* out);
-extern "C" void* sub_140bee3c0(void* a1, __m128* a2, void* a3, int a4, void* a5);
+extern "C" void* sub_140bee3c0(void* a1, __m128* pose, void* a3, int numBones, void* a5);
 
 namespace {
 __forceinline char* Tls(char* slot) { return (char*)TlsGetValue(*(DWORD*)slot); }

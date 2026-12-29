@@ -72,11 +72,11 @@ extern "C" BSScaleformManager* DAT_14369b060;
 extern "C" InterfaceStrings* DAT_1421a05c8;  // class: InterfaceStrings (src: COMMONLIB InterfaceStrings::Singleton; layout checked against the original constructor)
 extern "C" char DAT_143223e60[];
 extern "C" unsigned char GFxValue_ObjectInterface_Invoke(void** self, char* slot2, long long extra, const char* name, char* recs, unsigned count, char resolve);  // 140cf6160
-extern "C" void LoadWaitSpinner_AddRef(char* a1);  // 1405b9170
-extern "C" void LoadWaitSpinner_DecRefCount(char* a1);  // 1405b91b0
+extern "C" void LoadWaitSpinner_AddRef(char* self);  // 1405b9170
+extern "C" void LoadWaitSpinner_DecRefCount(char* self);  // 1405b91b0
 struct IUIMessageData;
 struct UIMessageQueue;
-extern "C" void BSTEventSource_BGSSaveLoadManagerEvent_RegisterSink(char* a1, char* a2);  // 1405b9680
+extern "C" void BSTEventSource_BGSSaveLoadManagerEvent_RegisterSink(char* self, char* item);  // 1405b9680
 extern "C" void UIMessageQueue_AddMessage(UIMessageQueue* self, void* src, int type, IUIMessageData* data);  // 1401b47f0
 extern "C" UIMessageQueue* DAT_1421a05c0;
 extern "C" unsigned short sub_140cfac60(char* form /* src: GUESS (medium) */);

@@ -24,15 +24,15 @@ extern "C" void SessionTokenRequest_ctor(void* self, void* s, int z, long long r
 extern "C" void JsonWriter_WriteTextMember(void* self, void* a, void* b);  // 14128ab20
 extern "C" void JsonWriter_BeginObject(char* self);  // 141301070
 extern "C" void JsonWriter_EndObject(Q* self);  // 1413010b0
-extern "C" void bnet_Request_AddMaskedField_d4330(long long param_1, void* param_2);  // 1413d4330
+extern "C" void bnet_Request_AddMaskedField_d4330(long long param_1, void* text);  // 1413d4330
 
-extern "C" void* sub_1414354e0(Struct_1414354e0_a1* self, void* a2, long long a3) {
+extern "C" void* sub_1414354e0(Struct_1414354e0_a1* self, void* code /* src: GUESS (low) */, long long callback /* src: GUESS (medium) */) {
     try {
-        SessionTokenRequest_ctor(self, str_gameCodeLogin, 0, a3, 0x10);
+        SessionTokenRequest_ctor(self, str_gameCodeLogin, 0, callback, 0x10);
         self->unk00 = DAT_141b16298;
         bnet_Request_AddMaskedField_d4330((long long)self, str_code);
         JsonWriter_BeginObject((char*)&self->unk21FB8);
-        JsonWriter_WriteTextMember(&self->unk21FB8, str_code, a2);
+        JsonWriter_WriteTextMember(&self->unk21FB8, str_code, code);
         JsonWriter_EndObject((Q*)&self->unk21FB8);
     } catch (...) {
         throw;

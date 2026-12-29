@@ -15,12 +15,12 @@ static_assert(sizeof(Struct_14093ce10_a1) == 0x18, "Struct_14093ce10_a1 layout")
 }
 extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 
-extern "C" void sub_14093ce10(BSTEventSource* tEventSource, int a2, unsigned int a3) {
+extern "C" void sub_14093ce10(BSTEventSource* tEventSource, int dstIdx /* src: GUESS (medium) */, unsigned int count /* src: GUESS (low) */) {
     int size = tEventSource->sinks.size;
-    unsigned int moveCount = a3;
-    unsigned int tailCount = (unsigned int)size - (unsigned int)a2 - a3;
-    if (tailCount < a3)
+    unsigned int moveCount = count;
+    unsigned int tailCount = (unsigned int)size - (unsigned int)dstIdx - count;
+    if (tailCount < count)
         moveCount = tailCount;
-    BSTArrayBase_MoveItems(&*(int*)&tEventSource->sinks.size, (char*)tEventSource->sinks.data, a2, size - (int)moveCount, moveCount, 8);
-    *(int*)&tEventSource->sinks.size -= (int)a3;
+    BSTArrayBase_MoveItems(&*(int*)&tEventSource->sinks.size, (char*)tEventSource->sinks.data, dstIdx, size - (int)moveCount, moveCount, 8);
+    *(int*)&tEventSource->sinks.size -= (int)count;
 }

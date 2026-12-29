@@ -116,7 +116,7 @@ extern "C" bool bnet_Library_IsRunning();  // 1412fce70
 extern "C" Out* bnet_UserRegistry_Find(Out* out, unsigned long long key);  // 1413050d0
 extern "C" bool std_shared_ptr_ReleaseAndTest(SP* p);  // 141305bc0
 extern "C" void* bnet_Network_StartRequest(char* self, void* out, void* arg);  // 1413485b0
-extern "C" long long* bnet_UpdateContentRequest_ctor(long long* a1, long long* a2, void* a3, long long* a4);  // 14136dc50
+extern "C" long long* bnet_UpdateContentRequest_ctor(long long* self, long long* session, void* change, long long* callback);  // 14136dc50
 
 extern "C" unsigned int DAT_1420d5040;
 extern "C" long long* (*DAT_143356368)(size_t);
@@ -143,7 +143,7 @@ struct OutGuard {
 
 }  // namespace
 
-extern "C" void* sub_1412e85b0(void* object /* src: GUESS (low) */, unsigned long long a2, const char** a3, ObjA4* a4) {
+extern "C" void* sub_1412e85b0(void* object /* src: GUESS (low) */, unsigned long long a2, const char** change /* src: GUESS (medium) */, ObjA4* a4) {
     bool ok = bnet_Library_IsRunning();
     VTableA4* vt = a4->vtbl;
     if (!ok) {
@@ -156,9 +156,9 @@ extern "C" void* sub_1412e85b0(void* object /* src: GUESS (low) */, unsigned lon
         ((Struct_1412e85b0_ptr*)uniquePtr.ptr)->unk4C0 = a2;
         OutGuard outGuard(a2);
         if (std_shared_ptr_ReleaseAndTest(&SP(outGuard.o))) {
-            if (*a3 && **a3) {
+            if (*change && **change) {
                 long long* mem = g_bnet_ModDetails_dtor_pItem(0x23040);
-                long long* task = bnet_UpdateContentRequest_ctor(mem, (long long*)&SP(outGuard.o), a3, (long long*)&uniquePtr);
+                long long* task = bnet_UpdateContentRequest_ctor(mem, (long long*)&SP(outGuard.o), change, (long long*)&uniquePtr);
                 UniquePtrClear uniquePtrClear(task, (void (*)(void*))bnet_DeleteObject_d7a00);
                 Struct_1412e85b0_ctx* ctx = (Struct_1412e85b0_ctx*)bnet_GetGlobalContext();
                 bnet_Network_StartRequest(ctx->unk1A70, object, &uniquePtrClear);

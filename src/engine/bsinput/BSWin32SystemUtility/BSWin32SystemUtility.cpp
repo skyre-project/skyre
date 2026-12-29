@@ -107,14 +107,14 @@ extern "C" char DAT_141b517d8[];
 extern "C" __declspec(dllimport) void SteamAPI_UnregisterCallback(void*);
 extern "C" void sub_1415990f0(char* a);
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-extern "C" void BNETRequester_QueueRequestResponse(void* p1, unsigned int p2, void* p3, unsigned int p4);  // 1405f6f50
-extern "C" void BNETRequester_OnRequestDone_fa6f0(int a1, void* a2, void* a3);  // 1405fa6f0
-extern "C" void BNETRequestList_AddWithValue(void* p1, unsigned int p2, void* p3, void* p4, int p5);  // 1405f7250
-extern "C" long long sub_141255d90(void* p1, long long p2, long long p3, long long p4, void* p5);
+extern "C" void BNETRequester_QueueRequestResponse(void* p1, unsigned int requestCode, void* srcName, unsigned int p4);  // 1405f6f50
+extern "C" void BNETRequester_OnRequestDone_fa6f0(int id, void* key, void* context);  // 1405fa6f0
+extern "C" void BNETRequestList_AddWithValue(void* p1, unsigned int p2, void* p3, void* p4, int value);  // 1405f7250
+extern "C" long long sub_141255d90(void* p1, long long p2, long long requestId, long long p4, void* p5);
 extern "C" char DAT_1419000d8[];
 extern "C" void* DAT_1431e0138;
 extern "C" unsigned char sub_14159f570();
-extern "C" void sub_1415996a0(BSWin32SystemUtility* a1, unsigned char v);
+extern "C" void sub_1415996a0(BSWin32SystemUtility* self, unsigned char v);
 
 // sub_14065dd90  name: `anonymous namespace'::Main_InitSystemUtilities  // src: FO4_PDB (order: between 14065dd60 and 14065dde0; bytes partly alike, no other candidate close, 2 direct neighbours paired; FO4 size 50, here 61)
 // sub_14065dd90: wrapper that calls sub_141598ef0, then sub_141599110 with zeroed args, then tail-jumps to sub_140608060 with DAT_143210eb0 in rcx.

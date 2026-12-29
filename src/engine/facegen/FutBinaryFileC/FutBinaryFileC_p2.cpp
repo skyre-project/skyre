@@ -16,8 +16,8 @@ extern "C" unsigned long long MemoryManager_AllocAligned_0ec50(unsigned long lon
 extern "C" __declspec(noreturn) void std_vector_Xlength_27990(void);
 extern "C" void futSetLastError(int code, void* s, void* a3, void* a4);
 extern "C" void operator_delete_sized(__int64 aw1);
-extern "C" void* crt_memset(void* a1, int Val, unsigned long long Size);
-extern "C" int crt_memcmp(const void* a0, const void* a1, unsigned long long a2);
+extern "C" void* crt_memset(void* dest, int Val, unsigned long long Size);
+extern "C" int crt_memcmp(const void* lhs, const void* rhs, unsigned long long count);
 extern "C" __declspec(dllimport) void* fopen(const char* filename, const char* mode);
 extern "C" __declspec(dllimport) __declspec(noreturn) void _invalid_parameter_noinfo_noreturn(void);
 namespace {

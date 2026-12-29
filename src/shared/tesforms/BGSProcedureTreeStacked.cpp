@@ -66,14 +66,14 @@ static_assert(sizeof(Struct_14048b6a0_state) == 0x18, "Struct_14048b6a0_state la
 extern "C" void* BGSProcedureTreeBranch_dtor(void*);  // 14048a880
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 typedef uint64_t u64;
-extern "C" void BGSProcedureTreeOneChildExecState_SetChildState(void* a1, IProcedureTreeExecState* a2, void* a3);  // 14048b140
-extern "C" long long ApplyFlagOverrides(void* a1, void* a2);  // 14048cfd0
-extern "C" void BGSProcessContext_SetNodeSucceeded(void* a1);  // 1404965e0
+extern "C" void BGSProcedureTreeOneChildExecState_SetChildState(void* self, IProcedureTreeExecState* apChildState, void* arContext);  // 14048b140
+extern "C" long long ApplyFlagOverrides(void* a1, void* treeProc);  // 14048cfd0
+extern "C" void BGSProcessContext_SetNodeSucceeded(void* self);  // 1404965e0
 extern "C" void BGSProcessContext_SetNodeFailed(void* a);  // 140496600
 extern "C" char* ConditionCheckParams_ctor(void* a);  // 1404a6630
 extern "C" void ConditionCheckParams_InitFromForm(ConditionEvalContext* self, const TESForm* form);  // 1404a6710
-extern "C" bool TESCondition_IsTrue_a6e70(TESCondition* a1, ConditionEvalContext* a2);  // 1404a6e70
-extern "C" PackageProcedureNodeState* AIProcess_GetActorPackage(AIProcess* a1);  // 1407220d0
+extern "C" bool TESCondition_IsTrue_a6e70(TESCondition* self, ConditionEvalContext* context);  // 1404a6e70
+extern "C" PackageProcedureNodeState* AIProcess_GetActorPackage(AIProcess* self);  // 1407220d0
 namespace {
 struct CondParam {
     u64 f0;

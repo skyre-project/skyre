@@ -6,10 +6,10 @@
 
 extern "C" unsigned long long bnet_StringLength(const char* s);  // 14128eb90
 extern "C" int bnet_MemCompare(const void* s1, const void* s2, size_t n);  // 14128ec60
-extern "C" void FixedString_Append_18560(unsigned long long* a1, const char* a2, unsigned long long a3);  // 141318560
+extern "C" void FixedString_Append_18560(unsigned long long* self, const char* text, unsigned long long length);  // 141318560
 extern "C" unsigned short sub_1413da830(char* a);
 extern "C" unsigned long long* bnet_Uri_SplitPort(unsigned long long* a1, const unsigned long long* a2);  // 1413dbff0
-extern "C" unsigned long long* GetScheme_dc180(unsigned long long* a1, const unsigned long long* a2);  // 1413dc180
+extern "C" unsigned long long* GetScheme_dc180(unsigned long long* result, const unsigned long long* address);  // 1413dc180
 
 extern "C" char str_141afd6b8[];
 extern "C" const char* DAT_1420d6018;
@@ -64,13 +64,13 @@ __forceinline const unsigned long long& min_u64(const unsigned long long& a, con
 
 }  // namespace
 
-extern "C" unsigned short sub_141384aa0(const char* a1, unsigned short a2) {
+extern "C" unsigned short sub_141384aa0(const char* str /* src: GUESS (medium) */, unsigned short a2) {
     StrBuf buf;
     unsigned short result;
 
     unsigned long long in_view[2];
-    in_view[0] = (unsigned long long)a1;
-    in_view[1] = bnet_StringLength(a1);
+    in_view[0] = (unsigned long long)str;
+    in_view[1] = bnet_StringLength(str);
 
     unsigned long long port_view[2];
     bnet_Uri_SplitPort(port_view, in_view);
@@ -79,8 +79,8 @@ extern "C" unsigned short sub_141384aa0(const char* a1, unsigned short a2) {
         buf.reset_and_append((const char*)port_view[0], port_view[1]);
         result = sub_1413da830(buf.c_str());
     } else {
-        in_view[0] = (unsigned long long)a1;
-        in_view[1] = bnet_StringLength(a1);
+        in_view[0] = (unsigned long long)str;
+        in_view[1] = bnet_StringLength(str);
 
         unsigned long long scheme_view[2];
         GetScheme_dc180(scheme_view, in_view);

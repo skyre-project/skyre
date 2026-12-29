@@ -37,7 +37,7 @@ extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, u
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 extern "C" unsigned long long* StringInternMap_GetOrInsert(const char* s);  // 1415c0f90
 extern "C" void* FindMarketplaceCategory(const char* Src);  // 1415cfa00
-extern "C" MemoryManager* sub_1415cfca0(void* a1, bool a2);
+extern "C" MemoryManager* sub_1415cfca0(void* a1, bool useAlt);
 extern "C" void* RequestMarketplaceCategoryItems(int a1, void* a2, int a3, unsigned int a4);  // 1415cffd0
 extern "C" __declspec(dllimport) __declspec(noreturn) void _invalid_parameter_noinfo_noreturn();
 

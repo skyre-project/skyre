@@ -64,21 +64,21 @@ extern "C" void* BGSDefaultObjectManager_func();  // 1401c8530
 extern "C" unsigned char TESForm_IsCreated(void* a);  // 1401e6010
 extern "C" const char* TESForm_GetFullName(void* form);  // 1401e8460
 extern "C" void InventoryEntryData_dtor(void* self);  // 140228110
-extern "C" int InventoryEntryData_GetSoulLevel(void* a1);  // 140228bc0
-extern "C" char ItemChange_IsQuestObject(void* p1);  // 140228e90
-extern "C" void* InventoryEntryData_GetEnchantment(void* a1);  // 14022a290
-extern "C" void** TESObjectREFR_GetInventoryItemAt(void* a1, unsigned int a2, char a3);  // 1402e84b0
-extern "C" unsigned int TESObjectREFR_GetInventoryItemCount(void* a1, char a2, unsigned char a3);  // 1402e8520
-extern "C" void BSTArray_QuickSort_Qword(void* a1, void* a2, unsigned int a3, unsigned int a4);  // 140917240
+extern "C" int InventoryEntryData_GetSoulLevel(void* self);  // 140228bc0
+extern "C" char ItemChange_IsQuestObject(void* self);  // 140228e90
+extern "C" void* InventoryEntryData_GetEnchantment(void* self);  // 14022a290
+extern "C" void** TESObjectREFR_GetInventoryItemAt(void* self, unsigned int index, char a3);  // 1402e84b0
+extern "C" unsigned int TESObjectREFR_GetInventoryItemCount(void* self, char a2, unsigned char a3);  // 1402e8520
+extern "C" void BSTArray_QuickSort_Qword(void* arr, void* cmp, unsigned int lo, unsigned int hi);  // 140917240
 extern "C" void CraftingSubMenus_EnchantConstructMenu_UpdateEntryList(CraftingSubMenus__EnchantConstructMenu* a1, void* a2, char a3);  // 140918960
-extern "C" unsigned int CraftingSubMenus_AddEnchantmentIfValid(void* a1, void* a2);  // 14091cc00
+extern "C" unsigned int CraftingSubMenus_AddEnchantmentIfValid(void* self, void* obj);  // 14091cc00
 extern "C" int EnchantConstructItem_Compare(void** a1, void** a2);  // 14091f0a0
 extern "C" void CraftingSubMenus_EnchantConstructMenu_CreateEffectFunctor_Reset(char* p);  // 14091f720
 extern "C" __int64 EnchantConstructSelections_Clear(__int64* a1);  // 14091f7a0
 extern "C" long long EnchantConstructItem_WriteToMovie(void* a1, void* a2);  // 140923670
 extern "C" long long CraftingSubMenus_EnchantConstructMenu_SetItemPreview(CraftingSubMenus__EnchantConstructMenu* a1, void* a2);  // 1409262d0
-extern "C" void CraftingSubMenus_EnchantConstructMenu_SetFilter(CraftingSubMenus__EnchantConstructMenu* a1, int a2, char a3);  // 140927750
-extern "C" void CraftingSubMenus_EnchantConstructMenu_UpdateIngredientList(CraftingSubMenus__EnchantConstructMenu* a1);  // 1409280e0
+extern "C" void CraftingSubMenus_EnchantConstructMenu_SetFilter(CraftingSubMenus__EnchantConstructMenu* self, int filterFlags, char a3);  // 140927750
+extern "C" void CraftingSubMenus_EnchantConstructMenu_UpdateIngredientList(CraftingSubMenus__EnchantConstructMenu* self);  // 1409280e0
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" void BSTArrayBase_dtor_e0ca0(void* a);  // 140ce0ca0
@@ -87,7 +87,7 @@ extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
 extern "C" bool GFxValue_ObjectInterface_GetMember(void* ctx, void* obj, const char* x, void* var, bool flag);  // 140cf5a40
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, void* t, void* p);  // 140cf6890
 extern "C" bool GFxValue_ObjectInterface_PushBack(void* a, void* obj, void* c);  // 140cf6ab0
-extern "C" char GFxValue_ObjectInterface_SetArraySize(__int64 a1, __int64 a2, unsigned int a3);  // 140cf72b0
+extern "C" char GFxValue_ObjectInterface_SetArraySize(__int64 a1, __int64 pdata, unsigned int size);  // 140cf72b0
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 
 extern "C" char vtbl_1417e1408[];
@@ -164,6 +164,7 @@ struct GFxVal {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1409212b0(CraftingSubMenus__EnchantConstructMenu* self /* src: GUESS (medium) */, bool a2) {
     CraftingSubMenus__EnchantConstructMenu* enchantConstructMenu = self;
     Struct_1409212b0_v4* listEntries = (Struct_1409212b0_v4*)&self->listEntries;
@@ -199,13 +200,13 @@ extern "C" void sub_1409212b0(CraftingSubMenus__EnchantConstructMenu* self /* sr
     int i = 0;
     if (count > 0) {
         do {
-            void** v15 = TESObjectREFR_GetInventoryItemAt(g_pPlayer, i, 0);
+            void** inventoryItemAt = TESObjectREFR_GetInventoryItemAt(g_pPlayer, i, 0);
             bool isUnlearnable = true;
-            Struct_1409212b0_v17* object = (Struct_1409212b0_v17*)(v15 ? (char*)*v15 : nullptr);
-            if (!v15)
+            Struct_1409212b0_v17* object = (Struct_1409212b0_v17*)(inventoryItemAt ? (char*)*inventoryItemAt : nullptr);
+            if (!inventoryItemAt)
                 goto next_iter;
 
-            if (ItemChange_IsQuestObject(v15) ||
+            if (ItemChange_IsQuestObject(inventoryItemAt) ||
                 !TESForm_GetFullName(object) ||
                 !object ||
                 !((TESForm*)object)->GetPlayable()) {
@@ -228,13 +229,13 @@ extern "C" void sub_1409212b0(CraftingSubMenus__EnchantConstructMenu* self /* sr
                     }
                     v22 = 1;
                 } else {
-                    if (formType != 0x34 || InventoryEntryData_GetSoulLevel(v15) <= 0)
+                    if (formType != 0x34 || InventoryEntryData_GetSoulLevel(inventoryItemAt) <= 0)
                         goto free_entry;
                     v22 = 0x40;
                     goto check_alloc;
                 }
 
-                Struct_1409212b0_v23* enchantment = (Struct_1409212b0_v23*)InventoryEntryData_GetEnchantment(v15);
+                Struct_1409212b0_v23* enchantment = (Struct_1409212b0_v23*)InventoryEntryData_GetEnchantment(inventoryItemAt);
                 if (enchantment) {
                     if (v22 == 1)
                         v22 = 2;
@@ -255,7 +256,7 @@ extern "C" void sub_1409212b0(CraftingSubMenus__EnchantConstructMenu* self /* sr
                 if (v22 == 7)
                     goto free_entry;
 
-                ItemChangeEntry* newEntry = new ItemChangeEntry(v22, v15);
+                ItemChangeEntry* newEntry = new ItemChangeEntry(v22, inventoryItemAt);
                 unsigned int idx;
                 {
                     AllocFunctor func(((char*)listEntries));
@@ -272,8 +273,8 @@ extern "C" void sub_1409212b0(CraftingSubMenus__EnchantConstructMenu* self /* sr
             }
 
         free_entry:
-            InventoryEntryData_dtor(v15);
-            operator_delete_sized(v15, 0x18);
+            InventoryEntryData_dtor(inventoryItemAt);
+            operator_delete_sized(inventoryItemAt, 0x18);
 
         next_iter:
             ++i;

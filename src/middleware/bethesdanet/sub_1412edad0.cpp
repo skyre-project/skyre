@@ -12,12 +12,12 @@ static_assert(sizeof(Struct_1412edad0_a1) == 0x10, "Struct_1412edad0_a1 layout")
 extern "C" void bnet_CriticalSection_Lock();  // 1412ed490
 extern "C" void bnet_CriticalSection_Unlock();  // 1412ed4a0
 
-extern "C" void sub_1412edad0(Struct_1412edad0_a1* a1) {
+extern "C" void sub_1412edad0(Struct_1412edad0_a1* connection /* src: GUESS (low) */) {
     try {
-        char* rbx = (char*)&a1->unk08;
+        char* rbx = (char*)&connection->unk08;
         if (rbx != 0)
             ((void (*)(char*))bnet_CriticalSection_Lock)(rbx);
-        a1->unk00 = 0;
+        connection->unk00 = 0;
         if (rbx != 0)
             ((void (*)(char*))bnet_CriticalSection_Unlock)(rbx);
     } catch (...) {

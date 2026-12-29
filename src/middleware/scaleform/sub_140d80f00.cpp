@@ -12,7 +12,7 @@ static_assert(sizeof(Struct_140d80f00_a2) == 0x10, "Struct_140d80f00_a2 layout")
 }
 extern "C" void GFxResource_AddRef_077d0(void* p);  // 140d077d0
 extern "C" void GFxResource_Release_07fb0(void** self);  // 140d07fb0
-extern "C" long long GFxResourceBinding_GetResourceData_Locked_153d0(GFxResourceBinding* a1, void** a2, unsigned int a3);  // 140e153d0
+extern "C" long long GFxResourceBinding_GetResourceData_Locked_153d0(GFxResourceBinding* self, void** pdata, unsigned int index);  // 140e153d0
 
 // Indexed 16-byte slot copy with old-value release; tail-calls sub_140e153d0 on miss.
 extern "C" long long sub_140d80f00(GFxResourceBinding* self, Struct_140d80f00_a2* pdata /* src: GUESS (medium) */, unsigned int index /* src: GUESS (medium) */) {

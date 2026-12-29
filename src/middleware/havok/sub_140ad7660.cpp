@@ -129,17 +129,17 @@ extern "C" char DAT_1419c09c0[];
 extern "C" void*** DAT_1420bce08;
 
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
-extern "C" __int64 hkpWorld_lock(__int64 a1);  // 140b58b50
+extern "C" __int64 hkpWorld_lock(__int64 self);  // 140b58b50
 extern "C" void hkpWorld_unlock(char* a);  // 140b58b80
-extern "C" void bhkWorld_CastSphere(__int64 a1, int a2, __int64 a3, float a4, float a5, void* a6);  // 140afbeb0
+extern "C" void bhkWorld_CastSphere(__int64 self, int collisionFilterInfo, __int64 translation, float radius, float a5, void* collector);  // 140afbeb0
 
 extern "C" void sub_140ad7660(
     __int64 a1,
-    __int64 a2,
+    __int64 translation /* src: GUESS (medium) */,
     float a3,
     __int64 a4,
     ArrData* a5,
-    int a6,
+    int collisionFilterInfo /* src: GUESS (medium) */,
     bool a7,
     bool a8) {
     Struct_140ad7660_tls* tls = (Struct_140ad7660_tls*)TlsGetValue(hkMonitorStream_m_instance);
@@ -159,7 +159,7 @@ extern "C" void sub_140ad7660(
     collector.hitsSize = 0;
 
     hkpWorld_lock(a4);
-    bhkWorld_CastSphere(a4, a6, a2, kFloat_0p001, a3 - kFloat_0p001, &collector);
+    bhkWorld_CastSphere(a4, collisionFilterInfo, translation, kFloat_0p001, a3 - kFloat_0p001, &collector);
 
     char* base = collector.hitsData;
     int count = collector.hitsSize;

@@ -58,17 +58,17 @@ struct FixedVec {
 };
 }
 
-extern "C" bool bnet_Logger_GoesToReport(int a1, int a2);  // 14128c1a0
+extern "C" bool bnet_Logger_GoesToReport(int level, int a2);  // 14128c1a0
 extern "C" unsigned int bnet_Logger_GetCategoryLevel(void* a);  // 14128c340
-extern "C" bool bnet_Logger_IsMuted(int a1, int a2);  // 14128c360
+extern "C" bool bnet_Logger_IsMuted(int a1, int level);  // 14128c360
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 extern "C" void bnet_Log_BDK_Internal(void* a, const char* fmt, ...);  // 1412d7c70
 extern "C" void bnet_ReportLog_bdk_internal(void* a, const char* fmt, ...);  // 1412d7cb0
 extern "C" char* FixedText512_Format(char* buf, const char* fmt, ...);  // 1413a06d0
-extern "C" unsigned int bnet_Json_CollectElements_4(void* a1, void* a2, void* a3);  // 1413f1260
-extern "C" void std_vector_reserve_05f40(void* a1, unsigned long long a2);  // 141405f40
-extern "C" void* bnet_FixedVector_emplace_back_05470(void* a1);  // 141405470
-extern "C" char* ElementBuffer_GetLast(void* a1);
+extern "C" unsigned int bnet_Json_CollectElements_4(void* root, void* path, void* a3);  // 1413f1260
+extern "C" void std_vector_reserve_05f40(void* storage, unsigned long long newCap);  // 141405f40
+extern "C" void* bnet_FixedVector_emplace_back_05470(void* self);  // 141405470
+extern "C" char* ElementBuffer_GetLast(void* buffer);
 
 extern "C" bool sub_1413e8b80(
     Struct_1413e8b80_a1* reader /* src: GUESS (low) */,

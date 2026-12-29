@@ -13,8 +13,8 @@ struct Struct_1412d9040_p7 {
 static_assert(sizeof(Struct_1412d9040_p7) == 0xC, "Struct_1412d9040_p7 layout");
 }
 extern "C" void* (*DAT_143356368)(unsigned int);
-extern "C" __int64 bnet_Mods_UpdateMediaRequest_ctor(void* self, void* pair, __int64 a2, __int64 a3);  // 141362ed0
-extern "C" __int64 sub_1412d9040(__int64* a1, __int64 a2, __int64 a3) {
+extern "C" __int64 bnet_Mods_UpdateMediaRequest_ctor(void* self, void* pair, __int64 media, __int64 callback);  // 141362ed0
+extern "C" __int64 sub_1412d9040(__int64* a1, __int64 media /* src: GUESS (medium) */, __int64 callback /* src: GUESS (medium) */) {
     struct Pair {
         __int64 lo;
         __int64 hi;
@@ -31,5 +31,5 @@ extern "C" __int64 sub_1412d9040(__int64* a1, __int64 a2, __int64 a3) {
     __int64 sessionObject = *a1;
     pair.hi = (__int64)p7;
     pair.lo = sessionObject;
-    return bnet_Mods_UpdateMediaRequest_ctor(obj, &pair, a2, a3);
+    return bnet_Mods_UpdateMediaRequest_ctor(obj, &pair, media, callback);
 }

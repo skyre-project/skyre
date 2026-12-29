@@ -285,7 +285,7 @@ extern "C" bool Script_ParseParameters(char* params, char* data, unsigned* off, 
 extern "C" void PlayerCharacter_RemoveNote(char* self, __int64 key);  // 1407575a0
 extern "C" unsigned char BSTimer_SetGlobalTimeMultiplier(char* self, float scale, bool force);  // 140ce3970
 extern "C" char DAT_1432755f0[];
-extern "C" char* TESQuest_GetObjective(void* a1, unsigned int a2);  // 1403cff90
+extern "C" char* TESQuest_GetObjective(void* self, unsigned int searchIndex);  // 1403cff90
 namespace {
 // Struct_140363cd0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140363cd0_p {
@@ -362,11 +362,11 @@ struct IAllocatorFunctor {
 };
 }
 extern "C" __declspec(dllimport) int tolower(int c);
-extern "C" void TESDataHandler_RunCellEditorIDLookUp(longlong param_1, longlong param_2, char param_3);  // 1401bb570
+extern "C" void TESDataHandler_RunCellEditorIDLookUp(longlong self, longlong callback, char searchPlugins);  // 1401bb570
 extern "C" unsigned int TESForm_GetFormTypeFromString(const char* s);  // 1401e5c60
-extern "C" char* BSstristr(char* a1, char* a2);  // 140226a70
-extern "C" unsigned int BSTArray_TESForm_Partition(void* a1, void* a2, unsigned a3, unsigned a4);  // 140382d60
-extern "C" void ArrayQuickSortRecursive(void* a1, void* a2, unsigned a3, unsigned a4);  // 140382f60
+extern "C" char* BSstristr(char* haystack, char* needle);  // 140226a70
+extern "C" unsigned int BSTArray_TESForm_Partition(void* forms, void* a2, unsigned first, unsigned last);  // 140382d60
+extern "C" void ArrayQuickSortRecursive(void* a1, void* a2, unsigned lo, unsigned hi);  // 140382f60
 extern "C" void sub_1403857b0(char* a, bool b);
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
@@ -451,7 +451,7 @@ struct FuncStorage {
 
 }
 extern "C" void TESObjectREFR_GetBaseFullName(char* a);  // 1402f0b30
-extern "C" void Actor_StopMoving(long long p1, float p2, void* p3, void* p4);  // 1406a6050
+extern "C" void Actor_StopMoving(long long self, float delta, void* p3, void* p4);  // 1406a6050
 extern "C" void* RTDynamicCast_a97da(void*, long, void*, void*, int);  // 1415a97da
 extern "C" void sub_14077edb0(void*);
 extern "C" void Actor_SetAIEnabled(void*, unsigned char);  // 140688fb0
@@ -495,7 +495,7 @@ struct Struct_140373a10_avInfo {
 static_assert(sizeof(Struct_140373a10_avInfo) == 0x68, "Struct_140373a10_avInfo layout");
 }
 extern "C" unsigned long long ActorValueList_GetActorValueEditorName(char* a);  // 1404430e0
-extern "C" char ActorValueOwner_GetValueByIndex(long long a1, unsigned int a2, float* a3);  // 1404435b0
+extern "C" char ActorValueOwner_GetValueByIndex(long long refHandle, unsigned int index, float* outValue);  // 1404435b0
 extern "C" void sub_140675bd0(char* a);
 extern "C" float Actor_GetActorValueModifier(char* self, int idx, int kind);  // 1406c5440
 extern "C" char DAT_141b58020[];
@@ -519,8 +519,8 @@ struct Struct_140374030_vtable {
 static_assert(sizeof(Struct_140374030_vtable) == 0x170, "Struct_140374030_vtable layout");
 }
 extern "C" unsigned short TESQuest_GetCurrentStage(char* a);  // 1403d1220
-extern "C" bool SkyrimVM_GetUpdateInterval(SkyrimVM* a1, long long a2, float* a3);  // 1409e1f40
-extern "C" bool SkyrimVM_GetUpdateGameTimeInterval(SkyrimVM* a1, void* a2, float* a3);  // 1409e2080
+extern "C" bool SkyrimVM_GetUpdateInterval(SkyrimVM* self, long long key, float* outScale);  // 1409e1f40
+extern "C" bool SkyrimVM_GetUpdateGameTimeInterval(SkyrimVM* self, void* key, float* outScale);  // 1409e2080
 extern "C" void* vtbl_141840240[];
 extern "C" char DAT_141b598f0[];
 extern "C" char DAT_141b598f4[];

@@ -52,16 +52,16 @@ static_assert(sizeof(Struct_1409666f0_node) == 0x6C, "Struct_1409666f0_node layo
 }
 extern "C" void BSModelDB_ReleaseEntry(char* node);  // 14020c650
 extern "C" void* GetEmptyUserEvent(void);  // 140545380
-extern "C" void SimpleAnimationGraphManagerHolder_dtor_56240(void** a1);  // 140556240
-extern "C" void SimpleAnimationGraphManagerHolder_WaitForLoadingTask(void* a1);  // 140556560
-extern "C" void MenuControls_UnregisterHandler(char* a1, char* a2);  // 14095f580
-extern "C" void UI3DSceneManager_DetachChild_8ac60(char* a1, char* a2, int a3);  // 14098ac60
-extern "C" long long UI3DSceneManager_PopLightScheme_8adc0(char* a1, int a2);  // 14098adc0
-extern "C" void UI3DSceneManager_RestoreCamera(char* a1);  // 14098afe0
+extern "C" void SimpleAnimationGraphManagerHolder_dtor_56240(void** self);  // 140556240
+extern "C" void SimpleAnimationGraphManagerHolder_WaitForLoadingTask(void* self);  // 140556560
+extern "C" void MenuControls_UnregisterHandler(char* self, char* eventHandler);  // 14095f580
+extern "C" void UI3DSceneManager_DetachChild_8ac60(char* self, char* node, int slot);  // 14098ac60
+extern "C" long long UI3DSceneManager_PopLightScheme_8adc0(char* self, int lightScheme);  // 14098adc0
+extern "C" void UI3DSceneManager_RestoreCamera(char* self);  // 14098afe0
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0
 extern "C" void IMenu_dtor_6ed80(void** self);  // 14116ed80
 extern "C" void ImageSpaceManager_SetOverrideBaseData(char* a, unsigned long long b);  // 1414eeb00
-extern "C" void ImageSpaceManager_ResetToBaseData_eec10(char* a1);  // 1414eec10
+extern "C" void ImageSpaceManager_ResetToBaseData_eec10(char* self);  // 1414eec10
 extern "C" void ImageSpaceManager_FinishApplyModifiers(char* a);  // 1414eed00
 extern "C" void ImageSpaceEffectHDR_ClearAdaptedLight();  // 14153d830
 extern "C" char vtbl_1418f02e0[];

@@ -59,7 +59,7 @@ extern "C" char str_1419ba240[];
 
 // Trace-record append around sub_140c263a0 and tail-call to sub_140bf9980.
 struct Opaque_14110b740_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" long long sub_14110b740(char* a1, Opaque_14110b740_a2* a2, Struct_1410db0c0* a3) {
+extern "C" long long sub_14110b740(char* a1, Opaque_14110b740_a2* lpCriticalSection /* src: GUESS (medium) */, Struct_1410db0c0* a3) {
     Struct_14110b740_v* v = (Struct_14110b740_v*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_14110b740_cur* cur = (Struct_14110b740_cur*)v->unk08;
     if ((unsigned long long)cur < v->unk18) {
@@ -78,5 +78,5 @@ extern "C" long long sub_14110b740(char* a1, Opaque_14110b740_a2* a2, Struct_141
         c2->unk08 = __rdtsc();
         w->unk08 = (unsigned long long)&c2->unk10;
     }
-    return hkJobQueue_finishJobAndGetNextJob(a2, a3, a3, 0);
+    return hkJobQueue_finishJobAndGetNextJob(lpCriticalSection, a3, a3, 0);
 }

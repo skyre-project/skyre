@@ -17,8 +17,8 @@ static_assert(sizeof(Struct_140928b60_unk100_el) == 0x30, "Struct_140928b60_unk1
 extern "C" unsigned long long TESObjectREFR_GetInventoryChanges(char* a);  // 14022b2c0
 extern "C" __int64 CraftingSubMenu_SetItemInfo_Entry(char* a1, __int64 a2);  // 1409174d0
 extern "C" int BGSConstructibleObject_GetRequiredItems(char* a1, char* a2);  // 140917a90
-extern "C" void CraftingSubMenus_CraftingSubMenu_AddRequirement(char* a1, void* a2, __int64 a3, unsigned int a4, unsigned int a5);  // 14091e7c0
-extern "C" void CraftingSubMenus_CraftingSubMenu_UpdateIngredients(char* a1, long long a2, long long* a3, char a4);  // 140927d50
+extern "C" void CraftingSubMenus_CraftingSubMenu_AddRequirement(char* self, void* value, __int64 a3, unsigned int a4, unsigned int a5);  // 14091e7c0
+extern "C" void CraftingSubMenus_CraftingSubMenu_UpdateIngredients(char* self, long long a2, long long* a3, char showAll);  // 140927d50
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0

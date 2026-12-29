@@ -121,7 +121,7 @@ extern "C" bool bnet_Library_IsRunning();  // 1412fce70
 extern "C" void* bnet_UserRegistry_Find(void* out, unsigned long long key);  // 1413050d0
 extern "C" bool std_shared_ptr_ReleaseAndTest(void* p);  // 141305bc0
 extern "C" void* bnet_Network_StartRequest(void* self, void* out, void* arg);  // 1413485b0
-extern "C" void* bnet_Mods_SubscribeContentRequest_ctor(void* a1, void* a2, void* a3, void* a4);  // 141361ca0
+extern "C" void* bnet_Mods_SubscribeContentRequest_ctor(void* a1, void* a2, void* query, void* a4);  // 141361ca0
 
 extern "C" void* (*DAT_143356368)(size_t);
 

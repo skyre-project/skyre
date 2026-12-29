@@ -2,7 +2,7 @@
 // Inserts an entry into a Scaleform open-addressed chained hash table (0x30-byte slots).
 #include <stdint.h>
 
-extern "C" void BSScatterTable_Resize_2e1c0(void* a1, void* a2, uint64_t a3);  // 140e2e1c0
+extern "C" void BSScatterTable_Resize_2e1c0(void* holder, void* a2, uint64_t minCount);  // 140e2e1c0
 
 namespace {
 struct Key24 {
@@ -31,20 +31,20 @@ struct Table {
 };
 }
 
-extern "C" void sub_140e2bfc0(Table** a1, void* a2, PairRef* a3, uint64_t a4) {
-    Table* t = *a1;
+extern "C" void sub_140e2bfc0(Table** holder /* src: GUESS (medium) */, void* a2, PairRef* a3, uint64_t a4) {
+    Table* t = *holder;
     if (t) {
         uint64_t mask = t->sizeMask;
         if (t->count * 5 > 4 * mask + 4) {
-            BSScatterTable_Resize_2e1c0(a1, a2, 2 * mask + 2);
+            BSScatterTable_Resize_2e1c0(holder, a2, 2 * mask + 2);
         }
     } else {
-        BSScatterTable_Resize_2e1c0(a1, a2, 8);
+        BSScatterTable_Resize_2e1c0(holder, a2, 8);
     }
 
-    uint64_t idx = (*a1)->sizeMask & a4;
-    ++(*a1)->count;
-    Table* tab = *a1;
+    uint64_t idx = (*holder)->sizeMask & a4;
+    ++(*holder)->count;
+    Table* tab = *holder;
     Node* slot = &tab->nodes[idx];
     uint64_t next = slot->next;
     if (next == (uint64_t)-2) {

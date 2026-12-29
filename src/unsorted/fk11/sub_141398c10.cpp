@@ -78,11 +78,11 @@ struct LockGuard {
 extern "C" unsigned long long bnet_GetGlobalContext();  // 1412fc5f0
 extern "C" void bnet_SharedMutex_lock(void*);  // 1413821f0
 extern "C" void bnet_SharedMutex_unlock(void*);  // 141382250
-extern "C" void* sub_141390590(void* a1, void* a2, void* a3, void* a4, void* a5);
+extern "C" void* sub_141390590(void* self, void* session, void* unk1, void* unk2, void* factory);
 extern "C" void bnet_FixedVector_0x20_2_push_back(void* a1, void* a2);  // 14139c330
 extern "C" void* std_weak_ptr_lock(void* self, void* out);  // 14139cb90
 extern "C" unsigned long long sub_141418010(void* a);
-extern "C" void* bnet_NotificationSubscribers_Subscribe(void* a1, void* a2, void* a3);  // 141418040
+extern "C" void* bnet_NotificationSubscribers_Subscribe(void* self, void* a2, void* counter);  // 141418040
 
 __forceinline void LockGuard::Acquire() { bnet_SharedMutex_lock(nullptr); }
 __forceinline void LockGuard::Release() { bnet_SharedMutex_unlock(nullptr); }
@@ -102,7 +102,7 @@ struct ScopedLock {
 }  // namespace
 
 // locals: src: GUESS (confidence: low) (named from their use)
-extern "C" void* sub_141398c10(Struct_141398c10_a1* object /* src: GUESS (low) */, Opaque_141398c10_a2* subscribers /* src: GUESS (low) */, SharedArg* streamRef /* src: GUESS (low) */, Opaque_141398c10_a4* config /* src: GUESS (low) */, long long a5) {
+extern "C" void* sub_141398c10(Struct_141398c10_a1* object /* src: GUESS (low) */, Opaque_141398c10_a2* subscribers /* src: GUESS (low) */, SharedArg* streamRef /* src: GUESS (low) */, Opaque_141398c10_a4* config /* src: GUESS (low) */, long long factory /* src: GUESS (medium) */) {
     int state = 0;
     (void)state;
     long long counterBase = *(long long*)(bnet_GetGlobalContext() + 0x1A70) + 0xCCF0LL;
@@ -124,7 +124,7 @@ extern "C" void* sub_141398c10(Struct_141398c10_a1* object /* src: GUESS (low) *
 
     unsigned long long channelId = sub_141418010(subscribers);
     Elem element;
-    Elem* streamHolder = (Elem*)sub_141390590(&element, streamPair, (void*)channelId, config, (void*)a5);
+    Elem* streamHolder = (Elem*)sub_141390590(&element, streamPair, (void*)channelId, config, (void*)factory);
     {
         ScopedLock lk((char*)&object->unk1358);
         bnet_FixedVector_0x20_2_push_back(&object->unk1360, streamHolder);

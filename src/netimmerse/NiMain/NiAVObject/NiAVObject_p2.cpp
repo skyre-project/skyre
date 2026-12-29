@@ -131,7 +131,7 @@ extern "C" void BSLight_AddGeometry(void*, void*);  // 1415765d0
 extern "C" unsigned char ShadowSceneNode_UpdateQueuedObjectLightingList(long long* obj, void* data, long long* handlers, unsigned char flag);  // 14150f0c0
 // Opaque_1407e08a0_arg2: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1407e08a0_arg2;
-extern "C" int sub_1407e0c90(void* a1, void* a2);
+extern "C" int sub_1407e0c90(void* scale, void* obj);
 extern "C" int NiAVObject_VisitGeometry(NiObject* self, Opaque_1407e08a0_arg2* arg2);
 // Opaque_141517730_rtti: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141517730_rtti;
@@ -145,7 +145,7 @@ struct FilterParams {
 extern "C" uint32_t NiAVObject_UpdateGeometryCulling(NiObject* obj, const FilterParams* params);  // 141517730
 struct BSMultiIndexTriShape;
 struct Opaque_141534830_a2;
-extern "C" long long BSMultiIndexTriShapeUtils_DoProcessMultiIndexProjection_call(void* a1, BSMultiIndexTriShape* a2);  // 141534b80
+extern "C" long long BSMultiIndexTriShapeUtils_DoProcessMultiIndexProjection_call(void* self, BSMultiIndexTriShape* triShape);  // 141534b80
 // 141534b80
 namespace {
 struct NiNodeChildren {
@@ -181,7 +181,7 @@ static_assert(sizeof(Struct_1404058f0_node) == 0x128, "Struct_1404058f0_node lay
 struct Node1402fa190;
 extern "C" bhkNiCollisionObject* bhkCollisionObject_GetbhkCollisionObject(void* self);  // 1401900a0
 extern "C" float bhkRigidBody_GetInverseMass(void* p);  // 140b4f4b0
-extern "C" float NiAVObject_GetHierarchyMass(NiObject* a1);  // 1404058f0
+extern "C" float NiAVObject_GetHierarchyMass(NiObject* self);  // 1404058f0
 namespace {
 // Struct_140ee0fb0_previousWorld: the fields this code uses; src: SHAPE (6 accesses, class not known)
 struct Struct_140ee0fb0_previousWorld {

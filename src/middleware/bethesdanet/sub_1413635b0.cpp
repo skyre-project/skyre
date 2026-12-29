@@ -16,7 +16,7 @@ extern "C" void* DAT_143356370;
 
 extern "C" char* bnet_Url_ctor(char* self, const char* s);  // 1413e5980
 extern "C" void bnet_Url_AppendPath(char* self, const char* s);  // 1413e5f70
-extern "C" void* bnet_Mods_MediaUploadInitiateRequest_Base_ctor(void* a1, int a2, void* a3, int a4, const wchar_t* a5, unsigned char a6, unsigned char a7);  // 141363320
+extern "C" void* bnet_Mods_MediaUploadInitiateRequest_Base_ctor(void* self, int a2, void* a3, int a4, const wchar_t* a5, unsigned char a6, unsigned char a7);  // 141363320
 extern "C" void bnet_Request_AddStandardHeaders(void* req);  // 1413d4000
 extern "C" void bnet_Request_AddHeader_d4050(void* a, const char* b);  // 1413d4050
 extern "C" void bnet_Request_AddSessionToken(void* self, void* sp, bool flag);  // 1413d48b0

@@ -41,7 +41,7 @@ static_assert(sizeof(Struct_140864b70_item) == 0x68, "Struct_140864b70_item layo
 
 extern "C" void BSReadWriteLock_LockForRead(void* lock);  // 140ce3250
 extern "C" void BSReadWriteLock_UnlockForRead(void* p);  // 140ce3510
-extern "C" bool CombatThreat_CreateCollisionShape(void* entry, float a2, void* outBuf);  // 140863ac0
+extern "C" bool CombatThreat_CreateCollisionShape(void* entry, float scale, void* outBuf);  // 140863ac0
 extern "C" bool DispatchShapePairTest(void* buf, void* target);  // 140565570
 extern "C" void InsertSortedNiPointerByScore(void* arr, void* itemPtr, void* hint);  // 140865b70
 

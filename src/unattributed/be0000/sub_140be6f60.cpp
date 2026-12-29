@@ -2,8 +2,8 @@
 // Resize array {data@0, cap@8, count@0x10} to a2 elements; returns success flag.
 #include "types/_nested.h"
 #include "skd_ints.h"
-extern "C" void BSTArray_BSFixedString_BSTArrayHeapAllocator_ConstructItems(long long* param_1, unsigned int param_2, unsigned int param_3);  // 140be44c0: FillSlotRange
-extern "C" void sub_140be4c00(long long* param_1, unsigned int param_2, unsigned int param_3);  // ReleaseSlotRange
+extern "C" void BSTArray_BSFixedString_BSTArrayHeapAllocator_ConstructItems(long long* holder, unsigned int start, unsigned int count);  // 140be44c0: FillSlotRange
+extern "C" void sub_140be4c00(long long* arrayBase, unsigned int start, unsigned int count);  // ReleaseSlotRange
 extern "C" bool BSTArrayHeapAllocator_Allocate(void* arr, unsigned int want, int elemSize);  // 140ce0cd0: BSTArray::AllocateData
 extern "C" bool BSTArrayHeapAllocator_Reallocate(void* arr, unsigned int want, unsigned int front, unsigned int gap, unsigned int tail, unsigned int elemSz);  // 140ce0d50
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100: 140ce0d50: BSFixedString::Release

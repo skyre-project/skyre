@@ -52,9 +52,9 @@ extern "C" unsigned char sub_140a3e070(char* a, char* b, char* c);
 extern "C" void sub_140a3e080(char* a, char* b, char* c);
 extern "C" unsigned char sub_140a3e090(char* a, char* b, char* c);
 extern "C" unsigned char sub_140a3e0a0(char* a, char* b, char* c);
-extern "C" void Papyrus_ActorBase_SetEssential(BSScript__Internal__VirtualMachine* a1, Opaque_140a3e0b0_unused2* a2, TESNPC* a3, char a4);
+extern "C" void Papyrus_ActorBase_SetEssential(BSScript__Internal__VirtualMachine* a1, Opaque_140a3e0b0_unused2* a2, TESNPC* owner, char flag);
 extern "C" void Papyrus_ActorBase_SetInvulnerable();  // 140a3e100
-extern "C" void Papyrus_ActorBase_SetProtected(BSScript__Internal__VirtualMachine* a1, __int64 a2, TESNPC* a3, char a4);  // 140a3e120
+extern "C" void Papyrus_ActorBase_SetProtected(BSScript__Internal__VirtualMachine* unused1, __int64 unused2, TESNPC* self, char setFlag);  // 140a3e120
 extern "C" void sub_140a3cad0();
 
 namespace {

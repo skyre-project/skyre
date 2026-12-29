@@ -14,8 +14,8 @@ static_assert(sizeof(Struct_140b4ce50_unk150) == 0x60, "Struct_140b4ce50_unk150 
 
 extern "C" void hkpRigidBody_updateCachedShapeInfo(char* self, char* obj, float* out);  // 140b4d4a0
 
-extern "C" void sub_140b4ce50(hkpRigidBody* self, clib::hkVector4f* a2) {
+extern "C" void sub_140b4ce50(hkpRigidBody* self, clib::hkVector4f* center /* src: GUESS (low) */) {
     char v3[24];
-    (*(void (**)(void*, void*))(*(Struct_140b4ce50_unk150**)&self->motion)->unk58)((Struct_140b4ce50_unk150**)&self->motion, a2);  // retail forwards rdx untouched
+    (*(void (**)(void*, void*))(*(Struct_140b4ce50_unk150**)&self->motion)->unk58)((Struct_140b4ce50_unk150**)&self->motion, center);  // retail forwards rdx untouched
     hkpRigidBody_updateCachedShapeInfo((char*)self, (char*)(void*)self->collidable.shape, (float*)v3);
 }

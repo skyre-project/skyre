@@ -14,9 +14,9 @@ static_assert(sizeof(Struct_1412f27f0_a2_el) == 0x38, "Struct_1412f27f0_a2_el la
 extern "C" __declspec(dllimport) __declspec(noreturn) void _invalid_parameter_noinfo_noreturn();
 extern "C" __declspec(noreturn) void std_vector_Xlen_8a7b0();
 extern "C" unsigned long long* std_Copy_0x38(unsigned long long* a1, unsigned long long* a2, unsigned long long* a3);  // 1412f29c0
-extern "C" char* std_uninitialized_copy_f3e80(char* a1, char* a2, char* a3, void* a4);  // 1412f3e80
+extern "C" char* std_uninitialized_copy_f3e80(char* first, char* last, char* dst, void* al);  // 1412f3e80
 extern "C" void BSPlatform_StringRecord38_dtor(void* a1);  // 1412f4280
-extern "C" char std_vector_Buy_f4390(unsigned long long* a1, unsigned long long a2);  // 1412f4390
+extern "C" char std_vector_Buy_f4390(unsigned long long* self, unsigned long long capacity);  // 1412f4390
 extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c
 
 namespace {

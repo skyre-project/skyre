@@ -58,7 +58,7 @@ struct SP {
     char* cb;
 };
 
-extern "C" void* bnet_BuildContentSearchAddress(void* buf, void* a3);  // 1413694e0
+extern "C" void* bnet_BuildContentSearchAddress(void* buf, void* filter);  // 1413694e0
 extern "C" void bnet_Mods_ListContentRequest_Base_ctor(void* self, unsigned int n, void* p, unsigned int z, const wchar_t* s, bool b1, bool b2);  // 141368ec0
 extern "C" void bnet_Request_AddStandardHeaders(void* req);  // 1413d4000
 extern "C" void bnet_Request_AddSessionToken(Client* self, SP sp, bool flag);  // 1413d48b0
@@ -68,11 +68,11 @@ extern "C" char DAT_141af8500[];
 extern "C" void* DAT_143356368;
 extern "C" void (*DAT_143356370)(void*);
 
-extern "C" void** sub_141368f70(void** self, SP* object /* src: GUESS (low) */, Struct_141368f70_a3* a3, const wchar_t* contentType /* src: GUESS (medium) */) {
+extern "C" void** sub_141368f70(void** self, SP* object /* src: GUESS (low) */, Struct_141368f70_a3* filter /* src: GUESS (medium) */, const wchar_t* contentType /* src: GUESS (medium) */) {
     void* v20[506];
     SP copy;
     SP v16;
-    Struct_141368f70_v8* contentSearchAddress = (Struct_141368f70_v8*)bnet_BuildContentSearchAddress(v20, a3);
+    Struct_141368f70_v8* contentSearchAddress = (Struct_141368f70_v8*)bnet_BuildContentSearchAddress(v20, filter);
     void* p = (void*)contentSearchAddress->unk00;
     if (((long long*)contentSearchAddress)[2] == contentSearchAddress->unk00)
         p = &contentSearchAddress->unk20;
@@ -96,7 +96,7 @@ extern "C" void** sub_141368f70(void** self, SP* object /* src: GUESS (low) */, 
     v16.p = object->p;
     v16.cb = (char*)cb;
     bnet_Request_AddSessionToken((Client*)self, v16, true);
-    if (*(char*)&a3->unk158) {
+    if (*(char*)&filter->unk158) {
         copy.p = 0;
         copy.cb = 0;
         Struct_141368f70_cb2* cb2 = (Struct_141368f70_cb2*)object->cb;

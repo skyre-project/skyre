@@ -3,6 +3,6 @@
 
 extern "C" void* GFxASCharacter_delete(char* a1 /* src: GUESS (high) */, char a2 /* src: GUESS (high) */);  // 140d30e50
 
-extern "C" void* sub_140d30d24(char* a1 /* src: GUESS (high) */, char a2 /* src: GUESS (high) */) {
-    return GFxASCharacter_delete(a1 - 0x18, a2);
+extern "C" void* sub_140d30d24(char* self /* src: GUESS (high) */, char flags /* src: GUESS (high) */) {
+    return GFxASCharacter_delete(self - 0x18, flags);
 }

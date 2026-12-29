@@ -81,19 +81,19 @@ struct Q;
 extern "C" void JsonWriter_WriteTextMember(void* self, void* a, void* b);  // 14128ab20
 extern "C" Buf* FixedString_Append_8b8d0(Buf* self, const char* s);  // 14128b8d0
 extern "C" void* bnet_GetLanguageTag_Thunk(__int64 aw1);  // 14128f360
-extern "C" unsigned long long JsonText_FromString(void* a1, const char* a2);  // 141300150
+extern "C" unsigned long long JsonText_FromString(void* a1, const char* text);  // 141300150
 extern "C" void* JsonText_FromUInt64(void* a1, unsigned long long a2, void* a3, void* a4);  // 1413003d0
 extern "C" void JsonWriter_WriteKey(void* out, const void* mid);  // 1413005b0
-extern "C" void JsonWriter_WriteKeyAndText(char* self, void* a2, void* a3);  // 1413005f0
+extern "C" void JsonWriter_WriteKeyAndText(char* self, void* a2, void* text);  // 1413005f0
 extern "C" void JsonWriter_BeginMember(char* self);  // 1413006c0
-extern "C" char JsonWriter_BeginArray_Named(char* self, const char* a2);  // 141300c80
-extern "C" long long JsonWriter_EndArray(long long* a1);  // 141300d40
-extern "C" char JsonWriter_BeginObject_Named(char* self, const char* a2);  // 141300ff0
+extern "C" char JsonWriter_BeginArray_Named(char* self, const char* text);  // 141300c80
+extern "C" long long JsonWriter_EndArray(long long* writer);  // 141300d40
+extern "C" char JsonWriter_BeginObject_Named(char* self, const char* text);  // 141300ff0
 extern "C" void JsonWriter_BeginObject(char* self);  // 141301070
 extern "C" void JsonWriter_EndObject(Q* self);  // 1413010b0
 extern "C" char JsonWriter_BeginObject_AsMember(char* self);  // 141301190
-extern "C" __int64* JsonWriter_WriteString(__int64* a1, const char* a2);  // 141327e90
-extern "C" const char* GetPlatformName_d2850(unsigned long long a1);  // 1413d2850
+extern "C" __int64* JsonWriter_WriteString(__int64* a1, const char* text);  // 141327e90
+extern "C" const char* GetPlatformName_d2850(unsigned long long platform);  // 1413d2850
 
 extern "C" long long DAT_143356368;
 extern "C" void (*DAT_143356370)(void*);

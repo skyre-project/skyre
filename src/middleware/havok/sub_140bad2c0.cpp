@@ -29,6 +29,7 @@ extern "C" unsigned long long hkpRagdollConstraintData_getPlaneMotor(char* a);  
 extern "C" unsigned long long hkpRagdollConstraintData_getConeMotor(char* a);  // 140b65830
 extern "C" void* DAT_14325a898;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140bad2c0(Struct_140bad2c0_self* self, unsigned long long* motor0 /* name src: FO4_PDB */, unsigned long long* motor1 /* name src: FO4_PDB */, unsigned long long* motor2 /* name src: FO4_PDB */) {
     int v = (*(int (**)(void*))(self->unk00)->unk58)(self);
     if (v == 2) {
@@ -42,11 +43,11 @@ extern "C" long long sub_140bad2c0(Struct_140bad2c0_self* self, unsigned long lo
         *motor1 = 0;
         *motor0 = 0;
         void* v11[4];
-        char v12[512];
-        hkErrStream_ctor(v11, v12, 0x200);
+        char buf[512];
+        hkErrStream_ctor(v11, buf, 0x200);
         hkOstream_write_char_const((char*)v11, "This type of constraint does not have motors");
         void** obj = (void**)hkSingleton_hkError_s_instance;
-        ((hkError*)obj)->message(1, 0xABBAE233u, v12, "Constraint\\Bilateral\\hkpConstraintUtils.cpp", 0x107);
+        ((hkError*)obj)->message(1, 0xABBAE233u, buf, "Constraint\\Bilateral\\hkpConstraintUtils.cpp", 0x107);
         hkOstream_dtor_aeed0(v11);
         return 1;
     }

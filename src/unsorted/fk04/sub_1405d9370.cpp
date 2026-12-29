@@ -9,7 +9,7 @@ struct TESObjectREFR;
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" unsigned DAT_14219e55c;
 
-extern "C" unsigned int* CreateRefHandle(void* param_1, TESObjectREFR* param_2);  // 14017e640
+extern "C" unsigned int* CreateRefHandle(void* outHandle, TESObjectREFR* refr);  // 14017e640
 extern "C" void sub_1405d96e0(void* self, unsigned int idx);
 
 namespace {

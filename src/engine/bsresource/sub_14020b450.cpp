@@ -9,7 +9,7 @@
 #include "global_names.h"  // global names
 struct MemoryManager;
 
-extern "C" void BSTHashMap_Rehash_0c710(void* a1);  // 14020c710
+extern "C" void BSTHashMap_Rehash_0c710(void* self);  // 14020c710
 extern "C" long long BSScatterTable_FindKeyOrFreeSlot(void* t, void* key, void* sentinel);  // 14020cde0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void* BSResource_DAP_Allocate(unsigned int size);  // 140ecf950

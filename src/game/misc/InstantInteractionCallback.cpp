@@ -21,7 +21,7 @@ static_assert(sizeof(Struct_14071d1d0_p) == 0x20, "Struct_14071d1d0_p layout");
 extern "C" char DAT_1419215a0[];
 extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
 extern "C" void ReturnObjectArrayToPool(void* self, char flag);  // 1406bd610
-extern "C" unsigned char AIProcess_PerformInstantInteractionAnimationIfQueued(AIProcess* a1, Actor* a2, void* a3);  // 1406f2910
+extern "C" unsigned char AIProcess_PerformInstantInteractionAnimationIfQueued(AIProcess* self, Actor* target, void* a3);  // 1406f2910
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" char DAT_14191c118[];

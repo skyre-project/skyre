@@ -3,7 +3,7 @@
 #include "types/BGSKeyword.h"
 #include "types/TESObjectREFR.h"
 #include "types/BGSLocation.h"
-extern "C" char* BGSLocation_FindLocationWithKeyword(char* p1, BGSKeyword* p2);  // 140299bd0
+extern "C" char* BGSLocation_FindLocationWithKeyword(char* head, BGSKeyword* apKeyword);  // 140299bd0
 
 extern "C" bool sub_1403406e0(TESObjectREFR* apRef /* name src: FO4_PDB */, TESObjectREFR* apCompRef /* name src: FO4_PDB */, BGSKeyword* apFilter /* name src: FO4_PDB */) {
     if (!apRef)

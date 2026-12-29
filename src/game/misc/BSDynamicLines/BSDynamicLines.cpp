@@ -27,7 +27,7 @@ extern "C" char vtbl_141b4bc38[];
 extern "C" void* DAT_14331d7c0;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" BSLines* BSLines_ctor_70c10(void* self);  // 141570c10
-extern "C" void* BSGeometry_CopyMembers(char* a1, char* a2, void* a3);  // 140efc040
+extern "C" void* BSGeometry_CopyMembers(char* self, char* dst, void* ctx);  // 140efc040
 extern "C" void crt_NiFree(char* a);  // 140eaca30
 extern "C" long long crt_NiMalloc(long long id);  // 140eac790
 extern "C" __declspec(dllimport) int* _errno(void);

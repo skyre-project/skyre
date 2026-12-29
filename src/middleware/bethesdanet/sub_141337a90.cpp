@@ -6,7 +6,7 @@ extern "C" void BSTArrayBase_dtor_e0ca0(void* a);  // 140ce0ca0
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* a);  // 140ce0f30
-extern "C" void* std_Func_impl_no_alloc_New_346c0(char* a1);  // 1413346c0
+extern "C" void* std_Func_impl_no_alloc_New_346c0(char* other);  // 1413346c0
 extern "C" void std_Xbad_function_call();  // 1415a6bb3
 
 #include <stddef.h>

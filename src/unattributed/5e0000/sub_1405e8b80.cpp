@@ -18,15 +18,15 @@ struct Actor;
 struct Opaque_1405e8b80_dummy;
 
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(void* handle, void* out);  // 14018ff80
-extern "C" void sub_1405ea380(void* a1, void* a2, unsigned a3);
-extern "C" unsigned char Actor_IsInDialoguewithPlayer(Actor* p1);  // 140672e00
+extern "C" void sub_1405ea380(void* container, void* a2, unsigned a3);
+extern "C" unsigned char Actor_IsInDialoguewithPlayer(Actor* self);  // 140672e00
 extern "C" void BSSoundHandle_SetSoundCategory(void* p, void* q, unsigned short s);  // 140cc9790
 extern "C" unsigned long long BSAudioManager_GetSingleton_ca610();  // 140cca610
 extern "C" void BSAudioManager_GetListenerPosition(void*);  // 140cccf30
 extern "C" unsigned int BSAudioUtil_ClampFadeTimeSeconds(float x);  // 140cd4860
 extern "C" unsigned short BSAudioUtil_ClampAttenDecibels(float x);  // 140cd48c0
 extern "C" char* InitPointerHolder(void* a, void* b);  // 140cd48e0
-extern "C" void BSSoundCategoryHandle_FadeTo(void* a1, void* a2, unsigned short a3);  // 140cd4a70
+extern "C" void BSSoundCategoryHandle_FadeTo(void* holder, void* a2, unsigned short a3);  // 140cd4a70
 
 extern "C" float DAT_1420b4b38;
 extern "C" float DAT_1420b4b68;

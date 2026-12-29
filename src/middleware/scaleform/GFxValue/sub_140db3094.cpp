@@ -7,6 +7,6 @@ struct GVClass_141a334f8;
 extern "C" GVClass_141a334f8* GASStringProto_delete(GVClass_141a334f8* self /* src: GUESS (high) */, char a2 /* src: GUESS (high) */);  // 140db3210
 
 // sub_140db3094: the outer object is 0x70 bytes before the GVClass sub-object passed in.
-extern "C" GVClass_141a334f8* sub_140db3094(char* subObject /* src: GUESS (high) */, char a2 /* src: GUESS (high) */) {
-    return GASStringProto_delete(reinterpret_cast<GVClass_141a334f8*>(subObject - 0x70), a2);
+extern "C" GVClass_141a334f8* sub_140db3094(char* subObject /* src: GUESS (high) */, char flags /* src: GUESS (high) */) {
+    return GASStringProto_delete(reinterpret_cast<GVClass_141a334f8*>(subObject - 0x70), flags);
 }

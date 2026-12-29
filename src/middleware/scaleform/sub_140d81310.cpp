@@ -93,16 +93,16 @@ struct Struct_140d81310_v8 {
 static_assert(sizeof(Struct_140d81310_v8) == 0x28, "Struct_140d81310_v8 layout");
 }
 
-extern "C" long long GFxMatrix2D_SetIdentity(unsigned long long* a1);  // 140d03aa0
+extern "C" long long GFxMatrix2D_SetIdentity(unsigned long long* matrix);  // 140d03aa0
 extern "C" void GFxResource_Release_07fb0(void** self);  // 140d07fb0
 extern "C" char* GRenderer_Cxform_ctor(char* a);  // 140d6dcf0
-extern "C" void GArray_GFxFilterDesc_assign_7c720(void* a1, void* a2);  // 140d7c720
-extern "C" void GFxMovieDataDef_LoadTaskData_AddResource(GFxMovieDataDef__LoadTaskData* a1, unsigned int* a2, void* a3);  // 140d7da90
+extern "C" void GArray_GFxFilterDesc_assign_7c720(void* pheapAddr, void* a2);  // 140d7c720
+extern "C" void GFxMovieDataDef_LoadTaskData_AddResource(GFxMovieDataDef__LoadTaskData* self, unsigned int* key, void* handle);  // 140d7da90
 extern "C" void GArrayData_Resize_820d0(void* p, unsigned long long n);  // 140d820d0
 extern "C" void GMutex_Lock(char* self);  // 140e14600
 extern "C" void GWaitConditionImpl_NotifyAll(char** self);  // 140e14720
 extern "C" void GMutex_Unlock(char* a);  // 140e14e40
-extern "C" void GFxShapeWithStyles_ctor_249e0(void* a1, unsigned int a2);  // 140e249e0
+extern "C" void GFxShapeWithStyles_ctor_249e0(void* self, unsigned int bitFlags);  // 140e249e0
 extern "C" void GFxShapeWithStyles_SetToImage_PMeshCache(char* a, ...);  // 140e2b950
 
 extern "C" char vtbl_141a2b938[];
@@ -139,8 +139,8 @@ struct Local27 {
 static_assert(offsetof(Local27, m0) == 0x18 && offsetof(Local27, u2) == 0x5c && sizeof(Local27) == 0x60, "layout");
 }  // namespace
 
-extern "C" void sub_140d81310(GFxMovieDataDef__LoadTaskData* self /* src: GUESS (medium) */, int a2, void* pres, bool a4) {
-    *(int32_t*)self->Header = a2;
+extern "C" void sub_140d81310(GFxMovieDataDef__LoadTaskData* self /* src: GUESS (medium) */, int fileInfo /* src: GUESS (low) */, void* pres, bool isBilinear /* src: GUESS (low) */) {
+    *(int32_t*)self->Header = fileInfo;
     unsigned int rid = 0;
     GFxMovieDataDef_LoadTaskData_AddResource(self, &rid, pres);
 
@@ -158,7 +158,7 @@ extern "C" void sub_140d81310(GFxMovieDataDef__LoadTaskData* self /* src: GUESS 
         object = nullptr;
     }
 
-    GFxShapeWithStyles_SetToImage_PMeshCache((char*)object, pres, a4);
+    GFxShapeWithStyles_SetToImage_PMeshCache((char*)object, pres, isBilinear);
     object->unk18 = 1;
     unsigned int bitmapId = 1;
     GFxMovieDataDef_LoadTaskData_AddResource(self, &bitmapId, object);

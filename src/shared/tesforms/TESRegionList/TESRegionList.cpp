@@ -29,7 +29,7 @@ extern "C" int DAT_1431a5410;
 namespace {
 typedef void (*DeletingDtor)(void*, int);
 }
-extern "C" void* TESRegionList_ClearNodes(void* a1);  // 140255d20
+extern "C" void* TESRegionList_ClearNodes(void* listHead);  // 140255d20
 extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c
 namespace {
 struct ListNode {

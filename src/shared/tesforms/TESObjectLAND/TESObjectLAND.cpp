@@ -548,7 +548,7 @@ extern "C" unsigned int TESForm_SetInitialized(char* a, unsigned char b);  // 14
 extern "C" void TESForm_LoadForm(char* a, char* b);  // 1401e6900
 extern "C" void TESForm_AddCompileIndex(unsigned* hdr, TESFile* ctx);  // 1401e6d00
 extern "C" long long* IntrusivePtr_Assign(long long* self, long long* p);  // 1402b60c0
-extern "C" void TESLandTexture_QueueTexture(void* a1, unsigned int a2, void* a3);  // 1402b6f70
+extern "C" void TESLandTexture_QueueTexture(void* self, unsigned int id, void* a3);  // 1402b6f70
 struct MemoryManager;
 extern "C" bool TESObjectCELL_GetLoadingTempData();  // 1402c5ec0
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
@@ -621,7 +621,7 @@ extern "C" float TESObjectLAND_GetWorldCellX(TESObjectLAND* self);  // 1402ad160
 extern "C" float TESObjectLAND_GetWorldCellY(TESObjectLAND* self);  // 1402ad1c0
 extern "C" BSTriShape* TESObjectLAND_CreateGeometry(void* self, unsigned int idx);  // 1402b4f70
 extern "C" NiNode* TESObjectCELL_Get3D(TESObjectCELL* cell);  // 1402be360
-extern "C" unsigned char TESObjectCELL_GetHideLand(TESObjectCELL* a1, unsigned int a2);  // 1402bf880
+extern "C" unsigned char TESObjectCELL_GetHideLand(TESObjectCELL* self, unsigned int bitIndex);  // 1402bf880
 extern "C" void CellMopp_Create(CellMopp* self, void* param);  // 1403fa6a0
 extern "C" unsigned int sub_1403fadb0(char* self);
 extern "C" void NiAVObject_Update(void** self, void* arg);  // 140ee0930
@@ -788,12 +788,12 @@ struct RefObj {
     volatile long refCount;
 };
 }
-extern "C" char* BSLightingShaderMaterialLandscape_Ctor(char* a1);  // 141527270
+extern "C" char* BSLightingShaderMaterialLandscape_Ctor(char* self);  // 141527270
 extern "C" void BSShaderProperty_SetMaterial(char* self, char* a, bool force);  // 1414e8000
 extern "C" unsigned char TESLandTexture_HasShaderTextureIndex(char* a);  // 1402b7300
 extern "C" unsigned char TESLandTexture_GetSpecularExponent(char* a);  // 1402b72e0
 extern "C" char* BGSTextureSet_GetAsShaderTextureSet(BGSTextureSet* self);  // 14032d700
-extern "C" void BSShaderProperty_SetTextureSlot(char* a1, unsigned int a2, char* a3, float a4, unsigned char a5);  // 141519810
+extern "C" void BSShaderProperty_SetTextureSlot(char* self, unsigned int slotIndex, char* a3, float weight, unsigned char a5);  // 141519810
 extern "C" unsigned long long BSShaderProperty_SetFlags(char* self, char bit, char on);  // 1414e7ef0
 extern "C" void BSLightingShaderMaterialLandscape_dtor_273e0(char* self);  // 1415273e0
 extern "C" float DAT_141b5be98;
@@ -848,7 +848,7 @@ struct Struct_1402af440_outRecord {
 };
 static_assert(sizeof(Struct_1402af440_outRecord) == 0x40, "Struct_1402af440_outRecord layout");
 }
-extern "C" void TESObjectLAND_GetVertexLocation(TESObjectLAND* a1, int a3, int a4, int* a5, int* a6, void* out);  // 1402af630
+extern "C" void TESObjectLAND_GetVertexLocation(TESObjectLAND* self, int flagBits, int index, int* overrideA, int* overrideB, void* out);  // 1402af630
 extern "C" unsigned int TESObjectCELL_GetDataXandY(char* a, char* b, char* c);  // 1402bc660
 
 // sub_1402a8ff0  name: TESObjectLAND::TESObjectLAND  // src: LE_MAP (??0TESObjectLAND@@QAE@XZ, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)

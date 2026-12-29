@@ -423,7 +423,7 @@ struct ExtraDecalGroup : MMObj {
 };
 extern "C" char DAT_1417ea098[];
 struct LN;
-extern "C" long long BSSimpleList_BSPointerHandle_TESObjectREFR_Remove(LN* a1, unsigned int* a2, long long (*a3)(LN*, void*), Opaque_14017f180_callbackArg* a4);
+extern "C" long long BSSimpleList_BSPointerHandle_TESObjectREFR_Remove(LN* head, unsigned int* pKey, long long (*callback)(LN*, void*), Opaque_14017f180_callbackArg* callbackArg);
 extern "C" void ExtraDataList_RemoveExtra(char* self, void* a, bool b);  // 14017fa30
 namespace {
 struct TagScope_14016b900 {
@@ -474,7 +474,7 @@ struct ExtraLitWaterRefs : MMObj {
     }
     static void* operator new(size_t) { return MMAlloc(0x20); }
 };
-extern "C" unsigned* CreateRefHandle(unsigned* param_1, TESObjectREFR* param_2);  // 14017e640
+extern "C" unsigned* CreateRefHandle(unsigned* outHandle, TESObjectREFR* refr);  // 14017e640
 extern "C" void* Destructible_QDestructibleObjects(void);  // 1401d6d50
 extern "C" bool NiTMapBase_RemoveAt(long long* self, int* key);  // 1401d6fb0
 extern "C" int DAT_14219e55c;
@@ -612,7 +612,7 @@ static_assert(sizeof(Struct_1402e1700_out) == 0x28, "Struct_1402e1700_out layout
 }
 extern "C" void bhkWorld_DoObjectRec(NiNode* node, long long ctx, void* visit);  // 14104d720
 extern "C" void* Actor_GetCharController(void*);  // 140675310
-extern "C" void TESObjectREFR_GatherHavokSaveDataForCollisionObject(char* a1, char* a2);  // 1402e2150
+extern "C" void TESObjectREFR_GatherHavokSaveDataForCollisionObject(char* self, char* a2);  // 1402e2150
 struct Ctx {
     char pad[8];
     char one;
@@ -646,8 +646,8 @@ extern "C" bool ExtraDismemberedLimbs_Dismembered(void* a, int b);  // 140180680
 extern "C" void** BSAutoLock_BSSpinLock_ctor(void** guard, volatile unsigned long* lock);  // 140199fa0
 extern "C" void TESObjectREFR_GatherHavokSaveData(TESObjectREFR* obj, unsigned char* out);  // 1402e1700
 extern "C" void TESObjectREFR_LoadHavokDataForCollisionObject(long long, long long);  // 1402e2520
-extern "C" unsigned long long AnimationSystemUtils_SyncFromTargetFunctor_call(unsigned char* param_1, long long* param_2);  // 1405492f0
-extern "C" unsigned long long RagdollSystemUtils_ResetRagdollFunctor_call(unsigned char* param_1, long long* param_2);  // 140556080
+extern "C" unsigned long long AnimationSystemUtils_SyncFromTargetFunctor_call(unsigned char* self, long long* aspGraph);  // 1405492f0
+extern "C" unsigned long long RagdollSystemUtils_ResetRagdollFunctor_call(unsigned char* self, long long* aspGraph);  // 140556080
 extern "C" int RagdollSystemUtils_SetRagdollGraphSyncFunctor_call(unsigned char* self, void*** pp);  // 1405561a0
 extern "C" void SaveGameWarning(const void* a, ...);  // 140614100
 extern "C" void BGSLoadGameBuffer_LoadDataEndian(BGSLoadGameBuffer* s, void* dst, unsigned n, unsigned r9);  // 140637e70
@@ -815,7 +815,7 @@ struct Point2D {
     float y;
 };
 extern "C" void* BGSLocalizedString_ctor_0d060(long long* out, const char* name);  // 14020d060
-extern "C" char** TESWorldSpace_GetMapNameForLocation(TESWorldSpace* a1, float* a2, Point2D pt);  // 14030e510
+extern "C" char** TESWorldSpace_GetMapNameForLocation(TESWorldSpace* a1, float* pos, Point2D pt);  // 14030e510
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c

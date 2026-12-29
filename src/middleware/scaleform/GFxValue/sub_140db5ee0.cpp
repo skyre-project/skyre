@@ -22,20 +22,20 @@ extern "C" char DAT_141a33d78[];
 extern "C" char DAT_141a33e20[];
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" GASObject* sub_140db5ee0(GASObject* a1, char flags) {
-    a1->__vftable = GASPrototype_GASBooleanObject_GASEnvironment_vftable;
-    a1->objectInterfaceVtable = GASPrototype_GASBooleanObject_GASEnvironment_vftable_20;
-    void** v4 = (void**)a1 + 0xE;
+extern "C" GASObject* sub_140db5ee0(GASObject* self /* src: GUESS (medium) */, char flags) {
+    self->__vftable = GASPrototype_GASBooleanObject_GASEnvironment_vftable;
+    self->objectInterfaceVtable = GASPrototype_GASBooleanObject_GASEnvironment_vftable_20;
+    void** v4 = (void**)self + 0xE;
     *v4 = GASPrototype_GASBooleanObject_GASEnvironment_vftable_70;
     GASPrototypeBase_dtor((Rec*)v4);
-    GASObject_dtor(a1);
+    GASObject_dtor(self);
     if (flags & 1) {
         if (!(flags & 4)) {
             GMemoryHeap* g = GMemory_pGlobalHeap;
-            g->vtbl->Free(g, a1);
-            return a1;
+            g->vtbl->Free(g, self);
+            return self;
         }
-        ((void (*)(void*, unsigned))crt_global_delete)(a1, 0xB0);
+        ((void (*)(void*, unsigned))crt_global_delete)(self, 0xB0);
     }
-    return a1;
+    return self;
 }

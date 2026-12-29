@@ -26,7 +26,7 @@ struct Struct_141355c10_owner {
 static_assert(sizeof(Struct_141355c10_owner) == 0x23030, "Struct_141355c10_owner layout");
 }
 
-extern "C" void FixedString_Append_28a50(char* a1, const char* a2);  // 141328a50
+extern "C" void FixedString_Append_28a50(char* self, const char* text);  // 141328a50
 
 extern "C" void sub_141355c10(Struct_141355c10_owner* owner /* src: GUESS (high) */, const char* message /* src: GUESS (high) */) {
     Struct_141355c10_text* text = &owner->state->text;

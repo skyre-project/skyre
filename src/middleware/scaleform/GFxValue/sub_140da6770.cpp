@@ -10,12 +10,12 @@
 
 extern "C" bool GASFnCall_CheckThisPtr(void** self, int id);  // 140d0c840
 extern "C" void GASFnCall_ThisPtrError(char* a, char* b, __int64 aw3, __int64 aw4);  // 140d0dd80
-extern "C" char* GASFnCall_Arg(char* a1, unsigned int a2);  // 140d0c7f0
-extern "C" char* GASValue_ToObject(char* a1, char* a2);  // 140d0e3b0
+extern "C" char* GASFnCall_Arg(char* self, unsigned int depth);  // 140d0c7f0
+extern "C" char* GASValue_ToObject(char* self, char* environment);  // 140d0e3b0
 extern "C" long long GASRectangleObject_SetProperties_a9970(char* a1, void** a2, char* a3);  // 140da9970
-extern "C" void GASRectangleObject_GetProperties_a8cf0(char* a1, char* a2, double* a3);  // 140da8cf0
-extern "C" void GFxObject_GetPointProperties_aefc0(char* a1, char* a2, double* a3);  // 140daefc0
-extern "C" void GASRectangleObject_SetProperties_a9780(char* a1, char* a2, double* a3);  // 140da9780
+extern "C" void GASRectangleObject_GetProperties_a8cf0(char* self, char* env, double* out);  // 140da8cf0
+extern "C" void GFxObject_GetPointProperties_aefc0(char* environment, char* a2, double* out);  // 140daefc0
+extern "C" void GASRectangleObject_SetProperties_a9780(char* self, char* environment, double* rect);  // 140da9780
 
 extern "C" char DAT_143276610[];
 

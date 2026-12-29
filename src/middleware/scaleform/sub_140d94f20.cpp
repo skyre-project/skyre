@@ -33,16 +33,17 @@ static_assert(sizeof(Struct_140d94f20_p) == 0x8, "Struct_140d94f20_p layout");
 extern "C" void GFxCharacter_GetWorldMatrix_35960(char* self, unsigned* out);  // 140d35960
 extern "C" void crt_security_check_cookie(unsigned long long cookie);  // 1415a89e0
 extern "C" void GFxMatrix2D_SetIdentity(float* out);  // 140d03aa0
-extern "C" void GMatrix2D_TransformByInverse(float* a1, float* a2, float* a3);  // 140d03ee0
+extern "C" void GMatrix2D_TransformByInverse(float* self, float* result, float* point);  // 140d03ee0
 extern "C" __int64 Scaleform_Render_Text_DocView_IsUrlAtPoint(void* a, float x, float y, __int64 d);  // 140e4f0b0: point in xmm1/xmm2
 
-extern "C" __int64 sub_140d94f20(GFxEditTextCharacter* self, unsigned a2, float* out /* src: GUESS (medium) */, GRange* range) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" __int64 sub_140d94f20(GFxEditTextCharacter* self, unsigned mouseIndex /* src: GUESS (low) */, float* out /* src: GUESS (medium) */, GRange* range) {
     float rootPoint[2];
     float localPoint[2];
-    float v16[6];
+    float matrix[6];
     unsigned long long unusedLow;
     void* unusedHigh;
-    unsigned idx = a2;
+    unsigned idx = mouseIndex;
     __int64 result = ((__int64 (*)(char*))((const GFxEditTextCharacter_vtbl*)self->__vftable)->GetMovieRoot)((char*)self);
     if (result) {
         Struct_140d94f20_p* p;
@@ -52,9 +53,9 @@ extern "C" __int64 sub_140d94f20(GFxEditTextCharacter* self, unsigned a2, float*
             p = (Struct_140d94f20_p*)ARRAY_ELEMENT(Struct_140d94f20_result_el, ((Struct_140d94f20_result_h*)result)->unk9C8, idx);
         rootPoint[0] = p->unk00;
         rootPoint[1] = p->unk04;
-        GFxMatrix2D_SetIdentity(v16);
-        GFxCharacter_GetWorldMatrix_35960((char*)self, (unsigned*)v16);
-        GMatrix2D_TransformByInverse(v16, localPoint, rootPoint);
+        GFxMatrix2D_SetIdentity(matrix);
+        GFxCharacter_GetWorldMatrix_35960((char*)self, (unsigned*)matrix);
+        GMatrix2D_TransformByInverse(matrix, localPoint, rootPoint);
         if (out) {
             out[0] = localPoint[0];
             out[1] = localPoint[1];

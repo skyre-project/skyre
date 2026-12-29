@@ -33,10 +33,10 @@ struct Struct_1401f9120_self {
 };
 static_assert(sizeof(Struct_1401f9120_self) == 0x30, "Struct_1401f9120_self layout");
 }
-extern "C" unsigned long long BSContainer_ClearHashMap(void* a1, unsigned char a2);  // 1401fc460
-extern "C" void sub_1401fd670(void* a1);
+extern "C" unsigned long long BSContainer_ClearHashMap(void* self, unsigned char freeArray);  // 1401fc460
+extern "C" void sub_1401fd670(void* self);
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-extern "C" void BSTScatterTableBase_unsigned_int_BGSConstructFormsMap_dtor(void* a1);  // 1401fd730
+extern "C" void BSTScatterTableBase_unsigned_int_BGSConstructFormsMap_dtor(void* self);  // 1401fd730
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 

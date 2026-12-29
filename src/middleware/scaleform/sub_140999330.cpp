@@ -74,9 +74,9 @@ extern "C" unsigned char DAT_143258d90;
 extern "C" char DAT_14369a810[];
 extern "C" int DAT_14369ac98;
 
-extern "C" void BGSInstancedQuestObjective_GetDisplayText(void* a1, void* a2);  // 140391bf0
-extern "C" unsigned char PlayerCharacter_GetQuestTargetArray(char* a1, unsigned long long* a2, unsigned long long* a3);  // 14074ae00
-extern "C" void** BSScrapMap_unsigned_int_unsigned_int_dtor(char* a1);  // 140995a50
+extern "C" void BGSInstancedQuestObjective_GetDisplayText(void* self, void* a2);  // 140391bf0
+extern "C" unsigned char PlayerCharacter_GetQuestTargetArray(char* self, unsigned long long* a2, unsigned long long* a3);  // 14074ae00
+extern "C" void** BSScrapMap_unsigned_int_unsigned_int_dtor(char* self);  // 140995a50
 extern "C" void MapMenu_UpdateTargets(void* a1, void* a2);  // 14099a810
 extern "C" void* MemoryManager_GetThreadScrapHeap_dd7e0(char* mgr, const char* name);  // 140cdd7e0
 extern "C" u64* ScrapHeap_Allocate(char* heap, u64 size, u64 align);  // 140cdf660

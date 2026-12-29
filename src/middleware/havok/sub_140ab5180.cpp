@@ -7,14 +7,15 @@
 
 extern "C" void hkVector4_setTransformedPos_a71c0(void* a, void* b, void* c);  // 140aa71c0
 
-extern "C" void* sub_140ab5180(hkLocalFrame* a1, clib::hkVector4f* position /* name src: FO4_PDB */) {
-    __m128 v6[4];
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_140ab5180(hkLocalFrame* localFrame /* src: GUESS (low) */, clib::hkVector4f* position /* name src: FO4_PDB */) {
+    __m128 mat[4];
     void* result;
-    ((void (*)(void*, void*))(*(hkLocalFrame_vtbl**)a1)->getLocalPosition)(a1, position);
-    result = a1->getParentFrame();
+    ((void (*)(void*, void*))(*(hkLocalFrame_vtbl**)localFrame)->getLocalPosition)(localFrame, position);
+    result = localFrame->getParentFrame();
     for (void* i = result; result; i = result) {
-        (*(void (**)(void*, __m128*))(*(char**)i + 0x18))(i, v6);
-        hkVector4_setTransformedPos_a71c0(position, v6, position);
+        (*(void (**)(void*, __m128*))(*(char**)i + 0x18))(i, mat);
+        hkVector4_setTransformedPos_a71c0(position, mat, position);
         result = (*(void* (**)(void*))(*(char**)i + 0x40))(i);
     }
     return result;

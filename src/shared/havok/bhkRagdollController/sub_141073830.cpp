@@ -17,8 +17,8 @@ static_assert(sizeof(Struct_141073830_unk40) == 0x34, "Struct_141073830_unk40 la
 // Opaque_141073830_entry: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141073830_entry;
 
-extern "C" void bhkRagdollController_SetKeyframedWithoutCollisions(void* a1);  // 1410735a0
-extern "C" void bhkRagdollController_SetDynamicWithoutCollisions(void* a1);  // 141073500
+extern "C" void bhkRagdollController_SetKeyframedWithoutCollisions(void* self);  // 1410735a0
+extern "C" void bhkRagdollController_SetDynamicWithoutCollisions(void* self);  // 141073500
 
 extern "C" void sub_141073830(bhkRagdollController* self /* src: GUESS (medium) */) {
     Struct_14106df60* owner = self->ragdollInstance;  // src: GUESS (medium)

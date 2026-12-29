@@ -3,11 +3,11 @@
 extern "C" char DAT_143356368[];
 extern "C" char DAT_143356370[];
 
-// Iterates 0x70-byte records in [a2,a3): if *rec non-null, calls release hook (if set) on it, then zeroes 3 qwords.
-extern "C" void* sub_141442b90(void* unusedArg /* src: GUESS (low) */, char* a2, char* a3) {
+// Iterates 0x70-byte records in [a2,last): if *rec non-null, calls release hook (if set) on it, then zeroes 3 qwords.
+extern "C" void* sub_141442b90(void* unusedArg /* src: GUESS (low) */, char* a2, char* last /* src: GUESS (medium) */) {
     void* result = 0;
     (void)unusedArg;
-    if (a2 == a3)
+    if (a2 == last)
         return result;
     try {
         char* v = a2;
@@ -24,7 +24,7 @@ extern "C" void* sub_141442b90(void* unusedArg /* src: GUESS (low) */, char* a2,
                 e[2] = 0;
             }
             v += 0x70;
-        } while (v != a3);
+        } while (v != last);
     } catch (...) {
         throw;
     }

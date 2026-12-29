@@ -32,8 +32,8 @@ extern "C" void* UI_element_ctor_e7a50(void* self, void* parent, unsigned arg3, 
 extern "C" void sub_1415ebed0(char* self, char* fn);
 extern "C" void UIFrame_InitLayout(UI_element* self, u32 mode);  // 1415ec240
 extern "C" char* UI_image_ctor(char* self, void* a2);  // 1415f5e30
-extern "C" __int64 SideBar_AdvanceSelection(__int64 a1);  // 1415fbca0
-extern "C" __int64 SideBar_MoveToPrevEnabledItem(__int64 a1);  // 1415fbe70
+extern "C" __int64 SideBar_AdvanceSelection(__int64 self);  // 1415fbca0
+extern "C" __int64 SideBar_MoveToPrevEnabledItem(__int64 self);  // 1415fbe70
 
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;

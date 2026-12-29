@@ -4,9 +4,9 @@
 extern "C" void Json_StyledWriter_dtor_7cb00(void* p);  // 140a7cb00
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" void* sub_140a7e410(Json__StyledWriter* self, char a2) {
+extern "C" void* sub_140a7e410(Json__StyledWriter* self, char flags /* src: GUESS (medium) */) {
     Json_StyledWriter_dtor_7cb00(self);
-    if ((a2 & 1) != 0)
+    if ((flags & 1) != 0)
         ((void (*)(void*, unsigned int))operator_delete_sized)(self, 0x70);
     return self;
 }

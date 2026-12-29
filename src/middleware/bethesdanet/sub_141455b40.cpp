@@ -9,10 +9,10 @@ extern "C" void std_Destroy_range_0x70_50310(char* a, char* b, char* c);  // 141
 extern "C" void* (*DAT_143356368)(long long);
 extern "C" void (*DAT_143356370)(void*);
 
-extern "C" char* sub_141455b40(long long* a1, long long a2) {
+extern "C" char* sub_141455b40(long long* a1, long long capacity /* src: GUESS (low) */) {
     long long usedCount = (a1[1] - a1[0]) / 0x70;
-    long long byteCount = 0x70 * a2;
-    char* v5 = (char*)g_bnet_ModDetails_dtor_pItem(0x70 * a2);
+    long long byteCount = 0x70 * capacity;
+    char* v5 = (char*)g_bnet_ModDetails_dtor_pItem(0x70 * capacity);
     try {
         std_Uninitialized_move_0x70((char*)a1[0], (char*)a1[1], v5, a1);
     } catch (...) {

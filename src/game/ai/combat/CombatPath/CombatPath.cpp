@@ -406,11 +406,11 @@ static_assert(sizeof(Struct_1408d9950_params) == 0x28, "Struct_1408d9950_params 
 }
 extern "C" void BGSLoadGameBuffer_LoadDataEndian(BGSLoadGameBuffer* s, void* dst, unsigned n);  // 140637e70
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
-extern "C" void CombatPath_dtor_d8c20(unsigned long long* p1, void* p2, void* p3, void* p4);  // 1408d8c20
+extern "C" void CombatPath_dtor_d8c20(unsigned long long* self, void* p2, void* p3, void* p4);  // 1408d8c20
 extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" void** ByteBuffer_ReserveAdvance(void** self, void** out, unsigned n);  // 14055f110
 extern "C" char BSTHashMap_Insert_644c0(void* a1, unsigned long long* a2, unsigned* a3);  // 1405644c0
-extern "C" char CombatTargetLocationSearchResult_GetResult(char* a1, char** a2);  // 14085a890
+extern "C" char CombatTargetLocationSearchResult_GetResult(char* self, char** outRef);  // 14085a890
 extern "C" bool CombatBehavior_CheckTargetChanged();  // 14086d700
 extern "C" void CombatBehaviorThread_Ascend(char* a);  // 140872fa0
 extern "C" void CombatBehaviorThread_SetStatus(char* a, char* b);  // 1408732d0
@@ -679,7 +679,7 @@ struct Struct_1408d96b0_state {
 };
 static_assert(sizeof(Struct_1408d96b0_state) == 0x100, "Struct_1408d96b0_state layout");
 }
-extern "C" void* MovementParameters_delete(void* a1, char a2);  // 1404726d0
+extern "C" void* MovementParameters_delete(void* self, char deleteFlags);  // 1404726d0
 extern "C" float Actor_GetNormalizedAngleAcceleration(Actor* actor);  // 140686220
 extern "C" char vtbl_1418cc528[];
 extern "C" float DAT_1420a3d30;
@@ -754,7 +754,7 @@ struct Struct_1408d9ca0_target {
 static_assert(sizeof(Struct_1408d9ca0_target) == 0x110, "Struct_1408d9ca0_target layout");
 }
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
-extern "C" bool CombatPathDestinationRef_UpdateRef(char* a1, char* a2);  // 1408dc040
+extern "C" bool CombatPathDestinationRef_UpdateRef(char* self, char* a2);  // 1408dc040
 // Opaque_1408dc4d0_gateObj: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1408dc4d0_gateObj;
 namespace {
@@ -861,7 +861,7 @@ struct Struct_1408d95e0_a2 {
     float unk08;  // 08
 };
 }
-extern "C" void CombatPath_SetNormalizedSpeed(void* a1, float a2);  // 1408d96b0
+extern "C" void CombatPath_SetNormalizedSpeed(void* self, float a2);  // 1408d96b0
 
 // sub_14085e100  name: CombatPath::~CombatPath  // src: COMMONLIB (vtable slot 0x0: ~CombatPath() override)
 // sub_14085e100: calls sub_1408d8c20(a1); if (deleteFlags & 1) sub_1415a743c(a1, 0x38); returns a1.

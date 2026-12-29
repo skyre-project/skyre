@@ -25,7 +25,7 @@ struct ArrData {
 
 extern "C" void* DAT_1420bce08;
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
-extern "C" long long hkaPose_setPoseLocalSpace(char* a1, char** a2);  // 140a9f120
+extern "C" long long hkaPose_setPoseLocalSpace(char* self, char** poseLocal);  // 140a9f120
 extern "C" long long hkaPose_setPoseModelSpace(char* self, void** a2);  // 140a9f180
 
 extern "C" void sub_140aa04d0(Struct_140a9f000* a1, int space /* name src: FO4_PDB */, long long skeleton /* name src: FO4_PDB */, void** pose /* name src: FO4_PDB */) {

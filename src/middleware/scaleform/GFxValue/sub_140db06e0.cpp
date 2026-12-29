@@ -36,7 +36,7 @@ extern "C" unsigned long long* GASStringManager_CreateConstStringNode(char* pool
 extern "C" void GASString_ResolveLowercase_Impl(void* self);  // 140d0aa20
 extern "C" void GASStringNode_ReleaseNode(void* o);  // 140d0a7e0
 extern "C" char* GASEnvironment_GetMovieRoot(char* a);  // 140d27d70
-extern "C" char* GASStageCtorFunction_CreateRectangleObject(char* a1, char* a2, float* a3);  // 140db0540
+extern "C" char* GASStageCtorFunction_CreateRectangleObject(char* a1, char* environment, float* a3);  // 140db0540
 extern "C" void GASValue_assign(void* dst, void* src);  // 140d0be80
 extern "C" void GASValue_dtor(void* a);  // 140d0be30
 extern "C" unsigned char GASObjectInterface_GetMember(char* a1, char* a2, void* a3, void* a4);  // 140d12890
@@ -67,21 +67,21 @@ __forceinline bool nameIs(char* self, const char* s, unsigned long long len, cha
 }
 }
 
-extern "C" unsigned char sub_140db06e0(GASStageCtorFunction* a1, GASEnvironment* a2, char** a3, GASValue* a4) {
+extern "C" unsigned char sub_140db06e0(GASStageCtorFunction* a1, GASEnvironment* environment /* src: GUESS (medium) */, char** a3, GASValue* dst /* src: GUESS (medium) */) {
     float rect[4];
     unsigned char tmp[0x20];
-    Struct_140db06e0_ctx* ctx = (Struct_140db06e0_ctx*)(*(int64_t*)&a2->StringContext_pContext);
+    Struct_140db06e0_ctx* ctx = (Struct_140db06e0_ctx*)(*(int64_t*)&environment->StringContext_pContext);
     if (ctx->unk558 == 1) {
-        if (nameIs((char*)a2, "visibleRect", 0xb, a3)) {
-            char* o = GASEnvironment_GetMovieRoot((char*)a2);
+        if (nameIs((char*)environment, "visibleRect", 0xb, a3)) {
+            char* o = GASEnvironment_GetMovieRoot((char*)environment);
             (*(void (**)(char*, void*))(*(char***)o + 0xf8 / 8))(o, rect);
             goto build;
         }
-        if (nameIs((char*)a2, "safeRect", 8, a3)) {
-            char* o = GASEnvironment_GetMovieRoot((char*)a2);
+        if (nameIs((char*)environment, "safeRect", 8, a3)) {
+            char* o = GASEnvironment_GetMovieRoot((char*)environment);
             (*(void (**)(char*, void*))(*(char***)o + 0x110 / 8))(o, rect);
             if (rect[0] >= rect[2] || rect[1] >= rect[3]) {
-                char* o2 = GASEnvironment_GetMovieRoot((char*)a2);
+                char* o2 = GASEnvironment_GetMovieRoot((char*)environment);
                 const float* r = (*(const float* (**)(char*, void*))(*(char***)o2 + 0xf8 / 8))(o2, tmp);
                 rect[0] = r[0];
                 rect[1] = r[1];
@@ -90,17 +90,17 @@ extern "C" unsigned char sub_140db06e0(GASStageCtorFunction* a1, GASEnvironment*
             }
             goto build;
         }
-        if (nameIs((char*)a2, "originalRect", 0xc, a3)) {
-            char* o = GASEnvironment_GetMovieRoot((char*)a2);
+        if (nameIs((char*)environment, "originalRect", 0xc, a3)) {
+            char* o = GASEnvironment_GetMovieRoot((char*)environment);
             char* o2 = (*(char* (**)(char*))(*(char***)o + 8 / 8))(o);
             (*(void (**)(char*, void*))(*(char***)o2 + 0x50 / 8))(o2, rect);
             goto build;
         }
     }
-    return GASObjectInterface_GetMember((char*)a1, (char*)a2, a3, a4);
+    return GASObjectInterface_GetMember((char*)a1, (char*)environment, a3, dst);
 build:
-    char* v = GASStageCtorFunction_CreateRectangleObject((char*)tmp, (char*)a2, rect);
-    GASValue_assign(a4, v);
+    char* v = GASStageCtorFunction_CreateRectangleObject((char*)tmp, (char*)environment, rect);
+    GASValue_assign(dst, v);
     GASValue_dtor(tmp);
     return 1;
 }

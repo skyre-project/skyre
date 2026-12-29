@@ -58,7 +58,7 @@ extern "C" double G_strtod(char* String, char** EndPtr);  // 140cfc330
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" long long* GASValue_ToStringImpl(char* v, long long* out, long long ctx, int base, char noMeta);  // 140d0ead0
 extern "C" void GFxTextFormat_SetEnabled(char* self, unsigned char v);  // 140e00240
-extern "C" char* GFxTextFormat_SetFontList_003e0(char* a1, const char* a2, unsigned long long a3);  // 140e003e0
+extern "C" char* GFxTextFormat_SetFontList_003e0(char* self, const char* names, unsigned long long length);  // 140e003e0
 extern "C" void GFxTextFormat_SetItalic(char* self, unsigned char v);  // 140e00740
 extern "C" void GFxTextFormat_SetKerning(char* self, unsigned char v);  // 140e007d0
 extern "C" void GFxTextFormat_SetUnderline(char* self, unsigned char v);  // 140e00970

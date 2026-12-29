@@ -18,7 +18,7 @@ static_assert(sizeof(Struct_1406629f0_guardObj) == 0x8, "Struct_1406629f0_guardO
 }
 
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
-extern "C" long long BSTArray_PushBack_qword(void* a1, void* a2);  // 1406621b0
+extern "C" long long BSTArray_PushBack_qword(void* array, void* value);  // 1406621b0
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 
 // locals: src: GUESS (confidence: medium) (named from their use)

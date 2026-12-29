@@ -49,13 +49,13 @@ struct Struct_140dcaa70_a3 {
 };
 static_assert(sizeof(Struct_140dcaa70_a3) == 0x3C, "Struct_140dcaa70_a3 layout");
 }
-extern "C" void* GFxTextFormat_assign(void* a1, void* a2);  // 140d8e400
-extern "C" void* GASValue_ctor_0b700(void* p1, void* p2);  // 140d0b700
+extern "C" void* GFxTextFormat_assign(void* self, void* src);  // 140d8e400
+extern "C" void* GASValue_ctor_0b700(void* dst, void* src);  // 140d0b700
 extern "C" unsigned long long* GASStringManager_CreateConstStringNode(char* pool, const char* str, unsigned long long len, unsigned flags);  // 140d09b20
 extern "C" void GASStringNode_ReleaseNode(void* o);  // 140d0a7e0
 extern "C" void GASValue_dtor(void* a);  // 140d0be30
 extern "C" char* GFxTextFormat_GetFontList(char* self);  // 140dfebb0
-extern "C" void** GASStringManager_CreateStringNode_0a130(long long p1, char* p2, unsigned long long p3);  // 140d0a130
+extern "C" void** GASStringManager_CreateStringNode_0a130(long long self, char* str, unsigned long long len);  // 140d0a130
 extern "C" unsigned long long GString_GetLength(unsigned long long* p);  // 140cfeb40
 
 namespace {
@@ -138,60 +138,60 @@ __forceinline void strProp(char* a1, long long* a2, bool present, unsigned long 
 }
 }
 
-extern "C" void sub_140dcaa70(GASTextFormatObject* a1, GASStringContext* a2, GFxTextFormatRecord* a3) {
+extern "C" void sub_140dcaa70(GASTextFormatObject* a1, GASStringContext* strings /* src: GUESS (low) */, GFxTextFormatRecord* src /* src: GUESS (medium) */) {
     unsigned flagsDw = 0;
     Val v73;
-    GFxTextFormat_assign(&a1->TextFormat_RefCount, a3);
-    unsigned char f42 = *(unsigned char*)&a3->unk42;
+    GFxTextFormat_assign(&a1->TextFormat_RefCount, src);
+    unsigned char f42 = *(unsigned char*)&src->unk42;
     v73.type = 1;
 
-    boolProp((char*)a1, (long long*)a2, (char*)a3, (f42 >> 4) & 1, a3->unk40 & 1, "bold", 4, &v73, &flagsDw);
-    boolProp((char*)a1, (long long*)a2, (char*)a3, (*(unsigned char*)&a3->unk42 >> 5) & 1, (a3->unk40 >> 1) & 1, "italic",
+    boolProp((char*)a1, (long long*)strings, (char*)src, (f42 >> 4) & 1, src->unk40 & 1, "bold", 4, &v73, &flagsDw);
+    boolProp((char*)a1, (long long*)strings, (char*)src, (*(unsigned char*)&src->unk42 >> 5) & 1, (src->unk40 >> 1) & 1, "italic",
              6, &v73, &flagsDw);
-    boolProp((char*)a1, (long long*)a2, (char*)a3, (*(unsigned char*)&a3->unk42 & 0x40) != 0, (a3->unk40 & 4) != 0,
+    boolProp((char*)a1, (long long*)strings, (char*)src, (*(unsigned char*)&src->unk42 & 0x40) != 0, (src->unk40 & 4) != 0,
              "underline", 9, &v73, &flagsDw);
     {
-        bool present = (*(unsigned char*)&a3->unk42 & 8) != 0;
+        bool present = (*(unsigned char*)&src->unk42 & 8) != 0;
         double v = 0;
         if (present)
-            v = (float)(int)a3->unk3E / 20.0f;
-        numProp((char*)a1, (long long*)a2, present, v, "size", 4, &v73, &flagsDw);
+            v = (float)(int)src->unk3E / 20.0f;
+        numProp((char*)a1, (long long*)strings, present, v, "size", 4, &v73, &flagsDw);
     }
     {
-        bool present = (*(unsigned char*)&a3->unk42 & 4) != 0;
+        bool present = (*(unsigned char*)&src->unk42 & 4) != 0;
         unsigned long long tagged = 0;
         if (present)
-            tagged = *(unsigned long long*)GFxTextFormat_GetFontList((char*)a3);
-        strProp((char*)a1, (long long*)a2, present, &tagged, "font", 4, &v73, &flagsDw);
+            tagged = *(unsigned long long*)GFxTextFormat_GetFontList((char*)src);
+        strProp((char*)a1, (long long*)strings, present, &tagged, "font", 4, &v73, &flagsDw);
     }
     {
-        bool present = (*(unsigned char*)&a3->unk42 & 1) != 0;
+        bool present = (*(unsigned char*)&src->unk42 & 1) != 0;
         double v = 0;
         if (present)
-            v = (double)(long long)(unsigned long long)(a3->unk38 & 0xffffff);
-        numProp((char*)a1, (long long*)a2, present, v, "color", 5, &v73, &flagsDw);
+            v = (double)(long long)(unsigned long long)(src->unk38 & 0xffffff);
+        numProp((char*)a1, (long long*)strings, present, v, "color", 5, &v73, &flagsDw);
     }
     {
-        bool present = (*(unsigned char*)&a3->unk42 & 2) != 0;
+        bool present = (*(unsigned char*)&src->unk42 & 2) != 0;
         double v = 0;
         if (present)
-            v = (float)(int)(short)a3->unk3C / 20.0f;
-        numProp((char*)a1, (long long*)a2, present, v, "letterSpacing", 0xd, &v73, &flagsDw);
+            v = (float)(int)(short)src->unk3C / 20.0f;
+        numProp((char*)a1, (long long*)strings, present, v, "letterSpacing", 0xd, &v73, &flagsDw);
     }
     {
-        bool present = *(char*)&a3->unk42 < 0;
-        boolProp((char*)a1, (long long*)a2, (char*)a3, present, (a3->unk40 & 8) != 0, "kerning", 7, &v73, &flagsDw);
+        bool present = *(char*)&src->unk42 < 0;
+        boolProp((char*)a1, (long long*)strings, (char*)src, present, (src->unk40 & 8) != 0, "kerning", 7, &v73, &flagsDw);
     }
     {
-        bool present = (a3->unk42 & 0x100) != 0 && GString_GetLength(&a3->unk18);
-        strProp((char*)a1, (long long*)a2, present, &a3->unk18, "url", 3, &v73, &flagsDw);
+        bool present = (src->unk42 & 0x100) != 0 && GString_GetLength(&src->unk18);
+        strProp((char*)a1, (long long*)strings, present, &src->unk18, "url", 3, &v73, &flagsDw);
     }
-    if ((*(unsigned char*)&a2->pContext->GFxExtensions) == 1) {
-        bool present = (*(unsigned char*)&a3->unk42 & 1) != 0;
+    if ((*(unsigned char*)&strings->pContext->GFxExtensions) == 1) {
+        bool present = (*(unsigned char*)&src->unk42 & 1) != 0;
         double v = 0;
         if (present)
-            v = (double)((Struct_140dcaa70_a3*)a3)->unk3B * 100.0 / 255.0;
-        numProp((char*)a1, (long long*)a2, present, v, "alpha", 5, &v73, &flagsDw);
+            v = (double)((Struct_140dcaa70_a3*)src)->unk3B * 100.0 / 255.0;
+        numProp((char*)a1, (long long*)strings, present, v, "alpha", 5, &v73, &flagsDw);
     }
     GASValue_dtor(&v73);
 }

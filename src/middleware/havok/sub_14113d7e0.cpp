@@ -62,8 +62,8 @@ __forceinline void PushNode(ArrData& arr, Node* n) {
 
 }  // namespace
 
-extern "C" void sub_14113d7e0(Struct_14113d7e0_a1* a1, __m128* a2, Visitor* a3) {
-    Node* root = (Node*)a1->unk10;
+extern "C" void sub_14113d7e0(Struct_14113d7e0_a1* tree /* src: GUESS (low) */, __m128* point /* src: GUESS (low) */, Visitor* visitor /* src: GUESS (low) */) {
+    Node* root = (Node*)tree->unk10;
     if (!root) {
         return;
     }
@@ -75,7 +75,7 @@ extern "C" void sub_14113d7e0(Struct_14113d7e0_a1* a1, __m128* a2, Visitor* a3) 
     stack.capacityAndFlags = 0x80000080u;
 
     if (root->flags < 0) {
-        (*(float(__fastcall**)(Visitor*, Node*))(a3->vtbl)->unk08)(a3, root);
+        (*(float(__fastcall**)(Visitor*, Node*))(visitor->vtbl)->unk08)(visitor, root);
     } else {
         stack.storage[0] = root;
         stack.size = 1;
@@ -87,16 +87,16 @@ extern "C" void sub_14113d7e0(Struct_14113d7e0_a1* a1, __m128* a2, Visitor* a3) 
             stack.size = count;
 
             if (cur->flags < 0) {
-                maxDist = (*(float(__fastcall**)(Visitor*, Node*))(a3->vtbl)->unk08)(a3, cur);
+                maxDist = (*(float(__fastcall**)(Visitor*, Node*))(visitor->vtbl)->unk08)(visitor, cur);
                 if (maxDist == 0.0f) {
                     break;
                 }
                 count = stack.size;
             } else {
-                Node* left = (Node*)hkAabbTreeNodeManager_getNode((char*)&a1->unk20, (char*)(uintptr_t)cur->left);
-                Node* right = (Node*)hkAabbTreeNodeManager_getNode((char*)&a1->unk20, (char*)(uintptr_t)cur->right);
+                Node* left = (Node*)hkAabbTreeNodeManager_getNode((char*)&tree->unk20, (char*)(uintptr_t)cur->left);
+                Node* right = (Node*)hkAabbTreeNodeManager_getNode((char*)&tree->unk20, (char*)(uintptr_t)cur->right);
 
-                __m128 pt = *a2;
+                __m128 pt = *point;
                 __m128 lmin = left->minv;
                 __m128 lmax = left->maxv;
                 __m128 rmin = right->minv;

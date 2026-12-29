@@ -124,15 +124,15 @@ extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* 
 extern "C" unsigned* TESObjectREFR_GetWorldLocation(char* self, unsigned* out);  // 1402f0b70
 extern "C" float Actor_GetBoundRadius(void* self);  // 140685900
 extern "C" bool PlayerCharacter_IsValidMountLandingSpot(char* self, char* ref, float* pos);  // 14075d8a0
-extern "C" void CombatBehaviorAccessors_Fail(char* a1, CombatBehaviorThread* a2);  // 1408728f0
+extern "C" void CombatBehaviorAccessors_Fail(char* unusedArg, CombatBehaviorThread* a2);  // 1408728f0
 extern "C" void CombatBehaviorThread_Ascend(char* a);  // 140872fa0
 extern "C" void CombatBehaviorThread_SetStatus(char* a, char* b);  // 1408732d0
 extern "C" void BSTSmallArray_Push_aec00(void* a1, void* a2);  // 1408aec00
-extern "C" void ProcessLists_CollectRefsAboveBoundRadius(void* a1, void* a2);  // 1408aef80
-extern "C" char* CombatDisableActionController_ctor(char* a1, char* a2);  // 1408bcb50
+extern "C" void ProcessLists_CollectRefsAboveBoundRadius(void* self, void* a2);  // 1408aef80
+extern "C" char* CombatDisableActionController_ctor(char* self, char* target);  // 1408bcb50
 extern "C" void CombatPath_Start(long long* p);  // 1408d9000
-extern "C" long long CombatPath_AddPathRecord(char* a1, unsigned* a2);  // 1408d9320
-extern "C" void* CombatPathUtilities_CreateLandingPath(void* a1, float* a2, float a3, float a4, int a5, int a6);  // 1408eda70
+extern "C" long long CombatPath_AddPathRecord(char* self, unsigned* record);  // 1408d9320
+extern "C" void* CombatPathUtilities_CreateLandingPath(void* self, float* pos, float a3, float a4, int a5, int a6);  // 1408eda70
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0

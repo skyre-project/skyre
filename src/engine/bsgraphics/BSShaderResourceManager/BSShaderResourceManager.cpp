@@ -36,8 +36,8 @@ extern "C" int DAT_14369ac98;
 extern "C" void CopyStridedFloats(unsigned int* dst, unsigned int s2, const unsigned int* src, unsigned int s4, unsigned int count, const unsigned short* idx);  // 1410193c0
 extern "C" __int64 BSGraphics_CreateLines(int, __int64, unsigned int, __int64, __int64, __int64, __int64, __int64, __int64, __int64, __int64, Opaque_1410184e0_a12*, __int64, __int64, __int64);
 extern "C" __int64 BSGraphics_CreateVertexBuffer(unsigned int, int, __int64, unsigned int, unsigned __int64, __int64, __int64, __int64, __int64, __int64, __int64, __int64, void*, __int64, __int64, __int64);  // 1410187b0
-extern "C" long long* BSResourceNiBinaryStream_ctor_012f0(long long* param_1, long long* param_2, char param_3, char param_4);  // 140f012f0
-extern "C" void BSResourceNiBinaryStream_dtor_014c0(long long* param_1);  // 140f014c0
+extern "C" long long* BSResourceNiBinaryStream_ctor_012f0(long long* self, long long* stream, char writeMode, char buffered);  // 140f012f0
+extern "C" void BSResourceNiBinaryStream_dtor_014c0(long long* self);  // 140f014c0
 extern "C" long long sub_14100dcc0(void* flt, void* buf, unsigned char flag, void* p);
 extern "C" char DAT_143331f40[];
 namespace {
@@ -70,7 +70,7 @@ struct Struct_141582730_v4 {
 };
 static_assert(sizeof(Struct_141582730_v4) == 0x18, "Struct_141582730_v4 layout");
 }
-extern "C" long long sub_14100f230(void* a1, void* a2, int* a3, int* a4);
+extern "C" long long sub_14100f230(void* a1, void* a2, int* outA, int* outB);
 
 // sub_141582090  name: BSShaderResourceManager::CreateTriShape  // src: FO4_PDB (by vtable slot, confidence: medium: slot 0x1 of IRendererResourceManager; the renderer resource manager has 40 slots in FO4 and here; the body makes the shape's buffers)
 // Forwarding wrapper: calls sub_141017bb0 with 15 args (a5 at slot 5, a6 at slot 10, nullptr at slot 12).

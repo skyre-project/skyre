@@ -12,7 +12,7 @@ struct Struct_1414658b0_a1 {
 static_assert(sizeof(Struct_1414658b0_a1) == 0x10, "Struct_1414658b0_a1 layout");
 }
 
-extern "C" void* bnet_std_Functional_ctor_5d900(void* out, void* in, void* a3, unsigned long long a4);  // 14145d900
+extern "C" void* bnet_std_Functional_ctor_5d900(void* out, void* in, void* buffer, unsigned long long room);  // 14145d900
 
 namespace {
 struct CleanupTmp {
@@ -24,10 +24,10 @@ struct CleanupTmp {
 };
 }
 
-extern "C" void* sub_1414658b0(Struct_1414658b0_a1* self /* src: GUESS (medium) */, void* a2, void* a3, unsigned long long a4) {
+extern "C" void* sub_1414658b0(Struct_1414658b0_a1* self /* src: GUESS (medium) */, void* a2, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     CleanupTmp t;
     void* unk08 = self->unk08;
-    long long* r = (long long*)bnet_std_Functional_ctor_5d900(&t, &unk08, a3, a4);
+    long long* r = (long long*)bnet_std_Functional_ctor_5d900(&t, &unk08, buffer, room);
     *(long long*)a2 = r[0];
     *((long long*)a2 + 1) = r[1];
     r[0] = 0;

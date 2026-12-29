@@ -126,18 +126,18 @@ extern "C" void BGSEntryPoint_HandleEntryPoint(int id_, Obj* obj, ...);  // 1403
 extern "C" void Barter_ComputeSpeechMultipliers(float val, float* buyMult, float* sellMult);  // 140420be0
 extern "C" float ActorValueOwner_GetClampedActorValue(char* self, int idx);  // 140447180
 extern "C" void* GFxValue_ctor_75550(char* self);  // 140575550
-extern "C" unsigned GFxValue_Release(char* a1);  // 140575960
-extern "C" long long BarterMenu_SetCategoriesList(IMenu* a1);  // 140901d20
+extern "C" unsigned GFxValue_Release(char* self);  // 140575960
+extern "C" long long BarterMenu_SetCategoriesList(IMenu* self);  // 140901d20
 extern "C" void BarterMenu_UpdateList(char* a1);  // 140902270
-extern "C" void ItemList_ClearItems(char* a1);  // 140904f70
+extern "C" void ItemList_ClearItems(char* self);  // 140904f70
 extern "C" void SendHUDMessage_PopHUDMode(char* a);  // 1409350a0
-extern "C" bool Inventory3DManager_ToggleItemZoom(char* a1);  // 14093e2a0
-extern "C" unsigned char ItemMenu_InvokeSelectCategory(char* a1, double a2);  // 140942370
-extern "C" double GetItemCategoryIndex(char* a1);  // 140942450
-extern "C" void* ItemCard_ctor(char* a1, void** a2);  // 140947110
-extern "C" void* PlayerInfoUpdater_ctor(MenuItemEntry* a1, void** a2);  // 140966cc0
+extern "C" bool Inventory3DManager_ToggleItemZoom(char* self);  // 14093e2a0
+extern "C" unsigned char ItemMenu_InvokeSelectCategory(char* a1, double category);  // 140942370
+extern "C" double GetItemCategoryIndex(char* filterName);  // 140942450
+extern "C" void* ItemCard_ctor(char* outRec, void** srcRef);  // 140947110
+extern "C" void* PlayerInfoUpdater_ctor(MenuItemEntry* self, void** a2);  // 140966cc0
 extern "C" void TutorialMenu_OpenTutorialMenu(int param_1);  // 140987240
-extern "C" void Menu_SendUserEvent(void* a1, unsigned char a2);  // 14098e7b0
+extern "C" void Menu_SendUserEvent(void* a1, unsigned char flag);  // 14098e7b0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" bool BSTArrayBase_InsertUninitialized(unsigned* count, void** alloc, char* data, unsigned cap, unsigned index, int elem);  // 140ce0ab0
 extern "C" long RefCountImpl_AddRef(char* self);  // 140cf31e0
@@ -247,16 +247,16 @@ __forceinline void* MMAlloc(size_t sz) {
 }
 
 }
-extern "C" void BarterMenu_UpdateItem3D(void* a1);  // 140901360
-extern "C" void BarterMenu_RequestItemCardInfo(char* a1);  // 1409013c0
+extern "C" void BarterMenu_UpdateItem3D(void* self);  // 140901360
+extern "C" void BarterMenu_RequestItemCardInfo(char* self);  // 1409013c0
 extern "C" void UIMessageQueue_AddMessage_On_014b0();  // 1409014b0
-extern "C" void BarterMenu_ItemSelect(void* a1);  // 1409014e0
-extern "C" void BarterMenu_GetRawDealWarningString(void* a1);  // 140901840
-extern "C" void BarterMenu_ZoomItemModel(void* a1);  // 140901a30
-extern "C" long long BarterMenu_QuantitySliderOpen(char* a1);  // 140901c20
+extern "C" void BarterMenu_ItemSelect(void* self);  // 1409014e0
+extern "C" void BarterMenu_GetRawDealWarningString(void* self);  // 140901840
+extern "C" void BarterMenu_ZoomItemModel(void* self);  // 140901a30
+extern "C" long long BarterMenu_QuantitySliderOpen(char* self);  // 140901c20
 extern "C" void MenuConfirm_SetTrue();  // 140905d10
 extern "C" void MenuConfirm_SetFalse();  // 140905d20
-extern "C" void PlayMenuAcceptSound(void* a1);  // 140991e00
+extern "C" void PlayMenuAcceptSound(void* self);  // 140991e00
 extern "C" void** GString_ctor_fc860(void** out, const char* str);  // 140cfc860
 extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" char str_14184ce08[];
@@ -297,11 +297,11 @@ extern "C" char* DAT_14219e5c0;
 namespace {
 struct Provider_140901f10;
 }
-extern "C" int InventoryChanges_GetGoldAmount(char* a1);  // 140239b70
+extern "C" int InventoryChanges_GetGoldAmount(char* self);  // 140239b70
 extern "C" const char* TESNPC_GetShortName(char* self);  // 1403bf1a0
 extern "C" long long* GFxValue_assign(long long* a, long long* b);  // 1405759c0
-extern "C" int TESObjectREFR_GetGoldAmount(char* p1);  // 14068be50
-extern "C" void InventoryMenu_PopulatePlayerStats(char* a1);  // 140966d10
+extern "C" int TESObjectREFR_GetGoldAmount(char* self);  // 14068be50
+extern "C" void InventoryMenu_PopulatePlayerStats(char* gfxObj);  // 140966d10
 extern "C" char vtbl_14196f5f0[];
 namespace {
 
@@ -546,7 +546,7 @@ static_assert(sizeof(Struct_140901840_a1) == 0x38, "Struct_140901840_a1 layout")
 }
 struct MemoryManager;
 extern "C" int FormatString_27190(void* a, const char* fmt, ...);  // 140127190
-extern "C" long long FxDelegateArgs_Respond(FxDelegateArgs* a1, void* a2);  // 14117a8a0
+extern "C" long long FxDelegateArgs_Respond(FxDelegateArgs* self, void* fxResponseArgs);  // 14117a8a0
 extern "C" void* vtbl_14196f5d8;
 extern "C" const char* DAT_1420aea98;
 namespace {

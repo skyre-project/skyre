@@ -8,7 +8,7 @@ struct AlchemyItem;
 struct BGSSaveLoadGame;
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" bool TESForm_IsCreated(char* self);  // 1401e6010
-extern "C" void BGSCreatedObjectManager_DecrementRef(void* param_1, AlchemyItem* param_2);  // 14063f650
+extern "C" void BGSCreatedObjectManager_DecrementRef(void* owner, AlchemyItem* form);  // 14063f650
 extern "C" char DAT_1417e9fb8[];
 extern "C" char DAT_1417e5f20[];
 extern "C" long long DAT_14219e588;

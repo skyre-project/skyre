@@ -30,8 +30,8 @@ extern "C" char vtbl_141a739d8[];
 extern "C" char DAT_14331d828[];
 extern "C" char DAT_14331dd58[];
 extern "C" void NiObjectNET_SetName(char* a, void* b);  // 140eeac80
-extern "C" void NiTimeController_SetTarget(char* a1, NiObjectNET* a2);  // 140ef8370
-extern "C" long long sub_141007a20(NiObject* a1, char a2);
+extern "C" void NiTimeController_SetTarget(char* self, NiObjectNET* target);  // 140ef8370
+extern "C" long long sub_141007a20(NiObject* self, char value);
 namespace {
 
 struct RefObj {

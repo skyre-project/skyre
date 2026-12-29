@@ -94,10 +94,10 @@ static_assert(sizeof(Struct_14061a8f0_resultSlot) == 0x10, "Struct_14061a8f0_res
 }
 
 extern "C" void crt_memcpy_s_0c240(void* dst, size_t dstSize, const void* src, size_t count);  // 14010c240
-extern "C" unsigned long long sub_14061b270(unsigned long long* a1, unsigned long long* a2, unsigned int a3);
-extern "C" void BSTBTreePolicy_CopyEntries(__int64 a1, unsigned int a2, __int64 a3, unsigned int a4, unsigned int a5);  // 14061b2e0
-extern "C" char* BSTBTreePolicy_NewNode_1b380(char* a1);  // 14061b380
-extern "C" void sub_14061b730(char* a1, unsigned int a2, unsigned int a3);
+extern "C" unsigned long long sub_14061b270(unsigned long long* dst, unsigned long long* a2, unsigned int index);
+extern "C" void BSTBTreePolicy_CopyEntries(__int64 dstBase, unsigned int dstIndex, __int64 srcBase, unsigned int srcIndex, unsigned int count);  // 14061b2e0
+extern "C" char* BSTBTreePolicy_NewNode_1b380(char* self);  // 14061b380
+extern "C" void sub_14061b730(char* base, unsigned int first, unsigned int last);
 
 namespace {
 struct SplitEntry {

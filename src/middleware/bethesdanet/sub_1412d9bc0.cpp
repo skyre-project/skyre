@@ -16,9 +16,9 @@ static_assert(sizeof(Struct_1412d9bc0_v7) == 0xC, "Struct_1412d9bc0_v7 layout");
 
 typedef void* (*AllocFn)(unsigned int);
 extern "C" AllocFn DAT_143356368;
-extern "C" __int64 bnet_ReviewContentRequest_ctor(void* self, void* pair, __int64 a2, __int64 a3);  // 14136bbb0
+extern "C" __int64 bnet_ReviewContentRequest_ctor(void* self, void* pair, __int64 contentId, __int64 callback);  // 14136bbb0
 
-extern "C" __int64 sub_1412d9bc0(__int64* a1, __int64 a2, __int64 a3) {
+extern "C" __int64 sub_1412d9bc0(__int64* a1, __int64 contentId /* src: GUESS (medium) */, __int64 callback /* src: GUESS (medium) */) {
     void* obj = g_bnet_ModDetails_dtor_pItem(0x23040);
     struct Pair {
         __int64 lo;
@@ -35,5 +35,5 @@ extern "C" __int64 sub_1412d9bc0(__int64* a1, __int64 a2, __int64 a3) {
     __int64 sessionObject = a1[0];
     v.hi = (__int64)controlBlock;
     v.lo = sessionObject;
-    return bnet_ReviewContentRequest_ctor(obj, &v, a2, a3);
+    return bnet_ReviewContentRequest_ctor(obj, &v, contentId, callback);
 }

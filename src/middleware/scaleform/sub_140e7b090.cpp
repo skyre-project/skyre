@@ -19,11 +19,11 @@ extern "C" void crt_libpadResetAccl(char* a);  // 140ea4bb0
 extern "C" unsigned int sub_140ea4bc0(char* a);
 extern "C" unsigned int sub_140ea4bd0(char* a);
 
-extern "C" unsigned int sub_140e7b090(Struct_140e7b090_a1* a1) {
-    crt_memset(a1, 0, 0x78);
-    a1->unk04 = 0x80808080u;
-    ((char*)a1)[0x4C] = 0;
-    sub_140ea4bd0((char*)&a1->unk0C);
-    crt_libpadResetAccl((char*)&a1->unk1C);
-    return sub_140ea4bc0((char*)&a1->unk28);
+extern "C" unsigned int sub_140e7b090(Struct_140e7b090_a1* dest /* src: GUESS (medium) */) {
+    crt_memset(dest, 0, 0x78);
+    dest->unk04 = 0x80808080u;
+    ((char*)dest)[0x4C] = 0;
+    sub_140ea4bd0((char*)&dest->unk0C);
+    crt_libpadResetAccl((char*)&dest->unk1C);
+    return sub_140ea4bc0((char*)&dest->unk28);
 }

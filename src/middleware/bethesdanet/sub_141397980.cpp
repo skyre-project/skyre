@@ -26,14 +26,14 @@ struct StrTmp {
 extern "C" char DAT_143356368[];
 extern "C" void* DAT_143356370;
 extern "C" unsigned long long bnet_StringLength(const char* s);  // 14128eb90
-extern "C" void FixedString_512_Append(long long* p1, long long p2, unsigned long long p3);  // 1413049c0
+extern "C" void FixedString_512_Append(long long* str, long long from, unsigned long long size);  // 1413049c0
 extern "C" void FixedString_FixedString_Copy_91af0(void* self, void* rec);  // 141391af0
 extern "C" void bnet_JobQueueSet_Push_dd9e0(char** self, long long* rec);  // 1412dd9e0
 
-extern "C" long long sub_141397980(long long unusedArg /* src: GUESS (low) */, char** object /* src: GUESS (low) */, char* a3) {
+extern "C" long long sub_141397980(long long unusedArg /* src: GUESS (low) */, char** object /* src: GUESS (low) */, char* callback /* src: GUESS (medium) */) {
     (void)unusedArg;
     Pair pr;
-    (*(void (**)(void*, Pair*))(*(char**)a3 + 0x18))(a3, &pr);
+    (*(void (**)(void*, Pair*))(*(char**)callback + 0x18))(callback, &pr);
     pr.p[0x11] = 0x2000000000013LL;
     StrTmp tmp;
     StrTmp* strTmp = &tmp;

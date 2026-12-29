@@ -103,10 +103,10 @@ struct Cleanup {
 __forceinline unsigned len_of(const CZString& k) { return k.index_ >> 2; }
 }
 
-extern "C" void* sub_140a8e340(Struct_140a8e340_a1* a1, const char* a2, const char* end /* name src: FO4_PDB */) {
+extern "C" void* sub_140a8e340(Struct_140a8e340_a1* dst /* src: GUESS (medium) */, const char* a2, const char* end /* name src: FO4_PDB */) {
     Cleanup guard;
     void* newMap = 0;
-    char type = a1->unk08;
+    char type = dst->unk08;
     if (type == 0) {
         // null -> empty object
         struct {
@@ -129,7 +129,7 @@ extern "C" void* sub_140a8e340(Struct_140a8e340_a1* a1, const char* a2, const ch
             m[0] = std_Tree_Json_Value_CZString_Json_Value_Buyheadnode(m);  // retail passes it (Hex-Rays dropped the argument, 2026-11-11)
         }
         tmp.value_ = m;
-        Json_Value_assign(a1, &tmp);
+        Json_Value_assign(dst, &tmp);
     } else if (type != 7) {
         std::ostringstream oss;
         std_write_82b80((long long*)&oss, "in Json::Value::resolveReference(key, end): requires objectValue");
@@ -143,7 +143,7 @@ extern "C" void* sub_140a8e340(Struct_140a8e340_a1* a1, const char* a2, const ch
     unsigned v9 = (((unsigned)(size_t)end - (unsigned)(size_t)a2) << 2) | 2;
     actualKey.index_ = v9;
 
-    Struct_140a8e340_head* head = (Struct_140a8e340_head*)*(char**)a1->unk00;  // map head node
+    Struct_140a8e340_head* head = (Struct_140a8e340_head*)*(char**)dst->unk00;  // map head node
     Struct_140a8e340_hint* hint = (Struct_140a8e340_hint*)head;  // lower bound candidate (starts at end())
     Struct_140a8e340_node* node = (Struct_140a8e340_node*)head->unk08;  // root
     while (!node->unk19) {
@@ -171,7 +171,7 @@ extern "C" void* sub_140a8e340(Struct_140a8e340_a1* a1, const char* a2, const ch
         }
     }
 
-    if ((char*)hint != *(char**)a1->unk00) {
+    if ((char*)hint != *(char**)dst->unk00) {
         const char* hk = hint->unk20;
         bool eq;
         if (hk) {
@@ -194,7 +194,7 @@ extern "C" void* sub_140a8e340(Struct_140a8e340_a1* a1, const char* a2, const ch
     } pair;
     Json_Value_CZString_ctor(&pair.key, &actualKey);
     Json_Value_ctor_7bad0(pair.value, nullValue);
-    char* map = (char*)a1->unk00;
+    char* map = (char*)dst->unk00;
     Struct_140a8e340_newNode* newNode = (Struct_140a8e340_newNode*)std_Tree_Buynode(map, &pair);
     void* out = newMap;
     std_Tree_Insert_hint_7a180(map, &out, hint, &newNode->unk20, newNode);

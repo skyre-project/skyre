@@ -42,7 +42,7 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void
 
 extern "C" void* FixedStrings_GetSingleton(void);  // 1401544f0
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
-extern "C" bool SkyrimScript_Internal_AnimationCallbacks_Load(SkyrimScript__Internal__AnimationCallbacks* a1, void* a2, BSMemStorage* a3, void* a4);  // 1409aee80
+extern "C" bool SkyrimScript_Internal_AnimationCallbacks_Load(SkyrimScript__Internal__AnimationCallbacks* self, void* a2, BSMemStorage* stream, void* outFailed);  // 1409aee80
 extern "C" unsigned int SkyrimScript_AnimCallbackMgr_ProcessAnimationEvent(void* self, void* obj, BSAnimationGraphEvent* arg);  // 1409afce0
 extern "C" char BSTHashMap_InsertOrUpdate_b0700(void* a1, void* a2, void* a3, void* a4);  // 1409b0700
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250

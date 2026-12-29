@@ -18,7 +18,7 @@ static_assert(sizeof(Struct_141027c10_clsid) == 0x10, "Struct_141027c10_clsid la
 }
 
 extern "C" void* DirectX_GetWIC();  // 141020aa0
-extern "C" int DirectX_EncodeImage(const void* a1, unsigned int a2, void* a3, void* a4);  // 141027690
+extern "C" int DirectX_EncodeImage(const void* img, unsigned int flags, void* frame, void* props);  // 141027690
 extern "C" unsigned long long DAT_141a75598;
 extern "C" unsigned long long DAT_141a755a0;
 

@@ -34,19 +34,19 @@ struct Q;
 extern "C" void FixedString_Append_8baf0(char* self, const void* src, unsigned long long n);  // 14128baf0
 extern "C" unsigned long long bnet_StringLength(const char* s);  // 14128eb90
 extern "C" void* JsonWriter_ctor_ffec0(void* self);  // 1412ffec0
-extern "C" char JsonWriter_BeginArray_Named(char* self, const char* a2);  // 141300c80
-extern "C" long long JsonWriter_EndArray(long long* a1);  // 141300d40
+extern "C" char JsonWriter_BeginArray_Named(char* self, const char* text);  // 141300c80
+extern "C" long long JsonWriter_EndArray(long long* writer);  // 141300d40
 extern "C" void JsonWriter_BeginObject(char* self);  // 141301070
 extern "C" void JsonWriter_EndObject(Q* self);  // 1413010b0
-extern "C" const char* GetPlatformName_18980(int a1);  // 141318980
-extern "C" __int64* JsonWriter_WriteString(__int64* a1, const char* a2);  // 141327e90
+extern "C" const char* GetPlatformName_18980(int platform);  // 141318980
+extern "C" __int64* JsonWriter_WriteString(__int64* a1, const char* text);  // 141327e90
 extern "C" void bnet_Request_AddHeader_49740(char* self, void* /*unused*/, void** src);  // 141349740
 extern "C" void* bnet_Request_AddAgentHeader_c2820(char* a1);  // 1413c2820
 extern "C" void* bnet_Request_ctor_d39a0(void* self, int id, void* arg, int q, unsigned char a, unsigned char b);  // 1413d39a0
 extern "C" void bnet_Request_AddStandardHeaders(void* req);  // 1413d4000
 extern "C" void bnet_Request_AddHeader_d4050(void* a, void* b);  // 1413d4050
 extern "C" void sub_1413d4070(...);
-extern "C" void* bnet_Request_AddHeader_d4890(void* a1, void* a2);  // 1413d4890
+extern "C" void* bnet_Request_AddHeader_d4890(void* a1, void* token);  // 1413d4890
 extern "C" char* bnet_Url_ctor(char* self, ...);  // 1413e5980
 extern "C" void bnet_Url_AppendPath(char* self, const char* s);  // 1413e5f70
 
@@ -87,12 +87,12 @@ struct PathBuilder {
 };
 }
 
-extern "C" void* sub_1413c1fe0(Struct_14134dc00* a1, char* a2, int a3, const char*** a4, void** a5) {
-    char* sub_obj = (char*)&a1->unk21FB8;
+extern "C" void* sub_1413c1fe0(Struct_14134dc00* req /* src: GUESS (medium) */, char* token /* src: GUESS (medium) */, int platform /* src: GUESS (medium) */, const char*** a4, void** a5) {
+    char* sub_obj = (char*)&req->unk21FB8;
     {
         Struct_1413c1fe0_v10* v10;
         PathBuilder pb(str_accountsExternalServiceScheme, (char**)&v10);
-        const char* s = GetPlatformName_18980(a3);
+        const char* s = GetPlatformName_18980(platform);
         bnet_Url_AppendPath((char*)&pb, s);
         bnet_Url_AppendPath((char*)&pb, str_secondaryIds);
 
@@ -101,25 +101,25 @@ extern "C" void* sub_1413c1fe0(Struct_14134dc00* a1, char* a2, int a3, const cha
             v11 = &v10->unk20;
         }
 
-        bnet_Request_ctor_d39a0(a1, 1, v11, 1, 0, 0);
-        a1->unk00 = vtbl_141b07f28;
+        bnet_Request_ctor_d39a0(req, 1, v11, 1, 0, 0);
+        req->unk00 = vtbl_141b07f28;
         JsonWriter_ctor_ffec0(sub_obj);
 
-        a1->unk23028 = a5[0];
-        a1->unk23030 = a5[1];
+        req->unk23028 = a5[0];
+        req->unk23030 = a5[1];
         a5[0] = nullptr;
         a5[1] = nullptr;
-        a1->unk23038 = nullptr;
+        req->unk23038 = nullptr;
 
-        bnet_Request_AddAgentHeader_c2820((char*)a1);
+        bnet_Request_AddAgentHeader_c2820((char*)req);
         void* accept_val = wstr_ApplicationJson;
-        bnet_Request_AddHeader_49740((char*)a1, wstr_Accept, &accept_val);
+        bnet_Request_AddHeader_49740((char*)req, wstr_Accept, &accept_val);
     }
 
-    a1->unk00 = vtbl_141b07fb0;
-    if (*a2 == 0) {
-        *(uint64_t*)&a1->unk23038 = 0x1000000000001ULL;
-        Struct_1413c1fe0_v12* v12 = (Struct_1413c1fe0_v12*)a1->unk23028;
+    req->unk00 = vtbl_141b07fb0;
+    if (*token == 0) {
+        *(uint64_t*)&req->unk23038 = 0x1000000000001ULL;
+        Struct_1413c1fe0_v12* v12 = (Struct_1413c1fe0_v12*)req->unk23028;
         if (v12->unk2B8 == 0) {
             v12->unk2B8 = 0;
             v12->unk2C0 = 0;
@@ -128,10 +128,10 @@ extern "C" void* sub_1413c1fe0(Struct_14134dc00* a1, char* a2, int a3, const cha
         }
     }
 
-    bnet_Request_AddStandardHeaders(a1);
-    sub_1413d4070((char*)a1);
-    bnet_Request_AddHeader_d4890(a1, a2);
-    bnet_Request_AddHeader_d4050(a1, str_ApplicationJson);
+    bnet_Request_AddStandardHeaders(req);
+    sub_1413d4070((char*)req);
+    bnet_Request_AddHeader_d4890(req, token);
+    bnet_Request_AddHeader_d4050(req, str_ApplicationJson);
     JsonWriter_BeginObject(sub_obj);
     JsonWriter_BeginArray_Named(sub_obj, str_externalId);
 
@@ -153,5 +153,5 @@ extern "C" void* sub_1413c1fe0(Struct_14134dc00* a1, char* a2, int a3, const cha
 
     JsonWriter_EndArray((long long*)sub_obj);
     JsonWriter_EndObject((Q*)sub_obj);
-    return a1;
+    return req;
 }

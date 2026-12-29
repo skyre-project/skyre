@@ -22,7 +22,7 @@ extern "C" char DAT_141a24140[];
 extern "C" int scePadInit(BSPCGamepadDeviceHandler* a1);  // 140e7b320
 extern "C" char DAT_1420ccd50;
 extern "C" unsigned int XInputGetCapabilities_7ad4b(unsigned int idx, unsigned int flags, void* caps);  // 140e7ad4b
-extern "C" int scePadOpen(int idx, int a2, int a3, const void* a4);  // 140e7b450
+extern "C" int scePadOpen(int idx, int type, int index, const void* a4);  // 140e7b450
 extern "C" unsigned int scePadReadState(unsigned int idx, void* out);  // 140e7b860
 extern "C" int scePadClose(int idx);  // 140e7b0e0
 extern "C" BSGamepadDevice* BSGamepadDevice_ctor(void* obj);  // 140cfba80

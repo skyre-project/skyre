@@ -4,7 +4,7 @@
 
 extern "C" char* FixedString_511_FixedString_Move(char* self, char* other);  // 1412811d0
 extern "C" int BSPlatform_GetBNetResultFromError(long long p);  // 1412b4840
-extern "C" long long BSPlatform_BSAsyncRequest_Finish_c6490(unsigned long long p0, long long p1, unsigned int p2, int* p3);  // 1412c6490
+extern "C" long long BSPlatform_BSAsyncRequest_Finish_c6490(unsigned long long operation, long long unknown, unsigned int result, int* error);  // 1412c6490
 
 // sub_1412cacb0: copy request fields into a frame, build two 528-byte sub-objects, dispatch to sub_1412c6490
 namespace {

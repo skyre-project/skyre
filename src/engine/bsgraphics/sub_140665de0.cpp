@@ -22,7 +22,7 @@ extern "C" unsigned DAT_14369a278;
 extern "C" char DAT_143331f40[];
 extern "C" void BSGraphics_Renderer_Lock(void* a);  // 141009cf0: BSGraphics::Renderer::Lock
 extern "C" void BSGraphics_Renderer_Unlock(void* a);  // 141009d10: BSGraphics::Renderer::Unlock
-extern "C" void sub_14100f090(void* a1, unsigned int a2, void* a3);
+extern "C" void sub_14100f090(void* a1, unsigned int index, void* a3);
 
 namespace {
 struct TagScope {

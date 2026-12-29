@@ -39,7 +39,7 @@ extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int res
 extern "C" unsigned int BSTArray_AppendStringSlot(void* arr, const void* src);  // 1401447d0
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
 extern "C" void GFxValue_ObjectInterface_ObjectAddRef(void* /*unused*/, void* tag, void* obj);  // 140cf6830
-extern "C" unsigned char MessageBoxMenu_QueueMessage(void* param_1);  // 140962a90
+extern "C" unsigned char MessageBoxMenu_QueueMessage(void* self);  // 140962a90
 extern "C" char DAT_1418eec28[];
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, void* t, void* p);  // 140cf6890
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c

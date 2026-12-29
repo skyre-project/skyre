@@ -50,9 +50,9 @@ extern "C" void FanFgFileDataS_dtor(void* self);  // 14042b240
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 
-extern "C" unsigned int BSResource_Entry_GetOrLoadResource(void* a1, void* a2, void* a3, void* a4, void* a5);  // 14042ded0
-extern "C" void* LoadFaceGenNode(void* a1, const char* a2, void* a3);  // 1404292a0
-extern "C" void BSResource_EntryDB_BSFaceGenDB_FG_DBTraits_Release(void* a1);  // 14042f150
+extern "C" unsigned int BSResource_Entry_GetOrLoadResource(void* a1, void* self, void* a3, void* loader, void* outRef);  // 14042ded0
+extern "C" void* LoadFaceGenNode(void* a1, const char* path, void* a3);  // 1404292a0
+extern "C" void BSResource_EntryDB_BSFaceGenDB_FG_DBTraits_Release(void* node);  // 14042f150
 extern "C" __declspec(dllimport) void _invalid_parameter_noinfo_noreturn(void);
 
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;

@@ -4,7 +4,7 @@
 #include "types/BSTEventSink.h"
 struct LoadWaitSpinner;
 
-extern "C" LoadWaitSpinner* LoadWaitSpinner_dtor_b9290(void* a1, char a2);  // 1405b9290
+extern "C" LoadWaitSpinner* LoadWaitSpinner_dtor_b9290(void* self, char flags);  // 1405b9290
 
 extern "C" LoadWaitSpinner* sub_1405b9224(BSTEventSink* subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
     return LoadWaitSpinner_dtor_b9290((char*)subobject - 0x40, deleteFlags);

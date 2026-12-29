@@ -151,7 +151,7 @@ struct Buf;
 struct Q;
 }
 
-extern "C" long long* std_vector_ctor_6cc70(long long* a1, long long* a2);  // 14126cc70
+extern "C" long long* std_vector_ctor_6cc70(long long* self, long long* other);  // 14126cc70
 extern "C" void* bnet_Buffer_dtor_6e050(void** a1);  // 14126e050
 extern "C" Vec32* std_vector_int_assign_6fae0(Vec32* self, const Vec32* right);  // 14126fae0
 extern "C" void JsonWriter_WriteTextMember(void* self, void* a, void* b);  // 14128ab20
@@ -159,20 +159,20 @@ extern "C" Buf* FixedString_Append_8b8d0(Buf* self, const char* s);  // 14128b8d
 extern "C" const char* bnet_GetLanguageTag_Thunk(__int64 aw1);  // 14128f360
 extern "C" void* JsonText_FromUInt64(void* a1, unsigned long long a2, void* a3, void* a4);  // 1413003d0
 extern "C" void JsonWriter_WriteKey(void* out, const void* mid);  // 1413005b0
-extern "C" void JsonWriter_WriteKeyAndText(char* self, void* a2, void* a3);  // 1413005f0
+extern "C" void JsonWriter_WriteKeyAndText(char* self, void* a2, void* text);  // 1413005f0
 extern "C" void JsonWriter_BeginMember(char* self);  // 1413006c0
-extern "C" char JsonWriter_BeginArray_Named(char* self, const char* a2);  // 141300c80
-extern "C" long long JsonWriter_EndArray(long long* a1);  // 141300d40
+extern "C" char JsonWriter_BeginArray_Named(char* self, const char* text);  // 141300c80
+extern "C" long long JsonWriter_EndArray(long long* writer);  // 141300d40
 extern "C" void JsonWriter_BeginObject(char* self);  // 141301070
 extern "C" void JsonWriter_EndObject(Q* self);  // 1413010b0
-extern "C" __int64* JsonWriter_WriteString(__int64* a1, const char* a2);  // 141327e90
-extern "C" void* BSSmallArray_GetEnd(void* a1);  // 141350c40
-extern "C" void* bnet_SmallVector_end_50c70(void* a1);  // 141350c70
-extern "C" void* sub_141350ca0(void* a1);
+extern "C" __int64* JsonWriter_WriteString(__int64* a1, const char* text);  // 141327e90
+extern "C" void* BSSmallArray_GetEnd(void* array);  // 141350c40
+extern "C" void* bnet_SmallVector_end_50c70(void* self);  // 141350c70
+extern "C" void* sub_141350ca0(void* self);
 extern "C" char* BSTSmallArray_GetEnd(void* a1);  // 141350cd0
-extern "C" void JsonWriter_WriteMember_6cb90(char* a1, const void* a2, const unsigned char* a3);  // 14136cb90
-extern "C" void* bnet_SmallVector_end_6d5c0(void* a1);  // 14136d5c0
-extern "C" const char* GetPlatformName_d2850(unsigned long long a1);  // 1413d2850
+extern "C" void JsonWriter_WriteMember_6cb90(char* self, const void* name, const unsigned char* member);  // 14136cb90
+extern "C" void* bnet_SmallVector_end_6d5c0(void* self);  // 14136d5c0
+extern "C" const char* GetPlatformName_d2850(unsigned long long platform);  // 1413d2850
 
 extern "C" long long DAT_143356368;
 extern "C" void (*DAT_143356370)(void*);

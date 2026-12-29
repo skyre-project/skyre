@@ -52,14 +52,14 @@ struct Struct_140db3d00_node {
 static_assert(sizeof(Struct_140db3d00_node) == 0x18, "Struct_140db3d00_node layout");
 }
 
-extern "C" GASObject* GASEnvironment_OperatorNew_2c5e0(void* ctx, char* prov, void* key, unsigned a4, unsigned a5);  // 140d2c5e0
-extern "C" long long GASArrayObject_PushBack_6cd40(char* a1, char* a2);  // 140d6cd40
+extern "C" GASObject* GASEnvironment_OperatorNew_2c5e0(void* ctx, char* prov, void* key, unsigned argumentCount, unsigned firstArgument);  // 140d2c5e0
+extern "C" long long GASArrayObject_PushBack_6cd40(char* self, char* value);  // 140d6cd40
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" void GString_ctor_fc9d0(void* s);  // 140cfc9d0
 extern "C" unsigned int Scaleform_UTF8Util_DecodeNextChar_Advance0(char** p);  // 140d048a0
 extern "C" void GString_Clear(unsigned long long* s);  // 140cfe280
-extern "C" unsigned long long GString_AppendChar(unsigned long long* a1, unsigned int a2);  // 140cfdb70
-extern "C" void** GASStringManager_CreateStringNode_0a130(long long p1, char* p2, unsigned long long p3);  // 140d0a130
+extern "C" unsigned long long GString_AppendChar(unsigned long long* self, unsigned int character);  // 140cfdb70
+extern "C" void** GASStringManager_CreateStringNode_0a130(long long self, char* str, unsigned long long len);  // 140d0a130
 extern "C" void GASStringNode_ReleaseNode(void* o);  // 140d0a7e0
 extern "C" GMemoryHeap* DAT_143275ae0;
 
@@ -92,15 +92,15 @@ inline char* MakeStr(char* env, const char* text, int len) {
 }
 }  // namespace
 
-extern "C" long long* sub_140db3d00(Struct_140d18dc0* self /* src: GUESS (medium) */, GASEnvironment* object /* src: GUESS (low) */, long long* a3, const char* a4, int a5) {
+extern "C" long long* sub_140db3d00(Struct_140d18dc0* self /* src: GUESS (medium) */, GASEnvironment* object /* src: GUESS (low) */, long long* str /* src: GUESS (low) */, const char* delim /* src: GUESS (low) */, int maxn /* src: GUESS (low) */) {
     GASGlobalContext* root0 = object->StringContext_pContext;
     self->unk00 = (long long)GASEnvironment_OperatorNew_2c5e0(object, (char*)(void*)root0->pGlobal, ((Struct_140db3d00_root0*)root0)->unk20, 0, 0xffffffffu);
     int limit = 0;
-    if (a5 >= 0) limit = a5;
-    Struct_140db3d00_node* node = (Struct_140db3d00_node*)*a3;
+    if (maxn >= 0) limit = maxn;
+    Struct_140db3d00_node* node = (Struct_140db3d00_node*)*str;
     char* unk00 = (char*)node->unk00;
 
-    if (!a4) {
+    if (!delim) {
         StrVal strVal;
         strVal.type = 5;
         strVal.ptr = (long long)node;
@@ -110,7 +110,7 @@ extern "C" long long* sub_140db3d00(Struct_140d18dc0* self /* src: GUESS (medium
         return (long long*)self;
     }
 
-    if (*a4 == 0) {
+    if (*delim == 0) {
         unsigned long long tmp;
         GString_ctor_fc9d0(&tmp);
         unsigned int ch = Scaleform_UTF8Util_DecodeNextChar_Advance0(&unk00);
@@ -133,7 +133,7 @@ extern "C" long long* sub_140db3d00(Struct_140d18dc0* self /* src: GUESS (medium
 
     const char* partStart = unk00;
     int cnt = 0;
-    const char* copy = a4;
+    const char* copy = delim;
     char* curUnk00 = unk00;
     char* delimiterCursor;
     int textChar;
@@ -180,7 +180,7 @@ extern "C" long long* sub_140db3d00(Struct_140d18dc0* self /* src: GUESS (medium
             ++cnt;
             partStart = matchEnd;
         }
-        copy = a4;
+        copy = delim;
         if (textChar != 0) continue;
         break;
     }

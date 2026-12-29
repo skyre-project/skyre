@@ -33,7 +33,7 @@ static_assert(sizeof(Struct_1402492f0_renderState) == 0x10, "Struct_1402492f0_re
 extern "C" unsigned long long GridCellArray_Get(GridCellArray* a, void* b, void* c);  // 140227120
 extern "C" NiNode* TESObjectCELL_Get3D(TESObjectCELL* cell);  // 1402be360
 extern "C" void* BSCullingProcess_CullingContext_ctor(void* ctx);  // 14152b6d0
-extern "C" void BSCullingProcess_Process_2b740(void* ctx, int a2, unsigned int a3);  // 14152b740
+extern "C" void BSCullingProcess_Process_2b740(void* ctx, int mode, unsigned int a3);  // 14152b740
 
 extern "C" __m128i xmmword_141806530;
 

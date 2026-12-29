@@ -31,9 +31,9 @@ static_assert(sizeof(Struct_140ea5aa0_v2) == 0x40, "Struct_140ea5aa0_v2 layout")
 extern "C" void* DAT_143280d90;
 extern "C" void free(void* p);
 
-extern "C" void sub_140ea5aa0(long long a1, char* a2) {
-    Struct_140ea5aa0_v2* object = (Struct_140ea5aa0_v2*)a2;
-    for (Struct_140ea5aa0_i* i = (Struct_140ea5aa0_i*)a2; !*(char*)&i->unk19; object = (Struct_140ea5aa0_v2*)i) {
+extern "C" void sub_140ea5aa0(long long a1, char* node /* src: GUESS (low) */) {
+    Struct_140ea5aa0_v2* object = (Struct_140ea5aa0_v2*)node;
+    for (Struct_140ea5aa0_i* i = (Struct_140ea5aa0_i*)node; !*(char*)&i->unk19; object = (Struct_140ea5aa0_v2*)i) {
         sub_140ea5aa0(a1, i->unk10);
         i = (Struct_140ea5aa0_i*)i->unk00;
         if (object->unk38 >= 8u) {

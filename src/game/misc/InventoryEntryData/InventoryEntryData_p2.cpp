@@ -30,7 +30,7 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 extern "C" float ExtraDataList_GetCurrentCharge(void* list);  // 140164950
 extern "C" unsigned TESEnchantableForm_GetFormBaseCharge(void* form, BaseExtraList* b);  // 1401e2040
 extern "C" int TESValueForm_GetFormValue(void* f);  // 1401f3560
-extern "C" float InventoryEntryData_GetMaxHealthPercent(InventoryEntryData* p1);  // 1402287c0
+extern "C" float InventoryEntryData_GetMaxHealthPercent(InventoryEntryData* self);  // 1402287c0
 extern "C" float sub_1404214f0(float a, float b);
 extern "C" float DAT_141b5be80;
 extern "C" float DAT_141b5be14;

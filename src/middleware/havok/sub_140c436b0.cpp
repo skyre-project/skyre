@@ -129,7 +129,7 @@ extern "C" void hkLifoAllocator_slowBlockFree(void* lifo, void* ptr, int size); 
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" char BSTHashMap_InsertOrAssign_43430(char* table, unsigned long long* key, unsigned char* value, void* out);  // 140c43430
 extern "C" void* hkbBehaviorGraph_getNodeClone_ce3b0(char* self, char* o);  // 140ace3b0
-extern "C" void* GetActiveChild(void* ctx, char* node, void* cls, unsigned char a4);  // 140c44750
+extern "C" void* GetActiveChild(void* ctx, char* node, void* cls, unsigned char hasVariables);  // 140c44750
 extern "C" void* GetGlobal_dcdf0();  // 140adcdf0
 extern "C" void* GetHkbClipGeneratorClass();  // 140add7d0
 extern "C" void* GetGlobal_afd20();  // 140bafd20

@@ -6,7 +6,7 @@
 #include "global_names.h"  // global names
 
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
-extern "C" unsigned* BSSystemFile_ctor_bfd70(unsigned* self, Struct_14060a920* a2, void* a3, void* a4, bool a5, void* a6);  // 140ebfd70
+extern "C" unsigned* BSSystemFile_ctor_bfd70(unsigned* self, Struct_14060a920* a2, void* a3, void* a4, bool flag, void* a6);  // 140ebfd70
 extern "C" void BSSystemFile_dtor(void* self);  // 140ebfdc0
 extern "C" int BSSystemFile_DoWrite(int* f, const void* buf, unsigned long n, unsigned long long* written);  // 140ec0600
 extern "C" unsigned BSSystemFile_DoFlush(char* self);  // 140ec0760

@@ -159,7 +159,7 @@ struct Vec3 {
     float x, y, z;
 };
 }
-extern "C" char* EffectSetting_GetImpactDataSet(EffectSetting* a1, bool a2);  // 14014b780
+extern "C" char* EffectSetting_GetImpactDataSet(EffectSetting* self, bool a2);  // 14014b780
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
 extern "C" void NiPoint3_Unitize(float* p);  // 1402b6540
 extern "C" unsigned BGSImpactData_GetSoundLevelValue(char* a);  // 14031def0
@@ -212,7 +212,7 @@ struct RefPtr_140802230 {
     }
 };
 }
-extern "C" char Actor_CombatHit(char* self, Actor* a2, Projectile* a1, int zero);  // 1406cd2f0
+extern "C" char Actor_CombatHit(char* self, Actor* target, Projectile* projectile, int zero);  // 1406cd2f0
 // 1406cd2f0
 namespace {
 struct RefHold {

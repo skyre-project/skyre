@@ -18,14 +18,14 @@ struct Struct_1412ef510_a1 {
 static_assert(sizeof(Struct_1412ef510_a1) == 0x70, "Struct_1412ef510_a1 layout");
 }
 
-extern "C" void bnet_HeaderPair_dtor(void** a1);  // 1412dc260
+extern "C" void bnet_HeaderPair_dtor(void** item);  // 1412dc260
 extern "C" void bnet_DeleteObject_eded0(void* p);  // 1412eded0
 extern "C" void** bnet_Client_QueueTask_ee6b0(char* self, void** out, void** src);  // 1412ee6b0
 extern "C" unsigned long long bnet_GetGlobalContext();  // 1412fc5f0
-extern "C" void* bnet_StreamRequest_ctor(void* a1, int a2, int a3, int a4, long long a5);  // 141374f40
+extern "C" void* bnet_StreamRequest_ctor(void* self, int a2, int a3, int a4, long long a5);  // 141374f40
 extern "C" void crt_security_check_cookie(unsigned long long cookie);  // 1415a89e0
 extern "C" unsigned char bnet_Library_IsRunning(void* a1);  // 1412fce70
-extern "C" void bnet_MakeOperation_AndQueueCallback_db1b0(void* a2, unsigned long long tag, void* r8);  // 1412db1b0
+extern "C" void bnet_MakeOperation_AndQueueCallback_db1b0(void* self, unsigned long long tag, void* r8);  // 1412db1b0
 extern "C" void bnet_HttpRequest_HttpRequest_FromUrl(void* out, void* src, void* vec, void* a5);  // 1413748a0
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;

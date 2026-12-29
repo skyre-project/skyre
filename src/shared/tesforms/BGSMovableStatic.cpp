@@ -48,7 +48,7 @@ extern "C" bool TESModelTextureSwap_UnpackTextureSwapChunkData(void* reg, unsign
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(unsigned long long* out, unsigned long long size, unsigned long long align);  // 140cddf40
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(unsigned long long* pp);  // 140cddfd0
 extern "C" void BGSDestructibleObjectForm_LoadChunk(char* self, TESFile* rec);  // 1401d2790
-extern "C" void TESForm_LoadData(char* form, TESFile* rec, char* a3, unsigned short a4);  // 1401e37d0
+extern "C" void TESForm_LoadData(char* form, TESFile* rec, char* dst, unsigned short dstMax);  // 1401e37d0
 extern "C" void BGSDestructibleObjectForm_ResolveDestructionStages(void* a, void* b);  // 1401d2dc0
 extern "C" void TESModelTextureSwap_InitItem(void* a, void* b);  // 1401ed110
 extern "C" TESFile* TESForm_GetFile(void* p, unsigned int idx);  // 1401e5ae0

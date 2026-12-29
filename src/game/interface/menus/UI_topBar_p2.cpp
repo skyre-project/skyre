@@ -125,7 +125,7 @@ struct TC;
 extern "C" long long* std_string_assign_0d1b0(long long* self, const void* src, unsigned long long n);  // 14010d1b0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
-extern "C" float* MeasureTextExtent(char* self, float* out, void* p3, float p4, const TC* p5);  // 141182970
+extern "C" float* MeasureTextExtent(char* self, float* out, void* text, float scale, const TC* style);  // 141182970
 extern "C" u64* StringInternMap_GetOrInsert(const char* s);  // 1415c0f90
 extern "C" UI_Text3* UI_Text3_ctor(UI_Text3* self, void* a2, Str s, void* /*a4*/, const Rect* r);  // 1415e8bd0
 extern "C" void UI_Button3_SetFromRgba(void* self, unsigned int color);  // 1415f1470
@@ -135,7 +135,7 @@ extern "C" void UIComponent_SetLabelText(UI_Text* self, const char* s);  // 1415
 extern "C" char* UI_image_ctor(char* self, void* a2);  // 1415f5e30
 extern "C" UI_Button3* sub_141606f20(void* a, void** owner, Q16* c);
 extern "C" void sub_14161f0f0();
-extern "C" unsigned long long sub_14161f100(char* a1);
+extern "C" unsigned long long sub_14161f100(char* self);
 extern "C" char DAT_141b58020[];
 extern "C" void* vtbl_141b59880[];
 extern "C" void* vtbl_141b5b7e0[];

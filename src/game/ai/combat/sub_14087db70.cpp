@@ -64,9 +64,9 @@ extern "C" unsigned int DAT_14369a278;
 extern "C" float DAT_14324430c;
 
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(void* handle, void* out);  // 1402676c0
-extern "C" bool RollRandomChance(float a1);  // 1404270d0
+extern "C" bool RollRandomChance(float chance);  // 1404270d0
 extern "C" float CombatAIFormulas_CalcAvoidThreatChance(Actor* a1);  // 1408f3720
-extern "C" bool IMovementState_CanStrafe(IMovementInterface* a1);  // 1411d69f0
+extern "C" bool IMovementState_CanStrafe(IMovementInterface* self);  // 1411d69f0
 extern "C" bool CombatUtilities_IsStaggeredOrRecoiling(const Actor* p);  // 14086aa30
 
 namespace {

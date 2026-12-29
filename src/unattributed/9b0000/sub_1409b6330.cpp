@@ -24,7 +24,7 @@ struct Table {
 
 extern "C" void BSCRC32_CRC_4Bytes(void* out, unsigned long long key);  // 140ce2570
 extern "C" void BSTScatterTable_Grow_b7dd0(Table* self);  // 1409b7dd0
-extern "C" long long BSTSmartPointerIntrusiveRefCount_Release(void* a1);  // 1409b8f50
+extern "C" long long BSTSmartPointerIntrusiveRefCount_Release(void* record);  // 1409b8f50
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_1409b6330(Table* self, const uint32_t* key, volatile long* const* val) {

@@ -11,7 +11,7 @@ struct Struct_1412cb8a0_self {
 static_assert(sizeof(Struct_1412cb8a0_self) == 0x10, "Struct_1412cb8a0_self layout");
 }
 
-extern "C" void* bnet_std_Functional_ctor_c78e0(void* out, char* self, void* a3, unsigned long long);  // 1412c78e0
+extern "C" void* bnet_std_Functional_ctor_c78e0(void* out, char* self, void* buffer, unsigned long long);  // 1412c78e0
 
 namespace {
 struct Tmp {
@@ -20,9 +20,9 @@ struct Tmp {
 };
 }
 
-extern "C" void** sub_1412cb8a0(Struct_1412cb8a0_self* self, void** out, void* a3, unsigned __int64 a4) {
+extern "C" void** sub_1412cb8a0(Struct_1412cb8a0_self* self, void** out, void* buffer /* src: GUESS (medium) */, unsigned __int64 room /* src: GUESS (medium) */) {
     Tmp t;
-    void** r = (void**)bnet_std_Functional_ctor_c78e0(&t, (char*)&self->unk08, a3, a4);
+    void** r = (void**)bnet_std_Functional_ctor_c78e0(&t, (char*)&self->unk08, buffer, room);
     out[0] = r[0];
     out[1] = r[1];
     r[0] = 0;

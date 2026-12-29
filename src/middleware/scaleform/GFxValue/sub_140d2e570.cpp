@@ -46,13 +46,13 @@ static_assert(sizeof(Struct_140d2e570_v21) == 0x20, "Struct_140d2e570_v21 layout
 struct Obj;
 extern "C" void GASPagedStack_GASValue_32_PopPage(long long* p);  // 140cf69d0
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
-extern "C" void* GASValue_ctor_0b700(char* p1, char* p2);  // 140d0b700
+extern "C" void* GASValue_ctor_0b700(char* dst, char* src);  // 140d0b700
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
 extern "C" GFxASCharacter* GASValue_ToASCharacter(char* v, void* x);  // 140d0dda0
 extern "C" long long* GASValue_ToStringImpl(char* v, long long* out, long long ctx, int base, char noMeta);  // 140d0ead0
 extern "C" long long* GASValue_ToStringVersioned(char* v, long long* out, long long ctx, unsigned int flag);  // 140d0ef80
-extern "C" void GASEnvironment_GetVariable(long long ctx, long long* out, char* v19, long long** v10, long long** outv20, void* x, int y);  // 140d27e80
+extern "C" void GASEnvironment_GetVariable(long long ctx, long long* out, char* presult, long long** pwithStack, long long** outv20, void* x, int y);  // 140d27e80
 extern "C" unsigned char GFxCharacter_GetVersion(void* p);  // 140d35710
 
 extern "C" void sub_140d2e570(GASExecutionContext* self) {

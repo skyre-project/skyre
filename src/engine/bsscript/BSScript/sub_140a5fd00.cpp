@@ -18,7 +18,7 @@ struct Variant;
 
 extern "C" void SkyrimScript_LogFormError(const TESForm* item, const void* a2, BSScript__IVirtualMachine* obj, int a4, unsigned int a5);  // 1409cf6e0
 extern "C" void BSScript_Variable_Cleanup(void* v);  // 141491a00
-extern "C" unsigned int GameScript_QuestCallbackMgr_WaitForQuestStartImpl(void* g, int id, unsigned char a3, int a4, int a5, void* a6);  // 1409c7f50
+extern "C" unsigned int GameScript_QuestCallbackMgr_WaitForQuestStartImpl(void* g, int id, unsigned char a3, int a4, int a5, void* refEntry);  // 1409c7f50
 extern "C" void* DAT_1432590b0;
 extern "C" int DAT_1420bccc0;
 

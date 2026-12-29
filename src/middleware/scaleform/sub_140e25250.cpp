@@ -14,20 +14,20 @@ struct Struct_140e25250_a1 {
 static_assert(sizeof(Struct_140e25250_a1) == 0x20, "Struct_140e25250_a1 layout");
 }
 extern "C" GMemoryHeap* DAT_143275ae0;
-extern "C" long long sub_140e25250(Struct_140e25250_a1* a1) {
-    if (a1->unk08) {
-        unsigned long long* p = &((unsigned long long*)a1->unk18)[(a1->unk08 - 1)];
+extern "C" long long sub_140e25250(Struct_140e25250_a1* paths /* src: GUESS (medium) */) {
+    if (paths->unk08) {
+        unsigned long long* p = &((unsigned long long*)paths->unk18)[(paths->unk08 - 1)];
         do {
-            --a1->unk08;
+            --paths->unk08;
             GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)(*p));
             p--;
-        } while (a1->unk08);
-        a1->unk08 = 0xFFFFFFFFFFFFFFFFULL;
-        GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)(a1->unk18));
+        } while (paths->unk08);
+        paths->unk08 = 0xFFFFFFFFFFFFFFFFULL;
+        GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)(paths->unk18));
     }
-    a1->unk10 = 0;
-    a1->unk08 = 0;
-    a1->unk00 = 0;
-    a1->unk18 = 0;
+    paths->unk10 = 0;
+    paths->unk08 = 0;
+    paths->unk00 = 0;
+    paths->unk18 = 0;
     return 0;
 }

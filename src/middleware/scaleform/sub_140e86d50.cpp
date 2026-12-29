@@ -24,7 +24,7 @@ struct Struct_140e86d50_d {
 };
 static_assert(sizeof(Struct_140e86d50_d) == 0x10, "Struct_140e86d50_d layout");
 }
-extern "C" void GFxVertexArray_Reserve(void* a1, unsigned edx, int r8);  // 140e872a0
+extern "C" void GFxVertexArray_Reserve(void* self, unsigned edx, int r8);  // 140e872a0
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c

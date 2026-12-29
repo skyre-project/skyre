@@ -14,15 +14,15 @@ __forceinline float hsum3(__m128 v) {
 }
 }
 
-extern "C" long long sub_140c01b60(__m128* a1, __m128* a2, __m128* a3, __m128* a4, __m128* resultOut /* src: GUESS (medium) */) {
-    __m128 v5 = *a2;
-    __m128 directionValueB = *a4;
-    __m128 startValueB = *a3;
-    __m128 directionProducts = _mm_mul_ps(*a4, *a2);
-    __m128 startDifference = _mm_sub_ps(*a3, *a1);
-    __m128 projectionsA = _mm_mul_ps(*a2, startDifference);
+extern "C" long long sub_140c01b60(__m128* startA /* src: GUESS (low) */, __m128* directionA /* src: GUESS (low) */, __m128* startB /* src: GUESS (low) */, __m128* directionB /* src: GUESS (low) */, __m128* resultOut /* src: GUESS (medium) */) {
+    __m128 v5 = *directionA;
+    __m128 directionValueB = *directionB;
+    __m128 startValueB = *startB;
+    __m128 directionProducts = _mm_mul_ps(*directionB, *directionA);
+    __m128 startDifference = _mm_sub_ps(*startB, *startA);
+    __m128 projectionsA = _mm_mul_ps(*directionA, startDifference);
     float directionDot = hsum3(directionProducts);
-    __m128 projectionsB = _mm_mul_ps(*a4, startDifference);
+    __m128 projectionsB = _mm_mul_ps(*directionB, startDifference);
     float projectionA = hsum3(projectionsA);
     __m128 squaresA = _mm_mul_ps(v5, v5);
     float projectionB = hsum3(projectionsB);
@@ -39,7 +39,7 @@ extern "C" long long sub_140c01b60(__m128* a1, __m128* a2, __m128* a3, __m128* a
         fractionA = ((lengthSquaredB * projectionA) - (projectionB * directionDot)) / determinant;
         result = 0;
     }
-    __m128 closestA = _mm_add_ps(_mm_mul_ps(_mm_set1_ps(fractionA), v5), *a1);
+    __m128 closestA = _mm_add_ps(_mm_mul_ps(_mm_set1_ps(fractionA), v5), *startA);
     directionDot = ((directionDot * fractionA) - projectionB) / lengthSquaredB;
     float* o = (float*)resultOut;
     o[1] = fractionA;

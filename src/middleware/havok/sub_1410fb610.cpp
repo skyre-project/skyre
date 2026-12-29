@@ -197,12 +197,12 @@ struct EdgeRef {
 };
 }
 
-extern "C" void sub_1410fb610(Struct_1410f67e0* a1, int32_t* vertex /* name src: FO4_PDB */, EdgeRef* root /* name src: FO4_PDB */, __m128i* horizon /* name src: FO4_PDB */) {
+extern "C" void sub_1410fb610(Struct_1410f67e0* hull /* src: GUESS (low) */, int32_t* vertex /* name src: FO4_PDB */, EdgeRef* root /* name src: FO4_PDB */, __m128i* horizon /* name src: FO4_PDB */) {
     Struct_1410fb610_f* f = (Struct_1410fb610_f*)root->face;
     if (!f)
         return;
 
-    int32_t mark = a1->unk1BC;
+    int32_t mark = hull->unk1BC;
     if (f->unk60 == mark)
         return;
 
@@ -218,19 +218,19 @@ extern "C" void sub_1410fb610(Struct_1410f67e0* a1, int32_t* vertex /* name src:
     uintptr_t e0 = ((uintptr_t*)((Struct_1410fb610_f2_h*)f2)->unk28)[root->idx];
     tmp.face = e0 & ~uintptr_t(3);
     tmp.idx = e0 & 3;
-    sub_1410fb610(a1, vertex, &tmp, horizon);
+    sub_1410fb610(hull, vertex, &tmp, horizon);
 
     int32_t i1 = (9 >> (2 * root->idx)) & 3;
     uintptr_t e1 = ((uintptr_t*)((Struct_1410fb610_face_h*)root->face)->unk28)[i1];
     tmp.face = e1 & ~uintptr_t(3);
     tmp.idx = e1 & 3;
-    sub_1410fb610(a1, vertex, &tmp, horizon);
+    sub_1410fb610(hull, vertex, &tmp, horizon);
 
     int32_t i2 = (0x12 >> (2 * root->idx)) & 3;
     uintptr_t e2 = ((uintptr_t*)((Struct_1410fb610_face_h*)root->face)->unk28)[i2];
     tmp.face = e2 & ~uintptr_t(3);
     tmp.idx = e2 & 3;
-    sub_1410fb610(a1, vertex, &tmp, horizon);
+    sub_1410fb610(hull, vertex, &tmp, horizon);
 
     uintptr_t n0 = ((uintptr_t*)((Struct_1410fb610_face_h*)root->face)->unk28)[root->idx];
     if (n0 & ~uintptr_t(3))
@@ -264,8 +264,8 @@ extern "C" void sub_1410fb610(Struct_1410f67e0* a1, int32_t* vertex /* name src:
             if (prev)
                 *(char**)prev = (char*)next;
             else
-                a1->unk28 = next;
-            --a1->unk30;
+                hull->unk28 = next;
+            --hull->unk30;
 
             Struct_1410fb610_page* page = (Struct_1410fb610_page*)v2->unk40;
             if (--page->unkA18 == 0) {
@@ -274,7 +274,7 @@ extern "C" void sub_1410fb610(Struct_1410f67e0* a1, int32_t* vertex /* name src:
                 if (pPrev)
                     pPrev->unkA10 = pNext;
                 else
-                    a1->unk20 = pNext;
+                    hull->unk20 = pNext;
                 Struct_1410fb610_pNext2* pNext2 = (Struct_1410fb610_pNext2*)page->unkA10;
                 if (pNext2)
                     pNext2->unkA08 = (char*)page->unkA08;
@@ -291,8 +291,8 @@ extern "C" void sub_1410fb610(Struct_1410f67e0* a1, int32_t* vertex /* name src:
     if (fPrev)
         *(char**)fPrev = (char*)fNext;
     else
-        a1->unk40 = fNext;
-    --a1->unk48;
+        hull->unk40 = fNext;
+    --hull->unk48;
 
     Struct_1410fb610_fPage* fPage = (Struct_1410fb610_fPage*)facePtr->unk70;
     if (--fPage->unk1018 == 0) {
@@ -301,7 +301,7 @@ extern "C" void sub_1410fb610(Struct_1410f67e0* a1, int32_t* vertex /* name src:
         if (fpPrev)
             fpPrev->unk1010 = fpNext;
         else
-            a1->unk38 = fpNext;
+            hull->unk38 = fpNext;
         Struct_1410fb610_fpNext2* fpNext2 = (Struct_1410fb610_fpNext2*)fPage->unk1010;
         if (fpNext2)
             fpNext2->unk1008 = (char*)fPage->unk1008;

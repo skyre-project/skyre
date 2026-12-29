@@ -25,7 +25,7 @@ extern "C" void bnet_Subscription_Detach(char* self);  // 14130a840
 extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" void bnet_Callback_dtor_03d50(void** self);  // 141303d50
 
-extern "C" void* sub_141425600(Struct_141425600_self* self, char a2) {
+extern "C" void* sub_141425600(Struct_141425600_self* self, char flags /* src: GUESS (medium) */) {
     self->unk00 = bnet_ListenOperation_vftable;
     self->unk18 = bnet_ListenOperation_vftable_for_Observable;
     bnet_Subscription_Detach((char*)&self->unk18);
@@ -35,7 +35,7 @@ extern "C" void* sub_141425600(Struct_141425600_self* self, char a2) {
     self->unk18 = bnet_impl_Observable_AsyncOperation_vftable;
     bnet_Subscription_Detach((char*)&self->unk18);
     self->unk00 = bnet_Job_vftable;
-    if ((a2 & 1) != 0)
+    if ((flags & 1) != 0)
         ((void (*)(char*, unsigned int))operator_delete_sized)((char*)self, 0x368);
     return self;
 }

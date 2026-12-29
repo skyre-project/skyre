@@ -60,10 +60,10 @@ static_assert(sizeof(Struct_1414c46f0_a7) == 0x10, "Struct_1414c46f0_a7 layout")
 }
 
 extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstSize, const void* src, unsigned long long count);  // 14010c240
-extern "C" long long sub_1414c9760(void* a1, void* a2, unsigned int a3);
-extern "C" void BSTBTree_CopyNodeEntries(void* a1, unsigned int a2, void* a3, unsigned int a4, unsigned int a5);  // 1414ca730
+extern "C" long long sub_1414c9760(void* out, void* table, unsigned int index);
+extern "C" void BSTBTree_CopyNodeEntries(void* dst, unsigned int dstIndex, void* src, unsigned int srcIndex, unsigned int count);  // 1414ca730
 extern "C" void* Pool_Allocate(void* a1);  // 1414ca840
-extern "C" void sub_1414cd730(void* a1, unsigned int a2, int a3);
+extern "C" void sub_1414cd730(void* base, unsigned int first, int last);
 
 namespace {
 struct SplitEntry {

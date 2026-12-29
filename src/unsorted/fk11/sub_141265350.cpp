@@ -11,9 +11,9 @@ extern "C" int DAT_14369ac98;
 
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" long long std_Destroy_range_std_shared_ptr(void* a1, void* a2);  // 1412652d0
-extern "C" void* std_Uninitialized_move_740b0(void* a1, void* a2, void* a3, void* a4);  // 1412740b0
+extern "C" void* std_Uninitialized_move_740b0(void* allocator, void* first, void* last, void* to);  // 1412740b0
 extern "C" void std_vector_Xlen_741c0();  // 1412741c0
-extern "C" void std_vector_Destroy_73920(void* a1, void* a2, void* a3);  // 141273920
+extern "C" void std_vector_Destroy_73920(void* self, void* first, void* last);  // 141273920
 extern "C" long long AlignedBlock_Free_74990(void* a1, void* a2, unsigned long long a3);  // 141274990
 extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c
 extern "C" __declspec(dllimport) __declspec(noreturn) void _invalid_parameter_noinfo_noreturn();

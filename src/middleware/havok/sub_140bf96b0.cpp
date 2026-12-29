@@ -5,8 +5,9 @@
 extern "C" void hkString_memCpy(char* a, char* b, char* c);  // 140aa5f70
 extern "C" void hkJobQueue_addJob_f9700(void* cs, void* buf, unsigned int v);  // 140bf9700
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140bf96b0(hkJobQueue* rcx, unsigned short* rdx, unsigned int r8d) {
-    char v4[264];
-    hkString_memCpy(v4, (char*)rdx, (char*)(size_t)rdx[2]);
-    hkJobQueue_addJob_f9700(rcx, v4, r8d);
+    char job[264];
+    hkString_memCpy(job, (char*)rdx, (char*)(size_t)rdx[2]);
+    hkJobQueue_addJob_f9700(rcx, job, r8d);
 }

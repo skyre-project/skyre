@@ -3,8 +3,8 @@
 #include "types/GASStringNode.h"
 #include "types/Struct_140cf4d20.h"
 
-extern "C" size_t GASStringManager_CreateStringNode_09ef0(char* a1, const void* a2, size_t a3, const void* a4, size_t Size);  // 140d09ef0
-extern "C" unsigned long long GASStringNode_Release(unsigned long long a1);  // 140d0a680
+extern "C" size_t GASStringManager_CreateStringNode_09ef0(char* self, const void* first, size_t firstLength, const void* second, size_t Size);  // 140d09ef0
+extern "C" unsigned long long GASStringNode_Release(unsigned long long self);  // 140d0a680
 
 extern "C" unsigned long long sub_140d09030(unsigned long long* a1, const char* pstr2 /* src: GUESS (medium) */) {
     GASStringNode* ownNode = (GASStringNode*)*a1;

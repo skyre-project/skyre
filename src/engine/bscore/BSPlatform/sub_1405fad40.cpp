@@ -13,10 +13,10 @@ struct Rec;
 
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
 extern "C" void* BSPlatform_ContentId_ContentId_Copy(void* dst, const void* src);  // 140584b00
-extern "C" char* BSTArray_CopyAssign_ac8c0(void* a1, const void* a2);  // 1405ac8c0
-extern "C" char* BSTArray_BSString_ctor(void* a1, const void* a2);  // 1405ac9f0
-extern "C" char* sub_1405acb00(void* a1, const void* a2);
-extern "C" char* BSTArray_unsigned_int_ctor_acc10(void* a1, const void* a2);  // 1405acc10
+extern "C" char* BSTArray_CopyAssign_ac8c0(void* dst, const void* srcArr);  // 1405ac8c0
+extern "C" char* BSTArray_BSString_ctor(void* array, const void* source);  // 1405ac9f0
+extern "C" char* sub_1405acb00(void* array, const void* source);
+extern "C" char* BSTArray_unsigned_int_ctor_acc10(void* dst, const void* src);  // 1405acc10
 extern "C" void* Rec_ctor_e7ac0(void* self, const void* o);  // 140ce7ac0
 
 extern "C" void* vtbl_1418f3728[];

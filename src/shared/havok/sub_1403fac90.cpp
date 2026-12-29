@@ -18,9 +18,9 @@ extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" void* vtbl_141828388[];
 
-extern "C" void* sub_1403fb930(void* a1);
+extern "C" void* sub_1403fb930(void* self);
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250: MemoryManager::GetThreadScrapHeap
-extern "C" bhkNiCollisionObject* bhkNiCollisionObject_ctor_6ae10(bhkNiCollisionObject* a1, NiNode* aw2);  // 14106ae10: bhkNiCollisionObject::bhkNiCollisionObject
+extern "C" bhkNiCollisionObject* bhkNiCollisionObject_ctor_6ae10(bhkNiCollisionObject* self, NiNode* aw2);  // 14106ae10: bhkNiCollisionObject::bhkNiCollisionObject
 extern "C" void bhkNiCollisionObject_SetWorldObject(bhkNiCollisionObject* self, void* nw);  // 14106af20: bhkNiCollisionObject::SetBody
 
 namespace {

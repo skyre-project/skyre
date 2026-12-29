@@ -356,12 +356,12 @@ static_assert(sizeof(Struct_140ff7720_a1) == 0xC8, "Struct_140ff7720_a1 layout")
 }
 extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
-extern "C" char BSOcclusionPlane_WithinFrustum(BSOcclusionPlane* p2, void* entry, int z, void* dflt);  // 140fe8e60
-extern "C" char BSOcclusionPlane_CompletelyWithinFrustum(BSOcclusionPlane* p2, void* entry);  // 140fe93c0
+extern "C" char BSOcclusionPlane_WithinFrustum(BSOcclusionPlane* self, void* entry, int z, void* dflt);  // 140fe8e60
+extern "C" char BSOcclusionPlane_CompletelyWithinFrustum(BSOcclusionPlane* self, void* entry);  // 140fe93c0
 extern "C" bool BSCompoundFrustum_ProcessMultiBound(void* self, BSMultiBoundOBB* visitor /* src: GUESS (low) */);  // 140ff7ae0
 struct BSMultiBoundOBB;
 struct BSOcclusionPlane;
-extern "C" bool BSCompoundFrustum_ProcessPlane(BSCompoundFrustum* self, BSOcclusionPlane* p2);  // 140ff79c0
+extern "C" bool BSCompoundFrustum_ProcessPlane(BSCompoundFrustum* self, BSOcclusionPlane* apPlane);  // 140ff79c0
 namespace {
 // Struct_140ff7c60_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ff7c60_self {
@@ -411,7 +411,7 @@ struct Struct_140ff7df0_data_el {
 };
 static_assert(sizeof(Struct_140ff7df0_data_el) == 0x70, "Struct_140ff7df0_data_el layout");
 }
-extern "C" void* NiPlane_ctor_f74f0(void* param_1, void* param_2, void* param_3, void* param_4);  // 140ef74f0
+extern "C" void* NiPlane_ctor_f74f0(void* self, void* param_2, void* param_3, void* param_4);  // 140ef74f0
 extern "C" void BSOcclusionPlane_GetVertices(BSPortal* self, unsigned long long* out);  // 140fe88c0
 namespace {
 // Struct_140ff7f50_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix

@@ -11,7 +11,7 @@ extern "C" float DAT_141b5be14;
 extern "C" float DAT_141b5be60;
 
 extern "C" void hkSimpleConstraintUtilInitInfo(void* bodyA, void* bodyB, void* basis, void* jacOut);  // 140c27690
-extern "C" float hkSimpleConstraintUtil_Collide(void* jac, void* a2, void* velA, void* velB);  // 140c27ce0
+extern "C" float hkSimpleConstraintUtil_Collide(void* jac, void* params, void* velA, void* velB);  // 140c27ce0
 extern "C" void hkSimpleConstraintUtil_getPointVelocity(void* jac, void* v1, void* v2, void* out);  // 140c27ab0
 
 namespace {

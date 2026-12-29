@@ -45,7 +45,7 @@ extern "C" void UI_Button3_SetHighlighted(char* self, char flag);  // 1415f2070
 extern "C" char DAT_141b599b8[];
 extern "C" void* DAT_14369ade0;
 struct TC;
-extern "C" float* MeasureTextExtent(char* self, float* out, void* p3, float p4, const TC* p5);  // 141182970
+extern "C" float* MeasureTextExtent(char* self, float* out, void* text, float scale, const TC* style);  // 141182970
 extern "C" float sub_1415f16a0(void* self);
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
 extern "C" void UI_Button3_SetFromRgba(char* self, int v);  // 1415f1470

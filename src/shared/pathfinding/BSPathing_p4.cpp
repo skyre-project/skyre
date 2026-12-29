@@ -62,13 +62,13 @@ struct IAllocatorFunctor {
     void* alloc;
 };
 }
-extern "C" unsigned PathBuilderFlight_AppendWaypoint(char* a1, void* a2);
+extern "C" unsigned PathBuilderFlight_AppendWaypoint(char* self, void* src);
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);
 extern "C" Struct_1404f9830* BSPathingSolution_ctor(char* self);
 extern "C" void BSPathingSolution_dtor(char* self);
 extern "C" void BSPathingSolution_SetLoadedVirtualNodeIndices(char* a, char* b, char* c);
-extern "C" Struct_1411b6600* BSPathBuilder_ctor_03cd0(void* a1, void* a2, unsigned int* a3);
+extern "C" Struct_1411b6600* BSPathBuilder_ctor_03cd0(void* self, void* arLocation, unsigned int* arTangent);
 extern "C" void operator_delete_sized(void* p, unsigned long long size) noexcept;
 extern "C" Struct_1411b6600* BSPathingLocation_ctor_b6600(void* dst, const void* src);
 extern "C" void BSPathingLocation_dtor_b6ab0(void* p);

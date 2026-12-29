@@ -45,10 +45,10 @@ struct IAllocatorFunctor;
 struct ScrapArray;
 }
 extern "C" TESWorldSpace* TESObjectREFR_GetWorldSpace(void** self);  // 1402f3e00
-extern "C" void* NavMeshObstacleManager_GetTaskForNavMesh(char* a1, unsigned* a2);  // 1404ce6f0
+extern "C" void* NavMeshObstacleManager_GetTaskForNavMesh(char* self, unsigned* keyPtr);  // 1404ce6f0
 extern "C" void sub_1404cf130(char* a1, void** a2);
 extern "C" char NavMeshObstacleManager_AddObstaclesFor3DRecursive(NiAVObject* a1, char** a2, unsigned char a3);  // 1404cf2c0
-extern "C" char* BSNavmeshReferenceObstacleArray_ctor(char* a1);  // 1404d2980
+extern "C" char* BSNavmeshReferenceObstacleArray_ctor(char* self);  // 1404d2980
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 namespace {
@@ -64,9 +64,9 @@ extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray_1404cea00* arr);  //
 extern "C" unsigned long long BSNavmesh_QNavmeshInfo(char* a);  // 1411deea0
 extern "C" void BSScatterTable_Insert_d24a0(void* a1, unsigned* a2, void* a3, void* a4);  // 1404d24a0
 extern "C" void BSTScrapHashMap_Insert_d2680(void* a1, void* a2, void* a3, void* a4);  // 1404d2680
-extern "C" char* hkpEntity_isActive(hkpEntity* a1, void* a2);  // 140b4b240
-extern "C" void NavMeshObstacleManager_AddObstacleToUpdateList(char* a1, void* a2);  // 1404ca890
-extern "C" void GetNavMeshListForObstacle(void* a1, void* a2);  // 1404d42d0
+extern "C" char* hkpEntity_isActive(hkpEntity* self, void* out);  // 140b4b240
+extern "C" void NavMeshObstacleManager_AddObstacleToUpdateList(char* self, void* a2);  // 1404ca890
+extern "C" void GetNavMeshListForObstacle(void* actorHandle, void* scrap);  // 1404d42d0
 extern "C" void* vtbl_1417e1408[];
 extern "C" void* vtbl_1417e16e8[];
 extern "C" float DAT_1420b3270;

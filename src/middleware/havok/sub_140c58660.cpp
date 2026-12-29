@@ -28,24 +28,24 @@ extern "C" char DAT_1419eae58[];
 extern "C" char DAT_141a16e90[];
 extern "C" char DAT_141a16f10[];
 extern "C" char DAT_1420bce08[];
-extern "C" void hkpExtendedMeshShape_ShapesSubpart_ctor(void* p, int a2);  // 140c56c60
+extern "C" void hkpExtendedMeshShape_ShapesSubpart_ctor(void* p, int finishLoading);  // 140c56c60
 
-extern "C" hkpExtendedMeshShape* sub_140c58660(hkpExtendedMeshShape* a1, int a2) {
+extern "C" hkpExtendedMeshShape* sub_140c58660(hkpExtendedMeshShape* a1, int finishLoading /* src: GUESS (medium) */) {
     // hkpShape -> hkpShapeCollection -> hkpExtendedMeshShape vtable chain (each base ctor's stores are kept)
     *(void**)a1 = hkpShape_vftable;
-    if (a2)
+    if (finishLoading)
         a1->type = 0;
     _ReadWriteBarrier();
     *(void**)a1 = hkpShapeCollection_vftable;
     ((Struct_140c58660_a1*)a1)->unk20 = hkpShapeCollection_vftable_20;
-    if (a2) {
+    if (finishLoading) {
         a1->type = 7;
         a1->collectionType = 3;
     }
     _ReadWriteBarrier();
     *(void**)a1 = hkpExtendedMeshShape_vftable;
     ((Struct_140c58660_a1*)a1)->unk20 = hkpExtendedMeshShape_vftable_20;
-    if (!a2) {
+    if (!finishLoading) {
         a1->type = 0xE;
         return a1;
     }
@@ -70,7 +70,7 @@ extern "C" hkpExtendedMeshShape* sub_140c58660(hkpExtendedMeshShape* a1, int a2)
             do {
                 char* elem = (char*)((Struct_140c58660_data_el*)a1->shapesSubparts.data)[j].unk00;
                 if (elem)
-                    hkpExtendedMeshShape_ShapesSubpart_ctor(elem, a2);
+                    hkpExtendedMeshShape_ShapesSubpart_ctor(elem, finishLoading);
                 char* b = (char*)a1->shapesSubparts.data;
                 if (!*(b + off + 1))
                     *(b + off + 1) = 1;

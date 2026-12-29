@@ -29,15 +29,15 @@ extern "C" void GASObject_dtor(char* self);  // 140d116d0
 extern "C" void GASPrototypeBase_dtor(Rec* r);  // 140d11840
 extern "C" void crt_global_delete();  // 141177a80
 
-extern "C" GVClass_141a33e28* sub_140db6030(GVClass_141a33e28* self, char a2) {
+extern "C" GVClass_141a33e28* sub_140db6030(GVClass_141a33e28* self, char flags /* src: GUESS (medium) */) {
     *(char**)self = GASPrototype_GASBooleanObject_GASEnvironment_vftable;
     self->unk20 = GASPrototype_GASBooleanObject_GASEnvironment_vftable_20;
     Struct_140db6030_v* v = (Struct_140db6030_v*)((Struct_140db6030_self*)self)->unk70;
     v->unk00 = GASPrototype_GASBooleanObject_GASEnvironment_vftable_70;
     GASPrototypeBase_dtor((Rec*)v);
     GASObject_dtor((char*)self);
-    if (a2 & 1) {
-        if (!(a2 & 4)) {
+    if (flags & 1) {
+        if (!(flags & 4)) {
             GMemoryHeap* g = GMemory_pGlobalHeap;
             g->vtbl->Free(g, self);
             return self;

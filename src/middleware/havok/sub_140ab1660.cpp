@@ -23,7 +23,7 @@ struct Struct_140ab1660_self {
 };
 static_assert(sizeof(Struct_140ab1660_self) == 0x50, "Struct_140ab1660_self layout");
 }
-extern "C" char* sub_140ab1660(Struct_140ab1660_self* self, void* a2, void* a3, int a4, int unusedArg /* src: GUESS (low) */, int a6, void* a7, int a8, void* a9,
+extern "C" char* sub_140ab1660(Struct_140ab1660_self* self, void* a2, void* a3, int size /* src: GUESS (medium) */, int unusedArg /* src: GUESS (low) */, int a6, void* a7, int a8, void* a9,
                                int a10, void* a11, void* a12, int a13, int a14) {
     (void)unusedArg;
     self->numImplementedInterfaces = a6;
@@ -35,7 +35,7 @@ extern "C" char* sub_140ab1660(Struct_140ab1660_self* self, void* a2, void* a3, 
     self->attributes = a12;
     self->name = a2;
     self->parent = a3;
-    self->objectSize = a4;
+    self->objectSize = size;
     self->flags = a13;
     self->describedVersion = a14;
     return (char*)self;

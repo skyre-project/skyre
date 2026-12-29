@@ -9,7 +9,7 @@ struct Struct_141432f60_self {
 };
 static_assert(sizeof(Struct_141432f60_self) == 0x10, "Struct_141432f60_self layout");
 }
-extern "C" void** bnet_std_Functional_ctor_31600(void* tmp, void* key, void* a3, unsigned long long a4);  // 141431600
+extern "C" void** bnet_std_Functional_ctor_31600(void* tmp, void* key, void* buffer, unsigned long long room);  // 141431600
 
 namespace {
 struct TmpGuard {
@@ -21,10 +21,10 @@ struct TmpGuard {
 };
 }
 
-extern "C" void** sub_141432f60(Struct_141432f60_self* self, void** out, void* a3, unsigned long long a4) {
+extern "C" void** sub_141432f60(Struct_141432f60_self* self, void** out, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     TmpGuard g;
     void* k = self->unk08;
-    void** v = bnet_std_Functional_ctor_31600(&g, &k, a3, a4);
+    void** v = bnet_std_Functional_ctor_31600(&g, &k, buffer, room);
     out[0] = v[0];
     out[1] = v[1];
     v[0] = 0;

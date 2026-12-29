@@ -19,7 +19,7 @@ struct Loader {
 extern "C" _A0x3d37f7d5__BSResourceAssetLoader* BSResourceAssetLoader_ctor_e2c70(char* self, void* a2);  // 140be2c70
 extern "C" void* BSResourceAssetLoader_dtor(Loader* self);  // 140be14e0
 extern "C" void* hkbCharacter_accessAnimationBindingSet(hkbCharacter* self);  // 140ad7d40
-extern "C" bool BShkbUtils_BuildResourcePath(const char* p1, const void* p2, char* p3);  // 140ec0e50
+extern "C" bool BShkbUtils_BuildResourcePath(const char* p1, const void* src, char* p3);  // 140ec0e50
 extern "C" void BShkbUtils_LinkNodesToAnimations(char* a1, void* a2, void* a3, char* a4, void* a5, void* a6, unsigned long long a7);  // 140be5db0
 extern "C" bool sub_140be4800(char* a1, char* a2, void* a3);
 

@@ -21,19 +21,19 @@ static_assert(sizeof(Struct_1413ac610_a2) == 0x28, "Struct_1413ac610_a2 layout")
 typedef unsigned char u8;
 typedef unsigned long long u64;
 
-extern "C" void FixedString_Append_70a00(long long* p1, long long p2, unsigned long long p3);  // 141270a00
+extern "C" void FixedString_Append_70a00(long long* p1, long long from, unsigned long long size);  // 141270a00
 extern "C" char* FixedVector_resize_ac8e0(unsigned long long* a1, unsigned long long a2, long long a3, long long a4);  // 1413ac8e0
-extern "C" long long bnet_Base64_Decode(const u8* a1, u8* a2, u64 a3, unsigned* a4);  // 1413d9f30
-extern "C" long long bnet_Base64_GetDecodedSize(void* a1, unsigned long long a2);  // 1413da670
+extern "C" long long bnet_Base64_Decode(const u8* text, u8* out, u64 length, unsigned* isValid);  // 1413d9f30
+extern "C" long long bnet_Base64_GetDecodedSize(void* a1, unsigned long long length);  // 1413da670
 extern "C" char* sub_141428020(char* a);
-extern "C" void** bnet_JsonValue_MakeDocument_FromText(void** a1, void* a2, void* a3);  // 1414280f0
+extern "C" void** bnet_JsonValue_MakeDocument_FromText(void** a1, void* a2, void* length);  // 1414280f0
 extern "C" char* sub_141428260(char* a);
-extern "C" unsigned int JsonValue_ReadText_29aa0(__int64** a1, char* a2, __int64* a3);  // 141429aa0
-extern "C" int sub_14142a370(void** a1, char* a2, void** a3);
+extern "C" unsigned int JsonValue_ReadText_29aa0(__int64** self, char* name, __int64* value);  // 141429aa0
+extern "C" int sub_14142a370(void** document, char* name, void** out);
 extern "C" char* sub_14142a470(char* a);
-extern "C" unsigned int sub_14142a4b0(void* a1);
-extern "C" long long sub_14142b890(void* a1);
-extern "C" unsigned long long sub_14142c2c0(void* a1);
+extern "C" unsigned int sub_14142a4b0(void* holder);
+extern "C" long long sub_14142b890(void* handle);
+extern "C" unsigned long long sub_14142c2c0(void* handle);
 
 extern "C" void* DAT_143356368;
 extern "C" void (*DAT_143356370)(void*);

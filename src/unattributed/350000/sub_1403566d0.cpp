@@ -32,7 +32,7 @@ extern "C" void DialogueItem_RunResult(DialogueItem* self, unsigned int a, bool 
 extern "C" bool Actor_GetEssential(Actor* self, bool alt);  // 140674000
 extern "C" int Actor_GetCurrentProcessType(Actor* self);  // 140675520
 extern "C" long long AIProcess_ProcessGreet_e9d90(long long param_1, long long* param_2, long long param_3, long long param_4, char param_5, ...);  // 1406e9d90
-extern "C" unsigned long long* AIProcess_ClearGreetingInfoData(AIProcess* a1);  // 1406f3e70
+extern "C" unsigned long long* AIProcess_ClearGreetingInfoData(AIProcess* self);  // 1406f3e70
 extern "C" void AIProcess_ClearLipAnim(AIProcess* self, Actor* other);  // 1406f6130
 extern "C" void AIProcess_SetActionHeadtrackTarget(AIProcess* a, Actor* b);  // 1406fe6b0
 extern "C" bool PlayerCharacter_IsSleepingorResting(PlayerCharacter* a);  // 140741350

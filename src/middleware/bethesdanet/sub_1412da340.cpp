@@ -23,16 +23,16 @@ struct CallablePair {
 };
 }  // namespace
 
-extern "C" Proxy* sub_1412da340(Proxy* self /* src: GUESS (medium) */, void* a2, long long* a3) {
-    bnet_AsyncOperationProxy_AsyncOperationProxy_Failed(self, a2);
-    *(void**)(a3[0] + 0x8a0) = a2;
-    *(void**)(a3[0] + 0x78) = self->b;
+extern "C" Proxy* sub_1412da340(Proxy* self /* src: GUESS (medium) */, void* error /* src: GUESS (low) */, long long* callback /* src: GUESS (low) */) {
+    bnet_AsyncOperationProxy_AsyncOperationProxy_Failed(self, error);
+    *(void**)(callback[0] + 0x8a0) = error;
+    *(void**)(callback[0] + 0x78) = self->b;
 
     CallablePair pair;
-    pair.obj = a3[0];
-    pair.deleter = (void (*)(long long))a3[1];
-    a3[0] = 0;
-    a3[1] = 0;
+    pair.obj = callback[0];
+    pair.deleter = (void (*)(long long))callback[1];
+    callback[0] = 0;
+    callback[1] = 0;
 
     long long tmp;
     char** mgr = (char**)bnet_GetCallbackQueue(&tmp);

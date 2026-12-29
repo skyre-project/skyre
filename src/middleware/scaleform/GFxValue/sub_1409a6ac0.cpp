@@ -14,7 +14,7 @@ extern "C" void* BGSDefaultObjectManager_GetDefaultObject(int index);  // 140154
 extern "C" __int64 Journal_HelpMessages_FillList(char* a1, char* a2);  // 1409a7d60
 extern "C" void GFxValue_ObjectInterface_ObjectAddRef(void* /*unused*/, char* tag, int* obj);  // 140cf6830
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
-extern "C" bool BSInputManager_IsGamepadConnected(char* a1);  // 140cf9840
+extern "C" bool BSInputManager_IsGamepadConnected(char* self);  // 140cf9840
 
 extern "C" char* DAT_143204b30;
 

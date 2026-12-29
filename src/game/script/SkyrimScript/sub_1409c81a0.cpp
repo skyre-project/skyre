@@ -90,10 +90,10 @@ extern "C" int DAT_14369ac98;
 extern "C" unsigned int DAT_14369a278;
 
 extern "C" void** BSAutoLock_BSSpinLock_ctor(void** guard, volatile unsigned long* lock);  // 140199fa0
-extern "C" unsigned ScriptEventQueue_PushEntry(void* a1, void* a2);  // 1409cb240
+extern "C" unsigned ScriptEventQueue_PushEntry(void* array, void* record);  // 1409cb240
 #include <stdint.h>
 #include "global_names.h"  // global names
-extern "C" bool sub_1409cb360(char* a1, unsigned* a2, void** a3);
+extern "C" bool sub_1409cb360(char* table, unsigned* keyPtr, void** outRef);
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0

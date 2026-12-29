@@ -319,7 +319,7 @@ struct Ref_14049c240 {
 extern "C" TESForm* PackageTarget_GetTargObject(void* p);  // 1404a5b20
 extern "C" void* ExtraDataList_GetContainerReferenceHandle(void* p, void* q);  // 140164c80
 extern "C" void TESDataHandler_EnumReferencesCloseToPoint(void* a, long long b, void* c, float d, void* e, float f, void* fn, void* ctx);  // 1401ba6c0
-extern "C" char TESPackage_EvaluateEscortReference(char* a1, char* a2);  // 14049cfb0
+extern "C" char TESPackage_EvaluateEscortReference(char* self, char* a2);  // 14049cfb0
 extern "C" int* AIProcess_GetCommandingActor(long long p, void* q);  // 140726eb0
 extern "C" char PlayerCharacter_IsPlayerFollower(long long a, TESObjectREFR* b);  // 140755560
 extern "C" unsigned long long PlayerCharacter_GetNumberOfFollowers(long long a);  // 1407553e0

@@ -14,13 +14,13 @@ struct Slot {
 };
 }
 
-extern "C" unsigned long long* bnet_std_Functional_ctor_bb570(Slot* s, void** pp, void* a3, unsigned long long a4);  // 1412bb570
+extern "C" unsigned long long* bnet_std_Functional_ctor_bb570(Slot* s, void** pp, void* buffer, unsigned long long room);  // 1412bb570
 
-extern "C" unsigned long long* sub_1412bcbb0(__int64 unusedArg /* src: GUESS (low) */, unsigned long long* out /* src: GUESS (medium) */, void* a3, unsigned long long a4) {
+extern "C" unsigned long long* sub_1412bcbb0(__int64 unusedArg /* src: GUESS (low) */, unsigned long long* out /* src: GUESS (medium) */, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     Slot s;
     void* savedOut = out;
     try {
-        unsigned long long* functional = bnet_std_Functional_ctor_bb570(&s, &savedOut, a3, a4);
+        unsigned long long* functional = bnet_std_Functional_ctor_bb570(&s, &savedOut, buffer, room);
         out[0] = functional[0];
         out[1] = functional[1];
         functional[0] = 0;

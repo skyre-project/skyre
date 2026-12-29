@@ -97,16 +97,16 @@ struct BSMusicManager;
 extern "C" TESForm* BGSDefaultObjectManager_GetDefaultObject(int index);  // 140154440
 extern "C" void NiPointer_Release_9adc0(void*);  // 14019adc0
 extern "C" long long AppResourceCaching_Resume();  // 14063bf70
-extern "C" __int64 PlayerCharacter_WakeUp(char* a1, char a2);  // 1407415a0
+extern "C" __int64 PlayerCharacter_WakeUp(char* self, char a2);  // 1407415a0
 struct MenuControls;
 struct MenuEventHandler;
 struct UI3DSceneManager;
-extern "C" void BSTArray_GFxValue_BSTArrayHeapAllocator_dtor(void** a1);  // 14093b930
+extern "C" void BSTArray_GFxValue_BSTArrayHeapAllocator_dtor(void** container);  // 14093b930
 extern "C" void BSTArray_BSTSmartPointer_StatsNode_BSTArrayHeapAllocator_dtor(void* self);  // 140981bb0
 extern "C" void UI3DSceneManager_DetachChild_8ac60(UI3DSceneManager* mgr, NiNode* node, int slot);  // 14098ac60
 extern "C" void UI3DSceneManager_PopLightScheme_8b3f0(UI3DSceneManager* self, void* itemHandle);  // 14098b3f0
 extern "C" char* InitPointerHolder(char* a, char* b);  // 140cd48e0
-extern "C" void BSSoundCategoryHandle_UnPause(void** a1, unsigned short a2);  // 140cd4940
+extern "C" void BSSoundCategoryHandle_UnPause(void** self, unsigned short a2);  // 140cd4940
 extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor();  // 140ce0f30
@@ -346,7 +346,7 @@ extern "C" unsigned int DAT_143275610;
 extern "C" char str_14197f688[];
 extern "C" char str_141980460[];
 extern "C" void NiQuaternion_Slerp(void*, float, void*, void*);  // 140ef8b30
-extern "C" void NiQuaternion_ToRotation(float* param_1, float* param_2);  // 1402fbdf0
+extern "C" void NiQuaternion_ToRotation(float* self, float* rotation);  // 1402fbdf0
 extern "C" void UIUtils_PlayMenuSound_920a0(void* arg);  // 1409920a0
 extern "C" void NiAVObject_Update(NiAVObject* self, void* arg);  // 140ee0930
 namespace {
@@ -440,7 +440,7 @@ __forceinline void spinCamera(char* self, float angle) {
 }
 struct Provider;
 extern "C" void* GFxValue_ctor_75550(char* self);  // 140575550
-extern "C" unsigned GFxValue_Release(char* a1);  // 140575960
+extern "C" unsigned GFxValue_Release(char* self);  // 140575960
 extern "C" void GFxValue_ObjectInterface_ObjectAddRef(void* /*unused*/, char* tag, int* obj);  // 140cf6830
 extern "C" long long FxValue_AssignAndInvokeCall(void* ctx, int* val, Provider* prov);  // 14117a9d0
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
@@ -690,7 +690,7 @@ struct Opaque_14097c4b0_unusedOut;
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
 extern "C" ImageSpaceModifierInstanceForm* ImageSpaceModifierInstanceForm_CreateInstance(char* a1);  // 1402a37d0
 extern "C" void StatsMenu_SetupCamera(StatsMenu* self);  // 14097bd30
-extern "C" void UI3DSceneManager_AddImageSpaceMod(char* a1, void* a2);  // 14098b320
+extern "C" void UI3DSceneManager_AddImageSpaceMod(char* self, void* a2);  // 14098b320
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 140eb1040
 extern "C" NiObject* NiObject_Clone_dc850(void** self);  // 140edc850

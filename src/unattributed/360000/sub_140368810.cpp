@@ -8,7 +8,7 @@
 #include "types/Script.h"
 #include "types/TESObjectREFR.h"
 #include "types/SCRIPT_PARAMETER.h"
-extern "C" bool EffectWasDualCast_Condition(TESObjectREFR* ref, void* a2, void* a3, double* result);  // 14033da90
+extern "C" bool EffectWasDualCast_Condition(TESObjectREFR* ref, void* unusedFirst, void* unusedSecond, double* result);  // 14033da90
 
 extern "C" bool sub_140368810(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCRIPT_FUNCTION__ScriptData* scriptData /* src: GUESS (low) */, TESObjectREFR* ref /* src: GUESS (medium) */, TESObjectREFR* container /* src: GUESS (low) */, Script* script /* src: GUESS (low) */, ScriptLocals* locals /* src: GUESS (low) */, double* result /* src: GUESS (medium) */) {
     (void)((void*)self);

@@ -71,11 +71,11 @@ struct Tmp {
 };
 }
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
-extern "C" float Actor_GetTurningSpeed(Actor* a1);  // 140685cd0
+extern "C" float Actor_GetTurningSpeed(Actor* self);  // 140685cd0
 extern "C" float Actor_GetCurrentMovementSpeed_Process(char* a);  // 1406af0d0
-extern "C" bool BSInputManager_IsGamepadConnected(char* a1);  // 140cf9840
-extern "C" float AIProcess_GetCurrentMovementSpeed(AIProcess* a1);  // 140723330
-extern "C" float AIProcess_GetPitch(AIProcess* a1);  // 1407233d0
+extern "C" bool BSInputManager_IsGamepadConnected(char* self);  // 140cf9840
+extern "C" float AIProcess_GetCurrentMovementSpeed(AIProcess* self);  // 140723330
+extern "C" float AIProcess_GetPitch(AIProcess* self);  // 1407233d0
 extern "C" float DAT_1420b78a0;
 extern "C" float DAT_1420b78b8;
 extern "C" float DAT_1420b78d0;

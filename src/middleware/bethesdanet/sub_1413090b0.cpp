@@ -18,20 +18,20 @@ extern "C" void bnet_SharedMutex_lock();  // 1413821f0
 extern "C" void bnet_SharedMutex_unlock();  // 141382250
 extern "C" void sub_141387180(void*);
 
-extern "C" void sub_1413090b0(Struct_1413090b0_a1* self /* src: GUESS (medium) */, void** a2) {
+extern "C" void sub_1413090b0(Struct_1413090b0_a1* self /* src: GUESS (medium) */, void** session /* src: GUESS (low) */) {
     char* unk18 = (char*)&self->unk18;
     if (unk18)
         ((void (*)(void*))bnet_SharedMutex_lock)(unk18);
     void* Ptr = self->unk28;
-    self->unk28 = a2[1];
-    a2[1] = Ptr;
+    self->unk28 = session[1];
+    session[1] = Ptr;
     void* unk20 = self->unk20;
-    self->unk20 = a2[0];
-    a2[0] = unk20;
-    void (*function)(void*) = (void (*)(void*))a2[1];
+    self->unk20 = session[0];
+    session[0] = unk20;
+    void (*function)(void*) = (void (*)(void*))session[1];
     if (function)
         function(unk20);
-    a2[0] = nullptr;
+    session[0] = nullptr;
     if (unk18)
         ((void (*)(void*))bnet_SharedMutex_unlock)(unk18);
     sub_141387180(&self->unk40);

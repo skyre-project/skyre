@@ -18,8 +18,8 @@ extern "C" char str_141a11e08[];
 extern "C" void hkpAgentMachineUtil_calc1nStatistics(void*, void*, void*);  // 140c26220
 
 struct Opaque_140c35040_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" long long sub_140c35040(hkpAgentEntry* agentEntry /* src: LE_MAP */, Struct_140c35040_a2* agentData /* src: GUESS (medium) */, Opaque_140c35040_a3* a3, hkpCollisionInput* collisionInput) {
+extern "C" long long sub_140c35040(hkpAgentEntry* agentEntry /* src: LE_MAP */, Struct_140c35040_a2* agentData /* src: GUESS (medium) */, Opaque_140c35040_a3* input /* src: GUESS (medium) */, hkpCollisionInput* collisionInput) {
     (*(void (**)(void*, const char*))&collisionInput->dispatcher->contactMgrFactory[0][3])(collisionInput, str_hkBvTreeAgent3);
-    hkpAgentMachineUtil_calc1nStatistics(&agentData->unk08, a3, collisionInput);
+    hkpAgentMachineUtil_calc1nStatistics(&agentData->unk08, input, collisionInput);
     return (*(long long (**)(void*))&collisionInput->dispatcher->contactMgrFactory[0][4])(collisionInput);
 }

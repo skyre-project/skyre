@@ -28,7 +28,7 @@ struct Stream;
 extern "C" int BSStorage_PrepareStreamBuffer(void* s, unsigned long long n);
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);
 extern "C" void BSFixedString_Release(void* str);
-extern "C" int sub_1409ebe60(void* s, unsigned int a2);
+extern "C" int sub_1409ebe60(void* s, unsigned int value);
 extern "C" int BSStream_WriteUInt32(void* self, unsigned int v);
 // 1409b0ce0
 namespace {

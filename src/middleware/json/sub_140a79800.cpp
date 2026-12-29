@@ -34,14 +34,14 @@ struct Vec40 {
 };
 }  // namespace
 
-extern "C" Elem40* sub_140a79800(Vec40* a1, Elem40* a2, Elem40* a3) {
-    Elem40* first = a1->first;
+extern "C" Elem40* sub_140a79800(Vec40* self /* src: GUESS (medium) */, Elem40* a2, Elem40* a3) {
+    Elem40* first = self->first;
     int64_t off = a2 - first;
-    int64_t old_size = a1->last - first;
+    int64_t old_size = self->last - first;
     if (old_size == 0x666666666666666LL)
         std_vector_Xlen_7fa20();
     uint64_t new_size = (uint64_t)old_size + 1;
-    uint64_t old_cap = a1->end - first;
+    uint64_t old_cap = self->end - first;
     uint64_t half = old_cap >> 1;
     uint64_t new_cap;
     if (old_cap > 0x666666666666666ULL - half) {
@@ -52,7 +52,7 @@ extern "C" Elem40* sub_140a79800(Vec40* a1, Elem40* a2, Elem40* a3) {
             new_cap = new_size;
     }
 
-    Elem40* new_vec = (Elem40*)std_allocator_Json_PathArgument_allocate(a1, new_cap);
+    Elem40* new_vec = (Elem40*)std_allocator_Json_PathArgument_allocate(self, new_cap);
     Elem40* ins_ptr = new_vec + off;
     Elem40* ufirst = ins_ptr + 1;
 
@@ -68,24 +68,24 @@ extern "C" Elem40* sub_140a79800(Vec40* a1, Elem40* a2, Elem40* a3) {
 
     try {
         ufirst = ins_ptr;
-        Elem40* last = a1->last;
-        Vec40* alloc = a1;
+        Elem40* last = self->last;
+        Vec40* alloc = self;
         Elem40* dest = new_vec;
-        Elem40* src = a1->first;
+        Elem40* src = self->first;
         if (a2 != last) {
             std_Uninitialized_move_7ada0(src, a2, dest, alloc);
             ufirst = new_vec;
-            alloc = a1;
+            alloc = self;
             dest = ins_ptr + 1;
-            last = a1->last;
+            last = self->last;
             src = a2;
         }
         std_Uninitialized_move_7ada0(src, last, dest, alloc);
     } catch (...) {
-        std_vector_Json_PathArgument_Destroy(a1, ufirst, ins_ptr + 1);
-        std_allocator_Json_PathArgument_deallocate(a1, new_vec, new_cap);
+        std_vector_Json_PathArgument_Destroy(self, ufirst, ins_ptr + 1);
+        std_allocator_Json_PathArgument_deallocate(self, new_vec, new_cap);
         throw;
     }
-    std_vector_Change_array_7e5d0(a1, new_vec, new_size, new_cap);
-    return a1->first + off;
+    std_vector_Change_array_7e5d0(self, new_vec, new_size, new_cap);
+    return self->first + off;
 }

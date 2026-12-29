@@ -3,7 +3,7 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 
-extern "C" void* bnet_Buffer_Close_6dff0(void** a1);  // 14126dff0
+extern "C" void* bnet_Buffer_Close_6dff0(void** self);  // 14126dff0
 extern "C" void* DAT_143356368;
 extern "C" void (*DAT_143356370)(void*);
 

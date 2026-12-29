@@ -59,7 +59,7 @@ struct RCObj;
 struct BSStringPool__Entry;
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
-extern "C" unsigned BSResource_OpenFileAtLocation(void* loc, RCObj** pout, bool flag, void* p4);  // 140eceac0
+extern "C" unsigned BSResource_OpenFileAtLocation(void* loc, RCObj** pout, bool flag, void* context);  // 140eceac0
 extern "C" char DAT_141a6d810[];
 extern "C" void* vtbl_141a6d810[];
 #pragma comment(linker, "/alternatename:vtbl_141a6d810=??_7BSOStream@@6B@")

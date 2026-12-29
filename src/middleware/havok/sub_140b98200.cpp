@@ -14,6 +14,7 @@ extern "C" unsigned long long hkClass_getName(char* a);  // 140ab16c0
 extern "C" long long hkRootLevelContainer_findObjectByType(long long* self, void* x, long long key);  // 140b2ef70
 extern "C" long long hkRootLevelContainer_findObjectByName(long long* self, void* x, long long key);  // 140b2f090
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" hkpPhysicsData* sub_140b98200(hkStreamReader* a1, long long* a2) {
     if (!a1 || !a2)
         return nullptr;
@@ -23,8 +24,8 @@ extern "C" hkpPhysicsData* sub_140b98200(hkStreamReader* a1, long long* a2) {
     long long* h = hkResource_getContents_hkRootLevelContainer(p);
     if (!h)
         return nullptr;
-    unsigned long long v7 = hkClass_getName(hkpPhysicsDataClass);
-    long long r = hkRootLevelContainer_findObjectByType(h, (void*)v7, 0);
+    unsigned long long typeName = hkClass_getName(hkpPhysicsDataClass);
+    long long r = hkRootLevelContainer_findObjectByType(h, (void*)typeName, 0);
     if (!r) {
         const char* v[3];
         v[0] = "hkpPhysicsData";

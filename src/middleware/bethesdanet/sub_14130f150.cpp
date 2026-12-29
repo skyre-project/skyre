@@ -40,7 +40,7 @@ static_assert(sizeof(Struct_14130f150_mgr) == 0xB572, "Struct_14130f150_mgr layo
 extern "C" void FixedString_Append_8baf0(char* self, const void* src, unsigned long long n);  // 14128baf0
 extern "C" unsigned long long bnet_GetGlobalContext();  // 1412fc5f0
 extern "C" bool bnet_Engine_LoadCertificate(char* self);  // 1412fddf0
-extern "C" void bnet_UserRegistry_NotifyAll(void** a1);  // 141304e40
+extern "C" void bnet_UserRegistry_NotifyAll(void** functional);  // 141304e40
 extern "C" void DestroyObject_0f0f0(void*** a);  // 14130f0f0
 
 extern "C" char off_141AE9278[];

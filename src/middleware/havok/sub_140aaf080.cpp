@@ -3,7 +3,7 @@
 // sub_140aaf080: format word into 10 KB stack buffer, pass to sub_140aaf830 with obj->+0x10, return obj.
 
 extern "C" int hkString_snprintf(char* buf, int n, const char* fmt, ...);  // 140aa57b0
-extern "C" void hkOstream_write_hkStringBuf_const(void** p1, const char* p2);  // 140aaf830
+extern "C" void hkOstream_write_hkStringBuf_const(void** sb, const char* p2);  // 140aaf830
 extern "C" char DAT_1419bf194[];
 
 extern "C" __int64 sub_140aaf080(hkOstream* a1, unsigned short w) {

@@ -6,7 +6,7 @@
 #include "types/Struct_1402cdb80.h"
 extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" unsigned int* CreateRefHandle(void* param_1, TESObjectREFR* param_2);  // 14017e640
+extern "C" unsigned int* CreateRefHandle(void* outHandle, TESObjectREFR* refr);  // 14017e640
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;

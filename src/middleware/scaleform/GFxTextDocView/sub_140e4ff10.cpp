@@ -34,7 +34,7 @@ struct Struct_140e4ff10_fields {
 static_assert(sizeof(Struct_140e4ff10_fields) == 0x40, "Struct_140e4ff10_fields layout");
 }
 
-extern "C" BSScaleformMovieLoadRecord* GFxTextDocView_GetSelectionHighlighterDesc_4dcf0(char* a1);  // 140e4dcf0
+extern "C" BSScaleformMovieLoadRecord* GFxTextDocView_GetSelectionHighlighterDesc_4dcf0(char* self);  // 140e4dcf0
 
 // Sets the 0x08 flag and dword field at +0x2c of sub_140e4dcf0(task) when it differs from newValue, then clears a word at (*(void**)((char*)task + 0x28)) + 0x30.
 extern "C" void* sub_140e4ff10(GFxTextDocView* task /* src: GUESS (medium) */, int newValue /* src: GUESS (medium) */) {

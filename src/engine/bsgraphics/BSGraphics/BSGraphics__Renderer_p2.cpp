@@ -16,7 +16,7 @@
 #include "skd_ints.h"
 #include "types/Struct_14100f570.h"
 extern "C" long long BSGraphics_CreateSwapChainRenderTarget(unsigned int a1);  // 141012480
-extern "C" void BSGraphics_State_ResetCachedState(void* a1);  // 1410149f0
+extern "C" void BSGraphics_State_ResetCachedState(void* self);  // 1410149f0
 extern "C" unsigned int BSGraphics_State_GetCurrentDepthStencilWord(char* a);  // 1410154e0
 extern "C" unsigned int BSGraphics_RenderTargetManager_GetDepthStencilHeight(char* a);  // 141015520
 extern "C" unsigned int sub_141015570(char* a);

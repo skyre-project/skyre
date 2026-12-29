@@ -47,9 +47,9 @@ static_assert(sizeof(Struct_140d1dfd0_v15) == 0xF8, "Struct_140d1dfd0_v15 layout
 extern "C" void GASPagedStack_GASValue_32_PopPage(long long* p);  // 140cf69d0
 extern "C" void GASPagedStack_GASValue_32_PushPage(long long* p);  // 140cf6b80
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
-extern "C" void* GASValue_ctor_0b700(char* p1, char* p2);  // 140d0b700
+extern "C" void* GASValue_ctor_0b700(char* dst, char* src);  // 140d0b700
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
-extern "C" char GASValue_SetAsObjectInterface(char* a1, char* a2);  // 140d0d810
+extern "C" char GASValue_SetAsObjectInterface(char* self, char* a2);  // 140d0d810
 extern "C" long long* GASValue_ToFunction(char* src, long long* dst, long long ctx);  // 140d0df40
 extern "C" long long GASValue_ToObject(char* node, long long* ctx);  // 140d0e3b0
 extern "C" long long GASValue_ToObjectInterface(char* v, long long ctx);  // 140d0e5f0

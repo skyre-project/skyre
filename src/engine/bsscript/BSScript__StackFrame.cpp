@@ -149,12 +149,12 @@ static_assert(sizeof(Struct_14149cc60_tbl) == 0x58, "Struct_14149cc60_tbl layout
 struct BSStringPool__Entry;
 extern "C" void BSTArray_Clear_ba870(char* self);  // 1403ba870
 extern "C" void BSFixedString_Release(BSStringPool__Entry* str);  // 140eb1100
-extern "C" void BSScript_Variable_PreSave(int* a1, void* a2);  // 141490ac0
+extern "C" void BSScript_Variable_PreSave(int* self, void* a2);  // 141490ac0
 extern "C" void* BSScript_UnlinkedTypes_Function_ctor(void* self);  // 1414a1170
-extern "C" bool BSScript_BuildUnlinkedFunction(void* a1, void* a2, void* a3, void* a4);  // 1414a1a00
+extern "C" bool BSScript_BuildUnlinkedFunction(void* a1, void* chainHead, void* a3, void* a4);  // 1414a1a00
 extern "C" void BSScript_Internal_WritableStringTable_AddToStringTableCI(void** a1, void* const* a2);  // 1414ab2b0
 extern "C" void BSScript_UnlinkedTypes_InstructionStream_dtor(char* self);  // 1414d7400
-extern "C" void BSScript_UnlinkedTypes_Function_AddToStringTable(char* a1, void** a2);  // 1414da610
+extern "C" void BSScript_UnlinkedTypes_Function_AddToStringTable(char* unlinked, void** strings);  // 1414da610
 // 1414da610
 namespace {
 
@@ -203,11 +203,11 @@ struct Stream;
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
 extern "C" int BSStorage_PrepareStreamBuffer(Stream* s, unsigned long long n);  // 1402fec00
 extern "C" int BSStream_WriteUInt32(char* self, unsigned v);  // 1409b0ce0
-extern "C" unsigned long long BSStorage_Write_unsigned_char(Stream* a1, char a2);  // 1409ebe00
-extern "C" bool BSScript_Variable_WriteVariable(unsigned* a1, BSMemStorage* a2, char* a3);  // 141490c60
-extern "C" long long BSScript_ByteCode_PackedInstructionStream_GetInstructionNumberForOffset(void* a1, unsigned int a2);  // 1414a3350
-extern "C" bool BSScript_Internal_WritableStringTable_WriteStringCI(void* a1, void* a2, void* const* a3);  // 1414ab680
-extern "C" bool BSScript_UnlinkedTypes_Function_WriteToStorage(void* a1, void* a2, void* a3);  // 1414da7d0
+extern "C" unsigned long long BSStorage_Write_unsigned_char(Stream* self, char ch);  // 1409ebe00
+extern "C" bool BSScript_Variable_WriteVariable(unsigned* self, BSMemStorage* stream, char* ctx);  // 141490c60
+extern "C" long long BSScript_ByteCode_PackedInstructionStream_GetInstructionNumberForOffset(void* self, unsigned int targetOffset);  // 1414a3350
+extern "C" bool BSScript_Internal_WritableStringTable_WriteStringCI(void* self, void* a2, void* const* source);  // 1414ab680
+extern "C" bool BSScript_UnlinkedTypes_Function_WriteToStorage(void* func, void* a2, void* stream);  // 1414da7d0
 // 1414da7d0
 namespace {
 struct Sub40 {
@@ -296,27 +296,27 @@ extern "C" int DAT_1433d3958;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
-extern "C" void BSScript_PropertyTypeInfo_dtor(void* a1);  // 140383dd0
+extern "C" void BSScript_PropertyTypeInfo_dtor(void* self);  // 140383dd0
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 140eb1040
-extern "C" bool BSScript_Variable_ReadVariable(void* a1, void* a2, void* a3, BSScript__IVirtualMachine* a4, bool* a5);  // 141491000
+extern "C" bool BSScript_Variable_ReadVariable(void* self, void* stream, void* reader, BSScript__IVirtualMachine* log, bool* okFlag);  // 141491000
 extern "C" void BSScript_Variable_Cleanup(Variant* v);  // 141491a00
-extern "C" bool sub_141492230(char* a1, void** a2, bool a3);
-extern "C" void* BSScript_ObjectTypeInfo_GetProperty(void* a1, void* a2, void** a3, char a4);  // 141492270
-extern "C" char BSScript_ObjectTypeInfo_GetStaticFunction(char* a1, void** a2, void** a3, char a4);  // 141492470
-extern "C" __int64 BSScript_ObjectTypeInfo_GetStateFunction(char* a1, __int64* a2, __int64* a3, __int64* a4, char a5);  // 1414928d0
+extern "C" bool sub_141492230(char* self, void** a2, bool a3);
+extern "C" void* BSScript_ObjectTypeInfo_GetProperty(void* self, void* visited, void** a3, char deferred);  // 141492270
+extern "C" char BSScript_ObjectTypeInfo_GetStaticFunction(char* self, void** a2, void** outRef, char a4);  // 141492470
+extern "C" __int64 BSScript_ObjectTypeInfo_GetStateFunction(char* self, __int64* a2, __int64* a3, __int64* a4, char a5);  // 1414928d0
 extern "C" __int64 BSScript_ObjectTypeInfo_GetVariableHash(char* a1, char* a2, bool a3);  // 141492bd0
 extern "C" void** BSTSmartPointer_assign_96410(void** dst, void** src);  // 141496410
-extern "C" void BSTScatterTableBase_dtor_a1360(char* a1);  // 1414a1360
-extern "C" bool BSScript_AreFunctionsIdenticalForStack(void* a1, void* a2);  // 1414a1660
-extern "C" unsigned int BSScript_ByteCode_PackedInstructionStream_GetOffsetForInstructionNumber(void* a1, unsigned int a2);  // 1414a3270
+extern "C" void BSTScatterTableBase_dtor_a1360(char* self);  // 1414a1360
+extern "C" bool BSScript_AreFunctionsIdenticalForStack(void* lhs, void* rhs);  // 1414a1660
+extern "C" unsigned int BSScript_ByteCode_PackedInstructionStream_GetOffsetForInstructionNumber(void* self, unsigned int maxSteps);  // 1414a3270
 extern "C" bool BSScript_Internal_ReadableStringTable_ReadString(CompiledScriptStringTable* strtab, void* store, void* out);  // 1414aaa10
-extern "C" long long BSScript_PropertyTypeInfo_GetGetFunction(char* a1, long long* a2);  // 1414d6740
-extern "C" long long BSScript_PropertyTypeInfo_GetSetFunction(char* a1, void** a2);  // 1414d68c0
+extern "C" long long BSScript_PropertyTypeInfo_GetGetFunction(char* self, long long* a2);  // 1414d6740
+extern "C" long long BSScript_PropertyTypeInfo_GetSetFunction(char* self, void** a2);  // 1414d68c0
 extern "C" void BSScript_UnlinkedTypes_Function_ConvertTypeFunctor_dtor_d9810(void** a);  // 1414d9810
-extern "C" unsigned char BSScript_UnlinkedTypes_Function_ConvertFunction(long long a1, long long* a2, long long* a3, long long* a4, long long* a5, long long a6, Q* a7, long long* a8, long long a9, Q* a10);  // 1414d9830
-extern "C" unsigned char BSScript_UnlinkedTypes_Function_ReadFromStorage(char* fn, CompiledScriptStringTable* tbl, BSMemStorage* store, unsigned char a4, unsigned char a5, char a6, char a7, const char* name, void* log);  // 1414dac00
+extern "C" unsigned char BSScript_UnlinkedTypes_Function_ConvertFunction(long long self, long long* other, long long* scriptName, long long* stateName, long long* functionName, long long classMap, Q* resolver, long long* previousRecord, long long scriptErrorLogger, Q* outFunction);  // 1414d9830
+extern "C" unsigned char BSScript_UnlinkedTypes_Function_ReadFromStorage(char* fn, CompiledScriptStringTable* tbl, BSMemStorage* store, unsigned char majorVersion, unsigned char minorVersion, char unk, char loadDocumentation, const char* name, void* log);  // 1414dac00
 extern "C" void BSFixedString_Release_On_c06e0();  // 1417c06e0
 // 1417c06e0
 namespace {

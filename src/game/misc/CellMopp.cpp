@@ -111,7 +111,7 @@ struct NiTObjectArray;
 struct Struct_1403fa6a0_hfData;
 }
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
-extern "C" long long bhkRigidBodyCinfo_ctor(char* a1);  // 141055d90
+extern "C" long long bhkRigidBodyCinfo_ctor(char* self);  // 141055d90
 extern "C" char BSTaskletManager_CreateTaskGroup(char* self, void** out);  // 140ec39f0
 extern "C" unsigned char BSTaskletManager_OpenTaskGroup(char* a, char* b);  // 140ec3a30
 extern "C" unsigned char BSTaskletManager_AttachTask(char* a, char* b, void* c, int z);  // 140ec3a50
@@ -122,8 +122,8 @@ extern "C" void hkReferencedObject_RemoveReference(char* obj);  // 140aa2770
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" void bhkWorldObject_SetAVObject(bhkRefObject* self, NiAVObject* target, int id);  // 141047f70
-extern "C" float* hkpSampledHeightFieldShape_ComputeHeightRange(char* a1);  // 141093390
-extern "C" long long RefPtrArray_Resize(NiTObjectArray* a1, unsigned a2);  // 1403fb9e0
+extern "C" float* hkpSampledHeightFieldShape_ComputeHeightRange(char* self);  // 141093390
+extern "C" long long RefPtrArray_Resize(NiTObjectArray* self, unsigned newCount);  // 1403fb9e0
 extern "C" void ReleaseGlobalRefCountedObject_4dab0();  // 14174dab0
 extern "C" char vtbl_141826ec8[];
 extern "C" char vtbl_141865eb0[];

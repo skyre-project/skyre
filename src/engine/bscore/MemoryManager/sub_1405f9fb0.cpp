@@ -13,7 +13,7 @@ static_assert(sizeof(Struct_1405f9fb0_DAT_1432049c0) == 0x10, "Struct_1405f9fb0_
 extern "C" void FreeBlockAndNull(void* pp);  // 14010d6a0
 extern "C" void* BSStringRecord_InitEmpty(void* p);  // 1405fbe40
 extern "C" bool BNETRequestList_Take(void* self, void* a, void* out);  // 1405f7950
-extern "C" void sub_1405f84b0(void* self, int a1, const void* v, const char* a3);
+extern "C" void sub_1405f84b0(void* self, int code, const void* v, const char* text);
 extern "C" void* DAT_1432049c0;
 
 namespace {

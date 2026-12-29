@@ -10,7 +10,7 @@ struct Struct_14129adc0_a2 {
 static_assert(sizeof(Struct_14129adc0_a2) == 0x20, "Struct_14129adc0_a2 layout");
 }
 extern "C" char* FixedString_511_FixedString_Move(char* self, char* other);  // 1412811d0
-extern "C" unsigned long long BSPlatform_BSAsyncRequest_Finish_9b460(unsigned long long a1, unsigned long long a2, unsigned long long a3);  // 14129b460
+extern "C" unsigned long long BSPlatform_BSAsyncRequest_Finish_9b460(unsigned long long operation, unsigned long long error, unsigned long long response);  // 14129b460
 
 // sub_14129adc0: copies key fields from a2 into a frame, builds two 0x210-byte sub-objects via sub_1412811d0, forwards to sub_14129b460.
 namespace {

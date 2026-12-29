@@ -54,9 +54,9 @@ static_assert(sizeof(Struct_140afbaa0_v8) == 0x38, "Struct_140afbaa0_v8 layout")
 }
 
 extern "C" void hkRotation_set(float* out, const float* quat);  // 140aa3f40
-extern "C" void hkQuaternion_set(unsigned* param_1, float* param_2);  // 140aa4730
-extern "C" void hkQuaternion_setSlerp(__m128* a1, __m128* a2, __m128* a3, float a4);  // 140aa4ee0
-extern "C" void hkbHandle_getWorldFromHandleTransform(char* a1, char* a2, __m128* a3, char* a4, int a5);  // 140b1e440
+extern "C" void hkQuaternion_set(unsigned* self, float* rotation);  // 140aa4730
+extern "C" void hkQuaternion_setSlerp(__m128* a1, __m128* from, __m128* a3, float fraction);  // 140aa4ee0
+extern "C" void hkbHandle_getWorldFromHandleTransform(char* self, char* worldFromHandle, __m128* worldFromModel, char* pose, int numBones);  // 140b1e440
 extern "C" void hkbHandle_getExtrapolatedWorldFromHandle(Struct_140afbaa0* a1, char* a2, float t);  // 140b1e810
 extern "C" unsigned char hkbHandle_areHandlesSame(char* a, char* b);  // 140b1e980
 

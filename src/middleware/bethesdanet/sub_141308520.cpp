@@ -44,7 +44,7 @@ static_assert(sizeof(Struct_141308520_v8) == 0x10, "Struct_141308520_v8 layout")
 extern "C" void** bnet_Session_Make(void** a1, void* a2);  // 141307a70
 extern "C" void bnet_CriticalSection_Lock(void* cs);  // 1412ed490
 extern "C" void bnet_CriticalSection_Unlock(void* cs);  // 1412ed4a0
-extern "C" long long sub_1412fae90(long long a1, long long a2, void** a3);
+extern "C" long long sub_1412fae90(long long self, long long a2, void** a3);
 extern "C" unsigned long long bnet_GetGlobalContext();  // 1412fc5f0
 extern "C" long long sub_141309010(void** a1);
 

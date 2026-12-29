@@ -20,14 +20,14 @@ struct Struct_1405f3ee0_a1 {
 };
 static_assert(sizeof(Struct_1405f3ee0_a1) == 0x10, "Struct_1405f3ee0_a1 layout");
 }
-extern "C" void BNETRequester_QueueRequestResponse(long long p1, unsigned p2, unsigned char* p3, unsigned p4);  // 1405f6f50
+extern "C" void BNETRequester_QueueRequestResponse(long long p1, unsigned requestCode, unsigned char* srcName, unsigned p4);  // 1405f6f50
 extern "C" void BNETRequestList_Add(char* self, unsigned id, void* a, void* b);  // 1405f7140
 extern "C" void* BSWin32SystemUtility_func(void);  // 141598ef0
-extern "C" void BNETRequester_OnRequestDone(int a1, void* a2);  // 1405f9ea0
+extern "C" void BNETRequester_OnRequestDone(int a1, void* key);  // 1405f9ea0
 extern "C" char DAT_1418efac8[];
 extern "C" long long DAT_1431e0138;
 
-extern "C" long long sub_1405f3ee0(Struct_1405f3ee0_a1* self /* src: GUESS (medium) */, unsigned a2, Struct_1405759c0* object /* src: GUESS (low) */, void* a4) {
+extern "C" long long sub_1405f3ee0(Struct_1405f3ee0_a1* self /* src: GUESS (medium) */, unsigned requestCode /* src: GUESS (medium) */, Struct_1405759c0* object /* src: GUESS (low) */, void* srcName /* src: GUESS (medium) */) {
     if (*(char*)&((Struct_140573d00_ret*)(BSWin32SystemUtility_func()))->unk11F) {
         long long platformObject = g_pBSPlatform_BSBethesdaPlatform + (int)object->unk08;
         void* callbackStorage[9];
@@ -36,12 +36,12 @@ extern "C" long long sub_1405f3ee0(Struct_1405f3ee0_a1* self /* src: GUESS (medi
         callbackStorage[7] = callbackStorage;
         long long r = (((long long (*)(long long, void*))object->unk00))(platformObject, callbackStorage);
         if (r == -1)
-            BNETRequester_QueueRequestResponse((long long)self, a2, (unsigned char*)a4, 2);
+            BNETRequester_QueueRequestResponse((long long)self, requestCode, (unsigned char*)srcName, 2);
         else
-            BNETRequestList_Add((char*)&self->unk08, a2, a4, (void*)r);
+            BNETRequestList_Add((char*)&self->unk08, requestCode, srcName, (void*)r);
         return r;
     } else {
-        BNETRequester_QueueRequestResponse((long long)self, a2, (unsigned char*)a4, 0x30);
+        BNETRequester_QueueRequestResponse((long long)self, requestCode, (unsigned char*)srcName, 0x30);
         return -1;
     }
 }

@@ -28,9 +28,9 @@ struct Struct_140b09690_v5 {
 };
 static_assert(sizeof(Struct_140b09690_v5) == 0x38, "Struct_140b09690_v5 layout");
 }
-extern "C" void hkQuaternion_set(unsigned* param_1, float* param_2);  // 140aa4730
-extern "C" void hkQuaternion_setSlerp(__m128* a1, __m128* a2, __m128* a3, float a4);  // 140aa4ee0
-extern "C" void hkbHandle_getWorldFromHandleTransform(char* a1, char* a2, __m128* a3, char* a4, int a5);  // 140b1e440
+extern "C" void hkQuaternion_set(unsigned* self, float* rotation);  // 140aa4730
+extern "C" void hkQuaternion_setSlerp(__m128* a1, __m128* from, __m128* a3, float fraction);  // 140aa4ee0
+extern "C" void hkbHandle_getWorldFromHandleTransform(char* self, char* worldFromHandle, __m128* worldFromModel, char* pose, int numBones);  // 140b1e440
 extern "C" void hkbHandle_getExtrapolatedWorldFromHandle(char* a1, char* a2, float t);  // 140b1e810
 extern "C" unsigned char hkbHandle_areHandlesSame(char* a, char* b);  // 140b1e980
 extern "C" __m128 DAT_1417ed6c0;
@@ -60,6 +60,7 @@ void hkbEvaluateHandleModifier::Activate_140b095a0() {
 }
 
 // sub_140b09690  name: hkbEvaluateHandleModifier::modify  // src: LE_MAP (?modify@hkbEvaluateHandleModifier@@UAEXABVhkbContext@@AAVhkbGeneratorOutput@@@Z, matched by vtable slot 0x17 of hkbEvaluateHandleModifier)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // Updates and interpolates a cached Havok transform from a target handle/bone.
 void hkbEvaluateHandleModifier::modify_140b09690(u64* a2, void* a3__p) {
     SKD_FN(140b09690);
@@ -74,13 +75,13 @@ void hkbEvaluateHandleModifier::modify_140b09690(u64* a2, void* a3__p) {
             hkbHandle_getExtrapolatedWorldFromHandle((char*)v4, (char*)&tf, t);
         } else if ((uint64_t)v4->character == *a2) {
             Struct_140b09690_v5* v5 = (Struct_140b09690_v5*)a3->unk00;
-            int v6 = (v5->unk04 <= 2) ? 0 : (int16_t)v5->unk32;
+            int numBones = (v5->unk04 <= 2) ? 0 : (int16_t)v5->unk32;
             hkbHandle_getWorldFromHandleTransform(
                 (char*)v4,
                 (char*)&tf,
                 (__m128*)((char*)v5 + (int16_t)v5->unk14),
                 (char*)v5 + (int16_t)v5->unk34,
-                v6);
+                numBones);
         } else {
             hkbHandle_getWorldFromHandleTransform((char*)v4, (char*)&tf, nullptr, nullptr, 0);
         }

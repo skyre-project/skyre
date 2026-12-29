@@ -63,7 +63,7 @@ extern "C" unsigned char Scaleform_Render_Text_DocView_IsUrlAtPoint(void*, float
 extern "C" unsigned char GFxEditTextCharacter_IsSelectable(void*);  // 140d94d60
 extern "C" unsigned char GFxSprite_ActsAsButton(void*);  // 140d5b700
 
-extern "C" GFxEditTextCharacter* sub_140d942f0(GFxEditTextCharacter* self, float* a2, GFxCharacter__TopMostParams* characterTopMostParams) {
+extern "C" GFxEditTextCharacter* sub_140d942f0(GFxEditTextCharacter* self, float* point /* src: GUESS (medium) */, GFxCharacter__TopMostParams* characterTopMostParams) {
     float ptOut[2];
     // splitlocal_fix: retail stack record rsp+0x28..0x40 {v17 +0x0, v18 +0x10, v19 +0x14} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v17[0x8 + 0x20];
@@ -106,7 +106,7 @@ extern "C" GFxEditTextCharacter* sub_140d942f0(GFxEditTextCharacter* self, float
         ((Struct_140d942f0_self*)(((char* (*)(void*))((const GFxEditTextCharacter_vtbl*)self->__vftable)->GetMovieRoot)(self)))->unk130 = buffer;
         GScreenToWorld_GetWorldPoint(((char* (*)(void*))((const GFxEditTextCharacter_vtbl*)self->__vftable)->GetMovieRoot)(self) + 0x110, ptOut);
     } else {
-        GMatrix2D_TransformByInverse(localPoint, ptOut, a2);
+        GMatrix2D_TransformByInverse(localPoint, ptOut, point);
     }
 
     if (self->ClipDepth)

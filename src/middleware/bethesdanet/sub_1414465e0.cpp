@@ -20,10 +20,10 @@ struct Struct_1414465e0_self {
 };
 static_assert(sizeof(Struct_1414465e0_self) == 0x17E0, "Struct_1414465e0_self layout");
 }
-extern "C" void* FixedString_ctor_46420(void* a1, long long a2, unsigned long long a3);  // 141446420
-extern "C" void* sub_1414465e0(void* document /* src: GUESS (medium) */, long long a2, unsigned long long a3, unsigned long long* a4) {
+extern "C" void* FixedString_ctor_46420(void* self, long long text, unsigned long long length);  // 141446420
+extern "C" void* sub_1414465e0(void* document /* src: GUESS (medium) */, long long text /* src: GUESS (medium) */, unsigned long long length /* src: GUESS (medium) */, unsigned long long* a4) {
     Struct_1414465e0_self* self = (Struct_1414465e0_self*)document;
-    FixedString_ctor_46420(document, a2, a3);
+    FixedString_ctor_46420(document, text, length);
     self->unk1790 = 1;
     self->unk1798 = 0;
     self->unk17A0 = 0;

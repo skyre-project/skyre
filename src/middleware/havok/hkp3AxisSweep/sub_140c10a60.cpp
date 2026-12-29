@@ -12,9 +12,9 @@ struct Struct_140c10a60_a1 {
 static_assert(sizeof(Struct_140c10a60_a1) == 0x10, "Struct_140c10a60_a1 layout");
 }
 
-extern "C" __int64 sub_140c10a60(Struct_140c10a60_a1* a1, int a2, int a3) {
-    int* p4 = (int*)a1->unk00 + a2;
-    int* p5 = (int*)a1->unk00 + (a3 - 1);
+extern "C" __int64 sub_140c10a60(Struct_140c10a60_a1* arr /* src: GUESS (low) */, int a2, int a3) {
+    int* p4 = (int*)arr->unk00 + a2;
+    int* p5 = (int*)arr->unk00 + (a3 - 1);
     if (p4 < p5) {
         int* src = p4 + 1;
         int* dst = p4;
@@ -23,9 +23,9 @@ extern "C" __int64 sub_140c10a60(Struct_140c10a60_a1* a1, int a2, int a3) {
             *dst++ = *src++;
         p4 += n;
     }
-    __int64 result = a1->unk00;
-    int v11 = a1->unk08 - 2;
-    a1->unk08 = v11;
+    __int64 result = arr->unk00;
+    int v11 = arr->unk08 - 2;
+    arr->unk08 = v11;
     int* p12 = (int*)result + v11;
     if (p4 < p12) {
         int* src = p4 + 2;

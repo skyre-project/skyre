@@ -6,7 +6,7 @@
 struct Opaque_1405fa3f0_request;
 extern "C" char* DAT_1432049c0;
 extern "C" void BSStringRecord_InitEmpty(void* p);  // 1405fbe40
-extern "C" bool BNETRequestList_Take(char* self, void* a2, void* out);  // 1405f7950
+extern "C" bool BNETRequestList_Take(char* self, void* key, void* out);  // 1405f7950
 extern "C" void sub_1405f81a0(char* self, int a1, void* out);
 extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
 

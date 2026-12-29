@@ -3,7 +3,7 @@
 #include <intrin.h>
 // sub_14128fc00: fetch shared-pointer pair into *a1 (or clear it), release the control block, return a1
 extern "C" void bnet_UserRegistry_FindSession(void* out, void*);  // 141306f00
-extern "C" void bnet_Session_GetNumber408_Locked(void* v4, void* a1);  // 1413086b0
+extern "C" void bnet_Session_GetNumber408_Locked(void* self, void* out);  // 1413086b0
 
 namespace {
 struct Ctl {

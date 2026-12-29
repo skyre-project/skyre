@@ -36,10 +36,10 @@ extern "C" long long* std_string_assign_0d1b0(long long* self, const void* src, 
 extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
 extern "C" void* BSPlatform_BSBNETFile_marketplaceDownload_ctor(void* a1);  // 141293b10
 extern "C" void BSPlatform_BSBNETFile_marketplaceDownload_dtor(char* self);  // 141293e60
-extern "C" void ParseDelimitedRecord_95180(char* a1, char* a2);  // 141295180
+extern "C" void ParseDelimitedRecord_95180(char* self, char* record);  // 141295180
 extern "C" void* BSPlatform_BSAsyncRequestMap_Find(unsigned long long key);  // 1412b2b60
 extern "C" bool BSPlatform_BSAsyncRequestMap_Remove(unsigned long long key);  // 1412b2ef0
-extern "C" long long BSPlatform_Mods_Telemetry_SendBinaryDownloadEndEvent(unsigned long long* a1, long long a2);  // 1412ba180
+extern "C" long long BSPlatform_Mods_Telemetry_SendBinaryDownloadEndEvent(unsigned long long* a1, long long src);  // 1412ba180
 extern "C" void operator_delete_sized(void* ptr, unsigned long long size);  // 1415a743c
 extern "C" void* RTDynamicCast_a97da(void* ptr, long offset, void* fromType, void* toType, int isReference);  // 1415a97da
 extern "C" __declspec(dllimport) __declspec(noreturn) void _invalid_parameter_noinfo_noreturn();
@@ -120,8 +120,8 @@ struct LambdaFunc {
 
 }  // namespace
 
-extern "C" void sub_141295d40(unsigned long long a1, int a2, Struct_141295d40_a3* a3, int a4) {
-    void* req = BSPlatform_BSAsyncRequestMap_Find(a1);
+extern "C" void sub_141295d40(unsigned long long key /* src: GUESS (medium) */, int a2, Struct_141295d40_a3* a3, int a4) {
+    void* req = BSPlatform_BSAsyncRequestMap_Find(key);
     if (!req)
         return;
 
@@ -146,7 +146,7 @@ extern "C" void sub_141295d40(unsigned long long a1, int a2, Struct_141295d40_a3
         if (fn) {
             int arg4 = a4;
             int arg2 = a2;
-            unsigned long long arg1 = a1;
+            unsigned long long arg1 = key;
             unsigned long long zero1 = 0;
             unsigned long long zero2 = 0;
             (*(void (**)(void*, int*, unsigned long long*, int*, unsigned long long*, unsigned long long*))(*(char**)fn + 0x10))(
@@ -170,5 +170,5 @@ extern "C" void sub_141295d40(unsigned long long a1, int a2, Struct_141295d40_a3
         BSPlatform_Mods_Telemetry_SendBinaryDownloadEndEvent((unsigned long long*)&sp, (long long)&lf);
     }
 
-    BSPlatform_BSAsyncRequestMap_Remove(a1);
+    BSPlatform_BSAsyncRequestMap_Remove(key);
 }

@@ -14,12 +14,12 @@ struct Guard {
 };
 }
 
-extern "C" long long* bnet_std_Functional_ctor_334b0(Guard* g, long long** pp, void* a3, unsigned long long a4);  // 1413334b0
+extern "C" long long* bnet_std_Functional_ctor_334b0(Guard* g, long long** pp, void* buffer, unsigned long long room);  // 1413334b0
 
-extern "C" long long* sub_141339e70(long long unusedArg /* src: GUESS (low) */, long long* out /* src: GUESS (medium) */, void* a3, unsigned long long a4) {
+extern "C" long long* sub_141339e70(long long unusedArg /* src: GUESS (low) */, long long* out /* src: GUESS (medium) */, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     long long* savedOut = out;
     Guard g;
-    long long* functional = bnet_std_Functional_ctor_334b0(&g, &savedOut, a3, a4);
+    long long* functional = bnet_std_Functional_ctor_334b0(&g, &savedOut, buffer, room);
     out[0] = functional[0];
     out[1] = functional[1];
     functional[0] = 0;

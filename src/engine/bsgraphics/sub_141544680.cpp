@@ -35,7 +35,7 @@ extern "C" void BSGraphics_Renderer_SetRenderTarget(void* unused, unsigned int s
 extern "C" void sub_14158c3a0(void* a, void* b);
 extern "C" void BSGraphics_Renderer_SetClearColor(void* a, float x1, float x2, float x3, float x4);  // 14100a3f0
 extern "C" unsigned int* BSGraphics_RenderTargetManager_SetCurrentRenderTarget(void* a, int b, int c, char d);  // 141015730
-extern "C" long long BSImagespaceShader_Render_65090(void* a1, void* a2);  // 141565090
+extern "C" long long BSImagespaceShader_Render_65090(void* self, void* a2);  // 141565090
 extern "C" __declspec(dllimport) int* _errno(void);
 extern "C" __declspec(dllimport) void _invalid_parameter_noinfo(void);
 extern "C" float DAT_143331f40;

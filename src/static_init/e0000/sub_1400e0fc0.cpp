@@ -5,7 +5,7 @@ extern "C" char DAT_143271740[];
 extern "C" char DAT_1432716a0[];
 extern "C" char DAT_141a11600[];
 extern "C" char DAT_141a112a0[];
-extern "C" long long hkClass_ctor(void* a1, const char* a2, void* a3, unsigned a4, void* a5, unsigned a6, void* a7, unsigned a8, void* a9, unsigned a10, void* a11, void* a12, unsigned a13, unsigned a14);  // 140ab1660
+extern "C" long long hkClass_ctor(void* self, const char* a2, void* a3, unsigned size, void* a5, unsigned a6, void* a7, unsigned a8, void* a9, unsigned a10, void* a11, void* a12, unsigned a13, unsigned a14);  // 140ab1660
 
 extern "C" long long sub_1400e0fc0(void) {
     return hkClass_ctor(DAT_143271740, str_hkpExtendedMeshShapeShapesSubpart, DAT_1432716a0, 0x60,

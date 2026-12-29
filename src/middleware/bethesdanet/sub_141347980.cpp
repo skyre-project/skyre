@@ -13,8 +13,8 @@ struct Struct_141347980_a1 {
 static_assert(sizeof(Struct_141347980_a1) == 0xB698, "Struct_141347980_a1 layout");
 }
 
-extern "C" void* std_shared_ptr_ctor_45380(void** a1, void* a2);  // 141345380
-extern "C" void* sub_141346cd0(void* a1, void* a2);
+extern "C" void* std_shared_ptr_ctor_45380(void** self, void* object);  // 141345380
+extern "C" void* sub_141346cd0(void* self, void* result);
 
 namespace {
 struct RefBlock {

@@ -4,16 +4,16 @@
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
-extern "C" void* sub_1412d73c0(void* a1) {
+extern "C" void* sub_1412d73c0(void* request /* src: GUESS (low) */) {
     typedef void* (*FnA)(void*, int);
     typedef void* (*FnB)(void*);
     void* result = 0;
-    if (a1) {
-        result = (**(FnA**)a1)(a1, 0);
+    if (request) {
+        result = (**(FnA**)request)(request, 0);
         if (g_bnet_ModDetails_dtor_pItem) {
             result = g_bnet_ModDetails_dtor_ptr;
             if (g_bnet_ModDetails_dtor_ptr)
-                return ((FnB)g_bnet_ModDetails_dtor_ptr)(a1);
+                return ((FnB)g_bnet_ModDetails_dtor_ptr)(request);
         }
     }
     return result;

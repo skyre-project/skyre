@@ -7,6 +7,6 @@ struct Struct_140d30e50_a1;
 extern "C" void* GFxASCharacter_delete(Struct_140d30e50_a1* a1 /* src: SHAPE (opaque placeholder) */, char a2 /* src: GUESS (high) (passed through unchanged) */);
 
 extern "C" void* sub_140d30d30(char* self /* src: GUESS (medium) (the subobject pointer; the caller's object starts 0x98 bytes before it) */,
-                               char a2 /* src: GUESS (high) (forwarded from rdx unchanged) */) {
-    return GFxASCharacter_delete((Struct_140d30e50_a1*)(self - 0x98), a2);
+                               char flags /* src: GUESS (high) (forwarded from rdx unchanged) */) {
+    return GFxASCharacter_delete((Struct_140d30e50_a1*)(self - 0x98), flags);
 }

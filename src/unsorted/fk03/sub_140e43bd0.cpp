@@ -11,7 +11,7 @@ struct Opaque_140e38050_a9;
 
 // Opaque_140e43bd0_a7: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140e43bd0_a7;
-extern "C" char Scaleform_Render_Text_StyledText_ParseHtmlImpl_wchar_t(void* a1, void* a2, unsigned long long a3, void* a4, char a5, char a6, void* a7, void* a8, void* a9);  // 140e38050
+extern "C" char Scaleform_Render_Text_StyledText_ParseHtmlImpl_wchar_t(void* self, void* textChars, unsigned long long textLength, void* imageList, char insertNewlines, char collapseSpaces, void* styleSheet, void* defaultFormat, void* defaultParagraph);  // 140e38050
 
 extern "C" char sub_140e43bd0(
     char* self,

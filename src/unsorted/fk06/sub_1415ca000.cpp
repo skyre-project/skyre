@@ -142,24 +142,24 @@ typedef unsigned long long u64;
 
 extern "C" long long* std_string_assign_0d1b0(long long* self, const void* src, unsigned long long n);  // 14010d1b0
 extern "C" u64* std_string_append_14530(u64* self, const char* ptr, u64 count);  // 140114530
-extern "C" long long UI_detailsPage_AddActionButton(char** a1, const char* a2, char* a3);  // 140119620
+extern "C" long long UI_detailsPage_AddActionButton(char** a1, const char* text, char* a3);  // 140119620
 extern "C" void ClearOwnedElementVector(char** v);  // 140131400
 extern "C" void GRefCountNTSImpl_Release(RefCountObj* self);  // 140cf3270
 extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c
-extern "C" bool MarketplaceContent_ReleaseScrapEntries(char* a1);  // 1415bc910
+extern "C" bool MarketplaceContent_ReleaseScrapEntries(char* self);  // 1415bc910
 extern "C" u64* StringInternMap_GetOrInsert(const char* s);  // 1415c0f90
-extern "C" void sub_1415c5690(char* a1);
-extern "C" void I_DetailsPage_PopulateBundlesWithItem(char* a1);  // 1415c5950
+extern "C" void sub_1415c5690(char* self);
+extern "C" void I_DetailsPage_PopulateBundlesWithItem(char* self);  // 1415c5950
 extern "C" void sub_1415c5d20(char* a);
 extern "C" u64* sub_1415c5d40(Struct_1415c5d40* self);
 extern "C" void I_detailsPage_ShowDeleteCreationConfirm(char* a1);  // 1415c5da0
-extern "C" long long I_detailsPage_ShowCreationsSurePrompt(void** a1);  // 1415c6000
-extern "C" void I_detailsPage_OnDownloadRequested(char* a1);  // 1415c6260
-extern "C" void I_detailsPage_HandleBuyRequest(unsigned long long* a1);  // 1415c6900
+extern "C" long long I_detailsPage_ShowCreationsSurePrompt(void** owner);  // 1415c6000
+extern "C" void I_detailsPage_OnDownloadRequested(char* self);  // 1415c6260
+extern "C" void I_detailsPage_HandleBuyRequest(unsigned long long* page);  // 1415c6900
 extern "C" void sub_1415c6c30(char* a);
 extern "C" void sub_1415c6c50(char* a);
 extern "C" void MemoryStats_FormatSize(void* out, float kb, float mb, float gb, float tb, unsigned bytes);  // 1415ec8c0
-extern "C" void UI_Button3_SetFromRgba(void* self, unsigned int a2);  // 1415f1470
+extern "C" void UI_Button3_SetFromRgba(void* self, unsigned int color);  // 1415f1470
 extern "C" void UI_Button3_AddCallback(char* self, Fn src);  // 1415f1e80
 extern "C" void UI_Button3_SetText(char* self, const char* text);  // 1415f2210
 extern "C" __declspec(dllimport) __declspec(noreturn) void _invalid_parameter_noinfo_noreturn(void);

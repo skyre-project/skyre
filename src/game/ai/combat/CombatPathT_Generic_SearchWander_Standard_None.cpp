@@ -121,7 +121,7 @@ struct Struct_1408cca50_src {
 static_assert(sizeof(Struct_1408cca50_src) == 0x150, "Struct_1408cca50_src layout");
 }
 extern "C" void CombatPath_Stop(CombatPath* self);  // 1408d91d0
-extern "C" void CombatPath_dtor_d8c20(unsigned long long* p1, void* p2, void* p3, void* p4);  // 1408d8c20
+extern "C" void CombatPath_dtor_d8c20(unsigned long long* self, void* p2, void* p3, void* p4);  // 1408d8c20
 extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;

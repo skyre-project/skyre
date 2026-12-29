@@ -18,7 +18,7 @@ struct Struct_140b3c460_a4 {
 };
 static_assert(sizeof(Struct_140b3c460_a4) == 0x30, "Struct_140b3c460_a4 layout");
 }
-extern "C" void hkpGroupFilter_isCollisionEnabled_3c490(char* a1, long long a2, unsigned int a3, unsigned int a4);  // 140b3c490
+extern "C" void hkpGroupFilter_isCollisionEnabled_3c490(char* self, long long result, unsigned int infoA, unsigned int infoB);  // 140b3c490
 
 extern "C" long long sub_140b3c460(char* self, long long a2, Struct_140b3c460_a3* a3, Struct_140b3c460_a4* a4) {
     unsigned int unk2C = a4->unk2C;

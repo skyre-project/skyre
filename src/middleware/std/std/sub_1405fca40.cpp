@@ -2,8 +2,8 @@
 // sub_1405fca40: scalar deleting-dtor shape; if (flags & 1) free(this, 0x50); return this.
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" void* sub_1405fca40(void* a1, char a2) {
-    if (a2 & 1)
-        ((void (*)(void*, unsigned int))operator_delete_sized)(a1, 0x50);
-    return a1;
+extern "C" void* sub_1405fca40(void* self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
+    if (flags & 1)
+        ((void (*)(void*, unsigned int))operator_delete_sized)(self, 0x50);
+    return self;
 }

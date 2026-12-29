@@ -67,8 +67,8 @@ struct Struct_140df1b40_p {
 };
 static_assert(sizeof(Struct_140df1b40_p) == 0xA0, "Struct_140df1b40_p layout");
 }
-extern "C" long long GFxMeshCache_ClearKillList(void* a1);  // 140df1c30
-extern "C" long long GFxMeshCache_deleteMeshSet(char* a1, char* a2);  // 140df22c0
+extern "C" long long GFxMeshCache_ClearKillList(void* self);  // 140df1c30
+extern "C" long long GFxMeshCache_deleteMeshSet(char* self, char* cachedMeshSet);  // 140df22c0
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" long long sub_140df1b40(GFxMeshCache* self) {

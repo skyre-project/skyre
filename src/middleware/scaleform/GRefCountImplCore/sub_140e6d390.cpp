@@ -2,7 +2,7 @@
 // Same insertion as sub_140d065d0 but each entry caches its natural index at +8, so the occupant's chain is found
 // without rehashing.
 
-extern "C" void GHashSetBase_setRawCapacity_73250(void* a1, void* a2, unsigned long long n);  // 140e73250
+extern "C" void GHashSetBase_setRawCapacity_73250(void* a1, void* heapAddr, unsigned long long n);  // 140e73250
 
 namespace {
 struct Entry {

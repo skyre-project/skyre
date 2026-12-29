@@ -345,9 +345,9 @@ inline void arrDtor(char* arrArg /* src: GUESS (medium) */) {
 }
 extern "C" char DAT_1418dbc10[];
 extern "C" char DAT_1418e4b78[];
-extern "C" void ClearSlotArray(char* a1, bool a2);  // 14053c880
+extern "C" void ClearSlotArray(char* self, bool resetSlots);  // 14053c880
 extern "C" void sub_14053cea0(char* self) noexcept;
-extern "C" void BSTEventSource_TESQuestStageItemDoneEvent_RemoveEventSink(char* a1, __int64 a2);  // 14053dfa0
+extern "C" void BSTEventSource_TESQuestStageItemDoneEvent_RemoveEventSink(char* self, __int64 key);  // 14053dfa0
 extern "C" char vtbl_1418e8928[];
 extern "C" char vtbl_1418e8940[];
 extern "C" BGSStoryTeller* DAT_1421a36e8;

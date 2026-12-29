@@ -76,14 +76,14 @@ extern "C" long long GFx_SpriteGetTarget(GASFnCall* self);  // 140d606c0
 extern "C" void* GASFnCall_Arg(char* self, int i);  // 140d0c7f0
 extern "C" long long* GASValue_ToStringImpl(char* v, long long* out, long long ctx, int base, char noMeta);  // 140d0ead0
 extern "C" void** GString_ctor_fc860(void** out, const char* str);  // 140cfc860
-extern "C" char GFxMovieRoot_FindExportedResource(void* a1, void* a2, void* a3, void* a4);  // 140d47d20
+extern "C" char GFxMovieRoot_FindExportedResource(void* self, void* localDef, void* pdata, void* symbol);  // 140d47d20
 extern "C" long long GFxASCharacter_CreateCharacterHandle(long long* p);  // 140d31c90
-extern "C" long long GFxLogBase_GFxCharacter_LogScriptWarning(void* a1, const char* a2, ...);  // 140cf67a0
+extern "C" long long GFxLogBase_GFxCharacter_LogScriptWarning(void* self, const char* pfmt, ...);  // 140cf67a0
 extern "C" double GASValue_ToNumber(void* v, char* env);  // 140d0e090
 extern "C" long long GASValue_ToObjectInterface(char* v, long long ctx);  // 140d0e5f0
 extern "C" void GASStringNode_ReleaseNode(void* o);  // 140d0a7e0
 extern "C" void* GFxCharacter_GetVersion(void* self);  // 140d35710
-extern "C" void GASValue_SetAsCharacter(unsigned char* a1, long long* a2);  // 140d0d5c0
+extern "C" void GASValue_SetAsCharacter(unsigned char* self, long long* character);  // 140d0d5c0
 extern "C" void GFxResource_Release_07fb0(void** self);  // 140d07fb0
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
 extern "C" long long GFxSprite_AddDisplayObject(long long a1, void* a2, void* a3, long long a4, long long a5, long long a6,

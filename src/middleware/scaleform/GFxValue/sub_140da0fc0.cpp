@@ -34,6 +34,7 @@ extern "C" void* GASMatrixObject_GetMatrixTwips(void* self, void* out, void* ctx
 extern "C" void GMatrix2D_Append(float* a, float* b);  // 140d034f0
 extern "C" long long GASMatrixObject_SetMatrix(void* self, void* ctx, float* m);  // 140da38b0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140da0fc0(GASFnCall* fnCall) {
     float matrixObject[6];
     unsigned char buffer[24];
@@ -52,8 +53,8 @@ extern "C" long long sub_140da0fc0(GASFnCall* fnCall) {
         result = (*(long long (**)(void*))(otherObject->unk20 + 0x10))(&otherObject->unk20);
         if ((int)result == 0xF) {
             GASMatrixObject_GetMatrixTwips(v3, matrixObject, fnCall->Env);
-            float* v6 = (float*)GASMatrixObject_GetMatrixTwips(otherObject, buffer, fnCall->Env);
-            GMatrix2D_Append(matrixObject, v6);
+            float* matrixTwips = (float*)GASMatrixObject_GetMatrixTwips(otherObject, buffer, fnCall->Env);
+            GMatrix2D_Append(matrixObject, matrixTwips);
             return GASMatrixObject_SetMatrix(v3, fnCall->Env, matrixObject);
         }
     }

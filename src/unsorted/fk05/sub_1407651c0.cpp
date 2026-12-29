@@ -19,10 +19,10 @@ extern "C" char* DAT_1432303b8;
 struct TESObjectCELL;
 extern "C" TESObjectCELL* DoorTeleportData_GetTeleportCell(void* self);  // 1401918a0
 extern "C" unsigned char TES_IsCellLoaded(TES*, TESObjectCELL* obj, unsigned char flag);  // 1401a2200
-extern "C" void TES_MoveInteriorCellToBufferPosition(void* a1, TESObjectCELL* a2, unsigned int a3);  // 1401a2280
-extern "C" void sub_1401a6ec0(void* p1, TESObjectCELL* p2);
-extern "C" void TES_PreloadInterior(TES* p1, TESForm* p2);  // 1401a73c0
-extern "C" long long ExteriorCellLoader_RemoveCell(ExteriorCellLoader* a1, int a2);  // 1402a2680
+extern "C" void TES_MoveInteriorCellToBufferPosition(void* self, TESObjectCELL* cell, unsigned int index);  // 1401a2280
+extern "C" void sub_1401a6ec0(void* self, TESObjectCELL* entry);
+extern "C" void TES_PreloadInterior(TES* self, TESForm* form);  // 1401a73c0
+extern "C" long long ExteriorCellLoader_RemoveCell(ExteriorCellLoader* self, int a2);  // 1402a2680
 extern "C" void* TESObjectREFR_GetTeleport(TESObjectREFR* a);  // 140301090
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
 

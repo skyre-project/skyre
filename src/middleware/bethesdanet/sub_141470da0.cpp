@@ -24,7 +24,7 @@ struct Struct_141470da0_v3 {
 static_assert(sizeof(Struct_141470da0_v3) == 0x30, "Struct_141470da0_v3 layout");
 }
 
-extern "C" char* bnet_CallbackParams_ctor_70120(void* buf, void* a2);  // 141470120
+extern "C" char* bnet_CallbackParams_ctor_70120(void* buf, void* other);  // 141470120
 extern "C" long long sub_141470f60(void* a, void* b);
 extern "C" char DAT_143356368[];
 extern "C" char DAT_143356370[];
@@ -36,9 +36,9 @@ struct ScratchGuard {
 };
 }
 
-extern "C" long long sub_141470da0(Struct_141470da0_a1* self /* src: GUESS (medium) */, void* a2) {
+extern "C" long long sub_141470da0(Struct_141470da0_a1* self /* src: GUESS (medium) */, void* other /* src: GUESS (medium) */) {
     ScratchGuard g;
-    Struct_141470da0_v3* callbackParams = (Struct_141470da0_v3*)bnet_CallbackParams_ctor_70120(g.d, a2);
+    Struct_141470da0_v3* callbackParams = (Struct_141470da0_v3*)bnet_CallbackParams_ctor_70120(g.d, other);
     long long result = sub_141470f60(self->unk08, callbackParams);
     void* unk18 = callbackParams->unk18;
     if (unk18) {

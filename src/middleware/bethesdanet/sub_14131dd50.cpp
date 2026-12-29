@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_14131dd50_v10) == 0xC, "Struct_14131dd50_v10 layout"
 extern "C" __declspec(dllimport) void* malloc(unsigned long long);
 extern "C" long long bnet_AnonymousLoginOperation_ctor(void* a, void* b, long long c, long long d, long long e, long long f);  // 1413b04f0
 
-extern "C" long long sub_14131dd50(void** a1, long long* a2, long long* a3, long long a4, long long a5) {
+extern "C" long long sub_14131dd50(void** a1, long long* a2, long long* a3, long long list /* src: GUESS (medium) */, long long callback /* src: GUESS (medium) */) {
     void* memory = malloc(0x1b8);
     long long ownerBase = *a3 ? *a3 + 8 : 0;
     void* copy[2];
@@ -29,5 +29,5 @@ extern "C" long long sub_14131dd50(void** a1, long long* a2, long long* a3, long
     long long service = *a2;
     copy[0] = a1[0];
     copy[1] = controlBlock;
-    return bnet_AnonymousLoginOperation_ctor(memory, copy, service, ownerBase, a4, a5);
+    return bnet_AnonymousLoginOperation_ctor(memory, copy, service, ownerBase, list, callback);
 }

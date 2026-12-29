@@ -31,7 +31,7 @@ struct Struct_140c5f440_v5 {
 };
 static_assert(sizeof(Struct_140c5f440_v5) == 0x50, "Struct_140c5f440_v5 layout");
 }
-extern "C" int sub_140c5e990(StructArrayImplementation* a1, char* a2, int a3);
+extern "C" int sub_140c5e990(StructArrayImplementation* self, char* memberInfo, int arraySize);
 
 extern "C" int sub_140c5f440(StructArrayImplementation* self) {
     int memberIndex = (*(int (**)(void*))(*(char**)(self->unk20) + 0x58))(self->unk20);

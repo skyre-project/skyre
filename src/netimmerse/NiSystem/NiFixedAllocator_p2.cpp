@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_140eb07d0_freeList) == 0x10, "Struct_140eb07d0_freeL
 }
 extern "C" __declspec(dllimport) void EnterCriticalSection(void*);
 extern "C" __declspec(dllimport) void LeaveCriticalSection(void*);
-extern "C" long long crt_NiExternalAlignedMalloc(long long a1, long long a2);
+extern "C" long long crt_NiExternalAlignedMalloc(long long stSizeInBytes, long long stAlignment);
 extern "C" void* crt_NiExternalRealloc(void* p, unsigned long long size);
 // 140eacb50: NiExternalRealloc
 namespace {

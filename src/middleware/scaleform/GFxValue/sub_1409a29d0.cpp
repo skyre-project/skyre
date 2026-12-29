@@ -48,7 +48,7 @@ extern "C" bool GFxValue_ObjectInterface_SetMember(void** self, char* slot2, voi
 extern "C" bool GFxValue_ObjectInterface_PushBack(void** a, char* obj, void* c);  // 140cf6ab0
 extern "C" void BGSQuestInstanceText_ParseString(void* a, void* p, int n);  // 140399c40
 extern "C" unsigned char TESQuest_GetActive(char* a);  // 1403d0720
-extern "C" unsigned char GFxMovieView_CreateString(void* a1, void* a2, char* a3);  // 14116f100
+extern "C" unsigned char GFxMovieView_CreateString(void* view, void* value, char* text);  // 14116f100
 
 namespace {
 struct BSStr {

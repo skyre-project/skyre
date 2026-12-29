@@ -58,7 +58,7 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memory
 extern "C" long long crt_NiMalloc(long long id);  // 140eac790
 extern "C" void crt_NiFree(char* a);  // 140eaca30
 extern "C" void NiStream_ReadLinkID(char* self) noexcept;  // 140ee50f0
-extern "C" long long NiBSBoneLODController_ResizeBoneArray(char* a1, unsigned int a2);  // 140fed580
+extern "C" long long NiBSBoneLODController_ResizeBoneArray(char* self, unsigned int count);  // 140fed580
 namespace {
 
 struct StreamReader {
@@ -122,8 +122,8 @@ struct Arr {
     char pad[4];
     unsigned int count;
 };
-extern "C" __int64 BSTScatterTable_InsertOrUpdate_ed4c0(void* a1, Struct_140fec380* a2, unsigned int a3);  // 140fed4c0
-extern "C" char NiBSBoneLODController_BuildBoneMap(NiBSBoneLODController*, void* a2, void** a3, unsigned int* a4);  // 140fec690
+extern "C" __int64 BSTScatterTable_InsertOrUpdate_ed4c0(void* self, Struct_140fec380* a2, unsigned int a3);  // 140fed4c0
+extern "C" char NiBSBoneLODController_BuildBoneMap(NiBSBoneLODController*, void* a2, void** a3, unsigned int* maxValue);  // 140fec690
 extern "C" void NiObject_PostLinkObject();  // 140edcb50
 extern "C" char DAT_141a6ea10[];
 extern "C" char DAT_141a6ea00[];
@@ -183,7 +183,7 @@ struct Struct_140fec380_entry {
 };
 static_assert(sizeof(Struct_140fec380_entry) == 0x10, "Struct_140fec380_entry layout");
 }
-extern "C" void NiBSBoneLODController_CollectMarkedBones(NiBSBoneLODController* a1, Struct_140fec380* a2, Opaque_140fec380_boneLodTable* a3, Struct_140fec380_lodMap* a4);
+extern "C" void NiBSBoneLODController_CollectMarkedBones(NiBSBoneLODController* self, Struct_140fec380* node, Opaque_140fec380_boneLodTable* a3, Struct_140fec380_lodMap* a4);
 extern "C" char* crt_strstr_a97e6(const char* s, const char* sub);  // 1415a97e6
 extern "C" int crt_strcmp(const char* a, const char* b);  // 1415a990c
 struct MemoryManager;

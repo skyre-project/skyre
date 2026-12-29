@@ -14,16 +14,16 @@ struct Obj_sub_1411514a0 {
     void* __vftable;
 };
 }
-extern "C" void* sub_1411514a0(Obj_sub_1411514a0* a1, char a2) {
-    a1->__vftable = hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_int_Collector_vftable;
-    if (a2 & 1) {
-        if (!(a2 & 4)) {
+extern "C" void* sub_1411514a0(Obj_sub_1411514a0* self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
+    self->__vftable = hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_int_Collector_vftable;
+    if (flags & 1) {
+        if (!(flags & 4)) {
             hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
             hkMemoryAllocator* alloc = tls->heap;
-            alloc->blockFree(a1, 0x30);
-            return a1;
+            alloc->blockFree(self, 0x30);
+            return self;
         }
-        ((void (*)(void*, unsigned int))crt_global_delete)(a1, 0x30);
+        ((void (*)(void*, unsigned int))crt_global_delete)(self, 0x30);
     }
-    return a1;
+    return self;
 }

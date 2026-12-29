@@ -115,51 +115,51 @@ static_assert(sizeof(Struct_1409e2e30_h) == 0x1240, "Struct_1409e2e30_h layout")
 
 extern "C" void BSTEventSource_RemoveListener(char* self, void* p);  // 140485830
 extern "C" void BSTEventSource_RemoveSink_0b2e0(char* self, void* p);  // 14060b2e0
-extern "C" void sub_1407749c0(char* a1, unsigned long long a2);
+extern "C" void sub_1407749c0(char* self, unsigned long long key);
 extern "C" void BSTEventSource_UnregisterSink_b5680(char* self, void* p);  // 1407b5680
-extern "C" void sub_1409f7730(char* a1, long long a2);
-extern "C" void sub_1409f78b0(char* a1, long long a2);
-extern "C" void sub_1409f7a30(char* a1, long long a2);
-extern "C" void sub_1409f7bb0(char* a1, __int64 a2);
-extern "C" void sub_1409f7d30(char* a1, long long a2);
-extern "C" void sub_1409f7eb0(char* a1, long long a2);
-extern "C" void sub_1409f8030(char* a1, void* a2);
-extern "C" void sub_1409f81b0(char* a1, long long a2);
-extern "C" void sub_1409f8330(char* a1, long long a2);
-extern "C" void sub_1409f84b0(char* a1, long long a2);
-extern "C" void sub_1409f8630(char* a1, long long a2);
-extern "C" void sub_1409f87b0(char* a1, long long a2);
-extern "C" void sub_1409f8930(char* a1, long long a2);
-extern "C" void sub_1409f8ab0(char* a1, long long a2);
-extern "C" void sub_1409f8c30(char* a1, long long a2);
-extern "C" void sub_1409f8db0(char* a1, long long a2);
-extern "C" void sub_1409f90b0(char* a1, long long a2);
-extern "C" void UnregisterEntry(char* a1, long long a2);  // 1409f9230
-extern "C" void sub_1409f93b0(char* a1, long long a2);
-extern "C" void Container_RemoveEntry(char* a1, long long a2);  // 1409f9530
-extern "C" void sub_1409f96b0(long long a1, long long a2);
-extern "C" void sub_1409f9830(char* a1, long long a2);
-extern "C" void sub_1409f99b0(char* a1, long long a2);
-extern "C" void sub_1409f9b30(char* a1, unsigned long long a2);
-extern "C" void sub_1409f9cb0(char* a1, long long a2);
-extern "C" void sub_1409f9e30(char* a1, long long a2);
-extern "C" void sub_1409f9fb0(char* a1, long long a2);
-extern "C" void sub_1409fa130(char* a1, long long a2);
-extern "C" void sub_1409fa2b0(char* a1, long long a2);
-extern "C" void sub_1409fa430(char* a1, long long a2);
-extern "C" void sub_1409fa5b0(long long a1, long long a2);
-extern "C" void sub_1409fa730(char* a1, long long a2);
-extern "C" void TrackedArray_Remove(char* a1, long long a2);  // 1409fa8b0
-extern "C" void sub_1409faa30(void* a1p, long long a2);
-extern "C" void sub_1409fabb0(char* a1, unsigned long long a2);
-extern "C" void sub_1409fad30(char* a1, long long a2);
-extern "C" void sub_1409faeb0(char* a1, long long a2);
-extern "C" void sub_1409fb030(char* a1, long long a2);
-extern "C" void sub_1409fb1b0(char* a1, long long a2);
-extern "C" void sub_1409fb330(char* a1, void* a2);
-extern "C" void sub_1409fb4b0(char* a1, long long a2);
-extern "C" void sub_1409fb630(char* a1, long long a2);
-extern "C" void sub_1409fb7b0(char* a1, long long a2);
+extern "C" void sub_1409f7730(char* self, long long entry);
+extern "C" void sub_1409f78b0(char* self, long long entry);
+extern "C" void sub_1409f7a30(char* self, long long entry);
+extern "C" void sub_1409f7bb0(char* self, __int64 item);
+extern "C" void sub_1409f7d30(char* self, long long item);
+extern "C" void sub_1409f7eb0(char* self, long long entry);
+extern "C" void sub_1409f8030(char* self, void* entry);
+extern "C" void sub_1409f81b0(char* self, long long entry);
+extern "C" void sub_1409f8330(char* self, long long entry);
+extern "C" void sub_1409f84b0(char* self, long long entry);
+extern "C" void sub_1409f8630(char* self, long long entry);
+extern "C" void sub_1409f87b0(char* self, long long entry);
+extern "C" void sub_1409f8930(char* self, long long entry);
+extern "C" void sub_1409f8ab0(char* self, long long entry);
+extern "C" void sub_1409f8c30(char* self, long long entry);
+extern "C" void sub_1409f8db0(char* self, long long entry);
+extern "C" void sub_1409f90b0(char* self, long long entry);
+extern "C" void UnregisterEntry(char* self, long long entry);  // 1409f9230
+extern "C" void sub_1409f93b0(char* self, long long target);
+extern "C" void Container_RemoveEntry(char* self, long long entry);  // 1409f9530
+extern "C" void sub_1409f96b0(long long self, long long ptr);
+extern "C" void sub_1409f9830(char* self, long long entry);
+extern "C" void sub_1409f99b0(char* self, long long entry);
+extern "C" void sub_1409f9b30(char* self, unsigned long long target);
+extern "C" void sub_1409f9cb0(char* self, long long entry);
+extern "C" void sub_1409f9e30(char* self, long long entry);
+extern "C" void sub_1409f9fb0(char* self, long long entry);
+extern "C" void sub_1409fa130(char* self, long long entry);
+extern "C" void sub_1409fa2b0(char* self, long long entry);
+extern "C" void sub_1409fa430(char* self, long long entry);
+extern "C" void sub_1409fa5b0(long long owner, long long entry);
+extern "C" void sub_1409fa730(char* self, long long entry);
+extern "C" void TrackedArray_Remove(char* self, long long entry);  // 1409fa8b0
+extern "C" void sub_1409faa30(void* objp, long long item);
+extern "C" void sub_1409fabb0(char* self, unsigned long long target);
+extern "C" void sub_1409fad30(char* self, long long entry);
+extern "C" void sub_1409faeb0(char* self, long long entry);
+extern "C" void sub_1409fb030(char* self, long long entry);
+extern "C" void sub_1409fb1b0(char* self, long long item);
+extern "C" void sub_1409fb330(char* self, void* item);
+extern "C" void sub_1409fb4b0(char* self, long long entry);
+extern "C" void sub_1409fb630(char* self, long long elem);
+extern "C" void sub_1409fb7b0(char* self, long long entry);
 
 extern "C" void sub_1409e2e30(Struct_1409e2e30_a1* sinkTable /* src: GUESS (medium) */) {
     Struct_1409e2e30_h* h;

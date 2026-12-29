@@ -82,10 +82,10 @@ extern "C" Struct_140ab59a0* hkCachedHashMap_ctor_b5560(void** out);  // 140ab55
 extern "C" void hkLocalNamedMap_dtor(long long* a);  // 140adb640
 extern "C" void* BShkbHkxDB_NameContext_ctor(char* self, void* name);  // 140bc4f00
 extern "C" int BShkbHkxDB_Request_c5230(long long* id, long long* out, unsigned char flag, unsigned arg4, long long arg5);  // 140bc5230
-extern "C" void BSResource_EntryQueue_Push_c8620(char* base, long long p2, unsigned int p3);  // 140bc8620
-extern "C" bool sub_140be5130(long long* p1, void* a1, Struct_140bde7b0* a2, hkbCharacter* a4, void* a5, void* a6, long long* p7);
+extern "C" void BSResource_EntryQueue_Push_c8620(char* base, long long node, unsigned int selector);  // 140bc8620
+extern "C" bool sub_140be5130(long long* handle, void* graph, Struct_140bde7b0* list, hkbCharacter* character, void* events, void* variables, long long* characterProperties);
 extern "C" void* hkbSymbolLinker_link(void* a, unsigned long long* src, int n);  // 140c01090
-extern "C" bool BShkbUtils_BuildResourcePath(const char* p1, const void* p2, char* p3);  // 140ec0e50
+extern "C" bool BShkbUtils_BuildResourcePath(const char* p1, const void* src, char* p3);  // 140ec0e50
 extern "C" bool BSResource_NormalizePath(const char* src, char* dst, char flag);  // 140ec1280
 extern "C" void* BSResource_ID_ctor(long long* self, const void* arg);  // 140ed3e80
 
@@ -178,7 +178,7 @@ struct PathBuf {
 
 struct Opaque_140bde7b0_a5;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_140bde7b0_a6;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" void* sub_140bde7b0(hkbBehaviorGraph* a1, Struct_140bde7b0* a2, const char* a3, hkbCharacter* a4, Opaque_140bde7b0_a5* a5, Opaque_140bde7b0_a6* a6) {
+extern "C" void* sub_140bde7b0(hkbBehaviorGraph* graph /* src: GUESS (medium) */, Struct_140bde7b0* list /* src: GUESS (medium) */, const char* a3, hkbCharacter* character /* src: GUESS (medium) */, Opaque_140bde7b0_a5* events /* src: GUESS (medium) */, Opaque_140bde7b0_a6* variables /* src: GUESS (medium) */) {
     Sub46 v46;
     void* v39 = &v46;
     (void)v39;
@@ -190,9 +190,9 @@ extern "C" void* sub_140bde7b0(hkbBehaviorGraph* a1, Struct_140bde7b0* a2, const
     FixedStrBuf v58;
     FixedStrBuf v55;
 
-    uint64_t p2 = (uint64_t)(**(uint64_t***)&(void*)((hkbCharacterData*)(*(uint64_t*)&a4->setup->data))->stringData);
+    uint64_t p2 = (uint64_t)(**(uint64_t***)&(void*)((hkbCharacterData*)(*(uint64_t*)&character->setup->data))->stringData);
     (void)p2;
-    const void* masked = (const void*)(*(uint64_t*)&(unsigned long long)((hkbCharacterStringData*)(*(uint64_t*)&((Struct_140bde7b0_x40*)(*(uint64_t*)&a4->setup->data))->unk98))->behaviorFilename._data & ~1ULL);
+    const void* masked = (const void*)(*(uint64_t*)&(unsigned long long)((hkbCharacterStringData*)(*(uint64_t*)&((Struct_140bde7b0_x40*)(*(uint64_t*)&character->setup->data))->unk98))->behaviorFilename._data & ~1ULL);
     BShkbUtils_BuildResourcePath(a3, masked, v58.buf);
 
     const char* s1 = v58.data ? v58.data : str_Empty_19;
@@ -245,10 +245,10 @@ extern "C" void* sub_140bde7b0(hkbBehaviorGraph* a1, Struct_140bde7b0* a2, const
         BShkbHkxDB_Request_c5230(v53, &v38.val, 0, 0, (long long)&v43);
     }
 
-    if (sub_140be5130(&v38.val, a1, a2, a4, a5, a6, &v46.f0)) {
-        uint32_t count = a2->unk18;
+    if (sub_140be5130(&v38.val, graph, list, character, events, variables, &v46.f0)) {
+        uint32_t count = list->unk18;
         for (uint32_t i = 0; i < count; ++i) {
-            Struct_140bde7b0_item* item = (Struct_140bde7b0_item*)((char**)a2->unk08)[i];
+            Struct_140bde7b0_item* item = (Struct_140bde7b0_item*)((char**)list->unk08)[i];
             if (!item)
                 continue;
             Struct_140bde7b0_sub1* sub1 = (Struct_140bde7b0_sub1*)item->unk88;
@@ -259,9 +259,9 @@ extern "C" void* sub_140bde7b0(hkbBehaviorGraph* a1, Struct_140bde7b0* a2, const
                 continue;
 
             v39 = nullptr;
-            RefObj* r1 = (RefObj*)hkbSymbolLinker_link(a6, (unsigned long long*)sub2->unk30, sub2->unk38);
+            RefObj* r1 = (RefObj*)hkbSymbolLinker_link(variables, (unsigned long long*)sub2->unk30, sub2->unk38);
             v39 = r1;
-            RefObj* r2 = (RefObj*)hkbSymbolLinker_link(a5, (unsigned long long*)sub2->unk10, sub2->unk18);
+            RefObj* r2 = (RefObj*)hkbSymbolLinker_link(events, (unsigned long long*)sub2->unk10, sub2->unk18);
             if (r1 && r1 != r2)
                 hkReferencedObject_RemoveReference(r1);
             v39 = r2;
@@ -271,12 +271,12 @@ extern "C" void* sub_140bde7b0(hkbBehaviorGraph* a1, Struct_140bde7b0* a2, const
             if (r3)
                 hkReferencedObject_RemoveReference(r3);
 
-            count = a2->unk18;
+            count = list->unk18;
         }
     }
 
     void* result = nullptr;
-    hkbCharacterSetup* p50 = a4->setup;
+    hkbCharacterSetup* p50 = character->setup;
     if (p50) {
         hkbCharacterData* p40 = p50->data;
         if (p40) {

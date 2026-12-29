@@ -24,12 +24,12 @@ struct Struct_140a87210_v9 {
 static_assert(sizeof(Struct_140a87210_v9) == 0x9, "Struct_140a87210_v9 layout");
 }
 
-extern "C" unsigned int Json_Value_size(void* a1);  // 140a8ef90
+extern "C" unsigned int Json_Value_size(void* self);  // 140a8ef90
 extern "C" void DestroyStringRange(long long* first, long long* last);  // 14010ea70
-extern "C" long long Json_Value_at_7d920(long long a1, int a2);  // 140a7d920
+extern "C" long long Json_Value_at_7d920(long long a1, int index);  // 140a7d920
 extern "C" __declspec(noreturn) void std_vector_Xlength_0ef10(void);
-extern "C" void std_vector_std_string_Reallocate(long long* a1, unsigned long long a2);  // 140a7f5f0
-extern "C" void Json_BuiltStyledStreamWriter_writeValue_93840(Json__BuiltStyledStreamWriter* a1, char* a2);  // 140a93840
+extern "C" void std_vector_std_string_Reallocate(long long* self, unsigned long long a2);  // 140a7f5f0
+extern "C" void Json_BuiltStyledStreamWriter_writeValue_93840(Json__BuiltStyledStreamWriter* self, char* a2);  // 140a93840
 
 extern "C" bool sub_140a87210(Json__BuiltStyledStreamWriter* self /* src: GUESS (medium) */, long long a2) {
     int count = Json_Value_size((void*)a2);

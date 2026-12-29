@@ -16,21 +16,21 @@ static_assert(sizeof(Struct_14129c4c0_a1) == 0x20, "Struct_14129c4c0_a1 layout")
 }
 
 extern "C" long long* std_string_assign_0d1b0(long long* self, const void* src, unsigned long long n);  // 14010d1b0
-extern "C" char* Json_Reader_ctor(char* a1);  // 140a7b6b0
-extern "C" unsigned long long* Json_Value_ctor_7bad0(unsigned long long* param_1, unsigned long long* param_2);  // 140a7bad0
-extern "C" void* Json_Value_ctor_7be50(void* a1, int a2);  // 140a7be50
+extern "C" char* Json_Reader_ctor(char* self);  // 140a7b6b0
+extern "C" unsigned long long* Json_Value_ctor_7bad0(unsigned long long* param_1, unsigned long long* other);  // 140a7bad0
+extern "C" void* Json_Value_ctor_7be50(void* self, int type);  // 140a7be50
 extern "C" void Json_Value_dtor(char* v) noexcept;  // 140a7cbd0
 extern "C" unsigned long long* Json_Value_at_7d8b0(void* self, const char* key);  // 140a7d8b0
 extern "C" unsigned int Json_Value_asInt(void* self);  // 140a808b0
 extern "C" char Json_Value_isInt(char* a1);  // 140a870d0
 extern "C" bool Json_Value_isNull(char* a);  // 140a876a0
 extern "C" bool Json_Value_isObject(char* a);  // 140a87700
-extern "C" char Json_Reader_parse_88c20(char* a1, unsigned long long* a2, void* a3, bool a4);  // 140a88c20
+extern "C" char Json_Reader_parse_88c20(char* self, unsigned long long* a2, void* root, bool collectComments);  // 140a88c20
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" float BSFixedString_Release(void* self) noexcept;  // 140eb1100
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0
 extern "C" __int64 Json_Reader_dtor_821a0(__int64* a1) noexcept;  // 1412821a0
-extern "C" unsigned char BSPlatform_Translations_TranslateToString(char* a1, __m128i* a2);  // 1412ed0d0
+extern "C" unsigned char BSPlatform_Translations_TranslateToString(char* translations, __m128i* a2);  // 1412ed0d0
 extern "C" void operator_delete_sized(void* ptr, size_t size) noexcept;  // 1415a743c
 extern "C" __declspec(dllimport) __declspec(noreturn) void _invalid_parameter_noinfo_noreturn(void);
 

@@ -50,18 +50,18 @@ extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 141
 extern "C" unsigned DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" void Papyrus_Math_abs();  // 140a31a50
-extern "C" float Papyrus_Math_acos(BSScript__Internal__VirtualMachine* a1, unsigned a2, Opaque_140a30740_unused* a3, float a4);
-extern "C" float Papyrus_Math_asin(BSScript__Internal__VirtualMachine* a1, unsigned int a2, Opaque_140a30790_unused* a3, float a4);
-extern "C" float Papyrus_Math_atan(BSScript__Internal__VirtualMachine* a1, __int64 a2, __int64 a3, float a4);  // 140a307e0
+extern "C" float Papyrus_Math_acos(BSScript__Internal__VirtualMachine* apVM, unsigned auiStackID, Opaque_140a30740_unused* a3, float value);
+extern "C" float Papyrus_Math_asin(BSScript__Internal__VirtualMachine* apVM, unsigned int auiStackID, Opaque_140a30790_unused* a3, float a4);
+extern "C" float Papyrus_Math_atan(BSScript__Internal__VirtualMachine* a1, __int64 a2, __int64 a3, float tangent);  // 140a307e0
 extern "C" void GameScript_st_Math_Ceiling();  // 140a30800
-extern "C" float Papyrus_Math_cos(BSScript__Internal__VirtualMachine* a1, unsigned a2, long long a3, float a4);  // 140a30840
+extern "C" float Papyrus_Math_cos(BSScript__Internal__VirtualMachine* self, unsigned a2, long long unused, float deg);  // 140a30840
 extern "C" void DegreesToRadians();  // 140a30890
 extern "C" void GameScript_st_Math_Floor();  // 140a308b0
-extern "C" float Papyrus_Math_pow(BSScript__Internal__VirtualMachine* a1, unsigned int a2, long long a3, float a4, float Y);  // 140a308f0
+extern "C" float Papyrus_Math_pow(BSScript__Internal__VirtualMachine* self, unsigned int a2, long long a3, float base, float Y);  // 140a308f0
 extern "C" void RadiansToDegrees();  // 140a30960
-extern "C" float Papyrus_Math_sin(BSScript__Internal__VirtualMachine* a1, unsigned a2, Opaque_140a30980_unusedArg* a3, float a4);
+extern "C" float Papyrus_Math_sin(BSScript__Internal__VirtualMachine* self, unsigned a2, Opaque_140a30980_unusedArg* a3, float degrees);
 extern "C" void Papyrus_Math_sqrt();  // 140a31a60
-extern "C" float Papyrus_Math_tan(BSScript__Internal__VirtualMachine* a1, unsigned int a2, Opaque_140a309d0_unused* a3, float a4);
+extern "C" float Papyrus_Math_tan(BSScript__Internal__VirtualMachine* a1, unsigned int logId, Opaque_140a309d0_unused* a3, float degrees);
 
 namespace {
 struct TagScope {

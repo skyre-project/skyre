@@ -80,7 +80,7 @@ struct SpinLockGuard {
 };
 }
 extern "C" void BSShaderProperty_RenderPassArray_Clear(void* slot);  // 1414e77f0
-extern "C" BSRenderPass* BSShaderProperty_RenderPassArray_Add(void* slot, BSShader* g, BSShaderProperty* self, BSGeometry* obj, int key, char f6, void* a7, void* a8, void* a9, void* a10);  // 1414e78e0
+extern "C" BSRenderPass* BSShaderProperty_RenderPassArray_Add(void* slot, BSShader* g, BSShaderProperty* self, BSGeometry* obj, int key, char f6, void* extraArg0, void* extraArg1, void* extraArg2, void* extraArg3);  // 1414e78e0
 
 // sub_14152cec0  name: BSWaterShaderProperty::GetOrCreateRenderPass  // src: GUESS (confidence: medium) (lazy cache at +0xC0 under lock)
 // Lazily creates and caches the object at this+0xC0 under a recursive lock; releases the lock via RAII guard.

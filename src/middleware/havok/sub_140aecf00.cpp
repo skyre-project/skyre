@@ -51,7 +51,7 @@ struct BitField {
 }  // namespace
 
 extern "C" void hkaSkeletonUtils_blendPoses(unsigned int n, long long a2, long long a3, float t, __m128* out);  // 140bf1d70
-extern "C" void hkQsTransform_setInterpolate4(__m128* a1, __m128* a2, __m128* a3, __m128* a4);  // 140aeee10
+extern "C" void hkQsTransform_setInterpolate4(__m128* self, __m128* target, __m128* interpolation, __m128* transformOut);  // 140aeee10
 extern "C" bool hkBitField_isAllSet(void* a1, long long, long long, unsigned);  // 140aecca0
 
 extern "C" void sub_140aecf00(char* aTracks, BitField* aBits, char* bTracks, BitField* bBits, int n, float t,

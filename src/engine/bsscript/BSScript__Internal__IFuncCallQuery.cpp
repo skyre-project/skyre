@@ -136,7 +136,7 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memory
 extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void*** obj, unsigned int n, unsigned int a);  // 140ce09f0
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
-extern "C" bool BSScript_Variable_ReadVariable(Variant_1414ddbb0* v, SkyrimScript__Store* stream, void* a2, BSScript__IVirtualMachine* a3, bool* a4);  // 141491000
+extern "C" bool BSScript_Variable_ReadVariable(Variant_1414ddbb0* v, SkyrimScript__Store* stream, void* reader, BSScript__IVirtualMachine* log, bool* okFlag);  // 141491000
 extern "C" void BSScript_Variable_Assign(unsigned long long* dst, unsigned long long* src);  // 141491b00
 extern "C" void BSScript_ObjectTypeInfo_dtor(char* self);  // 141491e00
 extern "C" bool BSScript_Internal_ReadableStringTable_ReadString(CompiledScriptStringTable* strtab, SkyrimScript__Store* store, void* out);  // 1414aaa10

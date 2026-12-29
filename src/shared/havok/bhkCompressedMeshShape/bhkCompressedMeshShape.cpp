@@ -248,8 +248,8 @@ struct RefObj {
 };
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" void hkRotation_set(float* out, const float* quat);  // 140aa3f40
-extern "C" char* hkpCompressedMeshShape_ctor(char* a1, int a2, float a3);  // 1410e55b0
-extern "C" void sub_1410e5f90(void* a1, void* a2);
+extern "C" char* hkpCompressedMeshShape_ctor(char* self, int a2, float a3);  // 1410e55b0
+extern "C" void sub_1410e5f90(void* self, void* a2);
 namespace {
 
 struct TagScope_1410a9e80 {

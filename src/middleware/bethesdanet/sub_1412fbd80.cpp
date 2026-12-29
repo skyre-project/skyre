@@ -57,8 +57,8 @@ extern "C" long long bnet_Logger_Stop();  // 14128d6b0
 extern "C" long long sub_14128ead0();
 extern "C" void bnet_Log_BDK_Internal(void* a, const char* fmt, ...);  // 1412d7c70
 extern "C" void bnet_ReportLog_bdk_internal(void* a, const char* fmt, ...);  // 1412d7cb0
-extern "C" void bnet_Log_BDK_Engine_State(void* a1, char* a2, ...);  // 1412f8130
-extern "C" void bnet_ReportLog_bdk_engine_state(void* a1, const char* a2, ...);  // 1412f81b0
+extern "C" void bnet_Log_BDK_Engine_State(void* a1, char* format, ...);  // 1412f8130
+extern "C" void bnet_ReportLog_bdk_engine_state(void* a1, const char* format, ...);  // 1412f81b0
 extern "C" void bnet_Service_Update(void* a);  // 1412fd140
 extern "C" void bnet_Network_SignalStop(void* a);  // 141348890
 extern "C" void EmptyFunction_88ef0();  // 141388ef0

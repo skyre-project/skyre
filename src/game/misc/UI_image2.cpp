@@ -20,8 +20,8 @@ static_assert(sizeof(Struct_141609e40_target) == 0x20, "Struct_141609e40_target 
 }
 extern "C" char* GRenderer_Cxform_ctor(void* a);  // 140d6dcf0
 extern "C" long long BeginMenuDisplay();  // 1415d3460
-extern "C" void DrawFrameImage_four_borders(void* a1, float a2, float a3, float a4, float a5, float a6, float a7, float a8, float a9);  // 1415d54d0
-extern "C" void DrawFrameImage(void* a1, float a2, float a3, float a4, float a5);  // 1415d5770
+extern "C" void DrawFrameImage_four_borders(void* image, float leftInTexture, float leftOnScreen, float topInTexture, float topOnScreen, float rightInTexture, float rightOnScreen, float bottomInTexture, float bottomOnScreen);  // 1415d54d0
+extern "C" void DrawFrameImage(void* image, float sideInTexture, float sideOnScreen, float topInTexture, float topOnScreen);  // 1415d5770
 extern "C" void* DAT_14369ae18;
 extern "C" char DAT_1420cce50[];
 namespace {
@@ -136,16 +136,16 @@ void UI_image2::Render() {
                 target->unk1C = bottomEdge;
                 DrawFrameImage(target, sliceLeft, sliceTop, sliceRight, sliceBottom);
             } else {
-                float a9 = this->unk84;
-                float a8 = this->unk88;
-                float a7 = this->unk7C;
-                float a6 = this->unk80;
+                float bottomOnScreen = this->unk84;
+                float bottomInTexture = this->unk88;
+                float rightOnScreen = this->unk7C;
+                float rightInTexture = this->unk80;
                 float sliceBottom = this->unk74;
                 target->unk10 = leftEdge;
                 target->unk14 = topEdge;
                 target->unk18 = rightEdge;
                 target->unk1C = bottomEdge;
-                DrawFrameImage_four_borders(target, sliceLeft, sliceTop, sliceRight, sliceBottom, a6, a7, a8, a9);
+                DrawFrameImage_four_borders(target, sliceLeft, sliceTop, sliceRight, sliceBottom, rightInTexture, rightOnScreen, bottomInTexture, bottomOnScreen);
             }
         } else {
             QuadVertexBlock quad;  // src: GUESS (medium) textured quad vertices

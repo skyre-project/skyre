@@ -5,9 +5,9 @@
 extern "C" void bnet_EventConnection_Disconnect(void* p);  // 141290b50
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" void* sub_141290ca0(bnet::AsyncOperationProxy* a1, char a2) {
-    bnet_EventConnection_Disconnect(&a1->link);
-    if ((a2 & 1) != 0)
-        ((void (*)(void*, unsigned int))operator_delete_sized)(a1, 0x28u);
-    return a1;
+extern "C" void* sub_141290ca0(bnet::AsyncOperationProxy* self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
+    bnet_EventConnection_Disconnect(&self->link);
+    if ((flags & 1) != 0)
+        ((void (*)(void*, unsigned int))operator_delete_sized)(self, 0x28u);
+    return self;
 }

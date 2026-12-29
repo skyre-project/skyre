@@ -3,9 +3,9 @@
 #include "types/hkDataObjectImpl.h"
 extern "C" char* hkDataClass_ctor(char* a, char* b);  // 140c5b3d0
 
-extern "C" char* sub_140c5ae00(void** a1, char* a2) {
+extern "C" char* sub_140c5ae00(void** a1, char* classOut /* src: GUESS (low) */) {
     hkDataObjectImpl* obj = (hkDataObjectImpl*)*a1;
     char* v = (char*)obj->getClass();
-    hkDataClass_ctor(a2, v);
-    return a2;
+    hkDataClass_ctor(classOut, v);
+    return classOut;
 }

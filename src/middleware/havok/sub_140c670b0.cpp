@@ -29,18 +29,18 @@ struct Struct_140c670b0_a2 {
 };
 static_assert(sizeof(Struct_140c670b0_a2) == 0x10, "Struct_140c670b0_a2 layout");
 }
-extern "C" unsigned int sub_140c670b0(Struct_140c670b0_a1* a1, Struct_140c670b0_a2* a2, unsigned int a3) {
+extern "C" unsigned int sub_140c670b0(Struct_140c670b0_a1* a1, Struct_140c670b0_a2* key /* src: GUESS (low) */, unsigned int a3) {
     int n = a1->unk0C;
     if (n <= 0)
         return a3;
-    unsigned long long k = a2->unk00;
+    unsigned long long k = key->unk00;
     char* t = (char*)a1->unk00;
     unsigned int i = (unsigned int)((unsigned int)(k >> 4) * 0x9E3779B1u) & (unsigned int)n;
     unsigned long long idx = i;
     Struct_140c670b0_e* e = &((Struct_140c670b0_e*)t)[idx];
     if (e->unk00 == -1LL)
         return a3;
-    while ((unsigned long long)e->unk00 != k || e->unk08 != a2->unk08) {
+    while ((unsigned long long)e->unk00 != k || e->unk08 != key->unk08) {
         i = (unsigned int)n & (i + 1);
         idx = i;
         e = &((Struct_140c670b0_e*)t)[idx];

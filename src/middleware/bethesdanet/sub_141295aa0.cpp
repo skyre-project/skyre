@@ -34,11 +34,11 @@ static_assert(sizeof(Struct_141295aa0_dlReq) == 0x90, "Struct_141295aa0_dlReq la
 extern "C" long long* std_string_assign_0d1b0(long long* self, const void* src, unsigned long long n);  // 14010d1b0
 extern "C" void* BSPlatform_BSBNETFile_marketplaceDownload_ctor(void* a1);  // 141293b10
 extern "C" void BSPlatform_BSBNETFile_marketplaceDownload_dtor(char* self);  // 141293e60
-extern "C" void** BSPlatform_BSBNETFile_DownloadContext_dtor(void** a1, char a2);  // 141294680
-extern "C" void ParseDelimitedRecord_95180(char* a1, char* a2);  // 141295180
+extern "C" void** BSPlatform_BSBNETFile_DownloadContext_dtor(void** self, char flags);  // 141294680
+extern "C" void ParseDelimitedRecord_95180(char* self, char* record);  // 141295180
 extern "C" void* BSPlatform_BSAsyncRequestMap_Find(unsigned long long key);  // 1412b2b60
 extern "C" bool BSPlatform_BSAsyncRequestMap_Remove(unsigned long long key);  // 1412b2ef0
-extern "C" long long BSPlatform_Mods_Telemetry_SendBinaryDownloadEndEvent(unsigned long long* a1, long long a2);  // 1412ba180
+extern "C" long long BSPlatform_Mods_Telemetry_SendBinaryDownloadEndEvent(unsigned long long* a1, long long src);  // 1412ba180
 extern "C" void operator_delete_sized(void* ptr, size_t size);  // 1415a743c
 extern "C" void* RTDynamicCast_a97da(void* inptr, long VfDelta, void* SrcType, void* TargetType, int isReference);  // 1415a97da
 extern "C" __declspec(dllimport) __declspec(noreturn) void _invalid_parameter_noinfo_noreturn();
@@ -117,8 +117,8 @@ struct FuncBuf {
 
 }  // namespace
 
-extern "C" void sub_141295aa0(unsigned long long a1, int a2, void** a3) {
-    void* req = BSPlatform_BSAsyncRequestMap_Find(a1);
+extern "C" void sub_141295aa0(unsigned long long key /* src: GUESS (medium) */, int a2, void** download /* src: GUESS (low) */) {
+    void* req = BSPlatform_BSAsyncRequestMap_Find(key);
     if (!req)
         return;
 
@@ -128,17 +128,17 @@ extern "C" void sub_141295aa0(unsigned long long a1, int a2, void** a3) {
     }
 
     const char* s1 = "";
-    if (a3[1])
-        s1 = (const char*)a3[1];
+    if (download[1])
+        s1 = (const char*)download[1];
     StdString str1(s1);
 
     const char* s2 = "";
-    if (a3[5])
-        s2 = (const char*)a3[5];
+    if (download[5])
+        s2 = (const char*)download[5];
     StdString str2(s2);
 
-    if (a3) {
-        BSPlatform_BSBNETFile_DownloadContext_dtor(a3, 1);
+    if (download) {
+        BSPlatform_BSBNETFile_DownloadContext_dtor(download, 1);
     }
 
     Struct_141295aa0_asyncReq* asyncReq = (Struct_141295aa0_asyncReq*)RTDynamicCast_a97da(req, 0, desc_14217baf8, desc_14217bb30, 0);
@@ -146,7 +146,7 @@ extern "C" void sub_141295aa0(unsigned long long a1, int a2, void** a3) {
         void* fn = asyncReq->unk80;
         if (fn) {
             char* pStr1 = str1.c_str();
-            unsigned long long k = a1;
+            unsigned long long k = key;
             a2 = a2;
             (*(void (**)(void*, int*, unsigned long long*, char**))(*(char**)fn + 0x10))(fn, &a2, &k, &pStr1);
         }
@@ -163,5 +163,5 @@ extern "C" void sub_141295aa0(unsigned long long a1, int a2, void** a3) {
         BSPlatform_Mods_Telemetry_SendBinaryDownloadEndEvent(&out.a, (long long)&fb);
     }
 
-    BSPlatform_BSAsyncRequestMap_Remove(a1);
+    BSPlatform_BSAsyncRequestMap_Remove(key);
 }

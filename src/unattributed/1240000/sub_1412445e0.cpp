@@ -18,7 +18,7 @@ struct Struct_1412445e0_query {
 static_assert(sizeof(Struct_1412445e0_query) == 0x18, "Struct_1412445e0_query layout");
 }
 
-extern "C" void WrapAngleToRange(void* a1, float a2, float a3);  // 14055d520
+extern "C" void WrapAngleToRange(void* value, float rangeMin, float rangeMax);  // 14055d520
 extern "C" float NiPoint3_GetZAngleFromVector(void* v);  // 140edbdc0
 
 namespace {

@@ -14,10 +14,10 @@ static_assert(sizeof(Struct_1412e5ae0_mgr) == 0x1A78, "Struct_1412e5ae0_mgr layo
 
 extern "C" bool bnet_Library_IsRunning();  // 1412fce70
 extern "C" void bnet_DeleteObject_d77c0(void* p);  // 1412d77c0
-extern "C" long long bnet_MakeOperation_AndQueueCallback_dac30(long long a1, long long a2, long long* a3);  // 1412dac30
+extern "C" long long bnet_MakeOperation_AndQueueCallback_dac30(long long self, long long a2, long long* a3);  // 1412dac30
 extern "C" unsigned long long bnet_GetGlobalContext();  // 1412fc5f0
 extern "C" void* bnet_Network_StartRequest(char* self, void* out, void* arg);  // 1413485b0
-extern "C" void* bnet_Mods_SearchCollectionRequest_ctor_68680(void* a1, unsigned int a2, void* a3, const wchar_t* a4);  // 141368680
+extern "C" void* bnet_Mods_SearchCollectionRequest_ctor_68680(void* self, unsigned int platform, void* query, const wchar_t* a4);  // 141368680
 
 extern "C" void* (*DAT_143356368)(unsigned int);
 
@@ -43,7 +43,7 @@ struct Holder2 {
 };
 }  // namespace
 
-extern "C" long long sub_1412e5ae0(long long a1, void* a2, void* a3) {
+extern "C" long long sub_1412e5ae0(long long a1, void* query /* src: GUESS (medium) */, void* a3) {
     bool ok = bnet_Library_IsRunning();
     void** vtbl = *(void***)a3;
     if (!ok) {
@@ -56,7 +56,7 @@ extern "C" long long sub_1412e5ae0(long long a1, void* a2, void* a3) {
         ((Holder * (*)(void*, Holder*)) vtbl[3])(a3, &h2);
         void* mem = g_bnet_ModDetails_dtor_pItem(0x23040);
         Holder2 h1;
-        h1.ptr = bnet_Mods_SearchCollectionRequest_ctor_68680(mem, 0x11, a2, (const wchar_t*)&h2);
+        h1.ptr = bnet_Mods_SearchCollectionRequest_ctor_68680(mem, 0x11, query, (const wchar_t*)&h2);
         h1.dtor = &bnet_DeleteObject_d77c0;
         h1.pad0 = 0;
         h1.pad1 = 0;

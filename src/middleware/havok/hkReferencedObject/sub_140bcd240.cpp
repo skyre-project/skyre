@@ -724,7 +724,7 @@ __forceinline void BuildRig(char* a1, LoadInfo& info) {
 
 }  // namespace
 
-extern "C" bool sub_140bcd240(BShkbAnimationGraph* a1, const char* a2, bool a3) {
+extern "C" bool sub_140bcd240(BShkbAnimationGraph* a1, const char* path /* src: GUESS (medium) */, bool a3) {
     bool result = false;
     unsigned savedTag = core1_tlsAllocTag;
     core1_tlsAllocTag = 0x3A;
@@ -732,7 +732,7 @@ extern "C" bool sub_140bcd240(BShkbAnimationGraph* a1, const char* a2, bool a3) 
         ScrapGuard scrap;
         PathStrGuard dir;
         PathStrGuard file;
-        SplitPathAtLastSeparator(a2, &dir.s, &file.s);
+        SplitPathAtLastSeparator(path, &dir.s, &file.s);
         RefGuard proj;
         proj.p = 0;
         proj.p = sub_140bde550(CStr(dir.s), CStr(file.s), (char*)&a1->characterInstance, (char*)&a1->projectHandle, (char*)&a1->projectName, &scrap.a);

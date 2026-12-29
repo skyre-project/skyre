@@ -4,15 +4,16 @@
 #include "types/GMutexImpl.h"
 #include <windows.h>
 
-extern "C" void GMutexImpl_Unlock(GMutexImpl* obj, void* a1);  // 140e14e50
+extern "C" void GMutexImpl_Unlock(GMutexImpl* obj, void* mutex);  // 140e14e50
 
-extern "C" char sub_140e14500(GMutex* a1) {
-    GMutexImpl* v1 = (GMutexImpl*)a1->pImpl;
-    if (!v1->unk0C)
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" char sub_140e14500(GMutex* mutex /* src: GUESS (medium) */) {
+    GMutexImpl* impl = (GMutexImpl*)mutex->pImpl;
+    if (!impl->unk0C)
         return 0;
-    if (!WaitForSingleObject((HANDLE)v1->unk00, 0)) {
-        ++v1->unk0C;
-        GMutexImpl_Unlock(v1, a1);
+    if (!WaitForSingleObject((HANDLE)impl->unk00, 0)) {
+        ++impl->unk0C;
+        GMutexImpl_Unlock(impl, mutex);
         return 0;
     }
     return 1;

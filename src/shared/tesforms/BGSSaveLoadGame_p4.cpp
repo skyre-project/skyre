@@ -31,21 +31,21 @@ struct Struct_140616990_DAT_143230778 {
 };
 static_assert(sizeof(Struct_140616990_DAT_143230778) == 0xB68, "Struct_140616990_DAT_143230778 layout");
 }
-extern "C" void TESActorBaseData_SetFlagBit(char* self, unsigned int p2, char p3, char p4);  // 1401dd2c0
-extern "C" int NiBinaryStream_Read(NiBinaryStream* a1, long long a2, long long a3);  // 140614170
-extern "C" Struct_140629280* BGSSaveLoadFileEntry_ctor(char* a1, const char* a2, int a3);  // 140614490
-extern "C" void BGSSaveLoadManager_DestroyMembers(char* a1);  // 140614570
-extern "C" void BGSSaveLoadFileEntry_PopulateFileEntryData(char** a1);  // 1406149f0
+extern "C" void TESActorBaseData_SetFlagBit(char* self, unsigned int flagMask, char setValue, char p4);  // 1401dd2c0
+extern "C" int NiBinaryStream_Read(NiBinaryStream* self, long long a2, long long a3);  // 140614170
+extern "C" Struct_140629280* BGSSaveLoadFileEntry_ctor(char* self, const char* str, int a3);  // 140614490
+extern "C" void BGSSaveLoadManager_DestroyMembers(char* entryStrings);  // 140614570
+extern "C" void BGSSaveLoadFileEntry_PopulateFileEntryData(char** self);  // 1406149f0
 extern "C" void BGSSaveLoadHeader_LoadHeaderData(BSSaveDataSystemUtilityFile* a1, char* a2);  // 14061ee40
 extern "C" void BGSSaveLoadInitialData_LoadInitialData(void* a1, void* a2, unsigned int a3, unsigned int a4);  // 1406210b0
 extern "C" char* BGSLoadFormData_ctor(char* a);  // 140637370
-extern "C" unsigned int BGSLoadFormData_LoadHeader(char* a1, NiBinaryStream* a2);  // 1406373a0
-extern "C" void BGSLoadFormBuffer_LoadDataFromFile(void* a1, NiBinaryStream* a2);  // 140637590
+extern "C" unsigned int BGSLoadFormData_LoadHeader(char* self, NiBinaryStream* a2);  // 1406373a0
+extern "C" void BGSLoadFormBuffer_LoadDataFromFile(void* self, NiBinaryStream* a2);  // 140637590
 extern "C" char* BGSLoadGameBuffer_ctor(char* a);  // 140637820
 extern "C" void BGSLoadGameBuffer_dtor(void** self);  // 140637850
 extern "C" void BGSSaveLoadQueuedSubBufferMap_LoadAllQueuedSubBuffers(void* self);  // 140638b20
 extern "C" unsigned long long Actor_GetActorBase(char* a);  // 14069dcd0
-extern "C" void Actor_DestroyMovementController(void* a1);  // 1406a5310
+extern "C" void Actor_DestroyMovementController(void* self);  // 1406a5310
 extern "C" void BGSFaceGen_LoadTintData(char* a1, void* a2, void* a3);  // 14073ead0
 extern "C" void* vtbl_1417f63c0[];
 extern "C" int DAT_141908e38;

@@ -53,7 +53,7 @@ struct Struct_14138f780_v12 {
 static_assert(sizeof(Struct_14138f780_v12) == 0x266, "Struct_14138f780_v12 layout");
 }
 
-extern "C" __int64* bnet_SmallVector_assign(__int64* a1, __int64* a2);  // 1413916e0
+extern "C" __int64* bnet_SmallVector_assign(__int64* self, __int64* other);  // 1413916e0
 
 extern "C" __int64 sub_14138f780(char* a1, __int64 a2, __int64 a3, Struct_14138f780_a4* object /* src: GUESS (low) */) {
     __int64 lastParent = (a3 - 1) >> 1;

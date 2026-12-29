@@ -9,10 +9,10 @@ struct Struct_140c000f0_self {
 };
 static_assert(sizeof(Struct_140c000f0_self) == 0x8, "Struct_140c000f0_self layout");
 }
-extern "C" long long ComputeStridedMinAndRange(void* self, void* selfp4, void* a2, unsigned a3, unsigned a4);  // 140c00120
+extern "C" long long ComputeStridedMinAndRange(void* self, void* selfp4, void* data, unsigned stride, unsigned count);  // 140c00120
 
 struct Opaque_140c000f0_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_140c000f0_self;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" long long sub_140c000f0(Opaque_140c000f0_self* self, Opaque_140c000f0_a2* base, unsigned stride, unsigned a4) {
-    return ComputeStridedMinAndRange(self, ((Struct_140c000f0_self*)self)->unk04, base, stride, a4);
+extern "C" long long sub_140c000f0(Opaque_140c000f0_self* self, Opaque_140c000f0_a2* base, unsigned stride, unsigned count /* src: GUESS (medium) */) {
+    return ComputeStridedMinAndRange(self, ((Struct_140c000f0_self*)self)->unk04, base, stride, count);
 }

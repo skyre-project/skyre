@@ -74,7 +74,7 @@ struct BSStringPool__Entry;
 extern "C" bool BSTArrayHeapAllocator_Reallocate(void** arr, unsigned want, unsigned front, unsigned gap, unsigned tail, unsigned elemSz);  // 140ce0d50
 extern "C" void BSFixedString_Release(BSStringPool__Entry* str);  // 140eb1100
 extern "C" void NiObject_LoadBinary();  // 140edc790
-extern "C" long long sub_141094f30(NiStream* a1, __m128* a2);
+extern "C" long long sub_141094f30(NiStream* self, __m128* out);
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
 namespace {
 
@@ -148,7 +148,7 @@ struct Arr24 {
 };
 
 }
-extern "C" long long NiObject_RegisterStreamables(NiObject* a1, NiStream* a2);  // 140edc7b0
+extern "C" long long NiObject_RegisterStreamables(NiObject* self, NiStream* stream);  // 140edc7b0
 extern "C" void NiObject_SaveBinary();  // 140edc7d0
 extern "C" long long sub_141094d30(NiStream* a, void* b);
 extern "C" void* NiObject_ctor(NiObject* self);  // 140edcbc0

@@ -9,5 +9,5 @@ struct Struct_140e271d0_a1 {
 };
 static_assert(sizeof(Struct_140e271d0_a1) == 0x28, "Struct_140e271d0_a1 layout");
 }
-extern "C" void GFxShapeBase_Display_27610(char* a1, void** a2, char* a3);  // 140e27610
+extern "C" void GFxShapeBase_Display_27610(char* self, void** context, char* inst);  // 140e27610
 extern "C" void sub_140e271d0(Struct_140e271d0_a1* self /* src: GUESS (medium) */, void** context, char* inst) { GFxShapeBase_Display_27610((char*)&self->unk20, context, inst); }

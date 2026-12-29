@@ -73,23 +73,23 @@ struct BSStr;
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
 extern "C" unsigned BSTArray_AppendStringSlot(long long* arr, void* src);  // 1401447d0
-extern "C" char* InventoryEntryData_DeepCopy(char* a1, char* a2);  // 140227f70
+extern "C" char* InventoryEntryData_DeepCopy(char* self, char* src);  // 140227f70
 extern "C" char ItemChange_GetWorn(char* self);  // 140228d30
 extern "C" void ItemChange_SetWorn(char* self, bool add, bool flag, bool destroy);  // 14022a2c0
 extern "C" void InventoryEntryData_SetCountDelta(char* a, unsigned int b);  // 14022a560
-extern "C" unsigned GFxValue_Release(char* a1);  // 140575960
+extern "C" unsigned GFxValue_Release(char* self);  // 140575960
 extern "C" void** MessageBoxData_ctor_821b0(void** self) noexcept;  // 1405821b0
 extern "C" void* TESAudio_GetNoActivationSound(void);  // 1405e9ae0
 extern "C" void CraftingSubMenus_EnchantConstructMenu_UpdateEntryList(CraftingSubMenus__EnchantConstructMenu* a1, char* a2, char a3);  // 140918960
 extern "C" void** BSTSmartPointer_IMessageBoxCallback_assign(void** self, void* other);  // 14091c770
-extern "C" long long CraftingSubMenus_EnchantConstructMenu_ClearSelections(void* a1);  // 14091f8e0
+extern "C" long long CraftingSubMenus_EnchantConstructMenu_ClearSelections(void* self);  // 14091f8e0
 extern "C" unsigned int CraftingEquipSlots_ToggleItem(void* a1, void* a2);  // 140925130
-extern "C" long long CraftingSubMenus_EnchantConstructMenu_SetItemPreview(CraftingSubMenus__EnchantConstructMenu* a1, char* a2, char* a3 = nullptr);  // 1409262d0
-extern "C" __int64 CraftingSubMenus_EnchantConstructMenu_UpdateEnchantment(char* a1);  // 1409272d0
-extern "C" void CraftingSubMenus_EnchantConstructMenu_SetFilter(CraftingSubMenus__EnchantConstructMenu* a1, int a2, char a3);  // 140927750
-extern "C" void CraftingSubMenus_EnchantConstructMenu_UpdateIngredientList(CraftingSubMenus__EnchantConstructMenu* a1);  // 1409280e0
-extern "C" bool CraftingSubMenus_EnchantConstructMenu_CanSelectEntry(CraftingSubMenus__EnchantConstructMenu* a1, unsigned int a2, bool a3);  // 140928d50
-extern "C" unsigned char MessageBoxMenu_QueueMessage(long long param_1);  // 140962a90
+extern "C" long long CraftingSubMenus_EnchantConstructMenu_SetItemPreview(CraftingSubMenus__EnchantConstructMenu* self, char* newBuf, char* a3 = nullptr);  // 1409262d0
+extern "C" __int64 CraftingSubMenus_EnchantConstructMenu_UpdateEnchantment(char* self);  // 1409272d0
+extern "C" void CraftingSubMenus_EnchantConstructMenu_SetFilter(CraftingSubMenus__EnchantConstructMenu* self, int filterFlags, char a3);  // 140927750
+extern "C" void CraftingSubMenus_EnchantConstructMenu_UpdateIngredientList(CraftingSubMenus__EnchantConstructMenu* self);  // 1409280e0
+extern "C" bool CraftingSubMenus_EnchantConstructMenu_CanSelectEntry(CraftingSubMenus__EnchantConstructMenu* self, unsigned int index, bool showMessage);  // 140928d50
+extern "C" unsigned char MessageBoxMenu_QueueMessage(long long self);  // 140962a90
 extern "C" void SendHUDMessage_ShowHUDMessage(const char* text, void* ctx, bool dedupe);  // 140991a30
 extern "C" void UIUtils_PlayMenuSound_920a0(void* arg);  // 1409920a0
 extern "C" void UIUtils_PlayMenuSound_92170(char* p1);  // 140992170
@@ -173,16 +173,16 @@ struct GFxVal {
 
 }  // namespace
 
-extern "C" void sub_14091f1b0(CraftingSubMenus__EnchantConstructMenu* self /* src: GUESS (medium) */, unsigned int a2) {
-    if (a2 >= self->listEntries.size)
+extern "C" void sub_14091f1b0(CraftingSubMenus__EnchantConstructMenu* self /* src: GUESS (medium) */, unsigned int index /* src: GUESS (medium) */) {
+    if (index >= self->listEntries.size)
         return;
 
     void** listEntries = (void**)&self->listEntries;
-    char* entry = ((Struct_14091f1b0_listEntries_el*)(*listEntries))[a2].unk00;
+    char* entry = ((Struct_14091f1b0_listEntries_el*)(*listEntries))[index].unk00;
     const char* sound = entry[0x10] ? "UISelectOff" : "UISelectOn";
     UIUtils_PlayMenuSound_920a0((void*)sound);
 
-    char* toggledEntry = ((Struct_14091f1b0_listEntries_el*)(*listEntries))[a2].unk00;
+    char* toggledEntry = ((Struct_14091f1b0_listEntries_el*)(*listEntries))[index].unk00;
     if ((toggledEntry[0xC] & 0xA) != 0) {
         if (!toggledEntry[0x11]) {
             SendHUDMessage_ShowHUDMessage(sEnchantmentKnown, nullptr, true);
@@ -191,7 +191,7 @@ extern "C" void sub_14091f1b0(CraftingSubMenus__EnchantConstructMenu* self /* sr
             return;
         }
         CraftingSubMenus_EnchantConstructMenu_ClearSelections(self);
-        (((Struct_14091f1b0_listEntries_el*)(*listEntries))[a2].unk00)[0x10] = 1;
+        (((Struct_14091f1b0_listEntries_el*)(*listEntries))[index].unk00)[0x10] = 1;
         CraftingSubMenus_EnchantConstructMenu_UpdateEntryList(self, (char*)listEntries, 0);
 
         Struct_14091f1b0_mb* mb = (Struct_14091f1b0_mb*)new MsgBoxData();
@@ -207,11 +207,11 @@ extern "C" void sub_14091f1b0(CraftingSubMenus__EnchantConstructMenu* self /* sr
         return;
     }
 
-    if (!CraftingSubMenus_EnchantConstructMenu_CanSelectEntry(self, a2, true))
+    if (!CraftingSubMenus_EnchantConstructMenu_CanSelectEntry(self, index, true))
         return;
 
-    self->enabledFilters = CraftingEquipSlots_ToggleItem(&self->selected, (char*)&((Struct_14091f1b0_listEntries_el*)(*listEntries))[a2]);
-    Struct_14091f1b0_v15* effectEntry = (Struct_14091f1b0_v15*)((Struct_14091f1b0_listEntries_el*)(*listEntries))[a2].unk00;
+    self->enabledFilters = CraftingEquipSlots_ToggleItem(&self->selected, (char*)&((Struct_14091f1b0_listEntries_el*)(*listEntries))[index]);
+    Struct_14091f1b0_v15* effectEntry = (Struct_14091f1b0_v15*)((Struct_14091f1b0_listEntries_el*)(*listEntries))[index].unk00;
     char* v16 = nullptr;
     if (self->selected.item != nullptr) {
         v16 = (char*)new InvEntry(((Struct_14091f1b0_item*)self->selected.item)->unk18);
@@ -238,7 +238,7 @@ extern "C" void sub_14091f1b0(CraftingSubMenus__EnchantConstructMenu* self /* sr
                 SendHUDMessage_ShowHUDMessage(sEnchantInsufficientCharge, nullptr, true);
                 char* uim = (char*)TESAudio_GetNoActivationSound();
                 UIUtils_PlayMenuSound_92170(uim);
-                self->enabledFilters = CraftingEquipSlots_ToggleItem(&self->selected, (char*)&((Struct_14091f1b0_listEntries_el*)(*listEntries))[a2]);
+                self->enabledFilters = CraftingEquipSlots_ToggleItem(&self->selected, (char*)&((Struct_14091f1b0_listEntries_el*)(*listEntries))[index]);
                 CraftingSubMenus_EnchantConstructMenu_UpdateEnchantment((char*)self);
             }
         }
@@ -249,12 +249,12 @@ extern "C" void sub_14091f1b0(CraftingSubMenus__EnchantConstructMenu* self /* sr
     CraftingSubMenus_EnchantConstructMenu_UpdateEntryList(self, (char*)listEntries, 0);
     CraftingSubMenus_EnchantConstructMenu_UpdateIngredientList(self);
 
-    if (((char*)effectEntry)[0x10] && effectEntry->unk0C == 0x10 && a2 < self->listEntries.size) {
-        Struct_14091f1b0_v24* sliderEntry = (Struct_14091f1b0_v24*)((Struct_14091f1b0_listEntries_el*)(*listEntries))[a2].unk00;
+    if (((char*)effectEntry)[0x10] && effectEntry->unk0C == 0x10 && index < self->listEntries.size) {
+        Struct_14091f1b0_v24* sliderEntry = (Struct_14091f1b0_v24*)((Struct_14091f1b0_listEntries_el*)(*listEntries))[index].unk00;
         if (sliderEntry->unk0C == 0x10) {
             float v25 = 1.0f;
             if (sliderEntry->unk24 > 1.0f) {
-                self->sliderEnchantmentIndex = a2;
+                self->sliderEnchantmentIndex = index;
                 self->UpdateInterface();
                 float unk20 = sliderEntry->unk20;
                 self->sliderMaxMagnitude = unk20;

@@ -5,12 +5,12 @@
 extern "C" char DAT_1419f2628[];
 extern "C" char* hkStringPtr_ctor_a76c0(char* a);  // 140aa76c0
 
-extern "C" hkpConstraintInstance* sub_140b63980(hkpConstraintInstance* a1, char a2) {
+extern "C" hkpConstraintInstance* sub_140b63980(hkpConstraintInstance* a1, char flag /* src: GUESS (low) */) {
     *(unsigned int*)&a1->memSizeAndFlags = 0x1ffff;
     *(void**)a1 = hkpConstraintInstance_vftable;
     a1->owner = 0;
     a1->constraintModifiers = 0;
-    a1->priority = a2;
+    a1->priority = flag;
     *(unsigned short*)&a1->wantRuntime = 1;
     a1->listeners.data = 0;
     *(unsigned int*)&a1->listeners.size = 0x80000000u;

@@ -164,15 +164,15 @@ struct HandlePair {
 }
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
 extern "C" unsigned* TESObjectREFR_GetWorldLocation(char* self, unsigned* out);  // 1402f0b70
-extern "C" unsigned int BSTHashMap_InsertOrUpdate_64360(char* a1, unsigned long long a2, unsigned int* a3);  // 140564360
+extern "C" unsigned int BSTHashMap_InsertOrUpdate_64360(char* table, unsigned long long key, unsigned int* valuePtr);  // 140564360
 extern "C" float Actor_GetBoundRadius(char* self);  // 140685900
 extern "C" float Actor_GetHeight(void** self);  // 140685a30
-extern "C" bool CombatUtils_IsWithinCylinder(char* a1, float* a2, float a3, float a4);  // 14086a3f0
+extern "C" bool CombatUtils_IsWithinCylinder(char* pointA, float* pointB, float a3, float radius);  // 14086a3f0
 extern "C" void CombatBehaviorThread_Ascend(char* a);  // 140872fa0
 extern "C" void CombatBehaviorThread_SetStatus(char* a, char* b);  // 1408732d0
-extern "C" volatile long** BSTSmartPointer_CombatPath_Set(volatile long** a1, volatile long* a2);  // 140887e20
+extern "C" volatile long** BSTSmartPointer_CombatPath_Set(volatile long** slot, volatile long* newObj);  // 140887e20
 extern "C" void CombatPath_Queue(void* self);  // 1408d8fd0
-extern "C" bool CombatPathManager_GetPath_dcdd0(char* a1, unsigned long long a2, Obj16** a3, Obj17** a4);  // 1408dcdd0
+extern "C" bool CombatPathManager_GetPath_dcdd0(char* self, unsigned long long a2, Obj16** a3, Obj17** a4);  // 1408dcdd0
 extern "C" long long CombatPathUtilities_CreatePath_ecc80(char* a1, long long a2, float a3, int a4);  // 1408ecc80
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" void BSPathingSolution_dtor(char* self);  // 1411d7300

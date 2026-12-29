@@ -74,6 +74,7 @@ __forceinline long long findEntry(char* t, unsigned short k) {
 }
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned long long sub_140e7d780(Struct_140e7d780_a1* a1, unsigned short a2, unsigned short a3, int a4) {
     char* t = a1->unk90;
     unsigned long long result;
@@ -91,13 +92,13 @@ extern "C" unsigned long long sub_140e7d780(Struct_140e7d780_a1* a1, unsigned sh
                 ((Struct_140e7d780_packed*)(&packed))->unk04 = a4;
                 Struct_140e7d780* vb = (Struct_140e7d780*)&a1->unkB8;
                 unsigned long long v19 = vb->unk00;
-                unsigned long long v20 = v19 >> 6;
-                if (v20 >= vb->unk08) {
-                    GArrayPagedBase_GFxFontCompactor_KerningPairType_allocatePage(vb, v20);
+                unsigned long long idx = v19 >> 6;
+                if (idx >= vb->unk08) {
+                    GArrayPagedBase_GFxFontCompactor_KerningPairType_allocatePage(vb, idx);
                     v19 = vb->unk00;
                 }
                 unsigned long long** tbl = (unsigned long long**)vb->unk18;
-                unsigned long long* blk = tbl[v20];
+                unsigned long long* blk = tbl[idx];
                 blk[v19 & 0x3f] = packed;
                 ++vb->unk00;
                 return packed;

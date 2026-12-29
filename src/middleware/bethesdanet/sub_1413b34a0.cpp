@@ -5,7 +5,7 @@
 #include "global_names.h"  // global names
 
 extern "C" void crt_security_check_cookie(unsigned long long cookie);  // 1415a89e0
-extern "C" char* Operation_ctor(char* a1, unsigned long long* a2, unsigned long long* a3, char* a4);  // 1414359b0
+extern "C" char* Operation_ctor(char* self, unsigned long long* session, unsigned long long* unk50, char* callback);  // 1414359b0
 extern "C" char DAT_141ae7b00[];
 extern "C" void* (*DAT_143356368)(unsigned long long);
 extern "C" void (*DAT_143356370)(__int64);

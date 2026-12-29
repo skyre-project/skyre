@@ -28,9 +28,9 @@ struct Tmp {
 };
 }
 
-extern "C" __int64* sub_14133b380(Struct_14133b380_self* self, __int64* out, void** a3, size_t a4) {
+extern "C" __int64* sub_14133b380(Struct_14133b380_self* self, __int64* out, void** buffer /* src: GUESS (medium) */, size_t room /* src: GUESS (medium) */) {
     Tmp t;
-    __int64* functional = bnet_std_Functional_ctor_32df0(&t, &self->unk08, a3, a4);
+    __int64* functional = bnet_std_Functional_ctor_32df0(&t, &self->unk08, buffer, room);
     out[0] = functional[0];
     out[1] = functional[1];
     functional[0] = 0;

@@ -13,7 +13,7 @@ struct Struct_141048a40_a1 {
 static_assert(sizeof(Struct_141048a40_a1) == 0xC0, "Struct_141048a40_a1 layout");
 }
 extern "C" void sub_14107f400(hkpAllRayHitTempCollector* a1);
-extern "C" void bhkPickData_SortHitsByDistance(void* a1);  // 1410a0670
+extern "C" void bhkPickData_SortHitsByDistance(void* recordList);  // 1410a0670
 
 extern "C" void sub_141048a40(Struct_141048a40_a1* holder /* src: GUESS (low) */) {
     hkpAllRayHitTempCollector* p = (hkpAllRayHitTempCollector*)holder->unkB8;

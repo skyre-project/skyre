@@ -86,12 +86,12 @@ extern "C" void GFxLogBase_LogParse_2b8b0(void*, void*, ...);  // 140d2b8b0
 extern "C" unsigned short GFxLoadProcess_ReadU16(char* self);  // 140d4faa0
 extern "C" void GFxStream_PopulateBuffer1(char* a);  // 140d78530
 extern "C" bool GFxStream_PopulateBuffer(char* self, int need);  // 140d78540
-extern "C" int GFxStream_ReadMatrix(void* a1, void* a2);  // 140d78d90
-extern "C" unsigned char GFxMovieDataDef_LoadTaskData_GetResourceHandle(char* a1, char* a2, unsigned* a3);  // 140d80f70
-extern "C" void* GFxLoadProcess_AddDataResource(void* a1, unsigned int* a2, unsigned int* a3, void** a4);  // 140df81c0
-extern "C" void Scaleform_GFx_LoadProcess_ReadRgbaTag(void* a1, void* a2, int a3);  // 140df97a0
-extern "C" void GHashSetBase_unsigned_int_Add(void* a1, void* a2, void* a3);  // 140e03450
-extern "C" GFxGradientData* GGradientData_ctor(__int64 a1, char a2, unsigned short a3, char a4);  // 140e03830
+extern "C" int GFxStream_ReadMatrix(void* self, void* matrix2D);  // 140d78d90
+extern "C" unsigned char GFxMovieDataDef_LoadTaskData_GetResourceHandle(char* self, char* handle, unsigned* id);  // 140d80f70
+extern "C" void* GFxLoadProcess_AddDataResource(void* self, unsigned int* entry, unsigned int* rid, void** resData);  // 140df81c0
+extern "C" void Scaleform_GFx_LoadProcess_ReadRgbaTag(void* self, void* a2, int a3);  // 140df97a0
+extern "C" void GHashSetBase_unsigned_int_Add(void* self, void* heap, void* key);  // 140e03450
+extern "C" GFxGradientData* GGradientData_ctor(__int64 self, char type, unsigned short numRecords, char isLinearRGB);  // 140e03830
 
 namespace {
 struct ResHandle {

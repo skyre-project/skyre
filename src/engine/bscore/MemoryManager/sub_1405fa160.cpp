@@ -14,7 +14,7 @@ static_assert(sizeof(Struct_1405fa160_DAT_1432049c0) == 0x10, "Struct_1405fa160_
 
 extern "C" void FreeBlockAndNull(void* pp);  // 14010d6a0
 extern "C" void* BSStringRecord_InitEmpty(void* p);  // 1405fbe40
-extern "C" bool BNETRequestList_Take(void* obj, void* a2, void* p);  // 1405f7950
+extern "C" bool BNETRequestList_Take(void* obj, void* key, void* p);  // 1405f7950
 extern "C" void BNETRequester_QueueStringStringRequest(void* obj, unsigned int a1, void* p, const char* a3, const char* a4);  // 1405f8ba0
 extern "C" void* DAT_1432049c0;
 

@@ -8,15 +8,15 @@ extern "C" char DAT_141a2aa40[];
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 // Scalar deleting destructor: reset vtable, base dtor, optional virtual dispatch / sized free.
-extern "C" void** sub_140d41670(GVClass_141a2aa40* a1 /* src: EXE (the objects of vtable 141a2aa40 this stores) */, char a2) {
-    a1->__vftable = GFxTask_vftable;
-    GRefCountImplCore_dtor_f3100((void**)a1);
-    if ((a2 & 1) != 0) {
-        if ((a2 & 4) == 0) {
-            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, a1);
-            return (void**)a1;
+extern "C" void** sub_140d41670(GVClass_141a2aa40* self /* src: EXE (the objects of vtable 141a2aa40 this stores) */, char flags /* src: GUESS (medium) */) {
+    self->__vftable = GFxTask_vftable;
+    GRefCountImplCore_dtor_f3100((void**)self);
+    if ((flags & 1) != 0) {
+        if ((flags & 4) == 0) {
+            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, self);
+            return (void**)self;
         }
-        ((void (*)(void**, unsigned))crt_global_delete)((void**)a1, 0x18);
+        ((void (*)(void**, unsigned))crt_global_delete)((void**)self, 0x18);
     }
-    return (void**)a1;
+    return (void**)self;
 }

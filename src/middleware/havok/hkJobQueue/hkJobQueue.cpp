@@ -53,7 +53,7 @@ static_assert(sizeof(Struct_140bf9120_self) == 0x68, "Struct_140bf9120_self layo
 extern "C" void hkString_memCpy(void* a, const char* b, void* c);
 extern "C" hkJobQueue__DynamicData* hkJobQueue_lockQueue(void*, void*);
 extern "C" void hkJobQueue_unlockQueue(void*, void*);
-extern "C" long long hkQueue_hkJobQueue_JobQueueEntry_setCapacity(void* a1, int a2);
+extern "C" long long hkQueue_hkJobQueue_JobQueueEntry_setCapacity(void* self, int newcap);
 extern "C" unsigned int DAT_14325a844;
 namespace {
 struct RingBuf {
@@ -71,7 +71,7 @@ extern "C" void hkSemaphoreBusyWait_release_Thunk(__int64 aw1);
 
 // sub_140bf8830  name: hkJobQueue::registerJobWithCpuThread  // src: FO4_PDB (hkJobQueue::registerJobWithCpuThread, obj order: same position between paired neighbours, sim 0.86)
 // sub_140bf8830: add unique (int, bool, int) entry to array at +0x410 and notify
-void hkJobQueue::registerJobWithCpuThread(int a2, bool a3, int a4) {
+void hkJobQueue::registerJobWithCpuThread(int jobType /* src: GUESS (low) */, bool jobSubType /* src: GUESS (low) */, int thread /* src: GUESS (low) */) {
     SKD_FN(140bf8830);
     Struct_140bf8530* a1 = (Struct_140bf8530*)this;  // src: GUESS (confidence: low) (read off the code: a1 -> Struct_140bf8530)
     ArrData* arr = (ArrData*)&a1->unk410;
@@ -79,7 +79,7 @@ void hkJobQueue::registerJobWithCpuThread(int a2, bool a3, int a4) {
     if (count >= 1 && count > 0) {
         Entry* p = arr->data;
         for (s64 i = 0; i < count; ++i, ++p) {
-            if (p->a == a2 && p->b == a3 && p->c == a4)
+            if (p->a == jobType && p->b == jobSubType && p->c == thread)
                 return;
         }
     }
@@ -91,9 +91,9 @@ void hkJobQueue::registerJobWithCpuThread(int a2, bool a3, int a4) {
     intptr_t idx = arr->size;
     Entry* dst = &arr->data[idx];
     arr->size = idx + 1;
-    dst->a = a2;
-    dst->b = a3;
-    dst->c = a4;
+    dst->a = jobType;
+    dst->b = jobSubType;
+    dst->c = thread;
     hkJobQueue_initQueueMapping(a1);
 }
 

@@ -11,12 +11,12 @@ struct Guard {
 };
 }
 
-extern "C" void** bnet_std_Functional_CopyableCallable_CopyInto_7f3c0(void** a1, long long a2, void** a3, unsigned long long a4);  // 14127f3c0
+extern "C" void** bnet_std_Functional_CopyableCallable_CopyInto_7f3c0(void** a1, long long a2, void** out, unsigned long long room);  // 14127f3c0
 
-extern "C" void** sub_141283dd0(long long unusedArg /* src: GUESS (low) */, void** out /* src: GUESS (medium) */, void** a3, unsigned long long a4) {
+extern "C" void** sub_141283dd0(long long unusedArg /* src: GUESS (low) */, void** out /* src: GUESS (medium) */, void** a3, unsigned long long room /* src: GUESS (medium) */) {
     Guard g;
     void** v9 = out;
-    void** copiedInto = bnet_std_Functional_CopyableCallable_CopyInto_7f3c0((void**)&g, (long long)&v9, a3, a4);
+    void** copiedInto = bnet_std_Functional_CopyableCallable_CopyInto_7f3c0((void**)&g, (long long)&v9, a3, room);
     out[0] = copiedInto[0];
     out[1] = copiedInto[1];
     copiedInto[0] = 0;

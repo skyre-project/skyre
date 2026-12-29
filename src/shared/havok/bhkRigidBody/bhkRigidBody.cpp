@@ -474,12 +474,12 @@ struct MemberRef {
 extern "C" void bhkRigidBody_dtor(bhkRigidBody*);  // 141056cf0
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" void BGSWaterCollisionManager_PlaySplashEffects_249c0(float size, float* pos);  // 1405249c0
-extern "C" void TaskQueueInterface_QueueAddRipple(void* a1, float f, float* v);  // 140668d10
+extern "C" void TaskQueueInterface_QueueAddRipple(void* self, float f, float* v);  // 140668d10
 extern "C" bool TaskQueueInterface_ShouldUseTaskQueue();  // 1406e49e0
 #include "types/_nested.h"
 #include "global_names.h"  // global names
 #include "array_element.h"
-extern "C" void TaskQueueInterface_QueueWaterSplashEffects(void* a1, float f, float* v);  // 140668cc0
+extern "C" void TaskQueueInterface_QueueWaterSplashEffects(void* self, float f, float* v);  // 140668cc0
 extern "C" float bhkRigidBody_GetInverseMass(hkpMotion* self);  // 140b4f4b0
 extern "C" float DAT_143204008;
 extern "C" float DAT_1417f423c;
@@ -502,9 +502,9 @@ struct NiStream_141056a60;
 extern "C" void* NiStream_GetObjectFromLinkID(NiStream* s);  // 140ee5390
 extern "C" unsigned NiStream_GetNumberOfLinkIDs(NiStream* self);  // 140ee53f0
 extern "C" void hkpRigidBody_setMass(char* a);  // 140b4cdd0
-extern "C" bool bhkWorldObject_RegisterStreamables(bhkWorldObject* a1, NiStream* a2);  // 141047920
+extern "C" bool bhkWorldObject_RegisterStreamables(bhkWorldObject* self, NiStream* stream);  // 141047920
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
-extern "C" void BSTArray_dtor_f7e70(void* a1);  // 1402f7e70
+extern "C" void BSTArray_dtor_f7e70(void* self);  // 1402f7e70
 extern "C" void BSTArrayHeapAllocator_Deallocate(clib::BSTArray<void>* arrayHolder);  // 140ce0ed0
 extern "C" void* bhkEntity_dtor_82fd0(bhkEntity* a1);  // 141082fd0
 extern "C" void bhkEntity_Kill(bhkEntity* a1);  // 1410830c0
@@ -529,8 +529,8 @@ extern "C" char DAT_141b58020[];
 extern "C" char DAT_14325a898[];
 extern "C" char DAT_1420bce08[];
 extern "C" int BSString_Format_c9390(char* self0, const char* fmt, ...);  // 1401c9390
-extern "C" void sub_14105b160(char* a1, BSStream* a2);
-extern "C" unsigned int bhkRigidBody_ReadCInfo(char* a1, char* a2);  // 14105a9b0
+extern "C" void sub_14105b160(char* desc, BSStream* reader);
+extern "C" unsigned int bhkRigidBody_ReadCInfo(char* dst, char* reader);  // 14105a9b0
 typedef int (*StreamRead)(void* s, void* dst, int n, void* p4, int p5);
 typedef void (*LogFn)(void* self, int a, unsigned id, const char* msg, const char* file, int line);
 namespace {
@@ -618,11 +618,11 @@ __forceinline void warnOld(char* a2, char* BArg) {
 }
 extern "C" void* bhkWorldObject_GetCollidable(char* self);  // 141047b20
 extern "C" void bhkWorldObject_UpdateCFilter(void* self);  // 141047ba0
-extern "C" __int64 bhkWorldObject_CopyMembers(void* a1, void* a2, void* a3);  // 141047be0
+extern "C" __int64 bhkWorldObject_CopyMembers(void* self, void* a2, void* a3);  // 141047be0
 extern "C" float DAT_141b5be28;
 extern "C" unsigned long long* hkpWorldObject_GetProperty_47d80(unsigned long long* out, char* self, int key);  // 141047d80
-extern "C" void* bhkWorldObject_GetWorld1(bhkRefObject* a1);  // 141047cc0
-extern "C" void bhkRigidBody_AddActConToWorld(bhkRigidBody* a1, bhkWorld* a2);  // 141059330
+extern "C" void* bhkWorldObject_GetWorld1(bhkRefObject* self);  // 141047cc0
+extern "C" void bhkRigidBody_AddActConToWorld(bhkRigidBody* self, bhkWorld* a2);  // 141059330
 extern "C" char DAT_1420d1769;
 namespace {
 __forceinline unsigned ownerFlags(char* owner /* src: GUESS (medium) */) {
@@ -669,8 +669,8 @@ struct Guard {
     ~Guard() { st = 0; }
 };
 }
-extern "C" float bhkRigidBody_GethkMaxLinearVelocity(bhkRefObject* a1);  // 14105ca70
-extern "C" float bhkRigidBody_GetMaxAngularVelocity(bhkRefObject* a1);  // 14105ca20
+extern "C" float bhkRigidBody_GethkMaxLinearVelocity(bhkRefObject* self);  // 14105ca70
+extern "C" float bhkRigidBody_GetMaxAngularVelocity(bhkRefObject* self);  // 14105ca20
 extern "C" float acosf_a98fa(float);  // 1415a98fa
 extern "C" char DAT_1417fde5c[];
 extern "C" char DAT_141b5be14[];
@@ -777,7 +777,7 @@ struct G {
     }
 };
 }
-extern "C" int BSVisit_TraverseScenegraphAVObjectsPostOrder(void* a1, void* a2);  // 14105c370
+extern "C" int BSVisit_TraverseScenegraphAVObjectsPostOrder(void* self, void* blend);  // 14105c370
 struct MemoryManager;
 // module TLS +0x768
 namespace {

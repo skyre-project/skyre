@@ -309,7 +309,7 @@ extern "C" char GFxMovieDefImpl_BindTaskData_ResolveImportThroughFontLib(void* a
 extern "C" void sub_140d81db0(void* a, void* b, unsigned long long n);
 extern "C" long long GFxLogBase_GFxLog_LogWarning(long long a, const char* fmt, ...);  // 140d816c0
 extern "C" void GFxMovieDefImpl_BindTaskData_ResolveImport(char* a, Struct_140d82580* b, char* c, unsigned long long* d, char e);  // 140d82150
-extern "C" long long* GFxLoaderImpl_CreateMovie_LoadState_f4840(char* a1, long long a2, unsigned int a3, long long** a4, unsigned long long a5);  // 140df4840
+extern "C" long long* GFxLoaderImpl_CreateMovie_LoadState_f4840(char* self, long long location, unsigned int loadFlags, long long** loadStack, unsigned long long memoryArena);  // 140df4840
 extern "C" void* GFxLoadStates_CloneForImport(char* a1);  // 140df8880
 extern "C" void GFxResourceBinding_GetResourceData_Locked_153d0(GFxResourceBinding* a, void* b, unsigned c);  // 140e153d0
 
@@ -374,6 +374,7 @@ long long failTail(char* A, int code) {
 }
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140d7dcb0(GFxMovieBindProcess* self) {
     GFxMovieBindProcess* A = self;
     GFxMovieDefImpl__BindTaskData* bindData = A->pBindData;
@@ -672,8 +673,8 @@ extern "C" long long sub_140d7dcb0(GFxMovieBindProcess* self) {
             packerEntry[1] = (unsigned long long)A->pImagePacker;
             packerEntry[0] = (unsigned long long)DAT_141a2e238;
             EnterCriticalSection((LPCRITICAL_SECTION) & ((GFxMovieDefImpl__BindTaskData*)lockedBindData)->ImportSourceLock);
-            GFxMovieDefImpl* v70 = (GFxMovieDefImpl*)(void*)lockedBindData->pDefImpl_Unsafe;
-            if (v70 && GFxResource_AddRef_NotZero(v70)) unk20 = (GFxMovieDefImpl*)(void*)lockedBindData->pDefImpl_Unsafe;
+            GFxMovieDefImpl* defImplUnsafe = (GFxMovieDefImpl*)(void*)lockedBindData->pDefImpl_Unsafe;
+            if (defImplUnsafe && GFxResource_AddRef_NotZero(defImplUnsafe)) unk20 = (GFxMovieDefImpl*)(void*)lockedBindData->pDefImpl_Unsafe;
             LeaveCriticalSection((LPCRITICAL_SECTION) & ((GFxMovieDefImpl__BindTaskData*)lockedBindData)->ImportSourceLock);
             ((void (*)(void*, void*, int))VT(unk20, 0xD0))(unk20, packerEntry, 2);
             GFxResource_Release_07fb0((void**)unk20);

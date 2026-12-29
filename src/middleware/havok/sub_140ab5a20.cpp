@@ -7,11 +7,11 @@ extern "C" void hkCachedHashMap_insert_b5b10(Tab140ab5b10* t, const char* key, v
 extern "C" char* hkCachedHashMap_isValid(char* a, char* b, char* c);  // 140ab5ce0
 
 struct Opaque_140ab5a20_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" void* sub_140ab5a20(char** self, const char* a2, Opaque_140ab5a20_a3* a3) {
-    char* v6 = (char*)hkCachedHashMap_findKey_b5750(self, a2);
+extern "C" void* sub_140ab5a20(char** self, const char* key /* src: GUESS (medium) */, Opaque_140ab5a20_a3* val /* src: GUESS (medium) */) {
+    char* v6 = (char*)hkCachedHashMap_findKey_b5750(self, key);
     char v8;
     if (*hkCachedHashMap_isValid((char*)self, &v8, v6))
         return hkCachedHashMap_getValue((char*)self, v6);
-    hkCachedHashMap_insert_b5b10((Tab140ab5b10*)self, a2, a3);
-    return a3;
+    hkCachedHashMap_insert_b5b10((Tab140ab5b10*)self, key, val);
+    return val;
 }

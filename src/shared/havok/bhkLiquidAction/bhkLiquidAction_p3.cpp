@@ -6,7 +6,7 @@
 #include <windows.h>
 #include "skd_ints.h"
 #include "global_names.h"  // global names
-extern "C" long long bhkUnaryAction_CopyCinfo(bhkRefObject* a1, void* a2);  // 141090fa0
+extern "C" long long bhkUnaryAction_CopyCinfo(bhkRefObject* self, void* a2);  // 141090fa0
 extern "C" char DAT_141865328[];
 extern "C" char DAT_1418654c8[];
 extern "C" char DAT_141a90c20[];

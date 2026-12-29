@@ -34,13 +34,13 @@ struct Struct_14056ffd0_a2 {
 };
 static_assert(sizeof(Struct_14056ffd0_a2) == 0x40, "Struct_14056ffd0_a2 layout");
 }
-extern "C" void sub_140576250(void* a1, void* a2);
+extern "C" void sub_140576250(void* dst, void* src);
 extern "C" void ImageLoader_AllocateSlots(char* self, unsigned int count, void* a3);  // 140576840
 extern "C" long long BNetLogin_Start(void* func, char* self);  // 14060f560
 extern "C" long long ContentMenu_ShowLoginPage(Struct_14056ffd0* self, unsigned edx);  // 1405736c0
 extern "C" long long ContentMenu_OnLoginSuccess(char* a1);  // 1405738d0
 extern "C" void ContentMenu_ShowSpinner(Struct_14056ffd0* self, char* msg);  // 140570330
-extern "C" long long ContentMenu_OnLoginStateAnswer(void* a1, unsigned a2);  // 140573bd0
+extern "C" long long ContentMenu_OnLoginStateAnswer(void* a1, unsigned code);  // 140573bd0
 extern "C" unsigned char GFxValue_ObjectInterface_Invoke(void** self, char* slot2, long long extra, char* name, char* recs, unsigned count, char resolve);  // 140cf6160
 extern "C" char BSPlatform_BSBethesdaPlatform_IsAvailable(char* self);  // 141252f90
 extern "C" void* BSWin32SystemUtility_func(void);  // 141598ef0
@@ -49,13 +49,14 @@ extern "C" char DAT_1418eec60[];
 extern "C" char DAT_1418eec78[];
 extern "C" char* DAT_1431e0138;
 
-extern "C" long long sub_14056ffd0(Struct_14056ffd0* object /* src: GUESS (low) */, Struct_14056ffd0_a2* a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_14056ffd0(Struct_14056ffd0* object /* src: GUESS (low) */, Struct_14056ffd0_a2* handlers /* src: GUESS (low) */) {
     Struct_14056ffd0_v4* unk08 = (Struct_14056ffd0_v4*)((Struct_14056ffd0_a1*)object)->unk08;
     char buffer[0x40];
     char* clonedFunction = 0;
-    alignas(8) unsigned char v17_ff[0x40];  // frame_fix: retail frame object v17 (v17,v18), class 25
+    alignas(8) unsigned char v17_ff[0x40];  // frame_fix: retail frame object callback (callback,v18), class 25
     typedef void* v17_ff_t[7];
-    v17_ff_t& v17 = *reinterpret_cast<v17_ff_t*>(v17_ff + 0x0);
+    v17_ff_t& callback = *reinterpret_cast<v17_ff_t*>(v17_ff + 0x0);
     typedef void** v18_ff_t;
     v18_ff_t& copy = *reinterpret_cast<v18_ff_t*>(v17_ff + 0x38);
     copy = 0;
@@ -70,7 +71,7 @@ extern "C" long long sub_14056ffd0(Struct_14056ffd0* object /* src: GUESS (low) 
         clonedFunction = 0;
         newFunction = 0;
         {
-            void** sourceFunction = (void**)a2->unk38;
+            void** sourceFunction = (void**)handlers->unk38;
             if (sourceFunction) {
                 newFunction = (char*)(*(void* (**)(void*, void*))(*(char**)sourceFunction))(sourceFunction, buffer);
                 clonedFunction = newFunction;
@@ -90,7 +91,7 @@ extern "C" long long sub_14056ffd0(Struct_14056ffd0* object /* src: GUESS (low) 
                 copy = (void**)newFunction;
                 goto LABEL_11;
             }
-            copy = (void**)(*(void* (**)(void*, void*))(*(char**)newFunction + 8))(newFunction, v17);
+            copy = (void**)(*(void* (**)(void*, void*))(*(char**)newFunction + 8))(newFunction, callback);
             if (clonedFunction) {
                 (*(void (**)(void*, char))(*(char**)clonedFunction + 0x20))(clonedFunction, clonedFunction != buffer);
             LABEL_11:
@@ -98,9 +99,9 @@ extern "C" long long sub_14056ffd0(Struct_14056ffd0* object /* src: GUESS (low) 
             }
         }
         sub_140576250(buffer, unk08);
-        sub_140576250(unk08, v17);
+        sub_140576250(unk08, callback);
         if (copy) {
-            (*(void (**)(void*, char))(*(char**)copy + 0x20))(copy, copy != (void**)v17);
+            (*(void (**)(void*, char))(*(char**)copy + 0x20))(copy, copy != (void**)callback);
         }
         unk38 = clonedFunction;
     LABEL_15:
@@ -123,20 +124,20 @@ extern "C" long long sub_14056ffd0(Struct_14056ffd0* object /* src: GUESS (low) 
             (*(void (**)(void*, char**, char*))((*(char**)systemUtility) + 0x18))(systemUtility, &userName, &loginBuffer);
         }
         if (userName && *userName) {
-            v17[0] = std_Func_impl_no_alloc_void_cdecl_void_ptr64_BSPlatform_BNetResult_void_void_ptr64_BSPlatform_BNetResult_vftab;
-            v17[1] = (void*)(&ContentMenu_OnLoginStateAnswer);
-            copy = v17;
-            result = BNetLogin_Start(v17, (char*)object);
+            callback[0] = std_Func_impl_no_alloc_void_cdecl_void_ptr64_BSPlatform_BNetResult_void_void_ptr64_BSPlatform_BNetResult_vftab;
+            callback[1] = (void*)(&ContentMenu_OnLoginStateAnswer);
+            copy = callback;
+            result = BNetLogin_Start(callback, (char*)object);
         } else if (BSPlatform_BSBethesdaPlatform_IsAvailable(g_pBSPlatform_BSBethesdaPlatform)) {
             result = ContentMenu_OnLoginSuccess((char*)object);
         } else {
             object->unkFA = 0;
             result = ContentMenu_ShowLoginPage(object, 0);
         }
-        ownFunction = (char*)a2->unk38;
+        ownFunction = (char*)handlers->unk38;
         if (ownFunction) {
-            result = (*(long long (**)(void*, char))(*(char**)ownFunction + 0x20))(ownFunction, ownFunction != (char*)a2);
-            a2->unk38 = 0;
+            result = (*(long long (**)(void*, char))(*(char**)ownFunction + 0x20))(ownFunction, ownFunction != (char*)handlers);
+            handlers->unk38 = 0;
         }
     } catch (...) { throw; }
     return result;

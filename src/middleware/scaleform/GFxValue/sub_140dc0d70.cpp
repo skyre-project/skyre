@@ -68,7 +68,7 @@ struct EventPayload {
 extern "C" unsigned long long GTimer_GetTicks(void);  // 140df0f70
 extern "C" void GASEnvironment_GetMovieRoot(char* a);  // 140d27d70
 extern "C" GFxCharacterHandle* GFxASCharacter_CreateCharacterHandle(GFxASCharacter* p);  // 140d31c90
-extern "C" char GASAsBroadcaster_BroadcastMessageWithCallback(GASEnvironment* a1, long long* a2, long long a3, long long a4);  // 140db8f90
+extern "C" char GASAsBroadcaster_BroadcastMessageWithCallback(GASEnvironment* environment, long long* pthis, long long eventName, long long pcallback);  // 140db8f90
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 
 extern "C" void* DAT_141a35ea0[];
@@ -81,13 +81,13 @@ __forceinline char* call_get_state(char* a) {
 }
 }
 
-extern "C" int sub_140dc0d70(int* a1, GASEnvironment* a2, unsigned int a3, int a4, GFxASCharacter* a5) {
+extern "C" int sub_140dc0d70(int* a1, GASEnvironment* environment /* src: GUESS (medium) */, unsigned int a3, int a4, GFxASCharacter* a5) {
     bool isDbl = false;
     uint64_t idx = a3;
 
-    if (((Struct_GASEnvironment_StringContext_pContext*)(*(int64_t*)&a2->StringContext_pContext))->unk558 == 1) {
+    if (((Struct_GASEnvironment_StringContext_pContext*)(*(int64_t*)&environment->StringContext_pContext))->unk558 == 1) {
         uint64_t ticks = GTimer_GetTicks() / 1000ULL;
-        char* state = call_get_state((char*)a2);
+        char* state = call_get_state((char*)environment);
         Struct_140dc0d70_posPtr* posPtr = (Struct_140dc0d70_posPtr*)((a3 < 4) ? ((char*)&((Struct_140dc0d70_state_el*)((Struct_140dc0d70_state_h*)state)->unk9C8)[idx]) : (char*)0x20);
         int x = posPtr->unk00 / kFloat_20;
         int y = posPtr->unk04 / kFloat_20;
@@ -112,7 +112,7 @@ extern "C" int sub_140dc0d70(int* a1, GASEnvironment* a2, unsigned int a3, int a
         ++obj->refCount;
 
         char* base = (char*)a1 - 0x70;
-        long long target = (long long)(*(int64_t*)&a2->StringContext_pContext) + 0x348;
+        long long target = (long long)(*(int64_t*)&environment->StringContext_pContext) + 0x348;
         ev.zero = 0;
         ev.idx = idx;
         ev.eventId = 0x67;
@@ -120,13 +120,13 @@ extern "C" int sub_140dc0d70(int* a1, GASEnvironment* a2, unsigned int a3, int a
         ev.arg4 = a4;
         ev.isDoubleClick = isDbl;
 
-        char res = GASAsBroadcaster_BroadcastMessageWithCallback(a2, arg2, target, (long long)&ev);
+        char res = GASAsBroadcaster_BroadcastMessageWithCallback(environment, arg2, target, (long long)&ev);
         if (--held->refCount == 0) {
             GASStringNode_ReleaseNode(held);
         }
         return res;
     } else {
-        long long target = (long long)(*(int64_t*)&a2->StringContext_pContext) + 0x348;
+        long long target = (long long)(*(int64_t*)&environment->StringContext_pContext) + 0x348;
         char* base = (char*)a1 - 0x70;
         ev.idx = idx;
         ev.vtbl = GASMouseCtorFunction_LocalInvokeCallback_vftable;
@@ -136,6 +136,6 @@ extern "C" int sub_140dc0d70(int* a1, GASEnvironment* a2, unsigned int a3, int a
         ev.zero = 0;
         ev.arg4 = a4;
         ev.isDoubleClick = isDbl;
-        return GASAsBroadcaster_BroadcastMessageWithCallback(a2, arg2, target, (long long)&ev);
+        return GASAsBroadcaster_BroadcastMessageWithCallback(environment, arg2, target, (long long)&ev);
     }
 }

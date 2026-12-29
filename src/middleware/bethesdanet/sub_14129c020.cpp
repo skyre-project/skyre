@@ -39,19 +39,19 @@ struct Tmp {
 };
 }
 
-extern "C" bool sub_14129c020(Struct_14129c020_a1* self /* src: GUESS (medium) */, const char* a2, char* a3) {
+extern "C" bool sub_14129c020(Struct_14129c020_a1* self /* src: GUESS (medium) */, const char* other /* src: GUESS (medium) */, char* a3) {
     char** labelPtr = nullptr;
-    if (!AsyncResult_Wait((char*)self) && a2) {
+    if (!AsyncResult_Wait((char*)self) && other) {
         unsigned long long position = ~0ull;
         do ++position;
-        while (a2[position]);
+        while (other[position]);
         if (position && self->unk28 != 0) {
             unsigned index = 0;
             bool found = false;
             do {
                 char** arr = (char**)self->unk18;
                 Struct_14129c020_ent* ent = (Struct_14129c020_ent*)arr[index];
-                if (BSFixedString_EqualsNoCase((const char**)&ent->unk08, a2)) {
+                if (BSFixedString_EqualsNoCase((const char**)&ent->unk08, other)) {
                     found = true;
                     break;
                 }

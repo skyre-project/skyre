@@ -106,16 +106,16 @@ extern "C" unsigned BSRandom_UnsignedInt(unsigned* rng, unsigned n);  // 140ce44
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
 extern "C" unsigned* TESObjectREFR_GetWorldLocation(char* self, unsigned* out);  // 1402f0b70
-extern "C" unsigned long long sub_1404da410(Pathing* a1, char* a2, void* a3, float a4, char* a5);
+extern "C" unsigned long long sub_1404da410(Pathing* self, char* a2, void* a3, float a4, char* a5);
 extern "C" char* TESObjectREFR_GetTeleport(char* a);  // 140301090
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
 extern "C" BGSEncounterZone* TESObjectREFR_GetEncounterZone(char* self);  // 140300ab0
 extern "C" bool CombatUtilities_CheckEncounterZoneBoundary(char* a1, char* a2);  // 14086ac60
 extern "C" char CombatController_CheckMovement(void* ctl, void* pos, float range);  // 140563180
-extern "C" int ResolveHandleToBaseRef(int* a1, char* a2);  // 140191aa0
-extern "C" long long CombatGroup_FindTargetNearLocation(char* a1, char* a2, float a3, char a4);  // 14081b5a0
+extern "C" int ResolveHandleToBaseRef(int* entry, char* outRef);  // 140191aa0
+extern "C" long long CombatGroup_FindTargetNearLocation(char* self, char* a2, float radius, char a4);  // 14081b5a0
 extern "C" float CombatUtilities_CalculateDistanceSquared_6a730(void* a, void* b);  // 14086a730
-extern "C" long long CombatPathUtilities_CreatePath_ecad0(char* a1, int* a2, float a3, int a4);  // 1408ecad0
+extern "C" long long CombatPathUtilities_CreatePath_ecad0(char* self, int* posIn, float a3, int a4);  // 1408ecad0
 extern "C" bool Actor_DoesSwim(char* actor);  // 140673b00
 extern "C" void CombatBehaviorContextFlee_AddFleeAvoidNodes(char* a1, float a2);  // 14089f020
 extern "C" void CombatPath_Start(long long* p);  // 1408d9000

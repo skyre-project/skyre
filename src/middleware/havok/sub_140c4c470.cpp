@@ -29,11 +29,11 @@ struct Struct_140c4c470_trackIndices_el {
 
 extern "C" void UnpackQuaternions48x4(void*, void*, void*, void*, void*);  // 140cb1670
 
-extern "C" __int64 sub_140c4c470(char* a1, unsigned short* trackIndices /* src: GUESS (medium) */, char* packedRotations /* src: GUESS (medium) */, int a4) {
+extern "C" __int64 sub_140c4c470(char* a1, unsigned short* trackIndices /* src: GUESS (medium) */, char* packedRotations /* src: GUESS (medium) */, int count /* src: GUESS (low) */) {
     __m128 v[4];
     int roundedCount = 0;
-    __int64 result = (int)(a4 & 0xFFFFFFFC);
-    int restCount = a4 & 3;
+    __int64 result = (int)(count & 0xFFFFFFFC);
+    int restCount = count & 3;
     int offset = 0;
     if (result > 0) {
         unsigned __int64 remaining = ((unsigned __int64)(result - 1) >> 2) + 1;

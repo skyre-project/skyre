@@ -2,7 +2,7 @@
 // Layout: types/GFxSwfPathData__EdgesIterator.h
 #include "types/GFxSwfPathData__EdgesIterator.h"
 #include <stdint.h>
-extern "C" void GFxSwfPathData_PathsIterator_ReadNext(void* a1);
+extern "C" void GFxSwfPathData_PathsIterator_ReadNext(void* self);
 // 140e2a5f0
 namespace {
 struct PathStream {

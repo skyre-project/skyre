@@ -68,15 +68,15 @@ struct IAllocatorFunctor {
 }
 extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
-extern "C" void* BSString_Append_497e0(void* param_1_, const char* param_2);  // 1401497e0
-extern "C" char BSTArray_BSFixedString_assign(BSTArr* a1, BSTArr* a2);  // 140581c10
-extern "C" unsigned sub_140608820(void* a1, char* a2);
-extern "C" void BSTArray_BSTTuple_BSFixedString_BSFixedString_Assign(void* a1, void* a2);  // 14062a670
-extern "C" void ConstructMissingContentLists(void* a1);  // 14062b9d0
-extern "C" LoadGameInactiveContentCallBack* LoadGameInactiveContentCallBack_dtor_2e020(char* a1, char a2);  // 14062e020
-extern "C" void* LoadGameMissingContentCallBack_dtor_2e0a0(void* a1, char a2);  // 14062e0a0
-extern "C" void FormatContentNamesToBSString(void* a1, BSStr* a2, bool a3);  // 140630bb0
-extern "C" unsigned char MessageBoxMenu_Create_62940(const char** p1, char** p2, bool p3, unsigned int p4, int p5, char* p6);  // 140962940
+extern "C" void* BSString_Append_497e0(void* param_1_, const char* src);  // 1401497e0
+extern "C" char BSTArray_BSFixedString_assign(BSTArr* src, BSTArr* dst);  // 140581c10
+extern "C" unsigned sub_140608820(void* a1, char* list);
+extern "C" void BSTArray_BSTTuple_BSFixedString_BSFixedString_Assign(void* src, void* dst);  // 14062a670
+extern "C" void ConstructMissingContentLists(void* dst);  // 14062b9d0
+extern "C" LoadGameInactiveContentCallBack* LoadGameInactiveContentCallBack_dtor_2e020(char* self, char freeSelf);  // 14062e020
+extern "C" void* LoadGameMissingContentCallBack_dtor_2e0a0(void* self, char flags);  // 14062e0a0
+extern "C" void FormatContentNamesToBSString(void* entries, BSStr* str, bool a3);  // 140630bb0
+extern "C" unsigned char MessageBoxMenu_Create_62940(const char** self, char** p2, bool p3, unsigned int messageType, int p5, char* p6);  // 140962940
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20

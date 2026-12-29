@@ -56,7 +56,7 @@ static_assert(sizeof(Struct_141192510_v15) == 0x28, "Struct_141192510_v15 layout
 }
 namespace {
 }
-extern "C" __int64 GHeapFreeBin_visitUnusedInTree(void* self, __int64 x, void* a2, int a3, unsigned int a4);  // 141192780
+extern "C" __int64 GHeapFreeBin_visitUnusedInTree(void* self, __int64 x, void* visitor, int shift, unsigned int cat);  // 141192780
 
 extern "C" __int64 sub_141192510(Struct_141192510_a1* self, void* visitor, int shift, unsigned int cat) {
     __int64* unk210 = &self->unk210;

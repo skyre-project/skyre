@@ -32,20 +32,20 @@ extern "C" void GASObject_dtor(GASObject* self);  // 140d116d0
 extern "C" void GASPrototypeBase_dtor(Rec* r);  // 140d11840
 extern "C" void crt_global_delete();  // 141177a80
 
-extern "C" GASObject* sub_140d11b80(GASObject* a1, char flags) {
-    a1->__vftable = GASPrototype_GASObject_GASEnvironment_vftable;
-    a1->objectInterfaceVtable = GASPrototype_GASObject_GASEnvironment_vftable_20;
-    char* v4 = (char*)((Struct_140d11b80_a1_2*)a1)->unk68;
+extern "C" GASObject* sub_140d11b80(GASObject* self /* src: GUESS (medium) */, char flags) {
+    self->__vftable = GASPrototype_GASObject_GASEnvironment_vftable;
+    self->objectInterfaceVtable = GASPrototype_GASObject_GASEnvironment_vftable_20;
+    char* v4 = (char*)((Struct_140d11b80_a1_2*)self)->unk68;
     *(void**)v4 = GASPrototype_GASObject_GASEnvironment_vftable_68;
     GASPrototypeBase_dtor((Rec*)v4);
-    GASObject_dtor(a1);
+    GASObject_dtor(self);
     if ((flags & 1) != 0) {
         if ((flags & 4) == 0) {
             GMemoryHeap* obj = GMemory_pGlobalHeap;
-            obj->vtbl->Free(obj, a1);
-            return a1;
+            obj->vtbl->Free(obj, self);
+            return self;
         }
-        ((void (*)(void*, unsigned int))crt_global_delete)(a1, 0xA8);
+        ((void (*)(void*, unsigned int))crt_global_delete)(self, 0xA8);
     }
-    return a1;
+    return self;
 }

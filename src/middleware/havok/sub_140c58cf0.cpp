@@ -13,7 +13,7 @@ extern "C" void* vtbl_141820b98[];
 extern "C" void* DAT_1420bce08;
 extern "C" DWORD DAT_14325a844;
 
-extern "C" void hkMemoryAllocator_SizedHeaderFree(void* a1, void* a2);  // 140aa3a70
+extern "C" void hkMemoryAllocator_SizedHeaderFree(void* self, void* text);  // 140aa3a70
 extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);  // 140aa3c80
 extern "C" void hkMapBase_dtor(void* a1);  // 140aa6510
 extern "C" void hkMapBase_clearAndDeallocate_a66b0(unsigned long long* arr, Alloc140aa66b0* alloc);

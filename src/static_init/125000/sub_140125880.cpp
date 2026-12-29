@@ -44,24 +44,24 @@ static inline unsigned cmp(const Str* a, const Str* b)
     return (unsigned)r >> 31;
 }
 
-extern "C" Node** sub_140125880(Opaque_140125880_a1* a1, Node** out, Node* where, Str* key, Node* nn)
+extern "C" Node** sub_140125880(Opaque_140125880_a1* items /* src: GUESS (low) */, Node** out, Node* where, Str* key, Node* nn)
 {
     try {
         if (DAT_14369ae48 == 0) {
-            std_Tree_Insert_node(a1, out, 1, g_pMapNode, 0, nn);
+            std_Tree_Insert_node(items, out, 1, g_pMapNode, 0, nn);
             return out;
         }
         if (where == g_pMapNode->left) {
             // hint is begin()
             if (cmp(key, &where->key)) {
-                std_Tree_Insert_node(a1, out, 1, where, 0, nn);
+                std_Tree_Insert_node(items, out, 1, where, 0, nn);
                 return out;
             }
         } else if (where == g_pMapNode) {
             // hint is end(): compare against the rightmost element
             Node* last = g_pMapNode->right;
             if (cmp(&last->key, key)) {
-                std_Tree_Insert_node(a1, out, 0, last, 0, nn);
+                std_Tree_Insert_node(items, out, 0, last, 0, nn);
                 return out;
             }
         } else {
@@ -91,10 +91,10 @@ extern "C" Node** sub_140125880(Opaque_140125880_a1* a1, Node** out, Node* where
                 }
                 if (cmp(&prev->key, key)) {
                     if (prev->right->isnil != 0) {
-                        std_Tree_Insert_node(a1, out, 0, prev, 0, nn);
+                        std_Tree_Insert_node(items, out, 0, prev, 0, nn);
                         return out;
                     }
-                    std_Tree_Insert_node(a1, out, 1, where, 0, nn);
+                    std_Tree_Insert_node(items, out, 1, where, 0, nn);
                     return out;
                 }
             }
@@ -120,16 +120,16 @@ extern "C" Node** sub_140125880(Opaque_140125880_a1* a1, Node** out, Node* where
                 }
                 if (next == g_pMapNode || cmp(key, &next->key)) {
                     if (rightNil) {
-                        std_Tree_Insert_node(a1, out, 0, where, 0, nn);
+                        std_Tree_Insert_node(items, out, 0, where, 0, nn);
                         return out;
                     }
-                    std_Tree_Insert_node(a1, out, 1, next, 0, nn);
+                    std_Tree_Insert_node(items, out, 1, next, 0, nn);
                     return out;
                 }
             }
         }
         IterBool tmp;
-        IterBool* r = std_map_Str_InsertUnique(a1, &tmp, 0, key, nn);
+        IterBool* r = std_map_Str_InsertUnique(items, &tmp, 0, key, nn);
         *out = r->it;
         return out;
     } catch (...) {

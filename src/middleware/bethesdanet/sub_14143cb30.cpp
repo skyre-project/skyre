@@ -21,20 +21,20 @@ extern "C" void std_vector_dtor_3da70(void* p);  // 14143da70
 extern "C" void* DAT_143356368;
 extern "C" void* (*DAT_143356370)(void*);
 
-extern "C" void* sub_14143cb30(Struct_14143cb30_a1* a1) {
-    if (!a1)
+extern "C" void* sub_14143cb30(Struct_14143cb30_a1* list /* src: GUESS (medium) */) {
+    if (!list)
         return nullptr;
-    char* begin = a1->unk00;
-    char* end = a1->unk08;
+    char* begin = list->unk00;
+    char* end = list->unk08;
     if (begin == end) {
         unsigned long long i = 0;
-        if (a1->unk18) {
-            char* p = (char*)&a1->unk20;
+        if (list->unk18) {
+            char* p = (char*)&list->unk20;
             do {
                 destructor_3db00(p);
                 ++i;
                 p += 0x2F0;
-            } while (i < a1->unk18);
+            } while (i < list->unk18);
         }
     } else {
         char* p = begin;
@@ -43,13 +43,13 @@ extern "C" void* sub_14143cb30(Struct_14143cb30_a1* a1) {
                 destructor_3db00(p);
             p += 0x2F0;
         } while (p != end);
-        a1->unk08 = a1->unk00;
+        list->unk08 = list->unk00;
     }
-    a1->unk18 = 0;
-    std_vector_dtor_3da70(a1);
+    list->unk18 = 0;
+    std_vector_dtor_3da70(list);
     if (g_bnet_ModDetails_dtor_pItem) {
         if (g_bnet_ModDetails_dtor_ptr)
-            return g_bnet_ModDetails_dtor_ptr(a1);
+            return g_bnet_ModDetails_dtor_ptr(list);
     }
     return nullptr;
 }

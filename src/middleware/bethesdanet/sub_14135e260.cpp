@@ -31,11 +31,11 @@ extern "C" void bnet_FormatText_Thunk();  // 14128f170
 extern "C" bool bnet_Logger_IsMuted(int, int);  // 14128c360
 extern "C" bool bnet_Logger_GoesToReport(int, int);  // 14128c1a0
 
-extern "C" char* sub_14135e260(Struct_14135e260_a1* self /* src: GUESS (medium) */, const char* a2, ...) {
-    char* ap = (char*)&a2 + 8;
+extern "C" char* sub_14135e260(Struct_14135e260_a1* self /* src: GUESS (medium) */, const char* format /* src: GUESS (low) */, ...) {
+    char* ap = (char*)&format + 8;
     ((Struct_14135e260_a1_2*)self)->unk08 = 0;
     ((char*)self)[0x10] = 0;
-    int neededLength = ((int (*)(char*, unsigned long long, const char*, char*))bnet_FormatText_Thunk)(nullptr, 0, a2, ap);
+    int neededLength = ((int (*)(char*, unsigned long long, const char*, char*))bnet_FormatText_Thunk)(nullptr, 0, format, ap);
     if (neededLength >= 0) {
         long long n = neededLength;
         if ((unsigned long long)n > 0x3ff && (unsigned long long)(n + 1) > 0x400) {
@@ -60,7 +60,7 @@ extern "C" char* sub_14135e260(Struct_14135e260_a1* self /* src: GUESS (medium) 
                                               "ENABLE_OVERFLOW is not enabled, the string is clamped to original capacity");
             }
         }
-        int written = ((int (*)(char*, unsigned long long, const char*, char*))bnet_FormatText_Thunk)((char*)&self->unk10, 0x400u, a2, ap);
+        int written = ((int (*)(char*, unsigned long long, const char*, char*))bnet_FormatText_Thunk)((char*)&self->unk10, 0x400u, format, ap);
         long long n5 = written;
         if (written >= 0 && (unsigned long long)n5 <= 0x3ff) {
             ((Struct_14135e260_a1_2*)self)->unk08 = n5;

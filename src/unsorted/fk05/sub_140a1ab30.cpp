@@ -14,7 +14,7 @@ struct Variant {
 };
 }  // namespace
 
-extern "C" __int64 BSScript_TypeTraits_BGSMessage_ExtractFromVariable(int* a1);  // 140a1a660
+extern "C" __int64 BSScript_TypeTraits_BGSMessage_ExtractFromVariable(int* variant);  // 140a1a660
 extern "C" void BSScript_Variable_Cleanup(void* v);  // 141491a00
 extern "C" void BSScript_Variable_Assign(void* dst, void* src);  // 141491b00
 extern "C" unsigned int BSScript_Stack_GetPageForFrame(void* self, const void* addr);  // 14149e7f0

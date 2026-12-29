@@ -24,7 +24,7 @@ extern "C" void bnet_Request_AddHeader_d4890(void* a, void* b);  // 1413d4890
 extern "C" void bnet_Request_AddHeader_d41b0(void* a, void* b);  // 1413d41b0
 extern "C" void* bnet_GetPlatformName(int v);  // 141309ae0
 
-extern "C" void* sub_141487b90(Struct_14134dc00* self, void* a2, void** a3) {
+extern "C" void* sub_141487b90(Struct_14134dc00* self, void* token /* src: GUESS (medium) */, void** a3) {
     void* v8;
     bnet_Request_ctor_d39a0(self, 0x13, "/fulfillment/update_first_party_entitlements", 1, 0, 1);
     self->unk00 = bnet_HttpRequest_void_t_vftable;
@@ -40,7 +40,7 @@ extern "C" void* sub_141487b90(Struct_14134dc00* self, void* a2, void** a3) {
     self->unk00 = DAT_141b214f8;
     bnet_Request_AddStandardHeaders(self);
     sub_1413d4070();
-    bnet_Request_AddHeader_d4890(self, a2);
+    bnet_Request_AddHeader_d4890(self, token);
     bnet_Request_AddHeader_d4050(self, str_ApplicationJson);
     void* platformName = bnet_GetPlatformName(1);
     bnet_Request_AddHeader_d41b0(self, platformName);

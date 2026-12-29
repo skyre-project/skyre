@@ -24,15 +24,15 @@ static_assert(sizeof(Struct_1412a2340_rdi) == 0x40, "Struct_1412a2340_rdi layout
 
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" void* sub_1412a2340(Struct_1412a2340_a1* a1, char a2) {
-    Struct_1412a2340_rdi* rdi = (Struct_1412a2340_rdi*)&a1->unk10;
-    void* rcx = a1->unk48;
+extern "C" void* sub_1412a2340(Struct_1412a2340_a1* self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
+    Struct_1412a2340_rdi* rdi = (Struct_1412a2340_rdi*)&self->unk10;
+    void* rcx = self->unk48;
     if (rcx) {
         bool dl = (rcx != (void*)rdi);
         (*(void (**)(void*, bool))(*(char**)rcx + 0x20))(rcx, dl);
         rdi->unk38 = 0;
     }
-    if (a2 & 1)
-        ((void (*)(void*, int))operator_delete_sized)(a1, 0x50);
-    return a1;
+    if (flags & 1)
+        ((void (*)(void*, int))operator_delete_sized)(self, 0x50);
+    return self;
 }

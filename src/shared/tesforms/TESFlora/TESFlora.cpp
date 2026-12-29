@@ -37,7 +37,7 @@ extern "C" void FormatString_27190(void* a, void* b, void* c, void* d);  // 1401
 extern "C" char DAT_14180ed34[];
 extern "C" void* DAT_1420ad268;
 extern "C" void* DAT_1420aecf0;
-extern "C" unsigned char AIProcess_ProcessGreet_f45c0(long long p1, Actor* p2, unsigned p3, unsigned p4, long long p5, void* p6, unsigned char p7, unsigned char p8, unsigned char p9, unsigned char p10);  // 1406f45c0
+extern "C" unsigned char AIProcess_ProcessGreet_f45c0(long long self, Actor* actor, unsigned p3, unsigned p4, long long form, void* p6, unsigned char p7, unsigned char p8, unsigned char p9, unsigned char p10);  // 1406f45c0
 extern "C" long long DAT_143230778;
 extern "C" char DAT_1417df548[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c

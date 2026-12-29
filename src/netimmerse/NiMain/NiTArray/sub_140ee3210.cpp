@@ -8,7 +8,7 @@
 // Opaque_140ee3210_data: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140ee3210_data;
 extern "C" void* vtbl_141a46520[];
-extern "C" long long NiSmartPointerRelease(void* a1);  // 140152030
+extern "C" long long NiSmartPointerRelease(void* smartPtr);  // 140152030
 extern "C" void CRT_EHVectorDestructorIterator(void*, unsigned long long, unsigned long long, void*);  // 1415a7e5c
 extern "C" void operator_delete_array_sized(void*, unsigned long long);  // 1415a7f50
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c

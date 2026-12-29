@@ -89,10 +89,10 @@ extern "C" char DAT_143350f88[];
 extern "C" long long MovementUtils_ComputeDirectionFromEulerAngles(long long a1, float* a2, float a3);  // 14120e310
 extern "C" char* MovementMessageFreezeDirection_ctor(char* a, char* b);  // 14121ad50
 extern "C" void MovementMessageFreezeDirection_dtor(void** a);  // 14121ad70
-extern "C" bool IMovementState_CanStrafe(IMovementState* a1);  // 1411d69f0
+extern "C" bool IMovementState_CanStrafe(IMovementState* self);  // 1411d69f0
 extern "C" void MovementUtils_DampenMovementVector_0fa60(long long a, long long b, float c, float d, float e, float f, long long g);  // 14120fa60
 extern "C" void MovementUtils_ComputeSpeedForDistanceAndTargetSpeed(float a, float b, float c, float d, float e, float* f, float* g);  // 14120f1b0
-extern "C" void MovementHandlerAgentTranslationController_SendFreezeDirectionMessage(void* a1, char* a2, unsigned int a3);  // 141221b60
+extern "C" void MovementHandlerAgentTranslationController_SendFreezeDirectionMessage(void* self, char* obj, unsigned int key);  // 141221b60
 extern "C" float sub_14120ea80(float* a, float b, long long c);
 extern "C" char DAT_143350af0[];
 extern "C" char DAT_143350a40[];

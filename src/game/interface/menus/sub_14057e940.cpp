@@ -13,10 +13,10 @@ struct MemoryManager;
 extern "C" int crt_memmove_s_0c1d0(void* dest, unsigned long long destSize, const void* src, unsigned long long count);  // 14010c1d0
 extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstSize, const void* src, unsigned long long count);  // 14010c240
 extern "C" unsigned int BSTArray_AppendStringSlot(void* arr, const void* src);  // 1401447d0
-extern "C" void sub_14057b940(void* a1);
-extern "C" void MarketplaceContentCollection_ShowLoginErrorMessage(void* a1);  // 140580090
+extern "C" void sub_14057b940(void* callback);
+extern "C" void MarketplaceContentCollection_ShowLoginErrorMessage(void* eventId);  // 140580090
 extern "C" void** MessageBoxData_ctor_821b0(void** self) noexcept;  // 1405821b0
-extern "C" unsigned char MessageBoxMenu_QueueMessage(void* param_1);  // 140962a90
+extern "C" unsigned char MessageBoxMenu_QueueMessage(void* self);  // 140962a90
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" unsigned int BSPlatform_BSBethesdaPlatform_GetStatus(void* self);  // 141253640
 

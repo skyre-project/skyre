@@ -16,10 +16,10 @@ static_assert(sizeof(Struct_140b760c0_v7) == 0x28, "Struct_140b760c0_v7 layout")
 }
 
 extern "C" char DAT_143263b30[];
-extern "C" unsigned __int64 hkpConstraintCallbackUtil_fireConstraintBroken(char* a1);  // 140b82550
-extern "C" unsigned long long hkpConstraintCallbackUtil_fireConstraintRepaired(void* a1);  // 140b826b0
-extern "C" unsigned __int64 hkpWorldCallbackUtil_fireConstraintBroken(void* a1, void* a2);  // 140b6adc0
-extern "C" unsigned __int64 hkpWorldCallbackUtil_fireConstraintRepaired(char* a1, __int64 a2);  // 140b6af30
+extern "C" unsigned __int64 hkpConstraintCallbackUtil_fireConstraintBroken(char* event);  // 140b82550
+extern "C" unsigned long long hkpConstraintCallbackUtil_fireConstraintRepaired(void* event);  // 140b826b0
+extern "C" unsigned __int64 hkpWorldCallbackUtil_fireConstraintBroken(void* self, void* a2);  // 140b6adc0
+extern "C" unsigned __int64 hkpWorldCallbackUtil_fireConstraintRepaired(char* world, __int64 event);  // 140b6af30
 
 namespace {
 struct EventParam {

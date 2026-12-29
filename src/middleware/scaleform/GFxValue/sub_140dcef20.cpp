@@ -73,14 +73,15 @@ extern "C" void GASFnCall_ThisPtrError(char* a, char* b, __int64 aw3, __int64 aw
 extern "C" Val* GASFnCall_Arg(void* self, int idx);  // 140d0c7f0
 extern "C" unsigned int GASValue_ToUInt32(Val* v, char* env);  // 140d0eff0
 extern "C" long long* GASValue_ToStringImpl(char* v, long long* out, long long ctx, int base, char noMeta);  // 140d0ead0
-extern "C" bool GASValue_ToBool(char* p1, long long p2);  // 140d0dde0
-extern "C" void** GString_ctor_fc900(void** a1, const void* a2, size_t a3);  // 140cfc900
-extern "C" __int64 GFxStaticTextSnapshotData_FindTextA(__int64 a1, int a2, char* a3, char a4);  // 140e08fa0
+extern "C" bool GASValue_ToBool(char* p1, long long environment);  // 140d0dde0
+extern "C" void** GString_ctor_fc900(void** outStr, const void* src, size_t len);  // 140cfc900
+extern "C" __int64 GFxStaticTextSnapshotData_FindTextA(__int64 textHolder, int minOffset, char* pattern, char caseInsensitive);  // 140e08fa0
 extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 
 extern "C" GMemoryHeap* DAT_143275ae0;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140dcef20(GASFnCall* a1) {
     if (!GASFnCall_CheckThisPtr((void**)a1, 0x2B)) {
         GASFnCall_ThisPtrError((char*)a1, "TextSnapshot", 0, 0);
@@ -92,7 +93,7 @@ extern "C" void sub_140dcef20(GASFnCall* a1) {
         return;
 
     Val* arg0 = GASFnCall_Arg(a1, 0);
-    unsigned int v7 = GASValue_ToUInt32(arg0, (char*)(*(void**)&a1->Env));
+    unsigned int minOffset = GASValue_ToUInt32(arg0, (char*)(*(void**)&a1->Env));
     long long ctx = (long long)(*(void**)&a1->Env);
     Val* arg1 = GASFnCall_Arg(a1, 1);
     Struct_140dcef20_v16* v16;
@@ -105,7 +106,7 @@ extern "C" void sub_140dcef20(GASFnCall* a1) {
 
     int res = GFxStaticTextSnapshotData_FindTextA(
         (__int64)&obj->unk68,
-        v7,
+        minOffset,
         ((GString__DataDesc*)((uintptr_t)v15 & ~3ULL))->Data,
         b);
 

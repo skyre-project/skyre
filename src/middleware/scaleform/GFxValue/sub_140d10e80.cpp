@@ -21,7 +21,7 @@ struct Struct_140d10e80_a2 {
 };
 static_assert(sizeof(Struct_140d10e80_a2) == 0x18, "Struct_140d10e80_a2 layout");
 }
-extern "C" void* GASValue_ctor_0b700(char* p1, char* p2);  // 140d0b700
+extern "C" void* GASValue_ctor_0b700(char* dst, char* src);  // 140d0b700
 
 extern "C" Struct_140d12190* sub_140d10e80(Struct_140d12190* self /* src: GUESS (medium) */, Struct_140d10e80_a2* object /* src: GUESS (low) */) {
     char* unk10 = (char*)&object->unk10;

@@ -53,18 +53,18 @@ extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char BSPlatform_BSBethesdaPlatform_IsAvailable(char* self);  // 141252f90
 extern "C" char* BSPlatform_ContentId_GetText(char* a);  // 14125b070
-extern "C" void* bnet_Buffer_Close_6dff0(void** a1);  // 14126dff0
+extern "C" void* bnet_Buffer_Close_6dff0(void** self);  // 14126dff0
 extern "C" void std_shared_ptr_dtor_84e80(void** self);  // 141284e80
-extern "C" void BSPlatform_BNet_ToManifestMetadata(uint64_t a1, void* a2);  // 1412979d0
+extern "C" void BSPlatform_BNet_ToManifestMetadata(uint64_t source, void* target);  // 1412979d0
 extern "C" void BSPlatform_ReleaseNote_FillRequest(uint64_t a1, uint64_t a2);  // 141297da0
 extern "C" void** BSPlatform_BSAsyncRequest_ctor_99a70(void** self, void* unused, void** src);  // 141299a70
-extern "C" long long std_optional_dtor_99d10(long long* a1);  // 141299d10
-extern "C" void std_optional_dtor_99d70(long long* a1);  // 141299d70
+extern "C" long long std_optional_dtor_99d10(long long* self);  // 141299d10
+extern "C" void std_optional_dtor_99d70(long long* self);  // 141299d70
 extern "C" void* bnet_MoveListNode_Locked(void* a1, void* a2);  // 14129a080
 extern "C" __int64 bnet_Optional_Get_Checked68(__int64 a1);  // 14129ad50
 extern "C" void DestroyObject_9b2f0(void*** a);  // 14129b2f0
 extern "C" void DestroyObject_9b300(void*** a);  // 14129b300
-extern "C" int crt_memcpy_s_9b500(void* a1, size_t a2, const void* a3, size_t a4);  // 14129b500
+extern "C" int crt_memcpy_s_9b500(void* to, size_t room, const void* from, size_t size);  // 14129b500
 extern "C" void BSPlatform_BSAsyncRequestMap_SetRequestName(void* a, const char* name, unsigned long long unused3, unsigned long long unused4);  // 1412b1d50
 extern "C" unsigned char BSPlatform_BSAsyncRequestMap_Add(long long a, unsigned long long b);  // 1412b2ab0
 extern "C" void** sub_1412b71c0();

@@ -9,7 +9,7 @@ struct Struct_1413c9330_a1 {
 };
 static_assert(sizeof(Struct_1413c9330_a1) == 0x10, "Struct_1413c9330_a1 layout");
 }
-extern "C" void* bnet_std_Functional_ctor_c8d20(void* out, void* in, void* a3, unsigned long long a4);  // 1413c8d20
+extern "C" void* bnet_std_Functional_ctor_c8d20(void* out, void* in, void* buffer, unsigned long long room);  // 1413c8d20
 
 namespace {
 struct CallbackGuard {
@@ -21,11 +21,11 @@ struct CallbackGuard {
 };
 }
 
-extern "C" long long* sub_1413c9330(Struct_1413c9330_a1* self /* src: GUESS (medium) */, long long* out /* src: GUESS (medium) */, void* a3, unsigned long long a4) {
+extern "C" long long* sub_1413c9330(Struct_1413c9330_a1* self /* src: GUESS (medium) */, long long* out /* src: GUESS (medium) */, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     CallbackGuard g;
     long long* unk08 = out;
     unk08 = (long long*)self->unk08;
-    long long* functional = (long long*)bnet_std_Functional_ctor_c8d20(&g.arg, &unk08, a3, a4);
+    long long* functional = (long long*)bnet_std_Functional_ctor_c8d20(&g.arg, &unk08, buffer, room);
     out[0] = functional[0];
     out[1] = functional[1];
     functional[0] = 0;

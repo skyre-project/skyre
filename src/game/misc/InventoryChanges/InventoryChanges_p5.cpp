@@ -367,11 +367,11 @@ static_assert(sizeof(Struct_14022d340_ent) == 0x18, "Struct_14022d340_ent layout
 }
 extern "C" char DAT_1417efb40[];
 extern "C" char DAT_1417e1408[];
-extern "C" bool ContainerItemExtra_IsDefault(const void* a1);  // 140155ef0
-extern "C" unsigned short TESActorBaseData_func(const void* a1);  // 1401dd3b0
-extern "C" long long BaseExtraList_SetFromAlias(BaseExtraList* self, TESQuest* a2, unsigned a3);  // 140163a10
+extern "C" bool ContainerItemExtra_IsDefault(const void* self);  // 140155ef0
+extern "C" unsigned short TESActorBaseData_func(const void* self);  // 1401dd3b0
+extern "C" long long BaseExtraList_SetFromAlias(BaseExtraList* self, TESQuest* alias, unsigned a3);  // 140163a10
 extern "C" void ContainerItemExtra_AddToExtraDataList(char** self, void* a, char* b);  // 140156060
-extern "C" void TESLeveledList_CalculateCurrentFormList(long long* param_1, unsigned short param_2, unsigned short param_3, long long param_4, int param_5, unsigned char param_6);  // 1401e90f0
+extern "C" void TESLeveledList_CalculateCurrentFormList(long long* self, unsigned short reqLevel, unsigned short count, long long outList, int param_5, unsigned char param_6);  // 1401e90f0
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char BSTArrayBase_InitialReserve(void* sizePtr, void** functor, unsigned int n, unsigned int a);  // 140ce09f0
 extern "C" void BSTArrayBase_dtor_e0ca0(void* a);  // 140ce0ca0
@@ -472,7 +472,7 @@ struct Hub;
 extern "C" void ExtraDataList_GetUniqueID(BaseExtraList* a, unsigned short* o16, unsigned* o32);  // 140171e90
 extern "C" void ExtraDataList_SetUniqueID(BaseExtraList* self, short w, int d);  // 140171ee0
 extern "C" void BSTEventSource_SendEvent_413e0(char* self, void* arg);  // 1402413e0
-extern "C" void ListenerHub_Dispatch(Hub* a1, long long a2);  // 140241860
+extern "C" void ListenerHub_Dispatch(Hub* hub, long long msg);  // 140241860
 extern "C" BGSSaveLoadGame* DAT_143223e18;
 // class: BGSSaveLoadGame (te: EVID1: alloc 0x348 + ctor 0x140615280 stored here; COMMONLIB BGSSaveLoadGame::GetSingleton, sizeof 0x348)
 namespace {
@@ -631,11 +631,11 @@ __forceinline void clearList(void** head) {
 }
 }
 extern "C" char DAT_14207b1b0[];
-extern "C" long long* InventoryChanges_GetWornItem(long long* param_1, int param_2, char param_3, char param_4, char param_5);  // 140236bb0
+extern "C" long long* InventoryChanges_GetWornItem(long long* self, int selector, char param_3, char param_4, char param_5);  // 140236bb0
 extern "C" void TaskQueueInterface_QueueRemoveWeapon(void* q, char* obj, TESObjectWEAP* arg, unsigned char flag);  // 1406689c0
 extern "C" unsigned int TESObjectREFR_GetRaceShieldBipedObject(char* a);  // 1402e5ba0
-extern "C" void TESObjectREFR_RemoveAmmo(char* a1);  // 1402f0030
-extern "C" unsigned long long BaseExtraList_ItemsInList(char* a1);  // 1401573b0
+extern "C" void TESObjectREFR_RemoveAmmo(char* self);  // 1402f0030
+extern "C" unsigned long long BaseExtraList_ItemsInList(char* self);  // 1401573b0
 extern "C" unsigned char ExtraDataList_GetHotkeyIndex(void* self);  // 140163960
 extern "C" void ExtraDataList_SetHotkey(char* list, char val);  // 140163840
 extern "C" int ExtraDataList_GetExtraLevelItemFormID(void* p);  // 140164e20
@@ -915,8 +915,8 @@ struct Struct_14023a5a0_formPtr {
 };
 static_assert(sizeof(Struct_14023a5a0_formPtr) == 0x19A, "Struct_14023a5a0_formPtr layout");
 }
-extern "C" unsigned char ItemChange_IsMatchingQuestItem(InventoryEntryData* a1, long long a2);  // 1402292f0
-extern "C" bool sub_14023a960(InventoryChanges* a1, _QWORD** a2, _QWORD** a3, long long* a4, _QWORD** a5, bool* a6, _DWORD* a7, int* a8, long long a9, bool a10, TESObjectREFR* a11, long long a12, bool a13, bool a14, bool a15);
+extern "C" unsigned char ItemChange_IsMatchingQuestItem(InventoryEntryData* self, long long a2);  // 1402292f0
+extern "C" bool sub_14023a960(InventoryChanges* self, _QWORD** a2, _QWORD** a3, long long* a4, _QWORD** a5, bool* a6, _DWORD* a7, int* remainingCount, long long baseForm, bool a10, TESObjectREFR* ref, long long a12, bool a13, bool a14, bool a15);
 namespace {
 struct ExtraItemObj {
     char data[0x20];
@@ -1115,7 +1115,7 @@ static_assert(sizeof(Struct_14023ea40_buf) == 0x30, "Struct_14023ea40_buf layout
 // Opaque_14023ea40_savedPtr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14023ea40_savedPtr;
 extern "C" void BGSSaveGameBuffer_SaveFormID_39b00(char* buf, void* form, unsigned flag);  // 140639b00
-extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n, unsigned a4, int a5);  // 140639f00
+extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n, unsigned elementSize, int a5);  // 140639f00
 extern "C" unsigned BGSSaveGameBuffer_StartVariableSizedValue(char* buf);  // 140639c70
 extern "C" void* BGSSaveGameBuffer_WriteVariableSizedInt(char* buf, unsigned count, unsigned marker);  // 140639de0
 extern "C" void ExtraDataList_SaveGame(void* extra, char* buf);  // 1401749e0
@@ -1141,7 +1141,7 @@ struct Struct_14023eb70_node {
 static_assert(sizeof(Struct_14023eb70_node) == 0x18, "Struct_14023eb70_node layout");
 }
 extern "C" TESForm* BGSLoadFormData_GetForm(char* self);  // 140637490
-extern "C" void LoadBoundRefWithExtraDataChain(char* self, char* a2, TESForm* v4);  // 14022a610
+extern "C" void LoadBoundRefWithExtraDataChain(char* self, char* stream, TESForm* form);  // 14022a610
 extern "C" bool TESContainer_ContainerCanHoldForm(void* p);  // 1401e0c50
 extern "C" unsigned int BGSLoadGameBuffer_ReadVarCount(char* self);  // 140637e10
 namespace {

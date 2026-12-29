@@ -72,10 +72,10 @@ extern "C" char* std_vector_ctor_09fe0(char* a);  // 141309fe0
 extern "C" void std_vector_dtor_0a340();  // 14130a340
 extern "C" void* bnet_TaskList_ctor(void* self);  // 141382570
 extern "C" void** bnet_Subscription_ctor(void** self);  // 141390450
-extern "C" unsigned long long* FixedString_60_FixedString_Move(unsigned long long* a1, unsigned long long* a2);  // 1414603d0
-extern "C" void* FixedString_ctor_605e0(void* a1, void* a2);  // 1414605e0
+extern "C" unsigned long long* FixedString_60_FixedString_Move(unsigned long long* a1, unsigned long long* other);  // 1414603d0
+extern "C" void* FixedString_ctor_605e0(void* self, void* text);  // 1414605e0
 extern "C" void* FixedString_Assign_Wide_6c3c0(void* a1, uint64_t a2, uint64_t a3);  // 14146c3c0
-extern "C" unsigned long long FixedVector_push_back_6e250(long long* a1, void* a2);  // 14146e250
+extern "C" unsigned long long FixedVector_push_back_6e250(long long* self, void* item);  // 14146e250
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
 
 extern "C" char vtbl_141ae8830[];
@@ -110,7 +110,7 @@ extern "C" void* sub_141460900(
     Struct_141460900_a1* self,
     uint64_t a2,
     uint64_t* a3,
-    void* a4,
+    void* text /* src: GUESS (medium) */,
     uint16_t a5,
     void* urlText /* src: GUESS (medium) */,
     uint64_t* a7,
@@ -143,7 +143,7 @@ extern "C" void* sub_141460900(
     (*(void (**)(void*, void*))(*(char**)a9 + 0x18))(a9, &self->unk168);
     self->unk178 = *a8;
 
-    FixedString_ctor_605e0(&self->unk180, a4);
+    FixedString_ctor_605e0(&self->unk180, text);
     FixedString_ctor_605e0(&self->unk2A0, urlText);
 
     self->unk3C0 = a5;

@@ -76,18 +76,18 @@ extern "C" void hkOstream_dtor_aeed0(void** self);  // 140aaeed0
 extern "C" void* hkOstream_write_char_const(void* self, const char* s);  // 140aaf000
 extern "C" char* hkOstream_write_unsigned_int(char* self, int a);  // 140aaf120
 extern "C" long long hkArrayBase_hkEntry_insertAt_39c90(void* arr, void* alloc, int index, const float* entry);  // 140b39c90
-extern "C" char* hkpTriangleUtil_isDegenerate(char* a1, __m128* a2, __m128* a3, __m128* a4, float a5);  // 140b3e920
+extern "C" char* hkpTriangleUtil_isDegenerate(char* result, __m128* a2, __m128* a3, __m128* a4, float tolerance);  // 140b3e920
 
-extern "C" unsigned short PackFiveBitSlot(unsigned short a1, unsigned long long a2, unsigned int a3);  // 140b388b0: uses edx only
+extern "C" unsigned short PackFiveBitSlot(unsigned short packedWord, unsigned long long slotIndex, unsigned int fiveBitValue);  // 140b388b0: uses edx only
 extern "C" unsigned int hkpMeshWeldingUtility_calcEdgeAngleBitcode_388e0(float a1);  // 140b388e0
-extern "C" void hkpMeshWeldingUtility_calcAntiClockwiseTriangleNormal(const __m128* a1, const __m128* a2, const __m128* a3, __m128* a4);  // 140b38940
-extern "C" float hkpMeshWeldingUtility_CalcAngleFromEdge(const __m128* a1, const __m128* a2, const __m128* a3);  // 140b389f0
-extern "C" char* hkpTriangleShape_HasSameVertices(char* a1, void* a2, void* a3);  // 140b39460
-extern "C" char* IsEdgeMatchingTriangleVertices(char* a1, const __m128* a2, const __m128* a3, void* a4);  // 140b394d0
-extern "C" char* IsVectorPerpendicular(char* a1, const __m128* a2, const __m128* a3);  // 140b39590
-extern "C" void calcTrianglePlanes(void* a1, void* a2, float a3);  // 140b395e0
-extern "C" char* clipSegment(char* a1, const __m128* a2, const __m128* a3, int a4, void* a5, float* a6, float* a7);  // 140b39920
-extern "C" float hkHistogram_evaluate(void* a1);  // 140b39dc0
+extern "C" void hkpMeshWeldingUtility_calcAntiClockwiseTriangleNormal(const __m128* vertex0, const __m128* vertex1, const __m128* vertex2, __m128* normal);  // 140b38940
+extern "C" float hkpMeshWeldingUtility_CalcAngleFromEdge(const __m128* a1, const __m128* normalB, const __m128* referenceEdge);  // 140b389f0
+extern "C" char* hkpTriangleShape_HasSameVertices(char* result, void* a2, void* a3);  // 140b39460
+extern "C" char* IsEdgeMatchingTriangleVertices(char* out, const __m128* a2, const __m128* a3, void* tri);  // 140b394d0
+extern "C" char* IsVectorPerpendicular(char* isPerpendicular, const __m128* firstVector, const __m128* secondVector);  // 140b39590
+extern "C" void calcTrianglePlanes(void* planes, void* triangle, float tolerance);  // 140b395e0
+extern "C" char* clipSegment(char* result, const __m128* from, const __m128* to, int numPlanes, void* planes, float* startFraction, float* endFraction);  // 140b39920
+extern "C" float hkHistogram_evaluate(void* self);  // 140b39dc0
 
 extern "C" char DAT_1417ed698[];  // float 1e-4
 extern "C" char DAT_1417ed69c[];  // float 0.05

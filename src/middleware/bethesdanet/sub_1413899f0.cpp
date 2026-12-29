@@ -14,9 +14,10 @@ struct alignas(16) Blob16 {
 };
 }
 
-extern "C" long long sub_1413899f0(long long* a1, Blob16* a2, long long a3) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_1413899f0(long long* a1, Blob16* a2, long long callback /* src: GUESS (medium) */) {
     long long memory = g_bnet_ModDetails_dtor_pItem(0x23040);
-    long long v7 = *a1;
+    long long token = *a1;
     Blob16 blob = *a2;
-    return SystemNotificationsRequest_ctor((void*)memory, v7, &blob, a3);
+    return SystemNotificationsRequest_ctor((void*)memory, token, &blob, callback);
 }

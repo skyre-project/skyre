@@ -36,7 +36,7 @@ static_assert(sizeof(Struct_14152ff50_list) == 0x20, "Struct_14152ff50_list layo
 }
 // name: sub_14152ff50  // src: GUESS (confidence: low) (walks child array, refcounts children)
 // Walks an object's child array; for each refcounted child, takes a ref and dispatches via sub_14152fc40 and a vtable call on self+0x90.
-extern "C" char BSLensFlare_ProcessLightSource(Struct_14152ff50* self, char* a1, Struct_14152f7e0* a2);
+extern "C" char BSLensFlare_ProcessLightSource(Struct_14152ff50* self, char* a1, Struct_14152f7e0* light);
 extern "C" void BSLensFlare_SetupSprite(void* self, const void* p, void* ref, bool b, int v11, unsigned int v10);  // 14152fc40
 extern "C" char* DAT_143435c48;
 extern "C" void* DAT_143435c68;

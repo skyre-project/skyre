@@ -40,13 +40,14 @@ extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
 extern "C" unsigned long long GASValue_ToUInt32(char* v, void* vm);  // 140d0eff0
 extern "C" char DAT_141a35ac0[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140dbe0c0(GASFnCall* fnCall) {
     GASEnvironment* environment = fnCall->Env;
     if (fnCall->NArgs >= 1) {
         void* v3 = GASFnCall_Arg(fnCall, 0);
         unsigned int keyCode = GASValue_ToInt32(v3, environment);
         GASEnvironment* reloadedEnvironment = fnCall->Env;
-        unsigned int v6 = keyCode;
+        unsigned int typeId = keyCode;
         unsigned int keyboardIndex = 0;
         if (*(uint8_t*)&reloadedEnvironment->StringContext_pContext->GFxExtensions == 1 && fnCall->NArgs >= 2) {
             void* indexArgument = GASFnCall_Arg(fnCall, 1);
@@ -60,7 +61,7 @@ extern "C" void sub_140dbe0c0(GASFnCall* fnCall) {
                 unk118 = (char*)0x138;
             char* v11 = (char*)&((Struct_140dbe0c0_unk118_el*)((Struct_140dbe0c0_unk118_h*)(*(char**)unk118))->unkA80)[(unsigned long long)keyboardIndex];
             if (v11)
-                passedTypeFlagByID = sub_140ded460(v11, v6);
+                passedTypeFlagByID = sub_140ded460(v11, typeId);
         }
         GASValue* result = fnCall->Result;
         GASValue_DropRefs((unsigned char*)result);

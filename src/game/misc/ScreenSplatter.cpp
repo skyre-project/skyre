@@ -36,7 +36,7 @@ struct NiCamera;
 struct NiNode;
 struct NiUpdateData;
 struct Node;
-extern "C" long long NiPointer_Release_b29d0(void* a1);  // 1401b29d0
+extern "C" long long NiPointer_Release_b29d0(void* refSlot);  // 1401b29d0
 extern "C" char* NiPointer_InitNull(void* a);  // 14024da60
 extern "C" void* BSTSingletonImplicit_ScreenSplatterTextureManager_QInstance();  // 14024db10
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
@@ -44,7 +44,7 @@ extern "C" void NiAVObject_Update(NiAVObject* self, NiUpdateData* arg);  // 140e
 extern "C" NiNode* NiNode_Ctor(NiNode* self, unsigned short n);  // 140ee1940
 extern "C" NiCamera* NiCamera_ctor(void* self);  // 140eef9a0
 extern "C" void NiCamera_SetViewFrustum(void* self, void* frustum);  // 140eefae0
-extern "C" char NiCamera_LookAtWorldPoint(NiCamera* a1, void* a2, void* a3);  // 140eefcd0
+extern "C" char NiCamera_LookAtWorldPoint(NiCamera* self, void* target, void* up);  // 140eefcd0
 extern "C" char* NiFrustum_ctor_f89d0(void* a, void* b);  // 140ef89d0
 extern "C" int BSTextureDB_Request(const char* name, void* out, bool p3, char p4, unsigned int p5, unsigned int p6, unsigned char p7);  // 140fd3840
 extern "C" void* DAT_1431a5000;
@@ -289,8 +289,8 @@ static_assert(sizeof(Struct_14024cdd0_uv2Slot) == 0x20, "Struct_14024cdd0_uv2Slo
 }
 extern "C" void* GetSharedRandomGenerator();  // 1401ea850
 extern "C" unsigned BSRandom_UnsignedInt(unsigned* rng, unsigned n);  // 140ce44e0
-extern "C" void* NiGeometryData_AllocateVertices(void** self, unsigned n, int a3);  // 140efb480
-extern "C" void* NiGeometryData_AllocateTextures(void** self, unsigned n, int a3);  // 140efb5f0
+extern "C" void* NiGeometryData_AllocateVertices(void** self, unsigned n, int align);  // 140efb480
+extern "C" void* NiGeometryData_AllocateTextures(void** self, unsigned n, int alignment);  // 140efb5f0
 extern "C" void NiAlignedFree_fb660(void** p);  // 140efb660
 extern "C" void NiAlignedFree_fb780(void** p);  // 140efb780
 extern "C" BSBloodSplatterShaderProperty* BSBloodSplatterShaderProperty_ctor(long long* p);  // 14152d790

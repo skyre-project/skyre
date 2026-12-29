@@ -20,7 +20,7 @@ static_assert(sizeof(Struct_140e44680_arr) == 0xC, "Struct_140e44680_arr layout"
 }
 
 extern "C" void GArrayDataBase_ResizeNoConstruct(void* v, void* a, unsigned long long n);  // 140e44f80
-extern "C" long long sub_140e3e4a0(void* a1);
+extern "C" long long sub_140e3e4a0(void* handle);
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 namespace {

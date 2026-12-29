@@ -511,7 +511,7 @@ static_assert(sizeof(Struct_14054d7a0_clip) == 0x90, "Struct_14054d7a0_clip layo
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
 extern "C" void TESObjectREFR_GetBaseFullName(char* a);  // 1402f0b30
-extern "C" char* NiTransform_FromHkQsTransform(char* a1, char* a2);  // 140551c60
+extern "C" char* NiTransform_FromHkQsTransform(char* rotOut, char* xform);  // 140551c60
 // 140edf800
 namespace {
 

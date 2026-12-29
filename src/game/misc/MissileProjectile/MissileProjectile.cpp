@@ -269,19 +269,19 @@ extern "C" void bhkWorld_LockForRead(char* a);  // 14104fca0
 extern "C" void bhkWorld_UnlockForRead(char* a);  // 14104fcc0
 extern "C" char* TESHavokUtilities_FindCollidableObject(char* p);  // 1402236d0
 extern "C" float* NiTransform_times(float* A, float* out, float* B);  // 1403059a0
-extern "C" void Projectile_SetProjectileOrientation(char* self, char* a2);  // 1407fbf30
+extern "C" void Projectile_SetProjectileOrientation(char* self, char* rotMatrix);  // 1407fbf30
 extern "C" void TESObjectREFR_SetLocationOnReference(void* self, const float* pos);  // 1402f0ef0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
-extern "C" char Actor_GetLOSPosition(void* a1, char* a2, float* a3);  // 1407f6b00
+extern "C" char Actor_GetLOSPosition(void* handle, char* target, float* outPos);  // 1407f6b00
 extern "C" void Projectile_AimAtPoint(char* self, float* tgt);  // 140800160
 extern "C" void BSReadWriteLock_LockForRead(void* lock);  // 140ce3250
 extern "C" bool BaseExtraList_HasExtra(char* self, unsigned idx);  // 1401573e0
 extern "C" void BSReadWriteLock_UnlockForRead(void* p);  // 140ce3510
 extern "C" void Projectile_Move_ffb90(char* self, const float* from, const float* to);  // 1407ffb90
-extern "C" void VATS_QuitVATSPlayback(char* a1, bool a2, bool a3, bool a4);  // 140806b40
+extern "C" void VATS_QuitVATSPlayback(char* self, bool forceUpdate, bool compact, bool a4);  // 140806b40
 extern "C" void Projectile_UpdatePitchForGravity(char* self, float dt);  // 1407ff810
 extern "C" void NiAVObject_UpdateWorldLoc(void* self);  // 140eec1a0
-extern "C" char* Projectile_CheckExplosion(char* a1, float dt);  // 140802580
+extern "C" char* Projectile_CheckExplosion(char* self, float dt);  // 140802580
 namespace {
 inline void ReleaseObj(char* o) {
     char* rc = (char*)&((Struct_ReleaseObj_a0_4*)o)->unk20[0];
@@ -309,8 +309,8 @@ extern "C" void Projectile_LoadGame(void*, BGSLoadGameBuffer*);  // 1407fb3b0
 extern "C" void Projectile_FinishLoadGame(void*, char*);  // 1407fbb70
 extern "C" long long Projectile_Revert(void* p, char*);  // 1407fbcf0
 extern "C" bool Projectile_IsValidImpact(TESObjectREFR* a, char* eff, char* p3, void* p4);  // 1408002d0
-extern "C" char* Projectile_AddImpact(char* a1, TESObjectREFR* a2, int* a3, int* a4, char* a5, int a6, char a7);  // 140800410
-extern "C" bool BGSProjectile_DecideIsTracer(char* a1);  // 140266500
+extern "C" char* Projectile_AddImpact(char* self, TESObjectREFR* touched, int* location, int* normal, char* collidableData, int shapeKey, char isSpellCast);  // 140800410
+extern "C" bool BGSProjectile_DecideIsTracer(char* self);  // 140266500
 extern "C" float DAT_141b5be28;
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 namespace {
@@ -777,7 +777,7 @@ long long MissileProjectile::Revert(BGSLoadGameBuffer* buf /* src: GUESS (medium
 
 // sub_1407f4f90  name: MissileProjectile::AddImpact  // src: COMMONLIB (vtable slot 0xbd: void AddImpact(TESObjectREFR* a_ref, const NiPoint3& a_targetLoc, const NiPoint3& a_velocity, hkpCollidable* a_collidable, std::int32_t a_arg6, std::uint32_t a_arg7) override)
 // sub_1407f4f90: gated dispatch via sub_1408002d0 then sub_140800410; caches result kind in obj+0x1E0
-char* MissileProjectile::AddImpact(TESObjectREFR* ref /* src: COMMONLIB (high) */, long long targetLoc /* src: COMMONLIB (high) */, long long velocity /* src: COMMONLIB (high) */, char* collidable /* src: COMMONLIB (high) */, int arg6 /* src: COMMONLIB (high) */, char arg7 /* src: COMMONLIB (high) */) {
+char* MissileProjectile::AddImpact(TESObjectREFR* ref /* src: COMMONLIB (high) */, long long targetLoc /* src: COMMONLIB (high) */, long long velocity /* src: COMMONLIB (high) */, char* collidable /* src: COMMONLIB (high) */, int shapeKey /* src: COMMONLIB (high) */, char isSpellCast /* src: COMMONLIB (high) */) {
     SKD_FN(1407f4f90);
     bool gateOpen;  // src: GUESS (medium) gate from self+0xA0/+0xA8 state
     unsigned int shapeKind;  // src: GUESS (low) collidable flags & 0x7F
@@ -804,7 +804,7 @@ char* MissileProjectile::AddImpact(TESObjectREFR* ref /* src: COMMONLIB (high) *
         if (!_bittest((const long*)&kindMask, shapeKind))
             return 0;
     }
-    Struct_1407f4f90_impact* impact = (Struct_1407f4f90_impact*)Projectile_AddImpact((char*)this, ref, (int*)targetLoc, (int*)velocity, collidable, arg6, arg7);  // src: GUESS (low)
+    Struct_1407f4f90_impact* impact = (Struct_1407f4f90_impact*)Projectile_AddImpact((char*)this, ref, (int*)targetLoc, (int*)velocity, collidable, shapeKey, isSpellCast);  // src: GUESS (low)
     if (impact) {
         int resultKind = impact->unk40;  // src: GUESS (medium) result kind
         if (!resultKind)

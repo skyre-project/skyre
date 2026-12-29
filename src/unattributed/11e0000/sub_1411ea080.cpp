@@ -14,7 +14,7 @@ struct Struct_1411ea080_self {
 static_assert(sizeof(Struct_1411ea080_self) == 0x40, "Struct_1411ea080_self layout");
 }
 
-extern "C" void BSCompressedNavmeshBounds_dtor(void* a1);  // 1411ecb70: ReleaseHeapContexts
+extern "C" void BSCompressedNavmeshBounds_dtor(void* self);  // 1411ecb70: ReleaseHeapContexts
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 
 extern "C" void sub_1411ea080(Struct_1411ea080_self* self /* src: GUESS (medium) */) {

@@ -5,9 +5,9 @@
 #include "global_names.h"
 extern "C" char DAT_141a2cf50[];
 extern "C" void operator_delete_sized(void**, unsigned long long);  // 1415a743c
-extern "C" void** sub_140d70890(GVClass_141a2cf50* a1 /* src: EXE (the objects of vtable 141a2cf50 this stores) */, char a2) {
-    a1->__vftable = GFmtResource_vftable;
-    if ((a2 & 1) != 0)
-        operator_delete_sized((void**)a1, 0x30);
-    return (void**)a1;
+extern "C" void** sub_140d70890(GVClass_141a2cf50* self /* src: EXE (the objects of vtable 141a2cf50 this stores) */, char flags /* src: GUESS (medium) */) {
+    self->__vftable = GFmtResource_vftable;
+    if ((flags & 1) != 0)
+        operator_delete_sized((void**)self, 0x30);
+    return (void**)self;
 }

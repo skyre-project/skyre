@@ -27,14 +27,14 @@ extern "C" void bnet_Buffer_Close_434a0(void*);  // 1413434a0
 extern "C" void BaseFileDownloader_dtor(void*);  // 14137a730
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" void* sub_1413750a0(Struct_1413750a0_p* p, unsigned char a2) {
+extern "C" void* sub_1413750a0(Struct_1413750a0_p* p, unsigned char flags /* src: GUESS (medium) */) {
     p->unk00 = bnet_StreamRequest_vftable;
     p->unk18 = bnet_StreamRequest_vftable_for_IJobCollection;
     p->unk120 = bnet_StreamRequest_vftable_for_Observable;
     p->unk148 = bnet_StreamRequest_vftable_for_ChunkWriter;
     bnet_Buffer_Close_434a0(&p->unk228);
     BaseFileDownloader_dtor(p);
-    if (a2 & 1)
+    if (flags & 1)
         ((void (*)(void*, unsigned int))operator_delete_sized)(p, 0x11f0);
     return p;
 }

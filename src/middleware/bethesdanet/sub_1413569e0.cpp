@@ -34,7 +34,7 @@ extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
 extern "C" char* bnet_Url_ctor(char* self, const char* s);  // 1413e5980
-extern "C" char* FixedString_ctor_55310(char* a1, char* a2, ...);  // 141355310
+extern "C" char* FixedString_ctor_55310(char* self, char* format, ...);  // 141355310
 extern "C" void bnet_Url_AppendPath(char* self, const char* s);  // 1413e5f70
 extern "C" void bnet_Request_ctor_d39a0(void* self, int id, void* arg, int q, unsigned char a, unsigned char b);  // 1413d39a0
 extern "C" void JsonWriter_ctor_ffec0(void* self);  // 1412ffec0

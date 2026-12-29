@@ -75,7 +75,7 @@ struct RelGuard {
 };
 }
 extern "C" unsigned int CombatController_IsFleeing(char* a);  // 140561300
-extern "C" bool Actor_CalculateDarkEnoughForTorch(Actor* a1);  // 140691050
+extern "C" bool Actor_CalculateDarkEnoughForTorch(Actor* self);  // 140691050
 extern "C" unsigned long long AIProcess_GetEquippedLeftHand(char* a);  // 1406eb4a0
 namespace {
 struct HandlePair {

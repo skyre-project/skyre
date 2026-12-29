@@ -158,8 +158,8 @@ static_assert(sizeof(Struct_140966320_bucketEntry) == 0x18, "Struct_140966320_bu
 }
 extern "C" TESForm* BGSDefaultObjectManager_func();  // 1401c8530
 extern "C" SimpleAnimationGraphManagerHolder* SimpleAnimationGraphManagerHolder_ctor(char* self);  // 140556200
-extern "C" void MenuControls_RegisterHandler(char* a1, char* a2);  // 14095f4b0
-extern "C" void sub_14098af00(char* a1);
+extern "C" void MenuControls_RegisterHandler(char* self, char* entry);  // 14095f4b0
+extern "C" void sub_14098af00(char* self);
 extern "C" int BSModelDB_Request(const char* name, void* a, void* b, unsigned c);  // 140fc8e80
 extern "C" int BSModelDB_Demand_c8fe0(char* param_1, long long param_2, long long param_3);  // 140fc8fe0
 extern "C" void* IMenu_ctor(void* self);  // 14116ed40
@@ -236,17 +236,17 @@ extern "C" InterfaceStrings* DAT_1421a05c8;  // class: InterfaceStrings (src: CO
 extern "C" char DAT_141b58020[];
 extern "C" void* GetEmptyUserEvent(void);  // 140545380
 extern "C" void NiQuaternion_FromEulerAnglesXYZ(float* q, float a, float b, float c);  // 140ef9110
-extern "C" void NiQuaternion_ToRotation(float* param_1, float* param_2);  // 1402fbdf0
-extern "C" bool SimpleAnimationGraphManagerHolder_CreateBackgroundSimpleManager(char* a1, void* a2, void* a3, unsigned int a4);  // 140556360
+extern "C" void NiQuaternion_ToRotation(float* self, float* rotation);  // 1402fbdf0
+extern "C" bool SimpleAnimationGraphManagerHolder_CreateBackgroundSimpleManager(char* self, void* a2, void* a3, unsigned int a4);  // 140556360
 struct NiUpdateData;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void NiAVObject_Update(NiAVObject* self, NiUpdateData* data);  // 140ee0930
 extern "C" unsigned int UI3DSceneManager_AdvanceSlotMovie(UI3DSceneManager* self, NiNode* flags);  // 14098aa30
-extern "C" void MistMenu_InitCamera(char* a1, char* a2);  // 140966320
-extern "C" bool IAnimationGraphManagerHolder_UpdateAnimationGraphManager_53f00(void* self, float a2);  // 140553f00
+extern "C" void MistMenu_InitCamera(char* self, char* pathName);  // 140966320
+extern "C" bool IAnimationGraphManagerHolder_UpdateAnimationGraphManager_53f00(void* self, float delta);  // 140553f00
 extern "C" void sub_14098ab90(char* a, void* b);
 extern "C" float* NiMatrix3_times(const float* A, float* out, const float* B);  // 1401d6580
-extern "C" long long SendUIMessage_6eb60(char* a1, int a2, char a3);  // 14116eb60
+extern "C" long long SendUIMessage_6eb60(char* a1, int msgType, char payloadFlag);  // 14116eb60
 namespace {
 typedef void (*FloatVFn)(void*, float);
 typedef void (*ReleaseFn)(void*);
@@ -274,7 +274,7 @@ typedef long long i64;
 }
 extern "C" bool RemoveScabbard_237f0(long long* node);  // 1402237f0
 extern "C" void sub_140224420(char* a);
-extern "C" void NiMatrix3_FromEulerAnglesXYZ(M3* out, float a2, float a3, float a4);  // 140ede280
+extern "C" void NiMatrix3_FromEulerAnglesXYZ(M3* out, float angleX, float angleY, float angleZ);  // 140ede280
 extern "C" void bhkNiCollisionObject_ResetSim(void* p1, unsigned char p2);  // 14106b550
 extern "C" int DAT_1420d02b8;
 extern "C" int DAT_1420d02d0;
@@ -346,7 +346,7 @@ extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
 extern "C" void BSModelDB_ReleaseEntry(void* node);  // 14020c650
 extern "C" void* BSFixedString_assign_b11e0(void* self, void* other);  // 140eb11e0
 extern "C" void TESModel_QueueChildData(TESModel* a, void* b, int c);  // 1401eb580
-extern "C" unsigned char MistMenu_InitLogo(void* self, float a2, void* p3, void* p4, void* p5);  // 140965e80
+extern "C" unsigned char MistMenu_InitLogo(void* self, float scale, void* rotation, void* translation, void* cameraPath);  // 140965e80
 extern "C" unsigned int DAT_14369a278;
 struct UI3DSceneManager;
 // Opaque_140965d00_updateArg: an object the code only passes on; src: SHAPE (class not known)

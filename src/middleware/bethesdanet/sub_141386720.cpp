@@ -24,7 +24,7 @@ struct Struct_141386720_src {
 };
 static_assert(sizeof(Struct_141386720_src) == 0x28, "Struct_141386720_src layout");
 }
-extern "C" void FixedString_512_Append(long long* p1, long long p2, unsigned long long p3);  // 1413049c0
+extern "C" void FixedString_512_Append(long long* str, long long from, unsigned long long size);  // 1413049c0
 
 namespace {
 struct FinishSrc {
@@ -37,10 +37,10 @@ struct FinishSrc {
 };
 }
 
-// Move-construct a 0x21-byte container from a2 (zero source), returns a1.
-extern "C" long long sub_141386720(long long a1, long long a2) {
+// Move-construct a 0x21-byte container from a2 (zero source), returns dst.
+extern "C" long long sub_141386720(long long dst /* src: GUESS (medium) */, long long a2) {
     FinishSrc fin = {(char*)a2};
-    Struct_141386720_self* self = (Struct_141386720_self*)a1;
+    Struct_141386720_self* self = (Struct_141386720_self*)dst;
     Struct_141386720_src* src = (Struct_141386720_src*)a2;
     self->unk00 = 0;
     self->unk08 = 0;
@@ -61,5 +61,5 @@ extern "C" long long sub_141386720(long long a1, long long a2) {
         }
         self->unk18 = src->unk18;
     }
-    return a1;
+    return dst;
 }

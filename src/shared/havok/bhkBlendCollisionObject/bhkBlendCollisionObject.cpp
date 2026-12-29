@@ -161,7 +161,7 @@ extern "C" char DAT_1433379f0[];
 extern "C" void* bhkCollisionObject_func(bhkCollisionObject* self);  // 1402fa190
 extern "C" void bhkNiCollisionObject_SetWorldObject(char* self, bhkSimpleShapePhantom* nw);  // 14106af20
 extern "C" bool IsDynamicMotionType(int* mode);  // 14105a590
-extern "C" void WeaponObject_UpdateConstraints(char* self, bool one, unsigned int a2, void* a3, NiNode* a4, bool a6);  // 14107fd40
+extern "C" void WeaponObject_UpdateConstraints(char* self, bool one, unsigned int a2, void* a3, NiNode* node, bool a6);  // 14107fd40
 namespace {
 struct TagScope {
     char* base;
@@ -227,12 +227,12 @@ extern "C" char DAT_1420d2260[];
 extern "C" void bhkCollisionObject_SaveBinary(char*, char*);  // 14105cd90
 extern "C" char DAT_141a85198[];
 extern "C" __declspec(thread) int boot_tls9e8;
-extern "C" void hkQuaternion_set(unsigned* param_1, float* param_2);  // 140aa4730
-extern "C" void hkQuaternion_setSlerp(__m128* a1, __m128* a2, __m128* a3, float a4);  // 140aa4ee0
+extern "C" void hkQuaternion_set(unsigned* self, float* rotation);  // 140aa4730
+extern "C" void hkQuaternion_setSlerp(__m128* a1, __m128* from, __m128* a3, float fraction);  // 140aa4ee0
 extern "C" void hkRotation_set(float* out, const float* quat);  // 140aa3f40
-extern "C" void bhkNiCollisionObject_SetTransform(bhkNiCollisionObject* a1, char* a2);  // 14106b160
-extern "C" void sub_14108d610(bhkBlendCollisionObject* a1);
-extern "C" void bhkRigidBody_ApplyKeyframe(char* body, void* a2, void* a3, float a4, float a5);  // 141059430
+extern "C" void bhkNiCollisionObject_SetTransform(bhkNiCollisionObject* self, char* a2);  // 14106b160
+extern "C" void sub_14108d610(bhkBlendCollisionObject* self);
+extern "C" void bhkRigidBody_ApplyKeyframe(char* body, void* targetPos, void* targetRot, float invDt, float blend);  // 141059430
 extern "C" float DAT_1420d174c;
 extern "C" char DAT_143337678[];
 extern "C" char DAT_1419ba670[];
@@ -248,7 +248,7 @@ extern "C" void bhkRigidBody_SetActive(char* self, unsigned char flag);  // 1410
 extern "C" char bhkRigidBody_SetMotionType(char* self, int v);  // 1410586b0
 extern "C" char bhkBlendCollisionObject_ForceUpdateWorldData(bhkNiCollisionObject* self);  // 14108d570
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-extern "C" void bhkCollisionObject_NitohkTransform(long long param_1);
+extern "C" void bhkCollisionObject_NitohkTransform(long long self);
 struct MemoryManager;
 namespace {
 // Struct_14108d610_referenced: the part of an object this function uses; src: SHAPE (a view, class not known)

@@ -53,7 +53,7 @@ struct Struct_1409afdc0_self {
 };
 static_assert(sizeof(Struct_1409afdc0_self) == 0x28, "Struct_1409afdc0_self layout");
 }
-extern "C" unsigned long long BSTEventSource_BSAnimationGraphEvent_AddEventSink(void* param_1, long long param_2);  // 1402fe580
+extern "C" unsigned long long BSTEventSource_BSAnimationGraphEvent_AddEventSink(void* self, long long sink);  // 1402fe580
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" bool sub_1409b1600(void* a, void* b, void* c);
 extern "C" BSTEventSource* SkyrimScript_GetEventSource(unsigned int ecx);  // 1409b1790

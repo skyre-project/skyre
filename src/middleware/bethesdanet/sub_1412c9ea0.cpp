@@ -5,13 +5,13 @@ struct Tmp9ea0 {
     void* v7;
     void (*v8)(void*);
 };
-extern "C" void* bnet_std_Functional_ctor_c72e0(void* out, void* in, void* a3, void* a4);  // 1412c72e0
-extern "C" void** sub_1412c9ea0(void* unusedArg /* src: GUESS (low) */, void** a2, void* a3, void* a4) {
+extern "C" void* bnet_std_Functional_ctor_c72e0(void* out, void* in, void* buffer, void* room);  // 1412c72e0
+extern "C" void** sub_1412c9ea0(void* unusedArg /* src: GUESS (low) */, void** a2, void* buffer /* src: GUESS (medium) */, void* room /* src: GUESS (medium) */) {
     (void)unusedArg;
     void** dst = a2;
     Tmp9ea0 t;
     void** copy = a2;
-    void** functional = (void**)bnet_std_Functional_ctor_c72e0(&t, &copy, a3, a4);
+    void** functional = (void**)bnet_std_Functional_ctor_c72e0(&t, &copy, buffer, room);
     dst[0] = functional[0];
     dst[1] = functional[1];
     functional[0] = 0;

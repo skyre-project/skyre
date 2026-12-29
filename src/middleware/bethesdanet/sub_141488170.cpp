@@ -19,14 +19,14 @@ struct tm_ {
 
 extern "C" __declspec(dllimport) long long _mkgmtime64(void* tm);
 
-extern "C" long long sub_141488170(unsigned short* a1) {
+extern "C" long long sub_141488170(unsigned short* time /* src: GUESS (low) */) {
     tm_ t;
     t.tm_isdst = 0;
-    t.tm_year = (int)a1[0] - 0x76c;
-    t.tm_mon = (int)a1[1] - 1;
-    t.tm_mday = (int)a1[2];
-    t.tm_hour = (int)a1[3];
-    t.tm_min = (int)a1[4];
-    t.tm_sec = (int)a1[5];
+    t.tm_year = (int)time[0] - 0x76c;
+    t.tm_mon = (int)time[1] - 1;
+    t.tm_mday = (int)time[2];
+    t.tm_hour = (int)time[3];
+    t.tm_min = (int)time[4];
+    t.tm_sec = (int)time[5];
     return _mkgmtime64(&t);
 }

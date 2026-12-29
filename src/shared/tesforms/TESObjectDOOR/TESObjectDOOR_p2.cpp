@@ -27,10 +27,10 @@ struct TESObjectREFR;
 struct PlayerCharacter;
 
 extern "C" void FormatString_27190(void* a, void* b, void* c, void* d);  // 140127190
-extern "C" void* ExtraDataList_GetTeleportName(void* a1);  // 140164ee0
-extern "C" unsigned int BGSOpenCloseForm_GetOpenState(void* a1);  // 1401da110
+extern "C" void* ExtraDataList_GetTeleportName(void* self);  // 140164ee0
+extern "C" unsigned int BGSOpenCloseForm_GetOpenState(void* self);  // 1401da110
 extern "C" char* SkipIDTagPrefix(void* p);  // 14020d100
-extern "C" long long BGSLocalizedString_QLength(void* a1);  // 14020d280
+extern "C" long long BGSLocalizedString_QLength(void* _byteswap_ulong);  // 14020d280
 extern "C" char TESObjectDOOR_CanActorIgnoreLock_844d0(TESObjectREFR* a1, Actor* a2, unsigned char a3, char a4);  // 1402844d0
 extern "C" void* TESObjectREFR_GetTeleport(TESObjectREFR* a);  // 140301090
 extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040

@@ -34,7 +34,7 @@ static_assert(sizeof(Struct_140507050_Obj140507050_node) == 0x18, "Struct_140507
 struct BSResourceCacheSlot;
 
 extern "C" long long sub_140506e30(void* self);
-extern "C" long long BSResource_ClaimCacheSlot(void* a1, BSResourceCacheSlot* a2);  // 140507c50
+extern "C" long long BSResource_ClaimCacheSlot(void* table_base, BSResourceCacheSlot* entry);  // 140507c50
 extern "C" void BSResource_DAP_Deallocate(void* p);  // 140ecf9a0
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 extern "C" void EmptyFunction_072f0(void*);  // 1405072f0

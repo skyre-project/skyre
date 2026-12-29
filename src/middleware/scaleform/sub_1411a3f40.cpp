@@ -32,8 +32,8 @@ extern "C" char DAT_141ab9490[];
 extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" void crt_global_delete();  // 141177a80
 
-extern "C" void* sub_1411a3f40(Struct_1411a3f40_a1* a1p, char a2) {
-    Struct_1411a3f40_a1* a1 = a1p;
+extern "C" void* sub_1411a3f40(Struct_1411a3f40_a1* self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
+    Struct_1411a3f40_a1* a1 = self;
     char* v2 = (char*)a1->unk30;
     a1->unk00 = DAT_141ab9528;
     if (v2 && a1->unk28) {
@@ -51,8 +51,8 @@ extern "C" void* sub_1411a3f40(Struct_1411a3f40_a1* a1p, char a2) {
         a1->unk18 = 0;
     }
     a1->unk00 = GRenderTarget_vftable;
-    if ((a2 & 1) != 0) {
-        if ((a2 & 4) == 0) {
+    if ((flags & 1) != 0) {
+        if ((flags & 4) == 0) {
             void* mgr = GMemory_pGlobalHeap;
             (*(MgrFn*)(*(char**)mgr + 0x60))(mgr, a1);
             return a1;

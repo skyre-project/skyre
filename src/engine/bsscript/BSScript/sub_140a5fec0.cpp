@@ -70,7 +70,7 @@ extern "C" MemoryManager DAT_14369a810;
 extern "C" void* DAT_1432590b0;
 extern "C" char DAT_14325a2b0[];
 extern "C" void sub_140a62520(char* a, char* b, char* c);
-extern "C" void Papyrus_Quest_CompleteQuest(BSScript__Internal__VirtualMachine* a1, unsigned int a2, TESQuest* a3);  // 140a5f480
+extern "C" void Papyrus_Quest_CompleteQuest(BSScript__Internal__VirtualMachine* a1, unsigned int a2, TESQuest* form);  // 140a5f480
 extern "C" void sub_140a62530(char* a, char* b, char* c);
 extern "C" void sub_140a62540(char* a, char* b, char* c, char* d);
 extern "C" void sub_140a62550(char* a, char* b, char* c);
@@ -84,13 +84,13 @@ extern "C" void Papyrus_Quest_IsStageDone();  // 140a5f4e0
 extern "C" void sub_140a625b0();
 extern "C" void sub_140a625f0();
 extern "C" bool sub_140a625e0(char* a, char* b, char* c);
-extern "C" void Papyrus_Quest_Reset(BSScript__Internal__VirtualMachine* a1, int a2, TESQuest* a3);  // 140a5f740
+extern "C" void Papyrus_Quest_Reset(BSScript__Internal__VirtualMachine* vm, int a2, TESQuest* quest);  // 140a5f740
 extern "C" void sub_140a62610();
-extern "C" char Papyrus_Quest_SetCurrentStageID(void* a1, unsigned a2, TESQuest* a3, unsigned a4);  // 140a5fb50
+extern "C" char Papyrus_Quest_SetCurrentStageID(void* a1, unsigned a2, TESQuest* quest, unsigned stage);  // 140a5fb50
 extern "C" void Papyrus_Quest_SetObjectiveCompleted();  // 140a5f7e0
 extern "C" void Papyrus_Quest_SetObjectiveDisplayed();  // 140a5f8f0
-extern "C" void Papyrus_Quest_SetObjectiveFailed(BSScript__Internal__VirtualMachine* a1, unsigned a2, TESQuest* a3, int a4, char a5);  // 140a5fa20
-extern "C" char Papyrus_Quest_Start(char* a1, unsigned a2, TESQuest* a3);  // 140a5fd00
+extern "C" void Papyrus_Quest_SetObjectiveFailed(BSScript__Internal__VirtualMachine* apVM, unsigned auiStackID, TESQuest* apSelf, int objectiveId, char failed);  // 140a5fa20
+extern "C" char Papyrus_Quest_Start(char* obj, unsigned a2, TESQuest* self);  // 140a5fd00
 extern "C" void Papyrus_Quest_Stop();  // 140a5fe30
 extern "C" void sub_140a62620(char* a, char* b, char* c, char* d);
 

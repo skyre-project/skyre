@@ -9,7 +9,7 @@ extern "C" int DAT_14369ac98;
 extern "C" unsigned int DAT_14369a278;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 
-extern "C" void* sub_141050a90(int a1, unsigned int a2) {
+extern "C" void* sub_141050a90(int a1, unsigned int align /* src: GUESS (medium) */) {
     unsigned long long size = (unsigned long long)(long long)a1;
     unsigned* slot = (unsigned*)(*(char**)((char*)__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768);
     unsigned old = *slot;
@@ -18,7 +18,7 @@ extern "C" void* sub_141050a90(int a1, unsigned int a2) {
     try {
         if (MemoryManager_Instance_uiinitFence != 2)
             ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        r = MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, size, a2, true);
+        r = MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, size, align, true);
     } catch (...) {
         *slot = old;
         throw;

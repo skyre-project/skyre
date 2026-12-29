@@ -186,28 +186,28 @@ extern "C" char DAT_1420d7e50[];  // +0x10: kernel table 0x1420d7e60 (0xf0 bytes
 extern "C" char DAT_14343636c[];
 extern "C" char DAT_143436368[];
 
-extern "C" float BSGraphics_Renderer_UpdateViewPort(void* a1, int a2, unsigned int a3, char a4);  // 141009960
-extern "C" void BSGraphics_Renderer_ApplyState(char* a1, char a2);  // 14100a050
+extern "C" float BSGraphics_Renderer_UpdateViewPort(void* self, int width, unsigned int height, char a4);  // 141009960
+extern "C" void BSGraphics_Renderer_ApplyState(char* self, char a2);  // 14100a050
 extern "C" void BSGraphics_Renderer_SetClearColor(char* self, float r, float g, float b, float a);  // 14100a3f0
 extern "C" float BSGraphics_Renderer_RestorePreviousClearColor(char* a);  // 14100a460
-extern "C" long long BSGraphics_Renderer_ClearRenderTargetViewNone(char* a1);  // 14100a4c0
+extern "C" long long BSGraphics_Renderer_ClearRenderTargetViewNone(char* self);  // 14100a4c0
 extern "C" void BSGraphics_Renderer_SetCSTextureRenderTarget(char* self, unsigned idx, int slot);  // 14100f7e0
 extern "C" void BSGraphics_Renderer_SetCSTextureMode(void* self, unsigned idx, int a, int b);  // 14100f850
 extern "C" void BSGraphics_Renderer_SetCSUnorderedAccessTarget(char* self, unsigned idx, int slot);  // 14100f930
-extern "C" long long BSGraphics_Renderer_SetComputeConstants(void* a1, const void* a2, unsigned int a3);  // 141010570
-extern "C" unsigned BSGraphics_State_FlushDeferredState(char a1);  // 141010de0
+extern "C" long long BSGraphics_Renderer_SetComputeConstants(void* self, const void* a2, unsigned int count);  // 141010570
+extern "C" unsigned BSGraphics_State_FlushDeferredState(char keepOnly400);  // 141010de0
 extern "C" void BSGraphics_Renderer_SetRenderTarget(void* unused, unsigned slot, int v, long long mode, char flush);  // 1410155b0
 struct ImageSpaceManager;
 struct ImageSpaceShaderParam;
-extern "C" void BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(void* unused, int a2, int a3, int a4);  // 141015670
+extern "C" void BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(void* unused, int depthMode, int stencilOp, int stencilRef);  // 141015670
 extern "C" __int64 ImageSpaceManager_RenderEffect_ee060(ImageSpaceManager* self, unsigned index, unsigned value0, unsigned value1, ImageSpaceShaderParam* hookArg);  // 1414ee060
 extern "C" void* ImageSpaceShaderParam_ctor(char* self);  // 14152ae10
-extern "C" void** ImageSpaceShaderParam_dtor_2aeb0(char* a1);  // 14152aeb0
-extern "C" char BSLensFlare_LoadRampAndMaskTextures(Struct_1415401b0* a1);
-extern "C" long long BSImagespaceShader_Render_65090(void* a1, void* a2);  // 141565090
-extern "C" void BSImagespaceShader_SetBlurConstants(char* a1, void* a2);  // 14158ad50
-extern "C" void BSImagespaceShader_SetDownsampleConstants(char* a1, void* a2);  // 14158aea0
-extern "C" void sub_14158afe0(char* a1, void* a2);
+extern "C" void** ImageSpaceShaderParam_dtor_2aeb0(char* self);  // 14152aeb0
+extern "C" char BSLensFlare_LoadRampAndMaskTextures(Struct_1415401b0* self);
+extern "C" long long BSImagespaceShader_Render_65090(void* self, void* a2);  // 141565090
+extern "C" void BSImagespaceShader_SetBlurConstants(char* self, void* src);  // 14158ad50
+extern "C" void BSImagespaceShader_SetDownsampleConstants(char* self, void* record);  // 14158aea0
+extern "C" void sub_14158afe0(char* self, void* src);
 
 namespace {
 

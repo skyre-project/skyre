@@ -13,7 +13,7 @@ struct Struct_140a828b0_a2 {
 static_assert(sizeof(Struct_140a828b0_a2) == 0x18, "Struct_140a828b0_a2 layout");
 }
 extern "C" unsigned char Json_Reader_decodeDouble(char* a, char* b, void* c, long long d);  // 140a82200: r9 is not set by retail: the cursor is left in it
-extern "C" void* Json_Value_assign(char* a1, char* a2);  // 140a7cd50
+extern "C" void* Json_Value_assign(char* dst, char* other);  // 140a7cd50
 
 namespace {
 struct JsonValue {  // 0x28 bytes
@@ -26,10 +26,10 @@ struct JsonValue {  // 0x28 bytes
 };
 }  // namespace
 
-extern "C" unsigned char sub_140a828b0(char* a1, Struct_140a828b0_a2* a2, void* a3) {
-    char* cur = a2->unk08;
+extern "C" unsigned char sub_140a828b0(char* parser /* src: GUESS (medium) */, Struct_140a828b0_a2* token /* src: GUESS (medium) */, void* outValue /* src: GUESS (medium) */) {
+    char* cur = token->unk08;
     char first = *cur;
-    char* end = a2->unk10;
+    char* end = token->unk10;
     unsigned long long threshold = 0xCCCCCCCCCCCCCCCull;
     if (first == '-') {
         ++cur;
@@ -40,16 +40,16 @@ extern "C" unsigned char sub_140a828b0(char* a1, Struct_140a828b0_a2* a2, void* 
     while (cur < end) {
         char c = *cur++;
         if ((unsigned char)(c - 0x30) > 9)
-            return Json_Reader_decodeDouble(a1, (char*)a2, a3, (long long)cur);
+            return Json_Reader_decodeDouble(parser, (char*)token, outValue, (long long)cur);
         unsigned long long digit = (unsigned)((int)c - 0x30);
         if (value >= threshold) {
             if (value > threshold || cur != end)
-                return Json_Reader_decodeDouble(a1, (char*)a2, a3, (long long)cur);
+                return Json_Reader_decodeDouble(parser, (char*)token, outValue, (long long)cur);
             unsigned long long lim = (unsigned long long)(-10LL) * threshold - 0x8000000000000000ull;
             if (first != '-')
                 lim = ~(10 * threshold);
             if (digit > lim)
-                return Json_Reader_decodeDouble(a1, (char*)a2, a3, (long long)cur);
+                return Json_Reader_decodeDouble(parser, (char*)token, outValue, (long long)cur);
         }
         value = digit + 10 * value;
     }
@@ -65,6 +65,6 @@ extern "C" unsigned char sub_140a828b0(char* a1, Struct_140a828b0_a2* a2, void* 
     tmp.p0 = 0;
     tmp.p1 = 0;
     tmp.p2 = 0;
-    Json_Value_assign((char*)a3, (char*)&tmp);
+    Json_Value_assign((char*)outValue, (char*)&tmp);
     return 1;
 }

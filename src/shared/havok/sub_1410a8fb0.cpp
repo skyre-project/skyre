@@ -33,7 +33,7 @@ struct Struct_1410a8fb0_src {
 };
 static_assert(sizeof(Struct_1410a8fb0_src) == 0xB0, "Struct_1410a8fb0_src layout");
 }
-extern "C" void hkArray_AssignUInt16Copy(void* a1, const void* a2, int a3);  // 1410aa420
+extern "C" void hkArray_AssignUInt16Copy(void* self, const void* srcData, int count);  // 1410aa420
 
 extern "C" void sub_1410a8fb0(Struct_1410a8fb0_self* self /* src: GUESS (medium) */, Struct_1410a8fb0_src* src /* src: GUESS (medium) */) {
     if (!src)

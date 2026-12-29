@@ -15,7 +15,7 @@ struct Pair16 {
 };
 }
 
-extern "C" __int64 sub_14131e620(__int64* a1, __int64* a2, __int64* a3, __int64* a4, __int64 a5, __int64 a6) {
+extern "C" __int64 sub_14131e620(__int64* a1, __int64* a2, __int64* a3, __int64* a4, __int64 list /* src: GUESS (medium) */, __int64 callback /* src: GUESS (medium) */) {
     void* obj = ((void* (*)(int))g_bnet_ModDetails_dtor_pItem)(0x1b8);
     __int64 owner = *a4;
     void* ownerBase = owner ? (void*)(owner + 8) : (void*)0;
@@ -31,5 +31,5 @@ extern "C" __int64 sub_14131e620(__int64* a1, __int64* a2, __int64* a3, __int64*
     __int64 r8 = *a2;
     pair.lo = (void*)a1[0];
     pair.hi = (void*)rcx;
-    return bnet_GameAccountLoginOperation_ctor(obj, &pair, r8, r9, ownerBase, a5, a6);
+    return bnet_GameAccountLoginOperation_ctor(obj, &pair, r8, r9, ownerBase, list, callback);
 }

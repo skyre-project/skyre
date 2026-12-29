@@ -29,14 +29,14 @@ struct Hold {
 };
 }
 
-extern "C" void* sub_1412bca80(Struct_1412bca80_self* self, void* out, void* a3, unsigned long long a4) {
+extern "C" void* sub_1412bca80(Struct_1412bca80_self* self, void* out, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     Tmp t;
     t.p = 0;
     void* obj = self->unk40;
     if (obj)
         t.p = (*(void* (**)(void*, void*))(*(char**)obj))(obj, t.buf);
     Hold h;
-    void** r = (void**)bnet_std_Functional_ctor_bb3a0(&h, t.buf, a3, a4);
+    void** r = (void**)bnet_std_Functional_ctor_bb3a0(&h, t.buf, buffer, room);
     ((void**)out)[0] = r[0];
     ((void**)out)[1] = r[1];
     r[0] = 0;

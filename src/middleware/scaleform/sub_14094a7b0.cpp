@@ -25,7 +25,7 @@ struct BSStr {
 extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
 extern "C" void ItemCard_ReplaceEffectTags(BSStr* a, void* b);  // 140949e40
-extern "C" void* BSString_Append_497e0(void* param_1_, const char* param_2);  // 1401497e0
+extern "C" void* BSString_Append_497e0(void* param_1_, const char* src);  // 1401497e0
 extern "C" char* SkipIDTagPrefix(char** p);  // 14020d100
 
 extern "C" char DAT_141b58020[];

@@ -13,15 +13,15 @@ extern "C" char vtbl_141ae7b00[];
 
 extern "C" bool bnet_Session_IsNotificationConnected(char* a1);  // 141308ef0
 extern "C" unsigned long long bnet_Session_GetNotifications(char* a);  // 141308a40
-extern "C" long long* sub_141395c10(unsigned long long a1, void* a2);
-extern "C" bool bnet_Logger_IsMuted(unsigned int a1, int a2);  // 14128c360
+extern "C" long long* sub_141395c10(unsigned long long self, void* out);
+extern "C" bool bnet_Logger_IsMuted(unsigned int a1, int level);  // 14128c360
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
-extern "C" void bnet_Log_BDK_User(long long a1, char* a2, ...);  // 14131a540
-extern "C" bool bnet_Logger_GoesToReport(int a1, unsigned int a2);  // 14128c1a0
-extern "C" void bnet_ReportLog_bdk_user(void* a1, const char* a2, ...);  // 14131a580
+extern "C" void bnet_Log_BDK_User(long long level, char* format, ...);  // 14131a540
+extern "C" bool bnet_Logger_GoesToReport(int level, unsigned int a2);  // 14128c1a0
+extern "C" void bnet_ReportLog_bdk_user(void* a1, const char* format, ...);  // 14131a580
 extern "C" void DestroyObject_88500(void*** a);  // 141388500
-extern "C" char* sub_14138a500(char* a1, long long* a2, char* a3, char* a4, char* a5);
+extern "C" char* sub_14138a500(char* result, long long* session, char* unk3, char* unk4, char* unk5);
 extern "C" bool bnet_AsyncResult_IsSet(char* a);  // 1412ed930
 extern "C" void std_shared_ptr_dtor_84e80(void** self);  // 141284e80
 
@@ -74,15 +74,15 @@ struct FrameBlock {
 };
 }  // namespace
 
-extern "C" void sub_1413880c0(volatile char* a1, SharedPtr* a2, long long a3) {
-    SharedPtrGuard guard{a2};
+extern "C" void sub_1413880c0(volatile char* a1, SharedPtr* session /* src: GUESS (low) */, long long now /* src: GUESS (low) */) {
+    SharedPtrGuard guard{session};
 
-    if (bnet_Session_IsNotificationConnected(a2->ptr)) {
+    if (bnet_Session_IsNotificationConnected(session->ptr)) {
         if (*a1 == 0) {
-            unsigned long long h = bnet_Session_GetNotifications(a2->ptr);
+            unsigned long long h = bnet_Session_GetNotifications(session->ptr);
             long long tmpTime;
             long long* t = sub_141395c10(h, &tmpTime);
-            if (a3 >= *t + DAT_1420d6048 * 1000000000LL) {
+            if (now >= *t + DAT_1420d6048 * 1000000000LL) {
                 if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkUser, 1)) {
                     if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkUser) <= 1) {
                         bnet_Log_BDK_User(1, "User - NotificationHeartbeat: Attempting heartbeat send");
@@ -109,12 +109,12 @@ extern "C" void sub_1413880c0(volatile char* a1, SharedPtr* a2, long long a3) {
                 fb.vtbl = vtbl_141ae7b00;
 
                 long long spCopy[2] = {0, 0};
-                RefCountBase* rep = a2->rep;
+                RefCountBase* rep = session->rep;
                 if (rep) {
                     _InterlockedIncrement(&rep->uses);
-                    rep = a2->rep;
+                    rep = session->rep;
                 }
-                spCopy[0] = (long long)a2->ptr;
+                spCopy[0] = (long long)session->ptr;
                 spCopy[1] = (long long)rep;
 
                 long long zeroArg = 0;

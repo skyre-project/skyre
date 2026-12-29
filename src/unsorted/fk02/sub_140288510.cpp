@@ -3,7 +3,7 @@
 #include "types/TESObjectTREE.h"
 #include "types/TESFullName.h"
 struct TESObjectTREE;
-extern "C" TESObjectTREE* TESObjectTREE_dtor_88530(TESObjectTREE* a1, char a2);  // 140288530
+extern "C" TESObjectTREE* TESObjectTREE_dtor_88530(TESObjectTREE* self, char deleteFlags);  // 140288530
 
 extern "C" TESObjectTREE* sub_140288510(TESFullName* subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
     return TESObjectTREE_dtor_88530((TESObjectTREE*)((char*)subobject - 0x58), deleteFlags);

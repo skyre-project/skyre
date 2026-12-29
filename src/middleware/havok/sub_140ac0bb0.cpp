@@ -3,7 +3,7 @@
 #include "types/hkTrackerTypeLayout.h"
 #include "types/hkTrackerScanSnapshot.h"
 #include "types/hkTrackerScanSnapshot__Block.h"
-extern "C" int hkTrackerScanSnapshot_findReferenceIndex(void* a1, void* a3, void* a4);  // 140ab8d40
+extern "C" int hkTrackerScanSnapshot_findReferenceIndex(void* self, void* a3, void* a4);  // 140ab8d40
 
 extern "C" int sub_140ac0bb0(hkTrackerScanSnapshot* scanSnapshot, hkTrackerTypeLayout* layout, hkTrackerScanSnapshot__Block* block, hkTrackerScanSnapshot__Block* childBlock) {
     if (layout->fullScan)

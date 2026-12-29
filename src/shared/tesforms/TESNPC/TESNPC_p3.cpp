@@ -369,7 +369,7 @@ extern "C" TESFile* TESForm_GetFile(TESForm*, int);  // 1401e5ae0
 extern "C" char TESFile_TestRecordFlagsBit9(void*);  // 1401ce420
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
 extern "C" bool TESRace_GetIsVampire(TESRace* t);  // 1403e89d0
-extern "C" void BSFaceGenManager_ApplyCharGenMorphToHead(void* a1, void* a2, BSFaceGenNiNode* a3, TESNPC* a4, void* a5, float a6);  // 1404329e0
+extern "C" void BSFaceGenManager_ApplyCharGenMorphToHead(void* self, void* a2, BSFaceGenNiNode* faceNode, TESNPC* npc, void* a5, float a6);  // 1404329e0
 struct TESAmmo;
 struct TESObjectWEAP;
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
@@ -394,7 +394,7 @@ struct Str {
 }
 extern "C" const char* DAT_14209c698[];
 extern "C" const char* DAT_14209c6a0[];
-extern "C" void BSFaceGenManager_ApplyCharGenMorphToHeadPart(char* a1, char* a2, char* a3, void* a4, float a5);  // 140432a20
+extern "C" void BSFaceGenManager_ApplyCharGenMorphToHeadPart(char* owner, char* a2, char* ref, void* a4, float a5);  // 140432a20
 namespace {
 struct FixedStr {
     char* data;
@@ -516,7 +516,7 @@ extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
 extern "C" void RecurseAndAddObjectsToPalette(void* a, void* b);  // 140eff550
-extern "C" bool BucketTable_InsertOrAssign(char* self, u64* a2, char** a3);  // 1403cae40
+extern "C" bool BucketTable_InsertOrAssign(char* self, u64* key, char** valueRef);  // 1403cae40
 extern "C" void NiAVObject_Update(NiAVObject* self, NiUpdateData* data);  // 140ee0930
 extern "C" void Character_SetFaceGenData(Actor* self, void* form, void* ext);  // 14073a160
 extern "C" unsigned DAT_14209c964;
@@ -535,13 +535,13 @@ extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 1401
 extern "C" bool ExtraDataList_IsWorn(char* self, char a, char b);  // 140164630
 extern "C" unsigned char ExtraDataList_GetCanNotWear(char* s);  // 1401647c0
 extern "C" void BipedAnim_SetBipedAmmo(BipedAnim* self, TESAmmo* form);  // 14021ad20
-extern "C" char* InventoryEntryData_DeepCopy(char* a1, char* a2);  // 140227f70
+extern "C" char* InventoryEntryData_DeepCopy(char* self, char* src);  // 140227f70
 extern "C" void BGSEquipSlot_GetLeftHandSlot();  // 14038fa30
 extern "C" void BGSEquipSlot_GetRightHandSlot();  // 14038fa40
 extern "C" void AIProcess_SetEquippedItem(char* self, TESForm* a, BGSEquipSlot* b);  // 1406eb1a0
 extern "C" InventoryEntryData* AIProcess_GetCurrentWeapon(char* self, bool flag);  // 140720660
 extern "C" InventoryEntryData* AIProcess_GetEquippedSlotIfType0x1f(char* self, bool flag);  // 1407206c0
-extern "C" unsigned long long AIProcess_SetCurrentWeapon(long long param_1, long long* param_2, unsigned char param_3, long long param_4);  // 140720740
+extern "C" unsigned long long AIProcess_SetCurrentWeapon(long long self, long long* weaponEntry, unsigned char isLeftHand, long long param_4);  // 140720740
 extern "C" char AIProcess_SetCurrentTorch(char* self, char* v, char flag);  // 140720ba0
 namespace {
 struct AllocObj {
@@ -570,7 +570,7 @@ struct Struct_1403c5b80_srcBytes {
 };
 static_assert(sizeof(Struct_1403c5b80_srcBytes) == 0x20, "Struct_1403c5b80_srcBytes layout");
 }
-extern "C" void TESNPC_CopyHeadPartsFrom(TESNPC* param_1, long long param_2, unsigned long long param_3, long long* param_4, unsigned* param_5);  // 1403c5960
+extern "C" void TESNPC_CopyHeadPartsFrom(TESNPC* self, long long srcEntries, unsigned long long count, long long* arrayData, unsigned* arrayCount);  // 1403c5960
 namespace {
 // Struct_1403c66f0_nodeA: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403c66f0_nodeA {
@@ -584,7 +584,7 @@ static_assert(sizeof(Struct_1403c66f0_nodeA) == 0x18, "Struct_1403c66f0_nodeA la
 extern "C" char* NPCAutoCalc_GetAVWeightPairPool();  // 1403c9480
 extern "C" unsigned short TESActorBaseData_func(char* a);  // 1401dd3b0
 extern "C" int InsertNodeByPriority(void* head, char* node, unsigned id, TESForm* cls);  // 1403cc8f0
-extern "C" void NPCAutoCalc_DistributePoints(TESNPC* a1, int level, void* head, unsigned count, int total, int extra);  // 1403cc200
+extern "C" void NPCAutoCalc_DistributePoints(TESNPC* self, int level, void* head, unsigned count, int total, int extra);  // 1403cc200
 extern "C" int DAT_14209ca2c;
 extern "C" int DAT_14209ca70;
 extern "C" int DAT_14209ca60;
@@ -824,8 +824,8 @@ static_assert(sizeof(Struct_1403c5690_p) == 0x48, "Struct_1403c5690_p layout");
 }
 // Opaque_14027eb80_firstResult: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14027eb80_firstResult;
-extern "C" TESObjectARMO* sub_1401e0ea0(void* p1, TESNPC* p2, int i);
-extern "C" TESBoundObject* Actor_FindBestWeapon(void* p1, TESNPC* p2);  // 1401e0de0
+extern "C" TESObjectARMO* sub_1401e0ea0(void* self, TESNPC* p2, int i);
+extern "C" TESBoundObject* Actor_FindBestWeapon(void* self, TESNPC* p2);  // 1401e0de0
 // Opaque_1403c5eb0_oldPtr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1403c5eb0_oldPtr;
 namespace {
@@ -839,7 +839,7 @@ namespace {
 struct IAllocatorFunctor_1403c5eb0;
 struct ScrapArray_1403c5eb0;
 }
-extern "C" void TESNPC_VisitNodeTree(void* param_1, void* param_2);  // 1403ca030
+extern "C" void TESNPC_VisitNodeTree(void* self, void* param_2);  // 1403ca030
 extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void*** obj, unsigned int n, unsigned int a);  // 140ce09f0
 extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray_1403c5eb0* arr);  // 140ce11f0
 namespace {

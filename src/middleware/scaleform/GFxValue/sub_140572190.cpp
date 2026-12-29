@@ -76,41 +76,41 @@ struct Val {
 };
 }
 
-extern "C" void sub_140572190(Struct_14056ffd0* a1, bool a2) {
-    if (((Struct_140572190_a1*)a1)->unkC0 || a2) {
+extern "C" void sub_140572190(Struct_14056ffd0* menu /* src: GUESS (medium) */, bool isRequested /* src: GUESS (medium) */) {
+    if (((Struct_140572190_a1*)menu)->unkC0 || isRequested) {
         Val pages;
         Val tmp;
-        GFxValue_ObjectInterface_GetMember(a1->unk68, a1->unk78, "EULAPagesA", &pages,
-                                           (a1->unk70 & 0x8F) == 8);
+        GFxValue_ObjectInterface_GetMember(menu->unk68, menu->unk78, "EULAPagesA", &pages,
+                                           (menu->unk70 & 0x8F) == 8);
         GFxValue_ObjectInterface_RemoveElements(pages.iface, pages.data.ptr, 0, -1);
-        unsigned count = ((Struct_140572190_a1*)a1)->unkC0;
+        unsigned count = ((Struct_140572190_a1*)menu)->unkC0;
         if (count) {
-            Struct_140572190_it* it = (Struct_140572190_it*)((Struct_140572190_a1*)a1)->unkB0;
+            Struct_140572190_it* it = (Struct_140572190_it*)((Struct_140572190_a1*)menu)->unkB0;
             char* end = (char*)&((Struct_140572190_it_el*)it)[(unsigned long long)count];
             for (; (char*)it != end; ++it) {
                 Val obj;
                 Val str;
                 typedef void (*CreateFn)(void*, void*, int, int, int);
-                void* mv = a1->unk48;
+                void* mv = menu->unk48;
                 (*(CreateFn*)(*(char**)mv + 0x68))(mv, &obj, 0, 0, 0);
                 const char* s = it->unk38;
-                GFxMovieView_CreateString(a1->unk48, &str, s ? s : str_Empty_19);
+                GFxMovieView_CreateString(menu->unk48, &str, s ? s : str_Empty_19);
                 GFxValue_ObjectInterface_SetMember(obj.iface, obj.data.ptr, "text", &str, (obj.type & 0x8F) == 8);
                 s = it->unk08;
-                GFxMovieView_CreateString(a1->unk48, &str, s ? s : str_Empty_19);
+                GFxMovieView_CreateString(menu->unk48, &str, s ? s : str_Empty_19);
                 GFxValue_ObjectInterface_SetMember(obj.iface, obj.data.ptr, "title", &str, (obj.type & 0x8F) == 8);
                 Val id((double)*(int*)it);
                 GFxValue_ObjectInterface_SetMember(obj.iface, obj.data.ptr, "id", &id, (obj.type & 0x8F) == 8);
                 GFxValue_ObjectInterface_PushBack(pages.iface, pages.data.ptr, &obj);
             }
         }
-        if (*((char*)((Struct_140572190_a1*)a1)->unkFB))
-            ContentMenu_ShowLoginPage(a1, true);
+        if (*((char*)((Struct_140572190_a1*)menu)->unkFB))
+            ContentMenu_ShowLoginPage(menu, true);
         else
-            ModManagerMenu_ShowEULA(a1);
+            ModManagerMenu_ShowEULA(menu);
     } else {
-        ContentMenu_ShowSpinner(a1, "$Loading EULA...");
+        ContentMenu_ShowSpinner(menu, "$Loading EULA...");
         BNETRequester_StartRequest_f4b70(g_pRequester, 0x69);
-        *((char*)((Struct_140572190_a1*)a1)->unkF9) = 0;
+        *((char*)((Struct_140572190_a1*)menu)->unkF9) = 0;
     }
 }

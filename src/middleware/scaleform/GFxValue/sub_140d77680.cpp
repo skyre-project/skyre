@@ -113,11 +113,11 @@ extern "C" void GFxCharacterHandle_dtor(char* p);  // 140d30920
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" void GASStringNode_ReleaseNode(void* o);  // 140d0a7e0
 extern "C" double GASValue_ToNumber(char* v, char* env);  // 140d0e090
-extern "C" void GArrayDataBase_GASValue_ResizeNoConstruct(long long* a1, long long a2, unsigned long long a3);  // 140d65850
-extern "C" void* GASValue_ctor_0b700(char* p1, char* p2);  // 140d0b700
+extern "C" void GArrayDataBase_GASValue_ResizeNoConstruct(long long* self, long long pheapAddr, unsigned long long newSize);  // 140d65850
+extern "C" void* GASValue_ctor_0b700(char* dst, char* src);  // 140d0b700
 extern "C" char* GASEnvironment_GetMovieRoot(char* a);  // 140d27d70
-extern "C" int GFxMovieRoot_AddIntervalTimer(GFxMovieRoot* a1, Struct_140d41ae0* a2);
-extern "C" Struct_140d41ae0* GASIntervalTimer_delete(Struct_140d41ae0* a1, char a2);  // 140d76e90
+extern "C" int GFxMovieRoot_AddIntervalTimer(GFxMovieRoot* self, Struct_140d41ae0* timer);
+extern "C" Struct_140d41ae0* GASIntervalTimer_delete(Struct_140d41ae0* self, char flags);  // 140d76e90
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 namespace {

@@ -38,9 +38,9 @@ struct ScrapArray {
 extern "C" TESFile* TESDataHandler_GetListFile(TESDataHandler* self, const char* name);  // 1401bd730
 extern "C" int BSString_Format_c9390(char* self0, const char* fmt, ...);  // 1401c9390
 extern "C" TESFile* TESFile_ctor_c9b20(TESFile* self, const char* dir, const char* name, unsigned int bufSize, unsigned int mode, TESFile* parent);  // 1401c9b20
-extern "C" void TESFile_AddToDataHandler(TESFile* a1);  // 1401cc730
+extern "C" void TESFile_AddToDataHandler(TESFile* self);  // 1401cc730
 extern "C" unsigned int TESFile_SetChecked(TESFile* a, void* b);  // 1401ce4e0
-extern "C" void LoadSaveGameMasterNames(BSSystemFileStorage* a1, void* a2);  // 1406478f0
+extern "C" void LoadSaveGameMasterNames(BSSystemFileStorage* stream, void* pluginNames);  // 1406478f0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0(void* a);  // 140ce0ca0

@@ -69,7 +69,7 @@ extern "C" char* GASFnCall_Arg(char* self, int idx);  // 140d0c7f0
 extern "C" unsigned long long* GASStringManager_CreateConstStringNode(char* pool, const char* str, size_t len, unsigned flags);  // 140d09b20
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" void GASValue_SetAsObject(char* var, char* obj);  // 140d0d6d0
-extern "C" void** GASMatrixObject_ctor(void** a1, char* a2);  // 140da25b0
+extern "C" void** GASMatrixObject_ctor(void** self, char* environment);  // 140da25b0
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 
 namespace {

@@ -135,10 +135,10 @@ extern "C" char vtbl_1417e1408[];
 struct IAllocatorFunctor;
 
 extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
-extern "C" void hkbBehaviorGraph_handleEvents(long long param_1, long long param_2, long long* param_3);  // 140acd4b0
+extern "C" void hkbBehaviorGraph_handleEvents(long long behaviorGraph, long long context, long long* eventQueue);  // 140acd4b0
 extern "C" void hkbUtils_removeDuplicateEvents(void* self);  // 140af0470
 extern "C" void hkbEventQueue_enqueueAll(void* dst, void* src, long long arg3);  // 140afdba0
-extern "C" unsigned long long hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(void* self, long long idx, long long arg3);  // 140aa6960
+extern "C" unsigned long long hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(void* self, long long idx, long long defaultVal);  // 140aa6960
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 140eb1040

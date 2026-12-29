@@ -296,8 +296,8 @@ extern "C" void TESFileChunkBuffer_dtor(void** p) noexcept;  // 1401cec10
 extern "C" void BGSDestructibleObjectForm_LoadChunk(char* self, TESFile* rec);  // 1401d2790
 extern "C" unsigned* BGSKeywordForm_Load(char* self, TESFile* s);  // 1401d87b0
 extern "C" void BGSMessageIcon_LoadMessageIcon(char* a, char* rec);  // 1401d9240
-extern "C" void TESDescription_LoadDescriptionData(char* a1, TESFile* a2);  // 1401e12f0
-extern "C" void TESForm_LoadData(char* form, TESFile* rec, char* a3, unsigned short a4);  // 1401e37d0
+extern "C" void TESDescription_LoadDescriptionData(char* self, TESFile* other);  // 1401e12f0
+extern "C" void TESForm_LoadData(char* form, TESFile* rec, char* dst, unsigned short dstMax);  // 1401e37d0
 extern "C" unsigned int TESForm_SetInitialized(char* a, char* b);  // 1401e60b0
 extern "C" void TESForm_LoadForm(char* a, char* b);  // 1401e6900
 extern "C" void TESFullName_LoadFullNameChunk(char* self, TESFile* rec);  // 1401e83d0
@@ -425,27 +425,27 @@ __forceinline char* Mod3Obj(char* selfArg) {
     return obj;
 }
 }
-extern "C" void BGSBlockBashData_InitComponent(char* a1, char* a2);  // 1401d2270
-extern "C" void* BGSBlockBashData_CopyComponent(void* a1, void* a2);  // 1401d2340
-extern "C" void BGSDestructibleObjectForm_CopyComponent(char* a1, void* a2);  // 1401d2af0
-extern "C" void BGSDestructibleObjectForm_ResolveDestructionStages(char* p1, char* p2);  // 1401d2dc0
-extern "C" TESForm* BGSEquipType_InitComponent(char* a1, char* a2);  // 1401d7240
-extern "C" void* BGSEquipType_CopyComponent(void* a1, void* a2);  // 1401d72b0
-extern "C" unsigned long long BGSKeywordForm_CopyComponent(char* a1, char* a2);  // 1401d86b0
+extern "C" void BGSBlockBashData_InitComponent(char* self, char* a2);  // 1401d2270
+extern "C" void* BGSBlockBashData_CopyComponent(void* self, void* rhs);  // 1401d2340
+extern "C" void BGSDestructibleObjectForm_CopyComponent(char* self, void* rhs);  // 1401d2af0
+extern "C" void BGSDestructibleObjectForm_ResolveDestructionStages(char* self, char* form);  // 1401d2dc0
+extern "C" TESForm* BGSEquipType_InitComponent(char* self, char* form);  // 1401d7240
+extern "C" void* BGSEquipType_CopyComponent(void* self, void* apCopyFC);  // 1401d72b0
+extern "C" unsigned long long BGSKeywordForm_CopyComponent(char* self, char* rhs);  // 1401d86b0
 extern "C" void BGSKeywordForm_InitComponent(char* a1, char* a2);  // 1401d89d0
-extern "C" void* BGSMessageIcon_CopyComponent(void* a1, void* a2);  // 1401d9250
-extern "C" long long BGSPickupPutdownSounds_CopyComponent(void* a1, void* a2);  // 1401db720
-extern "C" long long BGSPickupPutdownSounds_InitComponent(char* a1, char* a2);  // 1401db770
-extern "C" __int64 TESAttackDamageForm_CopyComponent(void* a1, void* a2);  // 1401df0e0
-extern "C" unsigned long long TESDescription_CopyComponent(char* a1, void* a2);  // 1401e1260
-extern "C" char TESEnchantableForm_InitComponent(char* a1, TESForm* a2);  // 1401e1e90
+extern "C" void* BGSMessageIcon_CopyComponent(void* self, void* rhs);  // 1401d9250
+extern "C" long long BGSPickupPutdownSounds_CopyComponent(void* self, void* apCopyFC);  // 1401db720
+extern "C" long long BGSPickupPutdownSounds_InitComponent(char* self, char* form);  // 1401db770
+extern "C" __int64 TESAttackDamageForm_CopyComponent(void* self, void* apCopyFC);  // 1401df0e0
+extern "C" unsigned long long TESDescription_CopyComponent(char* self, void* rhs);  // 1401e1260
+extern "C" char TESEnchantableForm_InitComponent(char* self, TESForm* form);  // 1401e1e90
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" TESFile* TESForm_GetFile(TESForm* form, int n);  // 1401e5ae0
 extern "C" void TESForm_AddCompileIndex(unsigned* hdr, long long ctx);  // 1401e6d00
 extern "C" void TESModelTextureSwap_InitItem(char* self, void* file);  // 1401ed110
-extern "C" void TESModelTextureSwap_CopyComponent(void* a1, void* a2);  // 1401ed240
-extern "C" char** TESTexture_CopyComponent(char** a1, void* a2);  // 1401f2b30
-extern "C" long long TESWeightForm_CopyComponent(void* a1, void* a2);  // 1401f3760
+extern "C" void TESModelTextureSwap_CopyComponent(void* self, void* rhs);  // 1401ed240
+extern "C" char** TESTexture_CopyComponent(char** self, void* rhs);  // 1401f2b30
+extern "C" long long TESWeightForm_CopyComponent(void* a1, void* on);  // 1401f3760
 extern "C" void* BGSAudio_GetSoundDescriptor_59a10(unsigned a1);  // 140559a10
 extern "C" void* RTDynamicCast_a97da(void* p, long off, void* from, void* to, int cv);  // 1415a97da
 extern "C" char DAT_14207b328;
@@ -455,7 +455,7 @@ extern "C" char desc_1420dbd08[];
 extern "C" char desc_1420dbd58[];
 extern "C" char desc_1420df648[];
 extern "C" char desc_1420df6e0[];
-extern "C" void OBJ_WEAP_SetupBowData(long long* a1, float* a2);  // 140288df0
+extern "C" void OBJ_WEAP_SetupBowData(long long* self, float* a2);  // 140288df0
 namespace {
 struct TagScope_14028b6c0 {
     unsigned old;

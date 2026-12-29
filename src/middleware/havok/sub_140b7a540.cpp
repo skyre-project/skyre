@@ -39,7 +39,7 @@ extern "C" void hkArrayUtil_reserve(void* alloc, void* arr, int count, int elemS
 extern "C" void* hkStringPtr_assign_a7820(void* dst, const void* src);  // 140aa7820
 extern "C" void* hkpPhysicsSystem_ctor(void* p);  // 140b7a3a0
 extern "C" char* sub_140b63a50(char* constraint, char* out);
-extern "C" hkpConstraintInstance* hkpConstraintInstance_clone(char* a1, void* a2, void* a3, int a4);  // 140b63840
+extern "C" hkpConstraintInstance* hkpConstraintInstance_clone(char* self, void* newEntityA, void* newEntityB, int mode);  // 140b63840
 
 namespace {
 struct PtrArray {

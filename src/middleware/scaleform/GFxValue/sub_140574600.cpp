@@ -7,7 +7,7 @@
 
 extern "C" void* DAT_1431e0138;
 extern "C" char DAT_1418eef38[];
-extern "C" long long ContentMenu_OnLoginStateAnswer(void* a1, unsigned a2);  // 140573bd0
+extern "C" long long ContentMenu_OnLoginStateAnswer(void* a1, unsigned code);  // 140573bd0
 extern "C" void ContentMenu_ShowEULA(char* self, int v);  // 140572190
 extern "C" void BNetLogin_Start(void* f, char* self);  // 14060f560
 extern "C" void ContentMenu_OnLoginSuccess(char* self);  // 1405738d0
@@ -15,29 +15,29 @@ extern "C" void ContentMenu_OnLoginError(char* self, unsigned int v);  // 140572
 extern "C" char IsLoginError(unsigned int v);  // 140992430
 extern "C" char BSPlatform_BSBethesdaPlatform_IsAvailable(char* self);  // 141252f90
 
-extern "C" void sub_140574600(char* a1, unsigned int** eventData /* src: GUESS (medium) */, unsigned char* out /* src: GUESS (medium) */) {
+extern "C" void sub_140574600(char* menu /* src: GUESS (medium) */, unsigned int** eventData /* src: GUESS (medium) */, unsigned char* out /* src: GUESS (medium) */) {
     unsigned int v = (*eventData)[6];
     if (v == 0) {
-        a1[0xf8] = 1;
-        if (a1[0xf9]) {
-            ContentMenu_ShowEULA(a1, 0);
-        } else if (a1[0xfb]) {
+        menu[0xf8] = 1;
+        if (menu[0xf9]) {
+            ContentMenu_ShowEULA(menu, 0);
+        } else if (menu[0xfb]) {
             void* callbackStorage[9];
             callbackStorage[0] = std_Func_impl_no_alloc_void_cdecl_void_ptr64_BSPlatform_BNetResult_void_void_ptr64_BSPlatform_BNetResult_vftab;
             callbackStorage[1] = (void*)ContentMenu_OnLoginStateAnswer;
             callbackStorage[7] = callbackStorage;
-            BNetLogin_Start(callbackStorage, a1);
+            BNetLogin_Start(callbackStorage, menu);
         }
     } else {
         unsigned int t = v - 0x5D;
         if ((t & 0xFFFFFFFBu) == 0) {
             if (BSPlatform_BSBethesdaPlatform_IsAvailable((char*)g_pBSPlatform_BSBethesdaPlatform)) {
                 *out = 0;
-                ContentMenu_OnLoginSuccess(a1);
+                ContentMenu_OnLoginSuccess(menu);
             } else if (IsLoginError(v)) {
-                (*(void (**)(char*, unsigned int, unsigned int))(*(char**)a1))(a1, v, **eventData);
+                (*(void (**)(char*, unsigned int, unsigned int))(*(char**)menu))(menu, v, **eventData);
             } else {
-                ContentMenu_OnLoginError(a1, v);
+                ContentMenu_OnLoginError(menu, v);
             }
         }
     }

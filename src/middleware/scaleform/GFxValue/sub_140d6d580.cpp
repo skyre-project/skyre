@@ -6,9 +6,9 @@
 
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" void sub_140d6d580(Struct_140d6d580* a1, long long a2, unsigned long long a3) {
+extern "C" void sub_140d6d580(Struct_140d6d580* a1, long long heapOwner /* src: GUESS (low) */, unsigned long long capacity /* src: GUESS (low) */) {
     void* oldPtr = (void*)a1->unk00;
-    if (a3 == 0) {
+    if (capacity == 0) {
         if (oldPtr) {
             void* heap = GMemory_pGlobalHeap;
             ((GMemoryHeap*)heap)->vtbl->Free((GMemoryHeap*)heap, oldPtr);
@@ -21,7 +21,7 @@ extern "C" void sub_140d6d580(Struct_140d6d580* a1, long long a2, unsigned long 
     }
 
     void* heap = GMemory_pGlobalHeap;
-    unsigned long long cap = (a3 + 3) & ~3ULL;
+    unsigned long long cap = (capacity + 3) & ~3ULL;
     unsigned long long bytes = cap * 0x38;
     if (oldPtr) {
         a1->unk00 = (long long)((GMemoryHeap*)heap)->vtbl->Realloc((GMemoryHeap*)heap, oldPtr, bytes);

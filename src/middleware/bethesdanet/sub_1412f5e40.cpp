@@ -29,11 +29,11 @@ struct Struct_1412f5e40_a4 {
 static_assert(sizeof(Struct_1412f5e40_a4) == 0x38, "Struct_1412f5e40_a4 layout");
 }
 
-extern "C" void bnet_User_GetSharedSession_Locked(void* a3, void* outSharedPtr);  // 1413059b0
+extern "C" void bnet_User_GetSharedSession_Locked(void* self, void* outSharedPtr);  // 1413059b0
 extern "C" bool bnet_Session_HasText18_Locked(void* p);  // 141308e30
 extern "C" void* bnet_Session_GetText_Locked_08c10(void* p);  // 141308c10
-extern "C" void* bnet_User_GetText_Locked_051c0(void* a3);  // 1413051c0
-extern "C" void* bnet_User_GetPersistentUuid(void* a3);  // 141305620
+extern "C" void* bnet_User_GetText_Locked_051c0(void* self);  // 1413051c0
+extern "C" void* bnet_User_GetPersistentUuid(void* session);  // 141305620
 extern "C" void bnet_detail_CallbackImpl_1_EventResponse_HttpResponseInfo_ctor(void* dst, void* srcFunctor);  // 1412f52b0
 extern "C" void bnet_EventCallback_EventCallback_Move(void* dst, void* src);  // 1412f51b0
 extern "C" void bnet_Callback_dtor_8b440(void* functorObj);  // 14128b440
@@ -68,21 +68,22 @@ struct SharedPtr {
 };
 }
 
-extern "C" void* sub_1412f5e40(void* a1, long long a2, void* a3, Struct_1412f5e40_a4* a4, void* a5, void* a6) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_1412f5e40(void* a1, long long event /* src: GUESS (medium) */, void* session /* src: GUESS (medium) */, Struct_1412f5e40_a4* a4, void* ticks /* src: GUESS (medium) */, void* a6) {
     EhGuard g;
     SharedPtr sp;
     char functorCopy[0x6e0];
     char functorTmp[0x6e0];
 
-    bnet_User_GetSharedSession_Locked(a3, &sp);
+    bnet_User_GetSharedSession_Locked(session, &sp);
     void* v50 = 0;
     char* body;
-    if (a2 == 3) {
+    if (event == 3) {
         body = a4->unk10;
         if (a4->unk20 == body) body = (char*)&a4->unk30;
     } else {
         if (sp.obj && bnet_Session_HasText18_Locked(sp.obj)) v50 = bnet_Session_GetText_Locked_08c10(sp.obj);
-        body = (char*)bnet_User_GetText_Locked_051c0(a3);
+        body = (char*)bnet_User_GetText_Locked_051c0(session);
     }
     bnet_detail_CallbackImpl_1_EventResponse_HttpResponseInfo_ctor(functorTmp, a6);
 
@@ -121,10 +122,10 @@ extern "C" void* sub_1412f5e40(void* a1, long long a2, void* a3, Struct_1412f5e4
     void* cbObj[2] = {cb, (void*)bnet_DeleteObject_8ae50};
     bnet_Callback_dtor_8b440(functorTmp);
 
-    void* v38 = bnet_User_GetPersistentUuid(a3);
+    void* persistentUuid = bnet_User_GetPersistentUuid(session);
     void* mem = g_bnet_ModDetails_dtor_pItem(0x23040);
     void* req[2];
-    req[0] = bnet_TelemetryEventsRequest_ctor(mem, a2, a5, v38, body, v50, a4, cbObj);
+    req[0] = bnet_TelemetryEventsRequest_ctor(mem, event, ticks, persistentUuid, body, v50, a4, cbObj);
     req[1] = (void*)bnet_DeleteObject_ede90;
     void* mgr = *(void**)((char*)bnet_GetGlobalContext() + 0x1a70);
     bnet_Network_StartRequest(mgr, a1, req);

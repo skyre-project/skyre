@@ -72,7 +72,7 @@ extern "C" void* hkLifoAllocator_allocateFromNewSlab(Lifo* self, int n0);  // 14
 extern "C" void hkLifoAllocator_slowBlockFree(Lifo* self, void* p, int n);  // 140aa3430
 extern "C" void hkMapBase_unsigned_long_long_unsigned_long_long_init(Map* m, void* buf, int size);  // 140aa69f0
 extern "C" int hkMapBase_findKey(Map* m, uint64_t key);  // 140aa6700
-extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* p2, unsigned long long key, unsigned long long val);  // 140aa6a60
+extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* alloc, unsigned long long key, unsigned long long val);  // 140aa6a60
 extern "C" void hkMapBase_clearAndDeallocate_a66b0(unsigned long long* arr, Alloc140aa66b0* alloc);
 extern "C" void hkMapBase_dtor(void* m);  // 140aa6510
 extern "C" int64_t hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(void* p, int64_t idx, int64_t defVal);  // 140aa6960

@@ -145,7 +145,7 @@ struct IAllocatorFunctor {
 };
 }
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
-extern "C" unsigned int ScriptHeap_SiftUp(void* a1, unsigned int a2);  // 1409f17d0
+extern "C" unsigned int ScriptHeap_SiftUp(void* heap, unsigned int startIndex);  // 1409f17d0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" float BSFixedString_Release(void* p);  // 140eb1100

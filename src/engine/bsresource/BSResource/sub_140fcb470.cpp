@@ -14,7 +14,7 @@ struct Struct_140fcb470_entry {
 static_assert(sizeof(Struct_140fcb470_entry) == 0x8, "Struct_140fcb470_entry layout");
 }
 
-extern "C" void BSResource_Table_FindOrCreateRecord(void* a1, void* a2, void* a3) throw(...);  // 140ec83d0
+extern "C" void BSResource_Table_FindOrCreateRecord(void* self, void* key, void* a3) throw(...);  // 140ec83d0
 extern "C" void BSResource_ScopedTableAccess_ctor(void* self) throw(...);  // 140ec7e70
 extern "C" void sub_140ec7ee0(void*);
 extern "C" long long BSScatterTable_FindKeyOrFreeSlot(void* t, void* key, void* sentinel) throw(...);  // 14020cde0

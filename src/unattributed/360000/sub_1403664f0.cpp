@@ -14,9 +14,9 @@
 extern "C" bool Script_ParseParameters(char* params, char* data, unsigned* off, TESObjectREFR* a4, long long a5, Script* script, long long ctx, ...);  // 140344ca0
 extern "C" void BSAnimationGraphManager_SetAnimationVariable(void* a1, void* a2);  // 14036cbf0
 extern "C" float ConsoleLog_PrintLine(void* a, void* b, ...);  // 14090f1b0
-extern "C" bool BSAnimationGraphManager_IsChannelRegistered(void* a1, void* a2);  // 140bc0bf0
+extern "C" bool BSAnimationGraphManager_IsChannelRegistered(void* self, void* a2);  // 140bc0bf0
 extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb0f90
-extern "C" void BSFixedString_Release(void* a1);  // 140eb1100
+extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 
 extern "C" void* DAT_1431dfb70;
 

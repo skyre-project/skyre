@@ -61,7 +61,7 @@ struct Struct_140b1d4e0_d {
 static_assert(sizeof(Struct_140b1d4e0_d) == 0x68, "Struct_140b1d4e0_d layout");
 }
 extern "C" char DAT_1420bce08[];
-extern "C" __int64 sub_140b1d4e0(hkbClipGenerator* a1, Struct_140b1d4e0_d* a2);
+extern "C" __int64 sub_140b1d4e0(hkbClipGenerator* a1, Struct_140b1d4e0_d* internalStateOut);
 extern "C" __int64 sub_140b1d4e0(hkbClipGenerator* a1, Struct_140b1d4e0_d* internalStateOut /* name src: FO4_PDB */) {
     hkbClipGenerator* s = a1;
     Struct_140b1d4e0_d* d = internalStateOut;

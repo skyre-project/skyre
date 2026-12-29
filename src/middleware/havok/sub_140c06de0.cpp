@@ -48,16 +48,16 @@ extern "C" unsigned long DAT_14325a844;
 extern "C" char DAT_1420bce08[];
 extern "C" void hkArrayUtil_reduce(void** al, long long* arr, int es, void* buf, unsigned cap);  // 140aa3820
 
-extern "C" void sub_140c06de0(Struct_140c06de0_a1* a1, hkpAgentNnEntry* a2) {
-    unsigned int unit = *((unsigned char*)a1->unk02);
-    long long* arr = (long long*)((unsigned short*)a1 + 4);
-    int* arrSize = (int*)((unsigned short*)a1 + 8);
+extern "C" void sub_140c06de0(Struct_140c06de0_a1* track /* src: GUESS (low) */, hkpAgentNnEntry* agent /* src: GUESS (low) */) {
+    unsigned int unit = *((unsigned char*)track->unk02);
+    long long* arr = (long long*)((unsigned short*)track + 4);
+    int* arrSize = (int*)((unsigned short*)track + 8);
     unsigned int bytes = (unit * 5) << 4;
-    char* last = (char*)(*(long long*)(*arr + (long long)(*arrSize - 1) * 8) + (unsigned long long)(unsigned int)((unsigned int)*(unsigned short*)a1 - bytes));
-    if ((char*)a2 != last) {
+    char* last = (char*)(*(long long*)(*arr + (long long)(*arrSize - 1) * 8) + (unsigned long long)(unsigned int)((unsigned int)*(unsigned short*)track - bytes));
+    if ((char*)agent != last) {
         int n = bytes >> 4;
-        unsigned int* dst = (unsigned int*)&a2->contactMgr;
-        long long diff = last - (char*)a2;
+        unsigned int* dst = (unsigned int*)&agent->contactMgr;
+        long long diff = last - (char*)agent;
         do {
             unsigned int e = *(unsigned int*)((char*)dst + diff - 4);
             --n;
@@ -69,21 +69,21 @@ extern "C" void sub_140c06de0(Struct_140c06de0_a1* a1, hkpAgentNnEntry* a2) {
             dst[1] = g;
             dst += 4;
         } while (n > 0);
-        unsigned int idx2 = a2->agentIndexOnCollidable[1];
-        ((Struct_140c06de0_x70_el*)(*(long long*)&((hkpLinkedCollidable*)a2->collidable[0])->collisionEntries.data))[(unsigned long long)a2->agentIndexOnCollidable[0]].unk00 = (char*)a2;
-        ((Struct_140c06de0_x70_el_b*)(*(long long*)&((hkpLinkedCollidable*)a2->collidable[1])->collisionEntries.data))[(unsigned long long)idx2].unk00 = (char*)a2;
+        unsigned int idx2 = agent->agentIndexOnCollidable[1];
+        ((Struct_140c06de0_x70_el*)(*(long long*)&((hkpLinkedCollidable*)agent->collidable[0])->collisionEntries.data))[(unsigned long long)agent->agentIndexOnCollidable[0]].unk00 = (char*)agent;
+        ((Struct_140c06de0_x70_el_b*)(*(long long*)&((hkpLinkedCollidable*)agent->collidable[1])->collisionEntries.data))[(unsigned long long)idx2].unk00 = (char*)agent;
     }
-    unsigned short nv = *(unsigned short*)a1 + (unsigned short)(unit * 0xFFB0u);
-    *(unsigned short*)a1 = nv;
+    unsigned short nv = *(unsigned short*)track + (unsigned short)(unit * 0xFFB0u);
+    *(unsigned short*)track = nv;
     if (nv == 0) {
         long long blk = *(long long*)(*arr + (long long)(*arrSize - 1) * 8);
         --*arrSize;
         hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         void** alloc = (void**)tls->heap;
         ((hkMemoryAllocator*)alloc)->blockFree((void*)blk, 0x3c0);
-        *(unsigned short*)a1 = 0x3c0;
+        *(unsigned short*)track = 0x3c0;
     }
-    int capFlags = a1->unk14;
+    int capFlags = track->unk14;
     if (capFlags >= 0) {
         unsigned int x = *arrSize + 3;
         x |= x >> 16;
@@ -93,7 +93,7 @@ extern "C" void sub_140c06de0(Struct_140c06de0_a1* a1, hkpAgentNnEntry* a2) {
         x |= x >> 1;
         int want = (int)x + 1;
         if (want < 1) {
-            hkArrayUtil_reduce((void**)hkContainerHeapAllocator_s_alloc, arr, 8, a1->unk18, 1);
+            hkArrayUtil_reduce((void**)hkContainerHeapAllocator_s_alloc, arr, 8, track->unk18, 1);
         } else if (want < (capFlags & 0x3fffffff)) {
             hkArrayUtil_reduce((void**)hkContainerHeapAllocator_s_alloc, arr, 8, 0, want);
         }

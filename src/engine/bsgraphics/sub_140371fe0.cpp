@@ -19,13 +19,13 @@ struct Obj;
 extern "C" void ActionInput_dtor_f3900(ActionInput* self);  // 1401f3900
 extern "C" void* ActionOutput_ctor(void* self);  // 14023fea0
 extern "C" bool Script_ParseParameters(char* params, char* data, unsigned* off, TESObjectREFR* a4, long long a5, Script* script, long long ctx, ...);  // 140344ca0
-extern "C" void BGSSynchronizedAnimationManager_InspectAction(void* a1, TESActionData* a2);  // 14054f980
+extern "C" void BGSSynchronizedAnimationManager_InspectAction(void* self, TESActionData* rec);  // 14054f980
 extern "C" void TESActionData_Process(TESActionData* a);  // 14078db80
 struct BSStringPool__Entry;
 extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb0f90
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" void* BSFixedString_assign_b11e0(void* self, void* other);  // 140eb11e0
-extern "C" ActionInput* ActionInput_ctor(ActionInput* self, int a2, void* a3, BGSKeyword* a4, void* a5);  // 1401f3a20
+extern "C" ActionInput* ActionInput_ctor(ActionInput* self, int a2, void* refA, BGSKeyword* a4, void* refB);  // 1401f3a20
 extern "C" char DAT_1418058f8[];
 extern "C" char DAT_1418058c0[];
 extern "C" long long DAT_143230778;

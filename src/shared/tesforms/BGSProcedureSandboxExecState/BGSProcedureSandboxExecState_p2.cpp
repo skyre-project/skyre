@@ -34,15 +34,15 @@ struct Struct_14047fff0_ent {
 static_assert(sizeof(Struct_14047fff0_ent) == 0x8, "Struct_14047fff0_ent layout");
 }
 extern "C" unsigned int Calendar_GetMidnightsPassed(char* a);  // 1406460a0
-extern "C" float Calendar_GetHour(char* a1);  // 140645fe0
+extern "C" float Calendar_GetHour(char* self);  // 140645fe0
 extern "C" void AiFormulas_ComputeRandomSandboxActivityStartAndDuration(int idx, float* out1, float* out2);  // 14041da40
-extern "C" void BGSProcedureSandboxExecState_ScanWorld(char* a1, Actor* a2, bool a3);  // 1404823e0
+extern "C" void BGSProcedureSandboxExecState_ScanWorld(char* self, Actor* a2, bool forceRecord);  // 1404823e0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
-extern "C" void Actor_ClearLookAtTarget(void* a1);  // 1406a6c90
-extern "C" void AIProcess_SetupNewPackage(long long param_1);  // 1406f3ef0
-extern "C" bool TESObjectREFR_SetMarkerReserved(long long* self, unsigned int p2, Actor* p3, char p4, char p5);  // 1402ff520
-extern "C" unsigned int TESObjectREFR_GetFirstFreeMarkerIndex(long long param_1, Actor* param_2, char param_3);  // 1402ff700
+extern "C" void Actor_ClearLookAtTarget(void* self);  // 1406a6c90
+extern "C" void AIProcess_SetupNewPackage(long long self);  // 1406f3ef0
+extern "C" bool TESObjectREFR_SetMarkerReserved(long long* self, unsigned int p2, Actor* targetRef, char allowCreate, char allowMismatch);  // 1402ff520
+extern "C" unsigned int TESObjectREFR_GetFirstFreeMarkerIndex(long long self, Actor* targetRef, char param_3);  // 1402ff700
 extern "C" unsigned* TESObjectREFR_GetMarkerUser(char* self, unsigned* out, unsigned a, unsigned char flag);  // 1402ff140
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
 extern "C" void AIProcess_SetTarget(char* self, Actor* b, unsigned* pv);  // 1406e9750

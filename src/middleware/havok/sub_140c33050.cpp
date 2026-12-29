@@ -63,12 +63,13 @@ __forceinline void TraceTag(unsigned long idx, const char* name) {
 }
 
 struct Opaque_140c33050_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned int* sub_140c33050(hkpCollectionCollectionAgent3* a1, Struct_140c33050_a2* a2, Opaque_140c33050_a3* a3, hkpShapeKeyTrackConsumer* a4) {
     TraceTag(hkMonitorStream_m_instance, str_TtProcessCollCollNar);
-    unsigned int v11 = *(unsigned int*)a2;
+    unsigned int numShapeKeys = *(unsigned int*)a2;
     void* v12 = (*(void* (**)(void*))(*(char**)(*(char**)((void**)a1)[0]) + 0x20))(*(void**)((void**)a1)[0]);
     void* v13 = (*(void* (**)(void*))(*(char**)(*(char**)((void**)a1)[1]) + 0x20))(*(void**)((void**)a1)[1]);
-    unsigned long long v15 = hkpShapeKeyTrackConsumer_getShapeKeysInBuffer(a3, v11);
+    unsigned long long v15 = hkpShapeKeyTrackConsumer_getShapeKeysInBuffer(a3, numShapeKeys);
     TraceTag(hkMonitorStream_m_instance, str_StNarrow);
     void** v19 = (void**)((void**)a1)[2];
     void* ctx = a2->unk08;
@@ -113,12 +114,12 @@ extern "C" unsigned int* sub_140c33050(hkpCollectionCollectionAgent3* a1, Struct
     } else {
         hkAgent1nMachine_ProcessPairs(ctx, a1, v12, v13, v15, a4);
     }
-    int v28 = (4 * v11 + 0x87) & 0xFFFFFF80;
+    int v28 = (4 * numShapeKeys + 0x87) & 0xFFFFFF80;
     hkMemoryRouter* v29 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    int v30 = (v28 + 0xF) & 0xFFFFFFF0;
-    if (v28 > v29->stack.slabSize || (unsigned long long)v15 + v30 != (unsigned long long)v29->stack.cur ||
+    int size = (v28 + 0xF) & 0xFFFFFFF0;
+    if (v28 > v29->stack.slabSize || (unsigned long long)v15 + size != (unsigned long long)v29->stack.cur ||
         (unsigned long long)v29->stack.firstNonLifoEnd == v15)
-        hkLifoAllocator_slowBlockFree(v29, v15, v30);
+        hkLifoAllocator_slowBlockFree(v29, v15, size);
     else
         *(unsigned long long*)&v29->stack.cur = v15;
     TraceTag(hkMonitorStream_m_instance, str_Et);

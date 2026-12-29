@@ -20,10 +20,10 @@ extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserv
 extern "C" void ReleaseRecordBlockRange(void** first, void** last);  // 140117ce0
 extern "C" char DAT_141b58020[];
 
-extern "C" void* sub_140117f20(void* unusedArg /* src: GUESS (low) */, char** a2, char** a3, void* a4) {
+extern "C" void* sub_140117f20(void* unusedArg /* src: GUESS (low) */, char** a2, char** last /* src: GUESS (medium) */, void* dest /* src: GUESS (medium) */) {
     char** i = a2;
-    Struct_140117f20_dst* dst = (Struct_140117f20_dst*)a4;
-    if (i != a3) {
+    Struct_140117f20_dst* dst = (Struct_140117f20_dst*)dest;
+    if (i != last) {
         do {
             *(void**)dst = 0;
             *(unsigned*)&dst->unk08 = 0;
@@ -33,7 +33,7 @@ extern "C" void* sub_140117f20(void* unusedArg /* src: GUESS (low) */, char** a2
             BSString_Set_0d710((BSStr*)dst, text, 0);
             ++dst;
             i += 2;
-        } while (i != a3);
+        } while (i != last);
     }
     ReleaseRecordBlockRange((void**)dst, (void**)dst);
     return dst;

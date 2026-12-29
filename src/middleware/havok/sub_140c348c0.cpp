@@ -89,7 +89,7 @@ extern "C" char DAT_1419c09c0[];
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(Lifo* self, int n0);  // 140aa31a0
 extern "C" void hkLifoAllocator_slowBlockFree(Lifo* self, void* p, int n);  // 140aa3430
 extern "C" void hkTransform_setInverse(void* dst, const void* src);  // 140aa4330
-extern "C" int hkBvTreeAgent3_calcAabbAndQueryTree(void* a1, void* a2, void* a3, void* a4, void* a5, void* a6, void* a7, int a8);  // 140c350e0
+extern "C" int hkBvTreeAgent3_calcAabbAndQueryTree(void* bodyA, void* bodyB, void* bFromA, void* linearTimInfo, void* input, void* cachedBox, void* keys, int maxKeys);  // 140c350e0
 
 namespace {
 struct TlsTimerStream {

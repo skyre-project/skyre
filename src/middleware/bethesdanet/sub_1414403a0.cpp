@@ -1,6 +1,6 @@
 // name: std::Deletevector_1414403a0  // src: GUESS (confidence: medium) (runs the destructor std::vector::~vector and frees the object)
 #include "global_names.h"  // global names
-extern "C" void* std_vector_dtor_40750(void* a1);  // 141440750
+extern "C" void* std_vector_dtor_40750(void* self);  // 141440750
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 

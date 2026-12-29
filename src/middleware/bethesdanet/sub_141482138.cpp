@@ -6,7 +6,7 @@ struct Struct_141482aa0_self;
 
 extern "C" void* bnet_SecureSocket_SendTask_delete(Struct_141482aa0_self* self /* src: GUESS (high) */, int a2 /* src: GUESS (high) */);
 
-extern "C" void* sub_141482138(void* self /* src: GUESS (high) */, int a2 /* src: GUESS (high) */) {
+extern "C" void* sub_141482138(void* self /* src: GUESS (high) */, int flags /* src: GUESS (high) */) {
     // Step back from the secondary base to the start of the full object, then pass the call on.
-    return bnet_SecureSocket_SendTask_delete((Struct_141482aa0_self*)((char*)self - 0x18), a2);
+    return bnet_SecureSocket_SendTask_delete((Struct_141482aa0_self*)((char*)self - 0x18), flags);
 }

@@ -139,21 +139,21 @@ extern "C" char DAT_143262a70[];
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(Lifo* self, int n0);  // 140aa31a0
 extern "C" void hkLifoAllocator_slowBlockFree(Lifo* self, void* p, int n);  // 140aa3430
 extern "C" unsigned hkJobQueue_processAllJobs(char* a1);  // 140bf9330
-extern "C" unsigned long long* hkpContinuousSimulation_processAgentNnEntries(void* a1, void** a2, int a3, char* a4, void* a5, int a6);  // 1410d7820
-extern "C" int* hkpMultiThreadedSimulation_processAgentNnEntries_oneInfo(hkpMultiThreadedSimulation* a1, __int64 a2, __int64 a3, int* a4, char a5, __int64 a6);  // 1410dba50
-extern "C" long long hkCpuPostCollideJob(long long* a1, void* a2, char* a3);  // 14110c490
+extern "C" unsigned long long* hkpContinuousSimulation_processAgentNnEntries(void* self, void** entries, int numEntries, char* collisionInput, void* island, int collisionQualityOverride);  // 1410d7820
+extern "C" int* hkpMultiThreadedSimulation_processAgentNnEntries_oneInfo(hkpMultiThreadedSimulation* self, __int64 entries, __int64 collisionInput, int* info, char collisionQualityOverride, __int64 postCollideJobOut);  // 1410dba50
+extern "C" long long hkCpuPostCollideJob(long long* threads, void* queue, char* job);  // 14110c490
 
-extern "C" void sub_1410db270(hkpMultiThreadedSimulation* a1, void** a2, int a3, char* a4, int* a5, int a6) {
+extern "C" void sub_1410db270(hkpMultiThreadedSimulation* a1, void** entries /* src: GUESS (medium) */, int numEntries /* src: GUESS (medium) */, char* a4, int* a5, int collisionQualityOverride /* src: GUESS (medium) */) {
     void* firstA5 = *(void**)a5;
     *(void**)&a5 = firstA5;
     if (a1->unk128 == nullptr ||
-        a3 <= ((hkpWorld*)((void*)a1->world))->maxNumToiCollisionPairsSinglethreaded) {
-        hkpContinuousSimulation_processAgentNnEntries(a1, a2, a3, a4, firstA5, a6);
+        numEntries <= ((hkpWorld*)((void*)a1->world))->maxNumToiCollisionPairsSinglethreaded) {
+        hkpContinuousSimulation_processAgentNnEntries(a1, entries, numEntries, a4, firstA5, collisionQualityOverride);
         return;
     }
 
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    int alignedSize = (a3 * 8 + 0x7F) & ~0x7F;
+    int alignedSize = (numEntries * 8 + 0x7F) & ~0x7F;
     char* buf = (char*)tls->stack.cur;
     char* nextCur = buf + (intptr_t)alignedSize;
     if (alignedSize > tls->stack.slabSize || (uintptr_t)nextCur > (uintptr_t)tls->stack.end) {
@@ -163,13 +163,13 @@ extern "C" void sub_1410db270(hkpMultiThreadedSimulation* a1, void** a2, int a3,
     }
 
     int c = a5[2];
-    int idx = a3 - 1;
+    int idx = numEntries - 1;
     a5[5] = c;
     a5[4] = 0;
     a5[6] = 0;
     a5[7] = c;
     if (idx >= 0) {
-        void** p = a2 + idx;
+        void** p = entries + idx;
         do {
             Struct_1410db270_item* item = (Struct_1410db270_item*)*p;
             --p;
@@ -182,7 +182,7 @@ extern "C" void sub_1410db270(hkpMultiThreadedSimulation* a1, void** a2, int a3,
     }
 
     OutBuf out;
-    hkpMultiThreadedSimulation_processAgentNnEntries_oneInfo(a1, (__int64)buf, (__int64)a4, a5, a6, (__int64)out.data);
+    hkpMultiThreadedSimulation_processAgentNnEntries_oneInfo(a1, (__int64)buf, (__int64)a4, a5, collisionQualityOverride, (__int64)out.data);
     hkJobQueue_processAllJobs((char*)a1->unk128);
 
     hkpWorld* v22 = (hkpWorld*)(void*)a1->world;

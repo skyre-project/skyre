@@ -32,7 +32,7 @@ struct Struct_1412bde20_a2 {
 static_assert(sizeof(Struct_1412bde20_a2) == 0x40, "Struct_1412bde20_a2 layout");
 }
 
-extern "C" void sub_1412c05e0(void* a1, void* out, void* buf);
+extern "C" void sub_1412c05e0(void* self, void* out, void* buf);
 
 namespace {
 struct Pair {

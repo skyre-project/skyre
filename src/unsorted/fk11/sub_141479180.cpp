@@ -12,13 +12,13 @@ struct Opaque_141479180_a4;
 
 extern "C" void bnet_Logger_Log_bnet_BdkMemoryLogT(void* a, const char* fmt, ...);  // 1412586a0
 extern "C" void bnet_ReportLog_bdk_memory(void* a, const char* fmt, ...);  // 1412586e0
-extern "C" bool bnet_Logger_GoesToReport(int a1, int a2);  // 14128c1a0
+extern "C" bool bnet_Logger_GoesToReport(int level, int a2);  // 14128c1a0
 extern "C" unsigned int bnet_Logger_GetCategoryLevel(void* a);  // 14128c340
-extern "C" bool bnet_Logger_IsMuted(int a1, int a2);  // 14128c360
+extern "C" bool bnet_Logger_IsMuted(int a1, int level);  // 14128c360
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 extern "C" unsigned long long wcslen16(const void* s);  // 14128ebf0
 extern "C" void* bnet_Subscription_ctor(void* self);  // 141390450
-extern "C" void* bnet_Callback_MoveToHeap_65000(const void* a1, void* a2);  // 141465000
+extern "C" void* bnet_Callback_MoveToHeap_65000(const void* callback, void* result);  // 141465000
 extern "C" void FixedString_Append_7a210(void* self, const void* src, unsigned long long n);  // 14147a210
 extern "C" void sub_14147a540(char* a);
 extern "C" void DestroyObject_7b740(void*** a);  // 14147b740

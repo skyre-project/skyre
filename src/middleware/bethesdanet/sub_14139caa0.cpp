@@ -35,7 +35,7 @@ struct Struct_14139caa0_v2 {
 static_assert(sizeof(Struct_14139caa0_v2) == 0x40, "Struct_14139caa0_v2 layout");
 }
 extern "C" char* FixedStringW_FixedStringW_Move_90360(char* dst, char* src);  // 141390360
-extern "C" char* std_vector_bnet_NotificationRecord_Emplace_reallocate(char* a1, char* pos, char* src);  // 14138e080
+extern "C" char* std_vector_bnet_NotificationRecord_Emplace_reallocate(char* self, char* pos, char* src);  // 14138e080
 
 extern "C" char* sub_14139caa0(Struct_14139caa0_a1* self /* src: GUESS (medium) */, Struct_14139caa0_a2* object /* src: GUESS (low) */) {
     Struct_14139caa0_v2* unk08 = (Struct_14139caa0_v2*)self->unk08;

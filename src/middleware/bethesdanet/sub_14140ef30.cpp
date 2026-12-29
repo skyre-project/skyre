@@ -4,8 +4,8 @@
 extern "C" void* crt_memset(void*, int, unsigned long long);  // 1415a97f8
 extern "C" void bnet_Messages_MessagePart_ctor(void*);  // 141410540
 
-extern "C" void* sub_14140ef30(void* a1) {
-    crt_memset(a1, 0, 0x970);
-    bnet_Messages_MessagePart_ctor(a1);
-    return a1;
+extern "C" void* sub_14140ef30(void* dest /* src: GUESS (medium) */) {
+    crt_memset(dest, 0, 0x970);
+    bnet_Messages_MessagePart_ctor(dest);
+    return dest;
 }

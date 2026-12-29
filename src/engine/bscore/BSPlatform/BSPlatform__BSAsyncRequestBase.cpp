@@ -18,7 +18,7 @@ struct Struct_1412b2020_src {
 static_assert(sizeof(Struct_1412b2020_src) == 0x48, "Struct_1412b2020_src layout");
 }
 extern "C" char vtbl_141ad9258[];
-extern "C" void* bnet_AsyncOperationProxy_ctor_b3440(void* a1, void* a2);  // 1412b3440
+extern "C" void* bnet_AsyncOperationProxy_ctor_b3440(void* self, void* other);  // 1412b3440
 extern "C" long long _Xtime_get_ticks(void);
 extern "C" char DAT_141ad9258[];
 extern "C" long long* BSFixedString_ctor_b1090(long long* dst, long long* src);  // 140eb1090

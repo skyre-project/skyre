@@ -12,7 +12,7 @@ struct Struct_140d0b530_a1 {
 static_assert(sizeof(Struct_140d0b530_a1) == 0x10, "Struct_140d0b530_a1 layout");
 }
 
-extern "C" void GASFunctionRefBase_ForEachChild_GC_15850(void* a1, void* a2);  // 140d15850
+extern "C" void GASFunctionRefBase_ForEachChild_GC_15850(void* pair, void* ctx);  // 140d15850
 
 namespace {
 struct Node {
@@ -28,10 +28,10 @@ __forceinline bool is_queued(const Node* n) {
 }
 }
 
-extern "C" void sub_140d0b530(Struct_140d0b530_a1* a1, GRefCountCollector_323* a2) {
+extern "C" void sub_140d0b530(Struct_140d0b530_a1* a1, GRefCountCollector_323* collector /* src: GUESS (low) */) {
     uint8_t tag = *(uint8_t*)a1;
     if (tag == 8) {
-        GASFunctionRefBase_ForEachChild_GC_15850(&a1->unk08, a2);
+        GASFunctionRefBase_ForEachChild_GC_15850(&a1->unk08, collector);
         return;
     }
     Node* n;
@@ -46,7 +46,7 @@ extern "C" void sub_140d0b530(Struct_140d0b530_a1* a1, GRefCountCollector_323* a
     }
     --n->flags;
     if (!is_queued(n)) {
-        Node** head = (Node**)&a2->pLastPtr;
+        Node** head = (Node**)&collector->pLastPtr;
         n->next = (*head)->prev->next;
         n->prev = (*head)->prev;
         (*head)->prev->next = n;

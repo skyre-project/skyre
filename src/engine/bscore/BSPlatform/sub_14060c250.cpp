@@ -20,7 +20,7 @@ struct IAllocatorFunctor {
 
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
-extern "C" void BSPlatform_BatchResolveContentIDs(void* a1);
+extern "C" void BSPlatform_BatchResolveContentIDs(void* self);
 
 extern "C" char vtbl_1417e16e8[];
 extern "C" char vtbl_1417e1408[];

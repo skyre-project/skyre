@@ -13,7 +13,7 @@ extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 
 extern "C" unsigned long long GetDXGIFormatBitsPerPixel_202b0(int fmt);  // 1410202b0
-extern "C" void* ourMemalign(unsigned int a1, unsigned long long a2);  // 141021e50
+extern "C" void* ourMemalign(unsigned int align, unsigned long long size);  // 141021e50
 extern "C" bool DirectX_LoadScanline(void* a1, unsigned long long a2, const void* a3, unsigned long long a4, int a5);  // 14102c9d0
 extern "C" bool DirectX_StoreScanline(void* dst, unsigned long long dstSize, int fmt, const void* src, unsigned long long count);  // 14102e270
 extern "C" void DirectX_ConvertScanline(float (*px)[4], long long count, int fmtDst, int fmtSrc, unsigned flags);  // 141030120

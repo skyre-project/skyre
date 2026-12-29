@@ -59,12 +59,12 @@ extern "C" void bhkCharacterController_SetWorld(long long* self, bhkWorld* x);  
 extern "C" void BSReadWriteLock_LockForWrite(volatile unsigned long* lock);  // 140ce32d0
 extern "C" void BSReadWriteLock_UnlockForWrite(char* lock);  // 140ce3520
 extern "C" void hkpEntity_Activate(char* self);  // 140b4aff0
-extern "C" void bhkRagdollPenetrationUtil_Update(char* a1);  // 14105f590
+extern "C" void bhkRagdollPenetrationUtil_Update(char* self);  // 14105f590
 extern "C" char sub_140b5b240(char* a);
 extern "C" float sub_140b5b3c0(char* a);
 extern "C" float hkpWorld_getCurrentPsiTime(char* a);  // 140b5b3b0
 extern "C" void sub_140b5b220(char* a, float x);
-extern "C" unsigned hkpWorld_advanceTime(char* a1);  // 140b5b1e0
+extern "C" unsigned hkpWorld_advanceTime(char* self);  // 140b5b1e0
 extern "C" void hkpWorldOperationUtil_cleanupDirtyIslands(char* self);  // 140b61b50
 extern "C" void hkpWorldOperationUtil_markIslandInactive(char* self, char* rec);  // 140b61da0
 

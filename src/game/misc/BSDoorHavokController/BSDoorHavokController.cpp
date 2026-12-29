@@ -63,7 +63,7 @@ extern "C" void* DAT_143244318;
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 // Opaque_1407379f0_src: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1407379f0_src;
-extern "C" void NiTimeController_CopyMembers(void* a1, NiTimeController* a2, void* a3);
+extern "C" void NiTimeController_CopyMembers(void* self, NiTimeController* dst, void* table);
 struct MemoryManager;
 struct NiTimeController;
 namespace {

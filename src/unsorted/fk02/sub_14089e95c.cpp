@@ -3,7 +3,7 @@
 #include "types/AutoRegisterCombatPathingRequestGeneric.h"
 struct AutoRegisterCombatPathingRequestGeneric;
 struct Opaque_14089e95c_a1;
-extern "C" AutoRegisterCombatPathingRequestGeneric* AutoRegisterCombatPathingRequestGeneric_delete_a4250(AutoRegisterCombatPathingRequestGeneric* a1, char a2);  // 1408a4250
+extern "C" AutoRegisterCombatPathingRequestGeneric* AutoRegisterCombatPathingRequestGeneric_delete_a4250(AutoRegisterCombatPathingRequestGeneric* self, char freeFlag);  // 1408a4250
 
 extern "C" AutoRegisterCombatPathingRequestGeneric* sub_14089e95c(Opaque_14089e95c_a1* subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
     return AutoRegisterCombatPathingRequestGeneric_delete_a4250((AutoRegisterCombatPathingRequestGeneric*)((char*)subobject - 0x10), deleteFlags);

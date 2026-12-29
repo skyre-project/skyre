@@ -14,7 +14,7 @@ struct Struct_140e4d5c0_self {
 static_assert(sizeof(Struct_140e4d5c0_self) == 0x1D0, "Struct_140e4d5c0_self layout");
 }
 
-extern "C" void Scaleform_Render_Text_DocView_Format(GFxTextDocView* param_1);
+extern "C" void Scaleform_Render_Text_DocView_Format(GFxTextDocView* self);
 
 // The header layout stops at 0x7C, so 0x84 and 0x1C8 stay as raw offsets.
 extern "C" unsigned int sub_140e4d5c0(GFxTextDocView* self /* src: GUESS (low) */) {

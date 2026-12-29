@@ -17,8 +17,8 @@
 #include "tls_block.h"  // ModuleTlsBlock: typing view of the module TLS block
 #include "types/Struct_14084cb60.h"
 
-extern "C" unsigned char CombatMagicCaster_CheckStartCast_339f0(void* a1, void* a2);  // 1408339f0
-extern "C" unsigned char CombatMagicCaster_CheckAlreadyCast_33bb0(void* a1, void* a2);  // 140833bb0
+extern "C" unsigned char CombatMagicCaster_CheckStartCast_339f0(void* self, void* apCombatController);  // 1408339f0
+extern "C" unsigned char CombatMagicCaster_CheckAlreadyCast_33bb0(void* self, void* combatController);  // 140833bb0
 extern "C" long long BSTPointerHashMap_FindOrInsert(void* a, void* b, void* c);  // 14084a5b0
 extern "C" char DAT_14324430c[];
 extern "C" char DAT_143254a60[];

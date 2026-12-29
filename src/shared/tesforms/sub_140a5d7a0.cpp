@@ -34,7 +34,7 @@ static_assert(sizeof(Struct_140a5d7a0_node) == 0x10, "Struct_140a5d7a0_node layo
 
 extern "C" bool BaseExtraList_HasExtra(BaseExtraList* self, unsigned int idx);  // 1401573e0
 extern "C" char* ExtraDataList_GetActivateParentList(void* self);  // 140168070
-extern "C" BSExtraData* BaseExtraList_GetExtraByType(void* param_1, unsigned long long param_2);  // 14017e840
+extern "C" BSExtraData* BaseExtraList_GetExtraByType(void* self, unsigned long long typeId);  // 14017e840
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(void* handle, void* out);  // 14017ed00
 extern "C" void BSReadWriteLock_LockForRead(void* lock /* src: GUESS (medium) */);  // 140ce3250
 extern "C" void BSReadWriteLock_UnlockForRead(void* lock /* src: GUESS (medium) */);  // 140ce3510

@@ -49,7 +49,7 @@ static_assert(sizeof(Struct_140d32fd0_a3) == 0x10, "Struct_140d32fd0_a3 layout")
 extern "C" void GASPagedStack_GASValue_32_PopPage(GASPagedStack_GASValue_32* p);  // 140cf69d0
 extern "C" void GASPagedStack_GASValue_32_PushPage(GASPagedStack_GASValue_32* p);  // 140cf6b80
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
-extern "C" void* GASValue_ctor_0b700(char* p1, char* p2);  // 140d0b700
+extern "C" void* GASValue_ctor_0b700(char* dst, char* src);  // 140d0b700
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" char DAT_141a23588[];
 

@@ -20,7 +20,7 @@ extern "C" void NiBSplinePoint3Interpolator_LoadBinary(NiBSplinePoint3Interpolat
 struct NiBSplinePoint3Interpolator;
 struct NiStream;
 extern "C" bool NiBSplinePoint3Interpolator_RegisterStreamables(NiBSplinePoint3Interpolator*, NiStream*);
-extern "C" int NiBSplinePoint3Interpolator_SaveBinary(NiBSplinePoint3Interpolator* a1, NiStream*);
+extern "C" int NiBSplinePoint3Interpolator_SaveBinary(NiBSplinePoint3Interpolator* self, NiStream*);
 struct NiObject;
 extern "C" bool NiBSplinePoint3Interpolator_IsEqual(NiBSplinePoint3Interpolator* a, NiObject* b);
 struct MemoryManager;
@@ -43,7 +43,7 @@ struct TagScope {
 struct NiBSplineBasisData;
 struct NiBSplineData;
 extern "C" NiBSplinePoint3Interpolator* NiBSplinePoint3Interpolator_ctor_7ae20(NiBSplinePoint3Interpolator*, void*);
-extern "C" void NiBSplineData_GetCompactedValueDegree3(void* a, float t, void* out, unsigned int r9, void* p5, int p6, float p7, float p8);
+extern "C" void NiBSplineData_GetCompactedValueDegree3(void* a, float t, void* out, unsigned int r9, void* p5, int p6, float offset, float range);
 struct NiBSplineInterpolator;
 extern "C" void* NiBSplineInterpolator_dtor(NiBSplineInterpolator* self);
 extern "C" void operator_delete_sized(void* block, unsigned long long size);

@@ -36,11 +36,11 @@ struct Struct_1412419a0_a2 {
 };
 static_assert(sizeof(Struct_1412419a0_a2) == 0x14, "Struct_1412419a0_a2 layout");
 }
-extern "C" float AngleSinCosArc_GetAngleLength(char* a1);  // 141244080
-extern "C" long long sub_1412431f0(void* ctx, char* a3, char* a2, long long a4, long long a5, float lim);
-extern "C" long long FindArcMidPoint(char* a3, char* a2, long long a4, void* vec, void* loc);  // 141243d70
-extern "C" char* BSPathingLocation_ctor_b6760(char* a1, char* a2);  // 1411b6760
-extern "C" unsigned BSTArray_Add_42160(char* a1, void* a2, float* a3);  // 141242160
+extern "C" float AngleSinCosArc_GetAngleLength(char* self);  // 141244080
+extern "C" long long sub_1412431f0(void* ctx, char* a3, char* pt, long long xf, long long a5, float lim);
+extern "C" long long FindArcMidPoint(char* rec, char* a2, long long a4, void* vec, void* loc);  // 141243d70
+extern "C" char* BSPathingLocation_ctor_b6760(char* self, char* arLoc);  // 1411b6760
+extern "C" unsigned BSTArray_Add_42160(char* a1, void* aP0, float* aP1);  // 141242160
 extern "C" float DAT_14331c460;
 namespace {
 struct Loc {
@@ -89,11 +89,11 @@ struct NavLoc {
 
 extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0
-extern "C" bool CombatNavmeshSearchT_RaycastNavmesh_42250(RayInput* a1, void* a2, NavLocScrapArray* a3, NavLoc* a4);  // 141242250
-extern "C" char* BSScrapArray_ctor_436f0(char* a1, unsigned int a2);  // 1412436f0
-extern "C" unsigned BSTArray_BSFastNavmeshEdgeLocation_BSScrapArrayAllocator_Add(void* a1, void* a2);  // 141243c90
-extern "C" bool GenerateLocationsAndTangents(char* a1, char* a2, float* a3, float a4, float a5);  // 141243e70
-extern "C" bool BSScrapArray_Insert_44110(char* a1, unsigned a2, char* a3);  // 141244110
+extern "C" bool CombatNavmeshSearchT_RaycastNavmesh_42250(RayInput* rayIn, void* unusedCtx, NavLocScrapArray* scrapArray, NavLoc* outLoc);  // 141242250
+extern "C" char* BSScrapArray_ctor_436f0(char* self, unsigned int count);  // 1412436f0
+extern "C" unsigned BSTArray_BSFastNavmeshEdgeLocation_BSScrapArrayAllocator_Add(void* obj, void* record);  // 141243c90
+extern "C" bool GenerateLocationsAndTangents(char* recordSet, char* scrapArray, float* scaleVec, float a4, float a5);  // 141243e70
+extern "C" bool BSScrapArray_Insert_44110(char* scrap, unsigned index, char* record);  // 141244110
 
 extern "C" float DAT_141b5bdb0;
 extern "C" float DAT_141b5be28;

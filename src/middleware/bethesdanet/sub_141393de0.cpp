@@ -11,10 +11,10 @@ struct Struct_141393de0_a1 {
 };
 static_assert(sizeof(Struct_141393de0_a1) == 0x38, "Struct_141393de0_a1 layout");
 }
-extern "C" void sub_141393de0(Struct_141393de0_a1* a1) {
+extern "C" void sub_141393de0(Struct_141393de0_a1* callbacks /* src: GUESS (low) */) {
     unsigned long long i = 0;
-    if (a1->unk18) {
-        char* p = (char*)&a1->unk30;
+    if (callbacks->unk18) {
+        char* p = (char*)&callbacks->unk30;
         do {
             void (*f)(void*) = *(void (**)(void*))(p + 8);
             if (f)
@@ -22,6 +22,6 @@ extern "C" void sub_141393de0(Struct_141393de0_a1* a1) {
             *(void**)p = 0;
             ++i;
             p += 0x20;
-        } while (i < a1->unk18);
+        } while (i < callbacks->unk18);
     }
 }

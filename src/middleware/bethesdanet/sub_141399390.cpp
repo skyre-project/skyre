@@ -23,16 +23,16 @@ struct Struct_141399390_p {
 static_assert(sizeof(Struct_141399390_p) == 0x10, "Struct_141399390_p layout");
 }
 
-extern "C" void bnet_NotificationUser_Subscribe_ByName(void* a1, long long a2, void* a3, long long a4, short a5, short a6, long long a7, void* a8, long long a9);  // 141398d90
+extern "C" void bnet_NotificationUser_Subscribe_ByName(void* self, long long result, void* session, long long name, short unk1, short unk2, long long unk3, void* unk4, long long factory);  // 141398d90
 
-extern "C" long long sub_141399390(long long* a1, long long proxyOut /* src: GUESS (medium) */, long long* a3, long long a4, short a5, long long a6, void* a7, long long a8) {
+extern "C" long long sub_141399390(long long* a1, long long proxyOut /* src: GUESS (medium) */, long long* a3, long long a4, short a5, long long a6, void* a7, long long factory /* src: GUESS (medium) */) {
     long long copy[2] = {0, 0};
     Struct_141399390_ctl* ctl = (Struct_141399390_ctl*)a3[1];
     if (ctl)
         _InterlockedIncrement((volatile long*)&ctl->unk08);
     copy[0] = a3[0];
     copy[1] = a3[1];
-    bnet_NotificationUser_Subscribe_ByName(a1, proxyOut, copy, a4, 1, a5, a6, a7, a8);
+    bnet_NotificationUser_Subscribe_ByName(a1, proxyOut, copy, a4, 1, a5, a6, a7, factory);
     Struct_141399390_p* p = (Struct_141399390_p*)a3[1];
     if (p) {
         if (_InterlockedExchangeAdd((volatile long*)&p->unk08, -1) == 1) {

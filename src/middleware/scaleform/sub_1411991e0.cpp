@@ -7,6 +7,7 @@ extern "C" void png_destroy_struct_2(void* p, void (*cb)(void*, void*), long lon
 extern "C" void png_free(void* self, void* ptr);  // 1411a6ee0
 extern "C" void png_write_destroy(Struct_1411991e0* self);  // 141199d60
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1411991e0(long long* pngPtr /* src: GUESS (medium) */, long long* infoPtr /* src: GUESS (medium) */) {
     Struct_1411991e0* object = 0;
     long long unk430 = 0;
@@ -17,15 +18,15 @@ extern "C" void sub_1411991e0(long long* pngPtr /* src: GUESS (medium) */, long 
         unk420 = object->unk420;
     }
     if (infoPtr) {
-        char* v7 = (char*)(*infoPtr);
-        if (v7) {
-            png_free_data((char*)object, v7, 0x7fff, -1);
+        char* block = (char*)(*infoPtr);
+        if (block) {
+            png_free_data((char*)object, block, 0x7fff, -1);
             if (object->unk3F8) {
                 png_free(object, object->unk400);
                 object->unk400 = 0;
                 object->unk3F8 = 0;
             }
-            png_destroy_struct_2(v7, (void (*)(void*, void*))unk430, unk420);
+            png_destroy_struct_2(block, (void (*)(void*, void*))unk430, unk420);
             *infoPtr = 0;
         }
     }

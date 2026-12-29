@@ -18,15 +18,15 @@ extern "C" void bnet_Operation_dtor_03f90(void** self);  // 141303f90
 extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" char DAT_141afd3e0[];
 
-extern "C" void* sub_141392d20(Struct_141392d20_a1* a1, char a2) {
+extern "C" void* sub_141392d20(Struct_141392d20_a1* self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
     try {
-        std_shared_ptr_dtor_84e80((void**)&a1->unk60);
-        bnet_Operation_dtor_03f90((void**)&a1->unk28);
+        std_shared_ptr_dtor_84e80((void**)&self->unk60);
+        bnet_Operation_dtor_03f90((void**)&self->unk28);
     } catch (...) {
         throw;
     }
-    a1->unk00 = bnet_Job_vftable;
-    if ((a2 & 1) != 0)
-        ((void (*)(void*, unsigned))operator_delete_sized)(a1, 0x80);
-    return a1;
+    self->unk00 = bnet_Job_vftable;
+    if ((flags & 1) != 0)
+        ((void (*)(void*, unsigned))operator_delete_sized)(self, 0x80);
+    return self;
 }

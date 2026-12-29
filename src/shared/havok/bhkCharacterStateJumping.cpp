@@ -22,7 +22,7 @@ static_assert(sizeof(Struct_1410c8030_self) == 0x200, "Struct_1410c8030_self lay
 struct Opaque_1406a1470_objA;
 extern "C" unsigned int hkpCharacterContext_getState(void* a);  // 140b97880
 extern "C" hkpCharacterState* hkpCharacterStateManager_getState(void* a, void* b);  // 140b98550
-extern "C" char* bhkWorld_GetGravity(bhkWorld* a1);  // 141049b50
+extern "C" char* bhkWorld_GetGravity(bhkWorld* self);  // 141049b50
 extern "C" void bhkCharacterController_SwitchState(void* a);  // 141065f00
 extern "C" float DAT_141b5be14;
 extern "C" float DAT_141b5be60;

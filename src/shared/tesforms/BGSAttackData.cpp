@@ -52,10 +52,10 @@ static_assert(sizeof(Struct_140449f20_container) == 0xC, "Struct_140449f20_conta
 }
 // Opaque_140449f20_extra: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140449f20_extra;
-extern "C" char* FixedStrings_ctor(char* a1);  // 140224be0
+extern "C" char* FixedStrings_ctor(char* self);  // 140224be0
 extern "C" unsigned long long AnimationClipDataSingleton_GetClipInformation(char* self, void* name, long long* key, long long* out);  // 14053fa80
-extern "C" bool BoundAnimationData_GetBoundAnimationEvent(long long a1, void* a2, float* a3);  // 14053ff20
-extern "C" void BoundAnimationData_GetTranslationAtTime(long long self, float val, void* a3);  // 14053ff70
+extern "C" bool BoundAnimationData_GetBoundAnimationEvent(long long self, void* key, float* out);  // 14053ff20
+extern "C" void BoundAnimationData_GetTranslationAtTime(long long self, float val, void* out);  // 14053ff70
 extern "C" void* GetNiPoint3_ZERO();  // 14053fff0
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac

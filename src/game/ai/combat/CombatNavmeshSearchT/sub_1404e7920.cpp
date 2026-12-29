@@ -188,11 +188,11 @@ struct ScrapArray {
 }  // namespace
 
 extern "C" void* GetSharedRandomGenerator();  // 1401ea850
-extern "C" void CombatNavmeshSearchT_FlattenHitList(long long param_1, long long param_2, NavmeshPathResult* param_3, Struct_1404f01e0* param_4);  // 1404e8990
-extern "C" bool BSTScatterTable_InsertOrAssign_e8cf0(long long param_1, long long* param_2, long long* param_3);  // 1404e8cf0
-extern "C" char* sub_1404e8fa0(char* a1, char* a2, char* a3);
+extern "C" void CombatNavmeshSearchT_FlattenHitList(long long self, long long hitList, NavmeshPathResult* hitArray, Struct_1404f01e0* contactArray);  // 1404e8990
+extern "C" bool BSTScatterTable_InsertOrAssign_e8cf0(long long table, long long* keyPtr, long long* valuePtr);  // 1404e8cf0
+extern "C" char* sub_1404e8fa0(char* self, char* src, char* a3);
 extern "C" void BSTSmallArray_Clear_e94a0(int* self);  // 1404e94a0
-extern "C" void CombatNavmeshSearchT_InsertNodeIntoBucket(void* a1, void* a2);  // 1404e97f0
+extern "C" void CombatNavmeshSearchT_InsertNodeIntoBucket(void* table, void* node);  // 1404e97f0
 extern "C" bool CombatNavmeshSearchT_AdvanceSearch(long long* self);  // 1404ea080
 extern "C" NavSearchNodePage* PagePool_Allocate(char* self);  // 1404ea810
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
@@ -202,7 +202,7 @@ extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long lo
 extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(int* rec);  // 140ce2900
 extern "C" unsigned BSRandom_UnsignedInt(unsigned* rng, unsigned n);  // 140ce44e0
 extern "C" BSWin32TaskletManager* BSTaskletManager_QInstance(void);  // 140ec3870
-extern "C" void* ExpiredNavmeshesAutoReadLock_ctor(void* p1);  // 1411c1260
+extern "C" void* ExpiredNavmeshesAutoReadLock_ctor(void* self);  // 1411c1260
 extern "C" void ReleasePathingReadLock(void);  // 1411c1290
 extern "C" float BSPathingAvoidNodeArray_ComputeCenter(long long* arr, float* pt, float* out);  // 1411feb10
 

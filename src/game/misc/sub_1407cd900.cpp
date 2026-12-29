@@ -45,7 +45,7 @@ struct Obj {};
 
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
 extern "C" long long TESForm_SetInGameFormFlags(TESForm* self, unsigned short mask, bool set);  // 1401e6b60
-extern "C" unsigned char TESObjectREFR_IsDragonCrashMarker(TESObjectREFR* p1);  // 1402e66e0
+extern "C" unsigned char TESObjectREFR_IsDragonCrashMarker(TESObjectREFR* self);  // 1402e66e0
 extern "C" void TESObjectREFR_SetLocationOnReference(TESObjectREFR* self, const float* pos);  // 1402f0ef0
 extern "C" char* BSTerrainEffect_ctor(void* self);  // 1404b6ec0
 extern "C" int PathingRequestFlyLand_GetClassType(void);  // 1404f6ed0

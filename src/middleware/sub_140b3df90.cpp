@@ -21,7 +21,7 @@ extern "C" unsigned long DAT_14325a844;
 extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long);
 extern "C" void crt_global_delete();  // 141177a80
 
-extern "C" void* sub_140b3df90(Struct_140b3df90_self* a1, unsigned char a2) {
+extern "C" void* sub_140b3df90(Struct_140b3df90_self* a1, unsigned char flags /* src: GUESS (medium) */) {
     Struct_140b3df90_self* self = a1;
     int v2 = self->unk7C;
     self->unk78 = 0;
@@ -31,8 +31,8 @@ extern "C" void* sub_140b3df90(Struct_140b3df90_self* a1, unsigned char a2) {
     }
     self->unk70 = 0;
     self->unk7C = 0x80000000u;
-    if (a2 & 1) {
-        if (a2 & 4) {
+    if (flags & 1) {
+        if (flags & 4) {
             ((void (*)(void*, unsigned))crt_global_delete)(a1, 0x80);
         } else if (a1) {
             hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);

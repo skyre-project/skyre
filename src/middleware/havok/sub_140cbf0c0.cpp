@@ -4,7 +4,7 @@
 #include <stdint.h>
 
 extern "C" char desc_1420bce08[];
-extern "C" long long hkMapBase_hkDataObject_Handle_int_insert_bf0f0(void* a1, void* desc, void* a3, unsigned int a4);  // 140cbf0f0
+extern "C" long long hkMapBase_hkDataObject_Handle_int_insert_bf0f0(void* self, void* desc, void* key, unsigned int value);  // 140cbf0f0
 
 struct Opaque_140cbf0c0_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 extern "C" long long sub_140cbf0c0(Opaque_140cbf0c0_a1* self, void* key /* src: GUESS (medium) */, unsigned int value /* src: GUESS (medium) */) {

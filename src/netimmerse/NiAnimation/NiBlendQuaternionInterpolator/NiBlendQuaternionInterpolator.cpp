@@ -55,8 +55,8 @@ struct BlendQuatInterpInstance {  // src: GUESS (low)
 };
 
 }
-extern "C" int NiQuaternion_LoadBinary(void* a1, NiStream* a2);  // 140ef9490
-extern "C" int NiQuaternion_SaveBinary(void* a1, NiStream* a2);  // 140ef9580
+extern "C" int NiQuaternion_LoadBinary(void* self, NiStream* stream);  // 140ef9490
+extern "C" int NiQuaternion_SaveBinary(void* self, NiStream* stream);  // 140ef9580
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 // sub_140f74550  name: NiBlendQuaternionInterpolator::CreateClone  // src: COMMONLIB (slot 0x17 of vtbl_141a56b08 (RTTI NiBlendQuaternionInterpolator) = NiObject::CreateClone in include/RE/N/NiObject.h)

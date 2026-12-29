@@ -11,9 +11,9 @@ struct Struct_1412f16c0_v7 {
 };
 static_assert(sizeof(Struct_1412f16c0_v7) == 0xC, "Struct_1412f16c0_v7 layout");
 }
-extern "C" long long sub_14137f980(void* obj, void* pair, long long a2, long long a3);
+extern "C" long long sub_14137f980(void* obj, void* pair, long long query, long long callback);
 extern "C" char DAT_143356368[];
-extern "C" long long sub_1412f16c0(long long* a1, long long a2, long long a3) {
+extern "C" long long sub_1412f16c0(long long* a1, long long query /* src: GUESS (medium) */, long long callback /* src: GUESS (medium) */) {
     struct Pair {
         long long a;
         long long b;
@@ -30,5 +30,5 @@ extern "C" long long sub_1412f16c0(long long* a1, long long a2, long long a3) {
     long long sessionObject = *a1;
     v.b = (long long)controlBlock;
     v.a = sessionObject;
-    return sub_14137f980(obj, &v, a2, a3);
+    return sub_14137f980(obj, &v, query, callback);
 }

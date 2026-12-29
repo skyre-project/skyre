@@ -32,15 +32,15 @@ static_assert(sizeof(Struct_141238340_SetCapacity_scrapArray) == 0x20, "Struct_1
 }
 
 extern "C" unsigned char BSTArrayBase_SetAllocSize(unsigned* minp, void* alloc, unsigned cur, unsigned req, int extra);  // 140ce0c10
-extern "C" long long sub_141238b90(char* a1);
-extern "C" int AStarSearch_GetOrCreateAStarNode(char* a1, unsigned long long a2, float a3, void* a4, unsigned long long* a5);  // 14123d240
+extern "C" long long sub_141238b90(char* self);
+extern "C" int AStarSearch_GetOrCreateAStarNode(char* self, unsigned long long key, float time, void* a4, unsigned long long* outTask);  // 14123d240
 extern "C" void* BSTaskletManager_QInstance(void);  // 140ec3870
-extern "C" bool TimedEventQueue_Update(char* a1);  // 14123e800
-extern "C" void sub_14123d430(void* a1, void* a2, void* a3, void* a4);
-extern "C" bool BSPathSmootherPOVSearch_AddIntersectingPOVsAsBadNodes(char* a1);  // 14123b640
+extern "C" bool TimedEventQueue_Update(char* self);  // 14123e800
+extern "C" void sub_14123d430(void* a1, void* entry, void* bufA, void* bufB);
+extern "C" bool BSPathSmootherPOVSearch_AddIntersectingPOVsAsBadNodes(char* self);  // 14123b640
 extern "C" void ScrapArray_Clear_3ce60(char* self, char a2);  // 14123ce60
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
-extern "C" void AStarQueue_BSPathSmootherPOVNode_BSPathSmootherPOVLink_AddNode(char* a1, unsigned long long a2);  // 14123e2a0
+extern "C" void AStarQueue_BSPathSmootherPOVNode_BSPathSmootherPOVLink_AddNode(char* table, unsigned long long node);  // 14123e2a0
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" float DAT_14331c458[];
@@ -304,7 +304,7 @@ static_assert(sizeof(Struct_14123bfb0_list) == 0x20, "Struct_14123bfb0_list layo
 }
 // Opaque_14123bfb0_arg5: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14123bfb0_arg5;
-extern "C" bool BSPathSmootherPOVSearch_CheckAndAddNodeConnection(BSPathSmootherPOVSearch* a1, void* a2, void* a3, void* a4);  // 14123b930
+extern "C" bool BSPathSmootherPOVSearch_CheckAndAddNodeConnection(BSPathSmootherPOVSearch* self, void* a2, void* a3, void* resultArray);  // 14123b930
 
 // sub_141238340  name: BSPathSmootherPOVSearch::SmoothPath  // src: LE_MAP (?SmoothPath@BSPathSmootherPOVSearch@@QAE_NABUBSFastNavmeshTriLocation@@0@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // A path has been found as a row of triangles: looks for the shortest way through them (straight from corner to corner), and has that turned into the points of

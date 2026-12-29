@@ -36,13 +36,13 @@ static_assert(sizeof(Struct_140de7450_result) == 0x10, "Struct_140de7450_result 
 
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" __int64 sub_140de7450(long long* a1) {
-    Struct_140de7450_result* result = (Struct_140de7450_result*)(*a1);
+extern "C" __int64 sub_140de7450(long long* tbl /* src: GUESS (low) */) {
+    Struct_140de7450_result* result = (Struct_140de7450_result*)(*tbl);
     if (result) {
         __int64 offset = 0;
         __int64 remaining = result->unk08 + 1;
         do {
-            char* entries = (char*)(*a1);
+            char* entries = (char*)(*tbl);
             if (*(__int64*)&((Struct_140de7450_entries*)((char*)entries + offset))->unk10 != (__int64)0xFFFFFFFFFFFFFFFEull) {
                 Struct_140de7450_p* p = (Struct_140de7450_p*)(*(__int64*)&((Struct_140de7450_entries*)((char*)entries + offset))->unk28 & (__int64)0xFFFFFFFFFFFFFFFCull);
                 if (_InterlockedExchangeAdd((volatile long*)&p->unk08, -1) == 1)
@@ -52,8 +52,8 @@ extern "C" __int64 sub_140de7450(long long* a1) {
             offset += 0x20;
             --remaining;
         } while (remaining);
-        result = (Struct_140de7450_result*)(((__int64 (*)(void*, void*))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, (void*)*a1));
-        *a1 = 0;
+        result = (Struct_140de7450_result*)(((__int64 (*)(void*, void*))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, (void*)*tbl));
+        *tbl = 0;
     }
     return (__int64)result;
 }

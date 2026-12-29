@@ -15,9 +15,9 @@ static_assert(sizeof(Struct_1412d9800_v7) == 0xC, "Struct_1412d9800_v7 layout");
 }
 
 extern "C" void* (*DAT_143356368)(unsigned long long);
-extern "C" long long bnet_Mods_SearchCollectionRequest_ctor_684e0(void* self, void* pair, long long a2, long long a3);  // 1413684e0
+extern "C" long long bnet_Mods_SearchCollectionRequest_ctor_684e0(void* self, void* pair, long long query, long long a3);  // 1413684e0
 
-extern "C" long long sub_1412d9800(long long* a1, long long a2, long long a3) {
+extern "C" long long sub_1412d9800(long long* a1, long long query /* src: GUESS (medium) */, long long a3) {
     long long tmp[2];
     tmp[0] = 0;
     tmp[1] = 0;
@@ -30,5 +30,5 @@ extern "C" long long sub_1412d9800(long long* a1, long long a2, long long a3) {
     long long sessionObject = *a1;
     tmp[1] = (long long)controlBlock;
     tmp[0] = sessionObject;
-    return bnet_Mods_SearchCollectionRequest_ctor_684e0(obj, tmp, a2, a3);
+    return bnet_Mods_SearchCollectionRequest_ctor_684e0(obj, tmp, query, a3);
 }

@@ -42,7 +42,7 @@ static_assert(sizeof(Struct_140aef170_v) == 0x20, "Struct_140aef170_v layout");
 extern "C" unsigned int DAT_14325a8e0;
 extern "C" int hkbBindable_copyVariablesToMembers(char* self, void* arg, bool only);  // 140adba30
 extern "C" void hkbModifierUtils_activateIfNeeded(char** p1, char* p2, void* p3);  // 140aef3c0
-extern "C" bool hkbModifierUtils_deactivateIfNeeded(void* p1, char* p2, void* p3);  // 140aef420
+extern "C" bool hkbModifierUtils_deactivateIfNeeded(void* p1, char* node, void* p3);  // 140aef420
 
 namespace {
 __forceinline void Mark(const char* s) {

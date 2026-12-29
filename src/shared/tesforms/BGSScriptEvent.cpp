@@ -7,7 +7,7 @@
 #include <windows.h>
 #include "global_names.h"  // global names
 struct TESObjectREFR;
-extern "C" unsigned int* CreateRefHandle(void* param_1, TESObjectREFR* param_2);
+extern "C" unsigned int* CreateRefHandle(void* outHandle, TESObjectREFR* refr);
 extern "C" unsigned DAT_14219e55c;
 namespace {
 // Struct_140532500_DAT_1432040f0_el: the part of an object this function uses; src: SHAPE (a view, class not known)

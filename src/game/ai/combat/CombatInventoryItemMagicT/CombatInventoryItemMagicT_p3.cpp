@@ -77,7 +77,7 @@ extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* 
 extern "C" bool CombatController_IsFleeing(char* a);  // 140561300
 extern "C" double CombatUtilities_CalculateItemMaxRange(Actor* self, TESBoundObject* a, Opaque_14086afe0_params* b);
 extern "C" bool CombatMagicCaster_CheckCost(char* a1, char** a2);  // 140833660
-extern "C" bool CombatMagicCaster_CheckTargetValid_33780(char* a1, char* a2, char** a3);  // 140833780
+extern "C" bool CombatMagicCaster_CheckTargetValid_33780(char* self, char* a2, char** a3);  // 140833780
 extern "C" void BSCRC32_CRC_8Bytes(unsigned* out, void* key);  // 140ce25f0
 // CRC32Calculator::SizeOf64
 namespace {

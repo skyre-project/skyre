@@ -26,7 +26,7 @@ struct TagScope {
 };
 }
 
-extern "C" unsigned int sub_141175c40(BSResourceLoadContext* resourceLoadContext, volatile int** streamPtr /* src: GUESS (medium) */, unsigned long long unusedArg /* src: GUESS (low) */, void** a4, void** out /* src: GUESS (medium) */) {
+extern "C" unsigned int sub_141175c40(BSResourceLoadContext* resourceLoadContext, volatile int** streamPtr /* src: GUESS (medium) */, unsigned long long unusedArg /* src: GUESS (low) */, void** src /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */) {
     unsigned* v7 = (unsigned*)(*((char**)__readgsqword(0x58) + g_tls_index) + 0x768);
     TagScope t(v7, 0x47);
     unsigned long long saved = 0;
@@ -46,7 +46,7 @@ extern "C" unsigned int sub_141175c40(BSResourceLoadContext* resourceLoadContext
         block = (int*)r;
         if (r) {
             *(unsigned*)r = byteCount;
-            BSFixedString_ctor_b1040((void**)r + 1, a4);
+            BSFixedString_ctor_b1040((void**)r + 1, src);
         } else {
             block = nullptr;
         }

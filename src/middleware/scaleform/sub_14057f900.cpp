@@ -47,10 +47,10 @@ struct Arg12 {
 };
 }
 
-extern "C" unsigned long long sub_14057f900(Struct_14057f900_a1* menu /* src: GUESS (medium) */, int a2, Struct_14057f900_a3* object /* src: GUESS (low) */) {
-    unsigned long long result = MarketplaceDataProducer_HandleCommand(menu->unk50, a2, (char*)object);
+extern "C" unsigned long long sub_14057f900(Struct_14057f900_a1* menu /* src: GUESS (medium) */, int command /* src: GUESS (medium) */, Struct_14057f900_a3* object /* src: GUESS (low) */) {
+    unsigned long long result = MarketplaceDataProducer_HandleCommand(menu->unk50, command, (char*)object);
     if (!(unsigned char)result) {
-        int fromCommand = a2 - 0x16;
+        int fromCommand = command - 0x16;
         if (fromCommand == 0) {
             if (!((Struct_14057f900_DAT_1431a5690*)ControlMap_pInstance)->unk128)
                 ControlMap_SetTextEntryMode(ControlMap_pInstance, true);

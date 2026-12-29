@@ -46,7 +46,7 @@ extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" const char* TESForm_GetFullName(TESForm* form);  // 1401e8460
 extern "C" void InventoryEntryData_dtor(Owner* self);  // 140228110
 extern "C" bool InventoryEntryData_HasExtra(char* self, unsigned char x);  // 1402286c0
-extern "C" unsigned int ItemChange_GetSoulLevel(void** a1);  // 140228b40
+extern "C" unsigned int ItemChange_GetSoulLevel(void** self);  // 140228b40
 extern "C" char ItemChange_GetWorn(char* self);  // 140228d30
 extern "C" unsigned int InventoryEntryData_GetCountDelta(char* a);  // 140228e80
 extern "C" const char* TESSoulGem_GetSoulLevelName(unsigned int a1);  // 14028ef00

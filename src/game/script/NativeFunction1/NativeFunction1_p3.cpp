@@ -15,7 +15,7 @@ struct Variant {
     ~Variant();
 };
 
-extern "C" unsigned long long* BSScript_TypeTraits_SpellItem_CreateVarFromValue(unsigned long long* a1, Opaque_140a09810_key* a2, void* a3);
+extern "C" unsigned long long* BSScript_TypeTraits_SpellItem_CreateVarFromValue(unsigned long long* result, Opaque_140a09810_key* a2, void* a3);
 extern "C" long long BSScript_TypeTraits_Actor_ExtractFromVariable(unsigned* self);  // 140a0d920
 extern "C" void BSScript_Variable_Cleanup(Variant* v);  // 141491a00
 extern "C" void BSScript_Variable_Assign(unsigned long long* dst, unsigned long long* src);  // 141491b00

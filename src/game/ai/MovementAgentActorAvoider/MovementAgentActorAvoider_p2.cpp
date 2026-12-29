@@ -31,7 +31,7 @@ extern "C" void __cdecl EmptyFunction_aa810(void*);  // 1407aa810
 struct IAllocatorFunctor_14121ea00;
 struct ScrapArray_14121ea00;
 extern "C" float IMovementState_DenormalizeSpeed(void** obj, float scale);  // 1411d6ac0
-extern "C" bool MovementAgentActorAvoider_IsActorOverlappingPath(MovementAgentActorAvoider* a1, float* a2);  // 14121ef10
+extern "C" bool MovementAgentActorAvoider_IsActorOverlappingPath(MovementAgentActorAvoider* self, float* point);  // 14121ef10
 extern "C" bool FindAvoidInfoByNumericID(char* a, unsigned int b);  // 14121f030
 extern "C" void sub_14121f300(void* arr, unsigned int idx, unsigned int count, const void* src);
 extern "C" void BSTArray_CopyTo_1f5c0(void* a, void* b);  // 14121f5c0

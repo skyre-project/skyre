@@ -6,6 +6,6 @@
 // The callee takes the second argument in rdx. It is declared here with the full 64-bit register so that rdx is forwarded unchanged, as the tail jump does.
 extern "C" void* GASPrototype_GASGlowFilterObject_GASEnvironment_delete(void* self /* src: GUESS (high) */, unsigned long long a2 /* src: GUESS (high) (raw rdx, forwarded unchanged) */);  // 140de0620
 
-extern "C" void* sub_140de05d8(void* self /* src: GUESS (high) */, unsigned long long a2 /* src: GUESS (high) (raw rdx, forwarded unchanged) */) {
-    return GASPrototype_GASGlowFilterObject_GASEnvironment_delete(static_cast<char*>(self) - 0x20, a2);
+extern "C" void* sub_140de05d8(void* self /* src: GUESS (high) */, unsigned long long flags /* src: GUESS (high) (raw rdx, forwarded unchanged) */) {
+    return GASPrototype_GASGlowFilterObject_GASEnvironment_delete(static_cast<char*>(self) - 0x20, flags);
 }

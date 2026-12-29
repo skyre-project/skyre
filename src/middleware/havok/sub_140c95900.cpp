@@ -49,7 +49,7 @@ struct Struct_140c95900_a1 {
 static_assert(sizeof(Struct_140c95900_a1) == 0x10, "Struct_140c95900_a1 layout");
 }
 
-extern "C" int hkpGskCache_init(void* a1, void* a2, void* a3, void* a4);  // 140c95760
+extern "C" int hkpGskCache_init(void* self, void* shapeA, void* shapeB, void* bToA);  // 140c95760
 extern "C" __m128 DAT_1419e6b60;
 
 namespace {
@@ -60,18 +60,18 @@ struct Out {
 };
 }
 
-extern "C" int sub_140c95900(Struct_140c95900_a1_2* a1, long long* a2, __m128* a3, __m128* a4) {
-    if (*((char*)((Struct_140c95900_a3*)a3)->unk2B))
-        return hkpGskCache_init(a1, a2, a3, a4);
+extern "C" int sub_140c95900(Struct_140c95900_a1_2* a1, long long* shapeA /* src: GUESS (medium) */, __m128* shapeB /* src: GUESS (medium) */, __m128* bToA /* src: GUESS (medium) */) {
+    if (*((char*)((Struct_140c95900_a3*)shapeB)->unk2B))
+        return hkpGskCache_init(a1, shapeA, shapeB, bToA);
 
     *(unsigned int*)a1->unk02 = 0x10000;
     (((Struct_140c95900_a1_3*)a1)->unk06) = 2;
-    __m128 m0 = a4[0];
-    __m128 m1 = a4[1];
-    __m128 m2 = a4[2];
-    __m128 m3 = a4[3];
+    __m128 m0 = bToA[0];
+    __m128 m1 = bToA[1];
+    __m128 m2 = bToA[2];
+    __m128 m3 = bToA[3];
     __m128 pts[3];
-    __m128* src = a3 + 5;
+    __m128* src = shapeB + 5;
     for (int i = 2; i >= 0; --i) {
         __m128 p = *src;
         pts[i] = _mm_add_ps(
@@ -86,18 +86,18 @@ extern "C" int sub_140c95900(Struct_140c95900_a1_2* a1, long long* a2, __m128* a
         _mm_mul_ps(_mm_shuffle_ps(d2, d2, 0xD2), _mm_shuffle_ps(d1, d1, 0xC9)),
         _mm_mul_ps(_mm_shuffle_ps(d2, d2, 0xC9), _mm_shuffle_ps(d1, d1, 0xD2)));
     __m128 ref;
-    (*(void (**)(long long*, char*, int, __m128*))(*a2 + 0x78))(a2, (char*)a1->unk02, 1, &ref);
+    (*(void (**)(long long*, char*, int, __m128*))(*shapeA + 0x78))(shapeA, (char*)a1->unk02, 1, &ref);
     __m128 t = _mm_mul_ps(_mm_sub_ps(ref, pts[0]), n);
     float s = _mm_cvtss_f32(_mm_shuffle_ps(t, t, 0x55)) + _mm_cvtss_f32(t);
     __m128 z = _mm_shuffle_ps(t, t, 0xAA);
     s = _mm_cvtss_f32(z) + s;
     n = _mm_xor_ps(_mm_and_ps(_mm_shuffle_ps(_mm_set_ss(s), _mm_set_ss(s), 0), kMask_AllS_copy4), n);
     Out out;
-    (*(void (**)(long long*, __m128*, Out*))(*a2 + 0x70))(a2, &n, &out);
+    (*(void (**)(long long*, __m128*, Out*))(*shapeA + 0x70))(shapeA, &n, &out);
 
     (*(short*)a1) = out.s;
     (((Struct_140c95900_a1_3*)a1)->unk08) = 0x301;
-    int result = (*(int (**)(long long*))(*a2 + 0x58))(a2);
+    int result = (*(int (**)(long long*))(*shapeA + 0x58))(shapeA);
     int v20 = 0xF;
     (((Struct_140c95900_a1_3*)a1)->unk0B) = 0;
     if (result <= 3)

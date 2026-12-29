@@ -45,13 +45,13 @@ extern "C" float hkDataArray_Value_asReal(char* v);  // 140c5aff0: value as floa
 extern "C" __m128* hkDataArray_Value_asVec(char* v, int count);  // 140c5b0b0: value as float[count]
 extern "C" char* hkDataArray_Value_asObject(char* v, char* out);  // 140c5b010: value as data object (out = handle)
 extern "C" void hkRefPtr_Release(char* obj);  // 140c5aa10: data object handle dtor
-extern "C" hkClass* hkDataObjectToNative_getMemberClassAndCheck(void* a1, char* member, char* obj);  // 140cbd1f0: native class of the object
+extern "C" hkClass* hkDataObjectToNative_getMemberClassAndCheck(void* self, char* member, char* obj);  // 140cbd1f0: native class of the object
 extern "C" int hkClass_getObjectSize(void* klass);  // 140ab1cb0: hkClass::getObjectSize
 extern "C" void hkString_memSet(void* dst, int value, unsigned n);  // 140aa5f90: memset
-extern "C" int hkDataObjectToNative_fillNativeMembers(void* a1, char* dst, char* obj, void* a4);  // 140cbaa00
-extern "C" unsigned char hkDataObjectToNative_addPointerPatch(void* a1, void* obj, void* dst, int flag);  // 140cbdb30
-extern "C" unsigned char hkDataObjectToNative_addPointerPatch_ToArray(void* a1, void* obj, void* dst, int flag);  // 140cbdbd0
-extern "C" int CopyValueToNative(void* a1, char* dst, int type, char* value, void* x, int flag, void* a7);  // 140cbd300
+extern "C" int hkDataObjectToNative_fillNativeMembers(void* a1, char* dst, char* obj, void* pending);  // 140cbaa00
+extern "C" unsigned char hkDataObjectToNative_addPointerPatch(void* self, void* obj, void* dst, int flag);  // 140cbdb30
+extern "C" unsigned char hkDataObjectToNative_addPointerPatch_ToArray(void* self, void* obj, void* dst, int flag);  // 140cbdbd0
+extern "C" int CopyValueToNative(void* self, char* dst, int type, char* value, void* x, int flag, void* pending);  // 140cbd300
 
 namespace {
 struct alignas(8) ValueBuf {
@@ -65,7 +65,8 @@ struct alignas(8) ObjBuf {
 struct Opaque_140cbc460_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_140cbc460_arr;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_140cbc460_a5;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" int sub_140cbc460(Opaque_140cbc460_a1* a1, unsigned short* rel, Struct_140cbaa00* member, Opaque_140cbc460_arr* arr, Opaque_140cbc460_a5* a5, char** cursor) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" int sub_140cbc460(Opaque_140cbc460_a1* a1, unsigned short* rel, Struct_140cbaa00* member, Opaque_140cbc460_arr* arr, Opaque_140cbc460_a5* pending /* src: GUESS (medium) */, char** cursor) {
     int status = 0;  // retail [rbp-0x3d]
     int err = 0;  // retail edi (loop break test of the nested-array loops)
     unsigned short count;
@@ -216,7 +217,7 @@ extern "C" int sub_140cbc460(Opaque_140cbc460_a1* a1, unsigned short* rel, Struc
         for (int i = 0; i < hkDataArray_getSize(arr); ++i) {
             char* v = hkDataArray_at_const(arr, vb.b, i);
             hkDataArray_Value_asObject(v, ob.b);
-            hkDataObjectToNative_addPointerPatch(a5, ob.b, (char*)&((Struct_140cbc460_cursor_el*)(*cursor))[i], flag);
+            hkDataObjectToNative_addPointerPatch(pending, ob.b, (char*)&((Struct_140cbc460_cursor_el*)(*cursor))[i], flag);
             hkRefPtr_Release(ob.b);
         }
         count = n;
@@ -230,7 +231,7 @@ extern "C" int sub_140cbc460(Opaque_140cbc460_a1* a1, unsigned short* rel, Struc
         for (int i = 0; i < hkDataArray_getSize(arr); ++i) {
             char* v = hkDataArray_at_const(arr, vb.b, i);
             hkDataArray_Value_asObject(v, ob.b);
-            hkDataObjectToNative_addPointerPatch_ToArray(a5, ob.b, (char*)&((Struct_hkLifoAllocator_cur_el*)(*cursor))[i], flag);
+            hkDataObjectToNative_addPointerPatch_ToArray(pending, ob.b, (char*)&((Struct_hkLifoAllocator_cur_el*)(*cursor))[i], flag);
             hkRefPtr_Release(ob.b);
         }
         count = n;
@@ -240,8 +241,8 @@ extern "C" int sub_140cbc460(Opaque_140cbc460_a1* a1, unsigned short* rel, Struc
     case 0x19: {  // embedded structs
         ValueBuf vb0;
         ObjBuf ob0;
-        char* v0 = hkDataArray_at_const(arr, vb0.b, 0);
-        char* o0 = hkDataArray_Value_asObject(v0, ob0.b);
+        char* element = hkDataArray_at_const(arr, vb0.b, 0);
+        char* o0 = hkDataArray_Value_asObject(element, ob0.b);
         hkClass* klass = hkDataObjectToNative_getMemberClassAndCheck(a1, (char*)member, o0);
         hkRefPtr_Release(ob0.b);
         if (!klass)
@@ -258,7 +259,7 @@ extern "C" int sub_140cbc460(Opaque_140cbc460_a1* a1, unsigned short* rel, Struc
                 char* dst = *cursor + (int)(hkClass_getObjectSize(klass) * i);
                 char* v = hkDataArray_at_const(arr, vb.b, i);
                 char* o = hkDataArray_Value_asObject(v, ob.b);
-                status = hkDataObjectToNative_fillNativeMembers(a1, dst, o, a5);
+                status = hkDataObjectToNative_fillNativeMembers(a1, dst, o, pending);
                 err = status;
                 hkRefPtr_Release(ob.b);
                 ++i;
@@ -282,7 +283,7 @@ extern "C" int sub_140cbc460(Opaque_140cbc460_a1* a1, unsigned short* rel, Struc
                     const int t = member->unk19;
                     char* dst = *cursor + off;
                     char* v = hkDataArray_at_const(arr, vb.b, i);
-                    status = CopyValueToNative(a1, dst, t, v, 0, flag, a5);
+                    status = CopyValueToNative(a1, dst, t, v, 0, flag, pending);
                     off += 8;
                     ++i;
                 } while (i < hkDataArray_getSize(arr));
@@ -300,7 +301,7 @@ extern "C" int sub_140cbc460(Opaque_140cbc460_a1* a1, unsigned short* rel, Struc
                 const int t = member->unk19;
                 char* dst = *cursor + off;
                 char* v = hkDataArray_at_const(arr, vb.b, i);
-                status = CopyValueToNative(a1, dst, t, v, 0, flag, a5);
+                status = CopyValueToNative(a1, dst, t, v, 0, flag, pending);
                 ++i;
                 err = status;
                 off += 8;

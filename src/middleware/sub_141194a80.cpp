@@ -19,10 +19,10 @@ static_assert(sizeof(Struct_141194a80_g) == 0x890, "Struct_141194a80_g layout");
 extern "C" void* DAT_14333fdf0;
 extern "C" __declspec(dllimport) void EnterCriticalSection(LPCRITICAL_SECTION);
 extern "C" __declspec(dllimport) void LeaveCriticalSection(LPCRITICAL_SECTION);
-extern "C" Struct_141194860* GHeapAllocEngine_allocSegment(Struct_141193720* a1, unsigned int a2, unsigned long long a3, unsigned long long, unsigned long long a5, void* a6);
-extern "C" void GHeapAllocBitSet2_InitSegment(void* a1, void* a2);  // 1411a65c0
+extern "C" Struct_141194860* GHeapAllocEngine_allocSegment(Struct_141193720* self, unsigned int type, unsigned long long dataSize, unsigned long long, unsigned long long bookkeepingSize, void* canRetry);
+extern "C" void GHeapAllocBitSet2_InitSegment(void* alloc, void* seg);  // 1411a65c0
 
-extern "C" GHeapSegment* sub_141194a80(Struct_141193720* self, unsigned long long a2, unsigned long long a3, unsigned long long a4, void* limHandlerOK) {
+extern "C" GHeapSegment* sub_141194a80(Struct_141193720* self, unsigned long long size /* src: GUESS (medium) */, unsigned long long a3, unsigned long long granularity /* src: GUESS (low) */, void* limHandlerOK) {
     Struct_141194a80_g* g = (Struct_141194a80_g*)Scaleform_HeapPT_GlobalRoot;
     EnterCriticalSection((LPCRITICAL_SECTION)&g->unk888);
     unsigned long long copy = self->unk20 + 1;
@@ -31,8 +31,8 @@ extern "C" GHeapSegment* sub_141194a80(Struct_141193720* self, unsigned long lon
     unsigned long long doubledAlign = copy;
     if (copy > 0x1000)
         doubledAlign = 2 * copy;
-    unsigned long long y = ((~(copy - 1)) & (doubledAlign + a2 - 1)) + a4 - 1;
-    unsigned long long alignedSize = y - (y % a4);
+    unsigned long long y = ((~(copy - 1)) & (doubledAlign + size - 1)) + granularity - 1;
+    unsigned long long alignedSize = y - (y % granularity);
     unsigned long long sh = self->unk28;
     unsigned long long sz = ((((alignedSize + (1ULL << sh) - 1) >> sh) + 0xF) >> 4) << 2;
     Struct_141194860* r = GHeapAllocEngine_allocSegment(self, 0xA, alignedSize, 0x1000u, sz, limHandlerOK);

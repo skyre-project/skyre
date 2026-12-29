@@ -21,7 +21,7 @@ static_assert(sizeof(Struct_141484440_a1) == 0x10B0, "Struct_141484440_a1 layout
 }
 
 extern "C" void bnet_JobQueueSet_Push_dd9e0(char** self, long long* rec);  // 1412dd9e0
-extern "C" long long bnet_AsyncOperationProxy_IsPending(char* a1);  // 1412ed8d0
+extern "C" long long bnet_AsyncOperationProxy_IsPending(char* self);  // 1412ed8d0
 
 namespace {
 struct CallbackPair {

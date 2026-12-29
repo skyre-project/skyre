@@ -87,11 +87,11 @@ struct TagGuard {
     ~TagGuard() { *p = old; }
 };
 }
-extern "C" long long bhkWorldObject_SaveBinary(bhkWorldObject* a1, NiStream* a2);  // 141047980
+extern "C" long long bhkWorldObject_SaveBinary(bhkWorldObject* self, NiStream* stream);  // 141047980
 struct MemoryManager;
 extern "C" __m128 DAT_1419ba670;
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
-extern "C" unsigned long long bhkWorldObject_GetCollisionFilterInfo(bhkRefObject* a1, char* a2);  // 1410484b0
+extern "C" unsigned long long bhkWorldObject_GetCollisionFilterInfo(bhkRefObject* self, char* out);  // 1410484b0
 extern "C" void bhkWorld_LockForRead(char* a);  // 14104fca0
 extern "C" void bhkWorld_UnlockForRead(char* a);  // 14104fcc0
 namespace {

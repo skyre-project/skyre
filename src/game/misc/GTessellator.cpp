@@ -12,7 +12,7 @@ struct Struct_140e8ea00_self {
 };
 static_assert(sizeof(Struct_140e8ea00_self) == 0x2E0, "Struct_140e8ea00_self layout");
 }
-extern "C" void* GArrayPagedBase_allocatePage_8f220(void* a1, unsigned long long a2);
+extern "C" void* GArrayPagedBase_allocatePage_8f220(void* arr, unsigned long long page);
 // 140e8f220
 namespace {
 

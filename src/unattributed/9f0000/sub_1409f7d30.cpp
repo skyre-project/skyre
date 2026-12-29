@@ -8,7 +8,7 @@
 
 extern "C" void BSRecursiveLock_Lock(void* lock, unsigned int spins);  // 1401b4d80: BSRecursiveLock::Lock
 extern "C" void BSTArray_Push_d3bc0(void* self, void* val);  // 1402d3bc0: BSTArray_Push
-extern "C" void BSTArrayBase_RemoveRange_f65f0(BSTEventSource* a1, int a2, unsigned int a3);  // 1409f65f0: BSTArrayBase::RemoveRange
+extern "C" void BSTArrayBase_RemoveRange_f65f0(BSTEventSource* container, int dstIdx, unsigned int removeCount);  // 1409f65f0: BSTArrayBase::RemoveRange
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980: ArrayBase::MoveElements
 
 namespace {

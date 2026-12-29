@@ -2,7 +2,7 @@
 // sub_14138ee20: copies a range [first, last) of 0x130-byte records into dst
 #include <stdint.h>
 
-extern "C" __int64* bnet_SmallVector_assign(__int64* a1, __int64* a2);  // 1413916e0
+extern "C" __int64* bnet_SmallVector_assign(__int64* self, __int64* other);  // 1413916e0
 
 namespace {
 struct Elem130 {

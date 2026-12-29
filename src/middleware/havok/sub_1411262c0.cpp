@@ -80,7 +80,7 @@ extern "C" void* DAT_14333ae70;
 extern "C" void* vtbl_141a987e8[];
 extern "C" char DAT_1419c09c0[];
 extern "C" void hkpFixedBufferRayHitCollector_addRayHitImplementation(void*, void*, void*);  // 14115ba30
-extern "C" unsigned int hkJobQueue_finishJobAndGetNextJob(void* lpCriticalSection, unsigned char* a2, void* a3, int a4);  // 140bf9980
+extern "C" unsigned int hkJobQueue_finishJobAndGetNextJob(void* lpCriticalSection, unsigned char* oldJob, void* jobOut, int waitStatus);  // 140bf9980
 
 namespace {
 

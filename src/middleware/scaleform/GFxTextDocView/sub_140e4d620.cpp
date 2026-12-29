@@ -12,7 +12,7 @@ static_assert(sizeof(Struct_140e4d620_list) == 0x10, "Struct_140e4d620_list layo
 }
 extern "C" int GFxTextLineBuffer_GetVScrollOffsetInTwips(void* p);  // 140e332c0
 extern "C" void Scaleform_Render_Text_LineBuffer_FindLineAtYOffset(void* p, void* out, float f);  // 140e32ce0
-extern "C" void Scaleform_Render_Text_DocView_Format(GFxTextDocView* param_1);  // 140e4b740
+extern "C" void Scaleform_Render_Text_DocView_Format(GFxTextDocView* self);  // 140e4b740
 
 namespace {
 struct Out {

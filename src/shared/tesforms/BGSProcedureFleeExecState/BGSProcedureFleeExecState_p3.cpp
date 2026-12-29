@@ -44,7 +44,7 @@ extern "C" void TESObjectREFR_GetTeleport(char* a);
 extern "C" unsigned char Actor_HasObjects(Actor* self, TESKey* key, unsigned reqCount, unsigned flagsB, unsigned slot, Opaque_14068be80_extra* extra);
 extern "C" void Pathing_MakePathingLocation_d71a0(void* self, void* out, Actor* key);
 extern "C" void Pathing_MakePathingLocation_d7630(void* self, void* out, void* key);
-extern "C" bool BSPathing_CanCreatePath(long long a1, float* a2, float* a3, long long a4);
+extern "C" bool BSPathing_CanCreatePath(long long self, float* a2, float* a3, long long a4);
 extern "C" void BSPathingLocation_dtor_b6ab0(void* p);
 extern "C" void ResolveHandleToBaseRef(void* self, void* v);
 extern "C" char* DAT_1431df298;
@@ -105,7 +105,7 @@ struct Struct_14046b300_self {
 };
 static_assert(sizeof(Struct_14046b300_self) == 0x70, "Struct_14046b300_self layout");
 }
-extern "C" unsigned* CreateRefHandle(unsigned* param_1, TESObjectREFR* param_2);
+extern "C" unsigned* CreateRefHandle(unsigned* outHandle, TESObjectREFR* refr);
 extern "C" void TESDataHandler_EnumReferencesCloseToPoint(
     void* a1,
     void* a2,

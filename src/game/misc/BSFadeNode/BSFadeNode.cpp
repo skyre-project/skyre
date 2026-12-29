@@ -147,9 +147,9 @@ struct Obj_1414e5a60;
 }
 extern "C" void NiNode_AttachChild(char* self, Obj_1414e5a60* child, bool firstAvail);  // 140ee1b00
 extern "C" void NiObjectNET_SetName(char* a, void* b);  // 140eeac80
-extern "C" void NiObjectNET_MoveExtraDataFrom(char* a1, char* a2);  // 140eeb980
-extern "C" void NiTimeController_SetTarget(char* a1, char* a2);  // 140ef8370
-extern "C" long long sub_141007a20(void* a1, char a2);
+extern "C" void NiObjectNET_MoveExtraDataFrom(char* self, char* src);  // 140eeb980
+extern "C" void NiTimeController_SetTarget(char* self, char* target);  // 140ef8370
+extern "C" long long sub_141007a20(void* self, char value);
 extern "C" void dtor_140ee19f0(void* self) noexcept;
 extern "C" char DAT_14331d800[];
 extern "C" char DAT_14331d828[];

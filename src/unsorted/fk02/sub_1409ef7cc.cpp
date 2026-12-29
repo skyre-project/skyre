@@ -2,7 +2,7 @@
 // sub_1409ef7cc: adjustor thunk (-0x190) to sub_1409f0d90
 #include "types/SkyrimVM.h"
 struct SkyrimVM;
-extern "C" SkyrimVM* SkyrimVM_dtor_f0d90(void* a1, char a2);  // 1409f0d90
+extern "C" SkyrimVM* SkyrimVM_dtor_f0d90(void* self, char deleteFlags);  // 1409f0d90
 
 extern "C" SkyrimVM* sub_1409ef7cc(void* self, char flags) {
     return SkyrimVM_dtor_f0d90(static_cast<char*>(self) - 0x190, flags);

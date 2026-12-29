@@ -21,7 +21,7 @@ struct Opaque_140611c50_srcFunc;
 extern "C" __declspec(dllimport) void* SteamInternal_ContextInit(void*);
 
 extern "C" int FormatString_27190(void* a, const char* fmt, ...);  // 140127190: FormatString
-extern "C" void sub_1406120c0(void* a1, void* a2);  // TransferOwnedPointer
+extern "C" void sub_1406120c0(void* dst, void* src);  // TransferOwnedPointer
 extern "C" void* GetGlobal_74ef0();  // 141274ef0
 extern "C" unsigned int Return0x1AA7AC();  // 141274f30
 

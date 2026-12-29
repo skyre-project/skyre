@@ -18,16 +18,16 @@ extern "C" void* bnet_Mods_CollectionInfo_dtor(char* self);  // 14134e120
 extern "C" char DAT_143356368[];
 extern "C" void* DAT_143356370;
 
-extern "C" void* sub_14134d780(Struct_14134d780_a1* a1) {
+extern "C" void* sub_14134d780(Struct_14134d780_a1* collection /* src: GUESS (low) */) {
     void* result = 0;
-    if (a1) {
-        bnet_Mods_MediaList_clear((char*)&a1->unk1478);
-        bnet_AccountRecord_dtor((char*)&a1->unkED0);
-        result = bnet_Mods_CollectionInfo_dtor((char*)a1);
+    if (collection) {
+        bnet_Mods_MediaList_clear((char*)&collection->unk1478);
+        bnet_AccountRecord_dtor((char*)&collection->unkED0);
+        result = bnet_Mods_CollectionInfo_dtor((char*)collection);
         if (*(unsigned long long*)g_bnet_ModDetails_dtor_pItem) {
             result = g_bnet_ModDetails_dtor_ptr;
             if (result)
-                return ((void* (*)(char*))result)((char*)a1);
+                return ((void* (*)(char*))result)((char*)collection);
         }
     }
     return result;

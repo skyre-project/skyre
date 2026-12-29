@@ -68,8 +68,8 @@ struct Struct_140d6aeb0_dst {
 static_assert(sizeof(Struct_140d6aeb0_dst) == 0x38, "Struct_140d6aeb0_dst layout");
 }
 
-extern "C" void GArrayData_GASArraySortFunctor_Resize(long long* a1, void* a2, unsigned long long a3);  // 140d6d750
-extern "C" void GASFunctionRefBase_Assign(long long* p1, long long* p2);  // 140d16820
+extern "C" void GArrayData_GASArraySortFunctor_Resize(long long* self, void* heapOwner, unsigned long long size);  // 140d6d750
+extern "C" void GASFunctionRefBase_Assign(long long* p1, long long* other);  // 140d16820
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 
 namespace {
@@ -88,20 +88,20 @@ struct TempItem {
 
 extern "C" long long* sub_140d6aeb0(
     Struct_140d6aeb0_a1* a1,
-    long long a2,
+    long long arrayInterface /* src: GUESS (low) */,
     long long a3,
-    Struct_140d6aeb0_a4* a4,
-    long long a5,
-    long long a6) {
-    a1->unk00 = a2;
+    Struct_140d6aeb0_a4* options /* src: GUESS (low) */,
+    long long environment /* src: GUESS (low) */,
+    long long log /* src: GUESS (low) */) {
+    a1->unk00 = arrayInterface;
     a1->unk08 = a3;
-    a1->unk10 = a5;
-    a1->unk18 = a6;
+    a1->unk10 = environment;
+    a1->unk18 = log;
     a1->unk20 = 0;
     a1->unk28 = 0;
     a1->unk30 = 0;
 
-    unsigned long long count = a4->unk08;
+    unsigned long long count = options->unk08;
     unsigned long long oldSize = a1->unk28;
     GArrayData_GASArraySortFunctor_Resize(&a1->unk20, &a1->unk20, count);
 
@@ -124,18 +124,18 @@ extern "C" long long* sub_140d6aeb0(
         unsigned long long idx = 0;
         do {
             Struct_140d6aeb0_dst* dst = &((Struct_140d6aeb0_dst*)a1->unk20)[idx];
-            int val = ((int*)a4->unk00)[idx];
+            int val = ((int*)options->unk00)[idx];
 
             TempItem tmp;
             tmp.f8 = val;
-            tmp.f0 = a2;
+            tmp.f0 = arrayInterface;
             tmp.flags = 0;
             tmp.p10 = nullptr;
             tmp.p18 = nullptr;
-            tmp.f28 = a5;
-            tmp.f30 = a6;
+            tmp.f28 = environment;
+            tmp.f30 = log;
 
-            dst->unk00 = a2;
+            dst->unk00 = arrayInterface;
             dst->unk08 = tmp.f8;
             GASFunctionRefBase_Assign(&dst->unk10, (long long*)&tmp.p10);
             dst->unk28 = tmp.f28;

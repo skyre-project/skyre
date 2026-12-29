@@ -16,17 +16,17 @@ extern "C" long long bnet_Catalog_BundlePreview_dtor(void* self);  // 1412a1d30
 extern "C" void* DAT_143356368;
 extern "C" void (*DAT_143356370)(void*);
 
-extern "C" long long sub_1412a20d0(Struct_1412a20d0_a1* a1) {
+extern "C" long long sub_1412a20d0(Struct_1412a20d0_a1* item /* src: GUESS (medium) */) {
     try {
-        void* v2 = a1->unk5618;
+        void* v2 = item->unk5618;
         if (v2) {
             if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
                 g_bnet_ModDetails_dtor_ptr(v2);
-            a1->unk5618 = 0;
-            a1->unk5620 = 0;
-            a1->unk5628 = 0;
+            item->unk5618 = 0;
+            item->unk5620 = 0;
+            item->unk5628 = 0;
         }
-        return bnet_Catalog_BundlePreview_dtor(a1);
+        return bnet_Catalog_BundlePreview_dtor(item);
     } catch (...) {
         throw;
     }

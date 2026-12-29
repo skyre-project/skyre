@@ -49,9 +49,9 @@ static_assert(sizeof(Struct_141030d30_a5) == 0x30, "Struct_141030d30_a5 layout")
 }
 
 extern "C" void* DirectX_GetWIC(void);  // 141020aa0
-extern "C" unsigned int DirectX_ScratchImage_Initialize2D(char* a1, int a2, void* a3, void* a4, void* a5, unsigned long long a6);  // 141020e20
+extern "C" unsigned int DirectX_ScratchImage_Initialize2D(char* a1, int kind, void* a3, void* a4, void* a5, unsigned long long size);  // 141020e20
 extern "C" void DirectX_ScratchImage_Release(long long* p);  // 141021860
-extern "C" void* DirectX_ScratchImage_GetImage(void* a1, unsigned long long a2, unsigned long long a3, unsigned long long a4);  // 141021930
+extern "C" void* DirectX_ScratchImage_GetImage(void* self, unsigned long long mip, unsigned long long item, unsigned long long slice);  // 141021930
 extern "C" bool DirectX_StoreScanline(void* dst, unsigned long long dstSize, int fmt, const void* src, unsigned long long count);  // 14102e270
 extern "C" void DirectX_ConvertScanline(float (*px)[4], long long count, int fmtDst, int fmtSrc, unsigned flags);  // 141030120
 
@@ -90,7 +90,7 @@ struct ScratchImg {
 
 }  // namespace
 
-extern "C" int __fastcall sub_141030d30(Struct_141030d30_a1* imageDesc /* src: GUESS (low) */, Opaque_141030d30_a2* sourceFormat /* src: GUESS (low) */, unsigned int a3, float threshold /* src: GUESS (low) */, Struct_141030d30_a5* destination /* src: GUESS (low) */) {
+extern "C" int __fastcall sub_141030d30(Struct_141030d30_a1* imageDesc /* src: GUESS (low) */, Opaque_141030d30_a2* sourceFormat /* src: GUESS (low) */, unsigned int fmtSrc /* src: GUESS (medium) */, float threshold /* src: GUESS (low) */, Struct_141030d30_a5* destination /* src: GUESS (low) */) {
     void* fac = DirectX_GetWIC();
     if (!fac)
         return 0x80004002;
@@ -125,9 +125,9 @@ extern "C" int __fastcall sub_141030d30(Struct_141030d30_a1* imageDesc /* src: G
                         imageDesc->unk28,
                         &bmp.p);
                     if (hr >= 0) {
-                        if ((a3 & 0xF0000) != 0x10000) {
+                        if ((fmtSrc & 0xF0000) != 0x10000) {
                             dither = 8;
-                            if ((a3 & 0xF0000) != 0x20000)
+                            if ((fmtSrc & 0xF0000) != 0x20000)
                                 dither = 0;
                         }
                         hr = (*(int(__fastcall**)(void*, void*, void*, unsigned int, void*, double, int))(*(char**)conv.p + 0x40))(
@@ -157,7 +157,7 @@ extern "C" int __fastcall sub_141030d30(Struct_141030d30_a1* imageDesc /* src: G
                                                 (long long)imageDesc->unk00,
                                                 destination->unk10,
                                                 2,
-                                                a3);
+                                                fmtSrc);
                                             if (!DirectX_StoreScanline(
                                                     dPtr,
                                                     destination->unk18,

@@ -6,7 +6,7 @@
 #include "types/BGSRelationship.h"
 struct BGSAssociationType;
 struct TESNPC;
-extern "C" bool TESNPC_HasAssociationType(TESNPC* p1, BGSAssociationType* p2);  // 1403bed00
+extern "C" bool TESNPC_HasAssociationType(TESNPC* self, BGSAssociationType* target);  // 1403bed00
 
 extern "C" char sub_140a00c60(BSScript__Internal__VirtualMachine* self /* src: GUESS (low) */, unsigned int msgArg /* src: GUESS (low) */, Actor* actor /* src: GUESS (medium) */, BGSAssociationType* assocType /* src: GUESS (medium) */, Actor* otherActor /* src: GUESS (medium) */) {
     if (assocType) {

@@ -27,7 +27,7 @@ extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int res
 extern "C" MarketplaceContent* FindMarketplaceContent(void* obj);  // 1405869a0
 extern "C" void BSPlatform_ContentId_dtor(void* self);  // 14125ad10
 extern "C" long long sub_140590510(void* obj, char* a1);
-extern "C" long long MarketplaceContentCollection_UpdateAndNotify(char* a1);  // 1405884e0
+extern "C" long long MarketplaceContentCollection_UpdateAndNotify(char* entry);  // 1405884e0
 extern "C" char DAT_141b58020[];
 
 namespace {

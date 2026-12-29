@@ -76,7 +76,7 @@ struct Obj {};
 
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" void sub_140b4d550(char* a, float b);
-extern "C" char* hkpUnaryAction_ctor(char* a1, char* a2, char* a3);  // 140b500c0
+extern "C" char* hkpUnaryAction_ctor(char* self, char* a2, char* flag);  // 140b500c0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" void BSFixedString_Release(char** out);  // 140eb1100
@@ -86,7 +86,7 @@ extern "C" void bhkWorld_LockForWrite(char* a);  // 14104fce0
 extern "C" void bhkWorld_UnlockForWrite(char* a);  // 14104fd00
 extern "C" long long NiNode_FindCollisionObject(char* self);  // 141052030
 extern "C" void bhkRigidBody_AddLinkedObject(char* self, char* obj);  // 141059220
-extern "C" void bhkRigidBody_AddActConToWorld(void* a1, bhkWorld* a2);  // 141059330
+extern "C" void bhkRigidBody_AddActConToWorld(void* self, bhkWorld* a2);  // 141059330
 extern "C" void** bhkRefObject_ctor(void** self);  // 141082510
 extern "C" long long bhkSerializable_SetReferencedObject(void* self, long long v);  // 1410829c0
 

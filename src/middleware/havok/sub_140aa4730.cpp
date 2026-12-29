@@ -9,11 +9,11 @@
 
 static inline unsigned fb(float f) { return *(unsigned*)&f; }
 
-extern "C" void sub_140aa4730(unsigned* self, float* param_2) {
-    float element00 = param_2[0];
-    float element01 = param_2[1];
-    float element11 = param_2[5];
-    float element22 = param_2[10];
+extern "C" void sub_140aa4730(unsigned* self, float* rotation /* src: GUESS (medium) */) {
+    float element00 = rotation[0];
+    float element01 = rotation[1];
+    float element11 = rotation[5];
+    float element22 = rotation[10];
 
     float traceX = element00 * 1.0f + 1.0f + element11 * -1.0f + element22 * -1.0f;
     float traceY = element00 * -1.0f + 1.0f + element11 * 1.0f + element22 * -1.0f;
@@ -25,12 +25,12 @@ extern "C" void sub_140aa4730(unsigned* self, float* param_2) {
     _mm_storeu_ps(rr, _mm_rsqrt_ps(v));
     float inverseX = rr[0], inverseY = rr[1], inverseZ = rr[2], inverseW = rr[3];
 
-    float differenceX = param_2[6] - param_2[9];
-    float differenceY = param_2[8] - param_2[2];
-    float differenceZ = element01 - param_2[4];
-    float sumYZ = param_2[9] + param_2[6];
-    float sumXZ = param_2[2] + param_2[8];
-    element01 = param_2[4] + element01;
+    float differenceX = rotation[6] - rotation[9];
+    float differenceY = rotation[8] - rotation[2];
+    float differenceZ = element01 - rotation[4];
+    float sumYZ = rotation[9] + rotation[6];
+    float sumXZ = rotation[2] + rotation[8];
+    element01 = rotation[4] + element01;
 
     inverseX = (3.0f - traceX * inverseX * inverseX) * inverseX * 0.5f * 0.5f;
     inverseY = (3.0f - traceY * inverseY * inverseY) * inverseY * 0.5f * 0.5f;

@@ -43,13 +43,14 @@ struct ArrData {
 
 extern "C" char DAT_1420bce08[];
 extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
-extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* p2, unsigned long long key, unsigned long long val);  // 140aa6a60
+extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* alloc, unsigned long long key, unsigned long long val);  // 140aa6a60
 extern "C" void hkTrackerTypeTreeCache_getNamedNode(char* a, char* b);  // 140abe3c0
 extern "C" int hkMapBase_findKey(void* m, void* p);  // 140aa6700
 extern "C" void* hkMemoryTracker_findClassDefinition_c2210(hkMemoryTracker* a, void* b);  // 140ac2210
 
 typedef char* (*FnAbe)(char*, char*);
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140ac13e0(hkMemoryTracker* memoryTracker, void** clsDef, hkTrackerTypeTreeCache* typeCache, Struct_140ac13e0_a4* typeIndexMap) {
     ArrData d;
     void** curClsDef = clsDef;
@@ -64,9 +65,9 @@ extern "C" void* sub_140ac13e0(hkMemoryTracker* memoryTracker, void** clsDef, hk
         void* v11 = curClsDef[4];
         if (!v11)
             break;
-        char* v13 = ((FnAbe)hkTrackerTypeTreeCache_getNamedNode)((char*)typeCache, (char*)v11);
-        if (v13) {
-            int index = hkMapBase_findKey(typeIndexMap, v13);
+        char* key = ((FnAbe)hkTrackerTypeTreeCache_getNamedNode)((char*)typeCache, (char*)v11);
+        if (key) {
+            int index = hkMapBase_findKey(typeIndexMap, key);
             if (index <= typeIndexMap->unk0C) {
                 long long entryOffset = 2 * (long long)index;
                 int innerIndex = 0;
@@ -89,7 +90,7 @@ extern "C" void* sub_140ac13e0(hkMemoryTracker* memoryTracker, void** clsDef, hk
                 hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, &d, 8);
                 count = d.count;
             }
-            d.data[count] = v13;
+            d.data[count] = key;
             ++d.count;
         }
         result = (Struct_140ac13e0_result_el*)hkMemoryTracker_findClassDefinition_c2210(memoryTracker, v11);

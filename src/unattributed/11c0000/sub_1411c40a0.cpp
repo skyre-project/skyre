@@ -32,7 +32,7 @@ extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* functor,
 extern "C" unsigned char BSTArrayBase_SetAllocSize(void* minp, void* functor, unsigned int cur, unsigned int req, int extra);  // 140ce0c10
 extern "C" bool BSScrapArrayAllocator_Allocate(void* a, int count, int elemSize);  // 140ce1010
 extern "C" bool BSScrapArrayAllocator_Reallocate(void* a, unsigned int minCap, unsigned int n1, unsigned int gap, unsigned int n2, unsigned int elemSize);  // 140ce10a0: BSScrapArray::Grow
-extern "C" void ReleaseRefCountedRange_c6f70(void* param_1, unsigned int param_2, unsigned int param_3);  // 1411c6f70
+extern "C" void ReleaseRefCountedRange_c6f70(void* param_1, unsigned int start, unsigned int count);  // 1411c6f70
 
 namespace {
 struct Arr {

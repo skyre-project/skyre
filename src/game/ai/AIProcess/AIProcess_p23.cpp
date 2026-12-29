@@ -279,44 +279,44 @@ extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" TESForm* BGSDefaultObjectManager_GetDefaultObject(int index);  // 140154440
 extern "C" void* ExtraDataList_GetInventoryChanges(void* self);  // 140164c20
-extern "C" uint32_t* BSPointerHandleManager_GetHandle(uint32_t* a1, TESObjectREFR* a2);  // 14017e4b0
-extern "C" unsigned* CreateRefHandle(unsigned* param_1, TESObjectREFR* param_2);  // 14017e640
+extern "C" uint32_t* BSPointerHandleManager_GetHandle(uint32_t* outHandle, TESObjectREFR* ref);  // 14017e4b0
+extern "C" unsigned* CreateRefHandle(unsigned* outHandle, TESObjectREFR* refr);  // 14017e640
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
 extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
 extern "C" void** BSAutoLock_BSSpinLock_ctor(void** guard, volatile unsigned long* lock);  // 140199fa0
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" void ActionInput_dtor_f3900(ActionInput* self);  // 1401f3900
-extern "C" void* ActionInput_ctor(void* self, int a2, Actor* a3, BGSKeyword* a4, char* a5);  // 1401f3a20
+extern "C" void* ActionInput_ctor(void* self, int a2, Actor* refA, BGSKeyword* a4, char* refB);  // 1401f3a20
 extern "C" void InventoryEntryData_SetCountDelta(char* a, unsigned int b);  // 14022a560
-extern "C" long long* InventoryChanges_GetWornItem(long long* param_1, int param_2, char param_3, char param_4, char param_5);  // 140236bb0
+extern "C" long long* InventoryChanges_GetWornItem(long long* self, int selector, char param_3, char param_4, char param_5);  // 140236bb0
 extern "C" Obj* ActionOutput_ctor(Obj* self);  // 14023fea0
 extern "C" void BSResource_EntryRelease(char* entry);  // 140246fe0
 extern "C" void BGSAttackDataMap_Find_AttackDataMap(char* a, __int64 aw2, __int64 aw3);  // 14044ab10
 extern "C" void* GetEmptyUserEvent(void);  // 140545380
-extern "C" void ActiveEffect_LoadActiveEffectList(BGSLoadGameBuffer* a1, ListNode* a2);  // 1405bc3e0
+extern "C" void ActiveEffect_LoadActiveEffectList(BGSLoadGameBuffer* self, ListNode* effectList);  // 1405bc3e0
 extern "C" char* DialogueItem_ctor(char* a);  // 1405ec460
 extern "C" void DialogueItem_dtor(char* self);  // 1405ec640
-extern "C" TESObjectREFR* DialogueItem_LoadGame(TargetObj* a1, BGSLoadGameBuffer* a2);  // 1405ecb90
+extern "C" TESObjectREFR* DialogueItem_LoadGame(TargetObj* self, BGSLoadGameBuffer* stream);  // 1405ecb90
 extern "C" void BGSSaveLoadGame_QueueSubBuffer(char* a, __int64 aw2, __int64 aw3, __int64 aw4);  // 140617dd0
 extern "C" Actor* BGSLoadFormData_GetActor(char* s);  // 140637520
-extern "C" void ActorPackage_LoadGame(char* a1, BGSLoadGameBuffer* a2);  // 1406e08a0
+extern "C" void ActorPackage_LoadGame(char* self, BGSLoadGameBuffer* loadBuffer);  // 1406e08a0
 extern "C" void AIProcess_SetEquippedItem(char* self, TESForm* a, BGSEquipSlot* b);  // 1406eb1a0
 extern "C" bool BSTArray_BSTTuple_BSTArrayHeapAllocator_SetSize(void** self, unsigned int newSize);  // 14071fb50
-extern "C" unsigned int AIProcess_SetCurrentWeapon(long long param_1, long long* param_2, bool param_3, Obj* param_4);  // 140720740
+extern "C" unsigned int AIProcess_SetCurrentWeapon(long long self, long long* weaponEntry, bool isLeftHand, Obj* param_4);  // 140720740
 extern "C" bool AIProcess_SetCurrentAmmo(char* self, void* rec);  // 140720cd0
 extern "C" void sub_14072bae0(char* a, char* b, char* c);
-extern "C" void MiddleHighUtil_ClearAnimationSets(char* a1);  // 1407338f0
+extern "C" void MiddleHighUtil_ClearAnimationSets(char* self);  // 1407338f0
 extern "C" void MiddleHighUtil_LoadQueuedItems(void** a1, int a2, BGSLoadGameBuffer* a3);  // 1407340e0
 extern "C" void AITimer_LoadGame(float* self, BGSLoadGameBuffer* stream);  // 140736f20
-extern "C" void AITimeStamp_LoadGame(float* a1, BGSLoadGameBuffer* a2);  // 140736ff0
-extern "C" void* CachedValues_ctor(void* a1);  // 140738640
-extern "C" long long CachedValues_LoadGame(char* a1, BGSLoadGameBuffer* a2);  // 140738a90
+extern "C" void AITimeStamp_LoadGame(float* self, BGSLoadGameBuffer* apLoadGameBuffer);  // 140736ff0
+extern "C" void* CachedValues_ctor(void* self);  // 140738640
+extern "C" long long CachedValues_LoadGame(char* self, BGSLoadGameBuffer* stream);  // 140738a90
 extern "C" char* PathingStreamLoadGame_ctor(char* a, char* b);  // 1407abae0
 extern "C" void PathingStreamLoadGame_dtor(void** a);  // 1407abb00
-extern "C" void* ActorKnowledge_ctor_c3a80(void* a1);  // 1407c3a80
-extern "C" void* ActorKnowledge_LoadGame(char* a1, BGSLoadGameBuffer* a2);  // 1407c4190
-extern "C" long long ActorKnowledge_ForceAddDetectionListener(ActorKnowledge* a1, void* a2);  // 1407c42d0
-extern "C" unsigned char BGSAnimationSystemUtils_LoadAnimationSet_dac80(BGSLoadGameBuffer* a1, int a2, void* a3, void* a4, void** a5, bool a6);  // 1407dac80
+extern "C" void* ActorKnowledge_ctor_c3a80(void* self);  // 1407c3a80
+extern "C" void* ActorKnowledge_LoadGame(char* self, BGSLoadGameBuffer* stream);  // 1407c4190
+extern "C" long long ActorKnowledge_ForceAddDetectionListener(ActorKnowledge* self, void* a2);  // 1407c42d0
+extern "C" unsigned char BGSAnimationSystemUtils_LoadAnimationSet_dac80(BGSLoadGameBuffer* self, int a2, void* a3, void* a4, void** outSlot, bool a6);  // 1407dac80
 extern "C" unsigned char BGSAnimationSystemUtils_LoadAnimationSet_dada0(BGSLoadGameBuffer* a1, int a2, long long a3, long long a4, void* a5, void** a6, char a7);  // 1407dada0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" bool BSTArrayHeapAllocator_Allocate(void** arr, unsigned want, int elemSize);  // 140ce0cd0
@@ -328,9 +328,9 @@ extern "C" void BSFixedString_Release(char** str);  // 140eb1100
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 extern "C" void BSPathingAvoidNode_Read(void* elem, void* src);  // 1411fe7f0
-extern "C" WeaponAnimationLoadedCallback* WeaponAnimationLoadedCallback_ctor(WeaponAnimationLoadedCallback* self, void* a2, Actor* a3, void* a4);  // 140734270
-extern "C" void* RTDynamicCast_a97da(void* a1, long a2, void* a3, void* a4, int a5);  // 1415a97da
-extern "C" void BSTArray_QuickSortByKey16(void* a1, void* a2, unsigned int a3, unsigned int a4);  // 14071a980
+extern "C" WeaponAnimationLoadedCallback* WeaponAnimationLoadedCallback_ctor(WeaponAnimationLoadedCallback* self, void* aiProcess, Actor* actor, void* a4);  // 140734270
+extern "C" void* RTDynamicCast_a97da(void* inptr, long vfDelta, void* srcType, void* targetType, int isReference);  // 1415a97da
+extern "C" void BSTArray_QuickSortByKey16(void* arr, void* cmp, unsigned int lo, unsigned int hi);  // 14071a980
 namespace {
 
 struct ActionDataStack {

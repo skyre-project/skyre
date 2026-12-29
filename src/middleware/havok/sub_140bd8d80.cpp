@@ -62,6 +62,7 @@ struct HeadReset {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140bd8d80(Struct_140bd8d80_a1* self) {
     HeadReset g = {(char*)self};
     char* unk10 = (char*)self->unk10;
@@ -82,11 +83,11 @@ extern "C" long long sub_140bd8d80(Struct_140bd8d80_a1* self) {
     int unk18 = self->unk18;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int alignedSize = (8 * unk18 + 0x7F) & -128;
-    int v14 = (alignedSize + 0xF) & -16;
+    int size = (alignedSize + 0xF) & -16;
     if (alignedSize > tls->stack.slabSize ||
-        unk10 + v14 != (char*)tls->stack.cur ||
+        unk10 + size != (char*)tls->stack.cur ||
         (char*)tls->stack.firstNonLifoEnd == unk10) {
-        hkLifoAllocator_slowBlockFree(tls, unk10, v14);
+        hkLifoAllocator_slowBlockFree(tls, unk10, size);
     } else {
         tls->stack.cur = unk10;
     }

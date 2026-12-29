@@ -7,7 +7,7 @@
 struct TESFurniture;
 struct TESObjectREFR;
 
-extern "C" void* ExtraDataList_GetPatrolRefData(void* p1);  // 14016d980
+extern "C" void* ExtraDataList_GetPatrolRefData(void* self);  // 14016d980
 extern "C" unsigned char TESObjectREFR_IsFurniture_ffa40(TESObjectREFR* a);  // 1402ffa40
 extern "C" bool TESFurniture_IsSpecial(TESFurniture* a);  // 14026e700
 extern "C" unsigned int DAT_1420a0f88;

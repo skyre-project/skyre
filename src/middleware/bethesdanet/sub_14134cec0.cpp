@@ -38,22 +38,22 @@ static_assert(sizeof(Struct_14134cec0_target) == 0xAB0, "Struct_14134cec0_target
 }
 
 extern "C" void bnet_AccountRecord_dtor(char* self) noexcept;  // 14126ee30
-extern "C" bool bnet_Logger_GoesToReport(int a1, unsigned int a2);  // 14128c1a0
+extern "C" bool bnet_Logger_GoesToReport(int level, unsigned int a2);  // 14128c1a0
 extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
-extern "C" bool bnet_Logger_IsMuted(unsigned int a1, int a2);  // 14128c360
+extern "C" bool bnet_Logger_IsMuted(unsigned int a1, int level);  // 14128c360
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 extern "C" void bnet_Log_BDK_Internal(void* a, const char* fmt, ...);  // 1412d7c70
 extern "C" void bnet_ReportLog_bdk_internal(void* a, const char* fmt, ...);  // 1412d7cb0
 extern "C" void* bnet_DeleteObject_09e30(void* p);  // 141309e30
 extern "C" long long bnet_Mods_MapError(int status, int code, void* ctx);  // 14133fbb0
-extern "C" char* bnet_FixedString_assign_4b6e0(char* a1, char* a2);  // 14134b6e0
-extern "C" void sub_14134b7b0(char* a1, char* a2);
+extern "C" char* bnet_FixedString_assign_4b6e0(char* self, char* other);  // 14134b6e0
+extern "C" void sub_14134b7b0(char* self, char* other);
 extern "C" void sub_14134cac0(void* self);
-extern "C" void bnet_Request_KeepResponse_4d290(void* a1, void* a2);  // 14134d290
+extern "C" void bnet_Request_KeepResponse_4d290(void* self, void* response);  // 14134d290
 extern "C" char* bnet_HttpResponse_GetJson(char* self);  // 1413e05f0
 extern "C" unsigned char bnet_HttpResponse_HasError(char* a);  // 1413e0e90
 extern "C" int FindJsonMemberDefault(char* a, char* b, char* c);  // 1413e6bd0
-extern "C" void ConvertMediaUploadStatusResponse(const char* a1, __int64* a2, char* a3, const char* a4);  // 141400e70
+extern "C" void ConvertMediaUploadStatusResponse(const char* json, __int64* media, char* error, const char* request);  // 141400e70
 
 extern "C" unsigned int DAT_1420d5040;
 extern "C" uint64_t DAT_143356368;
@@ -98,15 +98,15 @@ struct ErrorBuf {
 
 }  // namespace
 
-extern "C" void** sub_14134cec0(Struct_14134cec0_a1* a1, void** a2, Struct_14134cec0_a3* a3) {
+extern "C" void** sub_14134cec0(Struct_14134cec0_a1* a1, void** a2, Struct_14134cec0_a3* response /* src: GUESS (medium) */) {
     const char* jsonNode = reinterpret_cast<const char*>(a2);
-    bnet_Request_KeepResponse_4d290(a1, a3);
+    bnet_Request_KeepResponse_4d290(a1, response);
     long long errStatus = bnet_Mods_MapError(
-        *(int*)&a3->status,
-        *(int*)&a3->unk10,
-        *(void**)&a3->context);
+        *(int*)&response->status,
+        *(int*)&response->unk10,
+        *(void**)&response->context);
 
-    if (bnet_HttpResponse_HasError((char*)a3)) {
+    if (bnet_HttpResponse_HasError((char*)response)) {
         (*reinterpret_cast<void (**)(char*, void**, long long)>(*reinterpret_cast<char**>(a1) + 0x20))(
             (char*)a1, a2, errStatus);
     } else {
@@ -115,7 +115,7 @@ extern "C" void** sub_14134cec0(Struct_14134cec0_a1* a1, void** a2, Struct_14134
         errBuf.len = 0;
         errBuf.text[0] = 0;
 
-        char* root = bnet_HttpResponse_GetJson((char*)a3);
+        char* root = bnet_HttpResponse_GetJson((char*)response);
         if (FindJsonMemberDefault(root, "platform", reinterpret_cast<char*>(&jsonNode))) {
             (*reinterpret_cast<void (**)(char*, const char*)>(*reinterpret_cast<char**>(a1) + 0x30))(
                 (char*)a1, "\"platform\" not found in Json");

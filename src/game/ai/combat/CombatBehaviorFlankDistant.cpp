@@ -24,9 +24,9 @@ static_assert(sizeof(Struct_140898ac0_request) == 0x108, "Struct_140898ac0_reque
 extern "C" unsigned* TESObjectREFR_GetWorldLocation(char* self, unsigned* out);  // 1402f0b70
 extern "C" void* CombatPath_ctor(void* self, void* src);  // 1408d8ba0
 extern "C" void CombatPath_Start(long long* p);  // 1408d9000
-extern "C" long long CombatPath_AddPathRecord(char* a1, unsigned* a2);  // 1408d9320
-extern "C" void CombatPath_SetSpeed_d95e0(void* self, int a2);  // 1408d95e0
-extern "C" void CombatPath_BuildRequest(long long* param_1, void* param_2, void* param_3, void* param_4);  // 1408da190
+extern "C" long long CombatPath_AddPathRecord(char* self, unsigned* record);  // 1408d9320
+extern "C" void CombatPath_SetSpeed_d95e0(void* self, int speedIndex);  // 1408d95e0
+extern "C" void CombatPath_BuildRequest(long long* self, void* param_2, void* resolveFlags, void* resolveContext);  // 1408da190
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;

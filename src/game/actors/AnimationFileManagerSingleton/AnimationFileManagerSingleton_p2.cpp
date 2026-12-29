@@ -184,11 +184,11 @@ struct Dst {
 };
 }
 extern "C" char* DAT_1432045f0;
-extern "C" unsigned int* BShkbAnimationGraph_GetProjectDBEntry(BShkbAnimationGraph* a1, unsigned short a2);  // 140bd0660
-extern "C" bool sub_140beb520(char* a1, unsigned* a2, long long* a3);
+extern "C" unsigned int* BShkbAnimationGraph_GetProjectDBEntry(BShkbAnimationGraph* self, unsigned short slotIndex);  // 140bd0660
+extern "C" bool sub_140beb520(char* a1, unsigned* key, long long* out);
 extern "C" void hkbHandlePointer_assign(Dst* dst, char** src);  // 140be24f0
 extern "C" char BSResource_IEntryDB_ExistsIn(void* a, void* b);  // 140ecd760
-extern "C" void BSResource_EntryQueue_Push_c8620(char* base, long long p2, unsigned int p3);  // 140bc8620
+extern "C" void BSResource_EntryQueue_Push_c8620(char* base, long long node, unsigned int selector);  // 140bc8620
 namespace {
 struct RefGuard {
     long long ptr;

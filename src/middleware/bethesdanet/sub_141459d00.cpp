@@ -9,10 +9,10 @@ extern "C" bool bnet_Logger_GoesToReport(uint32_t a, uint32_t b);  // 14128c1a0
 extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
 extern "C" bool bnet_Logger_IsMuted(uint32_t a, uint32_t b);  // 14128c360
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
-extern "C" void* bnet_CustomData_Entry_Entry_Move(void* a1, void* a2);  // 141457c90
-extern "C" long long std_vector_Emplace_reallocate_58060(long long* a1, long long a2, long long a3);  // 141458060
-extern "C" void* bnet_CustomData_Entry_dtor(void** a1);  // 141458850
-extern "C" __int64 std_vector_Reallocate_59ab0(__int64* a1, __int64 a2);  // 141459ab0
+extern "C" void* bnet_CustomData_Entry_Entry_Move(void* self, void* a2);  // 141457c90
+extern "C" long long std_vector_Emplace_reallocate_58060(long long* self, long long place, long long value);  // 141458060
+extern "C" void* bnet_CustomData_Entry_dtor(void** item);  // 141458850
+extern "C" __int64 std_vector_Reallocate_59ab0(__int64* self, __int64 capacity);  // 141459ab0
 extern "C" __declspec(noreturn) void std_vector_Xlen_59c20();
 
 extern "C" uint32_t DAT_1420d5024;

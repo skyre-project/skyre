@@ -9,16 +9,16 @@ extern "C" char DAT_141a3aaa8[];
 extern "C" char DAT_141a3aaf0[];
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" GVClass_141a3aaa8* sub_140de3400(GVClass_141a3aaa8* a1, char a2) {
-    *(void**)a1 = GASBevelFilterObject_vftable;
-    a1->unk20 = GASBevelFilterObject_vftable_GASObjectInterface;
-    GASBitmapFilterObject_dtor((char*)a1);
-    if (a2 & 1) {
-        if (!(a2 & 4)) {
-            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, a1);
-            return a1;
+extern "C" GVClass_141a3aaa8* sub_140de3400(GVClass_141a3aaa8* self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
+    *(void**)self = GASBevelFilterObject_vftable;
+    self->unk20 = GASBevelFilterObject_vftable_GASObjectInterface;
+    GASBitmapFilterObject_dtor((char*)self);
+    if (flags & 1) {
+        if (!(flags & 4)) {
+            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, self);
+            return self;
         }
-        ((void (*)(char*, unsigned int))crt_global_delete)((char*)a1, 0x108);
+        ((void (*)(char*, unsigned int))crt_global_delete)((char*)self, 0x108);
     }
-    return a1;
+    return self;
 }

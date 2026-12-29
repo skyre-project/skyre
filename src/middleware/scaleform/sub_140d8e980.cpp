@@ -8,14 +8,14 @@ extern "C" void GFxEditTextCharacter_dtor(void*);  // 140d8e180
 extern "C" void crt_global_delete();  // 141177a80
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" void* sub_140d8e980(Opaque_140d8e980_a1* a1, char a2) {
-    GFxEditTextCharacter_dtor(a1);
-    if (a2 & 1) {
-        if (!(a2 & 4)) {
-            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, a1);
-            return a1;
+extern "C" void* sub_140d8e980(Opaque_140d8e980_a1* self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
+    GFxEditTextCharacter_dtor(self);
+    if (flags & 1) {
+        if (!(flags & 4)) {
+            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, self);
+            return self;
         }
-        ((void (*)(void*, int))crt_global_delete)(a1, 0x1c0);
+        ((void (*)(void*, int))crt_global_delete)(self, 0x1c0);
     }
-    return a1;
+    return self;
 }

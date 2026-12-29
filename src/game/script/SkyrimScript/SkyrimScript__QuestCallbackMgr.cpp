@@ -182,11 +182,11 @@ extern "C" void sub_1409cb930(void* keyLists /* src: GUESS (low) (UpdateKeyLists
 extern "C" void sub_14071f010(HighProcessData* lastSpoken /* src: GUESS (low) (HighProcessData::RemoveFromLastSpokenTo arg) */, void* form /* src: GUESS (low) */);
 extern "C" void** BSAutoLock_BSSpinLock_ctor(void** guard, volatile unsigned long* lock);  // 140199fa0
 extern "C" void operator_delete_sized();  // 1415a743c
-extern "C" bool SkyrimScript_QuestCallbackMgr_GetQuestStageCallbacks(void* self, void* a2, void** out);  // 1409cb510
+extern "C" bool SkyrimScript_QuestCallbackMgr_GetQuestStageCallbacks(void* self, void* key, void** out);  // 1409cb510
 extern "C" bool BSTScrapHashMap_Find_cb430(void* self, int* key, void** out);  // 1409cb430
 extern "C" void sub_1409cb6b0(void* p, unsigned int v);
 extern "C" void HashTable_Erase(void* self, int* key);  // 1409cc5c0
-extern "C" void BSTHashMap_Erase_cc6d0(void* self, void* a2);  // 1409cc6d0
+extern "C" void BSTHashMap_Erase_cc6d0(void* self, void* key);  // 1409cc6d0
 extern "C" void ClearEntriesAndFree(void* p);  // 1401c6630
 extern "C" void ReleaseAllEntries(void* p);  // 1409cad00
 extern "C" void ScatterTable_Clear_cae60(void* p);  // 1409cae60
@@ -212,10 +212,10 @@ struct RecGuard {
 };
 }
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
-extern "C" void SkyrimScript_QuestMgrInternal_WaitingOnQuestStartScripts_ResumeAllScripts(void* a1, TESForm* a2, bool a3, bool a4);  // 1409c83f0
+extern "C" void SkyrimScript_QuestMgrInternal_WaitingOnQuestStartScripts_ResumeAllScripts(void* self, TESForm* quest, bool checkStage, bool forceResume);  // 1409c83f0
 extern "C" void BSTArray_dtor_cac50(void** self);  // 1409cac50
-extern "C" bool sub_1409cb5e0(char* a1, unsigned* a2, void** a3);
-extern "C" unsigned SkyrimVM_UnregisterObjectHandle(SkyrimVM* a1, void* a2);  // 1409da9f0
+extern "C" bool sub_1409cb5e0(char* map, unsigned* key, void** outRef);
+extern "C" unsigned SkyrimVM_UnregisterObjectHandle(SkyrimVM* self, void* key);  // 1409da9f0
 extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned long long key);  // 140ce2570
 extern "C" __declspec(dllimport) int* _errno(void);
 extern "C" __declspec(dllimport) void _invalid_parameter_noinfo(void);
@@ -302,7 +302,7 @@ struct Variant {
     uint64_t pad;
 };
 }
-extern "C" bool sub_1409cb360(char* a1, unsigned* a2, void** a3);
+extern "C" bool sub_1409cb360(char* table, unsigned* keyPtr, void** outRef);
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSScript_Variable_Cleanup(Variant* v);  // 141491a00
 namespace {
@@ -398,7 +398,7 @@ extern "C" void EmptyFunction_cb920();  // 1409cb920
 extern "C" char DAT_14198c9e0[];
 extern "C" char DAT_14191f8d0[];
 extern "C" char DAT_1418e8928[];
-extern "C" SkyrimScript__QuestCallbackMgr* SkyrimScript_QuestCallbackMgr_delete_cb120(void** a1, char a2);  // 1409cb120
+extern "C" SkyrimScript__QuestCallbackMgr* SkyrimScript_QuestCallbackMgr_delete_cb120(void** self, char a2);  // 1409cb120
 struct SkyrimScript__QuestCallbackMgr;
 struct Opaque_1409cb0e0_a1;
 namespace {
@@ -515,9 +515,9 @@ struct SpinLockGuard_1409c7060 {
 }
 extern "C" int BSStorage_PrepareStreamBuffer(void* s, unsigned long long n);  // 1402fec00
 extern "C" int BSStream_WriteUInt32(void* self, unsigned int v);  // 1409b0ce0
-extern "C" unsigned int sub_1409c9710(void* a1, void* a2);
-extern "C" unsigned int ScatterTable_SerializeEntries(void* a1, void* a2);  // 1409c9b90
-extern "C" bool sub_1409c9dc0(const void* a1, void* a2);
+extern "C" unsigned int sub_1409c9710(void* table, void* visitor);
+extern "C" unsigned int ScatterTable_SerializeEntries(void* entryTable, void* serializer);  // 1409c9b90
+extern "C" bool sub_1409c9dc0(const void* map, void* writer);
 namespace {
 // Struct_1409c66c0_EntryPtr_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1409c66c0_EntryPtr_p {
@@ -535,7 +535,7 @@ struct Struct_1409c66c0_cur {
 };
 static_assert(sizeof(Struct_1409c66c0_cur) == 0x1C, "Struct_1409c66c0_cur layout");
 }
-extern "C" long long RemoveEntryByValue(void* a1, int a2, int a3);  // 1409c8bb0
+extern "C" long long RemoveEntryByValue(void* self, int key, int matchValue);  // 1409c8bb0
 // 1415a743c
 namespace {
 struct LockGuard_1409c66c0 {
@@ -618,11 +618,11 @@ extern "C" int DAT_14369ac98;
 extern "C" char DAT_1420bca38[];
 extern "C" void* vtbl_1417e1408;
 extern "C" void* vtbl_1417e16e8;
-extern "C" bool sub_1409c8ed0(char* a1, Stream_1409c7330* a2);
-extern "C" char BSTHashMap_InsertOrUpdate_ca490(char* a1, unsigned* a2, volatile long** a3);  // 1409ca490
-extern "C" bool BSTScatterTable_InsertOrAssign_ca870(Table_1409c7330* a1, const unsigned int* a2, volatile long* const* a3);  // 1409ca870
+extern "C" bool sub_1409c8ed0(char* owner, Stream_1409c7330* stream);
+extern "C" char BSTHashMap_InsertOrUpdate_ca490(char* table, unsigned* keyPtr, volatile long** valuePtr);  // 1409ca490
+extern "C" bool BSTScatterTable_InsertOrAssign_ca870(Table_1409c7330* table, const unsigned int* key, volatile long* const* valueRef);  // 1409ca870
 extern "C" char BSTHashMap_SetAt_caa60(char* a1, unsigned* a2, volatile long** a3);  // 1409caa60
-extern "C" char sub_1409cb800(void* a1, void* a2);
+extern "C" char sub_1409cb800(void* selfRaw, void* stream);
 extern "C" bool SkyrimScript_ReadFormIDFromSave(void* a1, int* a2);  // 1409cfa00
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970

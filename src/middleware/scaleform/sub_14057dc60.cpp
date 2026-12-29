@@ -7,7 +7,7 @@
 extern "C" long long BNetAccountMenu_OnLoginAnswer(long long a1, unsigned int a2);  // 14057c510
 extern "C" void BNetAccountMenu_ShowSpinner(long long a1);  // 14057ce90
 extern "C" void BNetAccountMenu_ShowLoginPage(int a1);  // 14057d2a0
-extern "C" void BNetLogin_Start(void* a1, void* a2);  // 14060f560
+extern "C" void BNetLogin_Start(void* callback, void* a2);  // 14060f560
 extern "C" unsigned char GFxValue_ObjectInterface_Invoke(void** self, char* slot2, long long extra, const char* name, char* recs, unsigned count, char resolve);  // 140cf6160
 extern "C" void GFxValue_ObjectInterface_ObjectAddRef(void* /*unused*/, char* tag, int* obj);  // 140cf6830
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890

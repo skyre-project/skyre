@@ -91,8 +91,8 @@ extern "C" void AIProcess_SetPickNewIdle(AIProcess* a, bool b);  // 1406f1280
 extern "C" void AIProcess_SetHigh_DetectAlert(char* a, unsigned char b);  // 1406f22b0
 extern "C" void sub_140700dc0(char* a, unsigned char b);
 extern "C" void BGSProcessContext_SetNodeFailed(char* a);  // 140496600
-extern "C" void BGSProcessContext_SetNodeSucceeded(void* a1);  // 1404965e0
-extern "C" char* BGSProcedureBase_ParameterArray_GetParam(char* a1, unsigned int a2, char* a3);  // 14045c380
+extern "C" void BGSProcessContext_SetNodeSucceeded(void* self);  // 1404965e0
+extern "C" char* BGSProcedureBase_ParameterArray_GetParam(char* self, unsigned int index, char* a3);  // 14045c380
 extern "C" unsigned int PackageTarget_GetTargType(char* a);  // 1404a5b10
 extern "C" char* PackageTarget_GetTargObject(char* a);  // 1404a5b20
 extern "C" unsigned int PackageTarget_GetTargObjectType(char* a);  // 1404a5b40
@@ -104,22 +104,22 @@ extern "C" char* TESObjectREFR_GetLinkedRef(char* a, void* b);  // 140302050
 extern "C" int TESPackage_GetObjectTypeFromForm(char* a);  // 14049e030
 extern "C" void* BGSProcedureTreeExecStateFactory_QInstance(void);  // 14045adc0
 extern "C" char* BSTScatterTable_Lookup_5d070(void* self, void* key);  // 14045d070
-extern "C" long long BGSProcedureTravelExecState_Init(void* a1, void* a2);  // 1404884f0
-extern "C" void BGSProcedureTravelExecState_Process(char* a1, char* a2, unsigned char a3);  // 140488530
+extern "C" long long BGSProcedureTravelExecState_Init(void* self, void* apDestination);  // 1404884f0
+extern "C" void BGSProcedureTravelExecState_Process(char* self, char* arContext, unsigned char abRideHorse);  // 140488530
 extern "C" char* BGSEquipSlot_GetRightHandSlot(void);  // 14038fa40
 extern "C" char* BGSEquipSlot_GetLeftHandSlot(void);  // 14038fa30
 extern "C" char* BGSEquipSlot_GetEitherHandSlot(void);  // 14038fa50
 extern "C" char* InventoryChanges_GetObjectbyPackObjType(char* self, unsigned key, int* outCount);  // 140234e50
-extern "C" void Actor_FindASpellToUse(Actor* a1, int a2, bool a3, unsigned* a4);  // 1406d4650
+extern "C" void Actor_FindASpellToUse(Actor* self, int a2, bool a3, unsigned* a4);  // 1406d4650
 extern "C" char* AIProcess_GetCurrentPackageSpell(char* self);  // 14071fe20
-extern "C" char* Actor_GetMagicCaster_91230(char* a1, char* a2);  // 140491230
-extern "C" void ActorEquipManager_EquipObject_dc310(void* p1, Actor* p2, long long p3, long long p4, unsigned p5, long long p6, unsigned char p7, unsigned char p8, unsigned char p9, unsigned char p10);  // 1406dc310
+extern "C" char* Actor_GetMagicCaster_91230(char* self, char* arg);  // 140491230
+extern "C" void ActorEquipManager_EquipObject_dc310(void* self, Actor* actor, long long form, long long filterRef, unsigned p5, long long handler, unsigned char p7, unsigned char p8, unsigned char p9, unsigned char p10);  // 1406dc310
 extern "C" void ActorEquipManager_EquipSpell(void*, TESObjectREFR*, void*, void*);  // 1406dc4f0
 extern "C" float NiPoint3_GetZAngleFromVector(float* v);  // 140edbdc0
 extern "C" bool Actor_DualCastSpell(Actor* self, char* obj);  // 1406d6930
 extern "C" float BSRandom_Float(float a, float b);  // 1401d6e40
 extern "C" void MagicCaster_InterruptCast(char* self, bool depleteEnergy);  // 1405caae0
-extern "C" void* ActionInput_ctor(void* self, int a2, Actor* a3, void* a4, char* a5);  // 1401f3a20
+extern "C" void* ActionInput_ctor(void* self, int a2, Actor* refA, void* a4, char* refB);  // 1401f3a20
 extern "C" void* ActionOutput_ctor(void* self);  // 14023fea0
 extern "C" unsigned char TESActionData_Process(char* a);  // 14078db80
 extern "C" void BSFixedString_Release(char** str);  // 140eb1100

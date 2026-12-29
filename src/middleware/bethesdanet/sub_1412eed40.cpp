@@ -21,10 +21,10 @@ struct Hold {
 };
 }
 
-extern "C" void** sub_1412eed40(Struct_1412eed40_a1* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, void* a3, void* a4) {
+extern "C" void** sub_1412eed40(Struct_1412eed40_a1* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, void* buffer /* src: GUESS (medium) */, void* room /* src: GUESS (medium) */) {
     void* tmp = self->unk08;
     Hold h;
-    void** r = (void**)bnet_std_Functional_ctor_edf10(&h, &tmp, a3, a4);
+    void** r = (void**)bnet_std_Functional_ctor_edf10(&h, &tmp, buffer, room);
     out[0] = r[0];
     out[1] = r[1];
     r[0] = 0;

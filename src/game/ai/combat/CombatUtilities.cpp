@@ -250,7 +250,7 @@ struct RefGuard_140867ca0 {
     }
 };
 }
-extern "C" char* FixedStrings_ctor(char* a1);  // 140224be0
+extern "C" char* FixedStrings_ctor(char* self);  // 140224be0
 extern "C" float NiPoint3_GetUnclampedZAngleFromVector(float* p);  // 140edbe70
 extern "C" void AtExit_FixedStrings();  // 14173cf60
 extern "C" int DAT_14219e520;

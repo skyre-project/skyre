@@ -189,7 +189,7 @@ extern "C" void bhkWorld_UnlockForRead(char* a);  // 14104fcc0
 extern "C" void hkpWorld_LinearCast(hkpWorld* world, void* collidable, void* input, void* castCollector, void* startCollector);  // 140b59d80
 extern "C" void QuickSortRecords_96300(void* collector);  // 141096300
 extern "C" Struct_14032f6c0* VATS_GetFirstQueuedCommand(Struct_14067d590* p);  // 140806d70
-extern "C" unsigned* CreateRefHandle(unsigned* out, long long a2);  // 14017e640
+extern "C" unsigned* CreateRefHandle(unsigned* out, long long refr);  // 14017e640
 extern "C" char* bhkUtilFunctions_GetNiAVObject(char* p);  // 141051de0
 extern "C" char* TESObjectREFR_FindReferenceFor3D(char* node);  // 1402eece0
 extern "C" char DAT_1431a5720[];

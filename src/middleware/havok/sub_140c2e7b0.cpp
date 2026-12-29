@@ -117,7 +117,7 @@ extern "C" DWORD DAT_14325a8e0;
 extern "C" char DAT_141a11b98[];
 extern "C" char DAT_1419c09c0[];
 extern "C" float DAT_141b5bdd0;
-extern "C" void hkpBoxBoxCollisionDetection_calcManifold(void* frame, void* a3);  // 140c90210
+extern "C" void hkpBoxBoxCollisionDetection_calcManifold(void* frame, void* mf);  // 140c90210
 
 namespace {
 // hkfix: the frame (rsp+0x20..0x170 in retail, 0x150 bytes) is also WRITTEN by sub_140c90210 past the fields

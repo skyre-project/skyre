@@ -320,10 +320,10 @@ static_assert(sizeof(Struct_1410a8810_s) == 0x44, "Struct_1410a8810_s layout");
 extern "C" void hkStringPtr_dtor(unsigned long long* self, unsigned long long a2, int a3);  // 140aa77d0
 extern "C" unsigned long long* hkStringPtr_ctor_a76e0(unsigned long long* self, unsigned long long v);  // 140aa76e0
 extern "C" unsigned long long* hkStringPtr_assign_a7820(unsigned long long* self, unsigned long long* p, int a3);  // 140aa7820
-extern "C" void hkQuaternion_set(unsigned* param_1, float* param_2);  // 140aa4730
-extern "C" unsigned int ReadVector4ArrayEndianAware(NiStream* a1, char* a2);  // 141094580
-extern "C" void ReadHkArrayInt16(NiStream* a2, char* arr);  // 1410aaa40
-extern "C" void ReadCountedByteArray(NiStream* a2, char* arr);  // 1410aa910
+extern "C" void hkQuaternion_set(unsigned* self, float* rotation);  // 140aa4730
+extern "C" unsigned int ReadVector4ArrayEndianAware(NiStream* self, char* arr);  // 141094580
+extern "C" void ReadHkArrayInt16(NiStream* self, char* arr);  // 1410aaa40
+extern "C" void ReadCountedByteArray(NiStream* self, char* arr);  // 1410aa910
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" char DAT_1420bce08[];
 extern "C" char DAT_14181fe60[];
@@ -366,9 +366,9 @@ __forceinline void emptyArr(char* arrArg) {
     arr->unk0C = 0x80000000u;
 }
 }
-extern "C" unsigned int SaveHkVector4Array(NiStream* a1, void* a2);  // 1410944a0
-extern "C" int WriteLengthPrefixedBuffer(NiStream* a1, char* a2);  // 1410aad30
-extern "C" int WriteCountedShortArray(NiStream* a1, char* a2);  // 1410aadd0
+extern "C" unsigned int SaveHkVector4Array(NiStream* self, void* srcArray);  // 1410944a0
+extern "C" int WriteLengthPrefixedBuffer(NiStream* self, char* a2);  // 1410aad30
+extern "C" int WriteCountedShortArray(NiStream* self, char* a2);  // 1410aadd0
 namespace {
 
 struct Stream {

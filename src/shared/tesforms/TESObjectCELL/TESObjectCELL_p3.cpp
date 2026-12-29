@@ -220,9 +220,9 @@ extern "C" unsigned char TES_IsCellLoaded(long long, TESObjectCELL* obj, unsigne
 extern "C" void NiAVObject_Update(NiAVObject* self, void* arg);  // 140ee0930
 extern "C" void TESObjectCELL_UpdateReferences3DandProcess(char* self);  // 1402c1be0
 extern "C" void sub_1402ad3a0(TESObjectLAND* self, float v);
-extern "C" char* sub_1402db5e0(char* a1, char* a2, unsigned char a3);
+extern "C" char* sub_1402db5e0(char* self, char* ref, unsigned char a3);
 extern "C" int TES_GetCellPriority(char* a, char* b, float* c);  // 1401a3b50
-extern "C" long long TESObjectCELL_AttachReferenceModelInPass(int** a1, long long* a2);  // 1402d1fe0
+extern "C" long long TESObjectCELL_AttachReferenceModelInPass(int** a1, long long* formSlot);  // 1402d1fe0
 extern "C" char* TESObjectCELL_SetupCellHfCollision(char* self);  // 1402be9d0
 extern "C" void TESObjectCELL_SetWaterObjectsDisabled(char* self, unsigned char flag);  // 1402c1330
 extern "C" char* DAT_1432303b8;
@@ -455,7 +455,7 @@ struct Struct_1402cacc0_cur {
 };
 static_assert(sizeof(Struct_1402cacc0_cur) == 0x128, "Struct_1402cacc0_cur layout");
 }
-extern "C" BGSPrimitiveBox* ExtraDataList_GetPrimitive(void* p1);  // 14016d850
+extern "C" BGSPrimitiveBox* ExtraDataList_GetPrimitive(void* self);  // 14016d850
 extern "C" void* TESObjectREFR_FindReferenceFor3D(void* node);  // 1402eece0
 extern "C" void* DAT_1431df248;
 namespace {
@@ -625,14 +625,14 @@ static_assert(sizeof(Struct_1402c4690_p) == 0x18, "Struct_1402c4690_p layout");
 namespace {
 struct PolyNode;
 }
-extern "C" void ExtraDataList_SetRegionList(void* self, long long param_2);  // 14016f3f0
+extern "C" void ExtraDataList_SetRegionList(void* self, long long apList);  // 14016f3f0
 extern "C" unsigned long long ExtraDataList_GetRegionList(void* self);  // 14016f540
-extern "C" TESRegionData* TESRegionDataList_Find(void* a1, int a2);  // 140251400
-extern "C" void* TESRegionGrassObjectList_Find(TESRegionGrassObjectList* a1, int a2, int a3);  // 140254c30
+extern "C" TESRegionData* TESRegionDataList_Find(void* self, int key);  // 140251400
+extern "C" void* TESRegionGrassObjectList_Find(TESRegionGrassObjectList* self, int typeId, int subTypeId);  // 140254c30
 extern "C" TESRegionList* TESRegionList_ctor(char* self, char flag);  // 1402550a0
-extern "C" char TESRegionObjectList_IsInListTOL(char* a1, TESRegionGrassObject* a2, unsigned char a3, unsigned char a4);  // 140258c00
+extern "C" char TESRegionObjectList_IsInListTOL(char* self, TESRegionGrassObject* a2, unsigned char a3, unsigned char a4);  // 140258c00
 extern "C" unsigned int TESRegionPointList_GetDistanceInsideAtMax(char* a);  // 140259d40
-extern "C" float TESRegionPointList_GetScaleBasedOnLocation(PolyNode* a1, float* a2, float a3);  // 14025af60
+extern "C" float TESRegionPointList_GetScaleBasedOnLocation(PolyNode* self, float* point, float radius);  // 14025af60
 extern "C" TESDataHandler* DAT_14219ded8;
 // class: TESDataHandler (te: singleton (methods retail calls on it))
 namespace {
@@ -1613,8 +1613,8 @@ float TESObjectCELL::GetScaleBasedOnLocation(float* position /* src: GUESS (medi
                     if (!node)
                         break;
                     unsigned int u = TESRegionPointList_GetDistanceInsideAtMax((char*)node);
-                    float v30 = (float)(int64_t)(uint64_t)u;
-                    float polygonEdgeFalloff = TESRegionPointList_GetScaleBasedOnLocation(node, position, v30);
+                    float radius = (float)(int64_t)(uint64_t)u;
+                    float polygonEdgeFalloff = TESRegionPointList_GetScaleBasedOnLocation(node, position, radius);
                     polyList = polyList->next;
                     curZero = maxss(minss(polygonEdgeFalloff, one), curZero);
                 }

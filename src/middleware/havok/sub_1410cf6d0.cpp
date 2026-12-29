@@ -41,11 +41,11 @@ struct TagScope {
 };
 }
 
-extern "C" void sub_1410cf6d0(Struct_1410cf6d0_a1* a1, char* a2) {
+extern "C" void sub_1410cf6d0(Struct_1410cf6d0_a1* a1, char* newChild /* src: GUESS (medium) */) {
     TagScope scope(0x32);
-    int id = (*(int (**)(void*))(*(char**)a2 + 0x58))(a2);
+    int id = (*(int (**)(void*))(*(char**)newChild + 0x58))(newChild);
     char* wrapper = (char*)bhkConstraintManager_GetInfo(id);
-    hkConstraintCinfo_SetData(wrapper, a2);
+    hkConstraintCinfo_SetData(wrapper, newChild);
     Struct_1410cf6d0_stream* stream = (Struct_1410cf6d0_stream*)a1->unk2A0;
     int elemSize = 4;
     stream->unk08 += (((int (*)(void*, int*, int, int*, int))stream->unk18))(stream, &id, 4, &elemSize, 1);

@@ -24,7 +24,7 @@ struct Struct_140d450b0_p {
 };
 static_assert(sizeof(Struct_140d450b0_p) == 0x10, "Struct_140d450b0_p layout");
 }
-extern "C" void* GHashSetBase_setRawCapacity_55800(void* a1, void* a2, unsigned long long a3);  // 140d55800
+extern "C" void* GHashSetBase_setRawCapacity_55800(void* a1, void* pmemAddr, unsigned long long a3);  // 140d55800
 
 extern "C" void* sub_140d450b0(Struct_140d450b0_a1* hashSet /* src: GUESS (medium) */, Opaque_140d450b0_a2* allocator /* src: GUESS (medium) */) {
     Struct_140d450b0_p* p = hashSet->unk00;

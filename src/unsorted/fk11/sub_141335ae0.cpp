@@ -89,13 +89,13 @@ extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" void bnet_Logger_Log_bnet_BdkMemoryLogT(void* a, const char* fmt, ...);  // 1412586a0
 extern "C" void bnet_ReportLog_bdk_memory(void* a, const char* fmt, ...);  // 1412586e0
-extern "C" bool bnet_Logger_GoesToReport(int a1, int a2);  // 14128c1a0
+extern "C" bool bnet_Logger_GoesToReport(int level, int a2);  // 14128c1a0
 extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
-extern "C" bool bnet_Logger_IsMuted(int a1, int a2);  // 14128c360
+extern "C" bool bnet_Logger_IsMuted(int a1, int level);  // 14128c360
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 extern "C" void BSTArrayBase_Resize_34750(void* a1, uint64_t a2, void* a3);  // 141334750
-extern "C" void sub_1413357b0(void* a1, void* a2);
-extern "C" unsigned long long FixedVector_Reserve_39fa0(long long* a1, unsigned long long a2);  // 141339fa0
+extern "C" void sub_1413357b0(void* self, void* other);
+extern "C" unsigned long long FixedVector_Reserve_39fa0(long long* self, unsigned long long capacity);  // 141339fa0
 extern "C" void* bnet_Optional_Get_Checked(void* a1);  // 14133a0c0
 
 extern "C" void* vtbl_1417e1408[];
@@ -137,8 +137,8 @@ struct EhGuard {
 }  // namespace
 
 // locals: src: GUESS (confidence: low) (named from their use)
-extern "C" void* sub_141335ae0(uint64_t* object /* src: GUESS (low) */, Struct_141335ae0_v7* request /* src: GUESS (low) */, Struct_141335ae0_a3* config /* src: GUESS (low) */, unsigned int a4, const char* defaultText /* src: GUESS (low) */) {
-    u64 optCopy = a4;
+extern "C" void* sub_141335ae0(uint64_t* object /* src: GUESS (low) */, Struct_141335ae0_v7* request /* src: GUESS (low) */, Struct_141335ae0_a3* config /* src: GUESS (low) */, unsigned int optVal /* src: GUESS (low) */, const char* defaultText /* src: GUESS (low) */) {
+    u64 optCopy = optVal;
     Struct_141335ae0_v7* requestCopy = request;
     uint64_t* objectCopy = object;
 

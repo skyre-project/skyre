@@ -4,12 +4,12 @@
 #include "types/hkpWorldObject.h"
 extern "C" void hkpAgentNnMachine_DispatchStreamCommand(void* a, void* b);  // 140c07070
 
-extern "C" void sub_140b7f200(hkpWorldObject* self, hkpProcessCollisionInput* a2) {
+extern "C" void sub_140b7f200(hkpWorldObject* self, hkpProcessCollisionInput* input /* src: GUESS (medium) */) {
     int i = 0;
     if (self->collidable.collisionEntries.size > 0) {
         size_t off = 0;
         do {
-            hkpAgentNnMachine_DispatchStreamCommand(*(void**)((char*)self->collidable.collisionEntries.data + off), a2);
+            hkpAgentNnMachine_DispatchStreamCommand(*(void**)((char*)self->collidable.collisionEntries.data + off), input);
             ++i;
             off += 0x10;
         } while (i < self->collidable.collisionEntries.size);

@@ -58,7 +58,7 @@ extern "C" void hkLifoAllocator_slowBlockFree(Lifo* self, void* p, int n);  // 1
 extern "C" void hkpWorldOperationUtil_mergeIslands(char* self, char* a, char* b);  // 140b5eea0
 extern "C" void bhkWorld_LockForWrite(char* a);  // 14104fce0
 extern "C" void bhkWorld_UnlockForWrite(char* a);  // 14104fd00
-extern "C" void CollectHavokRefObjectsRecursive_53330(char* a1, char* a2);  // 141053330
+extern "C" void CollectHavokRefObjectsRecursive_53330(char* self, char* a2);  // 141053330
 
 namespace {
 struct HkLocalArray {

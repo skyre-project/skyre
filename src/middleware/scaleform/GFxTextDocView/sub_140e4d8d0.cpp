@@ -10,7 +10,7 @@ struct Struct_140e4d8d0_table {
 static_assert(sizeof(Struct_140e4d8d0_table) == 0x10, "Struct_140e4d8d0_table layout");
 }
 
-extern "C" void Scaleform_Render_Text_DocView_Format(GFxTextDocView* param_1);
+extern "C" void Scaleform_Render_Text_DocView_Format(GFxTextDocView* self);
 extern "C" unsigned long long sub_140e4d8d0(GFxTextDocView* self /* src: GUESS (high) */, unsigned int slot /* src: GUESS (medium) */) {
     unsigned long long index = slot;  // src: GUESS (medium)
     // low two state bits must be flushed before the table is read

@@ -47,8 +47,8 @@ struct BSMeshLODTriShape_14156f970 {
 };
 }
 extern "C" char DAT_141b4b4b8[];
-extern "C" char BSGeometry_OnVisible(BSGeometry* a1, NiCullingProcess* a2, unsigned int a3);  // 140efc980
-extern "C" int BSMeshLODTriShape_GetNumPrimitivesAtLodMode(BSMeshLODTriShape* a1, unsigned int a2);  // 14156fe50
+extern "C" char BSGeometry_OnVisible(BSGeometry* self, NiCullingProcess* process, unsigned int alphaGroupIndex);  // 140efc980
+extern "C" int BSMeshLODTriShape_GetNumPrimitivesAtLodMode(BSMeshLODTriShape* self, unsigned int countOrSlot);  // 14156fe50
 extern "C" char NiSkinPartition_GetLevelActive(void* obj, unsigned int hi, unsigned int lo);  // 140f085b0
 namespace {
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;  // module TLS +0x768

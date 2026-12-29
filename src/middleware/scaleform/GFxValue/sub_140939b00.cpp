@@ -20,17 +20,17 @@ struct VObj;
 }
 
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
-extern "C" void ClearArrayEntries(void* a1, unsigned int a2, unsigned int a3);  // 14093c860
-extern "C" __int64 BSTArray_GFxValue_ConstructElements(__int64* a1, unsigned int a2, unsigned int a3);  // 14093c910
+extern "C" void ClearArrayEntries(void* arrayBase, unsigned int start, unsigned int count);  // 14093c860
+extern "C" __int64 BSTArray_GFxValue_ConstructElements(__int64* a1, unsigned int start, unsigned int numElements);  // 14093c910
 extern "C" bool BSTArrayHeapAllocator_Allocate(void** arr, unsigned want, int elemSize);  // 140ce0cd0
 extern "C" bool BSTArrayHeapAllocator_Reallocate(void** arr, unsigned want, unsigned front, unsigned gap, unsigned tail, unsigned elemSz);  // 140ce0d50
 extern "C" bool GFxValue_ObjectInterface_AttachMovie(void* pObj, void* pThis, void* pVal, const char* sym, const char* name, unsigned int depth, const void* initArgs);  // 140cf3ba0
-extern "C" char GFxValue_ObjectInterface_GetDisplayInfo(unsigned long long* a1, void* a2, char* a3);  // 140cf5500
+extern "C" char GFxValue_ObjectInterface_GetDisplayInfo(unsigned long long* self, void* pdata, char* pinfo);  // 140cf5500
 extern "C" bool GFxValue_ObjectInterface_GetMember(void** ctx, VObj* obj, void* x, char* var, bool flag);  // 140cf5a40
 extern "C" void GFxValue_ObjectInterface_ObjectAddRef(void* /*unused*/, char* tag, int* obj);  // 140cf6830
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
-extern "C" bool GFxValue_ObjectInterface_SetDisplayInfo(unsigned long long* a1, void* a2, const char* a3);  // 140cf7330
-extern "C" long long NiMatrix4_SetIdentity(char* a1);  // 140d02350
+extern "C" bool GFxValue_ObjectInterface_SetDisplayInfo(unsigned long long* self, void* pdata, const char* info);  // 140cf7330
+extern "C" long long NiMatrix4_SetIdentity(char* matrix);  // 140d02350
 
 namespace {
 

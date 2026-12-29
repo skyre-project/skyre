@@ -6,7 +6,7 @@ struct Opaque_1405fef20_a4;
 struct Opaque_1405fef20_a5;
 
 extern "C" void FileStreamRequests_Remove(void* a1);  // 1405fee70
-extern "C" void BSPlatform_ModDownload_ReceiveData(void* a1, const char* a2, void* a3);  // 1405ff9e0
+extern "C" void BSPlatform_ModDownload_ReceiveData(void* self, const char* data, void* size);  // 1405ff9e0
 #include "types/_nested.h"
 #include "global_names.h"  // global names
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
@@ -78,7 +78,7 @@ __forceinline void InvokeFunc(void* target, int arg1, void* arg2, void* arg3) {
 }  // namespace
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_1405fef20(int code /* src: GUESS (low) */, Opaque_1405fef20_a2* request /* src: GUESS (low) */, int result /* src: GUESS (low) */, Opaque_1405fef20_a4* payload /* src: GUESS (medium) */, Opaque_1405fef20_a5* a5) {
+extern "C" void sub_1405fef20(int code /* src: GUESS (low) */, Opaque_1405fef20_a2* request /* src: GUESS (low) */, int result /* src: GUESS (low) */, Opaque_1405fef20_a4* payload /* src: GUESS (medium) */, Opaque_1405fef20_a5* size /* src: GUESS (medium) */) {
     unsigned int i = 0;
     unsigned int count = g_FileStreamRequests_DestroyAll_BSTArrayBase;
     if (!count) {
@@ -103,7 +103,7 @@ extern "C" void sub_1405fef20(int code /* src: GUESS (low) */, Opaque_1405fef20_
     if (code == 0) {
         if (result == 0) {
             entry->status = 0;
-            BSPlatform_ModDownload_ReceiveData(entry, (const char*)payload, a5);
+            BSPlatform_ModDownload_ReceiveData(entry, (const char*)payload, size);
         } else if (result == 1) {
             entry->status = 1;
         } else if (result == 2) {

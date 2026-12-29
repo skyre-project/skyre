@@ -4,7 +4,7 @@
 #include "global_names.h"  // global names
 extern "C" void ModManager_UninstallFromFileList(char* self, bool flag);  // 1405b3bc0
 extern "C" void ModManager_SaveLoadOrder(bool flag);  // 1405b4af0
-extern "C" char GFxValue_ObjectInterface_GetElement(void** a1, void* a2, int a3, void* a4);  // 140cf5820
+extern "C" char GFxValue_ObjectInterface_GetElement(void** a1, void* a2, int a3, void* tag);  // 140cf5820
 extern "C" unsigned int GFxValue_ObjectInterface_GetArraySize(char* a, char* b);  // 140cf54a0
 extern "C" unsigned int TESFile_SetChecked(char* a, char* b);  // 1401ce4e0
 extern "C" char* TESDataHandler_GetListFile(char* self, const char* name);  // 1401bd730

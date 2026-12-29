@@ -15,7 +15,7 @@ struct TESObjectREFR;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(void* handle, void* out);  // 14017ed00
 extern "C" bool Script_ParseParameters(char* params, char* data, unsigned* off, TESObjectREFR* a4, long long a5, char* script, char* ctx, ...);  // 140344ca0
 extern "C" unsigned int Script_PutNumericIDInFloat(const void* a, void* b);  // 140345810
-extern "C" unsigned int* TESObjectREFR_DropItemsAroundRef(void* out, TESObjectREFR* a2, TESForm* name, int a4, int a5, int a6, float a7, unsigned char a8);  // 140362ab0
+extern "C" unsigned int* TESObjectREFR_DropItemsAroundRef(void* out, TESObjectREFR* srcRef, TESForm* name, int maxCount, int a5, int a6, float a7, unsigned char a8);  // 140362ab0
 
 namespace {
 struct RefGuard {

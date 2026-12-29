@@ -9,8 +9,8 @@ struct Struct_141263230_p {
 };
 static_assert(sizeof(Struct_141263230_p) == 0x20, "Struct_141263230_p layout");
 }
-extern "C" __int64* std_vector_0x60_vector_Copy(__int64* a1, __int64* a2);  // 14126c060
-extern "C" void bnet_FixedVector_assign_6f200(void* self, void* a2);  // 14126f200
+extern "C" __int64* std_vector_0x60_vector_Copy(__int64* a1, __int64* other);  // 14126c060
+extern "C" void bnet_FixedVector_assign_6f200(void* self, void* other);  // 14126f200
 
 namespace {
 struct Hold {
@@ -20,10 +20,10 @@ struct Hold {
 };
 }
 
-extern "C" void* sub_141263230(void* self, void* a2) {
+extern "C" void* sub_141263230(void* self, void* other /* src: GUESS (medium) */) {
     Hold h(self);
-    std_vector_0x60_vector_Copy((__int64*)h.p, (__int64*)a2);
+    std_vector_0x60_vector_Copy((__int64*)h.p, (__int64*)other);
     ((Struct_141263230_p*)h.p)->unk18 = 0;
-    bnet_FixedVector_assign_6f200(h.p, a2);
+    bnet_FixedVector_assign_6f200(h.p, other);
     return h.p;
 }

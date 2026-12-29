@@ -26,19 +26,19 @@ struct StateGuard {
 };
 }
 
-extern "C" Proxy* sub_1412daef0(Proxy* self /* src: GUESS (medium) */, void* a2, void** a3) {
+extern "C" Proxy* sub_1412daef0(Proxy* self /* src: GUESS (medium) */, void* flags /* src: GUESS (medium) */, void** callback /* src: GUESS (low) */) {
     StateGuard g;
     Rec rec;
     char queueStorage[16];
     g.st = 0;
-    bnet_AsyncOperationProxy_AsyncOperationProxy_Failed(self, a2);
+    bnet_AsyncOperationProxy_AsyncOperationProxy_Failed(self, flags);
     g.st = 1;
-    *(void**)((char*)*a3 + 0x90) = a2;
-    *(void**)((char*)*a3 + 0x78) = ((Struct_1412daef0_a1*)self)->unk08;
-    rec.obj = (long long)*a3;
-    rec.fn = (void (*)(long long))a3[1];
-    *a3 = 0;
-    a3[1] = 0;
+    *(void**)((char*)*callback + 0x90) = flags;
+    *(void**)((char*)*callback + 0x78) = ((Struct_1412daef0_a1*)self)->unk08;
+    rec.obj = (long long)*callback;
+    rec.fn = (void (*)(long long))callback[1];
+    *callback = 0;
+    callback[1] = 0;
     long long* callbackQueue = bnet_GetCallbackQueue((long long*)queueStorage);
     bnet_JobQueueSet_Push_dd9e0((char**)callbackQueue, &rec);
     if (rec.fn)

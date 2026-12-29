@@ -152,7 +152,7 @@ struct Swept;
 extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);  // 140aa3c80
 extern "C" void hkpWorld_executePendingOperations(char* a);  // 140b5c3e0
 extern "C" void hkpWorld_executePendingBodyOperations(char* a);  // 140b5c400
-extern "C" void hkpWorldAgentUtil_invalidateTim(char* self, void* a2);  // 140b7f200
+extern "C" void hkpWorldAgentUtil_invalidateTim(char* self, void* input);  // 140b7f200
 extern "C" void hkSweptTransformUtil_freezeMotionState_02dc0(float time, Swept* s);  // 140c02dc0
 
 extern "C" unsigned int DAT_14325a8e0;

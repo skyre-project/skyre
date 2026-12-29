@@ -12,7 +12,7 @@ struct Struct_140ea2910_result {
 static_assert(sizeof(Struct_140ea2910_result) == 0x30, "Struct_140ea2910_result layout");
 }
 
-extern "C" void* GFxGlyphSlotQueue_initNewSlot(void* a1, void* p, short a, short b);  // 140ea0510
+extern "C" void* GFxGlyphSlotQueue_initNewSlot(void* self, void* p, short a, short b);  // 140ea0510
 
 extern "C" long long sub_140ea2910(GFxGlyphSlotQueue* glyphSlotQueue, Struct_140ea0ae0* slot, short a3) {
     GFxGlyphSlotQueue* self = glyphSlotQueue;

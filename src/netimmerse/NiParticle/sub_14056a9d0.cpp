@@ -1,7 +1,7 @@
 // name: ComputeParticleOffsetDelta  // src: GUESS (confidence: low) (returns a 3-vector difference of two helper results, one using the negated a4 offset)
 // sub_14056a9d0: out = sub_1405691d0(a2,a4) - sub_140569300(a3, -a4); returns out pointer
 extern "C" void CombatUtilities_GetCapsuleSupportPoint(float* out, float* a2, float* a4);  // 1405691d0
-extern "C" void CombatUtilities_GetConeSupportPoint(float* out, float* a3, float* v);  // 140569300
+extern "C" void CombatUtilities_GetConeSupportPoint(float* out, float* capsule, float* v);  // 140569300
 
 extern "C" float* sub_14056a9d0(float* out /* src: GUESS (high) */, float* shapeA /* src: GUESS (low) */, float* shapeB /* src: GUESS (low) */, float* offset /* src: GUESS (medium) */) {
     float negDelta[4];  // src: GUESS (medium) negated copy of offset, passed to sub_140569300

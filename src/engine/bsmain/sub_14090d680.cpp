@@ -53,17 +53,17 @@ struct BSStr {
 
 extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
-extern "C" void sub_14090bdf0(void* a1, void* a2, unsigned int a3, unsigned int a4);
-extern "C" void BSTQuickSort(void* a1, void* a2, unsigned int a3, unsigned int a4);  // 14090bfa0
-extern "C" __int64 ConsoleHotkey_ctor(__int64 a1, const char* a2, const char* a3, char a4);  // 14090cac0
-extern "C" char* ConsoleMacro_ctor(void* a1, const char* a2, const char* a3, char a4);  // 14090cc00
-extern "C" char* Console_HotkeyRecord_assign(char* a1, char* a2);  // 14090ce50
-extern "C" unsigned BSTArray_AllocateEntry(char* a1);  // 14090d120
-extern "C" unsigned BSTArray_AppendZeroedElement(char* a1);  // 14090d1a0
+extern "C" void sub_14090bdf0(void* arr, void* cmp, unsigned int lo, unsigned int hi);
+extern "C" void BSTQuickSort(void* arr, void* cmp, unsigned int lo, unsigned int hi);  // 14090bfa0
+extern "C" __int64 ConsoleHotkey_ctor(__int64 rec, const char* name, const char* alias, char flags);  // 14090cac0
+extern "C" char* ConsoleMacro_ctor(void* mem, const char* name, const char* fmt, char flag);  // 14090cc00
+extern "C" char* Console_HotkeyRecord_assign(char* dstData, char* srcData);  // 14090ce50
+extern "C" unsigned BSTArray_AllocateEntry(char* array);  // 14090d120
+extern "C" unsigned BSTArray_AppendZeroedElement(char* self);  // 14090d1a0
 extern "C" unsigned int FindIndexByNameCI(const char* String2);  // 14090d470
-extern "C" bool ProcessMacros(const char* a1, char* a2, unsigned int a3);  // 14090e190
-extern "C" void ReadConsoleFiles(const char* a1);  // 14090ec30
-extern "C" void WriteConsoleFile(const char* a1);  // 14090ed30
+extern "C" bool ProcessMacros(const char* input, char* outBuf, unsigned int outSize);  // 14090e190
+extern "C" void ReadConsoleFiles(const char* apUserName);  // 14090ec30
+extern "C" void WriteConsoleFile(const char* path);  // 14090ed30
 extern "C" float ConsoleLog_PrintLine(void* a, void* b, ...);  // 14090f1b0
 extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 extern "C" bool IsWhitespace(unsigned char c);  // 140ce7660

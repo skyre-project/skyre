@@ -1,8 +1,8 @@
 // name: BSScatterTable::CheckLoadFactor  // src: GUESS (confidence: medium) (computes count/capacity load factor vs threshold at offset 0, then grows and rehashes)
 // sub_14058f260: float load-factor check on container a1; grow via sub_14058f890 then tail-call sub_14058fb30 when over threshold.
 #include "types/Struct_14058f260.h"
-extern "C" unsigned long long NameSet_SetBucketCount(void* a1, unsigned long long n);  // 14058f890
-extern "C" long long BSTStringHashSet_Rehash(void* a1);  // 14058fb30
+extern "C" unsigned long long NameSet_SetBucketCount(void* self, unsigned long long n);  // 14058f890
+extern "C" long long BSTStringHashSet_Rehash(void* self);  // 14058fb30
 
 namespace {
 // a 64-bit count as float; values with the top bit set are read back as negative, so 2^64 is added again

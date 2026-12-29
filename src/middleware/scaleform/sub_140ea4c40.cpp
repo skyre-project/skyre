@@ -34,16 +34,17 @@ static_assert(sizeof(Struct_140ea4c40_a1) == 0x130, "Struct_140ea4c40_a1 layout"
 }
 extern "C" int pad_UpdateGyroBias(void* p, unsigned short a, unsigned short b, unsigned short c, void* out, void* out2);  // 140eac180
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140ea4c40(Struct_140ea4c40_a1* object /* src: GUESS (low) */, Struct_140ea3ae0* dataOut /* src: GUESS (medium) */, Struct_140ea4c40* a3) {
     unsigned int unk128 = object->unk128;
-    float v14[4];
+    float newBias[4];
     unsigned char buffer[16];
     if ((object->unk48 & 1) != 0 && unk128 >= 0xA &&
         pad_UpdateGyroBias(&object->unk84, a3->unk1A, a3->unk1C,
-                           a3->unk1E, v14, buffer)) {
-        object->unk50 = v14[0];
-        object->unk58 = v14[2];
-        object->unk54 = v14[1];
+                           a3->unk1E, newBias, buffer)) {
+        object->unk50 = newBias[0];
+        object->unk58 = newBias[2];
+        object->unk54 = newBias[1];
     }
     dataOut->unk50 = a3->unk16;
     dataOut->unk6C = a3->unk18;

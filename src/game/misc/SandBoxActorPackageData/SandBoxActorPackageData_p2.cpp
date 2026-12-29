@@ -388,13 +388,13 @@ struct Struct_1407bed40_ownerData {
 static_assert(sizeof(Struct_1407bed40_ownerData) == 0x30, "Struct_1407bed40_ownerData layout");
 }
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle, char** out);  // 14018ff80
-extern "C" bool BGSIdleCollection_HasIdleForActor(char* self, void* p2, TESObjectREFR* p3);  // 1401d81c0
-extern "C" unsigned long long BSTArray_PushBack_c00f0(char* a1, unsigned* a2);  // 1407c00f0
-extern "C" BSFurnitureMarkerNode* BSFurnitureMarkerNode_FindBSFurnitureMarkerNode(char* a1);  // 140ff13d0
-extern "C" bool Actor_CanChildUseObject(char* a1, TESObjectREFR* a2);  // 1406a03d0
-extern "C" bool TESFurniture_CanSitOn(TESFurniture* a1);  // 14026e680
-extern "C" bool TESFurniture_CanSleepOn(TESFurniture* a1);  // 14026e6a0
-extern "C" void TESObjectREFR_SetTargeted(char* a1, bool a2);  // 1402e4920
+extern "C" bool BGSIdleCollection_HasIdleForActor(char* self, void* apActor, TESObjectREFR* apTargetRef);  // 1401d81c0
+extern "C" unsigned long long BSTArray_PushBack_c00f0(char* array, unsigned* elem);  // 1407c00f0
+extern "C" BSFurnitureMarkerNode* BSFurnitureMarkerNode_FindBSFurnitureMarkerNode(char* self);  // 140ff13d0
+extern "C" bool Actor_CanChildUseObject(char* self, TESObjectREFR* refr);  // 1406a03d0
+extern "C" bool TESFurniture_CanSitOn(TESFurniture* self);  // 14026e680
+extern "C" bool TESFurniture_CanSleepOn(TESFurniture* self);  // 14026e6a0
+extern "C" void TESObjectREFR_SetTargeted(char* self, bool on);  // 1402e4920
 namespace {
 
 struct RefGuard_1407bed40 {
@@ -434,7 +434,7 @@ struct Struct_1407bf320_self {
 static_assert(sizeof(Struct_1407bf320_self) == 0x48, "Struct_1407bf320_self layout");
 }
 struct BGSSaveGameBuffer;
-extern "C" void BGSSaveGameBuffer_WriteRefHandle(BGSSaveGameBuffer* a1, void* a2, unsigned int a3);  // 14017ad80
+extern "C" void BGSSaveGameBuffer_WriteRefHandle(BGSSaveGameBuffer* self, void* handle, unsigned int a3);  // 14017ad80
 extern "C" unsigned long long BGSSaveGameBuffer_SaveFormID_39b00(BGSSaveGameBuffer*, const TESForm*, int);  // 140639b00
 extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer*, const void*, unsigned int, int, int);  // 140639f00
 // 140639f00
@@ -513,7 +513,7 @@ static_assert(sizeof(Struct_1407bfcf0_self) == 0x48, "Struct_1407bfcf0_self layo
 }
 struct IAllocatorFunctor;
 extern "C" void TESDataHandler_EnumReferencesCloseToPoint(void* mgr, TESObjectCELL* cell, float* pos, float radius, float* pos2, float radius2, void* cb, void* ctx);  // 1401ba6c0
-extern "C" void** Actor_GetBestFood(TESObjectREFR* p1);  // 14068be20
+extern "C" void** Actor_GetBestFood(TESObjectREFR* self);  // 14068be20
 extern "C" void SandBoxActorPackageData_EvaluateReferenceforUse(void* a, void* b);  // 1407bed40
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0

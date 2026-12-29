@@ -28,15 +28,15 @@ struct Pair {
 };
 }
 
-extern "C" Proxy* sub_14131f0b0(Proxy* self /* src: GUESS (medium) */, long long a2, long long* a3) {
+extern "C" Proxy* sub_14131f0b0(Proxy* self /* src: GUESS (medium) */, long long error /* src: GUESS (medium) */, long long* callback /* src: GUESS (medium) */) {
     Pair p;
-    bnet_AsyncOperationProxy_AsyncOperationProxy_Failed(self, (void*)a2);
-    *(long long*)((char*)*a3 + 0x90) = a2;
-    *(long long*)((char*)*a3 + 0x78) = ((Struct_14131f0b0_a1*)self)->unk08;
-    p.v = *a3;
-    p.f = (void (*)(long long))a3[1];
-    *a3 = 0;
-    a3[1] = 0;
+    bnet_AsyncOperationProxy_AsyncOperationProxy_Failed(self, (void*)error);
+    *(long long*)((char*)*callback + 0x90) = error;
+    *(long long*)((char*)*callback + 0x78) = ((Struct_14131f0b0_a1*)self)->unk08;
+    p.v = *callback;
+    p.f = (void (*)(long long))callback[1];
+    *callback = 0;
+    callback[1] = 0;
     long long* callbackQueue = bnet_GetCallbackQueue((long long*)_AddressOfReturnAddress() + 1);
     bnet_JobQueueSet_Push_dd9e0((char**)callbackQueue, &p.v);
     return self;

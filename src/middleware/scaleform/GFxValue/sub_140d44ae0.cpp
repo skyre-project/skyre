@@ -43,9 +43,9 @@ static_assert(sizeof(Struct_140d44ae0_name) == 0x20, "Struct_140d44ae0_name layo
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" unsigned char* GASValue_ctor_0baa0(unsigned char* self, long long* src);  // 140d0baa0
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
-extern "C" char* GASAsFunctionObject_ctor(char* a1, GASEnvironment* a2, char* a3, int a4, int a5, unsigned long long* a6, int a7);  // 140d15e20
-extern "C" GASActionBuffer* GASActionBuffer_ctor(char* a1, void** a2, char* a3);  // 140d1c1c0
-extern "C" __int64 GFxASCharacter_SetClipEventHandlers(__int64 a1, unsigned int* a2, __int64 a3);  // 140d37170
+extern "C" char* GASAsFunctionObject_ctor(char* self, GASEnvironment* environment, char* actionBuffer, int start, int length, unsigned long long* pwithStack, int execType);  // 140d15e20
+extern "C" GASActionBuffer* GASActionBuffer_ctor(char* self, void** stringContext, char* pbufferData);  // 140d1c1c0
+extern "C" __int64 GFxASCharacter_SetClipEventHandlers(__int64 self, unsigned int* event, __int64 action);  // 140d37170
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
 
 namespace {

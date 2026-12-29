@@ -8,12 +8,12 @@
 
 extern "C" char DAT_141b58020[];
 
-extern "C" void Json_Value_ctor_7be50(void* self, int a2);  // 140a7be50
+extern "C" void Json_Value_ctor_7be50(void* self, int type);  // 140a7be50
 extern "C" void Json_Value_dtor(char* v) noexcept;  // 140a7cbd0
-extern "C" void BuildCreationsDatabaseJSON(void* self, void* a2);  // 140a6e580
-extern "C" void PackageEntry_SerializeToJson(void* self, void* a2, void* a3);  // 140a6e170
-extern "C" void WriteJsonValueToFile(void* self, void* a2, void* a3);  // 140a6e7c0
-extern "C" unsigned* BSSystemFile_ctor_bfd70(unsigned* self, void* a2, void* a3, void* a4, bool a5, void* a6);  // 140ebfd70
+extern "C" void BuildCreationsDatabaseJSON(void* self, void* catalogRoot);  // 140a6e580
+extern "C" void PackageEntry_SerializeToJson(void* self, void* info, void* root);  // 140a6e170
+extern "C" void WriteJsonValueToFile(void* self, void* document, void* a3);  // 140a6e7c0
+extern "C" unsigned* BSSystemFile_ctor_bfd70(unsigned* self, void* a2, void* a3, void* a4, bool flag, void* a6);  // 140ebfd70
 extern "C" void BSSystemFile_dtor(void* self);  // 140ebfdc0
 extern "C" unsigned BSResource_DeleteFile(const char* path);  // 140ec0250
 

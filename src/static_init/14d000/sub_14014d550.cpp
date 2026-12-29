@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_14014d550_v3) == 0xE4, "Struct_14014d550_v3 layout")
 
 extern "C" void* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" char* EffectSetting_ctor(char* self);  // 140149d30
-extern "C" unsigned long long TESDataHandler_AddFormToDataHandler(char* param_1, char* param_2);  // 1401b6a70
+extern "C" unsigned long long TESDataHandler_AddFormToDataHandler(char* self, char* form);  // 1401b6a70
 extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 extern "C" void EffectSetting_SetEffectName(char* self, const char* name);  // 14014b150
 

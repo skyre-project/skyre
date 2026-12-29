@@ -34,9 +34,9 @@ extern "C" void GMsgFormat_ctor(char* self, void* arg);  // 140d70350
 extern "C" void GMsgFormat_dtor(char* self);  // 140d70780
 extern "C" void GMsgFormat_FinishFormatD(char* self);  // 140d71e70
 extern "C" void GMsgFormat_Parse(char* p, const char* s);  // 140d73800
-extern "C" void GMsgFormat_FormatD1_char_const(long long param_1, unsigned long long* param_2);  // 140dbca00
-extern "C" void sub_140e57020(char* a1, unsigned int* a2);
-extern "C" char GMsgFormat_FormatD1_unsigned_int64(char* a1, long long* a2);  // 140e57110
+extern "C" void GMsgFormat_FormatD1_char_const(long long self, unsigned long long* param_2);  // 140dbca00
+extern "C" void sub_140e57020(char* formatter, unsigned int* number);
+extern "C" char GMsgFormat_FormatD1_unsigned_int64(char* self, long long* number);  // 140e57110
 
 extern "C" GMemoryHeap* DAT_143275ae0;
 

@@ -258,7 +258,7 @@ struct RefGuard_1401a9df0 {
 extern "C" char DAT_1431a57b8[];
 extern "C" BGSDynamicPersistenceManager* DAT_14219e5b8;
 extern "C" char DAT_14219e5f6;
-extern "C" void SettlePhysicsWorld(TESObjectCELL* param_1, TESObjectCELL* param_2, char* param_3);  // 1401b5930
+extern "C" void SettlePhysicsWorld(TESObjectCELL* self, TESObjectCELL* visitRoot, char* cellGrid);  // 1401b5930
 extern "C" void ExteriorCellLoader_CancelAllCellLoads(void* obj);  // 1402a2020
 extern "C" void BGSDynamicPersistenceManager_Pause(void* p);  // 1402050e0
 extern "C" void BGSDynamicPersistenceManager_Resume(void* p);  // 140205410

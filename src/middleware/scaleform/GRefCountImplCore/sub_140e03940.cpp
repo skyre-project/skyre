@@ -45,10 +45,10 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" void RefCountImpl_Release(RefObj* p);  // 140cf3250
 extern "C" void GFxResource_Release_07fb0(void** self);  // 140d07fb0
-extern "C" char* GFxFillStyle_ctor_03710(char* a1, char* a2);  // 140e03710
+extern "C" char* GFxFillStyle_ctor_03710(char* self, char* a2);  // 140e03710
 
-extern "C" void* sub_140e03940(Struct_140e03940_self* a1, Struct_140e03940_src* a2) {
-    Struct_140e03940_self* self = a1;
+extern "C" void* sub_140e03940(Struct_140e03940_self* elem /* src: GUESS (low) */, Struct_140e03940_src* a2) {
+    Struct_140e03940_self* self = elem;
     Struct_140e03940_src* src = a2;
     char* unk10 = nullptr;
     self->unk10 = nullptr;
@@ -81,5 +81,5 @@ extern "C" void* sub_140e03940(Struct_140e03940_self* a1, Struct_140e03940_src* 
             unk10 = GFxFillStyle_ctor_03710(memory, (char*)src->unk10);
         self->unk10 = unk10;
     }
-    return a1;
+    return elem;
 }

@@ -70,8 +70,8 @@ struct Struct_14118e0a0_v5 {
 static_assert(sizeof(Struct_14118e0a0_v5) == 0x18, "Struct_14118e0a0_v5 layout");
 }
 
-extern "C" long long NiMatrix4_SetIdentity(char* a1);  // 140d02350
-extern "C" long long GFxMatrix2D_SetIdentity(unsigned long long* a1);  // 140d03aa0
+extern "C" long long NiMatrix4_SetIdentity(char* matrix);  // 140d02350
+extern "C" long long GFxMatrix2D_SetIdentity(unsigned long long* matrix);  // 140d03aa0
 extern "C" char* sub_141187220(char* a, char* b);
 extern "C" void GArrayDataBase_GRendererD3D1x_RTState_Reserve(void** a1, void* a2, unsigned long long a3);  // 14118f550
 
@@ -105,6 +105,7 @@ struct SavedState {
 };
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_14118e0a0(GVClass_141ab7768* a1, float* a2, void* a3) {
     SavedState saved;
     float* v3 = &a1->unk4D0;
@@ -190,14 +191,14 @@ extern "C" void sub_14118e0a0(GVClass_141ab7768* a1, float* a2, void* a3) {
     a1->unk4E4 = 1.0f - (sy * a2[1]);
 
     char v74[64];
-    char v75[64];
+    char matrix[64];
     NiMatrix4_SetIdentity(v74);
-    NiMatrix4_SetIdentity(v75);
+    NiMatrix4_SetIdentity(matrix);
 
     ((void (*)(char*, float*, char*, char*, float, bool))a1->vtbl->vf18)(
-        (char*)a1, a2, v74, v75, 55.0f, true);
+        (char*)a1, a2, v74, matrix, 55.0f, true);
     ((void (*)(char*, char*))a1->vtbl->vf16)((char*)a1, v74);
-    ((void (*)(char*, char*))a1->vtbl->vf15)((char*)a1, v75);
+    ((void (*)(char*, char*))a1->vtbl->vf15)((char*)a1, matrix);
     ((void (*)(char*, uint64_t))a1->vtbl->vf17)((char*)a1, 0);
 
     Struct_14118daa0* v29 = (Struct_14118daa0*)a1->unk740;

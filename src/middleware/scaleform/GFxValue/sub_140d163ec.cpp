@@ -6,7 +6,7 @@ struct GASAsFunctionObject;
 // Opaque_140d163ec_secondary: the secondary base subobject this thunk is entered with; src: SHAPE (opaque placeholder, class not known)
 struct Opaque_140d163ec_secondary;
 
-extern "C" GASAsFunctionObject* GASAsFunctionObject_delete(GASAsFunctionObject* a1, char a2);  // 140d16440
+extern "C" GASAsFunctionObject* GASAsFunctionObject_delete(GASAsFunctionObject* self, char flags);  // 140d16440
 
 extern "C" GASAsFunctionObject* sub_140d163ec(Opaque_140d163ec_secondary* self /* src: GUESS (high) */, char flag /* src: GUESS (high) */) {
     return GASAsFunctionObject_delete((GASAsFunctionObject*)((char*)self - 0x20), flag);

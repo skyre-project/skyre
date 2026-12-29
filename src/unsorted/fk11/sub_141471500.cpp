@@ -7,8 +7,8 @@
 // Opaque_141471500_arg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141471500_arg;
 
-extern "C" void* bnet_Legal_Document_Document_Move(void* a1, void* a2);  // 141471430
-extern "C" void std_vector_Change_array_72200(void* a1, void* a2, unsigned long long a3, unsigned long long a4);  // 141472200
+extern "C" void* bnet_Legal_Document_Document_Move(void* self, void* a2);  // 141471430
+extern "C" void std_vector_Change_array_72200(void* self, void* items, unsigned long long size, unsigned long long capacity);  // 141472200
 extern "C" __declspec(noreturn) void std_vector_Xlen_723c0();
 extern "C" void* (*DAT_143356368)(size_t);
 

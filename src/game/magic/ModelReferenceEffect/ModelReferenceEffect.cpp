@@ -140,8 +140,8 @@ struct Release {
 };
 }
 extern "C" FixedStrings* FixedStrings_GetSingleton(void);  // 1401544f0
-extern "C" unsigned char IAnimationGraphManagerHolder_UpdateAnimationGraphManager_53fc0(void* a1, void* a2);  // 140553fc0
-extern "C" unsigned char ReferenceEffect_CheckAge(ReferenceEffect* a1);  // 1405db6e0
+extern "C" unsigned char IAnimationGraphManagerHolder_UpdateAnimationGraphManager_53fc0(void* self, void* a2);  // 140553fc0
+extern "C" unsigned char ReferenceEffect_CheckAge(ReferenceEffect* self);  // 1405db6e0
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" float DAT_1420ab9c0;
 namespace {
@@ -200,7 +200,7 @@ extern "C" char DAT_1420db9f8[];
 extern "C" void SimpleAnimationGraphManagerHolder_ClearAnimationLoadingTask(char* self);  // 140556500
 extern "C" void ModelReferenceEffect_DetachHitEffectArt(ModelReferenceEffect* self);  // 1405d7a90
 extern "C" void IAnimationGraphManagerHolder_ClearAnimationGraphManager(void* a);  // 140553eb0
-extern "C" unsigned long long IOManager_TryCancelTask(long long* param_1, long long* param_2, void* param_3);  // 140fc2f60
+extern "C" unsigned long long IOManager_TryCancelTask(long long* self, long long* param_2, void* param_3);  // 140fc2f60
 extern "C" void MemoryManager_OneTimeInit(MemoryManager* self, volatile int* once);  // 140cde810
 extern "C" IOManager* DAT_14331f570;
 extern "C" int DAT_14369ac98;
@@ -266,7 +266,7 @@ extern "C" char IAnimationGraphManagerHolder_LoadAnimationGraphManager_53160(IAn
 extern "C" char* BGSLoadFormData_ctor(void* a);  // 140637370
 extern "C" BGSLoadGameBuffer* BGSLoadGameBuffer_ctor(void* a);  // 140637820
 extern "C" void BGSLoadGameBuffer_dtor(BGSLoadGameBuffer* self);  // 140637850
-extern "C" void BGSLoadGameSubBuffer_CreateLoadFormData(void* param_1, void* param_2, TESForm* param_3);  // 140638680
+extern "C" void BGSLoadGameSubBuffer_CreateLoadFormData(void* self, void* recordPtr, TESForm* refr);  // 140638680
 extern "C" void IAnimationStreamRead_dtor(void* a);  // 1407d92c0
 extern "C" char DAT_1417f63c0[];
 extern "C" char DAT_141829910[];

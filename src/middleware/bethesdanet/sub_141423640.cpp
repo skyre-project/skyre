@@ -21,10 +21,10 @@ struct TmpGuard {
 }
 
 // Move a (value, deleter) pair out of *(a1+8)-owned slot into a2; then run pending deleter.
-extern "C" void* sub_141423640(Struct_141423640_a1* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, void* a3, unsigned long long a4) {
+extern "C" void* sub_141423640(Struct_141423640_a1* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     TmpGuard g;
     void* src = self->unk08;
-    void** p = bnet_std_Functional_ctor_23450(&g, &src, a3, a4);
+    void** p = bnet_std_Functional_ctor_23450(&g, &src, buffer, room);
     out[0] = p[0];
     out[1] = p[1];
     p[0] = 0;

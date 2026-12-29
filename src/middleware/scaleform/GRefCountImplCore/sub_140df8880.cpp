@@ -15,7 +15,7 @@ extern "C" char vtbl_141a3c2f8[];
 extern "C" long RefCountImpl_AddRef(char* self);  // 140cf31e0
 extern "C" void RefCountImpl_Release(RefObj* p);  // 140cf3250
 extern "C" void GString_ctor_fc9d0(void* self);  // 140cfc9d0
-extern "C" void* GFxMovieDefBindStates_ctor_f75d0(void* a1, void** a2);  // 140df75d0
+extern "C" void* GFxMovieDefBindStates_ctor_f75d0(void* movieDefBindStates, void** a2);  // 140df75d0
 
 namespace {
 

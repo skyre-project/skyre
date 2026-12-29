@@ -11,7 +11,7 @@ struct Struct_141469be0_a1 {
 static_assert(sizeof(Struct_141469be0_a1) == 0x10, "Struct_141469be0_a1 layout");
 }
 
-extern "C" unsigned long long* bnet_std_Functional_ctor_5d900(void* out, void* src, void* a3, unsigned long long a4);  // 14145d900
+extern "C" unsigned long long* bnet_std_Functional_ctor_5d900(void* out, void* src, void* buffer, unsigned long long room);  // 14145d900
 
 namespace {
 struct Holder {
@@ -23,9 +23,9 @@ struct Holder {
 };
 }
 
-extern "C" unsigned long long* sub_141469be0(Struct_141469be0_a1* self /* src: GUESS (medium) */, unsigned long long* out /* src: GUESS (medium) */, void* a3, unsigned long long a4) {
+extern "C" unsigned long long* sub_141469be0(Struct_141469be0_a1* self /* src: GUESS (medium) */, unsigned long long* out /* src: GUESS (medium) */, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     Holder g;
-    unsigned long long* v = bnet_std_Functional_ctor_5d900(&g, &self->unk08, a3, a4);
+    unsigned long long* v = bnet_std_Functional_ctor_5d900(&g, &self->unk08, buffer, room);
     out[0] = v[0];
     out[1] = v[1];
     v[0] = 0;

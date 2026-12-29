@@ -7,7 +7,7 @@
 #include "types/TESObjectREFR.h"
 struct TESObjectREFR;
 extern "C" bool Script_ParseParameters(void* params, const char* data, void* off, TESObjectREFR* a4, TESObjectREFR* a5, void* script, void* ctx, void*);  // 140344ca0
-extern "C" char WornHasKeyword_Condition(TESObjectREFR* a1, long long a2, int a3, long long* a4);  // 14033a190
+extern "C" char WornHasKeyword_Condition(TESObjectREFR* self, long long keyword, int unusedArg, long long* out);  // 14033a190
 
 extern "C" char sub_14036af10(SCRIPT_PARAMETER* apParameters /* name src: FO4_PDB */, SCRIPT_FUNCTION__ScriptData* apCompiledParams /* name src: FO4_PDB */, TESObjectREFR* apRefObject /* name src: FO4_PDB */ /* src: GUESS (low) */, TESObjectREFR* apContainer /* name src: FO4_PDB */ /* src: GUESS (low) */, Script* apScript /* name src: FO4_PDB */ /* src: GUESS (low) */, ScriptLocals* apScriptLocals /* name src: FO4_PDB */, double* afReturnValue /* name src: FO4_PDB */, int* auiOffset /* name src: FO4_PDB */) {
     long long parsed[1];  // src: GUESS (medium) out-slots filled by ParseParameters

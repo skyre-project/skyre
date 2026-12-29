@@ -3,7 +3,7 @@
 #include "types/hkpTransformShape.h"
 #include <intrin.h>
 
-extern "C" void hkQuaternion_set(unsigned* param_1, float* param_2);  // 140aa4730
+extern "C" void hkQuaternion_set(unsigned* self, float* rotation);  // 140aa4730
 
 namespace {
 struct Block64 {

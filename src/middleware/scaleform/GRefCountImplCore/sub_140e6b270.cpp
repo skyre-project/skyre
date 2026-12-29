@@ -26,13 +26,13 @@ extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
 extern "C" unsigned char GSysFile_IsValid(void* p);  // 140e9c120
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" long long sub_140e6b270(char* a1, void* imageCreator /* src: GUESS (medium) */, void* pimageHeap) {
+extern "C" long long sub_140e6b270(char* str /* src: GUESS (medium) */, void* imageCreator /* src: GUESS (medium) */, void* pimageHeap) {
     void* v14[3];
     void* path;
     void** sourceImage;
     GImage* object = 0;
     unsigned long long sysFile;
-    GString_ctor_fc860(&path, a1);
+    GString_ctor_fc860(&path, str);
     GSysFile_ctor_9bd40(v14, &path, 0x21, 0x1B6);
     if (_InterlockedExchangeAdd((volatile long*)(((uintptr_t)path & ~(uintptr_t)3) + 8), -1) == 1)
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)((uintptr_t)path & ~(uintptr_t)3));

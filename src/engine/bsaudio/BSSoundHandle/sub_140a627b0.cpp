@@ -19,7 +19,7 @@ struct Variant {
 };
 }
 
-extern "C" bool SkyrimScript_SoundCallbackMgr_WaitForSoundFinished(void* a1, unsigned int a2, int a3, BSScript__Internal__VirtualMachine* a4);  // 1409cd360
+extern "C" bool SkyrimScript_SoundCallbackMgr_WaitForSoundFinished(void* self, unsigned int key, int a3, BSScript__Internal__VirtualMachine* a4);  // 1409cd360
 extern "C" bool BSSoundHandle_Play(void* self);  // 140cc95d0
 extern "C" bool BSSoundHandle_SetPosition_c99c0(void* p, float a, float b, float c);  // 140cc99c0
 extern "C" void BSSoundHandle_SetObjectToFollow(void* p, NiAVObject* q);  // 140cc9bb0

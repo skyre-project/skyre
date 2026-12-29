@@ -170,8 +170,8 @@ extern "C" void BSTEventSource_RemoveEventSink_b5f10(EventSource* self, BSTEvent
 extern "C" void* AppResourceCaching_Pause();  // 14063bf40
 extern "C" void GRefCountImplCore_dtor_f3100(void** a);  // 140cf3100
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
-extern "C" void sub_140605a40(char* a1);
-extern "C" long long sub_140610590(char* a1);
+extern "C" void sub_140605a40(char* self);
+extern "C" long long sub_140610590(char* self);
 extern "C" bool Upsell_IsAvailable(MainMenu* self);  // 140611be0
 extern "C" void MainMenu_UpdateMovieTimers(void* self);  // 140611e90
 extern "C" long long MainMenu_LoadLogoMovie();  // 14095e9b0
@@ -198,14 +198,14 @@ struct NotifyRec {
 };
 }
 extern "C" void** GString_ctor_fc860(void** out, const char* str);  // 140cfc860
-extern "C" void UISaveLoadManager_RegisterCallbacks(void* a1, void* a2);  // 1409908a0
+extern "C" void UISaveLoadManager_RegisterCallbacks(void* self, void* a2);  // 1409908a0
 extern "C" void MainMenu_CONTINUE();  // 140958de0
 extern "C" void MainMenu_NEW();  // 140958f70
 extern "C" void sub_1409590e0();
 extern "C" void MainMenu_ContinueLastSavedGame();  // 1409590f0
 extern "C" void MainMenu_StartNewGame();  // 140959160
 extern "C" char* sub_140959270();
-extern "C" __int64 MainMenu_EndPressStartState(__int64 a1, __int64 a2);  // 140959290
+extern "C" __int64 MainMenu_EndPressStartState(__int64 self, __int64 a2);  // 140959290
 extern "C" void EmptyFunction_592d0();  // 1409592d0
 extern "C" void UIMessageQueue_AddMessage_On_592e0();  // 1409592e0
 extern "C" void MainMenu_LoadDLC();  // 140959310
@@ -280,10 +280,10 @@ extern "C" void sub_1415993e0(void* a, char* buf, unsigned size);
 extern "C" void sub_1415993f0(void* a);
 extern "C" bool ReturnFalse_99440(void* a);  // 141599440
 extern "C" void FxValue_AssignAndInvokeCall(void* ctx, void* name, void* args, void* unused);  // 14117a9d0
-extern "C" void MainMenu_InvokeFadeIn(IMenu* a1);  // 14095c780
+extern "C" void MainMenu_InvokeFadeIn(IMenu* self);  // 14095c780
 extern "C" void Main_DoBeforeNewOrLoad();  // 14065c000
-extern "C" void* UISaveLoadManager_LoadGame(void* a1, unsigned int a2);  // 140990200
-extern "C" char UISaveLoadManager_Menu_HandleUIResponse(char* a1, BSUIMessageData* a2, long long* a3);  // 14098f170
+extern "C" void* UISaveLoadManager_LoadGame(void* a1, unsigned int listIndex);  // 140990200
+extern "C" char UISaveLoadManager_Menu_HandleUIResponse(char* self, BSUIMessageData* msg, long long* a3);  // 14098f170
 extern "C" long long sub_140610440(char* a1);
 extern "C" void sub_140611f00(char* a);
 extern "C" void MainMenu_SendMenuProperties(IMenu* self);  // 14095b5e0
@@ -294,8 +294,8 @@ extern "C" void UISaveLoadManager_ResetSaveList(UISaveLoadManager* self);  // 14
 extern "C" void UISaveLoadManager_UpdateSaveLoadListLoading(char* a, void* b, long long c);  // 14098fcc0
 extern "C" long long GetBethesdaPlatformState();  // 1406003c0
 extern "C" void UISaveLoadManager_assign_MenuName(char* a, char* b);  // 14098f470
-extern "C" void BSTEventSource_BGSSaveLoadManagerEvent_RegisterSink(char* a1, char* a2);  // 1405b9680
-extern "C" long long MistMenu_Show(char a1);  // 140965710
+extern "C" void BSTEventSource_BGSSaveLoadManagerEvent_RegisterSink(char* self, char* item);  // 1405b9680
+extern "C" long long MistMenu_Show(char resetMenu);  // 140965710
 extern "C" bool sub_140611540(char* self);
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
 extern "C" void** MessageBoxData_ctor_821b0(void** self) noexcept;  // 1405821b0
@@ -304,12 +304,12 @@ extern "C" void crt_memcpy_s_0c240(void* dst, size_t dstSize, const void* src, s
 extern "C" int crt_memmove_s_0c1d0(void* dest, size_t destSize, const void* src, size_t count);  // 14010c1d0
 extern "C" unsigned BSTArray_AppendStringSlot(long long* arr, void* src);  // 1401447d0
 extern "C" void** BSTSmartPointer_IMessageBoxCallback_assign(void** self, void* other);  // 14091c770
-extern "C" unsigned char MessageBoxMenu_QueueMessage(long long param_1);  // 140962a90
-extern "C" void BSTEventSource_UnregisterSink_b9a40(char* a1, void* a2);  // 1405b9a40
+extern "C" unsigned char MessageBoxMenu_QueueMessage(long long self);  // 140962a90
+extern "C" void BSTEventSource_UnregisterSink_b9a40(char* self, void* target);  // 1405b9a40
 extern "C" bool BSSoundHandle_FadeOutAndRelease(int* p, unsigned short v);  // 140cc9ee0
 extern "C" void EmptyFunction_f9870(char* a);  // 140cf9870
 extern "C" void AppResourceCaching_Resume();  // 14063bf70
-extern "C" char TESDataHandler_CheckModsLoaded(void* a1, char a2);  // 1401bfa00
+extern "C" char TESDataHandler_CheckModsLoaded(void* self, char checkFlag);  // 1401bfa00
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" void ArchiveManager_OpenMasterArchives_c09c0(long long* a, char b, Opaque_1401c09c0_unused_r8* c, Opaque_1401c09c0_unused_r9* d);
@@ -586,7 +586,7 @@ struct BGSSaveLoadManager;
 struct Opaque_1409585b0_query;
 // Opaque_1409585b0_subject: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1409585b0_subject;
-extern "C" unsigned char MessageBoxMenu_Create_625f0(long long param_1, long long param_2, unsigned char param_3, unsigned param_4, unsigned param_5, long long param_6, ...);  // 1409625f0
+extern "C" unsigned char MessageBoxMenu_Create_625f0(long long self, long long callback, unsigned char isBlocking, unsigned messageType, unsigned messageCode, long long buttonList, ...);  // 1409625f0
 extern "C" unsigned short BSSaveDataEvent_GetResult(void* a);  // 14159b3e0
 extern "C" unsigned short BSSaveDataEvent_GetKind(void* a);  // 14159b3f0
 extern "C" char* sub_14159b4e0(void* a);
@@ -764,7 +764,7 @@ struct ScrapArray {
 extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
 extern "C" bool GFxValue_ObjectInterface_PushBack(void* a, void* obj, void* c);  // 140cf6ab0
 extern "C" bool GFxValue_ObjectInterface_SetMember(void* self, void* slot2, const void* key, void* arg, char resolve);  // 140cf8350
-extern "C" long long FxDelegateArgs_Respond(FxDelegateArgs* a1, void* a2);  // 14117a8a0
+extern "C" long long FxDelegateArgs_Respond(FxDelegateArgs* self, void* fxResponseArgs);  // 14117a8a0
 extern "C" char str_1418eecd4[];
 extern "C" void* vtbl_14196f398;
 extern "C" char str_14197baf0[];

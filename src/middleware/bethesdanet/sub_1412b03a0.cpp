@@ -49,8 +49,8 @@ extern "C" void* (*DAT_143356368)(size_t);
 extern "C" char vtbl_141ad8218[];
 extern "C" char vtbl_141ad8238[];
 extern "C" void* bnet_DeleteObject_a8ee0(void* a1);  // 1412a8ee0
-extern "C" char* bnet_DocumentsParams_ctor(char* a1, char* a2);  // 1412ab7b0
-extern "C" long long* bnet_std_Functional_assign_acb10(long long* a1, long long* a2);  // 1412acb10
+extern "C" char* bnet_DocumentsParams_ctor(char* self, char* other);  // 1412ab7b0
+extern "C" long long* bnet_std_Functional_assign_acb10(long long* target, long long* source);  // 1412acb10
 
 namespace {
 struct TempPair {

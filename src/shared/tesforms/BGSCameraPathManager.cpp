@@ -40,7 +40,7 @@ struct BGSCameraPath;
 struct Opaque_140318050_entries;
 namespace {
 }
-extern "C" unsigned char BGSCameraPath_InitParents(BGSCameraPath* a1);  // 140316990
+extern "C" unsigned char BGSCameraPath_InitParents(BGSCameraPath* self);  // 140316990
 extern "C" long long crt_NiMalloc(long long id);  // 140eac790
 struct NiFormArray;
 struct TESForm;
@@ -52,7 +52,7 @@ struct Struct_1403181f0_self {
 };
 static_assert(sizeof(Struct_1403181f0_self) == 0x34, "Struct_1403181f0_self layout");
 }
-extern "C" TESForm* NiFormArray_GetFormAt(NiFormArray* a1, unsigned int i);  // 14024aee0
+extern "C" TESForm* NiFormArray_GetFormAt(NiFormArray* self, unsigned int i);  // 14024aee0
 struct TESObjectREFR;
 namespace {
 // Struct_140318300_step: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix

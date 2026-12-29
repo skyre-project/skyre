@@ -251,10 +251,10 @@ extern "C" void BGSSaveLoadGame_InitForms(BGSSaveLoadGame* self, bool flag);  //
 extern "C" unsigned char BGSSaveLoadGame_LoadForm_160b0(BGSSaveLoadGame* formRef, TESObjectREFR* target);  // 1406160b0
 extern "C" void BGSSaveLoadInitialData_SaveInitialData(void* buf, void* form, unsigned int a3);  // 140620bf0
 extern "C" unsigned int BGSSaveLoadManager_GetMinorVersion(void* self);  // 140623460
-extern "C" void BGSSaveLoadStatsMap_AddForm(void* a1, unsigned int formId, TESForm* form, unsigned int formType, unsigned int a5, unsigned int a6, unsigned int a7, unsigned int a8, unsigned int a9, unsigned char a10, bool a11);  // 140633630
-extern "C" unsigned int BGSSaveLoadStatsMap_GetCompressedSize(void* a1, char* a2);  // 140635910
+extern "C" void BGSSaveLoadStatsMap_AddForm(void* self, unsigned int formId, TESForm* form, unsigned int formType, unsigned int a5, unsigned int a6, unsigned int a7, unsigned int a8, unsigned int a9, unsigned char a10, bool a11);  // 140633630
+extern "C" unsigned int BGSSaveLoadStatsMap_GetCompressedSize(void* self, char* in);  // 140635910
 extern "C" void BGSSaveFormBuffer_SetHeader(char* self, void* unused, unsigned a, unsigned b, unsigned char c);  // 1406397e0
-extern "C" unsigned int BGSSaveFormBuffer_GetOverhead(char* a1);  // 140639890
+extern "C" unsigned int BGSSaveFormBuffer_GetOverhead(char* self);  // 140639890
 extern "C" void BSReadWriteLock_LockForWrite(volatile unsigned long* lock);  // 140ce32d0
 extern "C" void BSReadWriteLock_UnlockForWrite(char* lock);  // 140ce3520
 extern "C" uint32_t DAT_1421a426c;

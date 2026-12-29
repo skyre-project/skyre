@@ -27,7 +27,7 @@ static_assert(sizeof(Struct_140cf42d0_v4) == 0xF8, "Struct_140cf42d0_v4 layout")
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" GFxTaggedValueSlot* GASValue_ctor_0bb00(unsigned char* out, char* o);  // 140d0bb00
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
-extern "C" GASObject* GASEnvironment_OperatorNew_2c5e0(void* ctx, char* prov, void* key, unsigned a4, unsigned a5);  // 140d2c5e0
+extern "C" GASObject* GASEnvironment_OperatorNew_2c5e0(void* ctx, char* prov, void* key, unsigned argumentCount, unsigned firstArgument);  // 140d2c5e0
 extern "C" void GFxMovieRoot_ASValue2GFxValue(GFxMovieRoot* a, void* b, void* c, void* d);  // 140cf3700
 
 extern "C" void sub_140cf42d0(GFxMovieRoot* self, char* pvalue) {

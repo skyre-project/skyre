@@ -242,13 +242,13 @@ struct Struct_1407e65b0_refNode {
 };
 static_assert(sizeof(Struct_1407e65b0_refNode) == 0x20, "Struct_1407e65b0_refNode layout");
 }
-extern "C" void sub_1407ea080(float* a1);
+extern "C" void sub_1407ea080(float* matrix);
 extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);  // 140aa3c80
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void** bhkWorldObject_ctor(void** self);  // 141047aa0
 extern "C" bool bhkWorldObject_MoveToWorld(char* self, char* obj);  // 141047d00
 extern "C" bhkRefObject* bhkRefObject_ctor(void** self);  // 141082510
-extern "C" void bhkSimpleShapePhantom_Init(long long* param_1, unsigned int* param_2);  // 141087dc0
+extern "C" void bhkSimpleShapePhantom_Init(long long* self, unsigned int* xform);  // 141087dc0
 extern "C" void bhkSphereShape_Init(char* self, char* cinfo);  // 141089d10
 extern "C" float DAT_1417fde5c;
 extern "C" void* vtbl_141826ec8[];
@@ -430,17 +430,17 @@ typedef unsigned int u32;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
 extern "C" unsigned long long TES_GetWorldSpace(char* a);  // 1401a2610
 extern "C" void* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
-extern "C" float FindTimeForNoteKey(char* self, const char* a2, const char* a3);  // 140224830
+extern "C" float FindTimeForNoteKey(char* self, const char* nameArg, const char* searchName);  // 140224830
 extern "C" unsigned sub_140261310(char* a);
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
-extern "C" long long* ImageSpaceModifierInstanceForm_Trigger_a3940(long long param_1, float param_2, long long param_3);  // 1402a3940
+extern "C" long long* ImageSpaceModifierInstanceForm_Trigger_a3940(long long self, float param_2, long long param_3);  // 1402a3940
 extern "C" float TESObjectCELL_GetExteriorWaterHeight(TESObjectCELL* cell);  // 1402bee00
 extern "C" unsigned long long TESObjectCELL_GetCellNodeChild4(char* a);  // 1402d4580
 extern "C" char* TESObjectREFR_Get3D2(TESObjectREFR* ref);  // 1402ebce0
 extern "C" void* TESWorldSpace_GetTerrainManager(TESWorldSpace* p);  // 14030db20
-extern "C" float Explosion_CalcRadialFalloff(float a1, float a2);  // 140420170
+extern "C" float Explosion_CalcRadialFalloff(float radius, float a2);  // 140420170
 extern "C" char* BSTempEffectParticle_Spawn_aeaf0(char* cell, float life, void* model, Mat3* rot, float* pos, float scale, u32 flags, char* parent);  // 1404aeaf0
-extern "C" unsigned long long ShakeCamera(float a1, float* a2, float a3);  // 1405584a0
+extern "C" unsigned long long ShakeCamera(float a1, float* origin, float a3);  // 1405584a0
 extern "C" float GetRandomFloat01();  // 1406c1190
 extern "C" void AIProcess_SetActorsDetectionEvent(Self* self, void*, const unsigned* pos, unsigned kind, Ref* ref);  // 1406f2560
 extern "C" unsigned long long PlayerCamera_GetCameraPosition_f89b0(PlayerCamera* self, float* param_2);  // 1408f89b0
@@ -452,7 +452,7 @@ extern "C" void BSSoundHandle_SetObjectToFollow(int* p, NiNode* q);  // 140cc9bb
 extern "C" unsigned long long BSAudioManager_GetSingleton_ca610();  // 140cca610
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" __m128 sincosf_a8050(float x);  // 1415a8050
-extern "C" void* RTDynamicCast_a97da(void* a1, long a2, void* a3, void* a4, int a5);  // 1415a97da
+extern "C" void* RTDynamicCast_a97da(void* inptr, long vfDelta, void* srcType, void* targetType, int isReference);  // 1415a97da
 extern "C" void* vtbl_1417e16e8[];
 extern "C" __m128 DAT_1417eab80;
 extern "C" float DAT_141b5be28;

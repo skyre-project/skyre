@@ -1,5 +1,5 @@
 // name: bnet::OwnedPointer::OwnedPointer_DefaultDelete_14145fb70  // src: GUESS (confidence: high) (takes the object of another pointer over and stores bnet::DeleteObject as its deleter)
-extern "C" void* bnet_DeleteObject_5d000(void* a1);  // 14145d000
+extern "C" void* bnet_DeleteObject_5d000(void* callable);  // 14145d000
 
 struct MoveObj {
     void* p;

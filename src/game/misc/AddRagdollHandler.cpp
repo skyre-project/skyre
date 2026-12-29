@@ -47,8 +47,8 @@ extern "C" void** BSAutoLock_BSSpinLock_ctor(void** guard, volatile unsigned lon
 extern "C" char* TESObjectCELL_GetbhkWorld(void* a);  // 1402be9b0
 extern "C" long long RagdollSystemUtils_AddRagdollToWorldFunctor_operator(char* flag, long long** pp);  // 140555fd0
 extern "C" unsigned long long sub_140556050(unsigned char* flag, void** in);
-extern "C" void TaskQueueInterface_QueueHavokAdd(void* a, char* p1, char* p2, unsigned d);  // 1406683f0
-extern "C" void TaskQueueInterface_QueueAddRagdollToWorld(char* a1, char* a2);  // 1406692d0
+extern "C" void TaskQueueInterface_QueueHavokAdd(void* a, char* target, char* extra, unsigned d);  // 1406683f0
+extern "C" void TaskQueueInterface_QueueAddRagdollToWorld(char* self, char* ref);  // 1406692d0
 extern "C" void* Actor_GetCharController(char* a);  // 140675310
 extern "C" bool TaskQueueInterface_ShouldUseTaskQueue();  // 1406e49e0
 extern "C" char* DAT_143242650;

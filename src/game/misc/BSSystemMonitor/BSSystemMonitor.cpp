@@ -156,7 +156,7 @@ static_assert(sizeof(Struct_141594ad0_cursor) == 0x8, "Struct_141594ad0_cursor l
 // sub_141594ad0: loop over (u32 size at +4) records while remaining >= 12, calling sub_141594b50; returns bytes consumed
 // Opaque_141594ad0_context: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141594ad0_context;
-extern "C" void BSSystemMonitor_ProcessClientMessage(void* a1, char* a2);  // 141594b50
+extern "C" void BSSystemMonitor_ProcessClientMessage(void* self, char* a2);  // 141594b50
 extern "C" __declspec(dllimport) int strcpy_s(char* destination, size_t size, const char* source);
 extern "C" __declspec(dllimport) int strncpy_s(char* destination, size_t size, const char* source, size_t count);
 extern "C" void BSResource_EntryDB_QueueReleasedEntry(char* trash, BSResourceEntry* entry, unsigned int age);  // 14019d710
@@ -452,7 +452,7 @@ extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(unsigned long 
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(unsigned long long* pp);  // 140cddfd0
 extern "C" char* sub_141597930(char* a);
 extern "C" long long BSSocket_Close(void* p);  // 1415b97d0
-extern "C" void BSSocketServer_Connect(void* a1, int a2);  // 1415b9930
+extern "C" void BSSocketServer_Connect(void* self, int port);  // 1415b9930
 extern "C" __declspec(dllimport) int* _errno(void);
 extern "C" __declspec(dllimport) void _invalid_parameter_noinfo(void);
 extern "C" unsigned char DAT_1436991f0;

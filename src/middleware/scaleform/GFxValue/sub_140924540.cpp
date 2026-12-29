@@ -84,14 +84,14 @@ extern "C" char vtbl_1417e1408[];
 extern "C" char vtbl_1417e16e8[];
 extern "C" char* DAT_14219ded8;
 
-extern "C" char* TESForm_GetDescription(void* a1);  // 1401d8a50
-extern "C" long long BSTHashMap_dtor_93b10(char* a1);  // 140293b10
-extern "C" void QuickSortBSTArray16(void* a1, int (*a2)(void*, void*), unsigned a3, unsigned a4);  // 140917370
+extern "C" char* TESForm_GetDescription(void* self);  // 1401d8a50
+extern "C" long long BSTHashMap_dtor_93b10(char* self);  // 140293b10
+extern "C" void QuickSortBSTArray16(void* arr, int (*cmp)(void*, void*), unsigned lo, unsigned hi);  // 140917370
 extern "C" void CraftingSubMenus_ConstructibleObjectMenu_FillEntryList(CraftingSubMenus__ConstructibleObjectMenu* a1, char* a2);  // 1409180d0
 extern "C" void CraftingSubMenus_ConstructibleObjectMenu_UpdateEntryList(char* a1, char* a2, unsigned a3);  // 140918c30
-extern "C" long long BSTHashMap_CopyFrom_18f50(long long a1, long long a2);  // 140918f50
-extern "C" int sub_14091fa20(void* a1, void* a2);
-extern "C" void CraftingSubMenus_CraftingSubMenu_UpdateItemInfo(CraftingSubMenus__ConstructibleObjectMenu* a1);  // 1409283d0
+extern "C" long long BSTHashMap_CopyFrom_18f50(long long owner, long long source);  // 140918f50
+extern "C" int sub_14091fa20(void* lhs, void* rhs);
+extern "C" void CraftingSubMenus_CraftingSubMenu_UpdateItemInfo(CraftingSubMenus__ConstructibleObjectMenu* self);  // 1409283d0
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned long long key);  // 140ce2570
@@ -151,6 +151,7 @@ struct Elem {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140924540(CraftingSubMenus__ConstructibleObjectMenu* a1) {
     Struct_140924540_arr* arr = (Struct_140924540_arr*)&a1->recipes;
     if (arr->unk00) {
@@ -202,15 +203,15 @@ extern "C" void sub_140924540(CraftingSubMenus__ConstructibleObjectMenu* a1) {
                 ++cur;
                 continue;
             }
-            Struct_140924540_v17* v17 = (Struct_140924540_v17*)TESForm_GetDescription(((Struct_140924540_ptr*)cur->ptr)->unk40);
-            if (v17) {
+            Struct_140924540_v17* description = (Struct_140924540_v17*)TESForm_GetDescription(((Struct_140924540_ptr*)cur->ptr)->unk40);
+            if (description) {
                 TempMap map;
                 BSTHashMap_CopyFrom_18f50((long long)&map, (long long)&a1->materialFilterFlags);
                 map.f30 = 0;
                 map.foundVal = 0xFFFFFFFF;
-                unsigned subCount = v17->unk10;
+                unsigned subCount = description->unk10;
                 for (unsigned i = 0; i < subCount; ++i) {
-                    Struct_140924540_entry* entry = (Struct_140924540_entry*)((char**)v17->unk08)[i];
+                    Struct_140924540_entry* entry = (Struct_140924540_entry*)((char**)description->unk08)[i];
                     unsigned key = entry->unk14;
                     unsigned hash;
                     BSCRC32_CRC_4Bytes(&hash, key);
@@ -227,14 +228,14 @@ extern "C" void sub_140924540(CraftingSubMenus__ConstructibleObjectMenu* a1) {
                     }
                 next_iter:
                     if (map.foundVal != 0xFFFFFFFF) {
-                        i = v17->unk10;
+                        i = description->unk10;
                         subCount = i;
                     } else {
-                        subCount = v17->unk10;
+                        subCount = description->unk10;
                     }
                 }
 
-                BGSKeyword* v21 = ((BGSKeywordForm*)v17)->GetDefaultKeyword();
+                BGSKeyword* v21 = ((BGSKeywordForm*)description)->GetDefaultKeyword();
                 unsigned val;
                 if (v21) {
                     unsigned key = v21->formID;

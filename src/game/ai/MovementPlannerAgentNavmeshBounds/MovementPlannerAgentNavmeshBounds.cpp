@@ -225,16 +225,16 @@ struct ScrapFunctor {
     char* arr;
 };
 }
-extern "C" void BSTSmallArrayHeapAllocatorCore_Adopt(char* a1, char* a2, int a3, int a4, unsigned a5);  // 140ce2970
+extern "C" void BSTSmallArrayHeapAllocatorCore_Adopt(char* self, char* src, int newCount, int elemSize, unsigned inlineBytes);  // 140ce2970
 extern "C" void BSReadWriteLock_LockForWrite(volatile unsigned long* lock);  // 140ce32d0
 extern "C" void BSReadWriteLock_UnlockForWrite(char* lock);  // 140ce3520
-extern "C" long long IMovementState_GetDirectionVector(void* a1, long long a2, unsigned char a3);  // 1411d5f80
+extern "C" long long IMovementState_GetDirectionVector(void* self, long long a2, unsigned char a3);  // 1411d5f80
 extern "C" float IMovementState_DenormalizeSpeed(void** obj, float scale);  // 1411d6ac0
-extern "C" float IMovementState_DenormalizeAcceleration(char* a1, float a2);  // 1411d6c80
+extern "C" float IMovementState_DenormalizeAcceleration(char* self, float a2);  // 1411d6c80
 extern "C" void MovementUtils_ComputeTimeAndDistanceToStop(float a1, float a2, float* a3, float* a4);  // 14120ff20
-extern "C" void MovementPlannerAgentNavmeshBounds_RequestObstacleSet(char* a1, void* a2, float a3);  // 14122de40
-extern "C" bool MovementPlannerAgentNavmeshBounds_CheckVelocity(char* a1, void* a2, void* a3, float a4, float a5, float a6);  // 14122df60
-extern "C" void VelocityObstacle_ObstaclePolygon_dtor(char* a1);  // 141247d70
+extern "C" void MovementPlannerAgentNavmeshBounds_RequestObstacleSet(char* self, void* a2, float a3);  // 14122de40
+extern "C" bool MovementPlannerAgentNavmeshBounds_CheckVelocity(char* self, void* start, void* velocity, float a4, float clearance, float maxDistance);  // 14122df60
+extern "C" void VelocityObstacle_ObstaclePolygon_dtor(char* self);  // 141247d70
 extern "C" float DAT_141b5be00;
 extern "C" float DAT_141b5be6c;
 extern "C" float DAT_1420d4978;

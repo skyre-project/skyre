@@ -356,11 +356,11 @@ struct SmartPtr {
 
 }
 extern "C" TESForm* BGSDefaultObjectManager_GetDefaultObject(int index);  // 140154440
-extern "C" char* BSAutoQueuedResourceCollection_arrow_b3120(char* a1);  // 1401b3120
+extern "C" char* BSAutoQueuedResourceCollection_arrow_b3120(char* self);  // 1401b3120
 extern "C" void TESModelDB_TESQueuedHandles_AddRequest(void* self, void* obj, void* x);  // 1401d1790
 extern "C" unsigned long long TESBipedModelForm_GetFormAsBipedModel(char* a);  // 1401df590
-extern "C" unsigned long long TESModel_QueueTextures(TESModel* a1, char* a2, int a3);  // 1401eb7e0
-extern "C" void sub_14021bd50(char* a1, unsigned a2, QueuedCharacter* a3, long long* a4, int a5);
+extern "C" unsigned long long TESModel_QueueTextures(TESModel* self, char* slot, int a3);  // 1401eb7e0
+extern "C" void sub_14021bd50(char* self, unsigned a2, QueuedCharacter* a3, long long* a4, int index);
 extern "C" void QueuedFile_QueueMe(char* self);  // 140fc7a60
 extern "C" void BSModelDB_QueuedHandles_AddRequest(void* self, const char* path, void* params);  // 140fc98c0
 extern "C" void* vtbl_1417f41d0[];
@@ -483,8 +483,8 @@ extern "C" char DAT_141b58020[];
 extern "C" void ProcessLists_SuspendReferenceTempEffects(ProcessLists* self, int* key);  // 140785040
 extern "C" char* BipedAnim_LoadAndAttachAddOn(TESModel* self, int slot, TESObjectREFR* actor, void** biped, void** root);  // 14021c5f0
 extern "C" void** NiPointer_NiAVObject_assign(void** self, NiAVObject* p);  // 14019b940
-extern "C" unsigned char BipedAnim_CreateAnimationGraphManagerHolder(char* a1, int a2, char* a3);  // 14021e080
-extern "C" void IAnimationGraphManagerHolder_SetGraphVariable(void* p1, void* p2, float p3);  // 1405535a0
+extern "C" unsigned char BipedAnim_CreateAnimationGraphManagerHolder(char* self, int index, char* wearer);  // 14021e080
+extern "C" void IAnimationGraphManagerHolder_SetGraphVariable(void* self, void* graphVariableName, float value);  // 1405535a0
 extern "C" int FormatString_27190(void* a, const char* fmt, ...);  // 140127190
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" void NiObjectNET_SetName(char* obj, char** str);  // 140eeac80
@@ -538,10 +538,10 @@ extern "C" Struct_1402ddd00* ExtraDataList_GetLight(void* self);  // 140164450
 extern "C" void TaskQueueInterface_QueueBipedTorchAttach(void* q, TESObjectLIGH* a, long* b, unsigned char flag);  // 140667bd0
 extern "C" bool AIProcess_FindSpecialIdletoPlay(AIProcess* self, Actor* actor, int actionId, TESBoundObject* src, void* target);  // 1406f0800
 extern "C" InventoryEntryData* AIProcess_GetEquippedSlotIfType0x1f(void* self, bool flag);  // 1407206c0
-extern "C" void PlayerCharacter_EnableTorchLight(PlayerCharacter* a1);  // 140754bb0
+extern "C" void PlayerCharacter_EnableTorchLight(PlayerCharacter* self);  // 140754bb0
 extern "C" void PlayerCharacter_SetLightPointer(PlayerCharacter* self, void* node, unsigned char flag);  // 140755000
-extern "C" long long* ShadowSceneNode_ProcessQueuedLights(long long param_1, long long param_2);  // 14150d410
-extern "C" BSLight* ShadowSceneNode_FindLightRecord(long long param_1, void* param_2);  // 14150f710
+extern "C" long long* ShadowSceneNode_ProcessQueuedLights(long long self, long long camera);  // 14150d410
+extern "C" BSLight* ShadowSceneNode_FindLightRecord(long long self, void* niLight);  // 14150f710
 extern "C" long long DAT_1420d68b0;
 extern "C" char* DAT_1431df300;
 namespace {
@@ -824,7 +824,7 @@ struct Struct_14021bfa0_form {
 static_assert(sizeof(Struct_14021bfa0_form) == 0x18, "Struct_14021bfa0_form layout");
 }
 extern "C" void BipedAnim_AddAddonNodes(void* a, void* b, int c, void* d, void* e);  // 14021ca40
-extern "C" NiNode* BipedAnim_ApplySkinnedObjects(BipedAnim* a1, NiNode* a2, int a3, bool a4, char a5, void* a6);  // 14021ce30
+extern "C" NiNode* BipedAnim_ApplySkinnedObjects(BipedAnim* self, NiNode* scene, int slotIndex, bool a4, char a5, void* a6);  // 14021ce30
 extern "C" void BipedAnim_AttachEquipmentNode(NiNode* a1, void* a2, void* a3, void* a4, int a5);  // 14021f3b0
 extern "C" void BipedAnim_Release(BipedAnim* p);  // 14021fcf0
 extern "C" char str_141b58020[];
@@ -1137,10 +1137,10 @@ struct Struct_14021dae0_node {
 };
 static_assert(sizeof(Struct_14021dae0_node) == 0x10, "Struct_14021dae0_node layout");
 }
-extern "C" unsigned char BGSBipedObjectForm_FillsBipedSlot(char* a1, int a2);  // 1401d2170
+extern "C" unsigned char BGSBipedObjectForm_FillsBipedSlot(char* self, int bitIndex);  // 1401d2170
 extern "C" unsigned char Actor_IsLimbGone(char* self, int arg);  // 1402ef760
 extern "C" void sub_1403c3ec0(long long key, long long** pout);
-extern "C" void BipedAnim_HideHeadTri(void* biped, void* object, unsigned int a3);  // 14021df20
+extern "C" void BipedAnim_HideHeadTri(void* biped, void* object, unsigned int slot);  // 14021df20
 extern "C" __declspec(dllimport) int _stricmp(const char*, const char*);
 namespace {
 __forceinline void releaseHandle(TESObjectREFR* p) {

@@ -106,7 +106,7 @@ __forceinline unsigned long long sat_mul(unsigned long long a, unsigned long lon
 }
 }
 struct BSIStream;
-extern "C" BSIStream* BSIStream_ctor_e46b0(void* self, const char* a1, void*);
+extern "C" BSIStream* BSIStream_ctor_e46b0(void* self, const char* name, void*);
 extern "C" void BSIStream_dtor(void* self);
 extern "C" char* LipSynchAnim_LoadFromStream(void* self);
 // 1402431c0

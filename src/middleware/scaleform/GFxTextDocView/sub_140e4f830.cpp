@@ -12,7 +12,7 @@ struct Struct_140e4f830_data {
     unsigned char unk38[0x8];  // 38
 };
 }
-extern "C" void BSTArray_Resize_4f9e0(Struct_140d90780* a1, unsigned long long a2);  // 140e4f9e0
+extern "C" void BSTArray_Resize_4f9e0(Struct_140d90780* array, unsigned long long newCount);  // 140e4f9e0
 extern "C" void GRefCountNTSImpl_Release(void*);  // 140cf3270
 extern "C" void* crt_memmove(void*, const void*, unsigned long long);  // 1415a97f2
 

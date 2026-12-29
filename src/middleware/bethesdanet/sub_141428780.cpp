@@ -16,8 +16,8 @@ static_assert(sizeof(Struct_141428780_a2) == 0x28, "Struct_141428780_a2 layout")
 }
 
 extern "C" void bnet_JsonValue_FreeCallback(char* a);  // 1414261c0
-extern "C" char std_vector_Buy_2aef0(void** a1, unsigned long long a2);  // 14142aef0
-extern "C" void std_vector_Destroy_2b1b0(__int64 a1, void** a2, void** a3);  // 14142b1b0
+extern "C" char std_vector_Buy_2aef0(void** self, unsigned long long capacity);  // 14142aef0
+extern "C" void std_vector_Destroy_2b1b0(__int64 a1, void** first, void** last);  // 14142b1b0
 extern "C" void FixedVector_clear_2b920(void* p);  // 14142b920
 extern "C" void std_vector_Xlen_2b870();  // 14142b870
 extern "C" void std_Copy_bnet_OwnedPointer(void** a1, void** a2, void** a3);  // 1414271d0

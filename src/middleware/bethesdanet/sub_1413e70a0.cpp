@@ -3,7 +3,7 @@
 // sub_1413e70a0: fetch a 4-type span via sub_1413e6db0, reject text containing '.' or '-' (EINVAL=0x16),
 // otherwise sscanf(text, "%zu", a3) into *a3.
 #include "global_names.h"  // global names
-extern "C" unsigned int bnet_JsonNode_Find(void* a1, char* a2, unsigned long long* out, int n);  // 1413e6db0
+extern "C" unsigned int bnet_JsonNode_Find(void* json, char* str, unsigned long long* out, int n);  // 1413e6db0
 extern "C" void FixedString_Append_ae090(void* s, unsigned long long p, unsigned long long n);  // 1412ae090
 extern "C" int sscanf_d6b20(char* Buffer, const char* Format, ...);  // 1402d6b20
 extern "C" void* DAT_143356368;
@@ -33,9 +33,9 @@ struct Str {
 };
 }
 
-extern "C" unsigned int sub_1413e70a0(void* object /* src: GUESS (low) */, char* a2, unsigned long long* a3) {
+extern "C" unsigned int sub_1413e70a0(void* object /* src: GUESS (low) */, char* str /* src: GUESS (medium) */, unsigned long long* a3) {
     unsigned long long span[2] = {0, 0};
-    unsigned int jsonNode = bnet_JsonNode_Find(object, a2, &span[0], 4);
+    unsigned int jsonNode = bnet_JsonNode_Find(object, str, &span[0], 4);
     if (jsonNode)
         return jsonNode;
     char* b = (char*)span[0];

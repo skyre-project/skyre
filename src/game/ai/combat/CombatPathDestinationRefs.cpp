@@ -78,7 +78,7 @@ extern "C" Pathing* DAT_1431df208;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
 extern "C" void* Pathing_MakePathingLocation(void* a, void* b, TESObjectREFR* c);  // 1404d7280
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
-extern "C" void* BSPathingLocation_ctor_b65c0(void* a1);  // 1411b65c0
+extern "C" void* BSPathingLocation_ctor_b65c0(void* self);  // 1411b65c0
 extern "C" Struct_1411b6600* BSPathingLocation_ctor_b6600(void* dst, const void* src);
 extern "C" void BSPathingLocation_dtor_b6ab0(Struct_1411b6ab0* self);
 namespace {
@@ -118,7 +118,7 @@ extern "C" void BGSSaveGameBuffer_SaveVariableSizedValue(BGSSaveGameBuffer* buf 
 extern "C" void AITimer_SaveGame(float* self /* src: GUESS (low) */, BGSSaveGameBuffer* stream /* src: GUESS (low) */);  // 140736e90
 struct BGSLoadGameBuffer;
 struct TESForm;
-extern "C" TESForm* BGSWorldLocation_LoadGame(void* a1, BGSLoadGameBuffer* a2);  // 1402a10c0
+extern "C" TESForm* BGSWorldLocation_LoadGame(void* self, BGSLoadGameBuffer* buf);  // 1402a10c0
 extern "C" void AITimer_LoadGame(void* self, BGSLoadGameBuffer* stream);  // 140736f20
 extern "C" bool BSTArrayHeapAllocator_Allocate(void* arr, unsigned int want, int elemSize);  // 140ce0cd0
 extern "C" bool BSTArrayHeapAllocator_Reallocate(void* arr, unsigned int want, unsigned int front, unsigned int gap, unsigned int tail, unsigned int elemSz);  // 140ce0d50

@@ -16,14 +16,14 @@
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
 extern "C" DWORD sub_14043c9d0();
 extern "C" bool sub_14060e990(int id);
-extern "C" long long Main_DrawWorld(Main* a1, unsigned a2, unsigned unused, int a4);  // 140656d10
-extern "C" long long sub_140658270(long long a1, char* a2, float** a3, volatile int** a4);
+extern "C" long long Main_DrawWorld(Main* self, unsigned a2, unsigned unused, int a4);  // 140656d10
+extern "C" long long sub_140658270(long long self, char* a2, float** xformPtr, volatile int** sharedRefs);
 extern "C" int CreateDirectorySafe(const char* path, void* sa);  // 140662760
 extern "C" __int64 ScreenShot_TakeScreenShot(char* Source, unsigned int a2);  // 140665c30
 extern "C" void sub_140665f80();
 extern "C" bool sub_140665fc0();
 extern "C" void sub_140666010();
-extern "C" void UIMessageQueue_CaptureSharedState(NiCamera* a1);  // 140935fb0
+extern "C" void UIMessageQueue_CaptureSharedState(NiCamera* self);  // 140935fb0
 extern "C" unsigned char MenuControls_IsScreenshotQueued(char* a);  // 14095f740
 extern "C" unsigned char MenuControls_IsMultiScreenshotQueued(char* a);  // 14095f760
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
@@ -35,23 +35,23 @@ extern "C" void BSThreadStagesManager_WaitOnThreadStage(char* a, char* b);  // 1
 extern "C" void* BSSceneGraph_SetCameraScene(BSSceneGraph* self, void* a2, char a3);  // 140ff4af0
 extern "C" void BSGraphics_Renderer_Lock(char* a);  // 141009cf0
 extern "C" void BSGraphics_Renderer_Unlock(char* a);  // 141009d10
-extern "C" long long BSGraphics_Renderer_Begin(long long a1, unsigned int a2);  // 141009d30
+extern "C" long long BSGraphics_Renderer_Begin(long long self, unsigned int slot);  // 141009d30
 extern "C" long long BSGraphics_Renderer_End(char* a);  // 141009f70
 extern "C" void BSGraphics_Renderer_ApplyState(long long self, char flag);  // 14100a050
 extern "C" void BSGraphics_Renderer_SetClearColor(char* self, float r, float g, float b, float a);  // 14100a3f0
 extern "C" void BSGraphics_UpdatePerFrameConstants(char* self, unsigned int a2);  // 14100ae80
-extern "C" long long BSGraphics_Renderer_SetPerFrameBuffers(char* a1);  // 1410107b0
+extern "C" long long BSGraphics_Renderer_SetPerFrameBuffers(char* self);  // 1410107b0
 extern "C" float ReturnZero_10dd0(char* a1);  // 141010dd0
 extern "C" void BSGraphics_Renderer_SetRenderTarget(void* unused, unsigned slot, int v, int mode, char flush);  // 1410155b0
 extern "C" void BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(void* self, int a2, int a3, int a4, char a5);  // 141015670
 extern "C" void DynamicResolution_Update(char* self);  // 14101e130
-extern "C" void sub_14101e2d0(char* self, bool a2);
-extern "C" void sub_14101e300(char* self, float a2);
-extern "C" bool UI_HasFreezeFrameMenu(char* a1);  // 141169590
-extern "C" void UI_RenderMenus_6ac80(char* a1);  // 14116ac80
+extern "C" void sub_14101e2d0(char* self, bool resume);
+extern "C" void sub_14101e300(char* self, float val);
+extern "C" bool UI_HasFreezeFrameMenu(char* self);  // 141169590
+extern "C" void UI_RenderMenus_6ac80(char* self);  // 14116ac80
 struct ImageSpaceManager;
 struct ImageSpaceShaderParam;
-extern "C" unsigned long sub_14116b080(char* a1);
+extern "C" unsigned long sub_14116b080(char* self);
 extern "C" __int64 ImageSpaceManager_RenderEffect_ee060(ImageSpaceManager* self, unsigned index, unsigned value0, unsigned value1, ImageSpaceShaderParam* hookArg);  // 1414ee060
 extern "C" void* sub_141537ec0();
 extern "C" void* DrainRenderPassDeferredFreeQueue();  // 141555ca0
@@ -255,11 +255,11 @@ extern "C" ProcessLists* DAT_14219e570;
 extern "C" void* DAT_1421a36d0;
 extern "C" TES* DAT_1432303b8;
 extern "C" float DAT_143275608;
-extern "C" void Main_PerformGameReset(void* a1);  // 14065b6c0
+extern "C" void Main_PerformGameReset(void* self);  // 14065b6c0
 extern "C" void QueueArchiveRegistrationTask(void* a1, long long a2, long long a3, long long a4);  // 140ecf540
 extern "C" void ReleaseGlobalObjectArray();  // 140ecf6d0
 extern "C" void sub_140ecf760();
-extern "C" long long MoviePlayer_StartSequence(long long a1, void* a2, long long a3, long long a4);  // 1411b2560
+extern "C" long long MoviePlayer_StartSequence(long long self, void* a2, long long letterBoxed, long long a4);  // 1411b2560
 extern "C" char DAT_1420b5968;
 extern "C" void* DAT_1420b59b0;
 extern "C" void* DAT_1420b5728;

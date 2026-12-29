@@ -9,7 +9,7 @@
 #include "global_names.h"  // global names
 struct NiBSplineTransformInterpolator;
 struct NiCloningProcess;
-extern "C" unsigned int NiBSplineTransformInterpolator_CopyMembers(NiBSplineTransformInterpolator* a1, void* a2, NiCloningProcess* a3);  // 140f7b320
+extern "C" unsigned int NiBSplineTransformInterpolator_CopyMembers(NiBSplineTransformInterpolator* self, void* pkDest, NiCloningProcess* a3);  // 140f7b320
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
@@ -18,7 +18,7 @@ struct NiBSplineBasisData;
 struct NiBSplineData;
 extern "C" char DAT_141a582c0[];
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
-extern "C" NiBSplineTransformInterpolator* NiBSplineTransformInterpolator_ctor_7b710(NiBSplineTransformInterpolator* a1, NiBSplineData* a2, int a3, int a4, int a5, NiBSplineBasisData* a6);
+extern "C" NiBSplineTransformInterpolator* NiBSplineTransformInterpolator_ctor_7b710(NiBSplineTransformInterpolator* self, NiBSplineData* a2, int a3, int a4, int a5, NiBSplineBasisData* a6);
 // 140f7b710
 namespace {
 struct TagScope {

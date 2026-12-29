@@ -34,7 +34,7 @@ struct ArrData {
 };
 
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
-extern "C" long long hkTrackerTypeTreeCache_newNode(char* a1, int a2);  // 140abe170
+extern "C" long long hkTrackerTypeTreeCache_newNode(char* cache, int type);  // 140abe170
 
 extern "C" void* vtbl_1419c0528[];
 extern "C" void** DAT_1420bce08;

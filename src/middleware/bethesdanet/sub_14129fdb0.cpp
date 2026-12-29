@@ -15,13 +15,13 @@ struct Struct_14129fdb0_a1 {
 static_assert(sizeof(Struct_14129fdb0_a1) == 0x48, "Struct_14129fdb0_a1 layout");
 }
 
-extern "C" void BSPlatform_ModDetails_dtor(char* a1);  // 1405fc5c0
+extern "C" void BSPlatform_ModDetails_dtor(char* self);  // 1405fc5c0
 extern "C" void BSPlatform_BSAsyncRequestMap_Remove_Thunk(char* a, char* b);  // 141257f80
-extern "C" void* BSPlatform_Vccs_BundlePreviewInfo_ctor(char* a1, void* a2);  // 141286260
+extern "C" void* BSPlatform_Vccs_BundlePreviewInfo_ctor(char* self, void* details);  // 141286260
 extern "C" void bnet_Catalog_Bundle_ctor(void* a1);  // 1412a1310
-extern "C" void bnet_Catalog_BundlePreview_dtor(long long* a1);  // 1412a1d30
+extern "C" void bnet_Catalog_BundlePreview_dtor(long long* item);  // 1412a1d30
 extern "C" void BSPlatform_LogOperationResult_Stripped();  // 1412b1ec0
-extern "C" int BSPlatform_GetBNetResultFromError(long long a1);  // 1412b4840
+extern "C" int BSPlatform_GetBNetResultFromError(long long key);  // 1412b4840
 extern "C" __declspec(noreturn) void std_Xbad_function_call();
 
 extern "C" void* DAT_143356368;

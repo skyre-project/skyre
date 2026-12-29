@@ -123,7 +123,7 @@ static_assert(sizeof(Struct_1406b13d0_entry) == 0x8, "Struct_1406b13d0_entry lay
 }
 extern "C" unsigned char DAT_1420b6b98;
 extern "C" void** BSAutoLock_BSSpinLock_ctor(void** guard, volatile unsigned long* lock);  // 140199fa0
-extern "C" char BShkbAnimationGraph_GetGraphVariableBool(char* a1, unsigned long long* a2, bool* a3, __int64 a4);  // 140bd3350
+extern "C" char BShkbAnimationGraph_GetGraphVariableBool(char* self, unsigned long long* a2, bool* outValue, __int64 a4);  // 140bd3350
 namespace {
 struct RefObj {
     void (**vtbl)(RefObj*, int);
@@ -226,7 +226,7 @@ extern "C" unsigned char TESObjectREFR_IsFurniture_ffa40(char* a);  // 1402ffa40
 extern "C" char Actor_IsTargetable(char* s);  // 1403ccaa0
 extern "C" unsigned long long TESPackage_GetPackageSecondLocation(char* a);  // 140497530
 extern "C" int PackageLocation_GetLocType(char* a);  // 1404a3480
-extern "C" unsigned char Actor_IsInDialoguewithPlayer(Actor* p1);  // 140672e00
+extern "C" unsigned char Actor_IsInDialoguewithPlayer(Actor* self);  // 140672e00
 extern "C" ActorMover* Actor_GetCurrentActorMover(Actor* self);  // 1406a5540
 extern "C" unsigned char AIProcess_QTalkingtoPC(char* a);  // 1406f5180
 extern "C" unsigned* AIProcess_GetCurrentHeadTrackTarget(AIProcess* self, unsigned* out, int type);  // 1406ff0a0
@@ -305,7 +305,7 @@ struct Opaque_1406b6790_src;
 // Scratch-array driven dispatch: query, build record, invoke vtable hook, then release scrap array.
 struct ScrapArray;
 extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
-extern "C" unsigned char sub_1403b98d0(Actor* a1, TESIdleForm* a2, void* a3, unsigned a4);
+extern "C" unsigned char sub_1403b98d0(Actor* self, TESIdleForm* source, void* a3, unsigned a4);
 extern "C" char MovementControllerNPC_InitMovementParams(Actor* a, void* b, void* c, char* rec);  // 140799110
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
@@ -394,14 +394,14 @@ static_assert(sizeof(Struct_1406b6cb0_pkgData) == 0x148, "Struct_1406b6cb0_pkgDa
 struct Opaque_1406b6cb0_actionTarget;
 struct ActionInput;
 extern "C" void ActionInput_dtor_f3900(ActionInput* self);  // 1401f3900
-extern "C" void ActionInput_ctor(ActionInput* self, unsigned int a2, void* a3, void* a4, void* a5);  // 1401f3a20
+extern "C" void ActionInput_ctor(ActionInput* self, unsigned int a2, void* refA, void* a4, void* refB);  // 1401f3a20
 struct Obj_1406b6cb0;
 extern "C" Obj_1406b6cb0* ActionOutput_ctor(Obj_1406b6cb0* self);  // 14023fea0
 extern "C" int PathingRequestFlyAction_GetClassType();  // 1404f5b00
-extern "C" long long Actor_SetFlyState(long long param_1, unsigned param_2, long long param_3, long long param_4);  // 1406ae9c0
+extern "C" long long Actor_SetFlyState(long long self, unsigned newState, long long param_3, long long param_4);  // 1406ae9c0
 extern "C" void Actor_SetupGraphTweener(TESObjectREFR* self, void* pos, float* rot);  // 1406b6920
 extern "C" float NiPoint3_Normalize_c2d40(float* v);  // 1406c2d40
-extern "C" unsigned long long ActorMediator_DoAction(unsigned long long param_1, long long* param_2, unsigned long long param_3, unsigned long long param_4);  // 1406dfbc0
+extern "C" unsigned long long ActorMediator_DoAction(unsigned long long self, long long* ref, unsigned long long param_3, unsigned long long param_4);  // 1406dfbc0
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0
 extern "C" float BSPathingGoal_GetZAngle(float* a, float* b);  // 1411cb160
 extern "C" float MovementUtils_ComputeHeadingFromVector(char* a);  // 14120e4a0
@@ -488,7 +488,7 @@ struct RefGuard_1406b6cb0 {
 // Opaque_1406b7130_key: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1406b7130_key;
 extern "C" BSTEventSource* ActorKill_GetEventSource(void* a1, void* a2);  // 1406c0bd0
-extern "C" long long BSTEventSource_Event_SendEvent_bf030(void* a1, void* a2);  // 1406bf030
+extern "C" long long BSTEventSource_Event_SendEvent_bf030(void* src, void* evt);  // 1406bf030
 // sub_1406b7230: forwards sub_1406c0f90() result and a local byte's address to sub_1406bf930.
 struct Opaque_1406b7230_source;
 extern "C" void* GrandTheftHorse_GetEventSource(void);  // 1406c0f90
@@ -535,8 +535,8 @@ extern "C" unsigned char TESContainer_HasItem(InventoryChanges* self, long long 
 extern "C" unsigned int InventoryEntryData_GetCountDelta(char* a);  // 140228e80
 extern "C" unsigned long long InventoryChanges_GetOwnerContainer(char* a);  // 1402310d0
 extern "C" long long* IntrusivePtr_Assign(long long* self, long long* p);  // 1402b60c0
-extern "C" int TESActorBase_GetSex(void* a1);  // 1403afeb0
-extern "C" void sub_1406b7260(char* a1);
+extern "C" int TESActorBase_GetSex(void* self);  // 1403afeb0
+extern "C" void sub_1406b7260(char* self);
 extern "C" long long QueueArmorAddonModels(char* a1, char* a2);  // 1406b78f0
 extern "C" QueuedFile* QueuedFile_ctor(char* self, unsigned char prio, void* arg);  // 140fc7900
 extern "C" void QueuedFile_QueueMe(char* self);  // 140fc7a60
@@ -784,7 +784,7 @@ static_assert(sizeof(Struct_1406c7160_data_2) == 0x10, "Struct_1406c7160_data_2 
 }
 // Opaque_1406c7160_extra: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1406c7160_extra;
-extern "C" void ExtraDataList_SetCombatStyle(long long a1, long long a2);  // 140171580
+extern "C" void ExtraDataList_SetCombatStyle(long long self, long long child);  // 140171580
 extern "C" void CombatController_UpdateCurrentCombatStyle(CombatController* self);  // 140561a40
 extern "C" int Actor_GetAttackState(long long);  // 14068cbc0
 extern "C" unsigned char AIProcess_GetIgnoringCombat(void*);  // 1406e9330

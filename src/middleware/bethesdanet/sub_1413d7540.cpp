@@ -63,9 +63,9 @@ extern "C" void bnet_Request_AddStandardHeaders(void* req);  // 1413d4000
 extern "C" void bnet_Request_AddSessionToken(Client* self, SP sp, bool flag);  // 1413d48b0
 extern "C" void* bnet_Request_AddNumberHeader(void* a1);  // 1413d3e90
 extern "C" void* bnet_Request_AddGameSessionHeader(void* a1);  // 1413d3e40
-extern "C" long long bnet_Request_AddPersistentUserIdHeader(void* a1, SP* a2);  // 1413d3f00
+extern "C" long long bnet_Request_AddPersistentUserIdHeader(void* a1, SP* session);  // 1413d3f00
 extern "C" void bnet_Request_AddHeader_d4050(void* a, void* b);  // 1413d4050
-extern "C" void* JsonWriter_JsonWriter_Clear(void* self, void* a2);  // 1412ffe50
+extern "C" void* JsonWriter_JsonWriter_Clear(void* self, void* text);  // 1412ffe50
 extern "C" void JsonWriter_assign(void* self, void* v);  // 141378d60
 extern "C" void bnet_TextBuffers_Clear(void** self);  // 14128b600
 
@@ -85,12 +85,12 @@ struct UrlGuard {
 };
 }
 
-extern "C" char* sub_1413d7540(Struct_14134dc00* self, void** a2, void** a3, void** a4) {
+extern "C" char* sub_1413d7540(Struct_14134dc00* self, void** a2, void** pair /* src: GUESS (medium) */, void** a4) {
     {
         unsigned long long url[506];
         UrlGuard g{url};
         Struct_1413d7540_s* s = (Struct_1413d7540_s*)bnet_Url_ctor((char*)url, "/ugcmods/v2/stats/");
-        bnet_Url_AppendPath((char*)url, (const char*)a3[0]);
+        bnet_Url_AppendPath((char*)url, (const char*)pair[0]);
         void* data = s->unk00;
         if (s->unk10 == s->unk00)
             data = &s->unk20;
@@ -133,7 +133,7 @@ extern "C" char* sub_1413d7540(Struct_14134dc00* self, void** a2, void** a3, voi
     bnet_Request_AddHeader_d4050(self, str_ApplicationJson);
     {
         void* body[526];
-        JsonWriter_JsonWriter_Clear(body, a3[1]);
+        JsonWriter_JsonWriter_Clear(body, pair[1]);
         JsonWriter_assign(&self->unk21FB8, body);
         bnet_TextBuffers_Clear(body);
     }

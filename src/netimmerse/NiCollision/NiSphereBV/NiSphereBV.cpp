@@ -10,7 +10,7 @@
 #include "types/_nested.h"
 extern "C" void NiBoundingVolume_LoadBinary();  // 140f25b30
 extern "C" void NiSphere_LoadBinary(void* a, NiStream* b);  // 140f49c80
-extern "C" int NiSphere_SaveBinary(char* a1, NiStream* a2);  // 140f49ce0
+extern "C" int NiSphere_SaveBinary(char* self, NiStream* nifStream);  // 140f49ce0
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" float DAT_14331c458;

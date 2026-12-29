@@ -68,7 +68,7 @@ struct RefGuard {
     }
 };
 }
-extern "C" unsigned* CreateRefHandle(unsigned* param_1, TESObjectREFR* param_2);  // 14017e640
+extern "C" unsigned* CreateRefHandle(unsigned* outHandle, TESObjectREFR* refr);  // 14017e640
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" void* RTDynamicCast_a97da(void* obj, long from, void* fromType, void* toType, int flags);  // 1415a97da
 extern "C" char DAT_1420de278[];

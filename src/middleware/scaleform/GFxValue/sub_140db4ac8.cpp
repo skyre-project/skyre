@@ -13,6 +13,6 @@ static_assert(sizeof(Struct_140db4ac8_subobject) == 0x20, "Struct_140db4ac8_subo
 
 extern "C" GASNumberObject* GASNumberObject_delete(GASNumberObject* a1 /* src: GUESS (high) */, char a2 /* src: GUESS (high) */);  // 140db4bb0
 
-extern "C" GASNumberObject* sub_140db4ac8(Struct_140db4ac8_subobject* self /* src: GUESS (high) */, char a2 /* src: GUESS (low) (passed through in dl, never set by this thunk) */) {
-    return GASNumberObject_delete(reinterpret_cast<GASNumberObject*>(reinterpret_cast<char*>(self) - sizeof(Struct_140db4ac8_subobject)), a2);
+extern "C" GASNumberObject* sub_140db4ac8(Struct_140db4ac8_subobject* self /* src: GUESS (high) */, char flags /* src: GUESS (low) (passed through in dl, never set by this thunk) */) {
+    return GASNumberObject_delete(reinterpret_cast<GASNumberObject*>(reinterpret_cast<char*>(self) - sizeof(Struct_140db4ac8_subobject)), flags);
 }

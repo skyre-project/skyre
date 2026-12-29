@@ -6,9 +6,9 @@ extern "C" char* sub_140abf500(void* a, char* b);
 
 struct Opaque_140abf360_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_140abf360_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" long long sub_140abf360(Opaque_140abf360_a1* self, Opaque_140abf360_a2* a2, char** out /* src: GUESS (medium) */) {
+extern "C" long long sub_140abf360(Opaque_140abf360_a1* self, Opaque_140abf360_a2* key /* src: GUESS (medium) */, char** out /* src: GUESS (medium) */) {
     char v7;
-    char* v5 = hkCachedHashMap_findKey_bf190(self, a2);
+    char* v5 = hkCachedHashMap_findKey_bf190(self, key);
     if (!*sub_140abf740(self, &v7, v5))
         return 1;
     *out = sub_140abf500(self, v5);

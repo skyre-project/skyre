@@ -31,7 +31,7 @@ struct Struct_141241580_slot {
 static_assert(sizeof(Struct_141241580_slot) == 0x28, "Struct_141241580_slot layout");
 }
 extern "C" char vtbl_1417efb40[];
-extern "C" long long BSNavmesh_ComputeTriangleZForLocation(BSNavmesh* p1, unsigned short p2, void* p3, void* p4);
+extern "C" long long BSNavmesh_ComputeTriangleZForLocation(BSNavmesh* self, unsigned short triIndex, void* query, void* outHeight);
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);
 // 140ce0a20
 namespace {

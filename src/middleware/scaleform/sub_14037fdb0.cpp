@@ -32,9 +32,9 @@ extern "C" char* DAT_1420b4760;
 
 extern "C" int BSString_Format_c9390(char* self0, const char* fmt, ...);  // 1401c9390
 extern "C" bool Script_ParseParameters(char* params, char* data, unsigned* off, TESObjectREFR* a4, long long a5, Script* script, char* ctx, ...);  // 140344ca0
-extern "C" long long ModManager_DeleteModFiles(char* a1);  // 1405b4750
-extern "C" void DeleteMod(const char* a1);  // 1405b4790
-extern "C" long long ModManager_SaveLoadOrder(char a1);  // 1405b4af0
+extern "C" long long ModManager_DeleteModFiles(char* listPath);  // 1405b4750
+extern "C" void DeleteMod(const char* pluginName);  // 1405b4790
+extern "C" long long ModManager_SaveLoadOrder(char flag);  // 1405b4af0
 extern "C" Storage* BSSystemFileStorage_ctor(Storage* self, void* a2, unsigned mode, unsigned a4);  // 140ec3260
 extern "C" void BSSystemFileStorage_dtor_c32f0(void** self);  // 140ec32f0
 extern "C" unsigned char BSSystemFileStorage_IsGood(char* a);  // 140ec3320
@@ -52,10 +52,10 @@ struct ScopedStorage {
 };
 }  // namespace
 
-extern "C" bool sub_14037fdb0(SCRIPT_PARAMETER* a1, SCRIPT_FUNCTION__ScriptData* a2, TESObjectREFR* a3, TESObjectREFR* a4, Script* a5, ScriptLocals* a6, double* a7, unsigned* a8) {
+extern "C" bool sub_14037fdb0(SCRIPT_PARAMETER* a1, SCRIPT_FUNCTION__ScriptData* a2, TESObjectREFR* a3, TESObjectREFR* a4, Script* script /* src: GUESS (medium) */, ScriptLocals* a6, double* a7, unsigned* off /* src: GUESS (medium) */) {
     (void)a7;
     char nameBuf[512];
-    if (!Script_ParseParameters((char*)a1, (char*)a2, a8, a3, (long long)a4, a5, (char*)a6, nameBuf))
+    if (!Script_ParseParameters((char*)a1, (char*)a2, off, a3, (long long)a4, script, (char*)a6, nameBuf))
         return false;
 
     FormattedPath manifestPath;

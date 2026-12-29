@@ -82,11 +82,11 @@ extern "C" void* DAT_143356370;
 extern "C" void* bnet_UserRegistry_Find(void* out, unsigned long long key);  // 1413050d0
 extern "C" bool std_shared_ptr_ReleaseAndTest(SP* p);  // 141305bc0
 extern "C" char* bnet_MakeErrorResult_0003000000000000_db5d0(void* self, void* h);  // 1412db5d0
-extern "C" const char* bnet_User_GetText_Locked_051c0(void* a1);  // 1413051c0
+extern "C" const char* bnet_User_GetText_Locked_051c0(void* self);  // 1413051c0
 extern "C" void* bnet_User_GetPersistentUuid(void* self);  // 141305620
 extern "C" void* JsonWriter_ctor_ffec0(char* self);  // 1412ffec0
 extern "C" void JsonWriter_BeginObject(char* self);  // 141301070
-extern "C" void bnet_Telemetry_WriteCommonFields(char** a1, void* a2);  // 141328900
+extern "C" void bnet_Telemetry_WriteCommonFields(char** self, void* json);  // 141328900
 extern "C" void JsonWriter_BeginMember(char* self);  // 1413006c0
 extern "C" void JsonWriter_WriteKey(void* json, const char* key);  // 1413005b0
 extern "C" void* JsonText_FromBool(void* out, unsigned char b);  // 141300420
@@ -95,7 +95,7 @@ extern "C" void* FixedString_Append_8b8d0(void* self, const char* s);  // 14128b
 extern "C" void JsonWriter_BeginArray_Named(char* self, const char* s);  // 141300c80
 extern "C" long long JsonWriter_EndArray(char* self);  // 141300d40
 extern "C" void JsonWriter_EndObject(void* self);  // 1413010b0
-extern "C" char* bnet_UgcModsStatsRequest_ctor(char* self, void** a2, void** a3, void** a4);  // 1413d7540
+extern "C" char* bnet_UgcModsStatsRequest_ctor(char* self, void** a2, void** pair, void** a4);  // 1413d7540
 extern "C" void bnet_DeleteObject_27d30(void* p);  // 141327d30
 extern "C" unsigned long long bnet_GetGlobalContext();  // 1412fc5f0
 extern "C" void* bnet_Network_StartRequest(char* self, void* out, void* arg);  // 1413485b0
@@ -111,12 +111,12 @@ __forceinline const char* TextData(long long* t) {
 }
 }
 
-extern "C" void* sub_141329fa0(void* a1, unsigned long long a2, Struct_141329fa0_a3* a3, void** a4) {
+extern "C" void* sub_141329fa0(void* a1, unsigned long long key /* src: GUESS (medium) */, Struct_141329fa0_a3* a3, void** a4) {
     FnPair cb;
     (*(void* (**)(void*, FnPair*))(*(char**)a4 + 0x18))(a4, &cb);
-    ((Struct_141329fa0_p*)cb.p)->unk4B8 = a2;
+    ((Struct_141329fa0_p*)cb.p)->unk4B8 = key;
     SP sp;
-    bnet_UserRegistry_Find(&sp, a2);
+    bnet_UserRegistry_Find(&sp, key);
     SP spCopy = {0, 0};
     if (sp.ctrl)
         _InterlockedIncrement((volatile long*)(sp.ctrl)->unk08);

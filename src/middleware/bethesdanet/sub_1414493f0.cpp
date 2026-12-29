@@ -18,16 +18,16 @@ extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 extern "C" void bnet_Log_BDK_Internal(void* a, const char* fmt, ...);  // 1412d7c70
 extern "C" void bnet_ReportLog_bdk_internal(void* a, const char* fmt, ...);  // 1412d7cb0
-extern "C" unsigned long long std_vector_Emplace_reallocate_9ece0(unsigned long long* a1, unsigned long long a2, unsigned long long* a3);  // 14139ece0
-extern "C" long long std_vector_Reallocate_a0260(long long* a1, unsigned long long a2);  // 1413a0260
+extern "C" unsigned long long std_vector_Emplace_reallocate_9ece0(unsigned long long* self, unsigned long long place, unsigned long long* item);  // 14139ece0
+extern "C" long long std_vector_Reallocate_a0260(long long* self, unsigned long long capacity);  // 1413a0260
 extern "C" void std_vector_Xlen_a0400();  // 1413a0400
 extern "C" char* FixedText512_Format(char* buf, const char* fmt, ...);  // 1413a06d0
-extern "C" int FindJsonMember_e6be0(char* a1, char* a2, void** a3, int a4);  // 1413e6be0
-extern "C" long long std_vector_Emplace_reallocate_4a1d0(long long* a1, long long a2);  // 14144a1d0
-extern "C" char* std_vector_0x910_Reallocate(char** a1, long long a2);  // 14144c5e0
+extern "C" int FindJsonMember_e6be0(char* root, char* path, void** result, int wanted);  // 1413e6be0
+extern "C" long long std_vector_Emplace_reallocate_4a1d0(long long* self, long long place);  // 14144a1d0
+extern "C" char* std_vector_0x910_Reallocate(char** allocator, long long a2);  // 14144c5e0
 
-extern "C" bool bnet_Logger_IsMuted(unsigned int a1, unsigned int a2);  // 14128c360
-extern "C" bool bnet_Logger_GoesToReport(unsigned int a1, unsigned int a2);  // 14128c1a0
+extern "C" bool bnet_Logger_IsMuted(unsigned int a1, unsigned int level);  // 14128c360
+extern "C" bool bnet_Logger_GoesToReport(unsigned int level, unsigned int a2);  // 14128c1a0
 
 extern "C" unsigned int DAT_1420d5040;
 extern "C" void* DAT_143356368;
@@ -80,15 +80,15 @@ struct JsonArr {
 
 extern "C" bool sub_1414493f0(
     char** a1,
-    char* a2,
-    void (*a3)(uint64_t, Elem910*, char*, char*),
-    OutVector* a4,
-    bool a5,
-    bool a6) {
+    char* path /* src: GUESS (medium) */,
+    void (*convert /* src: GUESS (low) */)(uint64_t, Elem910*, char*, char*),
+    OutVector* allocator /* src: GUESS (medium) */,
+    bool optional /* src: GUESS (low) */,
+    bool nullable /* src: GUESS (low) */) {
     PtrVector vec;
     JsonArr* arr;
 
-    int err = FindJsonMember_e6be0(a1[1], a2, (void**)&arr, 2);
+    int err = FindJsonMember_e6be0(a1[1], path, (void**)&arr, 2);
     if (err == 0) {
         uint64_t cur = arr->data;
         uint64_t count = arr->count;
@@ -114,18 +114,18 @@ extern "C" bool sub_1414493f0(
         }
 
         uint64_t num = last - vec.first;
-        if (num > (uint64_t)(a4->end - a4->first)) {
+        if (num > (uint64_t)(allocator->end - allocator->first)) {
             if (num > 0x1C3F8F01C3F8F0ULL) {
                 std_vector_Xlen_741e0();
             }
-            std_vector_0x910_Reallocate((char**)a4, num);
+            std_vector_0x910_Reallocate((char**)allocator, num);
             last = vec.last;
         }
 
         for (uint64_t* i = vec.first; i != last; ++i) {
-            Elem910* dst = a4->last;
-            if (a4->end == dst) {
-                std_vector_Emplace_reallocate_4a1d0((long long*)a4, (long long)dst);
+            Elem910* dst = allocator->last;
+            if (allocator->end == dst) {
+                std_vector_Emplace_reallocate_4a1d0((long long*)allocator, (long long)dst);
             } else {
                 dst->f0 = 0;
                 dst->f8 = 0;
@@ -140,9 +140,9 @@ extern "C" bool sub_1414493f0(
                 dst->f108 = 0;
                 dst->f110 = 0;
                 dst->ff8 = dst->ff0;
-                a4->last = (Elem910*)((Struct_1414493f0_last*)a4->last)->unk910;
+                allocator->last = (Elem910*)((Struct_1414493f0_last*)allocator->last)->unk910;
             }
-            a3(*i, a4->last - 1, a1[2], a1[3]);
+            convert(*i, allocator->last - 1, a1[2], a1[3]);
             if (*(uint64_t*)a1[2] != 0) {
                 return false;
             }
@@ -151,8 +151,8 @@ extern "C" bool sub_1414493f0(
     }
 
     if (err == 0x22) {
-        if (!a6) {
-            FixedText512_Format(a1[3], "%s: \"%s\" was null in JSON", a1[0], a2);
+        if (!nullable) {
+            FixedText512_Format(a1[3], "%s: \"%s\" was null in JSON", a1[0], path);
             *(uint64_t*)a1[2] = 0x1000000010002ULL;
             if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
                 if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkInternal) <= 1) {
@@ -163,15 +163,15 @@ extern "C" bool sub_1414493f0(
                 }
             }
         }
-    } else if (!a5) {
-        FixedText512_Format(a1[3], "%s: \"%s\" not found in JSON", a1[0], a2);
+    } else if (!optional) {
+        FixedText512_Format(a1[3], "%s: \"%s\" not found in JSON", a1[0], path);
         *(uint64_t*)a1[2] = 0x1000000010001ULL;
         if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
             if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkInternal) <= 1) {
-                bnet_Log_BDK_Internal((void*)1, "JSON response error in %s: \"%s\" not found", a1[0], a2);
+                bnet_Log_BDK_Internal((void*)1, "JSON response error in %s: \"%s\" not found", a1[0], path);
             }
             if (bnet_Logger_GoesToReport(1, g_bnet_LogCategory_BdkInternal)) {
-                bnet_ReportLog_bdk_internal((void*)1, "JSON response error in %s: \"%s\" not found", a1[0], a2);
+                bnet_ReportLog_bdk_internal((void*)1, "JSON response error in %s: \"%s\" not found", a1[0], path);
             }
         }
     }

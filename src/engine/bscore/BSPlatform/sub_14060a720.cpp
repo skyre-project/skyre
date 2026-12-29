@@ -17,7 +17,7 @@ extern "C" __declspec(dllimport) int __cdecl _splitpath_s(const char*, char*, un
                                                           char*, unsigned long long, char*, unsigned long long);
 extern "C" void* BSPlatform_ContentId_ContentId_Copy(void* dst, const void* src);  // 140584b00
 extern "C" bool BSPlatform_ContentId_IsSet_AndRelease(void* o);  // 14125b1d0
-extern "C" long long InstalledContent_LoadDataFile(InstalledContent* a1, void* a2);  // 14060a410
+extern "C" long long InstalledContent_LoadDataFile(InstalledContent* self, void* name);  // 14060a410
 extern "C" unsigned int FileFinder_Exist(void* ctx, const char* path, void* out, unsigned int flags, int depth);  // 140eb3a20
 extern "C" unsigned int TESFile_SetChecked(TESFile* o, void* v);  // 1401ce4e0
 extern "C" unsigned int BSResource_DeleteFile(const void* p);  // 140ec0250

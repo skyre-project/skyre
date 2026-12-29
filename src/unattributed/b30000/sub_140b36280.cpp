@@ -107,7 +107,7 @@ extern "C" void EmptyFunction_3cbc0();  // 140b3cbc0
 extern "C" char* sub_140b36440(char* a, char* b, char* c);
 extern "C" void EmptyFunction_36450();  // 140b36450
 extern "C" char* sub_140b36460(char* a, char* b, char* c);
-extern "C" void sub_140b3ca60(void* self, void* a2, void* a3, void* a4);
+extern "C" void sub_140b3ca60(void* self, void* unused_rdx, void* unused_r8, void* unused_r9);
 
 extern "C" void sub_140b36280(Struct_140b36280_self* self /* src: GUESS (medium) */, void* unusedA2 /* src: GUESS (low) */, void* unusedA3 /* src: GUESS (low) */, void* unusedA4 /* src: GUESS (low) */) {
     (void)unusedA2;

@@ -6,7 +6,7 @@
 #include "global_names.h"  // global names
 struct Actor;
 
-extern "C" bool Actor_IsEscortingPlayer(Actor* param_1);  // 1406a00c0
+extern "C" bool Actor_IsEscortingPlayer(Actor* self);  // 1406a00c0
 extern "C" void AIProcess_InitActorAnimPose(AIProcess* self, Actor* actor);  // 1406e7fc0
 extern "C" long long DAT_143230778;
 

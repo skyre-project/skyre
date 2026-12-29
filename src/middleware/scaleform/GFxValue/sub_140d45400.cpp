@@ -26,13 +26,13 @@ static_assert(sizeof(Struct_140d45400_result) == 0x10, "Struct_140d45400_result 
 extern "C" void RefCountImpl_Release(void* p);  // 140cf3250
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" long long sub_140d45400(long long* a1) {
-    Struct_140d45400_result* result = (Struct_140d45400_result*)(*a1);
+extern "C" long long sub_140d45400(long long* table /* src: GUESS (medium) */) {
+    Struct_140d45400_result* result = (Struct_140d45400_result*)(*table);
     if (result) {
         long long i = 0;
         long long n = result->unk08 + 1;
         do {
-            char* b = (char*)*a1;
+            char* b = (char*)*table;
             if (((Struct_140d45400_b*)((char*)b + i))->unk10 != -2) {
                 char* c = (char*)(((Struct_140d45400_b*)((char*)b + i))->unk20);
                 if (c)
@@ -42,8 +42,8 @@ extern "C" long long sub_140d45400(long long* a1) {
             i += 0x18;
             --n;
         } while (n);
-        result = (Struct_140d45400_result*)(((long long (*)(void*, long long))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, *a1));
-        *a1 = 0;
+        result = (Struct_140d45400_result*)(((long long (*)(void*, long long))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, *table));
+        *table = 0;
     }
     return (long long)result;
 }

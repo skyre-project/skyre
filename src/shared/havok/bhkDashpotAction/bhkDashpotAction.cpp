@@ -143,7 +143,7 @@ static_assert(sizeof(Struct_1410bd5b0_a2) == 0x48, "Struct_1410bd5b0_a2 layout")
 struct RefObj;
 extern "C" unsigned int DAT_14325a844;
 extern "C" void hkReferencedObject_RemoveReference(hkReferencedObject* obj);
-extern "C" void* hkpDashpotAction_ctor(void* a1, void* a2, void* a3, void* a4);
+extern "C" void* hkpDashpotAction_ctor(void* self, void* entityA, void* entityB, void* userData);
 // 140ba2a60
 namespace {
 

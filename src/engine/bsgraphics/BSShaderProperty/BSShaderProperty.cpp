@@ -102,7 +102,7 @@ struct Cache;
 struct Mat;
 extern "C" void sub_140f0ede0(char*, char*, void*);
 extern "C" void* BSShaderMaterialCache_GetOrCreateMaterial(void* self, void* m, bool unique, bool flag);  // 141563d10
-extern "C" unsigned long BSShaderProperty_ReleaseMaterial(long long param_1, void** param_2, void* param_3, void* param_4);  // 141563fc0
+extern "C" unsigned long BSShaderProperty_ReleaseMaterial(long long table, void** handle, void* param_3, void* param_4);  // 141563fc0
 extern "C" Cache* DAT_1432309d8;
 extern "C" void NiShadeProperty_LoadBinary(void* self, void* stream);  // 140f0edf0
 extern "C" __int64 NiPoint2_LoadBinary(void*, NiStream*);  // 140eecd50
@@ -139,7 +139,7 @@ __forceinline void freeList(char* owner /* src: GUESS (high) */, unsigned off /*
 }
 }
 extern "C" long long DAT_143698b60;
-extern "C" long long BSShaderProperty_RenderPassArray_Add(long long* a1, BSShader* a2, BSShaderProperty* a3, BSGeometry* a4, int a5, char a6, long long a7, long long a8, long long a9, long long a10);  // 1414e78e0
+extern "C" long long BSShaderProperty_RenderPassArray_Add(long long* self, BSShader* a2, BSShaderProperty* a3, BSGeometry* a4, int a5, char a6, long long extraArg0, long long extraArg1, long long extraArg2, long long extraArg3);  // 1414e78e0
 namespace {
 struct TagScope_1414e7dd0 {
     unsigned* slot;  // src: GUESS (medium)

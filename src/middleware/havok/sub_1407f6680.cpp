@@ -32,6 +32,7 @@ struct DecGuard {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_1407f6680(ProjectilePickCache* self) {
     DecGuard g;
     *(void**)self = ProjectilePickCache_vftable;
@@ -39,10 +40,10 @@ extern "C" void* sub_1407f6680(ProjectilePickCache* self) {
     if (unk10) {
         int alignedSize = (self->unk18 + 0x7f) & 0xffffff80;
         hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        int v5 = (alignedSize + 0xf) & 0xfffffff0;
-        if (alignedSize > Value->stack.slabSize || unk10 + (long long)v5 != (long long)Value->stack.cur ||
+        int size = (alignedSize + 0xf) & 0xfffffff0;
+        if (alignedSize > Value->stack.slabSize || unk10 + (long long)size != (long long)Value->stack.cur ||
             (long long)Value->stack.firstNonLifoEnd == unk10) {
-            hkLifoAllocator_slowBlockFree(Value, unk10, v5);
+            hkLifoAllocator_slowBlockFree(Value, unk10, size);
         } else {
             *(long long*)&Value->stack.cur = unk10;
         }

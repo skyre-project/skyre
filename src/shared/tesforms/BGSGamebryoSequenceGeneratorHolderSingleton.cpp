@@ -44,7 +44,7 @@ extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140
 extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 140eb1040
 extern "C" void BSFixedString_Release(char** str);  // 140eb1100
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
-extern "C" void BGSGamebryoSequenceGeneratorHolderSingleton_RetrieveEventsFromSequence(BGSGamebryoSequenceGeneratorHolderSingleton* a1, BShkbAnimationGraph* a2, char* a3, void* a4);  // 14054cad0
+extern "C" void BGSGamebryoSequenceGeneratorHolderSingleton_RetrieveEventsFromSequence(BGSGamebryoSequenceGeneratorHolderSingleton* a1, BShkbAnimationGraph* animGraph, char* sequence, void* outEvents);  // 14054cad0
 extern "C" char DAT_14331dd58[];
 extern "C" float DAT_141b5be28;
 namespace {

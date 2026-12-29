@@ -88,9 +88,9 @@ extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" unsigned char* GASValue_ctor_0baa0(unsigned char* self, GASFunctionRef* src);  // 140d0baa0
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" Obj* GASObject_ctor_10ff0(Obj* self, void** src);  // 140d10ff0
-extern "C" void GASObject_SetConstMemberRaw(char* self, char* p2, long long** p3, void* p4);  // 140d13210
-extern "C" void GASPrototypeBase_InitFunctionMembers(unsigned long long p1, long long p2, long long* p3, long long* p4, unsigned long long p5);  // 140d13360
-extern "C" unsigned char GASObject_SetMemberRaw(long long* p1, long long* p2, long long* p3, char* p4, unsigned char* p5);  // 140d14300
+extern "C" void GASObject_SetConstMemberRaw(char* self, char* p2, long long** strings, void* src);  // 140d13210
+extern "C" void GASPrototypeBase_InitFunctionMembers(unsigned long long p1, long long p2, long long* stringContext, long long* tbl, unsigned long long flag);  // 140d13360
+extern "C" unsigned char GASObject_SetMemberRaw(long long* objectInterface, long long* strings, long long* name, char* value, unsigned char* propertyFlags);  // 140d14300
 extern "C" GASCFunctionObject* GASCFunctionObject_ctor_16080(void** self, void** str, void* owner);  // 140d16080
 extern "C" void GHashSetBase_GHashNode_GASBuiltinType_GASClassRegistration_add(long long** pt, void* ctx, void** kv, unsigned long long hash);  // 140d1bc20
 extern "C" void GASNameFunction_AddConstMembers(void** reg, long long* ctx, long long* list, unsigned char flag);  // 140d1d920
@@ -122,7 +122,8 @@ __forceinline void ReleaseRef(char* p) {
 }
 }  // namespace
 
-extern "C" GASFunctionRef* sub_140dacb80(GASFunctionRef* a1, Struct_140dacb80_a2* a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" GASFunctionRef* sub_140dacb80(GASFunctionRef* src /* src: GUESS (medium) */, Struct_140dacb80_a2* a2) {
     EnvCtx ctx;
     ctx.env = (char*)a2;
     ctx.flags = 8;
@@ -138,9 +139,9 @@ extern "C" GASFunctionRef* sub_140dacb80(GASFunctionRef* a1, Struct_140dacb80_a2
         v5 = nullptr;
     }
 
-    a1->Flags = 0;
-    *(void**)&a1->Function = v5;
-    a1->LocalFrame = nullptr;
+    src->Flags = 0;
+    *(void**)&src->Function = v5;
+    src->LocalFrame = nullptr;
 
     void* heap2 = a2->pHeap;
     Struct_140dacb80_v7* v7 = (Struct_140dacb80_v7*)(*(void*(__fastcall**)(void*, size_t, size_t))(*(char**)heap2 + 0x50))(heap2, 0xB8, 0);
@@ -149,7 +150,7 @@ extern "C" GASFunctionRef* sub_140dacb80(GASFunctionRef* a1, Struct_140dacb80_a2
     char* v23;
 
     if (v7) {
-        char* v8 = (char*)GASGlobalContext_GetPrototype((char*)a2, 1);
+        char* prototype = (char*)GASGlobalContext_GetPrototype((char*)a2, 1);
         GASObject_ctor_10ff0((Obj*)v7, (void**)&ctx);
         v7->__vftable = vtbl_141a32270;
         v7->objectInterfaceVtable = vtbl_141a322b8;
@@ -169,9 +170,9 @@ extern "C" GASFunctionRef* sub_140dacb80(GASFunctionRef* a1, Struct_140dacb80_a2
             GASValue_dtor((char*)v21);
         }
 
-        AddRef(v8);
+        AddRef(prototype);
         ReleaseRef((char*)v7->pProto);
-        v7->pProto = v8;
+        v7->pProto = prototype;
 
         v7->unk90 = 0;
         v7->unk80 = nullptr;
@@ -183,7 +184,7 @@ extern "C" GASFunctionRef* sub_140dacb80(GASFunctionRef* a1, Struct_140dacb80_a2
         v7->__vftable = vtbl_141a32360;
         v7->objectInterfaceVtable = vtbl_141a323a8;
         v7->unk78 = vtbl_141a32450;
-        GASObject_SetConstMemberRaw((char*)&v7->unk78, (char*)v7, (long long**)&ctx, a1);
+        GASObject_SetConstMemberRaw((char*)&v7->unk78, (char*)v7, (long long**)&ctx, src);
 
         *(unsigned char*)&v23 = 1;
         v7->__vftable = vtbl_141a32458;
@@ -214,7 +215,7 @@ extern "C" GASFunctionRef* sub_140dacb80(GASFunctionRef* a1, Struct_140dacb80_a2
     Struct_140dacb80_obj540* obj540 = (Struct_140dacb80_obj540*)a2->FlashDisplayPackage;
     *(unsigned char*)&v22 = 0;
     char* vt540 = obj540->unk20;
-    unsigned char* res = GASValue_ctor_0baa0((unsigned char*)v21, a1);
+    unsigned char* res = GASValue_ctor_0baa0((unsigned char*)v21, src);
     (*(void(__fastcall**)(char*, EnvCtx*, char*, unsigned char*, int*))(vt540 + 0x50))(
         a2->FlashDisplayPackage + 0x20,
         &ctx,
@@ -224,5 +225,5 @@ extern "C" GASFunctionRef* sub_140dacb80(GASFunctionRef* a1, Struct_140dacb80_a2
     GASValue_dtor((char*)v21);
 
     ReleaseRef((char*)v7);
-    return a1;
+    return src;
 }

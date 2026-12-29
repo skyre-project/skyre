@@ -94,37 +94,37 @@ extern "C" char DAT_141b16250[];
 extern "C" char DAT_141afaa60[];
 extern "C" char DAT_141a398c0[];
 
-extern "C" void* sub_141437c80(void* object /* src: GUESS (low) */, long long* a2, long long* a3, Struct_141437c80_a4* a4, Struct_141437c80_a5* provider /* src: GUESS (medium) */, void* a6) {
+extern "C" void* sub_141437c80(void* object /* src: GUESS (low) */, long long* session /* src: GUESS (low) */, long long* gameSession /* src: GUESS (low) */, Struct_141437c80_a4* account /* src: GUESS (low) */, Struct_141437c80_a5* provider /* src: GUESS (medium) */, void* callback /* src: GUESS (medium) */) {
     Struct_141437c80_self* self = (Struct_141437c80_self*)object;
-    SessionTokenRequest_ctor(object, str_gameAccountExternalLink, true, a6, 0x10);
+    SessionTokenRequest_ctor(object, str_gameAccountExternalLink, true, callback, 0x10);
     self->unk00 = DAT_141b16dd0;
-    unsigned long long t = bnet_UserRegistry_FindKey(a2[0]);
+    unsigned long long t = bnet_UserRegistry_FindKey(session[0]);
     sub_1413d70e0((char*)self, t);
-    t = bnet_UserRegistry_FindKey(a3[0]);
+    t = bnet_UserRegistry_FindKey(gameSession[0]);
     sub_1413d70c0((char*)self, t);
     self->unk23040 = 1;
     SP v19 = {nullptr, nullptr};
-    Struct_141437c80_rc* rc = (Struct_141437c80_rc*)a2[1];
+    Struct_141437c80_rc* rc = (Struct_141437c80_rc*)session[1];
     if (rc) {
         _InterlockedIncrement((volatile long*)&rc->unk08);
-        rc = (Struct_141437c80_rc*)a2[1];
+        rc = (Struct_141437c80_rc*)session[1];
     }
-    v19.p = (void*)a2[0];
+    v19.p = (void*)session[0];
     v19.rc = rc;
     bnet_Request_AddSessionToken((Client*)object, v19, false);
     JsonWriter_BeginObject((char*)&self->unk21FB8);
-    void* platformName = GetPlatformName_18980(a4->unk08);
+    void* platformName = GetPlatformName_18980(account->unk08);
     JsonWriter_WriteTextMember(&self->unk21FB8, str_scheme, platformName);
-    void* unk10 = a4->unk10;
-    if (a4->unk20 == unk10)
-        unk10 = &a4->unk30;
+    void* unk10 = account->unk10;
+    if (account->unk20 == unk10)
+        unk10 = &account->unk30;
     JsonWriter_WriteTextMember(&self->unk21FB8, str_token, unk10);
     if (*((char*)provider->unk04)) {
         unsigned long long languageName = bnet_GetLanguageTag_Thunk(*(unsigned int*)provider);
         JsonWriter_WriteTextMember(&self->unk21FB8, str_language, (void*)languageName);
     }
     JsonWriter_EndObject((Q*)&self->unk21FB8);
-    Struct_141437c80_o* o = (Struct_141437c80_o*)a2[1];
+    Struct_141437c80_o* o = (Struct_141437c80_o*)session[1];
     if (o) {
         if (_InterlockedExchangeAdd((volatile long*)&o->unk08, -1) == 1) {
             (*(void (**)(void*))(o->unk00))(o);
@@ -132,7 +132,7 @@ extern "C" void* sub_141437c80(void* object /* src: GUESS (low) */, long long* a
                 (*(void (**)(void*))(o->unk00 + 8))(o);
         }
     }
-    Struct_141437c80_o2* o2 = (Struct_141437c80_o2*)a3[1];
+    Struct_141437c80_o2* o2 = (Struct_141437c80_o2*)gameSession[1];
     if (o2) {
         if (_InterlockedExchangeAdd((volatile long*)&o2->unk08, -1) == 1) {
             (*(void (**)(void*))(o2->unk00))(o2);

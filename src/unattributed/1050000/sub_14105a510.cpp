@@ -5,7 +5,7 @@
 #include <windows.h>
 #include <xmmintrin.h>
 
-extern "C" long long BSVisit_TraverseScenegraphAVObjectsPostOrder(long long a1, void* out);  // 14105c370
+extern "C" long long BSVisit_TraverseScenegraphAVObjectsPostOrder(long long self, void* out);  // 14105c370
 
 extern "C" long long sub_14105a510(NiNode* ctx /* src: GUESS (low) */, float* outVec /* src: GUESS (medium) */, int* outFlag /* src: GUESS (medium) */) {
     *outFlag = 0;

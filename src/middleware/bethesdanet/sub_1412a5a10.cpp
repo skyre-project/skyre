@@ -21,7 +21,7 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned lo
 extern "C" void std_shared_ptr_dtor_84e80(void** self);  // 141284e80
 extern "C" unsigned char bnet_Account_IsLoggedIn(void* a);  // 1412904a0
 extern "C" void** BSPlatform_BSAsyncRequest_ctor_ab690(void** a1, void* a2, char* a3);  // 1412ab690
-extern "C" void* bnet_CallbackParams_ctor(void* a1, void* a2, void* a3, void* a4);  // 1412ab870
+extern "C" void* bnet_CallbackParams_ctor(void* self, void* documentId, void* versionText, void* languageText);  // 1412ab870
 extern "C" void DestroyObject_b11a0(void*** a);  // 1412b11a0
 extern "C" void BSPlatform_BSAsyncRequestMap_SetRequestName(void* a, const char* name, unsigned long long unused3, unsigned long long unused4);  // 1412b1d50
 extern "C" unsigned char BSPlatform_BSAsyncRequestMap_Add(long long a, unsigned long long b);  // 1412b2ab0

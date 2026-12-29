@@ -30,7 +30,7 @@ struct Frame {
 };
 }
 
-extern "C" unsigned long long sub_141300150(void* object /* src: GUESS (low) */, const char* a2) {
+extern "C" unsigned long long sub_141300150(void* object /* src: GUESS (low) */, const char* text /* src: GUESS (medium) */) {
     OutObj* o = (OutObj*)object;
     o->a = 0;
     o->b = 0;
@@ -44,8 +44,8 @@ extern "C" unsigned long long sub_141300150(void* object /* src: GUESS (low) */,
     f.d = 0;
     f.buf[0] = 0;
     f.b = 0;
-    const char* cursor = a2;
-    for (char i = *a2; *cursor; i = *cursor) {
+    const char* cursor = text;
+    for (char i = *text; *cursor; i = *cursor) {
         const char* escaped = cursor;
         unsigned long long v6 = 1;
         switch (i) {

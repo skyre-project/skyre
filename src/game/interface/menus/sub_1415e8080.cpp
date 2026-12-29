@@ -90,7 +90,7 @@ extern "C" char DAT_141b59900[];
 extern "C" char DAT_141b598f0[];
 extern "C" char DAT_141b598f4[];
 extern "C" char DAT_1420daa87;
-extern "C" void* sub_1415e7ee0(char* a1);
+extern "C" void* sub_1415e7ee0(char* self);
 extern "C" void sub_1415e7eb0();
 
 namespace {

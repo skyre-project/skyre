@@ -132,7 +132,7 @@ extern "C" int DAT_14369ac98;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned) throw(...);  // 140cde250
 extern "C" void SpinLock_Acquire(void) throw(...);  // 141082bf0
 extern "C" void SpinLock_Release(void) throw(...);  // 141082ca0
-extern "C" bhkCharacterPointCollector* bhkCharacterPointCollector_ctor(char* a1, char* a2) throw(...);  // 1410dd3d0
+extern "C" bhkCharacterPointCollector* bhkCharacterPointCollector_ctor(char* self, char* a2) throw(...);  // 1410dd3d0
 extern "C" void bhkSerializable_CopyMembers(bhkSerializable* a, void* b, void* c) throw(...);  // 141082860
 namespace {
 struct TagScope {
@@ -193,7 +193,7 @@ struct TagScope_1410de990 {
     ~TagScope_1410de990() { ((ModuleTls*)tb)->allocTag = old; }
 };
 }
-extern "C" void bhkRefObject_AdjustRefCount(bhkRefObject* a1, char a2);  // 141082620
+extern "C" void bhkRefObject_AdjustRefCount(bhkRefObject* self, char increment);  // 141082620
 namespace {
 struct TagScope_1410deca0 {
     unsigned* slot;

@@ -24,7 +24,7 @@ static_assert(sizeof(Struct_140bcb180_a1) == 0x248, "Struct_140bcb180_a1 layout"
 extern "C" unsigned int DAT_14369a278;
 
 extern "C" char* hkbContext_ctor(char* a, char* b, char* c, char* d, unsigned long long e);  // 140acae30
-extern "C" void BShkbAnimationGraph_UseContextEventQueue(char* a1, long long* a2, char* a3);  // 140bccea0
+extern "C" void BShkbAnimationGraph_UseContextEventQueue(char* self, long long* context, char* eventQueue);  // 140bccea0
 
 namespace {
 struct TagScope {

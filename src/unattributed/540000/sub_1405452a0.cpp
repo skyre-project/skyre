@@ -43,7 +43,7 @@ struct Struct_1405452a0_group {
 static_assert(sizeof(Struct_1405452a0_group) == 0x18, "Struct_1405452a0_group layout");
 }
 
-extern "C" unsigned find_record_match(long long* param_1, long long* param_2, unsigned param_3, long long* param_4);  // 140544050
+extern "C" unsigned find_record_match(long long* records, long long* key, unsigned startIdx, long long* ctx);  // 140544050
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
 
 extern "C" void* sub_1405452a0(unsigned long long* keyPtr /* src: GUESS (medium) */, void* ref /* src: GUESS (low) */, clib::BSTScatterTable* table /* src: GUESS (medium) */, void* ctx1 /* src: GUESS (low) */, Opaque_1405452a0_ctx2* ctx2 /* src: GUESS (low) */, unsigned* outValue /* src: GUESS (low) */) {

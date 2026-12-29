@@ -4,17 +4,17 @@
 #include <stddef.h>
 #include "global_names.h"  // global names
 
-extern "C" bool bnet_Logger_GoesToReport(unsigned int a1, unsigned int a2);  // 14128c1a0
+extern "C" bool bnet_Logger_GoesToReport(unsigned int level, unsigned int a2);  // 14128c1a0
 extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
-extern "C" bool bnet_Logger_IsMuted(unsigned int a1, unsigned int a2);  // 14128c360
+extern "C" bool bnet_Logger_IsMuted(unsigned int a1, unsigned int level);  // 14128c360
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 extern "C" void bnet_Log_BDK_Internal(void* a, const char* fmt, ...);  // 1412d7c70
 extern "C" void bnet_ReportLog_bdk_internal(void* a, const char* fmt, ...);  // 1412d7cb0
 extern "C" char* FixedText512_Format(char* buf, const char* fmt, ...);  // 1413a06d0
-extern "C" unsigned int ReadJsonArray_f1f30(void* a1, char* a2, long long* a3);  // 1413f1f30
+extern "C" unsigned int ReadJsonArray_f1f30(void* json, char* name, long long* elements);  // 1413f1f30
 extern "C" __int64 std_vector_0xAC78_Emplace_reallocate(__int64* a1, __int64 a2);  // 1413f5260
-extern "C" long long std_allocator_construct_0xAC78(void* a1, void* a2);  // 1413f9000
-extern "C" char* std_vector_0xAC78_Reallocate(long long* a1, long long a2);  // 141403290
+extern "C" long long std_allocator_construct_0xAC78(void* a1, void* dest);  // 1413f9000
+extern "C" char* std_vector_0xAC78_Reallocate(long long* allocator, long long a2);  // 141403290
 extern "C" __declspec(noreturn) void std_vector_Xlen_041e0();
 
 extern "C" unsigned int DAT_1420d5040;
@@ -40,7 +40,7 @@ extern "C" bool sub_1413ea190(
     char** a1,
     char* a2,
     void (*a3)(void*, __int64, char*, char*),
-    __int64* a4,
+    __int64* allocator /* src: GUESS (medium) */,
     bool a5,
     bool a6) {
     Vec24 v;
@@ -49,23 +49,23 @@ extern "C" bool sub_1413ea190(
     if (err == 0) {
         void** end = v.last;
         size_t count = end - v.first;
-        size_t cap = (a4[2] - a4[0]) / 0xAC78;
+        size_t cap = (allocator[2] - allocator[0]) / 0xAC78;
         if (count > cap) {
             if (count > 0x17BFCD886B3E1ULL) {
                 std_vector_Xlen_041e0();
             }
-            std_vector_0xAC78_Reallocate(a4, count);
+            std_vector_0xAC78_Reallocate(allocator, count);
             end = v.last;
         }
         for (void** i = v.first; i != end; ++i) {
-            __int64 cur = a4[1];
-            if (a4[2] != cur) {
-                std_allocator_construct_0xAC78(a4, (void*)cur);
-                a4[1] += 0xAC78;
+            __int64 cur = allocator[1];
+            if (allocator[2] != cur) {
+                std_allocator_construct_0xAC78(allocator, (void*)cur);
+                allocator[1] += 0xAC78;
             } else {
-                std_vector_0xAC78_Emplace_reallocate(a4, cur);
+                std_vector_0xAC78_Emplace_reallocate(allocator, cur);
             }
-            a3(*i, a4[1] - 0xAC78, a1[2], a1[3]);
+            a3(*i, allocator[1] - 0xAC78, a1[2], a1[3]);
             if (*(__int64*)a1[2] != 0) {
                 res = false;
                 return res;

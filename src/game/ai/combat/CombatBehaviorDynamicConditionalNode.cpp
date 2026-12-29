@@ -20,7 +20,7 @@ struct Obj {
     float f1;
 };
 }
-extern "C" void CombatBehaviorThread_dtor(void* param_1);  // 140872c20
+extern "C" void CombatBehaviorThread_dtor(void* self);  // 140872c20
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 struct CombatBehaviorThread;
 namespace {
@@ -102,7 +102,7 @@ struct Struct_140870e80_subsystem {
 static_assert(sizeof(Struct_140870e80_subsystem) == 0x160, "Struct_140870e80_subsystem layout");
 }
 extern "C" void AITimer_LoadGame(float* self, BGSLoadGameBuffer* stream);  // 140736f20
-extern "C" void** CombatBehaviorThread_ctor(void** param_1, long long param_2, void* param_3);  // 140872ae0
+extern "C" void** CombatBehaviorThread_ctor(void** self, long long owner, void* ctx);  // 140872ae0
 extern "C" void CombatBehaviorThread_SetCurrentNode(char* a, char* b);  // 140873020
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" MemoryManager DAT_14369a810;

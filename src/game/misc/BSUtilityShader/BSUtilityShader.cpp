@@ -397,12 +397,12 @@ struct MappedSubresource {
 };
 }
 extern "C" __int64 ReleaseHeldRef_10220(__int64 a1, char* a2);  // 141010220
-extern "C" long long BSGraphics_SetScissorRect(void* a1, int a2, int a3, int a4, int a5);  // 141010620
+extern "C" long long BSGraphics_SetScissorRect(void* a1, int left, int top, int width, int height);  // 141010620
 extern "C" unsigned long long BSShaderManager_GetCurrentAccumulator();  // 1414ecb90
 extern "C" char* BSRenderPass_GetAlphaProperty(char* a);  // 141555400
 extern "C" void NiTransform_ToCameraRelativeMatrix(void* dst, const void* src);  // 1415170c0
-extern "C" void BSUtilityShader_SetupShadowMapResources(void* a1, unsigned int a2);  // 141568080
-extern "C" void BSUtilityShader_UploadBoneMatrices(void* a1, unsigned int a2, void* a3);  // 141568300
+extern "C" void BSUtilityShader_SetupShadowMapResources(void* a1, unsigned int index);  // 141568080
+extern "C" void BSUtilityShader_UploadBoneMatrices(void* self, unsigned int index, void* cbuf);  // 141568300
 extern "C" void BSUtilities_GetInverseWorldMatrix(const void* a1, unsigned int a2, void* a3);  // 140fdeec0
 extern "C" void* D3DXMatrixTranspose_a9c78(void* pOut, const void* pM);  // 1415a9c78
 extern "C" void* D3DXVec3TransformCoord_a9ca2(void* pOut, const void* pV, const void* pM);  // 1415a9ca2

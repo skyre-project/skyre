@@ -73,6 +73,7 @@ __forceinline void tagRec(void* tls, const void* name) {
 }
 
 struct Opaque_140c30ce0_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned int* sub_140c30ce0(hkpAgent3ProcessInput* self /* src: LE_MAP */, Struct_140c30ce0_a2* agentEntry /* src: GUESS (medium) */, Opaque_140c30ce0_a3* a3, hkpShapeKeyTrackConsumer* a4) {
     tagRec(TlsGetValue(hkMonitorStream_m_instance), str_TtList3);
     unsigned int v11 = *(unsigned int*)agentEntry;
@@ -85,11 +86,11 @@ extern "C" unsigned int* sub_140c30ce0(hkpAgent3ProcessInput* self /* src: LE_MA
     hkAgent1nMachine_Process(agentEntry->unk08, self, v18, (void*)v16, a4);
     int maskedBits = (4 * v11 + 0x87) & 0xFFFFFF80;
     hkMemoryRouter* memoryRouter = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    int v21 = (maskedBits + 0xF) & 0xFFFFFFF0;
+    int size = (maskedBits + 0xF) & 0xFFFFFFF0;
     if (maskedBits > memoryRouter->stack.slabSize ||
-        v17 + (long long)v21 != (long long)memoryRouter->stack.cur ||
+        v17 + (long long)size != (long long)memoryRouter->stack.cur ||
         (long long)memoryRouter->stack.firstNonLifoEnd == v17) {
-        hkLifoAllocator_slowBlockFree(memoryRouter, (void*)v17, v21);
+        hkLifoAllocator_slowBlockFree(memoryRouter, (void*)v17, size);
     } else {
         *(long long*)&memoryRouter->stack.cur = v17;
     }

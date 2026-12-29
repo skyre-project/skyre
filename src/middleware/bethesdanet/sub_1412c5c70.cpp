@@ -45,7 +45,8 @@ extern "C" char DAT_141adfe50[];
 extern "C" int DAT_14369ac98;
 extern "C" char DAT_14369a810[];
 
-extern "C" long long sub_1412c5c70(Struct_1412c5c70_a1* self /* src: GUESS (medium) */, char* object /* src: GUESS (low) */, Struct_1412c5c70_a3* a3) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_1412c5c70(Struct_1412c5c70_a1* self /* src: GUESS (medium) */, char* object /* src: GUESS (low) */, Struct_1412c5c70_a3* src /* src: GUESS (medium) */) {
     long long result = -1;
     long long out[2];
     void* callbackHolder[3];
@@ -65,8 +66,8 @@ extern "C" long long sub_1412c5c70(Struct_1412c5c70_a1* self /* src: GUESS (medi
         *(char*)&callbackStorage[0x12] = 0;
         v16 = (void**)bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_vftable;
         char* rbx = (char*)((void* (*)())sub_1412b71c0)();
-        char* v7 = BSPlatform_ContentId_GetText(object);
-        sub_1412e0380(out, *(void**)rbx, v7, &v16);
+        char* collectionId = BSPlatform_ContentId_GetText(object);
+        sub_1412e0380(out, *(void**)rbx, collectionId, &v16);
         if (v18)
             ((void (*)(void**))v18)(callbackPtr);
         callbackPtr = nullptr;
@@ -77,7 +78,7 @@ extern "C" long long sub_1412c5c70(Struct_1412c5c70_a1* self /* src: GUESS (medi
             void* memory = MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x88u, 0, 0);
             void** asyncRequest;
             if (memory)
-                asyncRequest = BSPlatform_BSAsyncRequest_ctor_99a70((void**)memory, out, (void**)a3);
+                asyncRequest = BSPlatform_BSAsyncRequest_ctor_99a70((void**)memory, out, (void**)src);
             else
                 asyncRequest = nullptr;
             BSPlatform_BSAsyncRequestMap_Add(result, (unsigned long long)asyncRequest);
@@ -86,10 +87,10 @@ extern "C" long long sub_1412c5c70(Struct_1412c5c70_a1* self /* src: GUESS (medi
         std_shared_ptr_dtor_84e80(callbackHolder);
     }
     BSPlatform_ContentId_dtor(object);
-    char* unk38 = a3->unk38;
+    char* unk38 = src->unk38;
     if (unk38) {
-        (*(void (**)(char*, char))(*(char**)unk38 + 0x20))(unk38, unk38 != (char*)a3);
-        a3->unk38 = nullptr;
+        (*(void (**)(char*, char))(*(char**)unk38 + 0x20))(unk38, unk38 != (char*)src);
+        src->unk38 = nullptr;
     }
     return result;
 }

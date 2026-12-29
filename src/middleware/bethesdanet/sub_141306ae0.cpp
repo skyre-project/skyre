@@ -26,11 +26,11 @@ struct RcObj {
 };
 }
 
-extern "C" char sub_141306ae0(Struct_141306ae0_self* self, void** a2) {
+extern "C" char sub_141306ae0(Struct_141306ae0_self* self, void** transfer /* src: GUESS (low) */) {
     char* unk08 = (char*)&self->unk08;
     if (unk08)
         ((void (*)(void*))bnet_SharedMutex_lock)(unk08);
-    if (self->unk10 == *a2) {
+    if (self->unk10 == *transfer) {
         self->unk10 = nullptr;
         RcObj* p = (RcObj*)self->unk18;
         self->unk18 = nullptr;
@@ -43,7 +43,7 @@ extern "C" char sub_141306ae0(Struct_141306ae0_self* self, void** a2) {
         }
         if (unk08)
             ((void (*)(void*))bnet_SharedMutex_unlock)(unk08);
-        RcObj* rcObj = (RcObj*)a2[1];
+        RcObj* rcObj = (RcObj*)transfer[1];
         if (rcObj) {
             if (_InterlockedExchangeAdd(&rcObj->r1, -1) == 1) {
                 (*(void (**)(RcObj*))rcObj->vt)(rcObj);
@@ -55,7 +55,7 @@ extern "C" char sub_141306ae0(Struct_141306ae0_self* self, void** a2) {
     } else {
         if (unk08)
             ((void (*)(void*))bnet_SharedMutex_unlock)(unk08);
-        RcObj* rcObj = (RcObj*)a2[1];
+        RcObj* rcObj = (RcObj*)transfer[1];
         if (rcObj) {
             if (_InterlockedExchangeAdd(&rcObj->r1, -1) == 1) {
                 (*(void (**)(RcObj*))rcObj->vt)(rcObj);

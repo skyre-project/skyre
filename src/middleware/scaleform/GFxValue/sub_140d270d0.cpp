@@ -36,11 +36,12 @@ static_assert(sizeof(Struct_140d270d0_v6) == 0x18, "Struct_140d270d0_v6 layout")
 
 extern "C" void GFxLogBase_LogParse_2b8b0(void*, void*, ...);  // 140d2b8b0
 extern "C" void GFxLogBase_LogParseAction(void* a1, const char* a2, ...);  // 140d2b8d0
-extern "C" long long sub_140d2d340(char* a1, char* a2);
-extern "C" void GArrayDataBase_unsigned_char_Reserve_2d810(void** a1, void* a2, unsigned long long a3);  // 140d2d810
-extern "C" void* GFxDataAllocator_OverflowAlloc(GFxDataAllocator* a1, unsigned long long a2);  // 140d818b0
+extern "C" long long sub_140d2d340(char* actionBuffer, char* loadProcess);
+extern "C" void GArrayDataBase_unsigned_char_Reserve_2d810(void** self, void* pheapAddr, unsigned long long newCapacity);  // 140d2d810
+extern "C" void* GFxDataAllocator_OverflowAlloc(GFxDataAllocator* self, unsigned long long bytes);  // 140d818b0
 extern "C" char DAT_141a29268[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140d270d0(GFxLoadProcess* loadProcess, int* tagInfo /* src: GUESS (medium) */, void* unusedArg2 /* src: GUESS (low) */, void* unusedArg3 /* src: GUESS (low) */) {
     (void)unusedArg2;
     (void)unusedArg3;
@@ -62,15 +63,15 @@ extern "C" void sub_140d270d0(GFxLoadProcess* loadProcess, int* tagInfo /* src: 
     Struct_140d270d0_v6* object = &((Struct_140d270d0_v6*)((Struct_140d270d0_loadProcess_h*)loadProcess)->unk3A0)[loadProcess->LoadState];
     unsigned long long unk08 = object->unk08;
     unsigned long long unk10 = object->unk10;
-    unsigned long long v9 = unk08 + 1;
-    if (v9 < unk08) {
-        if (v9 < (unk10 >> 1)) {
-            GArrayDataBase_unsigned_char_Reserve_2d810((void**)object, object, v9);
+    unsigned long long newCapacity = unk08 + 1;
+    if (newCapacity < unk08) {
+        if (newCapacity < (unk10 >> 1)) {
+            GArrayDataBase_unsigned_char_Reserve_2d810((void**)object, object, newCapacity);
         }
-    } else if (v9 >= unk10) {
-        GArrayDataBase_unsigned_char_Reserve_2d810((void**)object, object, v9 + (v9 >> 2));
+    } else if (newCapacity >= unk10) {
+        GArrayDataBase_unsigned_char_Reserve_2d810((void**)object, object, newCapacity + (newCapacity >> 2));
     }
     void** arr = (void**)object->unk00;
-    object->unk08 = v9;
-    arr[v9 - 1] = current;
+    object->unk08 = newCapacity;
+    arr[newCapacity - 1] = current;
 }

@@ -124,7 +124,7 @@ struct Pay {
 };
 }
 
-extern "C" unsigned long long sub_140c8c440(hkpCdBody* a1, hkpCdBody* a2, hkpCollisionInput* a3, void** a4) {
+extern "C" unsigned long long sub_140c8c440(hkpCdBody* bodyA /* src: GUESS (medium) */, hkpCdBody* bodyB /* src: GUESS (medium) */, hkpCollisionInput* input /* src: GUESS (medium) */, void** collector /* src: GUESS (medium) */) {
     Struct_140c8c440_tv* tv = (Struct_140c8c440_tv*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140c8c440_v9* v9 = (Struct_140c8c440_v9*)tv->unk08;
     if ((char*)v9 < (char*)tv->unk18) {
@@ -137,7 +137,7 @@ extern "C" unsigned long long sub_140c8c440(hkpCdBody* a1, hkpCdBody* a2, hkpCol
     PairColl c1;
     c1.done = 0;
     c1.vt = hkpFlagCdBodyPairCollector_vftable;
-    hkpGskBaseAgent_staticGetPenetrations(a1, a2, a3, &c1);
+    hkpGskBaseAgent_staticGetPenetrations(bodyA, bodyB, input, &c1);
     if (c1.done)
         goto L7;
 
@@ -146,20 +146,20 @@ extern "C" unsigned long long sub_140c8c440(hkpCdBody* a1, hkpCdBody* a2, hkpCol
     cc.vt = hkpClosestCdPointCollector_vftable;
     *((unsigned*)&cc.n + 3) = 0x7F7FFFEE;
     cc.d = 0x7F7FFFEE;
-    hkpGskBaseAgent_staticGetClosestPoints(a1, a2, a3, &cc);
+    hkpGskBaseAgent_staticGetClosestPoints(bodyA, bodyB, input, &cc);
     if (!cc.hit)
         goto L10;
-    if (*((float*)&cc.n + 3) <= ((Struct_140c8c440_shape*)a2->shape)->unk30)
+    if (*((float*)&cc.n + 3) <= ((Struct_140c8c440_shape*)bodyB->shape)->unk30)
         goto L7;
     {
         Pay pay;
         pay.p[0] = cc.pt;
         pay.p[1] = cc.n;
         pay.p[2] = cc.n;
-        pay.a1 = a1;
-        pay.a2 = a2;
-        Struct_140c8c440_vt* vt = (Struct_140c8c440_vt*)*(void**)a4;
-        (*(void (**)(void*, void*))vt->unk08)(a4, &pay);
+        pay.a1 = bodyA;
+        pay.a2 = bodyB;
+        Struct_140c8c440_vt* vt = (Struct_140c8c440_vt*)*(void**)collector;
+        (*(void (**)(void*, void*))vt->unk08)(collector, &pay);
     }
     goto L10;
 
@@ -171,7 +171,7 @@ L7: {
         v13->unk08 = __rdtsc();
         t2->unk08 = &v13->unk10;
     }
-    hkpSymmetricAgentLinearCast_staticGetClosestPoints_8ba60(a1, a2, a3, a4);
+    hkpSymmetricAgentLinearCast_staticGetClosestPoints_8ba60(bodyA, bodyB, input, collector);
 }
 
 L10: {

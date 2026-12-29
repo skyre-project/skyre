@@ -40,12 +40,13 @@ struct Struct_140d54c00_st {
 static_assert(sizeof(Struct_140d54c00_st) == 0x68, "Struct_140d54c00_st layout");
 }
 
-extern "C" long long GFxMovieRoot_UpdateViewAndPerspective(void* a1);  // 140d54a70
+extern "C" long long GFxMovieRoot_UpdateViewAndPerspective(void* self);  // 140d54a70
 
 static __forceinline float Max(float a, float b) {
     return _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(a), _mm_set_ss(b)));
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140d54c00(GFxMovieRoot* self) {
     long long result = 0;
     GFxMovieDefImpl* level0Def = self->pLevel0Def;
@@ -221,9 +222,9 @@ extern "C" long long sub_140d54c00(GFxMovieRoot* self) {
 LABEL_43:
     self->PixelScale = initialScale;
     {
-        float v38 = -self->VisibleFrameRect_Top;
+        float visibleFrameRectTop = -self->VisibleFrameRect_Top;
         *(float*)&self->unkF0 = -self->VisibleFrameRect;
-        self->unkFC = v38;
+        self->unkFC = visibleFrameRectTop;
         self->ViewportMatrix_M_ = 0x3F800000;
         *(unsigned*)&((Struct_140d54c00_a1*)self)->unkF4 = 0;
         *(unsigned int*)&self->unkF8 = 0x3F800000;

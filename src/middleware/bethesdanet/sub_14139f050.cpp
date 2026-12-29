@@ -3,15 +3,15 @@
 extern "C" void std_allocator_construct_9f0e0(void*, void*, void*);  // 14139f0e0
 extern "C" void std_Destroy_range_0x88_9ea80(void*, void*, void*);  // 14139ea80
 
-extern "C" void* sub_14139f050(char* a1, char* a2, char* object /* src: GUESS (low) */, void* a4) {
+extern "C" void* sub_14139f050(char* a1, char* last /* src: GUESS (medium) */, char* object /* src: GUESS (low) */, void* allocator /* src: GUESS (medium) */) {
     char* i = a1;
-    if (a1 != a2) {
+    if (a1 != last) {
         do {
-            std_allocator_construct_9f0e0(a4, object, i);
+            std_allocator_construct_9f0e0(allocator, object, i);
             object += 0x88;
             i += 0x88;
-        } while (i != a2);
+        } while (i != last);
     }
-    std_Destroy_range_0x88_9ea80(object, object, a4);
+    std_Destroy_range_0x88_9ea80(object, object, allocator);
     return object;
 }

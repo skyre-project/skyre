@@ -105,9 +105,9 @@ __forceinline float DistSq2D(const float* p, const Vec3& q) {
 
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" char BSNavmeshMath_Find2DIntersection_fb320(float* a1, float* a2, float* a3, float* a4, float* a5);  // 1411fb320
-extern "C" char* sub_14124fc10(Struct_14124b080* a1, unsigned short a2, char a3, char a4, char a5);
-extern "C" char* BSNavmeshObstacleCutter_CreateEdge(Pool** a1, long long a2, long long a3, int a4);  // 14124fd30
-extern "C" void BSTArrayBase_RemoveRange_507b0(char* a1, int a2, int a3);  // 1412507b0
+extern "C" char* sub_14124fc10(Struct_14124b080* self, unsigned short a2, char a3, char a4, char a5);
+extern "C" char* BSNavmeshObstacleCutter_CreateEdge(Pool** poolRef, long long a2, long long a3, int a4);  // 14124fd30
+extern "C" void BSTArrayBase_RemoveRange_507b0(char* self, int index, int removeCount);  // 1412507b0
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_14124d9a0(Struct_14124b080* self) {

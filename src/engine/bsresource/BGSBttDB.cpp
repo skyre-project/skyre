@@ -32,7 +32,7 @@ extern "C" void* BSResource_ID_ctor(void* self, const void* arg);
 extern "C" int BGSTerrainUtils_BuildTreeMeshFileName(void* buf, unsigned int n, const char* s, short a4, short a5, int a3);
 extern "C" bool BSResource_GlobalTree_FindEntry(void* self, void* key, void* out, bool flag);
 extern "C" unsigned int BSResource_EntryDB_AcquireEntry(void* self, const char* buf, void* v, void* a1, unsigned int zero, const void* ctx);
-extern "C" void* BSTSmartPointer_Assign_0d940(void* a1, void* z);
+extern "C" void* BSTSmartPointer_Assign_0d940(void* slot, void* z);
 extern "C" void (*DAT_142079500)();
 
 // sub_14050aa60  name: BGSBttDB::InitSDM  // src: FO4_PDB (?InitSDM@BGSBttDB@@YAXXZ, best candidate within its source file (tools: small pool), confidence: medium: score 8.7, 3.0 above the next one)

@@ -26,9 +26,9 @@ struct Struct_140d16250_a1 {
 static_assert(sizeof(Struct_140d16250_a1) == 0xA8, "Struct_140d16250_a1 layout");
 }
 
-extern "C" void GASObject_ctor_11080(char* self, char* p2, void* p3);  // 140d11080
-extern "C" void GASObject_SetConstMemberRaw(char* self, char* p2, long long** p3, void* p4);  // 140d13210
-extern "C" void GASPrototypeBase_InitFunctionMembers(unsigned long long p1, long long p2, long long* p3, long long* p4, unsigned long long p5);  // 140d13360
+extern "C" void GASObject_ctor_11080(char* self, char* stringContext, void* protoObj);  // 140d11080
+extern "C" void GASObject_SetConstMemberRaw(char* self, char* p2, long long** strings, void* src);  // 140d13210
+extern "C" void GASPrototypeBase_InitFunctionMembers(unsigned long long p1, long long p2, long long* stringContext, long long* tbl, unsigned long long flag);  // 140d13360
 extern "C" char DAT_141a28148[];
 extern "C" char DAT_141a28190[];
 extern "C" char DAT_141a28238[];

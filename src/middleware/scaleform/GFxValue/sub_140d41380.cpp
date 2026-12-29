@@ -10,15 +10,15 @@ extern "C" void crt_global_delete();  // 141177a80
 extern "C" char DAT_141a2a6e0[];
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" GVClass_141a2a6e0* sub_140d41380(GVClass_141a2a6e0* a1, char a2) {
-    a1->unk10 = GFxStateBag_vftable;
-    GRefCountImplCore_dtor_f3100((void**)a1);
-    if ((a2 & 1) != 0) {
-        if ((a2 & 4) == 0) {
-            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, a1);
-            return a1;
+extern "C" GVClass_141a2a6e0* sub_140d41380(GVClass_141a2a6e0* self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
+    self->unk10 = GFxStateBag_vftable;
+    GRefCountImplCore_dtor_f3100((void**)self);
+    if ((flags & 1) != 0) {
+        if ((flags & 4) == 0) {
+            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, self);
+            return self;
         }
-        ((void (*)(void**, int))crt_global_delete)((void**)a1, 0x18);
+        ((void (*)(void**, int))crt_global_delete)((void**)self, 0x18);
     }
-    return a1;
+    return self;
 }

@@ -20,7 +20,7 @@ static_assert(sizeof(Struct_140ded7a0_a1) == 0x98, "Struct_140ded7a0_a1 layout")
 
 extern "C" char DAT_1418ef390[];
 extern "C" char DAT_141a3bc40[];
-extern "C" long long GFxMatrix2D_SetIdentity(unsigned long long* a1);  // 140d03aa0
+extern "C" long long GFxMatrix2D_SetIdentity(unsigned long long* matrix);  // 140d03aa0
 
 extern "C" GFxScale9GridInfo* sub_140ded7a0(GFxScale9GridInfo* self, const void* scale9Grid /* src: GUESS (medium) */, const unsigned int* s9gMtx, const unsigned int* shapeMtx, float pixelScale, const unsigned int* bounds) {
     *(void* volatile*)self = GRefCountImplCore_vftable;

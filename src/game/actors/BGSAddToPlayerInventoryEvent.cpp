@@ -5,7 +5,7 @@
 #include <windows.h>
 #include "global_names.h"  // global names
 struct TESObjectREFR;
-extern "C" unsigned int* CreateRefHandle(void* param_1, TESObjectREFR* param_2);
+extern "C" unsigned int* CreateRefHandle(void* outHandle, TESObjectREFR* refr);
 extern "C" int DAT_14219e55c;
 // sub_140531ed0: five BSTArray lookups, each tagging the matched 0x18-byte entry via sub_140533d10; returns the last lookup result.
 struct IAllocatorFunctor {

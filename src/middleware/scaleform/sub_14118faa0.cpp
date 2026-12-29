@@ -15,18 +15,18 @@ static_assert(sizeof(Struct_14118faa0_v9) == 0x10, "Struct_14118faa0_v9 layout")
 
 extern "C" void GArrayDataBase_Reserve_8_8f7e0(Struct_14118f7e0* a1, void* a2, unsigned long long n);
 
-// Resize a refcounted pointer array (data +0, size +8, capacity +0x10) to a3 elements.
-extern "C" void sub_14118faa0(Struct_14118f7e0* a1, Struct_14118f7e0* a2, unsigned long long a3) {
+// Resize a refcounted pointer array (data +0, size +8, capacity +0x10) to newCapacity elements.
+extern "C" void sub_14118faa0(Struct_14118f7e0* a1, Struct_14118f7e0* heapOwner /* src: GUESS (low) */, unsigned long long newCapacity /* src: GUESS (medium) */) {
     Struct_14118f7e0* s = a1;
     unsigned long long size = s->unk08;
-    if (a3 >= size) {
-        if (a3 >= (unsigned long long)s->unk10) {
-            GArrayDataBase_Reserve_8_8f7e0(a1, a2, a3 + (a3 >> 2));
+    if (newCapacity >= size) {
+        if (newCapacity >= (unsigned long long)s->unk10) {
+            GArrayDataBase_Reserve_8_8f7e0(a1, heapOwner, newCapacity + (newCapacity >> 2));
         }
     } else {
         unsigned long long* cursor = &((unsigned long long*)s->unk00)[(size - 1)];
-        unsigned long long remaining = size - a3;
-        if (size != a3) {
+        unsigned long long remaining = size - newCapacity;
+        if (size != newCapacity) {
             do {
                 Struct_14118faa0_v9* object = (Struct_14118faa0_v9*)*cursor;
                 if (object && _InterlockedExchangeAdd((volatile long*)&object->unk08, -1) == 1 && object) {
@@ -36,9 +36,9 @@ extern "C" void sub_14118faa0(Struct_14118f7e0* a1, Struct_14118f7e0* a2, unsign
                 --remaining;
             } while (remaining);
         }
-        if (a3 < ((unsigned long long)s->unk10 >> 1)) {
-            GArrayDataBase_Reserve_8_8f7e0(a1, a2, a3);
+        if (newCapacity < ((unsigned long long)s->unk10 >> 1)) {
+            GArrayDataBase_Reserve_8_8f7e0(a1, heapOwner, newCapacity);
         }
     }
-    s->unk08 = a3;
+    s->unk08 = newCapacity;
 }

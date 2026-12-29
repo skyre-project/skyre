@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_1405144f0_outSlot) == 0x8, "Struct_1405144f0_outSlot
 
 extern "C" bool BSTSmartPointer_CompareExchange_51e20(void* slot, void* newv, void* expected);  // 140151e20
 // BSResource::EntryDB::FindById
-extern "C" unsigned int BSResource_EntryDB_FindById(void* param_1, void* param_2);  // 140ec8b10
+extern "C" unsigned int BSResource_EntryDB_FindById(void* id, void* out);  // 140ec8b10
 
 namespace {
 __forceinline void rcInc(char* o) {

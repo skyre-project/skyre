@@ -33,8 +33,8 @@ struct Q;
 }
 
 extern "C" void FixedString_resize_68070(unsigned long long* p, unsigned long long n);  // 141268070
-extern "C" long long std_vector_dtor_6e430(long long* a1);  // 14126e430
-extern "C" void FixedString_2047_Append(unsigned long long* a1, const char* a2, size_t a3);  // 1412716a0
+extern "C" long long std_vector_dtor_6e430(long long* self);  // 14126e430
+extern "C" void FixedString_2047_Append(unsigned long long* a1, const char* from, size_t size);  // 1412716a0
 extern "C" void JsonWriter_WriteTextMember(void* self, void* a, void* b);  // 14128ab20
 extern "C" Buf* FixedString_Append_8b8d0(Buf* self, const char* s);  // 14128b8d0
 extern "C" uint64_t bnet_StringLength(const char* str);  // 14128eb90
@@ -42,19 +42,19 @@ extern "C" void* bnet_GetLibrarySettings(void);  // 1412fc810
 extern "C" unsigned int sub_1412fc930(char* a);
 extern "C" void* JsonWriter_ctor_ffec0(char* self);  // 1412ffec0
 extern "C" void* FixedString_FixedString_Format_fff60(void* a1, int a2, __int64 aw3, __int64 aw4);  // 1412fff60
-extern "C" unsigned long long JsonText_FromString(void* a1, const char* a2);  // 141300150
+extern "C" unsigned long long JsonText_FromString(void* a1, const char* text);  // 141300150
 extern "C" void JsonWriter_WriteKey(void* out, const void* mid);  // 1413005b0
 extern "C" void JsonWriter_BeginMember(char* self);  // 1413006c0
-extern "C" char JsonWriter_BeginObject_Named(char* self, const char* a2);  // 141300ff0
+extern "C" char JsonWriter_BeginObject_Named(char* self, const char* text);  // 141300ff0
 extern "C" void JsonWriter_BeginObject(char* self);  // 141301070
 extern "C" void JsonWriter_EndObject(Q* self);  // 1413010b0
-extern "C" const char* GetImageFormatName(long long a1);  // 14133dcf0
-extern "C" const char* GetFitModeString(long long a1);  // 14133dd30
-extern "C" void* bnet_FixedString_ctor_71ea0(void* a1p, void* a2p);  // 141371ea0
-extern "C" void FixedString_Append_71f50(long long* a1, long long a2);  // 141371f50
-extern "C" int crt_memcpy_s_727b0(void* a1, size_t a2, const void* a3, size_t a4);  // 1413727b0
-extern "C" __int64 base64_encode_bhvr(const unsigned char* a1, char* a2, unsigned long long a3, int a4);  // 1413da400
-extern "C" unsigned long long bnet_Base64EncodedLength(unsigned long long a1);  // 1413da690
+extern "C" const char* GetImageFormatName(long long format);  // 14133dcf0
+extern "C" const char* GetFitModeString(long long modeCode);  // 14133dd30
+extern "C" void* bnet_FixedString_ctor_71ea0(void* self, void* other);  // 141371ea0
+extern "C" void FixedString_Append_71f50(long long* self, long long text);  // 141371f50
+extern "C" int crt_memcpy_s_727b0(void* to, size_t room, const void* from, size_t size);  // 1413727b0
+extern "C" __int64 base64_encode_bhvr(const unsigned char* data, char* out, unsigned long long size, int wantsLines);  // 1413da400
+extern "C" unsigned long long bnet_Base64EncodedLength(unsigned long long size);  // 1413da690
 
 extern "C" const char* DAT_1420d5fc0[];
 extern "C" long long DAT_143356368;

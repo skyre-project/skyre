@@ -64,7 +64,7 @@ extern "C" void TESFullName_LoadFullNameChunk(char* self, TESFile* rec);  // 140
 extern "C" void TESModel_LoadModelChunk(char* self, TESFile* rec);  // 1401eade0
 extern "C" void TESTexture_LoadTextureChunk(char* self, TESFile* rec);  // 1401f3100
 extern "C" bool TESTexture_IsTextureChunk(unsigned long long tag);  // 1401f30f0
-extern "C" void TESDescription_LoadDescriptionData(char* a1, TESFile* a2);  // 1401e12f0
+extern "C" void TESDescription_LoadDescriptionData(char* self, TESFile* other);  // 1401e12f0
 extern "C" void* BSFixedString_write(char* self, const char* str);  // 140eb1120
 namespace {
 struct TagScope_1403945f0 {

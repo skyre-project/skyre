@@ -13,13 +13,13 @@ static_assert(sizeof(Struct_141406350_a1) == 0x228, "Struct_141406350_a1 layout"
 }
 
 extern "C" void bnet_impl_detail_FixedString_Append(void* self, const char* s, unsigned long long);  // 14137d7c0
-extern "C" void AppendEscaped_06110(void* a2, void* self);  // 141406110
+extern "C" void AppendEscaped_06110(void* text, void* self);  // 141406110
 
-extern "C" void sub_141406350(Struct_141406350_a1* a1, void* a2) {
-    if (a1->unk218 && a2) {
-        if (!*(char*)&a1->unk220)
-            bnet_impl_detail_FixedString_Append(a1, ",", 1u);
-        *(char*)&a1->unk220 = 0;
-        AppendEscaped_06110(a2, a1);
+extern "C" void sub_141406350(Struct_141406350_a1* target /* src: GUESS (medium) */, void* text /* src: GUESS (medium) */) {
+    if (target->unk218 && text) {
+        if (!*(char*)&target->unk220)
+            bnet_impl_detail_FixedString_Append(target, ",", 1u);
+        *(char*)&target->unk220 = 0;
+        AppendEscaped_06110(text, target);
     }
 }

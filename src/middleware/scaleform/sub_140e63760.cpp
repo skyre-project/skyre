@@ -16,7 +16,7 @@ struct Struct_140e63760_blk_el {
 };
 }
 
-extern "C" unsigned long long GArrayPagedBase_allocatePage_2bf20(void* a1, unsigned long long a2);  // 140e2bf20
+extern "C" unsigned long long GArrayPagedBase_allocatePage_2bf20(void* a1, unsigned long long idx);  // 140e2bf20
 
 extern "C" Struct_140e63760* sub_140e63760(Struct_140e62780* a1, float x0, float y0, float cx, float cy, float ex, float ey) {
     float m01x = (x0 + cx) * 0.5f;

@@ -21,7 +21,7 @@ static_assert(sizeof(Struct_140f86ec0_vtbl) == 0x10, "Struct_140f86ec0_vtbl layo
 }
 extern "C" void NiObject_LoadBinary();  // 140edc790
 extern "C" void NiStream_ReadLinkID(char* self) noexcept;  // 140ee50f0
-extern "C" long long NiTArray_char_ptr64_NiTMallocInterface_char_ptr64_SetSize(char* a1, unsigned int a2);  // 140f87ec0
+extern "C" long long NiTArray_char_ptr64_NiTMallocInterface_char_ptr64_SetSize(char* self, unsigned int newCount);  // 140f87ec0
 struct NiStream;
 extern "C" void NiObject_LinkObject();  // 140edc7a0
 #include "types/_nested.h"
@@ -88,7 +88,7 @@ extern "C" __declspec(dllimport) int strcpy_s(char* dst, unsigned long long n, c
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct NiStream_140f87430;
 extern "C" NiStream_140f87430* NiStream_ctor(void* p);  // 140ee3980
-extern "C" void NiStream_dtor_e3be0(void* param_1);  // 140ee3be0
+extern "C" void NiStream_dtor_e3be0(void* self);  // 140ee3be0
 extern "C" unsigned char NiStream_Load_e4030(char* self, const char* path);  // 140ee4030
 extern "C" void NiSequence_CreateFromKFFile_874e0(NiStream_140f87430* self, unsigned int a2, void* a3, const char* a4);  // 140f874e0
 // 140f874e0

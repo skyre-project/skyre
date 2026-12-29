@@ -6,7 +6,7 @@
 #include <math.h>
 #include "global_names.h"  // global names
 
-extern "C" void bhkWorld_SethkOrigin(__m128* a1, __m128* a2);  // 1410493b0
+extern "C" void bhkWorld_SethkOrigin(__m128* self, __m128* arOrigin);  // 1410493b0
 extern "C" char DAT_1417f3db0[];
 extern "C" char DAT_141829430[];
 

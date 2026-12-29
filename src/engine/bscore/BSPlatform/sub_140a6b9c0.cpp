@@ -65,14 +65,14 @@ extern "C" char* DAT_1431e0138;
 
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
 extern "C" void* BSPlatform_ContentId_ContentId_Copy(void* dst, const void* src);  // 140584b00
-extern "C" long long RefreshActivePlugins(void* a1);  // 140a6a940
+extern "C" long long RefreshActivePlugins(void* owner);  // 140a6a940
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
 extern "C" void BSTArrayBase_dtor_e0ca0(void* a);  // 140ce0ca0
 extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* a);  // 140ce0f30
-extern "C" long long BSPlatform_BSBethesdaPlatform_Mods_SearchDefaultContent(void* a1, void* a2, void* a3);  // 1412561d0
+extern "C" long long BSPlatform_BSBethesdaPlatform_Mods_SearchDefaultContent(void* self, void* searchText, void* a3);  // 1412561d0
 extern "C" void BSPlatform_ContentId_dtor(void* self);  // 14125ad10
 extern "C" bool BSPlatform_ContentId_IsSet_AndRelease(void* rec);  // 14125b1d0
 

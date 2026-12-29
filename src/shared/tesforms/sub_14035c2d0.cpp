@@ -38,7 +38,7 @@ extern "C" char ExtraDataList_HasExtra(void* self, unsigned int a);  // 1402410c
 extern "C" bool Script_ParseParameters(char* params, char* data, unsigned* off, TESObjectREFR* a4, long long a5, Script* script, long long ctx, ...);  // 140344ca0
 extern "C" long long BGSEquipSlot_GetLeftHandSlot();  // 14038fa30
 extern "C" long long BGSEquipSlot_GetRightHandSlot();  // 14038fa40
-extern "C" void ActorEquipManager_EquipObject_dc310(void* param_1, Actor* param_2, TESBoundObject* param_3, void* param_4, unsigned int param_5, long long param_6, unsigned char param_7, unsigned char param_8, unsigned char param_9, unsigned char param_10);  // 1406dc310
+extern "C" void ActorEquipManager_EquipObject_dc310(void* self, Actor* actor, TESBoundObject* form, void* filterRef, unsigned int param_5, long long handler, unsigned char param_7, unsigned char param_8, unsigned char param_9, unsigned char param_10);  // 1406dc310
 extern "C" void sub_1407481c0(void* a);
 extern "C" void SendHUDMessage_ShowHUDMessage(const char* text, void* ctx, bool dedupe);  // 140991a30
 extern "C" void operator_delete_sized(void* p, unsigned long long size) noexcept;  // 1415a743c

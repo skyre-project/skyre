@@ -86,7 +86,7 @@ extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" float GetAspectRatioAdjustedValue_70400(void* device /* src: GUESS (low) */);  // 141170400
 extern "C" float GetAspectRatioAdjustedValue_703b0(void* device /* src: GUESS (low) */);  // 1411703b0
 extern "C" char* BSInputEventPool_AddMouseEvent(char* self, int a, int b, float c, float d, float e, int f);  // 141172c40
-extern "C" void UIMessageQueue_AddScaleformEvent(void* a1, void* a2);  // 14116eca0
+extern "C" void UIMessageQueue_AddScaleformEvent(void* src, void* a2);  // 14116eca0
 // 14116eca0
 namespace {
 struct TagScope_14117a740 {

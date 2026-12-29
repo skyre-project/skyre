@@ -26,8 +26,8 @@ struct InitFooter {
 struct PlayerControls;
 extern "C" PlayerControls* DAT_1431a5698;
 extern "C" PlayerCamera* DAT_1431a5478;
-extern "C" char PlayerControls_QIsRunning(PlayerControls* a1);
-extern "C" float PlayerControls_GetLerpGraphValue(PlayerControls* a1, int a2, float a3);
+extern "C" char PlayerControls_QIsRunning(PlayerControls* self);
+extern "C" float PlayerControls_GetLerpGraphValue(PlayerControls* self, int useAltPairs, float a3);
 extern "C" float NiPoint3_GetZAngleFromVector(void* v);
 // 140edbdc0
 namespace {

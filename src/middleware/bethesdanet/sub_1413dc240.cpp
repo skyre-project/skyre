@@ -15,6 +15,7 @@ struct StrRef {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" StrRef* sub_1413dc240(StrRef* self /* src: GUESS (medium) */, StrRef* address /* src: GUESS (medium) */) {
     long long textLength = address->n;
     char* v4 = address->p;
@@ -22,15 +23,15 @@ extern "C" StrRef* sub_1413dc240(StrRef* self /* src: GUESS (medium) */, StrRef*
     long long byteLength = 2 * textLength;
     char* textEnd = address->p + 2 * textLength;
     const void* v8 = g_pwszSchemeSeparator;
-    size_t v9 = (size_t)(2 * g_uiSchemeSeparatorLength);
-    long long markLength = (long long)(v9 >> 1);
+    size_t count = (size_t)(2 * g_uiSchemeSeparatorLength);
+    long long markLength = (long long)(count >> 1);
     if (textLength >= markLength) {
         char* lastStart = textEnd - 2 * markLength;
-        if (!crt_memcmp(v4, g_pwszSchemeSeparator, v9))
+        if (!crt_memcmp(v4, g_pwszSchemeSeparator, count))
             goto found;
         while (cursor != lastStart) {
             cursor += 2;
-            if (!crt_memcmp(cursor, v8, v9))
+            if (!crt_memcmp(cursor, v8, count))
                 goto found;
         }
     }

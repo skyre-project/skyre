@@ -3,9 +3,9 @@
 #include "types/Struct_140648d70.h"
 #include <stdint.h>
 
-extern "C" void std_Func_class_Reset_move_07640(char* a1, char* a2);  // 140607640
+extern "C" void std_Func_class_Reset_move_07640(char* dst, char* src);  // 140607640
 extern "C" unsigned int sub_14064a270(void* self, unsigned long long a2);
-extern "C" void sub_14064b050(void* a1, void* a2);
+extern "C" void sub_14064b050(void* dst, void* src);
 
 namespace {
 

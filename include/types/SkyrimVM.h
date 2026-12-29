@@ -366,8 +366,8 @@ struct SkyrimVM : public BSTSingletonSDM, public BSScript__IFreezeQuery, public 
     SKD_METHOD bool LogToUserLog(unsigned long long* key /* src: GUESS (medium) */, void* context__p, unsigned kind /* src: GUESS (low) */);     // sub_1409d8d40
     SKD_METHOD long long WaitMenuModeTime(float timeoutSec /* src: GUESS (medium) */, unsigned tag /* src: GUESS (low) */, volatile long* waiter /* src: GUESS (medium) */); // sub_1409d8fb0
     SKD_METHOD unsigned UnregisterForUpdateGameTime(__int64 handle /* src: GUESS (low) */); // sub_1409d9990
-    SKD_METHOD void RegisterForLOS(void* a2__p, int a3, int a4); // sub_1409d9a80
-    SKD_METHOD unsigned RegisterForSingleLOSGain(long long eventKey /* src: GUESS (low) */, int a3, int a4); // sub_1409d9b80
+    SKD_METHOD void RegisterForLOS(void* a2__p, int keyA /* src: GUESS (medium) */, int keyB /* src: GUESS (medium) */); // sub_1409d9a80
+    SKD_METHOD unsigned RegisterForSingleLOSGain(long long eventKey /* src: GUESS (low) */, int keyA /* src: GUESS (medium) */, int keyB /* src: GUESS (medium) */); // sub_1409d9b80
     SKD_METHOD void RegisterForSingleLOSLost(void* keyOwner__p, int keyA, int keyB); // sub_1409d9c80
     SKD_METHOD void UnregisterForLOSEvents(unsigned long long handle /* src: GUESS (high) */, unsigned int viewerID /* src: GUESS (medium) */, unsigned int targetID /* src: GUESS (medium) */); // sub_1409d9d80
     SKD_METHOD int UnregisterForTrackedStatsEvent(unsigned long long key /* src: GUESS (medium) lookup key */); // sub_1409da4d0

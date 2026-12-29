@@ -92,7 +92,7 @@ extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor();  // 140ce0f30
 extern "C" uint64_t* BSPlatform_BNet_ContentQuery_Make(uint64_t* a1, long long a2, int a3, ...);  // 1412c0f10
-extern "C" void sub_1412cc510(char* a1, char* a2, char* a3);
+extern "C" void sub_1412cc510(char* self, char* categoryName, char* texts);
 
 extern "C" char vtbl_1417e1408[];
 extern "C" char vtbl_1417e16e8[];

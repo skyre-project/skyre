@@ -26,13 +26,13 @@ static_assert(sizeof(Struct_140d8f2f0_doc) == 0x18, "Struct_140d8f2f0_doc layout
 
 typedef uint64_t u64;
 
-extern "C" uint64_t* GFxValue_ctor_fcc30(uint64_t* a1, uint64_t a2);  // 140cfcc30
+extern "C" uint64_t* GFxValue_ctor_fcc30(uint64_t* pair, uint64_t value);  // 140cfcc30
 extern "C" void GFxTextFormat_dtor(char* self);  // 140d403b0
-extern "C" void* GFxTextFormat_assign(void* a1, void* a2);  // 140d8e400
-extern "C" unsigned int* GFxTextFormat_Merge(long long param_1, unsigned int* param_2, long long param_3);  // 140dffb60
-extern "C" long long GFxTextStyleManager_GetStyle_35360(void* a1, int a2, char* a3, unsigned long long a4);  // 140e35360
-extern "C" void GFxStyledText_InsertStyledText(void* a1, uint64_t a2, uint64_t a3, uint64_t a4);  // 140e43140
-extern "C" u64* GFxStyledText_Remove(long long* a1, unsigned long long a2, unsigned long long a3);  // 140e44000
+extern "C" void* GFxTextFormat_assign(void* self, void* src);  // 140d8e400
+extern "C" unsigned int* GFxTextFormat_Merge(long long self, unsigned int* param_2, long long addedFormat);  // 140dffb60
+extern "C" long long GFxTextStyleManager_GetStyle_35360(void* a1, int a2, char* name, unsigned long long length);  // 140e35360
+extern "C" void GFxStyledText_InsertStyledText(void* self, uint64_t source, uint64_t pos, uint64_t count);  // 140e43140
+extern "C" u64* GFxStyledText_Remove(long long* self, unsigned long long start, unsigned long long length);  // 140e44000
 extern "C" void GFxTextDocView_SetTextFormat(char* self, char* obj, unsigned long long key, long long adj);  // 140e50030
 
 extern "C" void* DAT_143275ae0;

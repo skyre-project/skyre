@@ -122,12 +122,12 @@ extern "C" void* hkOstream_write_char_const(char* self, const char* a2);  // 140
 extern "C" void* hkOstream_write_int(char* self, unsigned arg);  // 140aaf0d0
 extern "C" void* hkCachedHashMap_getWithDefault(void* a, void* b, void* c);  // 140ab5ab0
 extern "C" int sub_140c60af0(char* a, char* b);
-extern "C" long long hkSerializeMultiMap_removeKey_621a0(long long* a1, unsigned long long a2);  // 140c621a0
-extern "C" __int64 hkDataObjectDict_selfDestruct(char* a1);  // 140c62ae0
+extern "C" long long hkSerializeMultiMap_removeKey_621a0(long long* self, unsigned long long key);  // 140c621a0
+extern "C" __int64 hkDataObjectDict_selfDestruct(char* self);  // 140c62ae0
 extern "C" void** DAT_1420bce08;
 extern "C" unsigned int DAT_14325a844;
 extern "C" void* DAT_14325a898;
-extern "C" void hkDataWorldDict_ObjectTracker_removeClassContent(hkDataWorldDict__ObjectTracker* a1, char* a2);  // 140c61d60
+extern "C" void hkDataWorldDict_ObjectTracker_removeClassContent(hkDataWorldDict__ObjectTracker* self, char* a2);  // 140c61d60
 extern "C" int hkSerializeMultiMap_removeByIndex_61a40(void* a, unsigned long long b, int c);  // 140c61a40
 extern "C" unsigned __int64 hkSerializeMultiMap_insert_61600(char* a, unsigned long long, __int64* c);  // 140c61600
 // locals: src: GUESS (confidence: medium) (named from their use)

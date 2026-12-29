@@ -8,7 +8,7 @@
 #include "types/GFxMovieDefImpl.h"
 #include "types/GFxSprite.h"
 
-extern "C" GFxMovieRoot* sub_140d7eb40(GFxMovieDefImpl* a1, Struct_140d51380* a2, bool a3);
+extern "C" GFxMovieRoot* sub_140d7eb40(GFxMovieDefImpl* self, Struct_140d51380* memContext, bool initFirstFrame);
 extern "C" GFxMovieRoot* GFxMovieRoot_ctor(void* a, Struct_140d51380* b);  // 140d3e830
 extern "C" GFxSprite* GFxSprite_ctor(void* a, void* b, void* c, GFxMovieRoot* d, void* e, unsigned* f, bool g);  // 140d5a340
 extern "C" void GFxSprite_SetLevel(void* a, int b);  // 140d65cc0

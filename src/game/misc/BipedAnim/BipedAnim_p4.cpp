@@ -606,7 +606,7 @@ struct Struct_14021de50_heldHolder {
 static_assert(sizeof(Struct_14021de50_heldHolder) == 0x48, "Struct_14021de50_heldHolder layout");
 }
 extern "C" void sub_1403c3ec0(TESNPC* key, void* pout);
-extern "C" char BipedAnim_HideHeadTri(BipedAnim* self, long long obj, unsigned a2);  // 14021df20
+extern "C" char BipedAnim_HideHeadTri(BipedAnim* self, long long obj, unsigned slot);  // 14021df20
 
 // sub_140218e50  name: BipedAnim::LoadBipedParts  // src: LE_MAP (?LoadBipedParts@BipedAnim@@QAEX_N@Z, matched by unique string "%s (%08X)[%d]/%s (%08X) [%2.0f%%]")
 // locals: src: GUESS (confidence: medium) (named from their use)

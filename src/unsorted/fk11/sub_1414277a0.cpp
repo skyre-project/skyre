@@ -5,7 +5,7 @@
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 
-extern "C" void std_vector_Change_array_2afd0(void* a1, void* a2, unsigned long long a3, unsigned long long a4);  // 14142afd0
+extern "C" void std_vector_Change_array_2afd0(void* self, void* block, unsigned long long size, unsigned long long capacity);  // 14142afd0
 extern "C" __declspec(noreturn) void std_vector_Xlen_2b850();
 extern "C" void* (*DAT_143356368)(size_t);
 

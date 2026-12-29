@@ -10,11 +10,11 @@ struct Struct_1412842c0_a1 {
 };
 static_assert(sizeof(Struct_1412842c0_a1) == 0x10, "Struct_1412842c0_a1 layout");
 }
-extern "C" void* bnet_CallbackParams_ctor_81040(void* buf, void* a2);  // 141281040
+extern "C" void* bnet_CallbackParams_ctor_81040(void* buf, void* other);  // 141281040
 extern "C" void* BSPlatform_BSTitleStorage_OnUserContent(void* self, void* rec);  // 14127d790
 
-extern "C" void* sub_1412842c0(Struct_1412842c0_a1* self /* src: GUESS (medium) */, void* a2) {
+extern "C" void* sub_1412842c0(Struct_1412842c0_a1* self /* src: GUESS (medium) */, void* other /* src: GUESS (medium) */) {
     char buffer[0x450];
-    void* callbackParams = bnet_CallbackParams_ctor_81040(buffer, a2);
+    void* callbackParams = bnet_CallbackParams_ctor_81040(buffer, other);
     return BSPlatform_BSTitleStorage_OnUserContent(&self->unk08, callbackParams);
 }

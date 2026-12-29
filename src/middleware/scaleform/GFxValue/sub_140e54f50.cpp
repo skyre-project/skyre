@@ -30,7 +30,7 @@ struct Obj {
 }
 
 extern "C" void GString_ctor_fc9d0(unsigned long long* self);  // 140cfc9d0
-extern "C" unsigned long long GString_AppendChar(unsigned long long* a1, unsigned int a2);  // 140cfdb70
+extern "C" unsigned long long GString_AppendChar(unsigned long long* self, unsigned int character);  // 140cfdb70
 extern "C" void GString_AppendString_fdd30(unsigned long long* self, const char* s, long long n);  // 140cfdd30
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" char* GASFnCall_Arg(void* self, unsigned int idx);  // 140d0c7f0
@@ -38,8 +38,8 @@ extern "C" bool GASFnCall_CheckThisPtr(GASFnCall* self, int id);  // 140d0c840
 extern "C" void GASFnCall_ThisPtrError(char* a, const char* b, ...);  // 140d0dd80
 extern "C" long long GASValue_ToObject(char* node, long long* ctx);  // 140d0e3b0
 extern "C" long long* GASValue_ToStringImpl(char* v, long long* out, long long ctx, int base, char noMeta);  // 140d0ead0
-extern "C" void sub_140e34c50(void* a1, int a2, const char* a3, size_t a4);
-extern "C" bool GFxTextStyleManager_ParseCSS(void* a1, char* a2, __int64 a3);  // 140e36d80
+extern "C" void sub_140e34c50(void* self, int flags, const char* str, size_t len);
+extern "C" bool GFxTextStyleManager_ParseCSS(void* self, char* buffer, __int64 length);  // 140e36d80
 
 extern "C" char vtbl_141a3f9f8[];
 extern "C" char vtbl_141a23598[];

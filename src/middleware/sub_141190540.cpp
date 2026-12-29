@@ -43,8 +43,8 @@ static_assert(sizeof(Struct_141190540_s4) == 0x10, "Struct_141190540_s4 layout")
 extern "C" void* GHeapGranulator_Alloc_Thunk(long long allocator, unsigned size, unsigned align);  // 141190480
 extern "C" void Scaleform_HeapPT_PageTable_UnmapRange(unsigned long long* tbl, unsigned long long addr, unsigned long long len);  // 141190ce0
 
-extern "C" bool sub_141190540(unsigned long long* a1, unsigned long long a2, long long a3) {
-    unsigned long long end = a2 + a3 - 1;
+extern "C" bool sub_141190540(unsigned long long* a1, unsigned long long a2, long long size /* src: GUESS (medium) */) {
+    unsigned long long end = a2 + size - 1;
     unsigned long long first = a2 >> 0x34;
     unsigned long long last = end >> 0x34;
     if (first > last)

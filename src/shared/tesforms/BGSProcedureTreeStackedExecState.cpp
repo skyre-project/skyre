@@ -11,7 +11,7 @@ extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...)
 extern "C" char DAT_1418c6bb8[];
 extern "C" char DAT_1418c6910[];
 extern "C" void BGSProcedureTreeOneChildExecState_SaveGame(char* a, BGSSaveGameBuffer* b, CustomActorPackageData* c);  // 14048b1e0
-extern "C" void BGSProcedureTreeOneChildExecState_LoadGame(void* a1, BGSLoadGameBuffer* a2, CustomActorPackageData* a3);  // 14048b260
+extern "C" void BGSProcedureTreeOneChildExecState_LoadGame(void* self, BGSLoadGameBuffer* buf, CustomActorPackageData* a3);  // 14048b260
 
 // sub_140459320  name: BGSProcedureTreeStackedExecState::`scalar deleting destructor'  // src: LE_MAP (??_GBGSProcedureTreeStackedExecState@@UAEPAXI@Z, API3 amb_w1 Haiku 5.5 pick c1 (vtable, matcher candidates, single-name LE address; class precision on held-out truth 588/588 with truth among candidates, 625/625 counting CommonLib-vs-LE naming differences))
 // sub_140459320: BGSProcedureTreeOneChildExecState scalar dtor (release child, vptr reset, optional sized delete)

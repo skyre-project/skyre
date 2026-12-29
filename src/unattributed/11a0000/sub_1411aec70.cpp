@@ -15,7 +15,7 @@ extern "C" int png_warning_a16f0(PngReadContext* png_ptr, const char* msg);  // 
 extern "C" void png_write_data_a1850(void* png_ptr, const void* data, size_t length);  // 1411a1850
 extern "C" void png_free(void* png_ptr, void* ptr);  // 1411a6ee0
 extern "C" void* png_malloc(PngReadContext* ctx, unsigned int size);  // 1411a6f40
-extern "C" unsigned long long png_check_keyword(Struct_141196a30* a1, char* a2, char** a3);  // 1411aba10
+extern "C" unsigned long long png_check_keyword(Struct_141196a30* self, char* keyword, char** outKeyword);  // 1411aba10
 
 namespace {
 __forceinline void png_save_uint_32_be(unsigned char* buf /* src: GUESS (high) */, unsigned int i /* src: GUESS (high) */) {

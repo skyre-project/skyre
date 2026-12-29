@@ -14,7 +14,7 @@ extern "C" void crt_Init_thread_header(void* guard);
 extern "C" int DAT_143254ed8;
 extern "C" int DAT_143254ed4;
 extern "C" unsigned DAT_14369a278;
-extern "C" void* BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer* buf, const void* src, unsigned n, unsigned a4, unsigned a5);
+extern "C" void* BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer* buf, const void* src, unsigned n, unsigned elementSize, unsigned a5);
 namespace {
 }
 

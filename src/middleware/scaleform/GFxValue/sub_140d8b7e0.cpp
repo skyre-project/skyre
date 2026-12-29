@@ -42,9 +42,9 @@ struct Struct_140d8b7e0_rax {
 static_assert(sizeof(Struct_140d8b7e0_rax) == 0x48, "Struct_140d8b7e0_rax layout");
 }
 extern "C" char* GASFnCall_Arg(GASFnCall* p, int idx);
-extern "C" bool GASValue_ToBool(char* p1, long long p2);  // 140d0dde0
+extern "C" bool GASValue_ToBool(char* p1, long long environment);  // 140d0dde0
 extern "C" unsigned long long GASValue_ToUInt32(char* v);  // 140d0eff0
-extern "C" unsigned long long GFxTextEditorKit_PasteFromClipboard(GFxTextEditorKit* a1, unsigned long long a2, unsigned long long a3, bool a4);  // 140e53160
+extern "C" unsigned long long GFxTextEditorKit_PasteFromClipboard(GFxTextEditorKit* self, unsigned long long a2, unsigned long long a3, bool a4);  // 140e53160
 
 extern "C" void sub_140d8b7e0(GASFnCall* a1) {
     char* v2 = (char*)(void*)a1->ThisPtr;

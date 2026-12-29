@@ -20,7 +20,7 @@ extern "C" int GetDepthStencilTarget_MAIN();  // 141015790
 extern "C" void BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(void* p, int a, int b, int c, unsigned char d);  // 141015670: known name: BSGraphics::RenderTargetManager::SetCurrentDepthStencilTarget
 extern "C" BSSpinLockState* BSGraphics_GetThreadRenderContext();  // 141555990
 extern "C" void** BSAutoLock_BSSpinLock_ctor(void** guard, volatile unsigned long* lock);  // 140199fa0: known name: BSAutoLock<BSSpinLock>::BSAutoLock
-extern "C" void* BSShader_MakeRenderPass(void* a1, void* a2, void* a3, int a4, unsigned char a5, void* a6);  // 141555820: known name: BSShader::MakeRenderPass
+extern "C" void* BSShader_MakeRenderPass(void* self, void* a2, void* a3, int a4, unsigned char dataCount, void* dataSrc);  // 141555820: known name: BSShader::MakeRenderPass
 extern "C" void BSBatchRenderer_RenderPassImmediately(BSRenderPass* p, unsigned v, int a, int b);  // 141560340
 extern "C" long long BSBatchRenderer_EndPass(int x);  // 1415608d0
 extern "C" char DAT_143335600[];

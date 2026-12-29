@@ -47,7 +47,7 @@ extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 extern "C" void BSTSmartPointerIntrusiveRefCount_Release_b9000(void* p);  // 1409b9000
-extern "C" long long SkyrimScript_FragmentSystem_GetOrCreatePackageFragments(void* self, int a2, void* out);  // 1409b5ed0
+extern "C" long long SkyrimScript_FragmentSystem_GetOrCreatePackageFragments(void* self, int key, void* out);  // 1409b5ed0
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" unsigned int DAT_14369a278;

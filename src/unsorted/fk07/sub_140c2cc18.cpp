@@ -3,7 +3,7 @@
 #include "types/hkpFastMeshShape.h"
 #include "skd_derived.h"
 
-extern "C" void* hkpFastMeshShape_dtor(hkpFastMeshShape* a1, char a2);  // 140c2cc30
+extern "C" void* hkpFastMeshShape_dtor(hkpFastMeshShape* self, char flags);  // 140c2cc30
 
 extern "C" void* sub_140c2cc18(hkpShapeContainer* self, char flags) {
     return hkpFastMeshShape_dtor(SKD_DERIVED(hkpFastMeshShape, self), flags);

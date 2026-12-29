@@ -4,8 +4,8 @@
 #include "types/hkpRigidBody.h"
 extern "C" void hkpRigidBody_updateBroadphaseAndResetCollisionInformationOfWarpedBody(void* p);  // 140b4dcd0
 
-extern "C" void sub_140b4cec0(hkpRigidBody* a1, void* a2) {
-    hkpMotion* obj = &a1->motion;
+extern "C" void sub_140b4cec0(hkpRigidBody* entity /* src: GUESS (medium) */, void* a2) {
+    hkpMotion* obj = &entity->motion;
     obj->setRotation(a2);  // retail forwards rdx untouched
-    hkpRigidBody_updateBroadphaseAndResetCollisionInformationOfWarpedBody(a1);
+    hkpRigidBody_updateBroadphaseAndResetCollisionInformationOfWarpedBody(entity);
 }

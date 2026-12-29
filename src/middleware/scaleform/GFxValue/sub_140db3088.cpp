@@ -6,6 +6,6 @@ struct GVClass_141a334f8;
 
 extern "C" GVClass_141a334f8* GASStringProto_delete(GVClass_141a334f8* self /* src: GUESS (high) */, char a2 /* src: GUESS (high) */);  // 140db3210
 
-extern "C" GVClass_141a334f8* sub_140db3088(char* object /* src: GUESS (high) */, char a2 /* src: GUESS (high) */) {
-    return GASStringProto_delete((GVClass_141a334f8*)(object - 0x20), a2);
+extern "C" GVClass_141a334f8* sub_140db3088(char* object /* src: GUESS (high) */, char flags /* src: GUESS (high) */) {
+    return GASStringProto_delete((GVClass_141a334f8*)(object - 0x20), flags);
 }

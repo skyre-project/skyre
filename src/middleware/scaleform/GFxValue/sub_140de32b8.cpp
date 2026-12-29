@@ -3,6 +3,6 @@
 
 extern "C" void** GASPrototype_GASBevelFilterObject_GASEnvironment_delete(char* a1 /* src: GUESS (high) */, char a2 /* src: GUESS (high) */);  // 140de3300
 
-extern "C" void** sub_140de32b8(char* a1 /* src: GUESS (high) */, char a2 /* src: GUESS (high) */) {
-    return GASPrototype_GASBevelFilterObject_GASEnvironment_delete(a1 - 0x20, a2);
+extern "C" void** sub_140de32b8(char* self /* src: GUESS (high) */, char flags /* src: GUESS (high) */) {
+    return GASPrototype_GASBevelFilterObject_GASEnvironment_delete(self - 0x20, flags);
 }

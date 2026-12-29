@@ -21,7 +21,7 @@ extern "C" char vtbl_141a2cf60[];
 extern "C" char vtbl_141a2d0e0[];
 extern "C" char vtbl_141a2d160[];
 
-extern "C" GLongFormatter* sub_140d702d0(GLongFormatter* self, void* a2) {
+extern "C" GLongFormatter* sub_140d702d0(GLongFormatter* self, void* val /* src: GUESS (low) */) {
     (*(void**)self) = vtbl_141a2cf60;
     self->pParentFmt = 0;
     self->IsConverted = 0;
@@ -41,7 +41,7 @@ extern "C" GLongFormatter* sub_140d702d0(GLongFormatter* self, void* a2) {
     (self->unk18) = vtbl_141a2d160;
     char* buf = (char*)((Struct_140d702d0_a1*)self)->unk5C;
     self->unk28 = buf;
-    *(void**)&self->Value = a2;
+    *(void**)&self->Value = val;
     *buf = 0;
     return self;
 }

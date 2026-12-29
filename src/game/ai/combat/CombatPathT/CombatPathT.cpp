@@ -21,7 +21,7 @@ extern "C" void CombatPath_LoadGame(CombatPath* self, BGSLoadGameBuffer* r);  //
 extern "C" void CombatPathRequest_CombatPathingRequestAdapter_LoadGame(void* self, void* r);  // 1408ddb60
 extern "C" void CombatPathDestinationLocation_LoadGame(void* self, BGSLoadGameBuffer* r);  // 1408db940
 extern "C" void CombatPath_Stop(CombatPath* self);  // 1408d91d0
-extern "C" void CombatPath_dtor_d8c20(CombatPath* p1, void* p2, void* p3, void* p4);  // 1408d8c20
+extern "C" void CombatPath_dtor_d8c20(CombatPath* self, void* p2, void* p3, void* p4);  // 1408d8c20
 extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" char DAT_141969a58[];
 extern "C" void CombatPathRequest_CombatPathingRequestStandard_SaveGame(char* self, BGSSaveGameBuffer* w);  // 1408f0eb0

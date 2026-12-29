@@ -175,7 +175,7 @@ __forceinline void ReleaseRef(char* obj /* src: GUESS (high) */) {
 }
 }
 extern "C" int* TESObjectREFR_GetHandle_6d8a0(int* out, char* obj);  // 14036d8a0
-extern "C" unsigned char AIProcess_ProcessGreet_f45c0(long long p1, Actor* p2, unsigned p3, unsigned p4, long long p5, void* p6, unsigned char p7, unsigned char p8, unsigned char p9, unsigned char p10);  // 1406f45c0
+extern "C" unsigned char AIProcess_ProcessGreet_f45c0(long long self, Actor* actor, unsigned p3, unsigned p4, long long form, void* p6, unsigned char p7, unsigned char p8, unsigned char p9, unsigned char p10);  // 1406f45c0
 extern "C" unsigned char AIProcess_GetGreetingFlag(char* a);  // 1406f5250
 extern "C" void AIProcess_SetGreetingFlag(char* a, char* b);  // 1406f5270
 extern "C" char* MersenneTwister_ctor(char* a);  // 140ce4400

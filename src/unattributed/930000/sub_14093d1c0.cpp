@@ -61,11 +61,11 @@ extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle
 extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* functor, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" unsigned QuickSortPartition_ByDistance(void* arr, void* cmp, unsigned lo, unsigned hi);  // 14093a9e0
-extern "C" void QuickSortRange_3ad40(void* a1, void* cmp, unsigned a3, unsigned a4);  // 14093ad40
+extern "C" void QuickSortRange_3ad40(void* self, void* cmp, unsigned lo, unsigned hi);  // 14093ad40
 extern "C" char* TESObjectREFR_GetMapMarkerData(char* a);  // 140301120
 extern "C" bool MapMarkerData_GetTravelLoc(char* a);  // 140190b40
 extern "C" unsigned short MapMarkerData_GetMarkerType(char* a);  // 140190bc0
-extern "C" bool Compass_AddTargetEntry(char* a1, char* a2, float* a3, int* a4, unsigned a5);  // 14093c540
+extern "C" bool Compass_AddTargetEntry(char* self, char* entries, float* outPos, int* handle, unsigned a5);  // 14093c540
 extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
 extern "C" void BSTArrayBase_dtor_e0ca0(void* a);  // 140ce0ca0
 

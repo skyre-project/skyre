@@ -795,10 +795,10 @@ void TESObjectCELL::AttachReference3D(TESObjectREFR* placedRef /* src: GUESS (me
                     ExtraDataList_SetPortal((long long*)&placedRef->extraList, lVar11);
                     long long a = (long long)MemoryManager_Allocate_0b9f0(0x148);
                     long long* pn = a ? (long long*)BSPortalSharedNode_ctor(a, lVar11) : 0;
-                    char local_108n[8];
-                    long long nm = BSFixedString_ctor_b0f90(local_108n, "Portal Shared Geometry");
+                    char str[8];
+                    long long nm = BSFixedString_ctor_b0f90(str, "Portal Shared Geometry");
                     NiObjectNET_SetName(pn, (void*)nm);
-                    BSFixedString_Release((clib::BSFixedString*)local_108n);
+                    BSFixedString_Release((clib::BSFixedString*)str);
                     swapSlot((long long*)(&((BSFadeNode*)lVar11)->fadeNodeMinNearDistance), pn);
                     BSPortalGraph* rr = (BSPortalGraph*)TESObjectCELL_GetPortalGraph((long long)this);
                     ((void (*)(long long*, long long*, int))(*(const NiNode_vtbl**)rr->portalSharedNode)->AttachChild)((long long*)rr->portalSharedNode, pn, 1);

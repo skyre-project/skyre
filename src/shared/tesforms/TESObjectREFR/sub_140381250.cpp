@@ -72,11 +72,11 @@ extern "C" __declspec(dllimport) int atoi(const char* str);
 
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
 extern "C" char ItemChange_GetWorn(char* self);  // 140228d30
-extern "C" char* ItemChange_GetDisplayFullName(void** param_1);  // 140229670
-extern "C" float TESObjectREFR_GetDistanceFromPoint(void* a1, void* a2);  // 1402f40a0
+extern "C" char* ItemChange_GetDisplayFullName(void** self);  // 140229670
+extern "C" float TESObjectREFR_GetDistanceFromPoint(void* self, void* targetVector);  // 1402f40a0
 extern "C" bool Script_ParseParameters(char* params, char* data, unsigned* off, TESObjectREFR* a4, long long a5, Script* script, long long ctx, ...);  // 140344ca0
-extern "C" const char* Actor_GetRaceFullName(char* a1);  // 140676760
-extern "C" int TESObjectREFR_GetGoldAmount(char* p1);  // 14068be50
+extern "C" const char* Actor_GetRaceFullName(char* self);  // 140676760
+extern "C" int TESObjectREFR_GetGoldAmount(char* self);  // 14068be50
 extern "C" float ConsoleLog_PrintLine(ConsoleLog* a, void* b, ...);  // 14090f1b0
 extern "C" unsigned char BSTimer_SetGlobalTimeMultiplier(char* self, float scale, bool force);  // 140ce3970
 extern "C" BSWin32AwardsSystemUtility* BSWin32AwardsSystemUtility_QInstance(void);  // 14159a840

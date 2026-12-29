@@ -8,7 +8,7 @@ struct BSAttachTechniques__BSAttachTechnique;
 
 extern "C" char DAT_1417fcab8[];
 extern "C" void* DAT_1417fcac0;
-extern "C" char BGSNamedNodeAttach_AttachPolicy_Process(char* a1, char* a2);  // 1401f8540
+extern "C" char BGSNamedNodeAttach_AttachPolicy_Process(char* self, char* arData);  // 1401f8540
 extern "C" char DAT_1417fcad0[];
 extern "C" long long (*DAT_1417fcad8)(void*);  // slot 1 of the table of BGSNamedNodeAttach::DetachPolicy: Process
 extern "C" char BGSNamedNodeAttach_DetachPolicy_Process(void* namedNode /* src: GUESS (low) */, char* detachFlag /* src: GUESS (low) */);  // 1401f8850

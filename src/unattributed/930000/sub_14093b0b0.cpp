@@ -65,7 +65,7 @@ extern "C" unsigned char TESQuest_GetActive(TESQuest* a);  // 1403d0720
 extern "C" unsigned int* TESQuestTarget_GetTargetRef(TESQuestTarget* self, void* out, char flag, TESQuest* src);  // 1403e2be0
 extern "C" unsigned char IsHandleValid_99c00(void* a);  // 140999c00
 extern "C" bool AreMarkersInSameWorld(const void* a);  // 14099a5a0
-extern "C" bool Compass_AddTargetEntry(void* a1, void* a2, void* a3, void* a4, unsigned int a5);  // 14093c540
+extern "C" bool Compass_AddTargetEntry(void* self, void* entries, void* outPos, void* handle, unsigned int a5);  // 14093c540
 
 extern "C" char DAT_1420bc760[];
 extern "C" char DAT_143258d90[];

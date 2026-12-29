@@ -104,33 +104,33 @@ __forceinline const char* c_str(const TempStr* s) {
 
 }  // namespace
 
-extern "C" void* sub_1413cc640(Struct_1413cc640_a1* a1, SP* a2, int64_t a3, uint64_t* a4) {
+extern "C" void* sub_1413cc640(Struct_1413cc640_a1* req /* src: GUESS (medium) */, SP* session /* src: GUESS (medium) */, int64_t parameter /* src: GUESS (medium) */, uint64_t* callback /* src: GUESS (medium) */) {
     StrBuf url;
     StrBuf* v8 = reinterpret_cast<StrBuf*>(bnet_Url_ctor(reinterpret_cast<char*>(&url), "/entitlements/products/"));
 
     {
-        TempStr tmp("%lli", a3);
+        TempStr tmp("%lli", parameter);
         bnet_Url_AppendPath(reinterpret_cast<char*>(&url), c_str(&tmp));
     }
 
     bnet_Url_AppendPath(reinterpret_cast<char*>(&url), str_entitlements);
 
     void* url_arg = const_cast<char*>(c_str(v8));
-    bnet_Request_ctor_d39a0(a1, 5, url_arg, 0, 0, 1);
+    bnet_Request_ctor_d39a0(req, 5, url_arg, 0, 0, 1);
 
-    *reinterpret_cast<void***>(a1) = vtbl_141b09e98;
-    JsonWriter_ctor_ffec0(&a1->unk21FB8);
+    *reinterpret_cast<void***>(req) = vtbl_141b09e98;
+    JsonWriter_ctor_ffec0(&req->unk21FB8);
 
-    *(uint64_t*)&a1->unk23028 = a4[0];
-    *(uint64_t*)&a1->unk23030 = a4[1];
-    a4[0] = 0;
-    a4[1] = 0;
-    *(uint64_t*)&a1->unk23038 = 0;
+    *(uint64_t*)&req->unk23028 = callback[0];
+    *(uint64_t*)&req->unk23030 = callback[1];
+    callback[0] = 0;
+    callback[1] = 0;
+    *(uint64_t*)&req->unk23038 = 0;
 
-    bnet_Request_AddAgentHeader_ccc10((char*)a1);
+    bnet_Request_AddAgentHeader_ccc10((char*)req);
 
     void* accept_val = L"application/json";
-    bnet_Request_AddHeader_49740((char*)a1, L"Accept", &accept_val);
+    bnet_Request_AddHeader_49740((char*)req, L"Accept", &accept_val);
 
     if (url.data) {
         if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr) {
@@ -141,22 +141,22 @@ extern "C" void* sub_1413cc640(Struct_1413cc640_a1* a1, SP* a2, int64_t a3, uint
         url.inline_ptr = nullptr;
     }
 
-    *reinterpret_cast<void***>(a1) = vtbl_141b09f20;
-    bnet_Request_AddMaskedResponseField(a1, "buid");
-    bnet_Request_AddMaskedResponseField(a1, "email");
-    bnet_Request_AddStandardHeaders(a1);
+    *reinterpret_cast<void***>(req) = vtbl_141b09f20;
+    bnet_Request_AddMaskedResponseField(req, "buid");
+    bnet_Request_AddMaskedResponseField(req, "email");
+    bnet_Request_AddStandardHeaders(req);
 
     SP sp = {nullptr, nullptr};
-    RefBlock* ctrl = a2->ctrl;
+    RefBlock* ctrl = session->ctrl;
     if (ctrl) {
         _InterlockedIncrement(&ctrl->use_count);
-        ctrl = a2->ctrl;
+        ctrl = session->ctrl;
     }
-    sp.ptr = a2->ptr;
+    sp.ptr = session->ptr;
     sp.ctrl = ctrl;
-    bnet_Request_AddSessionToken(reinterpret_cast<Client*>(a1), sp, false);
+    bnet_Request_AddSessionToken(reinterpret_cast<Client*>(req), sp, false);
 
-    RefBlock* rb = a2->ctrl;
+    RefBlock* rb = session->ctrl;
     if (rb) {
         if (_InterlockedExchangeAdd(&rb->use_count, -1) == 1) {
             rb->vtbl[0](rb);
@@ -166,5 +166,5 @@ extern "C" void* sub_1413cc640(Struct_1413cc640_a1* a1, SP* a2, int64_t a3, uint
         }
     }
 
-    return a1;
+    return req;
 }

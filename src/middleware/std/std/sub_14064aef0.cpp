@@ -32,11 +32,12 @@ struct Scratch {
 };
 }
 
-extern "C" void __fastcall sub_14064aef0(Struct_14064aef0_a1* self /* src: GUESS (medium) */, int* a2, void* unusedArg /* src: GUESS (low) */, void* a4) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void __fastcall sub_14064aef0(Struct_14064aef0_a1* self /* src: GUESS (medium) */, int* a2, void* unusedArg /* src: GUESS (low) */, void* other /* src: GUESS (medium) */) {
     Scratch s;
     if (*a2 == 0) {
-        void* v5 = BSPlatform_BSUserContent_ctor_84ba0(s.v, a4);
-        BSPlatform_AddUserContentEntry(self->unk08 + 0xD8, v5);
+        void* content = BSPlatform_BSUserContent_ctor_84ba0(s.v, other);
+        BSPlatform_AddUserContentEntry(self->unk08 + 0xD8, content);
     } else {
         --((Struct_14064aef0_unk08*)self->unk08)->unkD4;
     }

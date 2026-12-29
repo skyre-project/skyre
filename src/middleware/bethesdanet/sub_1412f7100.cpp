@@ -6,7 +6,7 @@
 #include "global_names.h"  // global names
 
 extern "C" long long crt_Xtime_get_ticks();  // 1415a6ede
-extern "C" void* bnet_StartSessionRequest_f5e40(void* a1, long long a2, void* a3, char* a4, void* a5, void* a6);  // 1412f5e40
+extern "C" void* bnet_StartSessionRequest_f5e40(void* a1, long long event, void* session, char* a4, void* ticks, void* a6);  // 1412f5e40
 
 extern "C" void* DAT_143356368;
 extern "C" void (*DAT_143356370)(void*);
@@ -36,9 +36,9 @@ struct Payload {
 };
 }
 
-extern "C" void* sub_1412f7100(void* object /* src: GUESS (low) */, void* a2, long long a3, long long a4, void* onSent /* src: GUESS (medium) */) {
+extern "C" void* sub_1412f7100(void* object /* src: GUESS (low) */, void* session /* src: GUESS (medium) */, long long a3, long long a4, void* onSent /* src: GUESS (medium) */) {
     Payload payload(a3, a4);
     long long ticks = crt_Xtime_get_ticks();
-    bnet_StartSessionRequest_f5e40(object, 4, a2, (char*)&payload, (void*)ticks, onSent);
+    bnet_StartSessionRequest_f5e40(object, 4, session, (char*)&payload, (void*)ticks, onSent);
     return object;
 }

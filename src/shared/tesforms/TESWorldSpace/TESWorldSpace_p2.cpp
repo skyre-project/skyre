@@ -78,7 +78,7 @@ extern "C" char desc_1420db9f8[];
 extern "C" char desc_1420de138[];
 extern "C" char desc_1420de160[];
 extern "C" unsigned DAT_1431df4d0;
-extern "C" unsigned sub_1402c26c0(TESForm* a1, void* a2);
+extern "C" unsigned sub_1402c26c0(TESForm* self, void* a2);
 extern "C" void EmptyFunction_14a20();  // 140314a20
 extern "C" void* RTDynamicCast_a97da(void* ptr, long vfDelta, void* srcType, void* dstType, int isReference);  // 1415a97da
 namespace {
@@ -432,7 +432,7 @@ typedef void (*sub_14017f6b0_cb_t)(long long, void*);
 extern "C" unsigned int DAT_14369a278;
 extern "C" void BSSimpleList_Clear_7f6b0(long long* list, sub_14017f6b0_cb_t cb, void* arg);
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-extern "C" long long NiTMapBase_RemoveAll_15600(void* a1);  // 140315600
+extern "C" long long NiTMapBase_RemoveAll_15600(void* self);  // 140315600
 // 140315600
 namespace {
 struct TagScope_14030f470 {

@@ -38,11 +38,11 @@ struct Struct_140e25d80_v4 {
 static_assert(sizeof(Struct_140e25d80_v4) == 0x8, "Struct_140e25d80_v4 layout");
 }
 
-extern "C" void GFxPathData_EdgesIterator_ctor(void* out, GFxPathData__PathsIterator* a1);  // 140e24520
+extern "C" void GFxPathData_EdgesIterator_ctor(void* out, GFxPathData__PathsIterator* pathDataPathsIterator);  // 140e24520
 extern "C" void GFxPathData_PathsIterator_EdgesIterator_GetEdge(void* out, void* sub, int zero);  // 140e27bd0
-extern "C" void GCompoundShape_AddCurve(void* a2, float x, float y, float z, float w);  // 140e62780
+extern "C" void GCompoundShape_AddCurve(void* self, float x, float y, float z, float w);  // 140e62780
 extern "C" void GArrayPagedBase_allocatePage_2bf20(void* a2p1, unsigned long long idx);  // 140e2bf20
-extern "C" void GCompoundShape_BeginPath_629a0(void* a2, int x, int y, int z, float fx, float fy);  // 140e629a0
+extern "C" void GCompoundShape_BeginPath_629a0(void* shape, int x, int y, int z, float fx, float fy);  // 140e629a0
 
 namespace {
 struct Cur {

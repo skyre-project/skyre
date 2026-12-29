@@ -11,7 +11,7 @@ struct Actor;
 struct TESObjectREFR;
 extern "C" bool Script_ParseParameters(void* params, const char* data, void* off, TESObjectREFR* a4, TESObjectREFR* a5, void* script, void* ctx, void*);  // 140344ca0
 extern "C" bool Actor_RefreshEquippedActorValueCharge_a58b0(Actor* self, TESObjectREFR* a, float f, void* d);  // 1406a58b0
-extern "C" void Actor_StopMoving(Actor* p1, float p2, void* p3, void* p4);  // 1406a6050
+extern "C" void Actor_StopMoving(Actor* self, float delta, void* p3, void* p4);  // 1406a6050
 extern "C" float DAT_1417e2820;
 extern "C" float DAT_141b5be60;
 

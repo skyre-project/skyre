@@ -8,7 +8,7 @@
 #include <intrin.h>
 #include "global_names.h"  // global names
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
-extern "C" __int64 BSShaderPackageManager_LoadPackage(__int64 a1, char* path, __int64 a4, __int64 a5);  // 141562920
+extern "C" __int64 BSShaderPackageManager_LoadPackage(__int64 self, char* path, __int64 a4, __int64 a5);  // 141562920
 extern "C" char DAT_141b58020[];
 struct BSIStream;
 namespace {
@@ -19,7 +19,7 @@ struct Struct_141562920_stream {
 };
 static_assert(sizeof(Struct_141562920_stream) == 0xC, "Struct_141562920_stream layout");
 }
-extern "C" BSIStream* BSIStream_ctor_e46b0(void* a1, const char* a2, void* a3);  // 140fe46b0
+extern "C" BSIStream* BSIStream_ctor_e46b0(void* self, const char* name, void* a3);  // 140fe46b0
 extern "C" unsigned int* BSGraphics_Renderer_CreateVertexShaderFromStream(void* obj, BSIStream* key, void* flags);  // 14100fc10
 extern "C" bool BSTScatterTable_Insert_634d0(void* a, const void* b, void* c, void* d);  // 1415634d0
 extern "C" void BSShaderPackageManager_LoadPixelShader(void* a, BSIStream* b, void* c, void* d);  // 141562db0

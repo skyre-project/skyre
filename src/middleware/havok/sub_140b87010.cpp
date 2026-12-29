@@ -77,7 +77,7 @@ struct Struct_140b87010_v15 {
 static_assert(sizeof(Struct_140b87010_v15) == 0x20, "Struct_140b87010_v15 layout");
 }
 
-extern "C" void hkpWorldConstraintUtil_addModifier(long long param_1, long long* param_2, short* param_3);  // 140b82f10
+extern "C" void hkpWorldConstraintUtil_addModifier(long long self, long long* constraintOwner, short* param_3);  // 140b82f10
 extern "C" void* hkpConstraintInstance_FindModifierAtom(long long, int);  // 140b83270
 extern "C" unsigned int DAT_14325a8e0;
 extern "C" unsigned int DAT_14325a844;

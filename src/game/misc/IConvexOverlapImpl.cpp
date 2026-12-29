@@ -25,7 +25,7 @@ extern "C" __m128 DAT_14325a870;
 extern "C" __m128 DAT_14325a880;
 extern "C" __m128 DAT_141867480;
 extern "C" float DAT_14186746c;
-extern "C" int hkGsk_getClosestPoint(void* a1, const void* a2, void* a3, void* a4);  // 141162a80
+extern "C" int hkGsk_getClosestPoint(void* a1, const void* input, void* cache, void* output);  // 141162a80
 namespace {
 struct ShapeBridge {
     void* vftable;

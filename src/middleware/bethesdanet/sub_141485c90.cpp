@@ -12,7 +12,7 @@ struct Struct_141485c90_self {
 static_assert(sizeof(Struct_141485c90_self) == 0x10, "Struct_141485c90_self layout");
 }
 
-extern "C" unsigned long long* bnet_std_Functional_ctor_7e720(void* ret, void* self, void* a3, unsigned long long a4);  // 14147e720
+extern "C" unsigned long long* bnet_std_Functional_ctor_7e720(void* ret, void* self, void* buffer, unsigned long long room);  // 14147e720
 
 namespace {
 struct Tmp {
@@ -25,9 +25,9 @@ struct Tmp {
 };
 }
 
-extern "C" unsigned long long* sub_141485c90(Struct_141485c90_self* self, unsigned long long* out, void* a3, unsigned long long a4) {
+extern "C" unsigned long long* sub_141485c90(Struct_141485c90_self* self, unsigned long long* out, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     Tmp t;
-    unsigned long long* v = bnet_std_Functional_ctor_7e720(&t, &self->unk08, a3, a4);
+    unsigned long long* v = bnet_std_Functional_ctor_7e720(&t, &self->unk08, buffer, room);
     out[0] = v[0];
     out[1] = v[1];
     v[0] = 0;

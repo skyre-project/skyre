@@ -29,8 +29,8 @@ static_assert(sizeof(Struct_1412d0dc0_v2) == 0xCE0, "Struct_1412d0dc0_v2 layout"
 extern "C" void* (*DAT_143356368)(unsigned int);
 extern "C" char vtbl_141ae1758[];
 extern "C" char vtbl_141ae1778[];
-extern "C" char* bnet_CallbackParams_CallbackParams_MoveText(char* a1, char* a2);  // 1412d15b0
-extern "C" __int64* bnet_std_Functional_assign_d1d10(__int64* a1, __int64* a2);  // 1412d1d10
+extern "C" char* bnet_CallbackParams_CallbackParams_MoveText(char* self, char* a2);  // 1412d15b0
+extern "C" __int64* bnet_std_Functional_assign_d1d10(__int64* target, __int64* source);  // 1412d1d10
 
 namespace {
 struct TempHolder {

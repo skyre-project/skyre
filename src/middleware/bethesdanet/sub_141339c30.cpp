@@ -7,7 +7,7 @@
 #include <stdint.h>
 #include <stddef.h>
 
-extern "C" void* bnet_std_Functional_ctor_32fb0(void** a1, void* a2, void** a3, size_t a4);  // 141332fb0
+extern "C" void* bnet_std_Functional_ctor_32fb0(void** self, void* a2, void** buffer, size_t room);  // 141332fb0
 
 namespace {
 struct Cleanup {
@@ -19,10 +19,10 @@ struct Cleanup {
 };
 }
 
-extern "C" void** sub_141339c30(void* unusedArg /* src: GUESS (low) */, void** out /* src: GUESS (medium) */, void* a3, unsigned long long a4) {
+extern "C" void** sub_141339c30(void* unusedArg /* src: GUESS (low) */, void** out /* src: GUESS (medium) */, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     Cleanup c;
     void* savedOut = out;
-    void** functional = (void**)bnet_std_Functional_ctor_32fb0((void**)&c, &savedOut, (void**)a3, a4);
+    void** functional = (void**)bnet_std_Functional_ctor_32fb0((void**)&c, &savedOut, (void**)buffer, room);
     out[0] = functional[0];
     out[1] = functional[1];
     functional[0] = 0;

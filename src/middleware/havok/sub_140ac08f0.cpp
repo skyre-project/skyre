@@ -8,7 +8,7 @@
 extern "C" Struct_140aaf000* hkOstream_write_void_const(char* a1, void* a2);  // 140aaef40
 extern "C" void* hkOstream_write_char_const(char* self, const char*);  // 140aaf000
 extern "C" long long hkTrackerScanSnapshot_getTraceText(char* a1, unsigned long long a2, unsigned long long);  // 140ab8d80
-extern "C" void* hkStackTracer_dumpStackTrace(char* a1, unsigned long long* p, int n, void* fn, char* a4);  // 140ab2eb0
+extern "C" void* hkStackTracer_dumpStackTrace(char* self, unsigned long long* p, int n, void* fn, char* context);  // 140ab2eb0
 extern "C" void sub_140ac1df0(char* a, char* b);
 extern "C" char DAT_1419c0480[];
 extern "C" char DAT_1419c0484[];

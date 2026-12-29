@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_14160e9b0_vftable) == 0x58, "Struct_14160e9b0_vftabl
 
 // Opaque_14160e9b0_context: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14160e9b0_context;
-extern "C" __int64 sub_14160e5f0(unsigned int* a1);
+extern "C" __int64 sub_14160e5f0(unsigned int* eventBlock);
 namespace {
 struct Elem58 {
     char data[0x58];
@@ -28,7 +28,7 @@ struct Container {
     Elem58* end;
 };
 }
-extern "C" void sub_1415e7590(void* self, void* a2);
+extern "C" void sub_1415e7590(void* self, void* value);
 namespace {
 struct Child {
     void** vftable;
@@ -108,8 +108,8 @@ struct Node {
 };
 }
 extern "C" char* DAT_14369ade0;
-extern "C" float* MeasureTextExtent(char* self, float* out, void* p3, float p4, const TC* p5);  // 141182970
-extern "C" void sub_14160e350(void* p1);
+extern "C" float* MeasureTextExtent(char* self, float* out, void* text, float scale, const TC* style);  // 141182970
+extern "C" void sub_14160e350(void* layoutState);
 
 // sub_14160e910  name: ForEachElement58  // src: GUESS (confidence: low) (loops over 0x58-byte vector at +0x58, calling a per-element function and re-reading bounds)
 // Iterates through the 0x58-byte element vector at +0x58 and calls sub_14160e5f0 on each element.

@@ -236,7 +236,7 @@ struct TagScope_14155eec0 {
 }
 extern "C" unsigned long long BSShaderManager_GetCurrentAccumulator();  // 1414ecb90
 extern "C" bool sub_141521170(char* a);
-extern "C" long long BSBatchRenderer_RenderPassImmediately(void** a1, unsigned a2, unsigned char a3, unsigned a4);  // 141560340
+extern "C" long long BSBatchRenderer_RenderPassImmediately(void** pass, unsigned technique, unsigned char usesAlphaTest, unsigned renderFlags);  // 141560340
 extern "C" uint8_t DAT_1433d3d17;
 
 namespace {
@@ -290,7 +290,7 @@ struct Bucket {
     uint32_t pad;
 };
 }
-extern "C" char BSBatchRenderer_GetNextActivePassIndex(char* a1, unsigned* a2, void* a3, void* a4);  // 14155fd40
+extern "C" char BSBatchRenderer_GetNextActivePassIndex(char* self, unsigned* outKey, void* a3, void* chain);  // 14155fd40
 extern "C" bool FindNextNonNullSlot(char* self, unsigned int row, int* slotIndex);  // 14155fed0
 namespace {
 struct TlsRestore {
@@ -299,7 +299,7 @@ struct TlsRestore {
     ~TlsRestore() { core1_tlsAllocTag = saved; }
 };
 }
-extern "C" char sub_14155fc90(char* a1, unsigned* a2, void* a3, void* a4);
+extern "C" char sub_14155fc90(char* self, unsigned* keyPtr, void* a3, void* a4);
 namespace {
 struct ScatterEntry {
     unsigned int key;
@@ -414,7 +414,7 @@ struct TagScope_141561650 {
     ~TagScope_141561650() { core1_tlsAllocTag = old; }
 };
 }
-extern "C" void BSBatchRenderer_GeometryGroup_Render(char* a1, unsigned a2);  // 14155df50
+extern "C" void BSBatchRenderer_GeometryGroup_Render(char* self, unsigned mask);  // 14155df50
 extern "C" unsigned int DAT_1433d3db0;
 extern "C" char DAT_1433d4dc0[];
 namespace {
@@ -664,7 +664,7 @@ extern "C" void BSBatchRenderer_Draw(BSRenderPass* a);  // 14155f050
 namespace {
 typedef void* (*FnCallback)(void*, void*);
 }
-extern "C" void* BSSimpleList_ClearWithCallback(char* a1, FnCallback a2, void* a3) throw(...);  // 1402166e0
+extern "C" void* BSSimpleList_ClearWithCallback(char* list, FnCallback callback, void* a3) throw(...);  // 1402166e0
 namespace {
 struct ListNode_141561200 {
     void* data;

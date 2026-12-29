@@ -2,8 +2,8 @@
 // sub_141417ee0: if (flags & 1) release(this, 0x18); return this (scalar-deleting-dtor shape)
 extern "C" void operator_delete_sized(long long, unsigned long long);  // 1415a743c
 
-extern "C" long long sub_141417ee0(long long a1, char a2) {
-    if ((a2 & 1) != 0)
+extern "C" long long sub_141417ee0(long long a1, char flags /* src: GUESS (medium) */) {
+    if ((flags & 1) != 0)
         operator_delete_sized(a1, 0x18);
     return a1;
 }

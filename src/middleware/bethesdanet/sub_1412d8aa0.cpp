@@ -6,7 +6,8 @@
 extern "C" char DAT_143356368[];
 extern "C" __int64 bnet_Mods_GetMinimalContentRequest_ctor(void*, void*, __int64, __int64);  // 141357fe0
 
-extern "C" __int64 sub_1412d8aa0(__int64* a1, __int64* contentIdPtr /* src: GUESS (medium) */, __int64 a3) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" __int64 sub_1412d8aa0(__int64* a1, __int64* contentIdPtr /* src: GUESS (medium) */, __int64 callback /* src: GUESS (medium) */) {
     void* v8 = (*(void* (**)(unsigned int))g_bnet_ModDetails_dtor_pItem)(0x23040);
     __int64 copy[2] = {0, 0};
     __int64 controlBlock = a1[1];
@@ -15,8 +16,8 @@ extern "C" __int64 sub_1412d8aa0(__int64* a1, __int64* contentIdPtr /* src: GUES
         controlBlock = a1[1];
     }
     __int64 sessionObject = *a1;
-    __int64 v10 = *contentIdPtr;
+    __int64 contentId = *contentIdPtr;
     copy[1] = controlBlock;
     copy[0] = sessionObject;
-    return bnet_Mods_GetMinimalContentRequest_ctor(v8, copy, v10, a3);
+    return bnet_Mods_GetMinimalContentRequest_ctor(v8, copy, contentId, callback);
 }

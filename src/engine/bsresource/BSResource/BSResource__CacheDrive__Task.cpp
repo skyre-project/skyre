@@ -40,7 +40,7 @@ struct Struct_140ed8530_self {
 };
 static_assert(sizeof(Struct_140ed8530_self) == 0x28, "Struct_140ed8530_self layout");
 }
-extern "C" void BSResource_CacheDrive_Task_SortOps(void* a1, void* a2, unsigned int a3, unsigned int a4);  // 140ed9ff0
+extern "C" void BSResource_CacheDrive_Task_SortOps(void* items, void* a2, unsigned int lo, unsigned int hi);  // 140ed9ff0
 // 140ed9ff0
 namespace {
 struct SizeInfo {

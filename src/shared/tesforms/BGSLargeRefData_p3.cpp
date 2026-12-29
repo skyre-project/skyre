@@ -136,7 +136,7 @@ struct Struct_14028ff50_self {
 static_assert(sizeof(Struct_14028ff50_self) == 0xD8, "Struct_14028ff50_self layout");
 }
 extern "C" void BGSLargeRefData_ClearAllOverlapData(void* self);  // 140290b50
-extern "C" void sub_140293c90(void* a1);
+extern "C" void sub_140293c90(void* self);
 extern "C" void Table_Clear(void* self);  // 140293de0
 extern "C" void sub_140293bd0(void* self);
 extern "C" long long BSTHashMap_dtor_93b10(void* self);  // 140293b10
@@ -184,9 +184,9 @@ struct Struct_140290f90_self {
 };
 static_assert(sizeof(Struct_140290f90_self) == 0xF8, "Struct_140290f90_self layout");
 }
-extern "C" BSExtraData* BaseExtraList_GetExtraByType(void* param_1, unsigned long long param_2);  // 14017e840
+extern "C" BSExtraData* BaseExtraList_GetExtraByType(void* self, unsigned long long typeId);  // 14017e840
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
-extern "C" unsigned int ExtraLargeRefOwnerCells_GetGridKey(ExtraLargeRefOwnerCells* a1);  // 140294130
+extern "C" unsigned int ExtraLargeRefOwnerCells_GetGridKey(ExtraLargeRefOwnerCells* self);  // 140294130
 extern "C" char BSTScatterTable_InsertOrAssign_93460(void* self, void* key, void* val, void* out);  // 140293460
 extern "C" unsigned int DAT_14207b628;
 extern "C" unsigned int DAT_142079eb0;

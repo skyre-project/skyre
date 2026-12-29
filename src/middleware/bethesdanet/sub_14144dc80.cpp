@@ -10,14 +10,14 @@ extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 extern "C" void bnet_Log_BDK_Internal(void* a, const char* fmt, ...);  // 1412d7c70
 extern "C" void bnet_ReportLog_bdk_internal(void* a, const char* fmt, ...);  // 1412d7cb0
 extern "C" char* FixedText512_Format(char* buf, const char* fmt, ...);  // 1413a06d0
-extern "C" unsigned int ReadJsonArray_f1f30(void* a1, char* a2, long long* a3);  // 1413f1f30
-extern "C" void* std_vector_0x1938_Reallocate(long long* a1, long long a2);  // 141455a90
+extern "C" unsigned int ReadJsonArray_f1f30(void* json, char* name, long long* elements);  // 1413f1f30
+extern "C" void* std_vector_0x1938_Reallocate(long long* a1, long long capacity);  // 141455a90
 extern "C" void std_vector_Xlen_56440();  // 141456440
 
-extern "C" bool bnet_Logger_IsMuted(unsigned int a1, unsigned int a2);  // 14128c360
-extern "C" bool bnet_Logger_GoesToReport(unsigned int a1, unsigned int a2);  // 14128c1a0
-extern "C" void* bnet_Catalog_ItemDetails_ctor(void* a1);  // 141443200
-extern "C" void Vector1938_EmplaceReallocate(void* a1, void* a2);  // 141450530
+extern "C" bool bnet_Logger_IsMuted(unsigned int a1, unsigned int level);  // 14128c360
+extern "C" bool bnet_Logger_GoesToReport(unsigned int level, unsigned int a2);  // 14128c1a0
+extern "C" void* bnet_Catalog_ItemDetails_ctor(void* record);  // 141443200
+extern "C" void Vector1938_EmplaceReallocate(void* list, void* position);  // 141450530
 
 extern "C" unsigned int DAT_1420d5040;
 extern "C" void* DAT_143356368;
@@ -59,7 +59,7 @@ extern "C" bool sub_14144dc80(
     char** a1,
     char* a2,
     void (*a3)(void*, void*, char*, char*, int),
-    ElemVec* a4,
+    ElemVec* list /* src: GUESS (medium) */,
     bool a5,
     bool a6,
     int a7) {
@@ -68,18 +68,18 @@ extern "C" bool sub_14144dc80(
     if (err == 0) {
         void** end = vec.last;
         uint64_t count = end - vec.first;
-        uint64_t cap = a4->end - a4->first;
+        uint64_t cap = list->end - list->first;
         if (count > cap) {
             if (count > 0x7FFFFFFFFFFFFFFFULL / sizeof(Elem1938)) {
                 std_vector_Xlen_56440();
             }
-            std_vector_0x1938_Reallocate(reinterpret_cast<long long*>(a4), count);
+            std_vector_0x1938_Reallocate(reinterpret_cast<long long*>(list), count);
             end = vec.last;
         }
         for (void** it = vec.first; it != end; ++it) {
-            Elem1938* cur = a4->last;
-            if (a4->end == cur) {
-                Vector1938_EmplaceReallocate(a4, cur);
+            Elem1938* cur = list->last;
+            if (list->end == cur) {
+                Vector1938_EmplaceReallocate(list, cur);
             } else {
                 memset(cur, 0, sizeof(Elem1938));
                 bnet_Catalog_ItemDetails_ctor(cur);
@@ -87,9 +87,9 @@ extern "C" bool sub_14144dc80(
                 cur->f15a0 = 0;
                 cur->f15a8 = 0;
                 cur->f15b0 = 0;
-                a4->last = cur + 1;
+                list->last = cur + 1;
             }
-            a3(*it, a4->last - 1, a1[2], a1[3], a7);
+            a3(*it, list->last - 1, a1[2], a1[3], a7);
             if (*reinterpret_cast<uint64_t*>(a1[2]) != 0) {
                 return false;
             }

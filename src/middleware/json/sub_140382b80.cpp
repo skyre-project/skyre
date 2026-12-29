@@ -11,7 +11,7 @@ struct Struct_140382b80_ios {
 static_assert(sizeof(Struct_140382b80_ios) == 0x60, "Struct_140382b80_ios layout");
 }
 
-extern "C" char* std_basic_ostream_sentry_ctor(char* a1, long long a2);  // 1403836a0
+extern "C" char* std_basic_ostream_sentry_ctor(char* self, long long a2);  // 1403836a0
 
 namespace std {
 template <class _Elem>
@@ -76,27 +76,27 @@ struct Sentry : SentryBase {
 };
 }  // namespace
 
-extern "C" long long sub_140382b80(long long a1, const char* a2) {
+extern "C" long long sub_140382b80(long long stream /* src: GUESS (medium) */, const char* text /* src: GUESS (medium) */) {
     int state = 0;
     long long len = -1;
     do {
         ++len;
-    } while (a2[len] != '\0');
+    } while (text[len] != '\0');
 
     long long pad;
-    if (get_ios(a1)->width() <= 0 || get_ios(a1)->width() <= len) {
+    if (get_ios(stream)->width() <= 0 || get_ios(stream)->width() <= len) {
         pad = 0;
     } else {
-        pad = get_ios(a1)->width() - len;
+        pad = get_ios(stream)->width() - len;
     }
 
-    Sentry sentry(a1);
+    Sentry sentry(stream);
     if (!sentry.ok) {
         state = 4;
     } else {
-        if ((get_ios(a1)->flags() & 0x1C0) != 0x40) {
+        if ((get_ios(stream)->flags() & 0x1C0) != 0x40) {
             for (; pad > 0; --pad) {
-                ios_t* ios = get_ios(a1);
+                ios_t* ios = get_ios(stream);
                 char fill = *((char*)((Struct_140382b80_ios*)ios)->unk58);
                 if (ios->rdbuf()->sputc(fill) == -1) {
                     state = 4;
@@ -104,11 +104,11 @@ extern "C" long long sub_140382b80(long long a1, const char* a2) {
                 }
             }
         }
-        if (get_ios(a1)->rdbuf()->sputn(a2, len) != len) {
+        if (get_ios(stream)->rdbuf()->sputn(text, len) != len) {
             state = 4;
         } else {
             for (; pad > 0; --pad) {
-                ios_t* ios = get_ios(a1);
+                ios_t* ios = get_ios(stream);
                 char fill = *((char*)((Struct_140382b80_ios*)ios)->unk58);
                 if (ios->rdbuf()->sputc(fill) == -1) {
                     state = 4;
@@ -117,8 +117,8 @@ extern "C" long long sub_140382b80(long long a1, const char* a2) {
             }
         }
     done_write:
-        get_ios(a1)->width(0);
+        get_ios(stream)->width(0);
     }
-    get_ios(a1)->setstate(state, false);
-    return a1;
+    get_ios(stream)->setstate(state, false);
+    return stream;
 }

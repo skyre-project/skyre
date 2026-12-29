@@ -24,7 +24,7 @@ extern "C" void RefCountImpl_AddRef(void*);  // 140cf31e0
 extern "C" void RefCountImpl_Release(void*);  // 140cf3250
 extern "C" void GThreadList_AddRunningThread(void*);  // 140e13d50
 extern "C" void GThreadList_RemoveRunningThread(void*);  // 140e149d0
-extern "C" unsigned int GThread_Win32StartFn(char* a1);  // 140e14190
+extern "C" unsigned int GThread_Win32StartFn(char* self);  // 140e14190
 extern "C" __declspec(dllimport) BOOL CloseHandle(HANDLE);
 extern "C" uintptr_t crt_beginthreadex(void*, unsigned, void*, void*, unsigned, unsigned*);  // 1415a9b16
 

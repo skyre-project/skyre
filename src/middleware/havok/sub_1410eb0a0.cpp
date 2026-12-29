@@ -12,9 +12,9 @@ extern "C" char* hkOstream_write_af170(char* a1, float f);  // 140aaf170
 
 extern "C" void* DAT_14325a898;
 
-extern "C" void sub_1410eb0a0(__m128* a1, __m128* a2, __m128* a3) {
+extern "C" void sub_1410eb0a0(__m128* point /* src: GUESS (low) */, __m128* a2, __m128* a3) {
     __m128 p3 = *a3;
-    __m128 p1 = *a1;
+    __m128 p1 = *point;
     __m128 p2 = *a2;
 
     __m128 d12 = _mm_sub_ps(p1, p2);
@@ -46,7 +46,7 @@ extern "C" void sub_1410eb0a0(__m128* a1, __m128* a2, __m128* a3) {
 
     if (r1 >= 0.0f && r1 <= 1.0f) {
         __m128 r1_v = _mm_set_ss(r1);
-        *a1 = _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(r1_v, r1_v, 0), d32), *a2);
+        *point = _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(r1_v, r1_v, 0), d32), *a2);
     } else {
         void* stream[4];
         char buf[512];

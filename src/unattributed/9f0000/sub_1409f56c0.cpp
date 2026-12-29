@@ -21,7 +21,7 @@ static_assert(sizeof(Struct_1409f56c0_self) == 0x54, "Struct_1409f56c0_self layo
 }
 
 extern "C" void BSRecursiveLock_Lock(void* lock, unsigned int spins);  // 1401b4d80
-extern "C" long long BSTArray_AppendPointer_08c60(char* a1, unsigned long long* a2);  // 140408c60
+extern "C" long long BSTArray_AppendPointer_08c60(char* array, unsigned long long* value);  // 140408c60
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 
 namespace {

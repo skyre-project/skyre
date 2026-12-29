@@ -35,7 +35,7 @@ static_assert(sizeof(Struct_140b49a00_a3) == 0x10, "Struct_140b49a00_a3 layout")
 }
 
 extern "C" char DAT_1420bce08[];
-extern "C" unsigned char* hkpTriSampledHeightFieldBvTreeShape_getExtentsForQueryAabb(unsigned char* a1, __m128* a2, char* a3, unsigned int* a4, unsigned int* a5, unsigned int* a6, unsigned int* a7);  // 140b4a220
+extern "C" unsigned char* hkpTriSampledHeightFieldBvTreeShape_getExtentsForQueryAabb(unsigned char* result, __m128* aabb, char* collection, unsigned int* minX, unsigned int* maxX, unsigned int* minZ, unsigned int* maxZ);  // 140b4a220
 extern "C" unsigned long long hkpTriSampledHeightFieldCollection_GetHeightfield(char* a);  // 140b4a980
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, void* d, int elemSize);  // 140aa3780
 extern "C" void hkArrayUtil_reserve(void*** alloc, void* d, int count, int elemSize);  // 140aa36f0

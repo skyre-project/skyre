@@ -16,16 +16,16 @@ struct Struct_GStr_p {
 
 extern "C" void** GString_ctor_fc860(void** out, const char* str);  // 140cfc860
 
-extern "C" void PlayMenuAcceptSound(void* a1);  // 140991e00
-extern "C" void GiftMenu_UpdateItem3D(void* a1);  // 14092f9b0
-extern "C" void GiftMenu_RequestItemCardInfo(void* a1);  // 14092fa10
+extern "C" void PlayMenuAcceptSound(void* self);  // 140991e00
+extern "C" void GiftMenu_UpdateItem3D(void* self);  // 14092f9b0
+extern "C" void GiftMenu_RequestItemCardInfo(void* self);  // 14092fa10
 extern "C" void UIMessageQueue_AddMessage_On_2fb00();  // 14092fb00
 extern "C" void GiftMenu_ItemSelect(char* a1);  // 14092fb30
 extern "C" void sub_14092fd70();
 extern "C" void MenuConfirm_SetTrue();  // 140905d10
 extern "C" void MenuConfirm_SetFalse();  // 140905d20
-extern "C" void GiftMenu_ZoomItemModel(void* a1);  // 14092fd90
-extern "C" long long GiftMenu_QuantitySliderOpen(char* a1);  // 14092ff80
+extern "C" void GiftMenu_ZoomItemModel(void* self);  // 14092fd90
+extern "C" long long GiftMenu_QuantitySliderOpen(char* self);  // 14092ff80
 
 extern "C" char str_14184ce08[];
 extern "C" char str_14196f488[];

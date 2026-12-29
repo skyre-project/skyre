@@ -61,12 +61,12 @@ static_assert(sizeof(Struct_141101cc0_a1) == 0x38, "Struct_141101cc0_a1 layout")
 }
 
 extern "C" void hkReferencedObject_AddReference(char* obj);  // 140aa26b0
-extern "C" bool* hkTransform_isApproximatelyEqual(__m128* a1, bool* a2, __m128* a3, float a4);  // 140aa42b0
-extern "C" void hkTransform_setMul(void* a1, const void* a2, const void* a3);  // 140aa43a0
-extern "C" bool* hkMatrix3_isApproximatelyEqual(__m128* a1, bool* a2, __m128* a3, float a4);  // 140aaaa50
-extern "C" hkpConvexTransformShapeBase* hkpConvexTransformShapeBase_ctor(char* a1, int a2, float a3, char* a4, int a5);  // 140b37830
-extern "C" void* hkpConvexTransformShape_ctor(void* a1, void* a2, void* a3, int a4);  // 140b41880
-extern "C" char* hkpTransformShape_ctor(char* a1, void* a2, void* a3);  // 140b46670
+extern "C" bool* hkTransform_isApproximatelyEqual(__m128* self, bool* out, __m128* a3, float epsilon);  // 140aa42b0
+extern "C" void hkTransform_setMul(void* dst, const void* a2, const void* a3);  // 140aa43a0
+extern "C" bool* hkMatrix3_isApproximatelyEqual(__m128* a1, bool* result, __m128* a3, float tolerance);  // 140aaaa50
+extern "C" hkpConvexTransformShapeBase* hkpConvexTransformShapeBase_ctor(char* self, int type, float radius, char* childShape, int reference);  // 140b37830
+extern "C" void* hkpConvexTransformShape_ctor(void* self, void* convexShape, void* transform, int flag);  // 140b41880
+extern "C" char* hkpTransformShape_ctor(char* self, void* shape, void* transform);  // 140b46670
 
 extern "C" __m128 DAT_1418ea7a0;
 extern "C" char vtbl_1419e9fa8[];

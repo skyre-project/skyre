@@ -76,9 +76,9 @@ extern "C" void IAnimationGraphManagerHolder_ClearAnimationGraphManager(void* a)
 extern "C" void SimpleAnimationGraphManagerHolder_dtor_56240(void* a);  // 140556240
 extern "C" void TaskQueueInterface_QueueNodeDetach(void* a, char* obj);  // 140667ad0
 extern "C" bool TaskQueueInterface_ShouldUseTaskQueue();  // 1406e49e0
-extern "C" unsigned long long IOManager_TryCancelTask(long long* param_1, long long* param_2, void* param_3);  // 140fc2f60
+extern "C" unsigned long long IOManager_TryCancelTask(long long* self, long long* param_2, void* param_3);  // 140fc2f60
 extern "C" void BGSArtObjectCloneTask_Create(void* a, BGSArtObject* b);  // 14025d220
-extern "C" unsigned char IAnimationGraphManagerHolder_UpdateAnimationGraphManager_53fc0(void* a1, void* a2);  // 140553fc0
+extern "C" unsigned char IAnimationGraphManagerHolder_UpdateAnimationGraphManager_53fc0(void* self, void* a2);  // 140553fc0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
 extern "C" float DAT_141b5be44;
 namespace {
@@ -133,7 +133,7 @@ extern "C" char IAnimationGraphManagerHolder_LoadAnimationGraphManager_53160(cha
 extern "C" char* BGSLoadFormData_ctor(char* a);  // 140637370
 extern "C" char* BGSLoadGameBuffer_ctor(char* a);  // 140637820
 extern "C" void BGSLoadGameBuffer_dtor(void** self);  // 140637850
-extern "C" void BGSLoadGameSubBuffer_CreateLoadFormData(void** param_1, long long param_2, void* param_3);  // 140638680
+extern "C" void BGSLoadGameSubBuffer_CreateLoadFormData(void** self, long long recordPtr, void* refr);  // 140638680
 extern "C" void IAnimationStreamRead_dtor(void** a);  // 1407d92c0
 extern "C" char DAT_1417f63c0[];
 extern "C" char DAT_141829910[];
@@ -166,7 +166,7 @@ struct BufGuard {
     ~BufGuard() { BSSoundHandle_Play((int*)p); }
 };
 }
-extern "C" unsigned long long BSTEventSource_BSAnimationGraphEvent_AddEventSink(long long* param_1, long long param_2);  // 1402fe580
+extern "C" unsigned long long BSTEventSource_BSAnimationGraphEvent_AddEventSink(long long* self, long long sink);  // 1402fe580
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
 // sub_1405e46a0  name: SummonPlacementEffect::SummonPlacementEffect  // src: FO4_PDB (SummonPlacementEffect::SummonPlacementEffect, tufill sim 0.83)

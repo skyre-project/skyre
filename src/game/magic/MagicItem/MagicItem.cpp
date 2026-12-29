@@ -587,7 +587,7 @@ struct Struct_140151d70_ret {
 };
 static_assert(sizeof(Struct_140151d70_ret) == 0x70, "Struct_140151d70_ret layout");
 }
-extern "C" float EffectItem_GetCost(Effect* param_1, PlayerCharacter* param_2);  // 140148a60
+extern "C" float EffectItem_GetCost(Effect* self, PlayerCharacter* playerCharacter);  // 140148a60
 namespace {
 struct Inner {
     char pad0[0x68];

@@ -68,11 +68,11 @@ struct Struct_140d105d0_v9 {
 };
 static_assert(sizeof(Struct_140d105d0_v9) == 0x28, "Struct_140d105d0_v9 layout");
 }
-extern "C" void GHashSetBase_GHashNode_GASString_GASMember_CheckExpand(long long** table, long long a2);  // 140d12070
+extern "C" void GHashSetBase_GHashNode_GASString_GASMember_CheckExpand(long long** table, long long pmemAddr);  // 140d12070
 extern "C" void GASStringNode_ReleaseNode(void* o);  // 140d0a7e0
 extern "C" void GASValue_ctor_0b700(char* dst, char* src);  // 140d0b700
 extern "C" void GASValue_assign(char* dst, char* src);  // 140d0be80
-extern "C" long long GHashNode_GASString_GASMember_assign(char* a1, Struct_140d11a80* a2);
+extern "C" long long GHashNode_GASString_GASMember_assign(char* self, Struct_140d11a80* a2);
 
 extern "C" long long sub_140d105d0(void** self, long long pmemAddr /* src: GUESS (medium) */, Struct_140d11a80* key /* src: GUESS (medium) */, unsigned long long hashValue /* src: GUESS (medium) */) {
     long long result;

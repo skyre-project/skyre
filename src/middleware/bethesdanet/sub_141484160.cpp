@@ -22,7 +22,7 @@ struct Struct_141484160_p {
 static_assert(sizeof(Struct_141484160_p) == 0x258, "Struct_141484160_p layout");
 }
 extern "C" void sub_14130a960(void* self);
-extern "C" long long bnet_AsyncOperationProxy_IsPending(char* a1);  // 1412ed8d0
+extern "C" long long bnet_AsyncOperationProxy_IsPending(char* self);  // 1412ed8d0
 extern "C" void bnet_JobQueueSet_Push_dd9e0(char** self, long long* rec);  // 1412dd9e0
 
 extern "C" long long sub_141484160(void* object /* src: GUESS (low) */) {

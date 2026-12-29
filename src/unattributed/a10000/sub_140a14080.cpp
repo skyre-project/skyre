@@ -7,7 +7,7 @@
 
 // Opaque_140a14080_unused: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140a14080_unused;
-extern "C" void* SkyrimVM_UnregisterForTrackedStatsEvent(SkyrimVM* a1, void* a2);  // 1409da4d0
+extern "C" void* SkyrimVM_UnregisterForTrackedStatsEvent(SkyrimVM* self, void* key);  // 1409da4d0
 extern "C" SkyrimVM* DAT_1421a36e0;
 
 extern "C" void* sub_140a14080(BSScript__Internal__VirtualMachine* self /* src: GUESS (high) */, Opaque_140a14080_unused* unused /* src: GUESS (low) */, BGSBaseAlias* arg /* src: GUESS (medium) */) {

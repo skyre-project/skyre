@@ -208,7 +208,7 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memory
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
 extern "C" void NiSkinPartition_Partition_ctor(void*);  // 140f07490
 extern "C" void NiSkinPartition_Partition_ReleaseBuffers(void*);  // 140f074d0
-extern "C" void NiSkinPartition_Partition_LoadBinary(char* elem, char* a2, void* v13);  // 140f075f0
+extern "C" void NiSkinPartition_Partition_LoadBinary(char* elem, char* stream, void* v13);  // 140f075f0
 extern "C" void NiObject_SaveBinary();  // 140edc7d0
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" int NiSkinPartition_Partition_SaveBinary(char* e, NiStream* ctx);  // 140f07b20

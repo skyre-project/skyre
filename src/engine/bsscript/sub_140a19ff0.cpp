@@ -15,7 +15,7 @@ struct Opaque_140a19ff0_reserved;
 struct Opaque_140a19ff0_sink;
 
 extern "C" int TESDescription_GetDescription(TESDescription* p, void* out, void* zero, int tag);  // 1401e1380: TESDescription::GetDescription
-extern "C" void HelpMessageManager_AddHelpMessage(void* mgr, void* a4, void* str, float a5, float a6, int a7);  // 1409311c0: RegisterUniqueNamedEntry
+extern "C" void HelpMessageManager_AddHelpMessage(void* mgr, void* key1, void* str, float a5, float a6, int a7);  // 1409311c0: RegisterUniqueNamedEntry
 extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);
 extern "C" void BSFixedString_Release(void* str);  // 140eb0f90: BSFixedString::Release
 extern "C" void* DAT_143245338;

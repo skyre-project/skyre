@@ -44,7 +44,7 @@ struct ZStream {
 
 extern "C" int crt_sprintf(char* dst, const char* fmt, ...);  // 140226ba0
 extern "C" int zlib_inflateInit(void* strm, const char* version, int stream_size);  // 140a971a0
-extern "C" void* png_zalloc(char* a1, unsigned a2, unsigned a3);  // 141197450
+extern "C" void* png_zalloc(char* ctx, unsigned count, unsigned elemSize);  // 141197450
 extern "C" void png_free_Thunk(void* aw1, void* aw2);  // 1411974c0
 extern "C" void png_error(char* obj, const char* s);  // 1411a14b0
 extern "C" void sub_1411a16b0(void* a, void* b, void* c, void* d);

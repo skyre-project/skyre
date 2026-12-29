@@ -5,6 +5,6 @@ struct GASMouseCtorFunction;
 
 extern "C" GASMouseCtorFunction* GASMouseCtorFunction_delete(GASMouseCtorFunction* self, char flags);  // 140dc0080
 
-extern "C" GASMouseCtorFunction* sub_140dbff6c(char* a1 /* src: GUESS (high) */, char flags /* src: GUESS (low) (not read here; forwarded to the callee unchanged, as the thunk leaves it) */) {
-    return GASMouseCtorFunction_delete((GASMouseCtorFunction*)(a1 - 0x70), flags);
+extern "C" GASMouseCtorFunction* sub_140dbff6c(char* self /* src: GUESS (high) */, char flags /* src: GUESS (low) (not read here; forwarded to the callee unchanged, as the thunk leaves it) */) {
+    return GASMouseCtorFunction_delete((GASMouseCtorFunction*)(self - 0x70), flags);
 }

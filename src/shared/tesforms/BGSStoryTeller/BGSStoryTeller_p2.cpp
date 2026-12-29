@@ -19,7 +19,7 @@ static_assert(sizeof(Struct_14053a2a0_entry) == 0x21, "Struct_14053a2a0_entry la
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" void* BGSStoryEventManager_func() throw(...);  // 14036dc90
 extern "C" char* BGSStoryEventManager_GetEventData(BGSStoryEventManager* mgr, void* id) throw(...);  // 1405331e0
-extern "C" unsigned int BSTArray_BGSStoryEvent_BSTArrayHeapAllocator_Add(void* a1, void* a2) throw(...);  // 14053d230
+extern "C" unsigned int BSTArray_BGSStoryEvent_BSTArrayHeapAllocator_Add(void* array, void* a2) throw(...);  // 14053d230
 namespace {
 struct TagScope {
     unsigned old;
@@ -30,7 +30,7 @@ struct TagScope {
     ~TagScope() { core1_tlsAllocTag = old; }
 };
 }
-extern "C" long long BGSStoryTeller_UpdateRunningQuests(BGSStoryTeller* a1, long long a2);  // 14053ad40
+extern "C" long long BGSStoryTeller_UpdateRunningQuests(BGSStoryTeller* self, long long unk);  // 14053ad40
 extern "C" void* DAT_1421a3700;
 extern "C" char DAT_1420b3b80;
 extern "C" long long BGSStoryManager_Revert(void* p);  // 140534690

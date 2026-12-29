@@ -107,11 +107,11 @@ extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* 
 extern "C" void CombatAimController_ClearAim(char* a);  // 14080a280
 extern "C" void CombatBehaviorThread_Ascend(char* a);  // 140872fa0
 extern "C" void CombatBehaviorThread_SetStatus(char* a, char* b);  // 1408732d0
-extern "C" char* CombatPath_Create_91370(char* a1, void* a2, void* a3, void* a4, int a5);  // 140891370
-extern "C" void CombatPathingGoalPolicyFindAttackLocation_dtor(char* a1);  // 140891cd0
+extern "C" char* CombatPath_Create_91370(char* a1, void* pathRequest, void* goal, void* a4, int a5);  // 140891370
+extern "C" void CombatPathingGoalPolicyFindAttackLocation_dtor(char* self);  // 140891cd0
 extern "C" void CombatPath_Start(long long* p);  // 1408d9000
-extern "C" long long CombatPath_AddPathRecord(char* a1, unsigned* a2);  // 1408d9320
-extern "C" void* CombatPath_SetSearchRadius(void* a1, float a2);  // 1408d9ca0
+extern "C" long long CombatPath_AddPathRecord(char* self, unsigned* record);  // 1408d9320
+extern "C" void* CombatPath_SetSearchRadius(void* self, float value);  // 1408d9ca0
 // 1408d9ca0
 namespace {
 

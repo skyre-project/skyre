@@ -2,8 +2,8 @@
 // Scalar deleting-destructor shape: conditionally frees `this` with size 16, returns `this`.
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" void* sub_1412fa9e0(void* a1, char a2) {
-    if (a2 & 1)
-        ((void (*)(void*, unsigned int))operator_delete_sized)(a1, 16u);
-    return a1;
+extern "C" void* sub_1412fa9e0(void* self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
+    if (flags & 1)
+        ((void (*)(void*, unsigned int))operator_delete_sized)(self, 16u);
+    return self;
 }

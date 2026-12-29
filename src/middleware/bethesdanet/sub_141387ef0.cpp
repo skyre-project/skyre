@@ -21,9 +21,9 @@ struct Hold {
 
 extern "C" void* bnet_std_Functional_ctor_86200(void* tmp, void* src, unsigned long long*, unsigned long long);  // 141386200
 
-extern "C" void* sub_141387ef0(Struct_141387ef0_self* self, unsigned long long* out, unsigned long long* a3, unsigned long long a4) {
+extern "C" void* sub_141387ef0(Struct_141387ef0_self* self, unsigned long long* out, unsigned long long* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     Hold h;
-    unsigned long long* v = (unsigned long long*)bnet_std_Functional_ctor_86200(&h, &self->unk08, a3, a4);
+    unsigned long long* v = (unsigned long long*)bnet_std_Functional_ctor_86200(&h, &self->unk08, buffer, room);
     out[0] = v[0];
     out[1] = v[1];
     v[0] = 0;

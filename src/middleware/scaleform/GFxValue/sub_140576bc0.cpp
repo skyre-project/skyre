@@ -50,7 +50,7 @@ static_assert(sizeof(Struct_140576bc0_a1) == 0x38, "Struct_140576bc0_a1 layout")
 
 extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
-extern "C" void* sub_140576df0(int* a1);
+extern "C" void* sub_140576df0(int* list);
 extern "C" void ModManager_LoadPNGIntoScaleformTexture(char* a1, char* a2, char* a3);  // 140577690
 extern "C" void BSReadWriteLock_LockForWrite(volatile unsigned long* lock);  // 140ce32d0
 extern "C" void BSReadWriteLock_UnlockForWrite(char* lock);  // 140ce3520
@@ -70,14 +70,14 @@ struct LockGuard {
 };
 }
 
-extern "C" void sub_140576bc0(Struct_140576bc0_a1* a1) {
-    LockGuard guard((char*)&a1->unk18);
+extern "C" void sub_140576bc0(Struct_140576bc0_a1* list /* src: GUESS (medium) */) {
+    LockGuard guard((char*)&list->unk18);
 
-    uint32_t count = a1->unk30;
+    uint32_t count = list->unk30;
     char** begin;
     char** end;
     if (count) {
-        begin = (char**)a1->unk20;
+        begin = (char**)list->unk20;
         end = begin + count;
     } else {
         begin = nullptr;
@@ -86,8 +86,8 @@ extern "C" void sub_140576bc0(Struct_140576bc0_a1* a1) {
 
     for (; begin != end; ++begin) {
         Struct_140576bc0_item* item = (Struct_140576bc0_item*)*begin;
-        void* ctx = sub_140576df0((int*)a1);
-        ModManager_LoadPNGIntoScaleformTexture((char*)item, (char*)ctx, (char*)a1->unk10);
+        void* ctx = sub_140576df0((int*)list);
+        ModManager_LoadPNGIntoScaleformTexture((char*)item, (char*)ctx, (char*)list->unk10);
         if (item) {
             Struct_140576bc0_fnBox* fnBox = (Struct_140576bc0_fnBox*)&item->unk38;
             void* fnTarget = fnBox->unk38;
@@ -111,8 +111,8 @@ extern "C" void sub_140576bc0(Struct_140576bc0_a1* a1) {
         }
     }
 
-    if (a1->unk20) {
-        BSTArrayHeapAllocator_Deallocate(&a1->unk20);
-        a1->unk30 = 0;
+    if (list->unk20) {
+        BSTArrayHeapAllocator_Deallocate(&list->unk20);
+        list->unk30 = 0;
     }
 }

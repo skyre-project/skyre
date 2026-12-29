@@ -9,7 +9,7 @@ extern "C" void GFxResource_Release_07fb0(void** self);  // 140d07fb0
 extern "C" void GFxLogBase_LogParse_2b8b0(void*, void*, ...);  // 140d2b8b0
 extern "C" unsigned short GFxLoadProcess_ReadU16(char* self);  // 140d4faa0
 extern "C" void* sub_140dd68c0(void* p);
-extern "C" void GFxButtonCharacterDef_Read(void* obj, void* a1, int id);  // 140dd9be0
+extern "C" void GFxButtonCharacterDef_Read(void* obj, void* process, int id);  // 140dd9be0
 extern "C" void GFxMovieDataDef_LoadTaskData_AddResource(void* owner, unsigned int* pid, void* obj);  // 140d7da90
 extern "C" char DAT_141a3d180[];
 

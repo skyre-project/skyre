@@ -11,7 +11,7 @@
 struct Obj;
 
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
-extern "C" void* GASValue_ctor_0b700(char* p1, char* p2);  // 140d0b700
+extern "C" void* GASValue_ctor_0b700(char* dst, char* src);  // 140d0b700
 extern "C" void GASValue_assign(unsigned char* dst, unsigned char* src);  // 140d0be80
 extern "C" void BSTScatterTable_GrowIfNeeded_1e7f0(void* self, void* arg2);  // 140d1e7f0
 

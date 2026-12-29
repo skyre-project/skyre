@@ -10,7 +10,7 @@ struct Struct_140d910e0_self {
 };
 static_assert(sizeof(Struct_140d910e0_self) == 0x80, "Struct_140d910e0_self layout");
 }
-extern "C" char GASPrototypeBase_DoesImplement(char* a1, void* a2, void* a3);  // 140d12430
+extern "C" char GASPrototypeBase_DoesImplement(char* self, void* environment, void* object);  // 140d12430
 
 extern "C" char sub_140d910e0(Struct_140d910e0_self* self, void* environment, void* prototype) {
     if ((char*)self == (char*)prototype) return 1;

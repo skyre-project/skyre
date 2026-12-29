@@ -47,10 +47,10 @@ static_assert(sizeof(Struct_140daaf70_v12) == 0x298, "Struct_140daaf70_v12 layou
 typedef unsigned long long u64;
 
 extern "C" void GASString_ResolveLowercase_Impl(u64* self);  // 140d0aa20
-extern "C" char GASObject_GetMemberRaw(long long param_1, long long* param_2, long long* param_3, unsigned char* param_4);  // 140d12990
-extern "C" unsigned char GASPrototypeBase_GetMemberRawConstructor(long long a1, long long a2, long long a3, long long* a4, unsigned char* a5, char a6);  // 140d12b80
+extern "C" char GASObject_GetMemberRaw(long long objectInterface, long long* strings, long long* name, unsigned char* value);  // 140d12990
+extern "C" unsigned char GASPrototypeBase_GetMemberRawConstructor(long long prototypePart, long long self, long long strings, long long* name, unsigned char* result, char isBuiltinConstructor);  // 140d12b80
 
-extern "C" char sub_140daaf70(long long a1, GASStringContext* stringContext, GASString* name, GASValue* value) {
+extern "C" char sub_140daaf70(long long objectInterface /* src: GUESS (medium) */, GASStringContext* stringContext, GASString* name, GASValue* value) {
     Struct_140daaf70_v12* context = (Struct_140daaf70_v12*)stringContext->pContext;
     GASStringNode* node = name->pNode;
     bool match1;
@@ -78,7 +78,7 @@ extern "C" char sub_140daaf70(long long a1, GASStringContext* stringContext, GAS
             match2 = reloadedContext->unk288 == (long long)node;
         }
         if (!match2)
-            return GASObject_GetMemberRaw(a1, (long long*)stringContext, (long long*)name, (unsigned char*)value);
+            return GASObject_GetMemberRaw(objectInterface, (long long*)stringContext, (long long*)name, (unsigned char*)value);
     }
-    return GASPrototypeBase_GetMemberRawConstructor(a1 + 0x70, a1 - 0x20, (long long)stringContext, (long long*)name, (unsigned char*)value, isConstructor2);
+    return GASPrototypeBase_GetMemberRawConstructor(objectInterface + 0x70, objectInterface - 0x20, (long long)stringContext, (long long*)name, (unsigned char*)value, isConstructor2);
 }

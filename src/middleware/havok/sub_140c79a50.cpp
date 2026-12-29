@@ -21,8 +21,8 @@ static_assert(sizeof(Struct_140c79a50_tls) == 0x60, "Struct_140c79a50_tls layout
 
 extern "C" unsigned long DAT_14325a844;
 extern "C" char DAT_141a19958[];
-extern "C" void hkpGskfAgent_ctor(void* obj, void* a1, void* a2, void* a4);  // 140cc3720
-extern "C" hkpGskBaseAgent* hkpGskBaseAgent_ctor(void* obj, void* a1, void* a2, void* a4);  // 140cc2ef0
+extern "C" void hkpGskfAgent_ctor(void* obj, void* bodyA, void* bodyB, void* mgr);  // 140cc3720
+extern "C" hkpGskBaseAgent* hkpGskBaseAgent_ctor(void* obj, void* bodyA, void* bodyB, void* contactManager);  // 140cc2ef0
 
 struct Opaque_140c79a50_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_140c79a50_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)

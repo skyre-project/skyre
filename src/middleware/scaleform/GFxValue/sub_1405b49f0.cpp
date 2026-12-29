@@ -28,7 +28,7 @@ extern "C" char DAT_14369a810[];
 extern "C" char DAT_141b58020[];
 extern "C" char DAT_1418f49d0[];
 
-extern "C" long long sub_1405b49f0(char* a1) {
+extern "C" long long sub_1405b49f0(char* src /* src: GUESS (medium) */) {
     Rec rec;
     unsigned valueType;
     struct {
@@ -40,7 +40,7 @@ extern "C" long long sub_1405b49f0(char* a1) {
     rec.b = 0;
     text.data = 0;
     text.len = 0;
-    BSString_Set_0d710(&text, a1, 0);
+    BSString_Set_0d710(&text, src, 0);
     const char* data = str_Empty_19;
     const char* v2 = text.data;
     if (text.data)

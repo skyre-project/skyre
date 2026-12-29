@@ -603,8 +603,8 @@ static inline void chainInsert(ll* chain, ll v) {
 }
 }
 extern "C" void ExtraDataList_CompareList(char* dst, BaseExtraList* src);  // 140159ec0
-extern "C" void ExtraDataList_SetEnchantmentData(char* a1, unsigned long long a2, unsigned short a3, unsigned char a4);  // 140173170
-extern "C" void ItemChange_AddExtraDataHead(char* p1, void** p2, bool p3);  // 140228290
+extern "C" void ExtraDataList_SetEnchantmentData(char* self, unsigned long long data, unsigned short a3, unsigned char a4);  // 140173170
+extern "C" void ItemChange_AddExtraDataHead(char* self, void** newNode, bool mergeExisting);  // 140228290
 namespace {
 
 struct MMBase {

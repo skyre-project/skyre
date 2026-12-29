@@ -10,7 +10,7 @@
 struct TESGlobal;
 struct TESObjectREFR;
 extern "C" bool Script_ParseParameters(void* params, const char* data, void* off, TESObjectREFR* a4, TESObjectREFR* a5, void* script, void* ctx, void*);  // 140344ca0
-extern "C" char GetGlobalValue_Condition(TESObjectREFR* a1, TESGlobal* a2, void* a3, void* a4);  // 1403342c0
+extern "C" char GetGlobalValue_Condition(TESObjectREFR* a1, TESGlobal* form, void* a3, void* outValue);  // 1403342c0
 
 extern "C" char sub_140355b80(SCRIPT_PARAMETER* apParameters /* name src: FO4_PDB */, SCRIPT_FUNCTION__ScriptData* apCompiledParams /* name src: FO4_PDB */, TESObjectREFR* apRefObject /* name src: FO4_PDB */, TESObjectREFR* apContainer /* name src: FO4_PDB */, Script* apScript /* name src: FO4_PDB */, ScriptLocals* apScriptLocals /* name src: FO4_PDB */, double* afReturnValue /* name src: FO4_PDB */, unsigned* auiOffset /* name src: FO4_PDB */) {
     TESGlobal* parsedValue = 0;  // src: GUESS (medium) out-slot filled by the parser [retyped parsedValue -> TESGlobal: GUESS (confidence: low), read off the code]

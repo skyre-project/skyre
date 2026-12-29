@@ -10,19 +10,19 @@
 #include "global_names.h"  // global names
 
 extern "C" float sub_1410ec640(char* a);
-extern "C" __m128* hkVector4_Copy(char* a1, void* a2);  // 1410ec660
+extern "C" __m128* hkVector4_Copy(char* source, void* dest);  // 1410ec660
 extern "C" float sub_1410ec690(char* a);
 extern "C" float sub_1410ec6b0(char* a);
-extern "C" __int64 hkArrayBase_insertAt(int a1, int a2, int a3, __int64 a4, int a5);  // 1410eca60
+extern "C" __int64 hkArrayBase_insertAt(int a1, int allocator, int index, __int64 a4, int numToInsert);  // 1410eca60
 extern "C" char* sub_1411173e0(char* a, int a2);
-extern "C" void InitPresetParameterBlock(void* a1, int a2);  // 141117520
-extern "C" char* hkpMoppCompiler_ctor(char* a1, int a2);  // 141117570
+extern "C" void InitPresetParameterBlock(void* self, int mode);  // 141117520
+extern "C" char* hkpMoppCompiler_ctor(char* self, int a2);  // 141117570
 extern "C" void EmptyFunction_175e0(void* a1);  // 1411175e0
-extern "C" void sub_1411175f0(void* a1, void* a2);
-extern "C" void sub_141117610(void* a1, void* a2);
-extern "C" void sub_141117630(void* a1, void* a2);
-extern "C" unsigned int hkpMoppCompiler_calculateRequiredBufferSize(void* a1, void* a2);  // 141117670
-extern "C" void* hkpMoppCompiler_compile(void* a1, void* a2, void* a3, unsigned int a4);  // 1411176b0
+extern "C" void sub_1411175f0(void* dst, void* src);
+extern "C" void sub_141117610(void* dst, void* src);
+extern "C" void sub_141117630(void* target, void* a2);
+extern "C" unsigned int hkpMoppCompiler_calculateRequiredBufferSize(void* self, void* a2);  // 141117670
+extern "C" void* hkpMoppCompiler_compile(void* self, void* a2, void* a3, unsigned int a4);  // 1411176b0
 
 extern "C" __m128 DAT_141a97230;
 extern "C" float DAT_141b5bdf8;

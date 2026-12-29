@@ -250,7 +250,7 @@ struct TESRegionDataSound_140253340 : Base_140253340 {
     }
 };
 }
-extern "C" void TESRegionData_SetPriority(void* a1, int v);  // 14024ff10
+extern "C" void TESRegionData_SetPriority(void* self, int v);  // 14024ff10
 extern "C" char DAT_141809db0[];
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0

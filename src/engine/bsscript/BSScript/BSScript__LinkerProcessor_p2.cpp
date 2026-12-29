@@ -277,9 +277,9 @@ static_assert(sizeof(Struct_1414de9a0_a1) == 0x78, "Struct_1414de9a0_a1 layout")
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 struct IAllocatorFunctor;
 extern "C" void BSTArrayBase_SetAllocSize(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned n, unsigned elem);
-extern "C" long long BSScript_LinkerProcessor_LoadAndLinkClass(void* a1, void* name, long long root);
+extern "C" long long BSScript_LinkerProcessor_LoadAndLinkClass(void* self, void* name, long long root);
 extern "C" void BSScript_LinkerProcessor_AllocateScrapEntry(void* arr, const char** name);
-extern "C" void BSScript_LinkerProcessor_TypeCheckObjects(void* a1);
+extern "C" void BSScript_LinkerProcessor_TypeCheckObjects(void* self);
 extern "C" extern char DAT_1417efb40[];
 namespace {
 struct Functor {
@@ -445,9 +445,9 @@ extern "C" void ScrapHeap_Deallocate(char* heap, u64 p);
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);
 extern "C" void BSTScatterTable_Clear_a8220(char* t);
 extern "C" void BSScript_UnlinkedTypes_InstructionStream_dtor(char* self);
-extern "C" bool BSScript_LinkerProcessor_AddFunction(BSScript__LinkerProcessor* a1, long long* a2, char* a3);
+extern "C" bool BSScript_LinkerProcessor_AddFunction(BSScript__LinkerProcessor* self, long long* apFunc, char* arObjectTypeInfo);
 extern "C" char BSTScatterTable_Insert_e2540(char* a1, unsigned long long* a2, unsigned long long* a3, void* a4);
-extern "C" void BSScript_Array_Clear(char* a1);
+extern "C" void BSScript_Array_Clear(char* self);
 extern "C" unsigned char sub_1414e3fe0(char* self, unsigned long long* key, unsigned long long* outp);
 extern "C" void dtor_141741290(void);
 extern "C" void dtor_1417c0ad0(void);

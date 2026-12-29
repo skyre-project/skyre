@@ -76,7 +76,7 @@ extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char
 extern "C" float EffectItem_GetMagnitude(void* a);  // 1401488a0
 extern "C" int EffectItem_GetDuration(void* a);  // 140148960
 extern "C" char* EffectItem_GetEffectName(char* a);  // 140148a10
-extern "C" void MagicItem_Traverse(char* param_1, char* param_2);  // 140151d10
+extern "C" void MagicItem_Traverse(char* self, char* param_2);  // 140151d10
 extern "C" char* SkipIDTagPrefix(char** p);  // 14020d100
 extern "C" void BGSEntryPoint_HandleEntryPoint(int id_, Obj* obj, ...);  // 14038cff0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
@@ -155,14 +155,14 @@ __forceinline void BSString_Set(BSString* str, const char* src) {
 }
 }  // namespace
 
-extern "C" void sub_1409492e0(void* a1, Struct_1409492e0_a2* a2, BSString* a3) {
+extern "C" void sub_1409492e0(void* a1, Struct_1409492e0_a2* magicItem /* src: GUESS (low) */, BSString* a3) {
     (void)a1;
     bool hasPrev = false;
     uint32_t idx = 0;
     Struct_1409492e0_eff* eff = nullptr;
-    if (a2) {
-        if (a2->unk68 > 0)
-            eff = (Struct_1409492e0_eff*)*(char**)a2->effects;
+    if (magicItem) {
+        if (magicItem->unk68 > 0)
+            eff = (Struct_1409492e0_eff*)*(char**)magicItem->effects;
         else
             eff = nullptr;
         idx = 1;
@@ -219,16 +219,16 @@ extern "C" void sub_1409492e0(void* a1, Struct_1409492e0_a2* a2, BSString* a3) {
         }
     }
 
-    if (a2) {
+    if (magicItem) {
         GetMagicItemDescriptionFunctor func;
         func.unk08 = 0;
         func.vftbl = (void*)s_functorVtbl;
         func.outStr = a3;
         func.openTag = g_strFontFaceEverywhereMediumFontSize20Color;
         func.closeTag = g_strFont;
-        func.item = (char*)a2;
+        func.item = (char*)magicItem;
         func.flag30 = 0;
-        MagicItem_Traverse((char*)a2, (char*)&func);
+        MagicItem_Traverse((char*)magicItem, (char*)&func);
     }
 
     uint32_t curLen;
@@ -243,7 +243,7 @@ extern "C" void sub_1409492e0(void* a1, Struct_1409492e0_a2* a2, BSString* a3) {
     }
 
     if (curLen == 0) {
-        if (a2) {
+        if (magicItem) {
             while (eff) {
                 Struct_1409492e0_baseEff* baseEff = (Struct_1409492e0_baseEff*)eff->unk10;
                 if (((baseEff->unk68 >> 15) & 1) == 0) {
@@ -252,8 +252,8 @@ extern "C" void sub_1409492e0(void* a1, Struct_1409492e0_a2* a2, BSString* a3) {
 
                     float dur = EffectItem_GetDuration(eff);
                     float mag = EffectItem_GetMagnitude(eff);
-                    BGSEntryPoint_HandleEntryPoint(0x1E, g_pPlayer, (char*)a2, (void*)0, &dur);
-                    BGSEntryPoint_HandleEntryPoint(0x1D, g_pPlayer, (char*)a2, (void*)0, &mag);
+                    BGSEntryPoint_HandleEntryPoint(0x1E, g_pPlayer, (char*)magicItem, (void*)0, &dur);
+                    BGSEntryPoint_HandleEntryPoint(0x1D, g_pPlayer, (char*)magicItem, (void*)0, &mag);
 
                     int durInt = dur;
                     int magInt = mag;
@@ -295,8 +295,8 @@ extern "C" void sub_1409492e0(void* a1, Struct_1409492e0_a2* a2, BSString* a3) {
                     hasPrev = true;
                 }
 
-                if (idx < a2->unk68)
-                    eff = (Struct_1409492e0_eff*)((char**)a2->effects)[idx];
+                if (idx < magicItem->unk68)
+                    eff = (Struct_1409492e0_eff*)((char**)magicItem->effects)[idx];
                 else
                     eff = nullptr;
                 ++idx;

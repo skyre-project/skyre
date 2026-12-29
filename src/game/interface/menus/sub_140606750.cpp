@@ -20,7 +20,7 @@ extern "C" unsigned BSTArray_AppendStringSlot(long long* arr, void* src);  // 14
 extern "C" void MainMenu_SendMenuProperties_On_5b110();  // 14095b110
 #include <stdint.h>
 #include "global_names.h"  // global names
-extern "C" unsigned char MessageBoxMenu_QueueMessage(long long param_1);  // 140962a90
+extern "C" unsigned char MessageBoxMenu_QueueMessage(long long self);  // 140962a90
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" Struct_140352f10* CreationsMenu_OnDownloadsFinished(long long, long long);  // 140607700
 

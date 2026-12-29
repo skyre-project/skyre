@@ -43,8 +43,8 @@ static_assert(sizeof(Struct_140c621a0_a1) == 0x28, "Struct_140c621a0_a1 layout")
 extern "C" long long hkMapBase_findKey(void* self, unsigned long long key);  // 140aa6700
 extern "C" void hkMapBase_unsigned_long_long_unsigned_long_long_remove(long long* self, unsigned long long idxq);  // 140aa6bf0
 
-extern "C" long long sub_140c621a0(Struct_140c621a0_a1* self, unsigned long long a2) {
-    long long index = hkMapBase_findKey(&self->unk10, a2);
+extern "C" long long sub_140c621a0(Struct_140c621a0_a1* self, unsigned long long key /* src: GUESS (medium) */) {
+    long long index = hkMapBase_findKey(&self->unk10, key);
     long long headNode = ARRAY_ELEMENT(Struct_140c621a0_unk10_el, self->unk10, (int)index)->unk08;
     hkMapBase_unsigned_long_long_unsigned_long_long_remove((long long*)&self->unk10, index);
     long long result;

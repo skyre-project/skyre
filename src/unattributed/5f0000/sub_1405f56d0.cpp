@@ -19,10 +19,10 @@ extern "C" char DAT_141b58020[];
 extern "C" char DAT_1419001b8[];
 extern "C" void* DAT_1431e0138;
 
-extern "C" void BNETRequester_QueueRequestResponse(void* p1, unsigned int p2, void* p3, unsigned int p4);  // 1405f6f50
+extern "C" void BNETRequester_QueueRequestResponse(void* p1, unsigned int requestCode, void* srcName, unsigned int p4);  // 1405f6f50
 extern "C" void BNETRequestList_Add(char* self, unsigned id, void* a, void* b);  // 1405f7140
 extern "C" BSWin32SystemUtility* BSWin32SystemUtility_func(void);  // 141598ef0
-extern "C" void* sub_141256480(void* p1, void* p2, __int64 p3, void* p4, void* p5);
+extern "C" void* sub_141256480(void* self, void* result, __int64 unk1, void* unk2, void* onResult);
 extern "C" void sub_1405fa3f0(int a1, void* a2);
 
 // Offset 0x11f is read raw here; it is not the header's unk120/unk121 fields, so it stays as-is.

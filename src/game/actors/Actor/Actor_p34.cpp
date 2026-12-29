@@ -34,7 +34,7 @@ extern "C" unsigned* BSPointerHandleManagerInterface_GetHandle(unsigned* out, TE
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
 extern "C" int* TESObjectREFR_GetHandle_6d8a0(int* out, char* obj);  // 14036d8a0
 extern "C" float Calendar_GetHour(void* self);  // 140645fe0
-extern "C" char Actor_GetIgnoreCrime(long long* param_1, int param_2, long long param_3, long long* param_4, int param_5);  // 140676930
+extern "C" char Actor_GetIgnoreCrime(long long* self, int param_2, long long volume, long long* filterRef, int baseLevel);  // 140676930
 extern "C" TESFaction* Actor_GetCrimeTrackingFaction(TESObjectREFR* self);  // 14067ea40
 extern "C" void Actor_AddFactionMajorCrime(TESObjectREFR* self, unsigned a2);  // 14069c930
 extern "C" void Actor_AddCrimeTrackingFactionCrimeGold(TESObjectREFR* self, Struct_14068fb70* crime);  // 14069d730

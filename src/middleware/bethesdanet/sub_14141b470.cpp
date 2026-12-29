@@ -50,10 +50,10 @@ struct Struct_14141b470_v13 {
 static_assert(sizeof(Struct_14141b470_v13) == 0x4D0, "Struct_14141b470_v13 layout");
 }
 
-extern "C" const char* bnet_Session_GetText_Locked_08c10(char* a1);  // 141308c10
+extern "C" const char* bnet_Session_GetText_Locked_08c10(char* self);  // 141308c10
 extern "C" void* bnet_DeleteObject_899b0(void* p);  // 1413899b0
 extern "C" void bnet_DeleteObject_8bad0(void* p);  // 14138bad0
-extern "C" unsigned long long* SystemNotificationsRequest_ctor(unsigned long long* a1, unsigned long long a2, void* a3, unsigned long long* a4);  // 141415e60
+extern "C" unsigned long long* SystemNotificationsRequest_ctor(unsigned long long* self, unsigned long long token, void* systems, unsigned long long* callback);  // 141415e60
 extern "C" void DestroyObject_1b8a0(void*** a);  // 14141b8a0
 
 extern "C" char off_141B00498[];

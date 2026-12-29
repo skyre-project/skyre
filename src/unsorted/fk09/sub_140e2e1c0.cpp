@@ -5,9 +5,9 @@
 #include "global_names.h"  // global names
 #pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
-extern "C" long long GHashSetBase_Clear_2c8a0(long long* a1);  // 140e2c8a0
-extern "C" float crt_logf(float a0);  // 1415a993c
-extern "C" void BSTHashMap_CheckAndGrow_2c850(void* a1, void* a2);  // 140e2c850
+extern "C" long long GHashSetBase_Clear_2c8a0(long long* table);  // 140e2c8a0
+extern "C" float crt_logf(float value);  // 1415a993c
+extern "C" void BSTHashMap_CheckAndGrow_2c850(void* self, void* a2);  // 140e2c850
 extern "C" void* DAT_143275ae0;
 
 namespace {

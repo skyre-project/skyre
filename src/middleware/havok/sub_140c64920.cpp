@@ -44,7 +44,7 @@ static_assert(sizeof(Struct_140c64920_v7) == 0x40, "Struct_140c64920_v7 layout")
 
 extern "C" char* hkClassMember_getClassMemberTypeProperties(char* a);  // 140ab1570
 extern "C" unsigned int hkClass_getObjectSize(char* a);  // 140ab1cb0
-extern "C" int GetDataObjectType(int a1, int a2, void* a3, int a4);  // 140c65fb0
+extern "C" int GetDataObjectType(int type, int subtype, void* itemClass, int tupleSize);  // 140c65fb0
 extern "C" char DAT_141a18ae8[];
 extern "C" unsigned long DAT_14325a844;
 

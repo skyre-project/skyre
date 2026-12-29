@@ -40,7 +40,7 @@ static_assert(sizeof(Struct_140b43160_p) == 0x18, "Struct_140b43160_p layout");
 extern "C" unsigned int DAT_14325a8e0;
 extern "C" char DAT_1419c09c0[];
 extern "C" char DAT_14183dd50[];
-extern "C" void hkpCapsuleShape_closestPointLineSeg(const __m128* a1, const __m128* a2, const __m128* a3, __m128* a4);  // 140b3bea0
+extern "C" void hkpCapsuleShape_closestPointLineSeg(const __m128* point, const __m128* start, const __m128* end, __m128* closest);  // 140b3bea0
 extern "C" void hkpCapsuleShape_closestInfLineSegInfLineSeg(void*, void*, void*, void*, void*, void*, void*, void*, void*);  // 140b3bf40
 
 namespace {

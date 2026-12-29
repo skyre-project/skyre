@@ -35,17 +35,18 @@ static_assert(sizeof(Struct_140df8be0_v4) == 0x38, "Struct_140df8be0_v4 layout")
 extern "C" void* GFxDataAllocator_OverflowAlloc(GFxDataAllocator* pool, unsigned long long);  // 140d818b0
 
 // Allocates a 0x38-byte record from pool (or fallback), copies fields from self, clears them.
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140df8be0(GFxLoadProcess* self) {
     GFxLoadProcess* s = self;
-    GFxDataAllocator* v2 = (GFxDataAllocator*)s->pLoadData->TagMemAllocator;
-    unsigned long long v3 = v2->BytesLeft;
+    GFxDataAllocator* tagMemAllocator = (GFxDataAllocator*)s->pLoadData->TagMemAllocator;
+    unsigned long long bytesLeft = tagMemAllocator->BytesLeft;
     Struct_140df8be0_v4* v4;
-    if (v3 < 0x38) {
-        v4 = (Struct_140df8be0_v4*)GFxDataAllocator_OverflowAlloc(v2, 0x38);
+    if (bytesLeft < 0x38) {
+        v4 = (Struct_140df8be0_v4*)GFxDataAllocator_OverflowAlloc(tagMemAllocator, 0x38);
     } else {
-        v4 = (Struct_140df8be0_v4*)v2->pCurrent;
-        *(unsigned long long*)&v2->pCurrent += 0x38;
-        v2->BytesLeft = v3 - 0x38;
+        v4 = (Struct_140df8be0_v4*)tagMemAllocator->pCurrent;
+        *(unsigned long long*)&tagMemAllocator->pCurrent += 0x38;
+        tagMemAllocator->BytesLeft = bytesLeft - 0x38;
     }
     v4->unk08 = 0;
     v4->unk10 = 0;

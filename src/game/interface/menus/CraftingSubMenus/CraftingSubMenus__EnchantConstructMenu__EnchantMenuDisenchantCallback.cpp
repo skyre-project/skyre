@@ -31,7 +31,7 @@ struct Struct_14091ce80_v2 {
 static_assert(sizeof(Struct_14091ce80_v2) == 0x210, "Struct_14091ce80_v2 layout");
 }
 extern "C" void CraftingSubMenus_EnchantConstructMenu_UpdateEntryList(CraftingSubMenus__EnchantConstructMenu* a1, void* a2, char a3);
-extern "C" long long CraftingSubMenus_EnchantConstructMenu_DisenchantSelectedItem(CraftingSubMenus__EnchantConstructMenu* a1);
+extern "C" long long CraftingSubMenus_EnchantConstructMenu_DisenchantSelectedItem(CraftingSubMenus__EnchantConstructMenu* self);
 
 // releases the child object of the destructor when this helper goes out of scope (nullable)
 namespace {

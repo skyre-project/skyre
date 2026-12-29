@@ -11,7 +11,7 @@ extern "C" unsigned int GASArraySortFunctor_Compare(char* a, char* b, char* c); 
 typedef unsigned char (*FnA)(void*, long long, long long, char*, unsigned char);
 typedef unsigned char (*FnB)(void*, long long, long long, char*);
 
-extern "C" unsigned int sub_140d6b8e0(Struct_140d6adf0* self, GASValue* value, GASValue* a3) {
+extern "C" unsigned int sub_140d6b8e0(Struct_140d6adf0* self, GASValue* value, GASValue* right /* src: GUESS (medium) */) {
     unsigned int v16[8];
     char leftMember[32];
     char undefinedValue[32];
@@ -23,7 +23,7 @@ extern "C" unsigned int sub_140d6b8e0(Struct_140d6adf0* self, GASValue* value, G
     long long unk10 = self->unk10;
     undefinedValue[0] = 0;
     if (value) leftValue = (char*)value;
-    if (a3) rightValue = (char*)a3;
+    if (right) rightValue = (char*)right;
     fieldIndex = 0;
     curRightValue = rightValue;
     if (!self->unk28) {

@@ -70,16 +70,16 @@ extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 extern "C" void bnet_Log_BDK_Internal(void* a, const char* fmt, ...);  // 1412d7c70
 extern "C" void bnet_ReportLog_bdk_internal(void* a, const char* fmt, ...);  // 1412d7cb0
-extern "C" long long bnet_ResultFromCoreError(int param_1, int param_2, unsigned long long param_3);  // 1413401a0
+extern "C" long long bnet_ResultFromCoreError(int status, int code, unsigned long long errorBody);  // 1413401a0
 extern "C" char* bnet_HttpResponse_GetJson(char* self);  // 1413e05f0
 extern "C" unsigned char bnet_HttpResponse_HasError(char* a);  // 1413e0e90
 extern "C" void FindJsonMemberDefault(char* a, char* b, char* c);  // 1413e6bd0
 extern "C" void* bnet_Account_DeleteRetrieveExternalResponse_36080(void* a1);  // 141436080
 
-extern "C" void JSONParser_ParseEscapedStringToken(void* a1, void* a2);  // 141436c60
-extern "C" bool bnet_Logger_IsMuted(unsigned int a1, int a2);  // 14128c360
-extern "C" bool bnet_Logger_GoesToReport(int a1, unsigned int a2);  // 14128c1a0
-extern "C" void ConvertExternalAccountInfoResult(char* a1, void* a2, void* a3, void* a4);  // 14142f070
+extern "C" void JSONParser_ParseEscapedStringToken(void* client, void* reply);  // 141436c60
+extern "C" bool bnet_Logger_IsMuted(unsigned int a1, int level);  // 14128c360
+extern "C" bool bnet_Logger_GoesToReport(int level, unsigned int a2);  // 14128c1a0
+extern "C" void ConvertExternalAccountInfoResult(char* a1, void* a2, void* out, void* a4);  // 14142f070
 
 extern "C" unsigned int DAT_1420d5040;
 extern "C" void* (*DAT_143356368)(size_t);
@@ -104,21 +104,21 @@ struct ScopedPtr {
 
 }  // namespace
 
-extern "C" uint64_t* sub_141436760(uint64_t* a1, uint64_t* a2, Struct_14137dbe0* a3) {
+extern "C" uint64_t* sub_141436760(uint64_t* client /* src: GUESS (medium) */, uint64_t* a2, Struct_14137dbe0* reply /* src: GUESS (medium) */) {
     uint64_t err_code = (uint64_t)a2;
-    JSONParser_ParseEscapedStringToken(a1, a3);
+    JSONParser_ParseEscapedStringToken(client, reply);
 
-    long long status = bnet_ResultFromCoreError(a3->unk0C, a3->unk10, a3->unk1E30);
-    if (status != 0x4000000000019LL && bnet_HttpResponse_HasError((char*)a3)) {
-        (*(void(__fastcall**)(uint64_t*, uint64_t*, long long))(*a1 + 0x20))(a1, a2, status);
+    long long status = bnet_ResultFromCoreError(reply->unk0C, reply->unk10, reply->unk1E30);
+    if (status != 0x4000000000019LL && bnet_HttpResponse_HasError((char*)reply)) {
+        (*(void(__fastcall**)(uint64_t*, uint64_t*, long long))(*client + 0x20))(client, a2, status);
         return a2;
     }
 
     char account_buf[16];
-    char* json = bnet_HttpResponse_GetJson((char*)a3);
+    char* json = bnet_HttpResponse_GetJson((char*)reply);
     int find_res = ((int(__fastcall*)(char*, const char*, char*))FindJsonMemberDefault)(json, "account", account_buf);
     if (find_res) {
-        (*(void(__fastcall**)(uint64_t*, const char*))(*a1 + 0x30))(a1, "\"account\" not found in JSON");
+        (*(void(__fastcall**)(uint64_t*, const char*))(*client + 0x30))(client, "\"account\" not found in JSON");
         if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
             if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkInternal) <= 1) {
                 bnet_Log_BDK_Internal((void*)1, "JSON response error in RetrieveExternalAccountRequest: \"account\" not found");
@@ -127,7 +127,7 @@ extern "C" uint64_t* sub_141436760(uint64_t* a1, uint64_t* a2, Struct_14137dbe0*
                 bnet_ReportLog_bdk_internal((void*)1, "JSON response error in RetrieveExternalAccountRequest: \"account\" not found");
             }
         }
-        (*(void(__fastcall**)(uint64_t*, uint64_t*, long long))(*a1 + 0x20))(a1, a2, 0x1000000010001LL);
+        (*(void(__fastcall**)(uint64_t*, uint64_t*, long long))(*client + 0x20))(client, a2, 0x1000000010001LL);
     } else {
         Struct_141436760_obj* obj = (Struct_141436760_obj*)g_bnet_ModDetails_dtor_pItem(0x2F0);
         memset(&obj->unk21, 0, 0x2CF);
@@ -177,13 +177,13 @@ extern "C" uint64_t* sub_141436760(uint64_t* a1, uint64_t* a2, Struct_14137dbe0*
         err_buf.unk8 = 0;
         err_buf.msg[0] = 0;
 
-        char* json2 = bnet_HttpResponse_GetJson((char*)a3);
+        char* json2 = bnet_HttpResponse_GetJson((char*)reply);
         ConvertExternalAccountInfoResult(json2, obj, &err_code, &err_buf);
         if (err_code != 0) {
-            (*(void(__fastcall**)(uint64_t*, char*))(*a1 + 0x30))(a1, err_buf.msg);
-            (*(void(__fastcall**)(uint64_t*, uint64_t*, uint64_t))(*a1 + 0x20))(a1, a2, err_code);
+            (*(void(__fastcall**)(uint64_t*, char*))(*client + 0x30))(client, err_buf.msg);
+            (*(void(__fastcall**)(uint64_t*, uint64_t*, uint64_t))(*client + 0x20))(client, a2, err_code);
         } else {
-            Struct_141436760_target* target = (Struct_141436760_target*)a1[0x4605];
+            Struct_141436760_target* target = (Struct_141436760_target*)client[0x4605];
             void* (*old_del)(void*) = *(void* (**)(void*))((Struct_141436760_target_2*)target)->unk88;
             *(void* (**)(void*))((Struct_141436760_target_2*)target)->unk88 = guard.deleter;
             guard.deleter = old_del;
@@ -197,11 +197,11 @@ extern "C" uint64_t* sub_141436760(uint64_t* a1, uint64_t* a2, Struct_14137dbe0*
             }
 
             target->unk4C8 = 1;
-            *(long long*)(a1[0x4605] + 0x90) = status;
-            a2[0] = a1[0x4605];
-            a2[1] = a1[0x4606];
-            a1[0x4605] = 0;
-            a1[0x4606] = 0;
+            *(long long*)(client[0x4605] + 0x90) = status;
+            a2[0] = client[0x4605];
+            a2[1] = client[0x4606];
+            client[0x4605] = 0;
+            client[0x4606] = 0;
 
             guard.ptr = nullptr;
             if (old_del) {

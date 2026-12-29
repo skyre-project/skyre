@@ -8,6 +8,6 @@ struct Opaque_140d30ff0_a1;
 
 extern "C" void* GFxCharacter_delete(Opaque_140d30ff0_a1* a1 /* src: GUESS (high) */, unsigned char a2 /* src: GUESS (high) */);
 
-extern "C" void* sub_140d30d3c(char* a1 /* src: GUESS (high) */, unsigned char a2 /* src: GUESS (high) */) {
-    return GFxCharacter_delete((Opaque_140d30ff0_a1*)(a1 - 0x18), a2);
+extern "C" void* sub_140d30d3c(char* a1 /* src: GUESS (high) */, unsigned char flags /* src: GUESS (high) */) {
+    return GFxCharacter_delete((Opaque_140d30ff0_a1*)(a1 - 0x18), flags);
 }

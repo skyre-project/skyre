@@ -81,7 +81,7 @@ extern "C" unsigned int DAT_14325a844;
 extern "C" void* DAT_14325a898;
 extern "C" void** DAT_1420bce08[];
 
-extern "C" void* hkbBehaviorClient_getCharacterStateById(char* a1, uint64_t a2);  // 141104fb0
+extern "C" void* hkbBehaviorClient_getCharacterStateById(char* self, uint64_t a2);  // 141104fb0
 extern "C" void hkReferencedObject_AddReference(hkReferencedObject* self);  // 140aa26b0
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0

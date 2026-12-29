@@ -96,7 +96,7 @@ extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
 extern "C" float* NiTransform_times(float* A, float* out, float* B);  // 1403059a0
 extern "C" void NiQuaternion_FromRotation(float* q, const float* m);  // 140ef9250
-extern "C" void NiQuaternion_Slerp(__m128* a1, float a2, float* a3, float* a4);  // 140ef8b30
+extern "C" void NiQuaternion_Slerp(__m128* self, float a2, float* qFrom, float* qTo);  // 140ef8b30
 extern "C" float DAT_1417f4248;
 namespace {
 struct Xf {  // NiTransform

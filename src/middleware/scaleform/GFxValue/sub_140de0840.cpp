@@ -15,13 +15,13 @@ static_assert(sizeof(Struct_140de0840_unkF0) == 0x528, "Struct_140de0840_unkF0 l
 }
 extern "C" char DAT_141a3a248[];
 extern "C" char DAT_141a3a290[];
-extern "C" void GASBitmapFilterObject_ctor(void* p, char* a2, int r8, int r9);  // 140ddd540
+extern "C" void GASBitmapFilterObject_ctor(void* p, char* environment, int r8, int r9);  // 140ddd540
 
-extern "C" GVClass_141a3a248* sub_140de0840(GASGlowFilterCtorFunction* a1, GASEnvironment* a2) {
-    char* mm = ((Struct_140de0840_unkF0*)(*(int64_t*)&a2->StringContext_pContext))->unk520;
+extern "C" GVClass_141a3a248* sub_140de0840(GASGlowFilterCtorFunction* a1, GASEnvironment* environment /* src: GUESS (medium) */) {
+    char* mm = ((Struct_140de0840_unkF0*)(*(int64_t*)&environment->StringContext_pContext))->unk520;
     GVClass_141a3a248* v = (GVClass_141a3a248*)(*(void* (**)(void*, unsigned, unsigned))(*(char**)mm + 0x50))(mm, 0x108, 0);
     if (v) {
-        GASBitmapFilterObject_ctor(v, (char*)a2, 2, 2);
+        GASBitmapFilterObject_ctor(v, (char*)environment, 2, 2);
         *(void**)v = GASGlowFilterObject_vftable;
         v->unk20 = GASGlowFilterObject_vftable_GASObjectInterface;
         return v;

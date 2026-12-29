@@ -51,7 +51,7 @@ extern "C" void bnet_Request_AddStandardHeaders(void* req);  // 1413d4000
 extern "C" void bnet_Request_AddSessionToken(void* self, void* sp, bool flag);  // 1413d48b0
 extern "C" void sub_1413d4070();
 
-extern "C" char* sub_1413cf240(Struct_14134b2f0* self, unsigned long long* a2, long long a3, unsigned long long* a4) {
+extern "C" char* sub_1413cf240(Struct_14134b2f0* self, unsigned long long* session /* src: GUESS (low) */, long long parameter /* src: GUESS (low) */, unsigned long long* callback /* src: GUESS (low) */) {
     unsigned long long v22[506];
     // splitlocal_fix: retail stack record rsp+0x70..0x91 {v18 +0x0, v19 +0x10, v20 +0x18, v21 +0x20} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v18[0x0 + 0x30];
@@ -80,7 +80,7 @@ extern "C" char* sub_1413cf240(Struct_14134b2f0* self, unsigned long long* a2, l
     textLength = 0;
     textCapacity = 0;
     firstChar = 0;
-    Struct_1413cf240_vs* vs = (Struct_1413cf240_vs*)FixedString_FixedString_Format_9deb0(numberText, "%lli", a3);
+    Struct_1413cf240_vs* vs = (Struct_1413cf240_vs*)FixedString_FixedString_Format_9deb0(numberText, "%lli", parameter);
     const char* vsd = vs->unk00;  // string data: heap ptr, or inline buffer at +0x20
     if ((const char*)vs->unk10 == vsd)
         vsd = (char*)&vs->unk20;
@@ -99,10 +99,10 @@ extern "C" char* sub_1413cf240(Struct_14134b2f0* self, unsigned long long* a2, l
     bnet_Request_ctor_d39a0(self, 5, (void*)unk20, 0, 0, 1);
     self->unk00 = bnet_Entitlements_ListCombinedRequest_Base_vftable;
     JsonWriter_ctor_ffec0(&self->unk21FB8);
-    self->unk23028 = a4[0];
-    self->unk23030 = a4[1];
-    a4[0] = 0;
-    a4[1] = 0;
+    self->unk23028 = callback[0];
+    self->unk23030 = callback[1];
+    callback[0] = 0;
+    callback[1] = 0;
     self->unk23038 = 0;
     bnet_Request_AddAgentHeader_cfd30(self);
     urlStorage = L"application/json";
@@ -120,15 +120,15 @@ extern "C" char* sub_1413cf240(Struct_14134b2f0* self, unsigned long long* a2, l
     bnet_Request_AddStandardHeaders(self);
     copy[0] = 0;
     copy[1] = 0;
-    sessionBlock = a2[1];
+    sessionBlock = session[1];
     if (sessionBlock) {
         _InterlockedIncrement((volatile long*)(sessionBlock + 8));
-        sessionBlock = a2[1];
+        sessionBlock = session[1];
     }
-    copy[0] = a2[0];
+    copy[0] = session[0];
     copy[1] = sessionBlock;
     bnet_Request_AddSessionToken(self, copy, false);
-    releasedBlock = (volatile long*)a2[1];
+    releasedBlock = (volatile long*)session[1];
     if (releasedBlock) {
         if (_InterlockedExchangeAdd(releasedBlock + 2, -1) == 1) {
             (*(void (**)(volatile long*))(*(void**)releasedBlock))(releasedBlock);

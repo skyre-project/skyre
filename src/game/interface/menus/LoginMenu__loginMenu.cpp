@@ -24,14 +24,14 @@ struct IUIMessageData;
 struct UIMessageQueue;
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
 extern "C" void UIMessageQueue_AddMessage(UIMessageQueue* self, void* src, int type, IUIMessageData* data);  // 1401b47f0
-extern "C" void BNetAccountMenu_OnLoginError(unsigned a1);  // 14057bcb0
-extern "C" void BNetAccountMenu_LogIn(void* a1, void* a2);  // 14057c360
+extern "C" void BNetAccountMenu_OnLoginError(unsigned error);  // 14057bcb0
+extern "C" void BNetAccountMenu_LogIn(void* user, void* pass);  // 14057c360
 extern "C" void BNetAccountMenu_ShowSpinner(long long a1);  // 14057ce90
 extern "C" unsigned char LoginMenu_StartLegalDocuments();  // 14057cf30
-extern "C" void LoginMenu_OnLegalDocumentAccepted(unsigned int a1, void* a2, int a3);  // 14057d090
-extern "C" void LoginMenu_OnCreateQuickAccountResult(void* a1);  // 14057d800
+extern "C" void LoginMenu_OnLegalDocumentAccepted(unsigned int error, void* a2, int documentId);  // 14057d090
+extern "C" void LoginMenu_OnCreateQuickAccountResult(void* result);  // 14057d800
 extern "C" void BNetAccountMenu_InitState(void* a1, void* a2);  // 14057dc60
-extern "C" long long BNetAccountMenu_OnKeyboardText(void* a1, char* a2);  // 14057e680
+extern "C" long long BNetAccountMenu_OnKeyboardText(void* a1, char* src);  // 14057e680
 extern "C" void UIUtils_PlayMenuSound_920a0(void* arg);  // 1409920a0
 extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
@@ -40,9 +40,9 @@ extern "C" uint8_t ControlMap_SetTextEntryMode(ControlMap* obj, bool inc);  // 1
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
 extern "C" unsigned long long BSInputDeviceManager_QVkeyboard(char* a);  // 140cf98b0
 extern "C" long long BSPlatform_BSBethesdaPlatform_Account_QuickCreate(char* a1, char* a2, char* a3);  // 1412538c0
-extern "C" long long BSPlatform_BSBethesdaPlatform_AcceptLegalDocument(char* a1, unsigned int a2, char* a3);  // 141253e00
-extern "C" char* BSPlatform_BSBNetAccountInfo_ctor(char* a1);  // 14125be30
-extern "C" void QuickAccountReq_AddLegalDocument(void* a1, unsigned int a2);  // 14125bef0
+extern "C" long long BSPlatform_BSBethesdaPlatform_AcceptLegalDocument(char* self, unsigned int document, char* onResult);  // 141253e00
+extern "C" char* BSPlatform_BSBNetAccountInfo_ctor(char* self);  // 14125be30
+extern "C" void QuickAccountReq_AddLegalDocument(void* self, unsigned int a2);  // 14125bef0
 extern "C" char vtbl_1418efa58[];
 extern "C" char vtbl_1418efac8[];
 extern "C" UIMessageQueue* DAT_1421a05c0;
@@ -128,7 +128,7 @@ extern "C" char DAT_1418ef430[];
 extern "C" char DAT_1418ef440[];
 extern "C" void* DAT_143204d18;
 extern "C" GMemoryHeap* DAT_143275ae0;
-extern "C" LoginMenu__loginMenu* LoginMenu_loginMenu_dtor_7b830(void** a1, char a2);  // 14057b830
+extern "C" LoginMenu__loginMenu* LoginMenu_loginMenu_dtor_7b830(void** self, char flags);  // 14057b830
 
 // sub_14057b4a0  name: LoginMenu::loginMenu::Call  // src: GUESS (confidence: high) (by vtable slot: slot 0x1 of GFxFunctionHandler; 3 of 3 other sourced functions in this slot have the name)
 // locals: src: GUESS (confidence: medium) (named from their use)

@@ -12,7 +12,7 @@ struct Struct_141251da0_a1 {
 };
 static_assert(sizeof(Struct_141251da0_a1) == 0x40, "Struct_141251da0_a1 layout");
 }
-extern "C" void BSPathingLocation_Read(void* a1, PathingStreamLoadGame* a2);  // 1411b81e0
+extern "C" void BSPathingLocation_Read(void* self, PathingStreamLoadGame* aStream);  // 1411b81e0
 
 extern "C" __int64 sub_141251da0(Struct_141251da0_a1* a1, PathingStreamLoadGame* arStream /* name src: FO4_PDB */) {
     BSPathingLocation_Read(a1, arStream);

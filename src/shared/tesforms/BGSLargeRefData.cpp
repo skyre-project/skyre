@@ -100,7 +100,7 @@ extern "C" char vtbl_1417e1408[];
 extern "C" void* MemoryManager_func_0b9b0(void);
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);
 extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned long long key);
-extern "C" char* AllocateSufficient_93970(char* a1, unsigned int a2);
+extern "C" char* AllocateSufficient_93970(char* self, unsigned int count);
 extern "C" void TESForm_AddCompileIndex(unsigned* hdr, TESFile* ctx);
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* alloc, unsigned cap, unsigned arg);
 extern "C" bool BSTScatterTable_int_int_InsertOrAssign(char* map, unsigned* key, unsigned* val);

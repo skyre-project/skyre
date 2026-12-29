@@ -13,7 +13,7 @@ struct Struct_1414e1fb0_a2 {
 static_assert(sizeof(Struct_1414e1fb0_a2) == 0x18, "Struct_1414e1fb0_a2 layout");
 }
 
-extern "C" long long BSScript_PropertyTypeCheck_call(void* a1, const void* a2, void* a3);  // 1414e3890
+extern "C" long long BSScript_PropertyTypeCheck_call(void* self, const void* propName, void* prop);  // 1414e3890
 
 namespace {
 struct Node {

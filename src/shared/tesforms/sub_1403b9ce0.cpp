@@ -4,7 +4,7 @@
 #include "types/MemoryManager.h"
 #include "types/NiFormArray.h"
 
-extern "C" void NiTLargeArray_SetSize_4afc0(NiFormArray* p1, unsigned int p2);  // 14024afc0
+extern "C" void NiTLargeArray_SetSize_4afc0(NiFormArray* self, unsigned int newCapacity);  // 14024afc0
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;

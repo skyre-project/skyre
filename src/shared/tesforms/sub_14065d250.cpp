@@ -29,7 +29,7 @@ extern "C" PlayerRegionState DAT_1432423f0;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 
-extern "C" unsigned int* BSPointerHandleManager_GetHandle(void* param_1, TESObjectREFR* param_2);  // 14017e4b0
+extern "C" unsigned int* BSPointerHandleManager_GetHandle(void* outHandle, TESObjectREFR* ref);  // 14017e4b0
 extern "C" long long TESForm_SetInGameFormFlags(TESForm* self, unsigned short mask, bool set);  // 1401e6b60
 extern "C" void* GetGlobal_2dde0();  // 14052dde0
 extern "C" void TESAudio_InitSDM(void* actorSubsystem /* src: GUESS (low) */);  // 1405e85e0

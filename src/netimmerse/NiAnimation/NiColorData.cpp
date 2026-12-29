@@ -79,8 +79,8 @@ static_assert(sizeof(Struct_140f62090_vtbl) == 0x10, "Struct_140f62090_vtbl layo
 }
 // Opaque_140f62090_buf: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140f62090_buf;
-extern "C" void NiAnimationKey_CopySequence(int a1, int a2, void* a3, unsigned int a4, float hi, float lo, void* a7, void* a8);
-extern "C" long long NiColorData_ReplaceAnim(NiColorData* a1, void* a2, int a3, int a4);
+extern "C" void NiAnimationKey_CopySequence(int a1, int chanType, void* data, unsigned int count, float hi, float lo, void* outPtr, void* outCount);
+extern "C" long long NiColorData_ReplaceAnim(NiColorData* self, void* pkKeys, int uiNumKeys, int eType);
 // 140f61f60
 namespace {
 struct RefObj {

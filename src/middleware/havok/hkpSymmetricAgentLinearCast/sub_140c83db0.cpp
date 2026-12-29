@@ -29,11 +29,11 @@ static_assert(sizeof(Struct_140c83db0_p) == 0x38, "Struct_140c83db0_p layout");
 extern "C" unsigned char hkpSphereTriangleAgent_processCollision(long long, void*, void*, long long, void*);  // 140c83ee0
 extern "C" __declspec(align(16)) unsigned char DAT_1418ea790[];
 
-extern "C" char sub_140c83db0(long long a1, hkpCdBody* a2, hkpCdBody* a3, long long a4, Struct_140c83db0* a5) {
-    Struct_140c83db0_v5* v5 = (Struct_140c83db0_v5*)a5->unk00;
-    float v6 = a5->unk3030;
-    unsigned char r = hkpSphereTriangleAgent_processCollision(a1, a3, a2, a4, a5);
-    if ((uintptr_t)v5 < (uintptr_t)a5->unk00) {
+extern "C" char sub_140c83db0(long long a1, hkpCdBody* bodyB /* src: GUESS (medium) */, hkpCdBody* bodyA /* src: GUESS (medium) */, long long input /* src: GUESS (medium) */, Struct_140c83db0* output /* src: GUESS (medium) */) {
+    Struct_140c83db0_v5* v5 = (Struct_140c83db0_v5*)output->unk00;
+    float v6 = output->unk3030;
+    unsigned char r = hkpSphereTriangleAgent_processCollision(a1, bodyA, bodyB, input, output);
+    if ((uintptr_t)v5 < (uintptr_t)output->unk00) {
         __m128* p = (__m128*)&v5->unk10;
         do {
             __m128 x = *p;
@@ -41,27 +41,27 @@ extern "C" char sub_140c83db0(long long a1, hkpCdBody* a2, hkpCdBody* a3, long l
             *p = _mm_xor_ps(*p, *(__m128*)kMask_SSS0);
             p = (__m128*)((Struct_140c83db0_p*)p)->unk30;
             r = (unsigned char)(uintptr_t)((char*)p - 0x10);
-        } while ((uintptr_t)((char*)p - 0x10) < (uintptr_t)a5->unk00);
+        } while ((uintptr_t)((char*)p - 0x10) < (uintptr_t)output->unk00);
     }
-    if (v6 != a5->unk3030) {
-        *(__m128*)&a5->unk3020 = _mm_xor_ps(*(__m128*)&a5->unk3020, *(__m128*)kMask_SSS0);
-        unsigned char b48 = ((char*)a5)[0x3048];
-        unsigned char b49 = ((char*)a5)[0x3049];
-        unsigned char c = ((char*)a5)[0x304a];
-        ((char*)a5)[0x304a] = ((c & 0xF) << 4) | (c >> 4);
-        ((char*)a5)[0x3049] = b48;
-        ((char*)a5)[0x3048] = b49;
-        unsigned short t = a5->unk3040;
+    if (v6 != output->unk3030) {
+        *(__m128*)&output->unk3020 = _mm_xor_ps(*(__m128*)&output->unk3020, *(__m128*)kMask_SSS0);
+        unsigned char b48 = ((char*)output)[0x3048];
+        unsigned char b49 = ((char*)output)[0x3049];
+        unsigned char c = ((char*)output)[0x304a];
+        ((char*)output)[0x304a] = ((c & 0xF) << 4) | (c >> 4);
+        ((char*)output)[0x3049] = b48;
+        ((char*)output)[0x3048] = b49;
+        unsigned short t = output->unk3040;
         int idx = (int)b48 + (int)b49 - 1;
-        unsigned short* w = &a5->unk3040;
+        unsigned short* w = &output->unk3040;
         w[0] = w[idx];
         w[idx] = t;
-        r = (unsigned char)((char*)a5)[0x3048] & (unsigned char)((char*)a5)[0x3049];
+        r = (unsigned char)((char*)output)[0x3048] & (unsigned char)((char*)output)[0x3049];
         if (r == 2) {
-            unsigned short t1 = a5->unk3042;
-            unsigned short t2 = a5->unk3044;
-            a5->unk3042 = t2;
-            a5->unk3044 = t1;
+            unsigned short t1 = output->unk3042;
+            unsigned short t2 = output->unk3044;
+            output->unk3042 = t2;
+            output->unk3044 = t1;
             r = t2;
         }
     }

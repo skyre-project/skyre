@@ -22,7 +22,7 @@ struct Struct_1412f7fc0_p {
 static_assert(sizeof(Struct_1412f7fc0_p) == 0x1A80, "Struct_1412f7fc0_p layout");
 }
 extern "C" void* bnet_LibrarySettings_dtor(char* a1);  // 1412f9da0
-extern "C" __int64** std_Tree_erase_ffa30(__int64*** a1, __int64** a2, __int64* a3, __int64* a4);  // 1412ffa30
+extern "C" __int64** std_Tree_erase_ffa30(__int64*** self, __int64** result, __int64* first, __int64* last);  // 1412ffa30
 extern "C" void* DAT_143356368;
 extern "C" void (*DAT_143356370)(void*);
 

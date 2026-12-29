@@ -6,7 +6,7 @@
 #include "types/InterfaceStrings.h"
 #include "global_names.h"  // global names
 
-extern "C" void UIMessageQueue_AddScaleformEvent(void* a1, void* a2);  // 14116eca0
+extern "C" void UIMessageQueue_AddScaleformEvent(void* src, void* a2);  // 14116eca0
 extern "C" char* BSInputEventPool_AddMouseEvent(char* self, int a, int b, float c, float d, float e, int f);  // 141172c40
 
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;

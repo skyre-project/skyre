@@ -68,9 +68,9 @@ extern "C" bool DAT_143258d90;
 
 extern "C" void* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" void* GFxValue_ctor_75550(char* self);  // 140575550
-extern "C" unsigned GFxValue_Release(char* a1);  // 140575960
+extern "C" unsigned GFxValue_Release(char* self);  // 140575960
 extern "C" long long* GFxValue_assign(long long* a, long long* b);  // 1405759c0
-extern "C" void Journal_QuestsTab_AddQuestEntry(Struct_1409a16f0* a1, void* a2, void* a3);  // 1409a29d0
+extern "C" void Journal_QuestsTab_AddQuestEntry(Struct_1409a16f0* questsTab, void* questEntry, void* entryList);  // 1409a29d0
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
@@ -79,7 +79,7 @@ extern "C" bool GFxValue_ObjectInterface_GetMember(void** ctx, VObj* obj, void* 
 extern "C" void GFxValue_ObjectInterface_ObjectAddRef(void* /*unused*/, char* tag, int* obj);  // 140cf6830
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
 extern "C" bool UI_QPauseMenuDisabled(char* a);  // 1411696e0
-extern "C" long long FxDelegateArgs_Respond(long long a1, long long* a2);  // 14117a8a0
+extern "C" long long FxDelegateArgs_Respond(long long self, long long* fxResponseArgs);  // 14117a8a0
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
 
@@ -206,18 +206,19 @@ struct FxResponseArgs5 : FxResponseArgsBase {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1409a16f0(Journal_QuestsTab* a1) {
     TagScope tag(0x46);
 
-    Struct_1409a16f0* v2 = (Struct_1409a16f0*)a1->titleList.objectInterface;
+    Struct_1409a16f0* questsTab = (Struct_1409a16f0*)a1->titleList.objectInterface;
     GFxValue entryList;
     ScrapArray visited;
     bool has_type6 = false;
 
-    GFxValue_assign((long long*)&v2->unk18, (long long*)a1->titleList.value);
+    GFxValue_assign((long long*)&questsTab->unk18, (long long*)a1->titleList.value);
 
-    bool flag = ((v2->unk20 & 0x8F) == 8);
-    GFxValue_ObjectInterface_GetMember((void**)v2->unk18, (VObj*)v2->unk28, "entryList", (char*)&entryList, flag);
+    bool flag = ((questsTab->unk20 & 0x8F) == 8);
+    GFxValue_ObjectInterface_GetMember((void**)questsTab->unk18, (VObj*)questsTab->unk28, "entryList", (char*)&entryList, flag);
 
     PlayerCharacter* mgr = (PlayerCharacter*)g_pPlayer;
     uint32_t count = mgr->objectives.size;
@@ -260,7 +261,7 @@ extern "C" void sub_1409a16f0(Journal_QuestsTab* a1) {
                 }
 
                 if (found == 0xFFFFFFFF) {
-                    Journal_QuestsTab_AddQuestEntry(v2, &item, &entryList);
+                    Journal_QuestsTab_AddQuestEntry(questsTab, &item, &entryList);
                     IAllocatorFunctor func;
                     func.vtbl = vtbl_1417efb40;
                     func.alloc = &visited;

@@ -24,13 +24,14 @@ static_assert(sizeof(Struct_140e06ca0_v2) == 0x18, "Struct_140e06ca0_v2 layout")
 extern "C" void GArrayDataBase_GFxLineStyle_Reserve_07180(void* a, void* b, unsigned long long c);  // 140e07180
 extern "C" void GFxLineStyle_ctor(void* elem, void* a2);  // 140e03940
 
-extern "C" unsigned int sub_140e06ca0(Struct_140e06ca0_a1* self /* src: GUESS (medium) */, void* a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" unsigned int sub_140e06ca0(Struct_140e06ca0_a1* self /* src: GUESS (medium) */, void* style /* src: GUESS (low) */) {
     Struct_140e06ca0_v2* unkA0 = (Struct_140e06ca0_v2*)&self->unkA0;
     unsigned long long unkA8 = self->unkA8;
-    unsigned long long v6 = unkA8 + 1;
-    if (v6 >= unkA8) {
-        if (v6 >= unkA0->unk10) {
-            unsigned long long paddedCapacity = v6 + (v6 >> 2);
+    unsigned long long newCap = unkA8 + 1;
+    if (newCap >= unkA8) {
+        if (newCap >= unkA0->unk10) {
+            unsigned long long paddedCapacity = newCap + (newCap >> 2);
             GArrayDataBase_GFxLineStyle_Reserve_07180(unkA0, unkA0, paddedCapacity);
         }
     } else {
@@ -41,12 +42,12 @@ extern "C" unsigned int sub_140e06ca0(Struct_140e06ca0_a1* self /* src: GUESS (m
             p -= 0x20;
             --n;
         } while (n);
-        if (v6 < (unkA0->unk10) >> 1) {
-            GArrayDataBase_GFxLineStyle_Reserve_07180(unkA0, unkA0, v6);
+        if (newCap < (unkA0->unk10) >> 1) {
+            GArrayDataBase_GFxLineStyle_Reserve_07180(unkA0, unkA0, newCap);
         }
     }
     char* base = (char*)unkA0->unk00;
-    unkA0->unk08 = v6;
-    GFxLineStyle_ctor(base + 0x20 * v6 - 0x20, a2);
+    unkA0->unk08 = newCap;
+    GFxLineStyle_ctor(base + 0x20 * newCap - 0x20, style);
     return *(unsigned int*)&self->unkA8;
 }

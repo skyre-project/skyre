@@ -80,9 +80,9 @@ extern "C" void BGSVisitProceduresInitActorLocation_SetInitialLocation(void* dst
 typedef uint64_t u64;
 extern "C" void* BGSProcedureTreeExecStateFactory_QInstance(void);  // 14045adc0
 extern "C" u64 BSTScatterTable_Lookup_5d070(char* self, u64* keyPtr);  // 14045d070
-extern "C" long long BGSProcedureTravelExecState_Init(void* a1, void* a2);  // 1404884f0
-extern "C" void BGSProcedureTravelExecState_Process(long long a1, long long* a2, unsigned char a3);  // 140488530
-extern "C" void BGSProcedureUseMagic_ProcessHigh(void* a1, long long* a2);  // 14048f1d0
+extern "C" long long BGSProcedureTravelExecState_Init(void* self, void* apDestination);  // 1404884f0
+extern "C" void BGSProcedureTravelExecState_Process(long long self, long long* arContext, unsigned char abRideHorse);  // 140488530
+extern "C" void BGSProcedureUseMagic_ProcessHigh(void* self, long long* ctx);  // 14048f1d0
 extern "C" u64 DAT_1431ec978;
 extern "C" char DAT_1418d1bf0[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c

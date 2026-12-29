@@ -4,7 +4,7 @@
 #include <stdint.h>
 
 extern "C" long long hkpMoppCodeGenerator_addCommand16(void* a1, char a2, short a3);  // 14112ea80
-extern "C" long long hkpMoppCodeGenerator_addCommand32(void* a1, char a2, int a3);  // 14112ebf0
+extern "C" long long hkpMoppCodeGenerator_addCommand32(void* self, char a2, int operand);  // 14112ebf0
 extern "C" long long hkpMoppCodeGenerator_addCommand8(void* self, char a2, char a3);  // 14112ecf0
 
 extern "C" __int64 sub_14112e540(Struct_14112c2d0* object /* src: GUESS (low) */, int cmdBase /* src: GUESS (low) */, int value /* src: GUESS (low) */) {

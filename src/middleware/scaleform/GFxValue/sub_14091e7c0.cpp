@@ -54,7 +54,7 @@ struct GFxValue {
 };
 }  // namespace
 
-extern "C" void sub_14091e7c0(CraftingSubMenus__CraftingSubMenu* self /* src: GUESS (medium) */, GFxValue* value, const char* object /* src: GUESS (low) */, int a4, int a5) {
+extern "C" void sub_14091e7c0(CraftingSubMenus__CraftingSubMenu* self /* src: GUESS (medium) */, GFxValue* value, const char* object /* src: GUESS (low) */, int a4, int flag /* src: GUESS (low) */) {
     void* movie = self->view;
     if (movie && (value->Type & 0x8F) == 7) {
         GFxValue obj;
@@ -73,7 +73,7 @@ extern "C" void sub_14091e7c0(CraftingSubMenus__CraftingSubMenu* self /* src: GU
         }
         {
             GFxValue val;
-            val.SetNumber((double)(unsigned int)a5);
+            val.SetNumber((double)(unsigned int)flag);
             obj.SetMember("PlayerCount", val);
         }
 

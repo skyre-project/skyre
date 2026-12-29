@@ -54,7 +54,7 @@ struct Opaque_140fa80d0_radB;
 
 // Opaque_140fa8f20_oldData: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140fa8f20_oldData;
-extern "C" __int64 NiPSysBoundUpdateModifier_SetUpdateSkip(char* a1, unsigned short v);  // 140fa8f20
+extern "C" __int64 NiPSysBoundUpdateModifier_SetUpdateSkip(char* self, unsigned short v);  // 140fa8f20
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" char DAT_141a62008[];
@@ -69,9 +69,9 @@ extern "C" int DAT_14369ac98;
 extern "C" char DAT_14331f1f8[];
 extern "C" char DAT_14331f4d8[];
 extern "C" float DAT_14331c458, DAT_14331c45c, DAT_14331c460;
-extern "C" void NiPSysBoundUpdateModifier_UpdateMeshBounds(char* a1, float a2, char* a3);  // 140fa8580
-extern "C" void NiPSysBoundUpdateModifier_UpdateStripBounds(NiPSysBoundUpdateModifier* a1, float a2, char* a3, float* a4);  // 140fa8800
-extern "C" __int64 NiBound_Merge(float* a1, float* a2);  // 140efeca0
+extern "C" void NiPSysBoundUpdateModifier_UpdateMeshBounds(char* self, float unused, char* ctx);  // 140fa8580
+extern "C" void NiPSysBoundUpdateModifier_UpdateStripBounds(NiPSysBoundUpdateModifier* self, float unusedA2, char* particleData, float* unusedA4);  // 140fa8800
+extern "C" __int64 NiBound_Merge(float* self, float* srcSphere);  // 140efeca0
 #include <stdint.h>
 #include "global_names.h"  // global names
 #include "types/Struct_NiPSysBoundUpdateModifier_skipBounds_el.h"

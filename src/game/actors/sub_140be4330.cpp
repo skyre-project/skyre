@@ -79,7 +79,7 @@ static_assert(sizeof(Struct_140be4330_page) == 0x10, "Struct_140be4330_page layo
 }
 
 extern "C" char* DAT_1432045f0;
-extern "C" void BSResource_EntryQueue_Push_c8620(void* base, void* p2, unsigned int p3);  // 140bc8620
+extern "C" void BSResource_EntryQueue_Push_c8620(void* base, void* node, unsigned int selector);  // 140bc8620
 extern "C" void sub_140be6e90(void* self, char flag);
 extern "C" long long DeallocateFromScrapHeap(char* self, char* page);  // 140ce3f90
 

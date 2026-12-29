@@ -280,8 +280,8 @@ extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" TESFile* TESForm_GetFile(TESForm* form, int n);  // 1401e5ae0
 extern "C" void TESForm_AddCompileIndex(unsigned* hdr, long long ctx);  // 1401e6d00
 extern "C" void* RTDynamicCast_a97da(void*, long, void*, void*, int);  // 1415a97da
-extern "C" bool BSTHashMap_Find_4b0a0(clib::BSTScatterTable* a1, unsigned long long* a2, volatile long** a3);  // 14044b0a0
-extern "C" unsigned long long* BSTHashMap_EraseIterator_4b400(char* a1, unsigned long long* a2, unsigned long long* a3);  // 14044b400
+extern "C" bool BSTHashMap_Find_4b0a0(clib::BSTScatterTable* table, unsigned long long* key, volatile long** out);  // 14044b0a0
+extern "C" unsigned long long* BSTHashMap_EraseIterator_4b400(char* self, unsigned long long* outIt, unsigned long long* it);  // 14044b400
 extern "C" char desc_1420db9f8[];
 extern "C" char desc_1420e0550[];
 extern "C" char desc_1420dba18[];

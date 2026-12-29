@@ -35,9 +35,9 @@ struct ScrapArray {
     unsigned size;
 };
 }
-extern "C" void TESModel_QueueChildData(char* a1, QueuedReference* a2, unsigned a3);  // 1401eb580
-extern "C" char* BGSQueuedGrassModelHandles_ctor(char* a1, unsigned char a2, void* a3);  // 140206560
-extern "C" void BGSQueuedGrassModelHandles_AddRequest(char* a1, void* a2, void* a3);  // 1402065d0
+extern "C" void TESModel_QueueChildData(char* self, QueuedReference* ref, unsigned a3);  // 1401eb580
+extern "C" char* BGSQueuedGrassModelHandles_ctor(char* self, unsigned char aePriority, void* apParent);  // 140206560
+extern "C" void BGSQueuedGrassModelHandles_AddRequest(char* owner, void* ref, void* desc);  // 1402065d0
 extern "C" char* TESLandTexture_GetGrassList(char* a);  // 1402b6f90
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970

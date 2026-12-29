@@ -89,19 +89,19 @@ static_assert(sizeof(Struct_140c27690_cur) == 0x58, "Struct_140c27690_cur layout
 extern "C" char DAT_1419ba680[];
 extern "C" float DAT_141b5be28;
 
-extern "C" long long sub_140c27690(const Struct_140c27690_a1* a1, const Struct_140c27690_a2* a2, const __m128* a3, __m128* a4) {
-    float v4 = a1->unk4C + a2->unk4C;
-    a4[0x13] = _mm_setzero_ps();
-    a4[0x14] = _mm_setzero_ps();
-    a4[0x15] = _mm_setzero_ps();
+extern "C" long long sub_140c27690(const Struct_140c27690_a1* bodyA /* src: GUESS (low) */, const Struct_140c27690_a2* bodyB /* src: GUESS (low) */, const __m128* basis /* src: GUESS (low) */, __m128* jacOut /* src: GUESS (low) */) {
+    float v4 = bodyA->unk4C + bodyB->unk4C;
+    jacOut[0x13] = _mm_setzero_ps();
+    jacOut[0x14] = _mm_setzero_ps();
+    jacOut[0x15] = _mm_setzero_ps();
 
-    ((Struct_140c27690_a4*)a4)->unk130 = v4;
-    ((Struct_140c27690_a4*)a4)->unk144 = v4;
-    ((Struct_140c27690_a4*)a4)->unk158 = v4;
+    ((Struct_140c27690_a4*)jacOut)->unk130 = v4;
+    ((Struct_140c27690_a4*)jacOut)->unk144 = v4;
+    ((Struct_140c27690_a4*)jacOut)->unk158 = v4;
 
-    a4[0x10] = a3[0];
-    a4[0x11] = a3[1];
-    a4[0x12] = a3[2];
+    jacOut[0x10] = basis[0];
+    jacOut[0x11] = basis[1];
+    jacOut[0x12] = basis[2];
 
     float eps;
     {
@@ -111,29 +111,29 @@ extern "C" long long sub_140c27690(const Struct_140c27690_a1* a1, const Struct_1
     float one = kFloat_1_copy10;
 
     __m128 tmp[3];
-    const Struct_140c27690_cur* cur = (Struct_140c27690_cur*)a1;
-    Struct_140c27690_dst* dst = (Struct_140c27690_dst*)((Struct_140c27690_a4*)a4)->unk08;
-    // retail +0xa5: r8 = &tmp[2] - a4 - 0x50, and the second inner loop stores `[rax + r8]` (rax = a4 + 0x50 downwards,
+    const Struct_140c27690_cur* cur = (Struct_140c27690_cur*)bodyA;
+    Struct_140c27690_dst* dst = (Struct_140c27690_dst*)((Struct_140c27690_a4*)jacOut)->unk08;
+    // retail +0xa5: r8 = &tmp[2] - jacOut - 0x50, and the second inner loop stores `[rax + r8]` (rax = jacOut + 0x50 downwards,
     // then + 0x80 per body with r8 - 0x80): tmp[2], tmp[1], tmp[0] for BOTH bodies. Written as indexed stores: the
-    // literal pointer-difference form is out of bounds of *a4 and let the compiler hoist the tmp loads (2026-11-16).
+    // literal pointer-difference form is out of bounds of *jacOut and let the compiler hoist the tmp loads (2026-11-16).
     intptr_t count = 2;
     long long res = 0;
 
     do {
         __m128 r = *(const __m128*)cur;
-        __m128 b0 = a3[0];
+        __m128 b0 = basis[0];
         *(__m128*)((char*)dst - 0x08) = _mm_sub_ps(
             _mm_mul_ps(_mm_shuffle_ps(b0, b0, 0xD2), _mm_shuffle_ps(r, r, 0xC9)),
             _mm_mul_ps(_mm_shuffle_ps(b0, b0, 0xC9), _mm_shuffle_ps(r, r, 0xD2)));
 
         r = *(const __m128*)cur;
-        __m128 b1 = a3[1];
+        __m128 b1 = basis[1];
         *(__m128*)&dst->unk08 = _mm_sub_ps(
             _mm_mul_ps(_mm_shuffle_ps(b1, b1, 0xD2), _mm_shuffle_ps(r, r, 0xC9)),
             _mm_mul_ps(_mm_shuffle_ps(b1, b1, 0xC9), _mm_shuffle_ps(r, r, 0xD2)));
 
         r = *(const __m128*)cur;
-        __m128 b2 = a3[2];
+        __m128 b2 = basis[2];
         *(__m128*)&dst->unk18 = _mm_sub_ps(
             _mm_mul_ps(_mm_shuffle_ps(b2, b2, 0xD2), _mm_shuffle_ps(r, r, 0xC9)),
             _mm_mul_ps(_mm_shuffle_ps(b2, b2, 0xC9), _mm_shuffle_ps(r, r, 0xD2)));
@@ -185,9 +185,9 @@ extern "C" long long sub_140c27690(const Struct_140c27690_a1* a1, const Struct_1
             --j;
         } while (j >= 0);
 
-        a4[0x13] = _mm_add_ps(a4[0x13], tmp[0]);
-        a4[0x14] = _mm_add_ps(tmp[1], a4[0x14]);
-        a4[0x15] = _mm_add_ps(tmp[2], a4[0x15]);
+        jacOut[0x13] = _mm_add_ps(jacOut[0x13], tmp[0]);
+        jacOut[0x14] = _mm_add_ps(tmp[1], jacOut[0x14]);
+        jacOut[0x15] = _mm_add_ps(tmp[2], jacOut[0x15]);
 
         *(__m128*)dst->unk58 = *(const __m128*)&cur->unk40[0];
         float w = cur->unk4C;
@@ -196,20 +196,20 @@ extern "C" long long sub_140c27690(const Struct_140c27690_a1* a1, const Struct_1
         dst->unk68 = one / w;
         res = cur->unk50;
         dst->unk70 = res;
-        cur = (Struct_140c27690_cur*)a2;
+        cur = (Struct_140c27690_cur*)bodyB;
         ++dst;
         --count;
     } while (count);
 
-    __m128 row2 = a4[0x15];
-    __m128 row1 = a4[0x14];
+    __m128 row2 = jacOut[0x15];
+    __m128 row1 = jacOut[0x14];
     __m128 row2_c9 = _mm_shuffle_ps(row2, row2, 0xC9);
     __m128 row2_d2 = _mm_shuffle_ps(row2, row2, 0xD2);
     __m128 cross12 = _mm_sub_ps(
         _mm_mul_ps(_mm_shuffle_ps(row1, row1, 0xC9), row2_d2),
         _mm_mul_ps(_mm_shuffle_ps(row1, row1, 0xD2), row2_c9));
 
-    __m128 row0 = a4[0x13];
+    __m128 row0 = jacOut[0x13];
     __m128 row0_d2 = _mm_shuffle_ps(row0, row0, 0xD2);
     __m128 row0_c9 = _mm_shuffle_ps(row0, row0, 0xC9);
 
@@ -229,17 +229,17 @@ extern "C" long long sub_140c27690(const Struct_140c27690_a1* a1, const Struct_1
     __m128 inv_det = _mm_div_ps(_mm_load_ps((const float*)kVec4_1_copy3), det_v);
     inv_det = _mm_shuffle_ps(inv_det, inv_det, 0x00);
 
-    a4[0x17] = _mm_mul_ps(cross20, inv_det);
-    a4[0x16] = _mm_mul_ps(inv_det, cross12);
-    a4[0x18] = _mm_mul_ps(cross01, inv_det);
+    jacOut[0x17] = _mm_mul_ps(cross20, inv_det);
+    jacOut[0x16] = _mm_mul_ps(inv_det, cross12);
+    jacOut[0x18] = _mm_mul_ps(cross01, inv_det);
 
-    float m00 = ((Struct_140c27690_a4*)a4)->unk130;
+    float m00 = ((Struct_140c27690_a4*)jacOut)->unk130;
     if (m00 >= eps)
         eps = m00;
-    ((Struct_140c27690_a4*)a4)->unk13C = one / eps;
+    ((Struct_140c27690_a4*)jacOut)->unk13C = one / eps;
 
-    float d2 = ((Struct_140c27690_a4*)a4)->unk158 * ((Struct_140c27690_a4*)a4)->unk144 -
-               ((Struct_140c27690_a4*)a4)->unk154 * ((Struct_140c27690_a4*)a4)->unk148;
+    float d2 = ((Struct_140c27690_a4*)jacOut)->unk158 * ((Struct_140c27690_a4*)jacOut)->unk144 -
+               ((Struct_140c27690_a4*)jacOut)->unk154 * ((Struct_140c27690_a4*)jacOut)->unk148;
     float min_d2;
     {
         unsigned int b = 0x1af1c900u;
@@ -247,6 +247,6 @@ extern "C" long long sub_140c27690(const Struct_140c27690_a1* a1, const Struct_1
     }
     if (d2 >= min_d2)
         min_d2 = d2;
-    ((Struct_140c27690_a4*)a4)->unk14C = one / min_d2;
+    ((Struct_140c27690_a4*)jacOut)->unk14C = one / min_d2;
     return res;
 }

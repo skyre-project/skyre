@@ -8,7 +8,7 @@ struct BGSTerrainChunk;
 
 namespace {
 }
-extern "C" BGSTerrainChunk* BGSTerrainNode_GetChunkForPoint(void* self, void* a2, unsigned char flag);  // 140518ad0
+extern "C" BGSTerrainChunk* BGSTerrainNode_GetChunkForPoint(void* self, void* aPoint, unsigned char flag);  // 140518ad0
 
 extern "C" NiTexture* /* src: FO4_PDB */ sub_140516660(BGSTerrainManager* self /* src: GUESS (medium) */, long long aPoint /* name src: FO4_PDB */) {
     Struct_140518ad0* child = (Struct_140518ad0*)self->rootNode;  // src: GUESS (medium)

@@ -21,9 +21,9 @@ struct Tmp {
 
 extern "C" void* bnet_std_Functional_ctor_d0b40(void*, void*, void*, unsigned long long);  // 1412d0b40
 
-extern "C" void** sub_1412d38a0(Struct_1412d38a0_self* self, void** out, void* a3, unsigned long long a4) {
+extern "C" void** sub_1412d38a0(Struct_1412d38a0_self* self, void** out, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     Tmp t;
-    void** v = (void**)bnet_std_Functional_ctor_d0b40(&t, &self->unk08, a3, a4);
+    void** v = (void**)bnet_std_Functional_ctor_d0b40(&t, &self->unk08, buffer, room);
     out[0] = v[0];
     out[1] = v[1];
     v[0] = 0;

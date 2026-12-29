@@ -3,7 +3,7 @@
 #include "types/GVClass_141ab7960.h"
 // Opaque_1411932b0_a2: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1411932b0_a2;
-extern "C" long long SysAllocWrapper_ForwardAt98(void* obj, void* a2, unsigned long long a3, unsigned a4);  // 1411a5390
+extern "C" long long SysAllocWrapper_ForwardAt98(void* obj, void* value, unsigned long long unused, unsigned flags);  // 1411a5390
 
 extern "C" long long sub_1411932b0(GVClass_141ab7960* self, Opaque_1411932b0_a2* a2) {
     return SysAllocWrapper_ForwardAt98(self->unk08, a2, 0, 1);

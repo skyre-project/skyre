@@ -6,9 +6,9 @@ extern "C" void* (*DAT_143356368)(int);
 extern "C" void* bnet_SessionUpgradeRequest_ctor(void*, void*, void*);  // 141414f30
 extern "C" void bnet_DeleteRequest_a6e50(char* a1);  // 1413a6e50
 
-extern "C" void* sub_1413a67f0(void** a1, void** a2, void* a3) {
+extern "C" void* sub_1413a67f0(void** a1, void** a2, void* callback /* src: GUESS (medium) */) {
     void* memory = g_bnet_ModDetails_dtor_pItem(0x23040);
-    *a1 = bnet_SessionUpgradeRequest_ctor(memory, *a2, a3);
+    *a1 = bnet_SessionUpgradeRequest_ctor(memory, *a2, callback);
     a1[1] = (void*)bnet_DeleteRequest_a6e50;
     return a1;
 }

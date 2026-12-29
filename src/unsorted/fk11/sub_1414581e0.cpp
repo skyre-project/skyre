@@ -7,7 +7,7 @@
 // Opaque_1414581e0_a1: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1414581e0_a1;
 
-extern "C" void FixedString_Append_ae090(void* a1, const char* a2, unsigned long long a3);  // 1412ae090
+extern "C" void FixedString_Append_ae090(void* self, const char* text, unsigned long long length);  // 1412ae090
 extern "C" void std_vector_dtor_85540(void*);  // 141385540
 extern "C" void std_vector_bnet_CustomData_Entry_Destroy_all(void* guard);  // 1414587f0: destroys first .. cur
 

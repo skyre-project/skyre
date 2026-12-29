@@ -173,7 +173,7 @@ struct TagScope {
 struct Slot { unsigned long long q; };
 }
 extern "C" char vtbl_141998468[];
-extern "C" long long* BSScript_TypeTraits_TESFaction_QTypeInfo(long long* a1, long long a2);  // 140a13080
+extern "C" long long* BSScript_TypeTraits_TESFaction_QTypeInfo(long long* result, long long query);  // 140a13080
 extern "C" void* vtbl_1419988e8[];
 extern "C" long long* BSScript_TypeTraits_TESObjectREFR_QTypeInfo(long long* out, BSScript__IVirtualMachine* obj);  // 1409fece0
 namespace {

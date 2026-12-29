@@ -35,6 +35,7 @@ __forceinline void mm_free(void* p) {
 }
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" __int64 sub_140e6ff00(GFxFontCacheManagerImpl* a1) {
     Struct_140e6ff00_v1* v1 = (Struct_140e6ff00_v1*)a1->unk88;
     char* i = (char*)&a1->BatchPackageQueue;
@@ -68,10 +69,10 @@ extern "C" __int64 sub_140e6ff00(GFxFontCacheManagerImpl* a1) {
         v1 = (Struct_140e6ff00_v1*)v1->unk08;
     }
     __int64 result = GFxGlyphRasterCache_releaseAllTextures(&a1->unk90);
-    char* v9 = (char*)(void*)a1->pRenderer;
-    if (v9) {
+    char* renderer = (char*)(void*)a1->pRenderer;
+    if (renderer) {
         if (a1->LockAllInFrame) {
-            result = (*(__int64 (**)(void*, void*))(*(char**)v9 + 0x1A0))(v9, &a1->FrameHandler);
+            result = (*(__int64 (**)(void*, void*))(*(char**)renderer + 0x1A0))(renderer, &a1->FrameHandler);
             a1->pRenderer = 0;
         }
     }

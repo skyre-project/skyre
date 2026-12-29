@@ -69,11 +69,11 @@ static_assert(sizeof(Struct_1409824d0_b) == 0x68, "Struct_1409824d0_b layout");
 
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" NiObject* NiObject_Clone_dc850(void* self);  // 140edc850
-extern "C" char* StatsNode_ctor(char* a1, int a2, int a3, int a4, char* a5, char* a6);  // 1409804a0
+extern "C" char* StatsNode_ctor(char* self, int a2, int flags40, int a4, char* ref50, char* ref58);  // 1409804a0
 extern "C" unsigned BSTArrayBase_AppendAddRef(void* arr, StatsNode* node);  // 140980fd0
 extern "C" char* NiNode_Ctor(char* self, unsigned short n);  // 140ee1940
 extern "C" void SimpleAnimationGraphManagerHolder_ctor(char* self);  // 140556200
-extern "C" bool SimpleAnimationGraphManagerHolder_CreateBackgroundSimpleManager(char* a1, void* a2, void* a3, unsigned int a4);  // 140556360
+extern "C" bool SimpleAnimationGraphManagerHolder_CreateBackgroundSimpleManager(char* self, void* a2, void* a3, unsigned int a4);  // 140556360
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* functor, unsigned cap, unsigned elemSize);  // 140ce0a20
 
 extern "C" MemoryManager DAT_14369a810;

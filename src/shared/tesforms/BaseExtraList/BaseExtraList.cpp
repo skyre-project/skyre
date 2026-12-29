@@ -172,7 +172,7 @@ struct TagScope_140156960 {
 struct BSExtraData;
 struct MemoryManager;
 extern "C" void BSReadWriteLock_ctor(void* lk /* src: GUESS (medium) */);  // 140ce3230
-extern "C" void ExtraAnimGraphManager_QAnimationGraphManager(void* param_1, long long* param_2);  // 140180460
+extern "C" void ExtraAnimGraphManager_QAnimationGraphManager(void* self, long long* arReturnedAnimGraphMgr);  // 140180460
 namespace {
 struct RefHold {
     long long p;
@@ -223,7 +223,7 @@ extern "C" void ExtraDataList_RemoveExtraDataIfPresent(BaseExtraList* self);  //
 extern "C" void ExtraSayToTopicInfo_SetTopic(void* node, void* v);  // 140186f50
 extern "C" void* ExtraSayToTopicInfo_GetTopic(void*);  // 140186f90
 extern "C" void* ExtraPatrolRefInUseData_ctor(void* self, Actor* arg);  // 1401861c0
-extern "C" char ExtraPatrolRefInUseData_GetCanBeUsedBy(ExtraPatrolRefInUseData* param_1, TESForm* param_2);  // 1401861f0
+extern "C" char ExtraPatrolRefInUseData_GetCanBeUsedBy(ExtraPatrolRefInUseData* self, TESForm* param_2);  // 1401861f0
 extern "C" char* ExtraFollowerSwimBreadcrumbs_ctor(void* mem);  // 140186fd0
 extern "C" unsigned DAT_14369a278;
 extern "C" char DAT_1417ea8d8[];

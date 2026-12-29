@@ -27,7 +27,7 @@ extern "C" char DAT_1420b8368[];
 extern "C" bool Actor_HasCastableSpell(Actor* self, int idx);  // 1406d6d00
 extern "C" bool Actor_IsOnFlyingMount(Actor* self);  // 1406abb10
 extern "C" bool Actor_IsOnHorse(Actor* self);  // 140285a30
-extern "C" long long PlayerControls_DoAction(long long param_1, int param_2, unsigned param_3);  // 1407ae440
+extern "C" long long PlayerControls_DoAction(long long self, int action, unsigned priority);  // 1407ae440
 extern "C" void AttackBlockHandler_HandleMagicEvent(AttackBlockHandler* self, ButtonEvent* p, int flag);  // 1407b3fe0
 extern "C" void AttackBlockHandler_HandlePowerAttacks(AttackBlockHandler* self, float heldDownSecs);  // 1407b41f0
 extern "C" char DAT_1420b8940;

@@ -112,7 +112,7 @@ extern "C" bool BSTArray_T_SetSize(Arr* arr, unsigned newSize);  // 1409d5630
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" u64* BSFixedString_write(u64* self, const char* str);  // 140eb1120
-extern "C" long long BSScript_Variable_FromString(unsigned int* a1, void* const* a2);  // 1414906d0
+extern "C" long long BSScript_Variable_FromString(unsigned int* self, void* const* src);  // 1414906d0
 extern "C" void BSScript_Variable_Cleanup(Variant* variant) throw(...);  // 141491a00
 extern "C" void BSScript_Variable_Assign(unsigned long long* dst, unsigned long long* src) throw(...);  // 141491b00
 namespace {

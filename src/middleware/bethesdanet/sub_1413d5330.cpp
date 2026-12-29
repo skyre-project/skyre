@@ -21,15 +21,15 @@ static_assert(sizeof(Struct_1413d5330_a1) == 0x21A00, "Struct_1413d5330_a1 layou
 
 extern "C" void bnet_Logger_Log_bnet_BdkMemoryLogT(void* a, const char* fmt, ...);  // 1412586a0
 extern "C" void bnet_ReportLog_bdk_memory(void* a, const char* fmt, ...);  // 1412586e0
-extern "C" bool bnet_Logger_GoesToReport(int a1, unsigned int a2);  // 14128c1a0
+extern "C" bool bnet_Logger_GoesToReport(int level, unsigned int a2);  // 14128c1a0
 extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
-extern "C" bool bnet_Logger_IsMuted(unsigned int a1, int a2);  // 14128c360
+extern "C" bool bnet_Logger_IsMuted(unsigned int a1, int level);  // 14128c360
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 extern "C" void bnet_FindChar(char* a, char* b, char* c);  // 14128ee70
 extern "C" void bnet_StrStr();  // 14128eea0
-extern "C" void FixedString_Append_d4ab0(char* a1, const char* a2, unsigned long long a3);  // 1413d4ab0
-extern "C" __int64 FixedString_ctor_d7180(__int64 a1, char* a2, ...);  // 1413d7180
-extern "C" void* FixedString_Replace(char* a1, size_t a2, char a3, size_t a4);  // 1413d7230
+extern "C" void FixedString_Append_d4ab0(char* self, const char* text, unsigned long long length);  // 1413d4ab0
+extern "C" __int64 FixedString_ctor_d7180(__int64 self, char* format, ...);  // 1413d7180
+extern "C" void* FixedString_Replace(char* self, size_t position, char character, size_t count);  // 1413d7230
 
 extern "C" unsigned int DAT_1420d5020;
 extern "C" unsigned int DAT_1420d5024;

@@ -86,7 +86,7 @@ extern "C" char* sub_1406e2990(void*);
 extern "C" void dtor_14019ae20(void*);
 extern "C" __declspec(dllimport) void InitializeCriticalSection(void*);
 extern "C" void dtor_1405f22c0(void*);
-extern "C" void Actor_ConstructorInitialize(void* self, unsigned char a2);  // 1406af650
+extern "C" void Actor_ConstructorInitialize(void* self, unsigned char registerActor);  // 1406af650
 extern "C" char vtbl_14191b548[], vtbl_14191be90[], vtbl_14191bea8[], vtbl_14191bec0[], vtbl_14191bf60[],
     vtbl_14191bfc8[], vtbl_14191c018[], vtbl_14191c0d0[], vtbl_14191c0e8[], vtbl_14191c100[];
 extern "C" char vtbl_1417e9940[], vtbl_14185e6d0[];

@@ -20,9 +20,9 @@ struct Guard {
 };
 }
 extern "C" void* bnet_std_Functional_ctor_cd410(void* g, void* p, void* a, void* b);  // 1412cd410
-extern "C" void* sub_1412ce720(Struct_1412ce720_self* self, void* out, void* a3, void* a4) {
+extern "C" void* sub_1412ce720(Struct_1412ce720_self* self, void* out, void* buffer /* src: GUESS (medium) */, void* room /* src: GUESS (medium) */) {
     Guard g;
-    long long* r = (long long*)bnet_std_Functional_ctor_cd410(&g, &self->unk08, a3, a4);
+    long long* r = (long long*)bnet_std_Functional_ctor_cd410(&g, &self->unk08, buffer, room);
     ((long long*)out)[0] = r[0];
     ((long long*)out)[1] = r[1];
     r[0] = 0;

@@ -59,11 +59,11 @@ static_assert(sizeof(Struct_141379bd0_v14) == 0x4D1, "Struct_141379bd0_v14 layou
 
 extern "C" void FixedString_Append_8baf0(char* self, const void* src, unsigned long long n);  // 14128baf0
 extern "C" void* bnet_DeleteObject_09e30(void* p);  // 141309e30
-extern "C" void FixedString_Append_28a50(char* a1, const char* a2);  // 141328a50
+extern "C" void FixedString_Append_28a50(char* self, const char* text);  // 141328a50
 extern "C" void bnet_ResultFromHttpStatus_Thunk(__int64 aw1, __int64 aw2, __int64 aw3);  // 14133f8a0
-extern "C" void std_vector_ctor_767a0(uint64_t* a1, unsigned char* a2, unsigned char* a3);  // 1413767a0
+extern "C" void std_vector_ctor_767a0(uint64_t* self, unsigned char* first, unsigned char* last);  // 1413767a0
 extern "C" char* json_Unescape_768e0(char* a1, char* a2, __int64 aw3, __int64 aw4);  // 1413768e0
-extern "C" char* bnet_HttpResponseInfo_ctor(char* a1, char* a2);  // 141378cc0
+extern "C" char* bnet_HttpResponseInfo_ctor(char* self, char* other);  // 141378cc0
 extern "C" long long* bnet_HttpResponse_GetErrorMessage(char* self, long long* out);  // 1413e07b0
 extern "C" unsigned char bnet_HttpResponse_HasError(char* a);  // 1413e0e90
 
@@ -93,12 +93,13 @@ struct EntryPair {
 };
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void** sub_141379bd0(void** a1, void** out /* src: GUESS (medium) */, Struct_141379bd0_a3* object /* src: GUESS (low) */) {
     long long tmp_out = (long long)out;
     uint32_t unk10 = object->code;
     uint32_t unk0C = object->status;
 
-    const char* v8 = (*(const char* (**)(void**, uint32_t, uint32_t))(*(char**)a1 + 0x28))(a1, unk0C, unk10);
+    const char* text = (*(const char* (**)(void**, uint32_t, uint32_t))(*(char**)a1 + 0x28))(a1, unk0C, unk10);
     long long* errorMessage = bnet_HttpResponse_GetErrorMessage((char*)object, &tmp_out);
 
     char buffer[0x210];
@@ -115,7 +116,7 @@ extern "C" void** sub_141379bd0(void** a1, void** out /* src: GUESS (medium) */,
 
     entry.s2_len = 0;
     entry.s2_buf[0] = 0;
-    FixedString_Append_28a50((char*)&entry.s2_ptr, v8);
+    FixedString_Append_28a50((char*)&entry.s2_ptr, text);
 
     Struct_141379bd0_obj* obj = (Struct_141379bd0_obj*)a1[0x43fa];
     bnet_HttpResponseInfo_ctor((char*)&obj->unkA0, (char*)&entry);

@@ -294,17 +294,17 @@ __forceinline HkArr* newEmpty(int cap) {
 
 }  // namespace
 
-extern "C" int sub_140ad03a0(hkbBehaviorGraph* a1, hkbStateMachine* a2, char* a3, int a4, int a5, Struct_140ad03a0_a6* a6, char* a7, char* a8) {
+extern "C" int sub_140ad03a0(hkbBehaviorGraph* a1, hkbStateMachine* a2, char* a3, int a4, int a5, Struct_140ad03a0_a6* a6, char* a7, char* table /* src: GUESS (medium) */) {
     int result = -1;
     if (hkMapBase_findKey(a6, a2) <= a6->unk0C) {
-        unsigned long long r = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(a8, (unsigned long long)a2, 0xFFFFFFFFFFFFFFFFull);
+        unsigned long long r = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(table, (unsigned long long)a2, 0xFFFFFFFFFFFFFFFFull);
         result = r;
         if ((int)r >= 0 && a4 != -1) {
             Struct_140ad03a0_rec* rec = (Struct_140ad03a0_rec*)&((Struct_140ad03a0_a0_el*)(((Struct_140ad03a0_unk00*)a1->globalTransitionData.unk00)->unk10))[(long long)a4];
             if (!rec->unk20) rec->unk20 = makeSlotTable((char*)rec);
             ((int*)((HkArr*)rec->unk20)->data)[a5] = r;
         }
-        hkMapBase_insert_a6a60(a8, hkContainerHeapAllocator_s_alloc, (unsigned long long)a2, (long long)result);
+        hkMapBase_insert_a6a60(table, hkContainerHeapAllocator_s_alloc, (unsigned long long)a2, (long long)result);
         return result;
     }
 
@@ -498,7 +498,7 @@ extern "C" int sub_140ad03a0(hkbBehaviorGraph* a1, hkbStateMachine* a2, char* a3
         }
     }
     for (int k = 0; k < count; ++k) {
-        int r = sub_140ad03a0(a1, (hkbStateMachine*)(((Struct_140ad03a0_data_el_b*)kids.data)[(long long)k].unk00), a3, a4, isGen ? k : a5, a6, a7, a8);
+        int r = sub_140ad03a0(a1, (hkbStateMachine*)(((Struct_140ad03a0_data_el_b*)kids.data)[(long long)k].unk00), a3, a4, isGen ? k : a5, a6, a7, table);
         if (result == -1) result = r;
     }
     if (kids.initData == kids.data) kids.size = 0;
@@ -514,6 +514,6 @@ extern "C" int sub_140ad03a0(hkbBehaviorGraph* a1, hkbStateMachine* a2, char* a3
     }
     kids.size = 0;
     if (kids.cap >= 0) bufFree(kids.data, (kids.cap & 0x3fffffff) << 4);
-    hkMapBase_insert_a6a60(a8, hkContainerHeapAllocator_s_alloc, (unsigned long long)a2, (long long)result);
+    hkMapBase_insert_a6a60(table, hkContainerHeapAllocator_s_alloc, (unsigned long long)a2, (long long)result);
     return result;
 }

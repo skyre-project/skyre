@@ -9,7 +9,7 @@ extern "C" void* DAT_143356368;
 extern "C" void* bnet_AnonymousLoginOperation_ctor(void*, void*, long long, long long, long long, long long);  // 1413b04f0
 extern "C" void* bnet_DeleteObject_1d470(void* p);  // 14131d470
 
-extern "C" void* sub_14131bb40(void** a1, long long* a2, long long* a3, long long* a4, long long a5, long long a6) {
+extern "C" void* sub_14131bb40(void** a1, long long* a2, long long* a3, long long* a4, long long list /* src: GUESS (medium) */, long long callback /* src: GUESS (medium) */) {
     void* memory = ((void* (*)(unsigned))g_bnet_ModDetails_dtor_pItem)(0x1b8);
     long long controlBlock = a2[1];
     long long p = *a4;
@@ -27,7 +27,7 @@ extern "C" void* sub_14131bb40(void** a1, long long* a2, long long* a3, long lon
     long long service = *a3;
     pair.lo = a2[0];
     pair.hi = controlBlock;
-    a1[0] = bnet_AnonymousLoginOperation_ctor(memory, &pair, service, ownerBase, a5, a6);
+    a1[0] = bnet_AnonymousLoginOperation_ctor(memory, &pair, service, ownerBase, list, callback);
     a1[1] = (void*)bnet_DeleteObject_1d470;
     return a1;
 }

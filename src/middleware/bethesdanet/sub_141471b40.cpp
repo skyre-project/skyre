@@ -32,16 +32,16 @@ extern "C" int DAT_1420d5040;
 extern "C" void std_vector_bnet_Legal_Document_reserve(long long* a1, unsigned long long a2);  // 141472650
 extern "C" int bnet_JsonNode_ReadStringView(void* a, const char* key, void* out);  // 1413e71d0
 extern "C" int ReadJsonUnsigned(void* a, const char* key, unsigned* out);  // 1413e7210
-extern "C" unsigned char ReadJsonList_e9750(void* ctx, const char* key, void* fn, void* out, unsigned char a5, unsigned char a6);  // 1413e9750
+extern "C" unsigned char ReadJsonList_e9750(void* ctx, const char* key, void* fn, void* out, unsigned char optional, unsigned char nullable);  // 1413e9750
 extern "C" void bnet_Legal_ConvertLanguage(void* a1, int* a2, unsigned long long* a3, char* a4);  // 1414719d0
-extern "C" void UnescapeJsonText_bf730(void* a1, void* a2);  // 1413bf730
-extern "C" void UnescapeJsonText_eff90(void* a1, void* a2);  // 1413eff90
-extern "C" void bnet_UnescapeJsonText_7f030(void* a1, void* a2);  // 14137f030
+extern "C" void UnescapeJsonText_bf730(void* json, void* out);  // 1413bf730
+extern "C" void UnescapeJsonText_eff90(void* json, void* out);  // 1413eff90
+extern "C" void bnet_UnescapeJsonText_7f030(void* json, void* target);  // 14137f030
 extern "C" void* bnet_FixedVector_unsigned_int_FixedVector_Move(void* dst, void* src);  // 1413fa3f0
-extern "C" void* bnet_FixedString_ctor_71ea0(void* a1, void* a2);  // 141371ea0
+extern "C" void* bnet_FixedString_ctor_71ea0(void* self, void* other);  // 141371ea0
 extern "C" long long FixedString_FixedString_Move_7c310(void* a1, void* a2);  // 14137c310
 extern "C" void* FixedString_FixedString_Move_0c6e0(void* dst, void* src);  // 14130c6e0
-extern "C" void bnet_FixedVector_bnet_Legal_Document_5_push_back(long long* a1, void* a2);  // 141472400
+extern "C" void bnet_FixedVector_bnet_Legal_Document_5_push_back(long long* vec, void* a2);  // 141472400
 extern "C" void bnet_FixedVector_bnet_OwnedPointer_Destroy(void* p);  // 141432350
 extern "C" void DeleteFixedVector_31350(void* self);  // 141431350
 extern "C" unsigned long long bnet_StringLength(const char* s);  // 14128eb90
@@ -87,20 +87,21 @@ __forceinline void Fail(long long* a3, char* a4, const char* msg, const char* lo
 }
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long** sub_141471b40(long long** a1, long long* nodes /* src: GUESS (medium) */, long long* out /* src: GUESS (medium) */, char* a4) {
     unsigned long long v24 = 0;  // 8-byte frame slot (retail reuses a1's spill slot)
-    long long* v8 = (long long*)g_bnet_ModDetails_dtor_pItem(0x2E88);
-    v8[0] = 0;
-    v8[1] = 0;
-    v8[2] = 0;
-    v8[3] = 0;
+    long long* vec = (long long*)g_bnet_ModDetails_dtor_pItem(0x2E88);
+    vec[0] = 0;
+    vec[1] = 0;
+    vec[2] = 0;
+    vec[3] = 0;
     unsigned long long freeCapacity;
-    if (v8[0] == v8[1])
+    if (vec[0] == vec[1])
         freeCapacity = 5;
     else
-        freeCapacity = (long long)(0 - (unsigned long long)v8[0]) / 0x948;
+        freeCapacity = (long long)(0 - (unsigned long long)vec[0]) / 0x948;
     if ((unsigned long long)nodes[3] > freeCapacity)
-        std_vector_bnet_Legal_Document_reserve(v8, nodes[3]);
+        std_vector_bnet_Legal_Document_reserve(vec, nodes[3]);
     long long* cursor = (long long*)nodes[0];
     long long* nodesEnd;
     if (nodes[0] == nodes[1]) {
@@ -115,7 +116,7 @@ extern "C" long long** sub_141471b40(long long** a1, long long* nodes /* src: GU
             *out = 0x1000000010000LL;
             *a1 = nullptr;
             a1[1] = nullptr;
-            DeleteFixedVector_31350(v8);
+            DeleteFixedVector_31350(vec);
             return a1;
         }
         unsigned long long v27[2] = {0, 0};
@@ -125,7 +126,7 @@ extern "C" long long** sub_141471b40(long long** a1, long long* nodes /* src: GU
             Fail(out, a4, "\"doctype\" not found in Json", "JSON response error in CreateLegalDocs: \"doctype\" not found");
             *a1 = nullptr;
             a1[1] = nullptr;
-            DeleteFixedVector_31350(v8);
+            DeleteFixedVector_31350(vec);
             return a1;
         }
         unsigned long long fullName[2] = {0, 0};
@@ -133,14 +134,14 @@ extern "C" long long** sub_141471b40(long long** a1, long long* nodes /* src: GU
             Fail(out, a4, "\"full_name\" not found in Json", "JSON response error in CreateLegalDocs: \"full_name\" not found");
             *a1 = nullptr;
             a1[1] = nullptr;
-            DeleteFixedVector_31350(v8);
+            DeleteFixedVector_31350(vec);
             return a1;
         }
         if (ReadJsonUnsigned(documentNode, "id", (unsigned*)&v24)) {
             Fail(out, a4, "\"id\" not found in Json", "JSON response error in CreateLegalDocs: \"id\" not found");
             *a1 = nullptr;
             a1[1] = nullptr;
-            DeleteFixedVector_31350(v8);
+            DeleteFixedVector_31350(vec);
             return a1;
         }
         struct alignas(16) Ctx {
@@ -169,7 +170,7 @@ extern "C" long long** sub_141471b40(long long** a1, long long* nodes /* src: GU
                 v32.q = 0;
                 v32.r = 0;
             }
-            DeleteFixedVector_31350(v8);
+            DeleteFixedVector_31350(vec);
             return a1;
         }
         SName sName = {0, 0, 0, 0, {0}};
@@ -191,7 +192,7 @@ extern "C" long long** sub_141471b40(long long** a1, long long* nodes /* src: GU
         ((Struct_141471b40_R*)R)->unk930 = 0;
         ((Struct_141471b40_R*)R)->unk938 = 0;
         ((Struct_141471b40_R*)R)->unk940 = 0;
-        bnet_FixedVector_bnet_Legal_Document_5_push_back(v8, R);
+        bnet_FixedVector_bnet_Legal_Document_5_push_back(vec, R);
         bnet_FixedVector_bnet_OwnedPointer_Destroy(R);
         if (sUrl.w0) {
             FreeHook(sUrl.w0);
@@ -216,7 +217,7 @@ extern "C" long long** sub_141471b40(long long** a1, long long* nodes /* src: GU
             FreeHook(v32.p);
         ++cursor;
     }
-    *a1 = v8;
+    *a1 = vec;
     a1[1] = (long long*)DeleteFixedVector_31350;
     return a1;
 }

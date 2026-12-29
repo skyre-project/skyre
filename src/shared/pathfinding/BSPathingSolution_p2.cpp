@@ -55,7 +55,7 @@ extern "C" float DAT_14331c458[3];
 extern "C" float DAT_1417ed6a8;
 extern "C" float DAT_141b5be28;
 extern "C" float DAT_141b5be80;
-extern "C" void BSPathingSpline_SetKeys(void* out, void* p0, void* p1, void* p2, void* p3);  // 140190410
+extern "C" void BSPathingSpline_SetKeys(void* out, void* startPoint, void* endPoint, void* startTangent, void* endTangent);  // 140190410
 extern "C" float PathCurve_GetSegmentLength(void* seg, float t, float one, int n);  // 1411b5560
 extern "C" bool sub_1411b52c0(Seg* seg, float t, float len, bool flag, float* outT, int* outPt, float tol);
 // Opaque_1411d8080_vertices: an object the code only passes on; src: SHAPE (class not known)
@@ -93,12 +93,12 @@ typedef ScrapArr ScrapArray;
 extern "C" bool BSScrapArrayAllocator_Allocate(ScrapArr* a, int count, int elemSize);  // 140ce1010
 extern "C" bool BSScrapArrayAllocator_Reallocate(ScrapArr* a, unsigned minCap, unsigned n1, unsigned gap, unsigned n2, unsigned elemSize);  // 140ce10a0
 extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0
-extern "C" bool BSTArray_SetCount_dcf10(char* a1, unsigned a2);  // 1411dcf10
-extern "C" bool BSTSmallArray_SetSize_dd000(char* a1, unsigned a2);  // 1411dd000
-extern "C" char BSVirtualPathingNode_Read(char* a1, PathingStreamLoadGame* a2);  // 1412039f0
+extern "C" bool BSTArray_SetCount_dcf10(char* self, unsigned want);  // 1411dcf10
+extern "C" bool BSTSmallArray_SetSize_dd000(char* arr, unsigned newCount);  // 1411dd000
+extern "C" char BSVirtualPathingNode_Read(char* self, PathingStreamLoadGame* a2);  // 1412039f0
 extern "C" void* BSPathingNode_ctor(void* self);  // 141203c50
 extern "C" void BSPathingNode_dtor(char* self);  // 141203e30
-extern "C" void BSPathingNode_Read(char* a1, PathingStreamLoadGame* a2);  // 141203e70
+extern "C" void BSPathingNode_Read(char* self, PathingStreamLoadGame* arStream);  // 141203e70
 // 141203e70
 namespace {
 
@@ -301,7 +301,7 @@ struct NiPoint3;
 // Opaque_1411d8c20_outPtr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1411d8c20_outPtr;
 extern "C" bool BSPathingSolution_ComputeLocationFromParameter(void* self, float f, void* out);  // 1411d8b00
-extern "C" unsigned int BSPathingSolution_FindPointOnPathImpl_dae00(MovementAgentPathFollowerStandard* self, void* pp, float f2, float f3, bool b, void* a5, NiPoint3* a6, float a7);  // 1411dae00
+extern "C" unsigned int BSPathingSolution_FindPointOnPathImpl_dae00(MovementAgentPathFollowerStandard* self, void* pp, float f2, float f3, bool b, void* outParam, NiPoint3* outPos, float a7);  // 1411dae00
 namespace {
 // Struct_p_p_4: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_p_p_4 {
@@ -345,7 +345,7 @@ struct Struct_1411d9b70_self {
 };
 static_assert(sizeof(Struct_1411d9b70_self) == 0x88, "Struct_1411d9b70_self layout");
 }
-extern "C" unsigned int* BSPathingLocation_ctor_b6950(void* param_1, void* param_2, void* param_3, long long param_4);  // 1411b6950
+extern "C" unsigned int* BSPathingLocation_ctor_b6950(void* self, void* point, void* param_3, long long param_4);  // 1411b6950
 extern "C" void BSPathingLocation_dtor_b6ab0(void* p);  // 1411b6ab0
 extern "C" void* BSPathingLocation_assign(void* self, const void* src);  // 1411b6ae0
 // 1411b6ae0
@@ -594,7 +594,7 @@ bool BSPathingSolution::ComputeLocationFromParameter(float afCurrentSplineParame
 
 // sub_1411d8c20  name: BSPathingSolution::FindPointOnPath  // src: FO4_PDB (BSPathingSolution::FindPointOnPath, grow rv6 G1)
 // sub_1411d8c20: if this->[0xa0] is nonzero, fill a local via sub_1411d8b00 and forward to sub_1411dae00.
-int BSPathingSolution::FindPointOnPath(float sampleParam /* src: GUESS (medium) */, float f3 /* src: GUESS (low) */, bool b /* src: GUESS (low) */, long long a5 /* src: GUESS (low) */, long long a6 /* src: GUESS (low) */, float a7 /* src: GUESS (low) */) {
+int BSPathingSolution::FindPointOnPath(float sampleParam /* src: GUESS (medium) */, float f3 /* src: GUESS (low) */, bool b /* src: GUESS (low) */, long long outParam /* src: GUESS (low) */, long long outPos /* src: GUESS (low) */, float one /* src: GUESS (low) */) {
     SKD_FN(1411d8c20);
     MovementAgentPathFollowerStandard* self /* src: GUESS (high) */ = (MovementAgentPathFollowerStandard*)this;
     // 0xa0 sits inside the header's _pad_48 range, so it is read as a raw int.
@@ -612,7 +612,7 @@ int BSPathingSolution::FindPointOnPath(float sampleParam /* src: GUESS (medium) 
     outFlags = 0;
     BSPathingSolution_ComputeLocationFromParameter(self, sampleParam, &outHandle);
     Opaque_1411d8c20_outPtr* outPtr /* src: GUESS (low) */ = (Opaque_1411d8c20_outPtr*)&outHandle;
-    return BSPathingSolution_FindPointOnPathImpl_dae00(self, &outPtr, sampleParam, f3, b, (void*)a5, (NiPoint3*)a6, a7);
+    return BSPathingSolution_FindPointOnPathImpl_dae00(self, &outPtr, sampleParam, f3, b, (void*)outParam, (NiPoint3*)outPos, one);
 }
 
 // sub_1411d9b70  name: BSPathingSolution::FindPointOnVirtualPath  // src: FO4_PDB (order: between 1411d9970 and 1411da000; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 925, here 969)

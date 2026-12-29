@@ -32,7 +32,7 @@ struct Struct_140e7ec50_a1 {
 static_assert(sizeof(Struct_140e7ec50_a1) == 0x70, "Struct_140e7ec50_a1 layout");
 }
 
-extern "C" void* GArrayPagedBase_allocatePage_813c0(unsigned long long* a1, unsigned long long a2);  // 140e813c0
+extern "C" void* GArrayPagedBase_allocatePage_813c0(unsigned long long* self, unsigned long long a2);  // 140e813c0
 
 extern "C" void sub_140e7ec50(Struct_140e7ec50_a1* a1, int16_t a2, int16_t a3) {
     uint64_t lastPathIdx = a1->unk50 - 1;

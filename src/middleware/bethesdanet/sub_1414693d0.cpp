@@ -6,12 +6,12 @@
 
 extern "C" void BSRandomMT_NextWord_AtOffset_0xb964(char* a);  // 1412fc5e0
 extern "C" unsigned long long bnet_GetGlobalContext();  // 1412fc5f0
-extern "C" void FixedString_Append_e00b0(unsigned long long* a1, const char* a2, unsigned long long a3);  // 1413e00b0
-extern "C" char EncodeBase64_078b0(void* a1, const char* a2, unsigned long long* a3);  // 1414078b0
-extern "C" long long* bnet_HttpText_AppendHeader(long long* a1, long long* a2, long long* a3);  // 141463b40
-extern "C" void FixedString_Append_63e90(unsigned long long* a1, const char* a2, unsigned long long a3);  // 141463e90
-extern "C" unsigned long long bnet_StringLength(const char* a1);  // 14128eb90
-extern "C" void GetScheme_dc180(void* a1, const void* a2);  // 1413dc180
+extern "C" void FixedString_Append_e00b0(unsigned long long* self, const char* text, unsigned long long length);  // 1413e00b0
+extern "C" char EncodeBase64_078b0(void* bytes, const char* size, unsigned long long* text);  // 1414078b0
+extern "C" long long* bnet_HttpText_AppendHeader(long long* a1, long long* headerName, long long* headerValue);  // 141463b40
+extern "C" void FixedString_Append_63e90(unsigned long long* self, const char* text, unsigned long long length);  // 141463e90
+extern "C" unsigned long long bnet_StringLength(const char* str);  // 14128eb90
+extern "C" void GetScheme_dc180(void* result, const void* address);  // 1413dc180
 
 extern "C" unsigned long long DAT_1420d6380;
 extern "C" unsigned long long DAT_143356368;
@@ -107,7 +107,7 @@ extern "C" void* sub_1414693d0(
     const StringView* a2,
     const StringView* a3,
     const HeaderList* a4,
-    unsigned long long* a5) {
+    unsigned long long* text /* src: GUESS (medium) */) {
     const StringView* hostView = a2;
     StringView tmpView = *a2;
     StringView parsedView;
@@ -130,16 +130,16 @@ extern "C" void* sub_1414693d0(
         keyBuf.dwords[i] = rng(*reinterpret_cast<char**>(ctx + 0x1A70));
     }
 
-    EncodeBase64_078b0(&keyBuf, reinterpret_cast<const char*>(0x10), a5);
+    EncodeBase64_078b0(&keyBuf, reinterpret_cast<const char*>(0x10), text);
 
     Str850 finalReq;
     {
         Str600 wsKey;
-        const char* a5_str = reinterpret_cast<const char*>(a5[0]);
-        if (a5[2] == a5[0]) {
-            a5_str = reinterpret_cast<const char*>(a5 + 4);
+        const char* a5_str = reinterpret_cast<const char*>(text[0]);
+        if (text[2] == text[0]) {
+            a5_str = reinterpret_cast<const char*>(text + 4);
         }
-        FixedString_Append_63e90(reinterpret_cast<unsigned long long*>(&wsKey), a5_str, a5[3]);
+        FixedString_Append_63e90(reinterpret_cast<unsigned long long*>(&wsKey), a5_str, text[3]);
 
         const char* pathData = a3->data;
         unsigned long long pathLen = a3->size;

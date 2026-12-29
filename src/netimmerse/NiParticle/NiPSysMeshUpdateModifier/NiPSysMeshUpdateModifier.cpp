@@ -83,7 +83,7 @@ extern "C" void NiCloningProcess_TableType_NiObject_NiObject_dtor(char* self) no
 extern "C" void BSTArrayBase_ClearAndDeallocate(char* self);  // 14020aea0
 extern "C" NiAVObject* NiObject_Clone_dc920(void* self, void* x);  // 140edc920
 extern "C" __int64 NiTimeController_StartAnimations_f8400(void* self, float f);  // 140ef8400
-extern "C" volatile long** NiTArray_NiPointer_NiTNewInterface_RemoveEnd(char* a1, volatile long** a2);  // 140fa24e0
+extern "C" volatile long** NiTArray_NiPointer_NiTNewInterface_RemoveEnd(char* refStack, volatile long** outRef);  // 140fa24e0
 namespace {
 
 struct RefObj {

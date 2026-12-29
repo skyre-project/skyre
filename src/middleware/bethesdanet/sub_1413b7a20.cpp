@@ -2,7 +2,7 @@
 // sub_1413b7a20: move-construct a pointer-holder from *a2 (nulls source), set vtable at +8, return dst.
 #include <windows.h>
 extern "C" void bnet_DeleteObject_09e30();  // a code address (was DAT_141309e30, a zero data stub)
-extern "C" void** sub_1413b7a20(void** a1, void** a2);
+extern "C" void** sub_1413b7a20(void** self, void** a2);
 extern "C" void** sub_1413b7a20(void** self, void** a2) {
     try {
         void* v = *a2;

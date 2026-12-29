@@ -30,22 +30,22 @@ struct Ctx {
 extern "C" void UnescapeJsonText_bf730(char* a1, Buf* a2, __int64 aw3, __int64 aw4);  // 1413bf730
 extern "C" int FindJsonMemberDefault(char* a, char* b, char* c);  // 1413e6bd0
 extern "C" int bnet_JsonNode_ReadStringView(void* a, void* b, unsigned long long* out);  // 1413e71d0
-extern "C" void UnescapeJsonText_f07a0(Src* a1, long long* a2, long long a3, long long a4);  // 1413f07a0
-extern "C" char ReadJsonString_066f0(const char** a1, char* a2, void* a3, bool a4, bool a5);  // 1414066f0
+extern "C" void UnescapeJsonText_f07a0(Src* a1, long long* textOut, long long a3, long long a4);  // 1413f07a0
+extern "C" char ReadJsonString_066f0(const char** context, char* name, void* out, bool optional, bool nullable);  // 1414066f0
 extern "C" void UnescapeJsonText_39170(const char** a1, void* a2, __int64 aw3, __int64 aw4);  // 141439170
-extern "C" char ReadJsonBool(void** a1, const char* a2, char* a3, char a4, char a5);  // 141447b10
-extern "C" char ReadJsonUInt64(void** a1, char* a2, unsigned long long* a3, char a4, char a5);  // 141448b90
-extern "C" bool bnet_Json_ReadArray_493f0(char** a1, char* a2, void (*a3)(uint64_t, Elem910*, char*, char*), OutVector* a4, bool a5, bool a6);  // 1414493f0
-extern "C" void ConvertAssociatedMedia(const char* a1, long long* a2, char* a3, const char* a4);  // 14144b0f0
-extern "C" void ConvertCategory_4b270(const char* a1, long long* a2, char* a3, const char* a4);  // 14144b270
-extern "C" long long bnet_Catalog_ConvertPriceArrayBase(const char* a1, void* a2, const char* a3, const char* a4);  // 14144bc30
-extern "C" void bnet_Catalog_ConvertVelocityLimitData(const char* a1, uintptr_t a2, uint64_t* a3, char* a4);  // 14144bc80
-extern "C" bool bnet_Json_ReadArray_4d6c0(char** a1, const char* a2, void (*a3)(uint64_t, uint64_t, char*, char*), uint64_t* a4, bool a5, bool a6);  // 14144d6c0
-extern "C" bool bnet_Json_ReadArray_4d9a0(char** a1, char* a2, void (*a3)(unsigned long long, __int64, char*, char*), __int64* a4, bool a5, bool a6);  // 14144d9a0
-extern "C" unsigned char ReadJsonEnum_4e850(char* a1, const char* a2, long long (*a3)(char*, char*), int* a4, unsigned char a5);  // 14144e850
-extern "C" char ReadJsonMember(const char** a1, char* a2, void* a3, char a4, char a5);  // 14144ee00
-extern "C" char ReadJsonString_4efe0(const char** a1, char* a2, void* a3, char a4, char a5);  // 14144efe0
-extern "C" void sub_1414552a0(const char* a1, void* a2, char* a3, const char* a4, int a5);
+extern "C" char ReadJsonBool(void** context, const char* name, char* out, char optional, char nullable);  // 141447b10
+extern "C" char ReadJsonUInt64(void** context, char* name, unsigned long long* out, char optional, char nullable);  // 141448b90
+extern "C" bool bnet_Json_ReadArray_493f0(char** a1, char* path, void (*a3)(uint64_t, Elem910*, char*, char*), OutVector* allocator, bool a5, bool a6);  // 1414493f0
+extern "C" void ConvertAssociatedMedia(const char* json, long long* media, char* error, const char* request);  // 14144b0f0
+extern "C" void ConvertCategory_4b270(const char* json, long long* category, char* error, const char* request);  // 14144b270
+extern "C" long long bnet_Catalog_ConvertPriceArrayBase(const char* a1, void* priceList, const char* a3, const char* a4);  // 14144bc30
+extern "C" void bnet_Catalog_ConvertVelocityLimitData(const char* a1, uintptr_t a2, uint64_t* a3, char* buf);  // 14144bc80
+extern "C" bool bnet_Json_ReadArray_4d6c0(char** a1, const char* path, void (*a3)(uint64_t, uint64_t, char*, char*), uint64_t* allocator, bool a5, bool a6);  // 14144d6c0
+extern "C" bool bnet_Json_ReadArray_4d9a0(char** a1, char* path, void (*a3)(unsigned long long, __int64, char*, char*), __int64* buffer, bool a5, bool a6);  // 14144d9a0
+extern "C" unsigned char ReadJsonEnum_4e850(char* context, const char* name, long long (*convert)(char*, char*), int* out, unsigned char optional);  // 14144e850
+extern "C" char ReadJsonMember(const char** context, char* name, void* out, char optional, char nullable);  // 14144ee00
+extern "C" char ReadJsonString_4efe0(const char** context, char* name, void* out, char optional, char nullable);  // 14144efe0
+extern "C" void sub_1414552a0(const char* object, void* out, char* error, const char* a4, int a5);
 extern "C" void* bnet_Catalog_ParseItemStatus(char* a1, const char* a2);  // 1414776f0
 extern "C" void bnet_Catalog_ConvertItem(void* a1, char* a2, void* a3, void* a4);  // 1414786a0
 

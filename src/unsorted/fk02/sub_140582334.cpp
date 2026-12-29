@@ -2,7 +2,7 @@
 // sub_140582334 — adjustor{0x30} thunk to sub_140582410 (scalar deleting destructor)
 #include "types/MarketplaceMenu.h"
 
-extern "C" MarketplaceMenu* MarketplaceMenu_dtor_82410(void* a1, char a2);  // 140582410
+extern "C" MarketplaceMenu* MarketplaceMenu_dtor_82410(void* self, char flags);  // 140582410
 
 extern "C" MarketplaceMenu* sub_140582334(void* subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
     return MarketplaceMenu_dtor_82410((char*)subobject - 0x30, deleteFlags);

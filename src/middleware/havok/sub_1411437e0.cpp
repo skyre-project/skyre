@@ -175,10 +175,10 @@ extern "C" Alloc140aa66b0 DAT_1420bce08;
 extern "C" void hkMapBase_dtor(void* self);  // 140aa6510
 extern "C" void hkMapBase_clearAndDeallocate_a66b0(unsigned long long* arr, Alloc140aa66b0* alloc);
 extern "C" uint64_t hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(Map* m, uint64_t key, uint64_t defVal);  // 140aa6960
-extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* p2, unsigned long long key, unsigned long long val);  // 140aa6a60
+extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* alloc, unsigned long long key, unsigned long long val);  // 140aa6a60
 extern "C" int hkMapBase_unsigned_long_long_unsigned_long_long_remove_ByKey(char* self, void* key);  // 140aa6bb0
 extern "C" void hkgpMesh_invalidateConvexHull(void* self);  // 141143b40
-extern "C" void* hkGeometryProcessing_PoolAllocator_allocateNewPool_52520(void** a1);  // 141152520
+extern "C" void* hkGeometryProcessing_PoolAllocator_allocateNewPool_52520(void** self);  // 141152520
 
 extern "C" void sub_1411437e0(Struct_141140bb0* a1, Struct_141140bb0* a2) {
     Struct_1411437e0_v2* v2 = (Struct_1411437e0_v2*)a2->unk18;

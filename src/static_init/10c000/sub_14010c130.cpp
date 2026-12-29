@@ -9,8 +9,8 @@ extern "C" int DAT_14369ac98;
 
 extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 
-extern "C" void* sub_14010c130(unsigned long long a1) {
+extern "C" void* sub_14010c130(unsigned long long size /* src: GUESS (medium) */) {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned((char*)&MemoryManager_Instance_cbuffer, a1, 0, false);
+    return MemoryManager_Allocate_size_align_aligned((char*)&MemoryManager_Instance_cbuffer, size, 0, false);
 }

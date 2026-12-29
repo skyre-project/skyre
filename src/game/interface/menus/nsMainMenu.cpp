@@ -21,7 +21,7 @@ struct Opaque_14095ea10_unused2;
 extern "C" int crt_memmove_s_0c1d0(void* dest, unsigned long long destSize, const void* src, unsigned long long count);
 extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstSize, const void* src, unsigned long long count);
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);
-extern "C" void* BSString_Append_bacf0(void* p1, const char* p2);
+extern "C" void* BSString_Append_bacf0(void* self, const char* src);
 extern "C" bool BSSoundHandle_Play(void* self);
 extern "C" unsigned long long BSAudioManager_GetSingleton_ca610();
 extern "C" char* BSResource_PrepareName(void* dst, unsigned long long size, const char* a, const void* b);

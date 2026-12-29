@@ -9,8 +9,8 @@
 struct Opaque_14063e1e0_entry;
 
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
-extern "C" unsigned long long BSTArray_PushBack_3ce90(void* a1, void* a2);  // 14063ce90
-extern "C" void BSTArrayBase_RemoveRange_3e180(void* a1, int a2, unsigned int a3);  // 14063e180
+extern "C" unsigned long long BSTArray_PushBack_3ce90(void* array, void* value);  // 14063ce90
+extern "C" void BSTArrayBase_RemoveRange_3e180(void* self, int a2, unsigned int count);  // 14063e180
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 
 namespace {

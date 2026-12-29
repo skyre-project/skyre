@@ -4,9 +4,9 @@
 #include "skd_ints.h"
 #include "types/Struct_140a6aac0.h"
 extern "C" long long* BSPlatform_InitContentCatalog(void* a1);  // 140a6a810
-extern "C" long long sub_140a6aac0(void* a1, void* a2, unsigned char a3, unsigned char a4, bool a5);
-extern "C" void sub_140a6ae80(void* a1, void* a2);
-extern "C" long long RefreshActivePlugins(void* a1);  // 140a6a940
+extern "C" long long sub_140a6aac0(void* self, void* keyInfo, unsigned char rebuildList, unsigned char forceFlag, bool markActive);
+extern "C" void sub_140a6ae80(void* a1, void* args);
+extern "C" long long RefreshActivePlugins(void* owner);  // 140a6a940
 
 extern "C" long long sub_140a68250(Struct_140a6aac0* self /* src: GUESS (medium) */, clib::BSTArray<void>* items /* src: GUESS (low) */, clib::BSTArray<void>* others /* src: GUESS (low) */) {
     u64 otherIdx;  // src: GUESS (low)

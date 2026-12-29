@@ -4,7 +4,7 @@
 #include <string.h>
 #include "global_names.h"  // global names
 
-extern "C" int InflateOutputBuffer_Grow(void* a1, void* a2, int a3);  // 14057b180
+extern "C" int InflateOutputBuffer_Grow(void* self, void* writePos, int need);  // 14057b180
 extern "C" long long ReadHuffmanSymbol(void* a1, void* a2);  // 14057b270
 
 extern "C" int DAT_1420b3b78[];

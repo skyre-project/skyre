@@ -65,11 +65,11 @@ extern "C" unsigned int hkMapBase_getSizeInBytesFor(int n);  // 140aa6930
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(Lifo* self, int n0);  // 140aa31a0
 extern "C" void hkMapBase_dtor(void*);  // 140aa6510
 extern "C" void hkMapBase_clearAndDeallocate_a66b0(unsigned long long* arr, Alloc140aa66b0* alloc);
-extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* p2, unsigned long long key, unsigned long long val);  // 140aa6a60
+extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* alloc, unsigned long long key, unsigned long long val);  // 140aa6a60
 extern "C" int hkMapBase_findKey(void* arr, long long key);  // 140aa6700: retail: movsxd rdx (64-bit key)
 extern "C" void hkLifoAllocator_slowBlockFree(void* self, long long p, int n);  // 140aa3430
 extern "C" void hkMapBase_unsigned_long_long_unsigned_long_long_init(void* arr, long long p, unsigned int n);  // 140aa69f0
-extern "C" void hkbGeneratorSyncInfo_findActiveInterval(void* p, float x, void* a5);  // 140adc520
+extern "C" void hkbGeneratorSyncInfo_findActiveInterval(void* p, float x, void* interval);  // 140adc520
 
 #include <stddef.h>
 #include "global_names.h"  // global names
@@ -101,15 +101,16 @@ static_assert(offsetof(Frame, v29) == 0x20 && offsetof(Frame, v30) == 0x60 && of
               "local hkbGeneratorSyncInfo as retail");
 }
 
-extern "C" void sub_140adc6b0(Struct_140adc6b0_a1* self /* src: GUESS (medium) */, float value /* src: GUESS (low) */, int* a3, int a4, Struct_140adc6b0_a5* out /* src: GUESS (medium) */) {
-    if (a4 == 0) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140adc6b0(Struct_140adc6b0_a1* self /* src: GUESS (medium) */, float value /* src: GUESS (low) */, int* ids /* src: GUESS (low) */, int numOfKeys /* src: GUESS (medium) */, Struct_140adc6b0_a5* out /* src: GUESS (medium) */) {
+    if (numOfKeys == 0) {
         out->unk00 = -1;
         out->unk08 = value * self->baseFrequency;
     } else {
         Frame f;
-        unsigned int v28 = hkMapBase_getSizeInBytesFor(a4);
+        unsigned int byteSize = hkMapBase_getSizeInBytesFor(numOfKeys);
         hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        int v10 = (v28 + 0x7F) & 0xFFFFFF80;
+        int v10 = (byteSize + 0x7F) & 0xFFFFFF80;
         long long current = (long long)Value->stack.cur;
         long long newCurrent = current + v10;
         if (v10 > Value->stack.slabSize || newCurrent > (long long)Value->stack.end)
@@ -117,12 +118,12 @@ extern "C" void sub_140adc6b0(Struct_140adc6b0_a1* self /* src: GUESS (medium) *
         else
             *(long long*)&Value->stack.cur = newCurrent;
         f.v27 = current;
-        f.v28 = v28;
-        hkMapBase_unsigned_long_long_unsigned_long_long_init(&f, current, v28);
+        f.v28 = byteSize;
+        hkMapBase_unsigned_long_long_unsigned_long_long_init(&f, current, byteSize);
         int innerIndex = 0;
-        for (int i = 0; i < a4; ++i)
+        for (int i = 0; i < numOfKeys; ++i)
             hkMapBase_insert_a6a60((Map*)&f, hkContainerHeapAllocator_s_alloc,
-                                   (unsigned long long)(long long)(a3[i] + 1), 1);
+                                   (unsigned long long)(long long)(ids[i] + 1), 1);
         char* cursor = (char*)self;
         int pointIndex = 0;
         f.v30 = self->baseFrequency;
@@ -140,13 +141,13 @@ extern "C" void sub_140adc6b0(Struct_140adc6b0_a1* self /* src: GUESS (medium) *
         hkbGeneratorSyncInfo_findActiveInterval(f.v29, value, out);
         hkMapBase_clearAndDeallocate_a66b0((unsigned long long*)&f, (Alloc140aa66b0*)hkContainerHeapAllocator_s_alloc);
         long long v21 = f.v27;
-        int alignedSize = (v28 + 0x7F) & 0xFFFFFF80;
+        int alignedSize = (byteSize + 0x7F) & 0xFFFFFF80;
         hkMemoryRouter* memoryRouter = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        int v24 = (alignedSize + 0xF) & 0xFFFFFFF0;
+        int size = (alignedSize + 0xF) & 0xFFFFFFF0;
         if (alignedSize > memoryRouter->stack.slabSize ||
-            v21 + v24 != (long long)memoryRouter->stack.cur ||
+            v21 + size != (long long)memoryRouter->stack.cur ||
             (long long)memoryRouter->stack.firstNonLifoEnd == v21)
-            hkLifoAllocator_slowBlockFree(memoryRouter, v21, v24);
+            hkLifoAllocator_slowBlockFree(memoryRouter, v21, size);
         else
             *(long long*)&memoryRouter->stack.cur = v21;
         hkMapBase_clearAndDeallocate_a66b0((unsigned long long*)&f, (Alloc140aa66b0*)hkContainerHeapAllocator_s_alloc);

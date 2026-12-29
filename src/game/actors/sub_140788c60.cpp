@@ -47,7 +47,7 @@ struct BGSStoryTeller;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
 extern "C" bool Actor_IsTalking(char* a);  // 1406754b0
 extern "C" void Actor_StartGreetingPlayer(char* self, TESTopicInfo* form);  // 14067ded0
-extern "C" unsigned char Actor_InitiateAvoidPackage(char* a1, TESObjectREFR* a2, float a3);  // 1406809a0
+extern "C" unsigned char Actor_InitiateAvoidPackage(char* self, TESObjectREFR* a2, float a3);  // 1406809a0
 extern "C" unsigned char Actor_GetCommandState(char* a);  // 140687f30
 extern "C" void Actor_IsRunningRunOnce(char* a);  // 140696a40
 extern "C" unsigned char Actor_RequestLOS(char* self, Actor* a, unsigned b);  // 1406a2400

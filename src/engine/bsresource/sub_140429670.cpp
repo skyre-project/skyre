@@ -61,7 +61,7 @@ static_assert(sizeof(Struct_140429670_obj) == 0x30, "Struct_140429670_obj layout
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
 extern "C" void BSResource_EntryQueue_Push_2ee60(void* base, void* val, unsigned int param3);  // 14042ee60
 extern "C" void BSFaceGenDB_TRI_TriData_Release(BSResourceEntryRecord* p);  // 14042f0b0
-extern "C" unsigned int NiBinaryStream_PutS(void* a1, const void* a2);  // 140eae250
+extern "C" unsigned int NiBinaryStream_PutS(void* self, const void* pBuffer);  // 140eae250
 
 extern "C" char DAT_1420b06a4[];
 extern "C" char* DAT_1431e1180;

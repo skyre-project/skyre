@@ -6,9 +6,9 @@
 
 extern "C" void* (*DAT_143356368)(size_t);
 
-extern "C" void* bnet_Catalog_BundleItem_BundleItem_Copy(void* a1, void* a2);  // 14144fbd0
-extern "C" void* std_Uninitialized_copy_51e10(void* a1, void* a2, void* a3, void* a4);  // 141451e10
-extern "C" long long std_vector_0x900_Change_array(long long* a1, long long a2, long long a3, long long a4);  // 1414556a0
+extern "C" void* bnet_Catalog_BundleItem_BundleItem_Copy(void* self, void* a2);  // 14144fbd0
+extern "C" void* std_Uninitialized_copy_51e10(void* first, void* last, void* to, void* allocator);  // 141451e10
+extern "C" long long std_vector_0x900_Change_array(long long* a1, long long newBuffer, long long a3, long long a4);  // 1414556a0
 extern "C" __declspec(noreturn) void std_vector_Xlen_564a0();
 
 namespace {
@@ -23,13 +23,13 @@ struct Vec900 {
 };
 }
 
-extern "C" Elem900* sub_141451560(Vec900* a1, Elem900* a2, void* a3) {
-    intptr_t idx = a2 - a1->first;
-    intptr_t old_size = a1->last - a1->first;
+extern "C" Elem900* sub_141451560(Vec900* allocator /* src: GUESS (medium) */, Elem900* place /* src: GUESS (low) */, void* a3) {
+    intptr_t idx = place - allocator->first;
+    intptr_t old_size = allocator->last - allocator->first;
     if (old_size == 0x1C71C71C71C71CLL)
         std_vector_Xlen_564a0();
     size_t new_size = old_size + 1;
-    size_t old_cap = a1->end - a1->first;
+    size_t old_cap = allocator->end - allocator->first;
     size_t new_cap;
     if (old_cap <= 0x1C71C71C71C71CULL - (old_cap >> 1)) {
         new_cap = (old_cap >> 1) + old_cap;
@@ -46,14 +46,14 @@ extern "C" Elem900* sub_141451560(Vec900* a1, Elem900* a2, void* a3) {
 
     Elem900* volatile destroy_start = ins_ptr;
     try {
-        Elem900* old_last = a1->last;
-        Elem900* old_first = a1->first;
-        if (a2 == old_last) {
-            std_Uninitialized_copy_51e10(old_first, old_last, new_vec, a1);
+        Elem900* old_last = allocator->last;
+        Elem900* old_first = allocator->first;
+        if (place == old_last) {
+            std_Uninitialized_copy_51e10(old_first, old_last, new_vec, allocator);
         } else {
-            std_Uninitialized_copy_51e10(old_first, a2, new_vec, a1);
+            std_Uninitialized_copy_51e10(old_first, place, new_vec, allocator);
             destroy_start = new_vec;
-            std_Uninitialized_copy_51e10(a2, a1->last, ins_ptr + 1, a1);
+            std_Uninitialized_copy_51e10(place, allocator->last, ins_ptr + 1, allocator);
         }
     } catch (...) {
         (void)destroy_start;
@@ -61,6 +61,6 @@ extern "C" Elem900* sub_141451560(Vec900* a1, Elem900* a2, void* a3) {
         throw;
     }
 
-    std_vector_0x900_Change_array((long long*)a1, (long long)new_vec, new_size, new_cap);
-    return a1->first + idx;
+    std_vector_0x900_Change_array((long long*)allocator, (long long)new_vec, new_size, new_cap);
+    return allocator->first + idx;
 }

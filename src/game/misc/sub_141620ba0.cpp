@@ -11,7 +11,7 @@ struct Vec4 {
     float w;
 };
 extern "C" void* DAT_14369ade0;
-extern "C" float* MeasureTextExtent(void* self, void* out, const void* p3, float p4, const void* p5);  // 141182970
+extern "C" float* MeasureTextExtent(void* self, void* out, const void* text, float scale, const void* style);  // 141182970
 extern "C" void UI_tag_SetRect(UI_tag* self, const void* in);  // 141621100
 
 // locals: src: GUESS (confidence: low) (named from their use)

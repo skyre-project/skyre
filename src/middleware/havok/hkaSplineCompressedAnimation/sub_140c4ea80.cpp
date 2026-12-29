@@ -2,7 +2,7 @@
 #include "types/hkaSplineCompressedAnimation.h"
 #include "global_names.h"
 extern "C" void hkaAnimation_ctor(void* a1, void* a2, void* a3, void* a4);  // 140c49ca0
-extern "C" void hkaSplineCompressedAnimation_initialize(void* a1, void* a2, void* a3, void* a4);  // 140c4f1f0
+extern "C" void hkaSplineCompressedAnimation_initialize(void* self, void* raw, void* trackParams, void* params);  // 140c4f1f0
 extern "C" char DAT_141a0bb88[];
 
 // hkaSplineCompressedAnimation ctor: base init, vptr + field defaults, secondary init, returns this.

@@ -5,9 +5,9 @@
 extern "C" char* hkpBridgeConstraintAtom_init(char* a, char* b);  // 140b70360
 extern "C" char DAT_141a11e48[];
 
-extern "C" char* sub_140c362d0(hkpPoweredChainData* a1, int a2) {
+extern "C" char* sub_140c362d0(hkpPoweredChainData* a1, int flag /* src: GUESS (low) */) {
     *(void**)a1 = hkpPoweredChainData_vftable;
-    if (a2) {
+    if (flag) {
         hkpBridgeConstraintAtom_init((char*)&a1->atoms, (char*)a1->atoms.bridgeAtom.constraintData);
         hkpBridgeConstraintAtom_init((char*)&a1->atoms, (char*)a1);
     }

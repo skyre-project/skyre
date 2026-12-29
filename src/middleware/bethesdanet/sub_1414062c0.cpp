@@ -15,14 +15,14 @@ extern "C" void AppendEscaped_06110(char* s, void* self);  // 141406110
 extern "C" char DAT_1417fca00[];
 extern "C" char DAT_141b588fc[];
 
-extern "C" void sub_1414062c0(void* object /* src: GUESS (low) */, char* a2) {
+extern "C" void sub_1414062c0(void* object /* src: GUESS (low) */, char* text /* src: GUESS (medium) */) {
     Struct_1414062c0_self* self = (Struct_1414062c0_self*)object;
-    if (self->unk218 && a2) {
+    if (self->unk218 && text) {
         if (!((char*)self)[0x220])
             bnet_impl_detail_FixedString_Append(object, str_Comma, 1);
         ((char*)self)[0x220] = 0;
         bnet_impl_detail_FixedString_Append(object, str_DoubleQuote, 1);
-        AppendEscaped_06110(a2, object);
+        AppendEscaped_06110(text, object);
         bnet_impl_detail_FixedString_Append(object, str_DoubleQuote, 1);
     }
 }

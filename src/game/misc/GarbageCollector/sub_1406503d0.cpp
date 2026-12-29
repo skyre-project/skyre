@@ -29,7 +29,7 @@ static_assert(sizeof(Struct_1406503d0_self) == 0xD0, "Struct_1406503d0_self layo
 }
 struct NavArr;
 extern "C" char* DAT_14219ded8;
-extern "C" void TESDataHandler_ReleaseForm(void* param_1, TESForm* param_2);  // 1401b6ea0
+extern "C" void TESDataHandler_ReleaseForm(void* self, TESForm* pKill);  // 1401b6ea0
 extern "C" void BSTSmartPointerArray_dtor_22980(void* self);  // 140222980
 extern "C" void BSTArray_NiPointer_NavMesh_dtor(void* arr);  // 1402d0f10
 extern "C" void BSTArrayBase_dtor_e0ca0(void* p);  // 140ce0ca0

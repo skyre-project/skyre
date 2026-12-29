@@ -4,7 +4,7 @@
 
 extern "C" void* ComputeAABBFromPoints(void* p, int n, void* out);  // 140aa7bb0
 struct Opaque_141153c90_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" void* sub_141153c90(hkgpMesh__ExternShape* self, Opaque_141153c90_a2* a2) {
-    ComputeAABBFromPoints(self->unk08, self->unk10, a2);
-    return a2;
+extern "C" void* sub_141153c90(hkgpMesh__ExternShape* self, Opaque_141153c90_a2* outAabb /* src: GUESS (medium) */) {
+    ComputeAABBFromPoints(self->unk08, self->unk10, outAabb);
+    return outAabb;
 }

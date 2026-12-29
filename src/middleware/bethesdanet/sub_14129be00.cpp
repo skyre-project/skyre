@@ -7,7 +7,7 @@
 #include "global_names.h"  // global names
 
 extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
-extern "C" void* bnet_Buffer_Close_6dff0(void** a1);  // 14126dff0
+extern "C" void* bnet_Buffer_Close_6dff0(void** self);  // 14126dff0
 extern "C" void std_shared_ptr_dtor_84e80(void** self);  // 141284e80
 extern "C" void DestroyObject_9f260(void*** a);  // 14129f260
 extern "C" void BSPlatform_BSAsyncRequestMap_SetRequestName(void* a, const char* name, unsigned long long unused3, unsigned long long unused4);  // 1412b1d50

@@ -3,7 +3,7 @@
 #include <stdint.h>
 #include "skd_ints.h"
 
-extern "C" void GArrayData_Resize_77ac0(void* a1, unsigned long long a2);  // 140e77ac0
+extern "C" void GArrayData_Resize_77ac0(void* array, unsigned long long newCount);  // 140e77ac0
 extern "C" void* __cdecl crt_memmove(void* dst, const void* src, unsigned long long size);  // 1415a97f2
 
 namespace {

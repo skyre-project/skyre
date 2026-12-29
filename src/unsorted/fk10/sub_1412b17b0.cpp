@@ -14,7 +14,7 @@ struct Struct_1412b17b0_a1 {
 static_assert(sizeof(Struct_1412b17b0_a1) == 0x18, "Struct_1412b17b0_a1 layout");
 }
 
-extern "C" bool sub_1412a72f0(const void* a1, void* a2);
+extern "C" bool sub_1412a72f0(const void* from, void* to);
 
 extern "C" void sub_1412b17b0(Struct_1412b17b0_a1* object /* src: GUESS (low) */, int* status /* src: GUESS (low) */, void* unusedArg /* src: GUESS (low) */, Opaque_1412b17b0_a4* target /* src: GUESS (low) */) {
     (void)unusedArg;

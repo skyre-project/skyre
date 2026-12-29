@@ -3,10 +3,10 @@
 #include <stdint.h>
 #include <new>
 
-extern "C" long long* std_vector_ctor_77e20(long long* a1, long long** a2);  // 141377e20
-extern "C" void* bnet_FixedVector_clear_7a2a0(char* a1);  // 14137a2a0
+extern "C" long long* std_vector_ctor_77e20(long long* self, long long** other);  // 141377e20
+extern "C" void* bnet_FixedVector_clear_7a2a0(char* self);  // 14137a2a0
 extern "C" void std_vector_0x2040_assign(void* a1, void* a2, void* a3, uint8_t a4);  // 1413764f0
-extern "C" void* sub_1413762f0(void* a1, void* a2);
+extern "C" void* sub_1413762f0(void* a1, void* text);
 
 namespace {
 struct BaseVec {

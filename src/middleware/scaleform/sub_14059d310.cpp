@@ -23,10 +23,10 @@ extern "C" void FindContentFileByFullName(void* out, void* self);  // 1405889f0
 extern "C" __int64 BNETRequester_StartRequest_f6220(void* g, unsigned int id, void* self, void* ref);  // 1405f6220
 extern "C" void* DAT_1432049c0;
 
-extern "C" __int64 sub_14059d310(char* a1) {
+extern "C" __int64 sub_14059d310(char* src /* src: GUESS (medium) */) {
     __int64 result = 0;
     Sp foundFile;
-    FindContentFileByFullName(&foundFile, a1);
+    FindContentFileByFullName(&foundFile, src);
     if (foundFile.p) {
         Sp v6;
         v6.p = 0;
@@ -34,7 +34,7 @@ extern "C" __int64 sub_14059d310(char* a1) {
         if (foundFile.c)
             _InterlockedIncrement((volatile long*)((Struct_14059d310_c*)foundFile.c)->unk08);
         v6 = foundFile;
-        result = BNETRequester_StartRequest_f6220(g_pRequester, 0x12f, a1, &v6);
+        result = BNETRequester_StartRequest_f6220(g_pRequester, 0x12f, src, &v6);
     }
     volatile Struct_14059d310_c* controlBlock = (Struct_14059d310_c*)foundFile.c;
     if (controlBlock) {

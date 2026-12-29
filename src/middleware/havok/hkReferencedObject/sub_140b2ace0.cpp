@@ -66,16 +66,16 @@ extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);
 extern "C" void hkMapBase_dtor(void* a1);  // 140aa6510
 extern "C" void hkMapBase_clearAndDeallocate_a66b0(unsigned long long* arr, Alloc140aa66b0* alloc);
 extern "C" int hkMapBase_findKey(Map* m, unsigned long long key);  // 140aa6700
-extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* p2, unsigned long long key, unsigned long long val);  // 140aa6a60
-extern "C" char* hkClass_isSuperClass(char* a1, char* a2, char* a3);  // 140ab1720
-extern "C" void hkbUtils_collectNodesLeafFirst(void* a1, long long a2, int a3, ArrData* a4, long long a5);  // 140aef720
+extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* alloc, unsigned long long key, unsigned long long val);  // 140aa6a60
+extern "C" char* hkClass_isSuperClass(char* self, char* out, char* a3);  // 140ab1720
+extern "C" void hkbUtils_collectNodesLeafFirst(void* node, long long graph, int flags, ArrData* nodeInfos, long long context);  // 140aef720
 extern "C" void hkbBehaviorLinkingUtils_linkBehaviorAttributes(hkbBehaviorGraph* self, void* a);  // 140b2b080
 extern "C" void hkbBehaviorLinkingUtils_linkBehaviorVariables(hkbBehaviorGraph* self, void* a);  // 140b2b0e0
 extern "C" void hkbBehaviorLinkingUtils_linkBehaviorEvents(hkbBehaviorGraph* self, void* a);  // 140b2b140
-extern "C" void hkbBehaviorLinkingUtils_linkSequenceVariables(char* a1, char* a2);  // 140b2b1a0
+extern "C" void hkbBehaviorLinkingUtils_linkSequenceVariables(char* sequence, char* variableLinker);  // 140b2b1a0
 extern "C" void sub_140b2b290(char* a1, void* a2);
 extern "C" void hkbBehaviorLinkingUtils_linkBehaviorCharacterProperties(hkbBehaviorGraph* self, void* a);  // 140b2b360
-extern "C" void hkbBehaviorLinkingUtils_linkSubBehavior(hkbBehaviorGraph* a1, hkbBehaviorGraph* a2, void* a3, char* a4, void* a5, void* a6);  // 140b2cea0
+extern "C" void hkbBehaviorLinkingUtils_linkSubBehavior(hkbBehaviorGraph* self, hkbBehaviorGraph* other, void* eventLinker, char* variableLinker, void* attributeLinker, void* charPropLinker);  // 140b2cea0
 
 extern "C" void sub_140b2ace0(ArrData* behaviorsToBeLinked /* name src: FO4_PDB */, void* attributeLinker /* name src: FO4_PDB */, char* variableLinker /* name src: FO4_PDB */, void* eventLinker /* name src: FO4_PDB */, void* characterPropertyLinker /* name src: FO4_PDB */) {
     char** items = (char**)behaviorsToBeLinked->data;

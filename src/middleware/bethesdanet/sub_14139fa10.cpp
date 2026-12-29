@@ -35,7 +35,7 @@ struct HdrRelease {
 };
 }
 
-extern "C" void sub_14139fa10(char* a1) {
+extern "C" void sub_14139fa10(char* self /* src: GUESS (medium) */) {
     struct Frame {
         char p0[0x30];
         unsigned long long v5[2];
@@ -58,7 +58,7 @@ extern "C" void sub_14139fa10(char* a1) {
         fr.v8 = 0;
         uint64_t v3 = wcslen16(wstr_XBNETAgent);
         FixedStringW_48_Append((int64_t*)fr.v5, wstr_XBNETAgent, v3);
-        bnet_Request_AddHeader_49860(a1, fr.v5, v2);
+        bnet_Request_AddHeader_49860(self, fr.v5, v2);
     }
     if (fr.v9[0] && g_bnet_ModDetails_dtor_pItem) {
         if (g_bnet_ModDetails_dtor_ptr) {

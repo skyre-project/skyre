@@ -15,8 +15,8 @@ static_assert(sizeof(Struct_1413ede40_a3) == 0x10, "Struct_1413ede40_a3 layout")
 
 extern "C" int bnet_JsonNode_ReadStringView(void* a, void* b, unsigned long long* out);  // 1413e71d0
 extern "C" long long UnescapeJsonUnicode_Append_f34b0(char* a1, long long a2, char* a3, ...);  // 1413f34b0
-extern "C" void FixedString_WarnUnless_5a2a0(void* a1, bool a2, const char* a3);  // 14125a2a0
-extern "C" int crt_memcpy_s_06000(void* a1, size_t a2, const void* a3, size_t a4);  // 141406000
+extern "C" void FixedString_WarnUnless_5a2a0(void* a1, bool condition, const char* message);  // 14125a2a0
+extern "C" int crt_memcpy_s_06000(void* to, size_t room, const void* from, size_t size);  // 141406000
 extern "C" char* FixedText512_Format(char* buf, const char* fmt, ...);  // 1413a06d0
 extern "C" char bnet_Logger_IsMuted(unsigned id, int level);  // 14128c360
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
@@ -33,7 +33,7 @@ extern "C" char DAT_141b0fdc8[];
 extern "C" char DAT_141b01780[];
 extern "C" char DAT_141b01740[];
 
-extern "C" char sub_1413ede40(char** a1, char* a2, Struct_1413ede40_a3* a3, char a4, char a5) {
+extern "C" char sub_1413ede40(char** a1, char* a2, Struct_1413ede40_a3* a3, char optional /* src: GUESS (low) */, char nullable /* src: GUESS (low) */) {
     struct {
         char* p;
         long long n;
@@ -83,11 +83,11 @@ extern "C" char sub_1413ede40(char** a1, char* a2, Struct_1413ede40_a3* a3, char
         return 1;
     }
     if (rc == 0x22) {
-        if (!a5) {
+        if (!nullable) {
             FixedText512_Format(a1[3], str_wasNullInJSON, *a1, a2);
             goto err33;
         }
-    } else if (!a4) {
+    } else if (!optional) {
         const char* name = *a1;
         char* log = a1[3];
         if (rc == 0x21) {

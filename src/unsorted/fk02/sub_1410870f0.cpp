@@ -2,7 +2,7 @@
 // sub_1410870f0: adjustor thunk (-0x20) to sub_141087290
 #include "types/hkPackedNiTriStripsShape.h"
 #include "skd_derived.h"
-extern "C" char* hkPackedNiTriStripsShape_dtor_87290(hkPackedNiTriStripsShape* a1, char a2);  // 141087290
+extern "C" char* hkPackedNiTriStripsShape_dtor_87290(hkPackedNiTriStripsShape* self, char flags);  // 141087290
 
 extern "C" char* sub_1410870f0(hkpShapeContainer* self, char flags) {
     return hkPackedNiTriStripsShape_dtor_87290(SKD_DERIVED(hkPackedNiTriStripsShape, self), flags);

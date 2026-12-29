@@ -64,6 +64,7 @@ extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
 extern "C" void GASValue_SetAsObject(char* var, char* obj);  // 140d0d6d0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140dd8690(GFxButtonCharacter* self, int member, unsigned char* out /* src: GUESS (medium) */, char opcodeFlag) {
     if (GFxASCharacter_GetStandardMember((char*)self, member, out, opcodeFlag))
         return 1;
@@ -96,12 +97,12 @@ extern "C" char sub_140dd8690(GFxButtonCharacter* self, int member, unsigned cha
         float top = p[1];
         float left = p[0] / 20.0f;
         float right = (p[0] + p[2]) / 20.0f;
-        double v17[4];
-        v17[3] = (top + p[3]) / 20.0f;
-        v17[2] = right;
-        v17[0] = left;
-        v17[1] = top / 20.0f;
-        GASRectangleObject_SetProperties_a9780((char*)rectangleObject, (char*)environment, v17);
+        double rect[4];
+        rect[3] = (top + p[3]) / 20.0f;
+        rect[2] = right;
+        rect[0] = left;
+        rect[1] = top / 20.0f;
+        GASRectangleObject_SetProperties_a9780((char*)rectangleObject, (char*)environment, rect);
         GASValue_SetAsObject((char*)out, (char*)rectangleObject);
         if (!rectangleObject)
             return 1;

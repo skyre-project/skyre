@@ -97,7 +97,7 @@ struct Struct_1404648d0_tlsBlock {
 };
 static_assert(sizeof(Struct_1404648d0_tlsBlock) == 0x2A10, "Struct_1404648d0_tlsBlock layout");
 }
-extern "C" unsigned long long BSTScatterTable_InsertOrAssign_5c9f0(long long param_1, long long* param_2, long long* param_3);  // 14045c9f0
+extern "C" unsigned long long BSTScatterTable_InsertOrAssign_5c9f0(long long self, long long* key, long long* value);  // 14045c9f0
 extern "C" void* ProcedureFactory_GetSingleton(void);  // 14045d250
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" void BSFixedString_Release(void);  // 140eb1100

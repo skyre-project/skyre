@@ -114,7 +114,7 @@ extern "C" long long vector_void_ptr_Emplace_reallocate(void* v, void* where, vo
 extern "C" char* std_vector_Emplace_reallocate_1db90(void* v, void* where, const void* val);  // 14011db90
 extern "C" char* sub_14011e180(void* self, const char* src);
 extern "C" void* BSPlatform_ContentId_ContentId_Copy(void* dst, const void* src);  // 140584b00
-extern "C" long long MakeContentImageName(void* a1, unsigned char c, void* out);  // 14058a840
+extern "C" long long MakeContentImageName(void* exc, unsigned char c, void* out);  // 14058a840
 extern "C" void BSPlatform_BSUserContentCollection_FillRecord(void* a1, void* a2);  // 14058bd60
 extern "C" long long MarketplaceContentCollection_GetOrCreate(void* a1);  // 14058c8b0
 extern "C" void BSPlatform_ContentId_dtor(void* self);  // 14125ad10
@@ -122,7 +122,7 @@ extern "C" void operator_delete_sized(void* p, unsigned long long sz);  // 1415a
 extern "C" void BSPlatform_DispatchListenerEvent(unsigned int code, void* arg2, unsigned int arg3);  // 1415bb460
 extern "C" void* sub_1415bf520(void* self, void* a2);
 extern "C" void MarketplaceContentCollection_dtor_bfad0(void* self) noexcept;  // 1415bfad0
-extern "C" char* MarketplaceContentCollection_ctor(void* a1, void* a2);  // 1415bfca0
+extern "C" char* MarketplaceContentCollection_ctor(void* record, void* nameSlot);  // 1415bfca0
 
 namespace {
 struct RefBlock {

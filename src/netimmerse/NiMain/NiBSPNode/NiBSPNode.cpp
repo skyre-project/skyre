@@ -49,7 +49,7 @@ struct CloneObj148 {
 }
 extern "C" long long NiPlane_LoadBinary(void* self, NiStream* s);  // 140ef7640
 extern "C" void NiPlane_SaveBinary(void* self, NiStream* stream);  // 140ef76a0
-extern "C" void NiAVObject_Cull(NiAVObject* node, void* visitor, unsigned int a3);  // 140ee0f30
+extern "C" void NiAVObject_Cull(NiAVObject* node, void* visitor, unsigned int bucketIndex);  // 140ee0f30
 // NiBSPNode constructor: base init, vtable store, member sub-inits, clears word at +0x126.
 struct Node;
 extern "C" Node* NiNode_Ctor(Node* self, unsigned short n);  // 140ee1940

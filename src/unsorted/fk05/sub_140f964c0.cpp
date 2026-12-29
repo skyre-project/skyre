@@ -32,14 +32,14 @@ static_assert(sizeof(Struct_140f964c0_curQuat) == 0x40, "Struct_140f964c0_curQua
 struct Opaque_140f964c0_endPtr;
 
 extern "C" char* NiQuaternion_ctor_f8a30(char* a, float b, float c, float d, float e);  // 140ef8a30
-extern "C" __m128* NiQuaternion_plus(const void* a1, void* a2, const void* a3);  // 140ef8ad0
-extern "C" __m128* NiQuaternion_minus(const void* a1, void* a2, const void* a3);  // 140ef8af0
+extern "C" __m128* NiQuaternion_plus(const void* a1, void* out, const void* a3);  // 140ef8ad0
+extern "C" __m128* NiQuaternion_minus(const void* a1, void* out, const void* a3);  // 140ef8af0
 extern "C" __m128* NiQuaternion_UnitInverse(void* a1, const void* a2);  // 140ef8d30
 extern "C" void* NiQuaternion_Log(void* a1, float* a2);  // 140ef8d70
-extern "C" __m128* NiQuaternion_multiply_f96e0(__m128* a1, __m128* a2, float* a3);  // 140ef96e0
+extern "C" __m128* NiQuaternion_multiply_f96e0(__m128* self, __m128* a2, float* rhs);  // 140ef96e0
 extern "C" float* NiQuaternion_Exp(void* a1, const void* a2);  // 140f0a820
 extern "C" void NiRotKey_FillDerivedVals(char* a1, unsigned a2, unsigned char a3);  // 140f6f670
-extern "C" void NiTCBRotKey_CalculateDVals(void* a1, const void* a2, const void* a3);  // 140f96930
+extern "C" void NiTCBRotKey_CalculateDVals(void* self, const void* prevKey, const void* nextKey);  // 140f96930
 
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_140f964c0(Struct_140f964c0_a1* rotKey /* src: GUESS (low) */, unsigned int keyCount /* src: GUESS (low) */, unsigned char isLooping /* src: GUESS (low) */) {

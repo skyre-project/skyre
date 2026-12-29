@@ -2,7 +2,7 @@
 // sub_14056f6c0: builds a 9-slot float block (dword global + a2 fields + squared-sum) and tail-forwards to sub_14056daa0.
 #include "global_names.h"  // global names
 extern "C" unsigned DAT_1432049a4;
-extern "C" bool GJKOverlap(void* a1, void* a2);  // 14056daa0
+extern "C" bool GJKOverlap(void* shapeA, void* shapeB);  // 14056daa0
 
 namespace {
 // the 9-float block passed to GJKOverlap: tag, origin, direction, squared direction length, scale

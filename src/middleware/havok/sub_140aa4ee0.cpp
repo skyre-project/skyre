@@ -5,8 +5,8 @@
 extern "C" float crt_sinf(float x);  // 1415a98ee
 extern "C" float acosf_a98fa(float x);  // 1415a98fa
 
-extern "C" void sub_140aa4ee0(__m128* a1, __m128* a2, __m128* a3, float a4) {
-    __m128 v7 = *a2;
+extern "C" void sub_140aa4ee0(__m128* a1, __m128* from /* src: GUESS (medium) */, __m128* a3, float fraction /* src: GUESS (medium) */) {
+    __m128 v7 = *from;
     __m128 v8 = *a3;
     __m128 d = _mm_mul_ps(v8, v7);
     __m128 t = _mm_add_ps(_mm_shuffle_ps(d, d, 0x4E), d);
@@ -21,8 +21,8 @@ extern "C" void sub_140aa4ee0(__m128* a1, __m128* a2, __m128* a3, float a4) {
     }
     __m128 v20;
     if (c >= 0.99900001f) {
-        s0 = 1.0f - a4;
-        s1 = s1 * a4;
+        s0 = 1.0f - fraction;
+        s1 = s1 * fraction;
         v20 = _mm_add_ps(_mm_mul_ps(_mm_set1_ps(s1), v8), _mm_mul_ps(_mm_set1_ps(s0), v7));
     } else {
         float th;
@@ -36,8 +36,8 @@ extern "C" void sub_140aa4ee0(__m128* a1, __m128* a2, __m128* a3, float a4) {
         }
         float sn = 1.0f - c * c;
         float invs = 1.0f / _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(sn)));
-        float w1 = crt_sinf(th - th * a4) * invs;
-        float w2 = (crt_sinf(th * a4) * invs) * s1;
+        float w1 = crt_sinf(th - th * fraction) * invs;
+        float w2 = (crt_sinf(th * fraction) * invs) * s1;
         v20 = _mm_add_ps(_mm_mul_ps(_mm_set1_ps(w1), v7), _mm_mul_ps(_mm_set1_ps(w2), v8));
     }
     __m128 sq = _mm_mul_ps(v20, v20);

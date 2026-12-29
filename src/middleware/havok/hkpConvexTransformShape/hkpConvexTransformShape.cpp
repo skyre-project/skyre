@@ -72,7 +72,7 @@ struct Struct_140b41c60_Value {
 };
 static_assert(sizeof(Struct_140b41c60_Value) == 0x20, "Struct_140b41c60_Value layout");
 }
-extern "C" hkpConvexTransformShapeBase* hkpConvexTransformShapeBase_ctor(char* a1, int a2, float a3, char* a4, int a5);  // 140b37830
+extern "C" hkpConvexTransformShapeBase* hkpConvexTransformShapeBase_ctor(char* self, int type, float radius, char* childShape, int reference);  // 140b37830
 extern "C" char DAT_1419e9ed8[];
 extern "C" void hkTransform_setMul(void*, void*, void*);  // 140aa43a0
 extern "C" void hkVector4_setRotatedDir(void*, void*, void*);  // 140aa7180
@@ -152,12 +152,12 @@ __int64 hkpConvexTransformShape::calcSizeForSpu_140b3e490(void* a2, int a3) {
 // Base ctor sub_140b37830(self, type, radius, childShape /*r9*/, refPolicy /*[rsp+0x20]*/): r8 is not a
 // parameter (retail leaves the transform there untouched), so it must not be declared -- a 6-param decl
 // shifted the child into r9 = transform and the policy onto the stack slot = child pointer.
-void* hkpConvexTransformShape::Construct_140b41880(hkpConvexShape* convexShape, void* a3, int flag) {
+void* hkpConvexTransformShape::Construct_140b41880(hkpConvexShape* convexShape, void* transform /* src: GUESS (medium) */, int flag) {
     SKD_FN(140b41880);
     hkpConvexTransformShapeBase_ctor((char*)this, 0xC, convexShape->radius, (char*)convexShape, flag);
     *(void**)this = hkpConvexTransformShape_vftable;
     Struct_140b41880_self* self = (Struct_140b41880_self*)this;
-    Struct_140b41880_src* src = (Struct_140b41880_src*)a3;
+    Struct_140b41880_src* src = (Struct_140b41880_src*)transform;
     (*(__m128*)&self->unk40) = *(__m128*)(src);
     (*(__m128*)&self->unk50) = *(__m128*)src->unk10;
     (*(__m128*)&self->unk60) = *(__m128*)src->unk20;

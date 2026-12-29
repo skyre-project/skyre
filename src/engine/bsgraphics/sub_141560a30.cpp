@@ -9,7 +9,7 @@ struct BSShader;
 
 extern "C" unsigned int DAT_14369a278;
 extern "C" char DAT_143336405;
-extern "C" long long BSShader_SetupGeometry(void* a1, BSShader* a2, unsigned char a3, unsigned int a4);  // 141562270
+extern "C" long long BSShader_SetupGeometry(void* a1, BSShader* shader, unsigned char a3, unsigned int flags);  // 141562270
 extern "C" void BSBatchRenderer_Draw(BSRenderPass* a1);  // 14155f050
 
 namespace {

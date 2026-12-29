@@ -22,7 +22,7 @@ struct Struct_141184460_result {
 };
 static_assert(sizeof(Struct_141184460_result) == 0x38, "Struct_141184460_result layout");
 }
-extern "C" long long NiMatrix4_SetIdentity(char* a1);  // 140d02350
+extern "C" long long NiMatrix4_SetIdentity(char* matrix);  // 140d02350
 struct Struct_140e0b610;
 
 // sub_141184460: lazy-alloc 0x40-byte block at this+0x38, copy 64 bytes from src, scale floats +0x30/+0x34 by 20, return block.

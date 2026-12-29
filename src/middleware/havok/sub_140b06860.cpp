@@ -8,13 +8,13 @@
 // hkbCombineTransformsModifier in sub_140b06860: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long idx);
 extern "C" unsigned int DAT_14325a844;
-extern "C" long long hkbCombineTransformsModifier_ctor(void* p, long long a1);  // 140b06790
+extern "C" long long hkbCombineTransformsModifier_ctor(void* p, long long mod);  // 140b06790
 
-extern "C" long long sub_140b06860(long long a1) {
+extern "C" long long sub_140b06860(long long mod /* src: GUESS (medium) */) {
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tls->heap;
     unsigned int sz = 0xC0;
     hkbCombineTransformsModifier* r = (hkbCombineTransformsModifier*)obj->blockAlloc(sz);
     r->memSizeAndFlags = 0xC0;
-    return hkbCombineTransformsModifier_ctor(r, a1);
+    return hkbCombineTransformsModifier_ctor(r, mod);
 }

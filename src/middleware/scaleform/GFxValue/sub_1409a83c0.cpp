@@ -57,12 +57,12 @@ struct ControlSub {
 };
 }  // namespace
 
-extern "C" void sub_1409a83c0(unsigned long long* a1, GFxValue* a2, GFxValue* a3) {
-    if ((a2->type & 0x8F) == 7) {
+extern "C" void sub_1409a83c0(unsigned long long* movieView /* src: GUESS (low) */, GFxValue* request /* src: GUESS (low) */, GFxValue* reply /* src: GUESS (low) */) {
+    if ((request->type & 0x8F) == 7) {
         bool isGamepad = BSInputManager_QUsingGamepad(g_Main_ctor_ptr);
         ButtonBarOwner owner;
-        owner.unk00 = a1;
-        owner.unk10 = a2;
+        owner.unk00 = movieView;
+        owner.unk10 = request;
         ControlSub* sub = (ControlSub*)((Struct_1409a83c0_DAT_1431a5690*)ControlMap_pInstance)->unk60;
         if (isGamepad) {
             owner.unk08 = 2;
@@ -80,9 +80,9 @@ extern "C" void sub_1409a83c0(unsigned long long* a1, GFxValue* a2, GFxValue* a3
                     Journal_InputMapping_AddButton(&owner, &cur->text, cur->buttonID, cur->sortIndex);
                 }
             }
-            owner.unk00 = a1;
+            owner.unk00 = movieView;
             owner.unk08 = 0;
-            owner.unk10 = a2;
+            owner.unk10 = request;
             ControlSub* sub0 = (ControlSub*)((Struct_1409a83c0_DAT_1431a5690*)ControlMap_pInstance)->unk60;
             Entry* cur0 = sub0->arr0.size ? sub0->arr0.data : nullptr;
             for (; cur0 != (sub0->arr0.size ? sub0->arr0.data + sub0->arr0.size : nullptr); ++cur0) {
@@ -91,10 +91,10 @@ extern "C" void sub_1409a83c0(unsigned long long* a1, GFxValue* a2, GFxValue* a3
                 }
             }
         }
-        sub_14117b8c0(a1);
+        sub_14117b8c0(movieView);
     }
-    if ((a3->type >> 6) & 1) {
-        GFxValue_ObjectInterface_ObjectRelease(a3->pObjectInterface, (char*)a3, (int*)a3->value);
-        a3->pObjectInterface = nullptr;
+    if ((reply->type >> 6) & 1) {
+        GFxValue_ObjectInterface_ObjectRelease(reply->pObjectInterface, (char*)reply, (int*)reply->value);
+        reply->pObjectInterface = nullptr;
     }
 }

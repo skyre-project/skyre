@@ -87,10 +87,10 @@ extern "C" void** DAT_1420bce08;
 
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
 extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);  // 140aa3c80
-extern "C" float* hkBeginConstraints(hkpConstraintQueryIn* a1, float** a2, __int64 a3, char a4);  // 140c228b0
+extern "C" float* hkBeginConstraints(hkpConstraintQueryIn* constraintQueryIn, float** a2, __int64 runtime, char a4);  // 140c228b0
 extern "C" void EmptyFunction_23420();  // 140c23420
-extern "C" void hkpBallSocketChain_BuildJacobians_WithErrorLimit(__m128* a1, __m128* a2, float a3, void* a4, char* a5);  // 140c23fc0
-extern "C" void hkpBallSocketChain_BuildFactorisation(int a1, float a2, float a3, float a4, int* a5, __int64 a6, char* a7, char* a8, float** a9);  // 140c251e0
+extern "C" void hkpBallSocketChain_BuildJacobians_WithErrorLimit(__m128* posA, __m128* posB, float maxErr, void* in, char* out);  // 140c23fc0
+extern "C" void hkpBallSocketChain_BuildFactorisation(int a1, float a2, float a3, float cfm, int* bodies, __int64 accum, char* a7, char* a8, float** a9);  // 140c251e0
 extern "C" char* sub_140c25a70(char* a);
 
 struct ArrData {
@@ -128,12 +128,12 @@ struct Ctx160 {
 };
 }  // namespace
 
-extern "C" void sub_140b769a0(hkpBallSocketChainData* a1, hkpConstraintQueryIn* a2, float** a3) {
-    hkBeginConstraints(a2, a3, (long long)a2->constraintRuntime, 8);
-    hkpConstraintInstance* v6 = a2->constraintInstance;
+extern "C" void sub_140b769a0(hkpBallSocketChainData* a1, hkpConstraintQueryIn* constraintQueryIn /* src: GUESS (medium) */, float** a3) {
+    hkBeginConstraints(constraintQueryIn, a3, (long long)constraintQueryIn->constraintRuntime, 8);
+    hkpConstraintInstance* v6 = constraintQueryIn->constraintInstance;
 
     ArrData arr;
-    Ctx160 ctx = *(Ctx160*)a2;
+    Ctx160 ctx = *(Ctx160*)constraintQueryIn;
 
     float v_18 = ((float*)&ctx.m0)[2];
     ctx.m6 = _mm_setzero_ps();
@@ -142,7 +142,7 @@ extern "C" void sub_140b769a0(hkpBallSocketChainData* a1, hkpConstraintQueryIn* 
     int count = (((Struct_140b769a0_v6_2*)v6)->unk78) - 1;
     float one = kFloat_1_copy10;
 
-    __int64 baseOff = (long long)a2->bodyA + (__int64)(-(v_r15_28->unkF8));
+    __int64 baseOff = (long long)constraintQueryIn->bodyA + (__int64)(-(v_r15_28->unkF8));
     Struct_140b769a0_firstNode* firstNode = (Struct_140b769a0_firstNode*)*(long long*)(((Struct_140b769a0_v6_2*)v6)->unk70);
     __int64 firstVal = baseOff + firstNode->unkF8;
 
@@ -210,6 +210,6 @@ extern "C" void sub_140b769a0(hkpBallSocketChainData* a1, hkpConstraintQueryIn* 
         arr.data,
         baseOff,
         curOut,
-        (char*)a2,
+        (char*)constraintQueryIn,
         a3);
 }

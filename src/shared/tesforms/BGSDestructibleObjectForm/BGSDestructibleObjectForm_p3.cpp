@@ -285,7 +285,7 @@ __forceinline char* StageAt(Struct_140205ff0* data, unsigned count, unsigned i) 
 struct BGSDestructibleObjectForm;
 // Opaque_1401d31e0_oldItems: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1401d31e0_oldItems;
-extern "C" void* BGSDestructibleObjectForm_AllocateStages(BGSDestructibleObjectForm* a1, unsigned char a2);  // 1401d2fc0
+extern "C" void* BGSDestructibleObjectForm_AllocateStages(BGSDestructibleObjectForm* self, unsigned char count);  // 1401d2fc0
 namespace {
 struct Guard {
     ~Guard() {}

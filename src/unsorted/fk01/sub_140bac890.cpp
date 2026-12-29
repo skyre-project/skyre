@@ -46,14 +46,14 @@ extern "C" void* hkOstream_write_char_const(char* self, const char* a2);  // 140
 extern "C" hkpConstraintInstance* hkpConstraintInstance_ctor_63680(hkpConstraintInstance* self, hkpEntity* a, hkReferencedObject* b, hkpConstraintData* c, unsigned char prio);  // 140b63680
 extern "C" hkpLimitedHingeConstraintData* hkpLimitedHingeConstraintData_ctor(void* a1);  // 140b64410
 extern "C" void hkpLimitedHingeConstraintData_setMotorEnabled(void* a, void* b, void* c);  // 140b64c60
-extern "C" void hkpLimitedHingeConstraintData_setMotor(void* a1, hkpConstraintMotor* a2);  // 140b64ca0
+extern "C" void hkpLimitedHingeConstraintData_setMotor(void* self, hkpConstraintMotor* motor);  // 140b64ca0
 extern "C" hkpRagdollConstraintData* hkpRagdollConstraintData_ctor_64e80(hkpRagdollConstraintData* p);  // 140b64e80
 extern "C" void sub_140b657f0(void* a, void* b);
 extern "C" void sub_140b65810(void* a, void* b);
 extern "C" void sub_140b65840(void* a, void* b);
 extern "C" void hkpRagdollConstraintData_setMotorsEnabled(void* a, void* b, void* c);  // 140b65880
 extern "C" void hkpLimitedHingeConstraintData_Atoms_ctor_ad9d0(void* a1, void* a2);  // 140bad9d0
-extern "C" void hkpRagdollConstraintData_Atoms_ctor_ada00(void* a1, void* a2);  // 140bada00
+extern "C" void hkpRagdollConstraintData_Atoms_ctor_ada00(void* src, void* a2);  // 140bada00
 
 namespace {
 __forceinline void* hkThreadAlloc(uint32_t size) {

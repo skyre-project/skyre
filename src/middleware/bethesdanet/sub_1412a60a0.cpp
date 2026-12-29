@@ -64,12 +64,12 @@ struct Epilogue {
 
 }  // namespace
 
-extern "C" unsigned long long sub_1412a60a0(char* a1, char* a2) {
+extern "C" unsigned long long sub_1412a60a0(char* a1, char* src /* src: GUESS (medium) */) {
     unsigned long long v4 = 0xFFFFFFFFFFFFFFFFull;
     Out2 out;
     out.v11 = nullptr;
     out.v12 = nullptr;
-    Epilogue ep = {a2, &out.v12};
+    Epilogue ep = {src, &out.v12};
 
     BSPlatform_MakeSteamAuthInfo(a1, (void**)&out);
     if (out.v11) {
@@ -110,7 +110,7 @@ extern "C" unsigned long long sub_1412a60a0(char* a1, char* a2) {
             void* p = MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x88, 0, 0);
             void** r;
             if (p)
-                r = BSPlatform_BSAsyncRequest_ctor_99a70((void**)p, blk.buf, (void**)a2);
+                r = BSPlatform_BSAsyncRequest_ctor_99a70((void**)p, blk.buf, (void**)src);
             else
                 r = nullptr;
             BSPlatform_BSAsyncRequestMap_Add(v4, (unsigned long long)r);

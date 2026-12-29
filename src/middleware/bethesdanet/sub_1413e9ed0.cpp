@@ -5,17 +5,17 @@
 #include "global_names.h"  // global names
 
 extern "C" __declspec(noreturn) void std_vector_Xlen_74200();
-extern "C" bool bnet_Logger_GoesToReport(unsigned int a1, unsigned int a2);  // 14128c1a0
+extern "C" bool bnet_Logger_GoesToReport(unsigned int level, unsigned int a2);  // 14128c1a0
 extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
-extern "C" bool bnet_Logger_IsMuted(unsigned int a1, unsigned int a2);  // 14128c360
+extern "C" bool bnet_Logger_IsMuted(unsigned int a1, unsigned int level);  // 14128c360
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 extern "C" void bnet_Log_BDK_Internal(void* a, const char* fmt, ...);  // 1412d7c70
 extern "C" void bnet_ReportLog_bdk_internal(void* a, const char* fmt, ...);  // 1412d7cb0
 extern "C" char* FixedText512_Format(char* buf, const char* fmt, ...);  // 1413a06d0
-extern "C" unsigned int ReadJsonArray_f1f30(void* a1, char* a2, long long* a3);  // 1413f1f30
-extern "C" void std_vector_0x108_Emplace_reallocate(void* a1, void* a2);  // 1413f4ec0
-extern "C" void sub_1413f8f40(void* a1, void* a2);
-extern "C" void* std_vector_Reallocate_030c0(char* a1, long long a2);  // 1414030c0
+extern "C" unsigned int ReadJsonArray_f1f30(void* json, char* name, long long* elements);  // 1413f1f30
+extern "C" void std_vector_0x108_Emplace_reallocate(void* allocator, void* last);  // 1413f4ec0
+extern "C" void sub_1413f8f40(void* allocator, void* item);
+extern "C" void* std_vector_Reallocate_030c0(char* self, long long capacity);  // 1414030c0
 
 extern "C" unsigned int DAT_1420d5040;
 extern "C" void* DAT_143356368;
@@ -45,7 +45,7 @@ extern "C" unsigned int sub_1413e9ed0(
     char** a1,
     char* a2,
     void (*a3)(void*, char*, char*, char*),
-    TargetVec* a4,
+    TargetVec* allocator /* src: GUESS (medium) */,
     bool a5,
     bool a6) {
     VecLocal v;
@@ -54,23 +54,23 @@ extern "C" unsigned int sub_1413e9ed0(
     if (err == 0) {
         void** end = v.end;
         ptrdiff_t count = end - v.begin;
-        ptrdiff_t cap_count = (a4->cap - a4->begin) / 0x108;
+        ptrdiff_t cap_count = (allocator->cap - allocator->begin) / 0x108;
         if ((size_t)count > (size_t)cap_count) {
             if ((size_t)count > 0xF83E0F83E0F83EULL) {
                 std_vector_Xlen_74200();
             }
-            std_vector_Reallocate_030c0((char*)a4, count);
+            std_vector_Reallocate_030c0((char*)allocator, count);
             end = v.end;
         }
         for (void** i = v.begin; i != end; ++i) {
-            char* cur_end = a4->end;
-            if (a4->cap != cur_end) {
-                sub_1413f8f40(a4, cur_end);
-                a4->end += 0x108;
+            char* cur_end = allocator->end;
+            if (allocator->cap != cur_end) {
+                sub_1413f8f40(allocator, cur_end);
+                allocator->end += 0x108;
             } else {
-                std_vector_0x108_Emplace_reallocate(a4, cur_end);
+                std_vector_0x108_Emplace_reallocate(allocator, cur_end);
             }
-            a3(*i, a4->end - 0x108, a1[2], a1[3]);
+            a3(*i, allocator->end - 0x108, a1[2], a1[3]);
             if (*(uint64_t*)a1[2] != 0) {
                 result = false;
                 return (bool)(result);

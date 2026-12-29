@@ -258,13 +258,13 @@ extern "C" void* BSString_Append_497e0(void* self, const char* src);  // 1401497
 extern "C" unsigned long long BSString_GetLength_49ae0(BSStr* self);  // 140149ae0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void BSFixedString_Set(unsigned long long* self, const char* str);  // 140cfd440
-extern "C" void GFxFontLib_AddFontsFrom(char* a1, char* a2, char a3);  // 140e2eae0
-extern "C" char FontConfig_AddFontEntry(char* a1, const char* a2, const char* a3, int a4, float a5, float a6, float a7);  // 140e74650
+extern "C" void GFxFontLib_AddFontsFrom(char* self, char* movieDef, char pin);  // 140e2eae0
+extern "C" char FontConfig_AddFontEntry(char* holder, const char* key_str, const char* value_str, int a4, float a5, float a6, float a7);  // 140e74650
 extern "C" void* BSResourceNiBinaryStream_ctor_011e0(void* self, void* path, bool a3, void* a4);  // 140f011e0
-extern "C" bool BSStreamParser_char_GetToken(char* a1, BSStr* a2, const char* a3);  // 141172780
-extern "C" char* GFxDrawTextManager_ctor_7ff60(char* a1, char* a2, char* a3);  // 14117ff60
+extern "C" bool BSStreamParser_char_GetToken(char* self, BSStr* outToken, const char* addChars);  // 141172780
+extern "C" char* GFxDrawTextManager_ctor_7ff60(char* self, char* a2, char* pheap);  // 14117ff60
 extern "C" char* GFxDrawTextManager_TextParams_ctor(char* self);  // 141180760
-extern "C" unsigned int CopyFontConfigRecord(void* a1, void* a2);  // 141183820
+extern "C" unsigned int CopyFontConfigRecord(void* self, void* record);  // 141183820
 extern "C" char DAT_14369ac98[];
 extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_1420d2fe0[];

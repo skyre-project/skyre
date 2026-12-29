@@ -25,18 +25,18 @@ struct StateGuard {
 };
 }
 
-extern "C" void* sub_1413d83f0(void* object /* src: GUESS (low) */, long long a2, long long* a3) {
+extern "C" void* sub_1413d83f0(void* object /* src: GUESS (low) */, long long error /* src: GUESS (medium) */, long long* callback /* src: GUESS (medium) */) {
     StateGuard g;
     g.st = 0;
-    bnet_AsyncOperationProxy_AsyncOperationProxy_Failed((Proxy*)object, (void*)a2);
+    bnet_AsyncOperationProxy_AsyncOperationProxy_Failed((Proxy*)object, (void*)error);
     g.st = 1;
-    Struct_1413d83f0_o* o = (Struct_1413d83f0_o*)*a3;
-    o->unk90 = a2;
+    Struct_1413d83f0_o* o = (Struct_1413d83f0_o*)*callback;
+    o->unk90 = error;
     o->unk78 = ((long long*)object)[1];
-    long long v8 = *a3;
-    void (*v9)(long long) = (void (*)(long long))a3[1];
-    a3[0] = 0;
-    a3[1] = 0;
+    long long v8 = *callback;
+    void (*v9)(long long) = (void (*)(long long))callback[1];
+    callback[0] = 0;
+    callback[1] = 0;
     long long queueStorage;
     long long* callbackQueue = bnet_GetCallbackQueue(&queueStorage);
     bnet_JobQueueSet_Push_dd9e0((char**)callbackQueue, &v8);

@@ -45,7 +45,7 @@ struct Obj15 {
 };
 }
 
-extern "C" long long sub_1412c5ac0(Struct_1412c5ac0_a1* self /* src: GUESS (medium) */, char* object /* src: GUESS (low) */, Struct_1412c5ac0_a3* a3) {
+extern "C" long long sub_1412c5ac0(Struct_1412c5ac0_a1* self /* src: GUESS (medium) */, char* object /* src: GUESS (low) */, Struct_1412c5ac0_a3* src /* src: GUESS (medium) */) {
     long long result = -1;
     if (BSPlatform_BSBethesdaPlatform_IsAvailable(self->unk08)) {
         Obj15 callbackHolder;
@@ -92,7 +92,7 @@ extern "C" long long sub_1412c5ac0(Struct_1412c5ac0_a1* self /* src: GUESS (medi
             void* memory = MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x88, 0, false);
             void** asyncRequest;
             if (memory)
-                asyncRequest = BSPlatform_BSAsyncRequest_ctor_99a70((void**)memory, buf, (void**)a3);
+                asyncRequest = BSPlatform_BSAsyncRequest_ctor_99a70((void**)memory, buf, (void**)src);
             else
                 asyncRequest = nullptr;
             BSPlatform_BSAsyncRequestMap_Add(result, (unsigned long long)asyncRequest);
@@ -100,11 +100,11 @@ extern "C" long long sub_1412c5ac0(Struct_1412c5ac0_a1* self /* src: GUESS (medi
         }
     }
     BSPlatform_ContentId_dtor(object);
-    char* unk38 = a3->unk38;
+    char* unk38 = src->unk38;
     if (unk38) {
-        bool nz = unk38 != (char*)a3;
+        bool nz = unk38 != (char*)src;
         (*(void (**)(char*, bool))(*(char**)unk38 + 0x20))(unk38, nz);
-        a3->unk38 = nullptr;
+        src->unk38 = nullptr;
     }
     return result;
 }

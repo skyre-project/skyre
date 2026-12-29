@@ -150,7 +150,7 @@ static_assert(sizeof(Struct_140336dc0_target) == 0xA8, "Struct_140336dc0_target 
 }
 // Opaque_140336dc0_ctx: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140336dc0_ctx;
-extern "C" float MagicTarget_GetUsageMonitorEffectMagnitude(void* self, MagicItem* a2);  // 1405d19b0
+extern "C" float MagicTarget_GetUsageMonitorEffectMagnitude(void* self, MagicItem* apSpell);  // 1405d19b0
 namespace {
 // Struct_140336e50_DAT_1431a5720: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140336e50_DAT_1431a5720 {
@@ -210,7 +210,7 @@ extern "C" void Script_CopyRecordList(void*, void*, Script*);  // 140344620
 extern "C" long long Script_ClearRefObjects(Script* a);  // 140346560
 extern "C" long long* ScriptRunManager_Instance(void*, void*, void*);  // 140386ea0
 extern "C" bool ScriptRunManager_Run(Struct_140386f20*, Script*, TESForm*, ScriptLocals*, void*, bool, bool, bool, float);
-extern "C" char Script_Run(Script* a1, TESForm* a2, long long a3, long long a4, char a5);  // 140343960
+extern "C" char Script_Run(Script* self, TESForm* form, long long a3, long long a4, char a5);  // 140343960
 extern "C" TESFile* TESForm_GetFile(TESForm* form, int n);  // 1401e5ae0
 extern "C" void TESForm_AddCompileIndex(unsigned* hdr, TESFile* ctx);  // 1401e6d00
 // Opaque_1403455a0_form: an object the code only passes on; src: SHAPE (class not known)
@@ -353,7 +353,7 @@ struct Req {
     unsigned long long pad[2];
 };
 extern "C" bool bhkWorld_DoObjects(NiAVObject* obj, void* r, void* cb);  // 14104d6b0
-extern "C" void sub_14036c9d0(char* a1, char* a2);
+extern "C" void sub_14036c9d0(char* self, char* a2);
 struct TESQuest;
 extern "C" unsigned long long TESQuest_SetEnabled_d0390(TESQuest* p, bool z);  // 1403d0390
 // Opaque_1403580c0_arg2: an object the code only passes on; src: SHAPE (class not known)
@@ -497,12 +497,12 @@ extern "C" void Script_SetProcessScripts(unsigned char enable);  // 140346390
 extern "C" unsigned char SkyrimVM_IsFrozen(SkyrimVM* settings);  // 1409daf60
 extern "C" SkyrimVM* DAT_1421a36e0;
 extern "C" int FormatString_27190(void* a, const char* fmt, ...);  // 140127190
-extern "C" void* BSString_Append_497e0(void* param_1_, const char* param_2);  // 1401497e0
-extern "C" void TextureUseMap_dtor(void* a1);  // 1402169c0
-extern "C" void BGSTextureUseMap_CollectTexUseDataRecursive(void* a1, NiAVObject* a2, bool a3);  // 140216a40
-extern "C" unsigned int sub_140217020(void* a1);
-extern "C" bool TexUseMap_BGSTextureUseMap_WriteToFile(void* a1, const char* a2);  // 1402170e0
-extern "C" void sub_140217720(void* a1, unsigned char a2);
+extern "C" void* BSString_Append_497e0(void* param_1_, const char* src);  // 1401497e0
+extern "C" void TextureUseMap_dtor(void* self);  // 1402169c0
+extern "C" void BGSTextureUseMap_CollectTexUseDataRecursive(void* self, NiAVObject* a2, bool a3);  // 140216a40
+extern "C" unsigned int sub_140217020(void* hashTable);
+extern "C" bool TexUseMap_BGSTextureUseMap_WriteToFile(void* self, const char* name);  // 1402170e0
+extern "C" void sub_140217720(void* outCell, unsigned char a2);
 extern "C" long long crt_NiMalloc(long long id);  // 140eac790
 extern "C" char vtbl_141802220[];
 extern "C" char vtbl_141802260[];
@@ -802,7 +802,7 @@ extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char
 extern "C" void NiPointer_Release_9adc0(void* p);  // 14019adc0
 extern "C" void TESNPC_ClearHead(TESNPC* key);  // 1403c14a0
 extern "C" long long TESNPC_InitHead(TESNPC* self, RefObj_1403782e0** pp, void* arg);  // 1403c3b70
-extern "C" void BSFaceGenNiNode_ResetFaceBaseMorphData(char* a1);  // 14043a310
+extern "C" void BSFaceGenNiNode_ResetFaceBaseMorphData(char* self);  // 14043a310
 extern "C" const char* BSFaceGenKeyframeMultiple_GetExpressionName(unsigned int idx);  // 14043aca0
 extern "C" const char* BSFaceGenKeyframeMultiple_GetModifierName(unsigned int idx);  // 14043acc0
 extern "C" const char* BSFaceGenKeyframeMultiple_GetPhonemeName(unsigned int idx);  // 14043ace0
@@ -811,7 +811,7 @@ extern "C" void BSFaceGenUtils_CopyBaseVertsToBackBuffer(unsigned long long para
 extern "C" void sub_14071fe60(char* a);
 extern "C" void sub_140727b00(char* a, char* b);
 extern "C" void NiAVObject_Update(void** self, void* arg);  // 140ee0930
-extern "C" void RecurseAndRemoveObjectsFromPalette(long long* param_1, long long* param_2);  // 140eff5f0
+extern "C" void RecurseAndRemoveObjectsFromPalette(long long* self, long long* target);  // 140eff5f0
 extern "C" float DAT_141b5bdd0;
 extern "C" float DAT_141b5be28;
 extern "C" unsigned int DAT_14219e55c;

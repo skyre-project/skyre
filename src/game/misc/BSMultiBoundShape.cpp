@@ -14,13 +14,13 @@
 #include "types/BSOcclusionShape.h"
 #include "global_names.h"  // global names
 struct NiObject;
-extern "C" long long NiObject_RegisterStreamables(NiObject* a1, NiStream* a2);  // 140edc7b0
+extern "C" long long NiObject_RegisterStreamables(NiObject* self, NiStream* stream);  // 140edc7b0
 extern "C" NiObject* NiObject_ctor(NiObject*);  // 140edcbc0
 extern "C" char vtbl_141a6d838[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" char DAT_1417fffb8[];
 extern "C" long DAT_14331c620;
-extern "C" long long NiCloningProcess_AddCloneMapping(void* a1, void* a2, void* a3);
+extern "C" long long NiCloningProcess_AddCloneMapping(void* self, void* value, void* owner);
 struct BSOcclusionPlane;
 struct NiCamera;
 // Opaque_140fe5010_payload: an object the code only passes on; src: SHAPE (class not known)

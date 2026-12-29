@@ -315,7 +315,7 @@ static_assert(sizeof(Struct_140479550_v4) == 0x58, "Struct_140479550_v4 layout")
 
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
 extern "C" void BGSProcessContext_SetNodeFailed(char* a);  // 140496600
-extern "C" unsigned char PatrolActorPackageData_Init(char* a1, TESObjectREFR* a2, int* a3, unsigned char a4, char a5, unsigned char a6);  // 1407bc200
+extern "C" unsigned char PatrolActorPackageData_Init(char* self, TESObjectREFR* refr, int* a3, unsigned char a4, char runRoute, unsigned char a6);  // 1407bc200
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 struct PackageProcedureNodeState;
@@ -337,7 +337,7 @@ struct RefRel {
 }
 extern "C" uint32_t* PatrolActorPackageData_GetCurrentReference(PatrolActorPackageData* self, uint32_t* out);  // 1407bc520
 extern "C" void Actor_FindHorsetoRideOnLoad(Actor* a);  // 1406abc90
-extern "C" bool Actor_CanUseMount(Actor* a1);  // 1406acc10
+extern "C" bool Actor_CanUseMount(Actor* self);  // 1406acc10
 extern "C" unsigned char Actor_DoesFly(char* a);  // 140673b40
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
 extern "C" unsigned int* AIProcess_GetOccupiedFurniture(AIProcess* a, void* out);  // 140725300
@@ -349,7 +349,7 @@ extern "C" u64 BSTScatterTable_Lookup_5d070(char* self, u64* keyPtr);  // 14045d
 extern "C" void PackageTarget_SetTargType(unsigned char* dataRef, unsigned int typeTag);  // 1404a5bd0
 extern "C" void PackageTarget_SetTargReference(char* self, TESObjectREFR* obj);  // 1404a5c40
 extern "C" bool TESFurniture_CanSleepOn(TESFurniture* self);  // 14026e6a0
-extern "C" unsigned char Actor_PutActorInChairBedQuick(char* a1, TESObjectREFR* a2, unsigned int a3);  // 140678b10
+extern "C" unsigned char Actor_PutActorInChairBedQuick(char* self, TESObjectREFR* target, unsigned int a3);  // 140678b10
 extern "C" char DAT_1421a4280[];
 extern "C" char DAT_1431ec960[];
 namespace {
@@ -368,17 +368,17 @@ extern "C" char BGSProcedurePatrol_ProcessLow(BGSProcedurePatrol* a, long long**
 extern "C" char BGSProcedurePatrol_ProcessStaticPath(char* a, long long** b);  // 14047b840
 typedef uint64_t u64;
 extern "C" void IAIWorldLocation_dtor(void** a);  // 140447a10
-extern "C" BGSAIWorldLocationRefRadius* BGSAIWorldLocationRefRadius_ctor_47e00(char* a1, char** a2, float a3, float a4);  // 140447e00
-extern "C" bool BGSAIWorldLocationRefRadius_IsRefAt(char* a1, float* a2);  // 1404481e0
-extern "C" __int64 BGSProcedurePatrol_StartAtRefBehavior(BGSProcedurePatrol* a1, __int64* a2);  // 14047a480
-extern "C" float BGSProcedurePatrolExecState_GetPatrolPointRadius(char* a1);  // 14047c4a0
-extern "C" void BGSProcessContext_SetNodeSucceeded(__int64** a1);  // 1404965e0
+extern "C" BGSAIWorldLocationRefRadius* BGSAIWorldLocationRefRadius_ctor_47e00(char* self, char** a2, float a3, float a4);  // 140447e00
+extern "C" bool BGSAIWorldLocationRefRadius_IsRefAt(char* self, float* a2);  // 1404481e0
+extern "C" __int64 BGSProcedurePatrol_StartAtRefBehavior(BGSProcedurePatrol* self, __int64* args);  // 14047a480
+extern "C" float BGSProcedurePatrolExecState_GetPatrolPointRadius(char* self);  // 14047c4a0
+extern "C" void BGSProcessContext_SetNodeSucceeded(__int64** self);  // 1404965e0
 extern "C" void Actor_GetCurrentPathingRequest(Actor* self, void* b);  // 1406a5bc0
 extern "C" bool Actor_IsPathingComplete(Actor* self);  // 1406a6940
 extern "C" bool Actor_DidPathingFail(void* self);  // 1406a69e0
-extern "C" unsigned short AIProcess_CalculateMoveMode(long long param_1, long long* param_2, float param_3, float param_4, float param_5, char param_6, char param_7);  // 1406f59a0
+extern "C" unsigned short AIProcess_CalculateMoveMode(long long self, long long* param_2, float param_3, float param_4, float param_5, char forceFlag, char param_7);  // 1406f59a0
 extern "C" PackageProcedureNodeState* AIProcess_GetActorPackage(AIProcess* self);  // 1407220d0
-extern "C" bool PatrolActorPackageData_SetNextReferenceForPatrol(__int64 a1, bool a2, bool a3);  // 1407bc2c0
+extern "C" bool PatrolActorPackageData_SetNextReferenceForPatrol(__int64 self, bool forward, bool a3);  // 1407bc2c0
 extern "C" float DAT_1417ff7dc;
 extern "C" float DAT_141b5be68;
 extern "C" float DAT_141b5bf44;
@@ -422,7 +422,7 @@ struct TempCheckObj {
 
 }
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
-extern "C" char BGSProcedureBase_MountOrDismountHorse(char** a1, char a2);  // 14045c650
+extern "C" char BGSProcedureBase_MountOrDismountHorse(char** self, char abMount);  // 14045c650
 extern "C" void* BSTSmartPointer_PathingRequest_assign(char** self, PathingRequest* n);  // 140467bc0
 extern "C" void* PathingRequest_ctor_e3260(void** self);  // 1404e3260
 extern "C" PathingRequestFly* PathingRequestFly_ctor_f5230(PathingRequestFly* self);  // 1404f5230
@@ -493,8 +493,8 @@ struct Obj100 {
 };
 
 }
-extern "C" void BGSProcedurePatrol_StartTravelToRefLow(BGSProcedurePatrol* a1, char** a2, char a3);  // 14047ae70
-extern "C" float Actor_GetCurrentSpeed(char* a1);  // 140685d70
+extern "C" void BGSProcedurePatrol_StartTravelToRefLow(BGSProcedurePatrol* self, char** a2, char a3);  // 14047ae70
+extern "C" float Actor_GetCurrentSpeed(char* self);  // 140685d70
 extern "C" PathingLockData* PathingLockData_ctor_e2480(char* self, unsigned* idp, unsigned char flag);  // 1404e2480
 extern "C" void* Pathing_MakePathingLocation_d71a0(char* self, char* out, Actor* key);  // 1404d71a0
 extern "C" void* Pathing_MakePathingLocation(char* a, char* b, char* c);  // 1404d7280
@@ -516,8 +516,8 @@ struct Struct_1404799e0_flagEntry {
 static_assert(sizeof(Struct_1404799e0_flagEntry) == 0x10, "Struct_1404799e0_flagEntry layout");
 }
 extern "C" void* BGSDefaultObjectManager_ctor(void** self);  // 14031b830
-extern "C" void BGSProcedurePatrol_AtRef(BGSProcedurePatrol* self, void* a2, bool a3);  // 14047a880
-extern "C" long long* BGSProcedureSitSleepExecState_Process(long long a1, long long** a2);  // 140486b40
+extern "C" void BGSProcedurePatrol_AtRef(BGSProcedurePatrol* self, void* context, bool a3);  // 14047a880
+extern "C" long long* BGSProcedureSitSleepExecState_Process(long long self, long long** arContext);  // 140486b40
 extern "C" bool Actor_CanFly(Actor* self);  // 140673bb0
 extern "C" bool Actor_IsInSittingSleepingState(Actor* self, char force);  // 140679460
 extern "C" bool Actor_CanMove(Actor* self);  // 1406878c0
@@ -560,9 +560,9 @@ struct HandleRefGuard {
 
 }
 typedef unsigned long long u64;
-extern "C" char BGSAIOperationsMeter_CheckPermissionForPathing(unsigned int* a1);  // 1404478e0
+extern "C" char BGSAIOperationsMeter_CheckPermissionForPathing(unsigned int* self);  // 1404478e0
 extern "C" void BGSAIOperationsMeter_LogPathing(char* a);  // 140447920
-extern "C" __m128 BGSPatrolUtils_GetWaitTimeForPatrolPoint(char* a1);  // 14047c560
+extern "C" __m128 BGSPatrolUtils_GetWaitTimeForPatrolPoint(char* self);  // 14047c560
 extern "C" unsigned int AIProcess_GetCurrentHeadTrackType(void* self);  // 1406ff0e0
 extern "C" float DAT_141b5be44;
 extern "C" void* DAT_1431df268;
@@ -624,8 +624,8 @@ struct Struct_14047ac50_refCounted {
 static_assert(sizeof(Struct_14047ac50_refCounted) == 0x30, "Struct_14047ac50_refCounted layout");
 }
 extern "C" float AIProcess_GetTimeDelta(AIProcess* a);  // 1406e8300
-extern "C" float BGSProcedurePatrol_TravelingToNextRefLow(BGSProcedurePatrol* a1, char** a2, bool b, float f);  // 14047b250
-extern "C" float BGSProcedurePatrol_AtRefLow(BGSProcedurePatrol* a1, char** a2, bool b, float f);  // 14047b5c0
+extern "C" float BGSProcedurePatrol_TravelingToNextRefLow(BGSProcedurePatrol* self, char** a2, bool b, float f);  // 14047b250
+extern "C" float BGSProcedurePatrol_AtRefLow(BGSProcedurePatrol* self, char** ctx, bool b, float f);  // 14047b5c0
 namespace {
 // Struct_140479880_DAT_1431eae18: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140479880_DAT_1431eae18 {
@@ -638,7 +638,7 @@ static_assert(sizeof(Struct_140479880_DAT_1431eae18) == 0x18, "Struct_140479880_
 }
 // Opaque_140479880_factoryPtr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140479880_factoryPtr;
-extern "C" unsigned long long BSTScatterTable_InsertOrAssign_5c9f0(void* param_1, void* param_2, void* param_3);  // 14045c9f0
+extern "C" unsigned long long BSTScatterTable_InsertOrAssign_5c9f0(void* self, void* key, void* value);  // 14045c9f0
 extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb0f90
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" char* BSFixedString_MoveAssign(void* a /* src: GUESS (low) */, void* b /* src: GUESS (low) */);  // 140eb1250
@@ -679,9 +679,9 @@ static_assert(sizeof(Struct_14047a880_HasArrived_pathRequest) == 0x60, "Struct_1
 }
 struct Pathing;
 typedef uint64_t u64;
-extern "C" __int64* BGSProcedureUseIdleMarkerExecState_Process(__int64 a1, __int64** a2);  // 14048d930
-extern "C" void AIProcess_SetPickNewIdle(AIProcess* a1, uint32_t a2);  // 1406f1280
-extern "C" long long BSPathingLocation_IsCloseTo(void* a1, void* a2, float a3);  // 1411b81a0
+extern "C" __int64* BGSProcedureUseIdleMarkerExecState_Process(__int64 self, __int64** a2);  // 14048d930
+extern "C" void AIProcess_SetPickNewIdle(AIProcess* self, uint32_t a2);  // 1406f1280
+extern "C" long long BSPathingLocation_IsCloseTo(void* self, void* aOtherLoc, float afTolerance);  // 1411b81a0
 extern "C" u64 DAT_1431ec9d0;
 namespace {
 
@@ -809,7 +809,7 @@ extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
 extern "C" void BSPathingLocation_ctor_b6600(void* a, void* b);  // 1411b6600
 extern "C" void BuildPathingLocationArrayFromRefs_call(void* a, void* b);  // 14047c5d0
 extern "C" void BSPathing_MakeSimplePathFromPoints(void* a, void* b, void* c);  // 1411be0f0
-extern "C" long long ActorMover_SetStaticPath(ActorMover* a1, void* a2, void* a3);  // 140790310
+extern "C" long long ActorMover_SetStaticPath(ActorMover* self, void* a2, void* a3);  // 140790310
 extern "C" void BSPathingSolution_dtor(void* self);  // 1411d7300
 extern "C" char DAT_1417efb40[];
 extern "C" char DAT_1417e1408[];

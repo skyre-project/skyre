@@ -41,11 +41,11 @@ struct HkOstream {
 };
 }  // namespace
 
-extern "C" bool sub_141100150(__m128* a1, __m128* a2, bool a3, float a4) {
+extern "C" bool sub_141100150(__m128* a1, __m128* a2, bool flag /* src: GUESS (low) */, float a4) {
     HkOstream stream;
     char buf[512];
 
-    if (!a3) {
+    if (!flag) {
         __m128 v8 = _mm_mul_ps(_mm_sub_ps(*a2, a1[0x10]), a1[0x11]);
         *(__m128*)&stream = v8;
 

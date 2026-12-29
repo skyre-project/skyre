@@ -91,7 +91,7 @@ struct MovementPathManagerArbiter : public MovementArbiter, public IMovementSetG
     SKD_METHOD unsigned int SetGoal(void** srcRef /* src: GUESS (medium) */); // sub_1411d3920
     SKD_METHOD __int64 UpdatePathState();               // sub_1411d3ad0
     SKD_METHOD int UpdatePathRecord();                  // sub_1411d3c00
-    SKD_METHOD long long SetPath(long long arg2 /* src: GUESS (low) */, long long* outRef /* src: GUESS (medium) */);           // sub_1411d3da0
+    SKD_METHOD long long SetPath(long long pathRef /* src: GUESS (low) */, long long* outRef /* src: GUESS (medium) */);           // sub_1411d3da0
     SKD_METHOD unsigned int GetCurrentRequest(void** outPath /* src: GUESS (medium) */); // sub_1411d3f30
     SKD_METHOD unsigned int GetCurrentPath(volatile long** outRef /* src: GUESS (medium) */);    // sub_1411d3fd0
     SKD_METHOD unsigned DidRequestComplete(long long* expected /* src: GUESS (medium) */); // sub_1411d4080

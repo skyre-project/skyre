@@ -27,7 +27,7 @@ struct Struct_140296060_subRecord {
 };
 static_assert(sizeof(Struct_140296060_subRecord) == 0x38, "Struct_140296060_subRecord layout");
 }
-extern "C" unsigned int* CreateRefHandle(void* param_1, TESObjectREFR* param_2);  // 14017e640
+extern "C" unsigned int* CreateRefHandle(void* outHandle, TESObjectREFR* refr);  // 14017e640
 extern "C" char* sub_140227ed0(void* a);
 extern "C" void sub_140296110(void* a);
 extern "C" int DAT_14219e55c;

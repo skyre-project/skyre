@@ -50,11 +50,11 @@ extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserv
 extern "C" int* BSPlatform_ContentId_assign(int* dst, int* src);  // 14058ef50
 extern "C" void BSTArray_CopyTo_626c0(void* src, void* dst);  // 1412626c0
 
-extern "C" void* sub_141298220(void* a1, void* a2) {
-    Struct_141298220_d* d = (Struct_141298220_d*)a1;
-    Struct_141298220_s* s = (Struct_141298220_s*)a2;
-    if (a1 != a2) {
-        BSPlatform_ContentId_assign((int*)a1, (int*)a2);
+extern "C" void* sub_141298220(void* dst /* src: GUESS (medium) */, void* src /* src: GUESS (medium) */) {
+    Struct_141298220_d* d = (Struct_141298220_d*)dst;
+    Struct_141298220_s* s = (Struct_141298220_s*)src;
+    if (dst != src) {
+        BSPlatform_ContentId_assign((int*)dst, (int*)src);
         char* def = str_Empty_19;
         char* v = s->unk28;
         BSString_Set_0d710((BSStr*)&d->unk28, v ? v : def, 0);
@@ -71,5 +71,5 @@ extern "C" void* sub_141298220(void* a1, void* a2) {
         BSString_Set_0d710((BSStr*)&d->unk98, v ? v : def, 0);
         d->unk48 = s->unk48;
     }
-    return a1;
+    return dst;
 }

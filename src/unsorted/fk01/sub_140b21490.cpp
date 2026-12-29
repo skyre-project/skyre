@@ -3,8 +3,8 @@
 #include "types/hkbCompiledExpressionSet.h"
 #include <stdint.h>
 
-extern "C" bool hkbCompiledExpressionSet_isTokenFunction(void* a1, int a2);  // 140b21a10
-extern "C" int hkbCompiledExpressionSet_getFunctionArgumentCount(void* a1, int a2);  // 140b21ae0
+extern "C" bool hkbCompiledExpressionSet_isTokenFunction(void* exprSet, int tokenValue);  // 140b21a10
+extern "C" int hkbCompiledExpressionSet_getFunctionArgumentCount(void* a1, int op);  // 140b21ae0
 
 namespace {
 struct Token {

@@ -3,7 +3,7 @@
 #include <intrin.h>
 #include <stdint.h>
 
-extern "C" void sub_140c39f80(void* a1, const __m128* verts, const __m128* normal);
+extern "C" void sub_140c39f80(void* self, const __m128* verts, const __m128* normal);
 
 namespace {
 

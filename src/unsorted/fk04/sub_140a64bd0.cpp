@@ -14,7 +14,7 @@ struct Opaque_140a64bd0_a3;
 
 struct Variant;
 
-extern "C" unsigned long long* BSScript_TypeTraits_TESWeather_CreateVarFromValue(void* a1, TESWeather* a2, void* a3);  // 140a644a0
+extern "C" unsigned long long* BSScript_TypeTraits_TESWeather_CreateVarFromValue(void* result, TESWeather* a2, void* vm_obj);  // 140a644a0
 extern "C" void BSScript_Variable_Cleanup(void* v);  // 141491a00
 extern "C" void BSScript_Variable_Assign(void* dst, void* src);  // 141491b00
 extern "C" unsigned int BSScript_Stack_GetPageForFrame(void* self, const void* addr);  // 14149e7f0

@@ -4,7 +4,7 @@
 extern "C" void GFxSprite_AcquirePath(GFxSprite* self, bool flag);  // 140d5b600
 extern "C" void* sub_140e07220(void* p);
 
-extern "C" void* sub_140d5dde0(GFxSprite* a1) {
-    GFxSprite_AcquirePath(a1, true);
-    return sub_140e07220(a1->pDrawingAPI);
+extern "C" void* sub_140d5dde0(GFxSprite* self /* src: GUESS (medium) */) {
+    GFxSprite_AcquirePath(self, true);
+    return sub_140e07220(self->pDrawingAPI);
 }

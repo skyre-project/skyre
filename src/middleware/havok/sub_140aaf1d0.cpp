@@ -7,7 +7,7 @@
 
 
 extern "C" int hkString_snprintf(char* buf, int n, const char* fmt, ...);  // 140aa57b0
-extern "C" void hkOstream_write_hkStringBuf_const(void** p1, const char* p2);  // 140aaf830
+extern "C" void hkOstream_write_hkStringBuf_const(void** sb, const char* p2);  // 140aaf830
 extern "C" char str_1419bf19c[];
 
 extern "C" __int64 sub_140aaf1d0(hkOstream* self /* src: GUESS (medium) */, __int64 number /* src: GUESS (medium) */) {

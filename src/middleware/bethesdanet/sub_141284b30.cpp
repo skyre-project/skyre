@@ -9,7 +9,7 @@ struct Struct_141284b30_a1 {
 };
 static_assert(sizeof(Struct_141284b30_a1) == 0x10, "Struct_141284b30_a1 layout");
 }
-extern "C" unsigned long long* bnet_std_Functional_CopyableCallable_CopyInto_7f3c0(unsigned long long* out, char* self, void* a3, unsigned long long a4);  // 14127f3c0
+extern "C" unsigned long long* bnet_std_Functional_CopyableCallable_CopyInto_7f3c0(unsigned long long* out, char* self, void* a3, unsigned long long room);  // 14127f3c0
 
 namespace {
 struct Rel {
@@ -21,9 +21,9 @@ struct Rel {
 };
 }
 
-extern "C" unsigned long long* sub_141284b30(Struct_141284b30_a1* self /* src: GUESS (medium) */, unsigned long long* out /* src: GUESS (medium) */, void* a3, unsigned long long a4) {
+extern "C" unsigned long long* sub_141284b30(Struct_141284b30_a1* self /* src: GUESS (medium) */, unsigned long long* out /* src: GUESS (medium) */, void* a3, unsigned long long room /* src: GUESS (medium) */) {
     Rel g;
-    unsigned long long* p = bnet_std_Functional_CopyableCallable_CopyInto_7f3c0(&g.v, (char*)&self->unk08, a3, a4);
+    unsigned long long* p = bnet_std_Functional_CopyableCallable_CopyInto_7f3c0(&g.v, (char*)&self->unk08, a3, room);
     *out = p[0];
     out[1] = p[1];
     p[0] = 0;

@@ -31,21 +31,21 @@ struct Struct_1410bab00_obj {
 };
 static_assert(sizeof(Struct_1410bab00_obj) == 0x20, "Struct_1410bab00_obj layout");
 }
-extern "C" void hkConstraintCinfo_SaveBinary(void* a1, void* a2);  // 141091180
+extern "C" void hkConstraintCinfo_SaveBinary(void* self, void* serializer);  // 141091180
 
-extern "C" int sub_1410bab00(hkStiffSpringConstraintCinfo* a1, Struct_1410bab00_a2* a2) {
-    hkConstraintCinfo_SaveBinary(a1, a2);
+extern "C" int sub_1410bab00(hkStiffSpringConstraintCinfo* a1, Struct_1410bab00_a2* serializer /* src: GUESS (medium) */) {
+    hkConstraintCinfo_SaveBinary(a1, serializer);
     Struct_1410bab00_rdi* rdi = (Struct_1410bab00_rdi*)a1->unk08;
-    Struct_1410bab00_obj* obj = (Struct_1410bab00_obj*)a2->unk2A0;
+    Struct_1410bab00_obj* obj = (Struct_1410bab00_obj*)serializer->unk2A0;
     int v = 0x10;
     int r = (((int (*)(void*, void*, int, int*, int))obj->unk18))(obj, &rdi->unk30, 0x10, &v, 1);
     v = 0x10;
     obj->unk08 += r;
-    obj = (Struct_1410bab00_obj*)a2->unk2A0;
+    obj = (Struct_1410bab00_obj*)serializer->unk2A0;
     r = (((int (*)(void*, void*, int, int*, int))obj->unk18))(obj, &rdi->unk40, 0x10, &v, 1);
     v = 4;
     obj->unk08 += r;
-    obj = (Struct_1410bab00_obj*)a2->unk2A0;
+    obj = (Struct_1410bab00_obj*)serializer->unk2A0;
     r = (((int (*)(void*, void*, int, int*, int))obj->unk18))(obj, &rdi->unk54, 4, &v, 1);
     obj->unk08 += r;
     return r;

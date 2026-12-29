@@ -6,7 +6,7 @@
 
 extern "C" void* DAT_143356368;
 extern "C" void (*DAT_143356370)(void*);
-extern "C" unsigned int JsonReadBoolArray(long long a1, char* a2, long long* a3);  // 1414261e0
+extern "C" unsigned int JsonReadBoolArray(long long document, char* name, long long* flags);  // 1414261e0
 extern "C" long long std_vector_bool_clear(unsigned long long* a1);  // 14142b9a0
 
 namespace {

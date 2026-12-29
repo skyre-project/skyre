@@ -92,6 +92,7 @@ struct CallbackFixedStr {
 };
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1412d4060(unsigned long long* a1) {
     OutputRecord rec;
     if (BSPlatform_BSUploadRequest_ReadAndHashChunk((StreamChunkReader*)a1[0], &rec)) {
@@ -118,9 +119,9 @@ extern "C" void sub_1412d4060(unsigned long long* a1) {
         cb.f_c90 = 0;
         cb.vtbl = vtbl_141ae1778;
 
-        unsigned long long v2 = a1[1];
+        unsigned long long parameter = a1[1];
         long long* globalContext = ((long long* (*)())sub_1412b71c0)();
-        sub_1412e9a40(&ret, *globalContext, v2, &rec, &cb);
+        sub_1412e9a40(&ret, *globalContext, parameter, &rec, &cb);
     } else {
         BSPlatform_OnUploadStarted(a1[3], 0, (char*)a1);
     }

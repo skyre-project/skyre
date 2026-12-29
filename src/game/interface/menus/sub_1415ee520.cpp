@@ -25,7 +25,7 @@ struct Struct_1415ee520_menu {
 static_assert(sizeof(Struct_1415ee520_menu) == 0xA0, "Struct_1415ee520_menu layout");
 }
 
-extern "C" unsigned long long UI_Button3_Activate(UIButtonControl* a1);  // 1415f1da0
+extern "C" unsigned long long UI_Button3_Activate(UIButtonControl* self);  // 1415f1da0
 extern "C" unsigned long long UI_button2_Activate(UIButtonControl* a1);  // 141609bc0
 
 extern "C" void sub_1415ee520(Struct_1415ee520_menu* menu /* src: GUESS (medium) */, Struct_1415ee520_request* request /* src: GUESS (medium) */) {

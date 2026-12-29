@@ -147,7 +147,7 @@ extern "C" float DAT_141824804;
 extern "C" bool BSTScatterTable_u64_u64_insert_or_assign_eb7d0(char* t, u64* key, u64* value, char* out);  // 1404eb7d0
 extern "C" long long PageChainAllocator_AllocElement(char* self);  // 1404ecd40
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
-extern "C" unsigned char BSNavmesh_GetMatchingTri_df950(void* a1, int a2, int a3, void** a4, long long a5);  // 1411df950
+extern "C" unsigned char BSNavmesh_GetMatchingTri_df950(void* self, int a2, int a3, void** outPtr, long long a5);  // 1411df950
 namespace {
 struct RefObj {
     void (**vtbl)(RefObj*, int);

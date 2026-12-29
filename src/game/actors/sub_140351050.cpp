@@ -12,7 +12,7 @@ struct BaseExtraList;
 
 extern "C" char DAT_1431df300[];
 
-extern "C" void ExtraDataList_RemovePlayerCrimeListExtra(BaseExtraList* self, Actor* param_2, Actor* param_3, long long param_4);  // 14016eaf0
+extern "C" void ExtraDataList_RemovePlayerCrimeListExtra(BaseExtraList* self, Actor* actor, Actor* param_3, long long param_4);  // 14016eaf0
 extern "C" void Actor_SetAngryAtPlayer(Actor* self, unsigned char on);  // 1406864b0
 
 extern "C" char sub_140351050(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCRIPT_FUNCTION__ScriptData* unused2 /* src: GUESS (low) */, TESObjectREFR* ref /* src: GUESS (medium) */) {

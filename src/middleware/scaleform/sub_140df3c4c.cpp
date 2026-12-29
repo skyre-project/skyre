@@ -6,6 +6,6 @@ struct GFxLoaderImpl;
 
 extern "C" GFxLoaderImpl* GFxLoaderImpl_delete(GFxLoaderImpl* self /* src: GUESS (high) */, unsigned int a2 /* src: GUESS (high) */);  // 140df3e20
 
-extern "C" GFxLoaderImpl* sub_140df3c4c(char* subobject /* src: GUESS (high) (the base-class view the caller holds, 0x10 past the loader) */, unsigned int a2 /* src: GUESS (high) (passed through unchanged) */) {
-    return GFxLoaderImpl_delete(reinterpret_cast<GFxLoaderImpl*>(subobject - 0x10), a2);
+extern "C" GFxLoaderImpl* sub_140df3c4c(char* subobject /* src: GUESS (high) (the base-class view the caller holds, 0x10 past the loader) */, unsigned int flags /* src: GUESS (high) (passed through unchanged) */) {
+    return GFxLoaderImpl_delete(reinterpret_cast<GFxLoaderImpl*>(subobject - 0x10), flags);
 }

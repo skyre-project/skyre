@@ -12,7 +12,7 @@
 #include "global_names.h"  // global names
 struct NiCloningProcess;
 struct NiParticleSystem;
-extern "C" long long NiParticleSystem_CopyMembers(NiParticleSystem* a1, void* a2, NiCloningProcess* a3);  // 140f98d00
+extern "C" long long NiParticleSystem_CopyMembers(NiParticleSystem* src, void* dst, NiCloningProcess* a3);  // 140f98d00
 struct MemoryManager;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" NiParticleSystem* NiParticleSystem_ctor(NiParticleSystem*);

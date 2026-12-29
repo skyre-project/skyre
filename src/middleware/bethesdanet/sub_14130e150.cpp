@@ -13,7 +13,7 @@ static_assert(sizeof(Struct_14130e150_a1) == 0x18, "Struct_14130e150_a1 layout")
 }
 extern "C" void bnet_Operation_dtor_03f90(void** self);  // 141303f90
 extern "C" void bnet_Operation_Operation_Copy(void* out, void* in);  // 14130c790
-extern "C" void* bnet_std_Functional_ctor_0b9e0(void* out, void* key, void* a3, unsigned long long a4);  // 14130b9e0
+extern "C" void* bnet_std_Functional_ctor_0b9e0(void* out, void* key, void* buffer, unsigned long long room);  // 14130b9e0
 
 namespace {
 struct Owned {
@@ -26,12 +26,12 @@ struct Pack6 {
 };
 }
 
-extern "C" void** sub_14130e150(Struct_14130e150_a1* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, void* a3, unsigned long long a4) {
+extern "C" void** sub_14130e150(Struct_14130e150_a1* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     unsigned long long unk08 = self->unk08;
     Pack6 pack;
     bnet_Operation_Operation_Copy(pack.d, &self->unk10);
     Owned o;
-    void** functional = (void**)bnet_std_Functional_ctor_0b9e0(&o, &unk08, a3, a4);
+    void** functional = (void**)bnet_std_Functional_ctor_0b9e0(&o, &unk08, buffer, room);
     out[0] = functional[0];
     out[1] = functional[1];
     functional[0] = 0;

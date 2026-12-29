@@ -2,7 +2,7 @@
 // sub_1410f3c40: forwards to sub_1410f3c70(a1, &byte, &float) and returns the float out-param.
 #include <windows.h>
 
-extern "C" void hkgpConvexHull_getWidthBounds(long long a1, char* a2, float* a3);  // 1410f3c70
+extern "C" void hkgpConvexHull_getWidthBounds(long long self, char* minWidth, float* maxWidth);  // 1410f3c70
 
 extern "C" float sub_1410f3c40(long long hull /* src: GUESS (medium) */) {
     union {

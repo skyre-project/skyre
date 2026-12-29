@@ -13,10 +13,11 @@ static_assert(sizeof(Struct_14118d350_a2) == 0x10, "Struct_14118d350_a2 layout")
 }
 extern "C" void* crt_memcpy(void*, const void*, unsigned long long);  // 1415a97ec
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned __int64 sub_14118d350(Struct_14118b320* self /* src: GUESS (medium) */, Struct_14118d350_a2* object /* src: GUESS (low) */, int baseVertex /* src: GUESS (medium) */, int vertexSize /* src: GUESS (medium) */, int startIndex /* src: GUESS (medium) */, unsigned int indexCount /* src: GUESS (medium) */) {
     unsigned __int64 result;
     char* cursor = (char*)object;
-    long long v8 = vertexSize;
+    long long size = vertexSize;
     unsigned short* srcCursor;
     char* vertexBase;
     result = (unsigned long long)self->unk20;
@@ -78,9 +79,9 @@ extern "C" unsigned __int64 sub_14118d350(Struct_14118b320* self /* src: GUESS (
         default: {
             long long remaining = indexCount;
             do {
-                crt_memcpy(cursor, vertexBase + (int)(srcCursor[0] * vertexSize), v8);
-                crt_memcpy(cursor, vertexBase + (int)(srcCursor[1] * vertexSize), v8);
-                result = (unsigned __int64)crt_memcpy(cursor, vertexBase + (int)(srcCursor[2] * vertexSize), v8);
+                crt_memcpy(cursor, vertexBase + (int)(srcCursor[0] * vertexSize), size);
+                crt_memcpy(cursor, vertexBase + (int)(srcCursor[1] * vertexSize), size);
+                result = (unsigned __int64)crt_memcpy(cursor, vertexBase + (int)(srcCursor[2] * vertexSize), size);
                 cursor += (long long)(vertexSize * 3);
                 srcCursor += 3;
                 --remaining;

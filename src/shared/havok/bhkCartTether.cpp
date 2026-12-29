@@ -86,7 +86,7 @@ struct TagScope {
     ~TagScope() { *p = old; }
 };
 }
-extern "C" void bhkCartTether_Init(bhkCartTether* self, void* a2, void* a3);  // 1403f8790
+extern "C" void bhkCartTether_Init(bhkCartTether* self, void* mountNode, void* cartNode);  // 1403f8790
 extern "C" float DAT_14209e1c8;
 extern "C" char bhkWorld_RemoveObjects(NiAVObject* obj, unsigned char b, unsigned char force);  // 14104ca70
 extern "C" long long bhkNiCollisionObject_dtor_6ae50(bhkNiCollisionObject* self);  // 14106ae50
@@ -185,7 +185,7 @@ extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 1401
 extern "C" void* TESObjectREFR_GetOrientation(TESObjectREFR* self, void* out);  // 1402eedd0
 extern "C" void TESObjectREFR_SetAngle(TESObjectREFR* self, void* v);  // 1402f0c30
 extern "C" void TESObjectREFR_SetLocationOnReference(void* self, const void* pos);  // 1402f0ef0
-extern "C" void CartTether_SetBodyMass(char* a1);  // 1403f90b0
+extern "C" void CartTether_SetBodyMass(char* collisionObject);  // 1403f90b0
 extern "C" void* Actor_GetCharController(char* a);  // 140675310
 extern "C" void sub_1406af610(char* a, bool b);
 extern "C" void NiAVObject_Update(NiAVObject* self, NiUpdateData* arg);  // 140ee0930

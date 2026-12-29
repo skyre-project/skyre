@@ -35,7 +35,7 @@ extern "C" char DAT_1419c09c0[];
 extern "C" void hkpWorld_executePendingOperations(char* a);  // 140b5c3e0
 extern "C" void hkpWorld_executePendingBodyOperations(char* a);  // 140b5c400
 extern "C" void hkpSimulation_collideEntitiesBroadPhaseDiscrete(void* a1, uint32_t a2, hkpWorld* a3);  // 140b6d390
-extern "C" void hkAgentNnMachine_ProcessTrack(void* a1, void* a2, void* a3);  // 140c066e0
+extern "C" void hkAgentNnMachine_ProcessTrack(void* constraintOwner, void* track, void* input);  // 140c066e0
 extern "C" void hkpWorldCallbackUtil_fireIslandPostCollideCallback(hkpWorld* a1, void* a2, void* a3);  // 140b6c110
 
 namespace {

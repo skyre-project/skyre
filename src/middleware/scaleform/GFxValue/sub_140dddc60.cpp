@@ -44,10 +44,10 @@ struct Struct_140dddc60_v12 {
 static_assert(sizeof(Struct_140dddc60_v12) == 0x298, "Struct_140dddc60_v12 layout");
 }
 extern "C" void GASString_ResolveLowercase_Impl(unsigned long long* self);  // 140d0aa20
-extern "C" unsigned long long GASObject_GetMemberRaw(long long param_1, long long* param_2, long long* param_3, void* param_4);  // 140d12990
-extern "C" unsigned char GASPrototypeBase_GetMemberRawConstructor(long long param_1, long long param_2, long long param_3, long long* param_4, void* param_5, char param_6);  // 140d12b80
+extern "C" unsigned long long GASObject_GetMemberRaw(long long objectInterface, long long* strings, long long* name, void* value);  // 140d12990
+extern "C" unsigned char GASPrototypeBase_GetMemberRawConstructor(long long prototypePart, long long self, long long strings, long long* name, void* result, char isBuiltinConstructor);  // 140d12b80
 
-extern "C" char sub_140dddc60(long long a1, GASStringContext* stringContext, GASString* name, GASValue* value) {
+extern "C" char sub_140dddc60(long long objectInterface /* src: GUESS (medium) */, GASStringContext* stringContext, GASString* name, GASValue* value) {
     Struct_140dddc60_v12* context = (Struct_140dddc60_v12*)stringContext->pContext;
     GASStringNode* node = name->pNode;
     bool matches;
@@ -62,7 +62,7 @@ extern "C" char sub_140dddc60(long long a1, GASStringContext* stringContext, GAS
     }
     char isConstructor2 = matches;
     if (matches)
-        return GASPrototypeBase_GetMemberRawConstructor(a1 + 0xE8, a1 - 0x20, (long long)stringContext, (long long*)name, value, isConstructor2);
+        return GASPrototypeBase_GetMemberRawConstructor(objectInterface + 0xE8, objectInterface - 0x20, (long long)stringContext, (long long*)name, value, isConstructor2);
     Struct_140dddc60_v12* reloadedContext = (Struct_140dddc60_v12*)stringContext->pContext;
     if ((unsigned char)(char)stringContext->SWFVersion <= 6u) {
         if (!node->pLower) {
@@ -74,6 +74,6 @@ extern "C" char sub_140dddc60(long long a1, GASStringContext* stringContext, GAS
         matches = reloadedContext->unk288 == (long long)node;
     }
     if (matches)
-        return GASPrototypeBase_GetMemberRawConstructor(a1 + 0xE8, a1 - 0x20, (long long)stringContext, (long long*)name, value, isConstructor2);
-    return GASObject_GetMemberRaw(a1, (long long*)stringContext, (long long*)name, value);
+        return GASPrototypeBase_GetMemberRawConstructor(objectInterface + 0xE8, objectInterface - 0x20, (long long)stringContext, (long long*)name, value, isConstructor2);
+    return GASObject_GetMemberRaw(objectInterface, (long long*)stringContext, (long long*)name, value);
 }

@@ -40,7 +40,7 @@ struct Lifo {
 
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(Lifo* self, int n0);  // 140aa31a0
 extern "C" void hkLifoAllocator_slowBlockFree(Lifo* self, void* p, int n);  // 140aa3430
-extern "C" int hkpCollectionCollectionAgent3_process_gatherShapeKeys(void* a1, void* a2, void* a3, void* a4);  // 140c32100
+extern "C" int hkpCollectionCollectionAgent3_process_gatherShapeKeys(void* a1, void* shapes, void* a3, void* a4);  // 140c32100
 
 extern "C" uint32_t DAT_14325a8e0;
 extern "C" uint32_t DAT_14325a844;

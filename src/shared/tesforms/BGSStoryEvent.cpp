@@ -53,7 +53,7 @@ struct Struct_140532c50_def {
 };
 static_assert(sizeof(Struct_140532c50_def) == 0x18, "Struct_140532c50_def layout");
 }
-extern "C" unsigned int* CreateRefHandle(void* param_1, TESObjectREFR* param_2);
+extern "C" unsigned int* CreateRefHandle(void* outHandle, TESObjectREFR* refr);
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned int key);
 extern "C" void* BGSStoryEventManager_func();
 extern "C" char* BGSStoryEventManager_GetEventData(BGSStoryEventManager* a, void* b);

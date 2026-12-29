@@ -8,7 +8,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
-extern "C" long long NiTransformInterpolator_CopyMembers(NiTransformInterpolator* a1, NiTransformInterpolator* a2, long long a3);  // 140f63370
+extern "C" long long NiTransformInterpolator_CopyMembers(NiTransformInterpolator* self, NiTransformInterpolator* pkDest, long long kCloning);  // 140f63370
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" char vtbl_141a5ca78[];
 extern "C" __m128 DAT_1420cf010;
@@ -19,7 +19,7 @@ struct NiTransformData;
 struct NiTransformInterpolator;
 extern "C" int DAT_14369ac98;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
-extern "C" NiTransformInterpolator* NiTransformInterpolator_ctor_63730(NiTransformInterpolator* a1, NiTransformData* a2);
+extern "C" NiTransformInterpolator* NiTransformInterpolator_ctor_63730(NiTransformInterpolator* self, NiTransformData* data);
 // 140f63730
 namespace {
 

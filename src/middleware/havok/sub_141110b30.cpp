@@ -70,9 +70,9 @@ struct ArrData;
 extern "C" char DAT_1420bce08[];
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
 
-extern "C" void* sub_141110b30(Struct_141110b30_a1* self, Struct_141110b30_a2* a2p) {
+extern "C" void* sub_141110b30(Struct_141110b30_a1* self, Struct_141110b30_a2* src /* src: GUESS (medium) */) {
     Struct_141110b30_a1* edge = self;
-    Struct_141110b30_a2* copy = a2p;
+    Struct_141110b30_a2* copy = src;
     long long index = 0;
     edge->unk14 = 0x80000000;
     edge->unk08 = 0;

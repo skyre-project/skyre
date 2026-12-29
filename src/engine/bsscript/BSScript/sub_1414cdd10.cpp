@@ -44,7 +44,7 @@ extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
 extern "C" void BSFixedString_Release(void*);  // 140eb1100
 extern "C" void BSScript_Object_Dtor(void* r);  // 14148e1a0
 extern "C" int BSScript_Object_DecRef(BSScript__Object* self);  // 14148ef60
-extern "C" void BSScript_Variable_FromObject_908f0(void* a1, void* a2, void* a3);  // 1414908f0
+extern "C" void BSScript_Variable_FromObject_908f0(void* self, void* src, void* srcPtr);  // 1414908f0
 extern "C" void BSScript_ObjectTypeInfo_dtor(BSScript__ObjectTypeInfo* self);  // 141491e00
 extern "C" void operator_delete_sized(void* p, unsigned long long size) noexcept;  // 1415a743c
 

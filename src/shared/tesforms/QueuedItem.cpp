@@ -114,7 +114,7 @@ struct Struct_140734690_owner {
 static_assert(sizeof(Struct_140734690_owner) == 0x30, "Struct_140734690_owner layout");
 }
 extern "C" Actor* BGSLoadFormData_GetActor(void* s);  // 140637520
-extern "C" char QueuedItem_QueueFiles(void* a1, Actor* a2);  // 140734400
+extern "C" char QueuedItem_QueueFiles(void* self, Actor* actor);  // 140734400
 struct BGSSaveGameBuffer;
 struct TESForm;
 namespace {
@@ -140,7 +140,7 @@ extern "C" void* ExtraDataList_GetInventoryChanges(void* self);  // 140164c20
 extern "C" unsigned long long BGSSaveGameBuffer_SaveFormID_39b00(BGSSaveGameBuffer*, const TESForm*, int);  // 140639b00
 extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer*, const void*, unsigned int, int, int);  // 140639f00
 extern "C" unsigned int sub_14023e490(void* self, void* a, void* b);
-extern "C" void ObjectEquipParams_SaveGame(void* a1, BGSSaveGameBuffer* a2);  // 1406dbfe0
+extern "C" void ObjectEquipParams_SaveGame(void* self, BGSSaveGameBuffer* buf);  // 1406dbfe0
 struct BGSLoadGameBuffer;
 namespace {
 // Struct_140734790_loadBuffer: the part of an object this function uses; src: SHAPE (a view, class not known)

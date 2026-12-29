@@ -9,7 +9,7 @@
 struct TESFaction;
 struct TESObjectREFR;
 extern "C" bool Script_ParseParameters(void* params, const char* data, void* off, TESObjectREFR* a4, TESObjectREFR* a5, void* script, void* ctx, void*);  // 140344ca0
-extern "C" char GetFactionRank_Condition(TESObjectREFR* a1, TESFaction* a2, void* a3, void* a4);  // 140334210
+extern "C" char GetFactionRank_Condition(TESObjectREFR* self, TESFaction* faction, void* a3, void* outRank);  // 140334210
 
 extern "C" char sub_1403556f0(SCRIPT_PARAMETER* apParameters /* name src: FO4_PDB */, SCRIPT_FUNCTION__ScriptData* apCompiledParams /* name src: FO4_PDB */, TESObjectREFR* apRefObject /* name src: FO4_PDB */, TESObjectREFR* apContainer /* name src: FO4_PDB */ /* src: GUESS (low) */, Script* apScript /* name src: FO4_PDB */ /* src: GUESS (low) */, ScriptLocals* apScriptLocals /* name src: FO4_PDB */ /* src: GUESS (low) */, double* afReturnValue /* name src: FO4_PDB */, int* auiOffset /* name src: FO4_PDB */) {
     ScriptParseSlots slot;  // src: GUESS (medium) out-slot filled by the parser

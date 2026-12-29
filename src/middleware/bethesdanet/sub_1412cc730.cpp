@@ -30,14 +30,15 @@ static_assert(sizeof(Struct_1412cc730_node) == 0x48, "Struct_1412cc730_node layo
 
 extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
 extern "C" long long BSPlatform_ModCategories_Request(unsigned int* a1);  // 1412cc830
-extern "C" void StringList_Clear(void*** a1);  // 1412ce320
+extern "C" void StringList_Clear(void*** head);  // 1412ce320
 extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c
 extern "C" __declspec(dllimport) __declspec(noreturn) void _invalid_parameter_noinfo_noreturn(void);
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_1412cc730(Struct_1412cc730_a1* a1) {
-    void*** p28 = (void***)&a1->names;
-    if (*p28)
-        StringList_Clear(p28);
+    void*** head = (void***)&a1->names;
+    if (*head)
+        StringList_Clear(head);
 
     Struct_1412cc730_node* node = (Struct_1412cc730_node*)a1->categories;
     if (node) {

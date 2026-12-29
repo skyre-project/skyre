@@ -11,10 +11,10 @@ static_assert(sizeof(Struct_141385100_a4) == 0x228, "Struct_141385100_a4 layout"
 }
 extern "C" __int64 bnet_StringLength(void* p);  // 14128eb90
 extern "C" void FixedStringW_Assign_84e20(void* dst, void* src, unsigned long long);  // 141384e20
-extern "C" __int64 bnet_ServerAddress_Set(void* a1, unsigned short a2, void* a3);  // 1413851e0
+extern "C" __int64 bnet_ServerAddress_Set(void* address, unsigned short port, void* self);  // 1413851e0
 
-extern "C" __int64 sub_141385100(void* object /* src: GUESS (low) */, void* a2, unsigned short a3, Struct_141385100_a4* addressText /* src: GUESS (medium) */) {
+extern "C" __int64 sub_141385100(void* object /* src: GUESS (low) */, void* a2, unsigned short port /* src: GUESS (medium) */, Struct_141385100_a4* addressText /* src: GUESS (medium) */) {
     unsigned __int64 n = bnet_StringLength(a2);
     FixedStringW_Assign_84e20(&addressText->unk220, a2, n + 1);
-    return bnet_ServerAddress_Set(object, a3, addressText);
+    return bnet_ServerAddress_Set(object, port, addressText);
 }

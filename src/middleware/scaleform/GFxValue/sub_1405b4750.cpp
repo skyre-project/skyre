@@ -8,9 +8,9 @@ extern "C" long long ModManager_DisableAllMods(void);  // 1405b6ed0
 extern "C" char DAT_143211220[];
 extern "C" void* DAT_1420b4760;
 
-extern "C" long long sub_1405b4750(char* a1) {
-    LoadFilesOfDownload(a1);
+extern "C" long long sub_1405b4750(char* listPath /* src: GUESS (medium) */) {
+    LoadFilesOfDownload(listPath);
     ContentMenu_RefreshLibraryList(g_ContentMenu, g_pszMods);
-    BSResource_DeleteFile(a1);
+    BSResource_DeleteFile(listPath);
     return ModManager_DisableAllMods();
 }

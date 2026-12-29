@@ -9,7 +9,7 @@ struct NiTObjectArray;
 
 // Opaque_140fb3540_entryPtr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140fb3540_entryPtr;
-extern "C" long long NiTArray_NiPointer_NiTNewInterface_SetSize_b51c0(NiTObjectArray* a1, unsigned int a2);  // 140fb51c0
+extern "C" long long NiTArray_NiPointer_NiTNewInterface_SetSize_b51c0(NiTObjectArray* a1, unsigned int newCount);  // 140fb51c0
 extern "C" unsigned int sub_140fb5080(NiTObjectArray* array /* src: GUESS (medium) */, unsigned int newCapacity /* src: GUESS (medium) */, void* entryPtr /* src: GUESS (medium) */);
 namespace {
 struct RefRelease {

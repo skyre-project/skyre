@@ -7,7 +7,7 @@ struct Rec {
     bool b0, b1;
 };
 extern "C" void hkpCollisionDispatcher_registerCollisionAgent(void* reg, Rec* rec, int a, int b);  // 140b34770
-extern "C" hkpPhantomAgent* hkpPhantomAgent_createPhantomAgent(char* a1, char* a2, void* a3, void* a4);  // 140c810a0
+extern "C" hkpPhantomAgent* hkpPhantomAgent_createPhantomAgent(char* a1, char* a2, void* a3, void* contactMgr);  // 140c810a0
 extern "C" void sub_140c80f60(char* a, char* b, char* c, char* d);
 extern "C" void EmptyFunction_80fa0();  // 140c80fa0
 extern "C" void EmptyFunction_80fc0();  // 140c80fc0

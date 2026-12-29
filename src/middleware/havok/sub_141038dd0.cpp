@@ -11,8 +11,8 @@ struct Struct_141038dd0_a1 {
 static_assert(sizeof(Struct_141038dd0_a1) == 0x8, "Struct_141038dd0_a1 layout");
 }
 
-extern "C" void ComputeBC4AlphaEndpoints(void* dst, void* a1, void* a1p1);  // 14103a7d0
-extern "C" long long DirectX_FindClosestUNORM(void* a1, void* v);  // 14103a170
+extern "C" void ComputeBC4AlphaEndpoints(void* dst, void* out0, void* a1p1);  // 14103a7d0
+extern "C" long long DirectX_FindClosestUNORM(void* block, void* v);  // 14103a170
 
 extern "C" long long sub_141038dd0(Struct_141038dd0_a1* self /* src: GUESS (medium) */, void* colors /* src: GUESS (medium) */) {
     float v[16];

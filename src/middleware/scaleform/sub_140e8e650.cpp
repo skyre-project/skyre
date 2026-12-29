@@ -89,7 +89,7 @@ struct Vec {
 };
 }
 
-extern "C" void sub_140e8e650(GTessellator* tessellator, Struct_140e8e650_a2* object /* src: GUESS (low) */, GTessellator__ScanChainType* a3, float intersectionY /* src: GUESS (medium) */) {
+extern "C" void sub_140e8e650(GTessellator* tessellator, Struct_140e8e650_a2* object /* src: GUESS (low) */, GTessellator__ScanChainType* below /* src: GUESS (low) */, float intersectionY /* src: GUESS (medium) */) {
     if (!object)
         return;
     Struct_140e8e650_v5* unk08 = (Struct_140e8e650_v5*)object->unk08;
@@ -104,7 +104,7 @@ extern "C" void sub_140e8e650(GTessellator* tessellator, Struct_140e8e650_a2* ob
             unsigned int d[4];
         } newVertex;
         *(float*)&newVertex.d[0] = intersectionY;
-        newVertex.d[1] = ((Struct_140e8e650_a3_b*)(*(char**)a3))->unk20;
+        newVertex.d[1] = ((Struct_140e8e650_a3_b*)(*(char**)below))->unk20;
         newVertex.d[2] = object->unk10;
         newVertex.d[3] = 0xFFFFFFFFu;
         unsigned long long unk258 = *(uint32_t*)&tessellator->PendingEnds;
@@ -124,8 +124,8 @@ extern "C" void sub_140e8e650(GTessellator* tessellator, Struct_140e8e650_a2* ob
         __m128i x;
         unsigned int d[4];
     } w;
-    w.d[0] = ((Struct_140e8e650_a3*)a3)->unk10;
-    *(unsigned long long*)&w.d[2] = (unsigned long long)(void*)a3->monotone;
+    w.d[0] = ((Struct_140e8e650_a3*)below)->unk10;
+    *(unsigned long long*)&w.d[2] = (unsigned long long)(void*)below->monotone;
     unsigned long long edgePageIndex = V2->count >> 4;
     if (edgePageIndex >= V2->cap)
         GArrayPagedBase_allocatePage_8f180(V2, edgePageIndex);

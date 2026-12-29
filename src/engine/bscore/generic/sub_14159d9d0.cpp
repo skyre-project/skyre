@@ -10,7 +10,7 @@ struct Opaque_14159d9d0_dst;
 // Opaque_14159d9d0_src: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14159d9d0_src;
 // +0x174, cap of 0x4000000 bytes); grows through sub_14159d940. Returns the byte count appended or 0.
-extern "C" bool EnsureCommittedSpace(_A0x14f04957__in32FileType* a1, unsigned long long a2);  // 14159d940
+extern "C" bool EnsureCommittedSpace(_A0x14f04957__in32FileType* self, unsigned long long size);  // 14159d940
 extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstSize, const void* src, unsigned long long count);  // 14010c240
 
 extern "C" unsigned sub_14159d9d0(_A0x14f04957__in32FileType* self /* src: GUESS (high) */, const Opaque_14159d9d0_src* src /* src: GUESS (high) */, unsigned maxCount /* src: GUESS (high) */) {

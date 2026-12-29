@@ -89,7 +89,8 @@ extern "C" void hkSolveConstraintsByTheSteps(void*, int, int, void*, void*, void
 extern "C" long long hkJobQueue_finishJobAndGetNextJob(void*, void*, void*, int);  // 140bf9980
 
 struct Opaque_14110b520_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" long long sub_14110b520(void** a1, Opaque_14110b520_a2* a2, Struct_14110b520_a3* a3) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_14110b520(void** a1, Opaque_14110b520_a2* lpCriticalSection /* src: GUESS (medium) */, Struct_14110b520_a3* a3) {
     Struct_14110b520_v* v = (Struct_14110b520_v*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_14110b520_cur* cur = (Struct_14110b520_cur*)v->unk08;
     if ((unsigned long long)cur < v->unk18) {
@@ -100,8 +101,8 @@ extern "C" long long sub_14110b520(void** a1, Opaque_14110b520_a2* a2, Struct_14
     }
     bool z = a3->unk30 == 0;
     Struct_14110b520_rec* rec = (Struct_14110b520_rec*)a3->unk40;
-    void* v11 = rec->unk10;
-    void* v12 = rec->unk18;
+    void* accumulators = rec->unk10;
+    void* schemas = rec->unk18;
     char* v13 = (char*)rec->unk20;
     Struct_14110b520_obj* obj = (Struct_14110b520_obj*)*a1;
     a3->unk34 = obj->unk3D8;
@@ -117,7 +118,7 @@ extern "C" long long sub_14110b520(void** a1, Opaque_14110b520_a2* a2, Struct_14
             } while (n);
         }
     }
-    hkSolveConstraintsByTheSteps((char*)*a1 + 0x2c0, a3->unk30, a3->unk38, v12, v11, v13);
+    hkSolveConstraintsByTheSteps((char*)*a1 + 0x2c0, a3->unk30, a3->unk38, schemas, accumulators, v13);
     Struct_14110b520_w* w = (Struct_14110b520_w*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_14110b520_c2* c2 = (Struct_14110b520_c2*)w->unk08;
     if ((unsigned long long)c2 < w->unk18) {
@@ -125,5 +126,5 @@ extern "C" long long sub_14110b520(void** a1, Opaque_14110b520_a2* a2, Struct_14
         c2->unk08 = __rdtsc();
         w->unk08 = (unsigned long long)&c2->unk10;
     }
-    return hkJobQueue_finishJobAndGetNextJob(a2, a3, a3, 0);
+    return hkJobQueue_finishJobAndGetNextJob(lpCriticalSection, a3, a3, 0);
 }

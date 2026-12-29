@@ -13,7 +13,7 @@ struct Struct_hkbBehaviorGraph_rootGenerator_el_2 {
     unsigned char unk00[0x30];  // 00
 };
 }
-extern "C" void* hkbLodUtils_initPoseFromPartialPoseLocal(char* p, int idx, void* a2, void* outp, void* a3);  // 140ad8720
+extern "C" void* hkbLodUtils_initPoseFromPartialPoseLocal(char* p, int idx, void* skeleton, void* outp, void* transforms);  // 140ad8720
 extern "C" char DAT_1420bce08[];
 
 namespace {
@@ -25,8 +25,8 @@ struct OutRec {
 }
 
 struct Opaque_140ad87b0_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" void* sub_140ad87b0(Struct_140ad84b0** a1, Struct_140bb8930* a2, Opaque_140ad87b0_a3* a3) {
-    Struct_140ad84b0* track = *a1;
+extern "C" void* sub_140ad87b0(Struct_140ad84b0** output /* src: GUESS (medium) */, Struct_140bb8930* skeleton /* src: GUESS (medium) */, Opaque_140ad87b0_a3* transforms /* src: GUESS (medium) */) {
+    Struct_140ad84b0* track = *output;
     int unk32;
     if (track->unk04 <= 2)
         unk32 = 0;
@@ -38,7 +38,7 @@ extern "C" void* sub_140ad87b0(Struct_140ad84b0** a1, Struct_140bb8930* a2, Opaq
     o.lo = (unk32 + 0x20) >> 5;
     o.p = (char*)ARRAY_ELEMENT(Struct_hkbBehaviorGraph_rootGenerator_el_2, v6, unk32);
     o.ctl = o.lo | 0x80000000;
-    void* result = hkbLodUtils_initPoseFromPartialPoseLocal(v6, unk32, a2, &o, a3);
+    void* result = hkbLodUtils_initPoseFromPartialPoseLocal(v6, unk32, skeleton, &o, transforms);
     o.lo = 0;
     if (o.ctl >= 0)
         return ((void* (*)(hkMemoryAllocator*, char*, unsigned))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, o.p, (unsigned)(o.ctl & 0x3fffffff) << 2);

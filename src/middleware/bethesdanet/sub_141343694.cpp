@@ -7,7 +7,7 @@ struct Struct_1413436b0_self;
 
 extern "C" void* bnet_WinHttpTransport_delete(Struct_1413436b0_self* self /* src: GUESS (high) */, char a2 /* src: GUESS (high) */);
 
-extern "C" void* sub_141343694(char* self /* src: GUESS (high) */, char a2 /* src: GUESS (high) */) {
+extern "C" void* sub_141343694(char* self /* src: GUESS (high) */, char flags /* src: GUESS (high) */) {
     // The callee's self is the sub-object 0x120 bytes into this one.
-    return bnet_WinHttpTransport_delete(reinterpret_cast<Struct_1413436b0_self*>(self - 0x120), a2);
+    return bnet_WinHttpTransport_delete(reinterpret_cast<Struct_1413436b0_self*>(self - 0x120), flags);
 }

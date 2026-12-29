@@ -23,7 +23,7 @@ struct Struct_140814fc0_entryObj {
 static_assert(sizeof(Struct_140814fc0_entryObj) == 0x30, "Struct_140814fc0_entryObj layout");
 }
 
-extern "C" bool sub_140815160(unsigned short* a1, int64_t a2);
+extern "C" bool sub_140815160(unsigned short* a1, int64_t state);
 
 namespace {
 struct QueryItem {

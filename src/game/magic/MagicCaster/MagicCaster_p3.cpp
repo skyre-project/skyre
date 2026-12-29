@@ -110,7 +110,7 @@ extern "C" unsigned int EffectItem_GetArea(const Effect* self);  // 140148900
 extern "C" unsigned char EffectSetting_DoesExplosionHandleMagicFindTargets(char* a);  // 14014b7b0
 extern "C" unsigned char sub_14014b870(char* a);
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
-extern "C" int MagicCaster_FindTargetsInAreaFunctor_call(void** a1, char* a2);  // 1405cf950
+extern "C" int MagicCaster_FindTargetsInAreaFunctor_call(void** self, char* candidate);  // 1405cf950
 extern "C" void MagicTarget_IPostCreationModification_dtor(void** a);  // 1405d1ac0
 extern "C" void MagicTarget_ResultsCollector_ReportResults(long long* p);  // 1405d1ae0
 extern "C" void ProcessLists_GetActorsWithinRangeOfPointFilter_87d30(void* a, void* b, float c, char* arr, void* e, unsigned char f);  // 140787d30
@@ -186,7 +186,7 @@ static_assert(sizeof(Struct_1405ce750_target) == 0xC8, "Struct_1405ce750_target 
 extern "C" float Actor_GetAngleX(char* a);  // 140692ea0
 typedef uint32_t u32;
 extern "C" unsigned char sub_14014b810(char* a);
-extern "C" TESForm* MagicItem_GetAVEffect(char* param_1);  // 140150aa0
+extern "C" TESForm* MagicItem_GetAVEffect(char* self);  // 140150aa0
 extern "C" float MagicItem_CalculateTotalGoldValue(void** self, void* p);  // 140151780
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
 extern "C" float MagicFormulas_CalcDualCastingEffectivenessMult(char* a, float b);  // 1404221a0

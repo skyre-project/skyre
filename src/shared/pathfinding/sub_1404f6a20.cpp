@@ -14,8 +14,8 @@ static_assert(sizeof(Struct_1404f6a20_elements) == 0x18, "Struct_1404f6a20_eleme
 // Opaque_1404f6a20_self: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1404f6a20_self;
 extern "C" void BSPathingLocation_dtor_b6ab0(void* e);  // 1411b6ab0
-extern "C" void BSTArray_ConstructDefaultItems_f6940(void* a1, unsigned int a2, unsigned int a3);  // 1404f6940
-extern "C" void BSTArray_BSPathingGoal_BSTArrayHeapAllocator_DestructItems(void* a1, unsigned int a2, unsigned int a3);  // 1404f69e0
+extern "C" void BSTArray_ConstructDefaultItems_f6940(void* recordArray, unsigned int startIndex, unsigned int count);  // 1404f6940
+extern "C" void BSTArray_BSPathingGoal_BSTArrayHeapAllocator_DestructItems(void* a1, unsigned int a2, unsigned int count);  // 1404f69e0
 extern "C" bool BSTArrayHeapAllocator_Allocate(void* arr, unsigned int want, int elemSize);  // 140ce0cd0
 extern "C" bool BSTArrayHeapAllocator_Reallocate(void* arr, unsigned int want, unsigned int front, unsigned int gap, unsigned int tail, unsigned int elemSz);  // 140ce0d50
 

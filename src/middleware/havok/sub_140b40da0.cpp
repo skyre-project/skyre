@@ -17,7 +17,7 @@ extern "C" void hkMoppModifyVirtualMachine_queryAabb(void*, void*, void*);  // 1
 
 struct Opaque_140b40da0_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_140b40da0_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" hkpRemoveTerminalsMoppModifier* sub_140b40da0(hkpRemoveTerminalsMoppModifier* self, Opaque_140b40da0_a2* moppCode, Opaque_140b40da0_a3* a3, void* keysToRemove) {
+extern "C" hkpRemoveTerminalsMoppModifier* sub_140b40da0(hkpRemoveTerminalsMoppModifier* self, Opaque_140b40da0_a2* moppCode, Opaque_140b40da0_a3* aabb /* src: GUESS (medium) */, void* keysToRemove) {
     *(unsigned int*)&self->memSizeAndFlags = 0x1ffff;
     *(void**)self = hkpRemoveTerminalsMoppModifier_vftable;
     ((Struct_140b40da0_self*)self)->unk10 = hkpRemoveTerminalsMoppModifier_vftable_10;
@@ -25,7 +25,7 @@ extern "C" hkpRemoveTerminalsMoppModifier* sub_140b40da0(hkpRemoveTerminalsMoppM
     self->removeInfo.size = 0;
     self->removeInfo.capacityAndFlags = 0x80000000u;
     self->tempShapesToRemove = keysToRemove;
-    hkMoppModifyVirtualMachine_queryAabb(moppCode, a3, &((Struct_140b40da0_self*)self)->unk10);
+    hkMoppModifyVirtualMachine_queryAabb(moppCode, aabb, &((Struct_140b40da0_self*)self)->unk10);
     self->tempShapesToRemove = 0;
     return self;
 }

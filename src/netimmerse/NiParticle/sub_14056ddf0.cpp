@@ -17,9 +17,9 @@ struct ScrapArray {
     unsigned int size;
 };
 
-extern "C" unsigned int* CombatUtilities_GetConeSupportPoint(void* a1, void* a2, void* a3);  // 140569300
-extern "C" char GJKDoSimplex(void* a1, void* a2);  // 1405695b0
-extern "C" void* CapsuleSphere_Support(void* out, const void* a1, const void* a2, const void* dir);  // 14056afd0
+extern "C" unsigned int* CombatUtilities_GetConeSupportPoint(void* outPoint, void* capsule, void* dir);  // 140569300
+extern "C" char GJKDoSimplex(void* simplex, void* direction);  // 1405695b0
+extern "C" void* CapsuleSphere_Support(void* out, const void* capsule, const void* sphere, const void* dir);  // 14056afd0
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
 extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0

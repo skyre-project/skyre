@@ -65,7 +65,7 @@ static_assert(sizeof(Struct_140b87570_result) == 0x20, "Struct_140b87570_result 
 extern "C" unsigned int DAT_14325a8e0;
 extern "C" char DAT_1419f64e8[];
 extern "C" char DAT_1419c09c0[];
-extern "C" void hkpWorldConstraintUtil_removeAndDeleteModifier(void* a1, void* a2, int n);  // 140b830f0
+extern "C" void hkpWorldConstraintUtil_removeAndDeleteModifier(void* instance, void* constraintOwner, int n);  // 140b830f0
 
 extern "C" unsigned long long* sub_140b87570(hkpConstraintInstance* instance, hkpConstraintOwner* constraintOwner) {
     constraintOwner->checkAccessRw();

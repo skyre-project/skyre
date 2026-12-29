@@ -19,7 +19,7 @@ static_assert(sizeof(Struct_140ddeb20_self) == 0x70, "Struct_140ddeb20_self layo
 extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
 extern "C" void GASObjectInterface_GetMember(char* a, char* b);  // 140d12890
 extern "C" void GASValue_SetInt(unsigned char* self, int v);  // 140d2e0d0
-extern "C" char GASValue_SetNumber(unsigned char* a1, double a2);  // 140d2e430
+extern "C" char GASValue_SetNumber(unsigned char* self, double number);  // 140d2e430
 
 namespace {
 struct GFxValue {

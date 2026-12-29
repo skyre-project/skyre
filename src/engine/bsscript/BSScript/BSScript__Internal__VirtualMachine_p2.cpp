@@ -50,9 +50,9 @@ extern "C" void BSScript_Object_Dtor(void* obj);  // 14148e1a0
 extern "C" void* BSScript_Object_GetHandle(void* obj);  // 14148e250
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" void BSScript_ObjectBindPolicy_GetInitialPropertyValues(void* a, void* b, void* c, void* d, int* e);  // 141488850
-extern "C" unsigned BSScript_Object_Reset(void* rec, unsigned a2);  // 14148f680
+extern "C" unsigned BSScript_Object_Reset(void* rec, unsigned highBits);  // 14148f680
 extern "C" void BSScript_Object_UnlockForReset(void* self);  // 14148f3f0
-extern "C" void SkyrimScript_ObjectBindPolicy_ClearAttachedTable(char* a1);  // 1409bffc0
+extern "C" void SkyrimScript_ObjectBindPolicy_ClearAttachedTable(char* self);  // 1409bffc0
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 extern "C" void BSScript_Object_ReleaseHeld(void** pp);  // 140383b70
 extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980

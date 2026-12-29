@@ -72,16 +72,16 @@ extern "C" char* sub_140e247a0(char* a);
 extern "C" unsigned int sub_140e2b4b0(char* a);
 extern "C" void GFxPathPacker_SetMoveTo(char* a, int x, int y, unsigned flag);  // 140e2b620
 extern "C" void sub_140e291b0(char* a, int x, int y);
-extern "C" void GFxPathPacker_CurveToAbs(char* a, int a2, int a3, int a4, int a5);  // 140e27160
+extern "C" void GFxPathPacker_CurveToAbs(char* a, int controlX, int controlY, int anchorX, int anchorY);  // 140e27160
 extern "C" void GFxPathPacker_Pack(char* a, char* b, char* c);  // 140e29220
 extern "C" unsigned int GCompoundShape_ctor(char* a);  // 140e62ae0
-extern "C" void FloatPairTable_ScaleAndOffset(char* a1, float a2, float a3, float a4, float a5);  // 140e63630
+extern "C" void FloatPairTable_ScaleAndOffset(char* table, float scaleX, float scaleY, float offsetX, float offsetY);  // 140e63630
 extern "C" char sub_140e72e50(char* a1, char* a2);
-extern "C" void TessellateCompoundShapePaths(char* a1, char* a2, unsigned a3, char* a4, char a5);  // 140e83cf0
+extern "C" void TessellateCompoundShapePaths(char* a1, char* a2, unsigned a3, char* a4, char forceBoth);  // 140e83cf0
 extern "C" void GMatrix2D_Transform(char* a1, float* out, float* in);  // 140d03e90
-extern "C" char* GFxShapeNoStyles_ctor(void* a1, unsigned a2);  // 140e24970
-extern "C" void GFxResource_Release_2b2b0(void* a1);  // 140e2b2b0
-extern "C" void GRefCountNTSImpl_Release(void* a1);  // 140cf3270
+extern "C" char* GFxShapeNoStyles_ctor(void* self, unsigned a2);  // 140e24970
+extern "C" void GFxResource_Release_2b2b0(void* shape);  // 140e2b2b0
+extern "C" void GRefCountNTSImpl_Release(void* self);  // 140cf3270
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 namespace {

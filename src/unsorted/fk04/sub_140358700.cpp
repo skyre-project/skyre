@@ -16,9 +16,9 @@ struct TESIdleForm;
 struct TESObjectREFR;
 
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(void* handle, void* out);  // 14017ed00
-extern "C" TESIdleForm* TESIdleManager_GetIdleToPlay_b91d0(void* a1, TESObjectREFR* a2, Actor* a3, BGSKeyword* a4);  // 1403b91d0
+extern "C" TESIdleForm* TESIdleManager_GetIdleToPlay_b91d0(void* self, TESObjectREFR* ref, Actor* a3, BGSKeyword* recordIn);  // 1403b91d0
 extern "C" char* AIProcess_GetTarget(AIProcess* a, void* b);  // 1406e9700
-extern "C" void* RTDynamicCast_a97da(void* a1, long a2, void* a3, void* a4, int a5);  // 1415a97da
+extern "C" void* RTDynamicCast_a97da(void* inptr, long vfDelta, void* srcType, void* targetType, int isReference);  // 1415a97da
 
 extern "C" char desc_1420de278[];
 extern "C" char desc_1420df628[];

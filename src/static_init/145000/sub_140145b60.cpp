@@ -5,10 +5,10 @@
 #include "types/MagicItem.h"
 #include "types/AlchemyItem.h"
 #include "global_names.h"  // global names
-extern "C" void BGSDestructibleObjectForm_ResolveDestructionStages(char* p1, char* p2);  // 1401d2dc0
-extern "C" void TESModelTextureSwap_InitItem(char* p1, char* p2);  // 1401ed110
-extern "C" void BGSPickupPutdownSounds_InitComponent(char* p1, char* p2);  // 1401db770
-extern "C" void BGSEquipType_InitComponent(char* p1, char* p2);  // 1401d7240
+extern "C" void BGSDestructibleObjectForm_ResolveDestructionStages(char* self, char* form);  // 1401d2dc0
+extern "C" void TESModelTextureSwap_InitItem(char* self, char* owningFile);  // 1401ed110
+extern "C" void BGSPickupPutdownSounds_InitComponent(char* self, char* form);  // 1401db770
+extern "C" void BGSEquipType_InitComponent(char* self, char* form);  // 1401d7240
 extern "C" void* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" void* TESForm_GetFile(TESForm* form, int n);  // 1401e5ae0
 extern "C" void TESForm_AddCompileIndex(unsigned* hdr, TESFile* ctx);  // 1401e6d00
@@ -17,6 +17,7 @@ extern "C" void* RTDynamicCast_a97da(void* obj, long off, char* from, char* to, 
 extern "C" char DAT_1420db9f8[];
 extern "C" char DAT_1420dba18[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140145b60(AlchemyItem* self) {
   unsigned flags = self->formFlags;
   long long result = flags >> 3;
@@ -31,8 +32,8 @@ extern "C" long long sub_140145b60(AlchemyItem* self) {
     if (uitempID) {
       TESFile* v4 = (TESFile*)TESForm_GetFile((TESForm*)self, -1);
       TESForm_AddCompileIndex(&uitempID, v4);
-      TESForm* v5 = (TESForm*)TESForm_GetFormByNumericID(uitempID);
-      v3 = (long long)RTDynamicCast_a97da((void*)v5, 0, TESForm_TypeDescriptor, SpellItem_TypeDescriptor, 0);
+      TESForm* inptr = (TESForm*)TESForm_GetFormByNumericID(uitempID);
+      v3 = (long long)RTDynamicCast_a97da((void*)inptr, 0, TESForm_TypeDescriptor, SpellItem_TypeDescriptor, 0);
     }
     *(long long*)&self->data_138.addictionItem = v3;
     result = *(long long*)&self->data_138.consumptionSound;

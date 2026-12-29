@@ -30,7 +30,7 @@ extern "C" char DAT_141a3af00[];
 extern "C" char DAT_141a3af48[];
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" GVClass_141a3aff0* sub_140de52e0(GVClass_141a3aff0* self, char a2) {
+extern "C" GVClass_141a3aff0* sub_140de52e0(GVClass_141a3aff0* self, char flags /* src: GUESS (medium) */) {
     *(char**)self = GASPrototype_GASColorMatrixFilterObject_vftable;
     self->unk20 = GASPrototype_GASColorMatrixFilterObject_vftable_20;
     Struct_140de52e0_v* v = (Struct_140de52e0_v*)((Struct_140de52e0_self*)self)->unk108;
@@ -39,8 +39,8 @@ extern "C" GVClass_141a3aff0* sub_140de52e0(GVClass_141a3aff0* self, char a2) {
     *(char**)self = GASColorMatrixFilterObject_vftable;
     self->unk20 = GASColorMatrixFilterObject_vftable_GASObjectInterface;
     GASBitmapFilterObject_dtor((char*)self);
-    if (a2 & 1) {
-        if (!(a2 & 4)) {
+    if (flags & 1) {
+        if (!(flags & 4)) {
             GMemoryHeap* mm = GMemory_pGlobalHeap;
             mm->vtbl->Free(mm, self);
             return self;

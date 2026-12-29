@@ -48,7 +48,7 @@ struct Struct_140c94b90_feat_el {
 };
 }
 
-extern "C" __int64 hkLineSegmentUtil_closestLineSegLineSeg(__m128* a1, __m128* a2, __m128* a3, __m128* a4, __m128* a5);  // 140c01870
+extern "C" __int64 hkLineSegmentUtil_closestLineSegLineSeg(__m128* startA, __m128* directionA, __m128* startB, __m128* directionB, __m128* result);  // 140c01870
 extern "C" unsigned int hkCollideCapsuleUtilManifoldCapsVsCaps(__m128* a1, float a2, __m128* a3, float a4, __m128* a5);  // 140c94190
 
 extern "C" char DAT_1417ed6c0[];  // abs mask

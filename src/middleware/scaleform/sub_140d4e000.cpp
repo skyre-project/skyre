@@ -150,36 +150,36 @@ static_assert(sizeof(Struct_140d4e000_v7) == 0xF0, "Struct_140d4e000_v7 layout")
 extern "C" unsigned long long* GString_ctor_fc640(unsigned long long* self, unsigned long long* src);  // 140cfc640
 extern "C" void GString_ctor_fc9d0(unsigned long long* self);  // 140cfc9d0
 extern "C" unsigned long long GString_GetLength(unsigned long long* p);  // 140cfeb40
-extern "C" unsigned long long* GString_ToLower(unsigned long long* param_1, unsigned long long* param_2);  // 140cff5f0
-extern "C" void* GString_Substring(unsigned long long* a1, void** a2, unsigned long long a3, unsigned long long a4);  // 140cff530
+extern "C" unsigned long long* GString_ToLower(unsigned long long* srcStr, unsigned long long* dstStr);  // 140cff5f0
+extern "C" void* GString_Substring(unsigned long long* str, void** out, unsigned long long start, unsigned long long end);  // 140cff530
 extern "C" void GString_Clear(unsigned long long* s);  // 140cfe280
 extern "C" void GString_AppendString_fdd30(unsigned long long* self, const char* s, long long n);  // 140cfdd30
 extern "C" void GString_assign_fd1f0(unsigned long long* self, unsigned long long* src);  // 140cfd1f0
 extern "C" int GString_CompareNoCase(const char* a, const char* b);  // 140cfe2f0: _stricmp
 extern "C" int crt_strcmp(const char* a, const char* b);  // 1415a990c: strcmp
 extern "C" long long sub_140d33260(char* a, char* b);
-extern "C" char GFxMovieRoot_ReleaseLevelMovie(char* a1, unsigned int a2);  // 140d4fc80
-extern "C" long long GFxLoaderImpl_LoadMovieImage(const char* a1, void* a2, void* a3, void* a4);  // 140df5fc0
-extern "C" long long GFxLoaderImpl_CreateMovie_LoadState_f4840(GFxLoadStates* a1, void* a2, unsigned a3, long long a4, long long a5);  // 140df4840
-extern "C" long long GFxMovieRoot_CreateImageMovieDef(GFxMovieRoot* a1, long long a2, unsigned char a3, const char* a4, void* a5);  // 140d458b0
+extern "C" char GFxMovieRoot_ReleaseLevelMovie(char* self, unsigned int level);  // 140d4fc80
+extern "C" long long GFxLoaderImpl_LoadMovieImage(const char* url, void* loader, void* log, void* heap);  // 140df5fc0
+extern "C" long long GFxLoaderImpl_CreateMovie_LoadState_f4840(GFxLoadStates* self, void* location, unsigned loadFlags, long long loadStack, long long memoryArena);  // 140df4840
+extern "C" long long GFxMovieRoot_CreateImageMovieDef(GFxMovieRoot* self, long long image, unsigned char isBilinear, const char* url, void* states);  // 140d458b0
 extern "C" void GFxResource_Release_07fb0(void* self);  // 140d07fb0
 extern "C" void RefCountImpl_Release(void* p);  // 140cf3250
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
-extern "C" long long GFxLogBase_GFxLog_LogScriptWarning(void* a1, const char* a2, ...);  // 140d4c2b0
-extern "C" GFxSprite* GFxSprite_ctor(char* self, char* a2, long long a3, GFxMovieRoot* a4, char* a5, int* a6, bool a7);  // 140d5a340
-extern "C" long long* GFxMovieDefImpl_GetCharacterCreateInfo(char* a1, long long* a2, int* a3);  // 140d7f720
+extern "C" long long GFxLogBase_GFxLog_LogScriptWarning(void* self, const char* format, ...);  // 140d4c2b0
+extern "C" GFxSprite* GFxSprite_ctor(char* self, char* a2, long long pbindingDefImpl, GFxMovieRoot* a4, char* pparent, int* a6, bool a7);  // 140d5a340
+extern "C" long long* GFxMovieDefImpl_GetCharacterCreateInfo(char* self, long long* result, int* characterId);  // 140d7f720
 extern "C" long long GFxASCharacter_CreateCharacterHandle(long long* p);  // 140d31c90
-extern "C" long long GFxMovieRoot_ResolveStickyVariables(GFxMovieRoot* a1, long long* a2);  // 140d510a0
-extern "C" long long GFxSprite_CheckAdvanceStatus(GFxSprite* a1, unsigned char a2);  // 140d5d550
+extern "C" long long GFxMovieRoot_ResolveStickyVariables(GFxMovieRoot* self, long long* character);  // 140d510a0
+extern "C" long long GFxSprite_CheckAdvanceStatus(GFxSprite* self, unsigned char isInList);  // 140d5d550
 extern "C" void GFxASCharacter_AddToPlayList(char* a, GFxMovieRoot* b);  // 140d31170
 extern "C" void GFxASCharacter_RemoveFromOptimizedPlayList(char* a, GFxMovieRoot* b);  // 140d36b00
 extern "C" void GFxASCharacter_AddToOptimizedPlayList(GFxSprite* a, GFxMovieRoot* b);  // 140d310b0
 extern "C" long long GASValue_ToObject(char* node, long long* ctx);  // 140d0e3b0
 extern "C" long long GFxSprite_ExecuteFrame0Events(GFxSprite* a1);  // 140d5df40
 extern "C" long long GFxMovieRoot_DoActions(char* a1);  // 140d46b60
-extern "C" long long GFxMovieRoot_MemoryContextImpl_HeapLimit_Collect(char* a1, char* a2);  // 140d45630
+extern "C" long long GFxMovieRoot_MemoryContextImpl_HeapLimit_Collect(char* self, char* heap);  // 140d45630
 extern "C" unsigned long long GFxSprite_SetLevel(GFxSprite* a1, unsigned int a2);  // 140d65cc0
-extern "C" char GFxMovieRoot_SetLevelMovie(char* a1, unsigned int a2, int* a3);  // 140d52090
+extern "C" char GFxMovieRoot_SetLevelMovie(char* self, unsigned int level, int* psprite);  // 140d52090
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 namespace {

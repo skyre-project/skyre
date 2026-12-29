@@ -5,7 +5,7 @@
 #include "types/InterfaceStrings.h"
 #include "global_names.h"  // global names
 extern "C" bool UI_GetMenuOpen_69530(char* self, void* p2);  // 141169530
-extern "C" long long RaceSexMenu_ChangeHeadPreset_6ae30(RaceSexMenu* a1, char a2, unsigned int a3, unsigned int a4);  // 14096ae30
+extern "C" long long RaceSexMenu_ChangeHeadPreset_6ae30(RaceSexMenu* self, char flag, unsigned int index, unsigned int slot);  // 14096ae30
 extern "C" InterfaceStrings* DAT_1421a05c8;  // class: InterfaceStrings (src: COMMONLIB InterfaceStrings::Singleton; layout checked against the original constructor)
 extern "C" char* DAT_14219e5c0;
 

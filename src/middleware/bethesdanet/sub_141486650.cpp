@@ -14,17 +14,17 @@ struct Struct_141486650_self {
 static_assert(sizeof(Struct_141486650_self) == 0x70, "Struct_141486650_self layout");
 }
 
-extern "C" void FixedString_ctor_90280(void* out, void* a3);  // 141390280
+extern "C" void FixedString_ctor_90280(void* out, void* text);  // 141390280
 extern "C" void FixedString_assign_79d10(void* obj, void* out);  // 141479d10
 extern "C" void crt_security_check_cookie(unsigned long long cookie);  // 1415a89e0
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
-extern "C" long long sub_141486650(void* socketTask /* src: GUESS (medium) */, long long a2, void* a3) {
+extern "C" long long sub_141486650(void* socketTask /* src: GUESS (medium) */, long long error /* src: GUESS (low) */, void* text /* src: GUESS (medium) */) {
     unsigned long long v[68];
     Struct_141486650_self* self = (Struct_141486650_self*)socketTask;
     if (self->unk08 == 0) {
-        FixedString_ctor_90280(v, a3);
+        FixedString_ctor_90280(v, text);
         FixedString_assign_79d10(self->unk68 + 0xd8, v);
         if (v[0]) {
             if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr) {
@@ -32,5 +32,5 @@ extern "C" long long sub_141486650(void* socketTask /* src: GUESS (medium) */, l
             }
         }
     }
-    return (*(long long (**)(void*, long long))(*(char**)self + 0x28))(socketTask, a2);
+    return (*(long long (**)(void*, long long))(*(char**)self + 0x28))(socketTask, error);
 }

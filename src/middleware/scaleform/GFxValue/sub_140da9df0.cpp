@@ -32,7 +32,7 @@ struct Struct_RelinkSlot_x58_b {
 
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" void GRefCountCollector_323_RemoveFromRoots(char* pool, char* e);  // 140cf6f90
-extern "C" void GASObject_ForEachChild_GC_GRefCountBaseGC_323_ReleaseFunctor(long long p1, long long p2);  // 140d0fee0
+extern "C" void GASObject_ForEachChild_GC_GRefCountBaseGC_323_ReleaseFunctor(long long p1, long long prcc);  // 140d0fee0
 
 namespace {
 __forceinline void RelinkSlot(char* a1, char* a2, int off) {

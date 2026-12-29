@@ -13,10 +13,10 @@ static_assert(sizeof(Struct_140ea4be0_v3) == 0x50, "Struct_140ea4be0_v3 layout")
 }
 extern "C" char* FindEntryById(int, int);  // 140ea47c0
 
-extern "C" int sub_140ea4be0(int a1, int a2) {
-    Struct_140ea4be0_v3* entry = (Struct_140ea4be0_v3*)FindEntryById(a1, 0);
+extern "C" int sub_140ea4be0(int handle /* src: GUESS (medium) */, int flags /* src: GUESS (medium) */) {
+    Struct_140ea4be0_v3* entry = (Struct_140ea4be0_v3*)FindEntryById(handle, 0);
     if (!entry)
         return 0x8001002D;
-    entry->unk48 = a2;
+    entry->unk48 = flags;
     return 0;
 }

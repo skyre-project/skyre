@@ -88,9 +88,9 @@ static_assert(sizeof(Struct_141472ec0_d1) == 0x18, "Struct_141472ec0_d1 layout")
 
 struct Buf;
 
-extern "C" void FixedString_Append_8f7c0(unsigned long long* a1, const char* src, unsigned long long n);  // 14128f7c0
-extern "C" void FixedString_Append_71060(long long* a1, const char* src, unsigned long long n);  // 141271060
-extern "C" void FixedString_Append_faf40(char* a1, const char* a2, unsigned long long a3);  // 1412faf40
+extern "C" void FixedString_Append_8f7c0(unsigned long long* self, const char* src, unsigned long long n);  // 14128f7c0
+extern "C" void FixedString_Append_71060(long long* self, const char* src, unsigned long long n);  // 141271060
+extern "C" void FixedString_Append_faf40(char* self, const char* text, unsigned long long length);  // 1412faf40
 extern "C" void FixedString_39_Append(Buf* self, const char* s, unsigned long long n);  // 141270740
 extern "C" void dtor_141472ec0(void* p);
 

@@ -106,9 +106,9 @@ static_assert(sizeof(Struct_140d3d120_v15) == 0x20, "Struct_140d3d120_v15 layout
 
 struct Obj;
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
-extern "C" GFxMovieRoot__InvokeAliasInfo* GFxMovieRoot_InvokeAliasInfo_ctor(char* a1, __int64* a2);
-extern "C" long long* GFxMovieRoot_InvokeAliasInfo_assign(long long* a1, long long* a2);  // 140d404f0
-extern "C" void BSTHashMap_GrowIfNeeded_450b0(void* a1, void* a2);  // 140d450b0
+extern "C" GFxMovieRoot__InvokeAliasInfo* GFxMovieRoot_InvokeAliasInfo_ctor(char* self, __int64* a2);
+extern "C" long long* GFxMovieRoot_InvokeAliasInfo_assign(long long* self, long long* invokeAliasInfo);  // 140d404f0
+extern "C" void BSTHashMap_GrowIfNeeded_450b0(void* hashSet, void* allocator);  // 140d450b0
 
 extern "C" void* sub_140d3d120(unsigned long long* self, void* pmemAddr /* src: GUESS (medium) */, __int64* key /* src: GUESS (medium) */, uint64_t hashValue /* src: GUESS (medium) */) {
     BSTHashMap_GrowIfNeeded_450b0(self, pmemAddr);

@@ -504,7 +504,7 @@ struct Struct_14089ef40_threadSlot {
 };
 static_assert(sizeof(Struct_14089ef40_threadSlot) == 0x6A8, "Struct_14089ef40_threadSlot layout");
 }
-extern "C" unsigned char CombatDialogueManager_StartDialogue_16f90(void* param_1, CombatController* param_2, unsigned int param_3, unsigned int param_4, unsigned char param_5);  // 140816f90
+extern "C" unsigned char CombatDialogueManager_StartDialogue_16f90(void* self, CombatController* request, unsigned int param_3, unsigned int param_4, unsigned char param_5);  // 140816f90
 extern "C" unsigned int DAT_14369a278;
 extern "C" void* DAT_1432543f0;
 

@@ -10,7 +10,7 @@ struct Opaque_14137be50_a3;
 
 extern "C" char* (*DAT_143356368)(size_t);
 extern "C" char* bnet_Messages_Message_Message_Move(void* a1, void* a2);  // 14137c780
-extern "C" void std_vector_Change_array_7e690(void* a1, void* a2, unsigned long long a3, unsigned long long a4);  // 14137e690
+extern "C" void std_vector_Change_array_7e690(void* self, void* items, unsigned long long size, unsigned long long capacity);  // 14137e690
 extern "C" __declspec(noreturn) void std_vector_Xlen_7e9a0();
 
 namespace {

@@ -44,7 +44,7 @@ static_assert(sizeof(Struct_141468250_v_sub) == 0x98, "Struct_141468250_v_sub la
 }
 
 extern "C" void bnet_JobQueueSet_Push_dd9e0(char** self, long long* rec);  // 1412dd9e0
-extern "C" void* FixedString_ctor_90280(void* a1, long long a2);  // 141390280
+extern "C" void* FixedString_ctor_90280(void* self, long long text);  // 141390280
 extern "C" long long* FixedString_FixedString_Move_60320(long long* dst, long long* src);  // 141460320
 extern "C" long long FixedString_FixedString_Copy_627a0(long long a1, long long a2);  // 1414627a0
 

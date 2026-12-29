@@ -27,7 +27,7 @@ struct Struct_1412f6440_v3 {
 };
 static_assert(sizeof(Struct_1412f6440_v3) == 0x228, "Struct_1412f6440_v3 layout");
 }
-extern "C" void* bnet_CallbackParams_CallbackParams_Copy(void* buf, long long a2);  // 1412bbd10
+extern "C" void* bnet_CallbackParams_CallbackParams_Copy(void* buf, long long other);  // 1412bbd10
 extern "C" void* bnet_GetLibrarySettings(void);  // 1412fc810
 extern "C" unsigned int sub_1412fe150(char* a);
 extern "C" void bnet_Library_AddEvent(int a, void* b, void* c);  // 1412fd760
@@ -35,9 +35,9 @@ extern "C" void bnet_CallbackParams_ctor_f54c0(void* a, void* b);  // 1412f54c0
 extern "C" void* DAT_143356368;
 extern "C" void (*DAT_143356370)(void*);
 
-extern "C" long long sub_1412f6440(Struct_1412f6440_a1* self /* src: GUESS (medium) */, long long a2) {
+extern "C" long long sub_1412f6440(Struct_1412f6440_a1* self /* src: GUESS (medium) */, long long other /* src: GUESS (medium) */) {
     char buf[0x658];
-    Struct_1412f6440_v3* response = (Struct_1412f6440_v3*)bnet_CallbackParams_CallbackParams_Copy(buf, a2);
+    Struct_1412f6440_v3* response = (Struct_1412f6440_v3*)bnet_CallbackParams_CallbackParams_Copy(buf, other);
     void* librarySettings = bnet_GetLibrarySettings();
     if (sub_1412fe150((char*)librarySettings) || response->unk220) {
         char* r8 = (char*)response->unk08;

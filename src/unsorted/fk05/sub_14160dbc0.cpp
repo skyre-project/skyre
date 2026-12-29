@@ -44,8 +44,8 @@ struct StdStr {
 }  // namespace
 
 // locals: src: GUESS (confidence: low) (named from their use)
-extern "C" bool sub_14160dbc0(void* a1, StdStr* text /* src: GUESS (low) */, uint32_t* outLength /* src: GUESS (low) */) {
-    (void)a1;
+extern "C" bool sub_14160dbc0(void* line /* src: GUESS (low) */, StdStr* text /* src: GUESS (low) */, uint32_t* outLength /* src: GUESS (low) */) {
+    (void)line;
     const char* textStart = (const char*)text;
     uint64_t capacity = text->cap;
     if (capacity >= 0x10)

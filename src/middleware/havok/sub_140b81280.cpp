@@ -99,8 +99,9 @@ extern "C" void sub_140b81660(char* a, char* b);
 extern "C" void hkAlgorithm_quickSortRecursive_814a0(void* p, int zero, int n, unsigned char b);  // 140b814a0
 extern "C" void hkpEndOfStepCallbackUtil_mergeSortedCollisions(char* a, char* b);  // 140b81c60
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140b81280(Struct_140b81280_a1* self) {
-    unsigned char v24 = 0;  // HARMLESS: empty comparator by value (retail reads its never-written rcx home slot [rsp+40h])
+    unsigned char less = 0;  // HARMLESS: empty comparator by value (retail reads its never-written rcx home slot [rsp+40h])
     Struct_140b81280_value* value = (Struct_140b81280_value*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140b81280_v3* unk08 = (Struct_140b81280_v3*)value->unk08;
     if ((char*)unk08 < (char*)value->unk18) {
@@ -114,7 +115,7 @@ extern "C" void* sub_140b81280(Struct_140b81280_a1* self) {
     if (self->unk0C) {
         int unk28 = self->unk28;
         if (unk28 > 1)
-            hkAlgorithm_quickSortRecursive_814a0(self->unk20, 0, unk28 - 1, v24);
+            hkAlgorithm_quickSortRecursive_814a0(self->unk20, 0, unk28 - 1, less);
         hkpEndOfStepCallbackUtil_mergeSortedCollisions((char*)&self->unk20, (char*)&self->unk10);
     } else {
         int unk28 = self->unk28;

@@ -72,16 +72,16 @@ struct ScrapArray {
 }
 extern "C" void EffectItem_dtor(void* a1);  // 140148380
 extern "C" unsigned char EffectItem_IsHostile(char* a);  // 1401489c0
-extern "C" float EffectItem_GetCost(char* param_1, char* param_2);  // 140148a60
+extern "C" float EffectItem_GetCost(char* self, char* playerCharacter);  // 140148a60
 extern "C" void TESForm_IsCreated(char* a);  // 1401e6010
-extern "C" void BGSCreatedObjectManager_AddPotion(char* a1, long long a2, long long a3);  // 14063f270
+extern "C" void BGSCreatedObjectManager_AddPotion(char* self, long long a2, long long a3);  // 14063f270
 extern "C" void BGSCreatedObjectManager_AddPoison(void* self, void* a2, void* a3);  // 14063f320
 extern "C" void BGSCreatedObjectManager_IncrementRef(char* self, TESForm* obj);  // 14063f540
-extern "C" void BGSCreatedObjectManager_DecrementRef(long long param_1, long long* param_2);  // 14063f650
-extern "C" long long CraftingSubMenus_AlchemyMenu_ModEffectivenessFunctor_call(long long a1, void** a2);  // 14091cf10
-extern "C" void CraftingSubMenus_AlchemyMenu_LinkedEffectData_GetCreationEffects(void* a1, void* a2, bool a3, unsigned char a4);  // 140922b60
-extern "C" void sub_140923da0(void* a1, void* a2);
-extern "C" unsigned CraftingSubMenus_AlchemyMenu_SetPreviewItem(CraftingSubMenus__AlchemyMenu* a1, void* a2);  // 1409265a0
+extern "C" void BGSCreatedObjectManager_DecrementRef(long long owner, long long* form);  // 14063f650
+extern "C" long long CraftingSubMenus_AlchemyMenu_ModEffectivenessFunctor_call(long long self, void** effect);  // 14091cf10
+extern "C" void CraftingSubMenus_AlchemyMenu_LinkedEffectData_GetCreationEffects(void* self, void* a2, bool useMask, unsigned char hostileOnly);  // 140922b60
+extern "C" void sub_140923da0(void* table, void* list);
+extern "C" unsigned CraftingSubMenus_AlchemyMenu_SetPreviewItem(CraftingSubMenus__AlchemyMenu* self, void* craft);  // 1409265a0
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" bool BSTArrayBase_InsertUninitialized(unsigned* count, void** alloc, char* data, unsigned cap, unsigned index, int elem);  // 140ce0ab0
 extern "C" void BSTArrayBase_dtor_e0ca0(...);  // 140ce0ca0

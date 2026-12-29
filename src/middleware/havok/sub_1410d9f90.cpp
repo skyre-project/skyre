@@ -71,7 +71,7 @@ struct Struct_1410d9f90_a1 {
 };
 static_assert(sizeof(Struct_1410d9f90_a1) == 0x188, "Struct_1410d9f90_a1 layout");
 }
-extern "C" void* hkpContinuousSimulation_ctor(void* a1, hkpWorld* a2);  // 1410d4140
+extern "C" void* hkpContinuousSimulation_ctor(void* self, hkpWorld* world);  // 1410d4140
 extern "C" void* hkCriticalSection_ctor(void* cs, unsigned long spin);  // 140aa9b80
 extern "C" char* sub_140b531b0(char* a);
 extern "C" void* hkpBroadPhase_enableMultiThreading(void* a, unsigned);  // 140c1ef50
@@ -80,9 +80,9 @@ extern "C" char DAT_141a96458[];
 extern "C" char DAT_141a96478[];
 extern "C" char DAT_141a96498[];
 // hkpMultiThreadedSimulation ctor: init base, vtables, critical sections, listener wiring
-extern "C" void* sub_1410d9f90(Struct_1410d9f90_a1* self, hkpWorld* a2) {
+extern "C" void* sub_1410d9f90(Struct_1410d9f90_a1* self, hkpWorld* world /* src: GUESS (medium) */) {
     Struct_1410d9f90_a1* a1 = self;
-    hkpContinuousSimulation_ctor(self, a2);
+    hkpContinuousSimulation_ctor(self, world);
     a1->unk00 = hkpMultiThreadedSimulation_vftable;
     Struct_1410d9f90_rdi* rdi = (Struct_1410d9f90_rdi*)&a1->unk70;
     rdi->unk08 = 0;
@@ -110,15 +110,15 @@ extern "C" void* sub_1410d9f90(Struct_1410d9f90_a1* self, hkpWorld* a2) {
     hkpBroadPhase_enableMultiThreading(a1->unk18->unk88, 0x2710);
     a1->unk88 = rbx;
     a1->unk78 = a1;
-    *(char**)&a2->broadPhaseDispatcher->broadPhaseListeners[1][1] = (char*)rdi;
-    *(char**)&a2->broadPhaseDispatcher->broadPhaseListeners[2][1] = (char*)rsi;
-    *(char**)&a2->broadPhaseDispatcher->broadPhaseListeners[1][2] = (char*)rsi;
-    *(char**)((char*)a2->broadPhaseDispatcher + offsetof(hkpTypedBroadPhaseDispatcher, broadPhaseListeners[2][2])) = (char*)rsi;
+    *(char**)&world->broadPhaseDispatcher->broadPhaseListeners[1][1] = (char*)rdi;
+    *(char**)&world->broadPhaseDispatcher->broadPhaseListeners[2][1] = (char*)rsi;
+    *(char**)&world->broadPhaseDispatcher->broadPhaseListeners[1][2] = (char*)rsi;
+    *(char**)((char*)world->broadPhaseDispatcher + offsetof(hkpTypedBroadPhaseDispatcher, broadPhaseListeners[2][2])) = (char*)rsi;
     a1->unk98 = rbx;
-    *(char**)&a2->broadPhaseDispatcher->broadPhaseListeners[1][3] = (char*)r14;
-    *(char**)&a2->broadPhaseDispatcher->broadPhaseListeners[3][1] = (char*)r14;
-    *(char**)&a2->broadPhaseDispatcher->broadPhaseListeners[2][3] = (char*)r14;
-    *(char**)((char*)a2->broadPhaseDispatcher + offsetof(hkpTypedBroadPhaseDispatcher, broadPhaseListeners[3][2])) = (char*)r14;
-    *(char**)&a2->broadPhaseDispatcher->broadPhaseListeners[3][3] = (char*)r14;
+    *(char**)&world->broadPhaseDispatcher->broadPhaseListeners[1][3] = (char*)r14;
+    *(char**)&world->broadPhaseDispatcher->broadPhaseListeners[3][1] = (char*)r14;
+    *(char**)&world->broadPhaseDispatcher->broadPhaseListeners[2][3] = (char*)r14;
+    *(char**)((char*)world->broadPhaseDispatcher + offsetof(hkpTypedBroadPhaseDispatcher, broadPhaseListeners[3][2])) = (char*)r14;
+    *(char**)&world->broadPhaseDispatcher->broadPhaseListeners[3][3] = (char*)r14;
     return self;
 }

@@ -192,8 +192,8 @@ extern "C" char RagDollData_UpdateNodeFromRagDollData(const void* settings, void
 extern "C" void bhkNiCollisionObject_ResetSim(void* node, unsigned char flag);  // 14106b550
 extern "C" void NiAVObject_Update(NiAVObject* node, void* arg);  // 140ee0930
 extern "C" void** BSAutoLock_BSSpinLock_ctor(void** guard, volatile unsigned long* lock);  // 140199fa0
-extern "C" unsigned long long AnimationSystemUtils_SyncFromTargetFunctor_call(unsigned char* param_1, long long* param_2);  // 1405492f0
-extern "C" unsigned long long RagdollSystemUtils_ResetRagdollFunctor_call(unsigned char* param_1, long long* param_2);  // 140556080
+extern "C" unsigned long long AnimationSystemUtils_SyncFromTargetFunctor_call(unsigned char* self, long long* aspGraph);  // 1405492f0
+extern "C" unsigned long long RagdollSystemUtils_ResetRagdollFunctor_call(unsigned char* self, long long* aspGraph);  // 140556080
 extern "C" int RagdollSystemUtils_HasRagdollFunctor_call(char* flag, long long** pobj);  // 140555f30
 extern "C" void ForceNoSyncRecursive(void* node, void* out);  // 14024c340
 extern "C" void BSFadeNode_SetFirstChildLocalRotation(NiObject* obj, void* arg);  // 14024c450

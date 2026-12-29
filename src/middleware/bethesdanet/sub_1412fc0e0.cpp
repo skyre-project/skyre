@@ -25,7 +25,7 @@ struct LockGuard {
 };
 }
 
-extern "C" void sub_1412fc0e0(Struct_1412fc0e0_a1* a1) {
-    LockGuard g((char*)&a1->unkE0);
-    bnet_TaskList_CancelAll(a1);
+extern "C" void sub_1412fc0e0(Struct_1412fc0e0_a1* self /* src: GUESS (medium) */) {
+    LockGuard g((char*)&self->unkE0);
+    bnet_TaskList_CancelAll(self);
 }

@@ -9,7 +9,7 @@
 struct Struct_14120aff0;  // classhdr: method type
 struct PathSmootherActorWidthCast {
     SKD_METHOD bool DoubleCheckArcAgainstNavMesh(void* start__p, void* origin__p, Struct_14120aff0* dir /* src: GUESS (high) */); // sub_14120aff0
-    SKD_METHOD long long CheckArcAgainstNavMesh(void* navMesh__p, float* startPos /* src: GUESS (medium) */, float* endPos /* src: GUESS (medium) */, long long a5); // sub_14120afc0
+    SKD_METHOD long long CheckArcAgainstNavMesh(void* navMesh__p, float* startPos /* src: GUESS (medium) */, float* endPos /* src: GUESS (medium) */, long long outLoc /* src: GUESS (medium) */); // sub_14120afc0
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known
     unsigned char _pad_0[0x4];

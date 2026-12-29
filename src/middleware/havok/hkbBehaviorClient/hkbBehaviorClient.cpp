@@ -30,15 +30,15 @@ extern "C" char DAT_143339790[];
 extern "C" char DAT_143339810[];
 extern "C" char DAT_143339910[];
 extern "C" void hkbBehaviorClient_handleCharacterAddedInfo(char* a1, char* a2);
-extern "C" void hkbBehaviorClient_handleCharacterCommand(void* a1, const void* a2);
-extern "C" void hkbBehaviorClient_processCharacterStepInfo(void* a1, void* a2);
-extern "C" void sub_141105bd0(void* a1, void* a2);
+extern "C" void hkbBehaviorClient_handleCharacterCommand(void* client, const void* command);
+extern "C" void hkbBehaviorClient_processCharacterStepInfo(void* self, void* stepInfo);
+extern "C" void sub_141105bd0(void* self, void* command);
 extern "C" void* sub_141105da0(void* a1, void* a2);
 extern "C" void* sub_141105fe0(void* a1, void* a2);
-extern "C" void hkbBehaviorClient_handleBehaviorGraphInternalStateInfo(void* a1, const void* a2);
+extern "C" void hkbBehaviorClient_handleBehaviorGraphInternalStateInfo(void* client, const void* command);
 extern "C" long long hkbBehaviorClient_processSimulationState(void* self, void* src);
-extern "C" void sub_141106a70(char* a1, char* a2);
-extern "C" void** hkbBehaviorClient_handleBehaviorEvents(char* a1, char* a2);
+extern "C" void sub_141106a70(char* self, char* referencedObject);
+extern "C" void** hkbBehaviorClient_handleBehaviorEvents(char* self, char* info);
 
 // sub_141104fb0  name: hkbBehaviorClient::getCharacterStateById  // src: GUESS (confidence: high) (searches the client's character states for the character id; the library declares exactly this)
 // sub_141104fb0: find entry in array at +0x20/+0x28 whose +0x70 field equals key

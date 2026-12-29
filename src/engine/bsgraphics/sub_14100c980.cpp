@@ -44,8 +44,8 @@ static_assert(sizeof(Struct_14100c980_entry) == 0x18, "Struct_14100c980_entry la
 
 extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstSize, const void* src, unsigned long long count);  // 14010c240
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0
-extern "C" long long AllocateDynamicBufferRange(long long a1, int a2, void* a3);  // 14100c560
-extern "C" unsigned int BSGraphics_State_FlushDeferredState(char a1);  // 141010de0
+extern "C" long long AllocateDynamicBufferRange(long long a1, int allocSize, void* outBaseOffset);  // 14100c560
+extern "C" unsigned int BSGraphics_State_FlushDeferredState(char keepOnly400);  // 141010de0
 extern "C" bool BSTScatterTable_Insert_141013a40(void* a1, void* a2, void* a3);
 
 extern "C" unsigned int DAT_1420cfc00;

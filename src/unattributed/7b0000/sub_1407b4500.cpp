@@ -26,7 +26,7 @@ static_assert(sizeof(Struct_1407b4500_sink) == 0x8, "Struct_1407b4500_sink layou
 struct Opaque_1407b4500_event;
 
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
-extern "C" unsigned BSTArrayBase_PushItem(char* a1, void** a2);  // 1407b1e40
+extern "C" unsigned BSTArrayBase_PushItem(char* array, void** item);  // 1407b1e40
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 
 namespace {

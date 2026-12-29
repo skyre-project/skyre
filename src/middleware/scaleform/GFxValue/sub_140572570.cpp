@@ -30,8 +30,8 @@ struct BSStr {
 
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
 extern "C" long long ContentMenu_ShowSpinner(char* a1, long long a2);  // 140570330
-extern "C" void ContentMenu_OnLoginError(char* a1, unsigned a2);  // 1405727a0
-extern "C" long long sub_1405f6870(char* a1, unsigned a2, unsigned char* a3, void* a4);
+extern "C" void ContentMenu_OnLoginError(char* a1, unsigned code);  // 1405727a0
+extern "C" long long sub_1405f6870(char* self, unsigned requestId, unsigned char* name, void* argument);
 extern "C" unsigned char GFxValue_ObjectInterface_Invoke(void** self, char* slot2, long long extra, const char* name, char* recs, unsigned count, char resolve);  // 140cf6160
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
 
@@ -73,11 +73,11 @@ struct GFxVal {
 };
 }
 
-extern "C" bool sub_140572570(Struct_140572570_a1* a1, const char* a2, const char* a3) {
-    if (!a2 || !*a2 || !a3 || !*a3)
+extern "C" bool sub_140572570(Struct_140572570_a1* a1, const char* a2, const char* argument /* src: GUESS (medium) */) {
+    if (!a2 || !*a2 || !argument || !*argument)
         return false;
 
-    long long res = sub_1405f6870(g_pRequester, 0x65, (unsigned char*)a2, (void*)a3);
+    long long res = sub_1405f6870(g_pRequester, 0x65, (unsigned char*)a2, (void*)argument);
 
     {
         TempBSStr t1(a2);
@@ -86,7 +86,7 @@ extern "C" bool sub_140572570(Struct_140572570_a1* a1, const char* a2, const cha
     }
 
     {
-        TempBSStr t2(a3);
+        TempBSStr t2(argument);
         const char* src2 = t2.s.data ? t2.s.data : &str_Empty_19;
         BSString_Set_0d710((BSStr*)&a1->unk138, src2, 0);
     }

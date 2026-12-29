@@ -4,7 +4,7 @@
 extern "C" void GFxSprite_AcquirePath(GFxSprite* self, bool flag);  // 140d5b600
 extern "C" long long GFxDrawingContext_SetFill(void* obj, unsigned int v);  // 140e07370
 
-extern "C" long long sub_140d5d290(GFxSprite* a1, unsigned int a2) {
-    GFxSprite_AcquirePath(a1, true);
-    return GFxDrawingContext_SetFill(a1->pDrawingAPI, a2);
+extern "C" long long sub_140d5d290(GFxSprite* self /* src: GUESS (medium) */, unsigned int rgba /* src: GUESS (medium) */) {
+    GFxSprite_AcquirePath(self, true);
+    return GFxDrawingContext_SetFill(self->pDrawingAPI, rgba);
 }

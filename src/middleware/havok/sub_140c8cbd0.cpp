@@ -42,8 +42,8 @@ extern "C" char DAT_141a19958[];
 extern "C" char DAT_141a1ae20[];
 
 extern "C" void* hkpGskfAgent_ctor(void* self, void*, void*, void*);  // 140cc3720
-extern "C" void* hkpConvexListAgent_ctor(void* a1, long long* a2, long long* a3, long long* a4, void* a5);  // 140c8c8f0
-extern "C" void* hkpShapeCollectionAgent_ctor(void* a1, void* a2, void* a3, void* a4, void* a5);  // 140c8e460
+extern "C" void* hkpConvexListAgent_ctor(void* self, long long* bodyA, long long* bodyB, long long* input, void* mgr);  // 140c8c8f0
+extern "C" void* hkpShapeCollectionAgent_ctor(void* self, void* a2, void* a3, void* a4, void* a5);  // 140c8e460
 
 extern "C" void* sub_140c8cbd0(void* bodyA, void* bodyB, Struct_140c8cbd0_a3* input, void* mgr) {
     if (mgr) {

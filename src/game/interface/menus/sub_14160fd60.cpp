@@ -17,7 +17,7 @@ extern "C" long long* std_string_assign_0d1b0(void* self, const void* src, unsig
 extern "C" unsigned long long* std_string_append_14530(void* self, const char* ptr, unsigned long long count);  // 140114530
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" unsigned long long* StringInternMap_GetOrInsert(const char* s);  // 1415c0f90: StringInternMap_GetOrInsert
-extern "C" void UI_Text2_SetText(UI_Text2* a1p, void* a2p);  // 141608810
+extern "C" void UI_Text2_SetText(UI_Text2* a1p, void* other);  // 141608810
 extern "C" void _invalid_parameter_noinfo_noreturn();
 extern "C" char DAT_141b5c0d0[];
 extern "C" char DAT_141b5aea0[];

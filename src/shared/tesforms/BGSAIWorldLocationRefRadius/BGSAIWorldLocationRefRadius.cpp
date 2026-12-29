@@ -263,7 +263,7 @@ struct HandleRelease {
 }
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" void* RTDynamicCast_a97da(void* from, long long unused, void* to1, void* to2, int flags);  // 1415a97da
-extern "C" unsigned* CreateRefHandle(unsigned* param_1, TESObjectREFR* param_2);  // 14017e640
+extern "C" unsigned* CreateRefHandle(unsigned* outHandle, TESObjectREFR* refr);  // 14017e640
 extern "C" char DAT_1420db9f8[];
 extern "C" char DAT_1420de278[];
 extern "C" int DAT_14219e55c;

@@ -33,12 +33,12 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memory
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 extern "C" unsigned DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" void Papyrus_SoundCategory_Pause(BSScript__Internal__VirtualMachine* a1, Opaque_140a1e4a0_unusedArg* a2, BGSSoundCategory* a3);
+extern "C" void Papyrus_SoundCategory_Pause(BSScript__Internal__VirtualMachine* a1, Opaque_140a1e4a0_unusedArg* a2, BGSSoundCategory* category);
 extern "C" long long Papyrus_SoundCategory_UnPause(BSScript__Internal__VirtualMachine* a1, long long a2, BGSSoundCategory* a3);  // 140a1e4e0
 extern "C" void Papyrus_SoundCategory_Mute(BSScript__Internal__VirtualMachine* a1, __int64 a2, BGSSoundCategory* a3);  // 140a1e520
 extern "C" long long Papyrus_SoundCategory_UnMute(BSScript__Internal__VirtualMachine* a1, long long a2, BGSSoundCategory* a3);  // 140a1e560
-extern "C" long long Papyrus_SoundCategory_SetVolume(BSScript__Internal__VirtualMachine* a1, Opaque_140a1e5a0_arg2* a2, BGSSoundCategory* a3, float a4);
-extern "C" long long Papyrus_SoundCategory_SetFrequency(BSScript__Internal__VirtualMachine* a1, char* a2, BGSSoundCategory* a3, float a4);  // 140a1e5e0
+extern "C" long long Papyrus_SoundCategory_SetVolume(BSScript__Internal__VirtualMachine* a1, Opaque_140a1e5a0_arg2* a2, BGSSoundCategory* owner, float value);
+extern "C" long long Papyrus_SoundCategory_SetFrequency(BSScript__Internal__VirtualMachine* a1, char* a2, BGSSoundCategory* owner, float a4);  // 140a1e5e0
 
 namespace {
 struct TagScope {

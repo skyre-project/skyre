@@ -197,9 +197,9 @@ extern "C" hkStringBuf* hkStringBuf_ctor_ad430(char* a1, unsigned long long* a2)
 extern "C" Struct_140ab59a0* hkCachedHashMap_ctor_b5560(void** out);  // 140ab5560
 extern "C" void hkCachedHashMap_dtor_b55b0(char* a);  // 140ab55b0
 extern "C" void hkCachedHashMap_insert_b5b10(Tab140ab5b10* t, const char* key, void* val);
-extern "C" void hkbEvaluateExpressionModifier_parseLHS(void* a1, void* a2, void* a3, void* a4, void* a5, void* a6);  // 140b08c90
+extern "C" void hkbEvaluateExpressionModifier_parseLHS(void* expression, void* errorStr, void* assignmentEventIndex, void* assignmentVariableIndex, void* context, void* varNameToIdMap);  // 140b08c90
 extern "C" RefObj* hkbCompiledExpressionSet_ctor(void* mem);  // 140b1f8e0
-extern "C" void hkbCompiledExpressionSet_addExpression(RefObj* a1, char* a2, void* a3, void* a4, void* a5);  // 140b1f920
+extern "C" void hkbCompiledExpressionSet_addExpression(RefObj* self, char* expression, void* varNameToIdMap, void* characterPropertyNameToIdMap, void* errorStr);  // 140b1f920
 namespace {
 struct HkStringBuf {
     char* m_data;
@@ -216,7 +216,7 @@ struct HkArrayTemp {
 }
 struct Map;
 extern "C" void hkbCompiledExpressionSet_getVariables(void* p, void*);  // 140b210e0
-extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* p2, unsigned long long key, unsigned long long val);  // 140aa6a60
+extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* alloc, unsigned long long key, unsigned long long val);  // 140aa6a60
 extern "C" char DAT_1420bce08[];
 namespace {
 struct ArrData {

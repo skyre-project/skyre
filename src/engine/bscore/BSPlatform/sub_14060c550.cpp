@@ -26,11 +26,11 @@ extern "C" int BSString_Format_c9390(char* self0, const char* fmt, ...);  // 140
 extern "C" bool BSString_Assign_9ebc0(void* self, const char* src, unsigned int want);  // 14019ebc0
 extern "C" int crt_memmove_s_0c1d0(void* dst, unsigned long long dstSize, const void* src, unsigned long long n);  // 14010c1d0: memmove_s
 extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstSize, const void* src, unsigned long long n);  // 14010c240: memcpy_s
-extern "C" unsigned int* BSSystemFile_ctor_bfd70(void* self, const void* a2, void* a3, void* a4, bool a5, void* a6);  // 140ebfd70
+extern "C" unsigned int* BSSystemFile_ctor_bfd70(void* self, const void* a2, void* a3, void* a4, bool flag, void* a6);  // 140ebfd70
 extern "C" int BSSystemFile_DoGetSize(void* self, void* out);  // 140ec0710
 extern "C" void BSSystemFile_dtor(void* self);  // 140ebfdc0
 extern "C" void ReadNameList(const char* src, void* outNames);  // 140647ba0
-extern "C" void sub_140608660(void* a1, void* a2, void* a3, long long a4, void* names, void* total, char a7);
+extern "C" void sub_140608660(void* entryTable, void* matchKey, void* a3, long long a4, void* names, void* total, char a7);
 extern "C" unsigned int BSResource_DeleteFile(const void* a);  // 140ec0250
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0

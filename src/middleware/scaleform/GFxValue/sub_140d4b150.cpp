@@ -7,8 +7,8 @@ struct Opaque_140d4b150_a4;
 struct Opaque_140d4b150_a3;
 // Opaque_140d4b150_a2: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140d4b150_a2;
-extern "C" char GFxMovieRoot_InvokeFunction(GFxMovieRoot* a1, void* a2, void* a3, void* a4, void* a5, unsigned a6);  // 140d4adb0
+extern "C" char GFxMovieRoot_InvokeFunction(GFxMovieRoot* root, void* sprite, void* name, void* result, void* arguments, unsigned argumentCount);  // 140d4adb0
 
-extern "C" char sub_140d4b150(GFxMovieRoot* self, Opaque_140d4b150_a2* pmethodName, Opaque_140d4b150_a3* presult, Opaque_140d4b150_a4* a4, unsigned a5) {
-    return GFxMovieRoot_InvokeFunction(self, self->pLevel0Movie, pmethodName, presult, a4, a5);
+extern "C" char sub_140d4b150(GFxMovieRoot* self, Opaque_140d4b150_a2* pmethodName, Opaque_140d4b150_a3* presult, Opaque_140d4b150_a4* arguments /* src: GUESS (medium) */, unsigned argumentCount /* src: GUESS (medium) */) {
+    return GFxMovieRoot_InvokeFunction(self, self->pLevel0Movie, pmethodName, presult, arguments, argumentCount);
 }

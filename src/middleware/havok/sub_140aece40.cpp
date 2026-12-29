@@ -28,22 +28,23 @@ struct Span {
 };
 }
 
-extern "C" __int64 sub_140aece40(__int64* a1, __int64 a2) {
-    Struct_140aece40_v2* track = (Struct_140aece40_v2*)*a1;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" __int64 sub_140aece40(__int64* output /* src: GUESS (medium) */, __int64 referencePose /* src: GUESS (medium) */) {
+    Struct_140aece40_v2* track = (Struct_140aece40_v2*)*output;
     int unk32;
     if (track->unk04 > 2)
         unk32 = track->unk32;
     else
         unk32 = 0;
-    __int64 v5 = (__int64)track + track->unk34;
+    __int64 transforms = (__int64)track + track->unk34;
     Span s;
     s.v14 = unk32 + 1;
     int numWords = (s.v14 + 0x1f) >> 5;
     s.v12 = numWords;
     s.v13 = (unsigned int)numWords | 0x80000000u;
-    __int64 v7 = v5 + 0x30LL * unk32;
+    __int64 v7 = transforms + 0x30LL * unk32;
     s.v11 = v7;
-    __int64 result = fillMissingTransforms(unk32, v5, &s.v11, a2);
+    __int64 result = fillMissingTransforms(unk32, transforms, &s.v11, referencePose);
     if (numWords > 0) {
         __int64 remaining = numWords;
         result = 0xFFFFFFFFLL;

@@ -386,10 +386,10 @@ inline void fetchShapes(ShapeCache& c, CdBody& cdA, CdBody& cdB, ShapeBuf& bufA,
 
 }  // namespace
 
-extern "C" __m128** hkAgentMachine_processTransformedShapes(__m128** a1, char* a2, __m128* a3, long long a4, char* a5);  // 140c07230
+extern "C" __m128** hkAgentMachine_processTransformedShapes(__m128** body, char* bodies, __m128* motions, long long maxBodies, char* flag);  // 140c07230
 extern "C" void hkTransform_setMulInverseMul_a4460(__m128* out, const __m128* A, const __m128* B);  // 140aa4460
 extern "C" void ContactPair_CopyFlipped(void* src, void* dst);  // 140c9d180
-extern "C" void hkAgent1nMachine_CalcTransformsAtTime(void** a1, __m128* a2, void** a3);  // 140c9d0a0
+extern "C" void hkAgent1nMachine_CalcTransformsAtTime(void** input, __m128* a2, void** bodiesOut);  // 140c9d0a0
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
 extern "C" void hkMemUtil_MemMove(void* dst, void* src, unsigned long long n);  // 140aaaa10
 extern "C" void hkGskCache_FlipBodies(void* a1);  // 140ca0ac0

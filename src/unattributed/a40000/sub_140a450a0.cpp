@@ -6,7 +6,7 @@
 
 // Opaque_140a450a0_a2: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140a450a0_a2;
-extern "C" void ExtraDataList_SetExtraFlag(void* self, unsigned param_2, char param_3);  // 1401726c0
+extern "C" void ExtraDataList_SetExtraFlag(void* self, unsigned flags, char set);  // 1401726c0
 
 extern "C" void sub_140a450a0(BSScript__Internal__VirtualMachine* self, Opaque_140a450a0_a2* a2, TESObjectREFR* targetObject /* src: GUESS (low) */, char isSet /* src: GUESS (low) */) {
     targetObject->AddChange(0x80000000u);

@@ -5,7 +5,7 @@
 #include "types/TESFaction.h"
 #include "types/Actor.h"
 #include "types/BSScript__Internal__VirtualMachine.h"
-extern "C" void Actor_SetFactionRank(Actor* a1, long long a2, char a3);  // 14069d450
+extern "C" void Actor_SetFactionRank(Actor* self, long long a2, char a3);  // 14069d450
 extern "C" unsigned long long sub_140a02570(BSScript__Internal__VirtualMachine* self /* src: GUESS (high) */, unsigned stackId /* src: GUESS (high) */, Actor* actor /* src: GUESS (high) */, TESFaction* faction /* src: GUESS (high) */, unsigned char rank /* src: GUESS (high) */) {
     if (faction) {
         Actor_SetFactionRank(actor, (long long)faction, (char)rank);

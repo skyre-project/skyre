@@ -59,7 +59,7 @@ extern "C" long long GASFnCall_Arg(char* self, int v);  // 140d0c7f0
 extern "C" char* GASValue_ToObject(void* node, void* ctx);  // 140d0e3b0
 extern "C" void GFxTextFormat_dtor(void* self);  // 140d403b0
 extern "C" void GFxTextParagraphFormat_FreeTabStops(void* self);  // 140dfeaf0
-extern "C" unsigned int* GFxTextFormat_Merge(void* param_1, void* param_2, void* param_3);  // 140dffb60
+extern "C" unsigned int* GFxTextFormat_Merge(void* self, void* param_2, void* addedFormat);  // 140dffb60
 extern "C" void* GFxTextParagraphFormat_Merge(void* self, void* out, void* other);  // 140e00070
 extern "C" void GFxStyledText_SetDefaultParagraphFormat_450a0(void* self, void* x);  // 140e450a0
 extern "C" void GFxStyledText_SetDefaultTextFormat_45180(void* self, void* src);  // 140e45180

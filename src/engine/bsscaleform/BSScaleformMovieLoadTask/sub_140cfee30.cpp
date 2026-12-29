@@ -29,7 +29,7 @@ static_assert(sizeof(Struct_140cfee30_newStr) == 0x10, "Struct_140cfee30_newStr 
 
 extern "C" void crt_report_rangecheckfailure(void);  // 1415a8630
 extern "C" void crt_security_check_cookie(unsigned long long cookie);  // 1415a89e0
-extern "C" void GUTF8Util_EncodeChar(void* dst, void* outLen, unsigned int a2);  // 140d05040
+extern "C" void GUTF8Util_EncodeChar(void* dst, void* outLen, unsigned int ucsChar);  // 140d05040
 extern "C" long long UTF8Util_GetByteIndex(long long a, const char* p, long long b);  // 140d05260
 extern "C" void* crt_memcpy(void* d, const void* s, unsigned long long n);  // 1415a97ec
 extern "C" unsigned long long DAT_1420da488;

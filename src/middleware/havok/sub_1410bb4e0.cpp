@@ -41,7 +41,7 @@ struct Struct_1410bb4e0_a2 {
 static_assert(sizeof(Struct_1410bb4e0_a2) == 0x2A8, "Struct_1410bb4e0_a2 layout");
 }
 
-extern "C" void hkConstraintCinfo_SaveBinary(void* a1, void* a2);  // 141091180
+extern "C" void hkConstraintCinfo_SaveBinary(void* self, void* serializer);  // 141091180
 
 namespace {
 __forceinline int CallRd(char* o, char* d, unsigned n, int* p) {

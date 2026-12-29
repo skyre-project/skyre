@@ -211,10 +211,10 @@ extern "C" void NiPointer_Release_9adc0(void*);  // 14019adc0
 extern "C" void BSTaskPool_QueueDeferredJob(char* self, char* node, int bias);  // 140ecd500
 extern "C" char* DAT_14219dee8;
 extern "C" void BSTArray_BSQueuedResourceCollection_HandleEntry_BSTSmallArrayHeapAllocator_Clear_34ae0(void* self, bool flag);  // 140434ae0
-extern "C" long sub_14042d8f0(char* a1, char* a2);
+extern "C" long sub_14042d8f0(char* manager, char* entry);
 extern "C" void* DAT_1431e1180;
 extern "C" char* DAT_1432045f0;
-extern "C" long BSQueuedResourceCollection_FinishJob(char* a1, char* a2);  // 140546ee0
+extern "C" long BSQueuedResourceCollection_FinishJob(char* owner, char* job);  // 140546ee0
 extern "C" void BShkbHkxDB_QueuedHandles_Clear(void* p);  // 140bc5f70
 extern "C" void BSQueuedResourceCollection_DestroyEntryArray(void* a);  // 140fd6f30
 extern "C" void ReleasePooledNodeRef(char* node);  // 14024dc20
@@ -223,7 +223,7 @@ extern "C" char* DAT_1431a4fb0;
 struct IAllocatorFunctor;
 extern "C" void* vtbl_1417ff7a0;
 extern "C" void* vtbl_1417e1408;
-extern "C" void BSResource_EntryQueue_Push_c8620(char* base, long long p2, unsigned int p3);  // 140bc8620
+extern "C" void BSResource_EntryQueue_Push_c8620(char* base, long long node, unsigned int selector);  // 140bc8620
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 140eb1040
 namespace {

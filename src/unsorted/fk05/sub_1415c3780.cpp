@@ -76,7 +76,7 @@ struct BSStr;
 struct MemoryManager;
 
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
-extern "C" unsigned long long FindMarketplaceItem_e2cc0(void* a1);  // 1415e2cc0
+extern "C" unsigned long long FindMarketplaceItem_e2cc0(void* slot);  // 1415e2cc0
 
 extern "C" char DAT_141b58020[];
 extern "C" void* vtbl_141b59880[];

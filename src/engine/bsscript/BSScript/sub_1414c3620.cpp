@@ -47,9 +47,9 @@ struct BSScript__ObjectTypeInfo;
 extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" void* BSFixedString_assign_b11e0(void* self, void* other);  // 140eb11e0
-extern "C" int BSStorage_Write_unsigned_int64(void* self, unsigned long long a2);  // 141491d90
+extern "C" int BSStorage_Write_unsigned_int64(void* self, unsigned long long value);  // 141491d90
 extern "C" void BSScript_ObjectTypeInfo_dtor(BSScript__ObjectTypeInfo* self);  // 141491e00
-extern "C" bool BSScript_Internal_WritableStringTable_WriteStringCI(void* a1, void* a2, void* a3);  // 1414ab680
+extern "C" bool BSScript_Internal_WritableStringTable_WriteStringCI(void* self, void* a2, void* source);  // 1414ab680
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 namespace {

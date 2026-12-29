@@ -14,7 +14,7 @@ struct Struct_140223e00_record {
 static_assert(sizeof(Struct_140223e00_record) == 0x14, "Struct_140223e00_record layout");
 }
 typedef void (*VisitFn)();
-extern "C" void bhkWorld_DoObjectRec(NiNode* p1, long long p2, VisitFn cb);  // 14104d720
+extern "C" void bhkWorld_DoObjectRec(NiNode* node, long long ctx, VisitFn cb);  // 14104d720
 extern "C" void sub_140225f10(char* a, char* b);
 
 extern "C" int sub_140223e00(NiNode* target /* src: GUESS (low) */) {

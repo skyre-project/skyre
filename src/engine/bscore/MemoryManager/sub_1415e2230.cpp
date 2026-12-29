@@ -37,11 +37,11 @@ struct Vec;
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
 extern "C" void DestroyElementVector(void* p);  // 14011d100
 extern "C" void std_vector_resize(void* v, void*, void* al);  // 140125070
-extern "C" MarketplaceContentEntry* MarketplaceContent_assign(MarketplaceContentEntry* a1, void* a2);  // 1415bd0a0
-extern "C" char MarketplaceCategory_Contains(void* a1, void* a2);  // 1415d0480
+extern "C" MarketplaceContentEntry* MarketplaceContent_assign(MarketplaceContentEntry* self, void* source);  // 1415bd0a0
+extern "C" char MarketplaceCategory_Contains(void* self_, void* target);  // 1415d0480
 extern "C" unsigned long long FindMarketplaceItem(const void* name);  // 1415e2970
 extern "C" void* MarketplaceItems_GetOrCreate(void* s);  // 1415e25d0
-extern "C" void MarketplaceCategory_AddItems(void* a1, const void* a2, bool a3, bool a4);  // 1415d0a20
+extern "C" void MarketplaceCategory_AddItems(void* category, const void* contents, bool addTag, bool lastOnes);  // 1415d0a20
 
 extern "C" char DAT_141b58020[];
 extern "C" char** DAT_14369adb0;

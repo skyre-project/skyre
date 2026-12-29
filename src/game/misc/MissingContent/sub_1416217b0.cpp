@@ -5,7 +5,7 @@
 #include "global_names.h"  // global names
 
 struct TC;
-extern "C" float* MeasureTextExtent(void* self, void* out, const void* p3, float p4, const void* p5);  // 141182970
+extern "C" float* MeasureTextExtent(void* self, void* out, const void* text, float scale, const void* style);  // 141182970
 extern "C" void* DAT_14369ade0;
 
 namespace {

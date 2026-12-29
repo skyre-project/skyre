@@ -286,7 +286,7 @@ extern "C" char* DoorTeleportData_GetTeleportPosition(char* a);  // 140191880
 extern "C" float TESObjectREFR_GetDistanceSqFromPoint(char* a, char* b);  // 1402f40e0
 extern "C" void TESObjectREFR_GetTeleport(char* a);  // 140301090
 extern "C" void TESPackage_SetWaiting(TESObjectREFR* self, char on);  // 140496f30
-extern "C" void Actor_WaitforPlayerAtJailMarker(char* a1, char* a2, char a3);  // 1406990f0
+extern "C" void Actor_WaitforPlayerAtJailMarker(char* self, char* refHolder, char on);  // 1406990f0
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void*** obj, unsigned int n, unsigned int a);  // 140ce09f0
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
@@ -377,9 +377,9 @@ extern "C" unsigned DAT_143230774;
 extern "C" char** MemoryManager_Allocate_0b9f0(unsigned long long);  // 14010b9f0
 struct IAllocatorFunctor_140783130;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle, char** out);  // 14018ff80
-extern "C" void BGSAIOperationsMeter_NewFrame(void* a1);  // 140447890
+extern "C" void BGSAIOperationsMeter_NewFrame(void* self);  // 140447890
 extern "C" void sub_1406f0090();
-extern "C" void sub_1407894d0(unsigned int a1);
+extern "C" void sub_1407894d0(unsigned int index);
 extern "C" void BSJobs_JobList_AddJob(char** self, void* a, void* b);  // 140ebb070
 extern "C" void* vtbl_1417e16e8[];
 extern "C" void* DAT_1431e7768;
@@ -549,7 +549,7 @@ __forceinline void HolderRelease(char* countOff /* src: GUESS (high) */, char* d
     }
 }
 }
-extern "C" unsigned BSTArray_PushUnsigned(char* a1, unsigned* a2);  // 14078bab0
+extern "C" unsigned BSTArray_PushUnsigned(char* self, unsigned* value);  // 14078bab0
 extern "C" float DAT_1420a9578;
 extern "C" float DAT_1420a9590;
 extern "C" float DAT_1420a95a8;
@@ -720,10 +720,10 @@ struct ScrapArray_1407836e0 {
     uint32_t size;
     uint32_t pad2;
 };
-extern "C" unsigned int* BSPointerHandleManager_GetHandle(void* param_1, TESObjectREFR* param_2);  // 14017e4b0
-extern "C" char UpdateActorFromHandle(int a1);  // 1407898e0
-extern "C" char ReleaseRefByHandle(int a1);  // 1407899b0
-extern "C" int sub_14078a2d0(void* a1, void* a2);
+extern "C" unsigned int* BSPointerHandleManager_GetHandle(void* outHandle, TESObjectREFR* ref);  // 14017e4b0
+extern "C" char UpdateActorFromHandle(int handle);  // 1407898e0
+extern "C" char ReleaseRefByHandle(int handleBits);  // 1407899b0
+extern "C" int sub_14078a2d0(void* container, void* dispatch);
 extern "C" unsigned int DAT_14219e55c;
 namespace {
 
@@ -819,7 +819,7 @@ struct Struct_release_ref_a0_4 {
     unsigned char unk28[0x8];  // 28
 };
 }
-extern "C" int sub_14078a420(void* a1, void* a2);
+extern "C" int sub_14078a420(void* handleList, void* outCtx);
 extern "C" char sub_1407893e0(int a1);
 extern "C" void sub_140ebb120(void* a, int mode);
 namespace {
@@ -878,7 +878,7 @@ __forceinline void free_frame(Frame& f /* src: GUESS (medium) */) {
 }
 }
 struct PackageProcedureNodeState;
-extern "C" PackageProcedureNodeState* AIProcess_GetActorPackage(AIProcess* a1);  // 1407220d0
+extern "C" PackageProcedureNodeState* AIProcess_GetActorPackage(AIProcess* self);  // 1407220d0
 extern "C" void BSTArray_uint_Push(void* arr, void* val);  // 14078bb20
 namespace {
 struct RefGuard_1407882b0 {
@@ -1272,7 +1272,7 @@ struct Struct_1407ef290_origin {
 };
 static_assert(sizeof(Struct_1407ef290_origin) == 0xC8, "Struct_1407ef290_origin layout");
 }
-extern "C" char MagicTarget_IsSpellTarget(MagicTarget* p1, SpellItem* p2);  // 1405d1470
+extern "C" char MagicTarget_IsSpellTarget(MagicTarget* self, SpellItem* target);  // 1405d1470
 extern "C" bool Actor_GetHostileToActor(Actor* self, Actor* other);  // 14068c9d0
 extern "C" NonActorMagicCaster* NonActorMagicCaster_ctor_d8d20(void* p);  // 1405d8d20
 extern "C" char NonActorMagicCaster_dtor_d8e10(void* p);  // 1405d8e10

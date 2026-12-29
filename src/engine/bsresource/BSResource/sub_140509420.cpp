@@ -39,7 +39,7 @@ static_assert(sizeof(Struct_140509420_held) == 0x18, "Struct_140509420_held layo
 extern "C" unsigned int BSResource_ResolveEntryRef(void* a1, void* a2, const void* a3, void* a4, void* a5);  // 140508cc0
 extern "C" bool BSTSmartPointer_CompareExchange_51e20(void* slot, void* newv, void* expected);  // 140151e20
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
-extern "C" void BSResource_LoadDistantObjectBlock(void* a1, void* a2, const char* a3, BSResourceCacheSlot* a4, void* a5, unsigned char a6);  // 140507880
+extern "C" void BSResource_LoadDistantObjectBlock(void* self, void* unusedArg, const char* a3, BSResourceCacheSlot* path, void* a5, unsigned char a6);  // 140507880
 
 namespace {
 struct Slot5 {

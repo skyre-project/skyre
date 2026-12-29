@@ -17,7 +17,7 @@ struct Struct_140c78150_a1 {
 };
 static_assert(sizeof(Struct_140c78150_a1) == 0x10, "Struct_140c78150_a1 layout");
 }
-extern "C" int hkMapBase_findKey_77fa0(void* a1, unsigned long long a2);  // 140c77fa0
+extern "C" int hkMapBase_findKey_77fa0(void* map, unsigned long long key);  // 140c77fa0
 
 // Bounds-checked lookup: index = sub_140c77fa0(this, key); fails if index > count; *out = entry[index].value
 extern "C" int sub_140c78150(Struct_140c78150_a1* self, unsigned long long key /* src: GUESS (medium) */, unsigned int* out /* src: GUESS (medium) */) {

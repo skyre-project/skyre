@@ -15,7 +15,7 @@ extern "C" BaseExtraList* InventoryEntryData_GetWornExtra(void* s, char flag);  
 extern "C" unsigned int InventoryEntryData_GetCountDelta(void* a);  // 140228e80
 extern "C" void BGSEquipSlot_GetLeftHandSlot();  // 14038fa30
 extern "C" void BGSEquipSlot_GetRightHandSlot();  // 14038fa40
-extern "C" unsigned long long ActorEquipManager_UnequipObject(Struct_1406de5c0* param_1, Actor* param_2, long long param_3, BaseExtraList* param_4, unsigned param_5, long long param_6, unsigned char param_7, unsigned char param_8, unsigned char param_9, unsigned char param_10, long long param_11);  // 1406dcb00
+extern "C" unsigned long long ActorEquipManager_UnequipObject(Struct_1406de5c0* self, Actor* actor, long long item, BaseExtraList* list, unsigned count, long long handSlot, unsigned char queue, unsigned char force, unsigned char silent, unsigned char applyNow, long long slotToReplace);  // 1406dcb00
 
 extern "C" void* DAT_1431a42f8;
 

@@ -33,7 +33,7 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memory
 extern "C" void MemoryManager_AutoScrapBuffer_ctor(void** slot, unsigned long long, unsigned long long);  // 140cddf40: scrap buffer alloc
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(void** slot);  // 140cddfd0: scrap buffer free
 extern "C" void* crt_memset(void* p, int v, unsigned long long n);  // 1415a97f8: memset
-extern "C" long long BSGraphics_Renderer_CreateTextureFromBuffer(void* mgr, unsigned w, unsigned h, void* data, int a5, int a6, unsigned char a7);  // 14100de60
+extern "C" long long BSGraphics_Renderer_CreateTextureFromBuffer(void* mgr, unsigned w, unsigned h, void* data, int kind, int fmt, unsigned char dynamic);  // 14100de60
 extern "C" long long MemoryManager_AllocAndHook(void* mgr, void* name, unsigned long long, void*, unsigned long long flags);  // 14100fdd0
 extern "C" long long sub_14100ff30(void* mgr, void* name, unsigned size);
 extern "C" void BSRefCountedObject_DecRefAndFree(void* mgr, volatile int* tex);  // 14100f190

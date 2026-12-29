@@ -51,7 +51,7 @@ extern "C" void* bnet_DeleteObject_09e30(void* p);  // 141309e30
 extern "C" long long bnet_Mods_MapError(int status, int code, void* ctx);  // 14133fbb0
 extern "C" void* bnet_Mods_DeleteCollectionResponse(char* a1);  // 14134d780
 extern "C" char* bnet_Mods_CollectionInfo_ctor(char* a1);  // 14134d980
-extern "C" char* bnet_Mods_MediaInfo_ctor(char* a1);  // 14134ddb0
+extern "C" char* bnet_Mods_MediaInfo_ctor(char* author);  // 14134ddb0
 extern "C" long long bnet_Mods_CollectionRequest_StoreErrorMessage(unsigned long long* a1, char* a2);  // 14134ee40
 extern "C" char* bnet_HttpResponse_GetJson(char* self);  // 1413e05f0
 extern "C" unsigned char bnet_HttpResponse_HasError(char* a);  // 1413e0e90
@@ -81,6 +81,7 @@ struct ErrorBuf {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" uint64_t* sub_14136c1e0(unsigned long long* a1, uint64_t* a2, Struct_14134a900* a3) {
     char* respNode = (char*)a2;
     bnet_Mods_CollectionRequest_StoreErrorMessage(a1, (char*)a3);
@@ -108,8 +109,8 @@ extern "C" uint64_t* sub_14136c1e0(unsigned long long* a1, uint64_t* a2, Struct_
         errBuf.len = 0;
         errBuf.buf[0] = 0;
 
-        char* v8 = bnet_HttpResponse_GetJson((char*)a3);
-        int findRes = ((int (*)(char*, const char*, char**))(void*)&FindJsonMemberDefault)(v8, "platform.response", &respNode);
+        char* json = bnet_HttpResponse_GetJson((char*)a3);
+        int findRes = ((int (*)(char*, const char*, char**))(void*)&FindJsonMemberDefault)(json, "platform.response", &respNode);
         if (findRes != 0) {
             (*(void (**)(unsigned long long*, const char*))(*a1 + 0x30))(a1, "\"platform.response\" not found in Json");
             if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {

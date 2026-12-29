@@ -2,7 +2,7 @@
 #include "types/GFxLoadVarsTask.h"
 #include "global_names.h"  // global names
 
-extern "C" GFxLoadVarsTask* sub_140d3e480(GFxLoadVarsTask* a1, void* a2, void* a3, void* a4);
+extern "C" GFxLoadVarsTask* sub_140d3e480(GFxLoadVarsTask* self, void* pls, void* level0Path, void* url);
 extern "C" unsigned long long* GString_ctor_fc640(unsigned long long* self, unsigned long long* src);  // 140cfc640
 extern "C" void GString_ctor_fc9d0(void* p);  // 140cfc9d0
 extern "C" void RefCountImpl_AddRef(void* p);  // 140cf31e0

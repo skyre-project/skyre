@@ -3,7 +3,7 @@
 #include <stdint.h>
 
 extern "C" void* BSPlatform_ContentId_ctor_5ac80(void* self);  // 14125ac80
-extern "C" void* BSPlatform_ContentId_Set(int* a1, int a2, int a3, const char* a4);  // 14125b7a0
+extern "C" void* BSPlatform_ContentId_Set(int* self, int kind, int hasInnerFolder, const char* name);  // 14125b7a0
 extern "C" void dtor_14125ac80(void* self);
 
 namespace {

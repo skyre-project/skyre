@@ -23,7 +23,7 @@ struct Struct_140e747a0_self {
 static_assert(sizeof(Struct_140e747a0_self) == 0x20, "Struct_140e747a0_self layout");
 }
 
-extern "C" void* GString_ctor_fc990(void* a1, void* a2);  // 140cfc990
+extern "C" void* GString_ctor_fc990(void* self, void* a2);  // 140cfc990
 extern "C" unsigned long long* GString_ctor_fc640(GString* self, void* src);  // 140cfc640
 extern "C" long long BSTCaseInsensitiveStringMap_GetValuePtr(void* map, void* key);  // 140e744b0
 extern "C" unsigned long long HashMap_FindOrInsert_748f0(void* map, void* key, void* out);  // 140e748f0

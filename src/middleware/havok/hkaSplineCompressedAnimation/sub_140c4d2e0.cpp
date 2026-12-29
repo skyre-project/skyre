@@ -67,10 +67,10 @@ static_assert(sizeof(Struct_140c4d2e0_tls) == 0x20, "Struct_140c4d2e0_tls layout
 extern "C" unsigned int DAT_14325a8e0;
 extern "C" char DAT_1419c09c0[];
 
-extern "C" unsigned long long hkaSplineCompressedAnimation_sampleRotation(hkaSplineCompressedAnimation* a1, float a2, int a3, int a4, int a5, unsigned long long* a6, unsigned long long a7);  // 140c4d720
-extern "C" unsigned long long hkaSplineCompressedAnimation_sampleTranslation(hkaSplineCompressedAnimation* a1, float a2, int a3, char a4, int a5, unsigned long long* a6, void* a7);  // 140c4d780
-extern "C" unsigned long long hkaSplineCompressedAnimation_sampleScale(hkaSplineCompressedAnimation* a1, float a2, int a3, char a4, int a5, unsigned long long* a6, __m128* a7);  // 140c4d800
-extern "C" unsigned __int64 hkaSplineCompressedAnimation_sampleFloat(hkaSplineCompressedAnimation* a1, float a2, unsigned char a3, unsigned char a4, int a5, unsigned __int64* a6, float* a7);  // 140c4d880
+extern "C" unsigned long long hkaSplineCompressedAnimation_sampleRotation(hkaSplineCompressedAnimation* self, float time, int quantizedTime, int mask, int type, unsigned long long* dataInOut, unsigned long long out);  // 140c4d720
+extern "C" unsigned long long hkaSplineCompressedAnimation_sampleTranslation(hkaSplineCompressedAnimation* self, float time, int quantizedTime, char mask, int quantization, unsigned long long* data, void* out);  // 140c4d780
+extern "C" unsigned long long hkaSplineCompressedAnimation_sampleScale(hkaSplineCompressedAnimation* self, float time, int quantizedTime, char mask, int quantization, unsigned long long* data, __m128* out);  // 140c4d800
+extern "C" unsigned __int64 hkaSplineCompressedAnimation_sampleFloat(hkaSplineCompressedAnimation* self, float time, unsigned char quantizedTime, unsigned char mask, int quantization, unsigned __int64* data, float* out);  // 140c4d880
 
 extern "C" void sub_140c4d2e0(
     unsigned int a1,

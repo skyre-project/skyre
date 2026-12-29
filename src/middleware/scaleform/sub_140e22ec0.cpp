@@ -60,16 +60,16 @@ extern "C" float DAT_141b5be28;
 extern "C" float DAT_141b5be8c;
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" void GRefCountNTSImpl_Release(void* a1);  // 140cf3270
-extern "C" short GFxPathData_PathsIterator_AddForTessellation(char* a1, unsigned long long* a2);  // 140e25d80
-extern "C" short GFxPathData_PathsIterator_SkipComplex(void* a1);  // 140e2bc10
+extern "C" void GRefCountNTSImpl_Release(void* self);  // 140cf3270
+extern "C" short GFxPathData_PathsIterator_AddForTessellation(char* self, unsigned long long* compoundShape);  // 140e25d80
+extern "C" short GFxPathData_PathsIterator_SkipComplex(void* self);  // 140e2bc10
 extern "C" unsigned int GCompoundShape_ctor(char* a);  // 140e62ae0
 extern "C" void GCompoundShape_PerceiveCoherence(char* a1, float tol);  // 140e632a0
-extern "C" void GCompoundShape_SetCurveTolerance(char* a1, float a2);  // 140e636a0
-extern "C" GFxMeshSet* GFxMeshSet_ctor(char* a1, float a2, float a3, char a4, char a5);  // 140e63af0
-extern "C" long long GFxMeshSet_AddTessellatedShape(char* a1, char* a2, char* a3, unsigned long long a4, char* a5, char* a6);  // 140e646c0
-extern "C" void ComputeQuantizationScale(void* a1, void* a2, float a3);  // 140e68470
-extern "C" void* GFxRenderGen_ctor(void* self, void* a2);  // 140e68510
+extern "C" void GCompoundShape_SetCurveTolerance(char* dst, float value);  // 140e636a0
+extern "C" GFxMeshSet* GFxMeshSet_ctor(char* self, float screenPixelSize, float curveError, char edgeAADisabled, char optTriangles);  // 140e63af0
+extern "C" long long GFxMeshSet_AddTessellatedShape(char* a1, char* shape, char* styles, unsigned long long numStyles, char* a5, char* a6);  // 140e646c0
+extern "C" void ComputeQuantizationScale(void* self, void* components, float a3);  // 140e68470
+extern "C" void* GFxRenderGen_ctor(void* self, void* pheap);  // 140e68510
 
 namespace {
 struct AllocInfo {
@@ -91,14 +91,14 @@ struct PathIter {
 };
 }  // namespace
 
-extern "C" void sub_140e22ec0(Struct_140e22ec0_a1* a1, float a2, Struct_140e22ec0_a3* a3, float a4) {
-    if (a1->unk30 != nullptr)
+extern "C" void sub_140e22ec0(Struct_140e22ec0_a1* shape /* src: GUESS (low) */, float masterScale /* src: GUESS (low) */, Struct_140e22ec0_a3* config /* src: GUESS (low) */, float maxStrokeExtent /* src: GUESS (low) */) {
+    if (shape->unk30 != nullptr)
         return;
 
     bool flag = true;
-    if ((a3->unk24 & 0x10) != 0) {
-        uint32_t v6 = a3->unk2C;
-        if ((v6 & 0x100) != 0 && (((v6 >> 9) & 1) != 0 || (a1->unk38 & 1) == 0))
+    if ((config->unk24 & 0x10) != 0) {
+        uint32_t v6 = config->unk2C;
+        if ((v6 & 0x100) != 0 && (((v6 >> 9) & 1) != 0 || (shape->unk38 & 1) == 0))
             flag = false;
     }
 
@@ -108,38 +108,38 @@ extern "C" void sub_140e22ec0(Struct_140e22ec0_a1* a1, float a2, Struct_140e22ec
     if (mem)
         tess = (Struct_140e22ec0_tess*)GFxRenderGen_ctor(mem, GMemory_pGlobalHeap);
 
-    float invScale = kFloat_20 / a2;
+    float invScale = kFloat_20 / masterScale;
     AllocInfo info;
     info.tag = 0x83;
     info.obj = tess;
 
-    float tol = invScale * kFloat_0p75 * a3->unk20;
+    float tol = invScale * kFloat_0p75 * config->unk20;
     GMemoryHeap* heap2 = GMemory_pGlobalHeap;
-    char* mesh = (char*)heap2->vtbl->AllocAutoHeap_E(heap2, a1, 0xc8, &info);
+    char* mesh = (char*)heap2->vtbl->AllocAutoHeap_E(heap2, shape, 0xc8, &info);
     if (mesh)
         mesh = (char*)GFxMeshSet_ctor(mesh, invScale, tol, flag, 0);
 
     char* tessInner = (char*)&tess->unk10;
-    a1->unk30 = mesh;
+    shape->unk30 = mesh;
     GCompoundShape_ctor(tessInner);
     GCompoundShape_SetCurveTolerance(tessInner, tol);
 
-    tess->unk78 = (a1->unk38 >> 3) & 1;
-    uint8_t flags = a1->unk38;
+    tess->unk78 = (shape->unk38 >> 3) & 1;
+    uint8_t flags = shape->unk38;
     if ((flags & 0x10) != 0) {
-        ComputeQuantizationScale(a1->unk30, &a1->unk08, a4);
-        flags = a1->unk38;
+        ComputeQuantizationScale(shape->unk30, &shape->unk08, maxStrokeExtent);
+        flags = shape->unk38;
     }
 
-    uint64_t w0 = a1->unk58;
-    uint64_t w1 = a1->unk60;
-    uint8_t* p = (uint8_t*)a1->unk58;
+    uint64_t w0 = shape->unk58;
+    uint64_t w1 = shape->unk60;
+    uint8_t* p = (uint8_t*)shape->unk58;
     uint32_t idx = 0;
-    uint64_t w2 = a1->unk68;
-    uint32_t cnt = *(uint32_t*)&a1->unk60;
+    uint64_t w2 = shape->unk68;
+    uint32_t cnt = *(uint32_t*)&shape->unk60;
 
     PathIter it;
-    it.owner = a1;
+    it.owner = shape;
     it.cur = p;
     it.off = w2;
     it.idx = 0;
@@ -149,7 +149,7 @@ extern "C" void sub_140e22ec0(Struct_140e22ec0_a1* a1, float a2, Struct_140e22ec
     it.scale = ((flags & 2) != 0) ? kFloat_0p05 : kFloat_1_copy10;
 
     uint32_t outVal = 0;
-    char* res = (*(char* (**)(void*, uint32_t*))(*(char**)a1 + 0x48))(a1, &outVal);
+    char* res = (*(char* (**)(void*, uint32_t*))(*(char**)shape + 0x48))(shape, &outVal);
     float mulFactor = kFloat_0p25;
 
     if (cnt != 0) {
@@ -161,7 +161,7 @@ extern "C" void sub_140e22ec0(Struct_140e22ec0_a1* a1, float a2, Struct_140e22ec
                 p = it.cur;
             } else {
                 GCompoundShape_PerceiveCoherence(tessInner, tol * mulFactor);
-                GFxMeshSet_AddTessellatedShape((char*)a1->unk30, tessInner, res, outVal, nullptr, (char*)a3);
+                GFxMeshSet_AddTessellatedShape((char*)shape->unk30, tessInner, res, outVal, nullptr, (char*)config);
                 GCompoundShape_ctor(tessInner);
                 if (idx >= cnt)
                     break;
@@ -194,6 +194,6 @@ extern "C" void sub_140e22ec0(Struct_140e22ec0_a1* a1, float a2, Struct_140e22ec
     }
 
     GCompoundShape_PerceiveCoherence(tessInner, tol * mulFactor);
-    GFxMeshSet_AddTessellatedShape((char*)a1->unk30, tessInner, res, outVal, nullptr, (char*)a3);
+    GFxMeshSet_AddTessellatedShape((char*)shape->unk30, tessInner, res, outVal, nullptr, (char*)config);
     GRefCountNTSImpl_Release(info.obj);
 }

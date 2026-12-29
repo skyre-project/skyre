@@ -644,9 +644,9 @@ extern "C" void BSScript_ErrorLogger_PostError_99d90(BSScript__ErrorLogger* self
 extern "C" void BSScript_Internal_VirtualMachine_ProcessResetQueue(char* self, float budget);  // 1414bb2c0
 extern "C" void BSScript_Internal_VirtualMachine_ProcessArrayCleanup(char* self, float budget);  // 1414bbf00
 extern "C" void BSScript_Internal_VirtualMachine_ProcessObjectCleanup(BSScript__Internal__VirtualMachine* self, float budget, int* out1);  // 1414bc120
-extern "C" bool BSScript_Internal_VirtualMachine_AllStacksFrozen(BSScript__Internal__VirtualMachine* a1);  // 1414bd7d0
-extern "C" void sub_1414c9880(char* self, char a2);
-extern "C" long long sub_1414c9b60(char* a1);
+extern "C" bool BSScript_Internal_VirtualMachine_AllStacksFrozen(BSScript__Internal__VirtualMachine* self);  // 1414bd7d0
+extern "C" void sub_1414c9880(char* self, char releaseHolder);
+extern "C" long long sub_1414c9b60(char* self);
 extern "C" void sub_1414ca970(char* self, int* stats);
 extern "C" void operator_delete_sized(void* ptr, unsigned long long size);  // 1415a743c
 extern "C" int* __cdecl _errno(void);
@@ -983,7 +983,7 @@ struct RefRelease {
     }
 };
 }
-extern "C" bool BSScript_Internal_VirtualMachine_CreateArrayImpl(BSScript__Internal__VirtualMachine* a1, long long* a2, unsigned a3, volatile int** a4);  // 1414bd670
+extern "C" bool BSScript_Internal_VirtualMachine_CreateArrayImpl(BSScript__Internal__VirtualMachine* self, long long* a2, unsigned a3, volatile int** slot);  // 1414bd670
 namespace {
 // sub_1401b4d80 is BSRecursiveLock::Lock; the destructor releases the recursive lock.
 struct SpinLockGuard_1414b1de0 {
@@ -1029,7 +1029,7 @@ struct LockRelease {
 extern "C" void* MemoryManager_Allocate_size_align_aligned(char* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void MemoryManager_OneTimeInit(char* mm, volatile int* once);  // 140cde810
 extern "C" void BSTHashMap_Insert_c5840(void* table, void* key, void** val, void* scratch);  // 1414c5840
-extern "C" unsigned char BSScript_ObjectTypeInfo_BindNativeFunction(void* rec, void* a2, long long a3);  // 141494c60
+extern "C" unsigned char BSScript_ObjectTypeInfo_BindNativeFunction(void* rec, void* apFunction, long long arErrorLogger);  // 141494c60
 extern "C" int DAT_14369ac98;
 extern "C" char DAT_14369a810[];
 namespace {
@@ -1145,8 +1145,8 @@ struct Rel {
 }
 extern "C" unsigned char HashTable_FindAndErase(char* self, u64* key_ptr, int* out_value);  // 1414ccf20
 extern "C" void BSScript_Object_SetHandle(char* lock, void* newPtr);  // 14148fb60
-extern "C" char BSTScatterTable_Insert_c6220(void* tbl, unsigned long long* a2, void* arr1, void* arr2);  // 1414c6220
-extern "C" void BSScript_Object_ClearObjectVariables(unsigned long long a1);  // 14148fa10
+extern "C" char BSTScatterTable_Insert_c6220(void* tbl, unsigned long long* key, void* arr1, void* arr2);  // 1414c6220
+extern "C" void BSScript_Object_ClearObjectVariables(unsigned long long self);  // 14148fa10
 extern "C" void MemoryManager_Deallocate_de6a0(void* self, void* p, bool aligned);  // 140cde6a0
 namespace {
 
@@ -1223,7 +1223,7 @@ struct Rec {
 };
 }
 extern "C" void BSScript_IFunctionArguments_dtor(void** a);  // 141496cd0
-extern "C" char BSScript_Internal_VirtualMachine_GetProperty(void* a1, Owner** a2, const char* a3, void* a4, Rec* a5);  // 1414b9360
+extern "C" char BSScript_Internal_VirtualMachine_GetProperty(void* a1, Owner** owner, const char* memberName, void* a4, Rec* outRec);  // 1414b9360
 extern "C" char vtbl_141b29dd0[];
 namespace {
 struct TagScope_1414b3300 {
@@ -1351,8 +1351,8 @@ namespace {
 struct Variant_1414b3ca0;
 }
 extern "C" void BSScript_Variable_Cleanup(Variant_1414b3ca0* v);  // 141491a00
-extern "C" bool BSScript_Internal_VirtualMachine_QueueFunctionCall(char* a1, char* a2, char** a3);  // 1414b98f0
-extern "C" char* RawFuncCallQuery_ctor(char* a1, int a2, volatile long** a3, void* const* a4, unsigned long long* a5, char* a6);  // 1414c65a0
+extern "C" bool BSScript_Internal_VirtualMachine_QueueFunctionCall(char* self, char* block, char** ctlSlot);  // 1414b98f0
+extern "C" char* RawFuncCallQuery_ctor(char* self, int a2, volatile long** sharedRef, void* const* a4, unsigned long long* a5, char* inArray);  // 1414c65a0
 namespace {
 
 struct TypePtr_1414b3ca0 {
@@ -1474,7 +1474,7 @@ struct QueuedCall {
 }
 struct Rec_1414b3ff0;
 struct Rec_1414b4460;
-extern "C" unsigned sub_1414c8ca0(char* a1, char* a2);
+extern "C" unsigned sub_1414c8ca0(char* array, char* entry);
 namespace {
 
 struct RecPtr {
@@ -1596,7 +1596,7 @@ namespace {
 struct Rec_1414b4840;
 }
 extern "C" unsigned* BSScript_Variable_AsObjectReference(unsigned* p);  // 141490780
-extern "C" void BSTScatterTable_Remove_ccc00(char* a1, int* a2);  // 1414ccc00
+extern "C" void BSTScatterTable_Remove_ccc00(char* self, int* keyPtr);  // 1414ccc00
 namespace {
 
 struct SpinLockGuard_1414b4840 {
@@ -1691,7 +1691,7 @@ struct TagScope_1414b4ca0 {
     ~TagScope_1414b4ca0() { *slot = old; }
 };
 }
-extern "C" int64_t sub_1414cdb90(void* a1, void* a2) throw(...);
+extern "C" int64_t sub_1414cdb90(void* self, void* a2) throw(...);
 namespace {
 struct TagScope_1414b4d70 {
     unsigned old;  // src: GUESS (medium) (saved previous TLS tag)
@@ -1795,21 +1795,21 @@ extern "C" char* AllocateFromScrapHeap(void* a, unsigned b);  // 140ce3f70
 extern "C" bool CompiledScriptLoader_ReadStringTable(char** strtab, Store* store, int mode);  // 1414aa500
 extern "C" void BSScript_CompiledScriptLoader_FreeStringTable(char** strtab);  // 1414aa8c0
 extern "C" bool BSScript_Internal_ReadableTypeTable_Init(void* typtab, BSMemStorage* store, char* vm, char* vmbase);  // 1414ab9c0
-extern "C" void sub_1414ac200(void** a1);
-extern "C" unsigned char BSScript_Internal_VirtualMachine_SuspendStack(char* a1, volatile long* a2, void** a3);  // 1414bc7c0
-extern "C" bool BSScript_Internal_VirtualMachine_LoadObjectTable(char* a1, BSMemStorage* a2, void* a3, int* a4, bool* a5);  // 1414be790
-extern "C" bool BSScript_Internal_VirtualMachine_LoadArrayTable(char* a1, BSMemStorage* a2, unsigned int* a3, bool* a4);  // 1414bfab0
-extern "C" bool BSScript_Internal_VirtualMachine_LoadStackTable(char* a1, BSMemStorage* a2, unsigned int* a3, bool* a4);  // 1414c0150
-extern "C" bool BSScript_Internal_VirtualMachine_LoadObjects(char* a1, BSMemStorage* a2, unsigned a3, char* a4, char* a5);  // 1414c0b60
-extern "C" bool BSScript_Internal_VirtualMachine_LoadArrays(char* a1, BSMemStorage* a2, unsigned int a3, bool* a4);  // 1414c0eb0
-extern "C" bool BSScript_Internal_VirtualMachine_LoadStacks(char* a1, BSMemStorage* a2, unsigned int a3, bool* a4);  // 1414c11e0
-extern "C" bool BSScript_Internal_VirtualMachine_LoadFuncMsgQueue(char* a1, BSMemStorage* a2, uint8_t* a3);  // 1414c1870
-extern "C" bool BSScript_Internal_VirtualMachine_LoadQueuedUnbindArray(char* a1, BSMemStorage* a2, bool* a3);  // 1414c1c60
-extern "C" bool BSScript_Internal_VirtualMachine_LoadSuspendQueue(char* a1, BSMemStorage* a2, void* a3, char* a4, bool* a5);  // 1414c1fe0
-extern "C" void sub_1414c2a20(void* a1, void* a2, bool a3);
-extern "C" int ReadUInt32Endian_c50d0(BSMemStorage* a1, unsigned int* a2);  // 1414c50d0
-extern "C" void BSScrapArray_Clear_c6a10(char* a1);  // 1414c6a10
-extern "C" void sub_1414c6f20(char* a1);
+extern "C" void sub_1414ac200(void** self);
+extern "C" unsigned char BSScript_Internal_VirtualMachine_SuspendStack(char* self, volatile long* stackRef, void** queryHolder);  // 1414bc7c0
+extern "C" bool BSScript_Internal_VirtualMachine_LoadObjectTable(char* self, BSMemStorage* stream, void* a3, int* count, bool* okFlag);  // 1414be790
+extern "C" bool BSScript_Internal_VirtualMachine_LoadArrayTable(char* vm, BSMemStorage* aStorage, unsigned int* aruiArrayCount, bool* arbDataValid);  // 1414bfab0
+extern "C" bool BSScript_Internal_VirtualMachine_LoadStackTable(char* self, BSMemStorage* saveFile, unsigned int* outStackCount, bool* a4);  // 1414c0150
+extern "C" bool BSScript_Internal_VirtualMachine_LoadObjects(char* self, BSMemStorage* a2, unsigned count, char* a4, char* a5);  // 1414c0b60
+extern "C" bool BSScript_Internal_VirtualMachine_LoadArrays(char* self, BSMemStorage* stream, unsigned int count, bool* loadedOk);  // 1414c0eb0
+extern "C" bool BSScript_Internal_VirtualMachine_LoadStacks(char* vm, BSMemStorage* akStorage, unsigned int auiStackCount, bool* arbDataValid);  // 1414c11e0
+extern "C" bool BSScript_Internal_VirtualMachine_LoadFuncMsgQueue(char* self, BSMemStorage* stream, uint8_t* outOk);  // 1414c1870
+extern "C" bool BSScript_Internal_VirtualMachine_LoadQueuedUnbindArray(char* self, BSMemStorage* stream, bool* keepGoing);  // 1414c1c60
+extern "C" bool BSScript_Internal_VirtualMachine_LoadSuspendQueue(char* vm, BSMemStorage* stream, void* a3, char* a4, bool* outValid);  // 1414c1fe0
+extern "C" void sub_1414c2a20(void* array, void* tree, bool isMoving);
+extern "C" int ReadUInt32Endian_c50d0(BSMemStorage* self, unsigned int* outValue);  // 1414c50d0
+extern "C" void BSScrapArray_Clear_c6a10(char* self);  // 1414c6a10
+extern "C" void sub_1414c6f20(char* self);
 namespace {
 
 struct SpinLockGuard_1414b7160 {
@@ -1889,8 +1889,8 @@ struct StackPair {
 struct Stream;
 extern "C" int BSStorage_PrepareStreamBuffer(Stream* s, unsigned long long n);  // 1402fec00
 typedef unsigned long long u64;
-extern "C" void BSScript_Internal_WritableStringTable_Clear(u64* a1);  // 1414ab2f0
-extern "C" void BSScript_Internal_WritableTypeTable_Clear(long long* a1);  // 1414aca40
+extern "C" void BSScript_Internal_WritableStringTable_Clear(u64* self);  // 1414ab2f0
+extern "C" void BSScript_Internal_WritableTypeTable_Clear(long long* self);  // 1414aca40
 namespace {
 struct TagScope_1414b7d10 {
     unsigned* slot;
@@ -1905,8 +1905,8 @@ struct TagScope_1414b7d10 {
     }
 };
 }
-extern "C" void BSTScatterTableBase_KillTable_c4f10(char* self, void (*clearEntry)(char*, char*), bool a3);  // 1414c4f10
-extern "C" void BSTScatterTableBase_KillTable_c4ff0(char* table, void (*clearFn)(char*, void**), bool a3);  // 1414c4ff0
+extern "C" void BSTScatterTableBase_KillTable_c4f10(char* self, void (*clearEntry)(char*, char*), bool releaseBuffer);  // 1414c4f10
+extern "C" void BSTScatterTableBase_KillTable_c4ff0(char* table, void (*clearFn)(char*, void**), bool releaseBlock);  // 1414c4ff0
 extern "C" void EmptyFunction_ca950(char*, char*);  // 1414ca950
 extern "C" void EmptyFunction_ca960(char*, void**);  // 1414ca960
 namespace {
@@ -1953,11 +1953,11 @@ struct TagScope_1414b8eb0 {
     ~TagScope_1414b8eb0() { *p = old; }
 };
 }
-extern "C" unsigned int sub_1414c3070(void* a1, __int64* a2);
-extern "C" unsigned char BSTBTree_Insert(char* a1, unsigned* a2);  // 1414c8db0
+extern "C" unsigned int sub_1414c3070(void* self, __int64* args);
+extern "C" unsigned char BSTBTree_Insert(char* self, unsigned* a2);  // 1414c8db0
 extern "C" void BSScript_Stack_DumpDebugInfo_a0170(void* a1, void* a2, void* a3);  // 1414a0170
-extern "C" unsigned char BTree_ContainsKey(char* a1, unsigned* a2);  // 1414ca5b0
-extern "C" void BSScript_Stack_DumpDebugInfo_9fc70(void* a1, void* a2);  // 14149fc70
+extern "C" unsigned char BTree_ContainsKey(char* self, unsigned* keyPtr);  // 1414ca5b0
+extern "C" void BSScript_Stack_DumpDebugInfo_9fc70(void* self, void* out);  // 14149fc70
 namespace {
 
 typedef char*(__fastcall* AllocFn)(char*, size_t);

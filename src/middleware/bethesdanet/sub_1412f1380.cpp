@@ -35,7 +35,7 @@ extern "C" Out* bnet_UserRegistry_Find(Out* out, unsigned long long key);  // 14
 extern "C" void* bnet_DeleteObject_ede90(void* p);  // 1412ede90
 extern "C" unsigned long long bnet_GetGlobalContext();  // 1412fc5f0
 extern "C" void* bnet_Network_StartRequest(char* self, void* out, void* arg);  // 1413485b0
-extern "C" void** bnet_Messages_ListRequest_ctor(void** a1, void** a2, long long a3, void** a4);  // 14137c5d0
+extern "C" void** bnet_Messages_ListRequest_ctor(void** self, void** session, long long filter, void** callback);  // 14137c5d0
 
 extern "C" void* DAT_1433565b0;
 extern "C" void* (*DAT_143356368)(unsigned int);
@@ -76,20 +76,20 @@ struct SharedOut {
 };
 }
 
-extern "C" void* sub_1412f1380(void* a1, unsigned long long a2, long long a3, void* a4) {
+extern "C" void* sub_1412f1380(void* outReq /* src: GUESS (low) */, unsigned long long a2, long long filter /* src: GUESS (medium) */, void* a4) {
     unsigned char ok = bnet_Library_IsRunning();
     uintptr_t vtbl = *(uintptr_t*)a4;
     if (!ok) {
         UniquePtr u;
         void* r = (*(void* (**)(void*, UniquePtr*))(vtbl + 0x18))(a4, &u);
-        bnet_MakeFailedOperation(a1, 0x1000000000006ULL, r);
+        bnet_MakeFailedOperation(outReq, 0x1000000000006ULL, r);
     } else {
         UniquePtr u;
         (*(void* (**)(void*, UniquePtr*))(vtbl + 0x18))(a4, &u);
         ((Struct_1412f1380_p*)u.p)->unk4C0 = a2;
         SharedOut sh(a2);
         if (DAT_1433565b0 == sh.o.ptr) {
-            bnet_MakeFailedOperation(a1, 0x3000000000000ULL, &u);
+            bnet_MakeFailedOperation(outReq, 0x3000000000000ULL, &u);
         } else {
             void** mem = (void**)g_bnet_ModDetails_dtor_pItem(0x23040);
             __m128i copy = _mm_setzero_si128();
@@ -99,10 +99,10 @@ extern "C" void* sub_1412f1380(void* a1, unsigned long long a2, long long a3, vo
             }
             copy = _mm_loadu_si128((const __m128i*)&sh.o);
             TaskPtr task;
-            task.p = bnet_Messages_ListRequest_ctor(mem, (void**)&copy, a3, &u.p);
+            task.p = bnet_Messages_ListRequest_ctor(mem, (void**)&copy, filter, &u.p);
             task.del = bnet_DeleteObject_ede90;
             Struct_1412f1380_mgr* mgr = (Struct_1412f1380_mgr*)bnet_GetGlobalContext();
-            bnet_Network_StartRequest(mgr->unk1A70, a1, &task);
+            bnet_Network_StartRequest(mgr->unk1A70, outReq, &task);
             if (task.del) {
                 task.del(task.p);
             }
@@ -110,5 +110,5 @@ extern "C" void* sub_1412f1380(void* a1, unsigned long long a2, long long a3, vo
             task.del = nullptr;
         }
     }
-    return a1;
+    return outReq;
 }

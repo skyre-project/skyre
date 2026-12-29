@@ -130,7 +130,7 @@ struct VTableObj {
 };
 }
 
-extern "C" void* sub_1412e2220(void* object /* src: GUESS (low) */, unsigned long long a2, const char* a3, VTableObj* a4) {
+extern "C" void* sub_1412e2220(void* object /* src: GUESS (low) */, unsigned long long key /* src: GUESS (medium) */, const char* contentId /* src: GUESS (medium) */, VTableObj* a4) {
     if (!bnet_Library_IsRunning()) {
         ScopedPending sp;
         Pending* p = a4->vtbl->get_pending(a4, &sp.p);
@@ -138,10 +138,10 @@ extern "C" void* sub_1412e2220(void* object /* src: GUESS (low) */, unsigned lon
     } else {
         ScopedPending scopedPending;
         a4->vtbl->get_pending(a4, &scopedPending.p);
-        scopedPending.p.ptr->unk4C0 = a2;
+        scopedPending.p.ptr->unk4C0 = key;
 
         ScopedOut scopedOut;
-        bnet_UserRegistry_Find(&scopedOut.o, a2);
+        bnet_UserRegistry_Find(&scopedOut.o, key);
 
         bool ok;
         {
@@ -151,12 +151,12 @@ extern "C" void* sub_1412e2220(void* object /* src: GUESS (low) */, unsigned lon
 
         if (!ok) {
             bnet_MakeOperation_AndQueueCallback_da810(object, (Pending*)0x3000000000000ULL, (__int64)&scopedPending.p);
-        } else if (a3 && *a3) {
+        } else if (contentId && *contentId) {
             void* mem = g_bnet_ModDetails_dtor_pItem(0x23040);
             void* task;
             {
                 SP result(scopedOut.o);
-                task = bnet_Mods_GetMinimalContentRequest_ctor(mem, &result, a3, &scopedPending.p);
+                task = bnet_Mods_GetMinimalContentRequest_ctor(mem, &result, contentId, &scopedPending.p);
             }
             ScopedTask scopedTask(task, bnet_DeleteObject_d7240);
             Struct_1412e2220_ctx* ctx = (Struct_1412e2220_ctx*)bnet_GetGlobalContext();

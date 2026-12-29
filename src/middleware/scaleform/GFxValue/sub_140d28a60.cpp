@@ -54,10 +54,10 @@ struct Val;
 
 extern "C" void GASPagedStack_GASValue_32_PopPage(long long* p);  // 140cf69d0
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
-extern "C" void* GASValue_ctor_0b700(char* p1, char* p2);  // 140d0b700
+extern "C" void* GASValue_ctor_0b700(char* dst, char* src);  // 140d0b700
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" long long* GASValue_ToFunction(char* src, long long* dst, char* ctx);  // 140d0df40
-extern "C" unsigned int GASValue_ToInt32(Val* a1, char* a2);  // 140d0dfc0
+extern "C" unsigned int GASValue_ToInt32(Val* a1, char* env);  // 140d0dfc0
 extern "C" long long GASValue_ToObject(char* node, long long* ctx);  // 140d0e3b0
 
 namespace {

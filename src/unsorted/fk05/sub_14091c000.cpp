@@ -8,10 +8,10 @@ struct CraftingSubMenus__CraftingSubMenu;
 struct TESForm;
 
 extern "C" bool TESForm_IsCreated(char* a);  // 1401e6010
-extern "C" void BGSCreatedObjectManager_DecrementRef(void* param_1, AlchemyItem* param_2);  // 14063f650
-extern "C" void ReleaseOwnedEntries(void* a1);  // 14091bb10
+extern "C" void BGSCreatedObjectManager_DecrementRef(void* owner, AlchemyItem* form);  // 14063f650
+extern "C" void ReleaseOwnedEntries(void* holder);  // 14091bb10
 extern "C" void CraftingSubMenus_CraftingSubMenu_dtor(CraftingSubMenus__CraftingSubMenu* self);  // 14091c1f0
-extern "C" unsigned int CraftingSubMenus_AlchemyMenu_SetPreviewItem(CraftingSubMenus__AlchemyMenu* a1, TESForm* a2);  // 1409265a0
+extern "C" unsigned int CraftingSubMenus_AlchemyMenu_SetPreviewItem(CraftingSubMenus__AlchemyMenu* self, TESForm* craft);  // 1409265a0
 extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor();  // 140ce0f30

@@ -28,14 +28,14 @@ struct Struct_1405f4820_a3 {
 };
 static_assert(sizeof(Struct_1405f4820_a3) == 0xC, "Struct_1405f4820_a3 layout");
 }
-extern "C" void BNETRequester_QueueRequestResponse(long long p1, unsigned p2, unsigned char* p3, unsigned p4);  // 1405f6f50
+extern "C" void BNETRequester_QueueRequestResponse(long long p1, unsigned requestCode, unsigned char* srcName, unsigned p4);  // 1405f6f50
 extern "C" void BNETRequestList_Add(char* self, unsigned id, void* a, void* b);  // 1405f7140
 extern "C" void* BSWin32SystemUtility_func(void);  // 141598ef0
 extern "C" char DAT_1418fffc0[];
 extern "C" void sub_1405fa160(int a1, long long a2, char* a3, char* a4);
 extern "C" long long DAT_1431e0138;
 
-extern "C" unsigned long long sub_1405f4820(Struct_1405f4820_a1* self /* src: GUESS (medium) */, unsigned a2, Struct_1405f4820_a3* a3, void* a4) {
+extern "C" unsigned long long sub_1405f4820(Struct_1405f4820_a1* self /* src: GUESS (medium) */, unsigned requestCode /* src: GUESS (medium) */, Struct_1405f4820_a3* a3, void* srcName /* src: GUESS (medium) */) {
     if (*(char*)&((Struct_1405f4820_self*)(((void* (*)(long long))BSWin32SystemUtility_func)((long long)self)))->unk11F) {
         void* callbackStorage[9];
         long long platformObject = g_pBSPlatform_BSBethesdaPlatform + a3->unk08;
@@ -45,12 +45,12 @@ extern "C" unsigned long long sub_1405f4820(Struct_1405f4820_a1* self /* src: GU
         long long v10 = (*(long long (**)(long long, void**))a3)(platformObject, callbackStorage);
         unsigned long long result = v10;
         if (v10 == -1)
-            BNETRequester_QueueRequestResponse((long long)self, a2, (unsigned char*)a4, 2);
+            BNETRequester_QueueRequestResponse((long long)self, requestCode, (unsigned char*)srcName, 2);
         else
-            BNETRequestList_Add((char*)&self->unk08, a2, a4, (void*)v10);
+            BNETRequestList_Add((char*)&self->unk08, requestCode, srcName, (void*)v10);
         return result;
     } else {
-        BNETRequester_QueueRequestResponse((long long)self, a2, (unsigned char*)a4, 0x30);
+        BNETRequester_QueueRequestResponse((long long)self, requestCode, (unsigned char*)srcName, 0x30);
         return 0xFFFFFFFFFFFFFFFFull;
     }
 }

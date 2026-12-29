@@ -40,7 +40,7 @@ __forceinline void CopyValue(Value* dst, const Value* src) {
 }  // namespace
 
 extern "C" void BSCRC32_CRC_4Bytes(void* out, unsigned long long key);  // 140ce2570
-extern "C" void* ScaleformImageEntry_assign(void* a1, const void* a2);  // 1411739e0
+extern "C" void* ScaleformImageEntry_assign(void* dst, const void* src);  // 1411739e0
 extern "C" void BSTScatterTable_Grow_73c50(void* self);  // 141173c50
 
 // locals: src: GUESS (confidence: medium) (named from their use)

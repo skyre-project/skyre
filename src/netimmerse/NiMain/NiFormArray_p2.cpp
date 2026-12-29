@@ -12,7 +12,7 @@
 // Opaque_14024af00_entry: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14024af00_entry;
 extern "C" void NiTLargeArray_Compact(NiFormArray* p);  // 14024af00
-extern "C" void NiTLargeArray_SetSize_4afc0(NiFormArray* p1, unsigned int p2);  // 14024afc0
+extern "C" void NiTLargeArray_SetSize_4afc0(NiFormArray* self, unsigned int newCapacity);  // 14024afc0
 extern "C" void* crt_memmove(void* d, const void* s, unsigned long long n);  // 1415a97f2
 extern "C" void* crt_NiMalloc(unsigned long long sz);  // 140eac790
 extern "C" void crt_NiFree(void* p);  // 140eaca30

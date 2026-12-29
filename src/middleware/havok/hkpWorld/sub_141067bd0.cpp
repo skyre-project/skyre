@@ -55,7 +55,7 @@ struct Struct_141067bd0_v9 {
 static_assert(sizeof(Struct_141067bd0_v9) == 0x30, "Struct_141067bd0_v9 layout");
 }
 
-extern "C" long long* hkpWorld_addEntity(long long param_1, long long* param_2, unsigned int param_3);  // 140b54b70
+extern "C" long long* hkpWorld_addEntity(long long self, long long* entity, unsigned int param_3);  // 140b54b70
 extern "C" unsigned char* hkpWorld_RemoveEntity(char* s, unsigned char* out, char* o);  // 140b54d10
 extern "C" char* hkpWorld_AddPhantom(char* self, char* ent);  // 140b56040
 extern "C" void hkpWorld_RemovePhantom(char* self, char* ent);  // 140b56640
@@ -83,6 +83,7 @@ struct WriteLockGuard {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" uint8_t sub_141067bd0(char* a1, bhkRefObject* refObject, char* a3) {
     typedef char*(__fastcall * VFunc80)(char*, char*, char*);
     Struct_141067bd0_v5* phantomObject = (Struct_141067bd0_v5*)(*(VFunc80*)(*(char**)a1 + 0x80))(a1, (char*)refObject, a3);  // retail forwards rdx / r8 untouched
@@ -113,12 +114,12 @@ extern "C" uint8_t sub_141067bd0(char* a1, bhkRefObject* refObject, char* a3) {
                     hkpWorld_addEntity((long long)unk10, (long long*)entity, 1);
                 }
             } else if (kind == 2) {
-                char* v13 = (char*)unk20 + (int8_t)unk20->unk20;
-                if (v13) {
-                    hkpWorld_RemovePhantom(unk10, v13);
+                char* ent = (char*)unk20 + (int8_t)unk20->unk20;
+                if (ent) {
+                    hkpWorld_RemovePhantom(unk10, ent);
                     typedef void(__fastcall * VFunc18)(char*, char*);
-                    (*(VFunc18*)(*(char**)v13 + 0x18))(v13, (char*)refObject->referencedObject);
-                    hkpWorld_AddPhantom(unk10, v13);
+                    (*(VFunc18*)(*(char**)ent + 0x18))(ent, (char*)refObject->referencedObject);
+                    hkpWorld_AddPhantom(unk10, ent);
                 }
             }
         } else {

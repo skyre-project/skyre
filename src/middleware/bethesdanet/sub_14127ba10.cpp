@@ -13,7 +13,7 @@ struct Struct_14127ba10_a1 {
 static_assert(sizeof(Struct_14127ba10_a1) == 0x38, "Struct_14127ba10_a1 layout");
 }
 
-extern "C" void std_function_Reset_move_85970(void* a1, void* a2);  // 141285970
+extern "C" void std_function_Reset_move_85970(void* self, void* other);  // 141285970
 
 namespace {
 struct FuncVtbl {

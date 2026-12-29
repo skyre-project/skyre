@@ -113,20 +113,20 @@ struct Struct_1406b8fa0_map {
 };
 static_assert(sizeof(Struct_1406b8fa0_map) == 0x1A8, "Struct_1406b8fa0_map layout");
 }
-extern "C" long long Actor_OnWarpActor(Actor* a1, MovementMessageWarpToLocation* a2);  // 1406a7fb0
-extern "C" long long Actor_OnActivateDoor(char* a1, char* a2);  // 1406a81d0
+extern "C" long long Actor_OnWarpActor(Actor* self, MovementMessageWarpToLocation* warp);  // 1406a7fb0
+extern "C" long long Actor_OnActivateDoor(char* self, char* door);  // 1406a81d0
 extern "C" long long Actor_OnMovementBlocked(Actor* self);  // 1406a8460
-extern "C" __int64 Actor_OnPlayIdle(Actor* a1, MovementMessagePlayIdle* a2);  // 1406a8490
-extern "C" long long Actor_OnActorCollision(Actor* a1, char* a2);  // 1406a8620
-extern "C" long long Actor_OnNewPath(Actor* a1, MovementMessagePathEvent* a2);  // 1406a88b0
-extern "C" long long Actor_HandleMovementMessagePathEvent(char* a1, MovementMessagePathEvent* a2);  // 1406a8d40
-extern "C" long long Actor_OnPathFailed(Actor* a1, MovementMessagePathEvent* a2);  // 1406a9240
-extern "C" long long Actor_OnFreezeDirection(Actor* a1, MovementMessageFreezeDirection* a2);  // 1406a92a0
-extern "C" __int64 Actor_OnSetStaticPath(Actor* a1, MovementMessageSetStaticPath* a2);  // 1406a9570
-extern "C" __int64 sub_1406a95a0(Actor* a1, MovementMessageMovementTypeChange* a2);
-extern "C" long long sub_1406a9600(Actor* a1, char* a2);
-extern "C" long long Actor_OnApproachDoor(Actor* a1, char* a2);  // 1406a9700
-extern "C" long long Actor_OnWarpActorMultiple(Actor* a1, void* a2);  // 1406a97e0
+extern "C" __int64 Actor_OnPlayIdle(Actor* self, MovementMessagePlayIdle* msg);  // 1406a8490
+extern "C" long long Actor_OnActorCollision(Actor* self, char* msg);  // 1406a8620
+extern "C" long long Actor_OnNewPath(Actor* self, MovementMessagePathEvent* pathEvent);  // 1406a88b0
+extern "C" long long Actor_HandleMovementMessagePathEvent(char* self, MovementMessagePathEvent* pathEvent);  // 1406a8d40
+extern "C" long long Actor_OnPathFailed(Actor* self, MovementMessagePathEvent* evt);  // 1406a9240
+extern "C" long long Actor_OnFreezeDirection(Actor* self, MovementMessageFreezeDirection* arFreezeDirectionMessage);  // 1406a92a0
+extern "C" __int64 Actor_OnSetStaticPath(Actor* self, MovementMessageSetStaticPath* a2);  // 1406a9570
+extern "C" __int64 sub_1406a95a0(Actor* self, MovementMessageMovementTypeChange* a2);
+extern "C" long long sub_1406a9600(Actor* self, char* a2);
+extern "C" long long Actor_OnApproachDoor(Actor* self, char* a2);  // 1406a9700
+extern "C" long long Actor_OnWarpActorMultiple(Actor* self, void* a2);  // 1406a97e0
 extern "C" char* sub_1406b8f90(char* a);
 extern "C" void __cdecl EmptyFunction_ba8c0(void* a);  // 1406ba8c0
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, size_t size, size_t count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4

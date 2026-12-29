@@ -33,7 +33,7 @@ struct Struct_141103930_rbx {
 };
 static_assert(sizeof(Struct_141103930_rbx) == 0x20, "Struct_141103930_rbx layout");
 }
-extern "C" void hkConstraintCinfo_SaveBinary(void* a1, void* a2);  // 141091180
+extern "C" void hkConstraintCinfo_SaveBinary(void* self, void* serializer);  // 141091180
 
 extern "C" int sub_141103930(hkPointToPathConstraintCinfo* self /* src: GUESS (medium) */, Struct_141103930_a2* stream /* src: GUESS (medium) */) {
     Struct_141103930_rdi* rdi = (Struct_141103930_rdi*)self->unk08;

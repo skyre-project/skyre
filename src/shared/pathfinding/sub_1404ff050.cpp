@@ -179,9 +179,9 @@ extern "C" char vtbl_1417e1408[];  // BSTArrayBase::IAllocatorFunctor
 
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
-extern "C" unsigned int* AIProcess_GetOccupiedFurniture(char* a1, unsigned int* a2);  // 140725300
+extern "C" unsigned int* AIProcess_GetOccupiedFurniture(char* self, unsigned int* out);  // 140725300
 extern "C" int Actor_GetProcessLevel_af250(char* self);  // 1406af250
-extern "C" void IMovementState_GetDirectionAngles(char* a1, float* a2);  // 1411d6040
+extern "C" void IMovementState_GetDirectionAngles(char* self, float* outAngles);  // 1411d6040
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0(void* a);  // 140ce0ca0
 extern "C" char BSTArrayBase_InitialReserve(void* base, void* functor, unsigned int n, unsigned int elemSize);  // 140ce09f0
@@ -198,16 +198,16 @@ extern "C" void* BSPathingLocation_assign(void* dst, void* src);  // 1411b6ae0
 extern "C" void BSPathingLocation_dtor_b6ab0(void* self);  // 1411b6ab0
 extern "C" char* BSPathingLocation_GetCell(void* a);  // 1411b7070
 extern "C" void* BSPathingLocation_ctor_b6810(void* out, void* pos, void* space);  // 1411b6810
-extern "C" Struct_1411b6600* BSPathBuilder_ctor_03cd0(void* a1, void* a2, unsigned int* a3);  // 141203cd0
-extern "C" Struct_1411b6600* BSVirtualPathingNode_ctor_03710(void* a1, void* a2);  // 141203710
+extern "C" Struct_1411b6600* BSPathBuilder_ctor_03cd0(void* self, void* arLocation, unsigned int* arTangent);  // 141203cd0
+extern "C" Struct_1411b6600* BSVirtualPathingNode_ctor_03710(void* self, void* a2);  // 141203710
 extern "C" void NavMeshSearchFitSphere_ctor(void* q);  // 1404ea8a0
 extern "C" void NavMeshSearchFitSphere_dtor_ea9e0(void* q);  // 1404ea9e0
-extern "C" bool NavMeshSearchFitSphere_FindClosestLocationForSphere(void* q, void* from, float speed, float radius, void* dest, void* ref, bool a7, bool a8);  // 1404eaa20
+extern "C" bool NavMeshSearchFitSphere_FindClosestLocationForSphere(void* q, void* from, float speed, float radius, void* dest, void* ref, bool flagA, bool flagB);  // 1404eaa20
 extern "C" float MovementUtils_ComputeHeadingFromVector(float* v);  // 14120e4a0
 extern "C" float BSPathingGoal_GetZAngle(char* a, char* b);  // 1411cb160
 extern "C" __m128 sincosf_a8050(float x);  // 1415a8050: sincosf: {sin, cos}
 extern "C" bool PathBuilderFlight_ValidateVector(char** builder, float* to, float* from, float radius);  // 140501a40
-extern "C" void BSTArray_Add_f9830(Struct_140502030* a1, void* a2, float* a3);  // 1404f9830
+extern "C" void BSTArray_Add_f9830(Struct_140502030* self, void* a2, float* vec3);  // 1404f9830
 extern "C" void PathBuilderFlight_PadSolution(char** builder, char** path, float radius);  // 140502030
 extern "C" void PathBuilderFlight_CalculateTangents(char** path);  // 140502330
 extern "C" void BSPathingSolution_ClearCurrentDetailedPath(char* path);  // 140502b10

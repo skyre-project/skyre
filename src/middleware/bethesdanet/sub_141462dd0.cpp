@@ -2,8 +2,8 @@
 // sub_141462dd0: conditional release of this (size 0x10 when flag bit0 set), returns this
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" long long sub_141462dd0(long long a1, char a2) {
-    if ((a2 & 1) != 0)
+extern "C" long long sub_141462dd0(long long a1, char flags /* src: GUESS (medium) */) {
+    if ((flags & 1) != 0)
         ((void (*)(long long, unsigned int))operator_delete_sized)(a1, 0x10);
     return a1;
 }

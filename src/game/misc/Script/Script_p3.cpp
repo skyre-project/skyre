@@ -154,7 +154,7 @@ static_assert(sizeof(Struct_140343960_tls) == 0x658, "Struct_140343960_tls layou
 extern "C" float DAT_143275608;
 extern "C" float DAT_14207e520;
 extern "C" long long* ScriptRunManager_Instance();  // 140386ea0
-extern "C" char ScriptRunManager_Run(long long* a1, Script* a2, long long a3, long long a4, long long a5, char a6, char a7, char a8, float a9);  // 140386f20
+extern "C" char ScriptRunManager_Run(long long* self, Script* a2, long long a3, long long a4, long long a5, char a6, char a7, char a8, float a9);  // 140386f20
 namespace {
 // Struct_140344430_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140344430_entry {
@@ -736,13 +736,13 @@ bool Script::GameModeFunction(SCRIPT_PARAMETER* self /* src: GUESS (low) */, voi
 // sub_1403570f0  name: Script::ParseRefParameter  // src: GUESS (confidence: low) (wraps Script::ParseParameters, then zeroes the result and stores 1.0 only if an owner check passes)
 // sub_1403570f0: calls sub_140344ca0 with a local out-slot; on success zeroes *a7 and stores 1.0 if a3&&a6&&sub_140341cb0(a6,v10[0],1).
 // body: MUDCRAB (skyrim_shared/forms/Cmd_OnAdd_3570f0.cpp)
-char Script::ParseRefParameter(long long data /* src: GUESS (low) */, TESObjectREFR* flag /* src: GUESS (low) */, TESObjectREFR* a4 /* src: GUESS (low) */, Script* a5 /* src: GUESS (low) */, ScriptLocals* owner /* src: GUESS (medium) */, s64* outValue /* src: GUESS (medium) */, int* off /* src: GUESS (low) */) {
+char Script::ParseRefParameter(long long data /* src: GUESS (low) */, TESObjectREFR* flag /* src: GUESS (low) */, TESObjectREFR* a4 /* src: GUESS (low) */, Script* script /* src: GUESS (low) */, ScriptLocals* owner /* src: GUESS (medium) */, s64* outValue /* src: GUESS (medium) */, int* off /* src: GUESS (low) */) {
     SKD_FN(1403570f0);
     SCRIPT_PARAMETER* self /* src: GUESS (low) */ = (SCRIPT_PARAMETER*)this;
     char ok;  // src: GUESS (medium) (result of the parse call)
     long long key[2];  // src: GUESS (medium) (out-slot passed to the parser)
     key[0] = 0;
-    ok = Script_ParseParameters(self, (char*)data, off, flag, a4, a5, owner, key);  // src: GUESS (low)
+    ok = Script_ParseParameters(self, (char*)data, off, flag, a4, script, owner, key);  // src: GUESS (low)
     if (!ok)
         return 0;
     // sub_140341cb0 is TestOrRegisterKeyFlags
@@ -781,13 +781,13 @@ char Script::EvaluateFormCondition(/* src: GUESS (medium) */
 
 // sub_140357270  name: Script::ParseOwnershipCondition  // src: GUESS (confidence: low) (parses script params via ParseParameters, returns 0 or 1.0 based on an owner check)
 // sub_140357270: calls sub_140344ca0 with a local out-slot; on success writes *a7 (0 or 1.0) and returns true.
-bool Script::ParseOwnershipCondition(char* data /* src: GUESS (medium) */, TESObjectREFR* a3, TESObjectREFR* a4, Script* a5, void* owner__p, u64* outValue /* src: GUESS (medium) */, unsigned* off /* src: GUESS (medium) */) {
+bool Script::ParseOwnershipCondition(char* data /* src: GUESS (medium) */, TESObjectREFR* a3, TESObjectREFR* a4, Script* script /* src: GUESS (medium) */, void* owner__p, u64* outValue /* src: GUESS (medium) */, unsigned* off /* src: GUESS (medium) */) {
     SKD_FN(140357270);
     SCRIPT_PARAMETER* self /* src: GUESS (medium) */ = (SCRIPT_PARAMETER*)this;
     Owner* owner /* src: GUESS (medium) */ = (Owner*)owner__p;
     long long outSlot[3];  // src: GUESS (medium) out-slot filled by sub_140344ca0
     outSlot[0] = 0;
-    bool result = Script_ParseParameters(self, data, off, a3, a4, a5, owner, outSlot);  // src: GUESS (high) parse success flag
+    bool result = Script_ParseParameters(self, data, off, a3, a4, script, owner, outSlot);  // src: GUESS (high) parse success flag
     if (result) {
         // Write 0 by default; 1.0 only when the owner check passes.
         *outValue = 0;

@@ -16,9 +16,9 @@ struct Struct_1414e2220_ctx {
 };
 static_assert(sizeof(Struct_1414e2220_ctx) == 0x18, "Struct_1414e2220_ctx layout");
 }
-extern "C" long long BSScript_ParentTypeCheck_call(void* a1, void* a2);  // 1414e3750
+extern "C" long long BSScript_ParentTypeCheck_call(void* self, void* func);  // 1414e3750
 extern "C" ScriptObjectTypeEntry* BSScript_ObjectTypeInfo_FindLinkedState(BSScript__ObjectTypeInfo* a, const char* b);  // 1414966d0
-extern "C" unsigned int sub_1414e2220(Struct_141492010*, const char** a2, Struct_1414e2220_ctx* a3, unsigned int a4);
+extern "C" unsigned int sub_1414e2220(Struct_141492010*, const char** name, Struct_1414e2220_ctx* a3, unsigned int a4);
 extern "C" void* DAT_1433d3b50;
 
 extern "C" unsigned int sub_1414e2220(Struct_141492010* self /* src: GUESS (medium) */, const char** name /* src: GUESS (medium) */, Struct_1414e2220_ctx* ctx /* src: GUESS (low) */, unsigned int mode /* src: GUESS (low) */) {

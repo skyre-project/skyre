@@ -7,9 +7,9 @@ extern "C" char DAT_141addbf8[];
 extern "C" void bnet_detail_CallbackImpl_ctor(void*, void*);  // 14128b080
 extern "C" void* bnet_DeleteObject_8ae50(void* p);  // 14128ae50
 
-extern "C" void* sub_14128cb20(void* a1, void** out /* src: GUESS (medium) */) {
+extern "C" void* sub_14128cb20(void* other /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */) {
     void** memory = (void**)g_bnet_ModDetails_dtor_pItem(0x6d8);
-    bnet_detail_CallbackImpl_ctor(memory, a1);
+    bnet_detail_CallbackImpl_ctor(memory, other);
     *memory = bnet_Callback_bnet_Telemetry_EventResponse_bnet_HttpResponseInfo_vftable;
     out[1] = (void*)bnet_DeleteObject_8ae50;
     *out = memory;

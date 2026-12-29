@@ -24,7 +24,7 @@ extern "C" void BSPlatform_BSAsyncRequestMap_SetRequestName(void* a, const char*
 extern "C" unsigned char BSPlatform_BSAsyncRequestMap_Add(long long a, unsigned long long b);  // 1412b2ab0
 extern "C" unsigned long long* sub_1412b71c0();
 extern "C" void DestroyObject_cbbd0(void*** a);  // 1412cbbd0
-extern "C" void* sub_1412e4b70(void* a1, unsigned long long a2, void* a3, void* a4);
+extern "C" void* sub_1412e4b70(void* result, unsigned long long account, void* a3, void* source);
 
 extern "C" void* vtbl_141ad61e8[];
 extern "C" void* vtbl_141ae0570[];
@@ -79,7 +79,7 @@ struct AllocTask {
 
 }  // namespace
 
-extern "C" long long sub_1412c5eb0(Struct_1412c5eb0_a1* a1, void* a2, void** a3) {
+extern "C" long long sub_1412c5eb0(Struct_1412c5eb0_a1* a1, void* a2, void** src /* src: GUESS (medium) */) {
     long long result = -1;
     if (BSPlatform_BSBethesdaPlatform_IsAvailable(a1->unk08)) {
         CallbackBuf cb;
@@ -117,17 +117,17 @@ extern "C" long long sub_1412c5eb0(Struct_1412c5eb0_a1* a1, void* a2, void** a3)
             void* mem = AllocTask::operator new(0x88);
             void** task = nullptr;
             if (mem) {
-                task = BSPlatform_BSAsyncRequest_ctor_99a70((void**)mem, &res, a3);
+                task = BSPlatform_BSAsyncRequest_ctor_99a70((void**)mem, &res, src);
             }
             BSPlatform_BSAsyncRequestMap_Add(result, (unsigned long long)task);
             BSPlatform_BSAsyncRequestMap_SetRequestName((void*)result, "bnet::Mods::Purchase", 0, 0);
         }
     }
-    void** fn = (void**)a3[7];
+    void** fn = (void**)src[7];
     if (fn) {
-        bool not_local = (fn != a3);
+        bool not_local = (fn != src);
         (*(void (**)(void**, bool))(*(char**)fn + 0x20))(fn, not_local);
-        a3[7] = nullptr;
+        src[7] = nullptr;
     }
     return result;
 }

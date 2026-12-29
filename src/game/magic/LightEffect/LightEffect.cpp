@@ -63,7 +63,7 @@ struct NiAVObject;
 struct NiLight;
 struct TESObjectLIGH;
 struct TESObjectREFR;
-extern "C" NiLight* TESObjectLIGH_GenDynamic(TESObjectLIGH* param_1, TESObjectREFR* param_2, NiAVObject* param_3, unsigned char param_4, char param_5, char param_6);  // 140274390
+extern "C" NiLight* TESObjectLIGH_GenDynamic(TESObjectLIGH* self, TESObjectREFR* ref, NiAVObject* parentNode, unsigned char param_4, char param_5, char param_6);  // 140274390
 extern "C" void* sub_1402e76f0(void* a);
 extern "C" EffectSetting* ActiveEffect_QEffectSetting(ActiveEffect* a);  // 1405bb090
 extern "C" NiAVObject* FindAttachNode(LightEffect* a, NiAVObject* b);  // 1405c9cb0

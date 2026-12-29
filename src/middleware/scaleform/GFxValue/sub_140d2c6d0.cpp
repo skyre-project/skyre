@@ -45,9 +45,9 @@ static_assert(sizeof(Struct_140d2c6d0_v18) == 0x14, "Struct_140d2c6d0_v18 layout
 }
 
 struct Obj;
-extern "C" void** GASStringManager_CreateStringNode_0a130(long long p1, char* p2, unsigned long long p3);  // 140d0a130
+extern "C" void** GASStringManager_CreateStringNode_0a130(long long self, char* str, unsigned long long len);  // 140d0a130
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
-extern "C" void* GASStringManager_CreateStringNode_09c80(long long p1, char* p2);  // 140d09c80
+extern "C" void* GASStringManager_CreateStringNode_09c80(long long self, char* str);  // 140d09c80
 extern "C" char* crt_strchr_a97e0(char* s, int c);  // 1415a97e0
 extern "C" char* crt_strrchr_a97fe(char* s, int c);  // 1415a97fe
 
@@ -55,9 +55,10 @@ namespace {
 inline bool dec_rc(void* p) { return (*(int*)&((GASStringNode*)p)->RefCount)-- == 1; }
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140d2c6d0(void** stringContext, void** varPath, void** path, void** var) {
     int count;
-    char* v9;
+    char* str;
     char* separator;
     char* slash;
     Struct_140d2c6d0_v11* stringNode;
@@ -70,18 +71,18 @@ extern "C" char sub_140d2c6d0(void** stringContext, void** varPath, void** path,
     Struct_140d2c6d0_v18* v18;
 
     count = -1;
-    v9 = *(char**)*varPath;
-    separator = crt_strchr_a97e0(v9, ':');
+    str = *(char**)*varPath;
+    separator = crt_strchr_a97e0(str, ':');
     if (!separator) {
-        separator = crt_strrchr_a97fe(v9, '.');
+        separator = crt_strrchr_a97fe(str, '.');
         if (!separator) {
-            slash = crt_strrchr_a97fe(v9, '/');
+            slash = crt_strrchr_a97fe(str, '/');
             if (!slash)
                 return 0;
             goto label9;
         }
     }
-    count = (int)(intptr_t)separator - (int)(intptr_t)v9;
+    count = (int)(intptr_t)separator - (int)(intptr_t)str;
     if (count < 0)
         goto label9;
     stringNode = (Struct_140d2c6d0_v11*)GASStringManager_CreateStringNode_09c80(((Struct_140d2c6d0_stringContext*)(*stringContext))->unk4F8, *(char**)*varPath + 1 + count);

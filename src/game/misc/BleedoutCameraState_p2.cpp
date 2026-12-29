@@ -64,10 +64,10 @@ struct RefPtr {
     }
 };
 }
-extern "C" char* FixedStrings_ctor(char* a1);  // 140224be0
-extern "C" float Actor_GetEyeLevel(void* a1);  // 140687450
+extern "C" char* FixedStrings_ctor(char* self);  // 140224be0
+extern "C" float Actor_GetEyeLevel(void* self);  // 140687450
 extern "C" void PlayerCharacter_Show1stPerson(char* self, unsigned char b);  // 140748d10
-extern "C" bool PlayerCamera_ApplyCameraCaster(char* a1, void* a2, bool a3);  // 1408fa5d0
+extern "C" bool PlayerCamera_ApplyCameraCaster(char* self, void* a2, bool a3);  // 1408fa5d0
 extern "C" bool PlayerCamera_GetCameraTarget(char* a, void* b);  // 1408fb240
 extern "C" void NiAVObject_Update(void** self, void* arg);  // 140ee0930
 extern "C" void NiQuaternion_FromEulerAnglesXYZ(float* q, float a, float b, float c);  // 140ef9110

@@ -9,16 +9,16 @@ extern "C" unsigned int DAT_14325a844;
 extern "C" void crt_global_delete();  // 141177a80
 extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long);
 
-extern "C" void* sub_1411518c0(hkGskShape* a1, char a2) {
-    *(void**)a1 = hkGskShape_vftable;
-    if ((a2 & 1) != 0) {
-        if ((a2 & 4) == 0) {
+extern "C" void* sub_1411518c0(hkGskShape* self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
+    *(void**)self = hkGskShape_vftable;
+    if ((flags & 1) != 0) {
+        if ((flags & 4) == 0) {
             hkMemoryRouter* v = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
             hkMemoryAllocator* obj = v->heap;
-            obj->blockFree(a1, 8);
-            return a1;
+            obj->blockFree(self, 8);
+            return self;
         }
-        ((void (*)(void*, int))crt_global_delete)(a1, 8);
+        ((void (*)(void*, int))crt_global_delete)(self, 8);
     }
-    return a1;
+    return self;
 }

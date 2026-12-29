@@ -19,7 +19,7 @@ extern "C" unsigned long long DAT_1420da488;
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
-extern "C" void* sub_1413ccc10(char* a1) {
+extern "C" void* sub_1413ccc10(char* self /* src: GUESS (medium) */) {
     volatile unsigned long long ck = security_cookie ^ (unsigned long long)&ck;
     unsigned long long v9[1016];
     void* v2 = bnet_Request_BuildAgentText((WOut*)v9);
@@ -36,7 +36,7 @@ extern "C" void* sub_1413ccc10(char* a1) {
     s.v8 = 0;
     u64 w = wcslen16((const u16*)L"X-BNET-Agent");
     FixedStringW_48_Append((long long*)&s.v5, (const u16*)L"X-BNET-Agent", w);
-    bnet_Request_AddHeader_49860(a1, &s.v5, v2);
+    bnet_Request_AddHeader_49860(self, &s.v5, v2);
     void* result = g_bnet_ModDetails_dtor_ptr;
     if (*(void**)&s.v5) {
         if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr) {

@@ -13,7 +13,7 @@ static_assert(sizeof(Struct_140577ec0_self) == 0x18, "Struct_140577ec0_self layo
 }
 extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 
-extern "C" void sub_140577ec0(Struct_140577ec0_self* self, int a2, int removeCount /* src: GUESS (medium) */) {
+extern "C" void sub_140577ec0(Struct_140577ec0_self* self, int dstIdx /* src: GUESS (medium) */, int removeCount /* src: GUESS (medium) */) {
     int cnt = self->unk10;
     char* base = (char*)self->unk00;
     int* unk10 = &self->unk10;
@@ -21,7 +21,7 @@ extern "C" void sub_140577ec0(Struct_140577ec0_self* self, int a2, int removeCou
         if (base)
             *unk10 = 0;
     } else {
-        BSTArrayBase_MoveItems(&self->unk10, base, a2, a2 + removeCount, cnt - a2 - removeCount, 8);
+        BSTArrayBase_MoveItems(&self->unk10, base, dstIdx, dstIdx + removeCount, cnt - dstIdx - removeCount, 8);
         *unk10 -= removeCount;
     }
 }

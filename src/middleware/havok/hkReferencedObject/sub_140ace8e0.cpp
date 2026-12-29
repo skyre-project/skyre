@@ -60,7 +60,7 @@ struct RefObj;
 struct Map;
 
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
-extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* p2, unsigned long long key, unsigned long long val);  // 140aa6a60
+extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* alloc, unsigned long long key, unsigned long long val);  // 140aa6a60
 extern "C" void hkbUtils_collectNodesLeafFirst(void* a, void* b, int c, void* d, void* e);  // 140aef720
 
 extern "C" unsigned int DAT_14325a844;
@@ -77,8 +77,8 @@ struct Out {
 };
 }
 
-extern "C" unsigned long long sub_140ace8e0(hkbBehaviorGraph* a1) {
-    if (a1->globalTransitionData.unk00 == 0) {
+extern "C" unsigned long long sub_140ace8e0(hkbBehaviorGraph* graph /* src: GUESS (medium) */) {
+    if (graph->globalTransitionData.unk00 == 0) {
         hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkMemoryAllocator* al = tls->heap;
         hkbBehaviorGraph__GlobalTransitionData* b = (hkbBehaviorGraph__GlobalTransitionData*)al->blockAlloc(0x60);
@@ -99,17 +99,17 @@ extern "C" unsigned long long sub_140ace8e0(hkbBehaviorGraph* a1) {
         ((Struct_140ace8e0_b*)b)->unk50 = 0;
         ((Struct_140ace8e0_b*)b)->unk58 = 0;
         ((Struct_140ace8e0_b*)b)->unk5C = 0xFFFFFFFF;
-        void* v4 = a1->globalTransitionData.unk00;
+        void* v4 = graph->globalTransitionData.unk00;
         if (v4 && v4 != (void*)b)
             hkReferencedObject_RemoveReference((RefObj*)v4);
-        a1->globalTransitionData.unk00 = b;
+        graph->globalTransitionData.unk00 = b;
     }
 
     Out out;
     out.p = 0;
     out.n = 0;
     out.cap = 0x80000000;
-    hkbUtils_collectNodesLeafFirst(a1->rootGenerator, a1, 0, &out, 0);
+    hkbUtils_collectNodesLeafFirst(graph->rootGenerator, graph, 0, &out, 0);
 
     int v6 = out.n;
     int v7 = 0;
@@ -120,7 +120,7 @@ extern "C" unsigned long long sub_140ace8e0(hkbBehaviorGraph* a1) {
             v9->unk40 = v7;
             char* v10 = (char*)(*(void* (**)(void*))(*(char**)hkSingleton_hkBuiltinTypeRegistry_s_instance + 0x28))(hkSingleton_hkBuiltinTypeRegistry_s_instance);
             if ((char*)(*(void* (**)(void*, void*))(*(char**)v10 + 0x20))(v10, v9) == hkbStateMachineClass)
-                hkMapBase_insert_a6a60((Map*)((Struct_140ace8e0_unk00*)a1->globalTransitionData.unk00)->unk50, hkContainerHeapAllocator_s_alloc,
+                hkMapBase_insert_a6a60((Map*)((Struct_140ace8e0_unk00*)graph->globalTransitionData.unk00)->unk50, hkContainerHeapAllocator_s_alloc,
                                        (unsigned long long)(long long)v9->unk40, (unsigned long long)v9);
             ++v7;
             v8 += 0x90;
@@ -128,9 +128,9 @@ extern "C" unsigned long long sub_140ace8e0(hkbBehaviorGraph* a1) {
     }
 
     unsigned long long result = out.cap;
-    a1->numStaticNodes = v6;
-    a1->nextUniqueID = v6;
-    a1->uniqueIDPool.size = 0;
+    graph->numStaticNodes = v6;
+    graph->nextUniqueID = v6;
+    graph->uniqueIDPool.size = 0;
     out.n = 0;
     if ((int)result >= 0) {
         unsigned sz = 0x90 * ((unsigned)result & 0x3FFFFFFF);

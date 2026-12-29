@@ -43,7 +43,7 @@ extern "C" unsigned long long GASValue_ToUInt32(char* v, long long ctx);  // 140
 extern "C" GFxCharacterHandle* GFxASCharacter_CreateCharacterHandle(long long* p);  // 140d31c90
 extern "C" GFxSprite* GFx_SpriteGetTarget(char* self);  // 140d606c0
 extern "C" char* GASFnCall_Arg(char* self, int idx);  // 140d0c7f0
-extern "C" long long GFxLogBase_GFxCharacter_LogScriptError(char* a1, const char* a2, ...);  // 140d36170
+extern "C" long long GFxLogBase_GFxCharacter_LogScriptError(char* logBase, const char* format, ...);  // 140d36170
 
 extern "C" void sub_140d55bb0(GASFnCall* object /* src: GUESS (low) */) {
     GFxSprite* sprite = GFx_SpriteGetTarget((char*)object);

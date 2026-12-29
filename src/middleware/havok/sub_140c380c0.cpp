@@ -1,6 +1,6 @@
 // name: hkGeometryUtility_ComputePointsMassProperties  // src: GUESS (confidence: low) (packs the points, count and stride into a record, calls the installed function with it and scales the result to the mass)
 // sub_140c380c0: validate float/count, pack {ptr,a3,a2} record, call fn-ptr global, then sub_140c363e0.
-extern "C" void sub_140c363e0(void* a5, float a4);
+extern "C" void sub_140c363e0(void* self, float newScale);
 extern "C" void (*DAT_1420c7958)(void*, float, void*);
 
 namespace {

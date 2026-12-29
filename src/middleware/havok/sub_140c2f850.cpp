@@ -28,7 +28,7 @@ struct Context {
 };
 }  // namespace
 
-extern "C" void hkpGsk_getClosestFeature(Context* a1, float* a2, float* a3, char* a4, __m128* a5);  // 140c95a90
+extern "C" void hkpGsk_getClosestFeature(Context* self, float* shapeA, float* shapeB, char* bToA, __m128* separatingNormal);  // 140c95a90
 extern "C" long long hkpGsk_exitAndExportCacheImpl(int* a1, hkpGskCache* a2);  // 140c980d0
 
 extern "C" float** sub_140c2f850(float*** self /* src: GUESS (medium) */, int64_t unusedArg /* src: GUESS (low) */, hkpGskCache* cache, __m128* a4) {

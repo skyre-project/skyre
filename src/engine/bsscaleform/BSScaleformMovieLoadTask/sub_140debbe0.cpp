@@ -10,8 +10,8 @@
 struct Opaque_140debbe0_heap;
 
 extern "C" GMemoryHeap* DAT_143275ae0;
-extern "C" unsigned long long ScaleformHashTable_HashKey(void* a1, const void* a2);  // 140de77a0
-extern "C" void ScaleformHashTable_GrowIfNeeded(void* a1, void* a2);  // 140de8190
+extern "C" unsigned long long ScaleformHashTable_HashKey(void* a1, const void* key);  // 140de77a0
+extern "C" void ScaleformHashTable_GrowIfNeeded(void* self, void* heap);  // 140de8190
 
 namespace {
 

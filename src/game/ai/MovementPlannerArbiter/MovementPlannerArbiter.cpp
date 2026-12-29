@@ -117,7 +117,7 @@ struct Opaque_141224e50_controller;
 extern "C" char* BSTArrayBase_ctor(char* self);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
-extern "C" MovementArbiter* MovementArbiter_ctor_207f0(void* a1);  // 1412207f0
+extern "C" MovementArbiter* MovementArbiter_ctor_207f0(void* self);  // 1412207f0
 extern "C" void MovementArbiter_dtor(void** a);  // 141220890
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
@@ -242,10 +242,10 @@ struct ArrFunctor {
 extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 extern "C" void MovementUtils_ComputeTimeAndDistanceToStop(float a1, float a2, float* a3, float* a4);  // 14120ff20
 extern "C" __m128 sincosf_a8050(float x);  // 1415a8050
-extern "C" bool VelocityObstacle_ObstacleMovingSphere_CheckVelocity(float* a1, float* a2, float* a3, float* a4, float* a5);  // 1412479b0
+extern "C" bool VelocityObstacle_ObstacleMovingSphere_CheckVelocity(float* self, float* origin, float* delta, float* out_t_min, float* out_t_max);  // 1412479b0
 extern "C" unsigned char MovementPlannerArbiter_CheckVelocityAgainstMovingSpheres(char* a1, float* a2, float* a3, char a4, float* a5);  // 1412250c0
-extern "C" char VelocityObstacle_ObstaclePolygon_CheckVelocity(char* a1, float* a2, float* a3, float* a4, float* a5);  // 141247dd0
-extern "C" float IMovementState_GetMinSpeed(void* a1);  // 1411d6760
+extern "C" char VelocityObstacle_ObstaclePolygon_CheckVelocity(char* self, float* origin, float* delta, float* outEnter, float* outExit);  // 141247dd0
+extern "C" float IMovementState_GetMinSpeed(void* self);  // 1411d6760
 extern "C" unsigned sub_141226780(char* a1, float a2, float a3, char a4);
 extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(void* rec);  // 140ce2900
 extern "C" char DAT_14331c458[];

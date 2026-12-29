@@ -43,7 +43,7 @@ extern "C" char DAT_141a04548[];
 extern "C" char* hkStringPtr_ctor_a76c0(void* a);  // 140aa76c0
 extern "C" char* hkStringPtr_ctor_a77c0(void* member /* src: GUESS (low) */);  // 140aa77c0
 extern "C" unsigned long DAT_14325a844;
-extern "C" void* BSInterpValueModifier_ctor_b8370(BSInterpValueModifier* obj, const BSInterpValueModifier* a1);  // 140bb8370
+extern "C" void* BSInterpValueModifier_ctor_b8370(BSInterpValueModifier* obj, const BSInterpValueModifier* mod);  // 140bb8370
 extern "C" float BSLimbIKModifier_ComputeClampedWeight(float, float);  // 140bbea80
 extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long);
 struct Obj;

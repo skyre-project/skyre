@@ -56,7 +56,7 @@ extern "C" PlayerCharacter* DAT_143230778;
 extern "C" char DAT_141995be8[];
 
 // GiftMenu::OpenMenu_Impl (sub_140930040) takes the two refs in an order chosen by swapOrder.
-extern "C" char sub_140a02de0(BSScript__Internal__VirtualMachine* self /* src: GUESS (low) */, int kind /* src: GUESS (low) */, Actor* target /* src: GUESS (medium) */, bool swapOrder /* src: GUESS (medium) */, BGSListForm* giftList /* src: GUESS (low) */, char arg6 /* src: GUESS (low) */, char arg7 /* src: GUESS (low) */) {
+extern "C" char sub_140a02de0(BSScript__Internal__VirtualMachine* self /* src: GUESS (low) */, int kind /* src: GUESS (low) */, Actor* target /* src: GUESS (medium) */, bool swapOrder /* src: GUESS (medium) */, BGSListForm* giftList /* src: GUESS (low) */, char flag /* src: GUESS (low) */, char arg7 /* src: GUESS (low) */) {
     Struct_140a02de0_callbackA* callbackA;  // src: GUESS (medium) (refcounted callback, passed by pointer)
     Struct_140a02de0_callbackB* callbackB;  // src: GUESS (medium) (refcounted callback, passed by pointer)
     if (swapOrder) {
@@ -76,7 +76,7 @@ extern "C" char sub_140a02de0(BSScript__Internal__VirtualMachine* self /* src: G
         callbackA = (Struct_140a02de0_callbackA*)callbackObj;
         if (callbackObj)
             _InterlockedIncrement((volatile long*)&callbackObj->unk08);
-        GiftMenu_OpenMenu_Impl((GiftMenu*)g_pPlayer, target, &callbackA, (unsigned long long)giftList, arg6, arg7);
+        GiftMenu_OpenMenu_Impl((GiftMenu*)g_pPlayer, target, &callbackA, (unsigned long long)giftList, flag, arg7);
         // Drop our temporary reference; release the callback when the count hits zero.
         if (callbackA && _InterlockedExchangeAdd((volatile long*)&callbackA->unk08, -1) == 1)
             ((PolymorphicObject*)callbackA)->DeletingDtor(1);
@@ -96,7 +96,7 @@ extern "C" char sub_140a02de0(BSScript__Internal__VirtualMachine* self /* src: G
         callbackB = (Struct_140a02de0_callbackB*)callbackObj;
         if (callbackObj)
             _InterlockedIncrement((volatile long*)&callbackObj->unk08);
-        GiftMenu_OpenMenu_Impl((GiftMenu*)target, (TESObjectREFR*)g_pPlayer, &callbackB, (unsigned long long)giftList, arg6, arg7);
+        GiftMenu_OpenMenu_Impl((GiftMenu*)target, (TESObjectREFR*)g_pPlayer, &callbackB, (unsigned long long)giftList, flag, arg7);
         // Drop our temporary reference; release the callback when the count hits zero.
         if (callbackB && _InterlockedExchangeAdd((volatile long*)&callbackB->unk08, -1) == 1)
             ((PolymorphicObject*)callbackB)->DeletingDtor(1);

@@ -107,24 +107,24 @@ struct ScopedFunctor : IAllocatorFunctor {
 
 }  // namespace
 
-extern "C" void sub_14132f5d0(void* a1, RequestContext* a2) {
+extern "C" void sub_14132f5d0(void* a1, RequestContext* rec /* src: GUESS (low) */) {
     (void)a1;
-    CleanupGuard guard(a2);
+    CleanupGuard guard(rec);
 
     reinterpret_cast<Call3Fn>(&BSPlatform_LogOperationResult_Stripped)(
-        reinterpret_cast<void*>(a2->key),
-        reinterpret_cast<void*>(a2->status),
-        &a2->extra[0]);
+        reinterpret_cast<void*>(rec->key),
+        reinterpret_cast<void*>(rec->status),
+        &rec->extra[0]);
 
-    void* reqBase = BSPlatform_BSAsyncRequestMap_Find(a2->key);
+    void* reqBase = BSPlatform_BSAsyncRequestMap_Find(rec->key);
     if (reqBase) {
         Struct_14132f5d0_req* req = (Struct_14132f5d0_req*)RTDynamicCast_a97da(reqBase, 0, desc_14217baf8, desc_14218f6f0, 0);
         if (req) {
-            int res = BSPlatform_GetBNetResultFromError(a2->status);
+            int res = BSPlatform_GetBNetResultFromError(rec->status);
             {
                 UInt64Array arr;
                 if (!res) {
-                    unsigned long long* pData = reinterpret_cast<unsigned long long*>(a2->data);
+                    unsigned long long* pData = reinterpret_cast<unsigned long long*>(rec->data);
                     if (pData) {
                         unsigned long long count = pData[0x195];
                         char* begin = reinterpret_cast<char*>(pData[0x192]);
@@ -161,7 +161,7 @@ extern "C" void sub_14132f5d0(void* a1, RequestContext* a2) {
 
                 void* fnTarget = *(void**)&req->unk80;
                 if (fnTarget) {
-                    unsigned long long keyCopy = a2->key;
+                    unsigned long long keyCopy = rec->key;
                     int resCopy = res;
                     (*reinterpret_cast<void (**)(void*, int*, unsigned long long*, HeapAlloc*)>(
                         *reinterpret_cast<char**>(fnTarget) + 0x10))(
@@ -169,6 +169,6 @@ extern "C" void sub_14132f5d0(void* a1, RequestContext* a2) {
                 }
             }
         }
-        BSPlatform_BSAsyncRequestMap_Remove(a2->key);
+        BSPlatform_BSAsyncRequestMap_Remove(rec->key);
     }
 }

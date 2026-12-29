@@ -71,7 +71,7 @@ __forceinline void release(void* q) {
 }
 }
 
-extern "C" char* sub_141324000(char* a1, unsigned long long a2, Holder* a3) {
+extern "C" char* sub_141324000(char* a1, unsigned long long key /* src: GUESS (medium) */, Holder* a3) {
     if (!bnet_Library_IsRunning()) {
         Pair p;
         void* h = (*(void* (**)(void*, void*))(*(char**)a3 + 0x18))(a3, &p);
@@ -80,9 +80,9 @@ extern "C" char* sub_141324000(char* a1, unsigned long long a2, Holder* a3) {
     }
     Pair p14;
     (*(void (**)(void*, void*))(*(char**)a3 + 0x18))(a3, &p14);
-    ((Struct_141324000_obj*)p14.obj)->unk4B8 = a2;
+    ((Struct_141324000_obj*)p14.obj)->unk4B8 = key;
     Out o;
-    bnet_UserRegistry_Find(&o, a2);
+    bnet_UserRegistry_Find(&o, key);
     if (g_bnet_Account_NoSession == o.p) {
         bnet_MakeErrorResult_AndQueueCallback_da290(a1, (void*)0x3000000000000ULL, (Holder*)&p14);
         release(o.c);

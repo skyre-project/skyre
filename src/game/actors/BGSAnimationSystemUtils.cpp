@@ -89,7 +89,7 @@ struct TagScope {
 // Opaque_1407d7ac0_self: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1407d7ac0_self;
 extern "C" void sub_1407d7aa0(char* a);
-extern "C" void sub_1407dbdc0(char* a1);
+extern "C" void sub_1407dbdc0(char* self);
 struct AIProcess;
 struct BSAnimationGraphManager;
 // Opaque_1407da500_fn: an object the code only passes on; src: SHAPE (class not known)
@@ -128,7 +128,7 @@ extern "C" char DAT_141829910[];
 extern "C" void IAnimationStreamRead_dtor(void* a);  // 1407d92c0
 extern "C" void AnimationFileManagerSingleton_CancelRequest(void* self, void* arg);  // 140be7920
 extern "C" long long sub_140be83e0(void* a);
-extern "C" void* AnimationFileManagerSingleton_LoadRequest(void* self, int a2, void* a3, AIProcess* a4, void* a5, void* a6);  // 140be82c0
+extern "C" void* AnimationFileManagerSingleton_LoadRequest(void* self, int id, void* a3, AIProcess* a4, void* a5, void* a6);  // 140be82c0
 // 140be82c0
 namespace {
 struct StreamHold {

@@ -24,7 +24,7 @@ struct Struct_140f45fe0_shapeB {
 static_assert(sizeof(Struct_140f45fe0_shapeB) == 0x18, "Struct_140f45fe0_shapeB layout");
 }
 struct NiIntersector;
-extern "C" NiIntersector* NiIntersector_ctor(NiIntersector* self, float a2, float a3, float a4, int a5);  // 140f43660
+extern "C" NiIntersector* NiIntersector_ctor(NiIntersector* self, float a2, float a3, float a4, int iterationLimit);  // 140f43660
 extern "C" char DAT_141a51550[];
 extern "C" float DAT_141b5be28;
 extern "C" float NiSqrDistance_Compute_46b40(void* a1, void* a2, void* a3);  // 140f46b40

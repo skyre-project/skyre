@@ -18,7 +18,7 @@ struct Struct_1403b82f0_this {
 }
 extern "C" char DAT_14182ce30[];
 extern "C" int DAT_1431e0170;
-extern "C" void NiTLargeArray_SetSize_4afc0(NiFormArray* p1, unsigned int p2);
+extern "C" void NiTLargeArray_SetSize_4afc0(NiFormArray* self, unsigned int newCapacity);
 extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);
 
 // sub_1403b82f0  name: IDLE_ANIM_ROOT::IDLE_ANIM_ROOT  // src: LE_MAP (??0IDLE_ANIM_ROOT@@QAE@PBD@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)

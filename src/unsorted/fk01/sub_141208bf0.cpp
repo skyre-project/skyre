@@ -32,17 +32,17 @@ extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void*** obj, unsigned int n, unsigned int a);  // 140ce09f0
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0
-extern "C" char* BSPathingLocation_ctor_b6900(char* self, unsigned* a2, char* a3, unsigned short a4);  // 1411b6900
+extern "C" char* BSPathingLocation_ctor_b6900(char* self, unsigned* src, char* owner, unsigned short a4);  // 1411b6900
 extern "C" void BSPathingLocation_dtor_b6ab0(void* self);  // 1411b6ab0
 extern "C" Rec* BSPathingLocation_assign(Rec* self, const Rec* src);  // 1411b6ae0
 extern "C" unsigned long long BSPathingLocation_GetBestNavMeshInfo(char* a);  // 1411b6dc0
-extern "C" char BSPathingLocation_ResolveNavMeshInfoOnly(char* a1);  // 1411b7b20
+extern "C" char BSPathingLocation_ResolveNavMeshInfoOnly(char* self);  // 1411b7b20
 extern "C" unsigned long long BSNavmesh_QNavmeshInfo(char* a);  // 1411deea0
 extern "C" bool BSNavmesh_GetEdgeVertices_df7f0(char* self, unsigned short tri, unsigned c, V3_1411df7f0* out1, V3_1411df7f0* out2);
-extern "C" bool BSNavmesh_FindPortalTriangles(char* a1, unsigned* a2, char* a3);  // 1411e0920
-extern "C" char BSNavmesh_FindClosestOpenEdgeForLocation(char* a1, float* a2, float a3, unsigned short* a4, unsigned* a5, char a6);  // 1411e3570
+extern "C" bool BSNavmesh_FindPortalTriangles(char* self, unsigned* key, char* scrap);  // 1411e0920
+extern "C" char BSNavmesh_FindClosestOpenEdgeForLocation(char* self, float* pos, float radius, unsigned short* outTriangle, unsigned* outEdge, char a6);  // 1411e3570
 extern "C" bool BSPathingQueue_GetFirst(char* a, char* b);  // 1411eaaa0
-extern "C" long long IPathBuilderTracker_Message(void* a1, long long a2, ...);  // 141204450
+extern "C" long long IPathBuilderTracker_Message(void* self, long long fmt, ...);  // 141204450
 
 extern "C" void* vtbl_1417e1408;
 extern "C" void* vtbl_1417efb40;

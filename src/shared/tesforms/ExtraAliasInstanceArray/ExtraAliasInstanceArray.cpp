@@ -260,7 +260,7 @@ struct ScopedLock_140187c30 {
     }
 };
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
-extern "C" long long BGSRefAlias_RemoveFromRef(long long a1, int* a2);  // 1403a0210
+extern "C" long long BGSRefAlias_RemoveFromRef(long long self, int* refHandle);  // 1403a0210
 extern "C" unsigned* TESQuest_GetAliasedRef(char* self, unsigned* out, unsigned key);  // 1403d8590
 namespace {
 struct LockGuard_1401884a0 {

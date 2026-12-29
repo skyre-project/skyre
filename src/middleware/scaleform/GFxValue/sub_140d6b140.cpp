@@ -13,24 +13,24 @@ static_assert(sizeof(Struct_140d6b140_q) == 0x18, "Struct_140d6b140_q layout");
 }
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 
-// Releases the two refcounted slots of a1 (flags at +0x20), clears them, returns low byte of eax.
-extern "C" char sub_140d6b140(GASArraySortFunctor* a1) {
-    unsigned int f = a1->Func_Flags;
+// Releases the two refcounted slots of functor (flags at +0x20), clears them, returns low byte of eax.
+extern "C" char sub_140d6b140(GASArraySortFunctor* functor /* src: GUESS (low) */) {
+    unsigned int f = functor->Func_Flags;
     unsigned int v = f;
     if (!(f & 2)) {
-        Struct_140d6ad70* p = (Struct_140d6ad70*)a1->Func_Function;
+        Struct_140d6ad70* p = (Struct_140d6ad70*)functor->Func_Function;
         if (p) {
             int c = p->unk10;
             if (c & 0x3ffffff) {
                 p->unk10 = c - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)p);
-                v = a1->Func_Flags;
+                v = functor->Func_Flags;
             }
         }
     }
-    a1->Func_Function = 0;
+    functor->Func_Function = 0;
     if (!(v & 1)) {
-        Struct_140d6b140_q* q = (Struct_140d6b140_q*)a1->Func_LocalFrame;
+        Struct_140d6b140_q* q = (Struct_140d6b140_q*)functor->Func_LocalFrame;
         if (q) {
             int d = q->unk10;
             if (d & 0x3ffffff) {
@@ -40,6 +40,6 @@ extern "C" char sub_140d6b140(GASArraySortFunctor* a1) {
             }
         }
     }
-    a1->Func_LocalFrame = 0;
+    functor->Func_LocalFrame = 0;
     return v;
 }

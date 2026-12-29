@@ -19,7 +19,7 @@ static_assert(sizeof(Struct_1405f7bc0_lockedList) == 0x40, "Struct_1405f7bc0_loc
 
 extern "C" void operator_delete_sized(__int64 aw1, unsigned long long);  // 1415a743c
 extern "C" void FreeBlockAndNull(void* pp);  // 14010d6a0
-extern "C" long long BNETRequestList_AppendCancelled(void* a1, void* a2, void* a3);  // 1405fccb0
+extern "C" long long BNETRequestList_AppendCancelled(void* payload, void* shared_ref, void* list_head);  // 1405fccb0
 extern "C" void BSPlatform_BSBethesdaPlatform_CancelRequest_Thunk(void* a, void* b);  // 141257f70
 extern "C" char* DAT_1431e0138;
 

@@ -10,7 +10,7 @@
 struct Opaque_1407377c0_removeVal;
 
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
-extern "C" void BSTArray_PushBack_37710(void* a1, void** a2);  // 140737710
+extern "C" void BSTArray_PushBack_37710(void* array, void** value);  // 140737710
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 
 namespace {

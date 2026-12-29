@@ -23,7 +23,7 @@ struct NiColor {
 };
 }  // namespace
 
-extern "C" void sub_140416fc0(Sky* self, BGSLightingTemplate* lighting /* src: GUESS (medium) */, BGSLightingTemplate* previousLighting /* src: GUESS (medium) */, float blend /* src: GUESS (medium) */, NiColor (*a5)[2],
+extern "C" void sub_140416fc0(Sky* self, BGSLightingTemplate* lighting /* src: GUESS (medium) */, BGSLightingTemplate* previousLighting /* src: GUESS (medium) */, float blend /* src: GUESS (medium) */, NiColor (*colors /* src: GUESS (low) */)[2],
                               NiColor* specularColor /* src: GUESS (medium) */,
                               float* fresnel /* src: GUESS (medium) */) {
     for (unsigned int i = 0; i < 7; ++i) {
@@ -35,7 +35,7 @@ extern "C" void sub_140416fc0(Sky* self, BGSLightingTemplate* lighting /* src: G
             def = (NiColor*)&self->ambientSpecularTint.red;  // src: GUESS (confidence: low) (read off the code: member none)
             dst = specularColor;
         } else {
-            dst = &a5[axis][dir];
+            dst = &colors[axis][dir];
             def = (NiColor*)(&self->directionalAmbientColors) + axis * 2 + dir;
         }
 

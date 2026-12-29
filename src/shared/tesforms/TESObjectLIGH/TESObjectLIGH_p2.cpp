@@ -19,7 +19,7 @@ struct ShadowSceneNode;
 // Opaque_140274be0_zero: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140274be0_zero;
 extern "C" float BSRandom_Float(float a, float b);  // 1401d6e40
-extern "C" unsigned int TaskQueueInterface_QueueUpdateNiObject(void* a1, NiPointLight* a2);  // 140667c60
+extern "C" unsigned int TaskQueueInterface_QueueUpdateNiObject(void* self, NiPointLight* niObject);  // 140667c60
 extern "C" bool TaskQueueInterface_ShouldUseTaskQueue();  // 1406e49e0
 extern "C" void NiAVObject_Update(NiAVObject* self, NiUpdateData* arg);  // 140ee0930
 extern "C" float DAT_141814558;

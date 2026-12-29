@@ -35,7 +35,7 @@ struct Map;
 }
 
 extern "C" void* DAT_1420bce08;
-extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* p2, unsigned long long key, unsigned long long val);  // 140aa6a60
+extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* alloc, unsigned long long key, unsigned long long val);  // 140aa6a60
 
 extern "C" void sub_140af93c0(hkbStateMachine__TransitionInfoArray* transitions /* name src: FO4_PDB */, Map* activeEvents /* name src: FO4_PDB */) {
     if (!transitions)

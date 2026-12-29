@@ -18,16 +18,16 @@ static_assert(sizeof(Struct_14132cdc0_a1) == 0x10, "Struct_14132cdc0_a1 layout")
 
 extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 extern "C" char BSPlatform_BSBethesdaPlatform_IsAvailable(char* self);  // 141252f90
-extern "C" void bnet_Mods_SearchParams_ctor(void* a1);  // 141281300
-extern "C" void bnet_SearchParams_dtor(void* a1);  // 141282420
+extern "C" void bnet_Mods_SearchParams_ctor(void* object);  // 141281300
+extern "C" void bnet_SearchParams_dtor(void* self);  // 141282420
 extern "C" void* bnet_Optional_value_841e0(char* a1);  // 1412841e0
 extern "C" void std_shared_ptr_dtor_84e80(void** self);  // 141284e80
 extern "C" void BSPlatform_BSAsyncRequestMap_SetRequestName(void* a, const char* name, unsigned long long unused3, unsigned long long unused4);  // 1412b1d50
 extern "C" unsigned char BSPlatform_BSAsyncRequestMap_Add(long long a, unsigned long long b);  // 1412b2ab0
-extern "C" void* bnet_Mods_StartContentSearchRequest(void* a1, void* a2, void* a3);  // 1412e5dd0
+extern "C" void* bnet_Mods_StartContentSearchRequest(void* a1, void* filter, void* a3);  // 1412e5dd0
 extern "C" void** BSPlatform_BSAsyncRequest_ctor_34960(void** self, void* a2, char* src);  // 141334960
 extern "C" void DestroyObject_3b850(void*** a);  // 14133b850
-extern "C" long long bnet_Mods_SearchParams_SetDefaults(char* a1);  // 14133d920
+extern "C" long long bnet_Mods_SearchParams_SetDefaults(char* self);  // 14133d920
 
 extern "C" void* vtbl_141ad18c8[];
 extern "C" void* vtbl_141aefd80[];
@@ -107,8 +107,8 @@ struct TaskNode {
 };
 }  // namespace
 
-extern "C" long long sub_14132cdc0(Struct_14132cdc0_a1* a1, char* a2) {
-    IncomingFuncGuard in_guard{a2};
+extern "C" long long sub_14132cdc0(Struct_14132cdc0_a1* a1, char* onResult /* src: GUESS (low) */) {
+    IncomingFuncGuard in_guard{onResult};
     long long result = -1;
 
     if (BSPlatform_BSBethesdaPlatform_IsAvailable(a1->unk08)) {
@@ -169,7 +169,7 @@ extern "C" long long sub_14132cdc0(Struct_14132cdc0_a1* a1, char* a2) {
 
         result = resp.handle;
         if (result != -1) {
-            TaskNode* node = new TaskNode(&resp, a2);
+            TaskNode* node = new TaskNode(&resp, onResult);
             BSPlatform_BSAsyncRequestMap_Add(result, (unsigned long long)node);
             BSPlatform_BSAsyncRequestMap_SetRequestName((void*)result, "bnet::Mods::SearchPlayerContent", 0, 0);
         }

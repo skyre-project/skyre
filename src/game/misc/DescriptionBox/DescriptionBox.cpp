@@ -344,7 +344,7 @@ static_assert(sizeof(Struct_1415eb390_c68) == 0x20, "Struct_1415eb390_c68 layout
 }
 extern "C" char DAT_141b5adc8[];
 extern "C" void sub_14160e5f0(void*, unsigned long long);
-extern "C" char AnimatedFloat_Update(char* p, float a2);  // 1415ed0f0
+extern "C" char AnimatedFloat_Update(char* p, float dt);  // 1415ed0f0
 extern "C" void UIElement_ArrangeRowLayout(void* p);  // 14160ade0
 extern "C" void UI_Button3_CenterImageAt(void* p, float a2, float a3);  // 1415f1b00
 extern "C" char vtbl_141b59880[];

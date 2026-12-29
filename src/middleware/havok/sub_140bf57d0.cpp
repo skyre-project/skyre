@@ -39,12 +39,12 @@ struct alignas(16) Basis {
 };
 }
 
-extern "C" void sub_140bf57d0(short* a1, char* a2, __m128* a3) {
+extern "C" void sub_140bf57d0(short* a1, char* poseModelSpace /* src: GUESS (low) */, __m128* orientation /* src: GUESS (low) */) {
     Out out;
     Basis bs;
-    __m128 p0 = *(__m128*)&((Struct_hkbBehaviorGraph_rootGenerator_el_2*)a2)[a1[0x10]].unk00[0];
-    __m128 e1 = _mm_sub_ps(*(__m128*)&((Struct_hkbBehaviorGraph_rootGenerator_el_2*)a2)[a1[0x11]].unk00[0], p0);
-    __m128 e2 = _mm_sub_ps(*(__m128*)&((Struct_hkbBehaviorGraph_rootGenerator_el_2*)a2)[a1[0x12]].unk00[0], p0);
+    __m128 p0 = *(__m128*)&((Struct_hkbBehaviorGraph_rootGenerator_el_2*)poseModelSpace)[a1[0x10]].unk00[0];
+    __m128 e1 = _mm_sub_ps(*(__m128*)&((Struct_hkbBehaviorGraph_rootGenerator_el_2*)poseModelSpace)[a1[0x11]].unk00[0], p0);
+    __m128 e2 = _mm_sub_ps(*(__m128*)&((Struct_hkbBehaviorGraph_rootGenerator_el_2*)poseModelSpace)[a1[0x12]].unk00[0], p0);
     __m128 a = normalize3(e1);
     __m128 a_d2 = _mm_shuffle_ps(a, a, 0xD2);
     __m128 a_c9 = _mm_shuffle_ps(a, a, 0xC9);
@@ -60,5 +60,5 @@ extern "C" void sub_140bf57d0(short* a1, char* a2, __m128* a3) {
                          _mm_mul_ps(_mm_shuffle_ps(c3, c3, 0xC9), a_d2));
     bs.b[2] = a;
     hkQuaternion_set(&out, &bs);
-    *a3 = out.q;
+    *orientation = out.q;
 }

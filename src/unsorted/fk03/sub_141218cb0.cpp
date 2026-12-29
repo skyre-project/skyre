@@ -5,10 +5,10 @@
 #include <stdint.h>
 struct MovementTweenerArbiter;
 
-extern "C" bool MovementCorrection_ComputeCorrectionTargetPosVelAndIdle(const char* a1, void* a2, char* a3);  // 141218ea0
-extern "C" bool MovementCorrection_ComputeCorrectionTargetPosAndIdle(const void* a1, MovementTweenerArbiter* a2, void* a3);  // 141219810
-extern "C" char MovementCorrection_ComputeCorrectionTargetVelAndIdle(const void* a1, MovementTweenerArbiter* a2, void* a3);  // 141219ef0
-extern "C" bool MovementCorrection_ComputeCorrectionFixedDelta(const void* a1, MovementTweenerArbiter* a2, void* a3);  // 14121a2f0
+extern "C" bool MovementCorrection_ComputeCorrectionTargetPosVelAndIdle(const char* self, void* agent, char* a3);  // 141218ea0
+extern "C" bool MovementCorrection_ComputeCorrectionTargetPosAndIdle(const void* goal, MovementTweenerArbiter* agent, void* record);  // 141219810
+extern "C" char MovementCorrection_ComputeCorrectionTargetVelAndIdle(const void* src, MovementTweenerArbiter* a2, void* dst);  // 141219ef0
+extern "C" bool MovementCorrection_ComputeCorrectionFixedDelta(const void* self, MovementTweenerArbiter* a2, void* a3);  // 14121a2f0
 
 extern "C" bool sub_141218cb0(const char* object /* src: GUESS (low) */, MovementTweenerArbiter* movementTweenerArbiter, Struct_141218cb0* output /* src: GUESS (medium) */) {
     switch (*(const int*)object) {

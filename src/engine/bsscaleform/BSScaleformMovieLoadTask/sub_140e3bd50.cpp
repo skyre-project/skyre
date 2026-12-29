@@ -18,7 +18,7 @@ extern "C" void* DAT_143275ae0;
 extern "C" void GRefCountImplCore_dtor_f3100(void* a);  // 140cf3100
 extern "C" void GFxTextFormat_dtor(void* self);  // 140d403b0
 extern "C" void GFxTextParagraphFormat_FreeTabStops(void* self);  // 140dfeaf0
-extern "C" void Reset_3ccc0(void* p1);  // 140e3ccc0
+extern "C" void Reset_3ccc0(void* self);  // 140e3ccc0
 extern "C" void ReleaseEntryArray(void* base, unsigned long long n);  // 140e3e570
 extern "C" void crt_global_delete(void* block, int size);  // 141177a80
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270

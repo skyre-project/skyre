@@ -258,15 +258,15 @@ extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" void* DAT_1431eccb8;
 extern "C" unsigned char DAT_1420d4230;
 extern "C" unsigned char DAT_143350a18;
-extern "C" unsigned PathBuilderFlight_AppendWaypoint(char* a1, void* a2);  // 1404f3a10
+extern "C" unsigned PathBuilderFlight_AppendWaypoint(char* self, void* src);  // 1404f3a10
 extern "C" unsigned long long BSPathingLocation_GetBestNavMeshInfo(char* a);  // 1411b6dc0
-extern "C" bool BSPathingLocation_ResolveNavMeshInfo_b70d0(char* a1, void* a2);  // 1411b70d0
+extern "C" bool BSPathingLocation_ResolveNavMeshInfo_b70d0(char* self, void* ctx);  // 1411b70d0
 extern "C" unsigned int BSPathingLocation_ClearTriangleData(char* a);  // 1411b7d80
 extern "C" char* FindTriangleForLocationWaterFilter_ctor(char* a, float b);  // 1411b8fb0
-extern "C" long long IPathBuilderTracker_Message(void* a1, long long a2, ...);  // 141204450
+extern "C" long long IPathBuilderTracker_Message(void* self, long long fmt, ...);  // 141204450
 extern "C" __int64 IPathBuilderTracker_Warning(NullPathBuilderTracker* self, const char* firstVararg, ...);  // 141204480
 extern "C" __int64 IPathBuilderTracker_Error(NullPathBuilderTracker* self, void* fmt, ...);  // 1412044c0
-extern "C" long long IPathBuilderTracker_MessageWithPathingLocation(void* a1, long long a2, long long a3, ...);  // 141204500
+extern "C" long long IPathBuilderTracker_MessageWithPathingLocation(void* self, long long a2, long long a3, ...);  // 141204500
 namespace {
 struct TagScope {
     unsigned* slot;
@@ -284,18 +284,18 @@ struct TagScope {
 }
 struct IAllocatorFunctor;
 struct ScrapArray;
-extern "C" unsigned BSPathingSolution_AddVirtualPathingNode(Struct_141204a20* a1, float* a2, void* a3);  // 1404fae40
+extern "C" unsigned BSPathingSolution_AddVirtualPathingNode(Struct_141204a20* a1, float* pos, void* a3);  // 1404fae40
 struct IAllocatorFunctor_141204d70;
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor_141204d70* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
 struct ScrapArray_141204d70;
 extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray_141204d70* arr);  // 140ce11f0
 extern "C" void* BSScrapNavmeshInfoPath_ctor(char* self);  // 1411b8d60
-extern "C" bool BSPathing_BuildNavmeshInfoPathUsingPrecomputedPaths(long long a1, long long a2, long long a3, long long a4, long long a5, long long a6, long long a7, int a8);  // 1411c0530
-extern "C" void* BSVirtualPathingNode_ctor_03770(void* a1, unsigned int* a2);  // 141203770
+extern "C" bool BSPathing_BuildNavmeshInfoPathUsingPrecomputedPaths(long long self, long long a2, long long a3, long long a4, long long a5, long long a6, long long outPath, int a8);  // 1411c0530
+extern "C" void* BSVirtualPathingNode_ctor_03770(void* self, unsigned int* apNavMeshInfo);  // 141203770
 extern "C" void* BSPathingLocation_ctor_b65c0(void* self);  // 1411b65c0
 extern "C" void BSPathingLocation_dtor_b6ab0(void* self);  // 1411b6ab0
-extern "C" void sub_14120a2a0(char* a1, void* a2, void* a3, void* a4);
+extern "C" void sub_14120a2a0(char* self, void* a2, void* pos, void* objPtr);
 extern "C" char vtbl_1417e1408[];
 extern "C" char vtbl_1418defb8[];
 extern "C" long long DAT_1431ec8d8;
@@ -502,14 +502,14 @@ extern "C" float DAT_14331c458;
 extern "C" float DAT_1420d40c0;
 extern "C" void* ExpiredNavmeshesAutoReadLock_ctor(void* p);  // 1411c1260
 extern "C" void ReleasePathingReadLock(void* p);  // 1411c1290
-extern "C" unsigned BSPathBuilder_BuildPathToNavMeshSearchStart(char* a1, unsigned long long a2, void* out1, void* out2);  // 141207650
-extern "C" unsigned BSPathBuilder_BuildPathFromNavMeshSearchGoal(BSPathBuilder* a1, unsigned long long a2, void* out1, void* out2);  // 141207840
-extern "C" int BSPathBuilder_BuildStraightPathUsingRayCasts(BSPathBuilder* a1, void* a2, void* a3, void* a4);  // 141207e10
-extern "C" unsigned BSTArray_Add_f9830(char* a1, void* a2, float* a3);  // 1404f9830
-extern "C" void BSPathingNode_SetActionAtNode(char* a1, void* a2);  // 141204030
+extern "C" unsigned BSPathBuilder_BuildPathToNavMeshSearchStart(char* self, unsigned long long nodeIndex, void* out1, void* out2);  // 141207650
+extern "C" unsigned BSPathBuilder_BuildPathFromNavMeshSearchGoal(BSPathBuilder* self, unsigned long long goalIndex, void* out1, void* out2);  // 141207840
+extern "C" int BSPathBuilder_BuildStraightPathUsingRayCasts(BSPathBuilder* self, void* a2, void* a3, void* a4);  // 141207e10
+extern "C" unsigned BSTArray_Add_f9830(char* self, void* a2, float* vec3);  // 1404f9830
+extern "C" void BSPathingNode_SetActionAtNode(char* self, void* srcRef);  // 141204030
 extern "C" char* BSPathingLocation_ctor_b6900(void* self, unsigned* src, char* owner, unsigned short handleFlags);  // 1411b6900
 extern "C" void BSPathingLocation_ctor_b6600(void* dst, void* src);  // 1411b6600
-extern "C" long long BSPathing_CheckLineOfSight_bae00(long long a1, long long a2, long long a3, long long a4, long long a5);  // 1411bae00
+extern "C" long long BSPathing_CheckLineOfSight_bae00(long long self, long long a2, long long a3, long long a4, long long a5);  // 1411bae00
 extern "C" void BSPathBuilder_ClearPathEntries(void* arr);  // 14047c770
 extern "C" void sub_141209ec0(void* obj);
 namespace {
@@ -575,8 +575,8 @@ inline char* LastSeg(Struct_141204a20* h) {
 }
 extern "C" unsigned char BSPathingLocation_HasNavMeshData(char* a);  // 1411b7080
 extern "C" unsigned char BSPathingLocation_ResolveNavMeshInfo_b70b0(char* a);  // 1411b70b0
-extern "C" unsigned BSPathing_FindClosestEdges(__int64 a1, char* a2, int a3, __int64 a4);  // 1411b94c0
-extern "C" unsigned BSPathBuilder_BuildPathToValidNavMeshTriangle(char* a1, char* a2, char* a3, unsigned char a4, __int64 a5);  // 141207b30
+extern "C" unsigned BSPathing_FindClosestEdges(__int64 self, char* a2, int a3, __int64 a4);  // 1411b94c0
+extern "C" unsigned BSPathBuilder_BuildPathToValidNavMeshTriangle(char* self, char* req, char* out, unsigned char a4, __int64 a5);  // 141207b30
 extern "C" char BSPathBuilder_FindEntryPoint(BSPathBuilder* self, Struct_141207fd0* queryPos, Struct_141207fd0* srcLoc, void* outLoc);  // 1412086d0
 extern "C" unsigned BSTArray_BSPathingLocation_BSScrapArrayAllocator_Add(char* self, void* a2);  // 14120a020
 namespace {
@@ -589,7 +589,7 @@ struct TempNode {
 
 }
 extern "C" int BSPathingSolution_GetVirtualPathingNodeIndex(void* arr, void* node);  // 14120a560
-extern "C" char BSPathBuilder_FindNearestOpenEdge(BSPathBuilder* self, void* a3, void* a2, void* a4, bool flag);  // 141209550
+extern "C" char BSPathBuilder_FindNearestOpenEdge(BSPathBuilder* self, void* location, void* queryPoint, void* a4, bool flag);  // 141209550
 extern "C" char DAT_141ac3570[];
 extern "C" char DAT_141ac35f0[];
 extern "C" char DAT_141ac3660[];
@@ -632,12 +632,12 @@ struct Item_1411b6900 {
 }
 extern "C" void sub_1404ee980(void* unused, long long* o);
 extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(int* rec);  // 140ce2900
-extern "C" bool BSPathingLocation_GetNavMeshAndTriangle_b6ec0(char* a1, char* a2, unsigned short* a3);  // 1411b6ec0
+extern "C" bool BSPathingLocation_GetNavMeshAndTriangle_b6ec0(char* self, char* a2, unsigned short* outValue);  // 1411b6ec0
 extern "C" void INavmeshSearchFilterSet_dtor(void** a);  // 1411fede0
-extern "C" BSNavmeshSearchFilters* BSNavmeshSearchFilters_ctor(char* a1, char* a2, void* a3, void* a4);  // 1411fee00
-extern "C" char* BSNavmeshSearch_ctor(char* a1);  // 1411ff670
+extern "C" BSNavmeshSearchFilters* BSNavmeshSearchFilters_ctor(char* self, char* request, void* navmesh, void* a4);  // 1411fee00
+extern "C" char* BSNavmeshSearch_ctor(char* self);  // 1411ff670
 extern "C" void BSNavmeshSearch_dtor(void** a);  // 1411ff770
-extern "C" bool BSNavmeshSearch_BuildNodePath(char* a1, char* a2, char* a3, long long a4, long long a5, long long a6);  // 1411ff790
+extern "C" bool BSNavmeshSearch_BuildNodePath(char* self, char* start, char* goal, long long triangles, long long edges, long long filters);  // 1411ff790
 namespace {
 
 struct RefObj_141209ab0 {
@@ -896,7 +896,7 @@ struct Out {
 struct BSPathingRequest;
 namespace {
 }
-extern "C" bool BSPathing_BuildStraightPath(void* a1, void* a2, void* a3, BSPathingRequest* a4, void* a5, void* a6);  // 1411be8f0
+extern "C" bool BSPathing_BuildStraightPath(void* self, void* startPos, void* goalPos, BSPathingRequest* request, void* a5, void* a6);  // 1411be8f0
 extern "C" void* vtbl_1418de280[];
 extern "C" void* vtbl_1418fc068[];
 extern "C" void* vtbl_141ac3430[];
@@ -990,9 +990,9 @@ struct Rec_141209550;
 struct ScrapArray_141209550;
 }
 extern "C" unsigned int* BSPathingLocation_ctor_b6810(void* self, const NiPoint3* key, void* ref);  // 1411b6810
-extern "C" bool BSPathingLocation_GetNavMeshInfos(void* a1, void* a2);  // 1411b6df0
+extern "C" bool BSPathingLocation_GetNavMeshInfos(void* self, void* a2);  // 1411b6df0
 extern "C" long long* BSNavmesh_GetEdgeVertices_df780(BSNavmesh* self, void* out, unsigned short tri, unsigned int i);  // 1411df780
-extern "C" char BSNavmesh_FindClosestOpenEdgeForLocation(void* a1, void* a2, float a3, void* a4, void* a5, char a6);  // 1411e3570
+extern "C" char BSNavmesh_FindClosestOpenEdgeForLocation(void* self, void* pos, float radius, void* outTriangle, void* outEdge, char a6);  // 1411e3570
 extern "C" char BSNavmeshMath_Find2DIntersection_fb320(void* a1, void* a2, void* a3, void* a4, void* a5);  // 1411fb320
 extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
@@ -2342,7 +2342,7 @@ unsigned char BSPathBuilder::RunPathSmoother(void* extra2__p, void* extra3__p, v
 // sub_141209550  name: BSPathBuilder::FindNearestOpenEdge  // src: GUESS (confidence: medium) (scans navmesh triangles for minimum-distance open edge to a point, writes BSPathingLocation record, )
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_141209550: finds the closest open navmesh edge near a point and outputs an edge record
-bool BSPathBuilder::FindNearestOpenEdge(char* location /* src: GUESS (medium) */, float* queryPoint /* src: GUESS (medium) */, void* a4__p, char a5) {
+bool BSPathBuilder::FindNearestOpenEdge(char* location /* src: GUESS (medium) */, float* queryPoint /* src: GUESS (medium) */, void* a4__p, char flag /* src: GUESS (low) */) {
     SKD_FN(141209550);
     Rec_141209550* outRecord = (Rec_141209550*)a4__p;
     unsigned int fltMaxBits = 0x7F7FFFFFu;
@@ -2367,7 +2367,7 @@ bool BSPathBuilder::FindNearestOpenEdge(char* location /* src: GUESS (medium) */
             unsigned short tri;
             unsigned int edgeIdx;
             if (((bool (*)(void* a, void* b))BSPathingQueue_GetFirst)(arr.data[idx], &mesh) &&
-                BSNavmesh_FindClosestOpenEdgeForLocation(mesh, queryPoint, *(float*)((char*)this->request + 0x8C), &tri, &edgeIdx, a5)) {
+                BSNavmesh_FindClosestOpenEdgeForLocation(mesh, queryPoint, *(float*)((char*)this->request + 0x8C), &tri, &edgeIdx, flag)) {
                 long long edgePts[2];
                 BSNavmesh_GetEdgeVertices_df780(mesh, edgePts, tri, edgeIdx);
 

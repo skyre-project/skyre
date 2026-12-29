@@ -21,7 +21,7 @@ struct Opaque_1405f72e0_extra;
 
 struct BSStr;
 
-extern "C" void* BNETRequestList_AppendRequest(int a2, const char* a3, void* a4, void* self);  // 1405fcf60
+extern "C" void* BNETRequestList_AppendRequest(int id, const char* name, void* a4, void* self);  // 1405fcf60
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
 
 namespace {

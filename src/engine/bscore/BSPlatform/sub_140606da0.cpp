@@ -20,7 +20,7 @@ extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 extern "C" void BSPlatform_ContentId_dtor(void* self);  // 14125ad10
 extern "C" void GetCreationClubContentIds(void* p);  // 1406043d0
-extern "C" Struct_140352f10* DownloadAll_OnDownloadListReady(int a1, long long a2);  // 140606890
+extern "C" Struct_140352f10* DownloadAll_OnDownloadListReady(int forceFlag, long long a2);  // 140606890
 extern "C" unsigned int StartContentDownload(void* a, void* b, void* c);  // 140648f30
 extern "C" void MessageBoxMenu_CloseMessage(MessageBoxData* p);  // 140963370
 extern "C" void* CreationsMenu_OnDownloadsFinished(bool a, bool b);  // 140607700

@@ -49,10 +49,10 @@ struct Dst {
 
 extern "C" _A0x3d37f7d5__BSResourceAssetLoader* BSResourceAssetLoader_ctor_e2d50(_A0x3d37f7d5__BSResourceAssetLoader* self);  // 140be2d50
 extern "C" void* BSResourceAssetLoader_dtor(void* self);  // 140be14e0
-extern "C" long long BSResourceAssetLoader_loadAsset(char* a1, const char* a2, const void* a3, char* a4);  // 140be1770
+extern "C" long long BSResourceAssetLoader_loadAsset(char* assetLoader, const char* name, const void* a3, char* type);  // 140be1770
 extern "C" void hkbHandlePointer_assign(void* dst, void* src);  // 140be24f0
 extern "C" void BSResource_DecRefAndRelease(void* p1);  // 140bc8780
-extern "C" void BSResource_EntryQueue_Push_c8620(void* base, void* p2, unsigned int p3);  // 140bc8620
+extern "C" void BSResource_EntryQueue_Push_c8620(void* base, void* node, unsigned int selector);  // 140bc8620
 
 extern "C" char DAT_141b58020;
 extern "C" char DAT_14326ff10[];

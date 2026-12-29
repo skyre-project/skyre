@@ -24,9 +24,9 @@ extern "C" char DAT_1417e5780[];
 extern "C" char DAT_1417e57a8[];
 extern "C" char DAT_1417e57d0[];
 extern "C" char DAT_1417e57f8[];
-extern "C" void BGSDestructibleObjectForm_ResolveDestructionStages(char* p1, ScrollItem* p2);  // 1401d2dc0
-extern "C" void TESModelTextureSwap_InitItem(char* p1, char* p2);  // 1401ed110
-extern "C" void BGSPickupPutdownSounds_InitComponent(char* p1, ScrollItem* p2);  // 1401db770
+extern "C" void BGSDestructibleObjectForm_ResolveDestructionStages(char* self, ScrollItem* form);  // 1401d2dc0
+extern "C" void TESModelTextureSwap_InitItem(char* self, char* owningFile);  // 1401ed110
+extern "C" void BGSPickupPutdownSounds_InitComponent(char* self, ScrollItem* form);  // 1401db770
 extern "C" {
 void TESFile_ReadData(void* file, void* dst, unsigned size);  // stream read
 extern "C" void TESForm_LoadData(void* self, TESFile* file, char*, int);  // 1401e37d0: DATA handler

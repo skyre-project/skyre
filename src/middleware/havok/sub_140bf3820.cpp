@@ -58,8 +58,8 @@ extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2
 extern "C" void hkMapBase_dtor(void* self);  // 140aa6510
 extern "C" void hkMapBase_clearAndDeallocate_a66b0(unsigned long long* arr, Alloc140aa66b0* alloc);
 extern "C" void* hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(Map* m, unsigned long long key, unsigned long long defVal);  // 140aa6960
-extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* p2, unsigned long long key, unsigned long long val);  // 140aa6a60
-extern "C" hkpConstraintInstance* hkpConstraintInstance_clone(char* a1, void* a2, void* a3, int a4);  // 140b63840
+extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* alloc, unsigned long long key, unsigned long long val);  // 140aa6a60
+extern "C" hkpConstraintInstance* hkpConstraintInstance_clone(char* self, void* newEntityA, void* newEntityB, int mode);  // 140b63840
 extern "C" hkaRagdollInstance* hkaRagdollInstance_ctor_f35c0(hkaRagdollInstance* self, void* a, void* b, void* c, long long* src);  // 140bf35c0
 
 extern "C" hkaRagdollInstance* /* src: LE_MAP */ sub_140bf3820(hkaRagdollInstance* a1, int a2) {

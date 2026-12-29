@@ -24,8 +24,8 @@ extern "C" char desc_1420db9f8[];
 extern "C" char desc_1420de278[];
 extern "C" char* CExpression_ctor(void* a);  // 14032e200
 extern "C" void EmptyFunction_2e230();  // 14032e230
-extern "C" bool ScriptRunner_ExecuteCommand(char* a1, Script* a2, int a3, char* a4, int* a5, unsigned a6, int* a7, int a8, char a9, char a10);  // 140386320
-extern "C" void ScriptRunner_ScriptError(char* a1, Script* a2, const char* a3, ...);  // 140386df0
+extern "C" bool ScriptRunner_ExecuteCommand(char* self, Script* script, int opcode, char* target, int* skipBlock, unsigned position, int* skipBranch, int line, char skip, char isOver);  // 140386320
+extern "C" void ScriptRunner_ScriptError(char* self, Script* script, const char* format, ...);  // 140386df0
 extern "C" void* RTDynamicCast_a97da(void*, long, void*, void*, int);  // 1415a97da
 // 1415a97da
 namespace {
@@ -42,7 +42,7 @@ struct Node {
     static void operator delete(void* p, size_t s) noexcept;
 };
 }
-extern "C" void ScriptLocals_dtor(void* a1);  // 140341a10
+extern "C" void ScriptLocals_dtor(void* self);  // 140341a10
 extern "C" void operator_delete_sized(void* p, unsigned long long s) noexcept;  // 1415a743c
 extern "C" int DAT_1431e0154;
 namespace {

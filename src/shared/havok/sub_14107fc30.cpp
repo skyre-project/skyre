@@ -18,7 +18,7 @@ extern "C" unsigned int DAT_14369a278;
 extern "C" char DAT_141a82a78[];
 
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" void WeaponObject_Init(bhkBlendCollisionObject* self, int a1, long long a2, NiNode* a3, long long a4, char a5);  // 1410809a0
+extern "C" void WeaponObject_Init(bhkBlendCollisionObject* self, int a1, long long a2, NiNode* a3, long long source, char a5);  // 1410809a0
 
 namespace {
 struct TagScope {

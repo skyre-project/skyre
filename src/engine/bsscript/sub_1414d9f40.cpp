@@ -115,16 +115,16 @@ extern "C" void MemoryManager_AutoScrapBuffer_dtor(unsigned long long* pp);  // 
 extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 140eb1040
 extern "C" void BSFixedString_Release(char** str);  // 140eb1100
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0
-extern "C" unsigned int BSScript_ByteCode_PackedInstructionStream_CountBytecodeInstructions(void* a1);  // 1414a31d0
+extern "C" unsigned int BSScript_ByteCode_PackedInstructionStream_CountBytecodeInstructions(void* self);  // 1414a31d0
 extern "C" void BSScript_ByteCode_PackedInstructionStream_InstructionFunctor_dtor(void** a);  // 1414a33f0
-extern "C" unsigned long long BSScript_ByteCode_PackedInstructionStream_ForEachInstruction(char* a1, char* a2);  // 1414a3410
+extern "C" unsigned long long BSScript_ByteCode_PackedInstructionStream_ForEachInstruction(char* self, char* a2);  // 1414a3410
 extern "C" bool BSScript_TypeAsString(unsigned int* a1, u64* a2);  // 1414acfb0
-extern "C" void BSScript_UnlinkedTypes_InstructionStream_UnpackVariableIndices(char* a1, char* a2, char* a3, SkyrimScript__Logger* a4, const char** a5, const char** a6);  // 1414d79f0
+extern "C" void BSScript_UnlinkedTypes_InstructionStream_UnpackVariableIndices(char* a1, char* a2, char* a3, SkyrimScript__Logger* errorSink, const char** scriptName, const char** funcName);  // 1414d79f0
 extern "C" void BSScript_UnlinkedTypes_InstructionBuilder_dtor(char* cur);  // 1414d8fc0
-extern "C" unsigned char BSScript_UnlinkedTypes_Function_Clear(char* a1);  // 1414d93b0
+extern "C" unsigned char BSScript_UnlinkedTypes_Function_Clear(char* self);  // 1414d93b0
 extern "C" char* BSTScatterTable_ctor_dc2e0(char* self);  // 1414dc2e0
-extern "C" void BSScrapArray_Free(char* a1);  // 1414dc490
-extern "C" void* sub_1414dc790(void* a1, unsigned int a2);
+extern "C" void BSScrapArray_Free(char* self);  // 1414dc490
+extern "C" void* sub_1414dc790(void* container, unsigned int index);
 extern "C" bool BSScript_UnlinkedTypes_Function_SetArgumentCount(char* f, unsigned n);  // 1414dce80
 extern "C" bool UnlinkedTypes_Function_SetLocalCount(char* f, unsigned n);  // 1414dcf00
 

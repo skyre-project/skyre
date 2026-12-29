@@ -112,10 +112,10 @@ struct TaskPtr {
 }  // namespace
 
 extern "C" bool bnet_Library_IsRunning(void* a1);  // 1412fce70
-extern "C" void* bnet_FailOperation_C8(void* a1, unsigned long long code, void* up);  // 1412db310
+extern "C" void* bnet_FailOperation_C8(void* self, unsigned long long code, void* up);  // 1412db310
 extern "C" Out* bnet_UserRegistry_Find(Out* out, unsigned long long key);  // 1413050d0
 extern "C" bool std_shared_ptr_ReleaseAndTest(SP* p);  // 141305bc0
-extern "C" void* bnet_Mods_MediaUploadInitiateRequest_ctor_635b0(unsigned long long* a1, unsigned long long* a2, unsigned long long* a3, const wchar_t* a4);  // 1413635b0
+extern "C" void* bnet_Mods_MediaUploadInitiateRequest_ctor_635b0(unsigned long long* self, unsigned long long* a2, unsigned long long* uploadInfo, const wchar_t* contentType);  // 1413635b0
 extern "C" void* bnet_DeleteObject_d7580(void* p);  // 1412d7580
 extern "C" unsigned long long bnet_GetGlobalContext();  // 1412fc5f0
 extern "C" void* bnet_Network_StartRequest(char* self, void* out, void* arg);  // 1413485b0

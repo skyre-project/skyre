@@ -18,6 +18,7 @@ extern "C" char DAT_1419bb100[];
 extern "C" char DAT_1420bce00[];
 extern "C" char* sub_140b329d0(hkResourceContainer* node, hkStringBuf* out);
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char* sub_140b329d0(hkResourceContainer* node, hkStringBuf* out) {
     hkResourceContainer* v4 = node->getParent();
     if (v4)
@@ -36,9 +37,9 @@ extern "C" char* sub_140b329d0(hkResourceContainer* node, hkStringBuf* out) {
     Struct_140b329d0_v5* v5 = (Struct_140b329d0_v5*)*(char**)node;
     v9 = 1;
     v11 = 0;
-    char* v6 = (*(char* (**)(void*, char**))v5->unk20)(node, &v8);
+    char* str = (*(char* (**)(void*, char**))v5->unk20)(node, &v8);
     hkStringBuf_add((char*)out, str_Slash_2);
-    char* result = hkStringBuf_add((char*)out, v6);
+    char* result = hkStringBuf_add((char*)out, str);
     v9 = 0;
     if (v10 >= 0)
         return ((char* (*)(hkMemoryAllocator*, char*, unsigned int))(*(const hkMemoryAllocator_vtbl**)hkContainerTempAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerTempAllocator_s_alloc, v8, (unsigned int)v10 & 0x3fffffffu);

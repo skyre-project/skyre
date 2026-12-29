@@ -159,8 +159,8 @@ struct IntArray : AllocBase, SizeBase {
 
 }  // namespace
 
-extern "C" void sub_14127cd00(Struct_14127cd00_a1* a1, int a2, const char* a3) {
-    if (a2 == 0) {
+extern "C" void sub_14127cd00(Struct_14127cd00_a1* a1, int idx /* src: GUESS (low) */, const char* a3) {
+    if (idx == 0) {
         a1->unk28 = 0;
         JsonValue root(0);
         JsonReader reader;
@@ -202,7 +202,7 @@ extern "C" void sub_14127cd00(Struct_14127cd00_a1* a1, int a2, const char* a3) {
             }
         }
     } else {
-        if ((unsigned int)(a2 - 0x26) <= 1 || a2 == 0x2d) {
+        if ((unsigned int)(idx - 0x26) <= 1 || idx == 0x2d) {
             a1->unk28 = 0;
         } else {
             a1->unk28 = 1;

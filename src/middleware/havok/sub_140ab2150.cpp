@@ -29,9 +29,9 @@ struct Struct_140ab2150_e {
 static_assert(sizeof(Struct_140ab2150_e) == 0x20, "Struct_140ab2150_e layout");
 }
 extern "C" unsigned long long sub_140ab2150(hkClass* a1, hkStreamWriter* a2);
-extern "C" void hkOArchive_ctor(char* buf, char* a2, unsigned int z);  // 140ab7730
+extern "C" void hkOArchive_ctor(char* buf, char* streamWriter, unsigned int z);  // 140ab7730
 extern "C" void hkOArchive_write32(char* buf, unsigned int v);  // 140ab79d0
-extern "C" void hkClassEnum_writeSignature(char* p, char* a2);  // 140ab7660
+extern "C" void hkClassEnum_writeSignature(char* p, char* writer);  // 140ab7660
 extern "C" unsigned int hkString_strLen(unsigned long long v);  // 140aa5a90
 extern "C" void hkOArchive_writeRaw(char* buf, unsigned long long v, unsigned int n);  // 140ab7e30
 extern "C" void hkOArchive_write16(char* buf, unsigned int v);  // 140ab7970

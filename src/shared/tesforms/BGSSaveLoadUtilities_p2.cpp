@@ -14,7 +14,7 @@ typedef unsigned long long u64;
 struct ZStream;
 extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" int inflate_95710(void* param_1, int param_2);
+extern "C" int inflate_95710(void* stream, int flushMode);
 extern "C" int inflateEnd(void* s);
 extern "C" int zlib_inflateInit(void* strm, const char* version, int stream_size);
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);

@@ -59,8 +59,8 @@ struct IAllocatorFunctor {
 extern "C" void FreeBlockAndNull(void* pp);  // 14010d6a0
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
 extern "C" void BSTArray_BSFixedString_dtor(void* self);  // 1401c6510
-extern "C" bool IsPluginFileExtension(const char* a1);  // 14060ba90
-extern "C" Rec* Rec_ctor_74320(Rec* a1, const Rec* a2);  // 140a74320
+extern "C" bool IsPluginFileExtension(const char* filename);  // 14060ba90
+extern "C" Rec* Rec_ctor_74320(Rec* self, const Rec* other);  // 140a74320
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void FreeBlockAndNull_Member08(void* a);  // 140ce7b10

@@ -17,7 +17,7 @@ struct Opaque_140d6bef0_a2;
 
 // Opaque_140d6bef0_target: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140d6bef0_target;
-extern "C" char GASPrototypeBase_DoesImplement(char* a1, void* a2, void* a3);  // 140d12430
+extern "C" char GASPrototypeBase_DoesImplement(char* self, void* environment, void* object);  // 140d12430
 
 extern "C" char sub_140d6bef0(Struct_140d6bef0_self* self, Opaque_140d6bef0_a2* context /* src: GUESS (low) */, Opaque_140d6bef0_target* target /* src: GUESS (medium) */) {
     // Identity hit: the object is the target itself.

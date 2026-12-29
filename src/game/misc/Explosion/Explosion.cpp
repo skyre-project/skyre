@@ -417,7 +417,7 @@ struct Struct_1407e6850_cd {
 static_assert(sizeof(Struct_1407e6850_cd) == 0x30, "Struct_1407e6850_cd layout");
 }
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-extern "C" void* TESObjectREFR_ctor(void* param_1, void* param_2, void* param_3, void* param_4);  // 1402dd7d0
+extern "C" void* TESObjectREFR_ctor(void* self, void* param_2, void* param_3, void* param_4);  // 1402dd7d0
 extern "C" char DAT_14193ec48[];
 extern "C" char DAT_14193f178[];
 extern "C" char DAT_14193f190[];
@@ -430,14 +430,14 @@ struct Obj {};
 }
 extern "C" int EffectItem_GetArea(void* a);  // 140148900
 extern "C" unsigned char EffectItem_IsHostile(char* a);  // 1401489c0
-extern "C" unsigned* CreateRefHandle(unsigned* param_1, long long param_2);  // 14017e640
+extern "C" unsigned* CreateRefHandle(unsigned* outHandle, long long refr);  // 14017e640
 extern "C" float BGSExplosion_GetOuterRadius(void* a);  // 140261290
 extern "C" float sub_1402612d0(void* a);
-extern "C" void TESObjectCELL_AddReference_d6f80(long long* param_1, long long* param_2, unsigned char param_3);  // 1402d6f80
+extern "C" void TESObjectCELL_AddReference_d6f80(long long* self, long long* reference, unsigned char unk3);  // 1402d6f80
 extern "C" void sub_1402eedb0(char* a, char* b);
 extern "C" void TESObjectREFR_SetObjectReference(char* self, void* v);  // 1402f0c00
 extern "C" void TESObjectREFR_SetLocationOnReference(Obj* self, const float* pos);  // 1402f0ef0
-extern "C" __int64 NonActorMagicCaster_ctor_d8d90(__int64 a1, __int64 a2);  // 1405d8d90
+extern "C" __int64 NonActorMagicCaster_ctor_d8d90(__int64 self, __int64 a2);  // 1405d8d90
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void dtor_1402dd950(void* self);
 extern "C" char vtbl_14193ec48[];
@@ -606,7 +606,7 @@ typedef uint64_t undefined8;
 typedef uint8_t undefined;
 typedef int64_t longlong;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
-extern "C" undefined4* TESDataHandler_CreateReferenceAtLocation(undefined8 param_1, undefined4* outRef, undefined** form, float* pos, undefined4* rot, undefined8* param_6, longlong* param_7, longlong* reuseRef, longlong param_9, longlong param_10, char param_11, char param_12);  // 1401bc1c0
+extern "C" undefined4* TESDataHandler_CreateReferenceAtLocation(undefined8 param_1, undefined4* outRef, undefined** form, float* pos, undefined4* rot, undefined8* cell, longlong* world, longlong* reuseRef, longlong primitive, longlong linkedRoom, char isPersistent, char clearsFlag);  // 1401bc1c0
 extern "C" int BSModelDB_Request(const char* name, void* a, void* b, unsigned c);  // 140fc8e80
 extern "C" undefined8 DAT_14219ded8;
 extern "C" BGSSaveLoadGame* DAT_143223e18;  // class: BGSSaveLoadGame (te: EVID1: alloc 0x348 + ctor 0x140615280 stored here; COMMONLIB BGSSaveLoadGame::GetSingleton, sizeof 0x348)
@@ -651,9 +651,9 @@ extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long lo
 extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 140eb1040
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 struct NiUpdateData;
-extern "C" void NiMatrix3_FromEulerAnglesZYX(unsigned int* param_1, float param_2, float param_3, float param_4);  // 140ede800
+extern "C" void NiMatrix3_FromEulerAnglesZYX(unsigned int* self, float param_2, float param_3, float param_4);  // 140ede800
 extern "C" void NiAVObject_Update(NiAVObject* self, NiUpdateData* data);  // 140ee0930
-extern "C" void NiTimeController_StartAnimations(char* p1);  // 140ef84e0
+extern "C" void NiTimeController_StartAnimations(char* self);  // 140ef84e0
 extern "C" char NiControllerSequence_Activate(char* self, char a, char b, float c, float d, char* e, char g);  // 140f57d50
 extern "C" NiNode* BSUtilities_GetObjectByName(Obj_1407e47b0* obj, void* key, bool fallback);  // 140fddac0
 extern "C" char bhkWorld_UpdatePosition(long long a1, char a2, char a3);  // 14104cc30
@@ -683,7 +683,7 @@ extern "C" long long Explosion_ApplyImpactDecals(char* obj);  // 1407e6850
 extern "C" void TaskQueueInterface_QueueSet3DNull(void* target, TESObjectREFR* obj);  // 140668a50
 extern "C" bool TaskQueueInterface_ShouldUseTaskQueue();  // 1406e49e0
 extern "C" void* DAT_143242650;
-extern "C" void BGSSaveGameBuffer_WriteRefHandle(BGSSaveGameBuffer* a1, unsigned* a2, unsigned int a3);  // 14017ad80
+extern "C" void BGSSaveGameBuffer_WriteRefHandle(BGSSaveGameBuffer* self, unsigned* handle, unsigned int a3);  // 14017ad80
 extern "C" unsigned long long BGSSaveGameBuffer_SaveFormID_39b00(char* s, unsigned long long other, unsigned flags);  // 140639b00
 extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n, unsigned elementSize, unsigned flags);  // 140639f00
 namespace {
@@ -696,7 +696,7 @@ __forceinline void WriteHandle(char* s, unsigned long long other) {
 }
 extern "C" void Explosion_Manager_Add(char* self, TESObjectREFR* obj);  // 1407e3610
 extern "C" char* DAT_143211948;
-extern "C" long long* ClearNodeList_e9fd0(long long* a1, long long (*a2)(long long, long long), long long a3);  // 1407e9fd0
+extern "C" long long* ClearNodeList_e9fd0(long long* list, long long (*destroy)(long long, long long), long long a3);  // 1407e9fd0
 namespace {
 struct TagScope_1407e5750 {
     unsigned int* slot;
@@ -748,10 +748,10 @@ struct Source;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
 extern "C" Table* ScriptEventSourceHolder_ctor(Table* self);  // 1401acfc0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
-extern "C" long long* ImageSpaceModifierInstanceForm_Trigger_a3940(TESImageSpaceModifier* param_1, float param_2, long long param_3);  // 1402a3940
+extern "C" long long* ImageSpaceModifierInstanceForm_Trigger_a3940(TESImageSpaceModifier* self, float param_2, long long param_3);  // 1402a3940
 extern "C" unsigned* TESObjectREFR_GetHandle_f60c0(char* src, unsigned* out);  // 1402f60c0
 extern "C" bool CombatFormulas_CheckKnockdown(char* a1, int a2);  // 14041f890
-extern "C" float Explosion_CalcRadialFalloff(float a1, float a2);  // 140420170
+extern "C" float Explosion_CalcRadialFalloff(float radius, float a2);  // 140420170
 extern "C" void Actor_HitMe(char* self, float* hd);  // 1406ca640
 extern "C" void Actor_ClearLastHitData(char* self);  // 1406cb8b0
 extern "C" void BSTEventSource_Event_SendEvent_d1330(Source* src, void* evt);  // 1406d1330
@@ -759,7 +759,7 @@ extern "C" void PlayerCharacter_AddPlayerAction(char* self, int idx, char* obj);
 extern "C" bool Explosion_HasLineOfSightTo(char* a1, float* pos, char* target);  // 1407e7c00
 extern "C" void HitData_ctor_ef7d0(char* self);  // 1407ef7d0
 extern "C" void HitData_ctor_ef9e0(char* self);  // 1407ef9e0
-extern "C" void HitData_InitializeExplosionData(char* a1, TESObjectREFR* a2, char* a3, char* a4, float a5);  // 1407f0240
+extern "C" void HitData_InitializeExplosionData(char* self, TESObjectREFR* a2, char* a3, char* a4, float value);  // 1407f0240
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
@@ -774,14 +774,14 @@ extern "C" float BSRandom_Float(float a, float b);  // 1401d6e40
 extern "C" void* GetSharedRandomGenerator();  // 1401ea850
 extern "C" char PointInFrustum(float* v, void* obj, float w);  // 1402247e0
 extern "C" void NiPoint3_Unitize(float* v);  // 1402b6540
-extern "C" void TESObjectCELL_AddDecal(void* self, void* data, int a3);  // 1402c3980
+extern "C" void TESObjectCELL_AddDecal(void* self, void* data, int force);  // 1402c3980
 extern "C" void BSTempEffectParticle_Spawn_ae870(TESObjectCELL* self, float a2, void* a3, void* dir, void* pos, float a6, int a7, void* a8);  // 1404ae870
 extern "C" char BGSImpactManager_PlayImpactDataSounds(void* self, void* data, void* out);  // 140642610
 extern "C" char* Main_WorldRootCamera();  // 14065c480
 extern "C" void hkpAllRayHitTempCollector_ctor(void* self);  // 1406b9ee0
 extern "C" float GetRandomFloat01();  // 1406c1190
-extern "C" void Explosion_ApplyForces(Explosion* a1);  // 1407e65b0
-extern "C" void quicksort_partition_records64(char* a1, int a2, int a3, unsigned char a4);  // 1407e9810
+extern "C" void Explosion_ApplyForces(Explosion* self);  // 1407e65b0
+extern "C" void quicksort_partition_records64(char* items, int lo, int hi, unsigned char a4);  // 1407e9810
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(void* self, int n);  // 140aa31a0
 extern "C" void hkLifoAllocator_slowBlockFree(void* self, void* p, unsigned int n);  // 140aa3430
 extern "C" void sub_140b3b200();
@@ -890,11 +890,11 @@ __forceinline bool TimeLeft() {
 }
 
 }
-extern "C" NiCollisionObject* bhkNiCollisionObject_Getbhk(char* a1);  // 1403fca90
+extern "C" NiCollisionObject* bhkNiCollisionObject_Getbhk(char* self);  // 1403fca90
 extern "C" float TESHavokUtilities_ScaleGameplayImpulseForce(float x, bhkRefObject* a2, bool a3);  // 1404047c0
-extern "C" char bhkRigidBody_SetMotionType(bhkRefObject* a1, int a2);  // 1410586b0
-extern "C" void bhkRigidBody_SetLinearImpulse(char* a1, char* a2);  // 141058f10
-extern "C" void bhkRigidBody_SetAngularImpulse(char* a1, long long a2);  // 141058fb0
+extern "C" char bhkRigidBody_SetMotionType(bhkRefObject* self, int newState);  // 1410586b0
+extern "C" void bhkRigidBody_SetLinearImpulse(char* self, char* a2);  // 141058f10
+extern "C" void bhkRigidBody_SetAngularImpulse(char* self, long long a2);  // 141058fb0
 extern "C" float DAT_14193f278;
 extern "C" float DAT_141b5bdb0;
 extern "C" float DAT_1420a9c68;
@@ -928,7 +928,7 @@ struct RefGuard_1407e8080 {
 
 }
 extern "C" bool BSSoundHandle_Stop(int* self);  // 140cc96a0
-extern "C" int Actor_GetDamageLocation(char* self, char* p2);  // 1406972a0
+extern "C" int Actor_GetDamageLocation(char* self, char* candidate);  // 1406972a0
 namespace {
 
 struct RefGuard_1407e86d0 {

@@ -41,7 +41,7 @@ static_assert(sizeof(Struct_140382040_typeInfo) == 0x10, "Struct_140382040_typeI
 
 extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
 extern "C" void QuickSortFixedStringArray(void* arr, void* cmp, unsigned int lo, unsigned int hi);  // 140382ff0
-extern "C" unsigned int BSScript_ObjectTypeInfo_CollectVariableNames(void* ti, void* arr, unsigned int arg3);  // 140383310
+extern "C" unsigned int BSScript_ObjectTypeInfo_CollectVariableNames(void* ti, void* arr, unsigned int mode);  // 140383310
 extern "C" void BSTArray_Destroy_83810(void* p);  // 140383810
 extern "C" float ConsoleLog_PrintLine(void* a, void* b, ...);  // 14090f1b0
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
@@ -52,7 +52,7 @@ extern "C" void BSTArrayHeapAllocator_dtor(void* a);  // 140ce0f30
 extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" void* BSFixedString_assign_b11e0(void* self, void* other);  // 140eb11e0
-extern "C" void BSScript_Variable_CastToString(void* var, void* buf, unsigned int size, char a4, unsigned char a5);  // 1414915c0
+extern "C" void BSScript_Variable_CastToString(void* var, void* buf, unsigned int size, char quoteStr, unsigned char nameOnly);  // 1414915c0
 extern "C" void BSScript_Variable_Cleanup(void* var);  // 141491a00
 extern "C" void BSScript_ObjectTypeInfo_dtor(BSScript__ObjectTypeInfo* self);  // 141491e00
 extern "C" unsigned int FindNameIndexCaseInsensitive(void* typeInfo, const void* name);  // 141493090

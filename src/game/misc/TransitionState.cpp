@@ -65,7 +65,7 @@ static_assert(sizeof(Struct_1405590f0_self) == 0x50, "Struct_1405590f0_self layo
 struct NiAVObject;
 struct NiUpdateData;
 extern "C" void NiAVObject_Update(NiAVObject* self, NiUpdateData* arg);
-extern "C" void NiQuaternion_Slerp(void* a1, float a2, void* a3, void* a4);
+extern "C" void NiQuaternion_Slerp(void* self, float a2, void* qFrom, void* qTo);
 // 140ef8b30
 namespace {
 struct NodePtr {

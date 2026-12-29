@@ -191,15 +191,15 @@ __forceinline void DropRef(void** slot /* src: GUESS (high) */) {
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" char vtbl_1417ff478[];
-extern "C" void* NiGeometryData_AllocateVertices(void** self, unsigned n, int a3);  // 140efb480
+extern "C" void* NiGeometryData_AllocateVertices(void** self, unsigned n, int align);  // 140efb480
 extern "C" void* NiGeometryData_AllocateColors(void** self, unsigned n, int a3);  // 140efb560
-extern "C" void* NiGeometryData_AllocateTextures(void** self, unsigned n, int a3);  // 140efb5f0
+extern "C" void* NiGeometryData_AllocateTextures(void** self, unsigned n, int alignment);  // 140efb5f0
 extern "C" long long crt_NiMalloc(long long id);  // 140eac790
 extern "C" void* BSTriShape_Create(int a1, const void* a2, unsigned a3, long long a4, long long a5, long long a6,
                                    long long a7, long long a8, long long a9, long long a10, long long a11, int* a12,
                                    long long a13, long long a14, long long a15);
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" void* BSSkyShaderProperty_ctor(char* a1);  // 141553390
+extern "C" void* BSSkyShaderProperty_ctor(char* self);  // 141553390
 extern "C" NiObjectNET* NiObjectNET_ctor(void** self);  // 140eeb940
 extern "C" unsigned long long BSShaderManager_GetTexture(char* Source, char a2, void** a3, char a4);  // 1414ec0a0
 extern "C" int DAT_1431e0b88;

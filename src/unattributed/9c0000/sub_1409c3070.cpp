@@ -7,7 +7,7 @@
 
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
-extern "C" void BSTArray_RemoveFast_c3010(BSTEventSource* self, int a2, unsigned int a3);  // 1409c3010
+extern "C" void BSTArray_RemoveFast_c3010(BSTEventSource* self, int dstIdx, unsigned int count);  // 1409c3010
 extern "C" void BSTArray_BSTEventSink_BSPathEvent_BSTArrayHeapAllocator_Add(void* self, void* item);  // 1409c2b40
 
 namespace {

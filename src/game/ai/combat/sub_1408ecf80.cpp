@@ -41,9 +41,9 @@ struct Opaque_1408da190_param_2;
 
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(void* handle, void* out);  // 14017ed00
 extern "C" CombatPath* CombatPath_ctor(CombatPath* self, Actor* src);  // 1408d8ba0
-extern "C" void CombatPath_BuildRequest(void* param_1, void* param_2, void* param_3, void* param_4);
+extern "C" void CombatPath_BuildRequest(void* self, void* param_2, void* resolveFlags, void* resolveContext);
 extern "C" CombatPathT* CombatPathUtilities_CreatePath_ecc80(Actor* a1, Actor* a2, float a3, int a4);  // 1408ecc80
-extern "C" char* sub_1408eed80(void* a1, void* a2);
+extern "C" char* sub_1408eed80(void* dst, void* src);
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct Actor;
@@ -51,7 +51,7 @@ struct CombatPath;
 struct CombatPathDesc;
 struct CombatPathT;
 struct MemoryManager;
-extern "C" char* sub_1408eeeb0(void* a1, CombatPathDesc* a2);
+extern "C" char* sub_1408eeeb0(void* self, CombatPathDesc* src);
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0

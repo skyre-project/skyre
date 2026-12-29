@@ -369,19 +369,19 @@ extern "C" void UI_Button3_SetHighlighted(char* self, char flag);  // 1415f2070
 extern "C" char DAT_141b59cc8[];
 // sub_1415fd710: dispatch on request kind; forwards to sub_1415fee40 or per-state vtable calls.
 struct Menu;
-extern "C" void UI_homePage_SetSelectedItem(Menu* m, unsigned a2, int a3, bool a4);  // 1415fee40
+extern "C" void UI_homePage_SetSelectedItem(Menu* m, unsigned index, int selection, bool updateScroll);  // 1415fee40
 extern "C" char vtbl_141b5b570[];
 extern "C" void SendMarketplaceEvent(unsigned code);  // 1415c1c10
 extern "C" void SendMarketplaceEvent_c1cc0(unsigned code, void* a2, void* a3, Opaque_1415c1cc0_extraArg* a4);
-extern "C" void UI_detailsPage_SetItem(void* a1, void* a2);  // 1415cad60
+extern "C" void UI_detailsPage_SetItem(void* self, void* record);  // 1415cad60
 extern "C" unsigned long long UIPageManager_NavigateToPage_ee420(const void** a1, int a2, long long a3, char a4);  // 1415ee420
-extern "C" void UIPageManager_OpenSearchResults(void* a1, unsigned a2, void* p1, void* p2);  // 1415f12d0
-extern "C" void** sub_1415fe5b0(char* a1, __int64 a2);
-extern "C" void** sub_1415fe6d0(char* a1, long long a2);
-extern "C" void sub_1415fe7b0(char* a1);
-extern "C" void UI_homePage_SelectNextList(char* a1);  // 1415fe890
-extern "C" void MultiColumnMenu_ShiftFocusLeft(char* a1);  // 1415febd0
-extern "C" long long I_bottomBar_UpdateLayout(char* a1);  // 1415e4ea0
+extern "C" void UIPageManager_OpenSearchResults(void* a1, unsigned a2, void* firstValue, void* secondValue);  // 1415f12d0
+extern "C" void** sub_1415fe5b0(char* self, __int64 a2);
+extern "C" void** sub_1415fe6d0(char* self, long long a2);
+extern "C" void sub_1415fe7b0(char* self);
+extern "C" void UI_homePage_SelectNextList(char* self);  // 1415fe890
+extern "C" void MultiColumnMenu_ShiftFocusLeft(char* self);  // 1415febd0
+extern "C" long long I_bottomBar_UpdateLayout(char* self);  // 1415e4ea0
 extern "C" char vtbl_141b59790[];
 extern "C" char vtbl_141b59b80[];
 extern "C" char vtbl_141b5a398[];
@@ -391,7 +391,7 @@ extern "C" const float DAT_141b5bf04;
 extern "C" const float DAT_141b5c084;
 extern "C" int DAT_1420db890[4];
 extern "C" int* std_vector_int_Emplace_reallocate_361d0(long long* a1, char* a2, int* a3);  // 1401361d0
-extern "C" char AnimatedFloat_Update(char* p, float a2);  // 1415ed0f0
+extern "C" char AnimatedFloat_Update(char* p, float dt);  // 1415ed0f0
 extern "C" void* vtbl_141b59880[];
 extern "C" int DAT_1420db8a0[4];
 extern "C" float DAT_1420db8b0[4];

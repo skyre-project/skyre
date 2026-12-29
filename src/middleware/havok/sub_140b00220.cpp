@@ -33,17 +33,17 @@ static_assert(sizeof(Struct_140b00220_ent) == 0x8C, "Struct_140b00220_ent layout
 }
 extern "C" char* hkbBehaviorGraph_getNodeClone_ce660(char* a, char* b);  // 140ace660
 extern "C" unsigned long long hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(const void* table, unsigned long long key, unsigned long long defaultVal);  // 140aa6960
-extern "C" char** hkbBehaviorGraph_startEchoOnSubgraph_ce230(hkbBehaviorGraph* self, float f, char* a3);  // 140ace230
+extern "C" char** hkbBehaviorGraph_startEchoOnSubgraph_ce230(hkbBehaviorGraph* self, float f, char* generatorTemplate);  // 140ace230
 
-extern "C" long long sub_140b00220(hkbTransitionEffect* a1, hkbBehaviorGraph* a2, Struct_140b00220_a3* a3) {
+extern "C" long long sub_140b00220(hkbTransitionEffect* a1, hkbBehaviorGraph* a2, Struct_140b00220_a3* generatorTemplate /* src: GUESS (medium) */) {
     long long result = (unsigned char)a1->selfTransitionMode;
     int mode;
     if ((unsigned char)result) {
         mode = (signed char)result;
     } else {
-        char* key = (char*)a3;
-        if (a3->unk42 == 2)
-            key = hkbBehaviorGraph_getNodeClone_ce660((char*)a2, (char*)a3);
+        char* key = (char*)generatorTemplate;
+        if (generatorTemplate->unk42 == 2)
+            key = hkbBehaviorGraph_getNodeClone_ce660((char*)a2, (char*)generatorTemplate);
         int idx = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(a2->activeNodeTemplateToIndexMap.unk00, (unsigned long long)key, 0);
         char* base = *(char**)a2->activeNodes;
         Struct_140b00220_ent* ent = (Struct_140b00220_ent*)&((Struct_140acbb50_unk00_el*)base)[(long long)idx];
@@ -61,5 +61,5 @@ extern "C" long long sub_140b00220(hkbTransitionEffect* a1, hkbBehaviorGraph* a2
             return result;
         f = ((float (*)(hkbTransitionEffect*))(*(const hkbTransitionEffect_vtbl**)a1)->getToGeneratorBlendInTime)(a1);
     }
-    return (long long)hkbBehaviorGraph_startEchoOnSubgraph_ce230(a2, f, (char*)a3);
+    return (long long)hkbBehaviorGraph_startEchoOnSubgraph_ce230(a2, f, (char*)generatorTemplate);
 }

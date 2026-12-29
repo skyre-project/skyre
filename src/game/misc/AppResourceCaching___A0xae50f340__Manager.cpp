@@ -47,7 +47,7 @@ extern "C" void BSResource_EntryDB_Clear_3c7e0(char* a);  // 14063c7e0
 extern "C" void BSResource_ClearEntryArray_3c720(char* a);  // 14063c720
 extern "C" __declspec(dllimport) int toupper(int c);
 extern "C" unsigned int BSResource_QPathSeparator();  // 140ed79c0
-extern "C" __int64 AppResourceCaching_Manager_AddOp(AppResourceCaching___A0xae50f340__Manager* a1, char* a2, void* a3, unsigned int a4);  // 14063d100
+extern "C" __int64 AppResourceCaching_Manager_AddOp(AppResourceCaching___A0xae50f340__Manager* self, char* path, void* drive, unsigned int a4);  // 14063d100
 
 // sub_14063cd20  name: AppResourceCaching::`anonymous namespace'::Manager::`scalar deleting destructor'  // src: LE_MAP (by vtable slot, confidence: high: slot 0x0 of BSTEventSink<BSResource::NameFoundEvent>; the LE vtable of the class has the same number of slots and this function there; 1 of 1 other sourced functions in this slot have the name)
 AppResourceCaching___A0xae50f340__Manager* AppResourceCaching___A0xae50f340__Manager::Destruct_14063cd20(char releaseMemory /* src: GUESS (medium) (bit 0 gates the final delete) */) {

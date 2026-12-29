@@ -694,7 +694,7 @@ extern "C" void bhkWorldObject_UpdateCFilter(void* self);  // 141047ba0
 extern "C" void bhkWorld_LockForWrite(char* a);  // 14104fce0
 extern "C" void bhkWorld_UnlockForWrite(char* a);  // 14104fd00
 extern "C" char** hkaPose_accessUnsyncedPoseModelSpace(void* pose);  // 140aa0110
-extern "C" float bhkRigidBody_GetInverseMass(void* a1);  // 140b4f4b0
+extern "C" float bhkRigidBody_GetInverseMass(void* self);  // 140b4f4b0
 extern "C" char* hkaDetectRagdollPenetration_detectPenetration(void* self, char* outFlag, void* pose, void* a4);  // 1410c5620
 extern "C" float DAT_141829400;
 extern "C" __m128 DAT_141865ba0;

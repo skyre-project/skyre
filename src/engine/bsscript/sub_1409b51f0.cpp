@@ -53,9 +53,9 @@ extern "C" int DAT_14369ac98;
 extern "C" char DAT_1420bc9fc[];
 
 extern "C" void BSRecursiveLock_Lock(unsigned* lock, unsigned spins);  // 1401b4d80
-extern "C" char BSScatterTable_Insert_b64f0(char* a1, unsigned* a2, volatile long** a3);  // 1409b64f0
+extern "C" char BSScatterTable_Insert_b64f0(char* map, unsigned* key, volatile long** valuePtr);  // 1409b64f0
 extern "C" char BSTScatterTable_Insert_b68a0(char* a1, int* a2, volatile long** a3, void* a4);  // 1409b68a0
-extern "C" void ClearSharedEntryArray(char* a1);  // 1409b7100
+extern "C" void ClearSharedEntryArray(char* arr);  // 1409b7100
 extern "C" unsigned char BSTHashMap_Lookup_b7790(char* self, int* key, volatile long** out);  // 1409b7790
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250: MemoryManager::GetThreadScrapHeap
 extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 140eb1040

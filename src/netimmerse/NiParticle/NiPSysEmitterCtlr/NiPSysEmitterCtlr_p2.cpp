@@ -43,10 +43,10 @@ struct NiStream;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void* NiObject_ctor(void** self);  // 140edcbc0
 extern "C" void* NiStream_GetObjectFromLinkID(NiStream* s);  // 140ee5390
-extern "C" void NiFloatData_ReplaceAnim(char* a1, void* a2, int a3, int a4);  // 140f60d00
-extern "C" NiFloatInterpolator* NiFloatInterpolator_ctor_615f0(void* a1, void* a2);  // 140f615f0
-extern "C" void NiBoolData_ReplaceAnim(char* a1, void* a2, int a3, int a4);  // 140f75200
-extern "C" NiBoolInterpolator* NiBoolInterpolator_ctor_75a80(void* self, void* a2);  // 140f75a80
+extern "C" void NiFloatData_ReplaceAnim(char* self, void* pkKeys, int uiNumKeys, int eType);  // 140f60d00
+extern "C" NiFloatInterpolator* NiFloatInterpolator_ctor_615f0(void* self, void* pkFloatData);  // 140f615f0
+extern "C" void NiBoolData_ReplaceAnim(char* self, void* buf, int count, int typeIdx);  // 140f75200
+extern "C" NiBoolInterpolator* NiBoolInterpolator_ctor_75a80(void* self, void* boolData);  // 140f75a80
 extern "C" void NiPSysModifierCtlr_LinkObject(void* self, NiStream* s);  // 140fa09e0
 extern "C" __declspec(dllimport) int rand(void);
 extern "C" char vtbl_14181fa18[];

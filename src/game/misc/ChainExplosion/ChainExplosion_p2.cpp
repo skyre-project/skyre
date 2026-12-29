@@ -37,7 +37,7 @@ extern "C" char DAT_1417e16e8[];
 extern "C" char DAT_1420aaf28[];
 extern "C" void BSTEventSource_BeamProjectileImpactEvent_UnregisterSink(void* a, BSTEventSink* b);  // 14064ced0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(void* handle, void* out);  // 1402676c0
-extern "C" unsigned int* BSPointerHandleManager_GetHandle(void* param_1, TESObjectREFR* param_2);  // 14017e4b0
+extern "C" unsigned int* BSPointerHandleManager_GetHandle(void* outHandle, TESObjectREFR* ref);  // 14017e4b0
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
 namespace {
 struct RelGuard {

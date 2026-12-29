@@ -6,8 +6,8 @@ namespace {
 }
 struct GVClass_141a386c8;
 
-extern "C" GVClass_141a386c8* GASImeProto_delete(GVClass_141a386c8* self, char a2);  // 140dd1b50
+extern "C" GVClass_141a386c8* GASImeProto_delete(GVClass_141a386c8* self, char flags);  // 140dd1b50
 
-extern "C" GVClass_141a386c8* sub_140dd19f4(char* self /* src: GUESS (high) */, char a2 /* src: GUESS (high) (passed through unchanged in dl) */) {
-    return GASImeProto_delete(reinterpret_cast<GVClass_141a386c8*>(self - 0x68), a2);
+extern "C" GVClass_141a386c8* sub_140dd19f4(char* self /* src: GUESS (high) */, char flags /* src: GUESS (high) (passed through unchanged in dl) */) {
+    return GASImeProto_delete(reinterpret_cast<GVClass_141a386c8*>(self - 0x68), flags);
 }

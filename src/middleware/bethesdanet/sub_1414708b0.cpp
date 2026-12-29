@@ -24,10 +24,10 @@ struct DelGuard {
 };
 }
 
-extern "C" void* sub_1414708b0(Struct_1414708b0_a1* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, void* a3, unsigned long long a4) {
+extern "C" void* sub_1414708b0(Struct_1414708b0_a1* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     DelGuard g;
     void* key = self->unk08;
-    void** functional = (void**)bnet_std_Functional_ctor_70020(&g, &key, a3, a4);
+    void** functional = (void**)bnet_std_Functional_ctor_70020(&g, &key, buffer, room);
     out[0] = functional[0];
     out[1] = functional[1];
     functional[0] = 0;

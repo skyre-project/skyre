@@ -37,9 +37,9 @@ struct Struct_1404916f0_link {
 };
 static_assert(sizeof(Struct_1404916f0_link) == 0x10, "Struct_1404916f0_link layout");
 }
-extern "C" void ExtraDataList_SetForcedTarget(char* a1, int* a2);  // 1401722f0
+extern "C" void ExtraDataList_SetForcedTarget(char* self, int* ahRef);  // 1401722f0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
-extern "C" char* BGSProcedureBase_ParameterArray_GetParam(char* a1, unsigned int a2, Struct_14044bcd0* a3);  // 14045c380
+extern "C" char* BGSProcedureBase_ParameterArray_GetParam(char* self, unsigned int index, Struct_14044bcd0* a3);  // 14045c380
 extern "C" void BGSProcessContext_SetNodeFailed(char* a);  // 140496600
 extern "C" void AIProcess_SetMiddleHigh_AlwaysHit(char* a, char* b);  // 140727d10
 extern "C" unsigned int DAT_1421a4280[];
@@ -47,9 +47,9 @@ extern "C" __int64 BGSVisitProceduresInitActorLocation_SetInitialLocation(void* 
 typedef uint64_t u64;
 extern "C" void* BGSProcedureTreeExecStateFactory_QInstance(void);  // 14045adc0
 extern "C" u64 BSTScatterTable_Lookup_5d070(char* self, u64* keyPtr);  // 14045d070
-extern "C" long long BGSProcedureTravelExecState_Init(void* a1, BGSAIWorldLocationRefRadius* a2);  // 1404884f0
-extern "C" void BGSProcedureTravelExecState_Process(long long a1, long long* a2, unsigned char a3);  // 140488530
-extern "C" void BGSProcedureUseWeapon_ProcessHigh(void* a1, long long* a2);  // 140491990
+extern "C" long long BGSProcedureTravelExecState_Init(void* self, BGSAIWorldLocationRefRadius* apDestination);  // 1404884f0
+extern "C" void BGSProcedureTravelExecState_Process(long long self, long long* arContext, unsigned char abRideHorse);  // 140488530
+extern "C" void BGSProcedureUseWeapon_ProcessHigh(void* self, long long* procedureContext);  // 140491990
 extern "C" u64 DAT_1431ec978;
 extern "C" char DAT_1418d2420[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c

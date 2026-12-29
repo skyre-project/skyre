@@ -11,7 +11,7 @@ struct Struct_BSGraphics__State_cameraDataCache_data_el {
     unsigned char unk00[0x290];  // 00
 };
 }
-extern "C" void BSGraphics_State_UpdateCameraState(void* a1, const char* a2, const void* a3, unsigned int a4);  // 14101e7f0
+extern "C" void BSGraphics_State_UpdateCameraState(void* self, const char* a2, const void* a3, unsigned int a4);  // 14101e7f0
 extern "C" char DAT_1420d0520[];
 
 // sub_14101c660  name: BSGraphics::State::SetCameraData  // src: COMMONLIB (CommonLibSSE-po3)

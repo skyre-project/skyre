@@ -57,7 +57,7 @@ static_assert(sizeof(Struct_140f24f30_hitFlag) == 0x8, "Struct_140f24f30_hitFlag
 
 extern "C" void NiCollisionData_CreateWorldVertices(void* rcx);  // 140f23900
 extern "C" void NiCollisionData_UpdateWorldVertices(void* rcx);  // 140f23910
-extern "C" long long NiCollisionData_FindCollisionProcessing(NiCollisionData* a1, NiCollisionContactRecord* a2, unsigned int a3, unsigned int a4);  // 140f23b90: NiCollisionData::FindCollisionProcessing
+extern "C" long long NiCollisionData_FindCollisionProcessing(NiCollisionData* self, NiCollisionContactRecord* kIntr, unsigned int ePropagationMode1, unsigned int ePropagationMode2);  // 140f23b90: NiCollisionData::FindCollisionProcessing
 extern "C" bool NiCollisionData_GetWorldTriangle(void* rcx, unsigned short edx, void* r8, void* r9, void* stack0);  // 140f241c0
 extern "C" char NiBoundingVolume_FindTriIntersect(float f, const NiBoundingVolume* a2, const NiPoint3* a3, const NiPoint3* a4, const NiPoint3* a5, const NiPoint3* a6, const NiPoint3* a7, void* a8, NiPoint3* a9, char a10, NiPoint3* a11, NiPoint3* a12);
 

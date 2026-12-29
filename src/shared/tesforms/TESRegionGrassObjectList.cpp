@@ -11,7 +11,7 @@
 #include "types/Struct_1402545b0.h"
 #include "global_names.h"  // global names
 extern "C" char vtbl_14180a0b8[];
-extern "C" void* BSSimpleList_TESRegionGrassObject_dtor(void* a1);  // 140254e90
+extern "C" void* BSSimpleList_TESRegionGrassObject_dtor(void* self);  // 140254e90
 extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c
 namespace {
 struct ListNode {

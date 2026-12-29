@@ -63,37 +63,37 @@ static __forceinline void StoreStringNode(unsigned char* a3, char* node) {
         GASStringNode_ReleaseNode(node);
 }
 
-extern "C" void sub_140cf4ee0(GFxMovieRoot* a1, GFxValue* a2, GASValue* a3) {
+extern "C" void sub_140cf4ee0(GFxMovieRoot* root /* src: GUESS (medium) */, GFxValue* a2, GASValue* scratch /* src: GUESS (medium) */) {
     unsigned flags = a2->Type;
     switch (flags & 0x8f) {
     case 0:
-        GASValue_DropRefs(a3);
-        *(unsigned char*)a3 = 0;
+        GASValue_DropRefs(scratch);
+        *(unsigned char*)scratch = 0;
         break;
     case 1:
-        GASValue_DropRefs(a3);
-        *(unsigned char*)a3 = 1;
+        GASValue_DropRefs(scratch);
+        *(unsigned char*)scratch = 1;
         break;
     case 2: {
         unsigned char b = ((char*)a2)[0x10];
-        GASValue_DropRefs(a3);
-        *(unsigned char*)a3 = 2;
-        ((unsigned char*)a3)[8] = b;
+        GASValue_DropRefs(scratch);
+        *(unsigned char*)scratch = 2;
+        ((unsigned char*)scratch)[8] = b;
         break;
     }
     case 3: {
         double d = (*(double*)&a2->Value);
-        if (*(unsigned char*)a3 >= 5)
-            GASValue_DropRefs(a3);
-        *(double*)&a3->unk08 = d;
-        *(unsigned char*)a3 = 3;
+        if (*(unsigned char*)scratch >= 5)
+            GASValue_DropRefs(scratch);
+        *(double*)&scratch->unk08 = d;
+        *(unsigned char*)scratch = 3;
         break;
     }
     case 4: {
         Struct_140cf4ee0_v10* v10 = (Struct_140cf4ee0_v10*)(*(char**)&a2->Value);
         if ((unsigned char)(flags >> 6) & 1) {
             ++v10->unk10;
-            StoreStringNode((unsigned char*)a3, (char*)v10);
+            StoreStringNode((unsigned char*)scratch, (char*)v10);
             break;
         }
         unsigned char wide = 0;
@@ -143,16 +143,16 @@ extern "C" void sub_140cf4ee0(GFxMovieRoot* a1, GFxValue* a2, GASValue* a3) {
             if ((unsigned char)(a2->Type >> 6) & 1)
                 s2 = *(const char**)s2;
             mbstowcs_s_a997e(&conv, wbuf, n, s2, 0xFFFFFFFFFFFFFFFFull);
-            Struct_140cf4ee0_node* node = (Struct_140cf4ee0_node*)GASStringManager_CreateStringNode_0a300(StrMgr((char*)a1), wbuf);
+            Struct_140cf4ee0_node* node = (Struct_140cf4ee0_node*)GASStringManager_CreateStringNode_0a300(StrMgr((char*)root), wbuf);
             ++node->unk10;
-            StoreStringNode((unsigned char*)a3, (char*)node);
+            StoreStringNode((unsigned char*)scratch, (char*)node);
             MemoryManager_Free_0bac0(wbuf);
         } else {
             if ((unsigned char)(a2->Type >> 6) & 1)
                 src = *(char**)src;
-            Struct_140cf4ee0_node* node = (Struct_140cf4ee0_node*)GASStringManager_CreateStringNode_09c80(StrMgr((char*)a1), src);
+            Struct_140cf4ee0_node* node = (Struct_140cf4ee0_node*)GASStringManager_CreateStringNode_09c80(StrMgr((char*)root), src);
             ++node->unk10;
-            StoreStringNode((unsigned char*)a3, (char*)node);
+            StoreStringNode((unsigned char*)scratch, (char*)node);
         }
         break;
     }
@@ -162,9 +162,9 @@ extern "C" void sub_140cf4ee0(GFxMovieRoot* a1, GFxValue* a2, GASValue* a3) {
         if ((unsigned char)(flags >> 6) & 1)
             node = (Struct_140cf4ee0_node*)*(char**)(p - 8);
         else
-            node = (Struct_140cf4ee0_node*)GASStringManager_CreateStringNode_0a300(StrMgr((char*)a1), (const wchar_t*)p);
+            node = (Struct_140cf4ee0_node*)GASStringManager_CreateStringNode_0a300(StrMgr((char*)root), (const wchar_t*)p);
         ++node->unk10;
-        StoreStringNode((unsigned char*)a3, (char*)node);
+        StoreStringNode((unsigned char*)scratch, (char*)node);
         break;
     }
     case 6:
@@ -173,11 +173,11 @@ extern "C" void sub_140cf4ee0(GFxMovieRoot* a1, GFxValue* a2, GASValue* a3) {
         char* obj = p - 0x20;
         if (!p)
             obj = 0;
-        GASValue_SetAsObject(a3, obj);
+        GASValue_SetAsObject(scratch, obj);
         break;
     }
     case 8:
-        GASValue_SetAsCharacterHandle(a3, (*(void**)&a2->Value));
+        GASValue_SetAsCharacterHandle(scratch, (*(void**)&a2->Value));
         break;
     default:
         break;

@@ -10,7 +10,7 @@ extern "C" void hkbClipGenerator_deactivateInternal(char* a);  // 140aeb5b0
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
 extern "C" void hkReferencedObject_AddReference(char* obj);  // 140aa26b0
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
-extern "C" void hkaAnimationControl_setAnimationBinding(char* a1, char* a2);  // 140bfd590
+extern "C" void hkaAnimationControl_setAnimationBinding(char* self, char* binding);  // 140bfd590
 extern "C" char DAT_1420bce08[];
 extern "C" char* DAT_14325bb90;
 

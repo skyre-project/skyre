@@ -4,7 +4,7 @@
 
 // Opaque_14173ba80_self: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14173ba80_self;
-extern "C" long long std_Tree_clear_13b70(void* a1);  // 140113b70
+extern "C" long long std_Tree_clear_13b70(void* root);  // 140113b70
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" void* DAT_14369ad38;
 

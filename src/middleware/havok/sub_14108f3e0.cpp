@@ -36,14 +36,15 @@ extern "C" void SwapTransformBytes(void* p);  // 14108fe70
 extern "C" char DAT_141867590[];
 extern "C" float DAT_141b5be80;
 
-extern "C" void sub_14108f3e0(hkLimitedHingeConstraintCinfo* a1, BSStream* a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_14108f3e0(hkLimitedHingeConstraintCinfo* a1, BSStream* stream /* src: GUESS (medium) */) {
     Struct_14108f3e0_rdi* rdi;
-    BSStream* rsi = a2;
+    BSStream* rsi = stream;
     int v17;
     int r;
     NiBinaryStream* obj;
 
-    hkConstraintCinfo_LoadBinary(a1, (NiStream*)a2);
+    hkConstraintCinfo_LoadBinary(a1, (NiStream*)stream);
     // retail loads a1->+8 AFTER sub_141091110 (which creates/sets it); reading it first used a stale/null pointer
     rdi = (Struct_14108f3e0_rdi*)a1->unk08;
 
@@ -75,13 +76,13 @@ extern "C" void sub_14108f3e0(hkLimitedHingeConstraintCinfo* a1, BSStream* a2) {
     }
 
     if (rsi->header.version > 0x1d) {
-        void* v13 = hkConstraintCinfo_LoadMotor(a1, (NiStream*)a2);
-        hkpLimitedHingeConstraintData_setMotor(rdi, v13);
-        if (v13) {
+        void* motor = hkConstraintCinfo_LoadMotor(a1, (NiStream*)stream);
+        hkpLimitedHingeConstraintData_setMotor(rdi, motor);
+        if (motor) {
             obj = rsi->iStr;
             v17 = 1;
             *(int*)&obj->_absoluteCurrentPos += (((int (*)(void*, void*, int, int*, int))obj->_readFn))(obj, (char*)&rdi->unkC2, 1, &v17, 1);
-            hkReferencedObject_RemoveReference((RefObj*)v13);
+            hkReferencedObject_RemoveReference((RefObj*)motor);
         }
     }
 

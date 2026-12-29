@@ -66,7 +66,7 @@ struct RefRel {
     }
 };
 }
-extern "C" void CombatMagicCasterRestore_CheckTotalMagnitude(char* a1, CombatController* a2, float a3);  // 1408354c0
+extern "C" void CombatMagicCasterRestore_CheckTotalMagnitude(char* self, CombatController* controller, float magnitude);  // 1408354c0
 extern "C" float DAT_1417f4248;
 struct VObj;
 extern "C" void CombatObject_SaveGame();  // 140854f80
@@ -126,7 +126,7 @@ struct Struct_1408354c0_ptr2 {
 };
 static_assert(sizeof(Struct_1408354c0_ptr2) == 0xCC, "Struct_1408354c0_ptr2 layout");
 }
-extern "C" void* BSTPointerHashMap_FindOrInsert(void* a1, CombatBlackboardKey* a2, void* a3);  // 14084a5b0
+extern "C" void* BSTPointerHashMap_FindOrInsert(void* self, CombatBlackboardKey* key, void* valp);  // 14084a5b0
 extern "C" float CombatAIFormulas_CalcRestoreRestrictTime(int a1);  // 1408f2700
 namespace {
 

@@ -124,7 +124,7 @@ struct Variant;
 extern "C" void ScrapHeap_Deallocate(void* heap, u64 p);  // 140cdfc60
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" void BSScript_Variable_Cleanup(Variant* v) throw(...);  // 141491a00
-extern "C" void* BSScript_ObjectBindPolicy_GetSingleBoundInfo(char* a1, void* out, u64 a2, void* a3) throw(...);  // 141488570
+extern "C" void* BSScript_ObjectBindPolicy_GetSingleBoundInfo(char* self, void* out, u64 key, void* a3) throw(...);  // 141488570
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" void Variant_assign_const_Variant(void* dst, void* src);  // 14148d120
 extern "C" void ReleaseRefCountedArray_8d2d0(void* obj);  // 14148d2d0
@@ -235,7 +235,7 @@ static __forceinline void InitProps(Prop* p, unsigned n) {
 }
 typedef uint64_t u64;
 extern "C" unsigned long long* BSFixedString_write(void* self, const char* str);  // 140eb1120
-extern "C" unsigned char BSTScrapHashMap_Find_8d460(void* a1, void* a2, void* a3);  // 14148d460
+extern "C" unsigned char BSTScrapHashMap_Find_8d460(void* self, void* keyPtr, void* out);  // 14148d460
 // 14148d460
 namespace {
 
@@ -484,7 +484,7 @@ struct TempRef {
 };
 
 }
-extern "C" int Stream_WriteU16(void* a1, unsigned short len);  // 1409bb300
+extern "C" int Stream_WriteU16(void* self, unsigned short len);  // 1409bb300
 struct BSScript__ObjectBindPolicy;
 struct TESActorBaseData;
 struct TESForm;
@@ -499,7 +499,7 @@ static_assert(sizeof(Struct_1409bc600_found) == 0x38, "Struct_1409bc600_found la
 struct ScrapArray_1409bc600;
 extern "C" TESForm* TESActorBaseData_QBaseTemplateForm(TESActorBaseData* a);  // 1401dcb20
 extern "C" bool TESActorBaseData_GetTemplateUseFlag(TESActorBaseData* a, int b);  // 1401dcaf0
-extern "C" unsigned int sub_141488420(BSScript__ObjectBindPolicy* a1, void* a2, void* a3);
+extern "C" unsigned int sub_141488420(BSScript__ObjectBindPolicy* self, void* a2, void* scrap);
 // 141488da0
 namespace {
 struct Pair_1409bc600 {

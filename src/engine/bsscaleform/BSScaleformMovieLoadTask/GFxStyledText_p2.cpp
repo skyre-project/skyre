@@ -161,11 +161,11 @@ static_assert(sizeof(Struct_140e3ea10_para) == 0x28, "Struct_140e3ea10_para layo
 }
 typedef uint64_t u64;
 extern "C" char DAT_143275ae0[];
-extern "C" void** GString_ctor_fc6f0(void** a1, void* a2);  // 140cfc6f0
+extern "C" void** GString_ctor_fc6f0(void** out, void* src);  // 140cfc6f0
 extern "C" char* GStringBuffer_ctor_fcaa0(char* a, char* b);  // 140cfcaa0
 extern "C" void sub_140cfd1d0(char* a);
-extern "C" void* GStringBuffer_AppendChar(unsigned long long* a1, unsigned int a2);  // 140cfdcb0
-extern "C" void Scaleform_StringBuffer_AppendString(long long* p1, const void* p2, unsigned long long p3);  // 140cfdf30
+extern "C" void* GStringBuffer_AppendChar(unsigned long long* self, unsigned int ch);  // 140cfdcb0
+extern "C" void Scaleform_StringBuffer_AppendString(long long* buffer, const void* src, unsigned long long p3);  // 140cfdf30
 extern "C" unsigned long long GString_GetLength(unsigned long long* p);  // 140cfeb40
 extern "C" void GRefCountNTSImpl_Release(void* self);  // 140cf3270
 extern "C" void GFxTextFormat_dtor(void* self);  // 140d403b0
@@ -180,10 +180,10 @@ extern "C" void GMsgFormat_FinishFormatD(char* f);  // 140d71e70
 extern "C" char GMsgFormat_NextFormatter(char* f);  // 140d72dd0
 extern "C" void GMsgFormat_Parse(char* f, const char* s);  // 140d73800
 extern "C" char* GFxTextFormat_GetFontList(char* self);  // 140dfebb0
-extern "C" uint32_t* GFxTextParagraphFormat_GetTabStops(void* a1, uint32_t* a2);  // 140dff010
-extern "C" bool GFxTextFormat_IsHTMLFontTagSame(void* a1, void* a2);  // 140dffa50
+extern "C" uint32_t* GFxTextParagraphFormat_GetTabStops(void* self, uint32_t* outValue);  // 140dff010
+extern "C" bool GFxTextFormat_IsHTMLFontTagSame(void* recA, void* recB);  // 140dffa50
 extern "C" char GMsgFormat_FormatD1_GStringLH(char* self, unsigned int* a2);  // 140e37ca0
-extern "C" char GMsgFormat_FormatD1_bool(char* a1, char* a2);  // 140e37d90
+extern "C" char GMsgFormat_FormatD1_bool(char* self, char* a2);  // 140e37d90
 extern "C" long long* GFxTextParagraph_StyledTextRun_Set(long long* out, long long a, long long b, long long c, void* d);  // 140e45020
 // 140e45020
 namespace {
@@ -405,7 +405,7 @@ struct Struct_140e426f0_prevEntry {
 };
 static_assert(sizeof(Struct_140e426f0_prevEntry) == 0x40, "Struct_140e426f0_prevEntry layout");
 }
-extern "C" StyledTextContextRecord* GFxStyledText_GetAllocator(void* p1);  // 140e3e8f0
+extern "C" StyledTextContextRecord* GFxStyledText_GetAllocator(void* self);  // 140e3e8f0
 extern "C" void GArrayDataBase_ResizeNoConstruct(void* v, void* a, unsigned long long n);  // 140e44f80
 extern "C" long long AppendNode_3c060(GFxStyledText* a, char* b);  // 140e3c060
 extern "C" long long Scaleform_Render_Text_Paragraph_ctor(void* a, void* b, StyledTextContextRecord* c);  // 140e3b390

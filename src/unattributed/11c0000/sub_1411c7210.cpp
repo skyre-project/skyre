@@ -59,10 +59,10 @@ extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void*** obj, unsigned int n, unsigned int a);  // 140ce09f0
 extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0
-extern "C" char* BSScrapArray_ctor_c4740(char* a1, unsigned int a2, unsigned int a3);  // 1411c4740
-extern "C" unsigned char BuildPathNodeArray(Struct_1411c69d0* a1, void* a2);
+extern "C" char* BSScrapArray_ctor_c4740(char* self, unsigned int capacity, unsigned int count);  // 1411c4740
+extern "C" unsigned char BuildPathNodeArray(Struct_1411c69d0* path, void* outArr);
 extern "C" void QuickSortIndicesByFloatKey(void* arr, void* cmp, unsigned int lo, unsigned int hi);  // 1411c16e0
-extern "C" void CombatNavmeshSearch_c5ef0(void* a1, void* e1, void* e2);  // 1411c5ef0
+extern "C" void CombatNavmeshSearch_c5ef0(void* ctx, void* e1, void* e2);  // 1411c5ef0
 
 extern "C" void* vtbl_1417e1408;
 extern "C" void* vtbl_1417efb40;

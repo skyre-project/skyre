@@ -155,7 +155,7 @@ __forceinline void ReleaseRef(TESObjectREFR* r) {
 struct BGSSaveGameBuffer;
 extern "C" unsigned long long BGSSaveGameBuffer_SaveFormID_39b00(BGSSaveGameBuffer*, const TESForm*, int);  // 140639b00
 extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer*, const void*, unsigned int, int, int);  // 140639f00
-extern "C" void AITimeStamp_SaveGame(void* a1, BGSSaveGameBuffer* a2);  // 140736f90
+extern "C" void AITimeStamp_SaveGame(void* self, BGSSaveGameBuffer* buf);  // 140736f90
 // 140ce3510
 namespace {
 

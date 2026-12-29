@@ -23,9 +23,9 @@ struct RefObj;
 
 extern "C" long RefCountImpl_AddRef(void* self);  // 140cf31e0
 extern "C" void RefCountImpl_Release(void* p);  // 140cf3250
-extern "C" void GArrayDataBase_Reserve_eb120(void* a1, void* a2, long long a3);  // 140deb120
-extern "C" void GArrayData_Resize(void* a1, unsigned long long a2);  // 140e5f8c0
-extern "C" void BSTArray_Resize_5fe30(void* a1, void* a2, unsigned long long a3);  // 140e5fe30
+extern "C" void GArrayDataBase_Reserve_eb120(void* self, void* pheapAddr, long long newCapacity);  // 140deb120
+extern "C" void GArrayData_Resize(void* self, unsigned long long newCapacity);  // 140e5f8c0
+extern "C" void BSTArray_Resize_5fe30(void* array, void* a2, unsigned long long newSize);  // 140e5fe30
 
 extern "C" char vtbl_1418ef390[];
 extern "C" char vtbl_141a3b318[];

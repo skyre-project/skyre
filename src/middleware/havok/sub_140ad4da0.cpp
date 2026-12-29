@@ -61,17 +61,17 @@ extern "C" unsigned int DAT_14325a844;
 
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(Lifo* self, int n0);  // 140aa31a0
 extern "C" void hkLifoAllocator_slowBlockFree(Lifo* self, void* p, int n);  // 140aa3430
-extern "C" void hkbFootIkDriver_computeGroundNormalByRaycasts(Struct_140ad4da0* a1, void* a2, int a3, void* a4, void* a5, void* a6, __m128* a7);  // 140ad5030
+extern "C" void hkbFootIkDriver_computeGroundNormalByRaycasts(Struct_140ad4da0* self, void* a2, int numLegs, void* a4, void* hipPosition, void* pelvisTransform, __m128* groundNormalOut);  // 140ad5030
 extern "C" void sub_140ad5ac0(void* a1, void* a2, void* a3, __m128* a4);
-extern "C" bool hkCharacter_FitPlaneToPoints(void* a1, void* a2, int a3, void* a4, __m128* a5);  // 140ad6220
+extern "C" bool hkCharacter_FitPlaneToPoints(void* character, void* points, int count, void* refNormal, __m128* outNormal);  // 140ad6220
 
 struct Opaque_140ad4da0_a4;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" void sub_140ad4da0(Struct_140ad4da0* a1, void* a2, Struct_140ad4da0_a3* a3, Opaque_140ad4da0_a4* a4, __m128* a5) {
-    intptr_t count = a1->unk18;
+extern "C" void sub_140ad4da0(Struct_140ad4da0* character /* src: GUESS (medium) */, void* a2, Struct_140ad4da0_a3* hipPosition /* src: GUESS (medium) */, Opaque_140ad4da0_a4* a4, __m128* a5) {
+    intptr_t count = character->unk18;
     char* v10 = ((Struct_140ad4da0_x40*)(((Struct_140ad4da0_x50*)(*(char**)(*(char**)a2 + 0x50)))->unk40))->unk88;
 
     if ((int)count == 2) {
-        Struct_140ad4da0_p* p = (Struct_140ad4da0_p*)a1->unk10;
+        Struct_140ad4da0_p* p = (Struct_140ad4da0_p*)character->unk10;
         __m128 sum = _mm_add_ps(*(__m128*)&p->unk40, *(__m128*)&p->unk10);
         __m128 sq = _mm_mul_ps(sum, sum);
         __m128 y = _mm_shuffle_ps(sq, sq, 0x55);
@@ -88,7 +88,7 @@ extern "C" void sub_140ad4da0(Struct_140ad4da0* a1, void* a2, Struct_140ad4da0_a
         __m128 invLen = _mm_mul_ss(_mm_mul_ss(half, rsqrt), _mm_sub_ss(three, t0));
         __m128 masked = _mm_andnot_ps(cmp, invLen);
         *a5 = _mm_mul_ps(_mm_shuffle_ps(masked, masked, 0x00), sum);
-        sub_140ad5ac0(a1, a2, a3, a5);
+        sub_140ad5ac0(character, a2, hipPosition, a5);
         return;
     }
 
@@ -109,7 +109,7 @@ extern "C" void sub_140ad4da0(Struct_140ad4da0* a1, void* a2, Struct_140ad4da0_a
         intptr_t off = 0;
         __m128* dst = buf;
         do {
-            char* base = (char*)a1->unk10;
+            char* base = (char*)character->unk10;
             ++dst;
             off += 0x30;
             dst[-1] = *(__m128*)(base + off - 0x30);
@@ -118,11 +118,11 @@ extern "C" void sub_140ad4da0(Struct_140ad4da0* a1, void* a2, Struct_140ad4da0_a
     }
 
     if (v10[0x42] != 0) {
-        hkbFootIkDriver_computeGroundNormalByRaycasts(a1, buf, count, a2, a3, a4, a5);
-    } else if (hkCharacter_FitPlaneToPoints(a1, buf, count, a4, a5)) {
-        sub_140ad5ac0(a1, a2, a3, a5);
+        hkbFootIkDriver_computeGroundNormalByRaycasts(character, buf, count, a2, hipPosition, a4, a5);
+    } else if (hkCharacter_FitPlaneToPoints(character, buf, count, a4, a5)) {
+        sub_140ad5ac0(character, a2, hipPosition, a5);
     } else {
-        __m128 q = *(__m128*)&a3->unk10;
+        __m128 q = *(__m128*)&hipPosition->unk10;
         __m128 qw = _mm_shuffle_ps(q, q, 0xFF);
         __m128 v = *(__m128*)&((Struct_140ad4da0_x40*)(((Struct_140ad4da0_x50*)(*(char**)(*(char**)a2 + 0x50)))->unk40))->unk30[0];
         __m128 prod = _mm_mul_ps(q, v);

@@ -23,7 +23,7 @@ struct SharedPair {
 };
 }
 
-extern "C" long long sub_1412d92e0(void** a1, void* a2, void* a3) {
+extern "C" long long sub_1412d92e0(void** a1, void* pathParts /* src: GUESS (medium) */, void* contentType /* src: GUESS (medium) */) {
     void* obj = g_bnet_ModDetails_dtor_pItem(0x23040);
     Struct_1412d92e0_c* c = (Struct_1412d92e0_c*)a1[1];
     SharedPair v;
@@ -36,5 +36,5 @@ extern "C" long long sub_1412d92e0(void** a1, void* a2, void* a3) {
     void* f = a1[0];
     v.c = c;
     v.p = f;
-    return bnet_Mods_MediaUploadRequest_ctor_64560(obj, &v, a2, a3);
+    return bnet_Mods_MediaUploadRequest_ctor_64560(obj, &v, pathParts, contentType);
 }

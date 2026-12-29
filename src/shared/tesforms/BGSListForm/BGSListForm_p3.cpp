@@ -24,7 +24,7 @@ struct Struct_140320650_self {
 };
 static_assert(sizeof(Struct_140320650_self) == 0x48, "Struct_140320650_self layout");
 }
-extern "C" void sub_140286180(void* self, int a2, unsigned int a3);
+extern "C" void sub_140286180(void* self, int dstIdx, unsigned int removeCount);
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 namespace {
 struct IdArray {

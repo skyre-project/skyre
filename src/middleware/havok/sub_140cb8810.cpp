@@ -6,8 +6,8 @@ extern "C" void hkaMatrix_float_subtract(void* a, void* b);  // 140cb88b0
 struct Opaque_140cb8810_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_140cb8810_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_140cb8810_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" void* sub_140cb8810(Opaque_140cb8810_a1* a1, Opaque_140cb8810_a2* out /* src: GUESS (low) */, Opaque_140cb8810_a3* a3) {
+extern "C" void* sub_140cb8810(Opaque_140cb8810_a1* a1, Opaque_140cb8810_a2* out /* src: GUESS (low) */, Opaque_140cb8810_a3* other /* src: GUESS (medium) */) {
     hkaMatrix_float_ctor_b8400(out, a1);
-    hkaMatrix_float_subtract(out, a3);
+    hkaMatrix_float_subtract(out, other);
     return out;
 }

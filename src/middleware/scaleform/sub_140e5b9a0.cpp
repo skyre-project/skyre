@@ -119,8 +119,8 @@ struct RefObj;
 
 extern "C" long RefCountImpl_AddRef(char* self);  // 140cf31e0
 extern "C" void RefCountImpl_Release(RefObj* p);  // 140cf3250
-extern "C" long long GHashSet_Add_e6a70(long long* a1, long long a2, unsigned long long** a3, unsigned long long a4);  // 140de6a70
-extern "C" void GArrayDataBase_GPtr_FuncTreeItem_ResizeNoConstruct(void* a1, void* a2, unsigned long long a3);  // 140deb630
+extern "C" long long GHashSet_Add_e6a70(long long* table, long long a2, unsigned long long** entry, unsigned long long hash);  // 140de6a70
+extern "C" void GArrayDataBase_GPtr_FuncTreeItem_ResizeNoConstruct(void* self, void* pheapAddr, unsigned long long newSize);  // 140deb630
 
 extern "C" void sub_140e5b9a0(Struct_140e5b9a0_a1* a1, Struct_140e5b9a0_a2* a2) {
     uint64_t count = a2->unk20;

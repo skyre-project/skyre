@@ -97,7 +97,7 @@ struct Struct_140473620_actorData {
 static_assert(sizeof(Struct_140473620_actorData) == 0x18, "Struct_140473620_actorData layout");
 }
 extern "C" int DAT_14323042c;
-extern "C" void BGSProcedureGuardExecState_ProcessHigh(void* a1, void** a2);  // 140473620
+extern "C" void BGSProcedureGuardExecState_ProcessHigh(void* self, void** context);  // 140473620
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
 extern "C" unsigned BGSListForm_GetItemIndex(char* self, char* e);  // 140320140
 namespace {
@@ -115,26 +115,26 @@ struct RefRel {
 extern "C" char DAT_14219e55c[];
 extern "C" char DAT_143275610[];
 extern "C" PlayerCharacter* DAT_143230778;
-extern "C" long long BGSProcedureBase_ParameterArray_GetParam(char* a1, unsigned a2, long long a3);  // 14045c380
+extern "C" long long BGSProcedureBase_ParameterArray_GetParam(char* self, unsigned index, long long a3);  // 14045c380
 extern "C" unsigned int PackageTarget_GetTargType(char* a);  // 1404a5b10
-extern "C" TESForm* PackageTarget_GetTargObject(char* a1);  // 1404a5b20
-extern "C" unsigned int PackageTarget_GetTargObjectType(char* a1);  // 1404a5b40
-extern "C" unsigned long long PackageTarget_GetTargLinkedRefKeyword(char* a1);  // 1404a5bb0
+extern "C" TESForm* PackageTarget_GetTargObject(char* self);  // 1404a5b20
+extern "C" unsigned int PackageTarget_GetTargObjectType(char* self);  // 1404a5b40
+extern "C" unsigned long long PackageTarget_GetTargLinkedRefKeyword(char* self);  // 1404a5bb0
 extern "C" long long TESObjectREFR_GetLinkedRef(char* a, unsigned long long b);  // 140302050
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
 extern "C" unsigned* ExtraDataList_GetContainerReferenceHandle(void* a, unsigned* out);  // 140164c80
-extern "C" unsigned* CreateRefHandle(unsigned* param_1, char* param_2);  // 14017e640
+extern "C" unsigned* CreateRefHandle(unsigned* outHandle, char* refr);  // 14017e640
 extern "C" void ExtraDataList_AddGuard(char* list, void* a, int b, bool c);  // 1401717c0
 extern "C" long long* GuardUtils_FindActorToWarn_ctor(long long* self, Actor* a, long long b, long long c, long long d, float e, float* f, long long g);  // 1404473d0
 extern "C" char* sub_140704c30(char* a);
 extern "C" void BSReadWriteLock_LockForRead(void* lock);  // 140ce3250
 extern "C" char* AIProcess_QKnowledgeArray(char* a);  // 140704c50
-extern "C" unsigned GuardUtils_FindActorToWarn_call(void* a1, unsigned a2, void* a3);  // 140447490
+extern "C" unsigned GuardUtils_FindActorToWarn_call(void* self, unsigned a2, void* entry);  // 140447490
 extern "C" void BSReadWriteLock_UnlockForRead(void* p);  // 140ce3510
 extern "C" unsigned char AIProcess_GetMiddleHigh_HostileGuard(char* a);  // 140725b60
-extern "C" bool GuardUtils_FindActorToWarn_CheckSuspicions(void* a1, char* a2);  // 140447660
+extern "C" bool GuardUtils_FindActorToWarn_CheckSuspicions(void* self, char* candidate);  // 140447660
 extern "C" void AIProcess_SetMiddleHigh_HostileGuard(char* a, char b);  // 140725b80
-extern "C" unsigned* BSPointerHandleManager_GetHandle(unsigned* a1, TESObjectREFR* a2);  // 14017e4b0
+extern "C" unsigned* BSPointerHandleManager_GetHandle(unsigned* outHandle, TESObjectREFR* ref);  // 14017e4b0
 extern "C" void Actor_StopMoving(Actor* self, float p2);  // 1406a6050
 extern "C" bool Actor_RequestRotate_a5bf0(Actor* self, float* v, float t);  // 1406a5bf0
 namespace {
@@ -159,7 +159,7 @@ struct Struct_140473540_tlsSlot {
 };
 static_assert(sizeof(Struct_140473540_tlsSlot) == 0x2A10, "Struct_140473540_tlsSlot layout");
 }
-extern "C" unsigned long long BSTScatterTable_InsertOrAssign_5c9f0(Struct_14045c9f0* param_1, clib::BSFixedString* param_2, long long* param_3);
+extern "C" unsigned long long BSTScatterTable_InsertOrAssign_5c9f0(Struct_14045c9f0* self, clib::BSFixedString* key, long long* value);
 extern "C" void* ProcedureFactory_GetSingleton(void);  // 14045d250
 struct BSStringPool__Entry;
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90

@@ -96,10 +96,10 @@ struct RayFilter {
 
 extern "C" bool BSNavmesh_GetEdgeVertices_df7f0(char* self, unsigned short tri, unsigned c, V3_1411df7f0* out1, V3_1411df7f0* out2);
 extern "C" unsigned char BSNavmesh_GetMatchingEdge_e0100(char* d, char* o);  // 1411e0100
-extern "C" long long BSNavmesh_ComputeTriangleZForLocation(BSNavmesh* p1, unsigned short p2, float* p3, float* p4);  // 1411e3a50
-extern "C" int CombatNavmeshSearchT_TestTriangleEdgeCrossing(long long param_1, unsigned short param_2, int param_3, void* param_4, void* param_5, void* param_6, char* param_7, char* param_8);  // 1411e52c0
+extern "C" long long BSNavmesh_ComputeTriangleZForLocation(BSNavmesh* self, unsigned short triIndex, float* query, float* outHeight);  // 1411e3a50
+extern "C" int CombatNavmeshSearchT_TestTriangleEdgeCrossing(long long self, unsigned short param_2, int skipEdge, void* param_4, void* param_5, void* param_6, char* outFlag0, char* outFlag1);  // 1411e52c0
 extern "C" bool BSNavmeshMath_LineSegmentToLine2DIntersection_fb290(float* a1, float* a2, float* a3, float* a4, float* a5);  // 1411fb290
-extern "C" bool sub_14120de60(char* a1, char* a2, unsigned long long a3);
+extern "C" bool sub_14120de60(char* cache, char* keyIn, unsigned long long key);
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_14120c1d0(RayInput* input /* src: GUESS (medium) */, void* ctx /* src: GUESS (high) */, RayFilter* filter /* src: GUESS (medium) */, NavResult* result /* src: GUESS (medium) */) {

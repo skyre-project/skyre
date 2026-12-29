@@ -41,18 +41,18 @@ static_assert(sizeof(Struct_140a87520_a1) == 0x70, "Struct_140a87520_a1 layout")
 
 extern "C" void DestroyStringRange(long long* first, long long* last);  // 14010ea70
 extern "C" __declspec(noreturn) void std_vector_Xlength_0ef10();
-extern "C" long long Json_Value_at_7d920(long long a1, int a2);  // 140a7d920
-extern "C" void std_vector_std_string_Reallocate(long long* a1, unsigned long long a2);  // 140a7f5f0
-extern "C" unsigned int Json_Value_size(void* a1);  // 140a8ef90
-extern "C" void Json_StyledWriter_writeValue(char* a1, char* a2);  // 140a94cc0
+extern "C" long long Json_Value_at_7d920(long long a1, int index);  // 140a7d920
+extern "C" void std_vector_std_string_Reallocate(long long* self, unsigned long long a2);  // 140a7f5f0
+extern "C" unsigned int Json_Value_size(void* self);  // 140a8ef90
+extern "C" void Json_StyledWriter_writeValue(char* self, char* a2);  // 140a94cc0
 
-extern "C" bool sub_140a87520(Struct_140a87520_a1* a1, long long a2) {
+extern "C" bool sub_140a87520(Struct_140a87520_a1* self /* src: GUESS (medium) */, long long a2) {
     int size = Json_Value_size((void*)a2);
     intptr_t count = size;
-    bool isMultiLine = (size * 3 >= a1->unk60);
+    bool isMultiLine = (size * 3 >= self->unk60);
 
-    DestroyStringRange((long long*)a1->unk08, (long long*)a1->unk10);
-    a1->unk10 = a1->unk08;
+    DestroyStringRange((long long*)self->unk08, (long long*)self->unk10);
+    self->unk10 = self->unk08;
 
     int index = 0;
     for (int i = 0; i < size; ++i) {
@@ -67,14 +67,14 @@ extern "C" bool sub_140a87520(Struct_140a87520_a1* a1, long long a2) {
     }
 
     if (!isMultiLine) {
-        intptr_t cap = ((char*)a1->unk18 - (char*)a1->unk08) >> 5;
+        intptr_t cap = ((char*)self->unk18 - (char*)self->unk08) >> 5;
         if ((uintptr_t)count > (uintptr_t)cap) {
             if ((uintptr_t)count > 0x7FFFFFFFFFFFFFFULL)
                 std_vector_Xlength_0ef10();
-            std_vector_std_string_Reallocate((long long*)&a1->unk08, count);
+            std_vector_std_string_Reallocate((long long*)&self->unk08, count);
         }
 
-        a1->addChildValues_ = 1;
+        self->addChildValues_ = 1;
         int lineLength = (int)count * 2 + 2;
 
         if (count > 0) {
@@ -89,16 +89,16 @@ extern "C" bool sub_140a87520(Struct_140a87520_a1* a1, long long a2) {
                     isMultiLine = true;
                 }
                 long long child2 = Json_Value_at_7d920(a2, index);
-                Json_StyledWriter_writeValue((char*)a1, (char*)child2);
+                Json_StyledWriter_writeValue((char*)self, (char*)child2);
                 ++index;
-                lineLength += *(int*)((char*)a1->unk08 + offset + 0x10);
+                lineLength += *(int*)((char*)self->unk08 + offset + 0x10);
                 offset += 0x20;
                 --rem;
             } while (rem != 0);
         }
 
-        a1->addChildValues_ = 0;
-        if (isMultiLine || lineLength >= a1->unk60)
+        self->addChildValues_ = 0;
+        if (isMultiLine || lineLength >= self->unk60)
             return true;
     }
 

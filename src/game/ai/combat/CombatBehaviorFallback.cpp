@@ -87,13 +87,13 @@ extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* 
 extern "C" bool CombatController_CheckStraightPath(CombatController* self, float* pos, float f2, float r);  // 1405631b0
 extern "C" bool Actor_IsPointInViewCone(char* self, float* p, float a3);  // 1406a3290
 extern "C" float NiPoint3_Normalize_c2d40(float* v);  // 1406c2d40
-extern "C" bool CombatNavmeshSearchT_IsTargetBehindDirection(float* a1, float* a2);  // 14086a870
+extern "C" bool CombatNavmeshSearchT_IsTargetBehindDirection(float* self, float* target);  // 14086a870
 extern "C" void CombatBehaviorThread_Ascend(char* a);  // 140872fa0
 extern "C" void CombatBehaviorThread_SetStatus(char* a, char* b);  // 1408732d0
-extern "C" volatile long** BSTSmartPointer_CombatPath_Set(volatile long** a1, volatile long* a2);  // 140887e20
+extern "C" volatile long** BSTSmartPointer_CombatPath_Set(volatile long** slot, volatile long* newObj);  // 140887e20
 extern "C" void CombatPath_Start(long long* p);  // 1408d9000
 extern "C" float CombatPath_CalculateSpeed_d9bb0(Actor* a1, int a2, int a3);  // 1408d9bb0
-extern "C" void* CombatPathUtilities_CreateStraightPath(void* a1, int* a2, float a3, int a4);  // 1408ed500
+extern "C" void* CombatPathUtilities_CreateStraightPath(void* self, int* pos, float a3, int mode);  // 1408ed500
 extern "C" float CombatAIFormulas_CalcFallbackDistance(char* self);  // 1408f1e30
 // 1408f1e30
 namespace {
@@ -210,16 +210,16 @@ extern "C" float DAT_1420a1d38;
 extern "C" float DAT_1420a1d68;
 extern "C" float DAT_1420a1d80;
 extern "C" float CombatUtilities_CalculateAnticipatedDistanceSquared(char* a1, char* a2, float t);  // 14086a530
-extern "C" bool CombatUtilities_IsActorMovingToward(float* a1, float* a2);  // 14086a950
+extern "C" bool CombatUtilities_IsActorMovingToward(float* self, float* a2);  // 14086a950
 extern "C" bool CombatUtilities_CheckMovementAngle(float* a1, float* a2, float* a3, float a4);  // 14086b740
 extern "C" bool CombatBehavior_CheckTargetChanged();  // 14086d700
 extern "C" void CombatPath_Update(char* s);  // 1408d8da0
 // 1408d8da0
 struct Actor;
-extern "C" long long CombatPath_GetPathDestination(void* a1, void* a2);  // 1408d9290
+extern "C" long long CombatPath_GetPathDestination(void* self, void* a2);  // 1408d9290
 extern "C" float CombatAIFormulas_CalcFallbackWaitTime(Actor* self);  // 1408f1e90
-extern "C" void BSPathingLocation_ctor_b65c0(void* a1);  // 1411b65c0
-extern "C" void BSPathingLocation_dtor_b6ab0(void* a1);  // 1411b6ab0
+extern "C" void BSPathingLocation_ctor_b65c0(void* self);  // 1411b65c0
+extern "C" void BSPathingLocation_dtor_b6ab0(void* self);  // 1411b6ab0
 // 1411b6ab0
 namespace {
 

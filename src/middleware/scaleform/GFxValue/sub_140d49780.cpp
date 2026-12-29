@@ -65,7 +65,7 @@ extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" long long GASValue_ToObject(char* node, long long* ctx);  // 140d0e3b0
 extern "C" char* GASStringManager_CreateStringNode_09c80(char* a, long long b);  // 140d09c80
-extern "C" unsigned char GASEnvironment_GetVariable(char* o, char** pp, char* out, void* a4, void* a5, void* a6, unsigned int a7);  // 140d27e80
+extern "C" unsigned char GASEnvironment_GetVariable(char* o, char** pp, char* out, void* pwithStack, void* ppnewTarget, void* powner, unsigned int excludeFlags);  // 140d27e80
 
 extern "C" unsigned int sub_140d49780(GFxMovieRoot* self, long long ppathToVar) {
     GFxSprite* obj = self->pLevel0Movie;

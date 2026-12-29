@@ -14,12 +14,12 @@ extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 extern "C" char* bnet_Messages_Message_Message_Move(char* a1, char* a2);  // 14137c780
 extern "C" void bnet_Messages_Message_dtor(char* a1) noexcept;  // 14137d220
 
-extern "C" bool bnet_Logger_IsMuted(unsigned int a1, int a2);  // 14128c360
-extern "C" bool bnet_Logger_GoesToReport(int a1, unsigned int a2);  // 14128c1a0
+extern "C" bool bnet_Logger_IsMuted(unsigned int a1, int level);  // 14128c360
+extern "C" bool bnet_Logger_GoesToReport(int level, unsigned int a2);  // 14128c1a0
 extern "C" void BSTArray_Resize_7c050(void* a1, size_t a2, void* a3);  // 14137c050
-extern "C" void std_vector_Reallocate_7e790(void* a1, size_t a2);  // 14137e790
+extern "C" void std_vector_Reallocate_7e790(void* list, size_t capacity);  // 14137e790
 extern "C" __declspec(noreturn) void std_vector_Xlen_7e9a0();
-extern "C" void std_vector_Emplace_reallocate_7be50(void* a1, void* a2, void* a3);  // 14137be50
+extern "C" void std_vector_Emplace_reallocate_7be50(void* list, void* position, void* entry);  // 14137be50
 extern "C" void* bnet_Messages_Message_InitMembers(void* a1);  // 14137cbe0
 
 namespace {

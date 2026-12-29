@@ -123,7 +123,7 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memory
 extern "C" BSParabolicCullingProcess* BSParabolicCullingProcess_ctor(void* p, void* a2);  // 1415868e0
 extern "C" char* BSPortalGraphEntry_ctor(void* p);  // 140fd92c0
 extern "C" NiCamera* NiCamera_ctor(void* p);  // 140eef9a0
-extern "C" void sub_141586c90(BSParabolicCullingProcess* self, char* cam, float p3, char flag);
+extern "C" void sub_141586c90(BSParabolicCullingProcess* self, char* cam, float radius, char flag);
 extern "C" void BSLight_AddAffectedGeometry(BSLight* geom);  // 141577100
 extern "C" void BSLight_RemoveStaleGeometry(BSLight* geom);  // 141577170
 extern "C" void BSTArray_NiPointer_NiAVObject_Add(void* arr, void* v);  // 140222820

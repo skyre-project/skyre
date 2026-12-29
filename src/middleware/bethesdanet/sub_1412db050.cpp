@@ -23,16 +23,16 @@ struct Holder {
     }
 };
 
-extern "C" Proxy* sub_1412db050(Proxy* self /* src: GUESS (medium) */, void* a2, void** a3) {
+extern "C" Proxy* sub_1412db050(Proxy* self /* src: GUESS (medium) */, void* a2, void** callback /* src: GUESS (low) */) {
     long long queueStorage;
     bnet_AsyncOperationProxy_AsyncOperationProxy_Failed(self, a2);
     Holder h;
-    *(void**)((char*)*a3 + 0x90) = a2;
-    *(void**)((char*)*a3 + 0x78) = ((Struct_1412db050_a1*)self)->unk08;
-    h.ptr = *a3;
-    h.fn = (void (*)(void*))a3[1];
-    *a3 = 0;
-    a3[1] = 0;
+    *(void**)((char*)*callback + 0x90) = a2;
+    *(void**)((char*)*callback + 0x78) = ((Struct_1412db050_a1*)self)->unk08;
+    h.ptr = *callback;
+    h.fn = (void (*)(void*))callback[1];
+    *callback = 0;
+    callback[1] = 0;
     long long callbackQueue = (long long)bnet_GetCallbackQueue(&queueStorage);
     bnet_JobQueueSet_Push_dd9e0((char**)callbackQueue, (long long*)&h);
     return self;

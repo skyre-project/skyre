@@ -25,7 +25,7 @@ extern "C" void hkStringPtr_dtor(unsigned long long* p, void* rdx_unused, __int6
 extern "C" void hkMemUtil_MemMove(char* a, char* b, int size);  // 140aaaa10
 
 }  // namespace
-extern "C" void sub_140cc7210(ArrData* a1, void*** a2, int a3, int a4, unsigned long long* a5, int a6) {
+extern "C" void sub_140cc7210(ArrData* a1, void*** alloc /* src: GUESS (medium) */, int a3, int a4, unsigned long long* a5, int a6) {
     int oldSize = a1->size;
     int cap = a1->capAndFlags & 0x3FFFFFFF;
     intptr_t remCount = a4;
@@ -39,7 +39,7 @@ extern "C" void sub_140cc7210(ArrData* a1, void*** a2, int a3, int a4, unsigned 
             int doubled = cap * 2;
             newCap = (newSize < doubled) ? doubled : newSize;
         }
-        hkArrayUtil_reserve(a2, a1, newCap, 0x10);
+        hkArrayUtil_reserve(alloc, a1, newCap, 0x10);
     }
 
     intptr_t i = (int)remCount - 1;

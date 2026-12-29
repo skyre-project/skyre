@@ -51,35 +51,35 @@ __forceinline long long mm_free(void* p, unsigned int sz) {
 }
 }
 
-extern "C" long long sub_140c765a0(Struct_140c765a0_a1* a1) {
-    int n = a1->unk70 - 1;
+extern "C" long long sub_140c765a0(Struct_140c765a0_a1* blob /* src: GUESS (low) */) {
+    int n = blob->unk70 - 1;
     if (n >= 0) {
-        char* e = (char*)((Struct_140c765a0_unk68_el*)a1->unk68)[n].unk00;
+        char* e = (char*)((Struct_140c765a0_unk68_el*)blob->unk68)[n].unk00;
         do {
             hkRelocationInfo_dtor(e);
             e -= 0x48;
             --n;
         } while (n >= 0);
     }
-    int cap = a1->unk74;
-    a1->unk70 = 0;
+    int cap = blob->unk74;
+    blob->unk70 = 0;
     if (cap >= 0)
-        mm_free(a1->unk68, 0x48u * ((unsigned int)cap & 0x3FFFFFFFu));
-    a1->unk68 = 0;
-    a1->unk74 = 0x80000000;
-    hkCachedHashMap_dtor_b55b0((char*)&a1->unk50);
-    hkPlatformObjectWriter_dtor_ba110((char*)&a1->unk30);
-    int c2 = a1->unk24;
-    a1->unk20 = 0;
+        mm_free(blob->unk68, 0x48u * ((unsigned int)cap & 0x3FFFFFFFu));
+    blob->unk68 = 0;
+    blob->unk74 = 0x80000000;
+    hkCachedHashMap_dtor_b55b0((char*)&blob->unk50);
+    hkPlatformObjectWriter_dtor_ba110((char*)&blob->unk30);
+    int c2 = blob->unk24;
+    blob->unk20 = 0;
     if (c2 >= 0)
-        mm_free(a1->unk18, 8u * ((unsigned int)c2 & 0x3FFFFFFFu));
-    a1->unk18 = 0;
-    a1->unk24 = 0x80000000;
-    long long result = (unsigned int)a1->unk14;
-    a1->unk10 = 0;
+        mm_free(blob->unk18, 8u * ((unsigned int)c2 & 0x3FFFFFFFu));
+    blob->unk18 = 0;
+    blob->unk24 = 0x80000000;
+    long long result = (unsigned int)blob->unk14;
+    blob->unk10 = 0;
     if ((int)result >= 0)
-        result = mm_free(a1->unk08, 0x30u * ((unsigned int)result & 0x3FFFFFFFu));
-    a1->unk08 = 0;
-    a1->unk14 = 0x80000000;
+        result = mm_free(blob->unk08, 0x30u * ((unsigned int)result & 0x3FFFFFFFu));
+    blob->unk08 = 0;
+    blob->unk14 = 0x80000000;
     return result;
 }

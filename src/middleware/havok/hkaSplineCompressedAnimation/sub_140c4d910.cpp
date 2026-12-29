@@ -15,7 +15,7 @@ const int kWidth[4] = {1, 2, 0, 0};
 const int kStep[8] = {0, 1, 1, 2, 1, 2, 2, 3};
 }
 
-extern "C" void sub_140c4d910(float** a1, unsigned char a2, float a3, float a4, unsigned char a5, int a6,
+extern "C" void sub_140c4d910(float** a1, unsigned char time /* src: GUESS (medium) */, float frameDuration /* src: GUESS (medium) */, float a4, unsigned char a5, int a6,
                               unsigned int* a7, float* a8) {
     float buf[8] = {0, 0, 0, 0, 0, 0, 0, 0};
     int degree = 0;
@@ -24,7 +24,7 @@ extern "C" void sub_140c4d910(float** a1, unsigned char a2, float a3, float a4, 
     unsigned int flags = a5;
 
     if (flags & 0xF0) {
-        v9 = hkaSplineCompressedAnimation_readKnots(a1, &n, &degree, a2, a3, buf);
+        v9 = hkaSplineCompressedAnimation_readKnots(a1, &n, &degree, time, frameDuration, buf);
     }
 
     float* p = (float*)(((unsigned long long)*a1 + 3) & ~3ULL);

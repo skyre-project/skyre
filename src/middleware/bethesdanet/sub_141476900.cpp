@@ -16,9 +16,9 @@ static_assert(sizeof(Struct_141476900_a2) == 0x48, "Struct_141476900_a2 layout")
 }
 
 extern "C" void FixedString_resize_68070(unsigned long long* p, unsigned long long n);  // 141268070
-extern "C" void FixedString_Append_7d9d0(unsigned long long* a1, const char* a2, unsigned long long a3);  // 14137d9d0
-extern "C" long long FixedString_FixedString_Format_76ce0(long long a1, const char* a2, ...);  // 141476ce0
-extern "C" unsigned long long FixedString_resize_76d10(unsigned long long* a1, unsigned long long a2);  // 141476d10
+extern "C" void FixedString_Append_7d9d0(unsigned long long* self, const char* text, unsigned long long length);  // 14137d9d0
+extern "C" long long FixedString_FixedString_Format_76ce0(long long self, const char* format, ...);  // 141476ce0
+extern "C" unsigned long long FixedString_resize_76d10(unsigned long long* self, unsigned long long length);  // 141476d10
 
 extern "C" __declspec(dllimport) int _gmtime64_s(void* tm, const long long* time);
 extern "C" __declspec(dllimport) size_t strftime(char* strDest, size_t maxsize, const char* format, const void* timeptr);

@@ -125,8 +125,8 @@ __forceinline unsigned long long SatMulAdd8(unsigned long long n, unsigned long 
     return r;
 }
 }
-extern "C" void NiControllerSequence_SetState(char* p1, int p2);  // 140f5b6e0
-extern "C" void BSAnimNoteListener_Update(char* a1, char* a2);  // 140f6a620
+extern "C" void NiControllerSequence_SetState(char* self, int newState);  // 140f5b6e0
+extern "C" void BSAnimNoteListener_Update(char* self, char* a2);  // 140f6a620
 namespace {
 const unsigned kSentinelBits = 0xff7fffff;  // -FLT_MAX "unset"
 

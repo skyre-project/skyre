@@ -90,11 +90,11 @@ extern "C" uint32_t DAT_14325a8e0;
 extern "C" char str_141a98908[];
 extern "C" char DAT_1419c09c0[];
 
-extern "C" void InitWorkSliceDescriptors(void* a1, int a2, void* a3, void* a4, int a5, void* a6);  // 14115bb40
-extern "C" hkJobQueue__DynamicData* hkJobQueue_lockQueue(void* a1);  // 140bf9f60
-extern "C" long long hkJobQueue_addJobQueueLocked(void* a1, void* a2, void* a3, int a4);  // 140bf9770
+extern "C" void InitWorkSliceDescriptors(void* a1, int a2, void* a3, void* a4, int requested, void* a6);  // 14115bb40
+extern "C" hkJobQueue__DynamicData* hkJobQueue_lockQueue(void* queue);  // 140bf9f60
+extern "C" long long hkJobQueue_addJobQueueLocked(void* self, void* data, void* job, int priority);  // 140bf9770
 extern "C" void hkJobQueue_unlockQueue();  // 140bf9f80
-extern "C" unsigned int hkJobQueue_finishJobAndGetNextJob(void* lpCriticalSection, unsigned char* a2, void* a3, int a4);  // 140bf9980
+extern "C" unsigned int hkJobQueue_finishJobAndGetNextJob(void* lpCriticalSection, unsigned char* oldJob, void* jobOut, int waitStatus);  // 140bf9980
 
 namespace {
 struct KdTreeJob {
@@ -131,7 +131,7 @@ struct KdTreeJob {
 };
 }  // namespace
 
-extern "C" unsigned int sub_1411274f0(hkJobQueue* a1, Struct_1411274f0_a2* a2) {
+extern "C" unsigned int sub_1411274f0(hkJobQueue* lpCriticalSection /* src: GUESS (medium) */, Struct_1411274f0_a2* a2) {
     Struct_1411274f0_tls* tls = (Struct_1411274f0_tls*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_1411274f0_cur* cur = (Struct_1411274f0_cur*)tls->unk08;
     if ((uint64_t)cur < tls->unk18) {
@@ -171,14 +171,14 @@ extern "C" unsigned int sub_1411274f0(hkJobQueue* a1, Struct_1411274f0_a2* a2) {
         jobs[0].f88 = 1;
 
         InitWorkSliceDescriptors(v70, v60, (void*)v30, (void*)v10, count, jobs);
-        hkJobQueue__DynamicData* tok = hkJobQueue_lockQueue(a1);
+        hkJobQueue__DynamicData* tok = hkJobQueue_lockQueue(lpCriticalSection);
         for (int i = 0; i < count; ++i) {
-            hkJobQueue_addJobQueueLocked(a1, tok, &jobs[i], 0);
+            hkJobQueue_addJobQueueLocked(lpCriticalSection, tok, &jobs[i], 0);
         }
-        ((void (*)(void*, void*))hkJobQueue_unlockQueue)(a1, tok);  // retail: mov rdx,r14; mov rcx,rsi (LeaveCriticalSection)
+        ((void (*)(void*, void*))hkJobQueue_unlockQueue)(lpCriticalSection, tok);  // retail: mov rdx,r14; mov rcx,rsi (LeaveCriticalSection)
     }
 
-    unsigned int res = hkJobQueue_finishJobAndGetNextJob(a1, (unsigned char*)a2, a2, 0);
+    unsigned int res = hkJobQueue_finishJobAndGetNextJob(lpCriticalSection, (unsigned char*)a2, a2, 0);
 
     Struct_1411274f0_tls2* tls2 = (Struct_1411274f0_tls2*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_1411274f0_cur2* cur2 = (Struct_1411274f0_cur2*)tls2->unk08;

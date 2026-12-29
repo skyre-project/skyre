@@ -18,7 +18,7 @@ struct Table {
 };
 }  // namespace
 
-extern "C" Entry* BSTScatterTable_GetFreeEntry_b7770(Table* a1, Entry* a2);  // 1412b7770
+extern "C" Entry* BSTScatterTable_GetFreeEntry_b7770(Table* table, Entry* entries);  // 1412b7770
 extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned long long key);  // 140ce2570
 extern "C" __declspec(dllimport) int* _errno();
 extern "C" __declspec(dllimport) void _invalid_parameter_noinfo();

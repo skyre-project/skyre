@@ -49,8 +49,8 @@ extern "C" int BSStream_WriteUInt32(void* self, unsigned int v);  // 1409b0ce0
 extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
 extern "C" void BSFixedString_Release(void* self);  // 140eb1100
 extern "C" void* BSFixedString_assign_b11e0(void* self, void* other);  // 140eb11e0
-extern "C" int BSStorage_Write_unsigned_int64(void* self, unsigned long long a2);  // 141491d90
-extern "C" bool BSScript_Internal_WritableStringTable_WriteStringCI(void* a1, void* a2, void* a3);  // 1414ab680
+extern "C" int BSStorage_Write_unsigned_int64(void* self, unsigned long long value);  // 141491d90
+extern "C" bool BSScript_Internal_WritableStringTable_WriteStringCI(void* self, void* a2, void* source);  // 1414ab680
 
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 

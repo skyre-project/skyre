@@ -8,7 +8,7 @@
 struct Map;
 extern "C" long long hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(void* m, unsigned long long key, int flag);  // 140aa6960
 extern "C" long long hkTrackerLayoutCalculator_createLayout(long long self, unsigned long long key);  // 140ac26a0
-extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* p2, unsigned long long key, unsigned long long val);  // 140aa6a60
+extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* alloc, unsigned long long key, unsigned long long val);  // 140aa6a60
 extern "C" char DAT_1420bce08[];
 
 extern "C" hkTrackerTypeLayout* sub_140ac2720(hkTrackerLayoutCalculator* a1, hkTrackerTypeTreeNode* type /* name src: FO4_PDB */) {

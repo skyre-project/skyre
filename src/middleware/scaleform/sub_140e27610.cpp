@@ -20,8 +20,8 @@ static_assert(sizeof(Struct_140e27610_unk68) == 0x28, "Struct_140e27610_unk68 la
 extern "C" float* GMatrix2D_Prepend(float* a, const float* b);  // 140d039e0
 extern "C" void GRenderer_Cxform_Concatenate(float* a, const float* b);  // 140d6e3e0
 extern "C" int GFxCharacter_GetActiveBlendMode(void* p);  // 140d33620
-extern "C" void GMatrix2D_EncloseTransform(float* a1, float* a2, float* a3);  // 140d035f0
-extern "C" void GFxShapeBase_Display_271e0(GFxShapeBase* a1, void* a2, bool a3, char* a4);  // 140e271e0
+extern "C" void GMatrix2D_EncloseTransform(float* self, float* result, float* rect);  // 140d035f0
+extern "C" void GFxShapeBase_Display_271e0(GFxShapeBase* self, void* params, bool edgeAADisabled, char* inst);  // 140e271e0
 
 namespace {
 #pragma pack(push, 4)

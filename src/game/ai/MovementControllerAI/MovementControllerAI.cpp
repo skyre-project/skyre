@@ -681,15 +681,15 @@ struct IAllocatorFunctor_141214580;
 struct ScrapArray;
 }
 extern "C" unsigned char BSTArrayBase_SetAllocSize(unsigned* minp, void*** alloc, unsigned cur, unsigned req, int extra);  // 140ce0c10
-extern "C" int MovementControllerAI_Activate_160e0(void** a1);  // 1412160e0
-extern "C" int MovementControllerAI_Activate_16100(void** a1);  // 141216100
+extern "C" int MovementControllerAI_Activate_160e0(void** arAgentOrArbiter);  // 1412160e0
+extern "C" int MovementControllerAI_Activate_16100(void** tagged_ptr);  // 141216100
 extern "C" unsigned int sub_1412167a0(char* a);
 extern "C" unsigned int sub_1412167b0(char* a);
 extern "C" unsigned int ReturnArgument_16ea0(unsigned int a);  // 141216ea0
 extern "C" int MovementControllerAI_KillArbiter(uintptr_t* a1);  // 141216eb0
 extern "C" unsigned int sub_141217010(char* a);
-extern "C" unsigned char MovementControllerAI_BuildDescriptionDeltas(MovementControllerAI* a1, uintptr_t a2, ScrapArray* arr1, ScrapArray* arr2, ScrapArray* arr3, ScrapArray* arr4, ScrapArray* arr5, ScrapArray* arr6, ScrapArray* arr7, ScrapArray* arr8);  // 1412158a0
-extern "C" void sub_141216450(MovementControllerAI* a1, unsigned int (*fn)(unsigned int), void* ctx, ScrapArray* arr2);
+extern "C" unsigned char MovementControllerAI_BuildDescriptionDeltas(MovementControllerAI* self, uintptr_t a2, ScrapArray* arr1, ScrapArray* arr2, ScrapArray* arr3, ScrapArray* arr4, ScrapArray* arr5, ScrapArray* arr6, ScrapArray* arr7, ScrapArray* arr8);  // 1412158a0
+extern "C" void sub_141216450(MovementControllerAI* self, unsigned int (*fn)(unsigned int), void* ctx, ScrapArray* arr2);
 extern "C" void BSTArrayBase_AppendArray(ScrapArray* src, ScrapArray* dst);  // 1412162e0
 // 1412162e0
 namespace {

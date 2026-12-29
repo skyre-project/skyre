@@ -23,7 +23,7 @@ extern "C" void sub_1417a58e0(void);
 struct Opaque_140915fe0_itemCrafted;
 extern "C" void* ItemCrafted_GetEventSource(void* a);
 extern "C" void* EventSource_RegisterSink(BSTEventSource* a, Opaque_140915fe0_itemCrafted* b);
-extern "C" __int64 ListenerSet_Remove_26df0(__int64 a1, __int64 a2);
+extern "C" __int64 ListenerSet_Remove_26df0(__int64 self, __int64 listener);
 
 // sub_140924920  name: ItemCrafted::GetEventSource  // src: COMMONLIB (CommonLibSSE-po3)
 // sub_140924920 -- thread-safe function-local static accessor: returns the static block at 0x143256390 (three

@@ -15,12 +15,12 @@ struct Guard {
 };
 }
 struct Rec;
-extern "C" void BNETRequester_QueueRequestResponse(void* p1, unsigned int p2, void* p3, unsigned int p4);  // 1405f6f50
+extern "C" void BNETRequester_QueueRequestResponse(void* p1, unsigned int requestCode, void* srcName, unsigned int p4);  // 1405f6f50
 extern "C" void BNETRequestList_Add(char* self, unsigned id, void* a, void* b);  // 1405f7140
 extern "C" void* BSPlatform_ContentId_ContentId_FromPath(void* self, const void* b);  // 14125ac30
 extern "C" BSWin32SystemUtility* BSWin32SystemUtility_func(void);  // 141598ef0
-extern "C" long long BSPlatform_BSBethesdaPlatform_CallProvider_WithId(char* a1, Rec* a2, char* a3);  // 141257860
-extern "C" void BNETRequester_OnRequestDone_fa810(int a1, long long a2, void* a3);  // 1405fa810
+extern "C" long long BSPlatform_BSBethesdaPlatform_CallProvider_WithId(char* self, Rec* a2, char* a3);  // 141257860
+extern "C" void BNETRequester_OnRequestDone_fa810(int a1, long long key, void* a3);  // 1405fa810
 extern "C" char DAT_1419000d8[];
 extern "C" void* DAT_1431e0138;
 

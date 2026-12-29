@@ -70,10 +70,10 @@ extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" unsigned short SplitPathAtLastSeparator(long long src, char* p2, char* p3);  // 140ec0f70
 extern "C" bool SplitPathExtension(const char* path, SStr* out1, SStr* out2);  // 140ec10e0
-extern "C" unsigned BSResource_OpenFileAtLocation(void* loc, RCObj** pout, bool flag, void* p4);  // 140eceac0
-extern "C" long long* BSResourceNiBinaryStream_ctor_012f0(long long* param_1, long long* param_2, char param_3, char param_4);  // 140f012f0
-extern "C" void BSResourceNiBinaryStream_dtor_014c0(long long* param_1);  // 140f014c0
-extern "C" unsigned int BSResourceNiBinaryStream_GetLine(char* a1, char* a2, int a3, int a4);  // 140f01720
+extern "C" unsigned BSResource_OpenFileAtLocation(void* loc, RCObj** pout, bool flag, void* context);  // 140eceac0
+extern "C" long long* BSResourceNiBinaryStream_ctor_012f0(long long* self, long long* stream, char writeMode, char buffered);  // 140f012f0
+extern "C" void BSResourceNiBinaryStream_dtor_014c0(long long* self);  // 140f014c0
+extern "C" unsigned int BSResourceNiBinaryStream_GetLine(char* self, char* dst, int maxLen, int terminator);  // 140f01720
 extern "C" void BSTHashMap_Clear_ddd30(void*);  // 140bddd30
 extern "C" char DAT_141a080c8[];
 extern "C" char DAT_141a080b0[];

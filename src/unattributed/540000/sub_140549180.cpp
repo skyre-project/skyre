@@ -3,7 +3,7 @@
 #include "types/Struct_140be0b90.h"
 #include "skd_ints.h"
 struct SStr;
-extern "C" void* BSString_Append_bacf0(void* p1, const char* p2);  // 1403bacf0
+extern "C" void* BSString_Append_bacf0(void* self, const char* src);  // 1403bacf0
 extern "C" bool SplitPathExtension(const char* path, void* out1, void* out2);  // 140ec10e0
 
 extern "C" char sub_140549180(const char* path /* src: GUESS (medium) */, SStr* out /* src: GUESS (medium) */) {

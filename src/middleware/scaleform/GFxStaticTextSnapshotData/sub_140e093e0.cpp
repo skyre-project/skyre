@@ -21,7 +21,7 @@ struct Struct_140e093e0_StaticTextCharRefs {
 extern "C" void GString_ctor_fc9d0(void* a);  // 140cfc9d0
 extern "C" unsigned int Scaleform_UTF8Util_DecodeNextChar_Advance0(char** p);  // 140d048a0
 extern "C" void GString_AppendChar(void* a, unsigned int c);  // 140cfdb70
-extern "C" Struct_140e75f30* GFxTextHighlighter_GetRangeIterator(void* a1, void* a2, void* a3, int a4);  // 140e77030
+extern "C" Struct_140e75f30* GFxTextHighlighter_GetRangeIterator(void* a1, void* self, void* a3, int a4);  // 140e77030
 extern "C" char* sub_140e75f80(char* a, char* b);
 extern "C" char* GHighlighterRangeIterator_plus(char* a);  // 140e75ff0
 extern "C" unsigned char GHighlighterRangeIterator_IsFinished(char* a);  // 140e776a0

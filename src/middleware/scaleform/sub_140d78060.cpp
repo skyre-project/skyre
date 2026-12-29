@@ -5,9 +5,9 @@
 extern "C" char DAT_141a279a8[];
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" void* sub_140d78060(GVClass_141a279a8* a1 /* src: EXE (the objects of vtable 141a279a8 this stores) */, char a2) {
-    a1->__vftable = vftable_GString_InitStruct;
-    if ((a2 & 1) != 0)
-        ((void (*)(void*, unsigned))operator_delete_sized)(a1, 0x10);
-    return a1;
+extern "C" void* sub_140d78060(GVClass_141a279a8* self /* src: EXE (the objects of vtable 141a279a8 this stores) */, char flags /* src: GUESS (medium) */) {
+    self->__vftable = vftable_GString_InitStruct;
+    if ((flags & 1) != 0)
+        ((void (*)(void*, unsigned))operator_delete_sized)(self, 0x10);
+    return self;
 }

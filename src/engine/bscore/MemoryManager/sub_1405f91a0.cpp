@@ -65,7 +65,7 @@ struct BSStr;
 extern "C" char DAT_141b58020[];
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
 extern "C" void BNETRequester_QueueResponse(void* self, void* src);  // 1405f7ea0
-extern "C" void* LegalDocumentListRequestResponse_Create(void* out, void* a3, const void* ps, void* pi, void* a4);  // 1405fb6a0
+extern "C" void* LegalDocumentListRequestResponse_Create(void* out, void* a3, const void* ps, void* pi, void* list);  // 1405fb6a0
 
 extern "C" void sub_1405f91a0(Struct_1405f91a0_owner* owner /* src: GUESS (low) */, int kind /* src: GUESS (low) */, Struct_1405f91a0_src* src /* src: GUESS (low) */, Opaque_1405f91a0_ctx* ctx /* src: GUESS (low) */) {
     int kindCopy = kind;  // src: GUESS (medium)

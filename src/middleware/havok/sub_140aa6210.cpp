@@ -34,6 +34,7 @@ extern "C" char DAT_1420bce00[];
 extern "C" void* hkStdioStreamReader_ctor(void* self, void* p);  // 140aacdf0
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" hkStreamReader* /* src: LE_MAP */ sub_140aa6210(hkNativeFileSystem* a1, void* a2) {
     Buf buf;
     char flag;
@@ -47,8 +48,8 @@ extern "C" hkStreamReader* /* src: LE_MAP */ sub_140aa6210(hkNativeFileSystem* a
     Struct_140aa6210_v4* v4 = (Struct_140aa6210_v4*)mm->blockAlloc(0x28);
     v4->unk08 = 0x28;
 
-    void* v5 = off_1420BCEE8(a2, &buf);
-    void* v6 = hkStdioStreamReader_ctor(v4, v5);
+    void* handle = off_1420BCEE8(a2, &buf);
+    void* v6 = hkStdioStreamReader_ctor(v4, handle);
 
     char* r = ((char* (*)(void*, char*))((*(void***)v6)[6]))(v6, &flag);
     void* v9;

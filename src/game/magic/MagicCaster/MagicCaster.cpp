@@ -533,7 +533,7 @@ extern "C" unsigned AIFormulas_GetSoundLevelValue(unsigned);  // 14041d3f0
 extern "C" void AIProcess_SetActorsDetectionEvent(void*, void*, void*, unsigned, void*);  // 1406f2560
 extern "C" void Actor_SetActionSoundValue(void*, unsigned);  // 14069fe50
 struct Obj;
-extern "C" long long MagicCaster_FindPickTarget(MagicCaster* self, unsigned char b, float f, long long a2, void* a3, void* a4);  // 1405cefc0
+extern "C" long long MagicCaster_FindPickTarget(MagicCaster* self, unsigned char b, float f, long long outPos, void* outCell, void* rayInput);  // 1405cefc0
 extern "C" char* DAT_1431e0b70;
 extern "C" float DAT_1420aac88;
 extern "C" float DAT_1418f8898;
@@ -545,7 +545,7 @@ extern "C" char DAT_14183dd50[];
 extern "C" char DAT_141b5c730[];
 extern "C" unsigned* CombatController_GetAimTarget(void* self, unsigned* out, void* caster);  // 140562ad0
 extern "C" void* TESObjectCELL_Pick(char* self, void* arg);  // 1402beb40
-extern "C" void* Projectile_ProcessTargetPick(void* rayInfo, Projectile* self, TESBoundObject* a3, bool a4, float a5);  // 1407fda30
+extern "C" void* Projectile_ProcessTargetPick(void* rayInfo, Projectile* self, TESBoundObject* owner, bool a4, float maxFraction);  // 1407fda30
 extern "C" char* TESObjectREFR_FindReferenceFor3D(void* node);  // 1402eece0
 extern "C" char* TESWorldSpace_GetCellFromWorldCoord(char* ws, float* pos);  // 14030e8d0
 extern "C" float Actor_GetAngleX(char* a);  // 140692ea0

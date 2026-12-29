@@ -12,19 +12,20 @@ struct Struct_1413e7030_a3 {
 static_assert(sizeof(Struct_1413e7030_a3) == 0x28, "Struct_1413e7030_a3 layout");
 }
 
-extern "C" int bnet_JsonNode_Find(void* a1, void* a2, unsigned long long* out, int flag);  // 1413e6db0
-extern "C" void FixedString_Append_bae20(unsigned long long* a1, const char* a2, unsigned long long a3);  // 1413bae20
+extern "C" int bnet_JsonNode_Find(void* json, void* str, unsigned long long* out, int flag);  // 1413e6db0
+extern "C" void FixedString_Append_bae20(unsigned long long* self, const char* text, unsigned long long length);  // 1413bae20
 
-extern "C" int sub_1413e7030(void* object /* src: GUESS (low) */, void* a2, Struct_1413e7030_a3* a3) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" int sub_1413e7030(void* object /* src: GUESS (low) */, void* str /* src: GUESS (medium) */, Struct_1413e7030_a3* a3) {
     unsigned long long out[2] = {0, 0};
-    int r = bnet_JsonNode_Find(object, a2, out, 1);
+    int r = bnet_JsonNode_Find(object, str, out, 1);
     if (r == 0) {
         unsigned long long stringStart = out[0];
-        unsigned long long v5 = out[1];
+        unsigned long long length = out[1];
         ((unsigned long long*)a3)[3] = 0;
         *(unsigned char*)&a3->unk20 = r;
         ((unsigned long long*)a3)[1] = ((unsigned long long*)a3)[0];
-        FixedString_Append_bae20((unsigned long long*)a3, (const char*)stringStart, v5);
+        FixedString_Append_bae20((unsigned long long*)a3, (const char*)stringStart, length);
         return 0;
     }
     return r;

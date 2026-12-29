@@ -99,9 +99,9 @@ extern "C" void UI_Button3_SetHighlighted(char* self /* src: GUESS (medium) */, 
 extern "C" char DAT_141b59cc8[];
 extern "C" void* vtbl_141b59cc8[];
 extern "C" void SendMarketplaceEvent(unsigned code);  // 1415c1c10
-extern "C" void UI_detailsPage_SetItem(void* a1, Struct_1415cad60* a2);
-extern "C" void** sub_141613980(char* a1);
-extern "C" void** sub_141613ab0(char* a1, long long a2);
+extern "C" void UI_detailsPage_SetItem(void* self, Struct_1415cad60* record);
+extern "C" void** sub_141613980(char* self);
+extern "C" void** sub_141613ab0(char* self, long long a2);
 namespace {
 struct UIButton {
     void** vftable;
@@ -294,7 +294,7 @@ extern "C" int DAT_14369ac98;
 extern "C" void Sizing_mpSizer_DeleteAllChildren(char* self);  // 1415e6ae0
 extern "C" char DAT_141b5c180[];
 struct GridContainer;
-extern "C" char AnimatedFloat_Update(void* p, float a2);  // 1415ed0f0
+extern "C" char AnimatedFloat_Update(void* p, float dt);  // 1415ed0f0
 extern "C" void sub_1416134c0(void* self, float delta, void* yOffset);
 extern "C" void* vtbl_141b59880[];
 extern "C" int DAT_1420db8a0[4];

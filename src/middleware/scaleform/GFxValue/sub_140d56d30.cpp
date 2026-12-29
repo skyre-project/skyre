@@ -41,9 +41,9 @@ struct Struct_140d56d30_v3 {
 static_assert(sizeof(Struct_140d56d30_v3) == 0x18, "Struct_140d56d30_v3 layout");
 }
 
-extern "C" long long GFxLogBase_GFxCharacter_LogScriptWarning(void* a1, const char* a2, ...);  // 140cf67a0
+extern "C" long long GFxLogBase_GFxCharacter_LogScriptWarning(void* self, const char* pfmt, ...);  // 140cf67a0
 extern "C" long long GFxASCharacter_CreateCharacterHandle(long long* p);  // 140d31c90
-extern "C" void GFxASCharacter_RemoveDisplayObject(char* a1);  // 140d36ac0
+extern "C" void GFxASCharacter_RemoveDisplayObject(char* self);  // 140d36ac0
 extern "C" long long GFx_SpriteGetTarget(char* self);  // 140d606c0
 extern "C" char DAT_141a2b378[];
 

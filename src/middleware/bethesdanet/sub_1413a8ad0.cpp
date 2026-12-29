@@ -3,6 +3,6 @@
 
 extern "C" char* sub_1413a8fc0(char* a1 /* src: SHAPE */, char a2 /* src: GUESS (high) */);
 
-extern "C" char* sub_1413a8ad0(char* a1 /* src: GUESS (high) */, char a2 /* src: GUESS (high) */) {
-    return sub_1413a8fc0(a1 - 0x18, a2);
+extern "C" char* sub_1413a8ad0(char* a1 /* src: GUESS (high) */, char flags /* src: GUESS (high) */) {
+    return sub_1413a8fc0(a1 - 0x18, flags);
 }

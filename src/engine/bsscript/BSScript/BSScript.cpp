@@ -274,7 +274,7 @@ struct Rec;
 struct Variant;
 extern "C" void BSScript_Object_Dtor(void* r);
 extern "C" int BSScript_Object_DecRef(BSScript__Object* self);
-extern "C" void BSScript_Variable_FromObject_90830(void* self, void* param_2);
+extern "C" void BSScript_Variable_FromObject_90830(void* self, void* srcObj);
 extern "C" void BSScript_Variable_Cleanup(void* v);
 extern "C" void BSScript_Variable_Assign(void* dst, void* src);
 namespace {

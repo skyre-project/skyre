@@ -40,8 +40,8 @@ static_assert(sizeof(Struct_140b5cf30_v5) == 0x58, "Struct_140b5cf30_v5 layout")
 extern "C" void hkpPhysicsSystem_addAction(void* a, void* b);  // 140b7af40
 
 struct Opaque_140b5cf30_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" __int64 sub_140b5cf30(Struct_140b5cf30_p* a1, Opaque_140b5cf30_a2* object /* src: GUESS (low) */) {
-    Struct_140b5cf30_p* p = a1;
+extern "C" __int64 sub_140b5cf30(Struct_140b5cf30_p* world /* src: GUESS (medium) */, Opaque_140b5cf30_a2* object /* src: GUESS (low) */) {
+    Struct_140b5cf30_p* p = world;
     void** unk40 = (void**)p->unk40;
     if (unk40 != unk40 + p->unk48) {
         do {

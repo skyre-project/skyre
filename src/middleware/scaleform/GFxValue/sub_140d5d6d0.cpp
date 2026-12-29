@@ -13,7 +13,7 @@ struct Struct_140d5d6d0_v5 {
 };
 static_assert(sizeof(Struct_140d5d6d0_v5) == 0x78, "Struct_140d5d6d0_v5 layout");
 }
-extern "C" void GFxASCharacter_CloneInternalData(void* a1, void* a2);  // 140d31610
+extern "C" void GFxASCharacter_CloneInternalData(void* self, void* source);  // 140d31610
 extern "C" GFxSprite* GASObjectInterface_ToSprite_14840(void* p);  // 140d14840
 extern "C" char GFxSprite_ActsAsButton(void* p);  // 140d5b700
 extern "C" void* GFxSprite_GetMovieClipASObject(GFxSprite* p);  // 140d61be0

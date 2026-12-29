@@ -7,7 +7,7 @@
 #include "types/TESObjectREFR.h"
 struct TESObjectREFR;
 extern "C" bool Script_ParseParameters(void* params, const char* data, void* off, TESObjectREFR* a4, TESObjectREFR* a5, void* script, void* ctx, void*);  // 140344ca0
-extern "C" char SameFaction_Condition(TESObjectREFR* a1, char* a2, long long a3, double* a4);  // 140331010
+extern "C" char SameFaction_Condition(TESObjectREFR* self, char* other, long long a3, double* out);  // 140331010
 
 extern "C" char sub_140353ad0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* scriptRef /* src: GUESS (low) */, TESObjectREFR* secondRef /* src: GUESS (medium) */, Script* scriptObj /* src: GUESS (medium) */, ScriptLocals* locals /* src: GUESS (medium) */, double* outValue /* src: GUESS (low) */, int* parseOffset /* src: GUESS (low) */) {
     long long outSlot[1];  // src: GUESS (medium) out-slot filled by the parser

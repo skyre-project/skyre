@@ -11,7 +11,7 @@ extern "C" char DAT_141820b98[];
 extern "C" void hkDataWorldNative_ctor(void* self, bool flag);  // 140c63f80
 extern "C" void hkDataWorldNative_setContents(void* self, void* a, void* b);  // 140c64550
 extern "C" void* hkDataWorldNative_getContents(void* self, void* buf);  // 140c64120
-extern "C" int crt_saveTagfile(void* p, void* a3, void* lister, unsigned int* pa5);  // 140c2be10
+extern "C" int crt_saveTagfile(void* p, void* stream, void* lister, unsigned int* pa5);  // 140c2be10
 extern "C" void hkRefPtr_Release(void* p);  // 140c5aa10
 extern "C" void hkDataWorldNative_dtor_64040(void* self);  // 140c64040
 

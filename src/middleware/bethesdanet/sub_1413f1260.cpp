@@ -3,7 +3,7 @@
 // (inline storage of 4 pointers at +0x20, spilling into a heap std::vector-style buffer). Returns the lookup status.
 #include "global_names.h"  // global names
 extern "C" unsigned int DAT_1420d5024;
-extern "C" unsigned FindJsonMember_e6be0(void* a1, void* a2, void** out, int mode);  // 1413e6be0
+extern "C" unsigned FindJsonMember_e6be0(void* root, void* path, void** out, int mode);  // 1413e6be0
 extern "C" void std_vector_Reallocate_a0260(void* vec, unsigned long long n);  // 1413a0260: reserve
 extern "C" void std_vector_Xlen_a0400();  // 1413a0400: throw length_error
 extern "C" void std_vector_Emplace_reallocate_9ece0(void* vec, void* where, void* valp);  // 14139ece0: realloc-insert
@@ -38,12 +38,12 @@ static __forceinline void pushBack(FixedVec* v, void* val) {
     v->inlCount = v->end - v->begin;
 }
 
-extern "C" unsigned sub_1413f1260(void* a1, void* a2, FixedVec* a3) {
+extern "C" unsigned sub_1413f1260(void* root /* src: GUESS (medium) */, void* path /* src: GUESS (medium) */, FixedVec* a3) {
     if (a3->begin != a3->end)
         a3->end = a3->begin;
     a3->inlCount = 0;
     LookupResult* res;
-    unsigned st = FindJsonMember_e6be0(a1, a2, (void**)&res, 2);
+    unsigned st = FindJsonMember_e6be0(root, path, (void**)&res, 2);
     if (st)
         return st;
     char* it = res->items;

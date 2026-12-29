@@ -17,6 +17,6 @@ static inline void dealloc(void* p, uint64_t bytes) {
     operator_delete_sized(p);
 }
 
-extern "C" void sub_14128a820(void* a1, void* a2, uint64_t a3) {
-    dealloc(a2, 0x178 * a3);
+extern "C" void sub_14128a820(void* a1, void* buf /* src: GUESS (low) */, uint64_t a3) {
+    dealloc(buf, 0x178 * a3);
 }

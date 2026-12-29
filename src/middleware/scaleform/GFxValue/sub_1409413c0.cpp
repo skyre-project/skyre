@@ -47,8 +47,8 @@ extern "C" void* ExtraDataList_GetInventoryChanges(void* self);  // 140164c20
 extern "C" void InventoryEntryData_dtor(Owner* self);  // 140228110
 extern "C" int InventoryEntryData_GetValue(void** p);  // 1402289c0
 extern "C" char ItemChange_GetWorn(char* self);  // 140228d30
-extern "C" long long* InventoryChanges_GetWornItem(long long* param_1, int param_2, char param_3, char param_4, char param_5);  // 140236bb0
-extern "C" float TESBoundObject_GetWarmthRating(void* a1);  // 14041dda0
+extern "C" long long* InventoryChanges_GetWornItem(long long* self, int selector, char param_3, char param_4, char param_5);  // 140236bb0
+extern "C" float TESBoundObject_GetWarmthRating(void* self);  // 14041dda0
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" bool BSTArrayHeapAllocator_Allocate(void** arr, unsigned want, int elemSize);  // 140ce0cd0

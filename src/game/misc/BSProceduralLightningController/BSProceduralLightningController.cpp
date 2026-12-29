@@ -231,10 +231,10 @@ extern "C" void BSTasklet_dtor(void** a);  // 140ec3ce0
 extern "C" void NiAVObject_Update(void** self, void* arg);  // 140ee0930
 extern "C" unsigned long QueueNiRefObjectForDeferredRelease(long long* p);  // 140eec430
 extern "C" void BSDynamicTriShape_UpdateDynamicPositions(char* s, char* p2, char flag);  // 140efd7c0
-extern "C" long long BSProceduralLightningController_GetPropertyHolder(NiTimeController* a1);  // 140ffdd10
+extern "C" long long BSProceduralLightningController_GetPropertyHolder(NiTimeController* self);  // 140ffdd10
 extern "C" void sub_140ffdf10(BSProceduralLightningController* self, void* newval);
-extern "C" long long sub_1410056a0(void* a1, void* a2);
-extern "C" void BSTEventSource_SendEventImpl(void* a1, void* a2);  // 140ffe5c0
+extern "C" long long sub_1410056a0(void* src, void* dst);
+extern "C" void BSTEventSource_SendEventImpl(void* self, void* a2);  // 140ffe5c0
 extern "C" void BSProceduralGeometry_Lightning_Process(void* a1, void* a2);  // 141006000
 extern "C" uint16_t DAT_141a5318c;
 extern "C" const char* DAT_1420cfb80[];

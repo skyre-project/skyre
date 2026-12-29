@@ -95,7 +95,7 @@ struct BSFileStorage {  // room for a BSFile
 }
 extern "C" void BSString_Format_c9390(PathString* path, const char* format, const char* directory);  // 1401c9390: BSString::Format
 extern "C" void BSFile_ctor_be730(BSFileStorage* file, const char* path, unsigned mode, unsigned bufferSize, unsigned char a5);  // 140ebe730: BSFile::BSFile
-extern "C" bool BSFile_Open(BSFileStorage* file, unsigned a2, unsigned a3);  // 140ebece0: BSFile: open
+extern "C" bool BSFile_Open(BSFileStorage* file, unsigned a2, unsigned textMode);  // 140ebece0: BSFile: open
 extern "C" int BSFile_GetLine(BSFileStorage* file, char* line, unsigned size, unsigned delimiter);  // 140ebf590: reads up to a delimiter, returns the length
 extern "C" void BSFile_Close_bebb0(BSFileStorage* file);  // 140ebebb0: BSFile::Close
 extern "C" NiFile* BSFile_Close_beb50(BSFileStorage* file);  // 140ebeb50: BSFile::~BSFile

@@ -64,7 +64,7 @@ extern "C" long long DAT_14219ded8;
 extern "C" unsigned* ExtraDataList_GetContainerReferenceHandle(void* a, unsigned* out);  // 140164c80
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
-extern "C" unsigned* TESDataHandler_CreateReferenceAtLocation(long long param_1, unsigned* outRef, char* form, float* pos, unsigned* rot, void* param_6, void* param_7, long long reuseRef, long long param_9, long long param_10, char param_11, char param_12);  // 1401bc1c0
+extern "C" unsigned* TESDataHandler_CreateReferenceAtLocation(long long param_1, unsigned* outRef, char* form, float* pos, unsigned* rot, void* cell, void* world, long long reuseRef, long long primitive, long long linkedRoom, char isPersistent, char clearsFlag);  // 1401bc1c0
 extern "C" void TESLeveledList_CalculateCurrentFormList(long long* list, unsigned short level, unsigned short count, long long accum, int mode,
                                                         unsigned char flag);
 extern "C" void SkyrimScript_LogFormError(TESForm* item, void* a2, BSScript__Internal__VirtualMachine* obj, int a4, unsigned a5);  // 1409cf6e0

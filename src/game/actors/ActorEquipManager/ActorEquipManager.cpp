@@ -114,7 +114,7 @@ struct UnequipVisitor {
 };
 }
 extern "C" unsigned int InventoryEntryData_GetCountDelta(char* a);  // 140228e80
-extern "C" unsigned long long ActorEquipManager_UnequipObject(Struct_1406de5c0* param_1, Actor* param_2, long long param_3, BaseExtraList* param_4, unsigned param_5, long long param_6, unsigned char param_7, unsigned char param_8, unsigned char param_9, unsigned char param_10, long long param_11);  // 1406dcb00
+extern "C" unsigned long long ActorEquipManager_UnequipObject(Struct_1406de5c0* self, Actor* actor, long long item, BaseExtraList* list, unsigned count, long long handSlot, unsigned char queue, unsigned char force, unsigned char silent, unsigned char applyNow, long long slotToReplace);  // 1406dcb00
 extern "C" long long ActorEquipManager_GetDesiredUnequipSlot(Struct_1406de5c0*, Actor*, void*);  // 1406dd720
 extern "C" void ActorEquipManager_FinishEquipItem(Struct_1406de5c0*, Actor*, TESBoundObject*, void*);  // 1406df010
 extern "C" void ActorEquipManager_EquipObject_df550(Struct_1406de5c0*, Actor*, TESShout*, void*);  // 1406df550
@@ -188,7 +188,7 @@ extern "C" char DAT_141b58f80[];
 extern "C" bool InventoryEntryData_HasExtra(long long* ev, char key);  // 1402286c0
 extern "C" void SendHUDMessage_ShowHUDMessage(void* obj, const char* name, bool flag);  // 140991a30
 extern "C" long long BGSEquipSlot_GetEitherHandSlot();  // 14038fa50
-extern "C" bool sub_1406de4c0(char* a1, Actor* a2, TESForm* v5, long long v22);
+extern "C" bool sub_1406de4c0(char* self, Actor* actor, TESForm* form, long long v22);
 extern "C" unsigned long long Actor_GetEquippedPower(char* a);  // 1406d7090
 extern "C" unsigned long long Actor_GetEquippedShout(char* a);  // 1406d7070
 namespace {

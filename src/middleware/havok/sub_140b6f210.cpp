@@ -43,20 +43,20 @@ static_assert(sizeof(Struct_140b6f210_a3) == 0x78, "Struct_140b6f210_a3 layout")
 extern "C" long long hkAgentNnMachine_ProcessAgent(void* a, void* b, void* c, void* d);  // 140c05d80
 extern "C" unsigned DAT_143271428;
 
-extern "C" long long sub_140b6f210(void* a1, hkpAgentNnEntry* a2, hkpProcessCollisionInput* a3, hkpProcessCollisionOutput* a4) {
+extern "C" long long sub_140b6f210(void* a1, hkpAgentNnEntry* entry /* src: GUESS (medium) */, hkpProcessCollisionInput* input /* src: GUESS (medium) */, hkpProcessCollisionOutput* output /* src: GUESS (medium) */) {
     (void)a1;
-    *(unsigned int*)&a4->toi.time = 0x7f7fffee;
-    char* rbp = (char*)(unsigned char*)&a4->contactPoints;
-    *(void**)&a4->firstFreeContactPoint = rbp;
-    *(long long*)&a4->potentialContacts = 0;
-    long long rcx = (long long)a3->dispatcher;
-    *(long long*)&a3->collisionQualityInfo = rcx + 0x2790;
-    a3->createPredictiveAgents = *(unsigned*)&((Struct_140b6f210_rcx_el*)&((hkpCollisionDispatcher*)rcx)->collisionQualityInfo[0].useContinuousPhysics)[(long long)(signed char)a2->collisionQualityIndex].unk00;
-    long long result = hkAgentNnMachine_ProcessAgent(a2, a3, a4, a2->contactMgr);
-    if (hkOutOfMemoryState != 1 && (char*)(void*)a4->firstFreeContactPoint != rbp) {
-        hkpContactMgr* obj = a2->contactMgr;
+    *(unsigned int*)&output->toi.time = 0x7f7fffee;
+    char* rbp = (char*)(unsigned char*)&output->contactPoints;
+    *(void**)&output->firstFreeContactPoint = rbp;
+    *(long long*)&output->potentialContacts = 0;
+    long long rcx = (long long)input->dispatcher;
+    *(long long*)&input->collisionQualityInfo = rcx + 0x2790;
+    input->createPredictiveAgents = *(unsigned*)&((Struct_140b6f210_rcx_el*)&((hkpCollisionDispatcher*)rcx)->collisionQualityInfo[0].useContinuousPhysics)[(long long)(signed char)entry->collisionQualityIndex].unk00;
+    long long result = hkAgentNnMachine_ProcessAgent(entry, input, output, entry->contactMgr);
+    if (hkOutOfMemoryState != 1 && (char*)(void*)output->firstFreeContactPoint != rbp) {
+        hkpContactMgr* obj = entry->contactMgr;
         return ((long long (*)(void*, void*, void*, void*, void*))(*(hkpContactMgr_vtbl**)obj)->processContactImpl)(
-            obj, a2->collidable[0], a2->collidable[1], a3, a4);
+            obj, entry->collidable[0], entry->collidable[1], input, output);
     }
     return result;
 }

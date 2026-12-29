@@ -44,7 +44,7 @@ static_assert(sizeof(Struct_140871f40_obj) == 0x160, "Struct_140871f40_obj layou
 }
 extern "C" unsigned int DAT_14369a278;
 extern "C" CombatBehaviorResource* CombatBehaviorController_GetResource(void* rcx, void* rdx, void* r8);  // 14086e370
-extern "C" void CombatBehaviorThread_dtor(void* param_1);  // 140872c20
+extern "C" void CombatBehaviorThread_dtor(void* self);  // 140872c20
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 struct CombatBehaviorThread;
 namespace {
@@ -145,7 +145,7 @@ static_assert(sizeof(Struct_140872420_self) == 0x18, "Struct_140872420_self layo
 }
 extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" void** CombatBehaviorThread_ctor(void** param_1, long long param_2, void* param_3);  // 140872ae0
+extern "C" void** CombatBehaviorThread_ctor(void** self, long long owner, void* ctx);  // 140872ae0
 struct MemoryManager;
 extern "C" void CombatBehaviorThread_SetCurrentNode(void* a, void* b);  // 140873020
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250

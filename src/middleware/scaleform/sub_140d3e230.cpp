@@ -59,11 +59,12 @@ extern "C" void BSFixedString_Set(unsigned long long* self, const char* str);  /
 extern "C" unsigned char StripFilenameFromPath(unsigned long long* self);  // 140df2d50
 extern "C" void GString_Clear(unsigned long long* s);  // 140cfe280
 extern "C" GFxLoadStates* GFxLoadStates_ctor_f71d0(void* a, void* b, void* c, long long);  // 140df71d0
-extern "C" void* GASValue_ctor_0b700(char* p1, char* p2);  // 140d0b700
+extern "C" void* GASValue_ctor_0b700(char* dst, char* src);  // 140d0b700
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" void RefCountImpl_AddRef(void* p);  // 140cf31e0
 extern "C" void RefCountImpl_Release(void* p);  // 140cf3250
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned long long* sub_140d3e230(GFxLoadQueueEntryMT_LoadXML* self, Struct_140d3db60* pqueueEntry, unsigned long long pmovieRoot) {
     unsigned long long v22;
     char buffer[0x20];
@@ -103,8 +104,8 @@ extern "C" unsigned long long* sub_140d3e230(GFxLoadQueueEntryMT_LoadXML* self, 
         bool ok = false;
         if ((void*)queueEntry->pLevel0Movie) {
             GFxMovieDefImpl* o = (GFxMovieDefImpl*)queueEntry->pLevel0Def;
-            void* v12 = ((void* (*)(GFxMovieDefImpl*))(*(const GFxMovieDefImpl_vtbl**)o)->vfC)(o);
-            BSFixedString_Set(&v22, (const char*)v12);
+            void* str = ((void* (*)(GFxMovieDefImpl*))(*(const GFxMovieDefImpl_vtbl**)o)->vfC)(o);
+            BSFixedString_Set(&v22, (const char*)str);
             ok = StripFilenameFromPath(&v22) != 0;
         }
         if (!ok)

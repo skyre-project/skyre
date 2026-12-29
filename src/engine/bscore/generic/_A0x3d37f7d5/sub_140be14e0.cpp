@@ -72,7 +72,7 @@ extern "C" char* DAT_1432045f0;
 
 extern "C" bool BShkbHkxDB_ProjectDBData_BeginPopulateHandles(void* self, void* out);  // 140bc4cd0
 extern "C" unsigned int BShkbHkxDB_ProjectDBData_EndPopulateHandles(void* job);  // 140bc4d70
-extern "C" void BSResource_EntryQueue_Push_c8620(void* base, void* p2, unsigned int p3);  // 140bc8620
+extern "C" void BSResource_EntryQueue_Push_c8620(void* base, void* node, unsigned int selector);  // 140bc8620
 extern "C" void* hkbAssetLoader_dtor(void* self);  // 140be3740
 extern "C" long long sub_140be4330(void* self, unsigned char flag);
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(void* pp);  // 140cddfd0

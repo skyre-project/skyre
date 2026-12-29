@@ -60,7 +60,7 @@ extern "C" void sub_1412b71c0();
 extern "C" void DestroyObject_cbbb0(void*** a);  // 1412cbbb0
 extern "C" void bnet_Mods_StartUpdateContentPreference(void* out, unsigned long long a, void* b, void* c);  // 1412e8b90
 
-extern "C" long long sub_1412c3f40(Struct_1412c3f40_a1* self /* src: GUESS (medium) */, char* object /* src: GUESS (low) */, Struct_1412c3f40_a3* a3) {
+extern "C" long long sub_1412c3f40(Struct_1412c3f40_a1* self /* src: GUESS (medium) */, char* object /* src: GUESS (low) */, Struct_1412c3f40_a3* src /* src: GUESS (medium) */) {
     long long result = -1;
     if (BSPlatform_BSBethesdaPlatform_IsAvailable(self->unk08)) {
         unsigned long long preferenceInfo[5];
@@ -100,7 +100,7 @@ extern "C" long long sub_1412c3f40(Struct_1412c3f40_a1* self /* src: GUESS (medi
             void** memory = (void**)MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x88, 0, false);
             void** asyncRequest;
             if (memory)
-                asyncRequest = BSPlatform_BSAsyncRequest_ctor_99a70(memory, out, (void**)a3);
+                asyncRequest = BSPlatform_BSAsyncRequest_ctor_99a70(memory, out, (void**)src);
             else
                 asyncRequest = nullptr;
             BSPlatform_BSAsyncRequestMap_Add(result, (unsigned long long)asyncRequest);
@@ -109,10 +109,10 @@ extern "C" long long sub_1412c3f40(Struct_1412c3f40_a1* self /* src: GUESS (medi
         std_shared_ptr_dtor_84e80((void**)callbackHolder);
     }
     BSPlatform_ContentId_dtor(object);
-    char* unk38 = a3->unk38;
+    char* unk38 = src->unk38;
     if (unk38) {
-        (*(void (**)(char*, bool))(*(char**)unk38 + 0x20))(unk38, unk38 != (char*)a3);
-        a3->unk38 = 0;
+        (*(void (**)(char*, bool))(*(char**)unk38 + 0x20))(unk38, unk38 != (char*)src);
+        src->unk38 = 0;
     }
     return result;
 }

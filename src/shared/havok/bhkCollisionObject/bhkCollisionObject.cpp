@@ -208,11 +208,11 @@ extern "C" void hkQuaternion_setAxisAngle(float* out, const __m128* axis, float 
 extern "C" void hkpPrismaticConstraintData_setInBodySpace(void* cinfoData, const __m128* pivotA, const __m128* pivotB, const __m128* axisA, const __m128* axisB, const __m128* perpA, const __m128* perpB);  // 140b4fba0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void bhkRigidBody_AddLinkedObject(char* self, char* obj);  // 141059220
-extern "C" void bhkRigidBody_AddActConToWorld(void* a1, void* a2);  // 141059330
+extern "C" void bhkRigidBody_AddActConToWorld(void* self, void* a2);  // 141059330
 extern "C" bhkRefObject* bhkRefObject_ctor(void** self);  // 141082510
 extern "C" void hkConstraintCinfo_SetData(char* a, char* b);  // 141091250
 extern "C" void hkPrismaticConstraintCinfo_CreateData(void* self);  // 141092b80
-extern "C" float* bhkPrismaticConstraint_Init(char* a1, char* a2);  // 141092fe0
+extern "C" float* bhkPrismaticConstraint_Init(char* self, char* a2);  // 141092fe0
 extern "C" float DAT_1418121c8;
 extern "C" __m128 DAT_14181aba0;
 extern "C" void* vtbl_141864f48[];

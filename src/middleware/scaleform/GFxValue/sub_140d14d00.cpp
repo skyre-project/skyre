@@ -61,15 +61,15 @@ extern "C" void GHashSetBase_add_10440(void** tbl, void* ctx, void** slot, unsig
 extern "C" float crt_logf(float x);  // 1415a993c
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" void* sub_140d14d00(void** a1, void* a2, unsigned long long a3) {
+extern "C" void* sub_140d14d00(void** table /* src: GUESS (low) */, void* heapOwner /* src: GUESS (medium) */, unsigned long long count /* src: GUESS (low) */) {
     void* result;
-    if (a3 == 0) {
-        result = *a1;
-        if (*a1) {
+    if (count == 0) {
+        result = *table;
+        if (*table) {
             unsigned long long off = 0;
-            unsigned long long cnt = ((unsigned long long*)*a1)[1] + 1;
+            unsigned long long cnt = ((unsigned long long*)*table)[1] + 1;
             do {
-                char* old = (char*)*a1;
+                char* old = (char*)*table;
                 if (((Struct_140d14d00_old*)((char*)old + off))->unk10 != 0xFFFFFFFFFFFFFFFEULL) {
                     GASObject_Watchpoint_dtor(old + off + 0x20);
                     Struct_140d14d00_o* o = (Struct_140d14d00_o*)((Struct_140d14d00_old*)((char*)old + off))->unk18;
@@ -81,14 +81,14 @@ extern "C" void* sub_140d14d00(void** a1, void* a2, unsigned long long a3) {
                 --cnt;
             } while (cnt);
             void* mgr = GMemory_pGlobalHeap;
-            result = ((void* (*)(GMemoryHeap*, void*))((GMemoryHeap*)mgr)->vtbl->Free)((GMemoryHeap*)mgr, *a1);
-            *a1 = 0;
+            result = ((void* (*)(GMemoryHeap*, void*))((GMemoryHeap*)mgr)->vtbl->Free)((GMemoryHeap*)mgr, *table);
+            *table = 0;
         }
     } else {
         unsigned long long v11;
-        if (a3 >= 8) {
-            float v12 = (float)(long long)(a3 - 1);
-            if ((long long)(a3 - 1) < 0)
+        if (count >= 8) {
+            float v12 = (float)(long long)(count - 1);
+            if ((long long)(count - 1) < 0)
                 v12 = v12 + 1.8446744e19f;
             v11 = 1ULL << (int)(crt_logf(v12) / 0.69314718f + 1.0f);
         } else {
@@ -96,7 +96,7 @@ extern "C" void* sub_140d14d00(void** a1, void* a2, unsigned long long a3) {
         }
         int tag = 0x143;
         void* mgr = GMemory_pGlobalHeap;
-        Struct_140d14d00_newt* newt = (Struct_140d14d00_newt*)((GMemoryHeap*)mgr)->vtbl->AllocAutoHeap_E((GMemoryHeap*)mgr, a2, (v11 * 9) * 8 + 0x10, &tag);
+        Struct_140d14d00_newt* newt = (Struct_140d14d00_newt*)((GMemoryHeap*)mgr)->vtbl->AllocAutoHeap_E((GMemoryHeap*)mgr, heapOwner, (v11 * 9) * 8 + 0x10, &tag);
         newt->unk00 = 0;
         newt->unk08 = v11 - 1;
         if (v11) {
@@ -107,13 +107,13 @@ extern "C" void* sub_140d14d00(void** a1, void* a2, unsigned long long a3) {
                 --v11;
             } while (v11);
         }
-        if (*a1) {
+        if (*table) {
             unsigned long long off = 0;
-            unsigned long long cnt = ((Struct_GASObject_Members*)(*a1))->unk08 + 1;
+            unsigned long long cnt = ((Struct_GASObject_Members*)(*table))->unk08 + 1;
             do {
-                char* old = (char*)*a1;
+                char* old = (char*)*table;
                 if (((Struct_140d14d00_old*)((char*)old + off))->unk10 != 0xFFFFFFFFFFFFFFFEULL) {
-                    GHashSetBase_add_10440((void**)&newt, a2, (void**)(old + off + 0x18),
+                    GHashSetBase_add_10440((void**)&newt, heapOwner, (void**)(old + off + 0x18),
                                            ((Struct_140d14d00_x18*)(((Struct_140d14d00_old_b*)((char*)old + off))->unk18))->unk14);
                     GASObject_Watchpoint_dtor(old + off + 0x20);
                     Struct_140d14d00_o* o = (Struct_140d14d00_o*)((Struct_140d14d00_old*)((char*)old + off))->unk18;
@@ -125,10 +125,10 @@ extern "C" void* sub_140d14d00(void** a1, void* a2, unsigned long long a3) {
                 --cnt;
             } while (cnt);
             mgr = GMemory_pGlobalHeap;
-            ((GMemoryHeap*)mgr)->vtbl->Free((GMemoryHeap*)mgr, *a1);
+            ((GMemoryHeap*)mgr)->vtbl->Free((GMemoryHeap*)mgr, *table);
         }
         result = newt;
-        *a1 = newt;
+        *table = newt;
     }
     return result;
 }

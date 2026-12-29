@@ -56,10 +56,10 @@ struct F3 {
 };
 }
 
-extern "C" void* sub_140e84130(Struct_140e84130_a1* a1, Struct_140e84130_a2* a2, void* a3, unsigned char a4) {
+extern "C" void* sub_140e84130(Struct_140e84130_a1* stroker /* src: GUESS (low) */, Struct_140e84130_a2* a2, void* shapeOut /* src: GUESS (medium) */, unsigned char forceBoth /* src: GUESS (medium) */) {
     unsigned int v4 = 0;
-    a1->unk18 = 0;
-    a1->unk38 = 0;
+    stroker->unk18 = 0;
+    stroker->unk38 = 0;
     if (a2->unk08) {
         unsigned long long v8 = 0;
         do {
@@ -69,7 +69,7 @@ extern "C" void* sub_140e84130(Struct_140e84130_a1* a1, Struct_140e84130_a2* a2,
             char* E = (char*)ctbl[idx >> 8];
             F2 v23 = *(F2*)&((Struct_140e84130_E_el*)E)[(unsigned char)idx].unk00[0];
             if (v8 > 1) {
-                unsigned long long* tbl = (unsigned long long*)a1->unk30;
+                unsigned long long* tbl = (unsigned long long*)stroker->unk30;
                 F3* pa = ((F3*)tbl[(v8 - 1) >> 6]) + ((v8 - 1) & 0x3f);
                 F3* pb = ((F3*)tbl[(v8 - 2) >> 6]) + ((v8 - 2) & 0x3f);
                 float dy = pa->y - pb->y;
@@ -79,25 +79,25 @@ extern "C" void* sub_140e84130(Struct_140e84130_a1* a1, Struct_140e84130_a2* a2,
                 pb->z = r;
                 const float eps = 0.0001f;
                 if (!(r > eps)) {
-                    unsigned long long cnt = a1->unk18;
+                    unsigned long long cnt = stroker->unk18;
                     if (cnt)
-                        a1->unk18 = cnt - 1;
+                        stroker->unk18 = cnt - 1;
                 }
             }
-            unsigned long long c = a1->unk18;
+            unsigned long long c = stroker->unk18;
             unsigned long long chunk = c >> 6;
-            if (chunk >= a1->unk20) {
-                GArrayPagedBase_GStrokeVertexType_allocatePage(&a1->unk18, chunk);
-                c = a1->unk18;
+            if (chunk >= stroker->unk20) {
+                GArrayPagedBase_GStrokeVertexType_allocatePage(&stroker->unk18, chunk);
+                c = stroker->unk18;
             }
             ++v4;
-            unsigned long long* tbl2 = (unsigned long long*)a1->unk30;
+            unsigned long long* tbl2 = (unsigned long long*)stroker->unk30;
             F3* dst = ((F3*)tbl2[chunk]) + (c & 0x3f);
             *(F2*)dst = v23;
             ((unsigned*)dst)[2] = 0;
-            v8 = ++a1->unk18;
+            v8 = ++stroker->unk18;
         } while (v4 < a2->unk08);
     }
-    GStrokePath_ClosePolygon(&a1->unk18, a4 ^ 1);
-    return StrokePath_BuildOutline(a1, a3, a4);
+    GStrokePath_ClosePolygon(&stroker->unk18, forceBoth ^ 1);
+    return StrokePath_BuildOutline(stroker, shapeOut, forceBoth);
 }

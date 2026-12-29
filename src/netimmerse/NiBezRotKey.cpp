@@ -72,7 +72,7 @@ static_assert(sizeof(Struct_140f8f8c0_pairB) == 0x18, "Struct_140f8f8c0_pairB la
 struct Opaque_140f8f8c0_out;
 extern "C" void NiQuaternion_Squad(void* out, float t, float* aLo /* src: GUESS (low) */, float* aHi /* src: GUESS (low) */, float* bHi /* src: GUESS (low) */, float* bLo /* src: GUESS (low) */);  // 140ef8f90
 extern "C" char NiRotKey_Equal(void* a, void* b);  // 140f6f600
-extern "C" void* NiQuaternion_Intermediate(void* a1, void* a2, void* a3, void* a4);  // 140ef8e30
+extern "C" void* NiQuaternion_Intermediate(void* result, void* a2, void* quat, void* a4);  // 140ef8e30
 extern "C" void NiRotKey_FillDerivedVals(void* a1, unsigned int a2, unsigned char a3);  // 140f6f670
 // 140f6f670
 namespace {

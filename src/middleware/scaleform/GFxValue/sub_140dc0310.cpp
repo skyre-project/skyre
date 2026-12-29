@@ -12,7 +12,7 @@ struct Struct_140dc0310_a1 {
 static_assert(sizeof(Struct_140dc0310_a1) == 0xA8, "Struct_140dc0310_a1 layout");
 }
 extern "C" GMemoryHeap* DAT_143275ae0;
-extern "C" long long GASObject_Finalize_GC(char* a1);  // 140d125c0
+extern "C" long long GASObject_Finalize_GC(char* self);  // 140d125c0
 
 extern "C" long long sub_140dc0310(Struct_140dc0310_a1* a1) {
     void** v1 = (void**)a1->unkA0;

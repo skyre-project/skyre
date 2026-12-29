@@ -42,8 +42,8 @@ extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
 extern "C" void GFxFontHandle_Release(void* self);  // 140d4fb80
 extern "C" long long* GFxTextLineBuffer_Line_Begin(void* src, void* dst);  // 140e087c0
 extern "C" void GFxTextLineBuffer_GlyphIterator_UpdateDesc(void* s);  // 140e33f40
-extern "C" char GFxTextDocView_ForceReformat(void* a1);  // 140e4a390
-extern "C" long long GFxTextDocView_GetLineIndexOfChar(void* a1, unsigned long long a2);  // 140e4d6a0
+extern "C" char GFxTextDocView_ForceReformat(void* self);  // 140e4a390
+extern "C" long long GFxTextDocView_GetLineIndexOfChar(void* self, unsigned long long key);  // 140e4d6a0
 extern "C" char* GHighlighterPosIterator_add(void* a, void* b);  // 140e76010
 extern "C" bool GHighlighterPosIterator_IsFinished(void* a);  // 140e77690
 

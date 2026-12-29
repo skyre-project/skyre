@@ -31,11 +31,11 @@ inline void Tail(unsigned* fl, unsigned long long* span, unsigned v) {
 }
 }
 
-extern "C" void sub_140d73eb0(Struct_140d73eb0_a1* a1, Struct_140d73eb0_a2* a2) {
+extern "C" void sub_140d73eb0(Struct_140d73eb0_a1* a1, Struct_140d73eb0_a2* str /* src: GUESS (low) */) {
     unsigned* fl = (unsigned*)a1;
-    unsigned long long len = a2->unk08;
+    unsigned long long len = str->unk08;
     if (!len) return;
-    char* p = (char*)a2->unk00;
+    char* p = (char*)str->unk00;
     if (!p) return;
     switch (*p) {
     case ' ':
@@ -52,32 +52,32 @@ extern "C" void sub_140d73eb0(Struct_140d73eb0_a1* a1, Struct_140d73eb0_a2* a2) 
         goto advance;
     case '.': {
         *fl &= 0xFFFFFFE0u;
-        unsigned long long n = a2->unk08;
+        unsigned long long n = str->unk08;
         unsigned long long d = n != 0;
-        a2->unk00 += d;
-        a2->unk08 = n - d;
-        Tail(fl, (unsigned long long*)a2, *fl & 0x1F);
+        str->unk00 += d;
+        str->unk08 = n - d;
+        Tail(fl, (unsigned long long*)str, *fl & 0x1F);
         return;
     }
     case '0':
         a1->unk04 &= 0xB0;
         a1->unk04 |= 0x30;
     advance: {
-        unsigned long long n = a2->unk08;
+        unsigned long long n = str->unk08;
         unsigned long long d = n != 0;
-        a2->unk00 += d;
+        str->unk00 += d;
         n -= d;
         unsigned long long span[2];
-        a2->unk08 = n;
+        str->unk08 = n;
         span[1] = n;
-        span[0] = a2->unk00;
+        span[0] = str->unk00;
         sub_140d73eb0(a1, (Struct_140d73eb0_a2*)span);
         return;
     }
     default: {
         unsigned long long span[2];
         long long idx = 0;
-        span[0] = a2->unk00;
+        span[0] = str->unk00;
         span[1] = len;
         while (p[idx] != 0x2E) {
             if ((unsigned long long)++idx >= len) {

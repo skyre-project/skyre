@@ -28,7 +28,7 @@ struct Struct_14051b560_vtbl {
 };
 static_assert(sizeof(Struct_14051b560_vtbl) == 0x28, "Struct_14051b560_vtbl layout");
 }
-extern "C" void TES_InitDistantTextureBlending(TES* p1);  // 1401aa1a0
+extern "C" void TES_InitDistantTextureBlending(TES* self);  // 1401aa1a0
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 extern "C" char* DAT_1432303b8;
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
@@ -135,8 +135,8 @@ extern "C" char vtbl_1418e30f8[];
 extern "C" char vtbl_1418e3130[];
 extern "C" char vtbl_1418e3168[];
 extern "C" char* DAT_1431eeb80;
-extern "C" long long BGSTerrainNode_UnloadDataRecurse(void* a1, unsigned a2);  // 1405188b0
-extern "C" void BGSTerrainNode_UnloadData(char* a1, unsigned char a2);  // 1405186a0
+extern "C" long long BGSTerrainNode_UnloadDataRecurse(void* self, unsigned aeDataToUnload);  // 1405188b0
+extern "C" void BGSTerrainNode_UnloadData(char* self, unsigned char aeDataToUnload);  // 1405186a0
 extern "C" void sub_14051c170(void* p);
 extern "C" void BGSBtoDB_ReleaseEntry(void* p);  // 140506dd0
 extern "C" unsigned BGSBtoDB_Request(void* a1, Struct_140510210* a2, int a3, unsigned short a4, unsigned short a5);  // 140504da0

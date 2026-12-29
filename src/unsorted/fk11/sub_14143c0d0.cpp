@@ -7,7 +7,7 @@
 // Opaque_14143c0d0_a3: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14143c0d0_a3;
 
-extern "C" char* bnet_Url_ctor(void* self, const void* a2);  // 1413e5980
+extern "C" char* bnet_Url_ctor(void* self, const void* text);  // 1413e5980
 extern "C" void bnet_Entitlements_Url_AppendIds(void* a1, void* a2, int aw3, int aw4);  // 14143bd60
 extern "C" void dtor_1413e5980(void* self);
 

@@ -23,9 +23,9 @@ struct Struct_14126fd00_v6 {
 static_assert(sizeof(Struct_14126fd00_v6) == 0x10, "Struct_14126fd00_v6 layout");
 }
 
-extern "C" bool sub_14126fd00(void* unusedArg /* src: GUESS (low) */, void** a2, void** a3) {
-    Struct_14126fd00_v4* leftBlock = (Struct_14126fd00_v4*)a2[1];
-    bool result = *(long long*)((char*)*a2 + 0x18) < *(long long*)((char*)*a3 + 0x18);
+extern "C" bool sub_14126fd00(void* unusedArg /* src: GUESS (low) */, void** left /* src: GUESS (low) */, void** right /* src: GUESS (low) */) {
+    Struct_14126fd00_v4* leftBlock = (Struct_14126fd00_v4*)left[1];
+    bool result = *(long long*)((char*)*left + 0x18) < *(long long*)((char*)*right + 0x18);
     if (leftBlock) {
         if (_InterlockedDecrement((volatile long*)&leftBlock->unk08) == 0) {
             (*(void (**)(void*))(*(char**)leftBlock + 0))(leftBlock);
@@ -33,7 +33,7 @@ extern "C" bool sub_14126fd00(void* unusedArg /* src: GUESS (low) */, void** a2,
                 (*(void (**)(void*))(*(char**)leftBlock + 8))(leftBlock);
         }
     }
-    Struct_14126fd00_v6* rightBlock = (Struct_14126fd00_v6*)a3[1];
+    Struct_14126fd00_v6* rightBlock = (Struct_14126fd00_v6*)right[1];
     if (rightBlock) {
         if (_InterlockedDecrement((volatile long*)&rightBlock->unk08) == 0) {
             (*(void (**)(void*))(*(char**)rightBlock + 0))(rightBlock);

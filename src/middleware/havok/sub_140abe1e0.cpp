@@ -34,9 +34,10 @@ struct Lifo;
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(Lifo* self, int n0);  // 140aa31a0
 extern "C" void hkString_strNcpy(char* a, char* b, char* c);  // 140aa5a70
 extern "C" void hkLifoAllocator_slowBlockFree(void* self, char* b, int c);  // 140aa3430
-extern "C" __int64 hkTrackerTypeTreeCache_newNamedNode_be2d0(void* a1, unsigned int a2, char* a3, bool a4);  // 140abe2d0
+extern "C" __int64 hkTrackerTypeTreeCache_newNamedNode_be2d0(void* a1, unsigned int type, char* name, bool allocName);  // 140abe2d0
 extern "C" unsigned long DAT_14325a844;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" hkTrackerTypeTreeNode* sub_140abe1e0(hkTrackerTypeTreeCache* self, unsigned int type, Struct_140abe1e0_a3* name) {
     int v4 = name->unk08 - name->unk00;
     LPVOID Value = TlsGetValue(hkMemoryRouter_s_memoryRouter);
@@ -51,9 +52,9 @@ extern "C" hkTrackerTypeTreeNode* sub_140abe1e0(hkTrackerTypeTreeCache* self, un
     unk18[v4] = 0;
     __int64 result = hkTrackerTypeTreeCache_newNamedNode_be2d0(self, type, unk18, true);
     hkMemoryRouter* memoryRouter = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    int v14 = (v8 + 0xF) & 0xFFFFFFF0;
-    if (v8 > memoryRouter->stack.slabSize || (char*)memoryRouter->stack.cur != unk18 + v14 || (char*)memoryRouter->stack.firstNonLifoEnd == unk18)
-        hkLifoAllocator_slowBlockFree(memoryRouter, unk18, v14);
+    int size = (v8 + 0xF) & 0xFFFFFFF0;
+    if (v8 > memoryRouter->stack.slabSize || (char*)memoryRouter->stack.cur != unk18 + size || (char*)memoryRouter->stack.firstNonLifoEnd == unk18)
+        hkLifoAllocator_slowBlockFree(memoryRouter, unk18, size);
     else
         memoryRouter->stack.cur = unk18;
     return (hkTrackerTypeTreeNode*)result;

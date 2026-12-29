@@ -28,7 +28,7 @@ struct Struct_141394e40_v5 {
 };
 static_assert(sizeof(Struct_141394e40_v5) == 0x10, "Struct_141394e40_v5 layout");
 }
-extern "C" void* bnet_std_Functional_ctor_8c560(void* out, void* src, void* a3, unsigned long long a4);  // 14138c560
+extern "C" void* bnet_std_Functional_ctor_8c560(void* out, void* src, void* buffer, unsigned long long room);  // 14138c560
 namespace {
 struct Guard {
     long long val;
@@ -38,10 +38,10 @@ struct Guard {
     }
 };
 }
-extern "C" void* sub_141394e40(Struct_141394e40_a1* self /* src: GUESS (medium) */, Struct_141394e40_a2* out /* src: GUESS (medium) */, void* a3, unsigned long long a4) {
+extern "C" void* sub_141394e40(Struct_141394e40_a1* self /* src: GUESS (medium) */, Struct_141394e40_a2* out /* src: GUESS (medium) */, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     Guard g;
     void* unk08 = self->unk08;
-    Struct_141394e40_v5* functional = (Struct_141394e40_v5*)bnet_std_Functional_ctor_8c560(&g.val, &unk08, a3, a4);
+    Struct_141394e40_v5* functional = (Struct_141394e40_v5*)bnet_std_Functional_ctor_8c560(&g.val, &unk08, buffer, room);
     out->unk00 = functional->unk00;
     out->unk08 = functional->unk08;
     functional->unk00 = 0;

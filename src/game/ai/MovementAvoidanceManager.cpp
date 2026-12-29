@@ -85,7 +85,7 @@ extern "C" unsigned char BSTArrayBase_SetAllocSize(unsigned* minp, void* alloc, 
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self) throw(...);  // 140ce0ca0
-extern "C" void QuickSortRecordsByDistance(char* a1, void* a2, unsigned lo, unsigned hi);  // 140794060
+extern "C" void QuickSortRecordsByDistance(char* container, void* ctx, unsigned lo, unsigned hi);  // 140794060
 namespace {
 // BSScrapArray: {allocator +0, data +8, capacity +0x10, size +0x18}
 struct ScrapArray {
@@ -127,7 +127,7 @@ struct LockHold {
 };
 }
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
-extern "C" void MovementAvoidanceManager_GetAvoidancePriorityHelper(MovementAvoidanceManager* a1, void* obj, unsigned a2, float f3, float f4, void* out);  // 140793eb0
+extern "C" void MovementAvoidanceManager_GetAvoidancePriorityHelper(MovementAvoidanceManager* self, void* obj, unsigned a2, float f3, float f4, void* out);  // 140793eb0
 extern "C" int DAT_1420d45d8;
 extern "C" int DAT_1420d45dc;
 extern "C" bool Actor_CanDetectActor(void* p, PlayerCharacter* g);  // 1406a2670

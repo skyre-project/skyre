@@ -22,9 +22,9 @@ static_assert(sizeof(Struct_14137bcd0_a2) == 0x970, "Struct_14137bcd0_a2 layout"
 }
 extern "C" void bnet_Messages_MessagePart_MessagePart_MoveMembers(void*, void*);  // 14137ce20
 
-extern "C" void* sub_14137bcd0(Struct_14137bcd0_a1* a1, Struct_14137bcd0_a2* a2) {
-    bnet_Messages_MessagePart_MessagePart_MoveMembers(a1, a2);
-    a1->unk968 = a2->unk968;
-    a1->unk96C = a2->unk96C;
-    return a1;
+extern "C" void* sub_14137bcd0(Struct_14137bcd0_a1* dst /* src: GUESS (medium) */, Struct_14137bcd0_a2* src /* src: GUESS (medium) */) {
+    bnet_Messages_MessagePart_MessagePart_MoveMembers(dst, src);
+    dst->unk968 = src->unk968;
+    dst->unk96C = src->unk96C;
+    return dst;
 }

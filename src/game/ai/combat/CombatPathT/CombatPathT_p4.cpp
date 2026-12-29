@@ -103,7 +103,7 @@ static_assert(sizeof(Struct_1408d5980_src) == 0x120, "Struct_1408d5980_src layou
 }
 extern "C" char DAT_14195b450[];
 extern "C" void CombatPath_Stop(CombatPath* self);  // 1408d91d0
-extern "C" void CombatPath_dtor_d8c20(unsigned long long* p1, void* p2, void* p3, void* p4);  // 1408d8c20
+extern "C" void CombatPath_dtor_d8c20(unsigned long long* self, void* p2, void* p3, void* p4);  // 1408d8c20
 extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" char DAT_14369a810[];
 extern "C" int DAT_14369ac98;
@@ -159,7 +159,7 @@ extern "C" char DAT_141964dd8[];
 extern "C" char DAT_141964d68[];
 extern "C" void CombatPathingGoalPolicySearchWander_dtor(void* p);  // 1408ce880
 extern "C" void CombatPathingGoalPolicySearch_SaveGame(char* self, BGSSaveGameBuffer* w);  // 1408c9a50
-extern "C" void* CombatPathingGoalPolicySearch_LoadGame(char* a1, BGSLoadGameBuffer* a2);  // 1408c9b10
+extern "C" void* CombatPathingGoalPolicySearch_LoadGame(char* self, BGSLoadGameBuffer* apLoadGameBuffer);  // 1408c9b10
 extern "C" char DAT_141964eb8[];
 extern "C" void VCombatPathDestinationNone_ctor(void* dst, void* src);  // 1408ce460
 extern "C" char DAT_141964e48[];

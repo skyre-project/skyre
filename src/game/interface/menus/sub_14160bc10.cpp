@@ -61,7 +61,7 @@ static_assert(sizeof(Struct_14160bc10_self) == 0x38, "Struct_14160bc10_self layo
 }
 struct TC;
 // Known name: BSScaleformMovieLoadTask::MeasureTextExtent
-extern "C" float* MeasureTextExtent(void* self, void* out, const void* p3, float p4, const void* p5);  // 141182970
+extern "C" float* MeasureTextExtent(void* self, void* out, const void* text, float scale, const void* style);  // 141182970
 extern "C" char* DAT_14369ade0;
 
 extern "C" unsigned long long sub_14160bc10(Struct_14160bc10_self* self /* src: GUESS (medium) */, Struct_14160bc10_src* src /* src: GUESS (medium) */) {

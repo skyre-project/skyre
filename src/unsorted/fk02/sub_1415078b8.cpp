@@ -4,7 +4,7 @@
 #include "types/NiBoneMatrixSetterI.h"
 struct BSImagespaceShaderISVolumetricLightingBlurHCS;
 
-extern "C" BSImagespaceShaderISVolumetricLightingBlurHCS* BSImagespaceShaderISVolumetricLightingBlurHCS_dtor(BSImagespaceShaderISVolumetricLightingBlurHCS* a1, char a2);  // 141509250
+extern "C" BSImagespaceShaderISVolumetricLightingBlurHCS* BSImagespaceShaderISVolumetricLightingBlurHCS_dtor(BSImagespaceShaderISVolumetricLightingBlurHCS* self, char deleteFlags);  // 141509250
 
 extern "C" BSImagespaceShaderISVolumetricLightingBlurHCS* sub_1415078b8(NiBoneMatrixSetterI* subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
     return BSImagespaceShaderISVolumetricLightingBlurHCS_dtor((BSImagespaceShaderISVolumetricLightingBlurHCS*)((char*)subobject - 0x10), deleteFlags);

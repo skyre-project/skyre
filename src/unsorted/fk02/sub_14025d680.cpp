@@ -2,7 +2,7 @@
 // sub_14025d680: this-adjuster thunk (-0x38) to sub_14025d6b0
 #include "types/BSQueuedResourceCollection.h"
 struct Opaque_14025d680_a1;
-extern "C" BSQueuedResourceCollection* BSQueuedResourceCollection_delete_5d6b0(void* a1, char a2);  // 14025d6b0
+extern "C" BSQueuedResourceCollection* BSQueuedResourceCollection_delete_5d6b0(void* self, char a2);  // 14025d6b0
 
 extern "C" BSQueuedResourceCollection* sub_14025d680(Opaque_14025d680_a1* subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
     return BSQueuedResourceCollection_delete_5d6b0((char*)subobject - 0x38, deleteFlags);

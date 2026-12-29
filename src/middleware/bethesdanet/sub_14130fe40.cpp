@@ -13,9 +13,9 @@ static_assert(sizeof(Struct_14130fe40_c) == 0xC, "Struct_14130fe40_c layout");
 }
 
 extern "C" void* (*DAT_143356368)(unsigned int);
-extern "C" long long bnet_Wallet_BalanceRequest_ctor_9d100(void* obj, void* out, unsigned long long key, void* loc, long long a4);  // 14139d100
+extern "C" long long bnet_Wallet_BalanceRequest_ctor_9d100(void* obj, void* out, unsigned long long key, void* loc, long long contentType);  // 14139d100
 
-extern "C" long long sub_14130fe40(void** a1, unsigned long long* a2, unsigned char* a3, long long a4) {
+extern "C" long long sub_14130fe40(void** a1, unsigned long long* a2, unsigned char* a3, long long contentType /* src: GUESS (medium) */) {
     struct Loc {
         unsigned char c;
         unsigned char f;
@@ -35,5 +35,5 @@ extern "C" long long sub_14130fe40(void** a1, unsigned long long* a2, unsigned c
     }
     v[1] = c;
     v[0] = a1[0];
-    return bnet_Wallet_BalanceRequest_ctor_9d100(obj, v, *a2, &l, a4);
+    return bnet_Wallet_BalanceRequest_ctor_9d100(obj, v, *a2, &l, contentType);
 }

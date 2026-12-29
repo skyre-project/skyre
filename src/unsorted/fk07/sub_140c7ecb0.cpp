@@ -14,7 +14,7 @@ struct Opaque_140c7ecb0_a3;
 // Opaque_140c7ecb0_a4: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140c7ecb0_a4;
 
-extern "C" void* hkpBvTreeAgent_updateShapeCollectionFilter(void* a1, void* a2, void* a3, void* a4, void* a5);  // 140c7d670
+extern "C" void* hkpBvTreeAgent_updateShapeCollectionFilter(void* self, void* bodyA, void* bodyB, void* input, void* constraintOwner);  // 140c7d670
 
 extern "C" void* sub_140c7ecb0(Opaque_140c7ecb0_a1* agentRef /* src: GUESS (low) */, Opaque_140c7ecb0_a2* bodyOne /* src: GUESS (low) */, Opaque_140c7ecb0_a3* bodyTwo /* src: GUESS (low) */, Opaque_140c7ecb0_a4* collector /* src: GUESS (low) */, void* filterInfo /* src: GUESS (low) */) {
     return hkpBvTreeAgent_updateShapeCollectionFilter(agentRef, bodyTwo, bodyOne, collector, filterInfo);

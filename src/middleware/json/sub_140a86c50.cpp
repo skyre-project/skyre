@@ -45,7 +45,7 @@ struct TempStr {
 };
 }
 
-extern "C" __int64* std_string_ctor_7ae30(__int64* a1, size_t Size, char a3);  // 140a7ae30
+extern "C" __int64* std_string_ctor_7ae30(__int64* self, size_t Size, char a3);  // 140a7ae30
 extern "C" u64* std_string_append_14530(u64* self, const char* ptr, u64 count);  // 140114530
 
 extern "C" __declspec(dllimport) __declspec(noreturn) void _invalid_parameter_noinfo_noreturn(void);

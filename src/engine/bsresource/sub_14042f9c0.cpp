@@ -8,7 +8,7 @@
 
 extern "C" void* BSResource_ID_ctor(void* self, const void* arg);  // 140ed3e80
 extern "C" bool BSResource_EntryDB_GetOrResolveEntry(void* self, void* p, void* out, char flag);  // 14042dbd0
-extern "C" unsigned int sub_14042fb00(void* self, const char* a2, void* v13, void* a3, unsigned int a5, void* a6);
+extern "C" unsigned int sub_14042fb00(void* self, const char* name, void* entry, void* a3, unsigned int a5, void* a6);
 extern "C" void (*DAT_142079500)();
 
 extern "C" int sub_14042f9c0(char* base /* src: GUESS (low) */, long long key /* src: GUESS (low) */, Struct_1404291e0* flags /* src: GUESS (low) */, char flag /* src: GUESS (medium) */, int mode /* src: GUESS (low) */, long long extra /* src: GUESS (low) */) {

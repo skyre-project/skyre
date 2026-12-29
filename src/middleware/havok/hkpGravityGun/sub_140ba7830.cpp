@@ -24,7 +24,7 @@ static_assert(sizeof(Struct_140ba7830_a5) == 0x38, "Struct_140ba7830_a5 layout")
 }
 
 extern "C" void sub_140ba8240(char* a);
-extern "C" long long hkpGravityGun_moveGrabbedBodies(char* a1, float a2, char* a3, char* a4);  // 140ba7f50
+extern "C" long long hkpGravityGun_moveGrabbedBodies(char* self, float timeStep, char* viewTransform, char* characterBody);  // 140ba7f50
 
 struct Opaque_140ba7830_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 extern "C" long long sub_140ba7830(hkpGravityGun* self, float timeStep, Opaque_140ba7830_a3* world, Struct_140ba7830_a4* body, Struct_140ba7830_a5* viewTransform, char fire, char fireRmb) {

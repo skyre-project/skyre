@@ -37,10 +37,11 @@ extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" bool GASFnCall_CheckThisPtr(void** self, int id);  // 140d0c840
 extern "C" void GASValue_SetAsObject(char* var, char* obj);  // 140d0d6d0
 extern "C" void GASFnCall_ThisPtrError(char* a, char* b);  // 140d0dd80
-extern "C" GASObject* GASEnvironment_OperatorNew_2c5e0(void* ctx, char* prov, void* key, unsigned a4, unsigned a5);  // 140d2c5e0
+extern "C" GASObject* GASEnvironment_OperatorNew_2c5e0(void* ctx, char* prov, void* key, unsigned argumentCount, unsigned firstArgument);  // 140d2c5e0
 extern "C" char* GASFilterParams_Copy(char* a, char* b);  // 140dde680
 extern "C" char DAT_141a2d630[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140de4cb0(GASFnCall* self) {
     if (GASFnCall_CheckThisPtr((void**)self, 0x2a)) {
         char* v2 = (char*)(*(int64_t*)&self->ThisPtr);
@@ -54,9 +55,9 @@ extern "C" void sub_140de4cb0(GASFnCall* self) {
             GASFilterParams_Copy((char*)&(((Struct_140de4cb0_v4*)v4)->unk68), (char*)&v3->unk68);
             GASValue_SetAsObject((char*)(*(int64_t*)&self->Result), (char*)v4);
             if (v4) {
-                int v5 = v4->RefCount;
-                if ((v5 & 0x3ffffff) != 0) {
-                    v4->RefCount = v5 - 1;
+                int refCount = v4->RefCount;
+                if ((refCount & 0x3ffffff) != 0) {
+                    v4->RefCount = refCount - 1;
                     GRefCountBaseGC_323_ReleaseInternal((char*)v4);
                 }
             }

@@ -2,7 +2,7 @@
 // sub_140d45490: loop sub_140d55490 over a local record; if its pointer field is set, tail-call sub_140d42df0(a1, field).
 #include "skd_ints.h"
 extern "C" long long GFxMovieRoot_ActionQueueIterator_getNext(void* p);  // 140d55490
-extern "C" __int64 GFxMovieRoot_ActionQueueType_AddToFreeList(char* a1, char* a2);  // 140d42df0
+extern "C" __int64 GFxMovieRoot_ActionQueueType_AddToFreeList(char* self, char* a2);  // 140d42df0
 
 namespace {
 struct Rec45490 {

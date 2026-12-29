@@ -6,7 +6,7 @@
 #include "global_names.h"  // global names
 
 extern "C" void* (*DAT_143356368)(unsigned long long);
-extern "C" void* std_vector_Change_array_48950(void** a1, void* a2, long long a3, long long a4);  // 141348950
+extern "C" void* std_vector_Change_array_48950(void** self, void* items, long long size, long long capacity);  // 141348950
 extern "C" __declspec(noreturn) void std_vector_Xlen_48e80();
 
 extern "C" void sub_1413450a0(long long* self, unsigned long long n, void** fill) {

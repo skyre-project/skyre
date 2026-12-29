@@ -30,12 +30,12 @@ extern "C" bool BSString_Assign_9ebc0(char* self, const char* src, u32 want);  /
 extern "C" unsigned long long hkClass_getName(char* a);  // 140ab16c0
 extern "C" long long hkRootLevelContainer_findObjectByType(long long* self, void* x, long long key);  // 140b2ef70
 extern "C" unsigned int BShkbHkxDB_Demand(char* Source, char** a2, unsigned char a3, void* a4);  // 140bc52e0
-extern "C" void BSResource_EntryQueue_Push_c8620(char* base, long long p2, unsigned int p3);  // 140bc8620
+extern "C" void BSResource_EntryQueue_Push_c8620(char* base, long long node, unsigned int selector);  // 140bc8620
 extern "C" void BSResource_DecRefAndRelease(long long p1);  // 140bc8780
-extern "C" bool BSResourceAssetLoader_ReplicateLastLoadedHandle(_A0x3d37f7d5__BSResourceAssetLoader* a1, void** a2);  // 140be6f10
+extern "C" bool BSResourceAssetLoader_ReplicateLastLoadedHandle(_A0x3d37f7d5__BSResourceAssetLoader* a1, void** slot);  // 140be6f10
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" void AllocateFromScrapHeap(char* a, char* b);  // 140ce3f70
-extern "C" bool BShkbUtils_BuildResourcePath(const char* p1, const void* p2, char* p3);  // 140ec0e50
+extern "C" bool BShkbUtils_BuildResourcePath(const char* p1, const void* src, char* p3);  // 140ec0e50
 extern "C" bool BSResource_NormalizePath(const char* src, char* dst, char flag);  // 140ec1280
 extern "C" char DAT_141b58020[];
 extern "C" char* DAT_1432045f0;

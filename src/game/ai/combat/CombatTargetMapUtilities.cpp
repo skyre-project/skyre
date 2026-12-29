@@ -134,7 +134,7 @@ struct ScrapArr {
     }
 };
 }
-extern "C" float Actor_GetActorWidthOrRefDiameter(void* a1);  // 140685970
+extern "C" float Actor_GetActorWidthOrRefDiameter(void* self);  // 140685970
 extern "C" float NiPoint3_GetZAngleFromVector(float* v);  // 140edbdc0
 extern "C" char sub_14085bfa0(void* owner, int id, int* in, float* window);
 extern "C" void* Pathing_MakePathingLocation_d71a0(void* self, void* out, Actor* key);  // 1404d71a0

@@ -9,7 +9,7 @@ struct Struct_1413ab170_self {
 };
 static_assert(sizeof(Struct_1413ab170_self) == 0x10, "Struct_1413ab170_self layout");
 }
-extern "C" void* bnet_std_Functional_ctor_a7390(void* tmp, void* src, void* a3, unsigned long long a4);  // 1413a7390
+extern "C" void* bnet_std_Functional_ctor_a7390(void* tmp, void* src, void* buffer, unsigned long long room);  // 1413a7390
 
 namespace {
 struct TempGuard {
@@ -21,9 +21,9 @@ struct TempGuard {
 };
 }
 
-extern "C" void* sub_1413ab170(Struct_1413ab170_self* self, __int64* out, void* a3, unsigned long long a4) {
+extern "C" void* sub_1413ab170(Struct_1413ab170_self* self, __int64* out, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     TempGuard g;
-    __int64* src = (__int64*)bnet_std_Functional_ctor_a7390(&g, &self->unk08, a3, a4);
+    __int64* src = (__int64*)bnet_std_Functional_ctor_a7390(&g, &self->unk08, buffer, room);
     out[0] = src[0];
     out[1] = src[1];
     src[0] = 0;

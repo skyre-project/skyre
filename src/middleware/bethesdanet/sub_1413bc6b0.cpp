@@ -86,8 +86,8 @@ static_assert(sizeof(Struct_1413bc6b0_state) == 0x4D0, "Struct_1413bc6b0_state l
 extern "C" unsigned int DAT_1420d5040;
 extern "C" void* (*DAT_143356368)(size_t);
 
-extern "C" void sub_1413bcc20(void* a1, void* a2);
-extern "C" long long bnet_ResultFromCoreError(int param_1, int param_2, unsigned long long param_3);  // 1413401a0
+extern "C" void sub_1413bcc20(void* client, void* reply);
+extern "C" long long bnet_ResultFromCoreError(int status, int code, unsigned long long errorBody);  // 1413401a0
 extern "C" unsigned char bnet_HttpResponse_HasError(char* a);  // 1413e0e90
 extern "C" bool bnet_Logger_IsMuted(unsigned int a, int b);  // 14128c360
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
@@ -122,35 +122,35 @@ struct ErrorBuffer {
 
 }  // namespace
 
-extern "C" uint64_t* sub_1413bc6b0(uint64_t* a1, uint64_t* a2, Struct_1413bc6b0_a3* a3) {
+extern "C" uint64_t* sub_1413bc6b0(uint64_t* client /* src: GUESS (medium) */, uint64_t* a2, Struct_1413bc6b0_a3* reply /* src: GUESS (medium) */) {
     uint64_t* respNode = a2;
-    sub_1413bcc20(a1, a3);
+    sub_1413bcc20(client, reply);
     long long err = bnet_ResultFromCoreError(
-        a3->status,
-        a3->code,
-        a3->context);
+        reply->status,
+        reply->code,
+        reply->context);
 
-    if (bnet_HttpResponse_HasError((char*)a3)) {
+    if (bnet_HttpResponse_HasError((char*)reply)) {
         if (!err) {
             if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
                 if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkInternal) <= 1) {
                     bnet_Log_BDK_Internal(
                         (void*)1,
                         "Unexpected Session error, status: %04d, code: %05d",
-                        a3->status,
-                        a3->code);
+                        reply->status,
+                        reply->code);
                 }
                 if (bnet_Logger_GoesToReport(1, g_bnet_LogCategory_BdkInternal)) {
                     bnet_ReportLog_bdk_internal(
                         (void*)1,
                         "Unexpected Session error, status: %04d, code: %05d",
-                        a3->status,
-                        a3->code);
+                        reply->status,
+                        reply->code);
                 }
             }
-            (*(void (**)(uint64_t*, uint64_t*, long long))(*a1 + 0x20))(a1, a2, 0x1000000000000LL);
+            (*(void (**)(uint64_t*, uint64_t*, long long))(*client + 0x20))(client, a2, 0x1000000000000LL);
         } else {
-            (*(void (**)(uint64_t*, uint64_t*, long long))(*a1 + 0x20))(a1, a2, err);
+            (*(void (**)(uint64_t*, uint64_t*, long long))(*client + 0x20))(client, a2, err);
         }
     } else {
         Struct_1413bc6b0_obj* obj = (Struct_1413bc6b0_obj*)g_bnet_ModDetails_dtor_pItem(0x278);
@@ -214,9 +214,9 @@ extern "C" uint64_t* sub_1413bc6b0(uint64_t* a1, uint64_t* a2, Struct_1413bc6b0_
         errBuf.len = 0;
         errBuf.msg[0] = 0;
 
-        char* json = bnet_HttpResponse_GetJson((char*)a3);
+        char* json = bnet_HttpResponse_GetJson((char*)reply);
         if (FindJsonMemberDefault(json, "platform.response", (char*)&respNode)) {
-            (*(void (**)(uint64_t*, const char*))(*a1 + 0x30))(a1, "\"platform.response\" not found in Json");
+            (*(void (**)(uint64_t*, const char*))(*client + 0x30))(client, "\"platform.response\" not found in Json");
             if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
                 if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkInternal) <= 1) {
                     bnet_Log_BDK_Internal(
@@ -229,16 +229,16 @@ extern "C" uint64_t* sub_1413bc6b0(uint64_t* a1, uint64_t* a2, Struct_1413bc6b0_
                         "JSON response error in SessionValidateRequest: \"platform.response\" not found");
                 }
             }
-            (*(void (**)(uint64_t*, uint64_t*, long long))(*a1 + 0x20))(a1, a2, 0x1000000010001LL);
+            (*(void (**)(uint64_t*, uint64_t*, long long))(*client + 0x20))(client, a2, 0x1000000010001LL);
         } else {
             long long parseErr;
             ConvertSessionValidateResult(respNode, obj, &parseErr, &errBuf);
             if (parseErr) {
-                (*(void (**)(uint64_t*, char*))(*a1 + 0x30))(a1, errBuf.msg);
-                (*(void (**)(uint64_t*, uint64_t*, long long))(*a1 + 0x20))(a1, a2, parseErr);
+                (*(void (**)(uint64_t*, char*))(*client + 0x30))(client, errBuf.msg);
+                (*(void (**)(uint64_t*, uint64_t*, long long))(*client + 0x20))(client, a2, parseErr);
             } else {
-                *(long long*)(a1[0x4605] + 0x90) = err;
-                Struct_1413bc6b0_state* state = (Struct_1413bc6b0_state*)a1[0x4605];
+                *(long long*)(client[0x4605] + 0x90) = err;
+                Struct_1413bc6b0_state* state = (Struct_1413bc6b0_state*)client[0x4605];
                 void (*oldDel)(void*) = *(void (**)(void*))(&state->unk88);
                 *(void (**)(void*))(&state->unk88) = &bnet_Account_DeleteSessionValidateResponse_bbea0;
                 holder.del = oldDel;
@@ -250,10 +250,10 @@ extern "C" uint64_t* sub_1413bc6b0(uint64_t* a1, uint64_t* a2, Struct_1413bc6b0_
                 }
                 holder.ptr = nullptr;
                 state->unk4C8 = 1;
-                a2[0] = a1[0x4605];
-                a2[1] = a1[0x4606];
-                a1[0x4605] = 0;
-                a1[0x4606] = 0;
+                a2[0] = client[0x4605];
+                a2[1] = client[0x4606];
+                client[0x4605] = 0;
+                client[0x4606] = 0;
             }
         }
     }

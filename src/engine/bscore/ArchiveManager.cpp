@@ -172,7 +172,7 @@ static_assert(sizeof(Struct_140eb5d20_DAT_1433016c8) == 0x14, "Struct_140eb5d20_
 struct Hash;
 extern "C" void* crt_strrchr_a97fe(const char* s, int c);
 extern "C" __declspec(dllimport) int strcpy_s(char* d, unsigned long long n, const char* s);
-extern "C" void* ArchiveManager_AddArchiveToFileList(Archive* obj, unsigned int n, void* z, void* p19, const void* p18, void* a1, const char* dest);
+extern "C" void* ArchiveManager_AddArchiveToFileList(Archive* obj, unsigned int n, void* z, void* keyIn, const void* hashPrefix, void* pathList, const char* dest);
 // sub_140eb71f0: opens a path into an 8-byte stack out-object (via sub_140ec4230, GetPathComponent), then returns whether sub_140eba9e0 reports success (result == 0).
 // Opaque_140eb71f0_target: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140eb71f0_target;

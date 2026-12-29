@@ -15,9 +15,9 @@
 extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" void* GString_ctor_fc860(void** out, const char* str);  // 140cfc860
 extern "C" void GString_ctor_fc9d0(void** p);  // 140cfc9d0
-extern "C" GFxLoadStates* GFxLoadStates_ctor_f71d0(void* obj, void* a1, long long, long long);  // 140df71d0
+extern "C" GFxLoadStates* GFxLoadStates_ctor_f71d0(void* obj, void* ploader, long long, long long);  // 140df71d0
 extern "C" void RefCountImpl_Release(void* obj);  // 140cf3250
-extern "C" void* GFxLoaderImpl_CreateMovie_LoadState_f4840(GFxLoadStates* obj, void* out, int flags, int zero, void* a4);  // 140df4840
+extern "C" void* GFxLoaderImpl_CreateMovie_LoadState_f4840(GFxLoadStates* obj, void* out, int flags, int zero, void* memoryArena);  // 140df4840
 
 namespace {
 struct LookupArg {  // retail [rsp+0x30]
@@ -29,7 +29,7 @@ struct LookupArg {  // retail [rsp+0x30]
 static_assert(sizeof(LookupArg) == 0x18, "LookupArg size");
 }
 
-extern "C" void* sub_140df44d0(GFxLoaderImpl* self, const char* a2, int loadConstants, void* memoryArena) {
+extern "C" void* sub_140df44d0(GFxLoaderImpl* self, const char* str /* src: GUESS (medium) */, int loadConstants, void* memoryArena) {
     void* memory = GMemory_pGlobalHeap->vtbl->Alloc_A(GMemory_pGlobalHeap, 0x98, 0);
     void* movie = 0;
     GFxLoadStates* loadStates;
@@ -42,7 +42,7 @@ extern "C" void* sub_140df44d0(GFxLoaderImpl* self, const char* a2, int loadCons
     if (loadStates->pWeakResourceLib) {
         LookupArg o;
         o.v12 = 0;
-        GString_ctor_fc860(&o.v13, a2);
+        GString_ctor_fc860(&o.v13, str);
         GString_ctor_fc9d0(&o.v14);
         movie = GFxLoaderImpl_CreateMovie_LoadState_f4840(loadStates, &o, loadConstants, 0, memoryArena);
         if (_InterlockedExchangeAdd(&((GString__DataDesc*)((unsigned long long)o.v14 & ~3ULL))->RefCount, -1) == 1)

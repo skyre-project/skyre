@@ -4,7 +4,7 @@
 #include <stdint.h>
 #include <intrin.h>
 
-extern "C" long long bnet_JsonNode_ClearChildren(void* a1);  // 141343410
+extern "C" long long bnet_JsonNode_ClearChildren(void* transport);  // 141343410
 
 namespace {
 struct SubObj {

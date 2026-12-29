@@ -5,9 +5,9 @@
 extern "C" char DAT_1417e1408[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
-extern "C" void* sub_14010fd70(BSTArrayAllocatorFunctor* self, char a2) {
+extern "C" void* sub_14010fd70(BSTArrayAllocatorFunctor* self, char flags /* src: GUESS (medium) */) {
   *((void**)self) = BSTArrayBase_IAllocatorFunctor_vftable;
-  if ((a2 & 1) != 0)
+  if ((flags & 1) != 0)
     operator_delete_sized((void**)self, 0x10);
   return ((void**)self);
 }

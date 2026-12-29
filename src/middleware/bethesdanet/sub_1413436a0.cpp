@@ -9,6 +9,6 @@ struct Struct_1413436b0_self;
 
 extern "C" void* bnet_WinHttpTransport_delete(Struct_1413436b0_self* self /* src: GUESS (high) */, char a2 /* src: GUESS (low) (passed through from the caller unchanged) */);
 
-extern "C" void* sub_1413436a0(Struct_1413436a0_self* self /* src: GUESS (high) */, char a2 /* src: GUESS (low) (passed through from the caller unchanged) */) {
-    return bnet_WinHttpTransport_delete((Struct_1413436b0_self*)((char*)self - 0x18), a2);
+extern "C" void* sub_1413436a0(Struct_1413436a0_self* self /* src: GUESS (high) */, char flags /* src: GUESS (low) (passed through from the caller unchanged) */) {
+    return bnet_WinHttpTransport_delete((Struct_1413436b0_self*)((char*)self - 0x18), flags);
 }

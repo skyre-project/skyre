@@ -17,8 +17,8 @@ static_assert(sizeof(Struct_141026910_statBuf) == 0x18, "Struct_141026910_statBu
 struct Opaque_141026910_data;
 
 extern "C" long long MemoryManager_FreeAligned16(void* a1);  // 141020770
-extern "C" long long MemoryManager_AllocAligned16(void* a1, unsigned long long a2);  // 1410206d0
-extern "C" int DirectX_EncodeSingleFrame(void* a1, int a2, void* a3, void* a4);  // 141027c10
+extern "C" long long MemoryManager_AllocAligned16(void* block, unsigned long long size);  // 1410206d0
+extern "C" int DirectX_EncodeSingleFrame(void* a1, int a2, void* clsid, void* a4);  // 141027c10
 extern "C" long DirectX_EncodeMultiframe(void* a1, unsigned long long a2, int a3, void* a4, void* a5);  // 141027a30
 extern "C" __declspec(dllimport) long CreateStreamOnHGlobal(void*, int, void**);
 

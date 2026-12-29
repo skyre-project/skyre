@@ -25,13 +25,13 @@ extern "C" int FormatString_27190(void* a, const char* fmt, ...);  // 140127190
 extern "C" BaseExtraList* ExtraDataList_ctor(char* self);  // 140157420
 extern "C" void ExtraCannotWear_ctor(BaseExtraList* list, bool set);  // 1401604f0
 extern "C" void InventoryEntryData_dtor(Owner* self);  // 140228110
-extern "C" void ItemChange_AddExtraDataHead(char* p1, void** p2, bool p3);  // 140228290
+extern "C" void ItemChange_AddExtraDataHead(char* self, void** newNode, bool mergeExisting);  // 140228290
 extern "C" void* TESObjectREFR_GetInventoryChanges(char* a);  // 14022b2c0
 extern "C" BaseExtraList* InventoryChanges_WearingObject(LNode** list, void* key, unsigned char flagA, unsigned char flagB);  // 140234260
 extern "C" bool Script_ParseParameters(char* params, char* data, unsigned* off, TESObjectREFR* a4, long long a5, Script* script, long long ctx, ...);  // 140344ca0
 extern "C" long long BGSEquipSlot_GetLeftHandSlot();  // 14038fa30
 extern "C" long long BGSEquipSlot_GetRightHandSlot();  // 14038fa40
-extern "C" unsigned long long ActorEquipManager_UnequipObject(void* param_1, Actor* param_2, long long param_3, long long param_4, unsigned param_5, long long param_6, unsigned char param_7, unsigned char param_8, unsigned char param_9, unsigned char param_10, long long param_11);  // 1406dcb00
+extern "C" unsigned long long ActorEquipManager_UnequipObject(void* self, Actor* actor, long long item, long long list, unsigned count, long long handSlot, unsigned char queue, unsigned char force, unsigned char silent, unsigned char applyNow, long long slotToReplace);  // 1406dcb00
 extern "C" void sub_1407481c0(char* a);
 extern "C" void SendHUDMessage_ShowHUDMessage(const char* text, void* ctx, bool dedupe);  // 140991a30
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250

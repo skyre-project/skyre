@@ -58,7 +58,7 @@ struct Vec {
     long long cap;
 };
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
-extern "C" void* GASValue_ctor_0b700(char* p1, char* p2);  // 140d0b700
+extern "C" void* GASValue_ctor_0b700(char* dst, char* src);  // 140d0b700
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" void* GASStringManager_CreateStringNode_09c80(void* a, void* b);  // 140d09c80
 extern "C" void GArrayDataBase_GASValue_ResizeNoConstruct(void* a, void* b, unsigned long long);  // 140d65850
@@ -66,7 +66,7 @@ extern "C" long long GArray_GASValue_2_GArrayDefaultPolicy_dtor(void* p);  // 14
 extern "C" void* GFxMovieRoot_ActionQueueType_InsertEntry(void* a, unsigned int n);  // 140d4aca0
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
 extern "C" void GArray_GASValue_assign(void* a, void* b);  // 140d5afc0
-extern "C" void sub_140dd5880(char* a1);
+extern "C" void sub_140dd5880(char* self);
 // sub_140dd41b0: build a 0x48-byte refcounted record from a1+0x18 chain and release temp
 extern "C" long long sub_140dd41b0(GFxIMEManager* self, void* string) {
     Struct_140dd3dc0* impl = (Struct_140dd3dc0*)self->pImpl;

@@ -35,10 +35,10 @@ struct Struct_140df81c0_node {
 static_assert(sizeof(Struct_140df81c0_node) == 0x28, "Struct_140df81c0_node layout");
 }
 extern "C" void GFxMovieDataDef_LoadTaskData_AddNewResourceHandle(void* rcx, void* rdx, unsigned int* r8);  // 140d7d9e0
-extern "C" void* GFxDataAllocator_OverflowAlloc(char* a1, unsigned long long a2);  // 140d818b0
-extern "C" void* sub_140df81c0(GFxLoadProcess* self, unsigned int* a2, unsigned int* rid, Struct_140df81c0_a4* resData) {
+extern "C" void* GFxDataAllocator_OverflowAlloc(char* self, unsigned long long bytes);  // 140d818b0
+extern "C" void* sub_140df81c0(GFxLoadProcess* self, unsigned int* entry /* src: GUESS (medium) */, unsigned int* rid, Struct_140df81c0_a4* resData) {
     unsigned int resourceId = *rid;
-    GFxMovieDataDef_LoadTaskData_AddNewResourceHandle(self->pLoadData, a2, &resourceId);
+    GFxMovieDataDef_LoadTaskData_AddNewResourceHandle(self->pLoadData, entry, &resourceId);
     GFxMovieDataDef__LoadTaskData* s = self->pLoadData;
     unsigned long long rem = s->TagMemAllocator_BytesLeft;
     Struct_140df81c0_node* node;
@@ -58,7 +58,7 @@ extern "C" void* sub_140df81c0(GFxLoadProcess* self, unsigned int* a2, unsigned 
         (*(void (**)(void*, void*))(*(char**)node->unk00 + 0x10))(node->unk00, node->unk08);
     node->unk00 = resData->unk00;
     node->unk08 = resData->unk08;
-    node->unk10 = a2[2];
+    node->unk10 = entry[2];
     if (!self->pResourceData)
         *(void**)&self->pResourceData = node;
     if ((void*)s->BindData_pResourceNodes) {
@@ -68,5 +68,5 @@ extern "C" void* sub_140df81c0(GFxLoadProcess* self, unsigned int* a2, unsigned 
     }
     *(void**)&s->BindData_pResourceNodesLast = node;
     ++self->ResourceDataCount;
-    return a2;
+    return entry;
 }

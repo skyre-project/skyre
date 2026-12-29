@@ -43,7 +43,7 @@ struct Struct_14085be50_node {
 };
 static_assert(sizeof(Struct_14085be50_node) == 0x18, "Struct_14085be50_node layout");
 }
-extern "C" char CombatTargetReservation_FindTargetReservations(void* self, int* key, int a4, void* a5);  // 14085aad0
+extern "C" char CombatTargetReservation_FindTargetReservations(void* self, int* key, int sectorCount, void* a5);  // 14085aad0
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0(void*);  // 140ce0ca0
 extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
@@ -72,7 +72,7 @@ struct Struct_14085c1a0_self {
 };
 static_assert(sizeof(Struct_14085c1a0_self) == 0x38, "Struct_14085c1a0_self layout");
 }
-extern "C" CombatTargetLocation* CombatTargetReservation_ReserveTarget_5b170(void* a1, void* a2, const void* a3);  // 14085b170
+extern "C" CombatTargetLocation* CombatTargetReservation_ReserveTarget_5b170(void* self, void* targetIdPtr, const void* angles);  // 14085b170
 extern "C" char BSTScatterTable_Insert_5fd60(void* a1, void* a2, void* a3, void* a4);  // 14085fd60
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void BSReadWriteLock_LockForWrite(void* lock);  // 140ce32d0
@@ -249,8 +249,8 @@ static_assert(sizeof(Struct_14085bfa0_p) == 0x18, "Struct_14085bfa0_p layout");
 namespace {
 struct ScrapArray;
 }
-extern "C" void CombatTargetReservationUtilities_ClearReservation(void* a1, unsigned int a2);  // 14085f090
-extern "C" char BSTArray_CombatSector_Assign_5f470(void* a1, void* a2);  // 14085f470
+extern "C" void CombatTargetReservationUtilities_ClearReservation(void* self, unsigned int idx);  // 14085f090
+extern "C" char BSTArray_CombatSector_Assign_5f470(void* srcArr, void* dstArr);  // 14085f470
 extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
 // 140ce3510
 namespace {

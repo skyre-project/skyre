@@ -11,8 +11,8 @@
 struct ImageSpaceShaderParam;
 struct NiCamera;
 
-extern "C" unsigned long long NiCamera_WorldPtToScreenPtNoClip(NiCamera* param_1, void* param_2, void* param_3, void* param_4, void* param_5, float param_6);  // 140ef0fb0
-extern "C" void ImageSpaceShaderParam_SetVertexConstant(ImageSpaceShaderParam* param_1, int param_2, float param_3, float param_4, float param_5, float param_6);  // 14152b0e0
+extern "C" unsigned long long NiCamera_WorldPtToScreenPtNoClip(NiCamera* self, void* worldPoint, void* screenX, void* screenY, void* depth, float minAbsW);  // 140ef0fb0
+extern "C" void ImageSpaceShaderParam_SetVertexConstant(ImageSpaceShaderParam* self, int index, float param_3, float param_4, float param_5, float param_6);  // 14152b0e0
 
 extern "C" float* DAT_143435c48;
 extern "C" ShadowSceneNode* DAT_1420d68b0;

@@ -11,14 +11,14 @@ struct Struct_140a8f050_a1 {
 static_assert(sizeof(Struct_140a8f050_a1) == 0xC0, "Struct_140a8f050_a1 layout");
 }
 
-extern "C" char Json_Reader_readToken(char* a1, unsigned int* a2);  // 140a8c060
+extern "C" char Json_Reader_readToken(char* a1, unsigned int* token);  // 140a8c060
 
-extern "C" char sub_140a8f050(Struct_140a8f050_a1* self /* src: GUESS (medium) */, unsigned int* a2) {
+extern "C" char sub_140a8f050(Struct_140a8f050_a1* self /* src: GUESS (medium) */, unsigned int* token /* src: GUESS (medium) */) {
     if (!*(char*)&self->unkB8)
-        return Json_Reader_readToken((char*)self, a2);
+        return Json_Reader_readToken((char*)self, token);
     char result;
     do {
-        result = Json_Reader_readToken((char*)self, a2);
-    } while (*a2 == 0xC);
+        result = Json_Reader_readToken((char*)self, token);
+    } while (*token == 0xC);
     return result;
 }

@@ -22,7 +22,7 @@ extern "C" void GFxValue_ctor_fcc30(void* dst /* src: GUESS (low) */, void* init
 extern "C" void GFxFontHandle_Release(int* entry /* src: GUESS (low) */);  // 140d4fb80
 extern "C" char* GFxTextFormat_assign(void* dst /* src: GUESS (low) */, void* src /* src: GUESS (low) */);  // 140d8e400
 extern "C" unsigned int* GFxTextFormat_Merge(long long ctx /* src: GUESS (low) */, unsigned int* out /* src: GUESS (low) */, long long styleRef /* src: GUESS (low) */);  // 140dffb60
-extern "C" long long GFxTextStyleManager_GetStyle_35360(void* a1, int a2, char* a3, unsigned long long a4);  // 140e35360
+extern "C" long long GFxTextStyleManager_GetStyle_35360(void* a1, int a2, char* name, unsigned long long length);  // 140e35360
 extern "C" char* Create_3dac0(char* a1, long long a2, long long a3);  // 140e3dac0
 extern "C" void GFxTextDocView_SetTextFormat(char* self, void* a2, long long a3, long long a4);  // 140e50030
 

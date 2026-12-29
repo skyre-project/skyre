@@ -2,7 +2,7 @@
 // sub_14130acb0: moves a shared_ptr, resolves via sub_141305930, calls sub_1413092b0, releases both
 #include <intrin.h>
 
-extern "C" void* bnet_User_GetSession_Locked_05930(void* a1, void* a2);  // 141305930
+extern "C" void* bnet_User_GetSession_Locked_05930(void* self, void* out);  // 141305930
 extern "C" void bnet_Session_Touch(void* p);  // 1413092b0
 
 namespace {

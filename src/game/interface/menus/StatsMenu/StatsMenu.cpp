@@ -356,7 +356,7 @@ extern "C" void* AppResourceCaching_Pause();  // 14063bf40
 extern "C" void MenuControls_RegisterHandler(MenuControls* self, MenuEventHandler* entry);  // 14095f4b0
 extern "C" void InitStatsTreeRotations();  // 140980a30
 extern "C" char* InitPointerHolder(char* a, char* b);  // 140cd48e0
-extern "C" void BSSoundCategoryHandle_Pause(void** a1, unsigned short a2);  // 140cd48f0
+extern "C" void BSSoundCategoryHandle_Pause(void** self, unsigned short a2);  // 140cd48f0
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" bool BSInputManager_QUsingGamepad(char* self);  // 140cf97b0
@@ -444,8 +444,8 @@ extern "C" unsigned BSTArray_AppendStringSlot(long long* arr, void* src);  // 14
 extern "C" bool sub_140223650();
 extern "C" ImageSpaceModifierInstanceForm* ImageSpaceModifierInstanceForm_CreateInstance(char* a1);  // 1402a37d0
 extern "C" void NiPoint3_Unitize(float* vec);  // 1402b6540
-extern "C" unsigned char IAnimationGraphManagerHolder_SetAnimationGraphTargets_53cb0(void* a1, void* a2);  // 140553cb0
-extern "C" bool IAnimationGraphManagerHolder_UpdateAnimationGraphManager_53f00(void* self, float a2);  // 140553f00
+extern "C" unsigned char IAnimationGraphManagerHolder_SetAnimationGraphTargets_53cb0(void* self, void* value);  // 140553cb0
+extern "C" bool IAnimationGraphManagerHolder_UpdateAnimationGraphManager_53f00(void* self, float delta);  // 140553f00
 extern "C" bool SimpleAnimationGraphManagerHolder_IsAnimationLoadingComplete(void* self);  // 1405564e0
 extern "C" void SimpleAnimationGraphManagerHolder_ClearAnimationLoadingTask(void* self);  // 140556500
 extern "C" float* UnitCross_6f9e0(float* a, float* out, float* b);  // 14056f9e0
@@ -454,24 +454,24 @@ extern "C" void CharacterProgression_BeginLevelUp(void* a1);  // 14078e270
 extern "C" void sub_1408f99c0(void* a1, int a2);
 extern "C" void sub_1408f99e0(void* a1);
 extern "C" void UIMessageQueue_AddMessage_wrapper();  // 14094ac40
-extern "C" unsigned char MessageBoxMenu_Create_62940(const char** p1, char** p2, bool p3, unsigned int p4, int p5, char* p6);  // 140962940
-extern "C" unsigned int StatsMenu_GetTreeActorValue(char* a1, unsigned int a2);  // 140979680
-extern "C" void StatsMenu_InitSkills(char* a1);  // 140979790
+extern "C" unsigned char MessageBoxMenu_Create_62940(const char** self, char** p2, bool p3, unsigned int messageType, int p5, char* p6);  // 140962940
+extern "C" unsigned int StatsMenu_GetTreeActorValue(char* self, unsigned int idx);  // 140979680
+extern "C" void StatsMenu_InitSkills(char* self);  // 140979790
 extern "C" void StatsMenu_UpdateDescriptionCard(StatsMenu* self);  // 14097a2e0
-extern "C" long long StatsMenu_InitializeScene(StatsMenu* a1);  // 14097c4b0
+extern "C" long long StatsMenu_InitializeScene(StatsMenu* self);  // 14097c4b0
 extern "C" void StatsMenu_HandleMovement(StatsMenu* self, float horizontalDelta, float verticalDelta);  // 14097c9d0
-extern "C" void StatsMenu_SetPlayerInfo(IMenu* a1);  // 14097da30
+extern "C" void StatsMenu_SetPlayerInfo(IMenu* self);  // 14097da30
 extern "C" unsigned StatsMenu_GetAvailablePerkCount(StatsMenu* self);  // 14097e710
-extern "C" long long sub_14097e820(void* a1, int a2);
-extern "C" void StatsMenu_SelectSkill(char* a1, const char* a2, unsigned int a3, void* a4);  // 14097e8b0
-extern "C" void StatsMenu_AddConstellationStage(char* a1);  // 14097eef0
-extern "C" bool sub_14097f8b0(char* a1);
-extern "C" void StatsMenu_StartCameraAnimating(StatsMenu* self, Opaque_140980280_a2* a2, unsigned int* a3, float a4);
-extern "C" void* NiPointer_NiRefObject_assign(void* a1, void* a2);  // 140982060
+extern "C" long long sub_14097e820(void* self, int delta);
+extern "C" void StatsMenu_SelectSkill(char* menu, const char* cameraPose, unsigned int treeIndex, void* eventTarget);  // 14097e8b0
+extern "C" void StatsMenu_AddConstellationStage(char* self);  // 14097eef0
+extern "C" bool sub_14097f8b0(char* self);
+extern "C" void StatsMenu_StartCameraAnimating(StatsMenu* self, Opaque_140980280_a2* rotationMatrix, unsigned int* blendColor, float a4);
+extern "C" void* NiPointer_NiRefObject_assign(void* slot, void* newPtr);  // 140982060
 extern "C" void TutorialMenu_OpenTutorialMenu(int a1);  // 140987240
 extern "C" void UI3DSceneManager_AddImageSpaceMod(UI3DSceneManager* self, void* valueSlot);  // 14098b320
 extern "C" long long ShowFaderMenu(char a1, char a2, float a3, char a4, float a5);  // 14098dd00
-extern "C" void Menu_SendUserEvent(void* a1, unsigned char a2);  // 14098e7b0
+extern "C" void Menu_SendUserEvent(void* a1, unsigned char flag);  // 14098e7b0
 extern "C" void UIUtils_PlayMenuSound_920a0(const void* arg);  // 1409920a0
 extern "C" bool IsSurvivalModeEnabled();  // 1409924d0
 extern "C" void MemoryManager_Deallocate_de6a0(MemoryManager* self, void* p, bool aligned);  // 140cde6a0
@@ -1130,8 +1130,8 @@ struct StatsStarSelectorPC {
     char pad[3];
 };
 }
-extern "C" void StatsMenu_GetNodeInfo(char* a1, long long* a2, long long* a3, long long** a4);  // 1409794f0
-extern "C" long long* SmartPtr_Assign_82010(long long* a1, long long* a2);  // 140982010
+extern "C" void StatsMenu_GetNodeInfo(char* self, long long* outSlot, long long* outValue, long long** recRef);  // 1409794f0
+extern "C" long long* SmartPtr_Assign_82010(long long* dst, long long* src);  // 140982010
 extern "C" float DAT_1417e2820;
 extern "C" float DAT_1417ed6a8;
 extern "C" float DAT_14191c7b0;
@@ -1151,17 +1151,17 @@ __forceinline BSTArrayTemp::~BSTArrayTemp() {
 }
 }
 struct Provider;
-extern "C" char* FixedStrings_ctor(char* a1);  // 140224be0
-extern "C" void* ActorValueList_GetActorValueName(unsigned int a1);  // 140442fd0
+extern "C" char* FixedStrings_ctor(char* self);  // 140224be0
+extern "C" void* ActorValueList_GetActorValueName(unsigned int actorValueIndex);  // 140442fd0
 extern "C" void* GFxValue_ctor_75550(char* self);  // 140575550
-extern "C" unsigned GFxValue_Release(char* a1);  // 140575960
-extern "C" void PlayerCharacter_PlayerSkills_GetSkillData(void* a1, unsigned int a2, int* a3, float* a4, float* a5, int* a6);  // 14078dc10
+extern "C" unsigned GFxValue_Release(char* self);  // 140575960
+extern "C" void PlayerCharacter_PlayerSkills_GetSkillData(void* table, unsigned int index, int* out, float* yComponent, float* zComponent, int* factor);  // 14078dc10
 extern "C" void StatsMenu_UpdateBeastSkillHolder(StatsMenu* self, bool show);  // 14097fc80
-extern "C" const char* GetActorValueDiffColor(unsigned int a1);  // 140992510
-extern "C" char GFxValue_ObjectInterface_GetDisplayInfo(unsigned long long* a1, void* a2, char* a3);  // 140cf5500
+extern "C" const char* GetActorValueDiffColor(unsigned int actorValue);  // 140992510
+extern "C" char GFxValue_ObjectInterface_GetDisplayInfo(unsigned long long* self, void* pdata, char* pinfo);  // 140cf5500
 extern "C" void GFxValue_ObjectInterface_ObjectAddRef(void* unused, char* tag, int* obj);  // 140cf6830
-extern "C" void GFxValue_ObjectInterface_SetDisplayInfo(unsigned long long* a1, void* a2, char* a3);  // 140cf7330
-extern "C" long long NiMatrix4_SetIdentity(char* a1);  // 140d02350
+extern "C" void GFxValue_ObjectInterface_SetDisplayInfo(unsigned long long* self, void* pdata, char* info);  // 140cf7330
+extern "C" long long NiMatrix4_SetIdentity(char* matrix);  // 140d02350
 extern "C" bool BSFixedString_NotEqual(const char** self, const char* other);  // 140eb12c0
 extern "C" void FxValue_AssignAndInvokeCall(void* ctx, void* val, Provider* prov, void* unused);  // 14117a9d0
 extern "C" void AtExit_FixedStrings();  // 14173cf60
@@ -1261,7 +1261,7 @@ struct DisplayInfo {
 };
 
 }
-extern "C" long long* StatsMenu_SelectNode(char* a1, long long* a2, float a3, float a4, long long* a5, char a6);  // 14097f250
+extern "C" long long* StatsMenu_SelectNode(char* self, long long* outRef, float a3, float a4, long long* outResult, char a6);  // 14097f250
 extern "C" char vtbl_14196f560[];
 extern "C" float DAT_141b5bdf8;
 extern "C" float DAT_141b5be20;
@@ -1373,10 +1373,10 @@ __forceinline float get_av(char* player, int av) {
 namespace {
 struct IAllocatorFunctor {};
 }
-extern "C" char* ActorValueList_GetActorValueInfo(unsigned int a1);  // 1404432f0
-extern "C" char* BSTScrapHashMap_BGSSkillPerkTreeNode_bool_ctor(char* a1);  // 1404469c0
-extern "C" long long ActorValueInfo_FreeEntryArray(char* a1);  // 140446b20
-extern "C" unsigned int sub_140981530(char* a1, char* a2);
+extern "C" char* ActorValueList_GetActorValueInfo(unsigned int idx);  // 1404432f0
+extern "C" char* BSTScrapHashMap_BGSSkillPerkTreeNode_bool_ctor(char* table);  // 1404469c0
+extern "C" long long ActorValueInfo_FreeEntryArray(char* self);  // 140446b20
+extern "C" unsigned int sub_140981530(char* a1, char* set);
 extern "C" void BSTArray_BSTSmartPointer_StatsNode_BSTArrayHeapAllocator_dtor(void* self);  // 140981bb0
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" unsigned char BSTArrayBase_SetAllocSize(unsigned* minp, void*** alloc, unsigned cur, unsigned req, int extra);  // 140ce0c10
@@ -1491,12 +1491,12 @@ static_assert(offsetof(FullVisitor, vec) == 0x74, "builder up axis (retail rbp-0
 
 }
 struct ScrapArray;
-extern "C" void BSTArray_GFxValue_BSTArrayHeapAllocator_dtor(void** a1);  // 14093b930
-extern "C" void UpdateStarText_ctor(void* a1, void* a2, void* a3);  // 140981940
+extern "C" void BSTArray_GFxValue_BSTArrayHeapAllocator_dtor(void** container);  // 14093b930
+extern "C" void UpdateStarText_ctor(void* self, void* a2, void* a3);  // 140981940
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0
-extern "C" __int64 GFxMovieView_Invoke(char* a1, void* a2, char* a3, ...);  // 140d00200
+extern "C" __int64 GFxMovieView_Invoke(char* self, void* pmethodName, char* methodArgFmt, ...);  // 140d00200
 extern "C" void* vtbl_141980358[];
 namespace {
 struct UpdateStarText {
@@ -1598,9 +1598,9 @@ static_assert(sizeof(Struct_1409790a0_node) == 0x80, "Struct_1409790a0_node layo
 namespace {
 struct Provider_1409790a0;
 }
-extern "C" bool TESCondition_IsTrue_a6e20(void* p1, void* p2, void* p3);  // 1404a6e20
+extern "C" bool TESCondition_IsTrue_a6e20(void* self, void* p2, void* p3);  // 1404a6e20
 extern "C" void Actor_HasPerk(char* a, char* b);  // 14069f920
-extern "C" int BGSSkillPerkTreeNode_ForEachNode_GetPerkNode(BGSSkillPerkTreeNode* a1, void* a2);  // 1409812b0
+extern "C" int BGSSkillPerkTreeNode_ForEachNode_GetPerkNode(BGSSkillPerkTreeNode* self, void* set);  // 1409812b0
 extern "C" char vtbl_14196f548[];
 extern "C" char vtbl_141980348[];
 namespace {

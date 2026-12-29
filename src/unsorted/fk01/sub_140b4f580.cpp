@@ -3,7 +3,7 @@
 #include "types/hkpMotion.h"
 #include <intrin.h>
 
-extern "C" void hkMotionState_initMotionState_03070(const void* a1, const void* a2, hkMotionState* a3);  // 140c03070
+extern "C" void hkMotionState_initMotionState_03070(const void* position, const void* rotation, hkMotionState* state);  // 140c03070
 
 extern "C" void sub_140b4f580(hkpMotion* self, __m128* object /* src: GUESS (low) */, __m128* position /* src: GUESS (medium) */) {
     hkMotionState_initMotionState_03070(object, position, &self->motionState);

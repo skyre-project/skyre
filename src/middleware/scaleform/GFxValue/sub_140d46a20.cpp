@@ -29,6 +29,7 @@ extern "C" void GFxCharacter_GetWorldMatrix3D(char* self, void* out);  // 140d35
 extern "C" char* GRenderer_Cxform_ctor(char* a);  // 140d6dcf0
 extern "C" void NiMatrix4_SetIdentity(char* a);  // 140d02350
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140d46a20(GFxMovieRoot* self, GFxDisplayContext* context) {
     unsigned long long unk25F0 = self->TopmostLevelCharacters_Size;
     unsigned long long index = 0;
@@ -40,9 +41,9 @@ extern "C" long long sub_140d46a20(GFxMovieRoot* self, GFxDisplayContext* contex
         do {
             Struct_140d46a20_v9* topmostCharacter = (Struct_140d46a20_v9*)((char**)self->TopmostLevelCharacters)[index];
             char* unk30 = (char*)topmostCharacter->unk30;
-            unsigned long long v14[3];
-            GFxMatrix2D_SetIdentity(v14);
-            GFxCharacter_GetWorldMatrix_35960(unk30, (unsigned*)v14);
+            unsigned long long matrix[3];
+            GFxMatrix2D_SetIdentity(matrix);
+            GFxCharacter_GetWorldMatrix_35960(unk30, (unsigned*)matrix);
             char* v11 = (char*)topmostCharacter->unk30;
             char buffer[32];
             GRenderer_Cxform_ctor(buffer);
@@ -52,7 +53,7 @@ extern "C" long long sub_140d46a20(GFxMovieRoot* self, GFxDisplayContext* contex
             NiMatrix4_SetIdentity(v16);
             GFxCharacter_GetWorldMatrix3D(v12, v16);
             *(long long*)&context->pParentMatrix3D = (long long)v16;
-            *(long long*)&context->pParentMatrix = (long long)v14;
+            *(long long*)&context->pParentMatrix = (long long)matrix;
             *(long long*)&context->pParentCxform = (long long)buffer;
             (*(void (**)(void*, long long*))(topmostCharacter->unk00)->unkE8)(topmostCharacter, (long long*)context);
             ++index;

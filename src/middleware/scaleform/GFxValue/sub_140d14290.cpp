@@ -6,7 +6,7 @@
 #include <stdint.h>
 
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
-extern "C" void GASStringHash_GASMember_Set(char* self, void* a2, void* a3);  // 140d13b40
+extern "C" void GASStringHash_GASMember_Set(char* self, void* a2, void* src);  // 140d13b40
 
 // retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and this is a
 // virtual: its callers may test eax). The value in al is unchanged.

@@ -150,11 +150,11 @@ extern "C" char vtbl_141a3fa38[];
 extern "C" void RefCountImpl_Release(RefObj* p);  // 140cf3250
 extern "C" void GStringLH_ctor_fd1b0(void* p);  // 140cfd1b0
 extern "C" unsigned long long GString_GetLength(unsigned long long* p);  // 140cfeb40
-extern "C" void GFxAmpFunctionTreeStats_Write(void* a1, void* a2, unsigned a3);  // 140e60440
+extern "C" void GFxAmpFunctionTreeStats_Write(void* a1, void* text, unsigned version);  // 140e60440
 extern "C" void GFxAmpMemFragReport_Write(void* a1, void* a2, unsigned a3);  // 140e60720
 extern "C" void GFxAmpMemItem_Write(void* a1, void* a2, unsigned a3);  // 140e609b0
-extern "C" void GFxAmpMovieFunctionStats_Write(void* a1, void* a2, unsigned a3);  // 140e60d00
-extern "C" unsigned long long GFxMovieStats_Write(char* a1, char* a2, unsigned a3);  // 140e61a80
+extern "C" void GFxAmpMovieFunctionStats_Write(void* self, void* stream, unsigned version);  // 140e60d00
+extern "C" unsigned long long GFxMovieStats_Write(char* self, char* text, unsigned version);  // 140e61a80
 
 namespace {
 struct Stream {

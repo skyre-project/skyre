@@ -11,14 +11,14 @@ struct Opaque_14127ad30_a2;
 
 extern "C" void bnet_Logger_Log_bnet_BdkMemoryLogT(void* a, const char* fmt, ...);  // 1412586a0
 extern "C" void bnet_ReportLog_bdk_memory(void* a, const char* fmt, ...);  // 1412586e0
-extern "C" char* bnet_OptionalPair30_OptionalPair30_Copy(void* a1, void* a2);  // 141277f50
-extern "C" void* std_vector_Emplace_reallocate_781d0(void* a1, void* a2, void* a3);  // 1412781d0
-extern "C" long long std_vector_0x30_Reallocate(void* a1, long long a2);  // 14127ac10
+extern "C" char* bnet_OptionalPair30_OptionalPair30_Copy(void* self, void* a2);  // 141277f50
+extern "C" void* std_vector_Emplace_reallocate_781d0(void* vector, void* position, void* element);  // 1412781d0
+extern "C" long long std_vector_0x30_Reallocate(void* a1, long long capacity);  // 14127ac10
 extern "C" __declspec(noreturn) void std_vector_Xlen_7acb0(void);
-extern "C" void std_vector_push_back_7b160(void* a1p, const void* a2p);  // 14127b160
-extern "C" bool bnet_Logger_GoesToReport(int a1, int a2);  // 14128c1a0
+extern "C" void std_vector_push_back_7b160(void* self, const void* record);  // 14127b160
+extern "C" bool bnet_Logger_GoesToReport(int level, int a2);  // 14128c1a0
 extern "C" unsigned int bnet_Logger_GetCategoryLevel(void* a);  // 14128c340
-extern "C" bool bnet_Logger_IsMuted(int a1, int a2);  // 14128c360
+extern "C" bool bnet_Logger_IsMuted(int a1, int level);  // 14128c360
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 
 extern "C" int DAT_1420d5024;

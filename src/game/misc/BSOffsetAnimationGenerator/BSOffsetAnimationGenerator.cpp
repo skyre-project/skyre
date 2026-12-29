@@ -200,7 +200,7 @@ extern "C" char DAT_1419c0800[];
 extern "C" char DAT_141a038e8[];
 extern "C" char* hkStringPtr_ctor_a77c0(char* a);  // 140aa77c0
 extern "C" void* GetHkbClipGeneratorClass();  // 140add7d0
-extern "C" long long BSOffsetAnimationGenerator_SetupOffset(BSOffsetAnimationGenerator* a1, long long a2);  // 140bb4e00
+extern "C" long long BSOffsetAnimationGenerator_SetupOffset(BSOffsetAnimationGenerator* self, long long arContext);  // 140bb4e00
 extern "C" void* DAT_14325bb90;
 extern "C" unsigned long DAT_14325a844;
 extern "C" long long BSOffsetAnimationGenerator_ctor_b5360(void* obj, BSOffsetAnimationGenerator* initSelf /* src: GUESS (low) */);  // 140bb5360
@@ -215,7 +215,7 @@ extern "C" char DAT_141a03aa8[];
 extern "C" char DAT_1419c09c0[];
 extern "C" char str_141a03ad0[];
 extern "C" void CopyRecordDataPlanes_Thunk();  // 140aeca70
-extern "C" __int64 BSOffsetAnimationGenerator_ApplyOffsets(BSOffsetAnimationGenerator* a1, long long* a2, char* a3, __int64 a4, __int64* a5);  // 140bbd9d0
+extern "C" __int64 BSOffsetAnimationGenerator_ApplyOffsets(BSOffsetAnimationGenerator* self, long long* offsets, char* boneIndices, __int64 unused, __int64* output);  // 140bbd9d0
 extern "C" void* hkbGenerator_UpdateSync(char* a, char* b, char* c);  // 140adc030
 extern "C" int hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(char* a, char* b, int c);  // 140aa6960
 extern "C" void hkString_memCpy(char* a, char* b, char* c);  // 140aa5f70

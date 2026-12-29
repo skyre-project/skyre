@@ -49,16 +49,16 @@ struct Struct_140da44f0_b {
 };
 static_assert(sizeof(Struct_140da44f0_b) == 0x60, "Struct_140da44f0_b layout");
 }
-extern "C" void GASObject_ForEachChild_GC(long long p1, long long p2);  // 140d0fbb0
-extern "C" long long GASFunctionRefBase_ForEachChild_GC_15850(long long p1, long long p2);  // 140d15850
+extern "C" void GASObject_ForEachChild_GC(long long p1, long long collector);  // 140d0fbb0
+extern "C" long long GASFunctionRefBase_ForEachChild_GC_15850(long long pair, long long ctx);  // 140d15850
 
-extern "C" long long sub_140da44f0(long long* a1, long long a2) {
+extern "C" long long sub_140da44f0(long long* a1, long long collector /* src: GUESS (medium) */) {
     Struct_140da44f0* self = (Struct_140da44f0*)a1;
-    Struct_140da44f0_b* b = (Struct_140da44f0_b*)a2;
+    Struct_140da44f0_b* b = (Struct_140da44f0_b*)collector;
     Struct_140da44f0_result* result;
-    GASObject_ForEachChild_GC((long long)a1, a2);
-    GASFunctionRefBase_ForEachChild_GC_15850((long long)(&self->unk90), a2);
-    result = (Struct_140da44f0_result*)GASFunctionRefBase_ForEachChild_GC_15850((long long)(&self->unkA8), a2);
+    GASObject_ForEachChild_GC((long long)a1, collector);
+    GASFunctionRefBase_ForEachChild_GC_15850((long long)(&self->unk90), collector);
+    result = (Struct_140da44f0_result*)GASFunctionRefBase_ForEachChild_GC_15850((long long)(&self->unkA8), collector);
     Struct_140da44f0_v5* v5 = (Struct_140da44f0_v5*)self->unkC0;
     if (v5) {
         unsigned long long v6 = v5->unk08;

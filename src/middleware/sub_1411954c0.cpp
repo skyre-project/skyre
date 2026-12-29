@@ -12,12 +12,12 @@ struct Struct_1411954c0_v {
 static_assert(sizeof(Struct_1411954c0_v) == 0x890, "Struct_1411954c0_v layout");
 }
 
-extern "C" void GHeapAllocEngine_freeSegment(Struct_141193720* a1, unsigned long long a2);  // 1411952e0
+extern "C" void GHeapAllocEngine_freeSegment(Struct_141193720* self, unsigned long long seg);  // 1411952e0
 extern "C" char* DAT_14333fdf0;
 
-extern "C" void sub_1411954c0(Struct_141193720* a1, unsigned long long seg /* name src: FO4_PDB */) {
+extern "C" void sub_1411954c0(Struct_141193720* self /* src: GUESS (medium) */, unsigned long long seg /* name src: FO4_PDB */) {
     Struct_1411954c0_v* v = (Struct_1411954c0_v*)Scaleform_HeapPT_GlobalRoot;
     EnterCriticalSection((LPCRITICAL_SECTION)&v->unk888);
-    GHeapAllocEngine_freeSegment(a1, seg);
+    GHeapAllocEngine_freeSegment(self, seg);
     LeaveCriticalSection((LPCRITICAL_SECTION)&v->unk888);
 }

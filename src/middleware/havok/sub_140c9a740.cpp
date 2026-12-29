@@ -22,15 +22,15 @@ struct Struct_140c9a740_a1 {
 static_assert(sizeof(Struct_140c9a740_a1) == 0x8, "Struct_140c9a740_a1 layout");
 }
 
-extern "C" uint64_t sub_140c9a740(Struct_140c9a740_a1* a1) {
+extern "C" uint64_t sub_140c9a740(Struct_140c9a740_a1* manifold /* src: GUESS (medium) */) {
     alignas(16) uint8_t used[16];
     int remap[16];
 
     _mm_store_ps((float*)used, _mm_setzero_ps());
 
-    uint64_t count = a1->unk02;
+    uint64_t count = manifold->unk02;
     if (count != 0) {
-        uint8_t* p = (uint8_t*)a1 + 8;
+        uint8_t* p = (uint8_t*)manifold + 8;
         uint64_t n = count;
         do {
             int sum = p[-3] + p[-4];
@@ -45,9 +45,9 @@ extern "C" uint64_t sub_140c9a740(Struct_140c9a740_a1* a1) {
         } while (n != 0);
     }
 
-    uint8_t* base = (uint8_t*)&((unsigned long long*)a1)[count];
+    uint8_t* base = (uint8_t*)&((unsigned long long*)manifold)[count];
     uint32_t j = 0;
-    int total = a1->unk00 + a1->unk01;
+    int total = manifold->unk00 + manifold->unk01;
     int outIdx = 0;
     int outOff = 0;
     for (int64_t i = 0; i < total; ++i) {
@@ -59,20 +59,20 @@ extern "C" uint64_t sub_140c9a740(Struct_140c9a740_a1* a1) {
         }
     }
 
-    uint64_t result = a1->unk00;
+    uint64_t result = manifold->unk00;
     int newFirst = (uint32_t)remap[result] >> 4;
-    a1->unk00 = newFirst;
-    a1->unk01 = outIdx - newFirst;
+    manifold->unk00 = newFirst;
+    manifold->unk01 = outIdx - newFirst;
 
-    if (a1->unk02 > 0) {
+    if (manifold->unk02 > 0) {
         do {
             uint64_t idx = j++;
-            uint8_t* entry = (uint8_t*)&((unsigned long long*)a1)[idx];
+            uint8_t* entry = (uint8_t*)&((unsigned long long*)manifold)[idx];
             entry[8] = remap[entry[8] >> 4];
             entry[9] = remap[entry[9] >> 4];
             entry[10] = remap[entry[10] >> 4];
             entry[11] = remap[entry[11] >> 4];
-            result = a1->unk02;
+            result = manifold->unk02;
         } while (j < (uint32_t)result);
     }
     return result;

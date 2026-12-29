@@ -66,8 +66,8 @@ struct ParentContainer {
 extern "C" void* DAT_1420bce08;
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
 extern "C" void hkxMeshSection_appendGeometry(ChildItem* item, MeshBuffers* outBufs, unsigned int idx);  // 140cc7750
-extern "C" __int64 hkArrayBase_hkVector4f_insertAt(int a1, hkMemoryAllocator* a2, int a3, clib::hkVector4f* a4, int a5);  // 140c3c200
-extern "C" long long hkArrayBase_hkGeometry_Triangle_insertAt(int a1, hkMemoryAllocator* a2, int a3, hkGeometry__Triangle* a4, int a5);  // 140ca46e0
+extern "C" __int64 hkArrayBase_hkVector4f_insertAt(int self, hkMemoryAllocator* alloc, int index, clib::hkVector4f* src, int numElems);  // 140c3c200
+extern "C" long long hkArrayBase_hkGeometry_Triangle_insertAt(int self, hkMemoryAllocator* alloc, int index, hkGeometry__Triangle* geometryTriangle, int numElems);  // 140ca46e0
 
 extern "C" void sub_140ca4370(ParentContainer* a1, hkGeometry* geometryInOut /* name src: FO4_PDB */, ArrData* materialsInOut /* name src: FO4_PDB */) {
     unsigned int idx = 0xFFFFFFFF;

@@ -72,7 +72,7 @@ struct RefPtr {
 struct Obj;
 extern "C" uint32_t* BSPointerHandleManager_GetHandle(uint32_t* outHandle, TESObjectREFR* ref);  // 14017e4b0
 extern "C" Actor* MagicTarget_GetTargetAsActor(Obj* p);  // 1405d26e0
-extern "C" unsigned int ActiveEffect_OnAdd(ActiveEffect* a1, long long a2);  // 1405baf80
+extern "C" unsigned int ActiveEffect_OnAdd(ActiveEffect* self, long long magicTarget);  // 1405baf80
 extern "C" unsigned int DAT_14219e55c;
 extern "C" void Actor_UpdateCommandedActor(char* a1 /* src: GUESS (low) */, Actor* a2 /* src: GUESS (low) */, ActiveEffect* a3 /* src: GUESS (low) */);  // 1406d8890
 namespace {

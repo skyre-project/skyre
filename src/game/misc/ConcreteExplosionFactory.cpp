@@ -9,8 +9,8 @@
 #include <new>
 #include "types/Explosion.h"
 #include "global_names.h"  // global names
-extern "C" unsigned ChainExplosion_SetCurrentTarget(char* a1, long long a2);  // 14064c130
-extern "C" void* Explosion_ctor_e3d50(void* a1, char* a2);  // 1407e3d50
+extern "C" unsigned ChainExplosion_SetCurrentTarget(char* self, long long ref);  // 14064c130
+extern "C" void* Explosion_ctor_e3d50(void* self, char* srcRef);  // 1407e3d50
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0

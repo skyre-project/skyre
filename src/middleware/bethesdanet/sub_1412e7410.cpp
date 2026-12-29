@@ -116,12 +116,12 @@ extern "C" bool bnet_Library_IsRunning(void* a);  // 1412fce70
 extern "C" Out* bnet_UserRegistry_Find(Out* out, unsigned long long key);  // 1413050d0
 extern "C" bool std_shared_ptr_ReleaseAndTest(SP* p);  // 141305bc0
 extern "C" void* bnet_Network_StartRequest(char* self, void* out, void* arg);  // 1413485b0
-extern "C" void* bnet_ReviewContentRequest_ctor(char* a1, long long* a2, const char** a3, long long* a4);  // 14136bbb0
+extern "C" void* bnet_ReviewContentRequest_ctor(char* self, long long* session, const char** contentId, long long* callback);  // 14136bbb0
 
 extern "C" unsigned int DAT_1420d5040;
 extern "C" void* (*DAT_143356368)(size_t);
 
-extern "C" char* sub_1412e7410(char* a1, unsigned long long a2, const char** a3, void* a4) {
+extern "C" char* sub_1412e7410(char* a1, unsigned long long key /* src: GUESS (medium) */, const char** contentId /* src: GUESS (medium) */, void* a4) {
     bool ok = bnet_Library_IsRunning(a1);
     Struct_1412e7410_vtbl* vtbl = (Struct_1412e7410_vtbl*)*(void**)a4;
     if (!ok) {
@@ -131,17 +131,17 @@ extern "C" char* sub_1412e7410(char* a1, unsigned long long a2, const char** a3,
     } else {
         Holder h18;
         (*(Holder * (**)(void*, Holder*)) vtbl->unk18)(a4, &h18);
-        ((Struct_1412e7410_ptr*)h18.ptr)->unk4B8 = a2;
+        ((Struct_1412e7410_ptr*)h18.ptr)->unk4B8 = key;
 
         Out v20;
-        bnet_UserRegistry_Find(&v20, a2);
+        bnet_UserRegistry_Find(&v20, key);
 
         SP v24(v20);
         if (std_shared_ptr_ReleaseAndTest(&v24)) {
-            if (*a3 && **a3 != 0) {
+            if (*contentId && **contentId != 0) {
                 char* raw = (char*)g_bnet_ModDetails_dtor_pItem(0x23040);
                 SP v21(v20);
-                char* built = (char*)bnet_ReviewContentRequest_ctor(raw, (long long*)&v21, a3, (long long*)&h18);
+                char* built = (char*)bnet_ReviewContentRequest_ctor(raw, (long long*)&v21, contentId, (long long*)&h18);
 
                 Holder h22;
                 h22.ptr = built;

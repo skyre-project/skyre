@@ -53,9 +53,9 @@ struct Wide {
 };
 }
 
-extern "C" void sub_141327ae0(void* object /* src: GUESS (low) */, const void* a2, int a3) {
+extern "C" void sub_141327ae0(void* object /* src: GUESS (low) */, const void* mid /* src: GUESS (medium) */, int a3) {
     JsonWriter_BeginMember(object);
-    JsonWriter_WriteKey(object, a2);
+    JsonWriter_WriteKey(object, mid);
     Scratch s;
     {
         Wide w(a3);

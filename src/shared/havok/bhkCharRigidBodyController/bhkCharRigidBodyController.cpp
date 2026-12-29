@@ -263,9 +263,9 @@ extern "C" char DAT_141a89bf0[];
 extern "C" char DAT_141a89c98[];
 extern "C" char DAT_141a899d8[];
 extern "C" unsigned int DAT_1433399a8;
-extern "C" void bhkCharacterController_ctor(bhkCharRigidBodyController* a1, bhkCharacterControllerCinfo* a2);  // 141063880
+extern "C" void bhkCharacterController_ctor(bhkCharRigidBodyController* self, bhkCharacterControllerCinfo* cinfo);  // 141063880
 extern "C" bhkRefObject* bhkRefObject_ctor(void** self);  // 141082510
-extern "C" bhkCharacterPointCollector* bhkCharacterPointCollector_ctor(char* a1, char* a2);  // 1410dd3d0
+extern "C" bhkCharacterPointCollector* bhkCharacterPointCollector_ctor(char* self, char* a2);  // 1410dd3d0
 extern "C" char DAT_141820b98[];
 extern "C" void* (*DAT_141a89c68)(void*);
 extern "C" void* bhkCharRigidBodyController_GetWorldImpl(void* self);  // 14109aad0
@@ -273,23 +273,23 @@ extern "C" long long hkpCharacterRigidBody_dtor_988c0(char* a1);  // 140b988c0
 extern "C" void bhkWorld_LockForWrite(char* a);  // 14104fce0
 extern "C" void bhkWorld_UnlockForWrite(char* a);  // 14104fd00
 extern "C" void bhkCharacterPointCollector_dtor_dd460(char* a);  // 1410dd460
-extern "C" void** bhkCharacterRigidBody_dtor_df090(void** a1);  // 1410df090
+extern "C" void** bhkCharacterRigidBody_dtor_df090(void** self);  // 1410df090
 extern "C" void** bhkCharacterController_dtor_63c10(char* a);  // 141063c10
 extern "C" void BSTEventSource_bhkCharacterMoveFinishEvent_SendEvent(char* self, char* v);  // 1406c0470
-extern "C" unsigned __int64 hkpCharacterRigidBodyListener_CharacterCallback(char* a1, hkpWorld* a2, hkpCharacterRigidBody* a3);  // 1410df6d0
+extern "C" unsigned __int64 hkpCharacterRigidBodyListener_CharacterCallback(char* a1, hkpWorld* a2, hkpCharacterRigidBody* characterRB);  // 1410df6d0
 extern "C" __int64 bhkCharRigidBodyController_CheckStickyCollisions(char* self);  // 14109bec0
 extern "C" unsigned char* QuantizeFloatToByte(unsigned char* out, const int* in);  // 140aa4190
 extern "C" unsigned int hkpCharacterContext_getState(char* a);  // 140b97880
 extern "C" unsigned long long hkpCharacterRigidBody_getRigidBody(char* a);  // 140b98910
-extern "C" bool bhkCharacterController_IsHurtfulBody(char* a1);  // 141066970
+extern "C" bool bhkCharacterController_IsHurtfulBody(char* self);  // 141066970
 extern "C" char* sub_1410669d0(char* a);
-extern "C" void bhkCharacterController_ProcessHurtfulBody(char* a1, char* a2, __m128* a3);  // 141066c60
-extern "C" void bhkCharacterController_HandleBumpedCharacter(char* a1, char* a2, __m128* a3);  // 141066f50
-extern "C" void bhkCharacterController_SetSupportMaterial(char* a1, char* a2);  // 141067d50
-extern "C" bool bhkCharacterController_IsStep(char* a1, char* a2);  // 141067e90
-extern "C" char* sub_14109c4a0(char* a1);
-extern "C" long long bhkCharacterController_ProcessContactEvents(void* a1p);  // 1410dd8a0
-extern "C" long long hkpCharacterRigidBodyListener_ProcessActualPoints(void* a1, hkpWorld* a2, hkpCharacterRigidBody* a3, long long a4, hkpSimpleConstraintContactMgr* a5, long long a6);  // 1410dfd60
+extern "C" void bhkCharacterController_ProcessHurtfulBody(char* self, char* hurtBody, __m128* a3);  // 141066c60
+extern "C" void bhkCharacterController_HandleBumpedCharacter(char* self, char* a2, __m128* inVel);  // 141066f50
+extern "C" void bhkCharacterController_SetSupportMaterial(char* self, char* a2);  // 141067d50
+extern "C" bool bhkCharacterController_IsStep(char* self, char* query);  // 141067e90
+extern "C" char* sub_14109c4a0(char* offsetHolder);
+extern "C" long long bhkCharacterController_ProcessContactEvents(void* self);  // 1410dd8a0
+extern "C" long long hkpCharacterRigidBodyListener_ProcessActualPoints(void* a1, hkpWorld* world, hkpCharacterRigidBody* characterRB, long long a4, hkpSimpleConstraintContactMgr* mgr, long long a6);  // 1410dfd60
 extern "C" void* DAT_14324f0a0;
 extern "C" float DAT_141b5bf6c;
 extern "C" float DAT_141b5be28;
@@ -315,8 +315,8 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memory
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" void** bhkWorldObject_ctor(void** self);  // 141047aa0
-extern "C" char bhkCharacterController_SetBSReference(bhkCharacterController* a1, unsigned a2, long long a3);  // 141064b30
-extern "C" void bhkCharacterController_Init(char* a1, char* a2);  // 141067390
+extern "C" char bhkCharacterController_SetBSReference(bhkCharacterController* self, unsigned a2, long long a3);  // 141064b30
+extern "C" void bhkCharacterController_Init(char* self, char* a2);  // 141067390
 extern "C" long long bhkSerializable_SetReferencedObject(void* self, long long v);  // 1410829c0
 extern "C" void* vtbl_141827120[];
 extern "C" void* vtbl_141828198[];
@@ -411,7 +411,7 @@ extern "C" void EmptyFunction_824a0();  // 1410824a0
 extern "C" int hkColor_rgbFromFloats(float a, float b, float c, float d);  // 140aa5420
 struct hkpRigidBody;
 extern "C" float DAT_14182d624;
-extern "C" void hkpRigidBody_setRotation_4cf20(hkpRigidBody* self, clib::hkQuaternionf* a2);  // 140b4cf20
+extern "C" void hkpRigidBody_setRotation_4cf20(hkpRigidBody* self, clib::hkQuaternionf* transform);  // 140b4cf20
 namespace {
 struct LockGuard {
     char* p;

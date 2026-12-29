@@ -230,11 +230,11 @@ extern "C" char DAT_1420ced98[];
 extern "C" char DAT_1420ceda8[];
 extern "C" uint32_t DAT_1420cedb8;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" void* VATSCameraState_ctor(void* a1, void* a2, unsigned a3);  // 1408ffa20
-extern "C" void* TweenMenuCameraState_ctor(void* a1, void* a2, unsigned a3);  // 1408ff2a0
-extern "C" void* ThirdPersonState_ctor(void* a1, void* a2, unsigned a3);  // 1408fd210
-extern "C" HorseCameraState* HorseCameraState_ctor(void* a1, void* a2, unsigned a3);  // 1408f6c00
-extern "C" DragonCameraState* DragonCameraState_ctor(void* a1, void* a2, unsigned a3);  // 14055c690
+extern "C" void* VATSCameraState_ctor(void* self, void* camera, unsigned a3);  // 1408ffa20
+extern "C" void* TweenMenuCameraState_ctor(void* self, void* a2, unsigned a3);  // 1408ff2a0
+extern "C" void* ThirdPersonState_ctor(void* self, void* camera, unsigned a3);  // 1408fd210
+extern "C" HorseCameraState* HorseCameraState_ctor(void* self, void* a2, unsigned a3);  // 1408f6c00
+extern "C" DragonCameraState* DragonCameraState_ctor(void* self, void* a2, unsigned a3);  // 14055c690
 extern "C" void TESCamera_SetState(TESCamera* self, TESCameraState* newObj);  // 140558f90
 namespace {
 
@@ -487,11 +487,11 @@ struct RefGuard {
 
 }
 extern "C" int DAT_143230774;
-extern "C" void ThirdPersonState_InitTransition(TESCameraState* a1, bool a2, bool a3);  // 1408fd920
+extern "C" void ThirdPersonState_InitTransition(TESCameraState* self, bool save, bool enable);  // 1408fd920
 extern "C" char* DAT_143230530;
 extern "C" unsigned BSTArray_Add_fc200(unsigned* smallArr, char* item);  // 1408fc200
 extern "C" unsigned PlayerCamera_AddCameraStateRef(unsigned* self, s64* pp);  // 1408fc730
-extern "C" unsigned* BSPointerHandleManager_GetHandle(unsigned* param_1, long long param_2);  // 14017e4b0
+extern "C" unsigned* BSPointerHandleManager_GetHandle(unsigned* outHandle, long long ref);  // 14017e4b0
 extern "C" void PlayerCameraTransitionState_SetTargets(char* self, char** p2, char** p3, unsigned p4, unsigned p5);  // 1408fcb50
 extern "C" void SendHUDMessage_PopHUDMode(char* message /* src: GUESS (high) passed "HorseMode" */);  // 1409350a0
 extern "C" char DAT_1420ba3f0;
@@ -549,14 +549,14 @@ __forceinline bool SmallArrayContains(char* self, char* target) {
 }
 
 }
-extern "C" void CameraCaster_Pick(void* a1, bhkSerializable* a2, float* a3, float* a4, void* a5, char** a6, float a7);  // 1405574f0
-extern "C" bool CameraCaster_KeepOutOfCharacter(void* a1, void* a2, float* a3, float a4, float a5);  // 140557ad0
+extern "C" void CameraCaster_Pick(void* self, bhkSerializable* owner, float* fromPt, float* toPt, void* a5, char** a6, float a7);  // 1405574f0
+extern "C" bool CameraCaster_KeepOutOfCharacter(void* self, void* actor, float* point, float radius, float a5);  // 140557ad0
 extern "C" float Actor_GetHeight(void** self);  // 140685a30
 extern "C" float Actor_GetEyeLevel(void* self);  // 140687450
 extern "C" void Actor_FadeIn(char* a);  // 140691a10
 extern "C" void Actor_FadeOut(char* a);  // 140691a40
 extern "C" char Actor_GetMountedBy(char* s, void* p);  // 1406d33d0
-extern "C" long long BleedoutCameraState_GetTargetPos(char* self, float* a2);  // 1408f4370
+extern "C" long long BleedoutCameraState_GetTargetPos(char* self, float* outVec);  // 1408f4370
 extern "C" float DAT_1417f423c;
 extern "C" float DAT_1417fde5c;
 extern "C" __m128 DAT_1419ba490;

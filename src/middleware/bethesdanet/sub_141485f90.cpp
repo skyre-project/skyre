@@ -23,9 +23,9 @@ struct MoveGuard {
 };
 }
 
-extern "C" void* sub_141485f90(Struct_141485f90_self* self, long long* out, void** a3, unsigned long long a4) {
+extern "C" void* sub_141485f90(Struct_141485f90_self* self, long long* out, void** buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     MoveGuard g;
-    long long* v = (long long*)bnet_std_Functional_ctor_7ef20(&g, &self->unk08, a3, a4);
+    long long* v = (long long*)bnet_std_Functional_ctor_7ef20(&g, &self->unk08, buffer, room);
     out[0] = v[0];
     out[1] = v[1];
     v[0] = 0;

@@ -43,7 +43,7 @@ static_assert(sizeof(Struct_140811d10_target) == 0xA0, "Struct_140811d10_target 
 struct IAllocatorFunctor;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(void* handle, void* out);  // 1402676c0
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
-extern "C" void CombatCoverReservation_ReserveCoverSegment(void* a1, void* a2, unsigned int idx, float r);  // 140811ed0
+extern "C" void CombatCoverReservation_ReserveCoverSegment(void* self, void* a2, unsigned int idx, float r);  // 140811ed0
 extern "C" char DAT_1417e16e8[];
 extern "C" float DAT_1420a24a0;
 extern "C" float DAT_141b5be44;

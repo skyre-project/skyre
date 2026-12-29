@@ -104,9 +104,9 @@ extern "C" PlayerCharacter* DAT_143230778;  // class: PlayerCharacter (te: singl
 extern "C" float DAT_14331c658;
 extern "C" float DAT_14331c65c;
 extern "C" char sub_1407af690(void* a, void* b);
-extern "C" void NiQuaternion_ToRotation(float* param_1, float* param_2);  // 1402fbdf0
+extern "C" void NiQuaternion_ToRotation(float* self, float* rotation);  // 1402fbdf0
 extern "C" void PlayerCharacter_Show1stPerson(PlayerCharacter* self, unsigned char open);  // 140748d10
-extern "C" bool BSInputManager_IsGamepadConnected(char* a1);  // 140cf9840
+extern "C" bool BSInputManager_IsGamepadConnected(char* self);  // 140cf9840
 extern "C" void NiAVObject_Update(void** self, void* arg);  // 140ee0930
 extern "C" void NiQuaternion_FromRotation(float* q, const float* m);  // 140ef9250
 extern "C" float* PlayerCamera_ApplyCameraShake(char* self, float* out, float* in);  // 1408fa2b0

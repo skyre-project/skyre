@@ -235,8 +235,8 @@ struct TagScope_14049ef00 {
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" TESFile* TESForm_GetFile(TESForm* form, int n);  // 1401e5ae0
 extern "C" void TESForm_AddCompileIndex(unsigned* hdr, TESFile* ctx);  // 1401e6d00
-extern "C" __int64 BGSPackageDataList_InitItems(char* self, void* a2);  // 14044b9e0
-extern "C" unsigned long long TESCustomPackageData_GetProcedureTree(long long param_1);  // 14049f280
+extern "C" __int64 BGSPackageDataList_InitItems(char* self, void* apOwner);  // 14044b9e0
+extern "C" unsigned long long TESCustomPackageData_GetProcedureTree(long long node);  // 14049f280
 extern "C" char DAT_1418d5988[];
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
@@ -265,8 +265,8 @@ struct StrTemp {
 }
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
 extern "C" char* BGSPackageDataLocationWrapper_ctor(char* a, char* b);  // 14044e1e0
-extern "C" void BGSProcedureBase_ParameterArray_SetPointerMode(char* a1, char* a2);  // 14045c4f0
-extern "C" long long BGSProcedureBase_ParameterArray_SetParam(long long* a1, unsigned int a2, long long a3);  // 14045c5b0
+extern "C" void BGSProcedureBase_ParameterArray_SetPointerMode(char* self, char* a2);  // 14045c4f0
+extern "C" long long BGSProcedureBase_ParameterArray_SetParam(long long* self, unsigned int index, long long value);  // 14045c5b0
 extern "C" unsigned long long DAT_1431e9198;
 namespace {
 
@@ -302,7 +302,7 @@ extern "C" const char* BGSPackageDataNameMap_GetName(void* table, unsigned char 
 extern "C" char DAT_1418c44e8[];
 namespace {
 }
-extern "C" unsigned char BGSPackageDataNameMap_SetName(void* obj, unsigned char v, long long a3);  // 14044cf40
+extern "C" unsigned char BGSPackageDataNameMap_SetName(void* obj, unsigned char v, long long name);  // 14044cf40
 namespace {
 // Struct_14049f640_singleton: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14049f640_singleton {

@@ -19,7 +19,7 @@ static_assert(sizeof(Struct_140a24ad0_setting) == 0x18, "Struct_140a24ad0_settin
 struct Opaque_140a24ad0_ctx;
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
 extern "C" void* GameSettingCollection_GetSingleton(void);  // 1401499e0
-extern "C" long long BSTHashMap_Find_6d960(char* self, long long a2);  // 14036d960
+extern "C" long long BSTHashMap_Find_6d960(char* self, long long key);  // 14036d960
 extern "C" int Setting_DataType(const void* p);  // 140fc25d0
 extern "C" char DAT_14199f810[];
 extern "C" char DAT_1419a19d0[];

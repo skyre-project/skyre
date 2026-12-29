@@ -22,7 +22,7 @@ extern "C" void SaveGameWarning(void* a, ...);  // 140614100
 extern "C" char* BGSLoadFormData_ctor(void* a);  // 140637370
 extern "C" BGSLoadGameBuffer* BGSLoadGameBuffer_ctor(void* a);  // 140637820
 extern "C" void BGSLoadGameBuffer_dtor(BGSLoadGameBuffer* self);  // 140637850
-extern "C" void BGSLoadGameSubBuffer_CreateLoadFormData(void* param_1, void* param_2, TESForm* param_3);  // 140638680
+extern "C" void BGSLoadGameSubBuffer_CreateLoadFormData(void* self, void* recordPtr, TESForm* refr);  // 140638680
 extern "C" char DAT_1417f63c0[];
 extern "C" char DAT_14190c1b0[];
 namespace {

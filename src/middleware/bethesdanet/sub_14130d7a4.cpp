@@ -8,6 +8,6 @@ struct Struct_14130a390;
 
 extern "C" void* bnet_Telemetry_EventOperation_delete(Struct_14130a390* self /* src: GUESS (high) */, char a2 /* src: GUESS (high) */);  // 14130dca0
 
-extern "C" void* sub_14130d7a4(char* self /* src: GUESS (high) */, char a2 /* src: GUESS (high) */) {
-    return bnet_Telemetry_EventOperation_delete(reinterpret_cast<Struct_14130a390*>(self - 0x120), a2);
+extern "C" void* sub_14130d7a4(char* self /* src: GUESS (high) */, char flags /* src: GUESS (high) */) {
+    return bnet_Telemetry_EventOperation_delete(reinterpret_cast<Struct_14130a390*>(self - 0x120), flags);
 }

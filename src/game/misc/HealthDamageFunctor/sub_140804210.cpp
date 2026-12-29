@@ -12,7 +12,7 @@ struct TESDataHandler;
 struct TESObjectREFR;
 struct Opaque_140804210_unused;
 
-extern "C" bool Projectile_Manager_Find(void* param_1, void* param_2);  // 1405d0510
+extern "C" bool Projectile_Manager_Find(void* handle, void* slot);  // 1405d0510
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 extern "C" bool TESDataHandler_IsFormIDCreated(TESDataHandler* a, void* b);  // 1401c3680
 extern "C" bool TESObjectREFR_GetRefPersists(TESObjectREFR* a);  // 1402e4ac0

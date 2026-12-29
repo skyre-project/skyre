@@ -10,7 +10,7 @@ struct Struct_140a87190_a2 {
 };
 static_assert(sizeof(Struct_140a87190_a2) == 0x20, "Struct_140a87190_a2 layout");
 }
-extern "C" void* Json_Value_find(void* a1, const char* begin, const char* end);  // 140a844e0
+extern "C" void* Json_Value_find(void* self, const char* begin, const char* end);  // 140a844e0
 extern "C" bool sub_140a87190(void* object /* src: GUESS (low) */, Struct_140a87190_a2* key /* src: GUESS (medium) */) {
     const char* p = (key->unk18 >= 0x10)
                         ? (const char*)key->unk00

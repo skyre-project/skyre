@@ -11,11 +11,11 @@ extern "C" void sub_140c5b540(char* a);
 extern "C" void sub_140c5b550(char* a);
 extern "C" long long hkDataObject_at_5ad50(void** a1, long long a2);  // 140c5ad50
 extern "C" unsigned int Reader_parseMemberValue(void* a, void* b, void* c);  // 140c6ed90
-extern "C" __int64 Reader_getAttribute(__int64 a1, __int64 a2);  // 140c6e2f0
-extern "C" long long Reader_popBlock(void* a1);  // 140c6f700
-extern "C" void* Reader_pushBlock(void* a1);  // 140c6f770
-extern "C" unsigned int Reader_skipWhiteSpace(void* a1);  // 140c6f8b0
-extern "C" int hkXmlStreamParser_advance_c0c70(void* a1);  // 140cc0c70
+extern "C" __int64 Reader_getAttribute(__int64 a1, __int64 key);  // 140c6e2f0
+extern "C" long long Reader_popBlock(void* self);  // 140c6f700
+extern "C" void* Reader_pushBlock(void* self);  // 140c6f770
+extern "C" unsigned int Reader_skipWhiteSpace(void* reader);  // 140c6f8b0
+extern "C" int hkXmlStreamParser_advance_c0c70(void* reader);  // 140cc0c70
 extern "C" char DAT_1419bb2ec[];
 
 extern "C" unsigned int sub_140c6f0b0(void* object /* src: GUESS (low) */, void** a2) {

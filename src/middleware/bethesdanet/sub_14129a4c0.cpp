@@ -26,20 +26,20 @@ extern "C" void BSTArrayHeapAllocator_dtor();  // 140ce0f30
 extern "C" void BSPlatform_ContentId_dtor(char* self);  // 14125ad10
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" void* sub_14129a4c0(Struct_14129a4c0_a1* a1, char a2) {
-    FreeBlockAndNull((void**)&a1->unk98);
-    if (a1->unk80 != 0) {
-        BSTArrayHeapAllocator_Deallocate(&a1->unk80);
-        a1->unk90 = 0;
+extern "C" void* sub_14129a4c0(Struct_14129a4c0_a1* self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
+    FreeBlockAndNull((void**)&self->unk98);
+    if (self->unk80 != 0) {
+        BSTArrayHeapAllocator_Deallocate(&self->unk80);
+        self->unk90 = 0;
     }
-    ((void (*)(void*))BSTArrayBase_dtor_e0ca0)(&a1->unk90);
-    ((void (*)(void*))BSTArrayHeapAllocator_dtor)(&a1->unk80);
-    FreeBlockAndNull((void**)&a1->unk60);
-    FreeBlockAndNull((void**)&a1->unk50);
-    FreeBlockAndNull((void**)&a1->unk38);
-    FreeBlockAndNull((void**)&a1->unk28);
-    BSPlatform_ContentId_dtor((char*)a1);
-    if ((a2 & 1) != 0)
-        ((void (*)(void*, int))operator_delete_sized)(a1, 0xb0);
-    return a1;
+    ((void (*)(void*))BSTArrayBase_dtor_e0ca0)(&self->unk90);
+    ((void (*)(void*))BSTArrayHeapAllocator_dtor)(&self->unk80);
+    FreeBlockAndNull((void**)&self->unk60);
+    FreeBlockAndNull((void**)&self->unk50);
+    FreeBlockAndNull((void**)&self->unk38);
+    FreeBlockAndNull((void**)&self->unk28);
+    BSPlatform_ContentId_dtor((char*)self);
+    if ((flags & 1) != 0)
+        ((void (*)(void*, int))operator_delete_sized)(self, 0xb0);
+    return self;
 }

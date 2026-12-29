@@ -37,7 +37,7 @@ extern "C" char vtbl_141a2cf60[];
 extern "C" char vtbl_141a2d0e0[];
 extern "C" char vtbl_141a2d160[];
 
-extern "C" void* sub_140d6ffe0(Struct_140d6ffe0_a1* object /* src: GUESS (low) */, Opaque_140d6ffe0_a2* owner /* src: GUESS (low) */, Opaque_140d6ffe0_a3* a3) {
+extern "C" void* sub_140d6ffe0(Struct_140d6ffe0_a1* object /* src: GUESS (low) */, Opaque_140d6ffe0_a2* owner /* src: GUESS (low) */, Opaque_140d6ffe0_a3* val /* src: GUESS (low) */) {
     object->unk08 = owner;
     object->unk00 = vtbl_141a2cf60;
     object->unk10 = 0;
@@ -57,7 +57,7 @@ extern "C" void* sub_140d6ffe0(Struct_140d6ffe0_a1* object /* src: GUESS (low) *
     object->unk18 = vtbl_141a2d160;
     char* buf = (char*)&object->unk5C;
     object->unk28 = buf;
-    object->unk38 = a3;
+    object->unk38 = val;
     *buf = 0;
 
     return object;

@@ -33,9 +33,9 @@ struct Obj {
 };
 
 }  // namespace
-extern "C" void sub_140e154d0(Obj* self, unsigned a2, GFxResourceBindData* a3) {
+extern "C" void sub_140e154d0(Obj* self, unsigned index /* src: GUESS (low) */, GFxResourceBindData* resource /* src: GUESS (low) */) {
     EnterCriticalSection(&self->cs);
-    unsigned v7 = (a2 + 0x10) & 0xFFFFFFF0u;
+    unsigned v7 = (index + 0x10) & 0xFFFFFFF0u;
     if (v7 > self->count) {
         void** al = self->alloc;
         unsigned v11 = v7;
@@ -90,10 +90,10 @@ extern "C" void sub_140e154d0(Obj* self, unsigned a2, GFxResourceBindData* a3) {
         }
         self->count = v7;
     }
-    Ent* slot = &self->arr[a2];
-    if (a3->pResource) GFxResource_AddRef_077d0(a3->pResource);
+    Ent* slot = &self->arr[index];
+    if (resource->pResource) GFxResource_AddRef_077d0(resource->pResource);
     if (slot->a) GFxResource_Release_07fb0((void**)slot->a);
-    slot->a = a3->pResource;
-    slot->b = a3->pBinding;
+    slot->a = resource->pResource;
+    slot->b = resource->pBinding;
     LeaveCriticalSection(&self->cs);
 }

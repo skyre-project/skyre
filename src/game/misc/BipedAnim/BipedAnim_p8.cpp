@@ -86,8 +86,8 @@ extern "C" FixedStrings* FixedStrings_GetSingleton(void);  // 1401544f0
 extern "C" NiNode* BSUtilities_GetObjectByName(NiAVObject* obj, void* key, bool fallback);  // 140fddac0
 extern "C" NiMultiTargetTransformController* NiObjectNET_GetController(char* self, void* x);  // 140eeb7a0
 extern "C" NiExtraData* NiObjectNET_GetExtraData(char* self, long long* keyPtr);  // 140eeae90
-extern "C" unsigned long long NiObjectNET_AddExtraData_ead40(long long param_1, long long* param_2);  // 140eead40
-extern "C" void* BipedAnim_AttachSkinnedObject(char* a1, char* a2, void* a3, int a4, char a5, int a6, char* a7);  // 14021d170
+extern "C" unsigned long long NiObjectNET_AddExtraData_ead40(long long self, long long* node);  // 140eead40
+extern "C" void* BipedAnim_AttachSkinnedObject(char* biped, char* container, void* parentNode, int partIndex, char hideFlag, int a6, char* replacement);  // 14021d170
 extern "C" char DAT_1433d3c88[];
 extern "C" char DAT_14331dd58[];
 extern "C" char DAT_14332e2b0[];

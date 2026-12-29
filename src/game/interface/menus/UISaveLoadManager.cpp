@@ -51,13 +51,13 @@ static_assert(sizeof(Struct_140990340_a2) == 0x38, "Struct_140990340_a2 layout")
 }
 struct MemoryManager;
 extern "C" int FormatString_27190(void* a, const char* fmt, ...);  // 140127190
-extern "C" void sub_1406146d0(BGSSaveLoadFileEntry* a1, void* a2);
-extern "C" char BGSSaveLoadFileEntry_IsCorrupt(BGSSaveLoadFileEntry* a1);  // 140614900
+extern "C" void sub_1406146d0(BGSSaveLoadFileEntry* self, void* a2);
+extern "C" char BGSSaveLoadFileEntry_IsCorrupt(BGSSaveLoadFileEntry* self);  // 140614900
 extern "C" char* BGSSaveLoadManager_GetSaveFileList(char* a);  // 1406239f0
 extern "C" void GFxValue_ObjectInterface_ObjectAddRef(void* /*unused*/, char* tag, int* obj);  // 140cf6830
 extern "C" bool GFxValue_ObjectInterface_SetMember(void** self, char* slot2, void* key, void* arg, char resolve);  // 140cf8350
-extern "C" unsigned char GFxMovieView_CreateString(GFxMovieView* a1, void* a2, char* a3);  // 14116f100
-extern "C" long long BSScaleformExternalTexture_SetTexture(volatile long** a1, volatile long* a2);  // 14116f4f0
+extern "C" unsigned char GFxMovieView_CreateString(GFxMovieView* view, void* value, char* text);  // 14116f100
+extern "C" long long BSScaleformExternalTexture_SetTexture(volatile long** self, volatile long* newObj);  // 14116f4f0
 extern "C" int DAT_141908e30;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;

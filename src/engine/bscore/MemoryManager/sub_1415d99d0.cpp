@@ -4,7 +4,7 @@
 extern "C" long long LoadJpegImage_d9a30(void*, unsigned int*, unsigned int*, int*);  // 1415d9a30
 extern "C" void stbi_idct_block_dc300();  // 1415dc300
 extern "C" void stbi_YCbCr_to_RGB_row_d9f80();  // 1415d9f80
-extern "C" unsigned char* sub_1415da100(unsigned char* a1, unsigned char* a2, unsigned char* a3, int a4);
+extern "C" unsigned char* sub_1415da100(unsigned char* dst, unsigned char* srcA, unsigned char* srcB, int count);
 struct Ctx {
     void* p;
     char pad1[0x4768 - 8];

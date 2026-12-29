@@ -6,7 +6,7 @@ struct Opaque_140e1a160_a2;
 struct Opaque_140e1a160_a1;
 extern "C" void GFxCompactedFont_GetCharRanges(void* a, void* b);  // 140e168d0
 
-extern "C" void* sub_140e1a160(Opaque_140e1a160_a1* a1, Opaque_140e1a160_a2* a2) {
-    GFxCompactedFont_GetCharRanges(a2, a1);
+extern "C" void* sub_140e1a160(Opaque_140e1a160_a1* font /* src: GUESS (medium) */, Opaque_140e1a160_a2* a2) {
+    GFxCompactedFont_GetCharRanges(a2, font);
     return a2;
 }

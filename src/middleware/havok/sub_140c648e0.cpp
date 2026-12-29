@@ -21,10 +21,10 @@ static_assert(sizeof(Struct_140c648e0_a2) == 0x10, "Struct_140c648e0_a2 layout")
 }
 extern "C" void hkClassMemberAccessor_ctor_b0160(void* out, void* p, long long x);  // 140ab0160
 
-extern "C" long long* sub_140c648e0(Struct_140c648e0_a1* self /* src: GUESS (medium) */, Struct_140c648e0_a2* out /* src: GUESS (medium) */, long long a3) {
+extern "C" long long* sub_140c648e0(Struct_140c648e0_a1* self /* src: GUESS (medium) */, Struct_140c648e0_a2* out /* src: GUESS (medium) */, long long memberName /* src: GUESS (medium) */) {
     char accessor[24];
-    hkClassMemberAccessor_ctor_b0160(accessor, &self->unk10, a3);
+    hkClassMemberAccessor_ctor_b0160(accessor, &self->unk10, memberName);
     out->unk00 = (long long)self;
-    out->unk08 = a3;
+    out->unk08 = memberName;
     return (long long*)out;
 }

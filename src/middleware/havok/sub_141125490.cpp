@@ -110,8 +110,8 @@ struct ArrData {
 };
 
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
-extern "C" long long hkpMoppObbVirtualMachine_queryAabb(char* a1, char* a2, float* a3, long long a4);  // 140b92300
-extern "C" unsigned int hkJobQueue_finishJobAndGetNextJob(void* lpCriticalSection, unsigned char* a2, void* a3, int a4);  // 140bf9980
+extern "C" long long hkpMoppObbVirtualMachine_queryAabb(char* self, char* code, float* box, long long primitivesOut);  // 140b92300
+extern "C" unsigned int hkJobQueue_finishJobAndGetNextJob(void* lpCriticalSection, unsigned char* oldJob, void* jobOut, int waitStatus);  // 140bf9980
 
 extern "C" unsigned int DAT_14325a8e0;
 extern "C" char str_141a986d0[];

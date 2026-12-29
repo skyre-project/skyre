@@ -82,16 +82,16 @@ extern "C" float DAT_1420a3598;
 extern "C" void* vtbl_14195e308[];
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
 extern "C" unsigned char Actor_DoesSwim(char* a);  // 140673b00
-extern "C" char* CombatCoverSearchData_ctor(char* a1, char* a2, int a3, float a4, float a5);  // 140813880
-extern "C" void CombatCoverSearch_dtor_13af0(char* a1);  // 140813af0
-extern "C" CombatCoverSearchResult* CombatCoverSearchResult_ctor(CombatCoverSearchResult* a1, void* a2);  // 1408145f0
+extern "C" char* CombatCoverSearchData_ctor(char* self, char* combat, int coverType, float a4, float a5);  // 140813880
+extern "C" void CombatCoverSearch_dtor_13af0(char* self);  // 140813af0
+extern "C" CombatCoverSearchResult* CombatCoverSearchResult_ctor(CombatCoverSearchResult* self, void* search);  // 1408145f0
 extern "C" void CombatBehaviorContextFlee_AddFleeAvoidNodes(char* a1, float a2);  // 14089f020
 extern "C" unsigned long long CombatPathT_GetRequest_a4e50(char* a);  // 1408a4e50
 extern "C" void* CombatPath_ctor(void* self, Actor* src);  // 1408d8ba0
 extern "C" void CombatPath_Start(long long* p);  // 1408d9000
-extern "C" void CombatPath_SetSpeed_d95e0(void* a1, int a2);  // 1408d95e0
-extern "C" void* CombatPath_SetSearchRadius(void* a1, float a2);  // 1408d9ca0
-extern "C" void CombatPath_BuildRequest(long long* param_1, void* param_2, void* param_3, void* param_4);  // 1408da190
+extern "C" void CombatPath_SetSpeed_d95e0(void* self, int speedIndex);  // 1408d95e0
+extern "C" void* CombatPath_SetSearchRadius(void* self, float value);  // 1408d9ca0
+extern "C" void CombatPath_BuildRequest(long long* self, void* param_2, void* resolveFlags, void* resolveContext);  // 1408da190
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 // 1415a743c: operator delete

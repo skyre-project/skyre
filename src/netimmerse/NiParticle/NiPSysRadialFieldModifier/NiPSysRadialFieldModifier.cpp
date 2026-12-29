@@ -50,7 +50,7 @@ extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" char vtbl_141a66630[];
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" void* NiPSysFieldModifier_ctor_c12a0(void* a1);  // 140fc12a0
+extern "C" void* NiPSysFieldModifier_ctor_c12a0(void* self);  // 140fc12a0
 namespace {
 struct TagScope {
     unsigned old;
@@ -81,7 +81,7 @@ struct RadialFieldModifier {
     }
 };
 }
-extern "C" NiPSysFieldModifier* NiPSysFieldModifier_ctor_c1110(NiPSysFieldModifier* self, const char* a2, void* a3, float a4, float a5, char a6, float a7);  // 140fc1110
+extern "C" NiPSysFieldModifier* NiPSysFieldModifier_ctor_c1110(NiPSysFieldModifier* self, const char* name, void* a3, float a4, float a5, char a6, float a7);  // 140fc1110
 extern "C" char DAT_141a66630[];
 extern "C" float DAT_141b5be28;
 extern "C" void BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0

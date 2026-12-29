@@ -6,7 +6,7 @@ extern "C" float DAT_141b5be8c;
 extern "C" char DAT_141a27578[];
 extern "C" void GMsgFormat_ctor(char* p, int* a);  // 140d70350
 extern "C" void GMsgFormat_Parse(char* p, const char* s);  // 140d73800
-extern "C" unsigned char GMsgFormat_FormatD1_float(char* a1, float* src);  // 140d033f0
+extern "C" unsigned char GMsgFormat_FormatD1_float(char* self, float* src);  // 140d033f0
 extern "C" void GMsgFormat_FinishFormatD(char* p);  // 140d71e70
 extern "C" void GMsgFormat_dtor(char* self);  // 140d70780
 

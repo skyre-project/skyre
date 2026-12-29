@@ -48,14 +48,14 @@ extern "C" void hkOstream_dtor_aeed0(void** self);  // 140aaeed0
 extern "C" char* hkOstream_write_char_const(void* self, const char* str);  // 140aaf000
 extern "C" char* hkOstream_write_af170(char* a1, float f);  // 140aaf170
 extern "C" char* hkpConvexVerticesShape_GetPlaneEquationsAddress(char* a);  // 140c3ac90
-extern "C" void sub_1410c4340(void* a1, void* a2, float a3, void* a4);
+extern "C" void sub_1410c4340(void* connectivity, void* vertices, float radius, void* planes);
 extern "C" __m128 hkpShapeShrinker_GetConvexCentre(void* a1, void* a2, __m128* a3);  // 1410c4630
-extern "C" char* crt_shrinkConvexVerticesShape(hkpConvexVerticesShape* a1, float a2, unsigned char a3);  // 1410c4840
-extern "C" int hkpConvexVerticesConnectivityUtil_ensureConnectivity(hkpConvexVerticesShape* a1);  // 1410eed80
-extern "C" void hkpAccurateInertiaTensorComputer_computeConvexHullMassProperties(void* a1, float a2, void* a3);  // 1410f0bb0
+extern "C" char* crt_shrinkConvexVerticesShape(hkpConvexVerticesShape* a1, float planeOffset, unsigned char a3);  // 1410c4840
+extern "C" int hkpConvexVerticesConnectivityUtil_ensureConnectivity(hkpConvexVerticesShape* shape);  // 1410eed80
+extern "C" void hkpAccurateInertiaTensorComputer_computeConvexHullMassProperties(void* vertices, float radius, void* result);  // 1410f0bb0
 
 extern "C" hkpConvexVerticesShape* sub_1410c3e20(
-    hkpConvexVerticesShape* a1,
+    hkpConvexVerticesShape* shape /* src: GUESS (medium) */,
     float a2,
     float a3,
     float a4,
@@ -88,7 +88,7 @@ extern "C" hkpConvexVerticesShape* sub_1410c3e20(
     arr1.size = 0;
     arr1.capacityAndFlags = 0x80000000;
 
-    a1->getOriginalVertices((char*)&arr1);
+    shape->getOriginalVertices((char*)&arr1);
     if (arr1.size < 4) {
         hkErrStream_ctor(stream.data, msgBuf, 0x200);
         hkOstream_write_char_const(stream.data, "Shape shrinker does not support convex hull dimemsion less than 3");
@@ -107,14 +107,14 @@ extern "C" hkpConvexVerticesShape* sub_1410c3e20(
     sv->vertices = arr1.data;
     sv->numVertices = arr1.size;
     sv->stride = 0x10;
-    hkpAccurateInertiaTensorComputer_computeConvexHullMassProperties(sv, a1->radius, &massProps);
+    hkpAccurateInertiaTensorComputer_computeConvexHullMassProperties(sv, shape->radius, &massProps);
     freeHkArray(arr1, &hkContainerHeapAllocator_s_alloc);
 
     if (*(float*)&massProps == 0.0f) {
         return nullptr;
     }
 
-    HkArray* planes = (HkArray*)hkpConvexVerticesShape_GetPlaneEquationsAddress((char*)a1);
+    HkArray* planes = (HkArray*)hkpConvexVerticesShape_GetPlaneEquationsAddress((char*)shape);
     float minDist = kFloat_3p40282e38;
     intptr_t count = planes->size;
     if (count > 0) {
@@ -160,7 +160,7 @@ extern "C" hkpConvexVerticesShape* sub_1410c3e20(
         minDist = 0.0f;
     }
 
-    a1->getAabbImpl(hkTransformIdentity, 0.0f, aabb);
+    shape->getAabbImpl(hkTransformIdentity, 0.0f, aabb);
 
     __m128 extents = _mm_sub_ps(aabb[1], aabb[0]);
     *(__m128*)&stream = extents;
@@ -179,24 +179,24 @@ extern "C" hkpConvexVerticesShape* sub_1410c3e20(
     shrinkRadius = _mm_cvtss_f32(_mm_min_ss(_mm_set_ss(shrinkRadius), _mm_set_ss(halfMinDist)));
     shrinkRadius = _mm_cvtss_f32(_mm_min_ss(_mm_set_ss(shrinkRadius), _mm_set_ss(a2)));
 
-    hkpConvexVerticesConnectivityUtil_ensureConnectivity(a1);
-    hkpConvexVerticesShape* shrunkShape = (hkpConvexVerticesShape*)crt_shrinkConvexVerticesShape(a1, shrinkRadius, a6);
+    hkpConvexVerticesConnectivityUtil_ensureConnectivity(shape);
+    hkpConvexVerticesShape* shrunkShape = (hkpConvexVerticesShape*)crt_shrinkConvexVerticesShape(shape, shrinkRadius, a6);
     if (!shrunkShape) {
         return nullptr;
     }
 
-    float relDisp = _mm_cvtss_f32(hkpShapeShrinker_GetConvexCentre(shrunkShape, a1, comAndInertia));
+    float relDisp = _mm_cvtss_f32(hkpShapeShrinker_GetConvexCentre(shrunkShape, shape, comAndInertia));
     if (relDisp > a4) {
         shrinkRadius = shrinkRadius * ((a4 * str_Fff) / relDisp);
         hkReferencedObject_RemoveReference((RefObj*)shrunkShape);
-        shrunkShape = (hkpConvexVerticesShape*)crt_shrinkConvexVerticesShape(a1, shrinkRadius, a6);
+        shrunkShape = (hkpConvexVerticesShape*)crt_shrinkConvexVerticesShape(shape, shrinkRadius, a6);
         if (!shrunkShape) {
             return nullptr;
         }
     }
 
     shrunkShape->radius = shrinkRadius;
-    HkArray* origPlanes = (HkArray*)hkpConvexVerticesShape_GetPlaneEquationsAddress((char*)a1);
+    HkArray* origPlanes = (HkArray*)hkpConvexVerticesShape_GetPlaneEquationsAddress((char*)shape);
     hkpConvexVerticesConnectivity* geom = shrunkShape->connectivity;
     if (origPlanes->size >= geom->numVerticesPerFace.size) {
         shrunkShape->setPlaneEquations((char*)origPlanes);

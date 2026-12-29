@@ -17,7 +17,7 @@ static_assert(sizeof(Struct_140dbf670_v3) == 0x158, "Struct_140dbf670_v3 layout"
 extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
 extern "C" unsigned long long GASValue_ToUInt32(char* v);  // 140d0eff0
 extern "C" void GASEnvironment_GetMovieRoot(char* a);  // 140d27d70
-extern "C" void GASEnvironment_LogScriptWarning(char* a1, const char* a2, ...);  // 140d2bd90
+extern "C" void GASEnvironment_LogScriptWarning(char* self, const char* pfmt, ...);  // 140d2bd90
 extern "C" char DAT_141a36010[];
 
 extern "C" char* GASFnCall_Arg(char* a, int b);  // 140d0c7f0

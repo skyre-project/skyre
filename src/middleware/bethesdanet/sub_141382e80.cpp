@@ -4,7 +4,7 @@
 #include "global_names.h"  // global names
 
 extern "C" void* (*DAT_143356368)(unsigned long long);
-extern "C" void std_vector_Change_array_82db0(void** a1, long long a2, long long a3, long long a4);  // 141382db0
+extern "C" void std_vector_Change_array_82db0(void** self, long long items, long long size, long long capacity);  // 141382db0
 
 extern "C" void sub_141382e80(void** self, unsigned long long newCap) {
     long long count = ((char*)self[1] - (char*)self[0]) >> 4;

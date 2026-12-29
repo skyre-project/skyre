@@ -117,7 +117,7 @@ extern "C" char DAT_143350908[];
 extern "C" void BSReadWriteLock_LockForRead(unsigned* lock);  // 140ce3250
 extern "C" void BSReadWriteLock_UnlockForRead(void* p);  // 140ce3510
 extern "C" float NiPoint3_GetZAngleFromVector(float* v);  // 140edbdc0
-extern "C" bool IMovementState_CanStrafe(long long* a1);  // 1411d69f0
+extern "C" bool IMovementState_CanStrafe(long long* self);  // 1411d69f0
 extern "C" bool BSPathingFaceTarget_HasFaceTarget(char* a);  // 1412442c0
 extern "C" void ComputeAimAngles_442d0(char* a, void* b, void* out);  // 1412442d0
 extern "C" float DAT_1420d4920;

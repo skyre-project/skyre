@@ -80,7 +80,7 @@ struct RelGuard {
 }
 
 struct Opaque_1407f6500_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" ProjectilePickCache* sub_1407f6500(ProjectilePickCache* self, Opaque_1407f6500_a2* a2, unsigned int a3, char* collision /* src: GUESS (medium) */) {
+extern "C" ProjectilePickCache* sub_1407f6500(ProjectilePickCache* self, Opaque_1407f6500_a2* pts /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */, char* collision /* src: GUESS (medium) */) {
     *(void**)self = NiRefObject_vftable;
     self->_refCount = 0;
     _InterlockedIncrement(&NiRefObject_ms_uiObjects);
@@ -91,7 +91,7 @@ extern "C" ProjectilePickCache* sub_1407f6500(ProjectilePickCache* self, Opaque_
         RelGuard g;
         g.p = 0;
         __m128 v[2];
-        ComputeStridedPointsAABB(a2, a3, 0xc, v);
+        ComputeStridedPointsAABB(pts, count, 0xc, v);
         v[0] = _mm_mul_ps(v[0], *(__m128*)kVec4_0p0142875);
         v[1] = _mm_mul_ps(v[1], *(__m128*)kVec4_0p0142875);
         Struct_1407f6500_v6* havokWorld = (Struct_1407f6500_v6*)(*(char* (**)(void*))(*(char**)collision + 0x140))(collision);

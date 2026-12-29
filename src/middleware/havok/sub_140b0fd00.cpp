@@ -6,13 +6,13 @@
 #include <windows.h>
 #include "global_names.h"  // global names
 
-extern "C" hkbGetHandleOnBoneModifier* hkbGetHandleOnBoneModifier_ctor_0f8a0(hkbGetHandleOnBoneModifier* p, void* a1);  // 140b0f8a0
+extern "C" hkbGetHandleOnBoneModifier* hkbGetHandleOnBoneModifier_ctor_0f8a0(hkbGetHandleOnBoneModifier* p, void* mod);  // 140b0f8a0
 extern "C" unsigned int DAT_14325a844;
 
-extern "C" hkbGetHandleOnBoneModifier* sub_140b0fd00(hkbGetHandleOnBoneModifier* a1) {
+extern "C" hkbGetHandleOnBoneModifier* sub_140b0fd00(hkbGetHandleOnBoneModifier* mod /* src: GUESS (medium) */) {
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tls->heap;
     hkbGetHandleOnBoneModifier* p = (hkbGetHandleOnBoneModifier*)obj->blockAlloc(0x68);
     p->memSizeAndFlags = 0x68;
-    return hkbGetHandleOnBoneModifier_ctor_0f8a0(p, a1);
+    return hkbGetHandleOnBoneModifier_ctor_0f8a0(p, mod);
 }

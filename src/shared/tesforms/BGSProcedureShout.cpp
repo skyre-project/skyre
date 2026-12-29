@@ -104,7 +104,7 @@ static_assert(sizeof(Struct_140483800_state) == 0x48, "Struct_140483800_state la
 }
 extern "C" void BGSProcessContext_SetNodeFailed(char* a);  // 140496600
 extern "C" unsigned* Actor_GetActorHandle(char* obj, unsigned* out);  // 140687400
-extern "C" __int64 BGSVisitProceduresInitActorLocation_SetInitialLocation(void* a1, void* a2);  // 1404964b0
+extern "C" __int64 BGSVisitProceduresInitActorLocation_SetInitialLocation(void* self, void* source);  // 1404964b0
 typedef unsigned long long u64;
 extern "C" char DAT_1431ec978[];
 extern "C" void* BGSProcedureTreeExecStateFactory_QInstance(void);  // 14045adc0

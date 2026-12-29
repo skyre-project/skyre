@@ -36,7 +36,7 @@ extern "C" DWORD DAT_14325a844;
 
 struct Lifo;
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(Lifo* self, int n0);  // 140aa31a0
-extern "C" void hkpConstraintUtils_collectConstraints_ae690(void* self, long long a2, float x);  // retail: xmm2 = our 4th arg (xmm3);  // 140bae690 r8/r9 unused (2026-11-12)
+extern "C" void hkpConstraintUtils_collectConstraints_ae690(void* self, long long entity, float x);  // retail: xmm2 = our 4th arg (xmm3);  // 140bae690 r8/r9 unused (2026-11-12)
 extern "C" long long hkLifoAllocator_slowBlockFree(void* arena, long long p, int n);  // 140aa3430
 
 namespace {
@@ -49,6 +49,7 @@ struct Frame {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140badcf0(long long* constraints /* src: GUESS (medium) */, int numConstraints /* src: GUESS (medium) */, long long rootBody /* src: GUESS (medium) */, float inertiaFactorHint /* src: GUESS (medium) */) {
     Frame f;
     f.v19 = 0;
@@ -95,9 +96,9 @@ extern "C" long long sub_140badcf0(long long* constraints /* src: GUESS (medium)
     f.v20 = queueHead;
     int allocatedBytes = (8 * f.v23 + 0x7F) & 0xFFFFFF80;
     hkMemoryRouter* result = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    int v18 = (allocatedBytes + 0xF) & 0xFFFFFFF0;
-    if (allocatedBytes > result->stack.slabSize || v15 + v18 != (long long)result->stack.cur || (long long)result->stack.firstNonLifoEnd == v15)
-        result = (hkMemoryRouter*)hkLifoAllocator_slowBlockFree(result, v15, v18);
+    int size = (allocatedBytes + 0xF) & 0xFFFFFFF0;
+    if (allocatedBytes > result->stack.slabSize || v15 + size != (long long)result->stack.cur || (long long)result->stack.firstNonLifoEnd == v15)
+        result = (hkMemoryRouter*)hkLifoAllocator_slowBlockFree(result, v15, size);
     else
         *(long long*)&result->stack.cur = v15;
     f.v20 = 0;

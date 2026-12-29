@@ -444,7 +444,7 @@ extern "C" char BSTArrayBase_InitialReserve(void*, void*** obj, unsigned int n, 
 extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* alloc, unsigned cap, unsigned arg);  // 140ce0a20
-extern "C" char sub_140bc1860(long long a1, long long a3, int a2, void* key, void* out);
+extern "C" char sub_140bc1860(long long self, long long a3, int idx, void* key, void* out);
 extern "C" char AnimationClipDataSingleton_GetClipInformation(long long reg, void* key, void* elem, void* out);  // 14053fa80
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" long long DAT_1431e09f0;
@@ -493,7 +493,7 @@ extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
 extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 140eb1040
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0
 extern "C" void sub_140bdf5f0(void*, void*);
-extern "C" long long FootIKUtils_FootIKUtilFunctor_call(char* a1, char* a2);  // 1407dda40
+extern "C" long long FootIKUtils_FootIKUtilFunctor_call(char* self, char* graph);  // 1407dda40
 namespace {
 struct Lock {
     DWORD owner;
@@ -665,7 +665,7 @@ struct ScrapArray;
 extern "C" char DAT_1417efb40[];
 extern "C" char DAT_1417e1408[];
 extern "C" void AppendRefCountedElements(void* a, void* b);  // 140bc1ef0
-extern "C" char sub_140bc1c10(BSAnimationGraphManager* self, void* a2, bool b, void* out);
+extern "C" char sub_140bc1c10(BSAnimationGraphManager* self, void* handleSlot, bool b, void* out);
 namespace {
 struct Functor_140bc0e70 {
     void** vt;
@@ -781,7 +781,7 @@ __forceinline void ReleaseOwned(void* p) {
 }
 }
 extern "C" void* BSScrapArray_ctor_c3680(char* self, unsigned a, unsigned b);  // 140bc3680
-extern "C" unsigned long long sub_140bcfa30(char* a1, char* a2);
+extern "C" unsigned long long sub_140bcfa30(char* self, char* a2);
 extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 extern "C" void BSTArray_Clear_ba870(char* self);  // 1403ba870
 extern "C" char DAT_1417e16e8[];
@@ -791,7 +791,7 @@ struct IAllocatorFunctor {
 };
 extern "C" char vtbl_1417e16e8[];
 extern "C" char DAT_14326737c[];
-extern "C" void BSTArray_ReleaseRange(char* a1, unsigned int a2, unsigned int a3);  // 140bc3fb0
+extern "C" void BSTArray_ReleaseRange(char* self, unsigned int startIdx, unsigned int releaseCount);  // 140bc3fb0
 extern "C" unsigned int FindIndexByKey(char* a1, void* a2, void* a3);  // 140bc30d0
 namespace {
 
@@ -1834,7 +1834,7 @@ unsigned char BSAnimationGraphManager::SendEventToSubManagers(unsigned long long
 }
 
 // sub_140bc1d80  name: BSAnimationGraphManager::AddSubGraphManager  // src: GUESS (confidence: medium) (locks self+0xa8, scans subManagers for handle, add-refs and appends new entry, returns true if added)
-bool BSAnimationGraphManager::AddSubGraphManager(char** handle /* src: GUESS (medium) */, bool lockOnAdd /* src: GUESS (low) */, void* arg4 /* src: GUESS (low) */) {
+bool BSAnimationGraphManager::AddSubGraphManager(char** handle /* src: GUESS (medium) */, bool lockOnAdd /* src: GUESS (low) */, void* added /* src: GUESS (low) */) {
     SKD_FN(140bc1d80);
     void* guard[2];  // src: GUESS (medium) lock guard scratch
     void* pendingRef;  // src: GUESS (medium) holds handle while the add-ref is taken
@@ -1873,7 +1873,7 @@ bool BSAnimationGraphManager::AddSubGraphManager(char** handle /* src: GUESS (me
         if (lockOnAdd) {
             // lock the added manager's own lock (+0xa0) around the notification
             BSAutoLock_BSSpinLock_ctor((void**)&otherLock, (void*)(volatile unsigned long*)&((BSAnimationGraphManager*)(*handle))->updateLock.owningThread);
-            BSAnimationGraphManager_ReconcileBoundChannels_c2740(*handle, arg4, (char*)&((BSAnimationGraphManager*)(*handle))->bumpedChannels.data);
+            BSAnimationGraphManager_ReconcileBoundChannels_c2740(*handle, added, (char*)&((BSAnimationGraphManager*)(*handle))->bumpedChannels.data);
             ReleaseOwned(otherLock);
         }
         result = true;

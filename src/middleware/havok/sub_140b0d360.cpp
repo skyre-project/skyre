@@ -105,7 +105,7 @@ struct alignas(16) Cinfo {
 };
 }  // namespace
 
-extern "C" void sub_140b0d360(hkbFootIkModifier* a1, void* a2, hkaSkeleton* a3) {
+extern "C" void sub_140b0d360(hkbFootIkModifier* a1, void* a2, hkaSkeleton* skeleton /* src: GUESS (low) */) {
     float scale = 1.0f;
     if (BSIFootIkRaycastInterfaceDB_pInstanceS) {
         scale = (*(float (**)(void*))(*(char**)BSIFootIkRaycastInterfaceDB_pInstanceS + 0x10))(BSIFootIkRaycastInterfaceDB_pInstanceS);
@@ -128,7 +128,7 @@ extern "C" void sub_140b0d360(hkbFootIkModifier* a1, void* a2, hkaSkeleton* a3) 
             cinfo.idx2 = v2;
 
             if (v0 >= 0 && v1 >= 0 && v2 >= 0) {
-                cinfo.ptr0 = a3;
+                cinfo.ptr0 = skeleton;
                 cinfo.vec10 = *(__m128*)&((Struct_140b0d360_base*)((char*)base + offA0))->unk40[0];
                 cinfo.vec20 = *(__m128*)&((Struct_140b0d360_base*)((char*)base + offA0))->unk50[0];
 

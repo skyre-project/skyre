@@ -24,12 +24,12 @@ extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 extern "C" bool bnet_Logger_IsMuted(unsigned int a, unsigned int b);  // 14128c360
 extern "C" bool bnet_Logger_GoesToReport(unsigned int a, unsigned int b);  // 14128c1a0
 extern "C" long long bnet_Messages_MessagePart_ctor(void* p);  // 141410540
-extern "C" long long FixedVector968_EmplaceReallocate(long long* a1, long long cur);  // 14140f910
+extern "C" long long FixedVector968_EmplaceReallocate(long long* self, long long cur);  // 14140f910
 extern "C" void* std_vector_0x968_Emplace_reallocate(void* vec, void* where, void* val);  // 14140fdf0
 extern "C" void bnet_Messages_MessagePart_MessagePart_MoveMembers(void* dst, void* src);  // 14137ce20
 extern "C" void bnet_Messages_MessagePart_dtor(void* p);  // 14137d4a0
-extern "C" long long FixedVector_T968_1_emplace_back(long long* a1);  // 141410480
-extern "C" __int64 std_vector_Reallocate_11f30(__int64* a1, __int64 a2);  // 141411f30
+extern "C" long long FixedVector_T968_1_emplace_back(long long* vector);  // 141410480
+extern "C" __int64 std_vector_Reallocate_11f30(__int64* self, __int64 capacity);  // 141411f30
 extern "C" __declspec(noreturn) void std_vector_Xlen_121e0();
 extern "C" unsigned int DAT_1420d5024;
 extern "C" char str_141acf9a0[];

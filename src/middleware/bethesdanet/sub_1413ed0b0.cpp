@@ -23,7 +23,7 @@ struct Struct_1413ed0b0_rp {
 };
 static_assert(sizeof(Struct_1413ed0b0_rp) == 0x10, "Struct_1413ed0b0_rp layout");
 }
-extern "C" unsigned char ReadJsonString_ee180(void* ctx, const char* s, void* out, unsigned char a5, unsigned char z);  // 1413ee180
+extern "C" unsigned char ReadJsonString_ee180(void* ctx, const char* s, void* out, unsigned char optional, unsigned char z);  // 1413ee180
 extern "C" unsigned char bnet_Logger_IsMuted(unsigned int a, int b);  // 14128c360
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
@@ -53,7 +53,7 @@ struct Buf {
 };
 }
 
-extern "C" bool sub_1413ed0b0(Struct_1413ed0b0_a1* self /* src: GUESS (medium) */, const char* a2, char* (*function /* src: GUESS (medium) */)(const char**, char*), long long* out /* src: GUESS (medium) */, unsigned char a5) {
+extern "C" bool sub_1413ed0b0(Struct_1413ed0b0_a1* self /* src: GUESS (medium) */, const char* a2, char* (*function /* src: GUESS (medium) */)(const char**, char*), long long* out /* src: GUESS (medium) */, unsigned char optional /* src: GUESS (medium) */) {
     long long enumValue;
     Ctx v19;
     v19.name = "ConvertEnum";
@@ -68,7 +68,7 @@ extern "C" bool sub_1413ed0b0(Struct_1413ed0b0_a1* self /* src: GUESS (medium) *
     unsigned char inl[32];
     inl[0] = 0;
     bool r;
-    if (ReadJsonString_ee180(&v19, a2, &b, a5, 0)) {
+    if (ReadJsonString_ee180(&v19, a2, &b, optional, 0)) {
         char* src = (char*)inl;
         if (b.f != (long long)b.p) src = (char*)b.p;
         Struct_1413ed0b0_rp* rp = (Struct_1413ed0b0_rp*)function((const char**)&v19, src);

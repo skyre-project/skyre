@@ -22,10 +22,10 @@ struct Point2d {
 
 extern "C" double GASValue_ToNumber(Val* v, char* env);  // 140d0e090
 extern "C" long long GASValue_ToObject(char* node, long long* ctx);  // 140d0e3b0
-extern "C" char GASObject_SetMember(char* a1, char* a2, long long* a3, char* a4, char* a5);  // 140d13d30
-extern "C" void GASRectangleObject_GetProperties_a8cf0(char* a1, char* a2, double* a3);  // 140da8cf0
-extern "C" void GASRectangleObject_SetProperties_a9780(char* a1, char* a2, double* a3);  // 140da9780
-extern "C" void GFxObject_GetPointProperties_aefc0(char* a1, char* a2, double* a3);  // 140daefc0
+extern "C" char GASObject_SetMember(char* a1, char* environment, long long* a3, char* a4, char* a5);  // 140d13d30
+extern "C" void GASRectangleObject_GetProperties_a8cf0(char* self, char* env, double* out);  // 140da8cf0
+extern "C" void GASRectangleObject_SetProperties_a9780(char* self, char* environment, double* rect);  // 140da9780
+extern "C" void GFxObject_GetPointProperties_aefc0(char* environment, char* a2, double* out);  // 140daefc0
 
 extern "C" char sub_140da9450(char* self, GASEnvironment* environment, GASString* string, GASValue* value, GASPropFlags* flags) {
     if (((char)flags->Flags & 4) != 0)

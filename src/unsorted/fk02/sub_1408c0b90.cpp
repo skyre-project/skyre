@@ -3,7 +3,7 @@
 #include "types/AutoRegisterCombatPathingRequestGeneric.h"
 #include "types/AutoRegisterPathBuilderFactory.h"
 struct AutoRegisterCombatPathingRequestGeneric;
-extern "C" AutoRegisterCombatPathingRequestGeneric* AutoRegisterCombatPathingRequestGeneric_delete_bf900(void* p, char a2);  // 1408bf900
+extern "C" AutoRegisterCombatPathingRequestGeneric* AutoRegisterCombatPathingRequestGeneric_delete_bf900(void* p, char flags);  // 1408bf900
 
 extern "C" AutoRegisterCombatPathingRequestGeneric* sub_1408c0b90(AutoRegisterPathBuilderFactory* p, char deleteFlags /* src: GUESS (medium) */) {
     return AutoRegisterCombatPathingRequestGeneric_delete_bf900((char*)p - 8, deleteFlags);

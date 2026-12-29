@@ -40,7 +40,7 @@ struct Struct_1408a1c70_owner {
 };
 static_assert(sizeof(Struct_1408a1c70_owner) == 0x170, "Struct_1408a1c70_owner layout");
 }
-extern "C" bool CombatPathingGoalPolicyRetreat_IsGoal(const void* a1, const void* a2);  // 1408ee630
+extern "C" bool CombatPathingGoalPolicyRetreat_IsGoal(const void* self, const void* candidate);  // 1408ee630
 
 extern "C" bool sub_1408a1c70(Struct_1408a1c70_ctx* ctx /* src: GUESS (low) */, unsigned short* record /* src: GUESS (low) */) {
     bool usable = false;  // src: GUESS (medium)

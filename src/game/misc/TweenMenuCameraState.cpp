@@ -35,7 +35,7 @@ extern "C" float PlayerCamera_GetAdjusted1stPersonFOV(void*);  // 1408fb1e0
 extern "C" float DAT_1420ba768;
 extern "C" float DAT_14331c658;
 extern "C" float DAT_14331c65c;
-extern "C" void NiQuaternion_ToRotation(float* param_1, float* param_2);  // 1402fbdf0
+extern "C" void NiQuaternion_ToRotation(float* self, float* rotation);  // 1402fbdf0
 extern "C" void NiAVObject_Update(void** self, void* arg);  // 140ee0930
 extern "C" void PlayerCamera_StopTweenMenuMode(void* self);  // 1408f9a00
 extern "C" float DAT_1420ba750;

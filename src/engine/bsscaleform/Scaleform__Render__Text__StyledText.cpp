@@ -80,10 +80,10 @@ struct Struct_140e3dc20_a2 {
 static_assert(sizeof(Struct_140e3dc20_a2) == 0x20, "Struct_140e3dc20_a2 layout");
 }
 typedef uint64_t u64;
-extern "C" void* AppendNode_3c060(void* a1, void* a2);  // 140e3c060
-extern "C" void Reset_3ccc0(void* p1);  // 140e3ccc0
-extern "C" void StyledText_InsertStyledRange(void* a1, BSScaleformResourceTable* a2, void* a3, long long a4, long long a5, unsigned long long a6);  // 140e3d7a0
-extern "C" unsigned long long* GFxStyledText_EnsureTermNull(void* a1);  // 140e3e600
+extern "C" void* AppendNode_3c060(void* self, void* a2);  // 140e3c060
+extern "C" void Reset_3ccc0(void* self);  // 140e3ccc0
+extern "C" void StyledText_InsertStyledRange(void* buf, BSScaleformResourceTable* a2, void* text, long long offset, long long insertPos, unsigned long long count);  // 140e3d7a0
+extern "C" unsigned long long* GFxStyledText_EnsureTermNull(void* self);  // 140e3e600
 extern "C" long long StyledText_GetTextLength(void* a1);  // 140e40800
 extern "C" char DAT_141b58020;
 namespace {

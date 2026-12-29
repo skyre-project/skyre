@@ -2,7 +2,7 @@
 // sub_1413d09b0: reserve capacity for vector of 0x760-byte elements
 #include <stdint.h>
 
-extern "C" char* std_vector_Reallocate_d05d0(char** a1, long long a2);  // 1413d05d0
+extern "C" char* std_vector_Reallocate_d05d0(char** self, long long capacity);  // 1413d05d0
 extern "C" __declspec(noreturn) void std_vector_Xlen_d06d0();
 
 extern "C" void sub_1413d09b0(char** a1, uint64_t a2) {

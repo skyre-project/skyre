@@ -67,30 +67,30 @@ struct Value {
 };
 }  // namespace
 
-extern "C" void GFxMovieRoot_GFxValue2ASValue(char* a1, char* a2, unsigned char* a3);  // 140cf4ee0
+extern "C" void GFxMovieRoot_GFxValue2ASValue(char* root, char* a2, unsigned char* scratch);  // 140cf4ee0
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
-extern "C" void** GASStringManager_CreateStringNode_09c80(long long p1, char* p2);  // 140d09c80
-extern "C" GASStringNode* GASStringManager_CreateStringNode_0a300(long long a1, void* a2);  // 140d0a300
+extern "C" void** GASStringManager_CreateStringNode_09c80(long long self, char* str);  // 140d09c80
+extern "C" GASStringNode* GASStringManager_CreateStringNode_0a300(long long self, void* src);  // 140d0a300
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" void GASValue_SetAsObject(char* var, char* obj);  // 140d0d6d0
-extern "C" char* GASValue_ToObject(char* a1, char* a2);  // 140d0e3b0
-extern "C" unsigned char GASEnvironment_GetVariable(char* a1, void* a2, unsigned char* a3, void* a4, void* a5, void* a6, int a7);  // 140d27e80
-extern "C" bool GASEnvironment_SetVariable(long long* a1, long long*** a2, long long a3, long long* a4, bool a5);  // 140d2e740
-extern "C" void GFxMovieRoot_AddStickyVariable(GFxMovieRoot* a1, void** a2, unsigned char* a3, int a4);  // 140d42a40
-extern "C" GVClass_141a2c670* GASArrayObject_ctor_6aaf0(char* a1, char* a2);  // 140d6aaf0
-extern "C" void GASArrayObject_Resize(char* a1, int a2);  // 140d6d6a0
-extern "C" void GASArrayObject_SetElement(char* a1, int a2, unsigned char* a3);  // 140d6d860
+extern "C" char* GASValue_ToObject(char* self, char* environment);  // 140d0e3b0
+extern "C" unsigned char GASEnvironment_GetVariable(char* self, void* varname, unsigned char* presult, void* pwithStack, void* ppnewTarget, void* powner, int excludeFlags);  // 140d27e80
+extern "C" bool GASEnvironment_SetVariable(long long* self, long long*** path, long long value, long long* pwithStack, bool doDisplayErrors);  // 140d2e740
+extern "C" void GFxMovieRoot_AddStickyVariable(GFxMovieRoot* a1, void** varPath, unsigned char* src, int a4);  // 140d42a40
+extern "C" GVClass_141a2c670* GASArrayObject_ctor_6aaf0(char* self, char* environment);  // 140d6aaf0
+extern "C" void GASArrayObject_Resize(char* self, int newLength);  // 140d6d6a0
+extern "C" void GASArrayObject_SetElement(char* a1, int a2, unsigned char* src);  // 140d6d860
 
-extern "C" bool sub_140d52b30(GFxMovieRoot* a1, int a2, char* a3, unsigned int a4, void* a5, unsigned int a6, int a7) {
+extern "C" bool sub_140d52b30(GFxMovieRoot* root /* src: GUESS (medium) */, int a2, char* str /* src: GUESS (medium) */, unsigned int a4, void* a5, unsigned int a6, int a7) {
     intptr_t type = a2;
-    GFxSprite* v9 = a1->pLevel0Movie;
+    GFxSprite* v9 = root->pLevel0Movie;
     if (!v9)
         return false;
 
     GASEnvironment* env = (GASEnvironment*)((char* (*)(char*))v9->vtbl->vf1C)((char*)v9);
     Struct_140d52b30_strMgrOwner* strMgrOwner = (Struct_140d52b30_strMgrOwner*)env->StringContext_pContext;
-    Obj* strNode = (Obj*)GASStringManager_CreateStringNode_09c80(strMgrOwner->unk4F8, a3);
+    Obj* strNode = (Obj*)GASStringManager_CreateStringNode_09c80(strMgrOwner->unk4F8, str);
 
     unsigned int i = 0;
     Obj* pathStr = strNode;
@@ -104,10 +104,10 @@ extern "C" bool sub_140d52b30(GFxMovieRoot* a1, int a2, char* a3, unsigned int a
     if (GASEnvironment_GetVariable((char*)env, &pathStr, &val39.type, nullptr, nullptr, nullptr, 0) && val39.type == 6 && (obj16 = (Struct_140d52b30_obj16*)GASValue_ToObject((char*)&val39, (char*)env), (arrObj = (Struct_140d52b30_arrObj*)obj16) != nullptr) && (*(unsigned int (**)(char*))(obj16->unk20 + 0x10))((char*)&obj16->unk20) == 7) {
         arrObj->unk10 = (arrObj->unk10 + 1) & 0x8FFFFFFFu;
     } else {
-        GMemoryHeap* heap = (GMemoryHeap*)a1->pHeap;
+        GMemoryHeap* heap = (GMemoryHeap*)root->pHeap;
         char* mem = (char*)heap->vtbl->Alloc_A(heap, 0x98, 0);
         if (mem) {
-            char* c58 = (char*)a1->pLevel0Movie;
+            char* c58 = (char*)root->pLevel0Movie;
             char* env2 = ((char* (*)(GFxSprite*))((GFxSprite*)c58)->vtbl->vf1C)((GFxSprite*)c58);
             arrObj = (Struct_140d52b30_arrObj*)GASArrayObject_ctor_6aaf0(mem, env2);
         } else {
@@ -166,7 +166,7 @@ extern "C" bool sub_140d52b30(GFxMovieRoot* a1, int a2, char* a3, unsigned int a
         if (count) {
             char** p = (char**)a5;
             do {
-                Struct_140d52b30_sOwner* sOwner = (Struct_140d52b30_sOwner*)a1->pGlobalContext;
+                Struct_140d52b30_sOwner* sOwner = (Struct_140d52b30_sOwner*)root->pGlobalContext;
                 Obj* s = (Obj*)GASStringManager_CreateStringNode_09c80(sOwner->unk4F8, *p);
                 ++s->refCount;
                 elemVal.type = 5;
@@ -185,7 +185,7 @@ extern "C" bool sub_140d52b30(GFxMovieRoot* a1, int a2, char* a3, unsigned int a
         if (count) {
             void** p = (void**)a5;
             do {
-                Struct_140d52b30_sOwner* sOwner = (Struct_140d52b30_sOwner*)a1->pGlobalContext;
+                Struct_140d52b30_sOwner* sOwner = (Struct_140d52b30_sOwner*)root->pGlobalContext;
                 Obj* s = (Obj*)GASStringManager_CreateStringNode_0a300(sOwner->unk4F8, *p);
                 ++s->refCount;
                 elemVal.type = 5;
@@ -205,7 +205,7 @@ extern "C" bool sub_140d52b30(GFxMovieRoot* a1, int a2, char* a3, unsigned int a
             char* base = (char*)a5;
             do {
                 elemVal.type = 0;
-                GFxMovieRoot_GFxValue2ASValue((char*)a1, (char*)&((GFxValue*)base)[(uintptr_t)i], &elemVal.type);
+                GFxMovieRoot_GFxValue2ASValue((char*)root, (char*)&((GFxValue*)base)[(uintptr_t)i], &elemVal.type);
                 GASArrayObject_SetElement((char*)arrObj, i + a4, &elemVal.type);
                 GASValue_dtor((char*)&elemVal);
                 ++i;
@@ -222,11 +222,11 @@ extern "C" bool sub_140d52b30(GFxMovieRoot* a1, int a2, char* a3, unsigned int a
 
     int setType = a7;
     bool isZero = (setType == 0);
-    char* c58 = (char*)a1->pLevel0Movie;
+    char* c58 = (char*)root->pLevel0Movie;
     long long* env3 = ((long long* (*)(GFxSprite*))((GFxSprite*)c58)->vtbl->vf1C)((GFxSprite*)c58);
     bool res = GASEnvironment_SetVariable(env3, (long long***)&pathStr, (long long)&val38, nullptr, isZero);
     if ((!res && setType != 0) || setType == 2)
-        GFxMovieRoot_AddStickyVariable(a1, (void**)&pathStr, &val38.type, setType);
+        GFxMovieRoot_AddStickyVariable(root, (void**)&pathStr, &val38.type, setType);
 
     GASValue_dtor((char*)&val38);
     GASValue_dtor((char*)&val39);

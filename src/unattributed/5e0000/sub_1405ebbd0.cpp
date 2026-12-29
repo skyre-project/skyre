@@ -16,8 +16,8 @@ struct Struct_LockRelease_l {
 struct Opaque_1405ebbd0_item;
 
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
-extern "C" unsigned int BSTArray_Append_eb0a0(void* a1, void* a2);  // 1405eb0a0
-extern "C" void Array_RemoveRange_eb960(BSTEventSource* a1, int a2, unsigned a3);  // 1405eb960
+extern "C" unsigned int BSTArray_Append_eb0a0(void* arr, void* value);  // 1405eb0a0
+extern "C" void Array_RemoveRange_eb960(BSTEventSource* self, int dstIdx, unsigned removeCount);  // 1405eb960
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 
 namespace {

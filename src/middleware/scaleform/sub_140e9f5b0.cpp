@@ -28,9 +28,10 @@ struct Struct_140e9f5b0_v1 {
 };
 static_assert(sizeof(Struct_140e9f5b0_v1) == 0x60, "Struct_140e9f5b0_v1 layout");
 }
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140e9f5b0(GFxGlyphRasterCache__TextureEventHandler* a1) {
-    GFxGlyphRasterCache* v1 = a1->pCache;
+    GFxGlyphRasterCache* cache = a1->pCache;
     unsigned int idx = a1->TextureId;
-    char* obj = ((Struct_140e9f5b0_unk58_el*)(*(unsigned char(*)[8])((Struct_140e9f5b0_v1_2*)v1)->unk58))[(size_t)idx].unk00;
-    return (*(long long (**)(void*, unsigned int, unsigned int, int, int, int))(*(char**)obj + 0x10))(obj, v1->TextureWidth, v1->TextureHeight, 9, 0, 0x10);
+    char* obj = ((Struct_140e9f5b0_unk58_el*)(*(unsigned char(*)[8])((Struct_140e9f5b0_v1_2*)cache)->unk58))[(size_t)idx].unk00;
+    return (*(long long (**)(void*, unsigned int, unsigned int, int, int, int))(*(char**)obj + 0x10))(obj, cache->TextureWidth, cache->TextureHeight, 9, 0, 0x10);
 }

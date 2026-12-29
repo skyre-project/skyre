@@ -62,7 +62,7 @@ static_assert(sizeof(Struct_140bdf110_v5) == 0x50, "Struct_140bdf110_v5 layout")
 }
 
 extern "C" void* BShkbHkxDB_NameContext_ctor(char* self, void* name);  // 140bc4f00
-extern "C" bool BShkbUtils_BuildResourcePath(const char* p1, const void* p2, char* p3);  // 140ec0e50
+extern "C" bool BShkbUtils_BuildResourcePath(const char* p1, const void* src, char* p3);  // 140ec0e50
 extern "C" bool BSResource_NormalizePath(const char* src, char* dst, char flag);  // 140ec1280
 extern "C" void* BSResource_ID_ctor(long long* self, const void* arg);  // 140ed3e80
 

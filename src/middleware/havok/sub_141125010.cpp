@@ -42,7 +42,7 @@ struct Struct_141125010_a1 {
 };
 static_assert(sizeof(Struct_141125010_a1) == 0x48, "Struct_141125010_a1 layout");
 }
-extern "C" float sub_141125010(Struct_141125010_a1* a1, long long* a2);
+extern "C" float sub_141125010(Struct_141125010_a1* self, long long* collidable);
 
 extern "C" void* sub_141125010_dummy_unused(void);
 

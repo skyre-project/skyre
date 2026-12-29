@@ -122,14 +122,14 @@ struct OuterObj {
 };
 }
 extern "C" BGSSaveLoadGame* DAT_143223e18;
-extern "C" void BGSConstructFormsInAllFilesMap_AddReference_fb910(Struct_1401fb790* self, char* p2, unsigned int p3, unsigned int p4);  // 1401fb910
+extern "C" void BGSConstructFormsInAllFilesMap_AddReference_fb910(Struct_1401fb790* self, char* form, unsigned int p3, unsigned int p4);  // 1401fb910
 extern "C" void BGSConstructFormsInAllFilesMap_AddReference_fba60(Struct_1401fb790* self, char* p2, unsigned int p3, unsigned int p4, unsigned int p5, unsigned int p6);  // 1401fba60
 extern "C" unsigned int TESObjectCELL_GetDataX(char* a);  // 1402bc620
 extern "C" unsigned int TESObjectCELL_GetDataY(char* a);  // 1402bc640
 extern "C" char BGSSaveLoadChangesMap_GetChanges(char* self, int key, void* arg);  // 1406132c0
 extern "C" void SaveGameWarning(void* a, ...);  // 140614100
-extern "C" unsigned char BGSSaveLoadGame_LoadForm_160b0(__int64 a1, TESObjectREFR* a2);  // 1406160b0
-extern "C" unsigned char ReferenceInitialData_GetOriginalLocationCellAndWorld(char* a1, void** a2, void** a3);  // 140620450
+extern "C" unsigned char BGSSaveLoadGame_LoadForm_160b0(__int64 self, TESObjectREFR* a2);  // 1406160b0
+extern "C" unsigned char ReferenceInitialData_GetOriginalLocationCellAndWorld(char* self, void** a2, void** a3);  // 140620450
 extern "C" int BGSSaveLoadInitialData_GetInitialDataType(unsigned int a1, unsigned int a2, int a3);  // 1406205b0
 extern "C" long long BGSSaveLoadInitialData_LoadInitialDataStruct_208f0(void* a1, int a2, void* a3);  // 1406208f0
 extern "C" TESObjectREFR* BGSSaveLoadInitialData_CreateReference(unsigned a1, char* a2, TESObjectREFR* a3);  // 1406218e0
@@ -361,7 +361,7 @@ struct Struct_140631740_self {
 };
 static_assert(sizeof(Struct_140631740_self) == 0x90, "Struct_140631740_self layout");
 }
-extern "C" void sub_140632550(void* a1);
+extern "C" void sub_140632550(void* array);
 extern "C" long long BSTHashMap_dtor_93b10(void*);  // 140293b10
 
 // sub_14061b640  name: BGSSaveLoadReferencesMap::RemoveMovedReference  // src: FO4_PDB (?RemoveMovedReference@BGSSaveLoadReferencesMap@@QEAA_NI@Z, best candidate within its source file (tools: small pool), confidence: medium: score 8.3, 2.1 above the next one)

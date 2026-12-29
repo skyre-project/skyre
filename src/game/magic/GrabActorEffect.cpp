@@ -67,12 +67,12 @@ struct RefGuard {
 }
 extern "C" void sub_1402676c0_decl_unused();
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
-extern "C" unsigned* BSPointerHandleManager_GetHandle(unsigned* param_1, long long param_2);  // 14017e4b0
+extern "C" unsigned* BSPointerHandleManager_GetHandle(unsigned* outHandle, long long ref);  // 14017e4b0
 extern "C" char* ActiveEffect_QEffectSetting(char* a);  // 1405bb090
 extern "C" Actor* MagicTarget_GetTargetAsActor(void* p);  // 1405d26e0
 extern "C" void* MagicCaster_FindTargetNearCaster(MagicCaster* a, float b);  // 1405ce000
 extern "C" void sub_1405c7680(char* out, char* self, void* r8, int r9);
-extern "C" unsigned int UpdateGrabbedShaderHighlight(void* a1, void* a2);  // 1405c7510
+extern "C" unsigned int UpdateGrabbedShaderHighlight(void* object, void* traversal);  // 1405c7510
 extern "C" char EffectSetting_IsTrue_Conditions(char* a, char* b, char* c);  // 14014b890
 extern "C" unsigned DAT_14219e55c;
 extern "C" float DAT_141b5bfd8;
@@ -98,7 +98,7 @@ struct Obj;
 extern "C" float DAT_1420ab438;
 extern "C" FixedStrings* FixedStrings_GetSingleton(void);  // 1401544f0
 extern "C" void ValueModifierEffect_Finish(ValueModifierEffect* self);  // 1405e7570
-extern "C" int Actor_GetActorAggression(char* p1);  // 14069d160
+extern "C" int Actor_GetActorAggression(char* self);  // 14069d160
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" unsigned long long BSUtilities_GetObjectByName(Obj* obj, void* key, bool fallback);  // 140fddac0

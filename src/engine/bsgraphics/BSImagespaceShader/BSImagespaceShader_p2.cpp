@@ -55,7 +55,7 @@ static_assert(sizeof(Struct_141544ab0_base) == 0x1C, "Struct_141544ab0_base layo
 struct ShadowSceneNode;
 extern "C" void BSGraphics_Renderer_SetRenderTarget(void* unused, unsigned int slot, int v, int mode, char flush);  // 1410155b0
 extern "C" void sub_14158c540(BSImagespaceShaderISSnowSSS* self, void* blk);
-extern "C" long long BSImagespaceShader_Render_65090(void* a1, void* a2);  // 141565090
+extern "C" long long BSImagespaceShader_Render_65090(void* self, void* a2);  // 141565090
 extern "C" char DAT_143335600[];
 extern "C" char DAT_1433329b0[];
 extern "C" long long DAT_143333310;

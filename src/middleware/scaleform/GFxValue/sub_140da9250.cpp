@@ -36,7 +36,7 @@ extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" GASCFunctionObject* GASCFunctionObject_ctor_16080(void** self, void** str, void* owner);  // 140d16080
 extern "C" void GHashSetBase_GHashNode_GASBuiltinType_GASClassRegistration_add(long long** pt, void* ctx, void** kv, unsigned long long hash);  // 140d1bc20
 extern "C" unsigned long long GASGlobalContext_GetPrototype(char* self, int key);  // 140d27de0
-extern "C" void GASRectangleCtorFunction_GlobalCtor(char* a1);  // 140da9060
+extern "C" void GASRectangleCtorFunction_GlobalCtor(char* fnCall);  // 140da9060
 extern "C" char* GASRectangleProto_ctor(void* self, void* keyp, unsigned long long k, char* out);  // 140da7f30
 
 extern "C" GASFunctionRef* sub_140da9250(GASFunctionRef* constructor, GASGlobalContext* globalContext) {

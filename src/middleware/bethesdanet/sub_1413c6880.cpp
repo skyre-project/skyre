@@ -22,7 +22,7 @@ struct SP {
 };
 
 // Builds three shared-ref pairs on the stack, calls factory, stores result + vfn into a1.
-extern "C" void** sub_1413c6880(void** a1, SP* object /* src: GUESS (low) */, SP* a3, SP* a4, long long a5) {
+extern "C" void** sub_1413c6880(void** a1, SP* object /* src: GUESS (low) */, SP* a3, SP* a4, long long callback /* src: GUESS (medium) */) {
     void* r10 = g_bnet_ModDetails_dtor_pItem(0x23048);
     SP v17, v18, v19;
     v17.p = 0;
@@ -46,7 +46,7 @@ extern "C" void** sub_1413c6880(void** a1, SP* object /* src: GUESS (low) */, SP
     }
     v19.p = object->p;
     v19.rc = object->rc;
-    *a1 = bnet_Session_GameAccountLinkResolveRequest_ctor(r10, &v19, &v18, &v17, a5);
+    *a1 = bnet_Session_GameAccountLinkResolveRequest_ctor(r10, &v19, &v18, &v17, callback);
     a1[1] = (void*)bnet_DeleteSessionTokenRequest_c6a50;
     return a1;
 }

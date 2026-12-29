@@ -57,11 +57,11 @@ struct Obj;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void DetectionCollector_ctor(void* p, unsigned n);  // 1407c4d10
 extern "C" Actor* MagicTarget_GetTargetAsActor(Obj* p);  // 1405d26e0
-extern "C" unsigned* BSPointerHandleManager_GetHandle(unsigned* param_1, TESObjectREFR* param_2);  // 14017e4b0
+extern "C" unsigned* BSPointerHandleManager_GetHandle(unsigned* outHandle, TESObjectREFR* ref);  // 14017e4b0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle, char** out);  // 14018ff80
 extern "C" bool Actor_AddDetectionListener(char* self, void* a, void* b, int c);  // 1406a2350
 extern "C" void DetectionCollector_Start(void* p);  // 1407c4de0
-extern "C" long long MagicTarget_Dispel_d0ff0(char* a1, char* a2, char* a3, char* a4, bool a5);  // 1405d0ff0
+extern "C" long long MagicTarget_Dispel_d0ff0(char* self, char* a2, char* a3, char* filter, bool stopAfterFirst);  // 1405d0ff0
 extern "C" void Actor_IsInCombatWithActor(void* self, void* x);  // 1406c9f60
 extern "C" void ActiveEffect_dtor_bccd0(void** self) noexcept;  // 1405bccd0
 extern "C" void operator_delete_sized();  // 1415a743c

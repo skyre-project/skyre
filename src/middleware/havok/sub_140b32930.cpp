@@ -12,7 +12,7 @@ struct ArrData {
 
 extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
 extern "C" char DAT_1420bce08[];
-extern "C" void* sub_140b32930(hkResourceContainer* a1, ArrData* a2);
+extern "C" void* sub_140b32930(hkResourceContainer* a1, ArrData* resourcesOut);
 
 extern "C" void* sub_140b32930(hkResourceContainer* a1 /* src: FO4_PDB */, ArrData* resourcesOut /* name src: FO4_PDB */) {
     if (resourcesOut->size == (int)(resourcesOut->cap & 0x3fffffffu))

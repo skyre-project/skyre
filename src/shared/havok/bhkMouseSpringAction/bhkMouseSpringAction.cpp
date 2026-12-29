@@ -118,7 +118,7 @@ struct TagScope_14109f550 {
     ~TagScope_14109f550() { g_tlsTag768 = old; }
 };
 }
-extern "C" long long bhkUnaryAction_LoadBinary(bhkUnaryAction* a1, NiStream* a2);  // 141090a30
+extern "C" long long bhkUnaryAction_LoadBinary(bhkUnaryAction* self, NiStream* stream);  // 141090a30
 extern "C" long long bhkUnaryAction_SaveBinary(bhkUnaryAction* self /* src: GUESS (high) */, NiStream* stream /* src: GUESS (high) */);  // 141090af0
 struct MemoryManager;
 extern "C" bhkRefObject* bhkRefObject_ctor(bhkRefObject* self);  // 141082510

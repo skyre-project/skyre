@@ -9,6 +9,6 @@ struct Opaque_140de52b0_value;
 
 extern "C" Opaque_140de52b0_value* GASColorMatrixFilterObject_delete(Opaque_140de52b0_value* a1 /* src: GUESS (high) */, char a2 /* src: GUESS (high) */);  // 140de53e0
 
-extern "C" Opaque_140de52b0_value* sub_140de52b0(Opaque_140de52b0_value* a1 /* src: GUESS (high) */, char a2 /* src: GUESS (high) */) {
-    return GASColorMatrixFilterObject_delete((Opaque_140de52b0_value*)((char*)a1 - 0x20), a2);
+extern "C" Opaque_140de52b0_value* sub_140de52b0(Opaque_140de52b0_value* self /* src: GUESS (high) */, char flags /* src: GUESS (high) */) {
+    return GASColorMatrixFilterObject_delete((Opaque_140de52b0_value*)((char*)self - 0x20), flags);
 }

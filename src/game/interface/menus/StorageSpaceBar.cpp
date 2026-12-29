@@ -94,8 +94,8 @@ extern "C" void SendMarketplaceEvent(unsigned code);  // 1415c1c10
 extern "C" long long* MarketplaceEvent_make_EventHandler(long long* out, unsigned a, long long* b, unsigned c);  // 1415e49d0
 extern "C" void sub_1415f2e00(char* a, char* b, char* c, char* d);
 extern "C" void sub_1415f2e30();
-extern "C" void sub_1415f2e40(void* a1);
-extern "C" void sub_1415f2e80(void* a1, void* a2, void* a3);
+extern "C" void sub_1415f2e40(void* self);
+extern "C" void sub_1415f2e80(void* self, void* unused, void* value);
 namespace {
 
 SharedElem::~SharedElem() {

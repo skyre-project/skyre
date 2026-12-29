@@ -8,7 +8,7 @@ struct Opaque_1405f8950_extra;
 // Opaque_1405fa0d0_key: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1405fa0d0_key;
 extern "C" void BSStringRecord_InitEmpty(void* out) throw(...);  // 1405fbe40
-extern "C" char BNETRequestList_Take(void* self, void* a2, void* a3) throw(...);  // 1405f7950
+extern "C" char BNETRequestList_Take(void* self, void* key, void* a3) throw(...);  // 1405f7950
 extern "C" void sub_1405f8950(void* self, int a1, void* h, void* a3) throw(...);
 extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
 extern "C" char* DAT_1432049c0;

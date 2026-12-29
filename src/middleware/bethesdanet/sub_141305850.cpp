@@ -25,11 +25,11 @@ struct SharedReleaseGuard {
 };
 }
 
-extern "C" unsigned int sub_141305850(Struct_141305850_a1* a1) {
-    SharedReleaseGuard g = {(char*)&a1->unk08};
-    void* lock = &a1->unk08;
+extern "C" unsigned int sub_141305850(Struct_141305850_a1* session /* src: GUESS (medium) */) {
+    SharedReleaseGuard g = {(char*)&session->unk08};
+    void* lock = &session->unk08;
     if (lock)
         ((void (*)(void*))bnet_SharedMutex_lock_shared)(lock);
-    unsigned int v = bnet_GetBaseLanguage(a1->unk14C);
+    unsigned int v = bnet_GetBaseLanguage(session->unk14C);
     return v;
 }

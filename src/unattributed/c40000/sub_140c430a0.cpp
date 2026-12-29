@@ -5,7 +5,7 @@
 struct Arr3;
 extern "C" void BSTArray_dtor_42d70(Arr3* s);  // 140c42d70
 extern "C" void sub_140c42e80(char** arr, unsigned start, unsigned count);
-extern "C" void sub_140c42f50(long long* arrayData /* src: GUESS (medium) */, unsigned int param_2, unsigned int param_3);
+extern "C" void sub_140c42f50(long long* arrayData /* src: GUESS (medium) */, unsigned int start, unsigned int count);
 extern "C" bool BSTArrayHeapAllocator_Allocate(void* arr, unsigned int want, int elemSize);  // 140ce0cd0
 extern "C" bool BSTArrayHeapAllocator_Reallocate(void* arr, unsigned int want, unsigned int front, unsigned int gap, unsigned int tail, unsigned int elemSz);  // 140ce0d50
 

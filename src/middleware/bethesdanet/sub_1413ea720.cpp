@@ -4,17 +4,17 @@
 #include <stddef.h>
 #include "global_names.h"  // global names
 
-extern "C" bool bnet_Logger_GoesToReport(unsigned int a1, unsigned int a2);  // 14128c1a0
+extern "C" bool bnet_Logger_GoesToReport(unsigned int level, unsigned int a2);  // 14128c1a0
 extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
-extern "C" bool bnet_Logger_IsMuted(unsigned int a1, unsigned int a2);  // 14128c360
+extern "C" bool bnet_Logger_IsMuted(unsigned int a1, unsigned int level);  // 14128c360
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 extern "C" void bnet_Log_BDK_Internal(void* a, const char* fmt, ...);  // 1412d7c70
 extern "C" void bnet_ReportLog_bdk_internal(void* a, const char* fmt, ...);  // 1412d7cb0
 extern "C" char* FixedText512_Format(char* buf, const char* fmt, ...);  // 1413a06d0
-extern "C" unsigned int ReadJsonArray_f1f30(void* a1, char* a2, long long* a3);  // 1413f1f30
+extern "C" unsigned int ReadJsonArray_f1f30(void* json, char* name, long long* elements);  // 1413f1f30
 extern "C" char* std_vector_Emplace_reallocate_f55a0(char** v, char* where);  // 1413f55a0
 extern "C" long long std_allocator_construct_0x2B40(long long a1, void* a2);  // 1413f90a0
-extern "C" char* std_vector_0x2B40_Reallocate(void** a1, long long a2);  // 141403420
+extern "C" char* std_vector_0x2B40_Reallocate(void** allocator, long long a2);  // 141403420
 extern "C" __declspec(noreturn) void std_vector_Xlen_04220();
 
 extern "C" unsigned int DAT_1420d5040;

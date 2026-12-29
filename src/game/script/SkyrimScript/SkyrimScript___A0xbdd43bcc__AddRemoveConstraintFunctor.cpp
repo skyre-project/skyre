@@ -35,9 +35,9 @@ struct Stream;
 extern "C" int BSStorage_PrepareStreamBuffer(Stream* s, unsigned long long n);  // 1402fec00
 extern "C" char SkyrimScript_SaveObjectReferenceHandle(char* s, char* p);  // 1409d1ad0
 extern "C" int Stream_WriteStringWithLength(char* s, void* p, int z);  // 1402fedf0
-extern "C" long long BinaryWriter_WriteFloat(void* a1, float a2);  // 140a29800
+extern "C" long long BinaryWriter_WriteFloat(void* self, float value);  // 140a29800
 extern "C" unsigned char SkyrimScript_LoadObjectReferenceHandle(char* a1, void* a2);  // 1409d1b80
-extern "C" unsigned ReadLengthPrefixedString_2ea70(char* a1, void* a2, char a3);  // 140a2ea70
+extern "C" unsigned ReadLengthPrefixedString_2ea70(char* stream, void* outStr, char isShortLen);  // 140a2ea70
 extern "C" SkyrimVM* DAT_1421a36e0;
 struct BSStringPool__Entry;
 extern "C" void SkyrimScript_DelayFunctor_dtor_b2650(void** a);  // 1409b2650

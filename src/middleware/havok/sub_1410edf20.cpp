@@ -37,7 +37,7 @@ struct Struct_1410edf20_a2 {
 static_assert(sizeof(Struct_1410edf20_a2) == 0x10, "Struct_1410edf20_a2 layout");
 }
 
-extern "C" hkpUnaryAction* hkpUnaryAction_ctor(hkpUnaryAction* a1, char* a2, char* a3);  // 140b500c0
+extern "C" hkpUnaryAction* hkpUnaryAction_ctor(hkpUnaryAction* self, char* a2, char* flag);  // 140b500c0
 extern "C" unsigned int DAT_14369a278;
 extern "C" unsigned long DAT_14325a844;
 extern "C" char DAT_141a97500[];

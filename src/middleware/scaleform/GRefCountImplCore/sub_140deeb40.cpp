@@ -43,7 +43,7 @@ struct Struct_140deeb40_v10 {
 };
 static_assert(sizeof(Struct_140deeb40_v10) == 0x18, "Struct_140deeb40_v10 layout");
 }
-extern "C" void GArrayData_Resize_eef40(long long* a1, unsigned long long a2);  // 140deef40
+extern "C" void GArrayData_Resize_eef40(long long* self, unsigned long long size);  // 140deef40
 extern "C" void GCompoundShape_ExpandPathBounds(char* a1, float* a2, float* a3, float* a4, float* a5);  // 140e62d40
 
 // sub_140deeb40: iterate entries of a2 and dispatch per-index fixups via sub_140e62d40.

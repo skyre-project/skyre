@@ -61,7 +61,7 @@ static_assert(sizeof(Struct_1405f9ac0_requestData) == 0x28, "Struct_1405f9ac0_re
 
 struct BSStr;
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
-extern "C" unsigned long long* std_make_shared_BNETRequester_CollectionListRequestResponse(void* out, const void* a3, const void* pv, const void* pi, const void* a4);  // 1405fb350
+extern "C" unsigned long long* std_make_shared_BNETRequester_CollectionListRequestResponse(void* out, const void* id, const void* pv, const void* pi, const void* items);  // 1405fb350
 extern "C" void BNETRequester_QueueResponse(void* self, void* src);  // 1405f7ea0
 extern "C" char DAT_141b58020[];
 

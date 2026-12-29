@@ -6,9 +6,9 @@ struct Rec {
     short flags;
 };
 extern "C" void hkpCollisionDispatcher_registerCollisionAgent(long long self, Rec* rec, unsigned p3, unsigned p4);  // 140b34770
-extern "C" hkpShapeCollectionAgent* hkpBvTreeStreamAgent_dispatchBvTreeConvexList(void* a1, void* a2, void* a3, void* a4);  // 140c7f780
-extern "C" void* hkpSymmetricAgent_hkpBvTreeAgent_staticGetPenetrations(void* a1, void* a2, void* a3, void* a4);  // 140c7eb90
-extern "C" void* hkpSymmetricAgent_hkpBvTreeAgent_staticGetClosestPoints(void* a1, void* a2, void* a3, void* a4);  // 140c7eb50
+extern "C" hkpShapeCollectionAgent* hkpBvTreeStreamAgent_dispatchBvTreeConvexList(void* bodyA, void* bodyB, void* input, void* mgr);  // 140c7f780
+extern "C" void* hkpSymmetricAgent_hkpBvTreeAgent_staticGetPenetrations(void* a1, void* bodyA, void* input, void* a4);  // 140c7eb90
+extern "C" void* hkpSymmetricAgent_hkpBvTreeAgent_staticGetClosestPoints(void* bodyB, void* bodyA, void* input, void* a4);  // 140c7eb50
 extern "C" void hkpSymmetricAgent_staticLinearCast_7ebd0();  // 140c7ebd0
 extern "C" void* hkpBvTreeStreamAgent_dispatchConvexListBvTree(void* a1, void* a2, void* a3, void* a4);  // 140c7f8b0
 extern "C" void hkpBvTreeAgent_staticGetPenetrations(char* a1, char* a2, long long* a3, char* a4);  // 140c7bff0

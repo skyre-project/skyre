@@ -32,10 +32,10 @@ extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize)
 extern "C" void convertToUnitCube(void* a, void* b, void* c);  // 1411194e0
 extern "C" void ScaleAndOffsetVertices(void* a, void* b, void* c);  // 1411196a0
 extern "C" void hkGeomConvexHullBuilder_computePlanes(void* a, void* b, void* c, void* d, void* e, void* f, void* g, void* h);  // 141119ac0
-extern "C" bool* hkGeomConvexHullTester_isValidPlanarHull(bool* a1, void* a2, void* a3, void* a4, void* a5, Arr* a6, float a7);  // 14112f570
-extern "C" bool* sub_14112f6b0(bool* a1, void* a2, void* a3, void* a4, void* a5, Arr* a6, float a7);
+extern "C" bool* hkGeomConvexHullTester_isValidPlanarHull(bool* result, void* points, void* hull, void* usedVertices, void* planeEquations, Arr* triangles, float tolerance);  // 14112f570
+extern "C" bool* sub_14112f6b0(bool* result, void* points, void* a3, void* usedVertices, void* planeEquations, Arr* triangles, float tolerance);
 
-extern "C" bool* sub_14112f1e0(bool* a1, Struct_14112f1e0_a2* object /* src: GUESS (low) */, __m128* a3, int a4, long long a5, long long a6) {
+extern "C" bool* sub_14112f1e0(bool* a1, Struct_14112f1e0_a2* object /* src: GUESS (low) */, __m128* a3, int a4, long long hull /* src: GUESS (medium) */, long long a6) {
     float unk14 = object->unk14;
     char v32 = 0;
     ArrData arrData;
@@ -75,11 +75,11 @@ extern "C" bool* sub_14112f1e0(bool* a1, Struct_14112f1e0_a2* object /* src: GUE
         convertToUnitCube(&arrData, &v29, &v28);
     }
     *a1 = 1;
-    hkGeomConvexHullBuilder_computePlanes(v31, object, (void*)a5, usedVertex, buffer, &v32, &v20, &v23);
+    hkGeomConvexHullBuilder_computePlanes(v31, object, (void*)hull, usedVertex, buffer, &v32, &v20, &v23);
     if (v32)
-        *a1 = *hkGeomConvexHullTester_isValidPlanarHull((bool*)v31, &arrData, (void*)a5, usedVertex, &v20, &v23, unk14);
+        *a1 = *hkGeomConvexHullTester_isValidPlanarHull((bool*)v31, &arrData, (void*)hull, usedVertex, &v20, &v23, unk14);
     else
-        *a1 = *sub_14112f6b0((bool*)v31, &arrData, (void*)a5, usedVertex, &v20, &v23, unk14);
+        *a1 = *sub_14112f6b0((bool*)v31, &arrData, (void*)hull, usedVertex, &v20, &v23, unk14);
     if (object->unk01) {
         ScaleAndOffsetVertices((void*)a6, &v27, &v26);
         ScaleAndOffsetVertices(&arrData, &v29, &v28);

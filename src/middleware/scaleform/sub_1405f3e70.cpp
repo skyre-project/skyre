@@ -13,13 +13,13 @@ struct Struct_1405f3e70_a1 {
 static_assert(sizeof(Struct_1405f3e70_a1) == 0x20, "Struct_1405f3e70_a1 layout");
 }
 
-extern "C" unsigned int sub_1405f3e70(Struct_1405f3e70_a1* a1, long long a2) {
-    CRITICAL_SECTION* cs = (CRITICAL_SECTION*)&a1->unk18;
+extern "C" unsigned int sub_1405f3e70(Struct_1405f3e70_a1* requester /* src: GUESS (low) */, long long operation /* src: GUESS (low) */) {
+    CRITICAL_SECTION* cs = (CRITICAL_SECTION*)&requester->unk18;
     EnterCriticalSection(cs);
-    Struct_1405f3e70* node = (Struct_1405f3e70*)a1->unk08;
+    Struct_1405f3e70* node = (Struct_1405f3e70*)requester->unk08;
     unsigned int r;
     if (node) {
-        while ((long long)node->unk30 != a2) {
+        while ((long long)node->unk30 != operation) {
             node = (Struct_1405f3e70*)node->unk48;
             if (!node)
                 goto miss;

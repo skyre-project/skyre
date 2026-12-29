@@ -105,10 +105,10 @@ static_assert(sizeof(Struct_14108a770_strips) == 0x40, "Struct_14108a770_strips 
 }
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" float DAT_141a838f0;
-extern "C" unsigned int* bhkShape_LoadBinary(unsigned int* a1, NiStream* a2);  // 141082cf0
+extern "C" unsigned int* bhkShape_LoadBinary(unsigned int* self, NiStream* stream);  // 141082cf0
 extern "C" unsigned NiStream_ReadMultipleLinkIDs(NiStream* self);  // 140ee51a0
-extern "C" unsigned int NiTLargeObjectArray_SetAt(char* a1, unsigned int a2, __int64* a3);  // 141084eb0
-extern "C" char NiTLargeObjectArray_SetSize(char* a1, unsigned int a2);  // 141084fb0
+extern "C" unsigned int NiTLargeObjectArray_SetAt(char* self, unsigned int index, __int64* src);  // 141084eb0
+extern "C" char NiTLargeObjectArray_SetSize(char* self, unsigned int newCount);  // 141084fb0
 namespace {
 struct TagScope {
     unsigned old;
@@ -261,7 +261,7 @@ struct TagScope_14108aed0 {
     ~TagScope_14108aed0() { *p = old; }
 };
 }
-extern "C" int bhkNiTriStripsShape_LoadCInfo(bhkNiTriStripsShape* a1, NiStream* a2);  // 14108afc0
+extern "C" int bhkNiTriStripsShape_LoadCInfo(bhkNiTriStripsShape* self, NiStream* stream);  // 14108afc0
 namespace {
 __forceinline void wa(char* stArg, void* buf, int n, int* cnt) {
     NiBinaryStream* st = (NiBinaryStream*)stArg;
@@ -312,8 +312,8 @@ struct TagScope_14108b670 {
     ~TagScope_14108b670() { *slot = old; }
 };
 }
-extern "C" long long bhkShape_GetCinfo(bhkRefObject* a1, void* a2);  // 141082fb0
-extern "C" long long hkNiTriStripsShape_CopyShapeData(void* a1, void* a2);  // 141084920
+extern "C" long long bhkShape_GetCinfo(bhkRefObject* self, void* outValue);  // 141082fb0
+extern "C" long long hkNiTriStripsShape_CopyShapeData(void* self, void* a2);  // 141084920
 
 // sub_14108a470  name: bhkNiTriStripsShape::LoadBinary  // src: LE_MAP (by vtable slot, confidence: medium: slot 0x18 of NiObject; 196 of 201 other sourced functions in this slot have the name)
 // sub_14108a470: deserializes array items and versioned float field under TLS alloc tag 0x35.

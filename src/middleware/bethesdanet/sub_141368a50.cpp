@@ -90,29 +90,29 @@ struct StreamBuf {
 }  // namespace
 
 extern "C" void FixedString_39_Append(Buf* self, const char* s, unsigned long long n);  // 141270740
-extern "C" void FixedString_Append_70a00(long long* p1, long long p2, unsigned long long p3);  // 141270a00
-extern "C" void* bnet_Construct_bnet_Url_AppendSearchParams_d2010(void* a1, const char* a2, void* a3);  // 1413d2010
+extern "C" void FixedString_Append_70a00(long long* p1, long long from, unsigned long long size);  // 141270a00
+extern "C" void* bnet_Construct_bnet_Url_AppendSearchParams_d2010(void* a1, const char* searchParams, void* query);  // 1413d2010
 extern "C" void bnet_Url_AppendParameter(void* a, const char* unused, const char* c);  // 1413e5fe0
-extern "C" void bnet_Url_AppendQuery(void* a1, const char* a2, long long* a3);  // 1413e6020
-extern "C" long long ListWriter_EndList(char* a1);  // 1414061c0
+extern "C" void bnet_Url_AppendQuery(void* a1, const char* text, long long* list);  // 1413e6020
+extern "C" long long ListWriter_EndList(char* self);  // 1414061c0
 extern "C" void bnet_QueryArray_Open(void* a1);  // 141406210
-extern "C" void sub_1414062c0(void* a1, char* a2);
+extern "C" void sub_1414062c0(void* a1, char* text);
 extern "C" void bnet_Url_AppendListItem(void* a1, void* a2, uint8_t a3);  // 141406350
 
-extern "C" void* sub_141368a50(void* object /* src: GUESS (low) */, Struct_141368a50_a2* a2) {
-    bnet_Construct_bnet_Url_AppendSearchParams_d2010(object, "/ugcmods/v2/collection", a2);
+extern "C" void* sub_141368a50(void* object /* src: GUESS (low) */, Struct_141368a50_a2* query /* src: GUESS (medium) */) {
+    bnet_Construct_bnet_Url_AppendSearchParams_d2010(object, "/ugcmods/v2/collection", query);
 
-    if (a2->unk370 != 0) {
+    if (query->unk370 != 0) {
         StreamBuf sb;
         bnet_QueryArray_Open(&sb);
-        char** unk358 = (char**)a2->unk358;
+        char** unk358 = (char**)query->unk358;
         char** unk378 = unk358;
         uintptr_t tagsEnd;
-        if (unk358 == (char**)a2->unk360) {
-            unk378 = (char**)&a2->unk378;
-            tagsEnd = (uintptr_t)(&((unsigned long long*)a2)[a2->unk370 + 0x6F]);
+        if (unk358 == (char**)query->unk360) {
+            unk378 = (char**)&query->unk378;
+            tagsEnd = (uintptr_t)(&((unsigned long long*)query)[query->unk370 + 0x6F]);
         } else {
-            tagsEnd = (uintptr_t)(unk358 + a2->unk370);
+            tagsEnd = (uintptr_t)(unk358 + query->unk370);
         }
         uint64_t index = 0;
         uint64_t tagCount = (tagsEnd - (uintptr_t)unk378 + 7) >> 3;
@@ -129,30 +129,30 @@ extern "C" void* sub_141368a50(void* object /* src: GUESS (low) */, Struct_14136
         bnet_Url_AppendQuery(object, "collection_ids", (long long*)&sb);
     }
 
-    if (a2->unk3F8 != 0) {
+    if (query->unk3F8 != 0) {
         Buf b;
-        long long unk398 = a2->unk398;
-        if (a2->unk3A8 == unk398) {
-            unk398 = (long long)&a2->unk3B8;
+        long long unk398 = query->unk398;
+        if (query->unk3A8 == unk398) {
+            unk398 = (long long)&query->unk3B8;
         }
-        FixedString_Append_70a00((long long*)&b, unk398, a2->unk3B0);
+        FixedString_Append_70a00((long long*)&b, unk398, query->unk3B0);
         bnet_Url_AppendParameter(object, "author_displayname", b.c_str());
     }
 
-    if (a2->unk448 != 0) {
+    if (query->unk448 != 0) {
         Buf b;
-        const char* unk400 = a2->unk400;
-        if ((const char*)a2->unk410 == unk400) {
-            unk400 = (char*)&a2->unk420;
+        const char* unk400 = query->unk400;
+        if ((const char*)query->unk410 == unk400) {
+            unk400 = (char*)&query->unk420;
         }
-        FixedString_39_Append(&b, unk400, a2->unk418);
+        FixedString_39_Append(&b, unk400, query->unk418);
         bnet_Url_AppendParameter(object, "author_buid", b.c_str());
     }
 
-    if (a2->unk468 != 0) {
+    if (query->unk468 != 0) {
         StreamBuf sb;
         bnet_QueryArray_Open(&sb);
-        uint64_t* unk450 = (uint64_t*)&a2->unk450;
+        uint64_t* unk450 = (uint64_t*)&query->unk450;
         uintptr_t filterText = *unk450;
         uint64_t* cursor = (uint64_t*)filterText;
         uintptr_t filterEnd;

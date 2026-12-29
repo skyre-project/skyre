@@ -27,7 +27,7 @@ extern "C" void bnet_Request_AddAgentHeader_4a520(void* req);  // 14134a520
 extern "C" void* bnet_Request_ctor_d39a0(void* self, int id, void* arg, int q, unsigned char a, unsigned char b);  // 1413d39a0
 extern "C" void bnet_Request_AddStandardHeaders(void* req);  // 1413d4000
 extern "C" void bnet_Request_AddSessionToken(Client* self, SP sp, bool flag);  // 1413d48b0
-extern "C" char* bnet_Url_ctor(void* self, const void* a2);  // 1413e5980
+extern "C" char* bnet_Url_ctor(void* self, const void* text);  // 1413e5980
 extern "C" void bnet_Url_AppendPath(void* self, const char* s);  // 1413e5f70
 
 extern "C" char vtbl_141af2038[];

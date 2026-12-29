@@ -13,7 +13,7 @@ extern "C" unsigned int BSTArray_AppendStringSlot(void* arr, const void* src);  
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-extern "C" unsigned char MessageBoxMenu_QueueMessage(void* param_1);  // 140962a90
+extern "C" unsigned char MessageBoxMenu_QueueMessage(void* self);  // 140962a90
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
 extern "C" MemoryManager DAT_14369a810;

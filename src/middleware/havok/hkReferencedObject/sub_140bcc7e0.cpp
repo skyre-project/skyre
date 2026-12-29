@@ -185,18 +185,18 @@ struct Struct_140bcc7e0_v47 {
 static_assert(sizeof(Struct_140bcc7e0_v47) == 0x40, "Struct_140bcc7e0_v47 layout");
 }
 
-extern "C" void hkMemoryAllocator_SizedHeaderFree(void* a1, void* a2);  // 140aa3a70
+extern "C" void hkMemoryAllocator_SizedHeaderFree(void* self, void* text);  // 140aa3a70
 extern "C" void hkString_memCpy(char* a, char* b, char* c);  // 140aa5f70
 extern "C" char* hkbContext_ctor(char* a, char* b, char* c, char* d, unsigned long long e);  // 140acae30
-extern "C" char* hkbContext_getWorld(char* a1);  // 140acae70
-extern "C" void hkbFootIkDriver_doFootIk(char* a1, char* a2, void* a3);  // 140ad2300
+extern "C" char* hkbContext_getWorld(char* self);  // 140acae70
+extern "C" void hkbFootIkDriver_doFootIk(char* self, char* a2, void* output);  // 140ad2300
 extern "C" __int64 hkbFootIkDriver_reset(char* a1);  // 140ad41c0
 extern "C" void* hkbCharacter_accessPoseLocal(char* self);  // 140ad7d00
 extern "C" void CopyRecordDataPlanes_Thunk();  // 140aeca70
 extern "C" bool BShkbAnimationGraph_IsRagdollInWorld(char* self);  // 140bcae00
-extern "C" void BShkbAnimationGraph_SetWorldFromModel(char* a1, void* a2);  // 140bcb640
-extern "C" unsigned short BShkbAnimationGraph_BlendPoses(char* a1, float a2, void* a3, unsigned short a4);  // 140bccd60
-extern "C" char* hkbGeneratorOutput_hkbGeneratorOutput_ForCharacter(char* a1, char* a2, unsigned long long a3, char* a4);  // 140bd72c0
+extern "C" void BShkbAnimationGraph_SetWorldFromModel(char* self, void* a2);  // 140bcb640
+extern "C" unsigned short BShkbAnimationGraph_BlendPoses(char* self, float a2, void* a3, unsigned short a4);  // 140bccd60
+extern "C" char* hkbGeneratorOutput_hkbGeneratorOutput_ForCharacter(char* self, char* character, unsigned long long behaviorGraph, char* a4);  // 140bd72c0
 extern "C" void OwnedHeapBuffer_dtor(char* a1);  // 140bd9090
 extern "C" __int64 hkbGeneratorOutput_CopyPoseFromCharacter(__int64* a1, char* a2);  // 140bd9fa0
 extern "C" void bhkWorld_LockForRead(char* a);  // 14104fca0

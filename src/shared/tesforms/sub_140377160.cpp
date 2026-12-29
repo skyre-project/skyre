@@ -17,7 +17,7 @@ extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(void* hand
 extern "C" bool Script_ParseParameters(char* params, char* data, unsigned* off, TESObjectREFR* a4, long long a5, Script* script, long long ctx, ...);  // 140344ca0
 extern "C" void Script_MoveToFunctionBase(void* mgr, void* target, float a3, float a4, float a5);  // 1403595b0
 extern "C" unsigned int* TESQuestTarget_GetTargetRef(TESQuestTarget* self, void* out, char flag, TESQuest* src);  // 1403e2be0
-extern "C" unsigned char PlayerCharacter_GetQuestTargetArray(void* a1, void* a2, void* a3);  // 14074ae00
+extern "C" unsigned char PlayerCharacter_GetQuestTargetArray(void* self, void* a2, void* a3);  // 14074ae00
 extern "C" float ConsoleLog_PrintLine(void* a, void* b, ...);  // 14090f1b0
 
 extern "C" void* DAT_1431dfb70;

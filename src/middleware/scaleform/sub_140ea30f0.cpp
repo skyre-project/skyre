@@ -12,8 +12,8 @@ struct Struct_140ea30f0_dev {
 static_assert(sizeof(Struct_140ea30f0_dev) == 0x10, "Struct_140ea30f0_dev layout");
 }
 
-extern "C" char* FindEntryById(void* a1, bool a2);  // 140ea47c0
-extern "C" long long libScePad_GetFeatureReport(int a1, void* a2, unsigned short a3);  // 140ea60f0
+extern "C" char* FindEntryById(void* id, bool requireActive);  // 140ea47c0
+extern "C" long long libScePad_GetFeatureReport(int handle, void* report, unsigned short size);  // 140ea60f0
 
 namespace {
 struct CmdBuf {

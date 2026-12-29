@@ -13,11 +13,11 @@ static_assert(sizeof(Struct_140cbee90_a1) == 0x10, "Struct_140cbee90_a1 layout")
 extern "C" void HashTable_ResizeToPowerOfTwo(void* self, void* tbl, int n);  // 140c67c80
 extern "C" char DAT_1420bce08[];
 
-extern "C" void* sub_140cbee90(Struct_140cbee90_a1* a1, int a2) {
+extern "C" void* sub_140cbee90(Struct_140cbee90_a1* a1, int numElements /* src: GUESS (medium) */) {
     a1->unk0C = -1;
     a1->unk00 = 0;
     a1->unk08 = 0;
-    if (a2)
-        HashTable_ResizeToPowerOfTwo(a1, hkContainerHeapAllocator_s_alloc, a2);
+    if (numElements)
+        HashTable_ResizeToPowerOfTwo(a1, hkContainerHeapAllocator_s_alloc, numElements);
     return a1;
 }

@@ -4,7 +4,7 @@
 #include <stddef.h>
 #include "global_names.h"  // global names
 
-extern "C" void* std_Destroy_range_64ee0(void** a1, void** a2);  // 141264ee0
+extern "C" void* std_Destroy_range_64ee0(void** first, void** last);  // 141264ee0
 extern "C" long long std_Uninitialized_copy_0x60_68810(long long a1, unsigned long long* a2, unsigned long long* a3, unsigned long long* a4);  // 141268810
 extern "C" char std_vector_Buy_73450(void** a1, unsigned long long a2, long long a3);  // 141273450
 extern "C" void std_copy_648f0(void* first, void* last, void* dest);  // 1412648f0

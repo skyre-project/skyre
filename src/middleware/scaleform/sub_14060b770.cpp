@@ -17,8 +17,8 @@ static_assert(sizeof(Struct_14060b770_a1) == 0x40, "Struct_14060b770_a1 layout")
 
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
 extern "C" int BSString_Format_c9390(char* self0, const char* fmt, ...);  // 1401c9390
-extern "C" void ClearContentFileEntries(char* a1);  // 14060ca70
-extern "C" unsigned int BSPlatform_CollectManifestFiles(const char* a1, __int64* a2, char a3);  // 14060cd50
+extern "C" void ClearContentFileEntries(char* array);  // 14060ca70
+extern "C" unsigned int BSPlatform_CollectManifestFiles(const char* dirPath, __int64* manifest, char recurse);  // 14060cd50
 extern "C" void EnsureDirectoryExists(void* a1);  // 14060d660
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
@@ -31,8 +31,8 @@ extern "C" void BSFindFile_dtor(void* self);  // 140ec0b30
 extern "C" unsigned BSSystemDir_NextEntry(char* self, bool* done);  // 140ec0ce0
 extern "C" void* BSGameDataSystemUtility_QInstance(void);  // 1415999d0
 
-extern "C" void SaveFileList_ParseNameList(void* a1, void* a2);  // 14060bd20
-extern "C" int RegisterDataFile(void* a1, const char* a2);  // 14060cfd0
+extern "C" void SaveFileList_ParseNameList(void* owner, void* list);  // 14060bd20
+extern "C" int RegisterDataFile(void* catalog, const char* dataPath);  // 14060cfd0
 
 extern "C" char DAT_141b58020[];
 extern "C" const char* DAT_1420b4760;
@@ -106,13 +106,13 @@ struct DirIter {
 
 }  // namespace
 
-extern "C" void sub_14060b770(Struct_14060b770_a1* a1) {
+extern "C" void sub_14060b770(Struct_14060b770_a1* owner /* src: GUESS (medium) */) {
     PathBuf p3;
     p3.ptr = nullptr;
     p3.len = 0;
 
-    ClearContentFileEntries((char*)&a1->unk08);
-    a1->unk38 = ~0ULL;
+    ClearContentFileEntries((char*)&owner->unk08);
+    owner->unk38 = ~0ULL;
 
     BSWin32GameDataSystemUtility* base1 = (BSWin32GameDataSystemUtility*)BSGameDataSystemUtility_QInstance();
     BSString_Format_c9390(p3.buf, "%s%s", (char*)&base1->modsStagingDirectory, "data");
@@ -161,7 +161,7 @@ extern "C" void sub_14060b770(Struct_14060b770_a1* a1) {
     arrPtr = (__int64)&arr;
     BSPlatform_CollectManifestFiles(s5, &arrPtr, 1);
 
-    SaveFileList_ParseNameList(a1, &arr);
+    SaveFileList_ParseNameList(owner, &arr);
 
     PathBuf p4;
     p4.ptr = nullptr;
@@ -169,7 +169,7 @@ extern "C" void sub_14060b770(Struct_14060b770_a1* a1) {
     BSWin32GameDataSystemUtility* base4 = (BSWin32GameDataSystemUtility*)BSGameDataSystemUtility_QInstance();
     BSString_Format_c9390(p4.buf, "%sdata", (char*)&base4->modsStagingDirectory);
 
-    char* selfHolder = (char*)a1;
+    char* selfHolder = (char*)owner;
     if (p4.ptr)
         defStr = p4.ptr;
 

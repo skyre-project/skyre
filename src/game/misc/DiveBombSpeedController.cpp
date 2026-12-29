@@ -40,7 +40,7 @@ struct Slots {
     ~Slots() {}
 };
 }
-extern "C" unsigned* BSPointerHandleManager_GetHandle(unsigned* param_1, TESObjectREFR* param_2);  // 14017e4b0
+extern "C" unsigned* BSPointerHandleManager_GetHandle(unsigned* outHandle, TESObjectREFR* ref);  // 14017e4b0
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" void CombatObject_LoadGame();  // 140854f90
 extern "C" void* RTDynamicCast_a97da(void* obj, long offset, void* from, void* to, int isRef);  // 1415a97da

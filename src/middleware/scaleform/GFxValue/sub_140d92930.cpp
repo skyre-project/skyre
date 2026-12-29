@@ -278,29 +278,29 @@ struct Struct_140d92930_v77 {
 static_assert(sizeof(Struct_140d92930_v77) == 0x88, "Struct_140d92930_v77 layout");
 }
 
-extern "C" int GFxASCharacter_GetStandardMemberConstant(long long* a1, long long* a2);  // 140d35390
-extern "C" long long GFxMatrix2D_SetIdentity(unsigned long long* a1);  // 140d03aa0
-extern "C" int* Scaleform_GFx_TextField_UpdateAndGetGeomData(char* a1, int* a2, bool a3);  // 140d9e080
-extern "C" char GASValue_SetNumber(unsigned char* a1, double a2);  // 140d2e430
+extern "C" int GFxASCharacter_GetStandardMemberConstant(long long* self, long long* newname);  // 140d35390
+extern "C" long long GFxMatrix2D_SetIdentity(unsigned long long* matrix);  // 140d03aa0
+extern "C" int* Scaleform_GFx_TextField_UpdateAndGetGeomData(char* self, int* outPoint, bool a3);  // 140d9e080
+extern "C" char GASValue_SetNumber(unsigned char* self, double number);  // 140d2e430
 extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
 extern "C" long long GASEnvironment_GetLog(char* a);  // 140d27ac0
-extern "C" long long GFxLogBase_GFxLog_LogWarning(long long a1, const char* fmt, ...);  // 140d816c0
-extern "C" Struct_140d9e690* GFxTextDocView_GetText(char* a1, void* a2);  // 140e4de40
-extern "C" void** GASStringManager_CreateStringNode_0a130(long long p1, char* p2, unsigned long long p3);  // 140d0a130
+extern "C" long long GFxLogBase_GFxLog_LogWarning(long long self, const char* fmt, ...);  // 140d816c0
+extern "C" Struct_140d9e690* GFxTextDocView_GetText(char* self, void* a2);  // 140e4de40
+extern "C" void** GASStringManager_CreateStringNode_0a130(long long self, char* str, unsigned long long len);  // 140d0a130
 extern "C" void GASStringNode_ReleaseNode(void* o);  // 140d0a7e0
 extern "C" float GFxTextDocView_GetTextWidth(char* self);  // 140e4dea0
 extern "C" float GFxTextDocView_GetTextHeight(char* self);  // 140e4de60
 extern "C" void GASValue_SetInt(unsigned char* self, int v);  // 140d2e0d0
-extern "C" void* GFxTextDocView_GetHtml(void* a1, void* a2);  // 140e4d600
+extern "C" void* GFxTextDocView_GetHtml(void* self, void* value);  // 140e4d600
 extern "C" unsigned long long* GASStringManager_CreateConstStringNode(char* pool, const char* str, size_t len, unsigned flags);  // 140d09b20
-extern "C" long long GASValue_SetString(unsigned char* a1, long long* a2);  // 140d2e4b0
+extern "C" long long GASValue_SetString(unsigned char* self, long long* text);  // 140d2e4b0
 extern "C" unsigned int GFxTextDocView_GetHScrollOffset(long long a1);  // 140e4d5c0
-extern "C" unsigned int GFxTextDocView_GetVScrollOffset(long long a1);  // 140e4dee0
+extern "C" unsigned int GFxTextDocView_GetVScrollOffset(long long self);  // 140e4dee0
 extern "C" int GFxTextDocView_GetMaxVScroll(char* s);  // 140e4db20
 extern "C" int GFxTextDocView_GetMaxHScroll(char* self);  // 140e4da80
-extern "C" unsigned int GFxTextDocView_GetBottomVScroll(long long a1);  // 140e4c7b0
+extern "C" unsigned int GFxTextDocView_GetBottomVScroll(long long self);  // 140e4c7b0
 extern "C" unsigned long long GFxTextEditorKit_GetCursorPos(char* a);  // 140e51d30
-extern "C" unsigned int GFxTextDocView_GetLinesCount(long long a1);  // 140e4da50
+extern "C" unsigned int GFxTextDocView_GetLinesCount(long long self);  // 140e4da50
 extern "C" unsigned long long StyledText_GetTextLength(char* a);  // 140e40800
 extern "C" void GASValue_SetAsObject(char* var, char* obj);  // 140d0d6d0
 extern "C" char GFxEditTextCharacter_IsSelectable(char* a);  // 140d94d60
@@ -370,8 +370,9 @@ inline char* strObjFromSlot(char* a2, unsigned long long* slot) {
 }
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140d92930(char* self /* src: GUESS (medium) */, char* a2, long long* newname, GASValue* object /* src: GUESS (low) */) {
-    char* v4 = self - 0x98;
+    char* textField = self - 0x98;
     unsigned long long index = 0;
     long long v58v;
     long long standardMemberConstant = (int)GFxASCharacter_GetStandardMemberConstant((long long*)(self - 0x98), newname);
@@ -385,7 +386,7 @@ extern "C" char sub_140d92930(char* self /* src: GUESS (medium) */, char* a2, lo
         memcpy(xf.c93, kDefaultScalePercentXY, 16);
         xf.a = 0;
         memset(xf.c96, 0, 16);
-        Scaleform_GFx_TextField_UpdateAndGetGeomData(v4, (int*)&xf, 0);
+        Scaleform_GFx_TextField_UpdateAndGetGeomData(textField, (int*)&xf, 0);
         GASValue_SetNumber((unsigned char*)object, (double)(int)xf.a / 20.0);
         return 1;
     }
@@ -398,7 +399,7 @@ extern "C" char sub_140d92930(char* self /* src: GUESS (medium) */, char* a2, lo
         memcpy(xf.c93, kDefaultScalePercentXY, 16);
         xf.a = 0;
         memset(xf.c96, 0, 16);
-        Scaleform_GFx_TextField_UpdateAndGetGeomData(v4, (int*)&xf, 0);
+        Scaleform_GFx_TextField_UpdateAndGetGeomData(textField, (int*)&xf, 0);
         GASValue_SetNumber((unsigned char*)object, (double)(int)(xf.a >> 32) / 20.0);
         return 1;
     }
@@ -531,7 +532,7 @@ extern "C" char sub_140d92930(char* self /* src: GUESS (medium) */, char* a2, lo
         return 1;
     }
     case 0x33: {
-        char isEditable = GFxEditTextCharacter_IsSelectable(v4);
+        char isEditable = GFxEditTextCharacter_IsSelectable(textField);
         GASValue_DropRefs((unsigned char*)object);
         *(unsigned char*)object = 2;
         ((unsigned char*)object)[8] = isEditable;
@@ -634,14 +635,14 @@ extern "C" char sub_140d92930(char* self /* src: GUESS (medium) */, char* a2, lo
         GASValue_SetInt((unsigned char*)object, (int)(*(unsigned*)&((Struct_140d92930_x80*)(((Struct_140d92930_a1*)self)->unk80))->unk1AC & 0xFFFFFF));
         return 1;
     case 0x45: {
-        char* o = ((char* (*)(void*))VT(v4, 0xE0))(v4);
+        char* o = ((char* (*)(void*))VT(textField, 0xE0))(textField);
         if (((Struct_140d92930_xF0_b*)(((Struct_140d92930_o*)o)->unkF0))->unk558 != 1) goto L211;
         int shiftedBits = ((Struct_140d92930_a1*)self)->unk50 >> 0xB;
         setBool((unsigned char*)object, shiftedBits & 1);
         return 1;
     }
     case 0x46: {
-        char* o = ((char* (*)(void*))VT(v4, 0xE0))(v4);
+        char* o = ((char* (*)(void*))VT(textField, 0xE0))(textField);
         if (((Struct_140d92930_xF0_b*)(((Struct_140d92930_o*)o)->unkF0))->unk558 != 1) goto L211;
         setBool((unsigned char*)object, (((Struct_140d92930_a1*)self)->unkC8 >> 3) & 1);
         return 1;
@@ -749,18 +750,18 @@ extern "C" char sub_140d92930(char* self /* src: GUESS (medium) */, char* a2, lo
         goto L211;
     case 0x4F: {
         if (((Struct_140d92930_xF0*)(*(char**)&((GASEnvironment*)a2)->StringContext_pContext))->unk558 != 1) goto L211;
-        if (!GFxEditTextCharacter_IsSelectable(v4) || !*(unsigned long long*)&((Struct_140d92930_x80*)(((Struct_140d92930_a1*)self)->unk80))->unk180) {
+        if (!GFxEditTextCharacter_IsSelectable(textField) || !*(unsigned long long*)&((Struct_140d92930_x80*)(((Struct_140d92930_a1*)self)->unk80))->unk180) {
             GASValue_SetNumber((unsigned char*)object, -1.0);
             return 1;
         }
-        unsigned long long selectionIndex = ((unsigned long long (*)(void*))VT(v4, 0x300))(v4);
+        unsigned long long selectionIndex = ((unsigned long long (*)(void*))VT(textField, 0x300))(textField);
         setNumU64((unsigned char*)object, selectionIndex);
         return 1;
     }
     case 0x50: {
         if (((Struct_140d92930_xF0*)(*(char**)&((GASEnvironment*)a2)->StringContext_pContext))->unk558 != 1) goto L211;
-        if (GFxEditTextCharacter_IsSelectable(v4) && *(unsigned long long*)&((Struct_140d92930_x80*)(((Struct_140d92930_a1*)self)->unk80))->unk180) {
-            unsigned long long selectionIndex = ((unsigned long long (*)(void*))VT(v4, 0x308))(v4);
+        if (GFxEditTextCharacter_IsSelectable(textField) && *(unsigned long long*)&((Struct_140d92930_x80*)(((Struct_140d92930_a1*)self)->unk80))->unk180) {
+            unsigned long long selectionIndex = ((unsigned long long (*)(void*))VT(textField, 0x308))(textField);
             setNumU64((unsigned char*)object, selectionIndex);
         } else {
             GASValue_SetNumber((unsigned char*)object, -1.0);
@@ -878,7 +879,7 @@ extern "C" char sub_140d92930(char* self /* src: GUESS (medium) */, char* a2, lo
     case 0x6B:
         goto L211;
     default:
-        if (!((char (*)(void*, unsigned, void*, int))VT(v4, 0x240))(v4, standardMemberConstant, object, 0)) goto L211;
+        if (!((char (*)(void*, unsigned, void*, int))VT(textField, 0x240))(textField, standardMemberConstant, object, 0)) goto L211;
         return 1;
     }
 

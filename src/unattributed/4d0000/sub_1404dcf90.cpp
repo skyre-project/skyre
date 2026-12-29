@@ -15,7 +15,7 @@ struct Struct_1404dcf90_entry {
 };
 static_assert(sizeof(Struct_1404dcf90_entry) == 0x30, "Struct_1404dcf90_entry layout");
 }
-extern "C" unsigned AddUniqueRefToArray_deb40(void** a1, Struct_1404dcf90* a2);  // 1404deb40
+extern "C" unsigned AddUniqueRefToArray_deb40(void** owner, Struct_1404dcf90* a2);  // 1404deb40
 extern "C" bool sub_1404dcf90(Struct_1404dcf90* node /* src: GUESS (medium) */, void** ctx /* src: GUESS (low) */);
 extern "C" char* DAT_1431ecc58;
 

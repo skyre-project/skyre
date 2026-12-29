@@ -24,10 +24,10 @@ extern "C" int DAT_14369ac98;
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void NiBound_ComputeFromData(void* out, int n, void* p);  // 140efe640
-extern "C" BSSubIndexTriShape* BSSubIndexTriShape_ctor_f6550(BSSubIndexTriShape* a1, void* a2, void* a3, short a4, int a5, unsigned int a6);  // 140ff6550
+extern "C" BSSubIndexTriShape* BSSubIndexTriShape_ctor_f6550(BSSubIndexTriShape* self, void* a2, void* a3, short a4, int a5, unsigned int count);  // 140ff6550
 extern "C" BSGraphicsBufferPairRecord* BSGraphics_CreateVertexIndexBuffers(void* a1, const void* a2, unsigned int a3, long long a4, const void* a5, unsigned int a6);  // 14100b770
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c: operator delete
-extern "C" unsigned long long BSGraphics_BuildVertexDescAndPackStreams(unsigned int a1, NiPoint3* a2, const char* a3, const char* a4, const void* a5, const void* a6, const void* a7, const void* a8, const void* a9, const void* a10, const void* a11, const void* a12, const void* a13, void* a14, void* a15, const void* a16, unsigned int a17, void* a18, unsigned int a19);
+extern "C" unsigned long long BSGraphics_BuildVertexDescAndPackStreams(unsigned int count, NiPoint3* pos, const char* firstTexCoords, const char* secondTexCoords, const void* norm, const void* tang, const void* bitangent, const void* clr, const void* weights, const void* boneIdx, const void* a11, const void* a12, const void* a13, void* dst, void* inoutSize, const void* idx, unsigned int flags, void* altDst, unsigned int altStride);
 
 namespace {
 struct MeshObj {

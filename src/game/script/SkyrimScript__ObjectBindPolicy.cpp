@@ -47,7 +47,7 @@ static_assert(sizeof(Struct_1409bc370_lockRecord) == 0x8, "Struct_1409bc370_lock
 
 extern "C" void** BSAutoLock_BSSpinLock_ctor(void** guard, volatile unsigned long* lock);  // 140199fa0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
-extern "C" void sub_1409bbec0(SkyrimScript__ObjectBindPolicy* a1, char* a2);
+extern "C" void sub_1409bbec0(SkyrimScript__ObjectBindPolicy* self, char* a2);
 extern "C" void BSTScatterTable_Clear_bf770(char* self, void** unused, bool freeMem);  // 1409bf770
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;

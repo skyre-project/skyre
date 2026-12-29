@@ -9,7 +9,7 @@
 struct Opaque_14103b290_self;
 
 extern "C" uint8_t DAT_1420d1513[];
-extern "C" void DirectX_D3DX_BC6H_GeneratePaletteQuantized(void* a1, const uint8_t* a2, const int* a3, int (*outPalette)[3]);  // 14103b990
+extern "C" void DirectX_D3DX_BC6H_GeneratePaletteQuantized(void* a1, const uint8_t* a2, const int* endpoints, int (*outPalette)[3]);  // 14103b990
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" float sub_14103bba0(Opaque_14103b290_self* ctx /* src: GUESS (low) */, const BC7BlockEncodeParams* desc /* src: GUESS (low) */, const int* points /* src: GUESS (medium) */, size_t pointCount /* src: GUESS (high) */, const int* paletteSrc /* src: GUESS (low) */) {

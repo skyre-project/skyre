@@ -38,21 +38,21 @@ struct Struct_14097a2e0_node {
 static_assert(sizeof(Struct_14097a2e0_node) == 0x60, "Struct_14097a2e0_node layout");
 }
 extern "C" void* GFxValue_ctor_75550(char* self);
-extern "C" unsigned GFxValue_Release(char* a1);
+extern "C" unsigned GFxValue_Release(char* self);
 extern "C" void GFxValue_ObjectInterface_ObjectAddRef(void* iface, void* val, void* data);
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* iface, void* val, void* data);
 extern "C" long long* GFxValue_assign(long long* a, long long* b);
 extern "C" long long FxValue_AssignAndInvokeCall(void* movie, const char* name, void* args);
 extern "C" unsigned char GFxMovieView_CreateString(void* movie, void* out, const char* str);
-extern "C" void PlayerCharacter_PlayerSkills_GetSkillData(void* skills, unsigned long long av, float* a3, float* a4, unsigned* a5, unsigned* a6);
+extern "C" void PlayerCharacter_PlayerSkills_GetSkillData(void* skills, unsigned long long av, float* out, float* yComponent, unsigned* zComponent, unsigned* factor);
 extern "C" bool sub_140223650();
-extern "C" void StatsMenu_GetNodeInfo(StatsMenu* a1, long long* a2, long long* a3, long long** a4);
+extern "C" void StatsMenu_GetNodeInfo(StatsMenu* self, long long* outSlot, long long* outValue, long long** recRef);
 extern "C" bool Actor_HasPerk(char* player, char* perk);
 extern "C" char sub_140443070(void* out, unsigned av);
 extern "C" char TESDescription_GetDescription(char* desc, void* out, char* parent, int field);
 extern "C" int BGSPerk_BuildDescriptionString(char* perk, char* buf, unsigned cap, const char* prefix, const char* suffix);
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);
-extern "C" void StatsMenu_SetStatsMode(char* a1);
+extern "C" void StatsMenu_SetStatsMode(char* self);
 extern "C" char vtbl_141980570[];
 extern "C" char vtbl_14196f5d8[];
 extern "C" char vtbl_14196f398[];

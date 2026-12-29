@@ -9,15 +9,15 @@ extern "C" unsigned int DAT_1420d5024;
 
 extern "C" void bnet_Logger_Log_bnet_BdkMemoryLogT(void* a, const char* fmt, ...);  // 1412586a0
 extern "C" void bnet_ReportLog_bdk_memory(void* a, const char* fmt, ...);  // 1412586e0
-extern "C" bool bnet_Logger_GoesToReport(int a1, unsigned int a2);  // 14128c1a0
+extern "C" bool bnet_Logger_GoesToReport(int level, unsigned int a2);  // 14128c1a0
 extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
-extern "C" bool bnet_Logger_IsMuted(unsigned int a1, int a2);  // 14128c360
+extern "C" bool bnet_Logger_IsMuted(unsigned int a1, int level);  // 14128c360
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
-extern "C" char* std_vector_0x60_Emplace_reallocate_f4820(char** a1, char* a2);  // 1413f4820
+extern "C" char* std_vector_0x60_Emplace_reallocate_f4820(char** extra, char* a2);  // 1413f4820
 extern "C" void std_vector_0x60_Emplace_reallocate_f7550(char** a1, char* a2, char* a3);  // 1413f7550
-extern "C" void* FixedString_FixedString_Move_f9910(char* a1, char* a2);  // 1413f9910
+extern "C" void* FixedString_FixedString_Move_f9910(char* self, char* a2);  // 1413f9910
 extern "C" void bnet_FixedVector_Destroy_Inline_fc6a0(char** a1);  // 1413fc6a0
-extern "C" char* std_vector_Reallocate_02e10(char** a1, long long a2);  // 141402e10
+extern "C" char* std_vector_Reallocate_02e10(char** extra, long long a2);  // 141402e10
 extern "C" __declspec(noreturn) void std_vector_Xlen_041a0();
 
 namespace {
@@ -45,25 +45,25 @@ __forceinline void InitElem(Elem96* p) {
 
 }  // namespace
 
-extern "C" Elem96* sub_141404af0(char** a1) {
-    Elem96* last = reinterpret_cast<Elem96*>(a1[1]);
-    if (reinterpret_cast<Elem96*>(a1[0]) != last) {
-        if (reinterpret_cast<Elem96*>(a1[2]) == last) {
-            std_vector_0x60_Emplace_reallocate_f4820(a1, reinterpret_cast<char*>(last));
+extern "C" Elem96* sub_141404af0(char** extra /* src: GUESS (medium) */) {
+    Elem96* last = reinterpret_cast<Elem96*>(extra[1]);
+    if (reinterpret_cast<Elem96*>(extra[0]) != last) {
+        if (reinterpret_cast<Elem96*>(extra[2]) == last) {
+            std_vector_0x60_Emplace_reallocate_f4820(extra, reinterpret_cast<char*>(last));
         } else {
             InitElem(last);
-            a1[1] += sizeof(Elem96);
+            extra[1] += sizeof(Elem96);
         }
-        a1[3] = reinterpret_cast<char*>(
-            (reinterpret_cast<Elem96*>(a1[1]) - reinterpret_cast<Elem96*>(a1[0])));
-        return reinterpret_cast<Elem96*>(a1[1]) - 1;
+        extra[3] = reinterpret_cast<char*>(
+            (reinterpret_cast<Elem96*>(extra[1]) - reinterpret_cast<Elem96*>(extra[0])));
+        return reinterpret_cast<Elem96*>(extra[1]) - 1;
     }
 
-    uint64_t newSize = reinterpret_cast<uint64_t>(a1[3]) + 1;
+    uint64_t newSize = reinterpret_cast<uint64_t>(extra[3]) + 1;
     if (newSize <= 6) {
-        Elem96* elem = reinterpret_cast<Elem96*>(a1 + 4) + (newSize - 1);
+        Elem96* elem = reinterpret_cast<Elem96*>(extra + 4) + (newSize - 1);
         InitElem(elem);
-        a1[3] = reinterpret_cast<char*>(reinterpret_cast<uint64_t>(a1[3]) + 1);
+        extra[3] = reinterpret_cast<char*>(reinterpret_cast<uint64_t>(extra[3]) + 1);
         return elem;
     }
 
@@ -82,41 +82,41 @@ extern "C" Elem96* sub_141404af0(char** a1) {
         }
     }
 
-    uint64_t cap = reinterpret_cast<Elem96*>(a1[2]) - reinterpret_cast<Elem96*>(a1[0]);
+    uint64_t cap = reinterpret_cast<Elem96*>(extra[2]) - reinterpret_cast<Elem96*>(extra[0]);
     if (newSize > cap) {
         if (newSize > 0x2AAAAAAAAAAAAAAULL) {
             std_vector_Xlen_041a0();
         }
-        std_vector_Reallocate_02e10(a1, newSize);
+        std_vector_Reallocate_02e10(extra, newSize);
     }
 
     uint64_t i = 0;
-    if (a1[3] != nullptr) {
-        char* src = reinterpret_cast<char*>(a1 + 4);
+    if (extra[3] != nullptr) {
+        char* src = reinterpret_cast<char*>(extra + 4);
         do {
-            char* curLast = a1[1];
-            if (a1[2] == curLast) {
-                std_vector_0x60_Emplace_reallocate_f7550(a1, curLast, src);
+            char* curLast = extra[1];
+            if (extra[2] == curLast) {
+                std_vector_0x60_Emplace_reallocate_f7550(extra, curLast, src);
             } else {
                 FixedString_FixedString_Move_f9910(curLast, src);
-                a1[1] += sizeof(Elem96);
+                extra[1] += sizeof(Elem96);
             }
             ++i;
             src += sizeof(Elem96);
-        } while (i < reinterpret_cast<uint64_t>(a1[3]));
+        } while (i < reinterpret_cast<uint64_t>(extra[3]));
     }
 
-    bnet_FixedVector_Destroy_Inline_fc6a0(a1);
+    bnet_FixedVector_Destroy_Inline_fc6a0(extra);
 
-    Elem96* curLast = reinterpret_cast<Elem96*>(a1[1]);
-    if (reinterpret_cast<Elem96*>(a1[2]) == curLast) {
-        std_vector_0x60_Emplace_reallocate_f4820(a1, reinterpret_cast<char*>(curLast));
+    Elem96* curLast = reinterpret_cast<Elem96*>(extra[1]);
+    if (reinterpret_cast<Elem96*>(extra[2]) == curLast) {
+        std_vector_0x60_Emplace_reallocate_f4820(extra, reinterpret_cast<char*>(curLast));
     } else {
         InitElem(curLast);
-        a1[1] += sizeof(Elem96);
+        extra[1] += sizeof(Elem96);
     }
 
-    a1[3] = reinterpret_cast<char*>(
-        (reinterpret_cast<Elem96*>(a1[1]) - reinterpret_cast<Elem96*>(a1[0])));
-    return reinterpret_cast<Elem96*>(a1[1]) - 1;
+    extra[3] = reinterpret_cast<char*>(
+        (reinterpret_cast<Elem96*>(extra[1]) - reinterpret_cast<Elem96*>(extra[0])));
+    return reinterpret_cast<Elem96*>(extra[1]) - 1;
 }

@@ -22,9 +22,9 @@ static_assert(sizeof(Struct_140d6a6a0_p) == 0x10, "Struct_140d6a6a0_p layout");
 }
 
 extern "C" long long GArray_GASArraySortFunctor_dtor(long long* a1);  // 140d6b060
-extern "C" unsigned int GASArraySortOnFunctor_Compare(unsigned long long* a1, char* a2, char* a3);  // 140d6b8e0
+extern "C" unsigned int GASArraySortOnFunctor_Compare(unsigned long long* self, char* value, char* right);  // 140d6b8e0
 
-extern "C" bool sub_140d6a6a0(char*** a1, long long a2, long long a3, Struct_140d6a6a0_a4* a4) {
+extern "C" bool sub_140d6a6a0(char*** view /* src: GUESS (low) */, long long a2, long long a3, Struct_140d6a6a0_a4* less /* src: GUESS (low) */) {
     long long hi = a3;
     long long lo = a2;
     long long stack[80];
@@ -34,27 +34,27 @@ extern "C" bool sub_140d6a6a0(char*** a1, long long a2, long long a3, Struct_140
         for (;;) {
             long long i = lo + 1;
             if (hi - lo > 9) {
-                char** base = *a1;
+                char** base = *view;
                 long long j = hi - 1;
                 long long mid = lo + (hi - lo) / 2;
                 char* tmp0 = base[lo];
                 base[lo] = base[mid];
                 base[mid] = tmp0;
 
-                if ((int)GASArraySortOnFunctor_Compare((unsigned long long*)a4, (*a1)[j], (*a1)[i]) < 0) {
-                    char** b = *a1;
+                if ((int)GASArraySortOnFunctor_Compare((unsigned long long*)less, (*view)[j], (*view)[i]) < 0) {
+                    char** b = *view;
                     char* t = b[j];
                     b[j] = b[i];
                     b[i] = t;
                 }
-                if ((int)GASArraySortOnFunctor_Compare((unsigned long long*)a4, (*a1)[lo], (*a1)[i]) < 0) {
-                    char** b = *a1;
+                if ((int)GASArraySortOnFunctor_Compare((unsigned long long*)less, (*view)[lo], (*view)[i]) < 0) {
+                    char** b = *view;
                     char* t = b[lo];
                     b[lo] = b[i];
                     b[i] = t;
                 }
-                if ((int)GASArraySortOnFunctor_Compare((unsigned long long*)a4, (*a1)[j], (*a1)[lo]) < 0) {
-                    char** b = *a1;
+                if ((int)GASArraySortOnFunctor_Compare((unsigned long long*)less, (*view)[j], (*view)[lo]) < 0) {
+                    char** b = *view;
                     char* t = b[j];
                     b[j] = b[lo];
                     b[lo] = t;
@@ -63,19 +63,19 @@ extern "C" bool sub_140d6a6a0(char*** a1, long long a2, long long a3, Struct_140
                 for (;;) {
                     do {
                         if (++i >= hi) {
-                            GArray_GASArraySortFunctor_dtor(&a4->unk20);
+                            GArray_GASArraySortFunctor_dtor(&less->unk20);
                             return false;
                         }
-                    } while ((int)GASArraySortOnFunctor_Compare((unsigned long long*)a4, (*a1)[i], (*a1)[lo]) < 0);
+                    } while ((int)GASArraySortOnFunctor_Compare((unsigned long long*)less, (*view)[i], (*view)[lo]) < 0);
 
                     do {
                         if (--j < 0) {
-                            GArray_GASArraySortFunctor_dtor(&a4->unk20);
+                            GArray_GASArraySortFunctor_dtor(&less->unk20);
                             return false;
                         }
-                    } while ((int)GASArraySortOnFunctor_Compare((unsigned long long*)a4, (*a1)[lo], (*a1)[j]) < 0);
+                    } while ((int)GASArraySortOnFunctor_Compare((unsigned long long*)less, (*view)[lo], (*view)[j]) < 0);
 
-                    char** b = *a1;
+                    char** b = *view;
                     char* vj = b[j];
                     if (i > j) {
                         char* vlo = b[lo];
@@ -102,8 +102,8 @@ extern "C" bool sub_140d6a6a0(char*** a1, long long a2, long long a3, Struct_140
                 }
             } else {
                 for (long long k = lo; i < hi; ++i) {
-                    for (; (int)GASArraySortOnFunctor_Compare((unsigned long long*)a4, (*a1)[k + 1], (*a1)[k]) < 0; --k) {
-                        Struct_140d6a6a0_p* p = (Struct_140d6a6a0_p*)(*a1 + k);
+                    for (; (int)GASArraySortOnFunctor_Compare((unsigned long long*)less, (*view)[k + 1], (*view)[k]) < 0; --k) {
+                        Struct_140d6a6a0_p* p = (Struct_140d6a6a0_p*)(*view + k);
                         char* t0 = (char*)p->unk00;
                         char* t1 = (char*)p->unk08;
                         p->unk08 = t0;
@@ -122,6 +122,6 @@ extern "C" bool sub_140d6a6a0(char*** a1, long long a2, long long a3, Struct_140
         }
     }
 
-    GArray_GASArraySortFunctor_dtor(&a4->unk20);
+    GArray_GASArraySortFunctor_dtor(&less->unk20);
     return true;
 }

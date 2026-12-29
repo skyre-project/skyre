@@ -44,13 +44,13 @@ struct Struct_141424930_v12 {
 static_assert(sizeof(Struct_141424930_v12) == 0x4C9, "Struct_141424930_v12 layout");
 }
 
-extern "C" void OnResponse_24d00(void* a1, char* a2);  // 141424d00
-extern "C" unsigned long long bnet_ResultFromCoreError(int a1, long long a2, long long a3);  // 1413401a0
+extern "C" void OnResponse_24d00(void* self, char* response);  // 141424d00
+extern "C" unsigned long long bnet_ResultFromCoreError(int status, long long code, long long errorBody);  // 1413401a0
 extern "C" unsigned char bnet_HttpResponse_HasError(char* a);  // 1413e0e90
 extern "C" char* bnet_HttpResponse_GetJson(char* self);  // 1413e05f0
-extern "C" int ReadJsonArray_23f60(char* a1, char* a2, long long* a3);  // 141423f60
-extern "C" long long* bnet_Legal_CreateLegalDocs(void* a1, void* a2, void* a3, void* a4);  // 141471b40
-extern "C" long long* bnet_OwnedPointer_assign_246a0(long long* a1, long long* a2);  // 1414246a0
+extern "C" int ReadJsonArray_23f60(char* document, char* path, long long* out);  // 141423f60
+extern "C" long long* bnet_Legal_CreateLegalDocs(void* a1, void* nodes, void* out, void* a4);  // 141471b40
+extern "C" long long* bnet_OwnedPointer_assign_246a0(long long* self, long long* other);  // 1414246a0
 extern "C" void* bnet_DeleteObject_09e30(void* p);  // 141309e30
 
 extern "C" void* DAT_143356368;

@@ -57,8 +57,8 @@ struct Struct_140df1dd0_v11 {
 };
 static_assert(sizeof(Struct_140df1dd0_v11) == 0x28, "Struct_140df1dd0_v11 layout");
 }
-extern "C" bool GFxMeshSet_MeshKeyFits(void* obj, unsigned a4, void* a5, unsigned a6);  // 140e67630
-extern "C" void GFxMeshCache_deleteMeshSet(GFxMeshCache* a1, void* node);  // 140df22c0
+extern "C" bool GFxMeshSet_MeshKeyFits(void* obj, unsigned keyCat, void* keyData, unsigned length);  // 140e67630
+extern "C" void GFxMeshCache_deleteMeshSet(GFxMeshCache* self, void* node);  // 140df22c0
 
 extern "C" GFxMeshSet* sub_140df1dd0(GFxMeshCache* self, GFxShapeBase* ownerShape, void* instance, unsigned int keyCat, void* keyData, unsigned int keyLen) {
     Struct_140df1dd0_v6* unk28 = (Struct_140df1dd0_v6*)(void*)ownerShape->unk28;

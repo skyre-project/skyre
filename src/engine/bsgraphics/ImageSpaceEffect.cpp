@@ -124,7 +124,7 @@ extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" void operator_delete_sized(char*, unsigned long long);  // 1415a743c
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
-extern "C" unsigned int BSGraphics_State_FlushDeferredState(char a1);
+extern "C" unsigned int BSGraphics_State_FlushDeferredState(char keepOnly400);
 // 141010de0
 namespace {
 struct TagScope {

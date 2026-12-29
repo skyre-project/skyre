@@ -2,14 +2,14 @@
 // SIMD 3x3 matrix-vector combination with inline transpose transform.
 #include <intrin.h>
 
-extern "C" void sub_140c27ab0(const __m128* a1, const __m128* a2, const __m128* a3, __m128* a4) {
-    __m128 v1 = a2[1];
-    __m128 v3 = a3[1];
+extern "C" void sub_140c27ab0(const __m128* a1, const __m128* velocityA /* src: GUESS (low) */, const __m128* velocityB /* src: GUESS (low) */, __m128* velocity /* src: GUESS (low) */) {
+    __m128 v1 = velocityA[1];
+    __m128 v3 = velocityB[1];
     __m128 m10 = a1[0x10];
     __m128 m11 = a1[0x11];
     __m128 m12 = a1[0x12];
 
-    __m128 diff = _mm_sub_ps(a2[0], a3[0]);
+    __m128 diff = _mm_sub_ps(velocityA[0], velocityB[0]);
 
     __m128 lo = _mm_unpacklo_ps(m10, m11);
     __m128 hi = _mm_unpackhi_ps(m10, m11);
@@ -35,5 +35,5 @@ extern "C" void sub_140c27ab0(const __m128* a1, const __m128* a2, const __m128* 
             _mm_mul_ps(_mm_shuffle_ps(diff, diff, 0x00), col0)),
         _mm_mul_ps(col2, _mm_shuffle_ps(diff, diff, 0xAA)));
 
-    *a4 = _mm_add_ps(_mm_sub_ps(r1, r2), r3);
+    *velocity = _mm_add_ps(_mm_sub_ps(r1, r2), r3);
 }

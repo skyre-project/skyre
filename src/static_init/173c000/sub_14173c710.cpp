@@ -18,6 +18,7 @@ extern "C" void* DAT_142076658;
 extern "C" void* BSSimpleList_dtor_4c550(void*);  // 14014c550
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_14173c710() {
     g_EffectSettingCollection = EffectSettingCollection_vftable;
     void** v0 = (void**)DAT_142076650;
@@ -32,10 +33,10 @@ extern "C" void* sub_14173c710() {
         void** p = (void**)i + 1;
         i = *p;
         *p = 0;
-        void* v3 = DAT_142076658;
-        if (v3) {
-            BSSimpleList_dtor_4c550(v3);
-            operator_delete_sized(v3, 0x10);
+        void* list = DAT_142076658;
+        if (list) {
+            BSSimpleList_dtor_4c550(list);
+            operator_delete_sized(list, 0x10);
         }
     }
     *(void**)DAT_142076650 = 0;

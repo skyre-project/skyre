@@ -48,9 +48,9 @@ extern "C" __m128 DAT_141b5c730;
 extern "C" float DAT_141b5be14;
 extern "C" float DAT_141b5be60;
 
-extern "C" char sub_140ba1790(float a1, __m128* a2, int a3, Struct_140ba1790_a4* a4) {
+extern "C" char sub_140ba1790(float a1, __m128* a2, int a3, Struct_140ba1790_a4* arr /* src: GUESS (low) */) {
     long long v6 = (long long)a3 << 6;
-    char* base = (char*)a4->unk00;
+    char* base = (char*)arr->unk00;
     __m128 v7 = _mm_mul_ps(*(__m128*)(base + v6), *a2);
     __m128 s1 = _mm_shuffle_ps(v7, v7, 0x55);
     __m128 s2 = _mm_add_ss(s1, v7);
@@ -59,14 +59,14 @@ extern "C" char sub_140ba1790(float a1, __m128* a2, int a3, Struct_140ba1790_a4*
     float v8 = vt;
     if (v8 <= kFloat_0p01_copy3 || v8 >= a1)
         return 0;
-    if (a4->unk08 == (a4->unk0C & 0x3FFFFFFF))
-        hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)a4, 0x40);
-    long long v9 = a4->unk00;
+    if (arr->unk08 == (arr->unk0C & 0x3FFFFFFF))
+        hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)arr, 0x40);
+    long long v9 = arr->unk00;
     __m128 v10 = _mm_xor_ps(_mm_set_ss(v8), kMask_AllS_copy3);
     v10 = _mm_shuffle_ps(v10, v10, 0);
-    int idx = a4->unk08;
-    a4->unk08 = idx + 1;
-    Struct_140ba1790_v11* v11 = (Struct_140ba1790_v11*)(a4->unk00 + ((long long)idx << 6));
+    int idx = arr->unk08;
+    arr->unk08 = idx + 1;
+    Struct_140ba1790_v11* v11 = (Struct_140ba1790_v11*)(arr->unk00 + ((long long)idx << 6));
     __m128 v12 = *(__m128*)(v9 + v6);
     *(__m128*)v11 = v12;
     (*(__m128*)&v11->unk10) = *(__m128*)&((Struct_140ba1790_v9*)((char*)v9 + v6))->unk10[0];

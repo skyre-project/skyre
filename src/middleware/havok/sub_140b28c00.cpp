@@ -164,10 +164,10 @@ extern "C" unsigned int hkMapBase_getSizeInBytesFor(int n);  // 140aa6930
 extern "C" void* hkMapBase_unsigned_long_long_unsigned_long_long_ctor(void* p1, void* buf, unsigned int size);  // 140aa64c0
 extern "C" void hkMapBase_dtor(void* p1);  // 140aa6510
 extern "C" void hkMapBase_clearAndDeallocate_a66b0(unsigned long long* arr, Alloc140aa66b0* alloc);
-extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* p2, unsigned long long key, unsigned long long val);  // 140aa6a60
+extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* alloc, unsigned long long key, unsigned long long val);  // 140aa6a60
 extern "C" int hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(Map* m, unsigned long long key, unsigned long long defVal);  // 140aa6960
 extern "C" void hkAlgorithm_quickSortRecursive_int(int* arr, int lo, int hi, unsigned char tag);  // 140b29180
-extern "C" void* hkbGeneratorOutputUtils_overlaySparseTrack(short** a1, __m128i* a2);  // 140aec290
+extern "C" void* hkbGeneratorOutputUtils_overlaySparseTrack(short** trackIn, __m128i* trackInOut);  // 140aec290
 
 extern "C" void sub_140b28c00(hkbKeyframeBonesModifier* mod /* name src: FO4_PDB */, char** inOut /* name src: FO4_PDB */) {
     intptr_t idx = 0;

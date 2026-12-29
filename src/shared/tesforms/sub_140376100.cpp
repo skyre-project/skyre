@@ -40,8 +40,8 @@ extern "C" void BSReadWriteLock_LockForRead(unsigned* lock);  // 140ce3250
 extern "C" void BSReadWriteLock_UnlockForRead(void* p);  // 140ce3510
 extern "C" char* NiBinaryStream_ctor(char* a);  // 140eae130
 extern "C" void NiBinaryStream_dtor_ae160(void** a);  // 140eae160
-extern "C" unsigned int NiBinaryStream_PutS(void* a1, char* a2);  // 140eae250
-extern "C" unsigned* BSSystemFile_ctor_bfd70(unsigned* self, void* a2, void* a3, void* a4, bool a5, void* a6);  // 140ebfd70
+extern "C" unsigned int NiBinaryStream_PutS(void* self, char* pBuffer);  // 140eae250
+extern "C" unsigned* BSSystemFile_ctor_bfd70(unsigned* self, void* a2, void* a3, void* a4, bool flag, void* a6);  // 140ebfd70
 extern "C" void BSSystemFile_dtor(void* self);  // 140ebfdc0
 extern "C" int BSSystemFile_DoWrite(int* f, const void* buf, unsigned long n, unsigned long long* written);  // 140ec0600
 

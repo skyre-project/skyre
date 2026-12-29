@@ -36,14 +36,14 @@ struct Scope {
 };
 }
 
-extern "C" void* sub_141465410(Struct_141465410_a1* self /* src: GUESS (medium) */, void* a2) {
+extern "C" void* sub_141465410(Struct_141465410_a1* self /* src: GUESS (medium) */, void* text /* src: GUESS (medium) */) {
     self->unk00 = 0;
     self->unk08 = 0;
     self->unk10 = 0;
     self->unk18 = 0;
     self->unk20 = 0;
     self->unk08 = self->unk00;
-    FixedString_Append_63de0(self, a2);
+    FixedString_Append_63de0(self, text);
     const char* g = "258EAFA5-E914-47DA-95CA-C5AB0DC85B11";
     unsigned long long h = bnet_StringLength(g);
     FixedString_Append_63e90(self, g, h);

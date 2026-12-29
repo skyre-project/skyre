@@ -16,7 +16,7 @@ struct Variant {
     uint64_t value;
 };
 
-extern "C" SkyrimScript___A0xbdd43bcc__AddRemoveConstraintFunctor* SkyrimScript_AddRemoveConstraintFunctor_delete(void* a1, char a2);  // 140a28d50
+extern "C" SkyrimScript___A0xbdd43bcc__AddRemoveConstraintFunctor* SkyrimScript_AddRemoveConstraintFunctor_delete(void* self, char a2);  // 140a28d50
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
 extern "C" long long BSFixedString_length(void* self);  // 140eb1380

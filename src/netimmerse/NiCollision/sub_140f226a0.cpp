@@ -26,7 +26,7 @@ static_assert(sizeof(Struct_140f226a0_paramsA) == 0x20, "Struct_140f226a0_params
 extern "C" void NiCollisionData_CreateWorldVertices(void* self);  // 140f23900
 extern "C" void NiCollisionData_UpdateWorldVertices(void* self);  // 140f23910
 extern "C" void NiCollisionData_CreateOBB(NiCollisionData*, unsigned int);  // 140f23fd0
-extern "C" long long NiCollisionData_TestOBBCollisions(void* a1, float a2, void* a3, void* a4, void* a5, int a6, int a7);  // 140f24010
+extern "C" long long NiCollisionData_TestOBBCollisions(void* self, float deltaTime, void* pkTestData, void* a4, void* a5, int iMaxDepth, int iTestMaxDepth);  // 140f24010
 
 extern "C" __int64 sub_140f226a0(float scale /* src: GUESS (low) */, Struct_140f226a0_left* left /* src: GUESS (medium) */, Struct_140f226a0_left* right /* src: GUESS (medium) */, Struct_140f226a0_paramsA* paramsA /* src: GUESS (medium) */, Struct_140f226a0_paramsA* paramsB /* src: GUESS (medium) */) {
     CollisionBvhNode* leftChild = (CollisionBvhNode*)left->unk40;  // src: GUESS (medium)

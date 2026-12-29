@@ -7,7 +7,7 @@
 #include "global_names.h"  // global names
 extern "C" int BSCRC32_GenerateCRC_e2240(void* out, const char* s, int mode);  // 140ce2240
 extern "C" char DAT_1418dda70[];
-extern "C" bool TESWorldSpace_GetMaxHeightAtPoint_123c0(void* a1, void* a2, float a3, void* a4);  // 1403123c0
+extern "C" bool TESWorldSpace_GetMaxHeightAtPoint_123c0(void* self, void* center, float radius, void* outMaxZ);  // 1403123c0
 extern "C" char DAT_1418dda28[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 struct Opaque_1404e3890_v4;

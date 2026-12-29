@@ -72,11 +72,11 @@ extern "C" void hkGeometryProcessing_PoolAllocator_dtor_f9b40(void* p);  // 1410
 extern "C" void hkgpAbstractMeshDefinitions_List_reset_00b30(void* p);  // 141100b30
 extern "C" void hkGeometryProcessing_PoolAllocator_dtor_f9bb0(void* p);  // 1410f9bb0
 extern "C" char DAT_141a99168[];
-extern "C" long long hkgpAbstractMeshDefinitions_List_reset_57fb0(void* a1);  // 141157fb0
+extern "C" long long hkgpAbstractMeshDefinitions_List_reset_57fb0(void* self);  // 141157fb0
 extern "C" void hkGeometryProcessing_PoolAllocator_dtor_50ab0(void*);  // 141150ab0
 extern "C" void hkgpAbstractMeshDefinitions_List_reset_580d0(void*);  // 1411580d0
 extern "C" void hkGeometryProcessing_PoolAllocator_dtor_50b90(void*);  // 141150b90
-extern "C" long long hkgpAbstractMeshDefinitions_List_reset_58040(void* a1);  // 141158040
+extern "C" long long hkgpAbstractMeshDefinitions_List_reset_58040(void* self);  // 141158040
 extern "C" void hkGeometryProcessing_PoolAllocator_dtor_50b20(void*);  // 141150b20
 extern "C" void hkgpAbstractMeshDefinitions_List_reset_58160(void*);  // 141158160
 extern "C" void hkGeometryProcessing_PoolAllocator_dtor_50c00(void*);  // 141150c00

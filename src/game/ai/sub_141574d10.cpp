@@ -32,7 +32,7 @@ void ConstructInPlace_141574d10(Struct_141574d10_p* entry, unsigned count) {
 
 extern "C" bool BSTArrayHeapAllocator_Allocate(void* arr, unsigned int want, int elemSize);  // 140ce0cd0
 extern "C" bool BSTArrayHeapAllocator_Reallocate(void* arr, unsigned int want, unsigned int front, unsigned int gap, unsigned int tail, unsigned int elemSz);  // 140ce0d50
-extern "C" void sub_141574cb0(void* a1, unsigned int n, unsigned int m);
+extern "C" void sub_141574cb0(void* base, unsigned int n, unsigned int m);
 
 // body: MUDCRAB (unmapped/support/FreeFunction_822fa0.cpp)
 extern "C" bool sub_141574d10(clib::BSTArray<void>* arr /* src: GUESS (high) */, unsigned count /* src: GUESS (high) */) noexcept {

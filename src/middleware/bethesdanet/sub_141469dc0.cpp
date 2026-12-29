@@ -11,7 +11,7 @@ struct Struct_141469dc0_self {
 static_assert(sizeof(Struct_141469dc0_self) == 0x10, "Struct_141469dc0_self layout");
 }
 
-extern "C" void* bnet_std_Functional_ctor_5de00(void* out, void* src, void* a3, unsigned long long a4);  // 14145de00
+extern "C" void* bnet_std_Functional_ctor_5de00(void* out, void* src, void* buffer, unsigned long long room);  // 14145de00
 
 namespace {
 struct Pair {
@@ -28,9 +28,9 @@ struct Guard {
 }
 
 // sub_141469dc0: move-out a 16-byte pair from sub_14145de00 result, zero source, run guard cleanup
-extern "C" void* sub_141469dc0(Struct_141469dc0_self* self, void* out, void* a3, unsigned long long a4) {
+extern "C" void* sub_141469dc0(Struct_141469dc0_self* self, void* out, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     Guard g;
-    Pair* v5 = (Pair*)bnet_std_Functional_ctor_5de00(&g, &self->unk08, a3, a4);
+    Pair* v5 = (Pair*)bnet_std_Functional_ctor_5de00(&g, &self->unk08, buffer, room);
     Pair* o = (Pair*)out;
     o->a = v5->a;
     o->b = v5->b;

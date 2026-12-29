@@ -3,9 +3,9 @@
 // sub_14142aa50: double accessor; loads **a1, calls sub_1413e66e0 with &out, returns out (0.0 default).
 extern "C" void bnet_JsonNode_ReadFloat(void*, void*, double*);  // 1413e66e0
 
-extern "C" double sub_14142aa50(void** a1, void* a2) {
+extern "C" double sub_14142aa50(void** a1, void* str /* src: GUESS (medium) */) {
     void** nodePtr = (void**)*a1;
     double result = 0.0;
-    bnet_JsonNode_ReadFloat(*nodePtr, a2, &result);
+    bnet_JsonNode_ReadFloat(*nodePtr, str, &result);
     return result;
 }

@@ -11,14 +11,14 @@ extern "C" void sub_141456840(char* a, char* b);
 extern "C" void* (*DAT_143356368)(long long);
 extern "C" void (*DAT_143356370)(void*);
 
-extern "C" long long sub_141456130(long long* a1, long long a2) {
+extern "C" long long sub_141456130(long long* a1, long long capacity /* src: GUESS (low) */) {
     long long usedCount = (a1[1] - a1[0]) / 0x298;
-    long long byteCount = 0x298 * a2;
+    long long byteCount = 0x298 * capacity;
     char* newBuffer = (char*)g_bnet_ModDetails_dtor_pItem(byteCount);
     char* newBegin = newBuffer;
     char* v11 = newBuffer;
     try {
-        std_Uninitialized_move_52100((void*)a1[0], (void*)a1[1], newBuffer, a2);
+        std_Uninitialized_move_52100((void*)a1[0], (void*)a1[1], newBuffer, capacity);
     } catch (...) {
         char* oldAllocator = ReturnArgument_55a80((char*)a1);
         sub_141456840(oldAllocator, v11);

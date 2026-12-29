@@ -3,7 +3,7 @@
 
 extern "C" void* GASPrototype_GASArrayObject_GASEnvironment_delete(void* a1 /* src: GUESS (high) */, unsigned char a2 /* src: GUESS (high) */);  // 140d6b220
 
-extern "C" void* sub_140d6b1d8(void* a1 /* src: GUESS (high) */, unsigned char a2 /* src: GUESS (high) */) {
-    // Step back 0x98 bytes to the enclosing object before forwarding; a2 and the result pass through unchanged.
-    return GASPrototype_GASArrayObject_GASEnvironment_delete((char*)a1 - 0x98, a2);
+extern "C" void* sub_140d6b1d8(void* a1 /* src: GUESS (high) */, unsigned char flags /* src: GUESS (high) */) {
+    // Step back 0x98 bytes to the enclosing object before forwarding; flags and the result pass through unchanged.
+    return GASPrototype_GASArrayObject_GASEnvironment_delete((char*)a1 - 0x98, flags);
 }

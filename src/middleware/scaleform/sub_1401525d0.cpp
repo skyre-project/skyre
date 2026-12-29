@@ -4,9 +4,9 @@
 #include "global_names.h"  // global names
 extern "C" char DAT_1417e32a0[];
 extern "C" void operator_delete_sized();  // 1415a743c
-extern "C" void* sub_1401525d0(GetCostliestEffectFunctor* self, char a2) {
+extern "C" void* sub_1401525d0(GetCostliestEffectFunctor* self, char flags /* src: GUESS (medium) */) {
     *(void**)self = MagicItemTraversalFunctor_vftable;
-    if ((a2 & 1) != 0)
+    if ((flags & 1) != 0)
         ((void (*)(void*, int))operator_delete_sized)(self, 0x28);
     return self;
 }

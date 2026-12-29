@@ -23,7 +23,7 @@ extern "C" void BSScript_Variable_Assign(void* dst, void* src);  // 141491b00
 extern "C" unsigned int BSScript_Stack_GetPageForFrame(void* self, const void* frame);  // 14149e7f0
 extern "C" long long BSScript_Stack_GetStackFrameVariable(BSScript__Stack* self, void* a, void* b, unsigned int idx);  // 14149e860
 extern "C" void* BSScript_GetNoneVariable(void);  // 1409f1e30
-extern "C" long long BSScript_TypeTraits_TESFaction_ExtractFromVariable(unsigned* a1);  // 140a365d0
+extern "C" long long BSScript_TypeTraits_TESFaction_ExtractFromVariable(unsigned* var);  // 140a365d0
 namespace {
 __forceinline void Variant::InitFrom(unsigned long long* src) {
     BSScript_Variable_Assign(&type, src);

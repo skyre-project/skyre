@@ -33,7 +33,7 @@ struct Struct_1404354b0_ref {
 static_assert(sizeof(Struct_1404354b0_ref) == 0x8, "Struct_1404354b0_ref layout");
 }
 struct X;
-extern "C" unsigned int sub_140427f00(void* Source, void* a2, void* a3);
+extern "C" unsigned int sub_140427f00(void* Source, void* outRef, void* a3);
 extern "C" void BSFaceGenDB_TRI_TriData_dtor(void* self);  // 1404282c0
 extern "C" bool BSFaceGenMorphDataHead_ApplyDynamicMorph(void* a, void* b, void* c, float d, char e);  // 1404384a0
 extern "C" long long BSFixedString_length(void* self);  // 140eb1380

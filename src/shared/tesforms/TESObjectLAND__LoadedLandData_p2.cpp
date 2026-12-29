@@ -12,7 +12,7 @@
 struct MemoryManager;
 struct Mopp;
 struct RefObj;
-extern "C" long long NiPointerRelease_b5fc0(void* a1);
+extern "C" long long NiPointerRelease_b5fc0(void* smartPtr);
 extern "C" void hkpMoppCode_dtor_b6050(void* s);
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);
 extern "C" void operator_delete_sized(__int64 aw1);

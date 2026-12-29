@@ -8,11 +8,11 @@
 extern "C" void bnet_Logger_Log_bnet_BdkMemoryLogT(void* a, const char* fmt, ...);
 extern "C" void bnet_ReportLog_bdk_memory(void* a, const char* fmt, ...);
 extern "C" void FixedString_resize_68070(void* p, unsigned long long n);
-extern "C" bool bnet_Logger_GoesToReport(int a1, int a2);
+extern "C" bool bnet_Logger_GoesToReport(int level, int a2);
 extern "C" unsigned int bnet_Logger_GetCategoryLevel(void* a);
-extern "C" bool bnet_Logger_IsMuted(int a1, int a2);
+extern "C" bool bnet_Logger_IsMuted(int a1, int level);
 extern "C" bool bnet_Logger_IsStarted();
-extern "C" void FixedString_WarnUnless_d0030(const void* a1, bool a2, const char* a3);
+extern "C" void FixedString_WarnUnless_d0030(const void* a1, bool condition, const char* message);
 extern "C" int crt_memcpy_s_d0a10(void* dst, unsigned long long dstSize, const void* src, unsigned long long count);
 extern "C" int DAT_1420d5024;
 namespace {
@@ -106,8 +106,8 @@ struct FixedStr {
 }
 // Opaque_1413f9a70_a2: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1413f9a70_a2;
-extern "C" void FixedString_WarnUnless_71c50(void* a1, bool a2, const char* a3);
-extern "C" int crt_memcpy_s_06000(void* a1, unsigned long long a2, const void* a3, unsigned long long a4);
+extern "C" void FixedString_WarnUnless_71c50(void* a1, bool condition, const char* message);
+extern "C" int crt_memcpy_s_06000(void* to, unsigned long long room, const void* from, unsigned long long size);
 extern "C" void dtor_1413f9a70(void* p);
 namespace {
 
@@ -192,7 +192,7 @@ struct FixedString_1413f9a70 : FixedStringBase {
 };
 
 }
-extern "C" void FixedString_Append_70cc0(void* a1, const char* a2, unsigned long long a3);
+extern "C" void FixedString_Append_70cc0(void* self, const char* text, unsigned long long length);
 extern "C" void dtor_14142e4f0_a(void*) noexcept;
 extern "C" void dtor_14142e4f0_b(void*) noexcept;
 namespace {

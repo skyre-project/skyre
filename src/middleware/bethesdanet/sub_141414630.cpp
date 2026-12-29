@@ -26,7 +26,7 @@ extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
 }  // namespace
-extern "C" void* sub_141414630(char* a1) {
+extern "C" void* sub_141414630(char* self /* src: GUESS (medium) */) {
     unsigned long long v9[1016];
     void* b = bnet_Request_BuildAgentText((WOut*)v9);
     Hdr v5;
@@ -37,7 +37,7 @@ extern "C" void* sub_141414630(char* a1) {
     v5.v8 = 0;
     unsigned long long n = wcslen16(L"X-BNET-Agent");
     FixedStringW_48_Append((long long*)&v5, (const unsigned short*)L"X-BNET-Agent", n);
-    bnet_Request_AddHeader_49860(a1, &v5, b);
+    bnet_Request_AddHeader_49860(self, &v5, b);
     void* result = g_bnet_ModDetails_dtor_ptr;
     if (v5.lo) {
         if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr) {

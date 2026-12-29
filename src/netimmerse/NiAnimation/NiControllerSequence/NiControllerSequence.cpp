@@ -209,10 +209,10 @@ extern "C" void NiCloningProcess_AddCloneMapping(NiObject* original, NiObject* c
 extern "C" NiObject* NiObject_CreateSharedClone(NiObject* original, NiCloningProcess* cloning);  // 140edc970
 extern "C" char* sub_140f5af70(char* a);
 extern "C" char* NiControllerSequence_InterpArrayItem_ctor(char* a);  // 140f5af80
-extern "C" long long NiPointerReleaseRef(volatile long** a1);  // 140f5afa0
-extern "C" long long NiControllerSequence_IDTag_dtor(char* a1);  // 140f5b0e0
-extern "C" void NiControllerSequence_ReleaseMembers(void** a1);  // 140f5b120
-extern "C" char** NiControllerSequence_IDTag_ctor(char** a1);  // 140f5b430
+extern "C" long long NiPointerReleaseRef(volatile long** objPtr);  // 140f5afa0
+extern "C" long long NiControllerSequence_IDTag_dtor(char* self);  // 140f5b0e0
+extern "C" void NiControllerSequence_ReleaseMembers(void** members);  // 140f5b120
+extern "C" char** NiControllerSequence_IDTag_ctor(char** self);  // 140f5b430
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
 namespace {
 
@@ -319,7 +319,7 @@ __forceinline Elem20* AllocElem20Array(uint32_t count) {
 }
 extern "C" void NiObject_LoadBinary();  // 140edc790
 extern "C" void NiStream_ReadLinkID(char* self) noexcept;  // 140ee50f0
-extern "C" NiObject* NiStream_ResolveLinkID(NiStream* a1);  // 140ee5310
+extern "C" NiObject* NiStream_ResolveLinkID(NiStream* self);  // 140ee5310
 namespace {
 
 struct RefObj_140f544d0 {
@@ -393,7 +393,7 @@ struct RefObj_140f549f0 {
     volatile long refCount;
 };
 }
-extern "C" long long NiObject_RegisterStreamables(NiObject* a1, NiStream* a2);  // 140edc7b0
+extern "C" long long NiObject_RegisterStreamables(NiObject* self, NiStream* stream);  // 140edc7b0
 extern "C" void NiObject_SaveBinary();  // 140edc7d0
 namespace {
 struct StreamReader {
@@ -425,7 +425,7 @@ extern "C" char NiControllerSequence_VerifyDependencies(NiControllerSequence*, N
 extern "C" void NiControllerSequence_SetState(NiControllerSequence*, unsigned long long);  // 140f5b6e0
 extern "C" char NiControllerManager_StopTransSourceSequence(NiControllerManager* manager /* src: GUESS (medium) */, float step /* src: GUESS (medium) */);  // 140f52940
 extern "C" void NiObject_PostLinkObject();  // 140edcb50
-extern "C" void NiControllerSequence_IDTag_HandleDeprecatedExtraData(__int64* a1, __int64 a2);  // 140f57100
+extern "C" void NiControllerSequence_IDTag_HandleDeprecatedExtraData(__int64* self, __int64 stringTable);  // 140f57100
 extern "C" void NiObject_ctor(NiObject*);  // 140edcbc0
 extern "C" char vtbl_141a525c8[];
 extern "C" char DAT_14331ddb8[];

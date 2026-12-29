@@ -30,8 +30,8 @@ extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(void* out, uns
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(void* pp);  // 140cddfd0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" NiObject* NiObject_ctor(NiObject* self);  // 140edcbc0
-extern "C" void NiFloatData_ReplaceAnim(NiFloatData* a1, void* a2, int a3, int a4);  // 140f60d00
-extern "C" NiFloatInterpolator* NiFloatInterpolator_ctor_615f0(NiFloatInterpolator* a1, NiFloatData* a2);  // 140f615f0
+extern "C" void NiFloatData_ReplaceAnim(NiFloatData* self, void* pkKeys, int uiNumKeys, int eType);  // 140f60d00
+extern "C" NiFloatInterpolator* NiFloatInterpolator_ctor_615f0(NiFloatInterpolator* self, NiFloatData* pkFloatData);  // 140f615f0
 
 extern "C" void* vtbl_14181fa18[];
 extern "C" unsigned int DAT_1431a5800;

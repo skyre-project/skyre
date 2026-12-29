@@ -15,24 +15,25 @@ struct Guard {
 };
 }
 
-extern "C" unsigned char sub_140ceee40(ControlMap* self, Opaque_140ceee40_a2* a2, unsigned a3, int a4) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" unsigned char sub_140ceee40(ControlMap* self, Opaque_140ceee40_a2* eventID /* src: GUESS (medium) */, unsigned device /* src: GUESS (medium) */, int size /* src: GUESS (low) */) {
     Guard g;
     g.p = 0;
-    int v10 = 0xff;
+    int newKey = 0xff;
     int v6 = 0;
     unsigned char result;
-    if (a3 <= 1) {
-        v6 = (a3 == 0);
-        result = ControlMap_DoRemapButton(self, a2, a3, a4, &g, &v10);
+    if (device <= 1) {
+        v6 = (device == 0);
+        result = ControlMap_DoRemapButton(self, eventID, device, size, &g, &newKey);
         if (result) {
-            ControlMap_DoRemapButton(self, a2, v6, 0xFF, &g, &v10);
+            ControlMap_DoRemapButton(self, eventID, v6, 0xFF, &g, &newKey);
             if ((int)BSFixedString_length((char* const*)&g.p)) {
-                if (v10 != 0xFF)
-                    ControlMap_DoRemapButton(self, &g, v6, v10, &g, &v10);
+                if (newKey != 0xFF)
+                    ControlMap_DoRemapButton(self, &g, v6, newKey, &g, &newKey);
             }
         }
     } else {
-        result = ControlMap_DoRemapButton(self, a2, a3, a4, &g, &v10);
+        result = ControlMap_DoRemapButton(self, eventID, device, size, &g, &newKey);
     }
     return result;
 }

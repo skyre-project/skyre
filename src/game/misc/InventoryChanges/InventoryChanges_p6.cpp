@@ -53,9 +53,9 @@ extern "C" bool BaseExtraList_HasExtra(char* self, unsigned idx);  // 1401573e0
 extern "C" void* ExtraDataList_ctor(char* self);  // 140157420
 extern "C" bool ExtraDataList_IsInventoryStackable(char* list, bool allowWorn);  // 14015f0b0
 extern "C" void ExtraDataList_SetCount(char* self, unsigned short v);  // 140160760
-extern "C" void* ExtraDataList_SetOriginalReferenceExtra(char* a1, int* a2);  // 140164150
+extern "C" void* ExtraDataList_SetOriginalReferenceExtra(char* self, int* ahRef);  // 140164150
 extern "C" void ExtraDataList_RemoveOriginalReferenceExtra(char* self);  // 140164230
-extern "C" unsigned int* ExtraDataList_GetOriginalReference(long long a1, unsigned int* a2);  // 1401642a0
+extern "C" unsigned int* ExtraDataList_GetOriginalReference(long long self, unsigned int* out);  // 1401642a0
 extern "C" bool ExtraDataList_IsWorn(BaseExtraList* self, char a, char b);  // 140164630
 extern "C" unsigned char ExtraDataList_HasLeveledItem(BaseExtraList* self);  // 140164840
 extern "C" unsigned int ExtraDataList_GetCount_648f0(void* self);  // 1401648f0
@@ -70,7 +70,7 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memory
 extern "C" void BSReadWriteLock_LockForRead(unsigned* lock);  // 140ce3250
 extern "C" void BSReadWriteLock_UnlockForRead(void* p);  // 140ce3510
 extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c
-extern "C" void* RTDynamicCast_a97da(void* a1, long a2, void* a3, void* a4, int a5);  // 1415a97da
+extern "C" void* RTDynamicCast_a97da(void* inptr, long vfDelta, void* srcType, void* targetType, int isReference);  // 1415a97da
 // 1415a97da
 namespace {
 
@@ -182,7 +182,7 @@ struct TESForm;
 extern "C" void ExtraDataList_CompareList(void* dst, void* src);  // 140159ec0
 extern "C" void ExtraDataList_SetHealth(ExtraDataList* self, float h);  // 140160630
 extern "C" InventoryEntryData* InventoryEntryData_ctor(InventoryEntryData* self, TESForm* a, unsigned int b);  // 140227ef0
-extern "C" void ItemChange_AddExtraDataHead(void* p1, void* p2, bool p3);  // 140228290
+extern "C" void ItemChange_AddExtraDataHead(void* self, void* newNode, bool mergeExisting);  // 140228290
 // 140cde250
 namespace {
 

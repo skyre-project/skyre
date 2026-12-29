@@ -29,9 +29,9 @@ extern "C" char DAT_141af1c28[];
 extern "C" char DAT_141af1c58[];
 extern "C" char DAT_141af1c98[];
 
-extern "C" long long std_shared_ptr_ctor_45440(long long* a1, long long a2);  // 141345440
-extern "C" void bnet_Client_AddEvent(char* a1, int a2, void* a3, void* a4);  // 1413486a0
-extern "C" int crt_memcpy_s_49690(void* a1, size_t a2, const void* a3, size_t a4);  // 141349690
+extern "C" long long std_shared_ptr_ctor_45440(long long* self, long long object);  // 141345440
+extern "C" void bnet_Client_AddEvent(char* self, int unk00, void* error, void* text);  // 1413486a0
+extern "C" int crt_memcpy_s_49690(void* to, size_t room, const void* from, size_t size);  // 141349690
 
 namespace {
 struct RefBlock {
@@ -58,10 +58,10 @@ struct SharedPtr {
 };
 }  // namespace
 
-extern "C" void** sub_141347cd0(Struct_141347cd0_a1* a1, void** a2) {
+extern "C" void** sub_141347cd0(Struct_141347cd0_a1* owner /* src: GUESS (low) */, void** a2) {
     HMODULE lib = LoadLibraryA(str_secur32Dll);
     if (!lib) {
-        bnet_Client_AddEvent((char*)a1, 1, (void*)0x200000000000EULL, str_SystemSecurityDllNotFound);
+        bnet_Client_AddEvent((char*)owner, 1, (void*)0x200000000000EULL, str_SystemSecurityDllNotFound);
         a2[0] = nullptr;
         a2[1] = nullptr;
         return a2;
@@ -78,9 +78,9 @@ extern "C" void** sub_141347cd0(Struct_141347cd0_a1* a1, void** a2) {
     if (proc) {
         void* table = ((void* (*)())proc)();
         if (table) {
-            crt_memcpy_s_49690(&a1->unkB690, 0x100, table, 0x100);
-            if (a1->unkB6A8 && a1->unkB6C0 &&
-                a1->unkB758 && a1->unkB760) {
+            crt_memcpy_s_49690(&owner->unkB690, 0x100, table, 0x100);
+            if (owner->unkB6A8 && owner->unkB6C0 &&
+                owner->unkB758 && owner->unkB760) {
                 a2[0] = sp.ptr;
                 a2[1] = sp.rep;
                 return a2;
@@ -92,7 +92,7 @@ extern "C" void** sub_141347cd0(Struct_141347cd0_a1* a1, void** a2) {
     } else {
         errMsg = str_InitSecurityInterfaceNotFoundInSecurity;
     }
-    bnet_Client_AddEvent((char*)a1, 1, (void*)0x200000000000EULL, errMsg);
+    bnet_Client_AddEvent((char*)owner, 1, (void*)0x200000000000EULL, errMsg);
     a2[0] = nullptr;
     a2[1] = nullptr;
     return a2;

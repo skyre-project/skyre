@@ -3,7 +3,7 @@
 #include <windows.h>
 #include <stdint.h>
 
-extern "C" void** bnet_std_Functional_ctor_32ef0(void** a1, __int64 a2, void** a3, unsigned long long a4);  // 141332ef0
+extern "C" void** bnet_std_Functional_ctor_32ef0(void** self, __int64 a2, void** buffer, unsigned long long room);  // 141332ef0
 
 namespace {
 struct CbGuard {
@@ -16,11 +16,11 @@ struct CbGuard {
 };
 }
 
-extern "C" void** sub_141339bd0(void* unusedArg /* src: GUESS (low) */, void** a2, void** a3, unsigned long long a4) {
+extern "C" void** sub_141339bd0(void* unusedArg /* src: GUESS (low) */, void** a2, void** buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     void** dst = a2;
     CbGuard g;
     void** v9 = a2;
-    void** r = bnet_std_Functional_ctor_32ef0((void**)&g, (__int64)&v9, a3, a4);
+    void** r = bnet_std_Functional_ctor_32ef0((void**)&g, (__int64)&v9, buffer, room);
     dst[0] = r[0];
     dst[1] = r[1];
     r[0] = 0;

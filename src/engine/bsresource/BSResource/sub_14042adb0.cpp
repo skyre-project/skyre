@@ -4,7 +4,7 @@
 #include <intrin.h>
 #include <stdint.h>
 
-extern "C" long long BSResource_EntryDB_Clear_2a780(void* a1);  // 14042a780
+extern "C" long long BSResource_EntryDB_Clear_2a780(void* self);  // 14042a780
 extern "C" void BSResource_EntryDB_BSFaceGenDB_TRI_DBTraits_FreeLoadRequest(void* base, unsigned long long item);  // 14042c8e0
 extern "C" void BSResource_DAP_Deallocate(void* p);  // 140ecf9a0
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c

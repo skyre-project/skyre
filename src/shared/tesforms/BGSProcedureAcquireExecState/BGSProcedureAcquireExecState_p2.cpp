@@ -63,7 +63,7 @@ extern "C" void BGSPackageDataPointerTemplate_dtor_54360(void* self);  // 140454
 extern "C" char vtbl_1417f8c68[];
 extern "C" char vtbl_1417e1408[];
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
-extern "C" void PackageTarget_SetTargType(void* a1, unsigned a2);  // 1404a5bd0
+extern "C" void PackageTarget_SetTargType(void* self, unsigned typeTag);  // 1404a5bd0
 extern "C" void PackageTarget_SetTargReferenceHandle(void* a, void* b);  // 1404a5c90
 extern "C" char* ExtraDataList_GetFactionChangesExtra(char* a);  // 140171100
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
@@ -71,7 +71,7 @@ extern "C" char BSTArrayBase_InitialReserve(void* arr, void* functor, unsigned n
 extern "C" void BSTArrayBase_dtor_e0ca0(void* a);  // 140ce0ca0
 extern "C" void FactionUtil_IntegrateFactionArrays(void* dst, void* src, void* extra);  // 1401dc190
 extern "C" void FactionUtil_CopyFactionArray(void* dst, void* src);  // 1401dc3e0
-extern "C" unsigned TESReactionForm_GetFactionCombatRelation(char* a1, void* a2);  // 1401f0370
+extern "C" unsigned TESReactionForm_GetFactionCombatRelation(char* self, void* key);  // 1401f0370
 extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(void* rec);  // 140ce2900
 namespace {
 struct SmallArr {  // BSTSmallArray<void*, 128>: caps at +0, inline storage / data ptr at +8, size after

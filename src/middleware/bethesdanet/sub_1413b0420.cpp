@@ -22,7 +22,7 @@ struct PairRef {
 };
 }
 
-extern "C" long long sub_1413b0420(long long* a1, long long* a2, long long a3) {
+extern "C" long long sub_1413b0420(long long* a1, long long* a2, long long callback /* src: GUESS (medium) */) {
     void* obj = g_bnet_ModDetails_dtor_pItem(0x23048);
     PairRef pairRef;
     pairRef.lo = 0;
@@ -36,5 +36,5 @@ extern "C" long long sub_1413b0420(long long* a1, long long* a2, long long a3) {
     long long v10 = *a2;
     pairRef.hi = (long long)v7;
     pairRef.lo = v9;
-    return bnet_Session_AnonymousAuthRequest_ctor(obj, &pairRef, v10, a3);
+    return bnet_Session_AnonymousAuthRequest_ctor(obj, &pairRef, v10, callback);
 }

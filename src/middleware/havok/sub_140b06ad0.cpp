@@ -29,11 +29,11 @@ struct Struct_140b06ad0_rdx {
 };
 static_assert(sizeof(Struct_140b06ad0_rdx) == 0x48, "Struct_140b06ad0_rdx layout");
 }
-extern "C" long long hkbComputeDirectionModifierUtils_modifyInternal(void* p0, void* p1, void* p2, long long a3, void* a1);  // 140b27250
+extern "C" long long hkbComputeDirectionModifierUtils_modifyInternal(void* up, void* forward, void* right, long long output, void* modifier);  // 140b27250
 
-extern "C" long long sub_140b06ad0(hkbComputeDirectionModifier* a1, void** context /* name src: FO4_PDB */, long long inOut /* name src: FO4_PDB */) {
+extern "C" long long sub_140b06ad0(hkbComputeDirectionModifier* modifier /* src: GUESS (medium) */, void** context /* name src: FO4_PDB */, long long inOut /* name src: FO4_PDB */) {
     Struct_140b06ad0_rax* rax = (Struct_140b06ad0_rax*)*(char**)context;
     Struct_140b06ad0_rdx* rdx = (Struct_140b06ad0_rdx*)rax->unk50;
     Struct_140b06ad0_v* v = (Struct_140b06ad0_v*)rdx->unk40;
-    return hkbComputeDirectionModifierUtils_modifyInternal(&v->unk30, &v->unk40, &v->unk50, inOut, a1);
+    return hkbComputeDirectionModifierUtils_modifyInternal(&v->unk30, &v->unk40, &v->unk50, inOut, modifier);
 }

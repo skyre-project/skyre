@@ -7,7 +7,7 @@
 
 extern "C" void GString_assign_fd1f0(void* self, void* src);  // 140cfd1f0
 extern "C" unsigned long long GStringLH_CopyConstructHelper(void* out, void* src);  // 140cfe4b0
-extern "C" long long GHashSetBase_setRawCapacity_37b00(void* a1, void* a2, unsigned long long a3);  // 140e37b00
+extern "C" long long GHashSetBase_setRawCapacity_37b00(void* entryTable, void* a2, unsigned long long newCount);  // 140e37b00
 
 namespace {
 struct KeyData {

@@ -19,10 +19,10 @@ struct Provider;
 extern "C" void GFxValue_ObjectInterface_ObjectAddRef(void* /*unused*/, void* tag, void* obj);  // 140cf6830
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, void* t, void* p);  // 140cf6890
 extern "C" void BSTArrayBase_Resize_05c70(void* a, void* unused, long long n);  // 140905c70
-extern "C" long long ReleaseGFxValueArray(void* a1, long long a2);  // 140905220
+extern "C" long long ReleaseGFxValueArray(void* entries, long long count);  // 140905220
 extern "C" void* TESObjectREFR_GetBaseFullName(void* a);  // 1402f0b30
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(void* handle, void* out);  // 14018ff80
-extern "C" void ItemList_AddCategories(char* a1, const char* a2, bool a3);  // 1409404e0
+extern "C" void ItemList_AddCategories(char* a1, const char* a2, bool flag);  // 1409404e0
 extern "C" long long FxValue_AssignAndInvokeCall(void* ctx, int* val, Provider* prov);  // 14117a9d0
 extern "C" void* vtbl_14196f3b0;
 extern "C" unsigned int DAT_143230774;
@@ -79,8 +79,8 @@ struct RefGuard {
 };
 
 }
-extern "C" void ItemList_ClearItems(ItemList* a1);  // 140904f70
-extern "C" void GiftValidFunc_call(ItemList* a1, InventoryChanges* a2);  // 140930a00
+extern "C" void ItemList_ClearItems(ItemList* self);  // 140904f70
+extern "C" void GiftValidFunc_call(ItemList* a1, InventoryChanges* changes);  // 140930a00
 namespace {
 struct RefGuard_140930840 {
     char* p;  // src: GUESS (low)

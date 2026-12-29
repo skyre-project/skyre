@@ -82,8 +82,8 @@ static_assert(sizeof(Struct_140e5c5c0_src) == 0x30, "Struct_140e5c5c0_src layout
 }
 
 extern "C" void GString_assign_fd1f0(void* self, void* src);  // 140cfd1f0
-extern "C" void sub_140deb1c0(void* a1, void* a2, long long a3);
-extern "C" void GHashSetBase_Add(void* a1, void* a2, void* a3, unsigned long long a4);  // 140de6c70
+extern "C" void sub_140deb1c0(void* self, void* pheapAddr, long long newCapacity);
+extern "C" void GHashSetBase_Add(void* map, void* a2, void* pair, unsigned long long hash);  // 140de6c70
 
 namespace {
 struct Pair128 {

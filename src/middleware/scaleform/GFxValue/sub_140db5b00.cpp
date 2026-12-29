@@ -42,7 +42,7 @@ struct Struct_140db5b00_v4 {
 static_assert(sizeof(Struct_140db5b00_v4) == 0x10, "Struct_140db5b00_v4 layout");
 }
 extern "C" void GASObject_ForEachChild_GC_GRefCountBaseGC_323_ScanInUseFunctor(long long p1, long long p2);  // 140d10210
-extern "C" void GASFunctionRefBase_ForEachChild_GC_15c20(long long p1, long long p2);  // 140d15c20
+extern "C" void GASFunctionRefBase_ForEachChild_GC_15c20(long long pair, long long ctx);  // 140d15c20
 
 // Walks a node array at this+0xA8, bumps refcounts, and relinks flagged nodes into the list at p2+0x58.
 extern "C" void sub_140db5b00(long long p1, long long p2) {

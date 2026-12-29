@@ -188,8 +188,8 @@ struct HkPtrArray {
     int capFlags;
 };
 }
-extern "C" void* hkpWorld_castRay(void* a1, void* a2, void* a3);  // 140b599e0
-extern "C" void* hkpWorldRayCaster_castRay(char* a1, void* a2, __m128i* a3, char* a4, void* a5, void* a6);  // 140c04b10
+extern "C" void* hkpWorld_castRay(void* a1, void* input, void* collector);  // 140b599e0
+extern "C" void* hkpWorldRayCaster_castRay(char* self, void* broadphase, __m128i* input, char* filter, void* cache, void* collector);  // 140c04b10
 extern "C" void BSReadWriteLock_LockForRead(unsigned* lock);  // 140ce3250
 extern "C" void BSReadWriteLock_UnlockForRead(void* p);  // 140ce3510
 extern "C" void sub_14107f400(void* p);
@@ -352,7 +352,7 @@ static_assert(sizeof(Struct_14104ccb0_form) == 0x20, "Struct_14104ccb0_form layo
 }
 typedef void* VisitFn;
 extern "C" BSXFlags* NiObjectNET_GetTypedExtraData(NiNode* p);  // 140fd2f90
-extern "C" void bhkWorld_DoObjectRec(long long* p1, long long p2, VisitFn cb);  // 14104d720
+extern "C" void bhkWorld_DoObjectRec(long long* node, long long ctx, VisitFn cb);  // 14104d720
 extern "C" void* DAT_1420d16c8;
 namespace {
 // Struct_14104d260_rec: the part of an object this function uses; src: SHAPE (a view, class not known)

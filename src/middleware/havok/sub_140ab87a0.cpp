@@ -40,9 +40,9 @@ struct ArrData;
 extern "C" char DAT_1420bce08[];
 extern "C" unsigned long long hkFreeList_addSpace(void* p);  // 140abbf50
 extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
-extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* p2, unsigned long long key, unsigned long long val);  // 140aa6a60
+extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* alloc, unsigned long long key, unsigned long long val);  // 140aa6a60
 
-extern "C" hkTrackerScanSnapshot__Block* sub_140ab87a0(hkTrackerScanSnapshot* self, long long a2, unsigned long long a3, long long a4, long long a5) {
+extern "C" hkTrackerScanSnapshot__Block* sub_140ab87a0(hkTrackerScanSnapshot* self, long long a2, unsigned long long key /* src: GUESS (medium) */, long long a4, long long a5) {
     Struct_140ab87a0_v5* free;
     free = (Struct_140ab87a0_v5*)self->blockFreeList.free;
     if (free) {
@@ -60,7 +60,7 @@ extern "C" hkTrackerScanSnapshot__Block* sub_140ab87a0(hkTrackerScanSnapshot* se
     if (free) {
         free->unk28 = a5;
         free->unk00 = a2;
-        free->unk08 = a3;
+        free->unk08 = key;
         free->unk10 = a4;
         free->unk18 = -1;
         *(unsigned long long*)&free->unk1C[0] = 0;
@@ -69,6 +69,6 @@ extern "C" hkTrackerScanSnapshot__Block* sub_140ab87a0(hkTrackerScanSnapshot* se
         hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&self->blocks.data, 8);
     ((unsigned long long*)self->blocks.data)[self->blocks.size] = (unsigned long long)free;
     ++self->blocks.size;
-    hkMapBase_insert_a6a60((Map*)&self->blockMap, hkContainerHeapAllocator_s_alloc, a3, (unsigned long long)free);
+    hkMapBase_insert_a6a60((Map*)&self->blockMap, hkContainerHeapAllocator_s_alloc, key, (unsigned long long)free);
     return (hkTrackerScanSnapshot__Block*)free;
 }

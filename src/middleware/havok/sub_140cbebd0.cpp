@@ -18,36 +18,36 @@ extern "C" void hkDataArray_Value_assign_const_char(void* a, char* b);  // 140c5
 
 struct Opaque_140cbebd0_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_140cbebd0_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" __int64 sub_140cbebd0(Opaque_140cbebd0_a1* object /* src: GUESS (low) */, Opaque_140cbebd0_a2* a2, char* a3) {
+extern "C" __int64 sub_140cbebd0(Opaque_140cbebd0_a1* object /* src: GUESS (low) */, Opaque_140cbebd0_a2* a2, char* element /* src: GUESS (medium) */) {
     __int64 result = 0;
     __int64 v12[3];
     __int64 v13;
-    int r = hkDataArray_CallVirtualSlot1(a3) - 1;
+    int r = hkDataArray_CallVirtualSlot1(element) - 1;
     switch (r) {
     case 0:
     case 1: {
-        unsigned itemIndex = hkDataArray_Value_asInt(a3);
+        unsigned itemIndex = hkDataArray_Value_asInt(element);
         sub_140c5aec0(a2, (char*)(uintptr_t)itemIndex);
         break;
     }
     case 2: {
-        float f = ((float (*)(char*))hkDataArray_Value_asReal)(a3);
-        hkDataArray_Value_assign_5af00(a2, f);  // retail xmm1 = the float read from a3
+        float f = ((float (*)(char*))hkDataArray_Value_asReal)(element);
+        hkDataArray_Value_assign_5af00(a2, f);  // retail xmm1 = the float read from element
         break;
     }
     case 3:
     case 4:
     case 5:
     case 6: {
-        int v = hkDataArray_CallVirtualSlot1(a3);
+        int v = hkDataArray_CallVirtualSlot1(element);
         unsigned ebx = v * 4 - 12;
-        uintptr_t w = hkDataArray_Value_asVec(a3, ebx);
+        uintptr_t w = hkDataArray_Value_asVec(element, ebx);
         hkDataArray_Value_setVec(a2, w, ebx);
         break;
     }
     case 7:
     case 8: {
-        char* sourceItem = hkDataArray_Value_asObject(a3, (char*)v12);
+        char* sourceItem = hkDataArray_Value_asObject(element, (char*)v12);
         char* v10 = hkDataWorldCloner_cloneObject(object, (char*)&v13, sourceItem);
         hkDataArray_Value_assign(a2, v10);
         hkRefPtr_Release((char*)&v13);
@@ -55,7 +55,7 @@ extern "C" __int64 sub_140cbebd0(Opaque_140cbebd0_a1* object /* src: GUESS (low)
         break;
     }
     case 9: {
-        char* itemText = hkDataArray_Value_asString(a3);
+        char* itemText = hkDataArray_Value_asString(element);
         hkDataArray_Value_assign_const_char(a2, itemText);
         break;
     }

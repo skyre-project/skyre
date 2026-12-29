@@ -118,10 +118,10 @@ static __forceinline long long map_lookup_(char* map /* src: GUESS (medium) */, 
     return value;  // src: GUESS (low)
 }
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
-extern "C" void TESForm_LoadData(char* form, TESFile* rec, char* a3, unsigned short a4);  // 1401e37d0
+extern "C" void TESForm_LoadData(char* form, TESFile* rec, char* dst, unsigned short dstMax);  // 1401e37d0
 extern "C" void TESForm_LoadForm(char* a, char* b);  // 1401e6900
-extern "C" void TESIdleManager_AddLoadedIdle(char* a1, char* a2);  // 1403b8480
-extern "C" void TESCondition_Load(void** a1, TESFile* a2);  // 1404a6870
+extern "C" void TESIdleManager_AddLoadedIdle(char* self, char* form);  // 1403b8480
+extern "C" void TESCondition_Load(void** self, TESFile* apFile);  // 1404a6870
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(unsigned long long* out, unsigned long long size, unsigned long long align);  // 140cddf40
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(unsigned long long* pp);  // 140cddfd0
 namespace {
@@ -191,7 +191,7 @@ extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 extern "C" void BSScrapArray_Push_baf10(clib::BSScrapArray<void>* self, s64* value);  // 1403baf10
-extern "C" void TESCondition_IsTrue_a6e20(void* p1, void* p2, void* p3);  // 1404a6e20
+extern "C" void TESCondition_IsTrue_a6e20(void* self, void* p2, void* p3);  // 1404a6e20
 extern "C" void ConditionCheckParams_ctor_a6660(void*, long long, long long, char*);  // 1404a6660
 extern "C" char TESCondition_EvaluateChain(void*, void*, void*);  // 1403ba390
 // Opaque_1403b7650_child: an object the code only passes on; src: SHAPE (class not known)

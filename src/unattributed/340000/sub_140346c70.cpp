@@ -13,7 +13,7 @@ static_assert(sizeof(Struct_140346c70_head) == 0x10, "Struct_140346c70_head layo
 }
 
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-extern "C" long long* sub_140346c70(Struct_140346c70_head* a1, long long (*a2)(long long, long long), long long a3);
+extern "C" long long* sub_140346c70(Struct_140346c70_head* list, long long (*callback)(long long, long long), long long callbackArg);
 
 extern "C" long long* sub_140346c70(Struct_140346c70_head* list /* src: GUESS (medium) */, long long (*callback)(long long, long long) /* src: GUESS (medium) */, s64 callbackArg /* src: GUESS (medium) */) {
     try {

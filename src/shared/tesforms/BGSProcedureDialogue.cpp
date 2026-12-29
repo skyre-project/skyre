@@ -9,10 +9,10 @@
 #include "global_names.h"  // global names
 struct Actor;
 extern "C" long long Actor_GetProcessLevel_af250(Actor* actor);  // 1406af250
-extern "C" void BGSProcedureDialogueExecState_ProcessHigh(void* a1, void* a2);  // 1404620b0
+extern "C" void BGSProcedureDialogueExecState_ProcessHigh(void* self, void* procRef);  // 1404620b0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(void* handle, void* out);  // 14018ff80
 extern "C" void Actor_EndInterruptPackage(Actor* self, char quick);  // 140687080
-extern "C" void BGSProcessContext_SetNodeSucceeded(void* a1);  // 1404965e0
+extern "C" void BGSProcessContext_SetNodeSucceeded(void* self);  // 1404965e0
 namespace {
 // NiPointer to a handle-ref object: BSHandleRefObject at +0x20 (vtable), count in the low 10 bits of +0x28.
 struct RefPtr {

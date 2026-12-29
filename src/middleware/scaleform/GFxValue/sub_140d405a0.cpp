@@ -24,9 +24,9 @@ struct Struct_140d405a0_v2 {
 static_assert(sizeof(Struct_140d405a0_v2) == 0x10, "Struct_140d405a0_v2 layout");
 }
 extern "C" GMemoryHeap* DAT_143275ae0;
-extern "C" void** sub_140d405a0(void** a1, void** a2);
-extern "C" void** sub_140d405a0(void** a1, void** out /* src: GUESS (medium) */) {
-    Struct_140d405a0_v2* object = (Struct_140d405a0_v2*)*a1;
+extern "C" void** sub_140d405a0(void** a1, void** out);
+extern "C" void** sub_140d405a0(void** pointer /* src: GUESS (low) */, void** out /* src: GUESS (medium) */) {
+    Struct_140d405a0_v2* object = (Struct_140d405a0_v2*)*pointer;
     if (object) {
         Struct_140d405a0_v5* unk08 = (Struct_140d405a0_v5*)object->unk08;
         if (unk08) {
@@ -39,7 +39,7 @@ extern "C" void** sub_140d405a0(void** a1, void** out /* src: GUESS (medium) */)
             GMemoryHeap* obj = GMemory_pGlobalHeap;
             obj->vtbl->Free(obj, object);
         }
-        *a1 = 0;
+        *pointer = 0;
         *out = 0;
         return out;
     }

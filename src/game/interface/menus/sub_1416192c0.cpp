@@ -85,8 +85,8 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memory
 extern "C" void UI_bottomBar_Initialize(void* self, MenuPageHost* arg);  // 1415e6c50
 extern "C" UI_Text3* UI_Text3_ctor(UI_Text3* self, void* a2, Str s, void* /*a4*/, const Rect* r);  // 1415e8bd0
 extern "C" char* UI_image_ctor(char* self, void* a2);  // 1415f5e30
-extern "C" void MarketplaceMenu_DispatchStatusMessage(long long a1, int a2, long long a3, int a4);  // 141618110
-extern "C" void LoadOrderArchive_OnContentEvent(char* a1, int a2, void*** a3);  // 1416181d0
+extern "C" void MarketplaceMenu_DispatchStatusMessage(long long a1, int msgType, long long a3, int flag);  // 141618110
+extern "C" void LoadOrderArchive_OnContentEvent(char* self, int a2, void*** a3);  // 1416181d0
 
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;

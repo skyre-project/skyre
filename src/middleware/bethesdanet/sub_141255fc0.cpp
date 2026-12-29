@@ -22,7 +22,7 @@ static_assert(sizeof(Struct_141255fc0_a3) == 0x40, "Struct_141255fc0_a3 layout")
 }
 extern "C" long long sub_1412bf900(void*, void*, void*);
 
-extern "C" long long sub_141255fc0(Struct_141255fc0_a1* self /* src: GUESS (medium) */, void* a2, Struct_141255fc0_a3* object /* src: GUESS (low) */) {
+extern "C" long long sub_141255fc0(Struct_141255fc0_a1* self /* src: GUESS (medium) */, void* searchText /* src: GUESS (medium) */, Struct_141255fc0_a3* object /* src: GUESS (low) */) {
     // (fix 2026-10-27 split-local: retail v11 @rsp+0x28 .. 0x40 bytes incl. v12 @+0x38 as ONE object)
     alignas(16) unsigned char local[0x40];
     long long& copy = *reinterpret_cast<long long*>(local + 0x38);
@@ -36,7 +36,7 @@ extern "C" long long sub_141255fc0(Struct_141255fc0_a1* self /* src: GUESS (medi
                 copy = (*(long long (**)(void*, void*))(*(char**)unk38 + 0))(unk38, local);
                 unkC8 = self->unkC8;
             }
-            result = sub_1412bf900(unkC8, a2, local);
+            result = sub_1412bf900(unkC8, searchText, local);
         }
     }
     void* function = object->unk38;

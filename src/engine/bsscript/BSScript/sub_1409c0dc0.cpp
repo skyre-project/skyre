@@ -35,8 +35,8 @@ struct Variant;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" char vtbl_14198b878[];
-extern "C" void* BSScript_BoundScript_SimpleValue_AsString(char* a1, void* a2);  // 1414976a0: the value as a string
-extern "C" long long BSScript_Variable_FromString(unsigned* a1, void* a2);  // 1414906d0: puts a string into a variable
+extern "C" void* BSScript_BoundScript_SimpleValue_AsString(char* self, void* a2);  // 1414976a0: the value as a string
+extern "C" long long BSScript_Variable_FromString(unsigned* self, void* src);  // 1414906d0: puts a string into a variable
 extern "C" void BSScript_Variable_Assign(u64* dst, u64* src);  // 141491b00
 extern "C" void BSScript_Variable_Cleanup(Variant* v);  // 141491a00
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
@@ -45,9 +45,9 @@ extern "C" void BSScript_BoundScript_SimpleValue_AsObjectHandle(char* a, void* b
 extern "C" void BSScript_BoundScript_SimpleValue_AsInt(char* a, void* b);  // 141497660
 extern "C" void BSScript_BoundScript_SimpleValue_AsFloat(char* a, void* b);  // 141497680
 extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
-extern "C" void BSScript_Object_ReleaseAndFree(BSScript__Object* a1);  // 140385410
+extern "C" void BSScript_Object_ReleaseAndFree(BSScript__Object* self);  // 140385410
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
-extern "C" void BSScript_Variable_FromObject_90830(unsigned* self, long long* param_2);  // 141490830: puts an object into a variable
+extern "C" void BSScript_Variable_FromObject_90830(unsigned* self, long long* srcObj);  // 141490830: puts an object into a variable
 extern "C" void operator_delete_sized(void* p, u64 size);  // 1415a743c
 extern "C" void BSScript_Object_ReleaseHeld(void** pp);  // 140383b70
 extern "C" void BSScript_IForEachScriptObjectFunctor_dtor(void* functor);  // 141496d90

@@ -6,7 +6,7 @@
 struct Opaque_1402590e0_a3;
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
-extern "C" void* sub_1402590e0(Struct_1402589f0* p /* src: GUESS (medium) */, void* (*a2)(void*, void*)/* src: GUESS (medium) */, Opaque_1402590e0_a3* context /* src: GUESS (low) */) {
+extern "C" void* sub_1402590e0(Struct_1402589f0* p /* src: GUESS (medium) */, void* (*destroyFn /* src: GUESS (low) */)(void*, void*)/* src: GUESS (medium) */, Opaque_1402590e0_a3* context /* src: GUESS (low) */) {
     Struct_1402589f0* list = p;  // src: GUESS (medium)
     try {
         Struct_1402589f0* node = list->unk08;  // src: GUESS (medium)
@@ -16,8 +16,8 @@ extern "C" void* sub_1402590e0(Struct_1402589f0* p /* src: GUESS (medium) */, vo
                 lastResult = &node->unk08;
                 node = node->unk08;
                 *(void**)lastResult = 0;
-                if (a2) {
-                    lastResult = a2(list->unk08, context);
+                if (destroyFn) {
+                    lastResult = destroyFn(list->unk08, context);
                 } else {
                     Struct_1402589f0* child = list->unk08;  // src: GUESS (medium)
                     if (child) {

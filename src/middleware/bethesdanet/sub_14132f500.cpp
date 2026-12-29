@@ -11,12 +11,12 @@ static_assert(sizeof(Struct_14132f500_a1) == 0x10, "Struct_14132f500_a1 layout")
 }
 extern "C" long long* bnet_Optional_Get_Checked(char*);  // 14133a0c0
 
-extern "C" char* sub_14132f500(Struct_14132f500_a1* a1, long long* a2) {
-    if (*(char*)&a1->unk08) {
-        *(long long*)bnet_Optional_Get_Checked((char*)a1) = *a2;
-        return (char*)a1;
+extern "C" char* sub_14132f500(Struct_14132f500_a1* request /* src: GUESS (low) */, long long* page /* src: GUESS (low) */) {
+    if (*(char*)&request->unk08) {
+        *(long long*)bnet_Optional_Get_Checked((char*)request) = *page;
+        return (char*)request;
     }
-    a1->unk00 = *a2;
-    *(char*)&a1->unk08 = 1;
-    return (char*)a1;
+    request->unk00 = *page;
+    *(char*)&request->unk08 = 1;
+    return (char*)request;
 }

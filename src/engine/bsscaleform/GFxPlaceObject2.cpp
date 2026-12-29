@@ -66,7 +66,7 @@ static_assert(sizeof(Struct_140d5ca20_match) == 0x68, "Struct_140d5ca20_match la
 }
 extern "C" void sub_140d489a0();
 extern "C" unsigned short sub_140d48340(char* self);
-extern "C" char* GFxTimelineSnapshot_Add(Struct_140d5b7b0* a1, int a2);
+extern "C" char* GFxTimelineSnapshot_Add(Struct_140d5b7b0* self, int a2);
 extern "C" char DAT_141b580c4[];
 
 // sub_140d48340  name: GFxPlaceObject2::ReadVariableOffsetU16  // src: GUESS (confidence: low) (signed flag byte at +8 selects an +8 offset, then returns the u16 at cursor+1; no owner class visibl)

@@ -8,7 +8,7 @@
 #include <stdint.h>
 
 extern "C" void hkpWorldCallbackUtil_fireContactPointRemoved(void* a, void* b);  // 140b6c9a0
-extern "C" unsigned long long hkpEntityCallbackUtil_fireContactPointRemovedInternal(hkpEntity* a1, char* a2);  // 140b68c30
+extern "C" unsigned long long hkpEntityCallbackUtil_fireContactPointRemovedInternal(hkpEntity* entity, char* event);  // 140b68c30
 extern "C" int hkpSimpleContactConstraintData_freeContactPoint(void* a, void* b, unsigned short c);  // 140b7d010
 
 namespace {

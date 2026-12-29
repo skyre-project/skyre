@@ -153,12 +153,12 @@ struct Obj_1405e3740 {};
 extern "C" bool BaseExtraList_HasExtra(BaseExtraList* self, unsigned idx);  // 1401573e0
 extern "C" NiNode* TESObjectCELL_Get3D(char* cell);  // 1402be360
 extern "C" unsigned char sub_1405bb910(char* a);
-extern "C" void SummonCreatureEffect_DoSummon(char* a1);  // 1405e3a50
+extern "C" void SummonCreatureEffect_DoSummon(char* self);  // 1405e3a50
 extern "C" void TaskQueueInterface_QueueNodeAttach(void* a, char* p1, char* p2, unsigned char b, unsigned char c);  // 140667a80
 extern "C" unsigned* Actor_GetCommandingActor(char* self, unsigned* out);  // 14069c120
-extern "C" void Actor_StartBeingSummoned(char* a1);  // 1406d85d0
-extern "C" void Actor_UpdateCommandedActor(char* a1, char* a2, ActiveEffect* a3);  // 1406d8890
-extern "C" void AIProcess_SetCommandingActor(char* a1, unsigned* a2, char* a3, char* a4);  // 140726ce0
+extern "C" void Actor_StartBeingSummoned(char* self);  // 1406d85d0
+extern "C" void Actor_UpdateCommandedActor(char* self, char* a2, ActiveEffect* effect);  // 1406d8890
+extern "C" void AIProcess_SetCommandingActor(char* self, unsigned* ownerHandle, char* a3, char* a4);  // 140726ce0
 extern "C" void BSReadWriteLock_LockForRead(unsigned* lock);  // 140ce3250
 extern "C" void BSReadWriteLock_UnlockForRead(void* p);  // 140ce3510
 extern "C" void NiAVObject_Update(void** self, void* arg);  // 140ee0930

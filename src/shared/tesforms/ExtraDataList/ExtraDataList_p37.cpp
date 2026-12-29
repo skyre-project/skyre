@@ -25,7 +25,7 @@ struct Struct_1401745c0_self {
 };
 static_assert(sizeof(Struct_1401745c0_self) == 0x20, "Struct_1401745c0_self layout");
 }
-extern "C" BSExtraData* BaseExtraList_GetExtraByType(void* param_1, unsigned long long param_2);
+extern "C" BSExtraData* BaseExtraList_GetExtraByType(void* self, unsigned long long typeId);
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" void BSReadWriteLock_LockForWrite(void* lock);
 extern "C" void BSReadWriteLock_UnlockForWrite(void* lock);

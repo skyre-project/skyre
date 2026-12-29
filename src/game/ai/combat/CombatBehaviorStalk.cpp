@@ -109,16 +109,16 @@ struct Struct_140898650_data {
 static_assert(sizeof(Struct_140898650_data) == 0x1A8, "Struct_140898650_data layout");
 }
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
-extern "C" bool CombatController_SetupPath(CombatBehaviorContext* a1, float a2);  // 140563320
+extern "C" bool CombatController_SetupPath(CombatBehaviorContext* self, float slotValue);  // 140563320
 extern "C" float CombatUtilities_CalculateDistanceSquared_6a730(Actor* a, Actor* b);  // 14086a730
 extern "C" bool CombatBehavior_CheckTargetChanged();  // 14086d700
 extern "C" void CombatBehaviorThread_Ascend(char* a);  // 140872fa0
-extern "C" volatile long** BSTSmartPointer_CombatPath_Set(volatile long** a1, volatile long* a2);  // 140887e20
-extern "C" bool CombatBehaviorContextFlankingMovement_CheckShouldStop(__int64 a1, float a2);  // 140896e80
+extern "C" volatile long** BSTSmartPointer_CombatPath_Set(volatile long** slot, volatile long* newObj);  // 140887e20
+extern "C" bool CombatBehaviorContextFlankingMovement_CheckShouldStop(__int64 self, float range);  // 140896e80
 extern "C" __int64 sub_14089da50(void);
 extern "C" void CombatPath_Update(char* s);  // 1408d8da0
 extern "C" void CombatPath_Start(long long* p);  // 1408d9000
-extern "C" void NiPointerAssign_d9500(void* a1, void* a2);  // 1408d9500
+extern "C" void NiPointerAssign_d9500(void* self, void* rhs);  // 1408d9500
 extern "C" CombatPathT* CombatPathUtilities_CreatePath_ecc80(Actor* a1, long long a2, float a3, int a4);  // 1408ecc80
 extern "C" char vtbl_1417fffb8[];
 extern "C" char vtbl_14195a878[];

@@ -17,6 +17,7 @@ extern "C" void GASValue_SetAsObject(char* var, char* obj);  // 140d0d6d0
 extern "C" long long GASValue_ToObject(char* node, long long* ctx);  // 140d0e3b0
 extern "C" void** GASObject_ctor_10f50(GASObject* self, char* ctx);  // 140d10f50
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140d16dc0(GASFnCall* self) {
     if (self->NArgs == 1) {
         unsigned char c = *(unsigned char*)GASFnCall_Arg((char*)self, 0);
@@ -44,9 +45,9 @@ extern "C" void sub_140d16dc0(GASFnCall* self) {
         }
         GASValue_SetAsObject((char*)self->Result, (char*)v8);
         if (v8) {
-            int v9 = v8->RefCount;
-            if ((v9 & 0x3ffffff) != 0) {
-                v8->RefCount = v9 - 1;
+            int refCount = v8->RefCount;
+            if ((refCount & 0x3ffffff) != 0) {
+                v8->RefCount = refCount - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)v8);
             }
         }

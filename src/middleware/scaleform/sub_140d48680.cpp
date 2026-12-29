@@ -15,7 +15,7 @@ struct Struct_140d48680_v3 {
 };
 static_assert(sizeof(Struct_140d48680_v3) == 0x10, "Struct_140d48680_v3 layout");
 }
-extern "C" void* GFxCharacterHandle_ResolveCharacter(void* self, void* a2);  // 140d37030
+extern "C" void* GFxCharacterHandle_ResolveCharacter(void* self, void* poot);  // 140d37030
 extern "C" void GRefCountNTSImpl_Release(void* obj);  // 140cf3270
 
 extern "C" GFxSprite* sub_140d48680(GFxMovieRoot__FocusGroupDescr* self, GFxMovieRoot* proot) {

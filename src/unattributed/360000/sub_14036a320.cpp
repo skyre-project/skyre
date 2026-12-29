@@ -6,7 +6,7 @@
 #include "types/SCRIPT_PARAMETER.h"
 #include "types/TESObjectREFR.h"
 extern "C" bool Script_ParseParameters(char* params, char* data, unsigned* off, TESObjectREFR* a4, long long a5, Script* script, long long ctx, ...);  // 140344ca0
-extern "C" char IsCloserToAThanB_Condition(TESObjectREFR* a3, float* v11, float* v10, long long* a7);  // 14033f630
+extern "C" char IsCloserToAThanB_Condition(TESObjectREFR* a3, float* v11, float* v10, long long* out);  // 14033f630
 
 extern "C" char sub_14036a320(SCRIPT_PARAMETER* apParameters /* name src: FO4_PDB */, SCRIPT_FUNCTION__ScriptData* apCompiledParams /* name src: FO4_PDB */, TESObjectREFR* apRefObject /* name src: FO4_PDB */ /* src: GUESS (low) */, TESObjectREFR* apContainer /* name src: FO4_PDB */ /* src: GUESS (low) */, Script* apScript /* name src: FO4_PDB */ /* src: GUESS (low) */, ScriptLocals* apScriptLocals /* name src: FO4_PDB */, double* afReturnValue /* name src: FO4_PDB */, int* auiOffset /* name src: FO4_PDB */) {
     float* prefB /* name src: FO4_PDB */;  // name was: outB (GUESS low) second out-param of parse

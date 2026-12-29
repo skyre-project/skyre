@@ -15,12 +15,12 @@ static_assert(sizeof(Struct_14118f4b0_a1) == 0x18, "Struct_14118f4b0_a1 layout")
 }
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" void sub_14118f4b0(Struct_14118f4b0_a1* object /* src: GUESS (low) */, long long unusedArg /* src: GUESS (low) */, unsigned long long a3) {
+extern "C" void sub_14118f4b0(Struct_14118f4b0_a1* object /* src: GUESS (low) */, long long unusedArg /* src: GUESS (low) */, unsigned long long capacity /* src: GUESS (medium) */) {
     long long unk00 = object->unk00;
     unsigned long long unk10;
     int allocInfo;
-    if (a3) {
-        unk10 = (a3 + 3) & ~3ULL;
+    if (capacity) {
+        unk10 = (capacity + 3) & ~3ULL;
         if (unk00) {
             char* heap = (char*)GMemory_pGlobalHeap;
             object->unk00 = (long long)((GMemoryHeap*)heap)->vtbl->Realloc((GMemoryHeap*)heap, (void*)unk00, 8 * unk10);

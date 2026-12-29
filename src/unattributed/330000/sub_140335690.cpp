@@ -14,7 +14,7 @@ struct Opaque_140335690_arg3;
 // Opaque_140335690_gsBase: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140335690_gsBase;
 
-extern "C" float Actor_GetStaminaPercentage(Actor* p1);  // 140679a70
+extern "C" float Actor_GetStaminaPercentage(Actor* self);  // 140679a70
 extern "C" void ConsoleLog_PrintLine(void* a, void* b, ...);  // 14090f1b0
 extern "C" unsigned int DAT_14369a278;
 extern "C" void* DAT_1431dfb70;

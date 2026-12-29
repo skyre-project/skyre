@@ -209,7 +209,7 @@ struct Map {
 extern "C" long long hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(void* a, long long idx, long long z);  // 140aa6960
 extern "C" void hkbStateMachine_setStateInternal(char* self, unsigned int stateId, unsigned long long keepPrev, void** ctx, bool recurse);  // 140af7e60
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(void* self, int n0);  // 140aa31a0
-extern "C" unsigned long long hkMapBase_insert_a6a60(void* m, void* p2, unsigned long long key, unsigned long long val);  // 140aa6a60
+extern "C" unsigned long long hkMapBase_insert_a6a60(void* m, void* alloc, unsigned long long key, unsigned long long val);  // 140aa6a60
 extern "C" void hkMapBase_clearAndDeallocate_a66b0(void* arr, void* alloc);  // 140aa66b0
 extern "C" char* hkbBehaviorGraph_getNodeClone_ce660(char* a, char* b);  // 140ace660
 extern "C" void hkArrayUtil_reserve(void*** alloc, void* d, int count, int elemSize);  // 140aa36f0
@@ -238,14 +238,14 @@ __forceinline bool keepPrevOf(char* self, int p4, char* e) {
 }
 }  // namespace
 
-extern "C" void sub_140af6700(hkbStateMachine* self, Struct_140c40020* p2, Arr16* p3, int p4, char p5, char p6) {
+extern "C" void sub_140af6700(hkbStateMachine* self, Struct_140c40020* p2, Arr16* buf /* src: GUESS (low) */, int p4, char p5, char p6) {
     Struct_140af4600* graph = (Struct_140af4600*)((Struct_140af6700_unk00*)p2->unk00)->unk58;
     if (*(char*)&self->isActive == 0) {
         if (p5 == 0) {
-            char* e = entryOf((char*)self, (char*)graph, (short*)p3->data);
+            char* e = entryOf((char*)self, (char*)graph, (short*)buf->data);
             p6 = keepPrevOf((char*)self, p4, e) ? 1 : 0;
         }
-        hkbStateMachine_setStateInternal((char*)self, ((Struct_140af6700_data*)p3->data)->unk0C, (unsigned long long)(unsigned char)p6, (void**)p2, false);
+        hkbStateMachine_setStateInternal((char*)self, ((Struct_140af6700_data*)buf->data)->unk0C, (unsigned long long)(unsigned char)p6, (void**)p2, false);
         return;
     }
 
@@ -255,13 +255,13 @@ extern "C" void sub_140af6700(hkbStateMachine* self, Struct_140c40020* p2, Arr16
             if (rec != 0) {
                 Struct_140af6700_e12* e12 = (Struct_140af6700_e12*)entryOf((char*)self, (char*)graph, &rec->unk10);
                 if ((e12->unk42 & 4) != 0) return;
-                Struct_140af6700_e3* e3 = (Struct_140af6700_e3*)entryOf((char*)self, (char*)graph, (short*)p3->data);
+                Struct_140af6700_e3* e3 = (Struct_140af6700_e3*)entryOf((char*)self, (char*)graph, (short*)buf->data);
                 if (e3->unk40 < e12->unk40) return;
             }
         }
     } else {
         Struct_140af6700_e12* e12 = (Struct_140af6700_e12*)entryOf((char*)self, (char*)graph, (short*)self->delayedTransitions.data);
-        Struct_140af6700_e3* e3 = (Struct_140af6700_e3*)entryOf((char*)self, (char*)graph, (short*)p3->data);
+        Struct_140af6700_e3* e3 = (Struct_140af6700_e3*)entryOf((char*)self, (char*)graph, (short*)buf->data);
         bool bVar = e3->unk40 < e12->unk40;
         int n = hkMapBase_getSizeInBytesFor(self->delayedTransitions.size);
         int local40 = n;
@@ -292,21 +292,21 @@ extern "C" void sub_140af6700(hkbStateMachine* self, Struct_140c40020* p2, Arr16
                 } while (i < self->delayedTransitions.size);
             }
             i = 0;
-            if (0 < p3->size) {
+            if (0 < buf->size) {
                 long long ofs = 0;
                 do {
-                    char* base = p3->data;
+                    char* base = buf->data;
                     char* e = entryOf((char*)self, (char*)graph, (short*)(base + ofs));
                     int hit = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(&map, (long long)e, 0);
                     if (hit == 0) {
                         i++;
                         ofs += 0x10;
                     } else {
-                        p3->size = p3->size - 1;
-                        if (p3->size != i) {
+                        buf->size = buf->size - 1;
+                        if (buf->size != i) {
                             long long cnt = 4;
-                            unsigned* dst = (unsigned*)(ofs + p3->data);
-                            long long delta = ((unsigned long long)&((Struct_hkbStateMachine_delayedTransitions_data_el_2*)p3->data)[(long long)p3->size]) - (long long)dst;
+                            unsigned* dst = (unsigned*)(ofs + buf->data);
+                            long long delta = ((unsigned long long)&((Struct_hkbStateMachine_delayedTransitions_data_el_2*)buf->data)[(long long)buf->size]) - (long long)dst;
                             do {
                                 *dst = *(unsigned*)(delta + (long long)dst);
                                 dst++;
@@ -314,9 +314,9 @@ extern "C" void sub_140af6700(hkbStateMachine* self, Struct_140c40020* p2, Arr16
                             } while (cnt != 0);
                         }
                     }
-                } while (i < p3->size);
+                } while (i < buf->size);
             }
-            bVar = p3->size == 0;
+            bVar = buf->size == 0;
         }
     cleanup:
         hkMapBase_clearAndDeallocate_a66b0(&map, hkContainerHeapAllocator_s_alloc);
@@ -342,12 +342,12 @@ extern "C" void sub_140af6700(hkbStateMachine* self, Struct_140c40020* p2, Arr16
     if (st->unk89 != 0) st = (Struct_140af6700*)&((Struct_140af6700_unk98_el*)(*(long long*)graph->unk98))[(long long)st->unk68];
 
     int i = 0;
-    if (0 < p3->size) {
+    if (0 < buf->size) {
         long long ofs = 0;
         do {
-            char* rbase = p3->data;
+            char* rbase = buf->data;
             Struct_140af6700_e* e = (Struct_140af6700_e*)entryOf((char*)self, (char*)graph, (short*)(rbase + ofs));
-            char* rbase2 = p3->data;
+            char* rbase2 = buf->data;
             char* flags;
             if (*(short*)(rbase2 + ofs) == -1)
                 flags = (char*)self->wildcardTransitionFlags.data;
@@ -364,16 +364,16 @@ extern "C" void sub_140af6700(hkbStateMachine* self, Struct_140c40020* p2, Arr16
                 }
                 if (fire) {
                     unsigned char keep = keepPrevOf((char*)self, p4, (char*)e) ? 1 : 0;
-                    hkbStateMachine_beginTransition(self, p2, (char*)&((Struct_hkbStateMachine_delayedTransitions_data_el_2*)p3->data)[(long long)i], keep != 0);
+                    hkbStateMachine_beginTransition(self, p2, (char*)&((Struct_hkbStateMachine_delayedTransitions_data_el_2*)buf->data)[(long long)i], keep != 0);
                     return;
                 }
             }
             i++;
             ofs += 0x10;
-        } while (i < p3->size);
+        } while (i < buf->size);
     }
 
-    int count = p3->size;
+    int count = buf->size;
     unsigned cap = (unsigned)self->delayedTransitions.capacityAndFlags & 0x3fffffff;
     if ((int)cap < count) {
         int c2 = (int)cap * 2;
@@ -398,12 +398,12 @@ extern "C" void sub_140af6700(hkbStateMachine* self, Struct_140c40020* p2, Arr16
         } while (diff != 0);
     }
     self->delayedTransitions.size = count;
-    if (0 < p3->size) {
+    if (0 < buf->size) {
         long long dofs = 0;
         long long sofs = 0;
         int k = 0;
         do {
-            unsigned* s = (unsigned*)(sofs + p3->data);
+            unsigned* s = (unsigned*)(sofs + buf->data);
             unsigned w1 = s[1], w2 = s[2], w3 = s[3];
             unsigned* d = (unsigned*)(dofs + pend->data);
             d[0] = s[0];
@@ -412,7 +412,7 @@ extern "C" void sub_140af6700(hkbStateMachine* self, Struct_140c40020* p2, Arr16
             d[3] = w3;
             unsigned char flag = p6;
             if (p5 == 0) {
-                char* base = p3->data;
+                char* base = buf->data;
                 char* e = entryOf((char*)self, (char*)graph, (short*)(base + sofs));
                 flag = keepPrevOf((char*)self, p4, e) ? 1 : 0;
             }
@@ -422,7 +422,7 @@ extern "C" void sub_140af6700(hkbStateMachine* self, Struct_140c40020* p2, Arr16
             ((Struct_140af6700_data_b*)((char*)pend->data + dofs))->unk15 = 1;
             ((Struct_140af6700_data_b*)((char*)pend->data + dofs))->unk10 = 0;
             dofs += 0x18;
-        } while (k < p3->size);
+        } while (k < buf->size);
     }
     p2->unk30 = p2->unk30 | 2;
 }

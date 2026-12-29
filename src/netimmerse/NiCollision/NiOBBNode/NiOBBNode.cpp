@@ -16,9 +16,9 @@ struct Opaque_140f3ebf0_defaultRet;
 extern "C" char DAT_141a513e0[];
 extern "C" void* NiOBBNode_dtor(NiOBBNode* rcx);  // 140f3ebf0
 extern "C" void NiOBBox_Transform(float* parent, float* child);  // 140f4a610
-extern "C" unsigned int NiOBBox_TestIntersection_4a850(void* a1, void* a2);  // 140f4a850
+extern "C" unsigned int NiOBBox_TestIntersection_4a850(void* box0, void* box1);  // 140f4a850
 extern "C" int NiOBBNode_BoxBoxCollision(void* nodeA /* src: GUESS (medium) */, void* nodeB /* src: GUESS (medium) */, void* ctxA /* src: GUESS (low) */, void* ctxB /* src: GUESS (low) */, void* xformA /* src: GUESS (low) */, void* xformB /* src: GUESS (low) */, void* userData /* src: GUESS (low) */);  // 140f40680
-extern "C" int NiOBBox_TestIntersection_4e4d0(char* p, __int64 a2, __int64 a3);  // 140f4e4d0
+extern "C" int NiOBBox_TestIntersection_4e4d0(char* p, __int64 origin, __int64 dir);  // 140f4e4d0
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 namespace {
 // Struct_140f3e700_self: the part of an object this function uses; src: SHAPE (a view, class not known)

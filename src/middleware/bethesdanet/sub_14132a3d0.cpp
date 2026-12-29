@@ -166,13 +166,14 @@ struct Factory {
 
 }  // namespace
 
-extern "C" char* sub_14132a3d0(char* object /* src: GUESS (low) */, unsigned long long a2, char** a3, Factory* a4) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" char* sub_14132a3d0(char* object /* src: GUESS (low) */, unsigned long long key /* src: GUESS (medium) */, char** req /* src: GUESS (low) */, Factory* a4) {
     Holder holder;
     a4->vtbl[3](a4, &holder);
-    holder.ptr->unk4B8 = a2;
+    holder.ptr->unk4B8 = key;
 
     Out result;
-    bnet_UserRegistry_Find(&result, a2);
+    bnet_UserRegistry_Find(&result, key);
 
     SP v30 = {nullptr, nullptr};
     if (result.ctrl) {
@@ -185,7 +186,7 @@ extern "C" char* sub_14132a3d0(char* object /* src: GUESS (low) */, unsigned lon
         bnet_MakeErrorResult_0003000000000000_db5d0(object, &holder);
     } else {
         HeaderData headerData;
-        headerData.f0 = a3[0];
+        headerData.f0 = req[0];
         headerData.f8 = bnet_User_GetText_Locked_051c0(result.ptr);
         headerData.f10 = bnet_User_GetPersistentUuid((char*)result.ptr);
         headerData.f18 = 0;
@@ -195,7 +196,7 @@ extern "C" char* sub_14132a3d0(char* object /* src: GUESS (low) */, unsigned lon
         JsonWriter_BeginObject((char*)&buffer);
         bnet_Telemetry_WriteCommonFields(&headerData.f0, &buffer);
 
-        const char* v8 = a3[1];
+        const char* v8 = req[1];
         JsonWriter_BeginMember((char*)&buffer);
         JsonWriter_WriteKey(&buffer, "content_id");
         {
@@ -203,7 +204,7 @@ extern "C" char* sub_14132a3d0(char* object /* src: GUESS (low) */, unsigned lon
             FixedString_Append_8b8d0(&buffer, firstText.c_str());
         }
 
-        const char* escapedName = bnet_TextOrEmpty(a3[2]);
+        const char* escapedName = bnet_TextOrEmpty(req[2]);
         JsonWriter_BeginMember((char*)&buffer);
         JsonWriter_WriteKey(&buffer, "content_type");
         {
@@ -211,12 +212,12 @@ extern "C" char* sub_14132a3d0(char* object /* src: GUESS (low) */, unsigned lon
             FixedString_Append_8b8d0(&buffer, secondText.c_str());
         }
 
-        if (a3[3] && !bnet_IsNullOrEmpty(a3[3])) {
-            char* v15 = bnet_TextOrEmpty(a3[3]);
+        if (req[3] && !bnet_IsNullOrEmpty(req[3])) {
+            char* v15 = bnet_TextOrEmpty(req[3]);
             JsonWriter_WriteTextMember(&buffer, "content_version_id", v15);
         }
 
-        const char* escapedValue = bnet_TextOrEmpty(a3[4]);
+        const char* escapedValue = bnet_TextOrEmpty(req[4]);
         JsonWriter_BeginMember((char*)&buffer);
         JsonWriter_WriteKey(&buffer, "author_buid");
         {
@@ -226,13 +227,13 @@ extern "C" char* sub_14132a3d0(char* object /* src: GUESS (low) */, unsigned lon
 
         JsonWriter_EndObject((Q*)&buffer);
 
-        const char* v31[2];
-        v31[0] = "content_view";
+        const char* pair[2];
+        pair[0] = "content_view";
         const char* inline_buf = buffer.inline_buf;
         if (buffer.p2 != buffer.p0) {
             inline_buf = (const char*)buffer.p0;
         }
-        v31[1] = inline_buf;
+        pair[1] = inline_buf;
 
         void* mem = g_bnet_ModDetails_dtor_pItem(0x23040);
 
@@ -244,7 +245,7 @@ extern "C" char* sub_14132a3d0(char* object /* src: GUESS (low) */, unsigned lon
         copy.ctrl = result.ctrl;
 
         TaskHolder taskHolder;
-        taskHolder.ptr = bnet_UgcModsStatsRequest_ctor(mem, &copy, v31, &holder);
+        taskHolder.ptr = bnet_UgcModsStatsRequest_ctor(mem, &copy, pair, &holder);
         taskHolder.deleter = &bnet_DeleteObject_27d30;
 
         Struct_14132a3d0_v21* globalContext = (Struct_14132a3d0_v21*)bnet_GetGlobalContext();

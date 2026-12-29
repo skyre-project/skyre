@@ -8,6 +8,6 @@ struct Struct_14130a390;
 
 extern "C" char* bnet_StepsOperation_delete(Struct_14130a390* self /* src: GUESS (high) */, char a2 /* src: GUESS (high) */);  // 14130a6e0
 
-extern "C" char* sub_14130a474(char* subobject /* src: GUESS (high) */, char a2 /* src: GUESS (high) */) {
-    return bnet_StepsOperation_delete((Struct_14130a390*)(subobject - 0x120), a2);
+extern "C" char* sub_14130a474(char* subobject /* src: GUESS (high) */, char flags /* src: GUESS (high) */) {
+    return bnet_StepsOperation_delete((Struct_14130a390*)(subobject - 0x120), flags);
 }

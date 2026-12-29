@@ -6,10 +6,10 @@
 struct Opaque_140de30b0_a2;
 extern "C" char DAT_141a3aaa8[];
 extern "C" char DAT_141a3aaf0[];
-extern "C" void GASBitmapFilterObject_ctor(void* self, void* a2, int a3, int a4);  // 140ddd540
+extern "C" void GASBitmapFilterObject_ctor(void* self, void* environment, int a3, int blurMode);  // 140ddd540
 
-extern "C" GVClass_141a3aaa8* sub_140de30b0(GVClass_141a3aaa8* a1, Opaque_140de30b0_a2* a2) {
-    GASBitmapFilterObject_ctor(a1, a2, 3, 6);
+extern "C" GVClass_141a3aaa8* sub_140de30b0(GVClass_141a3aaa8* a1, Opaque_140de30b0_a2* environment /* src: GUESS (medium) */) {
+    GASBitmapFilterObject_ctor(a1, environment, 3, 6);
     *(void**)a1 = GASBevelFilterObject_vftable;
     a1->unk20 = GASBevelFilterObject_vftable_GASObjectInterface;
     return a1;

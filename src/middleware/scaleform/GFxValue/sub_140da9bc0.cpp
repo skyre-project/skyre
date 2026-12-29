@@ -23,7 +23,7 @@ struct Struct_140da9bc0_v {
 };
 static_assert(sizeof(Struct_140da9bc0_v) == 0x20, "Struct_140da9bc0_v layout");
 }
-extern "C" void GASObject_ForEachChild_GC(long long p1, GRefCountCollector_323* p2);  // 140d0fbb0
+extern "C" void GASObject_ForEachChild_GC(long long p1, GRefCountCollector_323* collector);  // 140d0fbb0
 
 extern "C" long long sub_140da9bc0(Struct_140da9b00* self, GRefCountCollector_323* prcc) {
     Struct_140da9bc0_result* result;

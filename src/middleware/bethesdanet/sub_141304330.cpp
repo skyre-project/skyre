@@ -6,10 +6,10 @@ extern "C" char DAT_141ae7aa8[];
 extern "C" long long DAT_1433513f8;
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" void* sub_141304330(void** a1, char a2) {
-    *a1 = bnet_Player_CounterBase_vftable;
+extern "C" void* sub_141304330(void** self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
+    *self = bnet_Player_CounterBase_vftable;
     _InterlockedExchangeAdd64(&g_bnet_PlayerCount, -1LL);
-    if ((a2 & 1) != 0)
-        ((void (*)(void*, unsigned))operator_delete_sized)(a1, 8u);
-    return a1;
+    if ((flags & 1) != 0)
+        ((void (*)(void*, unsigned))operator_delete_sized)(self, 8u);
+    return self;
 }

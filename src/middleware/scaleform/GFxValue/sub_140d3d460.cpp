@@ -143,9 +143,9 @@ static_assert(sizeof(Struct_140d3d460_v4) == 0x10, "Struct_140d3d460_v4 layout")
 }
 struct Obj;
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
-extern "C" GFxMovieRoot__InvokeAliasInfo* GFxMovieRoot_InvokeAliasInfo_ctor(char* a1, long long* a2);  // 140d3f080
-extern "C" long long* GFxMovieRoot_InvokeAliasInfo_assign(long long* a1, long long* a2);  // 140d404f0
-extern "C" void* GHashSetBase_setRawCapacity_55800(void** a1, void* a2, unsigned long long a3);  // 140d55800
+extern "C" GFxMovieRoot__InvokeAliasInfo* GFxMovieRoot_InvokeAliasInfo_ctor(char* self, long long* a2);  // 140d3f080
+extern "C" long long* GFxMovieRoot_InvokeAliasInfo_assign(long long* self, long long* invokeAliasInfo);  // 140d404f0
+extern "C" void* GHashSetBase_setRawCapacity_55800(void** a1, void* pmemAddr, unsigned long long a3);  // 140d55800
 
 extern "C" long long sub_140d3d460(long long* self, long long pmemAddr /* src: GUESS (medium) */, Struct_140d3d460_a3* key /* src: GUESS (medium) */, long long hashValue /* src: GUESS (medium) */) {
     Struct_140d3d460_v4* initialTable = (Struct_140d3d460_v4*)*self;

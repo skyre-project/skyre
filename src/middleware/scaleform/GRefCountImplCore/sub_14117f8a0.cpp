@@ -120,12 +120,12 @@ extern "C" void RefCountImpl_Release(RefObj* p);  // 140cf3250
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
 extern "C" void* GFxResourceWeakLib_ctor(void* self, void* a2);  // 140d06ac0
 extern "C" void GFxResource_Release_07fb0(void** self);  // 140d07fb0
-extern "C" void GFxStateBagImpl_SetState(void* a1, int a2, void* a3);  // 140d52740
+extern "C" void GFxStateBagImpl_SetState(void* self, int type, void* state);  // 140d52740
 extern "C" void* GLock_ctor(void* cs, unsigned spin);  // 140d6eb10
-extern "C" void* GFxTextAllocator_ctor(void* a1, void* a2, bool a3);  // 140d8dbe0
+extern "C" void* GFxTextAllocator_ctor(void* self, void* pheap, bool flags);  // 140d8dbe0
 extern "C" unsigned long long GFxLoader_GetPStrongResourceLib(char* a);  // 140df2e30
-extern "C" void* GRefCountImplCore_derived_ctor2(void* a1, void* a2, void* a3);  // 140df9dd0
-extern "C" void* GFxFontCacheManager_ctor_6d8d0(char* self, char a2, void* a3);  // 140e6d8d0
+extern "C" void* GRefCountImplCore_derived_ctor2(void* self, void* a2, void* a3);  // 140df9dd0
+extern "C" void* GFxFontCacheManager_ctor_6d8d0(char* self, char enableDynamicCache, void* debugHeap);  // 140e6d8d0
 extern "C" void* sub_1411805c0(void* a1);
 
 extern "C" GFxDrawTextManager* sub_14117f8a0(GFxDrawTextManager* a1, char* a2, void* a3) {

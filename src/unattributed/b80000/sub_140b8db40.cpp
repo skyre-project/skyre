@@ -14,8 +14,8 @@ struct Opaque_140b8db40_arg3;
 struct Opaque_140b8db40_arg4;
 extern "C" unsigned char* hkpMoppEarlyExitObbVirtualMachine_queryObb(void* r1, void* r2, void* r3, void* r4, void* r5, void* r6);  // 140b95510
 
-extern "C" bool sub_140b8db40(Opaque_140b8db40_arg1* arg1 /* src: GUESS (low) */, Opaque_140b8db40_arg2* arg2 /* src: GUESS (low) */, Opaque_140b8db40_arg3* arg3 /* src: GUESS (low) */, Opaque_140b8db40_arg4* arg4 /* src: GUESS (low) */) {
+extern "C" bool sub_140b8db40(Opaque_140b8db40_arg1* code /* src: GUESS (low) */, Opaque_140b8db40_arg2* bvToWorld /* src: GUESS (low) */, Opaque_140b8db40_arg3* extent /* src: GUESS (low) */, Opaque_140b8db40_arg4* radius /* src: GUESS (low) */) {
     char outBuf16[16];  // src: GUESS (low) scratch out-buffer passed to callee
     alignas(8) char outObj[0x60];  // src: GUESS (medium) out-object; sub_140b95510 writes to +0x60 (retail room 0x68)
-    return *(unsigned char*)hkpMoppEarlyExitObbVirtualMachine_queryObb(outObj, outBuf16, arg1, arg2, arg3, arg4) != 0;
+    return *(unsigned char*)hkpMoppEarlyExitObbVirtualMachine_queryObb(outObj, outBuf16, code, bvToWorld, extent, radius) != 0;
 }

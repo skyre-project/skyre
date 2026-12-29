@@ -13,8 +13,8 @@ extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" bool BSTArray_T_SetSize(Arr* a, unsigned n);  // 1409d5630
-extern "C" void* BSScript_Internal_VirtualMachine_FindBoundObject_e9e50(unsigned long long* a1, void* a2, void* a3);  // 1409e9e50
-extern "C" unsigned long long* sub_1409e9640(unsigned long long* a1, void* a2, void* a3);
+extern "C" void* BSScript_Internal_VirtualMachine_FindBoundObject_e9e50(unsigned long long* out, void* formKey, void* vm);  // 1409e9e50
+extern "C" unsigned long long* sub_1409e9640(unsigned long long* out, void* a2, void* mgr);
 extern "C" void BSScript_Variable_Cleanup(Variant* v);  // 141491a00
 extern "C" void BSScript_Variable_Assign(unsigned long long* dst, unsigned long long* src);  // 141491b00
 

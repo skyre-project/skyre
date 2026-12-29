@@ -59,7 +59,7 @@ extern "C" TESForm* BGSDefaultObjectManager_GetDefaultObject(int index);  // 140
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
 struct ActionInput_14071dec0;
 extern "C" void ActionInput_dtor_f3900(ActionInput_14071dec0* self);  // 1401f3900
-extern "C" void ActionInput_ctor(ActionInput_14071dec0* self, unsigned int a2, void* a3, void* a4, void* a5);  // 1401f3a20
+extern "C" void ActionInput_ctor(ActionInput_14071dec0* self, unsigned int a2, void* refA, void* a4, void* refB);  // 1401f3a20
 struct Obj_14071dec0;
 extern "C" Obj_14071dec0* ActionOutput_ctor(Obj_14071dec0* self);  // 14023fea0
 extern "C" void ReturnObjectArrayToPool(char* self, char flag);  // 1406bd610

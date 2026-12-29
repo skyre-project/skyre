@@ -381,17 +381,17 @@ struct SStr {
     unsigned int pad;
 };
 }
-extern "C" long long BGSAttackDataForm_InitItem(long long a1, TESRace* a2);  // 1401d1ba0
+extern "C" long long BGSAttackDataForm_InitItem(long long self, TESRace* race);  // 1401d1ba0
 extern "C" void BGSBipedObjectForm_InitComponent(void* a1, void* a2);  // 1401d2100
 extern "C" void BGSKeywordForm_InitComponent(void* a1, void* a2);  // 1401d89d0
-extern "C" long long BGSSkinForm_InitComponent(char* a1, TESForm* a2);  // 1401db940
+extern "C" long long BGSSkinForm_InitComponent(char* self, TESForm* form);  // 1401db940
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" TESFile* TESForm_GetFile(TESForm* form, int n);  // 1401e5ae0
 extern "C" unsigned int TESForm_SetInitialized(char* a, bool b);  // 1401e60b0
 extern "C" void TESForm_AddCompileIndex(unsigned* hdr, long long ctx);  // 1401e6d00
-extern "C" void TESSpellList_InitComponent(char* a1, TESForm* a2);  // 1401f0e80
-extern "C" void TESRace_FaceRelatedData_InitItem(void* a1, TESRace* a2, unsigned int a3);  // 1403e9a90
-extern "C" void TESRace_FaceRelatedData_ValidateData(void* a1, char* a2, unsigned int a3);  // 1403ea280
+extern "C" void TESSpellList_InitComponent(char* self, TESForm* form);  // 1401f0e80
+extern "C" void TESRace_FaceRelatedData_InitItem(void* self, TESRace* form, unsigned int isFemale);  // 1403e9a90
+extern "C" void TESRace_FaceRelatedData_ValidateData(void* self, char* a2, unsigned int a3);  // 1403ea280
 extern "C" bool AnimationSystemUtils_GetRootBehaviorFilenameFromProject(void* a, void* b, void* c);  // 140549370
 extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 extern "C" char* BSFixedString_MoveAssign(char* a, char* b);  // 140eb1250
@@ -439,8 +439,8 @@ namespace {
 struct Node;
 }
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
-extern "C" void TESRace_StripFacegenTextures(TESRace* a1, void* a2);  // 1403e7bd0
-extern "C" volatile signed __int32** NiPointer_BipedAnim_MorphNode_assign(volatile signed __int32** a1, volatile signed __int32* a2);  // 1403eb6b0
+extern "C" void TESRace_StripFacegenTextures(TESRace* self, void* node);  // 1403e7bd0
+extern "C" volatile signed __int32** NiPointer_BipedAnim_MorphNode_assign(volatile signed __int32** slot, volatile signed __int32* newPtr);  // 1403eb6b0
 namespace {
 struct Node_1403e7930;
 }
@@ -524,7 +524,7 @@ struct Opaque_1403e7490_arr;
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long ms);
 struct IAllocatorFunctor;
 extern "C" bool TESObjectARMA_UseModel(void* item, TESRace* owner);  // 14027ca80
-extern "C" void TESModel_QueueChildData(TESModel* obj, long long a2, unsigned int tlsVal);  // 1401eb580
+extern "C" void TESModel_QueueChildData(TESModel* obj, long long ref, unsigned int tlsVal);  // 1401eb580
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" int BSModelDB_Request(const char* name, void* a, void* b, unsigned c);  // 140fc8e80
 extern "C" char vtbl_1417e1408[];
@@ -603,7 +603,7 @@ struct Struct_1403e7cb0_self_el {
 };
 static_assert(sizeof(Struct_1403e7cb0_self_el) == 0x10, "Struct_1403e7cb0_self_el layout");
 }
-extern "C" void TESRace_PreloadDecapitateArmorFinish(TESRace* a1, int a2);  // 1403e7930
+extern "C" void TESRace_PreloadDecapitateArmorFinish(TESRace* self, int slotIndex);  // 1403e7930
 namespace {
 // Struct_1403e8380_recordArray: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403e8380_recordArray {
@@ -650,9 +650,9 @@ static_assert(sizeof(Struct_1403e8a20_defaultObjMgr) == 0xD20, "Struct_1403e8a20
 extern "C" void BSTArray_BSFixedString_dtor(void* self);  // 1401c6510
 extern "C" void* BGSAttackDataForm_dtor_d1a10(void* self);  // 1401d1a10
 extern "C" void BaseFormComponent_dtor_d20c0(void* a);  // 1401d20c0
-extern "C" void** BGSKeywordForm_dtor_d8600(void** a1);  // 1401d8600
+extern "C" void** BGSKeywordForm_dtor_d8600(void** self);  // 1401d8600
 extern "C" void* TESForm_dtor_e3350(void** self);  // 1401e3350
-extern "C" void* TESSpellList_dtor_f0a90(void* a1);  // 1401f0a90
+extern "C" void* TESSpellList_dtor_f0a90(void* self);  // 1401f0a90
 extern "C" void TESRace_ClearData(void* self);  // 1403e3b30
 extern "C" void BSTArrayBase_dtor_e0ca0(void*);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_dtor(void*);  // 140ce0f30
@@ -938,10 +938,10 @@ extern "C" const char* DAT_1418beda0;
 extern "C" TESDataHandler* DAT_14219ded8;
 extern "C" void* DAT_14219e5e0;
 extern "C" void* vtbl_1417efb40[];
-extern "C" TESRace* TESDataHandler_GetFormOfTypeAtIndex(void* mgr, unsigned char type, void* a3);  // 1401ba840
+extern "C" TESRace* TESDataHandler_GetFormOfTypeAtIndex(void* mgr, unsigned char type, void* entryIndex);  // 1401ba840
 extern "C" NPC* TESNPC_ctor(NPC* self);  // 1403bb820
 extern "C" void sub_1403bf560(char* a, char* b);
-extern "C" void TESNPC_GenerateFlattenedHeadPartArray(TESNPC* param_1, void** param_2);  // 1403c39c0
+extern "C" void TESNPC_GenerateFlattenedHeadPartArray(TESNPC* self, void** param_2);  // 1403c39c0
 extern "C" bool BSFaceGenManager_CreateFaceGenHead(void* a1, char* self, void* b, TESNPC* c, bool d);  // 140432b90
 extern "C" void BSFaceGenManager_PrepareHeadForShaders(void* a1, char* self, void* b, TESNPC* c);  // 140433050
 struct IAllocatorFunctor_1403e7d10;

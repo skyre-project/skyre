@@ -10,7 +10,7 @@
 #include "global_names.h"  // global names
 struct TESObjectREFR;
 
-extern "C" char GetGraphVariableInt_Condition(TESObjectREFR* a1, void* a2, long long a3, void* a4);  // 14033e980
+extern "C" char GetGraphVariableInt_Condition(TESObjectREFR* self, void* graphVarName, long long a3, void* outValue);  // 14033e980
 extern "C" bool Script_ParseParameters(void* params, const char* data, void* off, TESObjectREFR* a4, TESObjectREFR* a5, void* script, void* ctx, void*);  // 140344ca0
 extern "C" float ConsoleLog_PrintLine(void* a, void* b, ...);  // 14090f1b0
 

@@ -6,7 +6,7 @@
 #include "global_names.h"  // global names
 struct Opaque_140a2aec0_cls;
 extern "C" char* DAT_1431a5000;
-extern "C" void ScreenSplatter_Activate(char* self, unsigned count, float a3, int a4);  // 14024cc20
+extern "C" void ScreenSplatter_Activate(char* self, unsigned count, float requested, int scale);  // 14024cc20
 
 extern "C" void sub_140a2aec0(BSScript__Internal__VirtualMachine* self /* src: GUESS (low) */, unsigned stackId /* src: GUESS (low) */, Opaque_140a2aec0_cls* cls /* src: GUESS (low) */, unsigned count /* src: GUESS (medium) */) {
     // vm, stackId and cls are unused; the native only forwards count.

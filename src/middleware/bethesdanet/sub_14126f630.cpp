@@ -6,10 +6,10 @@
 #include "global_names.h"  // global names
 
 extern "C" void* std_Destroy_range_0x910(void* a1, void* a2);  // 141264fd0
-extern "C" char std_vector_Buy_735a0(void** a1, unsigned long long a2);  // 1412735a0
+extern "C" char std_vector_Buy_735a0(void** self, unsigned long long capacity);  // 1412735a0
 extern "C" void std_vector_Xlen_741e0();  // 1412741e0
-extern "C" char* std_vector_Ucopy_68a10(void* a1, void* a2, void* a3, void* a4);  // 141268a10
-extern "C" void* std_Uninitialized_copy_64ae0(void* a1, void* a2, void* a3);  // 141264ae0
+extern "C" char* std_vector_Ucopy_68a10(void* self, void* first, void* last, void* to);  // 141268a10
+extern "C" void* std_Uninitialized_copy_64ae0(void* first, void* last, void* to);  // 141264ae0
 
 extern "C" long long DAT_143356368;
 extern "C" void (*DAT_143356370)(void*);

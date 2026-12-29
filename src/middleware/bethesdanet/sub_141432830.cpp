@@ -51,16 +51,16 @@ extern "C" void bnet_DestroyObject_34940(void*** a);  // 141434940
 extern "C" void bnet_DeleteObject_a6b50(void* p);  // 1413a6b50
 extern "C" void* bnet_DeleteObject_a6e10(void* p);  // 1413a6e10
 extern "C" long long* std_shared_ptr_shared_ptr_FromAt8(void* self, void* out);  // 1413056d0
-extern "C" char* bnet_Account_AccountInfoRequest_ctor(char* a1, void* a2, void* a3);  // 1413addd0
+extern "C" char* bnet_Account_AccountInfoRequest_ctor(char* self, void* session, void* arguments);  // 1413addd0
 extern "C" void** bnet_MakeHttpTask(void** out, void** target, void* arg);  // 1413e55a0
 extern "C" void* bnet_GetLibrarySettings(void);  // 1412fc810
 extern "C" unsigned char sub_1412fe120(char* a);
 extern "C" unsigned char sub_1412fe100(char* a);
 extern "C" unsigned long long bnet_Session_GetNotifications(char* a);  // 141308a40
-extern "C" unsigned long long sub_1413951a0(unsigned long long a1, unsigned long long a2, unsigned long long a3);
-extern "C" void* ListenOperation_ctor(void* a1, long long* a2, long long a3, long long* a4, void* a5);  // 141425410
+extern "C" unsigned long long sub_1413951a0(unsigned long long a1, unsigned long long proxyOut, unsigned long long a3);
+extern "C" void* ListenOperation_ctor(void* self, long long* shared, long long unk068, long long* topic, void* callback);  // 141425410
 extern "C" void* bnet_DeleteObject_8be50(void* p);  // 14138be50
-extern "C" unsigned char bnet_Session_HasText18_Locked(char* a1);  // 141308e30
+extern "C" unsigned char bnet_Session_HasText18_Locked(char* session);  // 141308e30
 extern "C" unsigned long long bnet_GetGlobalContext();  // 1412fc5f0
 extern "C" long long sub_1412f7310(long long a1, long long a2, void* a3);
 extern "C" void std_shared_ptr_dtor_81f80(char* self);  // 141281f80
@@ -90,6 +90,7 @@ __forceinline void VCall18(char* a1, void* h) {
 }
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_141432830(Struct_141432830_a1* self /* src: GUESS (medium) */) {
     char* unk158 = (char*)&self->unk158;
     struct {
@@ -122,13 +123,13 @@ extern "C" long long sub_141432830(Struct_141432830_a1* self /* src: GUESS (medi
         pair.fn = (void (*)(void*))bnet_DeleteObject_a6b50;
         long long* copy = std_shared_ptr_shared_ptr_FromAt8(unk158, &o48);
         char* memory = (char*)g_bnet_ModDetails_dtor_pItem(0x23040);
-        long long v34[2];
-        v34[0] = copy[0];
-        v34[1] = copy[1];
+        long long session[2];
+        session[0] = copy[0];
+        session[1] = copy[1];
         copy[0] = 0;
         copy[1] = 0;
         Pair v29;
-        v29.obj = bnet_Account_AccountInfoRequest_ctor(memory, v34, &pair);
+        v29.obj = bnet_Account_AccountInfoRequest_ctor(memory, session, &pair);
         v29.fn = (void (*)(void*))bnet_DeleteObject_a6e10;
         Pair v36;
         void** httpTask = bnet_MakeHttpTask((void**)&v36, (void**)&v29, 0);
@@ -169,9 +170,9 @@ extern "C" long long sub_141432830(Struct_141432830_a1* self /* src: GUESS (medi
                 B(cbx, 0x4C8) = 0;
                 Q(cbx, 0) = (unsigned long long)vtbl_141b00498;
                 long long* saved = std_shared_ptr_shared_ptr_FromAt18(unk158, &o52);
-                unsigned long long v16 = bnet_Session_GetNotifications((char*)*saved);
+                unsigned long long notifications = bnet_Session_GetNotifications((char*)*saved);
                 Pair subscribeProxy;
-                unsigned long long subscribeOperation = sub_1413951a0(v16, (unsigned long long)&subscribeProxy, (unsigned long long)cbx);
+                unsigned long long subscribeOperation = sub_1413951a0(notifications, (unsigned long long)&subscribeProxy, (unsigned long long)cbx);
                 Pair subscribeTask;
                 void** httpTaskPair = bnet_MakeHttpTask((void**)&subscribeTask, (void**)subscribeOperation, 0);
                 void* subscribeHolder[2];

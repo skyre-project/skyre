@@ -66,7 +66,7 @@ extern "C" char GASEnvironment_GetVariable(char* self, char** a, char* b, void* 
 extern "C" char GASEnvironment_SetVariable(char* self, char** a, char* b, void* c, char d);  // 140d2e740
 extern "C" void GFxMovieRoot_AddStickyVariable(GFxMovieRoot* self, char** a, char* b, int mode);  // 140d42a40
 extern "C" void GASArrayObject_Resize(char* node, unsigned v);  // 140d6d6a0
-extern "C" char* GASStringManager_CreateStringNode_09c80(char* node, void* a2);  // 140d09c80
+extern "C" char* GASStringManager_CreateStringNode_09c80(char* node, void* str);  // 140d09c80
 
 extern "C" char sub_140d52f60(GFxMovieRoot* self, void* ppathToVar, unsigned count, int setType) {
     char buffer[32];

@@ -100,7 +100,7 @@ struct BSPlatform__BSUserContent {
     SKD_METHOD BSPlatform__BSUserContent* BSUserContent(); // sub_14125cd20
     __declspec(noinline) BSPlatform__BSUserContent* BSUserContentCollection(long long a2); // sub_14125cf40
     SKD_METHOD BSPlatform__BSUserContent* BSUserContent_14125cf90(char* src /* src: GUESS (medium) */); // sub_14125cf90
-    SKD_METHOD BSPlatform__BSUserContent* BSUserContentCollection_14125d050(long long arg2 /* src: GUESS (low) */); // sub_14125d050
+    SKD_METHOD BSPlatform__BSUserContent* BSUserContentCollection_14125d050(long long bundle /* src: GUESS (low) */); // sub_14125d050
     SKD_METHOD BSPlatform__BSUserContent* BSUserContentCollection_14125d0a0(long long arg /* src: GUESS (low) */); // sub_14125d0a0
     SKD_METHOD void Destruct_14125d0f0();               // sub_14125d0f0
     SKD_METHOD void Reset();                            // sub_14125e550

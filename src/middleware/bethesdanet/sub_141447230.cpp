@@ -75,13 +75,13 @@ static_assert(sizeof(Struct_141447230_v3) == 0x30, "Struct_141447230_v3 layout")
 
 extern "C" bool sub_1414766b0(void* self);
 extern "C" unsigned long long bnet_GetNetwork_B618_76640();  // 141476640
-extern "C" unsigned long long ErrorFromWindows(unsigned long long a1);  // 1413e2b30
-extern "C" void sub_141446cc0(char* a1, void** a2);
-extern "C" char* HttpResponse_ctor(char* a1, long long a2, char* a3, long long a4, unsigned long long a5, unsigned long long* a6);  // 1413dfd20
-extern "C" void bnet_HttpResponse_Log(char* a1, unsigned long long* a2, unsigned long long* a3);  // 1413e10d0
+extern "C" unsigned long long ErrorFromWindows(unsigned long long error);  // 1413e2b30
+extern "C" void sub_141446cc0(char* self, void** item);
+extern "C" char* HttpResponse_ctor(char* self, long long unk00, char* headers, long long content, unsigned long long contentLength, unsigned long long* unk0);  // 1413dfd20
+extern "C" void bnet_HttpResponse_Log(char* request, unsigned long long* textMembers, unsigned long long* listMembers);  // 1413e10d0
 extern "C" bool sub_1413e2380(char* a);
 extern "C" void bnet_LogNetworkError(char* a, void* b);  // 1413e1ca0
-extern "C" long long bnet_JsonNode_ClearChildren(void* a1);  // 141343410
+extern "C" long long bnet_JsonNode_ClearChildren(void* transport);  // 141343410
 extern "C" void* DAT_143356368;
 extern "C" void (*DAT_143356370)(void*);
 
@@ -95,6 +95,7 @@ struct Req {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_141447230(Struct_141447230_a1* self /* src: GUESS (medium) */) {
     Pair pair;
     Pair itemHolder;
@@ -117,8 +118,8 @@ extern "C" void sub_141447230(Struct_141447230_a1* self /* src: GUESS (medium) *
     }
     Struct_141447230_tr* tr = self->unk40;
     if (self->unk08) {
-        void** v13 = (*(void** (**)(char*, Pair*, unsigned long long))(*(char**)tr + 0x20))((char*)tr, &itemHolder, self->unk08);
-        sub_141446cc0((char*)self, v13);
+        void** item = (*(void** (**)(char*, Pair*, unsigned long long))(*(char**)tr + 0x20))((char*)tr, &itemHolder, self->unk08);
+        sub_141446cc0((char*)self, item);
         if (itemHolder.fn)
             itemHolder.fn(itemHolder.a);
     } else {

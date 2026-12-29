@@ -2,7 +2,7 @@
 // sub_140530b30: zero *a1; if a2 is null or a2->+0x28 & 0x3FF != 0 store via sub_14017e640, else store DAT_14219e55c; return a1.
 #include "types/TESObjectREFR.h"
 #include "global_names.h"  // global names
-extern "C" unsigned* CreateRefHandle(unsigned* param_1, TESObjectREFR* param_2);  // 14017e640
+extern "C" unsigned* CreateRefHandle(unsigned* outHandle, TESObjectREFR* refr);  // 14017e640
 extern "C" unsigned int DAT_14219e55c;
 
 extern "C" unsigned int* sub_140530b30(unsigned int* outHandle /* src: GUESS (medium) */, TESObjectREFR* refr /* src: GUESS (medium) */) {

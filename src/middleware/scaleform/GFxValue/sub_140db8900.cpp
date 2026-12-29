@@ -17,12 +17,13 @@ extern "C" char DAT_141a34708[];
 extern "C" void** GASObject_ctor_10f50(void** self, GASEnvironment* ctx);  // 140d10f50
 extern "C" unsigned long long GASGlobalContext_GetPrototype(char* self, int key);  // 140d27de0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void** sub_140db8900(GVClass_141a346c0* self, GASEnvironment* ctx) {
     GASObject_ctor_10f50((void**)self, ctx);
     *(void**)self = GASAsBroadcaster_vftable;
     self->unk20 = GASAsBroadcaster_vftable_GASObjectInterface;
-    unsigned long long v4 = GASGlobalContext_GetPrototype((char*)(*(int64_t*)&ctx->StringContext_pContext), 0x13);
+    unsigned long long prototype = GASGlobalContext_GetPrototype((char*)(*(int64_t*)&ctx->StringContext_pContext), 0x13);
     (*(void (**)(void*, char*, unsigned long long))((Struct_140db8900_unk20*)self->unk20)->unk68)(
-        &self->unk20, (char*)&ctx->StringContext_pContext, v4);
+        &self->unk20, (char*)&ctx->StringContext_pContext, prototype);
     return (void**)self;
 }

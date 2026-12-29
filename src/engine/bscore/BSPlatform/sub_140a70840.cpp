@@ -17,11 +17,11 @@ struct IAllocatorFunctor;
 extern "C" void FreeBlockAndNull(void* pp);  // 14010d6a0
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
 extern "C" void BSTArray_BSFixedString_dtor(void* self);  // 1401c6510
-extern "C" char BSTArray_BSFixedString_assign(void* a1, void* a2);  // 140581c10
+extern "C" char BSTArray_BSFixedString_assign(void* src, void* dst);  // 140581c10
 extern "C" void* BSPlatform_ContentId_ContentId_Copy(void* dst, const void* src);  // 140584b00
 extern "C" int* BSPlatform_ContentId_assign(void* dst, void* src);  // 14058ef50
 struct Struct_140a6de20;
-extern "C" bool IsPluginFileExtension(const char* a1);  // 14060ba90
+extern "C" bool IsPluginFileExtension(const char* filename);  // 14060ba90
 extern "C" void* UserContentItem_ctor(void* dst, void* src);
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void* obj, unsigned int n, unsigned int a);  // 140ce09f0

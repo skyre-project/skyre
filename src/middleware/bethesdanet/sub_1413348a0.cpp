@@ -26,7 +26,7 @@ static_assert(offsetof(Struct_1413348a0_item, value) == 0xD8, "value offset");
 // Opaque_1413348a0_vector: the owning vector, only passed in and not used; src: SHAPE (opaque placeholder)
 struct Opaque_1413348a0_vector;
 
-extern "C" void FixedString_Append_5a110(void* a1, const char* a2, size_t a3);  // 14125a110
+extern "C" void FixedString_Append_5a110(void* a1, const char* from, size_t len);  // 14125a110
 
 // starts the target string empty, then assigns the source characters to it
 static __forceinline void CopyString(Struct_1413348a0_string* to, const Struct_1413348a0_string* from) {

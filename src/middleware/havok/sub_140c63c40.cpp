@@ -12,18 +12,19 @@ extern "C" void hkCachedHashMap_insert_b5b10(Tab140ab5b10* t, const char* key, v
 extern "C" char* hkCachedHashMap_isValid(char* a, char* b, char* c);  // 140ab5ce0
 extern "C" void hkSerializeMultiMap_insert_61600(char* a, unsigned long long b, long long* c);  // 140c61600
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool* sub_140c63c40(hkDataWorldDict__ObjectTracker* self /* src: GUESS (medium) */, hkDataClassDict* klass /* name src: FO4_PDB */) {
     long long savedKlass = (long long)klass;
     bool v9;
-    unsigned long long v4 = (unsigned long long)((hkDataClassImpl*)klass)->getParent();
-    unsigned long long v5 = (unsigned long long)((hkDataClassImpl*)klass)->getName();
-    unsigned long long v6 = hkCachedHashMap_findKey_b5750((char**)&self->classes, (const char*)v5);
+    unsigned long long dataClassDict = (unsigned long long)((hkDataClassImpl*)klass)->getParent();
+    unsigned long long key = (unsigned long long)((hkDataClassImpl*)klass)->getName();
+    unsigned long long v6 = hkCachedHashMap_findKey_b5750((char**)&self->classes, (const char*)key);
     bool* result = (bool*)hkCachedHashMap_isValid((char*)&self->classes, (char*)&v9, (char*)v6);
     if (!v9) {
         unsigned long long className = (unsigned long long)((hkDataClassImpl*)klass)->getName();
         hkCachedHashMap_insert_b5b10((Tab140ab5b10*)&self->classes, (const char*)className, klass);
-        if (v4)
-            hkSerializeMultiMap_insert_61600((char*)&self->subclasses, v4, &savedKlass);
+        if (dataClassDict)
+            hkSerializeMultiMap_insert_61600((char*)&self->subclasses, dataClassDict, &savedKlass);
     }
     return result;
 }

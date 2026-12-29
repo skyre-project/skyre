@@ -19,7 +19,7 @@ extern "C" void sub_1401d1510(TESModel*, void*);
 extern "C" void BSModelDB_QueuedHandles_AddRequest(void*, const char*, void*);  // 140fc98c0
 struct TESModelDB__TESQueuedHandles;
 struct Opaque_140152460_a1;
-extern "C" TESModelDB__TESQueuedHandles* TESModelDB_TESQueuedHandles_dtor_528e0(void* a1, char a2);
+extern "C" TESModelDB__TESQueuedHandles* TESModelDB_TESQueuedHandles_dtor_528e0(void* self, char flags);
 
 // sub_1401528e0  name: TESModelDB::TESQueuedHandles::~TESQueuedHandles  // src: EXE (RTTI TESModelDB::TESQueuedHandles; scalar deleting destructor slot 0 of vtbl_1417e2dc8)
 // TESModelDB::TESQueuedHandles scalar deleting destructor (vtables at +0 and +0x38)

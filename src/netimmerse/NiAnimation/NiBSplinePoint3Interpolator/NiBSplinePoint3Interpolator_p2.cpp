@@ -7,7 +7,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "global_names.h"  // global names
-extern "C" void NiBSplineInterpolator_CopyMembers(void* a1, void* a2, void* a3);  // 140f97450
+extern "C" void NiBSplineInterpolator_CopyMembers(void* self, void* a2, void* kCloning);  // 140f97450
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;

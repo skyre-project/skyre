@@ -218,25 +218,26 @@ extern "C" void GFxResource_AddRef_077d0(void* self);  // 140d077d0
 extern "C" void GFxResource_Release_07fb0(void** self);  // 140d07fb0
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
-extern "C" long long GArrayDataCC_dtor(void** a1);  // 140d1c780
-extern "C" char GASRefCountCollector_ForceCollect(void* a1);  // 140d256a0
-extern "C" unsigned int GASRefCountCollector_ForceEmergencyCollect(char* a1);  // 140d256f0
-extern "C" void GASGlobalContext_Init(void* a1, GFxMovieRoot* a2);  // 140d28d60
+extern "C" long long GArrayDataCC_dtor(void** self);  // 140d1c780
+extern "C" char GASRefCountCollector_ForceCollect(void* self);  // 140d256a0
+extern "C" unsigned int GASRefCountCollector_ForceEmergencyCollect(char* self);  // 140d256f0
+extern "C" void GASGlobalContext_Init(void* self, GFxMovieRoot* proot);  // 140d28d60
 extern "C" long long GASGlobalContext_PreClean(char* a1, char a2);  // 140d2c950
 extern "C" void EmptyFunction_2f100(void* a1);  // 140d2f100
 extern "C" void GFxCharacterHandle_dtor(char* p);  // 140d30920
-extern "C" long long GHashSetBase_dtor_3f290(long long* a1);  // 140d3f290
-extern "C" char GFxMovieRoot_ReleaseLevelMovie(char* a1, unsigned int a2);  // 140d4fc80
-extern "C" void GArrayDataBase_Reserve_50380(Struct_140d5f1e0* a1, char* a2, unsigned long long a3);  // 140d50380
+extern "C" long long GHashSetBase_dtor_3f290(long long* self);  // 140d3f290
+extern "C" char GFxMovieRoot_ReleaseLevelMovie(char* self, unsigned int level);  // 140d4fc80
+extern "C" void GArrayDataBase_Reserve_50380(Struct_140d5f1e0* self, char* pheapAddr, unsigned long long newCapacity);  // 140d50380
 extern "C" void GArrayDataBase_GFxMovieRoot_LevelInfo_Resize(char* self, unsigned long long n);  // 140d50df0
-extern "C" long long GFxMovieRoot_ResolveStickyVariables(GFxMovieRoot* a1, long long* a2);  // 140d510a0
-extern "C" char GFxMovieRoot_SetLevelMovie(char* a1, unsigned int a2, int* a3);  // 140d52090
-extern "C" char* GFxSprite_ctor(char* self, char* a2, long long a3, GFxMovieRoot* a4, char* a5, int* a6, bool a7);  // 140d5a340
+extern "C" long long GFxMovieRoot_ResolveStickyVariables(GFxMovieRoot* self, long long* character);  // 140d510a0
+extern "C" char GFxMovieRoot_SetLevelMovie(char* self, unsigned int level, int* psprite);  // 140d52090
+extern "C" char* GFxSprite_ctor(char* self, char* a2, long long pbindingDefImpl, GFxMovieRoot* a4, char* pparent, int* a6, bool a7);  // 140d5a340
 extern "C" unsigned long long GFxSprite_SetLevel(char* a1, unsigned int a2);  // 140d65cc0
 extern "C" __int64 GFxKeyboardState_ResetState(char* a1);  // 140ded560
 extern "C" bool GFxTextAllocator_PurgeUnreferenced(char* self, bool noShrink);  // 140dfe5b0
 extern "C" bool GFxTextAllocator_PurgeUnreferencedEntries(char* self, bool noShrink);  // 140dfe870
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140d51380(GFxMovieRoot* self) {
     GFxSprite* level0Movie = self->pLevel0Movie;
     if (!level0Movie)
@@ -448,9 +449,9 @@ extern "C" void sub_140d51380(GFxMovieRoot* self) {
         stickyTable = nullptr;
     }
 
-    GMemoryHeap* v37 = (GMemoryHeap*)self->pHeap;
+    GMemoryHeap* heap = (GMemoryHeap*)self->pHeap;
     self->pRetValHolder = stickyTable;
-    char* raw350 = (char*)v37->vtbl->Alloc_A(v37, 0x350, 0);
+    char* raw350 = (char*)heap->vtbl->Alloc_A(heap, 0x350, 0);
     if (raw350) {
         Struct_140d51380_v38* levelDefinition = (Struct_140d51380_v38*)*((char**)pdefImpl + 7);
         int id = 0x40000;

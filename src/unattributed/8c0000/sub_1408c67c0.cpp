@@ -67,7 +67,7 @@ static_assert(sizeof(Struct_1408c67c0_mgr) == 0xD8, "Struct_1408c67c0_mgr layout
 }
 
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(void* handle, void* out);  // 1402676c0
-extern "C" void* CombatGroup_FindSearchLocation(void* a1, Actor* a2, int a3, float a4);  // 14081ea50
+extern "C" void* CombatGroup_FindSearchLocation(void* self, Actor* other, int a3, float a4);  // 14081ea50
 
 extern "C" float DAT_14324430c;
 extern "C" unsigned int _tls_index;

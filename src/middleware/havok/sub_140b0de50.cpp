@@ -80,8 +80,8 @@ extern "C" void hkLifoAllocator_slowBlockFree(void* lifo, char* p, int size);  /
 extern "C" void hkQuaternion_setAxisAngle(__m128* out, __m128* axis, float angle);  // 140aa46d0
 extern "C" __m128* hkbContext_getWorldUpWS(long long* ctx);  // 140acaea0
 extern "C" long long hkbCharacter_getRaycastInterface(long long character);  // 140ad7f70
-extern "C" char sub_140b0ec40(long long a1, __m128* points, int count, __m128* up, __m128* out);
-extern "C" char sub_140b0f310(long long a1, __m128* points, int count, __m128* a, __m128* b, __m128* out);
+extern "C" char sub_140b0ec40(long long self, __m128* points, int count, __m128* up, __m128* out);
+extern "C" char sub_140b0f310(long long self, __m128* points, int count, __m128* a, __m128* b, __m128* out);
 
 namespace {
 #define SH(a, i) _mm_shuffle_ps((a), (a), (i))

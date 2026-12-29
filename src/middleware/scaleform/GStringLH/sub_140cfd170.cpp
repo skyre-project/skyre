@@ -7,7 +7,7 @@
 
 extern "C" char DAT_1420cce00[];
 extern "C" long DAT_1420cce08;
-extern "C" void GString_assign_fd550(void* self, long long a2);  // 140cfd550
+extern "C" void GString_assign_fd550(void* self, long long src);  // 140cfd550
 
 extern "C" void* sub_140cfd170(GStringLH* self /* src: GUESS (high) */, long long text /* src: GUESS (low) */) {
     // vtable pointer is written first, then the global object counter is bumped

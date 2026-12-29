@@ -52,7 +52,7 @@ struct ArrData {
 extern "C" void* DAT_1420bce08;
 
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
-extern "C" __int64 hkContainerHeapAllocator_Allocator_bufAlloc(void* a1, void* a2);  // 140aa3c50
+extern "C" __int64 hkContainerHeapAllocator_Allocator_bufAlloc(void* a1, void* reqNumBytesInOut);  // 140aa3c50
 extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);  // 140aa3c80
 extern "C" char* hkaNURBS_ControlPoint_ctor(char* a, float b, float c, float d, float e);  // 140cb1e40
 extern "C" char* hkaNURBS_ControlPoint_assign(char* a, char* b);  // 140cb1e70
@@ -60,19 +60,19 @@ extern "C" char* hkaNURBS_ControlPoint_add(char* a, void* b);  // 140cb1e90
 extern "C" void* hkaNURBS_ControlPoint_minus(void* a1, void* a2, float* a3);  // 140cb1fc0
 extern "C" float hkaNURBS_ControlPoint_at_b2080(char* a, char* b);  // 140cb2080
 extern "C" char* hkaNURBS_ControlPoint_at_b2090(char* a, char* b);  // 140cb2090
-extern "C" float hkaNURBS_OneBasisFunction(unsigned int a1, int a2, void* a3, int a4, float a5);  // 140cb44f0
-extern "C" char* hkaNURBS_IsCloseToPoints(char* a1, unsigned a2, unsigned a3, void* a4, __int64 a5, int a6, __m128i** a7, __int64* a8, float a9);  // 140cb6ca0
-extern "C" char* hkaNURBS_IsWellPosed(char* a1, int a2, unsigned int a3, void* a4, int a5, __int64 a6, float a7);  // 140cb77d0
-extern "C" void* times_double_const_hkaNURBS_ControlPoint(void* a1, double a2, void* a3);  // 140cb83b0
+extern "C" float hkaNURBS_OneBasisFunction(unsigned int degree, int lastKnot, void* knots, int index, float parameter);  // 140cb44f0
+extern "C" char* hkaNURBS_IsCloseToPoints(char* result, unsigned lastPoint, unsigned degree, void* controlPoints, __int64 knots, int lastSample, __m128i** samples, __int64* parameters, float tolerance);  // 140cb6ca0
+extern "C" char* hkaNURBS_IsWellPosed(char* result, int lastPoint, unsigned int degree, void* knots, int lastSample, __int64 samples, float tolerance);  // 140cb77d0
+extern "C" void* times_double_const_hkaNURBS_ControlPoint(void* a1, double scale, void* a3);  // 140cb83b0
 extern "C" void hkaMatrix_float_ctor_b84c0(char* a1, unsigned int a2, unsigned int a3);  // 140cb84c0
-extern "C" void hkaMatrix_float_hkaMatrix_Value(char* a1, unsigned int a2, unsigned int a3, float a4);  // 140cb8540
-extern "C" void hkaSparseLSQMatrix_float_ctor(char* a1, unsigned int a2, unsigned int a3);  // 140cb8610
+extern "C" void hkaMatrix_float_hkaMatrix_Value(char* self, unsigned int numRows, unsigned int numColumns, float value);  // 140cb8540
+extern "C" void hkaSparseLSQMatrix_float_ctor(char* self, unsigned int degree, unsigned int numPoints);  // 140cb8610
 extern "C" long long hkaMatrix_float_dtor(char* a1);  // 140cb8650
 extern "C" void hkaSparseLSQMatrix_float_dtor(char* p);  // 140cb86b0
 extern "C" char* hkaMatrix_float_call_b8860(char* a, char* b, char* c);  // 140cb8860
 extern "C" unsigned int hkaMatrix_float_Height(char* a);  // 140cb89a0
-extern "C" void hkSparseMatrix_addElement(char* a1, int a2, int a3, float a4);  // 140cb8d90
-extern "C" char* hkaCGSolver_float_Solve(char* a1, char* a2, char* a3, char* a4, int a5, float a6);  // 140cb8f10
+extern "C" void hkSparseMatrix_addElement(char* self, int row, int column, float value);  // 140cb8d90
+extern "C" char* hkaCGSolver_float_Solve(char* a1, char* initial, char* a3, char* rightSide, int maxSteps, float a6);  // 140cb8f10
 extern "C" unsigned int hkaMatrix_float_Width(char* a);  // 140cb9300
 extern "C" void sub_140cb9340(void* a, char* b);
 
@@ -91,24 +91,25 @@ __forceinline double floatInXmm(float v) {
 }
 
 struct Opaque_140cb6fe0_a4;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char* sub_140cb6fe0(
     Struct_140cb6fe0_a1* a1,
     int a2,
     unsigned int a3,
     Opaque_140cb6fe0_a4* a4,
-    void* a5,
-    int a6,
-    void** a7,
+    void* knots /* src: GUESS (medium) */,
+    int lastSample /* src: GUESS (medium) */,
+    void** samples /* src: GUESS (medium) */,
     Struct_140cb6fe0_a8* a8,
     float a9,
-    float a10) {
-    if (a2 > a6) {
+    float tolerance /* src: GUESS (medium) */) {
+    if (a2 > lastSample) {
         a1->unk00 = 0;
         return (char*)a1;
     }
 
-    char v88[56];
-    char v86[24];
+    char initial[56];
+    char rightSide[24];
     char v83[24];
     char v84[16];
     char v87[16];
@@ -117,23 +118,23 @@ extern "C" char* sub_140cb6fe0(
     char v91[16];
     char v79[8];
 
-    intptr_t v5 = a6;
-    unsigned int v6 = a3;
-    int v7 = a2;
+    intptr_t v5 = lastSample;
+    unsigned int degree = a3;
+    int lastPoint = a2;
 
-    hkaSparseLSQMatrix_float_ctor(v88, a6 - 1, a2 - 1);
+    hkaSparseLSQMatrix_float_ctor(initial, lastSample - 1, a2 - 1);
 
     for (intptr_t i = 1, row = 0; i < v5; ++i, ++row) {
-        for (int j = 1; j < v7; ++j) {
+        for (int j = 1; j < lastPoint; ++j) {
             float t = ((float*)a8->unk00)[i];
-            float w = hkaNURBS_OneBasisFunction(v6, v7 + v6 + 1, a5, j, t);
-            hkSparseMatrix_addElement(v88, row, j - 1, w);
+            float w = hkaNURBS_OneBasisFunction(degree, lastPoint + degree + 1, knots, j, t);
+            hkSparseMatrix_addElement(initial, row, j - 1, w);
         }
     }
 
-    hkaMatrix_float_hkaMatrix_Value(v86, v7 - 1, 4, 0.0f);
+    hkaMatrix_float_hkaMatrix_Value(rightSide, lastPoint - 1, 4, 0.0f);
 
-    int count1 = a6 + 1;
+    int count1 = lastSample + 1;
     char* buf1 = nullptr;
     int allocCount1 = 0;
     if (count1 != 0) {
@@ -158,17 +159,17 @@ extern "C" char* sub_140cb6fe0(
     char* r1 = hkaNURBS_ControlPoint_assign(buf1 + lastOff, zeroVec);
     hkaNURBS_ControlPoint_assign(buf1, r1);
 
-    if (a6 > 1) {
+    if (lastSample > 1) {
         intptr_t off = 16;
         intptr_t tOff = 4;
-        for (int k = 0; k < a6 - 1; ++k, off += 16, tOff += 4) {
-            char* pts = (char*)*a7;
+        for (int k = 0; k < lastSample - 1; ++k, off += 16, tOff += 4) {
+            char* pts = (char*)*samples;
             float t1 = *(float*)(a8->unk00 + tOff);
-            float wEnd = hkaNURBS_OneBasisFunction(v6, v7 + v6 + 1, a5, v7, t1);
+            float wEnd = hkaNURBS_OneBasisFunction(degree, lastPoint + degree + 1, knots, lastPoint, t1);
             float* sEnd = (float*)times_double_const_hkaNURBS_ControlPoint(v89, floatInXmm(wEnd), pts + lastOff);
 
             float t0 = *(float*)(a8->unk00 + tOff);
-            float wStart = hkaNURBS_OneBasisFunction(v6, v7 + v6 + 1, a5, 0, t0);
+            float wStart = hkaNURBS_OneBasisFunction(degree, lastPoint + degree + 1, knots, 0, t0);
             float* sStart = (float*)times_double_const_hkaNURBS_ControlPoint(v90, floatInXmm(wStart), pts);
 
             void* diff1 = hkaNURBS_ControlPoint_minus(pts + off, v91, sStart);
@@ -177,29 +178,29 @@ extern "C" char* sub_140cb6fe0(
         }
     }
 
-    for (int j = 1; j < v7; ++j) {
+    for (int j = 1; j < lastPoint; ++j) {
         hkaNURBS_ControlPoint_ctor(v84, 0.0f, 0.0f, 0.0f, 0.0f);
-        if (a6 > 1) {
+        if (lastSample > 1) {
             char* p = buf1 + 16;
             float* tp = (float*)(a8->unk00 + 4);
-            int n = v7 + v6 + 1;
-            for (int k = 0; k < a6 - 1; ++k, p += 16, ++tp) {
-                float w = hkaNURBS_OneBasisFunction(v6, n, a5, j, *tp);
+            int n = lastPoint + degree + 1;
+            for (int k = 0; k < lastSample - 1; ++k, p += 16, ++tp) {
+                float w = hkaNURBS_OneBasisFunction(degree, n, knots, j, *tp);
                 void* scaled = times_double_const_hkaNURBS_ControlPoint(v87, floatInXmm(w), p);
                 hkaNURBS_ControlPoint_add(v84, scaled);
             }
         }
         for (int c = 0; c < 4; ++c) {
             uint32_t* src = (uint32_t*)hkaNURBS_ControlPoint_at_b2090(v84, (char*)(uintptr_t)(unsigned int)c);
-            uint32_t* dst = (uint32_t*)hkaMatrix_float_call_b8860(v86, (char*)(uintptr_t)(unsigned int)(j - 1), (char*)(uintptr_t)(unsigned int)c);
+            uint32_t* dst = (uint32_t*)hkaMatrix_float_call_b8860(rightSide, (char*)(uintptr_t)(unsigned int)(j - 1), (char*)(uintptr_t)(unsigned int)c);
             *dst = *src;
         }
     }
 
     int degMinus1 = a8->unk08 - 1;
-    if (*hkaNURBS_IsWellPosed(v79, v7, v6, a5, degMinus1, (__int64)a8, a9)) {
-        unsigned int cols = hkaMatrix_float_Width(v86);
-        unsigned int rows = hkaMatrix_float_Height(v86);
+    if (*hkaNURBS_IsWellPosed(v79, lastPoint, degree, knots, degMinus1, (__int64)a8, a9)) {
+        unsigned int cols = hkaMatrix_float_Width(rightSide);
+        unsigned int rows = hkaMatrix_float_Height(rightSide);
         hkaMatrix_float_ctor_b84c0(v83, rows, cols);
 
         int rCount = hkaMatrix_float_Height(v83);
@@ -207,7 +208,7 @@ extern "C" char* sub_140cb6fe0(
             int cCount = hkaMatrix_float_Width(v83);
             for (int r = 0; r < (int)hkaMatrix_float_Height(v83); ++r) {
                 if (cCount > 0) {
-                    char* pt = (char*)&((Struct_140cb6fe0_a7_el*)(*a7))[(intptr_t)(r + 1)];
+                    char* pt = (char*)&((Struct_140cb6fe0_a7_el*)(*samples))[(intptr_t)(r + 1)];
                     for (int c = 0; c < cCount;) {
                         float val = hkaNURBS_ControlPoint_at_b2080(pt, (char*)(uintptr_t)(unsigned int)c);
                         float* dst = (float*)hkaMatrix_float_call_b8860(v83, (char*)(uintptr_t)(unsigned int)r, (char*)(uintptr_t)(unsigned int)c);
@@ -220,9 +221,9 @@ extern "C" char* sub_140cb6fe0(
         }
 
         char solveOk[8];
-        hkaCGSolver_float_Solve(solveOk, v88, v83, v86, 50, a9);
+        hkaCGSolver_float_Solve(solveOk, initial, v83, rightSide, 50, a9);
         if (solveOk[0]) {
-            int outCount = v7 + 1;
+            int outCount = lastPoint + 1;
             ArrData arr;
             arr.data = nullptr;
             arr.size = 0;
@@ -241,12 +242,12 @@ extern "C" char* sub_140cb6fe0(
                 }
             }
             arr.size = outCount;
-            hkaNURBS_ControlPoint_assign(arr.data, (char*)*a7);
-            hkaNURBS_ControlPoint_assign((char*)&((Struct_140cb6fe0_data_el*)arr.data)[(intptr_t)v7], (char*)*a7 + lastOff);
+            hkaNURBS_ControlPoint_assign(arr.data, (char*)*samples);
+            hkaNURBS_ControlPoint_assign((char*)&((Struct_140cb6fe0_data_el*)arr.data)[(intptr_t)lastPoint], (char*)*samples + lastOff);
 
             int idx = 1;
             intptr_t elemOff = 16;
-            if (v7 > 1) {
+            if (lastPoint > 1) {
                 do {
                     for (int c = 0; c < 4; ++c) {
                         uint32_t* src = (uint32_t*)hkaMatrix_float_call_b8860(v83, (char*)(uintptr_t)(unsigned int)(idx - 1), (char*)(uintptr_t)(unsigned int)c);
@@ -255,11 +256,11 @@ extern "C" char* sub_140cb6fe0(
                     }
                     ++idx;
                     elemOff += 16;
-                } while (idx < v7);
+                } while (idx < lastPoint);
             }
 
             char checkOk[8];
-            if (*hkaNURBS_IsCloseToPoints(checkOk, v7, v6, &arr, (__int64)a5, a6, (__m128i**)a7, (__int64*)a8, a10)) {
+            if (*hkaNURBS_IsCloseToPoints(checkOk, lastPoint, degree, &arr, (__int64)knots, lastSample, (__m128i**)samples, (__int64*)a8, tolerance)) {
                 sub_140cb9340(a4, (char*)&arr);
                 a1->unk00 = 1;
             } else {
@@ -291,7 +292,7 @@ extern "C" char* sub_140cb6fe0(
             buf1,
             (cap1 & 0x3FFFFFFF) << 4);
     }
-    hkaMatrix_float_dtor(v86);
-    hkaSparseLSQMatrix_float_dtor(v88);
+    hkaMatrix_float_dtor(rightSide);
+    hkaSparseLSQMatrix_float_dtor(initial);
     return (char*)a1;
 }

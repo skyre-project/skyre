@@ -542,22 +542,22 @@ struct RefGuard {
     }
 };
 }
-extern "C" void ExtraDataList_RemoveTrespassPackage(void* a1);  // 14016ea60
+extern "C" void ExtraDataList_RemoveTrespassPackage(void* self);  // 14016ea60
 // 14016ea60
 struct PlayerControls;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(void* handle, void* out);  // 14017ed00
 extern "C" bool Actor_IsOnHorse(Actor* self);  // 140285a30
 extern "C" void* TESObjectREFR_GetTeleport(TESObjectREFR* a);  // 140301090
 extern "C" void* BGSStoryEventManager_func();  // 14036dc90
-extern "C" char* BGSJailEvent_ctor(void* a1, void* a2, int a3, TESForm* a4, BGSLocation* a5);  // 140530c20
+extern "C" char* BGSJailEvent_ctor(void* self, void* refr, int a3, TESForm* a4, BGSLocation* a5);  // 140530c20
 extern "C" char BGSSynchronizedAnimationManager_IsReferenceInSynchronizedScene(void* s, void* key);  // 1405503f0
-extern "C" long long MagicTarget_DispelAllSpells(MagicTarget* a1, char a2);  // 1405d1400
-extern "C" char sub_14066fe00(Actor* a1);
+extern "C" long long MagicTarget_DispelAllSpells(MagicTarget* self, char flag);  // 1405d1400
+extern "C" char sub_14066fe00(Actor* self);
 extern "C" unsigned char Actor_Dismount(Actor* self, unsigned int n);  // 1406d3660
 extern "C" bool ActorState_DoGetMoveModeBits(ActorState* a, void* b);  // 1406e1530
 extern "C" void AIProcess_SetArrested(void* a, void* b);  // 1406fdd60
 extern "C" Actor* PlayerCharacter_GetActorDoingPlayerCommand(PlayerCharacter* self);  // 14075adf0
-extern "C" void PlayerCharacter_RemoveItemsInJail(PlayerCharacter* a1, char a2);  // 14075f920
+extern "C" void PlayerCharacter_RemoveItemsInJail(PlayerCharacter* self, char a2);  // 14075f920
 extern "C" void BSTEventSource_Event_SendEvent_6c210(BSTEventSource* src, void* evt);  // 14076c210
 extern "C" char* Jailing_GetEventSource(void);  // 14076ed90
 extern "C" unsigned int DAT_1420a8e88;
@@ -571,7 +571,7 @@ extern "C" char DAT_143244a96;
 extern "C" char DAT_143244a97;
 extern "C" long long DAT_143244ab0;
 extern "C" char* DAT_143242650;
-extern "C" void sub_140669480(char* a1, long long a2, char a3);
+extern "C" void sub_140669480(char* self, long long a2, char a3);
 
 // sub_140753580  name: PlayerCharacter::UpdateMouseSprings  // src: FO4_PDB (order: between 140752630 and 140754110; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 2244, here 2939)
 // locals: src: GUESS (confidence: medium) (named from their use)

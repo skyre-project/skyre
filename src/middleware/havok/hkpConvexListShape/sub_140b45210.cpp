@@ -10,9 +10,9 @@ extern "C" __m128 DAT_141867480;
 extern "C" __m128 DAT_1419ba490;
 extern "C" char DAT_14325a850[];
 
-extern "C" void sub_140b45210(hkpConvexListShape* a1, bool a2) {
-    a1->useCachedAabb = a2;
-    if (a2) {
+extern "C" void sub_140b45210(hkpConvexListShape* a1, bool flag /* src: GUESS (low) */) {
+    a1->useCachedAabb = flag;
+    if (flag) {
         int32_t i = 0;
         __m128 maxV = kVec4_Neg3p40282e38;
         __m128 minV = kVec4_3p40282e38;

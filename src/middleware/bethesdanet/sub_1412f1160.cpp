@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_1412f1160_v7) == 0xC, "Struct_1412f1160_v7 layout");
 extern "C" void* (*DAT_143356368)(unsigned int);
 extern "C" long long bnet_Messages_ListRequest_ctor(void*, void*, long long, long long);  // 14137c5d0
 
-extern "C" long long sub_1412f1160(long long* a1, long long a2, long long a3) {
+extern "C" long long sub_1412f1160(long long* a1, long long filter /* src: GUESS (medium) */, long long callback /* src: GUESS (medium) */) {
     void* memory = g_bnet_ModDetails_dtor_pItem(0x23040);
     Struct_1412f1160_v7* controlBlock = (Struct_1412f1160_v7*)a1[1];
     void* request = memory;
@@ -29,5 +29,5 @@ extern "C" long long sub_1412f1160(long long* a1, long long a2, long long a3) {
     long long* p = (long long*)&v11;
     p[1] = (long long)controlBlock;
     p[0] = sessionObject;
-    return bnet_Messages_ListRequest_ctor(request, &v11, a2, a3);
+    return bnet_Messages_ListRequest_ctor(request, &v11, filter, callback);
 }

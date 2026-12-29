@@ -134,7 +134,7 @@ extern "C" __m128 DAT_1420c6f10;
 extern "C" __m128 DAT_1420c6f40;
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);
 extern "C" unsigned char* hkp3AxisSweep_LowerBoundEndpoint(void* arr, void* begin, void* end, unsigned int val);
-extern "C" void hkp3AxisSweep_calcAabbCacheInternal(void* self, ArrData* arr, long long a3);
+extern "C" void hkp3AxisSweep_calcAabbCacheInternal(void* self, ArrData* arr, long long out);
 
 // sub_140c0e710  name: hkp3AxisSweep::calcAabbCache  // src: HAVOK_SDK (by vtable slot, confidence: high: slot 0x1c of hkpBroadPhase; Havok's name for it; CommonLib: CalcAabbCache2)
 // Reconstruct sub_140c0e710: hkp3AxisSweep AABB overlap query

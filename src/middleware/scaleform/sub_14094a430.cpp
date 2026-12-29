@@ -92,7 +92,7 @@ extern "C" Obj* DAT_143230778;
 extern "C" char DAT_14369a810[];
 extern "C" int DAT_14369ac98;
 
-extern "C" const char* sub_14094a430(Struct_14094a430_a1* object /* src: GUESS (low) */, const char* a2, void* unusedArg /* src: GUESS (low) */, const char* a4) {
+extern "C" const char* sub_14094a430(Struct_14094a430_a1* object /* src: GUESS (low) */, const char* tag /* src: GUESS (low) */, void* unusedArg /* src: GUESS (low) */, const char* a4) {
     (void)unusedArg;
     EHGuard eh;
 
@@ -146,7 +146,7 @@ extern "C" const char* sub_14094a430(Struct_14094a430_a1* object /* src: GUESS (
     }
 
     if (object->unk10) {
-        if (!_stricmp(a2, "MAG")) {
+        if (!_stricmp(tag, "MAG")) {
             Struct_14094a430_item* item = (Struct_14094a430_item*)object->unk10;
             Struct_14094a430_mgef* mgef = (Struct_14094a430_mgef*)item->unk10;
             float val = EffectItem_GetMagnitude(item);
@@ -162,7 +162,7 @@ extern "C" const char* sub_14094a430(Struct_14094a430_a1* object /* src: GUESS (
                 }
                 FormatString_27190(object, "%s%d%s", (const char*)object->unk18, (intptr_t)v19, (const char*)object->unk20);
             }
-        } else if (!_stricmp(a2, "DUR")) {
+        } else if (!_stricmp(tag, "DUR")) {
             float val = EffectItem_GetDuration(object->unk10);
             BGSEntryPoint_HandleEntryPoint(0x1E, g_pPlayer, object->unk28, (void*)0, &val);
             Struct_14094a430_item* item = (Struct_14094a430_item*)object->unk10;
@@ -170,20 +170,20 @@ extern "C" const char* sub_14094a430(Struct_14094a430_a1* object /* src: GUESS (
             if (((mgef->unk68 >> 9) & 1) == 0) {
                 FormatString_27190(object, "%s%d%s", (const char*)object->unk18, (intptr_t)val, (const char*)object->unk20);
             }
-        } else if (!_stricmp(a2, "AREA")) {
+        } else if (!_stricmp(tag, "AREA")) {
             Struct_14094a430_item* item = (Struct_14094a430_item*)object->unk10;
             Struct_14094a430_mgef* mgef = (Struct_14094a430_mgef*)item->unk10;
             if (((mgef->unk68 >> 11) & 1) == 0) {
                 unsigned int area = EffectItem_GetArea(item);
                 FormatString_27190(object, "%s%d%s", (const char*)object->unk18, area, (const char*)object->unk20);
             }
-        } else if (!_stricmp(a2, "GLOBAL")) {
+        } else if (!_stricmp(tag, "GLOBAL")) {
             Struct_14094a430_glob* glob = (Struct_14094a430_glob*)TESForm_GetFormByEditorID(a4);
             if (glob && glob->unk1A == 9) {
                 FormatString_27190(object, "%s%d%s", (const char*)object->unk18, (intptr_t)glob->unk34, (const char*)object->unk20);
             }
         } else {
-            FormatString_27190(object, "%s%s%s", (const char*)object->unk18, a2, (const char*)object->unk20);
+            FormatString_27190(object, "%s%s%s", (const char*)object->unk18, tag, (const char*)object->unk20);
         }
     }
 

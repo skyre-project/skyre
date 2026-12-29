@@ -30,9 +30,9 @@ static_assert(sizeof(Struct_14050d3d0_self) == 0x10, "Struct_14050d3d0_self layo
 
 // Opaque_14050d3d0_payload: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14050d3d0_payload;
-extern "C" void sub_14050d480(void* a1);
+extern "C" void sub_14050d480(void* self);
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-extern "C" long long BSResourceEntryArray_Clear_0d1c0(void* a1);  // 14050d1c0
+extern "C" long long BSResourceEntryArray_Clear_0d1c0(void* self);  // 14050d1c0
 
 extern "C" long long sub_14050d3d0(clib::BSTScatterTable* self /* src: GUESS (medium) */) {
     try {

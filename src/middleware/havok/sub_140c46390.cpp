@@ -23,7 +23,7 @@ struct Struct_140c46390_a1 {
 static_assert(sizeof(Struct_140c46390_a1) == 0x10, "Struct_140c46390_a1 layout");
 }
 
-extern "C" __m128* hkVectorN_length(void* a1, __m128* a2);  // 140c46360
+extern "C" __m128* hkVectorN_length(void* self, __m128* a2);  // 140c46360
 extern "C" void sub_140c46150(void* self, void* v);
 extern "C" char DAT_14181aba0[];
 extern "C" char DAT_1419ba680[];

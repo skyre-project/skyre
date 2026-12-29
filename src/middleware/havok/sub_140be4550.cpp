@@ -127,11 +127,11 @@ struct OuterHolder {
 
 }  // namespace
 
-extern "C" void sub_140be4550(hkbClipGenerator* a1, Struct_140be4550_a2* a2, Struct_140be4550_a3* a3) {
+extern "C" void sub_140be4550(hkbClipGenerator* node /* src: GUESS (low) */, Struct_140be4550_a2* a2, Struct_140be4550_a3* a3) {
     if (a2->unk0C == a2->unk10)
         return;
 
-    hkaDefaultAnimationControl* outer = a1->animationControl;
+    hkaDefaultAnimationControl* outer = node->animationControl;
     InnerHolder* inner = outer ? (InnerHolder*)outer->binding : nullptr;
     RefObj* obj = (inner ? RefPtr(inner->ref18) : RefPtr(nullptr)).p;
 
@@ -200,7 +200,7 @@ extern "C" void sub_140be4550(hkbClipGenerator* a1, Struct_140be4550_a2* a2, Str
                                 EvPtr ev;
                                 ev.id = id;
                                 ev.ptr = nullptr;
-                                hkbClipGenerator_addTrigger(a1, *(float*)(innerOffset + elemBase), &ev, false, false, true);
+                                hkbClipGenerator_addTrigger(node, *(float*)(innerOffset + elemBase), &ev, false, false, true);
                             }
                         }
                     }

@@ -20,11 +20,11 @@ extern "C" bool bnet_Logger_GoesToReport(int a, unsigned int b);  // 14128c1a0
 extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
 extern "C" bool bnet_Logger_IsMuted(unsigned int a, int b);  // 14128c360
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
-extern "C" char* std_vector_Emplace_reallocate_50e20(char** a1, char* a2);  // 141450e20
-extern "C" void std_vector_0x60_Emplace_reallocate_51890(char** a1, char* a2, char* a3);  // 141451890
-extern "C" void* FixedString_FixedString_Move_525a0(void* a1, void* a2);  // 1414525a0
+extern "C" char* std_vector_Emplace_reallocate_50e20(char** self, char* place);  // 141450e20
+extern "C" void std_vector_0x60_Emplace_reallocate_51890(char** allocator, char* a2, char* a3);  // 141451890
+extern "C" void* FixedString_FixedString_Move_525a0(void* self, void* a2);  // 1414525a0
 extern "C" void bnet_FixedVector_0x60_Destroy_Inline28(void* self);  // 141453de0
-extern "C" char* std_vector_Reallocate_55ea0(char** a1, long long a2);  // 141455ea0
+extern "C" char* std_vector_Reallocate_55ea0(char** allocator, long long a2);  // 141455ea0
 extern "C" __declspec(noreturn) void std_vector_Xlen_564e0();
 
 extern "C" unsigned int DAT_1420d5024;
@@ -41,24 +41,25 @@ __forceinline void init_elem(char* p) {
 }
 }
 
-extern "C" char* sub_141456f10(char** a1) {
-    char* v1 = a1[1];
-    if (a1[0] != v1) {
-        if (a1[2] != v1) {
-            init_elem(v1);
-            a1[1] += 0x60;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" char* sub_141456f10(char** allocator /* src: GUESS (medium) */) {
+    char* place = allocator[1];
+    if (allocator[0] != place) {
+        if (allocator[2] != place) {
+            init_elem(place);
+            allocator[1] += 0x60;
         } else {
-            std_vector_Emplace_reallocate_50e20(a1, v1);
+            std_vector_Emplace_reallocate_50e20(allocator, place);
         }
-        a1[3] = (char*)((a1[1] - a1[0]) / 0x60);
-        return a1[1] - 0x60;
+        allocator[3] = (char*)((allocator[1] - allocator[0]) / 0x60);
+        return allocator[1] - 0x60;
     }
 
-    size_t new_size = (size_t)a1[3] + 1;
+    size_t new_size = (size_t)allocator[3] + 1;
     if (new_size <= 1) {
-        char* res = (char*)a1 + new_size * 0x60 - 0x40;
+        char* res = (char*)allocator + new_size * 0x60 - 0x40;
         init_elem(res);
-        a1[3] = (char*)((size_t)a1[3] + 1);
+        allocator[3] = (char*)((size_t)allocator[3] + 1);
         return res;
     }
 
@@ -77,40 +78,40 @@ extern "C" char* sub_141456f10(char** a1) {
         }
     }
 
-    if (new_size > (size_t)((a1[2] - a1[0]) / 0x60)) {
+    if (new_size > (size_t)((allocator[2] - allocator[0]) / 0x60)) {
         if (new_size > 0x2AAAAAAAAAAAAAAULL) {
             std_vector_Xlen_564e0();
         }
-        std_vector_Reallocate_55ea0(a1, new_size);
+        std_vector_Reallocate_55ea0(allocator, new_size);
     }
 
     size_t i = 0;
-    if ((size_t)a1[3] > 0) {
-        char* src = (char*)(a1 + 4);
+    if ((size_t)allocator[3] > 0) {
+        char* src = (char*)(allocator + 4);
         do {
-            Struct_141456f10_dst* dst = (Struct_141456f10_dst*)a1[1];
-            if (a1[2] != (char*)dst) {
+            Struct_141456f10_dst* dst = (Struct_141456f10_dst*)allocator[1];
+            if (allocator[2] != (char*)dst) {
                 dst->unk00 = *(uint64_t*)src;
                 FixedString_FixedString_Move_525a0(&dst->unk08, src + 8);
-                a1[1] += 0x60;
+                allocator[1] += 0x60;
             } else {
-                std_vector_0x60_Emplace_reallocate_51890(a1, (char*)dst, src);
+                std_vector_0x60_Emplace_reallocate_51890(allocator, (char*)dst, src);
             }
             ++i;
             src += 0x60;
-        } while (i < (size_t)a1[3]);
+        } while (i < (size_t)allocator[3]);
     }
 
-    bnet_FixedVector_0x60_Destroy_Inline28(a1);
+    bnet_FixedVector_0x60_Destroy_Inline28(allocator);
 
-    char* v11 = a1[1];
-    if (a1[2] != v11) {
+    char* v11 = allocator[1];
+    if (allocator[2] != v11) {
         init_elem(v11);
-        a1[1] += 0x60;
+        allocator[1] += 0x60;
     } else {
-        std_vector_Emplace_reallocate_50e20(a1, v11);
+        std_vector_Emplace_reallocate_50e20(allocator, v11);
     }
 
-    a1[3] = (char*)((a1[1] - a1[0]) / 0x60);
-    return a1[1] - 0x60;
+    allocator[3] = (char*)((allocator[1] - allocator[0]) / 0x60);
+    return allocator[1] - 0x60;
 }

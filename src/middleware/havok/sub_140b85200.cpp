@@ -81,9 +81,9 @@ extern "C" void hkpVelocityAccumulator_SetRotationAt40(char* a, void* b);  // 14
 extern "C" char DAT_14183dd50[];  // vec 1.0
 extern "C" char DAT_141b5be28[];  // 1.0f
 
-extern "C" char* sub_140b85200(float* stepInfo /* src: GUESS (medium) */, char** a2, int numMotions /* src: GUESS (medium) */, int motionOffset /* src: GUESS (medium) */, char* a5) {
-    for (int i = numMotions - 1; i >= 0; --i, ++a2, a5 += 0x80) {
-        Struct_140b85200_v13* motion = (Struct_140b85200_v13*)(a2[0] + motionOffset);
+extern "C" char* sub_140b85200(float* stepInfo /* src: GUESS (medium) */, char** arr /* src: GUESS (low) */, int numMotions /* src: GUESS (medium) */, int motionOffset /* src: GUESS (medium) */, char* a5) {
+    for (int i = numMotions - 1; i >= 0; --i, ++arr, a5 += 0x80) {
+        Struct_140b85200_v13* motion = (Struct_140b85200_v13*)(arr[0] + motionOffset);
         switch (sub_140b86b20((char*)((Struct_140b85200_v13_2*)motion)->unk10)) {
         case 0u:
         case 3u:

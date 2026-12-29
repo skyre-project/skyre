@@ -266,7 +266,7 @@ struct TagScope_140414f00 {
 };
 }
 extern "C" char DAT_141b58020[];
-extern "C" long long Stars_LoadGeometry(Stars* a1, char* a2);  // 14041aa00
+extern "C" long long Stars_LoadGeometry(Stars* self, char* name);  // 14041aa00
 extern "C" int BSFixedString_length(char* const* self);  // 140eb1380
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned reserve);  // 14010d710
 extern "C" void* BSString_Append_497e0(void* self, const char* s);  // 1401497e0
@@ -393,8 +393,8 @@ struct ColorSet {
 }
 extern "C" float TESObjectCELL_GetDataFogNearPlane(TESObjectCELL* a);  // 1402bc310
 extern "C" float TESObjectCELL_GetDataFogFarPlane(TESObjectCELL* a);  // 1402bc380
-extern "C" void Sun_RemoveTextures(Sun* p1);  // 14041ca70
-extern "C" void sub_14041aab0(Stars* p1);
+extern "C" void Sun_RemoveTextures(Sun* self);  // 14041ca70
+extern "C" void sub_14041aab0(Stars* self);
 extern "C" BGSSaveLoadGame* DAT_143223e18;
 extern "C" NiSourceTexture* DAT_143336430;
 namespace {
@@ -544,8 +544,8 @@ static __forceinline void release_ref_1404187b0(void* refObj /* src: GUESS (high
         ((NiRefObject*)refObj)->DeleteThis();
 }
 typedef uint64_t u64;
-extern "C" void sub_14040e8b0(char* a1, char* a2, Struct_14040d030* a3);
-extern "C" char* sub_140419f10(Struct_14040d030* a1);
+extern "C" void sub_14040e8b0(char* self, char* sky, Struct_14040d030* a3);
+extern "C" char* sub_140419f10(Struct_14040d030* self);
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" long long* BSFixedString_ctor_b1090(long long* dst, long long* src);  // 140eb1090
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100

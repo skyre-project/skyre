@@ -13,15 +13,15 @@
 extern "C" unsigned int DAT_14325a844;
 extern "C" void* hkbFootIkControlsModifier_ctor(void* a, hkbFootIkControlsModifier* b);  // 140b0a580
 
-extern "C" void* sub_140b0a6a0(hkbFootIkControlsModifier* a1) {
-    if (a1->variableBindingSet) {
+extern "C" void* sub_140b0a6a0(hkbFootIkControlsModifier* mod /* src: GUESS (medium) */) {
+    if (mod->variableBindingSet) {
         hkMemoryRouter* value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkMemoryAllocator* alloc = value->heap;
         hkbFootIkControlsModifier* v4 = (hkbFootIkControlsModifier*)alloc->blockAlloc(0xB0);
         v4->memSizeAndFlags = 0xB0;
-        return hkbFootIkControlsModifier_ctor(v4, a1);
+        return hkbFootIkControlsModifier_ctor(v4, mod);
     }
-    a1->cloneState = 3;
-    a1->AddReference();
-    return a1;
+    mod->cloneState = 3;
+    mod->AddReference();
+    return mod;
 }

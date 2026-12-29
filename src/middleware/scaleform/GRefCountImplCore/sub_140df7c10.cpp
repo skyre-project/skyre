@@ -4,8 +4,8 @@
 #include "global_names.h"
 extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" char DAT_141a3c300[];
-extern "C" void* sub_140df7c10(GFxLoadProcess__GFxLogBase* a1 /* src: EXE (the objects of vtable 141a3c300 this stores) */, char a2) {
-    a1->__vftable = GFxLogBase_GFxLoadProcess_vftable;
-    if (a2 & 1) ((void (*)(void*, unsigned))operator_delete_sized)(a1, 8);
-    return a1;
+extern "C" void* sub_140df7c10(GFxLoadProcess__GFxLogBase* self /* src: EXE (the objects of vtable 141a3c300 this stores) */, char flags /* src: GUESS (medium) */) {
+    self->__vftable = GFxLogBase_GFxLoadProcess_vftable;
+    if (flags & 1) ((void (*)(void*, unsigned))operator_delete_sized)(self, 8);
+    return self;
 }

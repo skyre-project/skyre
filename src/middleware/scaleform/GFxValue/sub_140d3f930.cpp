@@ -179,25 +179,25 @@ extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
 extern "C" void RefCountImpl_Release(void* p);  // 140cf3250
 extern "C" void GArrayDataBase_GPtr_GFxSprite_Reserve(void* arr, void* a2, unsigned long long n);  // 140d504c0
 extern "C" void GASStringManager_SetLeakReportLog(char* self, void* p, const char* s);  // 140d0ab00
-extern "C" long long GFxMovieRoot_ShutdownTimers(GFxMovieRoot* a1);  // 140d537c0
+extern "C" long long GFxMovieRoot_ShutdownTimers(GFxMovieRoot* self);  // 140d537c0
 extern "C" GFxMovieRoot* GFxSprite_ClearDisplayList(char* a1);  // 140d5d6a0
 extern "C" void sub_140d5f4b0(char* a);
 extern "C" void GArrayDataBase_GFxMovieRoot_LevelInfo_Resize(char* self, unsigned long long n);  // 140d50df0
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" void GASStringNode_ReleaseNode(void* o);  // 140d0a7e0
 extern "C" long long GHashSetBase_Clear_45370(long long* a1);  // 140d45370
-extern "C" long long GArrayDataCC_dtor(void** a1);  // 140d1c780
+extern "C" long long GArrayDataCC_dtor(void** self);  // 140d1c780
 extern "C" void GFxCharacterHandle_dtor(char* p);  // 140d30920
-extern "C" long long GHashSetBase_dtor_3f290(long long* a1);  // 140d3f290
+extern "C" long long GHashSetBase_dtor_3f290(long long* self);  // 140d3f290
 extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
 extern "C" long long GASGlobalContext_PreClean(char* a1, char a2);  // 140d2c950
-extern "C" void GFxMovieRoot_ActionQueueType_AddToFreeList(char* a1, char* a2);  // 140d42df0
-extern "C" char GASRefCountCollector_ForceCollect(void* a1);  // 140d256a0
-extern "C" long long GFxMovieRoot_dtor_3f540(char* a1);  // 140d3f540
-extern "C" void* GHashSetBase_Clear_3f200(void** a1);  // 140d3f200
+extern "C" void GFxMovieRoot_ActionQueueType_AddToFreeList(char* self, char* a2);  // 140d42df0
+extern "C" char GASRefCountCollector_ForceCollect(void* self);  // 140d256a0
+extern "C" long long GFxMovieRoot_dtor_3f540(char* self);  // 140d3f540
+extern "C" void* GHashSetBase_Clear_3f200(void** table);  // 140d3f200
 extern "C" void GRefCountImplCore_dtor_f3100(void** a);  // 140cf3100
 extern "C" void GFxResource_Release_07fb0(void** self);  // 140d07fb0
-extern "C" long long GFxMovieRoot_dtor_3f110(long long* a1);  // 140d3f110
+extern "C" long long GFxMovieRoot_dtor_3f110(long long* self);  // 140d3f110
 extern "C" void* GFxMovieRoot_ActionQueueIterator_getNext(void* it);  // 140d55490
 
 namespace {
@@ -246,10 +246,10 @@ inline void ReleaseCount(char* p) {
 }
 }  // namespace
 
-extern "C" void sub_140d3f930(GFxMovieRoot* a1) {
-    *(void**)a1 = vtbl_141a2ade8;
-    Struct_140d3f930_arr* arr = (Struct_140d3f930_arr*)&a1->SpritesWithHitArea;
-    a1->unk10 = vtbl_141a2b030;
+extern "C" void sub_140d3f930(GFxMovieRoot* self /* src: GUESS (medium) */) {
+    *(void**)self = vtbl_141a2ade8;
+    Struct_140d3f930_arr* arr = (Struct_140d3f930_arr*)&self->SpritesWithHitArea;
+    self->unk10 = vtbl_141a2b030;
 
     unsigned long long n = arr->unk08;
     if (n) {
@@ -272,49 +272,49 @@ extern "C" void sub_140d3f930(GFxMovieRoot* a1) {
     }
     arr->unk08 = 0;
 
-    char* iface = (char*)&a1->unk10;
+    char* iface = (char*)&self->unk10;
     char* r6 = (*(char* (**)(char*, int))(*(char**)iface + 0x18))(iface, 0x1b);
     if (r6) {
-        if ((*(char (**)(char*, char*))(*(char**)r6 + 0x90))(r6, (char*)a1))
+        if ((*(char (**)(char*, char*))(*(char**)r6 + 0x90))(r6, (char*)self))
             (*(void (**)(char*))(*(char**)r6 + 0xa0))(r6);
     }
-    HFree(a1->pIMECandidateListStyle);
+    HFree(self->pIMECandidateListStyle);
 
-    if (a1->pFontManagerStates) GRefCountNTSImpl_Release(a1->pFontManagerStates);
-    a1->pFontManagerStates = nullptr;
+    if (self->pFontManagerStates) GRefCountNTSImpl_Release(self->pFontManagerStates);
+    self->pFontManagerStates = nullptr;
 
-    if (a1->pLevel0Movie) {
-        GFxSprite* obj = a1->pLevel0Movie;
-        char* h = ((Struct_140d3f930_unk24A0*)(*(void**)&a1->pGlobalContext))->unk4F8;
-        char* nameObj = (char*)(*(void**)&a1->pLevel0Def);
+    if (self->pLevel0Movie) {
+        GFxSprite* obj = self->pLevel0Movie;
+        char* h = ((Struct_140d3f930_unk24A0*)(*(void**)&self->pGlobalContext))->unk4F8;
+        char* nameObj = (char*)(*(void**)&self->pLevel0Def);
         const char* name = (*(const char* (**)(char*))(*(char**)nameObj + 0x60))(nameObj);
         void* v = ((void* (*)(char*))obj->vtbl->vf2A)((char*)obj);
         GASStringManager_SetLeakReportLog(h, v, name);
     }
-    GFxMovieRoot_ShutdownTimers(a1);
+    GFxMovieRoot_ShutdownTimers(self);
 
-    unsigned long long cnt = a1->MovieLevels_Size;
+    unsigned long long cnt = self->MovieLevels_Size;
     if (cnt) {
         unsigned long long off = cnt << 4;
         do {
-            GFxSprite_ClearDisplayList(*(char**)(off + (char*)a1->MovieLevels - 8));
+            GFxSprite_ClearDisplayList(*(char**)(off + (char*)self->MovieLevels - 8));
             off -= 0x10;
             --cnt;
         } while (cnt);
-        cnt = a1->MovieLevels_Size;
+        cnt = self->MovieLevels_Size;
         if (cnt) {
             off = cnt << 4;
             do {
-                sub_140d5f4b0(*(char**)(off + (char*)a1->MovieLevels - 8));
+                sub_140d5f4b0(*(char**)(off + (char*)self->MovieLevels - 8));
                 off -= 0x10;
                 --cnt;
             } while (cnt);
         }
     }
-    GArrayDataBase_GFxMovieRoot_LevelInfo_Resize((char*)&a1->MovieLevels, 0);
+    GArrayDataBase_GFxMovieRoot_LevelInfo_Resize((char*)&self->MovieLevels, 0);
 
     // Hash table at +0x2508: buckets of 0x18 bytes from table+0x10, empty marker -2, chain head at +0x20.
-    Struct_140d3f930_tbl* tbl = (Struct_140d3f930_tbl*)a1->StickyVariables;
+    Struct_140d3f930_tbl* tbl = (Struct_140d3f930_tbl*)self->StickyVariables;
     unsigned long long idx = 0;
     char** it;
     if (tbl) {
@@ -325,7 +325,7 @@ extern "C" void sub_140d3f930(GFxMovieRoot* a1) {
             ++idx;
             e += 3;
         } while (idx <= mask);
-        it = (char**)&a1->StickyVariables;
+        it = (char**)&self->StickyVariables;
     } else {
         it = 0;
     }
@@ -355,9 +355,9 @@ extern "C" void sub_140d3f930(GFxMovieRoot* a1) {
             } while (idx <= m);
         }
     }
-    GHashSetBase_Clear_45370((long long*)&a1->StickyVariables);
+    GHashSetBase_Clear_45370((long long*)&self->StickyVariables);
 
-    Struct_140d3e830* o = (Struct_140d3e830*)a1->pRetValHolder;
+    Struct_140d3e830* o = (Struct_140d3e830*)self->pRetValHolder;
     if (o) {
         if (o->unk00) HFree(o->unk00);
         Struct_140d3f930_rcobj* rcobj = (Struct_140d3f930_rcobj*)o->unk28;
@@ -367,7 +367,7 @@ extern "C" void sub_140d3f930(GFxMovieRoot* a1) {
         HFree(o);
     }
 
-    Struct_140d3f930_link* link = (Struct_140d3f930_link*)a1->pLoadQueueMTHead;
+    Struct_140d3f930_link* link = (Struct_140d3f930_link*)self->pLoadQueueMTHead;
     unsigned int total = 0;
     if (link) {
         do {
@@ -378,7 +378,7 @@ extern "C" void sub_140d3f930(GFxMovieRoot* a1) {
         if (total) {
             unsigned int done;
             do {
-                Struct_140d3f930_q* q = (Struct_140d3f930_q*)a1->pLoadQueueMTHead;
+                Struct_140d3f930_q* q = (Struct_140d3f930_q*)self->pLoadQueueMTHead;
                 done = 0;
                 for (; q; q = q->unk08) {
                     if ((*(char (**)(char*))(*(char**)q + 8))((char*)q)) ++done;
@@ -387,8 +387,8 @@ extern "C" void sub_140d3f930(GFxMovieRoot* a1) {
         }
     }
 
-    for (Struct_140d3f930* j = (Struct_140d3f930*)(*(void**)&a1->pLoadQueueHead); j; j = (Struct_140d3f930*)(*(void**)&a1->pLoadQueueHead)) {
-        *(void**)&a1->pLoadQueueHead = j->unk00;
+    for (Struct_140d3f930* j = (Struct_140d3f930*)(*(void**)&self->pLoadQueueHead); j; j = (Struct_140d3f930*)(*(void**)&self->pLoadQueueHead)) {
+        *(void**)&self->pLoadQueueHead = j->unk00;
         if (j->unkC0) RefCountImpl_Release(j->unkC0);
         GASValue_dtor((char*)((Struct_140d3f930_j*)j)->unkA0);
         if (j->unk98) RefCountImpl_Release(j->unk98);
@@ -401,51 +401,51 @@ extern "C" void sub_140d3f930(GFxMovieRoot* a1) {
         HFree(j);
     }
 
-    for (Struct_140d3f930_k* k = (Struct_140d3f930_k*)a1->pLoadQueueMTHead; k; k = (Struct_140d3f930_k*)a1->pLoadQueueMTHead) {
-        a1->pLoadQueueMTHead = k->unk08;
+    for (Struct_140d3f930_k* k = (Struct_140d3f930_k*)self->pLoadQueueMTHead; k; k = (Struct_140d3f930_k*)self->pLoadQueueMTHead) {
+        self->pLoadQueueMTHead = k->unk08;
         (*(void (**)(char*, int))(k->unk00))((char*)k, 1);
     }
 
-    void** pRoot = (void**)&a1->pGlobalContext;
+    void** pRoot = (void**)&self->pGlobalContext;
     *(long long*)&((GVClass_141a28d10*)(*pRoot))->unk518 = 0;
-    char* t24d0 = (char*)a1->pInvokeAliases;
+    char* t24d0 = (char*)self->pInvokeAliases;
     if (t24d0) {
         GHashSetBase_dtor_3f290((long long*)t24d0);
         HFree(t24d0);
     }
 
-    Struct_140d3f930_chain* chain = (Struct_140d3f930_chain*)(*(void**)&a1->pUnloadListHead);
+    Struct_140d3f930_chain* chain = (Struct_140d3f930_chain*)(*(void**)&self->pUnloadListHead);
     while (chain) {
         char* next = chain->unkC0;
         chain->unkC0 = 0;
         GRefCountNTSImpl_Release(chain);
         chain = (Struct_140d3f930_chain*)next;
     }
-    a1->pUnloadListHead = nullptr;
-    GASValue_DropRefs(&a1->ExternalIntfRetVal_T);
-    HFree(a1->pPerspectiveMatrix3D);
-    HFree(a1->pViewMatrix3D);
-    HFree(a1->pObjectInterface);
+    self->pUnloadListHead = nullptr;
+    GASValue_DropRefs(&self->ExternalIntfRetVal_T);
+    HFree(self->pPerspectiveMatrix3D);
+    HFree(self->pViewMatrix3D);
+    HFree(self->pObjectInterface);
     GASGlobalContext_PreClean((char*)*pRoot, 0);
 
     Iter iter;
     iter.gen = 0;
     iter.idx = 0;
     iter.prev = 0;
-    iter.tbl = (char*)&a1->ActionQueue;
+    iter.tbl = (char*)&self->ActionQueue;
     while (GFxMovieRoot_ActionQueueIterator_getNext(&iter)) {
     }
     if (iter.prev) GFxMovieRoot_ActionQueueType_AddToFreeList(iter.tbl, iter.prev);
-    GASRefCountCollector_ForceCollect(((Struct_140d3f930_unk28*)(*(void**)&a1->MemContext))->unk18);
+    GASRefCountCollector_ForceCollect(((Struct_140d3f930_unk28*)(*(void**)&self->MemContext))->unk18);
 
     if (r6) RefCountImpl_Release(r6);
-    if (a1->DisplayStats) RefCountImpl_Release(a1->DisplayStats);
-    if (a1->AdvanceStats) RefCountImpl_Release(a1->AdvanceStats);
-    if (a1->Imm32Dll_hImm32) FreeLibrary(a1->Imm32Dll_hImm32);
+    if (self->DisplayStats) RefCountImpl_Release(self->DisplayStats);
+    if (self->AdvanceStats) RefCountImpl_Release(self->AdvanceStats);
+    if (self->Imm32Dll_hImm32) FreeLibrary(self->Imm32Dll_hImm32);
 
     {
         unsigned long long left = 0x10;
-        char* e = (char*)&a1->pIMECandidateListStyle;
+        char* e = (char*)&self->pIMECandidateListStyle;
         do {
             char* first = *(char**)(e - 0x50);
             e -= 0x50;
@@ -458,15 +458,15 @@ extern "C" void sub_140d3f930(GFxMovieRoot* a1) {
             HFree(*(void**)(e - 0x28));
         } while (left);
     }
-    HFree(a1->IntervalTimers);
-    ReleaseElems((void**)a1->SpritesWithHitArea, a1->SpritesWithHitArea_Size);
-    HFree(a1->SpritesWithHitArea);
-    ReleaseElems((void**)a1->TopmostLevelCharacters, a1->TopmostLevelCharacters_Size);
-    HFree(a1->TopmostLevelCharacters);
-    HFree(a1->PreDisplayList);
-    GFxMovieRoot_dtor_3f540((char*)&a1->ActionQueue);
-    GHashSetBase_Clear_3f200(&a1->StickyVariables);
-    GASValue_dtor((char*)&a1->ExternalIntfRetVal_T);
+    HFree(self->IntervalTimers);
+    ReleaseElems((void**)self->SpritesWithHitArea, self->SpritesWithHitArea_Size);
+    HFree(self->SpritesWithHitArea);
+    ReleaseElems((void**)self->TopmostLevelCharacters, self->TopmostLevelCharacters_Size);
+    HFree(self->TopmostLevelCharacters);
+    HFree(self->PreDisplayList);
+    GFxMovieRoot_dtor_3f540((char*)&self->ActionQueue);
+    GHashSetBase_Clear_3f200(&self->StickyVariables);
+    GASValue_dtor((char*)&self->ExternalIntfRetVal_T);
     if ((*pRoot)) GRefCountNTSImpl_Release(*pRoot);
 
     char** m = (char**)pRoot;
@@ -475,7 +475,7 @@ extern "C" void sub_140d3f930(GFxMovieRoot* a1) {
         GRefCountImplCore_dtor_f3100((void**)m);
     }
     {
-        char* e = (char*)&a1->MouseCursorCount;
+        char* e = (char*)&self->MouseCursorCount;
         int left = 4;
         do {
             char* x = *(char**)(e - 0x20);
@@ -486,16 +486,16 @@ extern "C" void sub_140d3f930(GFxMovieRoot* a1) {
             ReleaseCount(*(char**)e);
         } while (left);
     }
-    if (a1->pFontManagerStates) GRefCountNTSImpl_Release(a1->pFontManagerStates);
-    if (a1->pRenderConfig) RefCountImpl_Release(a1->pRenderConfig);
-    if (a1->pExtIntfHandler) RefCountImpl_Release(a1->pExtIntfHandler);
-    if (a1->pFSCommandHandler) RefCountImpl_Release(a1->pFSCommandHandler);
-    if (a1->pUserEventHandler) RefCountImpl_Release(a1->pUserEventHandler);
-    if (a1->pCachedLog) RefCountImpl_Release(a1->pCachedLog);
-    if (a1->pStateBag) RefCountImpl_Release(a1->pStateBag);
-    if (a1->pLevel0Def) GFxResource_Release_07fb0((void**)(*(void**)&a1->pLevel0Def));
-    GFxMovieRoot_dtor_3f110((long long*)&a1->MovieLevels);
-    if (a1->MemContext) RefCountImpl_Release(a1->MemContext);
-    a1->unk10 = GFxStateBag_vftable;
-    GRefCountImplCore_dtor_f3100((void**)a1);
+    if (self->pFontManagerStates) GRefCountNTSImpl_Release(self->pFontManagerStates);
+    if (self->pRenderConfig) RefCountImpl_Release(self->pRenderConfig);
+    if (self->pExtIntfHandler) RefCountImpl_Release(self->pExtIntfHandler);
+    if (self->pFSCommandHandler) RefCountImpl_Release(self->pFSCommandHandler);
+    if (self->pUserEventHandler) RefCountImpl_Release(self->pUserEventHandler);
+    if (self->pCachedLog) RefCountImpl_Release(self->pCachedLog);
+    if (self->pStateBag) RefCountImpl_Release(self->pStateBag);
+    if (self->pLevel0Def) GFxResource_Release_07fb0((void**)(*(void**)&self->pLevel0Def));
+    GFxMovieRoot_dtor_3f110((long long*)&self->MovieLevels);
+    if (self->MemContext) RefCountImpl_Release(self->MemContext);
+    self->unk10 = GFxStateBag_vftable;
+    GRefCountImplCore_dtor_f3100((void**)self);
 }

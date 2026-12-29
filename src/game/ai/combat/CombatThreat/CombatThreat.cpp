@@ -47,7 +47,7 @@ struct TESObjectREFR;
 extern "C" float DAT_14324430c;
 extern "C" unsigned int* TESObjectREFR_GetHandle_f60c0(TESObjectREFR*, void*);  // 1402f60c0
 extern "C" void CombatThreat_UpdateThreatDirection(CombatThreat*, void*);  // 140863f50
-extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer* buf, const void* src, unsigned int n, int a4, int z);  // 140639f00
+extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer* buf, const void* src, unsigned int n, int elementSize, int z);  // 140639f00
 extern "C" long long BGSSaveGameBuffer_SaveFormID_39a80(BGSSaveGameBuffer* s, long long v, int z);  // 140639a80
 extern "C" long long BGSSaveGameBuffer_WriteRefHandle(BGSSaveGameBuffer* s, int* p, int z);  // 14017ad80
 extern "C" void AITimeStamp_SaveGame(void* p, BGSSaveGameBuffer* s);  // 140736f90
@@ -56,7 +56,7 @@ extern "C" void NiRefObject_dtor_54f30(NiRefObject* p);  // 140854f30
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 // sub_140863860: seed a local buffer with 0xFF, call sub_140863ac0 to fill it; if it succeeds, return sub_140565570(buf, a2), else 0.
 extern "C" long long DispatchShapePairTest(void* p, void* q);
-extern "C" bool CombatThreat_CreateCollisionShape(void* a1, float a2, void* out);
+extern "C" bool CombatThreat_CreateCollisionShape(void* self, float scale, void* out);
 // Opaque_140863ac0_out: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140863ac0_out;
 namespace {
@@ -83,8 +83,8 @@ struct Struct_140863ac0_self {
 static_assert(sizeof(Struct_140863ac0_self) == 0x68, "Struct_140863ac0_self layout");
 }
 extern "C" float MakeSegment_PointAndDelta(char* a, char* b, char* c);
-extern "C" void NiMatrix3_FromEulerAnglesZYX(unsigned int* param_1, float param_2, float param_3, float param_4);
-extern "C" float crt_sinf(float a0);
+extern "C" void NiMatrix3_FromEulerAnglesZYX(unsigned int* self, float param_2, float param_3, float param_4);
+extern "C" float crt_sinf(float angle);
 extern "C" __declspec(dllimport) int* _errno(void);
 extern "C" __declspec(dllimport) void _invalid_parameter_noinfo(void);
 extern "C" float DAT_1419563d0;

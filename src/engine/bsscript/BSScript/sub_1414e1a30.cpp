@@ -31,7 +31,7 @@ extern "C" unsigned char sub_1414e3fe0(void* tbl, const void* key, void* out);
 extern "C" bool sub_1414e4080(void* tbl, const void* name, void* out);
 extern "C" char BSTHashMap_Insert_e26e0(void* tbl, const void* name, void* fn, const void* hint);  // 1414e26e0
 extern "C" void BSScript_ErrorLogger_PostError_99d90(BSScript__ErrorLogger* sink, void* msg, unsigned int sev);  // 141499d90
-extern "C" bool BSScript_LinkerProcessor_FunctionSignaturesMatch(BSScript__LinkerProcessor* a1, void* fn, void* existing);  // 1414e1900
+extern "C" bool BSScript_LinkerProcessor_FunctionSignaturesMatch(BSScript__LinkerProcessor* self, void* fn, void* existing);  // 1414e1900
 
 extern "C" bool sub_1414e1a30(BSScript__LinkerProcessor* self, s64* apFunc /* name src: FO4_PDB */, Struct_1414e1a30_obj* arObjectTypeInfo /* name src: FO4_PDB */) {
     char multiDefMsg[1024];  // src: GUESS (medium)

@@ -29,7 +29,7 @@ static_assert(sizeof(Struct_14135abf0_a1) == 0x23030, "Struct_14135abf0_a1 layou
 
 extern "C" void FixedString_Append_8baf0(char* self, const void* src, unsigned long long n);  // 14128baf0
 extern "C" long long UnescapeJsonUnicode_Append_49ca0(const char* src, long long len, char* buf);  // 141349ca0
-extern "C" int crt_memcpy_s_5afa0(void* a1, size_t a2, const void* a3, size_t a4);  // 14135afa0
+extern "C" int crt_memcpy_s_5afa0(void* to, size_t room, const void* from, size_t size);  // 14135afa0
 extern "C" long long* bnet_HttpResponse_GetErrorMessage(char* self, long long* out);  // 1413e07b0
 
 namespace {
@@ -92,9 +92,9 @@ struct Record {
 
 }  // namespace
 
-extern "C" long long sub_14135abf0(Struct_14135abf0_a1* a1, HttpResponse* a2) {
+extern "C" long long sub_14135abf0(Struct_14135abf0_a1* a1, HttpResponse* response /* src: GUESS (low) */) {
     long long span[3];
-    long long* r = bnet_HttpResponse_GetErrorMessage((char*)a2, span);
+    long long* r = bnet_HttpResponse_GetErrorMessage((char*)response, span);
 
     FixedStr buf;
     const char* p = (const char*)r[0];
@@ -142,7 +142,7 @@ extern "C" long long sub_14135abf0(Struct_14135abf0_a1* a1, HttpResponse* a2) {
     }
 
     {
-        Record rec(a2->status, a2->code, buf);
+        Record rec(response->status, response->code, buf);
         Struct_14134ee40* dst = (Struct_14134ee40*)a1->unk23028;
         dst->unk98 = rec.a;
         dst->unk9C = rec.b;
@@ -161,6 +161,6 @@ extern "C" long long sub_14135abf0(Struct_14135abf0_a1* a1, HttpResponse* a2) {
 
     Struct_14135abf0_vtbl* vtbl = (Struct_14135abf0_vtbl*)a1->unk00;
     long long v16 = (*(long long (**)(void*, unsigned int, unsigned int))vtbl->unk28)(
-        a1, a2->status, a2->code);
+        a1, response->status, response->code);
     return (*(long long (**)(void*, long long))vtbl->unk30)(a1, v16);
 }

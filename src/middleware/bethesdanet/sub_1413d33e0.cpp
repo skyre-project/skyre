@@ -18,8 +18,8 @@ typedef unsigned short u16;
 typedef unsigned long long u64;
 
 extern "C" void FixedStringW_48_Append(i64* self, const u16* src, u64 n);  // 1412ddcc0
-extern "C" void FixedStringW_Append(unsigned long long* a1, const wchar_t* a2, unsigned long long a3);  // 1412ddef0
-extern "C" long long bnet_FixedVector_push_back_ea460(long long* a1, void* a2);  // 1412ea460
+extern "C" void FixedStringW_Append(unsigned long long* a1, const wchar_t* text, unsigned long long length);  // 1412ddef0
+extern "C" long long bnet_FixedVector_push_back_ea460(long long* self, void* header);  // 1412ea460
 
 extern "C" void* DAT_143356368;
 extern "C" void (*DAT_143356370)(void*);
@@ -79,7 +79,7 @@ struct Pair {
 };
 }
 
-extern "C" void sub_1413d33e0(Struct_1413d33e0_a1* self /* src: GUESS (medium) */, const SrcWStr* a2, const SrcWStr* a3) {
-    Pair p(a2, a3);
+extern "C" void sub_1413d33e0(Struct_1413d33e0_a1* self /* src: GUESS (medium) */, const SrcWStr* rec /* src: GUESS (low) */, const SrcWStr* a3) {
+    Pair p(rec, a3);
     bnet_FixedVector_push_back_ea460((long long*)&self->unk1378, &p);
 }

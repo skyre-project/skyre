@@ -83,7 +83,7 @@ extern "C" unsigned long DAT_14325a8e0;
 extern "C" char DAT_1419c09c0[];
 extern "C" int hkbBindable_copyVariablesToMembers(char* self, void* arg, bool only);  // 140adba30
 
-extern "C" void* sub_140ad0d70(hkbBehaviorGraph* self, Struct_140ad0d70_a2* a2, bool a3) {
+extern "C" void* sub_140ad0d70(hkbBehaviorGraph* self, Struct_140ad0d70_a2* a2, bool only /* src: GUESS (medium) */) {
     Struct_140ad0d70_tls* tls = (Struct_140ad0d70_tls*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140ad0d70_rec* rec = (Struct_140ad0d70_rec*)tls->unk08;
     if ((char*)rec < (char*)tls->unk18) {
@@ -100,7 +100,7 @@ extern "C" void* sub_140ad0d70(hkbBehaviorGraph* self, Struct_140ad0d70_a2* a2, 
                 char* base = *(char**)(self->activeNodes);
                 char* obj = ((Struct_140ad0d70_base*)((char*)base + off))->unk58;
                 a2->unk08 = ((Struct_140ad0d70_base*)((char*)base + off))->unk60;
-                hkbBindable_copyVariablesToMembers(obj, a2, a3);
+                hkbBindable_copyVariablesToMembers(obj, a2, only);
                 off += 0x90;
                 --n;
             } while (n);

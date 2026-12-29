@@ -54,7 +54,7 @@ extern "C" unsigned long DAT_14325a8e0;
 extern "C" char DAT_1419c09c0[];
 
 extern "C" void hkbCpuBehaviorJob_processGenerateBehaviorGraphJobHelper(void* a1, long long a2);  // 140c41730
-extern "C" unsigned int hkJobQueue_finishJobAndGetNextJob(void* a1, long long a2, long long a3, unsigned int a4);  // 140bf9980
+extern "C" unsigned int hkJobQueue_finishJobAndGetNextJob(void* lpCriticalSection, long long oldJob, long long jobOut, unsigned int waitStatus);  // 140bf9980
 
 extern "C" unsigned int sub_140c41680(hkJobQueue* jobQueue /* src: FO4_PDB */ /* name src: FO4_PDB */, long long nextJobOut /* name src: FO4_PDB */) {
     hkbCpuBehaviorJob_processGenerateBehaviorGraphJobHelper(jobQueue, nextJobOut);

@@ -67,7 +67,7 @@ static_assert(sizeof(Struct_14054ac90_this) == 0x20, "Struct_14054ac90_this layo
 
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" bool BSTArray_CachedRaycastData_BSTArrayHeapAllocator_SetSize(void* arr, unsigned want);  // 14054c6f0
-extern "C" void CachedRaycastData_ExtractCastInfo(char* a1, unsigned* a2);  // 14054b280
+extern "C" void CachedRaycastData_ExtractCastInfo(char* self, unsigned* refHandle);  // 14054b280
 extern "C" void BSScatterTable_Insert_4bf10(char* a1, uint64_t* a2, uint64_t* a3, char* a4);  // 14054bf10
 extern "C" volatile long DAT_1432047d8;
 extern "C" volatile long DAT_1432047dc;

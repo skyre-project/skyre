@@ -5,7 +5,7 @@
 struct TESObjectREFR;
 struct Pathing;
 extern "C" void NavMeshObstacleManager_AddObstacleForReference(void* self, TESObjectREFR* p2);  // 1404c96a0
-extern "C" void NavMeshObstacleManager_RemoveObstacleForReference(void* param_1, TESObjectREFR* param_2);  // 1404c9730
+extern "C" void NavMeshObstacleManager_RemoveObstacleForReference(void* self, TESObjectREFR* keyRef);  // 1404c9730
 extern "C" void Pathing_GetFormByNumericID(void* a, void* b);  // 1404db7d0
 extern "C" Pathing* DAT_1431df208;
 extern "C" void* DAT_1421a05a8;

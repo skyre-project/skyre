@@ -56,7 +56,7 @@ extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize)
 extern "C" void* hkpConstraintInstance_isEnabled(hkpConstraintInstance* p1, unsigned char* p2);  // 140b642c0
 extern "C" void bhkWorld_LockForRead(char* a);  // 14104fca0
 extern "C" void bhkWorld_UnlockForRead(char* a);  // 14104fcc0
-extern "C" void sub_1410559f0(hkpEntity* a1, Struct_1410559f0_a2* a2);
+extern "C" void sub_1410559f0(hkpEntity* entity, Struct_1410559f0_a2* a2);
 extern "C" char DAT_1420bce08[];
 
 extern "C" void sub_1410559f0(hkpEntity* entity, Struct_1410559f0_a2* object /* src: GUESS (low) */) {

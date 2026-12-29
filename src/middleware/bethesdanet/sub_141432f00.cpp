@@ -19,11 +19,11 @@ struct Tmp {
     }
 };
 }
-extern "C" void* bnet_std_Functional_ctor_31500(void* tmp, void* src, void* a3, unsigned long long a4);  // 141431500
-extern "C" void** sub_141432f00(Struct_141432f00_self* self, void** out, void* a3, unsigned long long a4) {
+extern "C" void* bnet_std_Functional_ctor_31500(void* tmp, void* src, void* buffer, unsigned long long room);  // 141431500
+extern "C" void** sub_141432f00(Struct_141432f00_self* self, void** out, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     void* v9 = self->unk08;
     Tmp t;
-    void** r = (void**)bnet_std_Functional_ctor_31500(&t, &v9, a3, a4);
+    void** r = (void**)bnet_std_Functional_ctor_31500(&t, &v9, buffer, room);
     out[0] = r[0];
     out[1] = r[1];
     r[0] = 0;

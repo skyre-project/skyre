@@ -15,10 +15,10 @@ extern "C" void* vtbl_141a3fa38[];
 extern "C" void* DAT_143275ae0;
 
 extern "C" void RefCountImpl_Release(void* p);  // 140cf3250
-extern "C" unsigned long long* GStringLH_ctor_fd1b0(void* a1);  // 140cfd1b0
-extern "C" void BSTArrayBase_Resize_5fbb0(void* a1, void* a2, unsigned long long a3);  // 140e5fbb0
-extern "C" void readString_621d0(void* a1, void* a2);  // 140e621d0
-extern "C" void sub_140e5d570(void* a1, void* a2, unsigned int a3);
+extern "C" unsigned long long* GStringLH_ctor_fd1b0(void* self);  // 140cfd1b0
+extern "C" void BSTArrayBase_Resize_5fbb0(void* vec, void* a2, unsigned long long newSize);  // 140e5fbb0
+extern "C" void readString_621d0(void* file, void* text);  // 140e621d0
+extern "C" void sub_140e5d570(void* record, void* reader, unsigned int version);
 
 namespace {
 

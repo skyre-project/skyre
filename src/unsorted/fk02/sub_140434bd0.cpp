@@ -9,7 +9,7 @@ struct Struct_140434bd0_a1 {
 };
 static_assert(sizeof(Struct_140434bd0_a1) == 0x60, "Struct_140434bd0_a1 layout");
 }
-extern "C" long long BSTArray_BSQueuedResourceCollection_HandleEntry_BSTSmallArrayHeapAllocator_Clear_34ae0(void* a1, char a2);  // 140434ae0
+extern "C" long long BSTArray_BSQueuedResourceCollection_HandleEntry_BSTSmallArrayHeapAllocator_Clear_34ae0(void* arr, char a2);  // 140434ae0
 
 extern "C" long long sub_140434bd0(Struct_140434bd0_a1* object /* src: GUESS (low) */) {
     return BSTArray_BSQueuedResourceCollection_HandleEntry_BSTSmallArrayHeapAllocator_Clear_34ae0(&object->unk58, 1);

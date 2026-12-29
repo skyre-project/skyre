@@ -19,8 +19,8 @@ extern "C" char vtbl_141ae91a8[];
 extern "C" char vtbl_141ae91c0[];
 
 extern "C" void* bnet_DownloadParams_DownloadParams_Move(void* self, void* src) noexcept;  // 1412eea70
-extern "C" void* bnet_DeleteObject_0b720(void* a1);  // 14130b720
-extern "C" void* bnet_OwnedPointer_assign_0cc70(void* a1, void* a2);  // 14130cc70
+extern "C" void* bnet_DeleteObject_0b720(void* callback);  // 14130b720
+extern "C" void* bnet_OwnedPointer_assign_0cc70(void* self, void* other);  // 14130cc70
 
 namespace {
 

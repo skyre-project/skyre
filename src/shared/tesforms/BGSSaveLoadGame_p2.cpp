@@ -61,16 +61,16 @@ extern "C" bool BSTScatterTable_int_int_InsertOrAssign(long long param_1, int* p
 extern "C" char BGSSaveLoadChangesMap_GetChanges(void* self, int key, void* arg);  // 1406132c0
 extern "C" void BGSSaveLoadChangesMap_SetChanges(void* self, int key, void* a3);  // 1406137b0
 extern "C" char BGSSaveLoadChangesMap_RemoveChanges(void* self, int key);  // 140613850
-extern "C" unsigned char BGSSaveLoadChangesMap_RemoveChangeFlags(void* a1, unsigned int a2, int a3);  // 140613900
+extern "C" unsigned char BGSSaveLoadChangesMap_RemoveChangeFlags(void* self, unsigned int key, int mask);  // 140613900
 extern "C" void SaveGameWarning(void* a, ...);  // 140614100
 extern "C" unsigned int BGSSaveLoadInitialData_SaveInitialData(void* a1, TESForm* a2, unsigned int a3);  // 140620bf0
 extern "C" unsigned int BGSSaveLoadManager_GetMinorVersion(BGSSaveLoadManager* a1);  // 140623460
 extern "C" void sub_1406314b0(void* self, int key, int val);
-extern "C" void BGSSaveLoadReferencesMap_AddReference(void* a1, unsigned int a2, int a3, void* a4);  // 140631970
+extern "C" void BGSSaveLoadReferencesMap_AddReference(void* self, unsigned int key, int value, void* a4);  // 140631970
 extern "C" BGSSaveFormBuffer* BGSSaveFormBuffer_ctor(BGSSaveGameBuffer* self);  // 140639590
 extern "C" void BGSSaveFormBuffer_SetHeader(char* self, unsigned a, unsigned b, unsigned c, unsigned char d);  // 1406397e0
 extern "C" void BGSSaveGameBuffer_dtor(BGSSaveGameBuffer* self);  // 140639920
-extern "C" char* sub_14063aee0(void* a1, BGSSaveFormBuffer* a2);
+extern "C" char* sub_14063aee0(void* recordOut, BGSSaveFormBuffer* srcRecord);
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 namespace {
 __forceinline bool Bit(unsigned v, int n) { return ((v >> n) & 1) != 0; }
@@ -424,7 +424,7 @@ struct Struct_140619400_stream {
 };
 static_assert(sizeof(Struct_140619400_stream) == 0x178, "Struct_140619400_stream layout");
 }
-extern "C" int SaveGameDataToFileFunction(NiBinaryStream* a1, void* a2, void* a3);  // 140614140
+extern "C" int SaveGameDataToFileFunction(NiBinaryStream* self, void* a2, void* a3);  // 140614140
 extern "C" unsigned long long Actor_GetActorBase(char* a);  // 14069dcd0
 extern "C" void BGSSaveFormBuffer_Save(void* self, void* stream);  // 1406395d0
 extern "C" unsigned int DAT_141a41400;

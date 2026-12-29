@@ -44,10 +44,11 @@ struct Scratch {
 };
 }
 
-extern "C" Client* sub_1413599a0(Client* self, SP* object /* src: GUESS (low) */, long long a3, const wchar_t* contentType /* src: GUESS (medium) */) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" Client* sub_1413599a0(Client* self, SP* object /* src: GUESS (low) */, long long parameters /* src: GUESS (low) */, const wchar_t* contentType /* src: GUESS (medium) */) {
     {
         Scratch s;
-        Struct_1413599a0_v7* curatedRequest = (Struct_1413599a0_v7*)CuratedRequest_ctor(s.v, a3);
+        Struct_1413599a0_v7* curatedRequest = (Struct_1413599a0_v7*)CuratedRequest_ctor(s.v, parameters);
         void* p = (void*)((unsigned long long*)curatedRequest)[0];
         if (((unsigned long long*)curatedRequest)[2] == ((unsigned long long*)curatedRequest)[0])
             p = &curatedRequest->unk20;
@@ -56,14 +57,14 @@ extern "C" Client* sub_1413599a0(Client* self, SP* object /* src: GUESS (low) */
     *(char**)self = DAT_141af5210;
     bnet_Request_AddStandardHeaders(self);
 
-    SP v15 = {0, 0};
+    SP session = {0, 0};
     volatile long* cb = object->cb;
     if (cb)
         _InterlockedIncrement(cb + 2);
     cb = object->cb;
-    v15.obj = object->obj;
-    v15.cb = cb;
-    AddLanguageHeader(self, v15);
+    session.obj = object->obj;
+    session.cb = cb;
+    AddLanguageHeader(self, session);
 
     SP copy = {0, 0};
     cb = object->cb;

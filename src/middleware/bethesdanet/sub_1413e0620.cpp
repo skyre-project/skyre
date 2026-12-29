@@ -13,8 +13,8 @@ struct Struct_1413e0620_found {
 static_assert(sizeof(Struct_1413e0620_found) == 0x10, "Struct_1413e0620_found layout");
 }
 
-extern "C" void FixedString_Append_18560(unsigned long long* a1, const char* a2, unsigned long long a3);  // 141318560
-extern "C" char* bnet_HttpResponse_FindHeader(void* a1, const void* a2);  // 1413e0d00
+extern "C" void FixedString_Append_18560(unsigned long long* self, const char* text, unsigned long long length);  // 141318560
+extern "C" char* bnet_HttpResponse_FindHeader(void* self, const void* str);  // 1413e0d00
 
 extern "C" uint64_t DAT_143356368;
 extern "C" void (*DAT_143356370)(void*);
@@ -47,7 +47,7 @@ struct SsoStr {
 };
 }
 
-extern "C" SsoStr* sub_1413e0620(void* a1, SsoStr* out) {
+extern "C" SsoStr* sub_1413e0620(void* self /* src: GUESS (medium) */, SsoStr* out) {
     out->begin = nullptr;
     out->end = nullptr;
     out->cap = nullptr;
@@ -55,7 +55,7 @@ extern "C" SsoStr* sub_1413e0620(void* a1, SsoStr* out) {
     out->buf[0] = 0;
     out->end = out->begin;
 
-    Struct_1413e0620_found* found = (Struct_1413e0620_found*)bnet_HttpResponse_FindHeader(a1, "ETag");
+    Struct_1413e0620_found* found = (Struct_1413e0620_found*)bnet_HttpResponse_FindHeader(self, "ETag");
     if (found) {
         SsoStr tmp;
         FixedString_Append_18560((unsigned long long*)&tmp, found->unk00, found->unk08);

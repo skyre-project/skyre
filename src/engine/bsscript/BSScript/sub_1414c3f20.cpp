@@ -17,9 +17,9 @@ extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
 extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
 extern "C" void BSFixedString_Release(void* a);  // 140eb1100
 extern "C" char BSTScatterTable_InsertOrUpdate_c5a40(void* a1, void* a2, void* a3, char a4);  // 1414c5a40
-extern "C" void BSTArray_dtor_c6d50(void* a1);  // 1414c6d50
+extern "C" void BSTArray_dtor_c6d50(void* self);  // 1414c6d50
 extern "C" long long BSScript_LookupOrInsertRefCounted(void* a1, void* a2, void* a3);  // 1414c91e0
-extern "C" bool BSTHashMap_GetAt(void* a1, void* a2, void* a3);  // 1414ca1a0
+extern "C" bool BSTHashMap_GetAt(void* a1, void* keyPtr, void* outVal);  // 1414ca1a0
 extern "C" void operator_delete_sized(void* p, unsigned long long size) noexcept;  // 1415a743c
 
 namespace {

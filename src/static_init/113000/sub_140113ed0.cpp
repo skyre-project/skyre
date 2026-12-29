@@ -12,13 +12,13 @@ static_assert(sizeof(Struct_140113ed0_a1) == 0x20, "Struct_140113ed0_a1 layout")
 }
 extern "C" unsigned long long StrFindSubstring(long long hay, unsigned long long size, unsigned long long pos, const char* needle, unsigned long long nlen);  // 140115560
 
-extern "C" unsigned long long sub_140113ed0(Struct_140113ed0_a1* object /* src: GUESS (low) */, const char* a2, unsigned long long a3) {
+extern "C" unsigned long long sub_140113ed0(Struct_140113ed0_a1* object /* src: GUESS (low) */, const char* needle /* src: GUESS (medium) */, unsigned long long pos /* src: GUESS (medium) */) {
     unsigned long long n = 0xFFFFFFFFFFFFFFFFull;
     do {
         ++n;
-    } while (a2[n]);
+    } while (needle[n]);
     char* p = (char*)object;
     if (object->unk18 >= 0x10ull)
         p = object->text;
-    return StrFindSubstring((long long)p, object->unk10, a3, a2, n);
+    return StrFindSubstring((long long)p, object->unk10, pos, needle, n);
 }

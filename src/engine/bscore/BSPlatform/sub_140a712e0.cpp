@@ -23,7 +23,7 @@ struct IAllocatorFunctor {
 
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
 extern "C" void* BSPlatform_ContentId_ContentId_Copy(void* dst, const void* src);  // 140584b00
-extern "C" long long std_Adjust_heap_73490(void* a1, long long a2, long long a3, void* a4, unsigned char a5);  // 140a73490
+extern "C" long long std_Adjust_heap_73490(void* recs, long long first, long long count, void* a4, unsigned char a5);  // 140a73490
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void* obj, unsigned int n, unsigned int a);  // 140ce09f0
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20

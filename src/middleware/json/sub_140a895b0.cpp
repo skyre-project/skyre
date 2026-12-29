@@ -34,7 +34,7 @@ struct Struct_140a895b0_a3 {
 static_assert(sizeof(Struct_140a895b0_a3) == 0x20, "Struct_140a895b0_a3 layout");
 }
 extern "C" long long* std_string_assign_0d1b0(long long* self, const void* src, unsigned long long n);  // 14010d1b0
-extern "C" unsigned long long std_deque_Json_Reader_ErrorInfo_push_back(void* a1v, void* a2v);  // 140a898f0
+extern "C" unsigned long long std_deque_Json_Reader_ErrorInfo_push_back(void* a1v, void* rec);  // 140a898f0
 extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" __declspec(noreturn) void _invalid_parameter_noinfo_noreturn();
 

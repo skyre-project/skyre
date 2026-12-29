@@ -7,8 +7,8 @@
 #include <stddef.h>
 #include "global_names.h"  // global names
 
-extern "C" void hkpConstraintInstance_removeConstraintListener(void* a1, void* a2);  // 140b63bc0
-extern "C" long long hkpEaseConstraintsAction_dtor_41450(char* a1);  // 140c41450
+extern "C" void hkpConstraintInstance_removeConstraintListener(void* self, void* key);  // 140b63bc0
+extern "C" long long hkpEaseConstraintsAction_dtor_41450(char* self);  // 140c41450
 extern "C" void crt_global_delete(__int64 aw1);  // 141177a80
 
 extern "C" void* vtbl_1419f2798[];

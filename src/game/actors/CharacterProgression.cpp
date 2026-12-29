@@ -45,7 +45,7 @@ struct Obj;
 }
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
 extern "C" void BGSEntryPoint_HandleEntryPoint(int id_, Obj* obj, ...);  // 14038cff0
-extern "C" void* ActorValueList_GetActorValueName(unsigned int a1);  // 140442fd0
+extern "C" void* ActorValueList_GetActorValueName(unsigned int actorValueIndex);  // 140442fd0
 extern "C" unsigned char ActorValueList_GetSkillUsageData(char* a, char* b, char* c, char* d, unsigned long long e);  // 1404454e0
 extern "C" char* sub_140530970(char* a, char* b);
 extern "C" BGSStoryEventManager* BGSStoryEventManager_ctor_32f90(void* self);  // 140532f90
@@ -94,7 +94,7 @@ extern "C" void TESActorBaseData_SetLevel(TESActorBaseData* a, void* b);  // 140
 extern "C" void* BGSStoryEventManager_func();  // 14036dc90
 extern "C" char* sub_140530980(char* a, char* b);
 extern "C" unsigned long long BSAudioManager_GetSingleton_ca610();  // 140cca610
-extern "C" __int64 LevelIncrease_SendEvent(PlayerCharacter* a1, int a2);  // 14073afe0
+extern "C" __int64 LevelIncrease_SendEvent(PlayerCharacter* levelIncrease, int a2);  // 14073afe0
 extern "C" float crt_powf(float a, float b);  // 1415a98ca
 extern "C" float DAT_141b5bf14;
 

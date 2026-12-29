@@ -7,10 +7,10 @@ extern "C" char DAT_141afdfe8[];
 extern "C" long long DAT_143351408;
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" void* sub_141386cc0(void* a1, char a2) {
-    *(void**)a1 = bnet_UserProcessor_CounterBase_vftable;
+extern "C" void* sub_141386cc0(void* self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
+    *(void**)self = bnet_UserProcessor_CounterBase_vftable;
     _InterlockedExchangeAdd64(&g_bnet_UserProcessorCount, -1);
-    if ((a2 & 1) != 0)
-        ((void (*)(void*, unsigned))operator_delete_sized)(a1, 8);
-    return a1;
+    if ((flags & 1) != 0)
+        ((void (*)(void*, unsigned))operator_delete_sized)(self, 8);
+    return self;
 }

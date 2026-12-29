@@ -64,6 +64,7 @@ extern "C" void hkString_memSet(char* a, char* b, char* c);  // 140aa5f90
 extern "C" int hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(void* self, unsigned long long a, unsigned long long b);  // 140aa6960
 extern "C" void* hkLifoAllocator_slowBlockFree(void* self, char* p, int n);  // 140aa3430
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char** sub_140ace230(hkbBehaviorGraph* self, float f, unsigned long long generatorTemplate) {
     int nodeIndex = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(self->activeNodeTemplateToIndexMap.unk00, generatorTemplate, 0xFFFFFFFFFFFFFFFFull);
     hkMemoryRouter* value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
@@ -102,9 +103,9 @@ extern "C" char** sub_140ace230(hkbBehaviorGraph* self, float f, unsigned long l
         } while (remaining >= 0);
     }
     hkMemoryRouter* result = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    int v17 = (v6 + 0xF) & 0xFFFFFFF0;
-    if (v6 > result->stack.slabSize || current + v17 != (char*)result->stack.cur || (char*)result->stack.firstNonLifoEnd == (char*)current)
-        return (char**)hkLifoAllocator_slowBlockFree(result, current, v17);
+    int size = (v6 + 0xF) & 0xFFFFFFF0;
+    if (v6 > result->stack.slabSize || current + size != (char*)result->stack.cur || (char*)result->stack.firstNonLifoEnd == (char*)current)
+        return (char**)hkLifoAllocator_slowBlockFree(result, current, size);
     result->stack.cur = current;
     return (char**)result;
 }

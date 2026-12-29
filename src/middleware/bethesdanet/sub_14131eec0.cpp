@@ -5,7 +5,7 @@
 extern "C" void* (*DAT_143356368)(unsigned int);
 extern "C" long long bnet_Accounts_CheckAccountRequest_ctor(void*, void*, long long);  // 1413be090
 
-extern "C" long long sub_14131eec0(void** a1, long long a2) {
+extern "C" long long sub_14131eec0(void** a1, long long callback /* src: GUESS (medium) */) {
     void* memory = g_bnet_ModDetails_dtor_pItem(0x23040);
-    return bnet_Accounts_CheckAccountRequest_ctor(memory, *a1, a2);
+    return bnet_Accounts_CheckAccountRequest_ctor(memory, *a1, callback);
 }

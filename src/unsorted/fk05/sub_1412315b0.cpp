@@ -16,9 +16,9 @@ struct Struct_1412315b0_self {
 static_assert(sizeof(Struct_1412315b0_self) == 0x88, "Struct_1412315b0_self layout");
 }
 
-extern "C" bool NiPoint3_IsOk(NiPoint3* a1);  // 140edbd10
-extern "C" long long MovementCorrection_Read(void* a1, PathingStreamLoadGame* a2);  // 141218db0
-extern "C" char NiTransform_LoadBinary_32a30(void* a1, void* a2);  // 141232a30
+extern "C" bool NiPoint3_IsOk(NiPoint3* self);  // 140edbd10
+extern "C" long long MovementCorrection_Read(void* self, PathingStreamLoadGame* reader);  // 141218db0
+extern "C" char NiTransform_LoadBinary_32a30(void* self, void* transform);  // 141232a30
 
 namespace {
 

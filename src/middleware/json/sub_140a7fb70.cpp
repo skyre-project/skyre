@@ -23,8 +23,8 @@ typedef uint64_t u64;
 extern "C" __declspec(dllimport) void _wassert(const wchar_t*, const wchar_t*, unsigned);
 extern "C" __declspec(dllimport) void _invalid_parameter_noinfo_noreturn();
 
-extern "C" __int64* Json_Reader_normalizeEOL(__int64* Src, char* a2, char* a3);  // 140a88680
-extern "C" void* Json_Value_setComment(char* a1, char* a2, unsigned long long a3, int a4);  // 140a8eab0
+extern "C" __int64* Json_Reader_normalizeEOL(__int64* Src, char* begin, char* end);  // 140a88680
+extern "C" void* Json_Value_setComment(char* self, char* text, unsigned long long length, int placement);  // 140a8eab0
 extern "C" u64* std_string_append_14530(u64* self, const char* ptr, u64 count);  // 140114530
 extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c
 

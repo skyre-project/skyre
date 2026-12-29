@@ -262,7 +262,7 @@ extern "C" unsigned int DAT_14369a278;
 extern "C" int DAT_143254b2c;
 extern "C" int DAT_143254b28;
 struct CombatTargetLocationSearch;
-extern "C" bool CombatTargetLocationSearch_FindGoal(CombatTargetLocationSearch* a1, const void* a2, void* a3);  // 140858f30
+extern "C" bool CombatTargetLocationSearch_FindGoal(CombatTargetLocationSearch* self, const void* a2, void* a3);  // 140858f30
 extern "C" void CombatObject_Save();  // 140854fa0
 
 // sub_14085cce0  name: CombatPathingGoalPolicyFindTargetLocation::Setup  // src: LE_MAP (?Setup@CombatPathingGoalPolicyFindTargetLocation@@QAEXPAVCombatNavmeshSearch@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)

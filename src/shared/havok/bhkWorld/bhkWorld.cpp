@@ -386,9 +386,9 @@ extern "C" void hkpWorld_RemoveContactListener(void* world, void* what);  // 140
 extern "C" void hkReferencedObject_RemoveReference(void* obj);  // 140aa2770
 extern "C" void BSTArrayBase_dtor_e0ca0(void* p);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_dtor(void* p);  // 140ce0f30
-extern "C" void* hkpWorldCinfo_dtor_d1c30(void* a1);  // 1402d1c30
+extern "C" void* hkpWorldCinfo_dtor_d1c30(void* self);  // 1402d1c30
 extern "C" void hkpConstraintListener_dtor_50f70(void* a1);  // 141050f70
-extern "C" void BSTArray_NiPointer_dtor_50c80(void* a1);  // 141050c80
+extern "C" void BSTArray_NiPointer_dtor_50c80(void* self);  // 141050c80
 namespace {
 inline void dropPair(char* base, char* cnt) {
     if (*(void**)(base)) {
@@ -427,7 +427,7 @@ struct TagScope_141049230 {
 }
 typedef void (*VisitFn)(void);
 extern "C" void* NiObjectNET_GetTypedExtraData(void* p);  // 140fd2f90
-extern "C" void bhkWorld_DoObjectRec(long long* p1, long long p2, VisitFn cb);  // 14104d720
+extern "C" void bhkWorld_DoObjectRec(long long* node, long long ctx, VisitFn cb);  // 14104d720
 extern "C" char DAT_143336530;
 extern "C" VisitFn DAT_1420d1700;
 extern "C" VisitFn DAT_1420d16b0;
@@ -537,7 +537,7 @@ struct CellLockGuard {
 namespace {
 struct RefObj_14104f7f0;
 }
-extern "C" void hkArray_RemoveRange(char* self, int a2, int a3);  // 141051700
+extern "C" void hkArray_RemoveRange(char* self, int index, int removeCount);  // 141051700
 namespace {
 
 struct Arr {
@@ -573,7 +573,7 @@ struct LockGuard {
 };
 
 }
-extern "C" long long bhkRefObject_AdjustRefCount(bhkRefObject* a1, unsigned char a2);  // 141082620
+extern "C" long long bhkRefObject_AdjustRefCount(bhkRefObject* self, unsigned char increment);  // 141082620
 extern "C" void crt_global_delete(void* block, unsigned int size);  // 141177a80
 extern "C" void BSReadWriteLock_LockForRead(void* lock);  // 140ce3250
 extern "C" void BSReadWriteLock_UnlockForRead(void* p);  // 140ce3510

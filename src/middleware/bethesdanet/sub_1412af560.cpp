@@ -22,12 +22,12 @@ struct Guard {
     }
 };
 }
-extern "C" void* bnet_std_Functional_ctor_aa010(void* tmp, void** src, void* a3, unsigned long long a4);  // 1412aa010
+extern "C" void* bnet_std_Functional_ctor_aa010(void* tmp, void** src, void* buffer, unsigned long long room);  // 1412aa010
 // Move 16 bytes from *(self+8)-derived helper result into out, clear source, run deleter temp.
-extern "C" void* sub_1412af560(Struct_1412af560_self* self, void** out, void* a3, unsigned long long a4) {
+extern "C" void* sub_1412af560(Struct_1412af560_self* self, void** out, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     Guard g;
     void* unk08 = self->unk08;
-    void** functional = (void**)bnet_std_Functional_ctor_aa010(&g.t, &unk08, a3, a4);
+    void** functional = (void**)bnet_std_Functional_ctor_aa010(&g.t, &unk08, buffer, room);
     out[0] = functional[0];
     out[1] = functional[1];
     functional[0] = 0;

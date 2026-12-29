@@ -49,15 +49,15 @@ struct Obj;
 struct Val;
 }
 
-extern "C" void** GASStringManager_CreateStringNode_0a130(long long p1, char* p2, unsigned long long p3);  // 140d0a130
+extern "C" void** GASStringManager_CreateStringNode_0a130(long long self, char* str, unsigned long long len);  // 140d0a130
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" Val* GASFnCall_Arg(void* self, unsigned int idx);  // 140d0c7f0
 extern "C" bool GASFnCall_CheckThisPtr(GASFnCall* self, int id);  // 140d0c840
 extern "C" void GASValue_DropRefs(GASValue* self);
 extern "C" void GASFnCall_ThisPtrError(char* a, char* b, __int64 aw3, __int64 aw4);  // 140d0dd80
-extern "C" bool GASValue_ToBool(char* p1, long long p2);  // 140d0dde0
+extern "C" bool GASValue_ToBool(char* p1, long long environment);  // 140d0dde0
 extern "C" unsigned int GASValue_ToUInt32(Val* v, char* env);  // 140d0eff0
-extern "C" long long* GFxStaticTextSnapshotData_GetSubString(char* a1, long long* a2, unsigned long long a3, unsigned long long a4, bool a5);  // 140e095a0
+extern "C" long long* GFxStaticTextSnapshotData_GetSubString(char* a1, long long* a2, unsigned long long a3, unsigned long long a4, bool emitLineFeed);  // 140e095a0
 
 extern "C" GMemoryHeap* DAT_143275ae0;
 

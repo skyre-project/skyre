@@ -39,7 +39,7 @@ extern "C" InterfaceStrings* DAT_1421a05c8;  // class: InterfaceStrings (src: CO
 extern "C" PlayerCharacter* DAT_143230778;
 extern "C" float DAT_1420bb900;
 typedef int errno_t;
-extern "C" errno_t Calendar_GetTimeDateString(long long* a1, char* a2, unsigned a3, char a4);  // 140646170
+extern "C" errno_t Calendar_GetTimeDateString(long long* self, char* buffer, unsigned bufSize, char withEraTail);  // 140646170
 extern "C" unsigned char GFxValue_ObjectInterface_Invoke(void* self, void* slot2, long long extra, const char* name, void* recs, unsigned int count, char resolve);  // 140cf6160
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, void* t, void* p);  // 140cf6890
 extern "C" long long* DAT_1421a05d0;

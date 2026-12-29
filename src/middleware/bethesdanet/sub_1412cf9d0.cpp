@@ -36,7 +36,7 @@ extern "C" void* (*DAT_143356368)(unsigned int);
 extern "C" char DAT_141ae1758[];
 extern "C" char DAT_141ae1778[];
 extern "C" void* bnet_DeleteObject_d0580(void* p);  // 1412d0580
-extern "C" __int64* bnet_std_Functional_assign_d1d10(__int64* a1, __int64* a2);  // 1412d1d10
+extern "C" __int64* bnet_std_Functional_assign_d1d10(__int64* target, __int64* source);  // 1412d1d10
 extern "C" void bnet_CallbackParams_CallbackParams_MoveText(void* dst, void* src);  // 1412d15b0
 
 namespace {

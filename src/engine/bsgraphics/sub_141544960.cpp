@@ -12,7 +12,7 @@ static_assert(sizeof(Struct_141544960_self) == 0x10, "Struct_141544960_self layo
 }
 extern "C" void BSImagespaceShader_SetVectorConstant(void* a, void* b);  // 14158c470
 extern "C" void BSGraphics_Renderer_SetRenderTarget(void* unused, unsigned int slot, int v, int mode, char flush);  // 1410155b0
-extern "C" long long BSImagespaceShader_Render_65090(void* a1, void* a2);  // 141565090
+extern "C" long long BSImagespaceShader_Render_65090(void* self, void* a2);  // 141565090
 extern "C" char DAT_143331f40[];
 extern "C" char DAT_143335600[];
 extern "C" unsigned long long DAT_1420cfd40;

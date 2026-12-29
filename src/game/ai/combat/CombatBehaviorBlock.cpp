@@ -68,15 +68,15 @@ extern "C" float DAT_14324430c;
 extern "C" unsigned int DAT_14369a278;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
 extern "C" char Actor_IsBlocking(char* self);  // 1406aef60
-extern "C" unsigned char CombatAnimation_ConstructAndExecute_0e4c0(char* a1, int a2);  // 14080e4c0
+extern "C" unsigned char CombatAnimation_ConstructAndExecute_0e4c0(char* self, int formIndex);  // 14080e4c0
 extern "C" unsigned char CombatUtilities_IsTargetWithinStrikeAngle(long long* param_1, long long* param_2, float* param_3, float* param_4, long long param_5, float param_6, float* param_7, char param_8);  // 140867ca0
 extern "C" bool CombatUtilities_IsActorUsingMelee(char* a1);  // 140868df0
 extern "C" float CombatUtilities_CalculateAnticipatedDistanceSquared(char* a1, char* a2, float t);  // 14086a530
 extern "C" float CombatUtilities_CalculateRelativeVelocity(float* a1, float* a2);  // 14086aa70
 extern "C" void CombatBehaviorThread_Ascend(char* a);  // 140872fa0
 extern "C" void CombatBehaviorThread_SetStatus(char* a, char* b);  // 1408732d0
-extern "C" float CombatAIFormulas_CalcBlockStartDistance(char* a1, char* a2);  // 1408f29c0
-extern "C" __m128 CombatAIFormulas_CalcBlockTime(char* a1);  // 1408f2ae0
+extern "C" float CombatAIFormulas_CalcBlockStartDistance(char* self, char* a2);  // 1408f29c0
+extern "C" __m128 CombatAIFormulas_CalcBlockTime(char* self);  // 1408f2ae0
 // 1408f2ae0
 namespace {
 struct CachedRef {
@@ -147,7 +147,7 @@ extern "C" unsigned int _tls_index;
 extern "C" float CombatUtilities_CalculateDistanceSquared_6a730(const TESObjectREFR* a, const TESObjectREFR* b);  // 14086a730
 extern "C" void CombatBehaviorThread_Descend(void* a, void* b);  // 140872ff0
 extern "C" bool CombatBehaviorContextBlock_CheckStopBlocking(void* a);  // 14087f8f0
-extern "C" float CombatAIFormulas_CalcBlockStopDistance(void* a1, Actor* a2);  // 1408f2a50
+extern "C" float CombatAIFormulas_CalcBlockStopDistance(void* self, Actor* a2);  // 1408f2a50
 // 1408f2a50
 namespace {
 

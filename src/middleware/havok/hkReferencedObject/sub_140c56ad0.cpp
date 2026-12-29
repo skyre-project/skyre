@@ -50,8 +50,8 @@ extern "C" float DAT_141b5bdc4;
 extern "C" void hkReferencedObject_AddReference(char* obj);  // 140aa26b0
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
-extern "C" void hkQuaternion_set(unsigned* param_1, float* param_2);  // 140aa4730
-extern "C" uint8_t* hkMatrix3_isApproximatelyEqual(void* a1, uint8_t* a2, void* a3, float a4);  // 140aaaa50
+extern "C" void hkQuaternion_set(unsigned* self, float* rotation);  // 140aa4730
+extern "C" uint8_t* hkMatrix3_isApproximatelyEqual(void* a1, uint8_t* result, void* a3, float tolerance);  // 140aaaa50
 
 extern "C" char* sub_140c56ad0(Struct_140c56ad0_self* self, RefObj** items, int count, Struct_140c56ad0_xform* xform) {
     self->unk00 = 0x101;

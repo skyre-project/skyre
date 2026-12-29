@@ -15,7 +15,7 @@ struct Opaque_140a02ba0_src;
 
 struct VObj;
 extern "C" void SkyrimScript_LogFormError(const TESForm* item, const void* a2, BSScript__IVirtualMachine* obj, int a4, unsigned int a5);  // 1409cf6e0
-extern "C" int BShkbAnimationGraphManager_SetGraphVariableFloat(char* a1, char* a2);  // 140a0b040
+extern "C" int BShkbAnimationGraphManager_SetGraphVariableFloat(char* self, char* ctx);  // 140a0b040
 extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
 extern "C" void BSFixedString_Release(void* self);  // 140eb1100
 extern "C" char DAT_1419957d8[];

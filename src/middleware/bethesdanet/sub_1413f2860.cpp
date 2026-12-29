@@ -40,21 +40,21 @@ extern "C" void EHVectorCopyConstructorIterator(void* dst, void* src, unsigned l
 extern "C" char* sub_1413fa4e0(char* a, char* b);
 extern "C" void std_vector_dtor_6e7a0();  // a code address (was DAT_14126e7a0, a zero data stub)
 
-extern "C" char* sub_1413f2860(Struct_1413f2860_a1* a1, Struct_1413f2860_a2* a2) {
-    bnet_Mods_ContentInfo_ContentInfo_Move(a1, a2);
-    bnet_Mods_MediaInfo_MediaInfo_Move(&a1->unk5750, &a2->unk5750);
-    bnet_FixedVector_0x5A8_FixedVector_Move(&a1->unk5CF8, &a2->unk5CF8);
-    bnet_FixedVector_FixedVector_Move_fa1e0(&a1->unkA0F8, &a2->unkA0F8);
-    EHVectorCopyConstructorIterator(&a1->unkAA18, &a2->unkAA18, 0x18, 0xc, (void*)sub_1413fa4e0, (void*)(&std_vector_dtor_6e7a0));
-    a1->unkAB38 = 0;
-    a1->unkAB40 = 0;
-    a1->unkAB48 = 0;
-    a1->unkAB38 = a2->unkAB38;
-    a1->unkAB40 = a2->unkAB40;
-    a1->unkAB48 = a2->unkAB48;
-    a2->unkAB38 = 0;
-    a2->unkAB40 = 0;
-    a2->unkAB48 = 0;
-    a1->unkAB50 = a2->unkAB50;
-    return (char*)a1;
+extern "C" char* sub_1413f2860(Struct_1413f2860_a1* dst /* src: GUESS (medium) */, Struct_1413f2860_a2* src /* src: GUESS (medium) */) {
+    bnet_Mods_ContentInfo_ContentInfo_Move(dst, src);
+    bnet_Mods_MediaInfo_MediaInfo_Move(&dst->unk5750, &src->unk5750);
+    bnet_FixedVector_0x5A8_FixedVector_Move(&dst->unk5CF8, &src->unk5CF8);
+    bnet_FixedVector_FixedVector_Move_fa1e0(&dst->unkA0F8, &src->unkA0F8);
+    EHVectorCopyConstructorIterator(&dst->unkAA18, &src->unkAA18, 0x18, 0xc, (void*)sub_1413fa4e0, (void*)(&std_vector_dtor_6e7a0));
+    dst->unkAB38 = 0;
+    dst->unkAB40 = 0;
+    dst->unkAB48 = 0;
+    dst->unkAB38 = src->unkAB38;
+    dst->unkAB40 = src->unkAB40;
+    dst->unkAB48 = src->unkAB48;
+    src->unkAB38 = 0;
+    src->unkAB40 = 0;
+    src->unkAB48 = 0;
+    dst->unkAB50 = src->unkAB50;
+    return (char*)dst;
 }

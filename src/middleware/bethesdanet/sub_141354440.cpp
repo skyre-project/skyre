@@ -47,35 +47,35 @@ __forceinline void FreeBuf(char* base, int off) {
 }
 }
 
-extern "C" long long sub_141354440(Struct_141354440_a1* a1) {
-    bnet_FixedVector_dtor_542c0(&a1->unk5740);
-    bnet_FixedVector_dtor_4fc90(&a1->unk1410);
-    FreeBuf((char*)a1, 0x1370);
-    bnet_AccountRecord_dtor(&a1->unkDB8);
-    bnet_Buffer_Close_6dff0(&a1->unkD50);
-    bnet_Buffer_Close_6ded0(&a1->unkBB0);
-    std_vector_dtor_6df30(&a1->unk910);
-    bnet_FixedVector_dtor_6de70(&a1->unk7D0);
-    if (((char*)a1)[0x7B8])
-        ((char*)a1)[0x7B8] = 0;
-    if (((char*)a1)[0x7A8])
-        ((char*)a1)[0x7A8] = 0;
-    if (((char*)a1)[0x788]) {
-        FreeBuf((char*)a1, 0x740);
-        ((char*)a1)[0x788] = 0;
+extern "C" long long sub_141354440(Struct_141354440_a1* details /* src: GUESS (medium) */) {
+    bnet_FixedVector_dtor_542c0(&details->unk5740);
+    bnet_FixedVector_dtor_4fc90(&details->unk1410);
+    FreeBuf((char*)details, 0x1370);
+    bnet_AccountRecord_dtor(&details->unkDB8);
+    bnet_Buffer_Close_6dff0(&details->unkD50);
+    bnet_Buffer_Close_6ded0(&details->unkBB0);
+    std_vector_dtor_6df30(&details->unk910);
+    bnet_FixedVector_dtor_6de70(&details->unk7D0);
+    if (((char*)details)[0x7B8])
+        ((char*)details)[0x7B8] = 0;
+    if (((char*)details)[0x7A8])
+        ((char*)details)[0x7A8] = 0;
+    if (((char*)details)[0x788]) {
+        FreeBuf((char*)details, 0x740);
+        ((char*)details)[0x788] = 0;
     }
-    if (((char*)a1)[0x738]) {
-        FreeBuf((char*)a1, 0x6F0);
-        ((char*)a1)[0x738] = 0;
+    if (((char*)details)[0x738]) {
+        FreeBuf((char*)details, 0x6F0);
+        ((char*)details)[0x738] = 0;
     }
-    FreeBuf((char*)a1, 0x6A8);
-    FreeBuf((char*)a1, 0x660);
-    FreeBuf((char*)a1, 0x5F8);
-    FreeBuf((char*)a1, 0x4D8);
-    FreeBuf((char*)a1, 0x478);
-    FreeBuf((char*)a1, 0x358);
-    FreeBuf((char*)a1, 0x238);
-    std_vector_dtor_6dce0(&a1->unk1D8);
-    bnet_Buffer_dtor_6e050(&a1->unk60);
-    return std_vector_dtor_6dbf0(a1);
+    FreeBuf((char*)details, 0x6A8);
+    FreeBuf((char*)details, 0x660);
+    FreeBuf((char*)details, 0x5F8);
+    FreeBuf((char*)details, 0x4D8);
+    FreeBuf((char*)details, 0x478);
+    FreeBuf((char*)details, 0x358);
+    FreeBuf((char*)details, 0x238);
+    std_vector_dtor_6dce0(&details->unk1D8);
+    bnet_Buffer_dtor_6e050(&details->unk60);
+    return std_vector_dtor_6dbf0(details);
 }

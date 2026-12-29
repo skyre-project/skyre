@@ -19,7 +19,7 @@ extern "C" char DAT_1417df288[];
 extern "C" char DAT_1417df258[];
 extern "C" char DAT_1417c9400[];
 
-extern "C" char crt_scrt_initialize_crt(int a1);  // 1415a7698
+extern "C" char crt_scrt_initialize_crt(int initializing);  // 1415a7698
 extern "C" void crt_scrt_fastfail(unsigned int);  // 1415a8ac4
 extern "C" char crt_scrt_acquire_startup_lock();  // 1415a752c
 extern "C" int crt_initterm_e(char*, char*);  // 1415a9c42

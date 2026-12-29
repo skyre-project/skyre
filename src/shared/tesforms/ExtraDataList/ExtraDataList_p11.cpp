@@ -137,7 +137,7 @@ extern "C" float DAT_141b5be28;
 extern "C" unsigned DAT_14219e55c;
 struct Cls23;
 extern "C" Cls23* ExtraAliasInstanceArray_ctor(Cls23* self);  // 14017b060
-extern "C" void ExtraAliasInstanceArray_AddAlias(long long param_1, TESQuest* param_2, BGSRefAlias* param_3, long long param_4);  // 140187650
+extern "C" void ExtraAliasInstanceArray_AddAlias(long long self, TESQuest* param_2, BGSRefAlias* param_3, long long param_4);  // 140187650
 // BSReadWriteLock::UnlockForWrite
 namespace {
 struct TagScope_1401728e0 {
@@ -193,7 +193,7 @@ struct RelGuard {
     }
 };
 }
-extern "C" long long ExtraAliasInstanceArray_GetAliasID(long long* param_1, long long param_2);  // 1401889d0
+extern "C" long long ExtraAliasInstanceArray_GetAliasID(long long* self, long long key);  // 1401889d0
 namespace {
 // Struct_140178f70_curObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140178f70_curObj {
@@ -211,8 +211,8 @@ extern "C" unsigned DAT_142076f60;
 extern "C" unsigned DAT_142076e18;
 extern "C" unsigned DAT_142076e80;
 extern "C" void ExtraDataList_AddDroppedItem(char* xlist, TESObjectREFR* refr);  // 140166310
-extern "C" unsigned* BSPointerHandleManager_GetHandle(unsigned* param_1, TESObjectREFR* param_2);  // 14017e4b0
-extern "C" unsigned* CreateRefHandle(unsigned* param_1, TESObjectREFR* param_2);  // 14017e640
+extern "C" unsigned* BSPointerHandleManager_GetHandle(unsigned* outHandle, TESObjectREFR* ref);  // 14017e4b0
+extern "C" unsigned* CreateRefHandle(unsigned* outHandle, TESObjectREFR* refr);  // 14017e640
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
 extern "C" bool TESObjectREFR_HasAlias(Actor* p);  // 1402e6a40
 extern "C" void TESObjectREFR_MarkAsDeleted(TESObjectREFR* self);  // 1402f3980

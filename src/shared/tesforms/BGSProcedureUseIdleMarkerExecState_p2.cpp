@@ -11,7 +11,7 @@
 #include "types/TESWorldSpace.h"
 #include "types/BGSProcedureUseIdleMarkerExecState.h"
 #include <intrin.h>
-extern "C" bool BGSAIOperationsMeter_CheckAndLogPermissionForPathing(void* a1);  // 140447930
+extern "C" bool BGSAIOperationsMeter_CheckAndLogPermissionForPathing(void* self);  // 140447930
 extern "C" bool Actor_IsInSittingSleepingState(Actor* self, char force);  // 140679460
 #include <stdint.h>
 #include "global_names.h"  // global names

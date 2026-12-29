@@ -51,7 +51,7 @@ struct Struct_140c71320_s {
 };
 static_assert(sizeof(Struct_140c71320_s) == 0x10, "Struct_140c71320_s layout");
 }
-extern "C" void hkMapBase_hkDataObject_Handle_int_HandleOps_resizeTable(void* self, void* a2, unsigned int newcap);  // 140c717b0
+extern "C" void hkMapBase_hkDataObject_Handle_int_HandleOps_resizeTable(void* self, void* allocator, unsigned int newcap);  // 140c717b0
 
 struct Opaque_140c71320_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 extern "C" int sub_140c71320(Struct_140c71320_s* self, Opaque_140c71320_a2* alloc, Struct_140c71320_key* key, int val) {

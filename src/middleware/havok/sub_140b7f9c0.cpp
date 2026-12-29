@@ -136,7 +136,7 @@ extern "C" void hkReferencedObject_RemoveReference(void* obj);  // 140aa2770
 extern "C" long long* hkpWorld_addEntity(char* w, void* p, unsigned int n);  // 140b54b70
 extern "C" unsigned char* hkpWorld_RemoveEntity(char* w, unsigned char* out, char* o);  // 140b54d10
 extern "C" void hkpWorldOperationUtil_updateEntityBP(char* w, hkpRigidBody* o);  // 140b5e070
-extern "C" long long hkpRigidBody_setMotionType(char* a1, int a2, int a3, int a4);  // 140b4d3f0
+extern "C" long long hkpRigidBody_setMotionType(char* entity, int newMotionType, int a3, int a4);  // 140b4d3f0
 extern "C" void hkpWorld_addEntityBatch(char* w, void* ents, int n, int mode);  // 140b54e20
 extern "C" void hkpWorld_removeEntityBatch(char* w, void* ents, int n);  // 140b55500
 extern "C" void* hkpWorld_addConstraint(char* w, char* item);  // 140b55940
@@ -148,13 +148,13 @@ extern "C" void hkpWorld_addPhantomBatch(char* w, void* arr, unsigned int n);  /
 extern "C" void hkpWorld_removePhantomBatch(char* w, void* ents, unsigned int n);  // 140b56780
 extern "C" void hkReferencedObject_removeReferences(char* a1, int a2, int a3);  // 140aa29b0
 extern "C" void hkpPhantom_updateBroadPhase(hkpWorldObject* self, void* arg);  // 140b6f9f0
-extern "C" void hkpWorld_updateCollisionFilterOnEntity(char* w, hkpEntity* obj, int p3, int p4);  // 140b56fd0
+extern "C" void hkpWorld_updateCollisionFilterOnEntity(char* w, hkpEntity* obj, int p3, int flag);  // 140b56fd0
 extern "C" char* hkpWorld_reenableCollisionBetweenEntityPair(char* a1, char* a2, char* a3);  // 140b57620
-extern "C" void hkpWorld_updateCollisionFilterOnPhantom(char* w, void* p2, int p3);  // 140b57710
+extern "C" void hkpWorld_updateCollisionFilterOnPhantom(char* w, void* p2, int add);  // 140b57710
 extern "C" void hkpWorld_updateCollisionFilterOnWorld(char* w, int mode, int flag);  // 140b57a30
-extern "C" void hkpRigidBody_updateBroadphaseAndResetCollisionInformationOfWarpedBody(char* a1);  // 140b4dcd0
-extern "C" void hkpRigidBody_setPosition_4cef0(hkpRigidBody* a1, void* a2, void* a3);  // 140b4cef0
-extern "C" long long hkpRigidBody_applyPointImpulse(char* self, long long a2, long long a3);  // 140b80980
+extern "C" void hkpRigidBody_updateBroadphaseAndResetCollisionInformationOfWarpedBody(char* entity);  // 140b4dcd0
+extern "C" void hkpRigidBody_setPosition_4cef0(hkpRigidBody* entity, void* a2, void* a3);  // 140b4cef0
+extern "C" long long hkpRigidBody_applyPointImpulse(char* self, long long imp, long long point);  // 140b80980
 extern "C" void hkpWorld_activateRegion(char* a1, char* a2);  // 140b56b50
 extern "C" void hkpEntity_deactivate(char* self);  // 140b4b0c0
 extern "C" void* hkpConstraintCollisionFilter_constraintBreakingCallbackImmediate(char* a1, void* a2, unsigned char a3);  // 140b71d00
@@ -190,6 +190,7 @@ inline void vecCall(char* obj, unsigned slot, const char* e) {
 
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140b7f9c0(hkpWorldOperationQueue* a1) {
     hkReferencedObject_lockAll();
     HkArr ops;
@@ -224,62 +225,62 @@ extern "C" void sub_140b7f9c0(hkpWorldOperationQueue* a1) {
         Struct_140b7f9c0_e* e = (Struct_140b7f9c0_e*)ops.data;
         for (int left = ops.size; left > 0; --left, ++e) {
             char* world = (char*)(Struct_140b7f9c0_a1_unk10*)a1->world;
-            hkpRigidBody* p0 = (hkpRigidBody*)e->unk08;
+            hkpRigidBody* entity = (hkpRigidBody*)e->unk08;
             Struct_140b7f9c0_p1* p1 = (Struct_140b7f9c0_p1*)*(char**)&e->unk10;
             unsigned char op = *(unsigned char*)e;
-            // rel: 0 = release p0 afterwards; 2 = already released; -1 = nothing to release
+            // rel: 0 = release entity afterwards; 2 = already released; -1 = nothing to release
             int rel = 0;
             switch (op) {
             case 1:
-                if (!p0->world) hkpWorld_addEntity(world, p0, *(unsigned int*)&e->unk10);
+                if (!entity->world) hkpWorld_addEntity(world, entity, *(unsigned int*)&e->unk10);
                 break;
             case 2: {
                 unsigned char out[8];
-                if ((char*)p0->world == world) hkpWorld_RemoveEntity(world, out, (char*)p0);
+                if ((char*)entity->world == world) hkpWorld_RemoveEntity(world, out, (char*)entity);
                 break;
             }
             case 3:
-                if ((char*)p0->world == world) hkpWorldOperationUtil_updateEntityBP(world, p0);
+                if ((char*)entity->world == world) hkpWorldOperationUtil_updateEntityBP(world, entity);
                 break;
             case 4:
-                hkpRigidBody_setMotionType((char*)p0, e->unk10, e->unk11, e->unk12);
+                hkpRigidBody_setMotionType((char*)entity, e->unk10, e->unk11, e->unk12);
                 break;
             case 5:
-                ((void (*)(void*, void*))(*(hkpRigidBody_vtbl**)p0)->setShape)(p0, p1);
-                hkReferencedObject_RemoveReference(p0);
+                ((void (*)(void*, void*))(*(hkpRigidBody_vtbl**)entity)->setShape)(entity, p1);
+                hkReferencedObject_RemoveReference(entity);
                 hkReferencedObject_RemoveReference(p1);
                 rel = 2;
                 break;
             case 6:
-                ((void (*)(void*, void*))(*(hkpRigidBody_vtbl**)p0)->updateShape)(p0, p1);
+                ((void (*)(void*, void*))(*(hkpRigidBody_vtbl**)entity)->updateShape)(entity, p1);
                 break;
             case 7:
-                hkpWorld_addEntityBatch(world, p0, *(unsigned short*)&e->unk10, e->unk12);
+                hkpWorld_addEntityBatch(world, entity, *(unsigned short*)&e->unk10, e->unk12);
                 goto free_array;
             case 8:
-                hkpWorld_removeEntityBatch(world, p0, *(unsigned short*)&e->unk10);
+                hkpWorld_removeEntityBatch(world, entity, *(unsigned short*)&e->unk10);
                 goto free_array;
             case 9:
-                if (!p0->world) {
-                    if (((Struct_140b7f9c0_collidable_shapeKey*)(*(char**)&p0->collidable.shapeKey))->unk10 == world) {
-                        Struct_140b7f9c0_v19* v19 = (Struct_140b7f9c0_v19*)p0->collidable.motion;
+                if (!entity->world) {
+                    if (((Struct_140b7f9c0_collidable_shapeKey*)(*(char**)&entity->collidable.shapeKey))->unk10 == world) {
+                        Struct_140b7f9c0_v19* v19 = (Struct_140b7f9c0_v19*)entity->collidable.motion;
                         if (!v19 || v19->unk10 == world)
-                            hkpWorld_addConstraint(world, (char*)p0);
+                            hkpWorld_addConstraint(world, (char*)entity);
                     }
                 }
                 break;
             case 0xA: {
                 unsigned char out[8];
-                if (p0->world) hkpWorld_removeConstraint(world, out, (char*)p0);
+                if (entity->world) hkpWorld_removeConstraint(world, out, (char*)entity);
                 break;
             }
             case 0xB: {
-                if (p0->world) break;
+                if (entity->world) break;
                 HkArr tmp;
                 tmp.data = 0;
                 tmp.size = 0;
                 tmp.cap = 0x80000000u;
-                ((void (*)(void*, void*))(*(hkpRigidBody_vtbl**)p0)->updateShape)(p0, &tmp);
+                ((void (*)(void*, void*))(*(hkpRigidBody_vtbl**)entity)->updateShape)(entity, &tmp);
                 bool allSame = true;
                 for (int k = 0; k < tmp.size; ++k) {
                     if (((Struct_140b7f9c0_k*)(((char**)tmp.data)[k]))->unk10 != (char*)(Struct_140b7f9c0_a1_unk10*)a1->world) {
@@ -288,62 +289,62 @@ extern "C" void sub_140b7f9c0(hkpWorldOperationQueue* a1) {
                     }
                 }
                 if (allSame)
-                    hkpWorld_addAction((char*)(Struct_140b7f9c0_a1_unk10*)a1->world, p0);
+                    hkpWorld_addAction((char*)(Struct_140b7f9c0_a1_unk10*)a1->world, entity);
                 tmp.size = 0;
                 if ((int)tmp.cap >= 0)
                     heapFree(tmp.data, (tmp.cap & 0x3FFFFFFFu) << 3);
                 break;
             }
             case 0xC:
-                if (p0->userData) hkpWorld_removeAction(world, p0);
+                if (entity->userData) hkpWorld_removeAction(world, entity);
                 break;
             case 0xE:
-                if (!p0->world) hkpWorld_AddPhantom(world, p0);
+                if (!entity->world) hkpWorld_AddPhantom(world, entity);
                 break;
             case 0xF:
-                if ((char*)p0->world == world) hkpWorld_RemovePhantom(world, p0);
+                if ((char*)entity->world == world) hkpWorld_RemovePhantom(world, entity);
                 break;
             case 0x10:
-                hkpWorld_addPhantomBatch(world, p0, *(unsigned short*)&e->unk10);
+                hkpWorld_addPhantomBatch(world, entity, *(unsigned short*)&e->unk10);
                 goto free_array;
             case 0x11:
-                hkpWorld_removePhantomBatch(world, p0, *(unsigned short*)&e->unk10);
+                hkpWorld_removePhantomBatch(world, entity, *(unsigned short*)&e->unk10);
             free_array:
-                hkReferencedObject_removeReferences((char*)p0, *(unsigned short*)&e->unk10, 8);
-                tlsFree(p0, (unsigned int)*(unsigned short*)&e->unk10 * 8);
+                hkReferencedObject_removeReferences((char*)entity, *(unsigned short*)&e->unk10, 8);
+                tlsFree(entity, (unsigned int)*(unsigned short*)&e->unk10 * 8);
                 rel = -1;
                 break;
             case 0x12:
-                if ((char*)p0->world == world) hkpPhantom_updateBroadPhase(p0, p1);
-                hkReferencedObject_RemoveReference(p0);
+                if ((char*)entity->world == world) hkpPhantom_updateBroadPhase(entity, p1);
+                hkReferencedObject_RemoveReference(entity);
                 if (p1) tlsFree(p1, 0x20);
                 rel = -1;
                 break;
             case 0x13:
-                if ((char*)p0->world == world)
-                    hkpWorld_updateCollisionFilterOnEntity(world, p0, e->unk10, e->unk11);
+                if ((char*)entity->world == world)
+                    hkpWorld_updateCollisionFilterOnEntity(world, entity, e->unk10, e->unk11);
                 break;
             case 0x14:
-                if ((char*)p0->world == world && p1->unk10 == world)
-                    hkpWorld_reenableCollisionBetweenEntityPair(world, (char*)p0, (char*)p1);
-                hkReferencedObject_RemoveReference(p0);
+                if ((char*)entity->world == world && p1->unk10 == world)
+                    hkpWorld_reenableCollisionBetweenEntityPair(world, (char*)entity, (char*)p1);
+                hkReferencedObject_RemoveReference(entity);
                 hkReferencedObject_RemoveReference(p1);
                 rel = 2;
                 break;
             case 0x15:
-                if ((char*)p0->world == world)
-                    hkpWorld_updateCollisionFilterOnPhantom(world, p0, e->unk10);
+                if ((char*)entity->world == world)
+                    hkpWorld_updateCollisionFilterOnPhantom(world, entity, e->unk10);
                 break;
             case 0x16:
                 hkpWorld_updateCollisionFilterOnWorld(world, e->unk01, e->unk02);
                 rel = -1;
                 break;
             case 0x17:
-                hkpRigidBody_updateBroadphaseAndResetCollisionInformationOfWarpedBody((char*)p0);
+                hkpRigidBody_updateBroadphaseAndResetCollisionInformationOfWarpedBody((char*)entity);
                 break;
             case 0x18: {
                 unsigned int cnt = *(unsigned short*)&e->unk10;
-                char** base = (char**)p0;
+                char** base = (char**)entity;
                 if (cnt) {
                     char** hi = base + (cnt - 1);
                     for (char** i = hi; i >= base; --i) {
@@ -359,62 +360,62 @@ extern "C" void sub_140b7f9c0(hkpWorldOperationQueue* a1) {
                 if (cnt) {
                     char* w2 = (char*)a1->world->simulation;
                     (*(void (**)(void*, void*, unsigned int, void*, unsigned int))(*(char**)w2 + 0x80))(
-                        w2, p0, cnt, a1->world, e->unk12);
+                        w2, entity, cnt, a1->world, e->unk12);
                 }
-                char** q = (char**)p0;
+                char** q = (char**)entity;
                 char** end = q + *(unsigned short*)&e->unk10;
                 for (; q < end; ++q)
                     hkReferencedObject_RemoveReference(*q);
-                tlsFree(p0, (unsigned int)*(unsigned short*)&e->unk10 * 8);
+                tlsFree(entity, (unsigned int)*(unsigned short*)&e->unk10 * 8);
                 rel = -1;
                 break;
             }
             case 0x19:
-                hkpRigidBody_setPosition_4cef0(p0, p1, &p1->unk10);
+                hkpRigidBody_setPosition_4cef0(entity, p1, &p1->unk10);
                 tlsFree(p1, 0x20);
                 break;
             case 0x1A:
-                vecCall((char*)p0, 0x80, (char*)e);
+                vecCall((char*)entity, 0x80, (char*)e);
                 break;
             case 0x1B:
-                vecCall((char*)p0, 0x88, (char*)e);
+                vecCall((char*)entity, 0x88, (char*)e);
                 break;
             case 0x1C:
-                vecCall((char*)p0, 0x98, (char*)e);
+                vecCall((char*)entity, 0x98, (char*)e);
                 break;
             case 0x1D:
-                hkpRigidBody_applyPointImpulse((char*)p0, (long long)&p1->unk10, (long long)p1);
+                hkpRigidBody_applyPointImpulse((char*)entity, (long long)&p1->unk10, (long long)p1);
                 tlsFree(p1, 0x20);
                 break;
             case 0x1E:
-                vecCall((char*)p0, 0xA8, (char*)e);
+                vecCall((char*)entity, 0xA8, (char*)e);
                 break;
             case 0x21:
-                hkpWorld_activateRegion(world, (char*)p0);
-                tlsFree(p0, 0x20);
+                hkpWorld_activateRegion(world, (char*)entity);
+                tlsFree(entity, 0x20);
                 rel = -1;
                 break;
             case 0x22:
-                p0->Activate();
+                entity->Activate();
                 break;
             case 0x23:
-                if ((char*)p0->world == world) hkpEntity_deactivate((char*)p0);
+                if ((char*)entity->world == world) hkpEntity_deactivate((char*)entity);
                 break;
             case 0x24:
-                hkpConstraintCollisionFilter_constraintBreakingCallbackImmediate((char*)p0, p1, *(unsigned char*)&e->unk18);
-                hkReferencedObject_RemoveReference(p0);
+                hkpConstraintCollisionFilter_constraintBreakingCallbackImmediate((char*)entity, p1, *(unsigned char*)&e->unk18);
+                hkReferencedObject_RemoveReference(entity);
                 hkReferencedObject_RemoveReference(p1);
                 rel = 2;
                 break;
             case 0x25:
-                ((void (*)(void*, void*))(*(hkpRigidBody_vtbl**)p0)->setShape)(p0, p1);
+                ((void (*)(void*, void*))(*(hkpRigidBody_vtbl**)entity)->setShape)(entity, p1);
                 break;
             default:
                 rel = -1;
                 break;
             }
             if (rel == 0)
-                hkReferencedObject_RemoveReference(p0);
+                hkReferencedObject_RemoveReference(entity);
             if (a1->pending.size)
                 sub_140b7f9c0(a1);
         }

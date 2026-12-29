@@ -22,7 +22,7 @@ struct Struct_1412be2b0_v9 {
 static_assert(sizeof(Struct_1412be2b0_v9) == 0x60, "Struct_1412be2b0_v9 layout");
 }
 
-extern "C" void BSPlatform_BNet_UserContentManager_QuerySubscribed(void* a1, void** out9, void* out11);  // 1412c0760
+extern "C" void BSPlatform_BNet_UserContentManager_QuerySubscribed(void* self, void** out9, void* out11);  // 1412c0760
 
 namespace {
 struct CtlBlk {

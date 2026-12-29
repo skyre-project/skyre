@@ -27,7 +27,7 @@ struct Struct_1410219c0_self {
 };
 static_assert(sizeof(Struct_1410219c0_self) == 0x34, "Struct_1410219c0_self layout");
 }
-extern "C" void DirectX_ComputePitch(int a1, unsigned long long a2, unsigned long long a3, void* a4, void* a5, unsigned int a6);  // 1410203a0
+extern "C" void DirectX_ComputePitch(int format, unsigned long long width, unsigned long long height, void* rowBytes, void* totalBytes, unsigned int flags);  // 1410203a0
 namespace {
 // Struct_141021b90_desc: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141021b90_desc {
@@ -50,7 +50,7 @@ static_assert(sizeof(Struct_141021b90_rec) == 0x30, "Struct_141021b90_rec layout
 }
 // Opaque_141021ea0_target: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141021ea0_target;
-extern "C" long long DirectX_DecodeDDSHeader(void* a1, unsigned long long a2, char a3, void* a4, void* a5);  // 141023a00
+extern "C" long long DirectX_DecodeDDSHeader(void* ddsHeader, unsigned long long bufferSize, char options, void* result, void* conversionFlags);  // 141023a00
 struct MemoryManager;
 namespace {
 // Struct_141022030_outResult: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -64,7 +64,7 @@ static_assert(sizeof(Struct_141022030_outResult) == 0x38, "Struct_141022030_outR
 }
 extern "C" void DirectX_ScratchImage_Release(MemoryManager* p);  // 141021860
 extern "C" int DirectX_ScratchImage_Initialize(void* p, void* v);  // 141020b60
-extern "C" int DirectX_CopyImage(void* p, unsigned long long n, void* v, int a, int flags, void* x, long long* p2);  // 1410233e0
+extern "C" int DirectX_CopyImage(void* p, unsigned long long n, void* v, int a, int flags, void* x, long long* image);  // 1410233e0
 extern "C" int DirectX_EncodeDDSHeader(const void* meta, unsigned int flags, void* buf, unsigned long long bufSize, void* outSize);  // 141022d10
 namespace {
 // Struct_141022d10_pDestination: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -170,8 +170,8 @@ struct Struct_141026430_outBlock {
 };
 static_assert(sizeof(Struct_141026430_outBlock) == 0x38, "Struct_141026430_outBlock layout");
 }
-extern "C" unsigned int DecodeMultiframe(unsigned int a3, const void* blk, void* obj, void* a5);  // 141026f80
-extern "C" int sub_141027380(int a3, void* blk, void* v16, void* v14, void* a5);
+extern "C" unsigned int DecodeMultiframe(unsigned int a3, const void* blk, void* obj, void* scratch);  // 141026f80
+extern "C" int sub_141027380(int flags, void* blk, void* guid, void* target, void* a5);
 // Opaque_141026a80_data: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141026a80_data;
 // Opaque_141026a80_request: an object the code only passes on; src: SHAPE (class not known)
@@ -209,8 +209,8 @@ struct Struct_141027e30_self {
 };
 static_assert(sizeof(Struct_141027e30_self) == 0x18, "Struct_141027e30_self layout");
 }
-extern "C" unsigned int DirectX_ScratchImage_Initialize2D(void* p, int a2, void* r8, void* r9, void* s5, unsigned long long s6);  // 141020e20
-extern "C" long long DirectX_ScratchImage_GetImage(long long* p, unsigned a2, unsigned a3, unsigned a4);  // 141021930
+extern "C" unsigned int DirectX_ScratchImage_Initialize2D(void* p, int kind, void* r8, void* r9, void* s5, unsigned long long s6);  // 141020e20
+extern "C" long long DirectX_ScratchImage_GetImage(long long* p, unsigned mip, unsigned item, unsigned slice);  // 141021930
 extern "C" long CompressBC_SingleThread(const void* p, const void* h, unsigned int flags, float f, bool b);  // 141028500
 extern "C" bool DirectX_IsTypeless_28460(int a);  // 141028460
 namespace {
@@ -338,9 +338,9 @@ struct Opaque_14102bc90_ctx;
 // Opaque_14102bc90_ctxPtr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14102bc90_ctxPtr;
 extern "C" bool DirectX_DXGIToWIC(int id, void* out);  // 1410208c0
-extern "C" int sub_1410312d0(const void* a1, void* v16, void* v17, int a3, float a4, void* v11);
-extern "C" int DirectX_ConvertUsingWIC_30d30(char* a1, void* v16, unsigned a3, float a4, void* v11);  // 141030d30
-extern "C" unsigned int DirectX_ConvertUsingWIC_30ff0(const void* a1, const void* v17, unsigned int a3, float a4, const void* v11);  // 141030ff0
+extern "C" int sub_1410312d0(const void* a1, void* v16, void* v17, int flags, float a4, void* v11);
+extern "C" int DirectX_ConvertUsingWIC_30d30(char* a1, void* v16, unsigned fmtSrc, float a4, void* v11);  // 141030d30
+extern "C" unsigned int DirectX_ConvertUsingWIC_30ff0(const void* srcImage, const void* pfGUID, unsigned int flags, float threshold, const void* dstImage);  // 141030ff0
 extern "C" unsigned int DirectX_ConvertSurface(const void* a1, int a3, void* v11);  // 141030bb0
 namespace {
 
@@ -391,8 +391,8 @@ extern "C" int crt_memcpy_s_31520(void* dst, unsigned long long dstSize, const v
 struct Opaque_14102c820_pDestination;
 // Opaque_14102c820_pSource: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14102c820_pSource;
-extern "C" float HalfToFloat(uint16_t a1);  // 140909100
-extern "C" __m128 DirectX_PackedVector_XMLoadFloat3PK(unsigned int* a1);  // 141030840
+extern "C" float HalfToFloat(uint16_t Value);  // 140909100
+extern "C" __m128 DirectX_PackedVector_XMLoadFloat3PK(unsigned int* packed);  // 141030840
 extern "C" float DAT_141820e20;
 extern "C" __m128i DAT_141829440;
 extern "C" float DAT_1418350a8;
@@ -637,7 +637,7 @@ struct ScratchImage_1410315d0 {
 };
 }
 extern "C" bool DirectX_CalculateMipLevels2D(unsigned long long width, unsigned long long height, void* pLevels);  // 1410321a0
-extern "C" int DirectX_ScratchImage_Initialize1D(void* a1, int a2, const void* a3, void* a4, void* a5);  // 141020dc0
+extern "C" int DirectX_ScratchImage_Initialize1D(void* self, int a2, const void* a3, void* a4, void* a5);  // 141020dc0
 extern "C" int DirectX_GenerateMipMapsUsingWIC(const void* baseImage, int filter, unsigned long long levels, const void* wicpf, void* mipChain, unsigned long long item);  // 1410336c0
 extern "C" int DirectX_ConvertToR32G32B32A32(const void* a1, void* a2);  // 14102fc40
 extern "C" int DirectX_ConvertFromR32G32B32A32_2ff70(const void* images, unsigned long long nimages, const void* metadata, int format, void* result);  // 14102ff70
@@ -692,10 +692,10 @@ struct Struct_141031b10_table {
 static_assert(sizeof(Struct_141031b10_table) == 0x18, "Struct_141031b10_table layout");
 }
 extern "C" char DirectX_CalculateMipLevels3D(unsigned long long, unsigned long long, unsigned long long, void*);  // 141032230
-extern "C" int ScratchImage_InitializeArrayFromImages(const void* a1, unsigned long long a2, long long a3, void* a4);  // 141033ae0
+extern "C" int ScratchImage_InitializeArrayFromImages(const void* entries, unsigned long long count, long long a3, void* outObj);  // 141033ae0
 extern "C" int DirectX_Generate3DMipsPointFilter(unsigned long long a2, unsigned long long a3, const void* a4);  // 1410332f0
-extern "C" int DirectX_Generate3DMipsBoxFilter(unsigned long long a2, long long a3, long long* a4);  // 141032c00
-extern "C" unsigned long long CalculateMipLevelCount3D(unsigned long long a1, unsigned long long a2, unsigned long long a3);  // 141032a40
+extern "C" int DirectX_Generate3DMipsBoxFilter(unsigned long long depth, long long levels, long long* chain);  // 141032c00
+extern "C" unsigned long long CalculateMipLevelCount3D(unsigned long long width, unsigned long long height, unsigned long long depth);  // 141032a40
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250

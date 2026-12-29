@@ -17,13 +17,13 @@ struct Struct_1410e67b0_a1 {
 static_assert(sizeof(Struct_1410e67b0_a1) == 0x40, "Struct_1410e67b0_a1 layout");
 }
 
-extern "C" unsigned int sub_1410e67b0(hkpCompressedMeshShape__Chunk* a1, int a2, int* a3) {
+extern "C" unsigned int sub_1410e67b0(hkpCompressedMeshShape__Chunk* a1, int index /* src: GUESS (low) */, int* winding /* src: GUESS (low) */) {
     int stripIdx = 0;
-    *a3 = 0;
-    if (a2 < 0)
+    *winding = 0;
+    if (index < 0)
         return 0;
 
-    int next = a2 + 1;
+    int next = index + 1;
     int end = 0;
     int start = 0;
     int numStrips = a1->stripLengths.size;
@@ -46,7 +46,7 @@ extern "C" unsigned int sub_1410e67b0(hkpCompressedMeshShape__Chunk* a1, int a2,
 
     if (stripIdx < a1->stripLengths.size) {
         if (next < end - 2)
-            *a3 = (next - start) & 1;
+            *winding = (next - start) & 1;
         else
             next = end;
     } else {

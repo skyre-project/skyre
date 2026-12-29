@@ -125,14 +125,14 @@ extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_1420b4880[];
 extern "C" void* DAT_1431df300;
-extern "C" unsigned char IAnimationGraphManagerHolder_UpdateAnimationGraphManager_53fc0(void* a1, void* a2);  // 140553fc0
+extern "C" unsigned char IAnimationGraphManagerHolder_UpdateAnimationGraphManager_53fc0(void* self, void* a2);  // 140553fc0
 extern "C" void ActorMagicCaster_CheckAttachCastingArt(void* self, float a2);  // 1405c2190
 extern "C" bool MagicCaster_TestProjectilePlacement(void* a1, void* a2);  // 1405cee30
 extern "C" int MagicUtilities_GetAssociatedResource(MagicItem* self, int flag);  // 1405d51c0
 extern "C" char MagicUtilities_UsesResourceWhileCharging(MagicItem* a1, int a2);  // 1405d5310
 extern "C" bool MagicUtilities_UsesResourceWhileCasting(MagicItem* self, int a2);  // 1405d53a0
 extern "C" unsigned int GetGlobal_4a4d0();  // 14074a4d0
-extern "C" void HUDMenu_UpdateCrosshairMagicTarget(unsigned char a1);  // 140935b70
+extern "C" void HUDMenu_UpdateCrosshairMagicTarget(unsigned char isVisible);  // 140935b70
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
@@ -247,13 +247,13 @@ namespace {
 struct Table;
 struct Obj;
 }
-extern "C" bool MagicItem_HasEffect_514d0(void* a1, unsigned int a2);  // 1401514d0
+extern "C" bool MagicItem_HasEffect_514d0(void* self, unsigned int key);  // 1401514d0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
 extern "C" Table* ScriptEventSourceHolder_ctor(Table* self);  // 1401acfc0
 extern "C" float MagicFormulas_CalcDualCastCost(char* a, float b);  // 1404221c0
-extern "C" void BSTEventSource_Event_SendEvent_c2d10(void* a1, void* a2);  // 1405c2d10
+extern "C" void BSTEventSource_Event_SendEvent_c2d10(void* src, void* evt);  // 1405c2d10
 extern "C" char MagicUtilities_UsesResourceOnRelease(void* a1, int a2);  // 1405d5420
-extern "C" void Actor_RemoveCastScroll(TESObjectREFR* a1, long long a2, int a3);  // 1406d5950
+extern "C" void Actor_RemoveCastScroll(TESObjectREFR* self, long long a2, int a3);  // 1406d5950
 extern "C" void** sub_1406d9270(char* a);
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
@@ -300,7 +300,7 @@ extern "C" uint32_t DAT_142076028[];
 extern "C" float MagicFormulas_GetWortcraftEffectStrength(float a);  // 140421fb0
 extern "C" bool ActiveEffectFactory_CheckCast(ActorMagicCaster* self, SpellItem* spell, Struct_1405c0150* obj, int* reason);  // 1405d0be0
 extern "C" int MagicUtilities_GetAssociatedResourceReason(MagicItem* a1, int a2);  // 1405d5250
-extern "C" bool Actor_IsInCastPowerList(Actor* a1, void* a2);  // 1406d5350
+extern "C" bool Actor_IsInCastPowerList(Actor* self, void* key);  // 1406d5350
 extern "C" float Actor_GetVoiceRecoveryTime(char* a);  // 1406d92b0
 extern "C" void TaskQueueInterface_QueueAttachDetachCastingAudioVisuals(void* disp, Actor* obj, unsigned arg, unsigned char fa, unsigned char fb);  // 140669050
 extern "C" char* DAT_14219e5c0;
@@ -317,9 +317,9 @@ struct Struct_1405c18f0_ret {
 };
 static_assert(sizeof(Struct_1405c18f0_ret) == 0x90, "Struct_1405c18f0_ret layout");
 }
-extern "C" int Actor_GetCurrentProcessType(Actor* param_1);  // 140675520
+extern "C" int Actor_GetCurrentProcessType(Actor* self);  // 140675520
 struct ShadowSceneNode;
-extern "C" long long* TESObjectLIGH_GenDynamic(long long* param_1, long long* param_2, long long* param_3, unsigned char param_4, char param_5, char param_6);  // 140274390
+extern "C" long long* TESObjectLIGH_GenDynamic(long long* self, long long* ref, long long* parentNode, unsigned char param_4, char param_5, char param_6);  // 140274390
 extern "C" BSLight* ShadowSceneNode_GetQueuedLight(ShadowSceneNode* self, NiPointLight* key);  // 14150f7b0
 extern "C" ShadowSceneNode* DAT_1420d68b0;
 

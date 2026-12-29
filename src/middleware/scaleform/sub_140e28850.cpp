@@ -49,7 +49,7 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" char DAT_1418ef390[];
 extern "C" char DAT_141a3eb78[];
 
-extern "C" void GFxSwfPathData_PathsIterator_ctor(void* p, void* a1);  // 140e24b00
+extern "C" void GFxSwfPathData_PathsIterator_ctor(void* p, void* shapeBase);  // 140e24b00
 extern "C" void GFxSwfPathData_PathsIterator_ReadNext(void* p);  // 140e2a5f0
 
 namespace {

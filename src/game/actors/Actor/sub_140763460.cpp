@@ -15,8 +15,8 @@ struct Struct_140763460_mount {
 static_assert(sizeof(Struct_140763460_mount) == 0x208, "Struct_140763460_mount layout");
 }
 
-extern "C" long long sub_140762a20(Actor* a1);
-extern "C" void Actor_EvaluatePackage(Actor* param_1, char param_2, char param_3);  // 14067f7b0
+extern "C" long long sub_140762a20(Actor* self);
+extern "C" void Actor_EvaluatePackage(Actor* self, char immediate, char resetAI);  // 14067f7b0
 extern "C" bool Actor_InitiateDismountPackage(Actor* actor);  // 1406ac260
 extern "C" void Actor_InitiateClearMountPosition(Actor* self);  // 1406ac730
 extern "C" bool Actor_GetMount(Actor* self, void* out);  // 1406d32c0

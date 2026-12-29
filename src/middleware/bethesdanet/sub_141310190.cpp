@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_141310190_r) == 0xC, "Struct_141310190_r layout");
 extern "C" void* (*DAT_143356368)(unsigned long long);
 extern "C" long long MtxPurchaseRequest_ctor(void*, void*, long long, long long);  // 1413a0860
 
-extern "C" long long sub_141310190(long long* a1, long long a2, long long a3) {
+extern "C" long long sub_141310190(long long* a1, long long entry /* src: GUESS (medium) */, long long a3) {
     void* p = g_bnet_ModDetails_dtor_pItem(0x23040);
     struct Pair {
         long long a;
@@ -33,5 +33,5 @@ extern "C" long long sub_141310190(long long* a1, long long a2, long long a3) {
     long long first = *a1;
     v.b = (long long)r;
     v.a = first;
-    return MtxPurchaseRequest_ctor(p, &v, a2, a3);
+    return MtxPurchaseRequest_ctor(p, &v, entry, a3);
 }

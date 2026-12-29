@@ -2,7 +2,7 @@
 // sub_140585fb0: dispatches on a1 (0x49 / 0x4B) to a registration call or a cached-object vtable call.
 #include "global_names.h"  // global names
 extern "C" unsigned int Return0x92068();  // 141274e30
-extern "C" long long BSPlatform_BSBethesdaPlatform_GetWalletBalanceAsync(char* a1, char* a2);  // 141257640
+extern "C" long long BSPlatform_BSBethesdaPlatform_GetWalletBalanceAsync(char* self, char* a2);  // 141257640
 extern "C" long long BNETRequester_StartRequest_f4680(void* a, unsigned int b, void* c, unsigned char*);  // 1405f4680
 extern "C" void MarketplaceMenu_ShowError(void* a, unsigned int b);  // 14057f5d0
 extern "C" void* DAT_1432049c0;

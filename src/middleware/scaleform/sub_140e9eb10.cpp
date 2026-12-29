@@ -16,17 +16,17 @@ struct Struct_140e9eb10_cur {
 static_assert(sizeof(Struct_140e9eb10_cur) == 0x48, "Struct_140e9eb10_cur layout");
 }
 
-extern "C" long long GFxGlyphSlotQueue_releaseSlot(char* a1, Struct_140ea0ae0* a2);  // 140ea2440
+extern "C" long long GFxGlyphSlotQueue_releaseSlot(char* self, Struct_140ea0ae0* slot);  // 140ea2440
 
-extern "C" void sub_140e9eb10(GFxGlyphSlotQueue* a1, int a2) {
-    Struct_140e9eb10_cur* head = (Struct_140e9eb10_cur*)&a1->SlotQueue;
-    Struct_140ea0ae0* cur = (Struct_140ea0ae0*)a1->unk50;
+extern "C" void sub_140e9eb10(GFxGlyphSlotQueue* self /* src: GUESS (medium) */, int a2) {
+    Struct_140e9eb10_cur* head = (Struct_140e9eb10_cur*)&self->SlotQueue;
+    Struct_140ea0ae0* cur = (Struct_140ea0ae0*)self->unk50;
     if ((Struct_140e9eb10_cur*)cur != head) {
         do {
             uint16_t tag = cur->unk40;
             Struct_140ea0ae0* next = cur->unk08;
             if ((int)(tag & 0x3FFFu) == a2) {
-                GFxGlyphSlotQueue_releaseSlot((char*)a1, cur);
+                GFxGlyphSlotQueue_releaseSlot((char*)self, cur);
                 cur->unk00->unk08 = cur->unk08;
                 *(char**)cur->unk08 = (char*)cur->unk00;
                 *(void**)&cur->unk08 = head->unk08;

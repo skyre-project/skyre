@@ -89,7 +89,7 @@ extern "C" unsigned int DAT_14325a844;
 extern "C" void* DAT_14326fb78;
 extern "C" char vtbl_1417ee3f8[];
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
-extern "C" void hkJobQueue_dtor(void* a1);  // 140bf86f0
+extern "C" void hkJobQueue_dtor(void* self);  // 140bf86f0
 namespace {
 struct SettingBase {
     void* unk00;                        // 00

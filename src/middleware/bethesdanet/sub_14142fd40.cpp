@@ -11,7 +11,7 @@ struct Struct_14142fd40_a2 {
 static_assert(sizeof(Struct_14142fd40_a2) == 0x428, "Struct_14142fd40_a2 layout");
 }
 
-extern "C" char ReadJsonString_eecc0(void** a1, char* a2, void* a3, bool a4, bool a5);  // 1413eecc0
+extern "C" char ReadJsonString_eecc0(void** context, char* name, void* out, bool optional, bool nullable);  // 1413eecc0
 extern "C" void FindJsonMemberDefault(char* a, char* b, char* c);  // 1413e6bd0
 extern "C" int bnet_JsonNode_ReadStringView(void* a, void* b, unsigned long long* out);  // 1413e71d0
 extern "C" long long UnescapeJsonText_2d670(char** a1, long long a2, __int64 aw3, __int64 aw4);  // 14142d670

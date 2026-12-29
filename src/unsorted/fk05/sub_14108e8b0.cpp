@@ -110,8 +110,8 @@ struct FirstCdBodyPairCollector {
 
 }  // namespace
 
-extern "C" bool sub_14108e8b0(Struct_14108e8b0_a1* controller /* src: GUESS (low) */, Struct_14108e8b0_a2* query /* src: GUESS (low) */, void* a3, unsigned int gridY /* src: GUESS (low) */, unsigned int gridX /* src: GUESS (low) */) {
-    (void)a3;
+extern "C" bool sub_14108e8b0(Struct_14108e8b0_a1* controller /* src: GUESS (low) */, Struct_14108e8b0_a2* query /* src: GUESS (low) */, void* scratch /* src: GUESS (low) */, unsigned int gridY /* src: GUESS (low) */, unsigned int gridX /* src: GUESS (low) */) {
+    (void)scratch;
     __m128 minPt = (*(__m128*)&controller->unkF0);
     __m128 span = _mm_sub_ps((*(__m128*)&controller->unk100), minPt);
     __m128 pos = span;

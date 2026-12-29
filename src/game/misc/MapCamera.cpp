@@ -260,9 +260,9 @@ extern "C" float DAT_141b5bffc;
 extern "C" __m128 DAT_141b5c730;
 extern "C" float DAT_1420bc378;
 extern "C" PlayerCharacter* DAT_143230778;
-extern "C" char* TESWorldSpace_GetWorldMapData(void* a1);  // 14030e0c0
-extern "C" __int64 TransitionState_SetTarget(char* a1, __int64* a2, float a3);  // 1405590f0
-extern "C" void MapCameraStates_World_Init(void* a1, void* a2);  // 140998060
+extern "C" char* TESWorldSpace_GetWorldMapData(void* self);  // 14030e0c0
+extern "C" __int64 TransitionState_SetTarget(char* self, __int64* newRef, float a3);  // 1405590f0
+extern "C" void MapCameraStates_World_Init(void* self, void* a2);  // 140998060
 extern "C" void NiAVObject_Update(NiAVObject* self, void* arg);  // 140ee0930
 extern "C" __m128 sincosf_a8050(float x);  // 1415a8050
 namespace {
@@ -346,9 +346,9 @@ struct Path {
     char extra[0x20];
 };
 }
-extern "C" bool TESWorldSpace_GetHideMapMarkers(void* a1);  // 14030e100
+extern "C" bool TESWorldSpace_GetHideMapMarkers(void* self);  // 14030e100
 extern "C" void* Pathing_MakePathingLocation_d71a0(void* self, void* out, const Actor* key);  // 1404d71a0
-extern "C" void* Pathing_MakePathingLocation_d74c0(Pathing* a1, void* out, void* a3, TESWorldSpace* a4);  // 1404d74c0
+extern "C" void* Pathing_MakePathingLocation_d74c0(Pathing* self, void* out, void* a3, TESWorldSpace* form);  // 1404d74c0
 extern "C" bool Pathing_BuildLowPath(Pathing* self, void* from, void* to, void* out, BSPathingLockData* actor, int flags, bool allowFallback);  // 1404d9c30
 extern "C" PathingLockData* PathingLockData_ctor_e2480(PathingLockData* self, void* idp, unsigned char flag);  // 1404e2480
 extern "C" void PathingLockData_dtor(PathingLockData* s);  // 1404e2550

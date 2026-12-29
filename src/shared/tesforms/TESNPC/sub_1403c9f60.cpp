@@ -39,7 +39,7 @@ static_assert(sizeof(Struct_1403c9f60_node) == 0x18, "Struct_1403c9f60_node layo
 struct Obj;
 extern "C" void HideHeadPartGeometry_cc770(void* self, TESRace* other, unsigned char flag);  // 1403cc770
 extern "C" NiNode* BSUtilities_GetObjectByName(void* obj, void* key, bool fallback);  // 140fddac0
-extern "C" long long sub_1403c9f60(Struct_1403c9f60_node* a1, Struct_1403c9f60_ctx* a2);
+extern "C" long long sub_1403c9f60(Struct_1403c9f60_node* a1, Struct_1403c9f60_ctx* ctx);
 
 namespace {
 struct CtxCopy {

@@ -91,8 +91,8 @@ struct Struct_1405210d0_rootObject {
 static_assert(sizeof(Struct_1405210d0_rootObject) == 0x8, "Struct_1405210d0_rootObject layout");
 }
 extern "C" unsigned int TESObjectCELL_GetDataXandY(char* a, char* b, char* c);  // 1402bc660
-extern "C" __int64 sub_1402bf710(TESObjectCELL* a1, __int64 a2);
-extern "C" void BSTArray_ClearReleasingRefs(char* a1, char a2);  // 1405228d0
+extern "C" __int64 sub_1402bf710(TESObjectCELL* self, __int64 a2);
+extern "C" void BSTArray_ClearReleasingRefs(char* arr, char a2);  // 1405228d0
 extern "C" int DAT_142079eb0;
 extern "C" TES* DAT_1432303b8;
 extern "C" TESWaterSystem* DAT_1421a05e8;  // class: TESWaterSystem (te: singleton (methods retail calls on it))
@@ -127,7 +127,7 @@ extern "C" unsigned sub_140522560(char* self, char* obj);
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char BSTArrayBase_InitialReserve(void* arr, void* functor, unsigned n, unsigned a);  // 140ce09f0
-extern "C" long long BoundBuilder_AddPoint(char* a1, float** a2);  // 140522960
+extern "C" long long BoundBuilder_AddPoint(char* a1, float** mergedBox);  // 140522960
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* functor, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void BSTArrayBase_dtor_e0ca0(void* arr);  // 140ce0ca0
@@ -205,9 +205,9 @@ extern "C" NiSourceTexture* NiSourceTexture_Create_f3b40(void* arg);  // 140ef3b
 extern "C" int BSTextureDB_Request(const char* name, long long* out, bool p3, char p4, unsigned p5, unsigned p6, unsigned char p7);  // 140fd3840
 extern "C" bool BSResource_IsTextureKnown(void* p1);  // 140fd6320
 extern "C" Wrapper* BSGraphics_Renderer_CreateTextureFromBuffer(void*, int width, unsigned height, long long data, int kind, unsigned fmt, char dynamic);  // 14100de60
-extern "C" long long sub_14100f570(void* a1, long long* a2, int a3, int a4);
-extern "C" char* BSTLockFreeQueue_Pop(void* a1);  // 140522810
-extern "C" void BSLockFreeQueue_Enqueue_22720(void* a1, void* a2);  // 140522720
+extern "C" long long sub_14100f570(void* a1, long long* a2, int size, int flags);
+extern "C" char* BSTLockFreeQueue_Pop(void* self);  // 140522810
+extern "C" void BSLockFreeQueue_Enqueue_22720(void* self, void* item);  // 140522720
 extern "C" NiSourceTexture* DAT_1433d3e60;
 extern "C" char DAT_143331f40[];
 // class: TESWaterSystem (te: singleton (methods retail calls on it))

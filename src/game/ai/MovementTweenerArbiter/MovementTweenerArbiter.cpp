@@ -222,7 +222,7 @@ extern "C" void MovementCorrection_assign(void*, void*);  // 141218990
 extern "C" void sub_141218ca0(char* a);
 extern "C" unsigned char DAT_1420d4a30;
 extern "C" char DAT_143350fa8[];
-extern "C" bool sub_141218cb0(void* a1, void* a2, void* a3);
+extern "C" bool sub_141218cb0(void* a1, void* movementTweenerArbiter, void* output);
 namespace {
 struct Tr {  // 0x34-byte transform record // src: GUESS (medium)
     unsigned f[16];

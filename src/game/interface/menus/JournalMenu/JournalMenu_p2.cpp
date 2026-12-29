@@ -75,14 +75,14 @@ static_assert(sizeof(Struct_1409abe30_self) == 0xE0, "Struct_1409abe30_self layo
 struct Provider;
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
 extern "C" void* GFxValue_ctor_75550(char* self);  // 140575550
-extern "C" unsigned GFxValue_Release(char* a1);  // 140575960
-extern "C" void BSTEventSource_BGSSaveLoadManagerEvent_RegisterSink(char* a1, char* a2);  // 1405b9680
-extern "C" void BSTEventSource_UnregisterSink_b9a40(char* a1, void* a2);  // 1405b9a40
+extern "C" unsigned GFxValue_Release(char* self);  // 140575960
+extern "C" void BSTEventSource_BGSSaveLoadManagerEvent_RegisterSink(char* self, char* item);  // 1405b9680
+extern "C" void BSTEventSource_UnregisterSink_b9a40(char* self, void* target);  // 1405b9a40
 extern "C" void sub_14095f6f0(char* a, char* b, char* c);
 extern "C" void sub_14095f710(char* a, float b, float c);
 extern "C" void TutorialMenu_OpenTutorialMenu(int a1);  // 140987240
-extern "C" void StartLoadingScreenFadeIn(float a1, void* a2, float a3);  // 14098ddd0
-extern "C" char UISaveLoadManager_Menu_HandleUIResponse(char* a1, BSUIMessageData* a2, long long* a3);  // 14098f170
+extern "C" void StartLoadingScreenFadeIn(float a1, void* refcounted, float a3);  // 14098ddd0
+extern "C" char UISaveLoadManager_Menu_HandleUIResponse(char* self, BSUIMessageData* msg, long long* a3);  // 14098f170
 extern "C" void UISaveLoadManager_assign_MenuName(char* a, __int64 aw2);  // 14098f470
 extern "C" void UIUtils_PlayMenuSound_920a0(void* arg);  // 1409920a0
 extern "C" void EmptyFunction_a6450(void* self);  // 1409a6450
@@ -195,8 +195,8 @@ struct FadeThenLoadCallback {
 struct FxDelegateArgs;
 struct Calendar;
 extern "C" unsigned short Actor_GetLevel(char* a);  // 1406797a0
-extern "C" long long CharacterProgression_GetLevelInfo(void* a1, void* a2, void* a3);  // 14078dc60
-extern "C" long long FxDelegateArgs_Respond(FxDelegateArgs* a1, void* a2);  // 14117a8a0
+extern "C" long long CharacterProgression_GetLevelInfo(void* self, void* outValue, void* outFloat);  // 14078dc60
+extern "C" long long FxDelegateArgs_Respond(FxDelegateArgs* self, void* fxResponseArgs);  // 14117a8a0
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
 extern "C" char vtbl_141978dd0[];

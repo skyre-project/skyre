@@ -64,8 +64,8 @@ extern "C" void* vtbl_1417e16e8;
 struct IAllocatorFunctor;
 extern "C" unsigned int TESForm_SetInitialized(char* a, char* b);  // 1401e60b0
 extern "C" void TESForm_LoadForm(char* a, char* b);  // 1401e6900
-extern "C" void* BGSLensFlareSprite_ctor(char* a1);  // 140263330
-extern "C" char BGSLensFlareSprite_Load(char* a1, char* a2);  // 1402633f0
+extern "C" void* BGSLensFlareSprite_ctor(char* self);  // 140263330
+extern "C" char BGSLensFlareSprite_Load(char* self, char* a2);  // 1402633f0
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(unsigned long long* out, unsigned long long size, unsigned long long align);  // 140cddf40
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(unsigned long long* pp);  // 140cddfd0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250

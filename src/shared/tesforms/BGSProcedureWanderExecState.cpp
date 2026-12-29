@@ -107,8 +107,8 @@ struct Struct_140495060_nameObj {
 };
 static_assert(sizeof(Struct_140495060_nameObj) == 0x8, "Struct_140495060_nameObj layout");
 }
-extern "C" long long BGSProcedureWanderExecState_ProcessHigh(char* a1, char*** a2, long long a3);  // 140495370
-extern "C" long long BGSProcedureWanderExecState_ProcessLow(char* a1, char*** a2, long long a3);  // 140495d10
+extern "C" long long BGSProcedureWanderExecState_ProcessHigh(char* self, char*** actorHandle, long long a3);  // 140495370
+extern "C" long long BGSProcedureWanderExecState_ProcessLow(char* self, char*** a2, long long a3);  // 140495d10
 extern "C" char DAT_1418d2d78[];
 extern "C" char DAT_1418c6910[];
 extern "C" void* BSTSingletonImplicit_QInstance(void);  // 140449860
@@ -125,10 +125,10 @@ struct Guard {
 extern "C" unsigned PathingRequestClosePoint_GetClassType();  // 1404f2420
 extern "C" bool Actor_IsInSittingSleepingState(Actor* self, char force);  // 140679460
 extern "C" void Actor_GetCurrentPathingRequest(Actor* self, void* b);  // 1406a5bc0
-extern "C" char AIProcess_SetActorsAnimation(AIProcess* param_1, Actor* param_2, int param_3, char param_4);  // 1406f5b00
+extern "C" char AIProcess_SetActorsAnimation(AIProcess* self, Actor* pathHandle, int speedParam, char param_4);  // 1406f5b00
 extern "C" unsigned char Actor_SwimsOnly(char* a);  // 140673ac0
-extern "C" char BGSProcedureBase_MountOrDismountHorse(char** a1, char a2);  // 14045c650
-extern "C" bool BGSAIOperationsMeter_CheckAndLogPermissionForPathing(unsigned* a1);  // 140447930
+extern "C" char BGSProcedureBase_MountOrDismountHorse(char** self, char abMount);  // 14045c650
+extern "C" bool BGSAIOperationsMeter_CheckAndLogPermissionForPathing(unsigned* self);  // 140447930
 extern "C" float TES_GetWaterHeight(char* self, void* pos, char* cell);  // 1401a6130
 extern "C" void* GetSharedRandomGenerator();  // 1401ea850
 extern "C" unsigned BSRandom_UnsignedInt(unsigned* rng, unsigned n);  // 140ce44e0

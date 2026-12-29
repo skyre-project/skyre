@@ -7,11 +7,11 @@
 struct TESObjectREFR;
 
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
-extern "C" int TESObjectREFR_GetGoldAmount(TESObjectREFR* p1);  // 14068be50
+extern "C" int TESObjectREFR_GetGoldAmount(TESObjectREFR* self);  // 14068be50
 extern "C" float sub_1406c9f00(void* a);
-extern "C" void PlayerCharacter_GetInventoryEncumbrance(char* a1, float* a2, float* a3);  // 140742970
+extern "C" void PlayerCharacter_GetInventoryEncumbrance(char* self, float* encumbrance, float* maxCarryWeight);  // 140742970
 extern "C" bool IsSurvivalModeEnabled();  // 1409924d0
-extern "C" const char* GetActorValueDiffColor(unsigned int a1);  // 140992510
+extern "C" const char* GetActorValueDiffColor(unsigned int actorValue);  // 140992510
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, void* t, void* p);  // 140cf6890
 extern "C" bool GFxValue_ObjectInterface_SetMember(void* self, void* slot2, const void* key, void* arg, char resolve);  // 140cf8350
 

@@ -32,8 +32,8 @@ extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 14
 extern "C" void BSFixedString_Release(char** str);  // 140eb1100
 extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(int* rec);  // 140ce2900
 extern "C" void BSTArrayBase_dtor_e0ca0(unsigned* a);  // 140ce0ca0
-extern "C" void BSTArray_Add_a2010(unsigned* a1, char* a2);  // 1407a2010
-extern "C" unsigned BSTArray_Add_a20d0(unsigned* a1, void* const* a2);  // 1407a20d0
+extern "C" void BSTArray_Add_a2010(unsigned* array, char* element);  // 1407a2010
+extern "C" unsigned BSTArray_Add_a20d0(unsigned* array, void* const* elem);  // 1407a20d0
 extern "C" void* MovementHandlerAgentSprintActionTrigger_GetAgentType_a5b20(void);  // 1407a5b20
 extern "C" void* MovementHandlerAgentStairsHelper_GetAgentType_a6680(void);  // 1407a6680
 extern "C" void* MovementPlannerAgentDirectControl_GetAgentType_a78d0(void);  // 1407a78d0

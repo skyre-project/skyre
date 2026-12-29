@@ -3,7 +3,7 @@
 #include "types/PlayerCharacter.h"
 #include "types/ActorValueOwner.h"
 struct PlayerCharacter;
-extern "C" PlayerCharacter* PlayerCharacter_dtor_69500(PlayerCharacter* a1, char a2);  // 140769500
+extern "C" PlayerCharacter* PlayerCharacter_dtor_69500(PlayerCharacter* self, char deleteFlags);  // 140769500
 
 // locals: src: GUESS (confidence: high) (named from their use)
 extern "C" PlayerCharacter* sub_140769320(ActorValueOwner* object /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {

@@ -23,7 +23,7 @@ extern "C" int DAT_1420773e8;
 extern "C" float DAT_1420772e0;
 extern "C" char* DAT_143230778;
 extern "C" void Actor_GetLevel(Actor* a);  // 1406797a0
-extern "C" unsigned char DoorLock_CanActorIgnoreDoorLock_679c0(void* a1, Actor* a2, char a3, bool a4);  // 1402679c0
+extern "C" unsigned char DoorLock_CanActorIgnoreDoorLock_679c0(void* self, Actor* actor, char a3, bool a4);  // 1402679c0
 extern "C" unsigned char Actor_HasObjects(Actor* self, TESKey* a, unsigned int b, unsigned int c, unsigned int d, void* e);  // 14068be80
 extern "C" char sub_14068be80_r(char* self, void* a, unsigned b, unsigned c, unsigned d, void* e);
 #pragma comment(linker, "/alternatename:sub_14068be80_r=sub_14068be80")

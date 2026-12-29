@@ -20,8 +20,8 @@ extern "C" char DAT_141af2d38[];
 extern "C" char DAT_141b0fa00[];
 extern "C" char DAT_141b0fa10[];
 extern "C" void sub_141448b90_decl_unused();
-extern "C" unsigned char ReadJsonUInt64(void* p1, void* p2, void* p3, char p4, char p5);  // 141448b90
-extern "C" bool bnet_Json_ReadString_Required(unsigned long long* p1, unsigned long long p2, unsigned long long p3, char p4, char p5);  // 1413ee540: retail sets only al; callers test al
+extern "C" unsigned char ReadJsonUInt64(void* context, void* name, void* out, char optional, char nullable);  // 141448b90
+extern "C" bool bnet_Json_ReadString_Required(unsigned long long* p1, unsigned long long p2, unsigned long long p3, char optional, char nullable);  // 1413ee540: retail sets only al; callers test al
 extern "C" void bnet_JsonNode_ReadStringView(void* a, void* b, unsigned long long* out);  // 1413e71d0
 extern "C" void UnescapeJsonText_bf730(void* a, void* b);  // 1413bf730
 

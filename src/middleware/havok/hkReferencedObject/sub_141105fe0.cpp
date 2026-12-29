@@ -20,6 +20,7 @@ extern "C" void hkOstream_dtor_aeed0(void** self);  // 140aaeed0
 extern "C" void* hkOstream_write_char_const(char* self, const char*);  // 140aaf000
 extern "C" void* DAT_14325a898;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void** sub_141105fe0(Struct_141105fe0_a1* a1, Struct_141105570* a2) {
     typedef void** (*VFn)(void*, char*, void*, unsigned long long, bool, int);
     void** result = hkbBehaviorClient_getCharacterStateById((char*)a1, a2->unk10);
@@ -43,11 +44,11 @@ extern "C" void** sub_141105fe0(Struct_141105fe0_a1* a1, Struct_141105570* a2) {
         }
     } else {
         char v8[32];
-        char v9[520];
-        hkErrStream_ctor((void**)v8, v9, 0x200);
+        char buf[520];
+        hkErrStream_ctor((void**)v8, buf, 0x200);
         hkOstream_write_char_const(v8, "Character does not exist in client.");
         void* logger = hkSingleton_hkError_s_instance;
-        ((hkError*)logger)->message(1, 0x4FDA0115u, v9, "VisualDebugger\\Client\\hkbBehaviorClient.cpp", 0x288);
+        ((hkError*)logger)->message(1, 0x4FDA0115u, buf, "VisualDebugger\\Client\\hkbBehaviorClient.cpp", 0x288);
         hkOstream_dtor_aeed0((void**)v8);
     }
     return result;

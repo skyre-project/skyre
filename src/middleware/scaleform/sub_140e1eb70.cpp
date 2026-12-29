@@ -29,7 +29,7 @@ struct PtrArr {
 }  // namespace
 
 // Removes a pointer from a pointer-array container held at a1+0x48 (or clears a1+0x48 when in single-slot mode).
-extern "C" void sub_140e1eb70(Struct_140e1eb70_a1* self, void* a2) {
+extern "C" void sub_140e1eb70(Struct_140e1eb70_a1* self, void* disposeHandler /* src: GUESS (low) */) {
     if (self->HandlerArrayFlag) {
         PtrArr* unk48 = (PtrArr*)self->pHandler;
         unsigned index = 0;
@@ -38,7 +38,7 @@ extern "C" void sub_140e1eb70(Struct_140e1eb70_a1* self, void* a2) {
             PtrArr* object;
             for (;;) {
                 object = unk48;
-                if (unk48->data[curIndex] == a2) {
+                if (unk48->data[curIndex] == disposeHandler) {
                     uint64_t size = unk48->size;
                     if (size == 1) {
                         if (unk48->flags & ~1ULL) {
@@ -71,7 +71,7 @@ extern "C" void sub_140e1eb70(Struct_140e1eb70_a1* self, void* a2) {
             self->pHandler = v9;
             self->HandlerArrayFlag = 0;
         }
-    } else if (self->pHandler == a2) {
+    } else if (self->pHandler == disposeHandler) {
         self->pHandler = 0;
     }
 }

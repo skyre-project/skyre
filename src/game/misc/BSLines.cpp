@@ -24,7 +24,7 @@ struct Struct_141570b30_dst {
 };
 static_assert(sizeof(Struct_141570b30_dst) == 0x160, "Struct_141570b30_dst layout");
 }
-extern "C" void* BSGeometry_CopyMembers(void* a1, void* a2, NiCloningProcess* a3);
+extern "C" void* BSGeometry_CopyMembers(void* self, void* dst, NiCloningProcess* ctx);
 
 // sub_141570bc0  name: BSLines::BSLines  // src: FO4_PDB (order: between 1415709f0 and 141570c50; same size, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 71, here 71)
 // BSLines ctor: base ctor call, sets vptr, stores shorts at +0x15a/+0x158 and byte 0xC at +0x150.

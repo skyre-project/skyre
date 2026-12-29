@@ -46,7 +46,7 @@ struct TagScope {
 }
 struct Provider;
 extern "C" void* GFxValue_ctor_75550(char* self);  // 140575550
-extern "C" unsigned GFxValue_Release(char* a1);  // 140575960
+extern "C" unsigned GFxValue_Release(char* self);  // 140575960
 extern "C" void GFxValue_ObjectInterface_ObjectAddRef(void* /*unused*/, char* tag, int* obj);  // 140cf6830
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
 extern "C" long long FxValue_AssignAndInvokeCall(void* ctx, int* val, Provider* prov);  // 14117a9d0
@@ -138,7 +138,7 @@ extern "C" bool MenuTopicManager_ResetSelectedResponse(MenuTopicManager* a, unsi
 extern "C" unsigned char sub_1405ee6a0(char* a);
 extern "C" DialogueResponseNode* sub_1405ee800(MenuTopicManager* a);
 extern "C" int MenuTopicManager_GetRecentlyClickedTopicIndex(char* a);  // 1405f0ec0
-extern "C" long long ReleaseGFxValueArray(char* a1, long long a2);  // 140905220
+extern "C" long long ReleaseGFxValueArray(char* entries, long long count);  // 140905220
 extern "C" unsigned long long GFxValueArray_PushBack(char* a1, char* a2);  // 140905790
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
@@ -349,7 +349,7 @@ extern "C" BGSDefaultObjectManager* BGSDefaultObjectManager_ctor(void* self);  /
 extern "C" unsigned int BSAudioUtil_ClampFadeTimeSeconds(float x);  // 140cd4860
 extern "C" unsigned BSAudioUtil_ClampAttenDecibels(float x);  // 140cd48c0
 extern "C" char* InitPointerHolder(void* a, void* b);  // 140cd48e0
-extern "C" void BSSoundCategoryHandle_FadeTo(void* a1, void* a2, unsigned short a3);  // 140cd4a70
+extern "C" void BSSoundCategoryHandle_FadeTo(void* holder, void* a2, unsigned short a3);  // 140cd4a70
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c

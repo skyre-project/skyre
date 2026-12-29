@@ -542,7 +542,7 @@ bool BSModelDB::GetCached(const char* apNameText /* name src: FO4_PDB */, void* 
 // sub_140fc9780 -- if path non-empty: build "meshes\" + path in a 0x104 buffer (sub_140ecdeb0), wrap in a string temp (sub_140ed3e80),
 // forward to sub_140fcb560(DAT_14219dee8+0xd0, tmp, a2, a3, a4).
 // static
-void BSModelDB::AddModel(const char* path, long long arg2 /* src: GUESS (low) */, Struct_140fcb560* arg3 /* src: GUESS (low) */, bool arg4 /* src: GUESS (low) */) {
+void BSModelDB::AddModel(const char* path, long long arg2 /* src: GUESS (low) */, Struct_140fcb560* cachedNode /* src: GUESS (low) */, bool arg4 /* src: GUESS (low) */) {
     SKD_FN(140fc9780);
     char tmp[16];  // src: GUESS (medium) string temp wrapping the built path
     char buf[264];  // src: GUESS (medium) 0x104-byte path buffer
@@ -550,7 +550,7 @@ void BSModelDB::AddModel(const char* path, long long arg2 /* src: GUESS (low) */
     if (path != 0 && *path != 0) {
         r = ((long long (*)(void*, int, const char*, const char*))BSResource_PrepareName)(buf, 0x104, path, str_Meshes);
         BSResource_ID_ctor(tmp, (const void*)r);
-        sub_140fcb560((*(char**)&BSResource_EntryDB_BSModelDB_D_pInstance) + 0xd0, tmp, (void*)arg2, arg3, arg4);
+        sub_140fcb560((*(char**)&BSResource_EntryDB_BSModelDB_D_pInstance) + 0xd0, tmp, (void*)arg2, cachedNode, arg4);
     }
 }
 

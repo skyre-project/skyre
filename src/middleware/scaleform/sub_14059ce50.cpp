@@ -20,12 +20,12 @@ struct Guard {
 };
 }
 
-extern "C" void sub_14059ce50(const char* a1, char a2, int a3, int a4) {
+extern "C" void sub_14059ce50(const char* src /* src: GUESS (medium) */, char a2, int a3, int a4) {
     Rec v;
     v.s = 0;
     v.n = 0;
     Guard g = {&v};
-    BSString_Set_0d710((BSStr*)&v, a1, 0);
+    BSString_Set_0d710((BSStr*)&v, src, 0);
     v.flag = a2;
     v.b = a3;
     v.c = a4;

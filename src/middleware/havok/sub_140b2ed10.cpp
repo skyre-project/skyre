@@ -7,7 +7,7 @@ extern "C" void* DAT_143270908;
 extern "C" long long DAT_141a866c0[];
 extern "C" long long DAT_143270910;
 extern "C" char DAT_141a877f0[];
-extern "C" long long hkVtableClassRegistry_registerList(long long a1, long long* a2, long long a3);  // 140bfe4f0
+extern "C" long long hkVtableClassRegistry_registerList(long long a1, long long* infos, long long classes);  // 140bfe4f0
 
 extern "C" long long sub_140b2ed10() {
     (*(void (**)(void*, void*))(*(char**)hkSingleton_hkDefaultClassNameRegistry_s_instance + 0x48))(hkSingleton_hkDefaultClassNameRegistry_s_instance, DAT_143260f78);

@@ -13,7 +13,7 @@
 
 extern "C" char DAT_14331c458[];  // global 3-float vector
 
-extern "C" long long CombatNavmeshSearch_c57d0(char* ctx, Struct_1411c57d0* a2, const float* a3, float a4, CombatNavmeshSearchLocation* a5, const float* a6, float a7, float* a8, float* a9);
+extern "C" long long CombatNavmeshSearch_c57d0(char* ctx, Struct_1411c57d0* srcLoc, const float* srcDir, float srcLen, CombatNavmeshSearchLocation* dstLoc, const float* dstDir, float dstLen, float* srcMaxLen, float* dstMaxLen);
 
 namespace {
 // retail compares with plain ucomiss + jz/jnz (built with fast float semantics)

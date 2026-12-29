@@ -87,7 +87,7 @@ struct FlagCollector {
 };
 }
 
-extern "C" void* sub_140c8c630(hkpCdBody* a1, hkpCdBody* a2, hkpCollisionInput* a3, hkpCdBodyPairCollector* a4) {
+extern "C" void* sub_140c8c630(hkpCdBody* bodyA /* src: GUESS (medium) */, hkpCdBody* bodyB /* src: GUESS (medium) */, hkpCollisionInput* input /* src: GUESS (medium) */, hkpCdBodyPairCollector* collector /* src: GUESS (medium) */) {
     Struct_140c8c630_v* v = (Struct_140c8c630_v*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140c8c630_cur* cur = (Struct_140c8c630_cur*)v->unk08;
     if ((char*)cur < (char*)v->unk18) {
@@ -100,7 +100,7 @@ extern "C" void* sub_140c8c630(hkpCdBody* a1, hkpCdBody* a2, hkpCollisionInput* 
     FlagCollector g;
     g.done = 0;
     g.vt = hkpFlagCdBodyPairCollector_vftable;
-    hkpGskBaseAgent_staticGetPenetrations(a1, a2, a3, &g);
+    hkpGskBaseAgent_staticGetPenetrations(bodyA, bodyB, input, &g);
     if (g.done) {
         Struct_140c8c630_v2* v2 = (Struct_140c8c630_v2*)TlsGetValue(hkMonitorStream_m_instance);
         Struct_140c8c630_c2* c2 = (Struct_140c8c630_c2*)v2->unk08;
@@ -110,7 +110,7 @@ extern "C" void* sub_140c8c630(hkpCdBody* a1, hkpCdBody* a2, hkpCollisionInput* 
             c2->unk08 = t2;
             v2->unk08 = &c2->unk10;
         }
-        hkpSymmetricAgentLinearCast_staticGetPenetrations_8baa0(a1, a2, a3, a4);
+        hkpSymmetricAgentLinearCast_staticGetPenetrations_8baa0(bodyA, bodyB, input, collector);
     }
     Struct_140c8c630_v3* v3 = (Struct_140c8c630_v3*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140c8c630_c3* c3 = (Struct_140c8c630_c3*)v3->unk08;

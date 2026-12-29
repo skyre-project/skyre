@@ -137,8 +137,8 @@ __forceinline void StoreRef(Q* out, Q* newv) {
 }  // namespace
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" unsigned char sub_1414d9830(Struct_1414a1170* self, long long* a2, s64* scriptName /* src: GUESS (medium) */, void** stateName /* src: GUESS (medium) */, s64* functionName /* src: GUESS (medium) */,
-                                       long long a6, BSScript__UnlinkedTypes__Function__ConvertTypeFunctor* resolver /* src: GUESS (medium) type resolver from a7 [retyped vcall BSScript__UnlinkedTypes__Function__ConvertTypeFunctor: GUESS (confidence: medium), read off the code] */, Struct_1414d9830_v30* previousRecord /* src: GUESS (medium) */, BSScript__ErrorLogger* scriptErrorLogger, Q* outFunction /* src: GUESS (medium) */) {
+extern "C" unsigned char sub_1414d9830(Struct_1414a1170* self, long long* other /* src: GUESS (medium) */, s64* scriptName /* src: GUESS (medium) */, void** stateName /* src: GUESS (medium) */, s64* functionName /* src: GUESS (medium) */,
+                                       long long classMap /* src: GUESS (medium) */, BSScript__UnlinkedTypes__Function__ConvertTypeFunctor* resolver /* src: GUESS (medium) type resolver from a7 [retyped vcall BSScript__UnlinkedTypes__Function__ConvertTypeFunctor: GUESS (confidence: medium), read off the code] */, Struct_1414d9830_v30* previousRecord /* src: GUESS (medium) */, BSScript__ErrorLogger* scriptErrorLogger, Q* outFunction /* src: GUESS (medium) */) {
     char Buffer[0x400];
     char Msg[0x400];
     Q outVal[2];  // src: GUESS (low) out-param of the resolver call
@@ -253,7 +253,7 @@ extern "C" unsigned char sub_1414d9830(Struct_1414a1170* self, long long* a2, s6
                 BSScript_Internal_StackIndexMap_ctor(buffer, &params);
                 s64* functionNameRef = functionName;
                 s64* scriptNameRef = scriptName;
-                BSScript_UnlinkedTypes_InstructionStream_LookupVariables((unsigned long long)&self->scrapHeap, &params, buffer, a6, (long long)scriptErrorLogger, (const char**)scriptName, (const char**)functionName);
+                BSScript_UnlinkedTypes_InstructionStream_LookupVariables((unsigned long long)&self->scrapHeap, &params, buffer, classMap, (long long)scriptErrorLogger, (const char**)scriptName, (const char**)functionName);
                 BSScript_Internal_StackIndexMap_dtor(buffer);
                 // function record (0x80 bytes)
                 unsigned char rec[0x80];  // src: GUESS (medium) function record being built
@@ -263,7 +263,7 @@ extern "C" unsigned char sub_1414d9830(Struct_1414a1170* self, long long* a2, s6
                 BSFixedString_assign_b11e0((char*)&((Struct_1414d9830_rec*)rec)->unk10[0], stateName);
                 *(Q*)((Struct_1414d9830_rec*)rec)->unk18 = outVal[0];
                 BSScript_Internal_VDescTable_Adopt((char*)&((Struct_1414d9830_rec*)rec)->unk18[8], &params);
-                BSFixedString_assign_b11e0((char*)&((Struct_1414d9830_rec*)rec)->unk58[0], a2);
+                BSFixedString_assign_b11e0((char*)&((Struct_1414d9830_rec*)rec)->unk58[0], other);
                 ((Struct_1414d9830_rec*)rec)->unk30 = self->unk11;
                 ((Struct_1414d9830_rec*)rec)->unk34 = self->unk14;
                 ((Struct_1414d9830_rec*)rec)->unk38 = self->unk18;

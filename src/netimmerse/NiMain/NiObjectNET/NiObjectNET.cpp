@@ -183,7 +183,7 @@ extern "C" void BipedAnim_Release(int* old);  // 14021fcf0
 extern "C" void TESObjectLIGH_GenDynamic(void*, void*, void*, bool, bool, bool);  // 140274390
 extern "C" char DAT_143327878[];
 extern "C" unsigned int AddOnNodeAddingVisitor(void* p);  // 14025bf70
-extern "C" unsigned int BSVisit_TraverseScenegraphObjects_5bfe0(NiNode* p1, unsigned int (*cb)(void*));  // 14025bfe0
+extern "C" unsigned int BSVisit_TraverseScenegraphObjects_5bfe0(NiNode* self, unsigned int (*cb)(void*));  // 14025bfe0
 struct IAllocatorFunctor;
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" char DAT_1417e16e8[];

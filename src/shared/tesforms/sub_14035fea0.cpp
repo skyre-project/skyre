@@ -7,7 +7,7 @@
 #include "types/TESObjectREFR.h"
 struct TESObjectREFR;
 extern "C" bool Script_ParseParameters(void* params, const char* data, void* off, TESObjectREFR* a4, TESObjectREFR* a5, void* script, void* ctx, void*);  // 140344ca0
-extern "C" char IsPlayerActionActive_Condition(TESObjectREFR* a1, long long a2, int a3, double* a4);  // 140338880
+extern "C" char IsPlayerActionActive_Condition(TESObjectREFR* a1, long long a2, int a3, double* result);  // 140338880
 
 // Script::ParseParameters wrapper: parses the script arguments and forwards the first parsed value.
 // body: MUDCRAB (unmapped/support/FreeFunction_35fea0.cpp)

@@ -68,7 +68,7 @@ static_assert(sizeof(Struct_140d135f0_v13) == 0x10, "Struct_140d135f0_v13 layout
 
 extern "C" void GASPagedStack_GASValue_32_PopPage(long long* p);  // 140cf69d0
 extern "C" void GASPagedStack_GASValue_32_PushPage(long long* p);  // 140cf6b80
-extern "C" void* GASValue_ctor_0b700(char* p1, char* p2);  // 140d0b700
+extern "C" void* GASValue_ctor_0b700(char* dst, char* src);  // 140d0b700
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" void GASValue_assign(unsigned char* dst, unsigned char* src);  // 140d0be80
 extern "C" void* GASStringHash_GetCaseCheck_127d0(void* a, void* b, char c);  // 140d127d0
@@ -76,6 +76,7 @@ extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
 extern "C" void GASFnCall_dtor(void* p);  // 140cf3380
 extern "C" char DAT_141a23588[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned char sub_140d135f0(Struct_140d135f0_a1* self, GASEnvironment* environment /* src: GUESS (medium) */, long long* prop /* src: GUESS (medium) */, char* newVal /* src: GUESS (medium) */, char* resultVal /* src: GUESS (medium) */) {
     struct Ctx {
         void* vt;
@@ -100,9 +101,9 @@ extern "C" unsigned char sub_140d135f0(Struct_140d135f0_a1* self, GASEnvironment
     v37[0] = 0;
     (*(void (**)(void*, void*, void*, void*))(self->objectInterfaceVtable)->unk20)(&self->objectInterfaceVtable, environment, prop, v37);
     long long* unk58 = (long long*)self->pWatchpoints;
-    char v12 = (unsigned char)(char)environment->StringContext_SWFVersion > 6;
+    char caseSensitive = (unsigned char)(char)environment->StringContext_SWFVersion > 6;
     buffer[0] = 0;
-    Struct_140d135f0_v13* caseCheck = (Struct_140d135f0_v13*)GASStringHash_GetCaseCheck_127d0(unk58, prop, v12);
+    Struct_140d135f0_v13* caseCheck = (Struct_140d135f0_v13*)GASStringHash_GetCaseCheck_127d0(unk58, prop, caseSensitive);
     if (caseCheck && self->pWatchpoints) {
         *(long long*)&environment->Stack += 0x20;
         unsigned long long* stackPtr = (unsigned long long*)&environment->Stack;

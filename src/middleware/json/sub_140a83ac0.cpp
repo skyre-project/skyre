@@ -4,7 +4,7 @@
 #include <stdint.h>
 
 extern "C" long long* std_string_assign_0d1b0(long long* self, const void* src, unsigned long long n);  // 14010d1b0
-extern "C" char Json_OurReader_addError(long long a1, void** a2, __m128i* a3, long long a4);  // 140a7fca0
+extern "C" char Json_OurReader_addError(long long a1, void** a2, __m128i* tok, long long a4);  // 140a7fca0
 extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c
 extern "C" __declspec(dllimport) void _invalid_parameter_noinfo_noreturn();
 extern "C" __m128i xmmword_141B5C0D0;
@@ -35,10 +35,10 @@ struct StdString {
 };
 }  // namespace
 
-extern "C" char sub_140a83ac0(long long a1, __m128i* a2, const char** currentPtr /* src: GUESS (medium) */, const char* textEnd /* src: GUESS (medium) */, unsigned int* unicodeOut /* src: GUESS (medium) */) {
+extern "C" char sub_140a83ac0(long long a1, __m128i* tok /* src: GUESS (medium) */, const char** currentPtr /* src: GUESS (medium) */, const char* textEnd /* src: GUESS (medium) */, unsigned int* unicodeOut /* src: GUESS (medium) */) {
     if (textEnd - *currentPtr < 4) {
         StdString msg("Bad unicode escape sequence in string: four digits expected.", 0x3C);
-        return Json_OurReader_addError(a1, msg.buf, a2, (long long)*currentPtr);
+        return Json_OurReader_addError(a1, msg.buf, tok, (long long)*currentPtr);
     }
     *unicodeOut = 0;
     for (int i = 0; i < 4; ++i) {
@@ -52,7 +52,7 @@ extern "C" char sub_140a83ac0(long long a1, __m128i* a2, const char** currentPtr
             *unicodeOut += c - 'A' + 10;
         } else {
             StdString msg("Bad unicode escape sequence in string: hexadecimal digit expected.", 0x42);
-            return Json_OurReader_addError(a1, msg.buf, a2, (long long)*currentPtr);
+            return Json_OurReader_addError(a1, msg.buf, tok, (long long)*currentPtr);
         }
     }
     return 1;

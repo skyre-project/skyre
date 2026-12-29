@@ -28,7 +28,7 @@ struct Struct_141026e70_outStruct {
 static_assert(sizeof(Struct_141026e70_outStruct) == 0x38, "Struct_141026e70_outStruct layout");
 }
 
-extern "C" int DirectX_DetermineFormat(const void* buf, unsigned int a1, void* a5);  // 141027540
+extern "C" int DirectX_DetermineFormat(const void* buf, unsigned int flags, void* convertTo);  // 141027540
 
 extern "C" int sub_141026e70(unsigned int flags /* src: GUESS (medium) (tested against 0x10) */,
                              void* queryObjA /* src: GUESS (low) (vtbl +0x18 and +0x20 queries) */,

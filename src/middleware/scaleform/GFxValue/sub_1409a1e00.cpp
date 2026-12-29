@@ -71,19 +71,19 @@ static_assert(sizeof(Struct_1409a1e00_eq) == 0x58, "Struct_1409a1e00_eq layout")
 struct VObj;
 
 extern "C" int FormatString_27190(void* a, const char* fmt, ...);  // 140127190
-extern "C" void* BSString_Append_497e0(void* param_1_, const char* param_2);  // 1401497e0
+extern "C" void* BSString_Append_497e0(void* param_1_, const char* src);  // 1401497e0
 extern "C" void* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
-extern "C" void BGSInstancedQuestObjective_GetDisplayText(void* a1, void* a2);  // 140391bf0
+extern "C" void BGSInstancedQuestObjective_GetDisplayText(void* self, void* a2);  // 140391bf0
 extern "C" unsigned char TESQuest_GetActive(char* a);  // 1403d0720
-extern "C" void TESQuest_GetJournalTextForInstance(char* a1, void* a2, unsigned int a3);  // 1403d8cc0
-extern "C" unsigned char PlayerCharacter_GetQuestTargetArray(char* a1, unsigned long long* a2, unsigned long long* a3);  // 14074ae00
-extern "C" void sub_1409a2e20(void* a1, void* a2);
+extern "C" void TESQuest_GetJournalTextForInstance(char* self, void* a2, unsigned int instanceID);  // 1403d8cc0
+extern "C" unsigned char PlayerCharacter_GetQuestTargetArray(char* self, unsigned long long* a2, unsigned long long* a3);  // 14074ae00
+extern "C" void sub_1409a2e20(void* listObj, void* ctx);
 extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 extern "C" bool GFxValue_ObjectInterface_GetMember(void** ctx, VObj* obj, void* x, char* var, bool flag);  // 140cf5a40
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
 extern "C" bool GFxValue_ObjectInterface_PushBack(void** a, char* obj, void* c);  // 140cf6ab0
 extern "C" bool GFxValue_ObjectInterface_SetMember(void** self, char* slot2, void* key, void* arg, char resolve);  // 140cf8350
-extern "C" unsigned char GFxMovieView_CreateString(void* a1, void* a2, char* a3);  // 14116f100
+extern "C" unsigned char GFxMovieView_CreateString(void* view, void* value, char* text);  // 14116f100
 
 extern "C" char DAT_141b58020[];
 extern "C" const char* DAT_1420aef48;

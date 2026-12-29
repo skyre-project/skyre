@@ -4,7 +4,7 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 
-extern "C" __int64 hkpCvxCvxDistByHeuristicSamplingPerformSample(void* a1, void* a2, __m128* a3, __m128* a4, __m128* a5);  // 1411680a0
+extern "C" __int64 hkpCvxCvxDistByHeuristicSamplingPerformSample(void* shapeA, void* shapeB, __m128* bToA, __m128* direction, __m128* best);  // 1411680a0
 
 extern "C" __m128 DAT_14325a850[];
 extern "C" __m128 DAT_141864da0;
@@ -19,7 +19,7 @@ extern "C" float DAT_141b5bdc4;
 
 struct Opaque_141167cd0_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_141167cd0_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" __m128* sub_141167cd0(Opaque_141167cd0_a1* a1, Opaque_141167cd0_a2* a2, __m128* a3, __m128* a4, __m128* a5, __m128* a6) {
+extern "C" __m128* sub_141167cd0(Opaque_141167cd0_a1* shapeA /* src: GUESS (medium) */, Opaque_141167cd0_a2* shapeB /* src: GUESS (medium) */, __m128* bToA /* src: GUESS (medium) */, __m128* a4, __m128* a5, __m128* a6) {
     __m128 dirs[4];
     __m128 state[4];
 
@@ -29,8 +29,8 @@ extern "C" __m128* sub_141167cd0(Opaque_141167cd0_a1* a1, Opaque_141167cd0_a2* a
     intptr_t count = 3;
     do {
         dirs[0] = _mm_xor_ps(*pAxis++, kMask_AllS);
-        hkpCvxCvxDistByHeuristicSamplingPerformSample(a1, a2, a3, &dirs[0], state);
-        hkpCvxCvxDistByHeuristicSamplingPerformSample(a1, a2, a3, &dirs[0], state);
+        hkpCvxCvxDistByHeuristicSamplingPerformSample(shapeA, shapeB, bToA, &dirs[0], state);
+        hkpCvxCvxDistByHeuristicSamplingPerformSample(shapeA, shapeB, bToA, &dirs[0], state);
         --count;
     } while (count);
 
@@ -105,10 +105,10 @@ extern "C" __m128* sub_141167cd0(Opaque_141167cd0_a1* a1, Opaque_141167cd0_a2* a
         dirs[2] = _mm_mul_ps(_mm_add_ps(v, bestDir), invLen2);
         dirs[3] = _mm_mul_ps(_mm_sub_ps(bestDir, v), invLen2);
 
-        hkpCvxCvxDistByHeuristicSamplingPerformSample(a1, a2, a3, &dirs[0], state);
-        hkpCvxCvxDistByHeuristicSamplingPerformSample(a1, a2, a3, &dirs[1], state);
-        hkpCvxCvxDistByHeuristicSamplingPerformSample(a1, a2, a3, &dirs[2], state);
-        hkpCvxCvxDistByHeuristicSamplingPerformSample(a1, a2, a3, &dirs[3], state);
+        hkpCvxCvxDistByHeuristicSamplingPerformSample(shapeA, shapeB, bToA, &dirs[0], state);
+        hkpCvxCvxDistByHeuristicSamplingPerformSample(shapeA, shapeB, bToA, &dirs[1], state);
+        hkpCvxCvxDistByHeuristicSamplingPerformSample(shapeA, shapeB, bToA, &dirs[2], state);
+        hkpCvxCvxDistByHeuristicSamplingPerformSample(shapeA, shapeB, bToA, &dirs[3], state);
 
         step *= half;
     } while (step > threshold);

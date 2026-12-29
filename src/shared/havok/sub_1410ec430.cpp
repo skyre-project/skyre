@@ -8,7 +8,7 @@
 // Opaque_1410ec430_ctx: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1410ec430_ctx;
 
-extern "C" void* hkGeometryUtility_CreateConvexGeometry(void* a1, void* a2, void* a3);  // 141113320
+extern "C" void* hkGeometryUtility_CreateConvexGeometry(void* points, void* geometryOut, void* planes);  // 141113320
 extern "C" char DAT_1420bce08[];
 
 namespace {

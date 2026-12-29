@@ -7,12 +7,12 @@ extern "C" long long bnet_Mods_MapError(int status, int code, void* ctx);  // 14
 extern "C" unsigned char bnet_HttpResponse_HasError(char* a);  // 1413e0e90
 extern "C" void* bnet_DeleteObject_09e30(void* p);  // 141309e30
 
-extern "C" void* sub_141362bf0(void* object /* src: GUESS (low) */, void* out /* src: GUESS (medium) */, Struct_14134a900* a3) {
+extern "C" void* sub_141362bf0(void* object /* src: GUESS (low) */, void* out /* src: GUESS (medium) */, Struct_14134a900* response /* src: GUESS (medium) */) {
     try {
-        bnet_Request_KeepResponse_4ae70(object, a3);
-        long long errorCode = bnet_Mods_MapError(a3->unk0C, a3->unk10,
-                                                 a3->unk1E30);
-        if (bnet_HttpResponse_HasError((char*)a3)) {
+        bnet_Request_KeepResponse_4ae70(object, response);
+        long long errorCode = bnet_Mods_MapError(response->unk0C, response->unk10,
+                                                 response->unk1E30);
+        if (bnet_HttpResponse_HasError((char*)response)) {
             (*(void (**)(void*, void*, long long))(*(char**)object + 0x20))(object, out, errorCode);
         } else {
             void** s = (void**)object;

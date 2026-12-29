@@ -21,7 +21,7 @@ struct NiProperty;
 struct NiStream;
 extern "C" char DAT_1417ff478[];
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" long long NiCloningProcess_AddCloneMapping(void* a1, void* a2, void* a3);  // 140edc750
+extern "C" long long NiCloningProcess_AddCloneMapping(void* self, void* value, void* owner);  // 140edc750
 extern "C" void NiProperty_CopyMembers(void*, void*, void*);  // 140ef2650
 extern "C" void NiProperty_LoadBinary(NiProperty*, NiStream*);  // 140ef2660
 extern "C" void NiProperty_SaveBinary(NiProperty*, NiStream*);  // 140ef2690

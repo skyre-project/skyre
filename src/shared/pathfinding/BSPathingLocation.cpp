@@ -231,14 +231,14 @@ struct Struct_1411b6b80_oldTarget {
 static_assert(sizeof(Struct_1411b6b80_oldTarget) == 0x10, "Struct_1411b6b80_oldTarget layout");
 }
 // BSNavmeshInfo in sub_1411b70d0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
-extern "C" unsigned short BSNavmesh_FindTriangleForLocation(char* a1, char* a2, long long a3, float* a4);  // 1411e3050
+extern "C" unsigned short BSNavmesh_FindTriangleForLocation(char* self, char* a2, long long a3, float* outBestDist);  // 1411e3050
 extern "C" bool BSPathingLocation_ResolveToClosestNavmeshAndTriangle_b75a0(char* loc, void* ctx);  // 1411b75a0
-extern "C" void* BSNavmeshBounds_ctor(void* a1);  // 1411ebd20
-extern "C" bool BSNavmeshInfo_GetBounds(void* a1, void* a2);  // 1411eaad0
-extern "C" bool BSNavmeshBounds_IsPointInBounds(void* a1, void* a2);  // 1411ec320
+extern "C" void* BSNavmeshBounds_ctor(void* self);  // 1411ebd20
+extern "C" bool BSNavmeshInfo_GetBounds(void* self, void* a2);  // 1411eaad0
+extern "C" bool BSNavmeshBounds_IsPointInBounds(void* self, void* a2);  // 1411ec320
 extern "C" void BSNavmeshBounds_dtor(void* self);  // 1411ebd60
-extern "C" void BSNavmeshBounds_DistanceFromPointToBounds(void* a1, float* out, void* a3);  // 1411ec460
-extern "C" bool BSPathingLocation_AreAllMeshesReachable(BSPathingLocation* a1);  // 1411b84b0
+extern "C" void BSNavmeshBounds_DistanceFromPointToBounds(void* self, float* out, void* point);  // 1411ec460
+extern "C" bool BSPathingLocation_AreAllMeshesReachable(BSPathingLocation* self);  // 1411b84b0
 namespace {
 // returns candidate i from the holder at loc+0x18
 char* itemAt(BSPathingLocation* loc /* src: GUESS (high) */, unsigned i /* src: GUESS (high) */) {

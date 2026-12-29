@@ -91,11 +91,11 @@ extern "C" char vtbl_141a23588[];
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" void* GASFnCall_dtor(char* self);  // 140cf3380
 extern "C" void GASPagedStack_GASValue_32_PushPage(long long* p);  // 140cf6b80
-extern "C" char GASMouseCtorFunction_SetCursorType_c1ae0(GFxMovieRoot* self, int a2, int a3);  // 140dc1ae0
+extern "C" char GASMouseCtorFunction_SetCursorType_c1ae0(GFxMovieRoot* self, int mouseIndex, int cursorType);  // 140dc1ae0
 extern "C" long long* GASValue_ToFunction(char* src, long long* dst, void* extra);  // 140d0df40
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" void GASPagedStack_GASValue_32_PopPage(long long* p);  // 140cf69d0
-extern "C" void GASFunctionRefBase_Assign(long long* p1, long long* p2);  // 140d16820
+extern "C" void GASFunctionRefBase_Assign(long long* p1, long long* other);  // 140d16820
 extern "C" long long GASValue_ToObjectInterface(char* v, long long ctx);  // 140d0e5f0
 extern "C" long long GASValue_ToObject(char* node, long long* ctx);  // 140d0e3b0
 

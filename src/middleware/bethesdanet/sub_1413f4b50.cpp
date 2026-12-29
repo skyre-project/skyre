@@ -22,20 +22,20 @@ static_assert(sizeof(Struct_1413f4b50_elem) == 0xA8, "Struct_1413f4b50_elem layo
 extern "C" void* (*DAT_143356368)(size_t);
 extern "C" void (*DAT_143356370)(void*);
 
-extern "C" void std_Destroy_range_64f50(void** a1, void** a2);  // 141264f50
+extern "C" void std_Destroy_range_64f50(void** first, void** last);  // 141264f50
 extern "C" __declspec(noreturn) void std_vector_Xlen_741a0();
-extern "C" void std_Destroy_range_cbdd0(void* a1, unsigned long long* a2, unsigned long long* a3);  // 1412cbdd0
+extern "C" void std_Destroy_range_cbdd0(void* allocator, unsigned long long* first, unsigned long long* last);  // 1412cbdd0
 extern "C" void* std_Uninitialized_move_0xA0(char* begin, char* end, char* dst, void* extra);  // 1413f8200
 extern "C" void sub_1414045d0(char* a, char* b);
 
-extern "C" char* sub_1413f4b50(char** a1, char* a2) {
-    ptrdiff_t idx = (a2 - a1[0]) / 0xA0;
-    ptrdiff_t old_size = (a1[1] - a1[0]) / 0xA0;
+extern "C" char* sub_1413f4b50(char** extra /* src: GUESS (medium) */, char* a2) {
+    ptrdiff_t idx = (a2 - extra[0]) / 0xA0;
+    ptrdiff_t old_size = (extra[1] - extra[0]) / 0xA0;
     if (old_size == 0x199999999999999LL)
         std_vector_Xlen_741a0();
 
     size_t new_size = (size_t)old_size + 1;
-    size_t old_cap = (a1[2] - a1[0]) / 0xA0;
+    size_t old_cap = (extra[2] - extra[0]) / 0xA0;
     size_t new_cap;
     if (old_cap <= 0x199999999999999ULL - (old_cap >> 1)) {
         new_cap = old_cap + (old_cap >> 1);
@@ -61,29 +61,29 @@ extern "C" char* sub_1413f4b50(char** a1, char* a2) {
         _ReadWriteBarrier();
         elem->unk08 = elem->unk00;
 
-        char* old_end = a1[1];
-        char* old_begin = a1[0];
+        char* old_end = extra[1];
+        char* old_begin = extra[0];
         if (a2 == old_end) {
-            std_Uninitialized_move_0xA0(old_begin, old_end, new_vec, a1);
+            std_Uninitialized_move_0xA0(old_begin, old_end, new_vec, extra);
         } else {
-            std_Uninitialized_move_0xA0(old_begin, a2, new_vec, a1);
+            std_Uninitialized_move_0xA0(old_begin, a2, new_vec, extra);
             destroy_start = new_vec;
-            std_Uninitialized_move_0xA0(a2, a1[1], after_elem, a1);
+            std_Uninitialized_move_0xA0(a2, extra[1], after_elem, extra);
         }
     } catch (...) {
-        std_Destroy_range_cbdd0(a1, (unsigned long long*)destroy_start, (unsigned long long*)after_elem);
-        sub_1414045d0((char*)a1, new_vec);
+        std_Destroy_range_cbdd0(extra, (unsigned long long*)destroy_start, (unsigned long long*)after_elem);
+        sub_1414045d0((char*)extra, new_vec);
         throw;
     }
 
-    if (a1[0]) {
-        std_Destroy_range_64f50((void**)a1[0], (void**)a1[1]);
+    if (extra[0]) {
+        std_Destroy_range_64f50((void**)extra[0], (void**)extra[1]);
         if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
-            g_bnet_ModDetails_dtor_ptr(a1[0]);
+            g_bnet_ModDetails_dtor_ptr(extra[0]);
     }
 
-    a1[0] = new_vec;
-    a1[1] = new_vec + new_size * 0xA0;
-    a1[2] = new_vec + cap_bytes;
-    return a1[0] + off_bytes;
+    extra[0] = new_vec;
+    extra[1] = new_vec + new_size * 0xA0;
+    extra[2] = new_vec + cap_bytes;
+    return extra[0] + off_bytes;
 }

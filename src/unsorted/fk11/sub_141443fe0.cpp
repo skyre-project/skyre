@@ -36,7 +36,7 @@ static_assert(sizeof(Struct_141443fe0_vtbl) == 0x38, "Struct_141443fe0_vtbl layo
 extern "C" void FixedString_Append_8baf0(void* self, const void* src, unsigned long long n);  // 14128baf0
 extern "C" long long UnescapeJsonUnicode_Append_49ca0(const char* src, long long len, void* buf, int aw4);  // 141349ca0
 extern "C" long long* bnet_HttpResponse_GetErrorMessage(void* self, void* out);  // 1413e07b0
-extern "C" int crt_memcpy_s_442d0(void* a1, unsigned long long a2, const void* a3, unsigned long long a4);  // 1414442d0
+extern "C" int crt_memcpy_s_442d0(void* to, unsigned long long room, const void* from, unsigned long long size);  // 1414442d0
 
 namespace {
 

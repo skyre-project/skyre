@@ -54,7 +54,7 @@ extern "C" char DAT_1417e16e8[];
 extern "C" char* BSTArrayHeapAllocator_ctor(void* p);  // 140ce0cb0
 extern "C" char* BSTArrayBase_ctor(void* p);  // 140ce0970
 extern "C" char BSTArrayBase_InitialReserve(void* arr, void* alloc, unsigned int cap, unsigned int elem);  // 140ce09f0
-extern "C" BSScript__LinkerProcessor* BSScript_LinkerProcessor_ctor(void* out, SkyrimScript__Logger* a2, void* tbl);  // 1414de350
+extern "C" BSScript__LinkerProcessor* BSScript_LinkerProcessor_ctor(void* out, SkyrimScript__Logger* owner, void* tbl);  // 1414de350
 extern "C" void* sub_1414aafc0(void* p, int flag);
 extern "C" char* sub_1414aa4e0(void* p);
 extern "C" char* sub_1414ac6b0(void* p);

@@ -7,7 +7,7 @@
 #include <stdint.h>
 
 extern "C" void** BSAutoLock_BSSpinLock_ctor(void** guard, volatile unsigned long* lock);  // 140199fa0
-extern "C" unsigned BSTArray_AppendQword(char* a1, unsigned long long* a2);  // 140662060
+extern "C" unsigned BSTArray_AppendQword(char* array, unsigned long long* value);  // 140662060
 extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 
 namespace {

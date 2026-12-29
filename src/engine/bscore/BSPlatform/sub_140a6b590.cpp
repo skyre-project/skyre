@@ -63,8 +63,8 @@ extern "C" void* BSPlatform_ContentId_ContentId_Copy(void* dst, const void* src)
 extern "C" bool BSPlatform_ContentId_IsSet_AndRelease(void* rec);  // 14125b1d0
 extern "C" bool BSPlatform_ContentId_IsEmpty(const void* rec);  // 14125b030
 extern "C" void BSPlatform_ContentId_dtor(void* self);  // 14125ad10
-extern "C" long long sub_141256330(void* a1, void* a2, void* a3);
-extern "C" unsigned int BSPlatform_RebuildRecordArray(void* a1, void* a2);  // 140a6d8d0
+extern "C" long long sub_141256330(void* self, void* id, void* cb);
+extern "C" unsigned int BSPlatform_RebuildRecordArray(void* owner, void* outArr);  // 140a6d8d0
 
 #define CALL(x) do { try { x; } catch (...) { throw; } } while (0)
 

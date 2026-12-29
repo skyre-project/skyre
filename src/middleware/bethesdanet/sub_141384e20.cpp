@@ -55,16 +55,16 @@ __forceinline void logConvertFailure(NarrowStr& s) {
 }
 }
 
-extern "C" void sub_141384e20(Struct_141384e20_a1* a1, long long a2, unsigned long long a3) {
+extern "C" void sub_141384e20(Struct_141384e20_a1* a1, long long text /* src: GUESS (medium) */, unsigned long long length /* src: GUESS (medium) */) {
     ((unsigned long long*)a1)[3] = 0;
     wchar_t* inlineBuf = (wchar_t*)&a1->unk20;
     a1->unk20 = 0;
     ((unsigned long long*)a1)[1] = ((unsigned long long*)a1)[0];
-    if (!a3)
+    if (!length)
         return;
     NarrowStr s;
-    FixedString_Append_18560(&s, a2, a3);
-    unsigned long long n = bnet_Utf8ToWide(0, 0, s.str(), a3);
+    FixedString_Append_18560(&s, text, length);
+    unsigned long long n = bnet_Utf8ToWide(0, 0, s.str(), length);
     if (n == 0xFFFFFFFFFFFFFFFFull) {
         logConvertFailure(s);
         return;
@@ -86,6 +86,6 @@ extern "C" void sub_141384e20(Struct_141384e20_a1* a1, long long a2, unsigned lo
     wchar_t* dst = (wchar_t*)((unsigned long long*)a1)[0];
     if (!((long long)(((unsigned long long*)a1)[2] - ((unsigned long long*)a1)[0]) >> 1))
         dst = inlineBuf;
-    if (bnet_Utf8ToWide(dst, n + 1, src, a3) == 0xFFFFFFFFFFFFFFFFull)
+    if (bnet_Utf8ToWide(dst, n + 1, src, length) == 0xFFFFFFFFFFFFFFFFull)
         logConvertFailure(s);
 }

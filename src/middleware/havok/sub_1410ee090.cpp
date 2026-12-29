@@ -4,13 +4,13 @@
 #include <intrin.h>
 #include "global_names.h"
 
-extern "C" void hkpUnaryAction_ctor(void* a1, void* a2, void* a3);  // 140b500c0
+extern "C" void hkpUnaryAction_ctor(void* self, void* a2, void* flag);  // 140b500c0
 extern "C" char DAT_141a97598[];
 
 struct Opaque_1410ee090_a7;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_1410ee090_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" void* sub_1410ee090(hkOrientHingedBodyAction* self, Opaque_1410ee090_a2* a2, const float* hingeAxis /* src: GUESS (medium) */, const float* hingePoint /* src: GUESS (medium) */, int a5, int a6, Opaque_1410ee090_a7* a7) {
-    hkpUnaryAction_ctor(self, a2, a7);
+extern "C" void* sub_1410ee090(hkOrientHingedBodyAction* self, Opaque_1410ee090_a2* a2, const float* hingeAxis /* src: GUESS (medium) */, const float* hingePoint /* src: GUESS (medium) */, int a5, int a6, Opaque_1410ee090_a7* flag /* src: GUESS (medium) */) {
+    hkpUnaryAction_ctor(self, a2, flag);
     self->unk70 = a5;
     (*(void**)self) = hkOrientHingedBodyAction_vftable;
     self->unk74 = a6;

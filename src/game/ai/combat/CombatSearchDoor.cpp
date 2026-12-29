@@ -7,7 +7,7 @@
 struct TESObjectREFR;
 namespace {
 }
-extern "C" unsigned int* CreateRefHandle(void* param_1, TESObjectREFR* param_2);
+extern "C" unsigned int* CreateRefHandle(void* outHandle, TESObjectREFR* refr);
 extern "C" unsigned int DAT_14219e55c;
 
 // sub_140817f10  name: CombatSearchDoor::CombatSearchDoor  // src: FO4_PDB (order: between 140816e00 and 140817fa0; same size, bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 137, here 137)

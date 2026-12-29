@@ -43,10 +43,10 @@ struct Struct_140da8bf0_v5 {
 static_assert(sizeof(Struct_140da8bf0_v5) == 0x298, "Struct_140da8bf0_v5 layout");
 }
 extern "C" void GASString_ResolveLowercase_Impl(unsigned long long* self);  // 140d0aa20
-extern "C" unsigned long long GASObject_GetMemberRaw(long long param_1, long long* param_2, long long* param_3, void* param_4);  // 140d12990
-extern "C" unsigned char GASPrototypeBase_GetMemberRawConstructor(long long param_1, long long param_2, long long param_3, long long* param_4, void* param_5, char param_6);  // 140d12b80
+extern "C" unsigned long long GASObject_GetMemberRaw(long long objectInterface, long long* strings, long long* name, void* value);  // 140d12990
+extern "C" unsigned char GASPrototypeBase_GetMemberRawConstructor(long long prototypePart, long long self, long long strings, long long* name, void* result, char isBuiltinConstructor);  // 140d12b80
 
-extern "C" unsigned long long sub_140da8bf0(long long a1, GASStringContext* stringContext, GASString* name, GASValue* value) {
+extern "C" unsigned long long sub_140da8bf0(long long objectInterface /* src: GUESS (medium) */, GASStringContext* stringContext, GASString* name, GASValue* value) {
     Struct_140da8bf0_v5* context = (Struct_140da8bf0_v5*)stringContext->pContext;
     GASStringNode* node = name->pNode;
     bool zf;
@@ -62,7 +62,7 @@ extern "C" unsigned long long sub_140da8bf0(long long a1, GASStringContext* stri
     }
     bp = zf;
     if (zf)
-        return GASPrototypeBase_GetMemberRawConstructor(a1 + 0x48, a1 - 0x20, (long long)stringContext, (long long*)name, value, bp);
+        return GASPrototypeBase_GetMemberRawConstructor(objectInterface + 0x48, objectInterface - 0x20, (long long)stringContext, (long long*)name, value, bp);
     context = (Struct_140da8bf0_v5*)stringContext->pContext;
     if ((unsigned char)(char)stringContext->SWFVersion <= 6) {
         if (!node->pLower) {
@@ -74,6 +74,6 @@ extern "C" unsigned long long sub_140da8bf0(long long a1, GASStringContext* stri
         zf = context->unk288 == (unsigned long long)node;
     }
     if (zf)
-        return GASPrototypeBase_GetMemberRawConstructor(a1 + 0x48, a1 - 0x20, (long long)stringContext, (long long*)name, value, bp);
-    return GASObject_GetMemberRaw(a1, (long long*)stringContext, (long long*)name, value);
+        return GASPrototypeBase_GetMemberRawConstructor(objectInterface + 0x48, objectInterface - 0x20, (long long)stringContext, (long long*)name, value, bp);
+    return GASObject_GetMemberRaw(objectInterface, (long long*)stringContext, (long long*)name, value);
 }

@@ -77,7 +77,7 @@ static_assert(sizeof(Struct_140d12240_a2) == 0x10, "Struct_140d12240_a2 layout")
 extern "C" long long GHashSetBase_GHashNode_GASString_GASMember_findIndex(void* self, void* key);  // 140d10dc0
 extern "C" long long GHashSetBase_GHashNode_GASString_GASMember_findIndex_NoCase(void* self, void* keyref);  // 140d10c40
 extern "C" void GASString_ResolveLowercase_Impl(unsigned long long* self);  // 140d0aa20
-extern "C" Struct_140d12190* GHashNode_GASString_GASMember_GHashNode_Copy(Struct_140d12190* a1, void** a2);  // 140d10e80
+extern "C" Struct_140d12190* GHashNode_GASString_GASMember_GHashNode_Copy(Struct_140d12190* self, void** a2);  // 140d10e80
 extern "C" void sub_140d2b1f0(char* a);
 extern "C" void GHashsetNodeEntry_GHashNode_GASString_GASMember_Clear(Struct_140d12190* a1);
 

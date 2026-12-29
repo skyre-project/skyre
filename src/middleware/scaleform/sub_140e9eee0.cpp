@@ -34,7 +34,7 @@ struct Struct_140e9eee0_v6 {
 };
 static_assert(sizeof(Struct_140e9eee0_v6) == 0x30, "Struct_140e9eee0_v6 layout");
 }
-extern "C" void GFxGlyphSlotQueue_computeGlyphArea(void* a1, void* p, int* out);  // 140e9fee0
+extern "C" void GFxGlyphSlotQueue_computeGlyphArea(void* self, void* p, int* out);  // 140e9fee0
 
 extern "C" unsigned int sub_140e9eee0(Struct_140e9eee0_a1* self) {
     Struct_140e9eee0_v1* unk50 = (Struct_140e9eee0_v1*)self->unk50;

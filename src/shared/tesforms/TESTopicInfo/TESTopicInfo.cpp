@@ -61,7 +61,7 @@ extern "C" char* TESCondition_ctor(char* a);  // 1404a67f0
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" void TESTopicInfo_SetSpeaker(TESTopicInfo* self, void* arg2);  // 1403f5a10
-extern "C" void TESTopicInfo_SetWalkAwayTopic(TESTopicInfo* self, void* arg2);  // 1403f5b80
+extern "C" void TESTopicInfo_SetWalkAwayTopic(TESTopicInfo* self, void* value);  // 1403f5b80
 extern "C" __declspec(dllimport) int* _errno(void);
 extern "C" __declspec(dllimport) void _invalid_parameter_noinfo(void);
 struct Node;
@@ -71,11 +71,11 @@ extern "C" void TESForm_LoadForm(char* a, char* b);  // 1401e6900
 extern "C" void TESForm_AddCompileIndex(unsigned* hdr, TESFile* ctx);  // 1401e6d00
 extern "C" void* BGSLocalizedString_ctor(void* self);  // 14020d030
 extern "C" long long BGSLocalizedString_LoadChunk(char** out, TESFile* file);  // 14020d450
-extern "C" char BSTHashMap_ULong64_BSFixedString_Insert(clib::BSTScatterTableBody* a1, unsigned long long* a2, void* const* a3);  // 1403f3f40
-extern "C" unsigned long long sub_1403f4a40(TESTopicInfo* a1);
-extern "C" void TESCondition_Load(void** a1, TESFile* a2);  // 1404a6870
+extern "C" char BSTHashMap_ULong64_BSFixedString_Insert(clib::BSTScatterTableBody* map, unsigned long long* keyRef, void* const* valueSrc);  // 1403f3f40
+extern "C" unsigned long long sub_1403f4a40(TESTopicInfo* self);
+extern "C" void TESCondition_Load(void** self, TESFile* apFile);  // 1404a6870
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" void TESTopic_InsertInfo(void* a1, TESTopicInfo* a2, unsigned a3);  // 1403ee4f0
+extern "C" void TESTopic_InsertInfo(void* self, TESTopicInfo* child, unsigned targetId);  // 1403ee4f0
 extern "C" void BSTScatterTable_Insert_f38c0(char* a1, void* a2, void* a3, void* a4);  // 1403f38c0
 extern "C" void* DAT_1431e0a00;
 extern "C" MemoryManager DAT_14369a810;
@@ -128,9 +128,9 @@ extern "C" void** BSAutoLock_BSSpinLock_ctor(void** guard, volatile unsigned lon
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" TESFile* TESForm_GetFile(TESForm* form, int n);  // 1401e5ae0
 extern "C" unsigned int TESForm_SetInitialized(char* a, char* b);  // 1401e60b0
-extern "C" long long TESResponse_InitItem(int* a1, TESTopicInfo* a2);  // 1403ecb10
-extern "C" void* BSSimpleList_delete_f4560(void* a1, char a2);  // 1403f4560
-extern "C" __int64 TESCondition_InitItem(void** a1, TESForm* a2);  // 1404a6940
+extern "C" long long TESResponse_InitItem(int* self, TESTopicInfo* a2);  // 1403ecb10
+extern "C" void* BSSimpleList_delete_f4560(void* self, char freeSelf);  // 1403f4560
+extern "C" __int64 TESCondition_InitItem(void** self, TESForm* apOwner);  // 1404a6940
 extern "C" void* RTDynamicCast_a97da(void* p, long off, void* from, void* to, int is_ref);  // 1415a97da
 extern "C" char DAT_141b58020[];
 extern "C" unsigned int DAT_14209dee4;

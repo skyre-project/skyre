@@ -5,9 +5,9 @@
 extern "C" char DAT_1418f8870[];
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" ProcessLists__GetActorsFilter* sub_1405d0210(ProcessLists__GetActorsFilter* self, char a2) {
+extern "C" ProcessLists__GetActorsFilter* sub_1405d0210(ProcessLists__GetActorsFilter* self, char flags /* src: GUESS (medium) */) {
     *(char**)self = ProcessLists_GetActorsFilter_vftable;
-    if (a2 & 1)
+    if (flags & 1)
         ((void (*)(void*, int))operator_delete_sized)(self, 8);
     return self;
 }

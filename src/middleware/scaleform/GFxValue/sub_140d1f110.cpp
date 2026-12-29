@@ -46,7 +46,7 @@ struct Obj;
 extern "C" void GASPagedStack_GASValue_32_PopPage(long long* p);  // 140cf69d0
 extern "C" void GASPagedStack_GASValue_32_PushPage(long long* p);  // 140cf6b80
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
-extern "C" void* GASValue_ctor_0b700(char* p1, char* p2);  // 140d0b700
+extern "C" void* GASValue_ctor_0b700(char* dst, char* src);  // 140d0b700
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
 extern "C" long long GASValue_ToObjectInterface(char* v, long long ctx);  // 140d0e5f0
@@ -55,7 +55,7 @@ extern "C" unsigned char GASEnvironment_GetVariable(long long ctx, long long* a,
 extern "C" char DAT_141a293e8[];
 extern "C" char DAT_141a23598[];
 
-extern "C" void sub_140d1f110(GASExecutionContext* self, int a2) {
+extern "C" void sub_140d1f110(GASExecutionContext* self, int action /* src: GUESS (low) */) {
     char buffer[40];
     char v17[32];
     char presult[32];
@@ -78,7 +78,7 @@ extern "C" void sub_140d1f110(GASExecutionContext* self, int a2) {
     if (((Struct_140d1f110_v5*)environment)->unk10 >= ((Struct_140d1f110_v5*)environment)->unk20)
         GASPagedStack_GASValue_32_PushPage((long long*)&((Struct_140d1f110_v5*)environment)->unk10);
     GASValue_ctor_0b700((char*)((Struct_140d1f110_v5*)environment)->unk10, v17);
-    if (a2 == 0x55) {
+    if (action == 0x55) {
         enumeratedObject = GASValue_ToObjectInterface(buffer, (long long)self->environment);
         if (enumeratedObject)
             goto LABEL_12;

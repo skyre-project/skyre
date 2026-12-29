@@ -55,12 +55,12 @@ struct Obj;
 
 extern "C" void* GHashSetBase_Clear(void* a1);  // 140d120c0
 extern "C" float crt_logf(float x);  // 1415a993c
-extern "C" void GHashSetBase_GHashNode_GASString_GASMember_add(void** out, void* a2, void* p, unsigned long long);  // 140d105d0
+extern "C" void GHashSetBase_GHashNode_GASString_GASMember_add(void** out, void* pmemAddr, void* p, unsigned long long);  // 140d105d0
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" void* sub_140d14ee0(Struct_140d12070* self /* src: GUESS (medium) */, long long a2, unsigned long long newSize /* src: GUESS (medium) */) {
+extern "C" void* sub_140d14ee0(Struct_140d12070* self /* src: GUESS (medium) */, long long pmemAddr /* src: GUESS (medium) */, unsigned long long newSize /* src: GUESS (medium) */) {
     if (!newSize)
         return GHashSetBase_Clear(self);
 
@@ -77,7 +77,7 @@ extern "C" void* sub_140d14ee0(Struct_140d12070* self /* src: GUESS (medium) */,
 
     int tag = 0x143;
     GMemoryHeap* mm = GMemory_pGlobalHeap;
-    Struct_140d120c0* object = (Struct_140d120c0*)mm->vtbl->AllocAutoHeap_E(mm, (const void*)a2, 0x30 * remaining + 0x10, &tag);
+    Struct_140d120c0* object = (Struct_140d120c0*)mm->vtbl->AllocAutoHeap_E(mm, (const void*)pmemAddr, 0x30 * remaining + 0x10, &tag);
     long long offset = 0;
     object->unk00 = 0;
     object->unk08 = remaining - 1;
@@ -94,7 +94,7 @@ extern "C" void* sub_140d14ee0(Struct_140d12070* self /* src: GUESS (medium) */,
         do {
             long long unk00 = self->unk00;
             if (((Struct_140d14ee0_unk00*)((char*)self->unk00 + offset))->unk10 != (long long)0xFFFFFFFFFFFFFFFEull) {
-                GHashSetBase_GHashNode_GASString_GASMember_add((void**)&object, (void*)a2, (char*)self->unk00 + offset + 0x18,
+                GHashSetBase_GHashNode_GASString_GASMember_add((void**)&object, (void*)pmemAddr, (char*)self->unk00 + offset + 0x18,
                                                                ((Struct_140d14ee0_x18*)(((Struct_140d14ee0_unk00_b*)((char*)unk00 + offset))->unk18))->unk14);
                 GASValue_dtor((char*)self->unk00 + offset + 0x20);
                 Struct_140d14ee0_v12* v12 = (Struct_140d14ee0_v12*)((Struct_140d14ee0_unk00*)((char*)self->unk00 + offset))->unk18;

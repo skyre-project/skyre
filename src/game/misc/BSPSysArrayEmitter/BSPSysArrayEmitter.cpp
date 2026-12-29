@@ -65,8 +65,8 @@ extern "C" unsigned int DAT_14369a278;
 extern "C" int DAT_14332e1e0;
 extern "C" long long DAT_14332e1d8;
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
-extern "C" volatile signed __int32** NiTArray_NiPointer_NiTMallocInterface_RemoveAt(char* a1, volatile signed __int32** a2, unsigned int a3);  // 140fe1e70
-extern "C" void NiTArray_NiPointer_NiTMallocInterface_Compact(char* a1);  // 140fe1c80
+extern "C" volatile signed __int32** NiTArray_NiPointer_NiTMallocInterface_RemoveAt(char* table, volatile signed __int32** out, unsigned int index);  // 140fe1e70
+extern "C" void NiTArray_NiPointer_NiTMallocInterface_Compact(char* self);  // 140fe1c80
 extern "C" void dtor_1417b2430();
 extern "C" __declspec(thread) int boot_tls2a08;
 namespace {

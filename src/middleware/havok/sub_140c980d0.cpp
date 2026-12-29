@@ -30,12 +30,12 @@ struct Struct_140c980d0_p {
 static_assert(sizeof(Struct_140c980d0_p) == 0x10E, "Struct_140c980d0_p layout");
 }
 // sub_140c980d0: for each of two groups (counts a1[0], a1[1]; 16-bit keys at stride 0x10 starting at
-// +0x2c / +0xec) pick the three largest keys (descending) and write them as packed u16 to a2; the
+// +0x2c / +0xec) pick the three largest keys (descending) and write them as packed u16 to cache; the
 // second group's results are appended after the first group's (indexed by a1[0]). Returns a1[0].
-extern "C" long long sub_140c980d0(int* a1, hkpGskCache* a2) {
+extern "C" long long sub_140c980d0(int* a1, hkpGskCache* cache /* src: GUESS (low) */) {
     Struct_140c980d0_p* p = (Struct_140c980d0_p*)a1;
-    a2->dimA = ((char*)p)[0];
-    a2->dimB = ((char*)p)[4];
+    cache->dimA = ((char*)p)[0];
+    cache->dimB = ((char*)p)[4];
 
     unsigned top = p->unk2C;
     int n = a1[0];
@@ -64,11 +64,11 @@ extern "C" long long sub_140c980d0(int* a1, hkpGskCache* a2) {
                 mid = t;
                 _ReadWriteBarrier();
             }
-            a2->vertices[2] = low;
+            cache->vertices[2] = low;
         }
-        a2->vertices[1] = mid;
+        cache->vertices[1] = mid;
     }
-    a2->vertices[0] = top;
+    cache->vertices[0] = top;
 
     int m = a1[1];
     top = p->unkEC;
@@ -97,10 +97,10 @@ extern "C" long long sub_140c980d0(int* a1, hkpGskCache* a2) {
                 mid = t;
                 _ReadWriteBarrier();
             }
-            ((Struct_140c980d0_a2*)(&((unsigned short*)a2)[a1[0]]))->unk04 = low;
+            ((Struct_140c980d0_a2*)(&((unsigned short*)cache)[a1[0]]))->unk04 = low;
         }
-        ((Struct_140c980d0_a2*)(&((unsigned short*)a2)[a1[0]]))->unk02 = mid;
+        ((Struct_140c980d0_a2*)(&((unsigned short*)cache)[a1[0]]))->unk02 = mid;
     }
-    ((Struct_140c980d0_a2*)(&((unsigned short*)a2)[a1[0]]))->unk00 = top;
+    ((Struct_140c980d0_a2*)(&((unsigned short*)cache)[a1[0]]))->unk00 = top;
     return a1[0];
 }

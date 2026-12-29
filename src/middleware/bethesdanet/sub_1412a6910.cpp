@@ -54,12 +54,12 @@ extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor();  // 140ce0f30
 extern "C" void BSPlatform_BSAsyncRequestMap_Remove_Thunk(char* a, char* b);  // 141257f80
-extern "C" void* BSPlatform_LegalDocument_LegalDocument_Copy(void* a1, void* a2);  // 14125c6d0
+extern "C" void* BSPlatform_LegalDocument_LegalDocument_Copy(void* self, void* a2);  // 14125c6d0
 extern "C" void BSPlatform_LegalDocument_dtor(__int64* a1);  // 1412ac7e0
 extern "C" void BSPlatform_LogOperationResult_Stripped();  // 1412b1ec0
 extern "C" void* BSPlatform_BSAsyncRequestMap_Find(unsigned long long key);  // 1412b2b60
 
-extern "C" int BSPlatform_GetBNetResultFromError(void* a1);  // 1412b4840
+extern "C" int BSPlatform_GetBNetResultFromError(void* key);  // 1412b4840
 extern "C" char* sub_1412b1c20(void* a1);
 extern "C" void* BSPlatform_LegalDocument_LegalDocument_FromBNet(void* dst, void* src);  // 14125c310
 extern "C" void QuickSort_LegalDocuments(void* arr, void* cmp, unsigned int lo, int hi);  // 1412a71b0
@@ -72,32 +72,32 @@ extern "C" char desc_1421811c0[];
 extern "C" char DAT_14369a810[];
 extern "C" int DAT_14369ac98;
 
-extern "C" void sub_1412a6910(char** a1, char* a2, char** a3, void* a4, void* a5) {
+extern "C" void sub_1412a6910(char** a1, char* operationId /* src: GUESS (medium) */, char** answer /* src: GUESS (medium) */, void* key /* src: GUESS (medium) */, void* response /* src: GUESS (medium) */) {
     EhGuard eh;
     (void)eh;
 
-    ((void (*)(char*, void*, void*))BSPlatform_LogOperationResult_Stripped)(a2, a4, a5);
-    void* reqBase = BSPlatform_BSAsyncRequestMap_Find((unsigned long long)a2);
+    ((void (*)(char*, void*, void*))BSPlatform_LogOperationResult_Stripped)(operationId, key, response);
+    void* reqBase = BSPlatform_BSAsyncRequestMap_Find((unsigned long long)operationId);
     if (!reqBase)
         return;
 
     Struct_1412a6910_req* req = (Struct_1412a6910_req*)RTDynamicCast_a97da(reqBase, 0, desc_14217baf8, desc_1421811c0, 0);
     if (!req) {
-        BSPlatform_BSAsyncRequestMap_Remove_Thunk(*a1, a2);
+        BSPlatform_BSAsyncRequestMap_Remove_Thunk(*a1, operationId);
         return;
     }
 
-    int res = BSPlatform_GetBNetResultFromError(a4);
+    int res = BSPlatform_GetBNetResultFromError(key);
 
     BSTArrayLegalDoc arr;
     BSTArrayHeapAllocator_ctor((char*)&arr.data);
     BSTArrayBase_ctor((char*)&arr.size);
 
-    if (a3 && !res) {
-        char* cur = a3[0];
-        if (cur == a3[1])
-            cur = (char*)(a3 + 4);
-        if (cur != sub_1412b1c20(a3)) {
+    if (answer && !res) {
+        char* cur = answer[0];
+        if (cur == answer[1])
+            cur = (char*)(answer + 4);
+        if (cur != sub_1412b1c20(answer)) {
             do {
                 TempLegalDoc tmp;
                 void* srcDoc = BSPlatform_LegalDocument_LegalDocument_FromBNet(&tmp, cur);
@@ -121,7 +121,7 @@ extern "C" void sub_1412a6910(char** a1, char* a2, char** a3, void* a4, void* a5
                 FreeBlockAndNull(&tmp.s1);
 
                 cur += 0x948;
-            } while (cur != sub_1412b1c20(a3));
+            } while (cur != sub_1412b1c20(answer));
         }
 
         char cmp = 0;
@@ -133,7 +133,7 @@ extern "C" void sub_1412a6910(char** a1, char* a2, char** a3, void* a4, void* a5
     unsigned int count = arr.size;
     void* fn = req->unk80;
     if (fn) {
-        char* keyCopy = a2;
+        char* keyCopy = operationId;
         int resCopy = res;
         (*(void (**)(void*, int*, char**, BSTArrayLegalDoc*))(*(char**)fn + 0x10))(fn, &resCopy, &keyCopy, &arr);
         count = arr.size;
@@ -155,5 +155,5 @@ extern "C" void sub_1412a6910(char** a1, char* a2, char** a3, void* a4, void* a5
 
     ((void (*)(void*))BSTArrayBase_dtor_e0ca0)(&arr.size);
     ((void (*)(void*))BSTArrayHeapAllocator_dtor)(&arr.data);
-    BSPlatform_BSAsyncRequestMap_Remove_Thunk(*a1, a2);
+    BSPlatform_BSAsyncRequestMap_Remove_Thunk(*a1, operationId);
 }

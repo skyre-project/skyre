@@ -85,8 +85,8 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memory
 extern "C" void operator_delete_sized(void* p, unsigned long long sz);  // 1415a743c
 extern "C" u64* StringInternMap_GetOrInsert(const char* s);  // 1415c0f90
 extern "C" void SendMarketplaceEvent_c1cc0(unsigned code, void* a2, void* a3, Opaque_1415c1cc0_extraArg* a4);
-extern "C" void UI_DialogYesNo_InitChildWidgets(char* a1, long long a2, long long a3, char* a4, char* a5);  // 1415e8080
-extern "C" void* UI_DialogYesNo_ctor(void* a1);  // 1415e85a0
+extern "C" void UI_DialogYesNo_InitChildWidgets(char* self, long long panelBounds, long long labelText, char* yesHandler, char* noHandler);  // 1415e8080
+extern "C" void* UI_DialogYesNo_ctor(void* self);  // 1415e85a0
 
 extern "C" void EmptyFunction_06cb0();  // 141606cb0
 extern "C" void sub_1415dee10(void*);

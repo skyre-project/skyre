@@ -201,7 +201,7 @@ extern "C" float Actor_GetMoveDirectionRelativeToFacing(char* a);  // 1406af1b0
 extern "C" void ActorState_DoSetMoveMode(char* a, unsigned short b);  // 1406e1490
 extern "C" unsigned short ActorState_DoGetMoveMode(char* a);  // 1406e14f0
 extern "C" bool ActorState_DoGetMoveModeBits(char* a, char* b);  // 1406e1530
-extern "C" bool BSInputManager_IsGamepadConnected(char* a1);  // 140cf9840
+extern "C" bool BSInputManager_IsGamepadConnected(char* self);  // 140cf9840
 extern "C" float DAT_1420b82c8;
 extern "C" void PlayerControls_RegisterHandler(PlayerControls* controls /* src: GUESS (medium) */, PlayerInputHandler* handler /* src: GUESS (medium) */, bool attach /* src: GUESS (low) */);  // 1407af240
 extern "C" SixaxisEvent* SixaxisEvent_ctor(char* lookState /* src: GUESS (low) */);  // 1407b1380

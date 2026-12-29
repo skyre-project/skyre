@@ -10,11 +10,11 @@ struct Struct_1412957d0_a1 {
 };
 static_assert(sizeof(Struct_1412957d0_a1) == 0x10, "Struct_1412957d0_a1 layout");
 }
-extern "C" void* bnet_CallbackParams_ctor_81140(void* p, long long a2);  // 141281140
+extern "C" void* bnet_CallbackParams_ctor_81140(void* p, long long other);  // 141281140
 extern "C" long long MarketplaceStreamRequestCallback(void* p, void* q);  // 141293420
 
-extern "C" long long sub_1412957d0(Struct_1412957d0_a1* self /* src: GUESS (medium) */, long long a2) {
+extern "C" long long sub_1412957d0(Struct_1412957d0_a1* self /* src: GUESS (medium) */, long long other /* src: GUESS (medium) */) {
     char buf[0x450];
-    void* callbackParams = bnet_CallbackParams_ctor_81140(buf, a2);
+    void* callbackParams = bnet_CallbackParams_ctor_81140(buf, other);
     return MarketplaceStreamRequestCallback(&self->unk08, callbackParams);
 }

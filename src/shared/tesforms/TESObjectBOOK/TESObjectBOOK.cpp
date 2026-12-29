@@ -124,7 +124,7 @@ extern "C" unsigned int TESForm_SetInitialized(char* a, char* b);  // 1401e60b0
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(unsigned long long* out, unsigned long long size, unsigned long long align);  // 140cddf40
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(unsigned long long* pp);  // 140cddfd0
 extern "C" void TESDescription_LoadDescriptionData(char* self, TESFile* rec);  // 1401e12f0
-extern "C" void TESForm_LoadData(char* form, TESFile* rec, char* a3, unsigned short a4);  // 1401e37d0
+extern "C" void TESForm_LoadData(char* form, TESFile* rec, char* dst, unsigned short dstMax);  // 1401e37d0
 extern "C" void TESFullName_LoadFullNameChunk(char* self, TESFile* rec);  // 1401e83d0
 extern "C" void TESTexture_LoadTextureChunk(void* self, TESFile* rec);  // 1401f3100
 extern "C" void BGSMessageIcon_LoadMessageIcon(char* a, __int64 aw2);  // 1401d9240
@@ -159,9 +159,9 @@ struct TagScope {
 };
 
 }
-extern "C" void BGSDestructibleObjectForm_ResolveDestructionStages(char* p1, char* p2);  // 1401d2dc0
-extern "C" void TESModelTextureSwap_InitItem(char* p1, char* p2);  // 1401ed110
-extern "C" void BGSPickupPutdownSounds_InitComponent(char* p1, char* p2);  // 1401db770
+extern "C" void BGSDestructibleObjectForm_ResolveDestructionStages(char* self, char* form);  // 1401d2dc0
+extern "C" void TESModelTextureSwap_InitItem(char* self, char* owningFile);  // 1401ed110
+extern "C" void BGSPickupPutdownSounds_InitComponent(char* self, char* form);  // 1401db770
 extern "C" void BGSKeywordForm_InitComponent();  // 1401d89d0
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" TESFile* TESForm_GetFile(TESForm* form, int n);  // 1401e5ae0

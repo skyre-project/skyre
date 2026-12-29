@@ -94,7 +94,7 @@ static_assert(sizeof(Struct_140c3b5c0_tlsMiss) == 0x20, "Struct_140c3b5c0_tlsMis
 extern "C" unsigned int DAT_14325a8e0;
 extern "C" char DAT_1419c09c0[];
 
-extern "C" unsigned char* hkpGsk_castRay(void* a1, void* a2, void* a3, void* a4, void* a5);  // 140c96900
+extern "C" unsigned char* hkpGsk_castRay(void* a1, void* out, void* shapeRayCastInput, void* shapeRayCastOutput, void* a5);  // 140c96900
 
 namespace {
 struct GskWorkBuffer {
@@ -104,11 +104,11 @@ struct GskWorkBuffer {
 };
 }
 
-extern "C" unsigned char* sub_140c3b5c0(hkpConvexVerticesShape* a1, unsigned char* a2, __m128* a3, Struct_140c3b5c0_a4* a4) {
+extern "C" unsigned char* sub_140c3b5c0(hkpConvexVerticesShape* shapeRayCastInput /* src: GUESS (medium) */, unsigned char* a2, __m128* shapeRayCastOutput /* src: GUESS (medium) */, Struct_140c3b5c0_a4* a4) {
     float v43;
-    if (a1->planeEquations.size == 0) {
-        void* v8 = a1->externalObject;
-        void (*v9)(void*, void*) = (void (*)(void*, void*))a1->getFaceNormals;
+    if (shapeRayCastInput->planeEquations.size == 0) {
+        void* v8 = shapeRayCastInput->externalObject;
+        void (*v9)(void*, void*) = (void (*)(void*, void*))shapeRayCastInput->getFaceNormals;
         if (!v8 || !v9) {
             uint64_t* tls = static_cast<uint64_t*>(TlsGetValue(hkMonitorStream_m_instance));
             uint64_t cur = tls[1];
@@ -119,7 +119,7 @@ extern "C" unsigned char* sub_140c3b5c0(hkpConvexVerticesShape* a1, unsigned cha
             }
             GskWorkBuffer work;
             work.field10 = 0;
-            unsigned char res = *hkpGsk_castRay(&work, &v43, a1, a3, a4);
+            unsigned char res = *hkpGsk_castRay(&work, &v43, shapeRayCastInput, shapeRayCastOutput, a4);
             Struct_140c3b5c0_tls2* tls2 = (Struct_140c3b5c0_tls2*)(static_cast<uint64_t*>(TlsGetValue(hkMonitorStream_m_instance)));
             uint64_t cur2 = tls2->unk08;
             if (cur2 < tls2->unk18) {
@@ -130,7 +130,7 @@ extern "C" unsigned char* sub_140c3b5c0(hkpConvexVerticesShape* a1, unsigned cha
             *a2 = res;
             return a2;
         }
-        v9(v8, (char*)&a1->planeEquations);
+        v9(v8, (char*)&shapeRayCastInput->planeEquations);
     }
 
     uint64_t* tls = static_cast<uint64_t*>(TlsGetValue(hkMonitorStream_m_instance));
@@ -142,19 +142,19 @@ extern "C" unsigned char* sub_140c3b5c0(hkpConvexVerticesShape* a1, unsigned cha
     }
 
     __m128 bestPlane = _mm_setzero_ps();
-    int countM1 = a1->planeEquations.size - 1;
+    int countM1 = shapeRayCastInput->planeEquations.size - 1;
     float maxEnter = -1.0f;
     float minExit = a4->unk10;
 
     if (countM1 >= 0) {
         __m128 zero = _mm_setzero_ps();
-        __m128 rayFrom = a3[0];
-        __m128 rayTo = a3[1];
+        __m128 rayFrom = shapeRayCastOutput[0];
+        __m128 rayTo = shapeRayCastOutput[1];
         int64_t idx = countM1;
         int64_t offset = idx << 4;
 
         do {
-            __m128 plane = *reinterpret_cast<__m128*>((char*)a1->planeEquations.data + offset);
+            __m128 plane = *reinterpret_cast<__m128*>((char*)shapeRayCastInput->planeEquations.data + offset);
             __m128 prod1 = _mm_mul_ps(plane, rayFrom);
             __m128 w = _mm_shuffle_ps(plane, plane, 0xFF);
             __m128 sum1a = _mm_add_ss(_mm_shuffle_ps(prod1, prod1, 0x55), prod1);

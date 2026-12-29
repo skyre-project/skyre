@@ -21,8 +21,8 @@ struct Opaque_1405a1460_data;
 extern "C" int sub_1405a4350(MemoryManager* p);
 extern "C" long long sub_1405a42f0(MemoryManager* p, void* a2, void* a3, void* a4, unsigned int a5);
 extern "C" int ValidatePNGSignature(MemoryManager* p);  // 1405a0e20
-extern "C" int ParsePngFile_a51d0(void* p, int a2, int a3);  // 1405a51d0
-extern "C" unsigned char* ImageConvertChannelFormat(void* p, int a2, int a3, unsigned int a4, unsigned int a5);  // 1405a1460
+extern "C" int ParsePngFile_a51d0(void* p, int scan, int req_comp);  // 1405a51d0
+extern "C" unsigned char* ImageConvertChannelFormat(void* p, int img_n, int req_comp, unsigned int a4, unsigned int a5);  // 1405a1460
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" const char* DAT_143211020;

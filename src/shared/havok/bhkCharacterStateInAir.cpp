@@ -19,7 +19,7 @@ struct Struct_1410c7cc0_self {
 };
 static_assert(sizeof(Struct_1410c7cc0_self) == 0x248, "Struct_1410c7cc0_self layout");
 }
-extern "C" char* bhkWorld_GetGravity(bhkSerializable* a1);  // 141049b50
+extern "C" char* bhkWorld_GetGravity(bhkSerializable* self);  // 141049b50
 extern "C" float bhkCharacterController_GetFallDistance(long long* self);  // 141064a70
 extern "C" void bhkCharacterController_SwitchState(char* a);  // 141065f00
 extern "C" float bhkCharacterController_UpdateFalling(char* a);  // 141065f30

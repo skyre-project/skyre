@@ -62,7 +62,7 @@ static_assert(sizeof(Struct_1413b6c10_rbx) == 0x2C8, "Struct_1413b6c10_rbx layou
 }
 extern "C" void FixedString_Append_8baf0(char* self, const void* src, unsigned long long n);  // 14128baf0
 extern "C" void bnet_JobQueueSet_Push_dd9e0(char** self, long long* rec);  // 1412dd9e0
-extern "C" long long* bnet_std_Functional_assign_b67b0(long long* a1, long long* a2);  // 1413b67b0
+extern "C" long long* bnet_std_Functional_assign_b67b0(long long* target, long long* source);  // 1413b67b0
 
 namespace {
 struct Rel {

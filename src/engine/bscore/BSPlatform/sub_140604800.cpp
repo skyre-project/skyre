@@ -23,7 +23,7 @@ struct Allocator;
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
 extern "C" void* std_Func_impl_no_alloc_ctor_04d10(char* self, char* src);  // 140604d10
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" long long sub_141256330(char* a1, void* a2, void* a3);  // asks the shop: which download, whom to call; -1 if it fails
+extern "C" long long sub_141256330(char* self, void* id, void* cb);  // asks the shop: which download, whom to call; -1 if it fails
 extern "C" void* BSPlatform_ContentId_ctor_5ac80(void* self);  // 14125ac80
 extern "C" void BSPlatform_ContentId_dtor(char* self);  // 14125ad10
 extern "C" bool BSPlatform_ContentId_IsEmpty(void* self);  // 14125b030

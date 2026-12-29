@@ -133,9 +133,9 @@ static_assert(sizeof(Struct_140d2fdc0_t) == 0x10, "Struct_140d2fdc0_t layout");
 }
 struct Obj;
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
-extern "C" void* GHashSetBase_GHashNode_GASString_unsigned_char_setRawCapacity(void** a1, long long a2, unsigned long long a3);  // 140d3a120
+extern "C" void* GHashSetBase_GHashNode_GASString_unsigned_char_setRawCapacity(void** a1, long long heap, unsigned long long a3);  // 140d3a120
 
-extern "C" long long* sub_140d2fdc0(void** a1, long long a2, Struct_140d2fdc0_a3* a3, unsigned long long a4) {
+extern "C" long long* sub_140d2fdc0(void** table /* src: GUESS (low) */, long long heap /* src: GUESS (medium) */, Struct_140d2fdc0_a3* a3, unsigned long long hash /* src: GUESS (low) */) {
     Struct_140d2fdc0_t* t;
     unsigned long long n;
     Struct_140d2fdc0_base* base;
@@ -152,7 +152,7 @@ extern "C" long long* sub_140d2fdc0(void** a1, long long a2, Struct_140d2fdc0_a3
     Struct_140d2fdc0_ob* ob;
     Struct_140d2fdc0_v21* v21;
 
-    t = (Struct_140d2fdc0_t*)*a1;
+    t = (Struct_140d2fdc0_t*)*table;
     if (t) {
         mask = t->unk08;
         if (5ULL * t->unk00 <= 4ULL * mask + 4ULL)
@@ -161,11 +161,11 @@ extern "C" long long* sub_140d2fdc0(void** a1, long long a2, Struct_140d2fdc0_a3
     } else {
         n = 8;
     }
-    GHashSetBase_GHashNode_GASString_unsigned_char_setRawCapacity(a1, a2, n);
+    GHashSetBase_GHashNode_GASString_unsigned_char_setRawCapacity(table, heap, n);
 L6:
-    idx = ((Struct_140d2fdc0_a1*)(*a1))->unk08 & a4;
-    ++*(unsigned long long*)*a1;
-    base = (Struct_140d2fdc0_base*)*a1;
+    idx = ((Struct_140d2fdc0_a1*)(*table))->unk08 & hash;
+    ++*(unsigned long long*)*table;
+    base = (Struct_140d2fdc0_base*)*table;
     cur = ((Struct_140d2fdc0_base_el*)base)[idx].unk10;
     slot = (Struct_140d2fdc0_slot*)((Struct_140d2fdc0_base_el*)base)[idx].unk00;
     if (cur == -2) {

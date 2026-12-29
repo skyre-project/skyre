@@ -6,7 +6,7 @@
 #include "skd_ints.h"
 struct TESFaction;
 
-extern "C" void* TESFaction_dtor_b6190(TESFaction* a1, unsigned int a2);  // 1403b6190
+extern "C" void* TESFaction_dtor_b6190(TESFaction* self, unsigned int flags);  // 1403b6190
 
 extern "C" TESFaction* sub_1403b6180(TESReactionForm* subobject /* src: GUESS (high) */, u64 deleteFlags /* src: GUESS (high) */) {
     return (TESFaction*)TESFaction_dtor_b6190(SKD_DERIVED(TESFaction, subobject), deleteFlags);

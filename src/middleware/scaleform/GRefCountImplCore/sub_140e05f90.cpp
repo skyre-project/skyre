@@ -35,10 +35,10 @@ static_assert(sizeof(Struct_140e05f90_p) == 0x20, "Struct_140e05f90_p layout");
 struct RefObj;
 
 extern "C" void RefCountImpl_Release(RefObj* p);  // 140cf3250
-extern "C" long long GFxMatrix2D_SetIdentity(unsigned long long* a1);  // 140d03aa0
+extern "C" long long GFxMatrix2D_SetIdentity(unsigned long long* matrix);  // 140d03aa0
 extern "C" void GFxResource_Release_07fb0(void** self);  // 140d07fb0
 extern "C" unsigned short GFxLoadProcess_ReadU16(char* self);  // 140d4faa0
-extern "C" long long Scaleform_GFx_LoadProcess_ReadRgbaTag(char* a1, char* a2, int a3);  // 140df97a0
+extern "C" long long Scaleform_GFx_LoadProcess_ReadRgbaTag(char* self, char* a2, int a3);  // 140df97a0
 extern "C" long long GFxFillStyle_Read(unsigned char* a1, Struct_140e05a40* a2, int a3, long long a4);
 
 namespace {

@@ -205,13 +205,13 @@ struct Ent {
 }
 extern "C" void TESForm_LoadForm(char* a, char* b);  // 1401e6900
 extern "C" void BGSKeywordForm_InitComponent();  // 1401d89d0
-extern "C" void BGSDestructibleObjectForm_ResolveDestructionStages(char* p1, char* p2);  // 1401d2dc0
-extern "C" void TESModelTextureSwap_InitItem(char* p1, char* p2);  // 1401ed110
+extern "C" void BGSDestructibleObjectForm_ResolveDestructionStages(char* self, char* form);  // 1401d2dc0
+extern "C" void TESModelTextureSwap_InitItem(char* self, char* owningFile);  // 1401ed110
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" TESFile* TESForm_GetFile(char* form, int n);  // 1401e5ae0
 extern "C" void TESForm_AddCompileIndex(unsigned* hdr, TESFile* ctx);  // 1401e6d00
 extern "C" void* BGSAudio_GetSoundDescriptor_59a10(unsigned key);  // 140559a10
-extern "C" void* RTDynamicCast_a97da(void* obj, long a2, void* from, void* to, int a5);  // 1415a97da
+extern "C" void* RTDynamicCast_a97da(void* obj, long vfDelta, void* from, void* to, int isReference);  // 1415a97da
 extern "C" long long BSTHashMap_u32_u64_insert_or_assign_7a850(void* tbl, int* key, long long* val, int* out);  // 14027a850
 extern "C" bool BSTScatterTable_Remove_7b300(void* tbl, int* key, long long* val);  // 14027b300
 extern "C" void* DAT_14207af18;
@@ -253,7 +253,7 @@ extern "C" int FormatString_27190(void* a, const char* fmt, ...);  // 140127190
 extern "C" unsigned* ExtraDataList_GetAshPileRef(void* list, unsigned* out);  // 1401672a0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
 extern "C" char* SkipIDTagPrefix(char** p);  // 14020d100
-extern "C" unsigned int TESObjectREFR_GetInventoryItemCount(char* a1, char a2, unsigned char a3);  // 1402e8520
+extern "C" unsigned int TESObjectREFR_GetInventoryItemCount(char* self, char a2, unsigned char a3);  // 1402e8520
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0
 extern "C" const char* DAT_1420ad298;
 extern "C" const char* DAT_1420ada48;
@@ -268,7 +268,7 @@ struct FixedStr {
 }
 extern "C" void BGSSaveGameBuffer_SaveString(char* buf, const char* s, unsigned flags);  // 140639b90
 extern "C" char* BGSLoadGameBuffer_LoadStringA_37b30(char* self, char* out);  // 140637b30
-extern "C" __int64 UpdateTaggedString(char* self, char* p2);  // 14020d150
+extern "C" __int64 UpdateTaggedString(char* self, char* str);  // 14020d150
 namespace {
 struct TagScope {
     unsigned* p;

@@ -33,12 +33,12 @@ struct ShGuard {
 };
 }
 
-extern "C" bool sub_141308e30(Struct_141308e30_a1* a1) {
-    char* v2 = (char*)&a1->unk18;
+extern "C" bool sub_141308e30(Struct_141308e30_a1* session /* src: GUESS (medium) */) {
+    char* v2 = (char*)&session->unk18;
     if (v2)
         ((void (*)(void*))bnet_SharedMutex_lock_shared)(v2);
     ShGuard g{v2};
-    Struct_141308e30_ptr* ptr = (Struct_141308e30_ptr*)a1->unk20;
+    Struct_141308e30_ptr* ptr = (Struct_141308e30_ptr*)session->unk20;
     bool r;
     if (ptr)
         r = ptr->unk18 != 0;

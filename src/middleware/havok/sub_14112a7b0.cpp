@@ -13,7 +13,7 @@ struct Elem20 {
 };
 }
 
-extern "C" void sub_14112a7b0(Elem20* arr, int left, int right, bool a4) {
+extern "C" void sub_14112a7b0(Elem20* arr, int left, int right, bool order /* src: GUESS (low) */) {
     s64 i64 = left;
     while (true) {
         int j = right;
@@ -44,7 +44,7 @@ extern "C" void sub_14112a7b0(Elem20* arr, int left, int right, bool a4) {
         } while (i64 <= j64);
 
         if (left < j)
-            sub_14112a7b0(arr, left, j, a4);
+            sub_14112a7b0(arr, left, j, order);
         if (i >= right)
             break;
         left = i;

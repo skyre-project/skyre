@@ -19,7 +19,7 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" __declspec(dllimport) int tolower(int c);
 extern "C" int BSCRC32_GenerateCRC_e2240(void* out, const char* s, int mode);  // 140ce2240
 extern "C" bool BSScaleformImageLoader_FindTexture(void* table, const void* key, void* outVal);  // 141173b50
-extern "C" void* GImageInfo_ctor(void* a1, void* a2, int a3, int a4);  // 140e6c1a0
+extern "C" void* GImageInfo_ctor(void* self, void* ptexture, int targetWidth, int targetHeight);  // 140e6c1a0
 namespace {
 
 struct TagScope {

@@ -8,7 +8,7 @@
 struct FormIdNumericIndex;
 extern "C" BGSSaveLoadGame* DAT_143223e18;  // class: BGSSaveLoadGame (te: EVID1: alloc 0x348 + ctor 0x140615280 stored here; COMMONLIB BGSSaveLoadGame::GetSingleton, sizeof 0x348)
 extern "C" int BGSSaveLoadFormIDMap_AddFormID(FormIdNumericIndex* mgr, int);  // 140614cf0
-extern "C" unsigned int BGSNumericIDIndex_LookupFormIDMapping(void* a1, unsigned int a2);  // 140614dc0
+extern "C" unsigned int BGSNumericIDIndex_LookupFormIDMapping(void* self, unsigned int formId);  // 140614dc0
 
 // sub_140632d10  name: BGSNumericIDIndex::SetNumericID  // src: COMMONLIB (CommonLibSSE-po3)
 // sub_140632d10 -- write a 24-bit id (big-endian bytes) into d[0..2]: use v with a mod-index flag (0x40/0x80 in

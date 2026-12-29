@@ -31,7 +31,7 @@ struct StrGuard {
 };
 }
 
-extern "C" long long sub_1405f76e0(Struct_1405f76e0_a1* a1 /* src: GUESS (low) */, unsigned a2 /* src: GUESS (low) */, Opaque_1405f76e0_a3* keyName /* src: GUESS (low) */, BSStr* outStr /* src: GUESS (medium) */) {
+extern "C" long long sub_1405f76e0(Struct_1405f76e0_a1* head /* src: GUESS (low) */, unsigned key /* src: GUESS (low) */, Opaque_1405f76e0_a3* keyName /* src: GUESS (low) */, BSStr* outStr /* src: GUESS (medium) */) {
     // One 0x18 stack object: a result buffer (+0x0) and a string guard (+0x8); sub_1405fd110 fills both.
     struct {
         unsigned char resultBuf[8];
@@ -39,13 +39,13 @@ extern "C" long long sub_1405f76e0(Struct_1405f76e0_a1* a1 /* src: GUESS (low) *
     } scratch;  // src: GUESS (medium)
     unsigned char(&resultBuf)[8] = scratch.resultBuf;  // src: GUESS (medium)
     StrGuard& guard = scratch.guard;  // src: GUESS (medium)
-    CRITICAL_SECTION* lock = (CRITICAL_SECTION*)&a1->unk10;  // src: GUESS (medium)
+    CRITICAL_SECTION* lock = (CRITICAL_SECTION*)&head->unk10;  // src: GUESS (medium)
     EnterCriticalSection(lock);
-    unsigned char found = BNETRequestList_CancelRequest(a2, (const char*)keyName, a1, &scratch, &a1->unk08);  // src: GUESS (medium)
+    unsigned char found = BNETRequestList_CancelRequest(key, (const char*)keyName, head, &scratch, &head->unk08);  // src: GUESS (medium)
     if (lock)
         LeaveCriticalSection(lock);
     if (found) {
-        --a1->unk38;
+        --head->unk38;
         const char* text = str_Empty_19;  // src: GUESS (medium)
         if (guard.p)
             text = (char*)guard.p;

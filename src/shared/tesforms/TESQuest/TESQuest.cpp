@@ -535,15 +535,15 @@ extern "C" char DAT_1421a4278[];
 extern "C" char DAT_1421a4280[];
 extern "C" char DAT_1421a4270[];
 extern "C" char DAT_1421a426c[];
-extern "C" void TESCondition_ClearAllConditionItems(void** a1);  // 1404a6d90
+extern "C" void TESCondition_ClearAllConditionItems(void** self);  // 1404a6d90
 extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned long long key);  // 140ce2570
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
 extern "C" void BSReadWriteLock_LockForWrite(volatile unsigned long* lock);  // 140ce32d0
 extern "C" void BSReadWriteLock_UnlockForWrite(char* lock);  // 140ce3520
 extern "C" unsigned char sub_1403df9f0(char* a);
-extern "C" void* TESQuestStage_dtor(char* a1);  // 1403e1560
+extern "C" void* TESQuestStage_dtor(char* self);  // 1403e1560
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
-extern "C" void ClearLinkedList_e0760(void* a1, Opaque_1403e0760_callback* a2, Opaque_1403e0760_context* a3);
+extern "C" void ClearLinkedList_e0760(void* head, Opaque_1403e0760_callback* callback, Opaque_1403e0760_context* context);
 extern "C" unsigned char sub_1403df9d0(char* a);
 extern "C" void Obj_dtor(void* self);  // 14039aee0
 extern "C" void ClearIntrusiveList_e06b0(void* list, void* del, Opaque_1403e06b0_arg* arg);
@@ -557,21 +557,21 @@ extern "C" char vtbl_1417e1408[];
 extern "C" void TESForm_LoadForm(char* a, char* b);  // 1401e6900
 extern "C" unsigned int TESForm_SetInitialized(char* a, char* b);  // 1401e60b0
 extern "C" bool TESFile_ReadData(char* s, void* dst, unsigned n);  // 1401cdd10
-extern "C" void* BGSRefAlias_ctor_9ef90(void* a1, TESQuest* a2, int a3);  // 14039ef90
+extern "C" void* BGSRefAlias_ctor_9ef90(void* self, TESQuest* a2, int a3);  // 14039ef90
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
 extern "C" char* sub_1403e1540(char* a);
-extern "C" void TESQuestStage_Load(char* a1, TESFile* a2);  // 1403e1640
-extern "C" bool TESQuestStageItem_Load(char* a1, TESFile* a2);  // 1403e1b10
-extern "C" char* BGSLocAlias_ctor_92280(char* a1, TESQuest* a2, int a3);  // 140392280
+extern "C" void TESQuestStage_Load(char* self, TESFile* a2);  // 1403e1640
+extern "C" bool TESQuestStageItem_Load(char* self, TESFile* stream);  // 1403e1b10
+extern "C" char* BGSLocAlias_ctor_92280(char* self, TESQuest* owner, int a3);  // 140392280
 extern "C" void TESQuestStageItem_LoadLogEntry(char* a, char* b);  // 1403e1bc0
 extern "C" void TESFullName_LoadFullNameChunk(char* self, TESFile* rec);  // 1401e83d0
-extern "C" void* BGSQuestObjective_ctor(BGSQuestObjective* a1);  // 14039ae80
+extern "C" void* BGSQuestObjective_ctor(BGSQuestObjective* self);  // 14039ae80
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(unsigned long long* out, unsigned long long size, unsigned long long align);  // 140cddf40
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(unsigned long long* pp);  // 140cddfd0
-extern "C" char* sub_1403e2a00(char* a1);
-extern "C" void TESQuestTarget_Load(char* a1, TESFile* a2);  // 1403e2a80
-extern "C" void BGSQuestObjective_AddTarget(char* a1, void* a2);  // 14039b240
-extern "C" char* TESQuestStageItem_ctor(char* a1);  // 1403e1aa0
+extern "C" char* sub_1403e2a00(char* self);
+extern "C" void TESQuestTarget_Load(char* self, TESFile* apFile);  // 1403e2a80
+extern "C" void BGSQuestObjective_AddTarget(char* self, void* item);  // 14039b240
+extern "C" char* TESQuestStageItem_ctor(char* self);  // 1403e1aa0
 extern "C" void sub_1403df0e0(char* arr, void* item, long long a, long long b);
 namespace {
 struct TagScope {
@@ -648,10 +648,10 @@ extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" TESFile* TESForm_GetFile(TESForm* form, int n);  // 1401e5ae0
 extern "C" void TESForm_AddCompileIndex(unsigned* hdr, TESFile* ctx);  // 1401e6d00
 extern "C" void* BGSStoryEventManager_func();  // 14036dc90
-extern "C" void BGSQuestObjective_InitItem(char* a1, TESQuest* a2);  // 14039b0c0
+extern "C" void BGSQuestObjective_InitItem(char* self, TESQuest* apUser);  // 14039b0c0
 extern "C" unsigned int BGSBaseAlias_QForceToAlias(BGSBaseAlias* self);  // 1403dffb0
-extern "C" void TESQuest_LinkItemReferences(char* a1, TESQuest* a2);  // 1403e16c0
-extern "C" __int64 TESCondition_InitItem(void** a1, TESForm* a2);  // 1404a6940
+extern "C" void TESQuest_LinkItemReferences(char* owner, TESQuest* ctx);  // 1403e16c0
+extern "C" __int64 TESCondition_InitItem(void** self, TESForm* apOwner);  // 1404a6940
 extern "C" char TESCondition_Compare(void** a, void** b);  // 1404a6ba0
 extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0
 extern "C" char* sub_140530f50(char* a, char* b);
@@ -678,7 +678,7 @@ extern "C" void QueuedPromoteReferencesTask_QueueMe(QueuedPromoteReferencesTask*
 extern "C" void TESForm_Revert(void* a1, void* a2);  // 1401e5850
 extern "C" void EmptyFunction_97b70(void* a1, void* a2);  // 140297b70
 extern "C" void EmptyFunction_14a40(void* a1, void* a2);  // 140314a40
-extern "C" void BSTaskManager_CancelTask(long long param_1, long long* param_2, unsigned long long p3, unsigned long long p4);  // 140fc2e10
+extern "C" void BSTaskManager_CancelTask(long long self, long long* task, unsigned long long p3, unsigned long long p4);  // 140fc2e10
 extern "C" long long DAT_14331f570;
 namespace {
 struct WriteLockGuard {
@@ -711,7 +711,7 @@ __forceinline bool test_bit(unsigned int v, unsigned int shift) {
     return ((unsigned char)(v >> shift) & 1) != 0;
 }
 }
-extern "C" void* BGSDynamicPersistenceManager_RefPromoteAutoLock_ctor(void* p1);  // 1402057e0
+extern "C" void* BGSDynamicPersistenceManager_RefPromoteAutoLock_ctor(void* lockHolder);  // 1402057e0
 extern "C" unsigned long BGSDynamicPersistenceManager_RefPromoteAutoLock_dtor();  // 140205810
 extern "C" BGSDynamicPersistenceManager* DAT_14219e5b8;
 namespace {
@@ -776,19 +776,19 @@ extern "C" void ScrapHeapAllocator_Dtor(void* pool);  // 140ce3f60
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" unsigned* TESObjectREFR_GetHandle_f60c0(char* src, unsigned* out);  // 1402f60c0
 extern "C" bool BSTScatterTable_u32_u32_insert_or_assign(char* t, unsigned* key, unsigned* value, char* extra);  // 140297930
-extern "C" void BSPointerHandleManagerInterface_Destroy(unsigned* a1);  // 1403df5c0
-extern "C" BGSLocation* ExtraDataList_GetLocation(void* p1);  // 14016a1f0
-extern "C" Iter* BSTScatterTable_EraseAndAdvanceIterator(char* a1, void* a2, Iter* a3);  // 1403e0810
-extern "C" void ExtraDataList_SetLinkedRef(void* self, long long param_2, long long param_3);  // 1401675c0
+extern "C" void BSPointerHandleManagerInterface_Destroy(unsigned* handle);  // 1403df5c0
+extern "C" BGSLocation* ExtraDataList_GetLocation(void* self);  // 14016a1f0
+extern "C" Iter* BSTScatterTable_EraseAndAdvanceIterator(char* table, void* out, Iter* range);  // 1403e0810
+extern "C" void ExtraDataList_SetLinkedRef(void* self, long long value, long long key);  // 1401675c0
 extern "C" unsigned* TESDataHandler_CreateReferenceAtLocation(unsigned long long a1, void* a2, unsigned long long a3, char* a4, char* a5, char* a6,
                                                               void* a7, long long a8, long long a9, long long a10, char a11, char a12);
 extern "C" void ExtraDataList_SetLevCreaModifier(char* self, int v);  // 1401693e0
-extern "C" char Actor_RecalcLeveledActor(Actor* a1, unsigned a2);  // 140678a50
+extern "C" char Actor_RecalcLeveledActor(Actor* self, unsigned a2);  // 140678a50
 extern "C" unsigned char TES_IsCellLoaded(char* p, TESObjectCELL* obj, unsigned char flag);  // 1401a2200
 extern "C" int TES_GetCellPriority(char* a, char* b, float* c);  // 1401a3b50
-extern "C" void ModelLoader_QueueReference(long long param_1, TESObjectREFR* param_2, unsigned param_3, char param_4);  // 140195c90
-extern "C" long long TESObjectREFR_AddReferenceItem(TESObjectREFR* a1, unsigned* a2, int a3, unsigned char a4, char a5);  // 1402e7b60
-extern "C" void TESObjectREFR_MarkAsPickedUp(char* a1);  // 1402f38a0
+extern "C" void ModelLoader_QueueReference(long long self, TESObjectREFR* ref, unsigned lodLevel, char param_4);  // 140195c90
+extern "C" long long TESObjectREFR_AddReferenceItem(TESObjectREFR* self, unsigned* a2, int a3, unsigned char a4, char a5);  // 1402e7b60
+extern "C" void TESObjectREFR_MarkAsPickedUp(char* self);  // 1402f38a0
 namespace {
 // Retail chunk deque living on the stack: pool handle, then the list/cursor fields.
 struct Q {
@@ -940,9 +940,9 @@ namespace {
 struct ScrapArray_1403da3d0;
 }
 extern "C" bool TESFile_IsCompiledFile(char* a);  // 1401cc700
-extern "C" void sub_1403da250(TESQuest* a1, void* a2);
-extern "C" void QuickSortFormsByFormID(void* a1, void* a2, unsigned a3, unsigned a4);  // 1403db5b0
-extern "C" void TESTopic_RefreshFromSourceFiles(char* a1, TESFile* a2);  // 1403edf40
+extern "C" void sub_1403da250(TESQuest* self, void* a2);
+extern "C" void QuickSortFormsByFormID(void* a1, void* a2, unsigned lo, unsigned hi);  // 1403db5b0
+extern "C" void TESTopic_RefreshFromSourceFiles(char* self, TESFile* a2);  // 1403edf40
 namespace {
 struct ScrapArray_1403da3d0 {
     void* allocator;

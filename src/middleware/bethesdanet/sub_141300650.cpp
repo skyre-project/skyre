@@ -18,12 +18,12 @@ extern "C" void* bnet_FixedString_Append_00740(char* self, void* arg);  // 14130
 extern "C" char DAT_141b588fc[];
 extern "C" char DAT_141ae7030[];
 
-extern "C" void* sub_141300650(char* self, void* a2, Struct_141300650_a3* a3) {
+extern "C" void* sub_141300650(char* self, void* text /* src: GUESS (medium) */, Struct_141300650_a3* json /* src: GUESS (low) */) {
     JsonWriter_BeginMember(self);
     bnet_FixedString_Append_00740(self, str_DoubleQuote);
-    bnet_FixedString_Append_00740(self, a2);
+    bnet_FixedString_Append_00740(self, text);
     bnet_FixedString_Append_00740(self, str_JsonKeyEnd);
-    void* p = a3->unk00;
-    void* q = (a3->unk10 == p) ? (void*)&a3->unk20 : p;
+    void* p = json->unk00;
+    void* q = (json->unk10 == p) ? (void*)&json->unk20 : p;
     return bnet_FixedString_Append_00740(self, q);
 }

@@ -11,7 +11,7 @@ struct Struct_1412ec310_a1 {
 static_assert(sizeof(Struct_1412ec310_a1) == 0x10, "Struct_1412ec310_a1 layout");
 }
 
-extern "C" void* bnet_std_Functional_ctor_eb400(void* hidden, void* p, void* a3, void* a4);  // 1412eb400
+extern "C" void* bnet_std_Functional_ctor_eb400(void* hidden, void* p, void* buffer, void* room);  // 1412eb400
 
 namespace {
 struct MoveGuard {
@@ -23,9 +23,9 @@ struct MoveGuard {
 };
 }
 
-extern "C" void* sub_1412ec310(Struct_1412ec310_a1* self /* src: GUESS (medium) */, void* out /* src: GUESS (medium) */, void* a3, void* a4) {
+extern "C" void* sub_1412ec310(Struct_1412ec310_a1* self /* src: GUESS (medium) */, void* out /* src: GUESS (medium) */, void* buffer /* src: GUESS (medium) */, void* room /* src: GUESS (medium) */) {
     MoveGuard g;
-    long long* functional = (long long*)bnet_std_Functional_ctor_eb400(&g, &self->unk08, a3, a4);
+    long long* functional = (long long*)bnet_std_Functional_ctor_eb400(&g, &self->unk08, buffer, room);
     ((long long*)out)[0] = functional[0];
     ((long long*)out)[1] = functional[1];
     functional[0] = 0;

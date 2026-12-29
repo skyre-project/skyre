@@ -35,25 +35,25 @@ struct Obj {
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" long long sub_140d45370(long long* a1) {
-    Struct_140d45370_result* result = (Struct_140d45370_result*)(*a1);
+extern "C" long long sub_140d45370(long long* table /* src: GUESS (low) */) {
+    Struct_140d45370_result* result = (Struct_140d45370_result*)(*table);
     if (result) {
         long long v3 = 0;
         long long v4 = result->unk08 + 1;
         do {
-            char* b = (char*)*a1;
+            char* b = (char*)*table;
             if (((Struct_140d45370_b*)((char*)b + v3))->unk10 != -2LL) {
                 Obj* o = *(Obj**)&((Struct_140d45370_b*)((char*)b + v3))->unk18;
                 if (--o->rc == 0)
                     GASStringNode_ReleaseNode(o);
-                ((Struct_140d45370_a1*)((char*)(*a1) + v3))->unk10 = -2LL;
+                ((Struct_140d45370_a1*)((char*)(*table) + v3))->unk10 = -2LL;
             }
             v3 += 0x18;
             --v4;
         } while (v4);
         GMemoryHeap* obj = GMemory_pGlobalHeap;
-        result = (Struct_140d45370_result*)(((long long (*)(void*, long long))obj->vtbl->Free)(obj, *a1));
-        *a1 = 0;
+        result = (Struct_140d45370_result*)(((long long (*)(void*, long long))obj->vtbl->Free)(obj, *table));
+        *table = 0;
     }
     return (long long)result;
 }

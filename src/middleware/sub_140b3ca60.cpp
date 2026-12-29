@@ -1,10 +1,10 @@
 // name: hkpCollisionAgent_RegisterDispatchByTypes  // src: GUESS (confidence: low) (build a stack callback table and register it via hkpCollisionDispatcher::registerAgent3)
 // sub_140b3ca60 -- build a stack callback table and register it via sub_140b34f20
-extern "C" int hkpCollisionDispatcher_registerAgent3(long long param_1, unsigned int* param_2, int param_3, int param_4);  // 140b34f20
-extern "C" void sub_140b3c8d0(void* a1, void* a2, void* a3);
-extern "C" void* sub_140b3c970(void** a1, void* a2, void** a3, void* a4, void* a5);
+extern "C" int hkpCollisionDispatcher_registerAgent3(long long self, unsigned int* funcs, int typeA, int typeB);  // 140b34f20
+extern "C" void sub_140b3c8d0(void* input, void* statusFlags, void* a3);
+extern "C" void* sub_140b3c970(void** event, void* a2, void** entry, void* a4, void* context);
 extern "C" void sub_140b3c9b0(char* a, char* b, char* c, char* d);
-extern "C" __int64 sub_140b3c9d0(void* a1, void** a2, void* a3, void* a4, void* a5, int a6, void* a7);
+extern "C" __int64 sub_140b3c9d0(void* a1, void** agentEntry, void* a3, void* a4, void* a5, int a6, void* a7);
 extern "C" void sub_140b3ca00(char* a, char* b, char* c, char* d);
 extern "C" void sub_140b3ca20(char* a, char* b, char* c);
 extern "C" void sub_140b3ca40(void* a1, void* a2, float a3, float a4);

@@ -49,8 +49,8 @@ extern "C" int* BSPlatform_ContentId_assign(void* dst, void* src);  // 14058ef50
 extern "C" void* Rec_ctor_e7ac0(void* self, const void* o);  // 140ce7ac0
 extern "C" void FreeBlockAndNull_Member08(void* a);  // 140ce7b10
 extern "C" void BSPlatform_ContentId_dtor(void* self);  // 14125ad10
-extern "C" void* BSPlatform_ContentId_ctor_5b430(void* a1, const char* a2);  // 14125b430
-extern "C" void BSPlatform_BSBNETFile_download_Clear(BSPlatform__BSBNETFile__download* a1, bool a2, void* a3, unsigned long long a4);  // 141292e50
+extern "C" void* BSPlatform_ContentId_ctor_5b430(void* self, const char* text);  // 14125b430
+extern "C" void BSPlatform_BSBNETFile_download_Clear(BSPlatform__BSBNETFile__download* self, bool a2, void* a3, unsigned long long a4);  // 141292e50
 extern "C" void* BSPlatform_BSBNETFile_marketplaceDownload_ctor(void* a1);  // 141293b10
 extern "C" void bnet_DownloadInfo_dtor(void* a1);  // 141293d90
 extern "C" void* sub_141296550(BSPlatform__BSBNETFile__marketplaceDownload* a1, void* a2, int aw3, void* aw4);

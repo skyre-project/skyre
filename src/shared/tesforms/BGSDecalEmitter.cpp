@@ -150,7 +150,7 @@ extern "C" char DAT_142079358[];
 extern "C" TES* DAT_1432303b8;
 extern "C" float BSRandom_Float(float a, float b);
 extern "C" void* DecalCaster_GetInstance(float r, char create);
-extern "C" void SetDecalSprayCollisionMask(void* a1, int a2);
+extern "C" void SetDecalSprayCollisionMask(void* allCdPointCollector, int a2);
 extern "C" void* hkpAllRayHitTempCollector_ctor(void* collector);
 extern "C" void hkpAllRayHitTempCollector_Reset(void* collector);
 extern "C" char* bhkUtilFunctions_GetNiAVObject(void* collidable);

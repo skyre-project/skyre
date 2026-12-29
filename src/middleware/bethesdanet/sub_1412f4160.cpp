@@ -62,19 +62,19 @@ struct BSStr;
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
 extern "C" char DAT_141b58020[];
 
-extern "C" char* sub_1412f4160(Struct_1412f4160_a1* a1, Struct_1412f4160_a2* a2) {
-    a1->unk00 = a2->unk00;
-    a1->unk08 = a2->unk08;
-    a1->unk10 = a2->unk10;
-    a1->unk18 = a2->unk18;
+extern "C" char* sub_1412f4160(Struct_1412f4160_a1* a1, Struct_1412f4160_a2* other /* src: GUESS (medium) */) {
+    a1->unk00 = other->unk00;
+    a1->unk08 = other->unk08;
+    a1->unk10 = other->unk10;
+    a1->unk18 = other->unk18;
     Struct_1412f4160_d* d = (Struct_1412f4160_d*)&a1->unk20;
-    a1->unk20 = a2->unk20;
-    a1->unk28 = a2->unk28;
-    a1->unk30 = a2->unk30;
+    a1->unk20 = other->unk20;
+    a1->unk28 = other->unk28;
+    a1->unk30 = other->unk30;
     Struct_1412f4160_s0* s0 = (Struct_1412f4160_s0*)&a1->unk38;
     s0->unk00 = 0;
     s0->unk08 = 0;
-    char* src = a2->unk38;
+    char* src = other->unk38;
     const char* p = str_Empty_19;
     if (src)
         p = src;
@@ -82,7 +82,7 @@ extern "C" char* sub_1412f4160(Struct_1412f4160_a1* a1, Struct_1412f4160_a2* a2)
     d->unk28 = 0;
     d->unk30 = 0;
     const char* q = str_Empty_19;
-    char* t = a2->unk48;
+    char* t = other->unk48;
     if (t)
         q = t;
     BSString_Set_0d710((BSStr*)&d->unk28, q, 0);

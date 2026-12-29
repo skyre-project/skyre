@@ -7,7 +7,7 @@
 
 extern "C" void BSTArray_Push_b4710(void* arr, void* val);  // 1401b4710
 extern "C" void BSRecursiveLock_Lock(void* lock, unsigned int spins);  // 1401b4d80
-extern "C" void BSTArray_RemoveRange_f6c50(BSTEventSource* a1, int a2, unsigned int a3);  // 1409f6c50
+extern "C" void BSTArray_RemoveRange_f6c50(BSTEventSource* self, int index, unsigned int removeCount);  // 1409f6c50
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 
 namespace {

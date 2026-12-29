@@ -3,7 +3,7 @@
 // sub_1413b4250: logs a logout-send error for session fields and invokes an optional callback.
 #include "global_names.h"  // global names
 extern "C" void* bnet_DownloadParams_DownloadParams_Move(char* self, char* src) noexcept;  // 1412eea70
-extern "C" long long FixedString_ctor_03900(long long a1, char* a2, ...);  // 141303900
+extern "C" long long FixedString_ctor_03900(long long self, char* format, ...);  // 141303900
 extern "C" void crt_security_check_cookie(unsigned long long cookie);  // 1415a89e0
 extern "C" void FixedString_FixedString_Move_8b220(char* self, char* src);  // 14128b220
 extern "C" const char* BNetErrorCodeToString(unsigned long long v);  // 141326980

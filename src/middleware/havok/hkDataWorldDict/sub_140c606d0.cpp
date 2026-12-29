@@ -73,9 +73,9 @@ extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize)
 extern "C" void* hkCachedHashMap_getWithDefault(void* a, void* b, void* c);  // 140ab5ab0
 extern "C" char DAT_1420bce00[];
 
-extern "C" void sub_140c606d0(Struct_140c5bc50* self /* src: GUESS (medium) */, __int64 a2, int a3, int a4, Struct_140c606d0_a5* object /* src: GUESS (low) */) {
-    if (!a2) return;
-    void* v24 = hkCachedHashMap_getWithDefault(((Struct_140c606d0_a1*)self)->unk08, (void*)a2, 0);
+extern "C" void sub_140c606d0(Struct_140c5bc50* self /* src: GUESS (medium) */, __int64 key /* src: GUESS (medium) */, int a3, int a4, Struct_140c606d0_a5* object /* src: GUESS (low) */) {
+    if (!key) return;
+    void* v24 = hkCachedHashMap_getWithDefault(((Struct_140c606d0_a1*)self)->unk08, (void*)key, 0);
     if (!v24) return;
     int unk50 = sub_140c60af0((char*)&self->unk50, (char*)v24, 0);
     if (unk50 != -1) {

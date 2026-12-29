@@ -15,9 +15,9 @@
 // sub_141184dd0: init object (vtable, source ptr, fields), call virtual slot 0 on a2, compute highest-set-byte bit index, store size; returns a1.
 extern "C" char DAT_141a9cda8[];
 extern "C" unsigned char DAT_141ab7ad0[];
-extern "C" long long GSysAllocMemoryMap_allocMem_85a70(Struct_1411855b0* a1, unsigned long long a2, unsigned long long a3);  // 141185a70
-extern "C" bool sub_141185f10(Struct_1411855b0* a1, unsigned long long a2);
-extern "C" long long GSysAllocMemoryMap_allocMem_855b0(Struct_1411855b0* self, unsigned long long idx, unsigned long long a2, unsigned long long a3);
+extern "C" long long GSysAllocMemoryMap_allocMem_85a70(Struct_1411855b0* self, unsigned long long a2, unsigned long long a3);  // 141185a70
+extern "C" bool sub_141185f10(Struct_1411855b0* self, unsigned long long a2);
+extern "C" long long GSysAllocMemoryMap_allocMem_855b0(Struct_1411855b0* self, unsigned long long idx, unsigned long long size, unsigned long long alignment);
 namespace {
 // Struct_141185150_self_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141185150_self_el {
@@ -51,7 +51,7 @@ struct Struct_141185150_self {
 };
 static_assert(sizeof(Struct_141185150_self) == 0x348, "Struct_141185150_self layout");
 }
-extern "C" unsigned long long GSysAllocMemoryMap_findSegment(char* a1, unsigned long long a2);  // 141185b80
+extern "C" unsigned long long GSysAllocMemoryMap_findSegment(char* self, unsigned long long key);  // 141185b80
 extern "C" void* crt_memmove(void*, const void*, unsigned long long);  // 1415a97f2
 extern "C" unsigned int DAT_141ab7dd0[];
 extern "C" unsigned int DAT_141ab7e50[];
@@ -277,13 +277,13 @@ long long GSysAllocMemoryMap::Alloc(u64 alignment /* src: GUESS (low) */, unsign
 
 // sub_141185a70  name: GSysAllocMemoryMap::allocMem  // src: SCALEFORM_SDK (similar code, object vote 0.919; declared void * GSysAllocMemoryMap::allocMem(unsigned __int64,unsigned __int64))
 // sub_141185a70: indexed scan calling sub_1411855b0 with cached index first, then all others; clears +0x350 on each miss.
-long long GSysAllocMemoryMap::allocMem(u64 a2 /* src: GUESS (low) */, u64 a3 /* src: GUESS (low) */) {
+long long GSysAllocMemoryMap::allocMem(u64 size /* src: GUESS (low) */, u64 alignment /* src: GUESS (low) */) {
     SKD_FN(141185a70);
     unsigned long long cachedIndex = (this->LastSegment);  // src: GUESS (medium)
     long long result;
     u64 i;  // src: GUESS (high)
     if (cachedIndex != 0xFFFFFFFFFFFFFFFFULL) {
-        result = GSysAllocMemoryMap_allocMem_855b0((Struct_1411855b0*)this, cachedIndex, a2, a3);
+        result = GSysAllocMemoryMap_allocMem_855b0((Struct_1411855b0*)this, cachedIndex, size, alignment);
         if (result)
             return result;
         // a miss clears the per-slot result field at +0x350
@@ -292,7 +292,7 @@ long long GSysAllocMemoryMap::allocMem(u64 a2 /* src: GUESS (low) */, u64 a3 /* 
     for (i = 0; i < (this->NumSegments); ++i) {
         // the cached index was already tried above
         if (i != (this->LastSegment)) {
-            result = GSysAllocMemoryMap_allocMem_855b0((Struct_1411855b0*)this, i, a2, a3);
+            result = GSysAllocMemoryMap_allocMem_855b0((Struct_1411855b0*)this, i, size, alignment);
             if (result)
                 return result;
             this->LastUsed = 0;

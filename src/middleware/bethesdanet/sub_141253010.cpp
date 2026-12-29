@@ -36,20 +36,20 @@ struct RelGuard {
 };
 }
 
-extern "C" __int64 sub_141253010(Struct_141253010_a1* self /* src: GUESS (medium) */, void* a2, void* a3, Struct_141253010_a4* a4) {
-    RelGuard g = {(char*)a4};
+extern "C" __int64 sub_141253010(Struct_141253010_a1* self /* src: GUESS (medium) */, void* userName /* src: GUESS (medium) */, void* password /* src: GUESS (medium) */, Struct_141253010_a4* callback /* src: GUESS (low) */) {
+    RelGuard g = {(char*)callback};
     __int64 result = -1;
     if (((char*)self)[9]) {
         void* unk38 = self->unk38;
         if (unk38) {
             char buffer[56];
             void* volatile copy = 0;
-            void* obj = a4->unk38;
+            void* obj = callback->unk38;
             if (obj) {
                 copy = (*(void* (**)(void*, void*))(*(char**)obj))(obj, buffer);
                 unk38 = self->unk38;
             }
-            result = bnet_Account_CredentialsAuthenticate(unk38, a2, a3, buffer);
+            result = bnet_Account_CredentialsAuthenticate(unk38, userName, password, buffer);
         }
     }
     return result;

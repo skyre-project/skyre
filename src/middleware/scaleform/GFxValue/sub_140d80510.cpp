@@ -20,10 +20,11 @@ struct QueryOpts {
 };
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" GMemoryHeap* sub_140d80510(GFxMovieDataDef__LoadTaskData* self) {
     void* result = self->pImageHeap;
     if (!result) {
-        GMemoryHeap* v3 = (GMemoryHeap*)self->pHeap;
+        GMemoryHeap* heap = (GMemoryHeap*)self->pHeap;
         QueryOpts o;
         o.g = 0;
         o.kind = 4;
@@ -33,10 +34,10 @@ extern "C" GMemoryHeap* sub_140d80510(GFxMovieDataDef__LoadTaskData* self) {
         o.d = 0xFFFFFFFFFFFFFFFFull;
         o.e = 0;
         o.f = 7;
-        void* v6 = v3->vtbl->CreateHeap(v3, str_Images, &o);
-        GMemoryHeap* v5 = (GMemoryHeap*)self->pImageHeap;
-        if (v5)
-            v5->vtbl->Release(v5);
+        void* v6 = heap->vtbl->CreateHeap(heap, str_Images, &o);
+        GMemoryHeap* imageHeap = (GMemoryHeap*)self->pImageHeap;
+        if (imageHeap)
+            imageHeap->vtbl->Release(imageHeap);
         *(void**)&self->pImageHeap = v6;
         return (GMemoryHeap*)v6;
     }

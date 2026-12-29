@@ -40,7 +40,7 @@ extern "C" unsigned int MovementAvoidancePriority_greater(MovementAgentActorAvoi
 struct IAllocatorFunctor;
 extern "C" char DAT_1418c03e8[];
 // Copies the base block via the small-array assign helper, then carries the +0x18 dword over separately.
-extern "C" void BSTSmallArray_operator_assign(void* a1, void* a2);
+extern "C" void BSTSmallArray_operator_assign(void* src, void* dst);
 namespace {
 // Struct_1412450e0_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of MovementActorAvoidanceParameters at the same offsets
@@ -55,7 +55,7 @@ struct Struct_1412450e0_list {
 };
 static_assert(sizeof(Struct_1412450e0_list) == 0x20, "Struct_1412450e0_list layout");
 }
-extern "C" char BSTSmallArrayBase_SetSize(void* a1, unsigned int a2);
+extern "C" char BSTSmallArrayBase_SetSize(void* arr, unsigned int newCount);
 
 // sub_141244cf0  name: MovementActorAvoidanceParameters::MovementActorAvoidanceParameters  // src: FO4_PDB (MovementActorAvoidanceParameters::MovementActorAvoidanceParameters, Diaphora partial match (Local affinity, ratio 0.917), agrees with candidate rank 1)
 // sub_141244cf0 -- ctor: header word = 0x80000000 (inline-capacity marker), allocator state at +0x10, count 0xc at +0x18.

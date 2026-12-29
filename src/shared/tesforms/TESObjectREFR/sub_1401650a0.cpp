@@ -25,7 +25,7 @@ struct Struct_1401650a0_node {
 static_assert(sizeof(Struct_1401650a0_node) == 0x10, "Struct_1401650a0_node layout");
 }
 
-extern "C" BSExtraData* BaseExtraList_GetExtraByType(void* param_1, unsigned long long param_2);  // 14017e840
+extern "C" BSExtraData* BaseExtraList_GetExtraByType(void* self, unsigned long long typeId);  // 14017e840
 extern "C" void BSReadWriteLock_LockForRead(void* lock);  // 140ce3250
 extern "C" void BSReadWriteLock_UnlockForRead(void* p);  // 140ce3510
 

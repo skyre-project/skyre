@@ -187,18 +187,18 @@ extern "C" char vtbl_1417e16e8[];
 
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
 extern "C" Rec* BSPlatform_ContentId_ContentId_Copy(Rec* dst, const Rec* src);  // 140584b00
-extern "C" void* std_shared_ptr_assign_8eec0(void** a1, void** a2);  // 14058eec0
+extern "C" void* std_shared_ptr_assign_8eec0(void** dest, void** src);  // 14058eec0
 extern "C" int* BSPlatform_ContentId_assign(int* dst, int* src);  // 14058ef50
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" void sub_140ce80e0(char* a, __int64 aw2, __int64 aw3, __int64 aw4);
 extern "C" void BSPlatform_ContentId_dtor(char* self);  // 14125ad10
-extern "C" unsigned int* BSPlatform_ContentId_ctor_5b430(unsigned int* a1, const char* a2);  // 14125b430
-extern "C" int* sub_14125b580(int* a1, char* a2);
+extern "C" unsigned int* BSPlatform_ContentId_ctor_5b430(unsigned int* self, const char* text);  // 14125b430
+extern "C" int* sub_14125b580(int* self, char* text);
 extern "C" void BSPlatform_BSUserContent_Reset_75330(char* a1);  // 141275330
-extern "C" void BSPlatform_ContentTable_SetEntry(void* a1, Rec* a2, void* a3, const char* a4, Arr* a5);  // 141277cd0
-extern "C" void CopyTrimmedText_7b1e0(char* Source, BSStr* a2);  // 14127b1e0
-extern "C" unsigned int BSPlatform_GetPlatformFlag(uint64_t a1);  // 1412b4530
-extern "C" void** BSTSmartPointer_assign_MakeShared(void** a1, long long a2);  // 1412ea760
+extern "C" void BSPlatform_ContentTable_SetEntry(void* a1, Rec* a2, void* a3, const char* src, Arr* array);  // 141277cd0
+extern "C" void CopyTrimmedText_7b1e0(char* Source, BSStr* result);  // 14127b1e0
+extern "C" unsigned int BSPlatform_GetPlatformFlag(uint64_t typeCode);  // 1412b4530
+extern "C" void** BSTSmartPointer_assign_MakeShared(void** a1, long long source);  // 1412ea760
 
 namespace {
 struct Temp580 {

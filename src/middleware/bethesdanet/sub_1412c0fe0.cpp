@@ -60,7 +60,7 @@ extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
 
 }  // namespace
-extern "C" char* sub_1412c0fe0(Struct_1412c0fe0_a1* a1, Struct_1412c0fe0_a2* a2, int a3, uint64_t a4, const char* a5) {
+extern "C" char* sub_1412c0fe0(Struct_1412c0fe0_a1* a1, Struct_1412c0fe0_a2* a2, int a3, uint64_t a4, const char* src /* src: GUESS (medium) */) {
     a1->unk38 = nullptr;
     void* impl = a2->unk38;
     if (impl) {
@@ -84,8 +84,8 @@ extern "C" char* sub_1412c0fe0(Struct_1412c0fe0_a1* a1, Struct_1412c0fe0_a2* a2,
     desc->data = nullptr;
     *(uint32_t*)&desc->len = 0;
     BSString_Set_0d710(desc, "No Description", 0);
-    if (a5) {
-        BSString_Set_0d710(desc, a5, 0);
+    if (src) {
+        BSString_Set_0d710(desc, src, 0);
     }
 
     void* origImpl = a2->unk38;

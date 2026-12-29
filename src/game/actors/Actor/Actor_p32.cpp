@@ -12,7 +12,7 @@ struct TESShout;
 
 // Opaque_1406d8df0_magicCaster: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1406d8df0_magicCaster;
-extern "C" bool MagicCaster_CastSpell(MagicCaster* param_1, MagicItem* param_2, Actor* param_3, unsigned char param_4);  // 1405ca260
+extern "C" bool MagicCaster_CastSpell(MagicCaster* self, MagicItem* spell, Actor* target, unsigned char flags);  // 1405ca260
 extern "C" unsigned char AIProcess_StartShout(AIProcess* a, TESShout* b, void* c);  // 1406fff20
 extern "C" void AIProcess_FinishCurrentShout(AIProcess* self, char flag);  // 1406fff70
 

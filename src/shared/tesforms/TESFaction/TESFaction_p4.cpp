@@ -5,9 +5,9 @@
 #include "global_names.h"  // global names
 struct Actor;
 #pragma warning(disable : 4700)
-extern "C" void Actor_ClearCachedFactionFightReaction_9cf00(Actor* param_1, char param_2, long long param_3, long long param_4);  // 14069cf00
-extern "C" Actor* Actor_IsInCombatWithGuard(Actor* param_1);  // 1406c9040
-extern "C" float Calendar_GetDaysPassedExact(void* param_1);  // 140646020
+extern "C" void Actor_ClearCachedFactionFightReaction_9cf00(Actor* self, char updateActors, long long param_3, long long param_4);  // 14069cf00
+extern "C" Actor* Actor_IsInCombatWithGuard(Actor* self);  // 1406c9040
+extern "C" float Calendar_GetDaysPassedExact(void* self);  // 140646020
 extern "C" long long DAT_143230778;
 extern "C" char DAT_1417f4248[];
 extern "C" char DAT_1417ed6a8[];

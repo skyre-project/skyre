@@ -39,7 +39,7 @@ static_assert(sizeof(Struct_140ff9f50_self) == 0x50, "Struct_140ff9f50_self layo
 }
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
-extern "C" unsigned int* BSSystemFile_ctor_bfd70(void* self, const void* a2, void* a3, void* a4, bool a5, void* a6);  // 140ebfd70
+extern "C" unsigned int* BSSystemFile_ctor_bfd70(void* self, const void* a2, void* a3, void* a4, bool flag, void* a6);  // 140ebfd70
 extern "C" void BSSystemFile_dtor(void* self);  // 140ebfdc0
 extern "C" char* BSSystemFile_ctor_c0190(void* a);  // 140ec0190
 extern "C" void* BSSystemFile_assign(void* dst, void* src);  // 140ec01e0

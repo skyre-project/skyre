@@ -129,11 +129,11 @@ extern "C" float DAT_1420d4d80;
 
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" char* AllocateFromScrapHeap(char* a, char* b);  // 140ce3f70
-extern "C" uint16_t BSNavmesh_AddVertex(MeshData* a1, Vec3* a2);  // 1411df2c0
-extern "C" bool BSNavmesh_ComputeNavMeshZForLocation_e3bc0(MeshData* a1, Vec3* a2, float a3, float a4, float* a5);  // 1411e3bc0
+extern "C" uint16_t BSNavmesh_AddVertex(MeshData* self, Vec3* record);  // 1411df2c0
+extern "C" bool BSNavmesh_ComputeNavMeshZForLocation_e3bc0(MeshData* self, Vec3* pos, float a3, float a4, float* outHeight);  // 1411e3bc0
 extern "C" int QuantizeNavcutCoord(float a1, bool a2, int a3);  // 1411fe480
 extern "C" char BSNavmeshObstacleCutter_IsPointInOverlappedArea(long long* a1, void* a2);  // 14124fa90
-extern "C" char* BSNavmeshObstacleCutter_CreateEdge(Pool** a1, long long a2, long long a3, int a4);  // 14124fd30
+extern "C" char* BSNavmeshObstacleCutter_CreateEdge(Pool** poolRef, long long a2, long long a3, int a4);  // 14124fd30
 
 namespace {
 

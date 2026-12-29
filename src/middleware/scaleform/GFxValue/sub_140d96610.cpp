@@ -26,8 +26,8 @@ static_assert(sizeof(Struct_140d96610_strObj) == 0x20, "Struct_140d96610_strObj 
 }
 
 extern "C" uint32_t Scaleform_UTF8Util_DecodeNextChar_Advance0(const char** a1);  // 140d048a0
-extern "C" void GRangeDataArray_void_RemoveRange(void* a1, uint32_t a2, uint32_t a3);  // 140d8fbb0
-extern "C" void GRangeDataArray_void_SetRange(void* a1, void* a2);  // 140d9c1b0
+extern "C" void GRangeDataArray_void_RemoveRange(void* self, uint32_t first, uint32_t length);  // 140d8fbb0
+extern "C" void GRangeDataArray_void_SetRange(void* ranges, void* range);  // 140d9c1b0
 
 extern "C" GMemoryHeap* DAT_143275ae0;
 

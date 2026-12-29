@@ -5,9 +5,9 @@
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
-extern "C" void* sub_1413e2410(void** a1, long long a2) {
+extern "C" void* sub_1413e2410(void** a1, long long capacity /* src: GUESS (medium) */) {
     unsigned long long size = (char*)a1[1] - (char*)a1[0];
-    unsigned long long n = (unsigned long long)a2 << 5;
+    unsigned long long n = (unsigned long long)capacity << 5;
     try {
         void* newbuf = ((void* (*)(unsigned long long))g_bnet_ModDetails_dtor_pItem)(n);
         unsigned long long* src = (unsigned long long*)a1[0];

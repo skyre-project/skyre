@@ -99,11 +99,11 @@ extern "C" unsigned int DAT_14325a8e0;
 
 extern "C" void hkReferencedObject_AddReference(char* obj);  // 140aa26b0
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
-extern "C" __int64 hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(void* a1, __int64 a2, __int64 a3);  // 140aa6960
+extern "C" __int64 hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(void* table, __int64 key, __int64 defaultVal);  // 140aa6960
 extern "C" void hkbEventQueue_Reserve(RingBuf* b, int want);  // 140acb130
 extern "C" char* hkbBehaviorGraph_getNodeClone_ce660(char* a, char* b);  // 140ace660
 extern "C" __int64 hkbStateMachine_StateInfo_onUpdate(char* self, void* a2, float a3, void* a4);  // 140af3ef0
-extern "C" void sub_140af7c00(hkbStateMachine* a1, void* a2, bool a3);
+extern "C" void sub_140af7c00(hkbStateMachine* self, void* a2, bool a3);
 extern "C" void hkbStateMachine_updateActiveTransitions(hkbStateMachine* a1, void* a2, void* a3);  // 140af88c0
 extern "C" bool ReturnFalse_f8cc0(char* a1, char* a2, float a3);  // 140af8cc0
 

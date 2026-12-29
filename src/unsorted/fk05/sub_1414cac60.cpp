@@ -42,10 +42,10 @@ extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" void* BSFixedString_assign_b11e0(void* self, void* other);  // 140eb11e0
 extern "C" void BSScript_ObjectTypeInfo_dtor(BSScript__ObjectTypeInfo* self);  // 141491e00
-extern "C" void BSTArray_dtor_c6d50(void* a1);  // 1414c6d50
-extern "C" void sub_1414c9000(ScriptObjectTreeNode* a1, void* a2);
-extern "C" bool BSTHashMap_GetAt(void* a1, void* a2, void* a3);  // 1414ca1a0
-extern "C" char sub_1414ca640(void* a1, void* a2);
+extern "C" void BSTArray_dtor_c6d50(void* self);  // 1414c6d50
+extern "C" void sub_1414c9000(ScriptObjectTreeNode* self, void* entry);
+extern "C" bool BSTHashMap_GetAt(void* a1, void* keyPtr, void* outVal);  // 1414ca1a0
+extern "C" char sub_1414ca640(void* self, void* keyPtr);
 extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c
 
 extern "C" void sub_1414cac60(ScriptObjectTreeNode* a1, Opaque_1414cac60_a2* a2);

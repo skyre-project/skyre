@@ -3,7 +3,7 @@
 #include "types/Struct_1412817b0.h"
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" void* sub_1412ad400(Struct_1412817b0* self, char a2) {
+extern "C" void* sub_1412ad400(Struct_1412817b0* self, char flags /* src: GUESS (medium) */) {
     typedef void (*Fn)(void*);
     Fn f = *(Fn*)&self->unk88;
     if (f)
@@ -13,7 +13,7 @@ extern "C" void* sub_1412ad400(Struct_1412817b0* self, char a2) {
     if (g)
         g(self->unk08);
     self->unk08 = 0;
-    if (a2 & 1)
+    if (flags & 1)
         ((void (*)(void*, unsigned int))operator_delete_sized)(self, 0x4d0);
     return self;
 }

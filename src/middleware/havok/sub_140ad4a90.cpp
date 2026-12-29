@@ -60,10 +60,10 @@ extern "C" float DAT_141b5be44;
 extern "C" float DAT_141b5be60;
 extern "C" float DAT_141b5be64;
 
-extern "C" void hkbFootIkDriver_computeGroundNormal(void* a1, void* a2, void* a3, void* a4, __m128* a5);  // 140ad4da0
-extern "C" unsigned hkQuaternionf_setShortestRotation(__m128* a1, __m128* a2, __m128* a3);  // 1403fa250
+extern "C" void hkbFootIkDriver_computeGroundNormal(void* character, void* a2, void* hipPosition, void* a4, __m128* a5);  // 140ad4da0
+extern "C" unsigned hkQuaternionf_setShortestRotation(__m128* result, __m128* from, __m128* to);  // 1403fa250
 extern "C" void hkQuaternion_setAxisAngle(float* out, const __m128* axis, float angle);  // 140aa46d0
-extern "C" void hkQuaternion_setMul_a2410(__m128* a1, __m128* a2, __m128* a3);  // 140aa2410
+extern "C" void hkQuaternion_setMul_a2410(__m128* out, __m128* lhs, __m128* rhs);  // 140aa2410
 
 namespace {
 
@@ -78,15 +78,15 @@ __forceinline float clamped_acos(float x) {
 
 }  // namespace
 
-extern "C" void sub_140ad4a90(__m128* a1, void** a2, long long a3, char** a4, Struct_140ad4a90_a5* a5) {
-    if (a5->unk20 <= 0.0f) {
+extern "C" void sub_140ad4a90(__m128* character /* src: GUESS (medium) */, void** a2, long long a3, char** a4, Struct_140ad4a90_a5* gains /* src: GUESS (low) */) {
+    if (gains->unk20 <= 0.0f) {
         return;
     }
 
     __m128 targetDir = kVec4_Zero_copy2;
     Struct_140ad4a90_node* node = (Struct_140ad4a90_node*)*a4;
     __m128* nodeTransform = (__m128*)((char*)node + (int16_t)node->unk14);
-    hkbFootIkDriver_computeGroundNormal(a1, a2, nodeTransform, (void*)a3, &targetDir);
+    hkbFootIkDriver_computeGroundNormal(character, a2, nodeTransform, (void*)a3, &targetDir);
 
     __m128 q = nodeTransform[1];
     // up axis of the character setup: *(character + 0x40) is a pointer (retail +0x98 rcx = [+0x50], rax = [rcx+0x40], [rax+0x30])
@@ -165,10 +165,10 @@ extern "C" void sub_140ad4a90(__m128* a1, void** a2, long long a3, char** a4, St
     targetDir = axis;
 
     float angle2 = clamped_acos(absW) * kFloat_2_copy2;
-    float finalAngle = angle2 * a5->unk20;
-    hkQuaternion_setAxisAngle((float*)(a1 + 3), &targetDir, finalAngle);
+    float finalAngle = angle2 * gains->unk20;
+    hkQuaternion_setAxisAngle((float*)(character + 3), &targetDir, finalAngle);
 
     Struct_140ad4a90_node2* node2 = (Struct_140ad4a90_node2*)*a4;
     __m128* dstQ = (__m128*)((char*)node2 + (int16_t)node2->unk14 + 0x10);
-    hkQuaternion_setMul_a2410(dstQ, a1 + 3, dstQ);
+    hkQuaternion_setMul_a2410(dstQ, character + 3, dstQ);
 }

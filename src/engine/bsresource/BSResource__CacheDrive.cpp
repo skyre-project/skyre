@@ -53,7 +53,7 @@ static_assert(sizeof(Struct_140ed8250_subObj) == 0x74, "Struct_140ed8250_subObj 
 
 // Opaque_140ed8180_waitEvent: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140ed8180_waitEvent;
-extern "C" unsigned long BSResource_CacheDrive_Impl_Resume(void* a1);  // 140edb1d0
+extern "C" unsigned long BSResource_CacheDrive_Impl_Resume(void* self);  // 140edb1d0
 
 // sub_140ed8180  name: BSResource::CacheDrive::Pause  // src: LE_MAP (?Pause@CacheDrive@BSResource@@QAEX_N@Z, best candidate within its source file (tools: small pool), confidence: medium: score 9.4, 4.3 above the next one)
 // sub_140ed8180 -- release/abandon the handle held at this[+0x10]. State 4 (+0x70): drop the reference

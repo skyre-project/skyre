@@ -76,10 +76,10 @@ struct Iface {
 typedef void (*Fn)(void*, void*, void*, void*, void*);
 }
 
-extern "C" void sub_140d13210(Struct_140d13210_self* self, Struct_140d13210_p2* p2, long long** p3, void* p4) {
+extern "C" void sub_140d13210(Struct_140d13210_self* self, Struct_140d13210_p2* owner /* src: GUESS (low) */, long long** strings /* src: GUESS (medium) */, void* src /* src: GUESS (medium) */) {
     char tmp[0x20];
     Out out;
-    GASValue_ctor_0baa0(tmp, p4);
+    GASValue_ctor_0baa0(tmp, src);
     GASFunctionRefBase_Assign(&self->unk08, GASValue_ToFunction(tmp, &out, 0));
     if (!(out.flags & 2) && out.a) {
         Rc* r = (Rc*)out.a;
@@ -98,17 +98,17 @@ extern "C" void sub_140d13210(Struct_140d13210_self* self, Struct_140d13210_p2* 
         }
     }
     unsigned char mode = 3;
-    char* ip2 = (char*)&p2->unk20;
-    Struct_140d13210_base* base = (Struct_140d13210_base*)*p3;
+    char* ip2 = (char*)&owner->unk20;
+    Struct_140d13210_base* base = (Struct_140d13210_base*)*strings;
     *(unsigned char*)&out.a = 0xa;
-    ((Fn)(*(void***)ip2)[0x50 / 8])(ip2, p3, &base->unk288, &out, &mode);
+    ((Fn)(*(void***)ip2)[0x50 / 8])(ip2, strings, &base->unk288, &out, &mode);
     GASValue_dtor(&out);
     GASValue_dtor(tmp);
     Struct_140d13210_q* q = (Struct_140d13210_q*)self->unk08;
-    Struct_140d13210_qbase* qbase = (Struct_140d13210_qbase*)*p3;
+    Struct_140d13210_qbase* qbase = (Struct_140d13210_qbase*)*strings;
     mode = 3;
     void* qi = q->unk20;
-    GFxTaggedValueSlot* t = GASValue_ctor_0bb00(tmp, p2);
-    ((Fn)((void**)qi)[0x50 / 8])(&q->unk20, p3, &qbase->unk278, t, &mode);
+    GFxTaggedValueSlot* t = GASValue_ctor_0bb00(tmp, owner);
+    ((Fn)((void**)qi)[0x50 / 8])(&q->unk20, strings, &qbase->unk278, t, &mode);
     GASValue_dtor(tmp);
 }

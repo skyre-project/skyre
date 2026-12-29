@@ -27,7 +27,7 @@ struct Struct_140f732e0_DAT_1420cf2d0 {
 };
 static_assert(sizeof(Struct_140f732e0_DAT_1420cf2d0) == 0x10, "Struct_140f732e0_DAT_1420cf2d0 layout");
 }
-extern "C" void NiColorA_LoadBinary_f31c0(void* a1, NiStream* a2);  // 140ef31c0
+extern "C" void NiColorA_LoadBinary_f31c0(void* self, NiStream* stream);  // 140ef31c0
 extern "C" char DAT_1420cf2d0[];
 extern "C" char DAT_141a56638[];
 extern "C" void NiBlendInterpolator_ComputeNormalizedWeights(NiBlendInterpolator* self);  // 140f5c720

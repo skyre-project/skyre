@@ -7,7 +7,7 @@
 #include "global_names.h"  // global names
 
 extern "C" char DAT_1420bce08[];
-extern "C" __int64 hkMapBase_hkDataObject_Handle_int_insert_6bba0(void* a1, void* tbl, void* val, unsigned int a3);  // 140c6bba0
+extern "C" __int64 hkMapBase_hkDataObject_Handle_int_insert_6bba0(void* self, void* tbl, void* val, unsigned int value);  // 140c6bba0
 
 struct Opaque_140c6bb70_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 extern "C" __int64 sub_140c6bb70(Opaque_140c6bb70_a1* self, __m128i* key /* src: GUESS (medium) */, unsigned int value /* src: GUESS (medium) */) {

@@ -84,9 +84,9 @@ struct Struct_140c4bb00_a1 {
 static_assert(sizeof(Struct_140c4bb00_a1) == 0x8, "Struct_140c4bb00_a1 layout");
 }
 extern "C" void* DAT_1420bce00;
-extern "C" long long hkContainerTempAllocator_Allocator_bufAlloc(long long a1, long long a2);
+extern "C" long long hkContainerTempAllocator_Allocator_bufAlloc(long long a1, long long reqNumBytesInOut);
 extern "C" __int64 hkContainerTempAllocator_Allocator_bufFree(__int64 a1, __int64 a2, unsigned int a3);
-extern "C" long long hkaQuantizedAnimation_sampleFullPose_4bdb0(void* a1, void* a2, long long a3, long long a4, long long a5, long long a6, long long a7, long long a8, long long a9, long long a10, long long a11, float a12, char a13, int a14);
+extern "C" long long hkaQuantizedAnimation_sampleFullPose_4bdb0(void* self, void* bonesOut, long long floatsOut, long long boneWeightsOut, long long floatWeightsOut, long long referencePose, long long referenceFloats, long long bonesScratch0, long long bonesScratch1, long long floatsScratch0, long long floatsScratch1, float a12, char useSlerp, int frameSteppingTolerance);
 // 140c4bdb0
 namespace {
 struct HkAlloc {
@@ -224,12 +224,13 @@ void hkaQuantizedAnimation::swizzleEndian32(unsigned char* p, int count) {
 }
 
 // sub_140c4bb00  name: hkaQuantizedAnimation::sampleFullPose  // src: LE_MAP (?sampleFullPose@hkaQuantizedAnimation@@SAXPBEPAVhkQsTransform@@PAM22PBV2@PBMM_NM@Z, grow rv6 G1)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140c4bb00: allocates 4 temporary Havok buffers, invokes sub_140c4bdb0, and frees the buffers.
 // static
-void hkaQuantizedAnimation::sampleFullPose(void* a1__p, void* a2__p, __int64 a3, __int64 a4, __int64 a5, __int64 a6, __int64 a7, float a8, char a9, float a10) {
+void hkaQuantizedAnimation::sampleFullPose(void* a1__p, void* a2__p, __int64 floatsOut /* src: GUESS (medium) */, __int64 boneWeightsOut /* src: GUESS (medium) */, __int64 floatWeightsOut /* src: GUESS (medium) */, __int64 referencePose /* src: GUESS (medium) */, __int64 referenceFloats /* src: GUESS (medium) */, float a8, char useSlerp /* src: GUESS (medium) */, float a10) {
     SKD_FN(140c4bb00);
     Struct_140c4bb00_a1* a1 = (Struct_140c4bb00_a1*)a1__p;
-    Opaque_140c4bb00_a2* a2 = (Opaque_140c4bb00_a2*)a2__p;
+    Opaque_140c4bb00_a2* bonesOut = (Opaque_140c4bb00_a2*)a2__p;
     HkAlloc* mem = (HkAlloc*)&hkContainerTempAllocator_s_alloc;
 
     int n1 = (a1->unk02 + 3) & ~3;
@@ -274,7 +275,7 @@ void hkaQuantizedAnimation::sampleFullPose(void* a1__p, void* a2__p, __int64 a3,
     }
     int cap4 = n4 ? n4 : (int)0x80000000;
 
-    hkaQuantizedAnimation_sampleFullPose_4bdb0(a1, a2, a3, a4, a5, a6, a7, p1, p2, p3, p4, a8, a9, *(int*)&a10);
+    hkaQuantizedAnimation_sampleFullPose_4bdb0(a1, bonesOut, floatsOut, boneWeightsOut, floatWeightsOut, referencePose, referenceFloats, p1, p2, p3, p4, a8, useSlerp, *(int*)&a10);
 
     if (cap4 >= 0) {
         mem->bufFree(p4, (cap4 & 0x3FFFFFFF) * 4);

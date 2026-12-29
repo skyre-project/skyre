@@ -11,7 +11,7 @@ struct Struct_1411e0d70_a1 {
 static_assert(sizeof(Struct_1411e0d70_a1) == 0x30, "Struct_1411e0d70_a1 layout");
 }
 
-extern "C" void BSNavmeshTriangle_SetEdgeCover(void* a1, unsigned short a2, unsigned short a3, unsigned char a4, unsigned char a5);  // 1411fe0d0
+extern "C" void BSNavmeshTriangle_SetEdgeCover(void* a1, unsigned short slot, unsigned short count, unsigned char flagA, unsigned char flagB);  // 1411fe0d0
 
 namespace {
 struct Entry {

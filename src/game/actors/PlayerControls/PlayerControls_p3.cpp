@@ -5,9 +5,9 @@
 #include "types/PlayerControls.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
-extern "C" void BSTEventSource_UnregisterSink(char* a1, void* a2);  // 1403cd9e0
-extern "C" void BSTEventSource_MenuModeChangeEvent_UnregisterSink(char* a1, void* a2);  // 1405ebbd0
-extern "C" void BSTEventSource_UnregisterSink_45140(char* a1, void* a2);  // 140645140
+extern "C" void BSTEventSource_UnregisterSink(char* self, void* a2);  // 1403cd9e0
+extern "C" void BSTEventSource_MenuModeChangeEvent_UnregisterSink(char* self, void* item);  // 1405ebbd0
+extern "C" void BSTEventSource_UnregisterSink_45140(char* self, void* entry);  // 140645140
 extern "C" void PlayerControls_UnregisterHandlers(void* self_);  // 1407b1000
 extern "C" void BSTEventSource_UnregisterSink_b5680(char* self, void* p);  // 1407b5680
 extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0

@@ -48,8 +48,9 @@ extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int el
 extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
 extern "C" void sub_14111c8a0(long long, void*, float, long long, long long, long long, long long, void*);  // 3rd is a float (xmm2 = v12); was a3 (2026-11-12)
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_14111c6b0(Struct_14111b210* tolerances, long long* hull, clib::hkVector4f* tangentPlaneEquation, hkGeomEdge* startPoint, clib::hkVector4f* tangentStart, clib::hkVector4f* tangentEnd, ArrData* neighboursOut) {
-    long long v8 = *hull;
+    long long vertices = *hull;
     float unk0C = tolerances->unk0C;
     if (neighboursOut->count > 1) {
         float unk08 = ((Struct_14111c6b0_data*)neighboursOut->data)->unk08;
@@ -80,7 +81,7 @@ extern "C" void sub_14111c6b0(Struct_14111b210* tolerances, long long* hull, cli
                 offset += 0x10;
                 tmp.count = count;
             } while (index < neighboursOut->count);
-            sub_14111c8a0(v8, tolerances, unk08, (long long)tangentPlaneEquation, (long long)startPoint, (long long)tangentStart, (long long)tangentEnd, &tmp);
+            sub_14111c8a0(vertices, tolerances, unk08, (long long)tangentPlaneEquation, (long long)startPoint, (long long)tangentStart, (long long)tangentEnd, &tmp);
             *(Oword*)neighboursOut->data = *(Oword*)tmp.data;
             ((Struct_14111c6b0_data*)neighboursOut->data)->unk08 = unk08;
             if ((neighboursOut->cap & 0x3fffffff) < 1) {

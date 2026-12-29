@@ -68,8 +68,8 @@ struct Struct_140c2de50_a1 {
 static_assert(sizeof(Struct_140c2de50_a1) == 0x78, "Struct_140c2de50_a1 layout");
 }
 
-extern "C" void sub_140c2e170(void* a1);
-extern "C" void hkSimplexSolverSolve2d(void* a1, __m128* a2, __m128* a3, __m128* a4, __m128* a5);  // 140c2da90
+extern "C" void sub_140c2e170(void* records);
+extern "C" void hkSimplexSolverSolve2d(void* info, __m128* planeA, __m128* planeB, __m128* velocityIn, __m128* velocityOut);  // 140c2da90
 
 extern "C" __m128 DAT_1417ed6c0;
 extern "C" __m128 DAT_1417f3db0;
@@ -82,8 +82,8 @@ extern "C" void sub_140c2de50(
     __m128* a2,
     __m128* a3,
     __m128* a4,
-    int a5,
-    __m128* a6,
+    int flag /* src: GUESS (low) */,
+    __m128* velocityIn /* src: GUESS (medium) */,
     __m128* a7) {
     __m128 normalA = *a2;
     __m128 normalB = *a3;
@@ -154,7 +154,7 @@ extern "C" void sub_140c2de50(
     }
 
 fallback:
-    if (a5) {
+    if (flag) {
         sub_140c2e170(object);
         a2 = (__m128*)object->unk08;
         a3 = (__m128*)object->unk20;
@@ -166,7 +166,7 @@ fallback:
     *(int32_t*)&((Struct_140c2de50_unk28_el*)object->unk70->unk28)[(((intptr_t)a4 - *(intptr_t*)((Struct_140c2de50_unk68*)object->unk68)->unk48) >> 6)].unk0C = 1;
 
     int32_t count = object->unk60;
-    hkSimplexSolverSolve2d(object, a2, a3, a6, a7);
+    hkSimplexSolverSolve2d(object, a2, a3, velocityIn, a7);
     if (count == object->unk60) {
         hkSimplexSolverSolve2d(object, a2, a4, a7, a7);
         if (count == object->unk60) {

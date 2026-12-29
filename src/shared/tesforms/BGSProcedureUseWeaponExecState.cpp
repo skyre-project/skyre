@@ -72,7 +72,7 @@ extern "C" void* BSTSingletonImplicit_QInstance(void);  // 140449860
 extern "C" void* BGSProcedureTreeExecStateFactory_QInstance(void);  // 14045adc0
 extern "C" u64 BSTScatterTable_Lookup_5d070(char* self, u64* keyPtr);  // 14045d070
 extern "C" unsigned long long BSTFactoryManager_GetFactory(char* self, unsigned long long* pkey);  // 140461a70
-extern "C" void Actor_SetLooking(long long param_1, float param_2, unsigned long long param_3, unsigned long long param_4);  // 140692eb0
+extern "C" void Actor_SetLooking(long long self, float pitch, unsigned long long param_3, unsigned long long param_4);  // 140692eb0
 extern "C" void Actor_ClearLookAtTarget(Actor* self);  // 1406a6c90
 extern "C" void AIProcess_SetHigh_DetectAlert(char* a, char* b);  // 1406f22b0
 extern "C" void AIProcess_SetHigh_FistsDrawn(char* a, char* b);  // 1406f22d0
@@ -114,7 +114,7 @@ __forceinline void WriteForm(char* buf, unsigned long long other) {
 }
 }
 typedef uint64_t u64;
-extern "C" unsigned* CreateRefHandle(unsigned* param_1, TESObjectREFR* param_2);  // 14017e640
+extern "C" unsigned* CreateRefHandle(unsigned* outHandle, TESObjectREFR* refr);  // 14017e640
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" void BGSLoadGameBuffer_LoadDataEndian(BGSLoadGameBuffer* s, void* dst, unsigned n, unsigned count);  // 140637e70
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0

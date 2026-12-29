@@ -6,9 +6,9 @@
 // Opaque_1414396d0_a4: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1414396d0_a4;
 
-extern "C" void FixedString_WarnUnless_5a220(void* a1, char a2, const char* a3);  // 14125a220
+extern "C" void FixedString_WarnUnless_5a220(void* a1, char condition, const char* message);  // 14125a220
 extern "C" unsigned short bnet_ParseHex4(const void* self, void* a2, void* a3, void* a4);  // 14128edf0
-extern "C" int crt_memcpy_s_3b740(void* a1, unsigned long long a2, const void* a3, unsigned long long a4);  // 14143b740
+extern "C" int crt_memcpy_s_3b740(void* to, unsigned long long room, const void* from, unsigned long long size);  // 14143b740
 
 namespace {
 struct FixedString256 {

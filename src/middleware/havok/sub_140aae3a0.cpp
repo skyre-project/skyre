@@ -12,10 +12,10 @@ extern "C" int hkString_strLen(const void* s);  // 140aa5a90
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
 extern "C" void hkMemUtil_memCpy(char* a, char* b, char* c);  // 140aaa8a0
 
-extern "C" void* sub_140aae3a0(hkStringBuf* self, const void* a2, int length) {
+extern "C" void* sub_140aae3a0(hkStringBuf* self, const void* text /* src: GUESS (medium) */, int length) {
     int v3 = length;
     if (length < 0)
-        v3 = hkString_strLen(a2);
+        v3 = hkString_strLen(text);
     int oldLength = self->string.size - 1;
     int capacity = (int)self->string.capacityAndFlags & 0x3fffffff;
     int unk08 = self->string.size + v3;
@@ -28,5 +28,5 @@ extern "C" void* sub_140aae3a0(hkStringBuf* self, const void* a2, int length) {
     }
     self->string.size = unk08;
     *(char*)((char*)self->string.data + (int64_t)(oldLength + v3)) = 0;
-    return ((void* (*)(char*, const void*, int)) & hkMemUtil_memCpy)((char*)self->string.data + oldLength, a2, v3);
+    return ((void* (*)(char*, const void*, int)) & hkMemUtil_memCpy)((char*)self->string.data + oldLength, text, v3);
 }

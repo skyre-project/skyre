@@ -45,7 +45,7 @@ extern "C" void BSTArrayBase_dtor_e0ca0(void* a);  // 140ce0ca0
 extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* a);  // 140ce0f30
-extern "C" long long BSPlatform_BSBethesdaPlatform_Mods_SearchDefaultContent(void* a1, void* a2, void* a3);  // 1412561d0
+extern "C" long long BSPlatform_BSBethesdaPlatform_Mods_SearchDefaultContent(void* self, void* searchText, void* a3);  // 1412561d0
 extern "C" void BSPlatform_ContentId_dtor(void* self);  // 14125ad10
 extern "C" unsigned int sub_140a6d490(void* p, void* out);
 extern "C" void sub_140a6b590(void* a);

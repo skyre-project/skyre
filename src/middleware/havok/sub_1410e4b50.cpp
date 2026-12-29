@@ -13,9 +13,9 @@ static_assert(sizeof(Struct_1410e4b50_DAT_143339a88) == 0x18, "Struct_1410e4b50_
 }
 extern "C" void sub_1410e4be0(void);
 extern "C" void Return1_e4c50(void);  // 1410e4c50
-extern "C" unsigned int hkbCpuBehaviorJob_processGenerateBehaviorGraphJob(void* a1, long long a2);  // 140c41680
+extern "C" unsigned int hkbCpuBehaviorJob_processGenerateBehaviorGraphJob(void* jobQueue, long long nextJobOut);  // 140c41680
 extern "C" void Return1_417f0(void);  // 140c417f0
-extern "C" unsigned int hkbCpuBehaviorJob_processUpdateCharacterJob(void* a1, void* a2);  // 140c41800
+extern "C" unsigned int hkbCpuBehaviorJob_processUpdateCharacterJob(void* jobQueue, void* nextJobOut);  // 140c41800
 extern "C" long long hkJobQueue_registerJobHandler(long long, int, void*);  // 140bf9680
 extern "C" char DAT_143339a88[];
 

@@ -3,10 +3,10 @@
 // Retail constants: [141a0d820] = 4 x 0x42E8BA2E (scale), [141a0d810] = 4 x 0x48402020 (bias).
 #include <intrin.h>
 
-extern "C" unsigned int sub_140c01f50(const __m128* a1) {
+extern "C" unsigned int sub_140c01f50(const __m128* quat /* src: GUESS (medium) */) {
     __m128 scale = _mm_castsi128_ps(_mm_set1_epi32(0x42E8BA2E));
     __m128 bias = _mm_castsi128_ps(_mm_set1_epi32(0x48402020));
-    __m128i v = _mm_castps_si128(_mm_add_ps(_mm_mul_ps(*a1, scale), bias));
+    __m128i v = _mm_castps_si128(_mm_add_ps(_mm_mul_ps(*quat, scale), bias));
     unsigned int x = (unsigned int)_mm_cvtsi128_si32(v);
     unsigned int y = (unsigned int)_mm_cvtsi128_si32(_mm_srli_si128(v, 4));
     unsigned int z = (unsigned int)_mm_cvtsi128_si32(_mm_srli_si128(v, 8));

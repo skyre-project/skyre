@@ -72,10 +72,10 @@ extern "C" void BSGraphics_Renderer_SetRenderTarget(void* unused, unsigned int s
 extern "C" void BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(void* unused, unsigned slot, int v, int mode, char flush);  // 141015670
 extern "C" BSShadowLight* ShadowSceneNode_GetShadowLight_0fee0(ShadowSceneNode* a, void* b);  // 14150fee0
 extern "C" unsigned char sub_14153b0c0();
-extern "C" void* BSShader_MakeRenderPass(BSShader* a1, BSShaderProperty* a2, BSTriShape* a3, int a4, unsigned char a5, void* a6);  // 141555820
-extern "C" void BSRenderPass_ClearRenderPass(BSRenderPass* a1);  // 141555920
+extern "C" void* BSShader_MakeRenderPass(BSShader* self, BSShaderProperty* a2, BSTriShape* a3, int a4, unsigned char dataCount, void* dataSrc);  // 141555820
+extern "C" void BSRenderPass_ClearRenderPass(BSRenderPass* self);  // 141555920
 extern "C" BSSpinLockState* BSGraphics_GetThreadRenderContext();  // 141555990
-extern "C" long long BSBatchRenderer_RenderPassImmediately(BSRenderPass* a1, unsigned int a2, unsigned char a3, unsigned int a4);  // 141560340
+extern "C" long long BSBatchRenderer_RenderPassImmediately(BSRenderPass* pass, unsigned int technique, unsigned char usesAlphaTest, unsigned int renderFlags);  // 141560340
 extern "C" long long BSBatchRenderer_EndPass();  // 1415608d0
 
 extern "C" unsigned int DAT_141b436a0[];

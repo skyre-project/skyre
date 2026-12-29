@@ -72,6 +72,7 @@ extern "C" unsigned long long hkMemoryAllocator_SizedHeaderFree(unsigned long lo
 extern "C" void hkbCharacter_deactivate(hkbCharacter* a);  // 140ad7b10
 extern "C" unsigned long DAT_14325a844;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned long long sub_140ada140(Struct_140ada140_a1* self, hkbCharacter* character, float deltaTime) {
     Struct_140ada140_result* result = (Struct_140ada140_result*)character->setup;
     hkbBehaviorGraph* behaviorGraph = character->behaviorGraph;
@@ -119,9 +120,9 @@ extern "C" unsigned long long sub_140ada140(Struct_140ada140_a1* self, hkbCharac
         hkbWorld_applySceneModifiers((char*)self, buffer, (char*)&v22, 0.0f, 1);
         result = (Struct_140ada140_result*)hkbWorld_copyPoseToCharacters((char*)self, buffer, (char*)&v22, deltaTime, 1);
         if (ownsOutput) {
-            unsigned long long v19 = v22;
+            unsigned long long text = v22;
             hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-            result = (Struct_140ada140_result*)hkMemoryAllocator_SizedHeaderFree((unsigned long long)Value->heap, v19);
+            result = (Struct_140ada140_result*)hkMemoryAllocator_SizedHeaderFree((unsigned long long)Value->heap, text);
         }
         if (!isActive)
             hkbCharacter_deactivate(character);

@@ -24,13 +24,13 @@ struct Proxy;
 
 extern "C" void std_shared_ptr_dtor_84e80(void* self);  // 141284e80
 extern "C" unsigned long long bnet_StringLength(const char* str);  // 14128eb90
-extern "C" void* bnet_AsyncOperationProxy_ctor_b3440(void* a1, void* a2);  // 1412b3440
+extern "C" void* bnet_AsyncOperationProxy_ctor_b3440(void* self, void* other);  // 1412b3440
 extern "C" void bnet_JobQueueSet_Push_dd9e0(void* self, void* rec);  // 1412dd9e0
 extern "C" void bnet_CriticalSection_Unlock(void* cs);  // 1412ed4a0
 extern "C" void* bnet_AsyncOperationProxy_AsyncOperationProxy_Failed(void* self, void* p);  // 1412ed530
-extern "C" void FixedString_512_Append(void* p1, long long p2, unsigned long long p3);  // 1413049c0
+extern "C" void FixedString_512_Append(void* str, long long from, unsigned long long size);  // 1413049c0
 extern "C" long long FixedString_FixedString_Copy_627a0(long long a1, void* a2);  // 1414627a0
-extern "C" long long* bnet_SharedState_Lock_67070(void* a1, void* a2);  // 141467070
+extern "C" long long* bnet_SharedState_Lock_67070(void* a1, void* out);  // 141467070
 
 extern "C" long long DAT_143356368;
 extern "C" void (*DAT_143356370)(long long);

@@ -96,7 +96,7 @@ extern "C" NiCamera* NiCamera_ctor(char* self);  // 140eef9a0
 extern "C" void NiCamera_SetViewFrustum(void* self, void* frustum);  // 140eefae0
 extern "C" char* NiFrustum_ctor_f89d0(char* a, char* b);  // 140ef89d0
 extern "C" void** BSPortalGraphEntry_ctor(void** self);  // 140fd92c0
-extern "C" BSCullingProcess* BSCullingProcess_ctor(void** p, unsigned int a2);  // 140fed6e0
+extern "C" BSCullingProcess* BSCullingProcess_ctor(void** p, unsigned int owner);  // 140fed6e0
 extern "C" void* BSShadowLight_ctor(void* self);  // 14155c4b0
 extern "C" void BSShadowLight_dtor_5c590(void* self);  // 14155c590
 extern "C" void BSShadowLight_SetShadowMapCount(char* self, unsigned n);  // 14155c850

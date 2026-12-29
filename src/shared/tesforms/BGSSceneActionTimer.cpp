@@ -31,7 +31,7 @@ struct Struct_1403acf60_tlsBase {
 };
 static_assert(sizeof(Struct_1403acf60_tlsBase) == 0x2A10, "Struct_1403acf60_tlsBase layout");
 }
-extern "C" bool BGSSceneAction_Load(BGSSceneAction* a1, TESFile* a2);  // 1403aad70
+extern "C" bool BGSSceneAction_Load(BGSSceneAction* self, TESFile* mod);  // 1403aad70
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" unsigned int DAT_14369a278;

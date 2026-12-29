@@ -18,7 +18,7 @@ struct Obj;
 }
 
 extern "C" char vtbl_141b59768[];
-extern "C" void sub_1415e45a0(Obj* a1);
+extern "C" void sub_1415e45a0(Obj* self);
 
 extern "C" void sub_14010bd30(void* a1) {
   Struct_14010bd30_p* p = (Struct_14010bd30_p*)a1;

@@ -15,13 +15,13 @@ struct ElemB0 {
 };
 }
 
-extern "C" ElemB0* sub_141418a40(uint64_t* a1, const char** a2) {
-    ElemB0* data = (ElemB0*)a1[0];
-    uint64_t count = a1[3];
-    ElemB0* sbo_check = (ElemB0*)a1[1];
+extern "C" ElemB0* sub_141418a40(uint64_t* map /* src: GUESS (low) */, const char** key /* src: GUESS (low) */) {
+    ElemB0* data = (ElemB0*)map[0];
+    uint64_t count = map[3];
+    ElemB0* sbo_check = (ElemB0*)map[1];
 
-    ElemB0* end_ptr = (data == sbo_check) ? ((ElemB0*)(a1 + 4) + count) : (data + count);
-    ElemB0* first = (data == sbo_check) ? (ElemB0*)(a1 + 4) : data;
+    ElemB0* end_ptr = (data == sbo_check) ? ((ElemB0*)(map + 4) + count) : (data + count);
+    ElemB0* first = (data == sbo_check) ? (ElemB0*)(map + 4) : data;
 
     int64_t len = end_ptr - first;
     if (len > 0) {
@@ -29,32 +29,32 @@ extern "C" ElemB0* sub_141418a40(uint64_t* a1, const char** a2) {
             int64_t half = len >> 1;
             ElemB0* mid = first + half;
             const char* mid_str = (mid->str_sbo_check == mid->str_ptr) ? mid->sbo_buf : mid->str_ptr;
-            if (CompareStrings_8ec10(mid_str, *a2) >= 0) {
+            if (CompareStrings_8ec10(mid_str, *key) >= 0) {
                 len = half;
             } else {
                 first = mid + 1;
                 len += -1 - half;
             }
         } while (len > 0);
-        data = (ElemB0*)a1[0];
-        sbo_check = (ElemB0*)a1[1];
-        count = a1[3];
+        data = (ElemB0*)map[0];
+        sbo_check = (ElemB0*)map[1];
+        count = map[3];
     }
 
-    ElemB0* cur_end = (data == sbo_check) ? ((ElemB0*)(a1 + 4) + count) : (data + count);
+    ElemB0* cur_end = (data == sbo_check) ? ((ElemB0*)(map + 4) + count) : (data + count);
     if (first == cur_end) {
         return first;
     }
 
     const char* first_str = (first->str_sbo_check == first->str_ptr) ? first->sbo_buf : first->str_ptr;
-    if (CompareStrings_8ec10(*a2, first_str) >= 0) {
+    if (CompareStrings_8ec10(*key, first_str) >= 0) {
         return first;
     }
 
-    uint64_t final_count = a1[3];
-    if (a1[0] == a1[1]) {
-        return (ElemB0*)(a1 + 4) + final_count;
+    uint64_t final_count = map[3];
+    if (map[0] == map[1]) {
+        return (ElemB0*)(map + 4) + final_count;
     } else {
-        return (ElemB0*)a1[0] + final_count;
+        return (ElemB0*)map[0] + final_count;
     }
 }

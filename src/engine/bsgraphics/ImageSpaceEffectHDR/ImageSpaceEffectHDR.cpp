@@ -97,13 +97,13 @@ __forceinline long long* SetSlot(char* hdr /* src: GUESS (medium) */, unsigned s
     return tbl;
 }
 }
-extern "C" unsigned BSGraphics_State_FlushDeferredState(char a1);  // 141010de0
-extern "C" __int64 ReleaseRefCountedSlot_54ed0(volatile long** a1);  // 141554ed0
+extern "C" unsigned BSGraphics_State_FlushDeferredState(char keepOnly400);  // 141010de0
+extern "C" __int64 ReleaseRefCountedSlot_54ed0(volatile long** refSlot);  // 141554ed0
 extern "C" void ImageSpaceTexture_SetTextureRenderTarget(void* self, int a2);  // 141554f40
-extern "C" void ImageSpaceTexture_GetDimensions(void* a1, int* a2, int* a3);  // 141555030
+extern "C" void ImageSpaceTexture_GetDimensions(void* self, int* outFirst, int* outSecond);  // 141555030
 extern "C" unsigned int sub_1415550b0(char* a);
 extern "C" void ImageSpaceTexture_ClearTexture(void* handle);  // 1415550d0
-extern "C" void* ImageSpaceTextureRef_assign(void* a1, void* a2);  // 1415552e0
+extern "C" void* ImageSpaceTextureRef_assign(void* self, void* src);  // 1415552e0
 extern "C" char DAT_1420d7608[];
 extern "C" int DAT_1420d7610;
 extern "C" float DAT_1420d7d08;

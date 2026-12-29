@@ -6,9 +6,9 @@ extern "C" void BSTArray_ContentReference_Assign(void*, void*);  // 140575240
 extern "C" char DAT_143204da0[];
 extern "C" long long BNetAccountMenu_ShowEULA(bool);  // 14057b9c0
 
-extern "C" long long sub_14057d050(long long a1, long long a2, long long* a3) {
-    if ((int)a1 != 0)
-        return BNetAccountMenu_OnLoginError(a1);
-    BSTArray_ContentReference_Assign(a3, g_StaticInit_ScopedSetup_BSTArrayHeapAllocator);
+extern "C" long long sub_14057d050(long long error /* src: GUESS (medium) */, long long a2, long long* srcArr /* src: GUESS (medium) */) {
+    if ((int)error != 0)
+        return BNetAccountMenu_OnLoginError(error);
+    BSTArray_ContentReference_Assign(srcArr, g_StaticInit_ScopedSetup_BSTArrayHeapAllocator);
     return BNetAccountMenu_ShowEULA(true);
 }

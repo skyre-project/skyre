@@ -94,7 +94,7 @@ extern "C" char DAT_1433d3b50[];
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
-extern "C" void SkyrimScript_ObjectBindPolicy_ClearAttachedTable(char* a1);  // 1409bffc0
+extern "C" void SkyrimScript_ObjectBindPolicy_ClearAttachedTable(char* self);  // 1409bffc0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" u64* ScrapHeap_Allocate(char* heap, u64 size, u64 align);  // 140cdf660
 extern "C" void ScrapHeap_Deallocate(char* heap, u64 p);  // 140cdfc60
@@ -103,26 +103,26 @@ extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 14
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0
 extern "C" void BSScript_ObjectTypeInfo_dtor(char* self);  // 141491e00
-extern "C" unsigned long long BSScript_ObjectTypeInfo_Clear(char* a1, char a2);  // 141493250
-extern "C" void BSScript_ObjectTypeInfo_CopyFromLinkedData(char* a1, char* a2, u64 a3);  // 141493850
-extern "C" void BSTScatterTableBase_dtor_a1360(char* a1);  // 1414a1360
+extern "C" unsigned long long BSScript_ObjectTypeInfo_Clear(char* self, char keepLive);  // 141493250
+extern "C" void BSScript_ObjectTypeInfo_CopyFromLinkedData(char* self, char* linkedData, u64 errorLogger);  // 141493850
+extern "C" void BSTScatterTableBase_dtor_a1360(char* self);  // 1414a1360
 extern "C" char UserFlagTable_InsertOrAssign_a7760(char* tbl, unsigned long long* key, unsigned char* val, void* dummy);  // 1414a7760
 extern "C" bool BSTHashMap_Insert_c5840(Map* m, void** key, long** val, void* dummy);  // 1414c5840
-extern "C" unsigned char BSTHashMap_GetAt_ca0d0(char* self, unsigned long long* a2, volatile long** a3);  // 1414ca0d0
+extern "C" unsigned char BSTHashMap_GetAt_ca0d0(char* self, unsigned long long* key, volatile long** ref);  // 1414ca0d0
 extern "C" void BSScript_UnlinkedTypes_Object_Dtor(char* self) noexcept;  // 1414db610
 extern "C" void BSScrapHashMap_Clear_dc520(char* t) noexcept;  // 1414dc520
 extern "C" void EmptyFunction_dcc40(void* a1, void* a2);  // 1414dcc40
-extern "C" bool BSScript_LinkerProcessor_ConvertProperties(long long a1, long long a2, long long a3);  // 1414dff80
-extern "C" unsigned char BSScript_LinkerProcessor_ConvertStaticFunctions(long long a1, char* a2, char* a3);  // 1414e07c0
-extern "C" unsigned char BSScript_LinkerProcessor_ConvertState(char* a1, char* a2, void* a3, char* a4);  // 1414e0a70
+extern "C" bool BSScript_LinkerProcessor_ConvertProperties(long long self, long long object, long long type);  // 1414dff80
+extern "C" unsigned char BSScript_LinkerProcessor_ConvertStaticFunctions(long long self, char* scriptObj, char* a3);  // 1414e07c0
+extern "C" unsigned char BSScript_LinkerProcessor_ConvertState(char* self, char* classInfo, void* stateNameArg, char* a4);  // 1414e0a70
 extern "C" char* sub_1414e2d20(char* self);
 extern "C" char* BSScript_UnlinkedTypes_Object_Ctor(char* o);  // 1414e2f40
-extern "C" char* sub_1414e31f0(char* a1, void* const* a2);
-extern "C" void BSScrapArray_Clear_e3260(char* a1);  // 1414e3260
-extern "C" void BSScript_Array_Clear(char* a1);  // 1414e3300
-extern "C" void BSScrapArray_Clear_e33d0(char* a1);  // 1414e33d0
-extern "C" void BSScrapArray_Clear_e3490(char* a1);  // 1414e3490
-extern "C" void BSScrapHashTable_Allocate(char* a1, unsigned int a2);  // 1414e4be0
+extern "C" char* sub_1414e31f0(char* self, void* const* src);
+extern "C" void BSScrapArray_Clear_e3260(char* array);  // 1414e3260
+extern "C" void BSScript_Array_Clear(char* self);  // 1414e3300
+extern "C" void BSScrapArray_Clear_e33d0(char* self);  // 1414e33d0
+extern "C" void BSScrapArray_Clear_e3490(char* self);  // 1414e3490
+extern "C" void BSScrapHashTable_Allocate(char* self, unsigned int minCount);  // 1414e4be0
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 namespace {
 

@@ -23,7 +23,7 @@ struct Struct_140de6870_entry {
 static_assert(sizeof(Struct_140de6870_entry) == 0x30, "Struct_140de6870_entry layout");
 }
 #define QW(p, o) (*(long long*)((char*)(p) + (o)))
-extern "C" void Hash_SetRawCapacity(void* a1, long long a2, unsigned long long n);  // 140dec190
+extern "C" void Hash_SetRawCapacity(void* tablePtr, long long a2, unsigned long long n);  // 140dec190
 extern "C" void* CopyRefcountedRecord(void* dst, void* src);  // 140de6fe0
 extern "C" long RefCountImpl_AddRef(void* obj);  // 140cf31e0
 extern "C" void RefCountImpl_Release(void* obj);  // 140cf3250

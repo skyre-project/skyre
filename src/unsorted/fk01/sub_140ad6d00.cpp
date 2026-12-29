@@ -4,7 +4,7 @@
 #include <math.h>
 #include "global_names.h"  // global names
 
-extern "C" void hkQuaternionf_setShortestRotation(void* a1, const void* a2, const void* a3);  // 1403fa250
+extern "C" void hkQuaternionf_setShortestRotation(void* result, const void* from, const void* to);  // 1403fa250
 extern "C" void hkQuaternion_setAxisAngle(void* out, const void* axis, float angle);  // 140aa46d0
 
 extern "C" __m128 DAT_141864da0;

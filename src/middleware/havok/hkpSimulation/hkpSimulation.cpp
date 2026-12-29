@@ -130,7 +130,7 @@ extern "C" char str_1419f5998[];
 extern "C" char str_1419f59a8[];
 extern "C" char str_1419f59c0[];
 extern "C" unsigned long long hkMemorySystem_getInstance();
-extern "C" int hkpWorld_calcRequiredSolverBufferSize(char* a1, char* a2, void* a3, void* a4);
+extern "C" int hkpWorld_calcRequiredSolverBufferSize(char* self, char* memUsageInfo, void* a3, void* cinfo);
 extern "C" unsigned long long hkpWorld_GetMemoryWatchDog(char* a);
 extern "C" void hkpWorld_executePendingOperations(char* a);
 extern "C" void hkpWorld_executePendingBodyOperations(char* a);
@@ -139,10 +139,10 @@ extern "C" void hkpEntityAabbUtil_entityBatchRecalcAabb(char* info, char** ents,
 extern "C" void hkpWorldCallbackUtil_firePostIntegrateCallback(hkpWorld* self, void* arg);
 extern "C" void hkpWorldCallbackUtil_fireIslandPostIntegrateCallback(hkpWorld* a1, void* a2, void* a3);
 extern "C" void hkpSimulation_applyActions(hkpSimulation* a1);
-extern "C" void hkpWorldMemoryUtil_checkMemoryForIntegration(char* a1);
+extern "C" void hkpWorldMemoryUtil_checkMemoryForIntegration(char* world);
 extern "C" void EmptyFunction_1ab50();
 extern "C" int hkRigidMotionUtilStep_838a0(void* a1, void* a2, void* a3, void* a4, int a5, int a6);
-extern "C" int hkpConstraintSolverSetup_solve(void* a1, void* a2, void* a3, void* a4, void* a5, int a6, void* a7, int a8);
+extern "C" int hkpConstraintSolverSetup_solve(void* stepInfo, void* solverInfo, void* constraintQueryIn, void* island, void* preallocatedBuffer, int preallocatedBufferSize, void* bodies, int numBodies);
 // 140b889c0
 namespace {
 struct SolverInfoLocal {
@@ -200,10 +200,10 @@ int hkpSimulation::integrateInternal(void* stepInfoIn__p) {
 
     EmptyFunction_1ab50();
 
-    uint32_t v53[4];
-    hkpWorld_calcRequiredSolverBufferSize((char*)this->world, (char*)v53, 0, 0);
+    uint32_t memUsageInfo[4];
+    hkpWorld_calcRequiredSolverBufferSize((char*)this->world, (char*)memUsageInfo, 0, 0);
     hkMemorySystem* memorySystem = (hkMemorySystem*)hkMemorySystem_getInstance();
-    if (!memorySystem->solverCanAllocSingleBlock(v53[0])) {
+    if (!memorySystem->solverCanAllocSingleBlock(memUsageInfo[0])) {
         if (!hkpWorld_GetMemoryWatchDog((char*)this->world)) {
             this->previousStepResult = 1;
             return 1;

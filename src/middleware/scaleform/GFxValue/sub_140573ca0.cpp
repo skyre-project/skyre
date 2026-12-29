@@ -6,12 +6,12 @@ extern "C" void ContentMenu_ShowEULA(char* self, int v);  // 140572190
 extern "C" void ContentMenu_OnLoginSuccess(char* self);  // 1405738d0
 extern "C" void* DAT_1431e0138;
 
-extern "C" void sub_140573ca0(char* a1, int a2) {
+extern "C" void sub_140573ca0(char* menu /* src: GUESS (medium) */, int a2) {
     if (a2 == 0) {
-        a1[0xf8] = 1;
-        if (a1[0xf9] != 0)
-            ContentMenu_ShowEULA(a1, 0);
+        menu[0xf8] = 1;
+        if (menu[0xf9] != 0)
+            ContentMenu_ShowEULA(menu, 0);
     } else if (a2 == 0x5d && BSPlatform_BSBethesdaPlatform_IsAvailable((char*)g_pBSPlatform_BSBethesdaPlatform)) {
-        ContentMenu_OnLoginSuccess(a1);
+        ContentMenu_OnLoginSuccess(menu);
     }
 }

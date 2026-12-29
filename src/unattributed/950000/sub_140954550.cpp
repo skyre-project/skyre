@@ -19,14 +19,14 @@ struct VObj;
 
 extern "C" long long MagicItemList_GetSelectedItem(void* a1);  // 140956c10
 extern "C" unsigned int MagicFavoriteEntry_GetFilterFlag(MagicFavoriteEntry* a1);  // 140956d10
-extern "C" long long MagicItemList_Update_Impl(void* a1, TESObjectREFR* a2);  // 140956ef0
+extern "C" long long MagicItemList_Update_Impl(void* self, TESObjectREFR* a2);  // 140956ef0
 extern "C" bool GFxValue_ObjectInterface_GetMember(void* ctx, void* obj, const void* x, void* var, bool flag);  // 140cf5a40
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, void* t, void* p);  // 140cf6890
 extern "C" unsigned int Actor_GetCurrentVoiceState(void* a);  // 1406d9250
-extern "C" unsigned char MessageBoxMenu_Create_625f0(long long param_1, long long param_2, unsigned char param_3, unsigned param_4, unsigned param_5, long long param_6, ...);  // 1409625f0
+extern "C" unsigned char MessageBoxMenu_Create_625f0(long long self, long long callback, unsigned char isBlocking, unsigned messageType, unsigned messageCode, long long buttonList, ...);  // 1409625f0
 extern "C" void SendHUDMessage_ShowHUDMessage(const char* text, void* ctx, bool dedupe);  // 140991a30
-extern "C" long long ActorEquipManager_ToggleEquipSpell(char* a1, char* a2, TESBoundObject* a3, char* a4);  // 1406dd410
-extern "C" unsigned long long ActorEquipManager_ToggleEquipShout(char* a1, char* a2, TESBoundObject* a3);  // 1406dd510
+extern "C" long long ActorEquipManager_ToggleEquipSpell(char* self, char* actor, TESBoundObject* a3, char* a4);  // 1406dd410
+extern "C" unsigned long long ActorEquipManager_ToggleEquipShout(char* self, char* a2, TESBoundObject* a3);  // 1406dd510
 
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" char* DAT_143230778;

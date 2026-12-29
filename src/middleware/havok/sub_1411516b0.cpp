@@ -19,22 +19,22 @@ extern "C" void crt_global_delete();  // 141177a80
 extern "C" char DAT_1420bce08[];
 extern "C" DWORD DAT_14325a844;
 
-extern "C" void* sub_1411516b0(Struct_1411516b0_a1* a1, char a2) {
-    int v2 = a1->unk0C;
-    a1->unk08 = 0;
+extern "C" void* sub_1411516b0(Struct_1411516b0_a1* self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
+    int v2 = self->unk0C;
+    self->unk08 = 0;
     if (v2 >= 0) {
-        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(a1->unk00, (unsigned)((v2 & 0x3fffffff) << 6));
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(self->unk00, (unsigned)((v2 & 0x3fffffff) << 6));
     }
-    a1->unk00 = 0;
-    a1->unk0C = 0x80000000u;
-    if ((a2 & 1) != 0) {
-        if ((a2 & 4) == 0) {
+    self->unk00 = 0;
+    self->unk0C = 0x80000000u;
+    if ((flags & 1) != 0) {
+        if ((flags & 4) == 0) {
             hkMemoryRouter* v = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
             hkMemoryAllocator* obj = v->heap;
-            obj->blockFree(a1, 0x10);
-            return a1;
+            obj->blockFree(self, 0x10);
+            return self;
         }
-        ((void (*)(char*, int))crt_global_delete)((char*)a1, 0x10);
+        ((void (*)(char*, int))crt_global_delete)((char*)self, 0x10);
     }
-    return a1;
+    return self;
 }

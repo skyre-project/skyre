@@ -85,13 +85,13 @@ extern "C" char BSTArrayBase_InitialReserve(unsigned* size, void* functor, unsig
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* functor, unsigned cap, unsigned elem);
 extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);
 extern "C" void BSTArrayBase_dtor_e0ca0(unsigned* size);
-extern "C" char* PathingCell_GetParentSpace(char* a1);
+extern "C" char* PathingCell_GetParentSpace(char* self);
 extern "C" TESForm* PathingCell_GetWorldSpace(char* s);
 extern "C" void NavMesh_FixPortalsFromNavMeshDeletion_bb920(void* info);
 extern "C" void BSNavmeshInfo_RemoveAdjacentMeshByIndex(Struct_1404c5d80* self, unsigned short i);
-extern "C" bool BSNavmesh_HasPortalTriangles(char* a1, void* form);
+extern "C" bool BSNavmesh_HasPortalTriangles(char* self, void* form);
 extern "C" bool sub_1411ebc10(const char* p);
-extern "C" void BSNavmesh_DeleteExtraEdgeInfo(char* a1, unsigned short i);
+extern "C" void BSNavmesh_DeleteExtraEdgeInfo(char* self, unsigned short i);
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);
 extern "C" unsigned* TESObjectREFR_GetTeleport(char* ref);
 extern "C" char* sub_1411e01e0(char* self, unsigned short i);

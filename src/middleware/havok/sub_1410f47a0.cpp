@@ -12,8 +12,8 @@ extern "C" void** hkErrStream_ctor(void** self, char* buf, int size);  // 140aa6
 extern "C" void hkOstream_dtor_aeed0(void** self);  // 140aaeed0
 extern "C" void* hkOstream_write_char_const(char* self, __int64 aw2);  // 140aaf000
 extern "C" char* hkOstream_write_unsigned_int(char* self, int a);  // 140aaf120
-extern "C" float hkgpConvexHull_getWidth(void* a1, float* a2);  // 1410f3bb0
-extern "C" char* hkgpConvexHull_getLocalInertia(char* a1, __m128* a2, __m128* a3);  // 1410f4350
+extern "C" float hkgpConvexHull_getWidth(void* self, float* direction);  // 1410f3bb0
+extern "C" char* hkgpConvexHull_getLocalInertia(char* self, __m128* inertiaSpace, __m128* inertiaDiagonal);  // 1410f4350
 
 extern "C" void* DAT_14325a898;
 extern "C" __m128 DAT_1419ba490;

@@ -26,10 +26,10 @@ struct Guard {
 };
 }
 
-extern "C" __int64* sub_14130e0f0(Struct_14130e0f0_a1* self /* src: GUESS (medium) */, __int64* out /* src: GUESS (medium) */, __int64 a3, unsigned __int64 a4) {
+extern "C" __int64* sub_14130e0f0(Struct_14130e0f0_a1* self /* src: GUESS (medium) */, __int64* out /* src: GUESS (medium) */, __int64 buffer /* src: GUESS (medium) */, unsigned __int64 room /* src: GUESS (medium) */) {
     Guard g;
     __m128i src = _mm_loadu_si128((__m128i*)&self->unk08);
-    __int64* functional = (__int64*)bnet_std_Functional_ctor_0b8e0(&g, &src, a3, a4);
+    __int64* functional = (__int64*)bnet_std_Functional_ctor_0b8e0(&g, &src, buffer, room);
     out[0] = functional[0];
     out[1] = functional[1];
     functional[0] = 0;

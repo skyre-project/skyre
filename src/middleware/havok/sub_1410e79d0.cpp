@@ -41,14 +41,14 @@ struct ElemRec {
     int d[9];
 };
 
-extern "C" int sub_1410e79d0(Struct_1410e79d0_a1* a1, hkpCompressedMeshShape* a2) {
+extern "C" int sub_1410e79d0(Struct_1410e79d0_a1* a1, hkpCompressedMeshShape* mesh /* src: GUESS (low) */) {
     ElemRec e;
     e.d[0] = 0;
-    e.d[1] = a2->chunks.size;
+    e.d[1] = mesh->chunks.size;
     e.d[2] = 0;
-    e.d[3] = a2->bigTriangles.size;
+    e.d[3] = mesh->bigTriangles.size;
     e.d[4] = 0;
-    e.d[5] = a2->convexPieces.size;
+    e.d[5] = mesh->convexPieces.size;
     e.d[6] = 0;
     e.d[7] = a1->unkC8;
     e.d[8] = 0;

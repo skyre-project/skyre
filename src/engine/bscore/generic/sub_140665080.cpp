@@ -24,7 +24,7 @@ static_assert(sizeof(Struct_140665080_outPtr) == 0x8, "Struct_140665080_outPtr l
 extern "C" char DAT_141914a50[];
 
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" unsigned int* BSSystemFile_ctor_bfd70(void* self, const void* a2, void* a3, void* a4, bool a5, void* a6);  // 140ebfd70
+extern "C" unsigned int* BSSystemFile_ctor_bfd70(void* self, const void* a2, void* a3, void* a4, bool flag, void* a6);  // 140ebfd70
 
 namespace {
 struct TagScope {

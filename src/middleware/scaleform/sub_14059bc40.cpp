@@ -54,7 +54,7 @@ struct PairGuard {
 }  // namespace
 
 extern "C" void FindContentFileByFullName(void* out, const char* s);  // 1405889f0
-extern "C" unsigned long long BNETRequester_StartRequest_f63a0(long long a1, unsigned a2, unsigned char* a3, unsigned a4, unsigned a5, void** a6);  // 1405f63a0
+extern "C" unsigned long long BNETRequester_StartRequest_f63a0(long long self, unsigned requestCode, unsigned char* srcName, unsigned a4, unsigned a5, void** a6);  // 1405f63a0
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
 extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
 extern "C" unsigned DownloadQueue_Add(void* a1, void* a2);  // 14059df30

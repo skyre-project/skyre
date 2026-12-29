@@ -6,11 +6,11 @@
 // longer runs store a header, the length (in 2-bit digits, or a whole word when a3 >= 0x26) and a 3-entry end tag.
 typedef unsigned long long Q;
 
-#define WORD(i) (*(unsigned*)(a1 + 4 * ((Q)(i) >> 4)))
+#define WORD(i) (*(unsigned*)(bitSet /* src: GUESS (medium) */ + 4 * ((Q)(i) >> 4)))
 #define SHIFT(i) ((unsigned)(2 * (i)) & 0x1E)
 #define SETENTRY(i, val) WORD(i) = ((val) << SHIFT(i)) | (WORD(i) & ~(3 << SHIFT(i)))
 
-extern "C" Q sub_1411a6650(char* a1, Q start /* src: GUESS (medium) */, Q count /* src: GUESS (medium) */, int alignShift /* src: GUESS (medium) */) {
+extern "C" Q sub_1411a6650(char* bitSet /* src: GUESS (medium) */, Q start /* src: GUESS (medium) */, Q count /* src: GUESS (medium) */, int alignShift /* src: GUESS (medium) */) {
     Q result;
     unsigned bitShift;
     Q wordIndex;
@@ -59,15 +59,15 @@ extern "C" Q sub_1411a6650(char* a1, Q start /* src: GUESS (medium) */, Q count 
         WORD(start + 1) = (3 << SHIFT(start + 1)) | (WORD(start + 1) & ~(3 << SHIFT(start + 1)));
         if (count >= 0x26) {
             WORD(start + 2) = (3 << SHIFT(start + 2)) | (WORD(start + 2) & ~(3 << SHIFT(start + 2)));
-            *(unsigned*)(a1 + 4 * ((2 * start + 0x25) >> 5)) = count;
+            *(unsigned*)(bitSet + 4 * ((2 * start + 0x25) >> 5)) = count;
         } else {
             WORD(start + 2) = (((unsigned)(count - 6) >> 4) << SHIFT(start + 2)) | (WORD(start + 2) & ~(3 << SHIFT(start + 2)));
             WORD(start + 3) = ((((unsigned)(count - 6) >> 2) & 3) << SHIFT(start + 3)) | (WORD(start + 3) & ~(3 << SHIFT(start + 3)));
             WORD(start + 4) = ((((unsigned)count - 6) & 3) << SHIFT(start + 4)) | (WORD(start + 4) & ~(3 << SHIFT(start + 4)));
         }
-        firstWord = (unsigned*)(a1 + 4 * ((start + count - 3) >> 4));
+        firstWord = (unsigned*)(bitSet + 4 * ((start + count - 3) >> 4));
         *firstWord = (((2u * (unsigned)alignShift) | 1u) >> 4 << SHIFT(start + count - 3)) | (*firstWord & ~(3 << SHIFT(start + count - 3)));
-        lastWord = (unsigned*)(a1 + 4 * ((start + count - 2) >> 4));
+        lastWord = (unsigned*)(bitSet + 4 * ((start + count - 2) >> 4));
         result = start + count - 1;
         *lastWord = (*lastWord & ~(3 << SHIFT(start + count - 2))) | (((((2u * (unsigned)alignShift) | 1u) >> 2) & 3) << SHIFT(start + count - 2));
         WORD(result) = ((((2u * (unsigned)alignShift) & 2) | 1) << SHIFT(result)) | (WORD(result) & ~(3 << SHIFT(result)));

@@ -135,7 +135,7 @@ extern "C" void UI_Button3_AddCallback(char* self, Fn src);  // 1415f1e80
 extern "C" void UI_Button3_SetText(char* self, const char* text);  // 1415f2210
 extern "C" char* UI_Button3_ctor(char* self, void* a2, void* a3, const Rect16* r);  // 1415f2370
 extern "C" char* UI_image_ctor(char* self, void* a2);  // 1415f5e30
-extern "C" void LoadOrderBox_MoveFocusNext(char* a1);  // 141602d50
+extern "C" void LoadOrderBox_MoveFocusNext(char* self);  // 141602d50
 extern "C" void LoadOrderBox_UpdateFocusIndex(void* p);  // 141602f10
 namespace {
 struct UIButton {

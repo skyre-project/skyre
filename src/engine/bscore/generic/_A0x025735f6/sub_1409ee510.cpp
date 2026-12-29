@@ -35,9 +35,9 @@ struct Variant {
 
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned int key);  // 1401e5860
 extern "C" bool BSTArray_T_SetSize(void* a, unsigned int n);  // 1409d5630
-extern "C" unsigned long long* sub_1409e8e30(void* a1, void* a2, void* a3);
-extern "C" long long* BSScript_TypeTraits_TESForm_CreateVarFromValue(void* a1, TESBoundObject* a2, BSScript__Internal__VirtualMachine* a3);  // 1409e9ba0
-extern "C" void* BSScript_Internal_VirtualMachine_FindBoundObject_e9e50(void* a1, void* a2, void* a3);  // 1409e9e50
+extern "C" unsigned long long* sub_1409e8e30(void* out, void* a2, void* owner);
+extern "C" long long* BSScript_TypeTraits_TESForm_CreateVarFromValue(void* out, TESBoundObject* handle, BSScript__Internal__VirtualMachine* vm);  // 1409e9ba0
+extern "C" void* BSScript_Internal_VirtualMachine_FindBoundObject_e9e50(void* out, void* formKey, void* vm);  // 1409e9e50
 extern "C" void BSScript_Variable_Cleanup(void* v);  // 141491a00
 extern "C" void BSScript_Variable_Assign(void* dst, void* src);  // 141491b00
 

@@ -267,10 +267,10 @@ struct Struct_1406ae740_record {
 };
 static_assert(sizeof(Struct_1406ae740_record) == 0x54, "Struct_1406ae740_record layout");
 }
-extern "C" TESForm* BGSMovementType_GetDefaultMovementForm(int a1);  // 140393860
+extern "C" TESForm* BGSMovementType_GetDefaultMovementForm(int index);  // 140393860
 extern "C" char* TESRace_GetBaseMovementType(char* a, char* b);  // 1403e64a0
-extern "C" int Actor_GetCurrentMovementType(Actor* a1);  // 1406a6dd0
-extern "C" bool Actor_ComputeCurrentMovementType(char* a1, unsigned* a2);  // 1406ae5c0
+extern "C" int Actor_GetCurrentMovementType(Actor* self);  // 1406a6dd0
+extern "C" bool Actor_ComputeCurrentMovementType(char* self, unsigned* a2);  // 1406ae5c0
 extern "C" void BSFixedString_Release(char** str);  // 140eb1100
 extern "C" __m128 DAT_14191c7f0;
 namespace {
@@ -367,7 +367,7 @@ extern "C" void TESObjectREFR_SetAngle(long long, void*);  // 1402f0c30
 extern "C" char Actor_GetMountedBy(long long, long long*);  // 1406d33d0
 struct TESObjectREFR;
 struct TESWorldSpace;
-extern "C" long long AIProcess_GetCharController(long long a1);  // 140722110
+extern "C" long long AIProcess_GetCharController(long long self);  // 140722110
 extern "C" void TESWorldSpace_RemoveFromSky(long long, long long);  // 140311510
 extern "C" void TESWorldSpace_AddToSky(long long, long long);  // 140311270
 extern "C" void Actor_EndDeferredKill(long long, int);  // 1406cc950
@@ -383,7 +383,7 @@ extern "C" float DAT_141b5bdd0;
 extern "C" float DAT_1417ff7d0;
 extern "C" float DAT_141b5be28;
 extern "C" float Actor_GetCachedDPS(Actor*);  // 14068c020
-extern "C" void CombatController_ChangeProcessLevel(char* a1, unsigned int value2, unsigned int value3);  // 140560bf0
+extern "C" void CombatController_ChangeProcessLevel(char* self, unsigned int value2, unsigned int value3);  // 140560bf0
 namespace {
 // Struct_1406cc740_DAT_1431a5478: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406cc740_DAT_1431a5478 {

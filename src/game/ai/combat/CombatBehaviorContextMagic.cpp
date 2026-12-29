@@ -155,7 +155,7 @@ extern "C" MemoryManager DAT_14369a810;
 extern "C" float DAT_1420a2b18;
 extern "C" float DAT_1420a2b00;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(int* src, long long* out);  // 1402676c0
-extern "C" long long MagicSystem_GetMagicCastingSource(long long a1);  // 1401536e0
+extern "C" long long MagicSystem_GetMagicCastingSource(long long node);  // 1401536e0
 extern "C" TESForm* MagicItem_GetAVEffect(long long a);  // 140150aa0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 // 140cde250
@@ -213,9 +213,9 @@ struct Struct_1408b42d0_hostCtx {
 };
 static_assert(sizeof(Struct_1408b42d0_hostCtx) == 0xD8, "Struct_1408b42d0_hostCtx layout");
 }
-extern "C" bool MagicCaster_CastSpell(MagicCaster* param_1, MagicItem* param_2, Actor* param_3, unsigned char param_4);  // 1405ca260
-extern "C" unsigned char Actor_DualCastSpell(Actor* a1, TESObjectREFR* a2);  // 1406d6930
-extern "C" void CombatProjectileAimController_UpdateAimPoint(CombatProjectileAimController* a1);  // 14080c230
+extern "C" bool MagicCaster_CastSpell(MagicCaster* self, MagicItem* spell, Actor* target, unsigned char flags);  // 1405ca260
+extern "C" unsigned char Actor_DualCastSpell(Actor* self, TESObjectREFR* a2);  // 1406d6930
+extern "C" void CombatProjectileAimController_UpdateAimPoint(CombatProjectileAimController* self);  // 14080c230
 extern "C" __declspec(thread) void* tls_6a0;
 namespace {
 

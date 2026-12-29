@@ -66,11 +66,11 @@ static_assert(sizeof(Struct_140411970_vtbl) == 0x10, "Struct_140411970_vtbl layo
 // Opaque_140411970_rootOverride__p: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140411970_rootOverride__p;
 struct Node;
-extern "C" Atmosphere* Atmosphere_ctor(__int64 a1);  // 14040b4f0
-extern "C" Clouds* Clouds_ctor(char* a1);  // 14040bc90
-extern "C" Precipitation* Precipitation_ctor(void* a1);  // 14040eda0
-extern "C" Stars* Stars_ctor(void* a1);  // 14041a3c0
-extern "C" Sun* Sun_ctor(void* a1);  // 14041adf0
+extern "C" Atmosphere* Atmosphere_ctor(__int64 self);  // 14040b4f0
+extern "C" Clouds* Clouds_ctor(char* self);  // 14040bc90
+extern "C" Precipitation* Precipitation_ctor(void* self);  // 14040eda0
+extern "C" Stars* Stars_ctor(void* self);  // 14041a3c0
+extern "C" Sun* Sun_ctor(void* self);  // 14041adf0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" Node* NiNode_Ctor(Node* self, unsigned short n);  // 140ee1940
 extern "C" NiObjectNET* NiObjectNET_ctor(void** self);  // 140eeb940

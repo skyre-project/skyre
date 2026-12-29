@@ -4,7 +4,7 @@
 extern "C" void crt_memset(void*, int, unsigned long long);  // 1415a97f8
 extern "C" long long bnet_Catalog_BundleItem_ctor(void*);  // 141452b10
 
-extern "C" long long sub_14144fba0(void* a1) {
-    crt_memset(a1, 0, 0x900);
-    return bnet_Catalog_BundleItem_ctor(a1);
+extern "C" long long sub_14144fba0(void* dest /* src: GUESS (medium) */) {
+    crt_memset(dest, 0, 0x900);
+    return bnet_Catalog_BundleItem_ctor(dest);
 }

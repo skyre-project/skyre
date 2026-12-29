@@ -31,21 +31,21 @@ extern "C" void OwnedBuffer_assign(void* dst, void* src);  // 1412b3700
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
 extern "C" char DAT_141b58020[];
 
-extern "C" void* sub_1412b2880(Struct_1412b2880_a1* a1, void* a2) {
+extern "C" void* sub_1412b2880(Struct_1412b2880_a1* a1, void* other /* src: GUESS (medium) */) {
     void** d = (void**)a1;
-    void** s = (void**)a2;
-    if (a1 != a2) {
-        sub_1412b3770(a1, a2);
-        if ((char*)&a1->unk48 != (char*)((Struct_1412b2880_a2*)a2)->unk48) {
+    void** s = (void**)other;
+    if (a1 != other) {
+        sub_1412b3770(a1, other);
+        if ((char*)&a1->unk48 != (char*)((Struct_1412b2880_a2*)other)->unk48) {
             void* v5 = d[0x10];
             if (v5) {
                 bool f = v5 != (void*)&a1->unk48;
                 (*(void (**)(void*, bool))(*(char**)v5 + 0x20))(v5, f);
                 d[0x10] = 0;
             }
-            std_function_Reset_move_b4070(&a1->unk48, ((Struct_1412b2880_a2*)a2)->unk48);
+            std_function_Reset_move_b4070(&a1->unk48, ((Struct_1412b2880_a2*)other)->unk48);
         }
-        OwnedBuffer_assign(&a1->unk88, ((Struct_1412b2880_a2*)a2)->unk88);
+        OwnedBuffer_assign(&a1->unk88, ((Struct_1412b2880_a2*)other)->unk88);
         d[0x12] = s[0x12];
         void* t13 = s[0x13];
         s[0x12] = 0;

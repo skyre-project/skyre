@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_14044aab0_self) == 0x18, "Struct_14044aab0_self layo
 // Opaque_14044aab0_key: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14044aab0_key;
 
-extern "C" bool BSTHashMap_Find_4b0a0(void* self, void* a2, void* out);  // 14044b0a0
+extern "C" bool BSTHashMap_Find_4b0a0(void* self, void* key, void* out);  // 14044b0a0
 
 namespace {
 struct RefGuard {

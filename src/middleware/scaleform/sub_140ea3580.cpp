@@ -25,7 +25,7 @@ static_assert(sizeof(Struct_140ea3580_v3) == 0x10, "Struct_140ea3580_v3 layout")
 
 extern "C" unsigned long long DAT_1420da488;
 extern "C" void crt_security_check_cookie(unsigned long long cookie);  // 1415a89e0
-extern "C" void* FindEntryById(void* a1, bool b);  // 140ea47c0
+extern "C" void* FindEntryById(void* id, bool b);  // 140ea47c0
 extern "C" int scePad_SetFeatureReport(unsigned int id, void* buf, int n);  // 140ea6320
 
 extern "C" int sub_140ea3580(void* a1, int featureByte /* src: GUESS (medium) */) {

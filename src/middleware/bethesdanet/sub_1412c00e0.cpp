@@ -57,26 +57,26 @@ extern "C" bool sub_1412cc340(void* obj, const char* name);
 extern "C" void BSPlatform_ContentQueryParams_AddCategory(char* self, const char* name);  // 141261050
 extern "C" void BSPlatform_LogWarning_Stripped(const char* msg);  // 1412b1d10
 
-extern "C" unsigned char sub_1412c00e0(Struct_1412c00e0_a1* a1, Struct_1412c00e0_a2* a2, Struct_1412c00e0_a3* a3) {
+extern "C" unsigned char sub_1412c00e0(Struct_1412c00e0_a1* a1, Struct_1412c00e0_a2* query /* src: GUESS (low) */, Struct_1412c00e0_a3* a3) {
     void* v18[2];
     unsigned v19[4];
     BSPlatform_ContentQueryParams_Reset((char*)a3);
-    void* v6 = a2->unk00;
+    void* v6 = query->unk00;
     if (!v6) v6 = (void*)1;
     a3->unk00 = v6;
-    a3->unk08 = a2->unk08;
-    a3->unk10 = a2->unk10;
-    a3->unk14 = a2->unk14;
-    a3->unk18 = a2->unk18;
+    a3->unk08 = query->unk08;
+    a3->unk10 = query->unk10;
+    a3->unk14 = query->unk14;
+    a3->unk18 = query->unk18;
     const char* v7 = str_Empty_19;
-    if (a2->unk28) v7 = (const char*)a2->unk28;
+    if (query->unk28) v7 = (const char*)query->unk28;
     BSString_Set_0d710((BSStr*)&a3->unk28, v7, 0);
     const char* v8 = str_Empty_19;
-    if (a2->unk38) v8 = (const char*)a2->unk38;
+    if (query->unk38) v8 = (const char*)query->unk38;
     BSString_Set_0d710((BSStr*)&a3->unk38, v8, 0);
     BSTArrayHeapAllocator_ctor((char*)v18);
     BSTArrayBase_ctor((char*)v19);
-    BSTArray_CopyTo_AtOffset_0x48((char*)a2, (char*)v18);
+    BSTArray_CopyTo_AtOffset_0x48((char*)query, (char*)v18);
     unsigned n = v19[0];
     unsigned char ok;
     if (n) {

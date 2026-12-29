@@ -16,9 +16,9 @@ struct Struct_140e9ad60_a1 {
 static_assert(sizeof(Struct_140e9ad60_a1) == 0x20, "Struct_140e9ad60_a1 layout");
 }
 extern "C" GMemoryHeap* DAT_143275ae0;
-extern "C" long long sub_140e9ad60(Struct_140e9ad60_a1* a1, unsigned long long a2) {
+extern "C" long long sub_140e9ad60(Struct_140e9ad60_a1* a1, unsigned long long page /* src: GUESS (low) */) {
     unsigned long long cap = a1->unk10;
-    if (a2 >= cap) {
+    if (page >= cap) {
         GMemoryHeap* mm = GMemory_pGlobalHeap;
         void* arr = a1->unk18;
         void* grown;
@@ -33,7 +33,7 @@ extern "C" long long sub_140e9ad60(Struct_140e9ad60_a1* a1, unsigned long long a
     }
     int info2 = 0x88;
     void* result = GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, a1, 0xC00, &info2);
-    ((void**)a1->unk18)[a2] = result;
+    ((void**)a1->unk18)[page] = result;
     ++a1->unk08;
     return (long long)result;
 }

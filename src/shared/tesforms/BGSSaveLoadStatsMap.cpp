@@ -45,7 +45,7 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memory
 struct BSFile;
 extern "C" void BGSSaveLoadStatsMap_BuildStatsMap(char* self);  // 140633c40
 extern "C" void BGSSaveLoadStatsMap_OutputStats(char* self);  // 140634210
-extern "C" void BGSSaveLoadStatsMap_dtor(char* a1);  // 1406332f0
+extern "C" void BGSSaveLoadStatsMap_dtor(char* self);  // 1406332f0
 extern "C" __declspec(dllimport) int strcpy_s(char* d, unsigned long long n, const char* s);
 extern "C" __declspec(dllimport) int strcat_s(char* d, unsigned long long n, const char* s);
 extern "C" __declspec(dllimport) int _access(const char* p, int mode);

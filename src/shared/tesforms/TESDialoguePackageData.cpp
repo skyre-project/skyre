@@ -41,7 +41,7 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 struct PackageLocation;
 struct TESForm;
 struct BGSSaveGameBuffer;
-extern "C" void PackageLocation_SaveGame(PackageLocation* a1, BGSSaveGameBuffer* a2);
+extern "C" void PackageLocation_SaveGame(PackageLocation* self, BGSSaveGameBuffer* apSaveGameBuffer);
 extern "C" unsigned long long BGSSaveGameBuffer_SaveFormID_39b00(BGSSaveGameBuffer*, const TESForm*, int);
 extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer*, const void*, unsigned int, int, int);
 // 140639f00

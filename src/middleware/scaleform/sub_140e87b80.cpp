@@ -20,8 +20,9 @@ struct Struct_140e87b80_a1 {
 };
 static_assert(sizeof(Struct_140e87b80_a1) == 0x88, "Struct_140e87b80_a1 layout");
 }
-extern "C" void* GArrayPaged_AllocPage_87c70(Struct_140e87b80* a1, unsigned long long a2);  // 140e87c70
+extern "C" void* GArrayPaged_AllocPage_87c70(Struct_140e87b80* self, unsigned long long page);  // 140e87c70
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140e87b80(Struct_140e87b80_a1* self, unsigned int firstVertex /* src: GUESS (medium) */, unsigned int secondVertex /* src: GUESS (medium) */, int thirdVertex /* src: GUESS (medium) */) {
     volatile unsigned int spill[2];
     spill[0] = firstVertex;
@@ -29,13 +30,13 @@ extern "C" long long sub_140e87b80(Struct_140e87b80_a1* self, unsigned int first
     unsigned long long vertexPair = *(unsigned long long*)spill;
     Struct_140e87b80* unk78 = (Struct_140e87b80*)&self->unk78;
     unsigned long long unk00 = unk78->unk00;
-    unsigned long long v6 = unk00 >> 8;
-    if (v6 >= self->unk80) {
-        GArrayPaged_AllocPage_87c70(unk78, v6);
+    unsigned long long page = unk00 >> 8;
+    if (page >= self->unk80) {
+        GArrayPaged_AllocPage_87c70(unk78, page);
         unk00 = unk78->unk00;
     }
     unsigned long long wordIndex = 3ULL * (unsigned char)unk00;
-    char* result = ((char**)unk78->unk18)[v6];
+    char* result = ((char**)unk78->unk18)[page];
     ((Struct_140e87b80_result*)(&((unsigned int*)result)[wordIndex]))->unk00 = vertexPair;
     ((Struct_140e87b80_result*)(&((unsigned int*)result)[wordIndex]))->unk08 = thirdVertex;
     ++unk78->unk00;

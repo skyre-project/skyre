@@ -79,7 +79,7 @@ extern "C" void* DAT_1431eccb8;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" char BSTScatterTable_Insert_022c0(char* a1, unsigned* a2, unsigned long long* a3, ...);  // 1412022c0
-extern "C" __int64 BSPathingLocation_Read(char* a1, char* a2);  // 1411b81e0
+extern "C" __int64 BSPathingLocation_Read(char* self, char* aStream);  // 1411b81e0
 extern "C" void EmptyFunction_02840(char* a1, char* a2);  // 141202840
 extern "C" void BSTArrayHeapAllocator_dtor(void*);  // 140ce0f30
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c

@@ -31,9 +31,9 @@ struct Holder { char d[0x1A]; };
 extern "C" Holder* TESFileChunkBuffer_ctor(Holder* self, TESFile* rec);  // 1401ceac0
 extern "C" void TESFileChunkBuffer_dtor(void** p) noexcept;  // 1401cec10
 
-extern "C" void sub_140146160(Struct_140146160_a1* a1, TESFile* a2) {
+extern "C" void sub_140146160(Struct_140146160_a1* a1, TESFile* rec /* src: GUESS (medium) */) {
     Holder h;
-    TESFileChunkBuffer_ctor(&h, a2);
+    TESFileChunkBuffer_ctor(&h, rec);
     Struct_140146160_hp* hp = (Struct_140146160_hp*)&h;
     unsigned int** pc = (unsigned int**)&hp->unk08;
     unsigned long long end = *(unsigned long long*)hp + hp->unk10;

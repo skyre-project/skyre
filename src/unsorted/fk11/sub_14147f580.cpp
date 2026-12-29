@@ -78,11 +78,11 @@ struct Struct_14147f580_mem {
 static_assert(sizeof(Struct_14147f580_mem) == 0x2158, "Struct_14147f580_mem layout");
 }
 
-extern "C" void* bnet_SharedMutex_ctor(void* a1);  // 1413821d0
+extern "C" void* bnet_SharedMutex_ctor(void* lock);  // 1413821d0
 extern "C" void bnet_SharedMutex_lock_shared();  // 141382200
 extern "C" void bnet_SharedMutex_unlock_shared();  // 141382260
 extern "C" void** bnet_Subscription_ctor(void** self);  // 141390450
-extern "C" long long* bnet_Callback_MoveToHeap_65000(long long* a1, long long* a2);  // 141465000
+extern "C" long long* bnet_Callback_MoveToHeap_65000(long long* callback, long long* result);  // 141465000
 extern "C" void DestroyObject_86bd0(void*** a);  // 141486bd0
 
 extern "C" char vtbl_141b1ca78[];

@@ -11,7 +11,7 @@ struct Struct_140c5cee0_objectsOut {
 };
 static_assert(sizeof(Struct_140c5cee0_objectsOut) == 0xC, "Struct_140c5cee0_objectsOut layout");
 }
-extern "C" long long hkDataWorldDict_ObjectTracker_findTrackedObjectsByBase(void* a1, const void* key, int a3, int a4, void* a5);  // 140c606d0
+extern "C" long long hkDataWorldDict_ObjectTracker_findTrackedObjectsByBase(void* self, const void* key, int a3, int a4, void* a5);  // 140c606d0
 
 struct Opaque_140c5cee0_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 extern "C" long long sub_140c5cee0(hkDataWorldDict* self, const Opaque_140c5cee0_a2* className /* name src: FO4_PDB */, Struct_140c5cee0_objectsOut* objectsOut /* name src: FO4_PDB */) {

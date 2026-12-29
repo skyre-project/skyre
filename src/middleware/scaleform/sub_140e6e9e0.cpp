@@ -104,18 +104,18 @@ inline void ClearAndFree(char** slot, unsigned stride) {
 }
 }
 
-extern "C" void sub_140e6e9e0(GFxFontCacheManagerImpl* a1) {
-    EnterCriticalSection((LPCRITICAL_SECTION)&a1->unkEB0);
-    GFxFontCacheManagerImpl_InvalidateAll((char*)a1);
-    a1->BatchPackageQueue = &a1->BatchPackageQueue;
-    a1->unk88 = &a1->BatchPackageQueue;
-    FreeChain((char*)a1->BatchPackageStorage, 0xFE0);
-    a1->unk68 = 0x7F;
-    void** tabSlot = &a1->KnownFonts;
-    a1->BatchPackageStorage = 0;
-    a1->unk60 = 0;
+extern "C" void sub_140e6e9e0(GFxFontCacheManagerImpl* cache /* src: GUESS (low) */) {
+    EnterCriticalSection((LPCRITICAL_SECTION)&cache->unkEB0);
+    GFxFontCacheManagerImpl_InvalidateAll((char*)cache);
+    cache->BatchPackageQueue = &cache->BatchPackageQueue;
+    cache->unk88 = &cache->BatchPackageQueue;
+    FreeChain((char*)cache->BatchPackageStorage, 0xFE0);
+    cache->unk68 = 0x7F;
+    void** tabSlot = &cache->KnownFonts;
+    cache->BatchPackageStorage = 0;
+    cache->unk60 = 0;
     unsigned long long idx = 0;
-    a1->unk70 = 0;
+    cache->unk70 = 0;
     void** it = 0;
     if ((*tabSlot)) {
         unsigned long long cnt = ((Struct_140e6e9e0_tabSlot*)(*tabSlot))->unk08;
@@ -130,7 +130,7 @@ extern "C" void sub_140e6e9e0(GFxFontCacheManagerImpl* a1) {
     while (it) {
         Struct_140e6e9e0_t* t = (Struct_140e6e9e0_t*)*it;
         if (!t || (long long)idx > t->unk08) break;
-        GFxFontResource_RemoveDisposeHandler(((Struct_140e6e9e0_t_el*)((Struct_140e6e9e0_t_h*)t)->unk20)[idx].unk00, &a1->FontDisposer);
+        GFxFontResource_RemoveDisposeHandler(((Struct_140e6e9e0_t_el*)((Struct_140e6e9e0_t_h*)t)->unk20)[idx].unk00, &cache->FontDisposer);
         unsigned long long cnt = ((Struct_140e6e9e0_it*)(*it))->unk08;
         if ((long long)idx <= (long long)cnt && ++idx <= cnt) {
             unsigned long long* m = (unsigned long long*)&((Struct_140e6e9e0_it_el*)(*it))[idx].unk10[0];
@@ -142,25 +142,25 @@ extern "C" void sub_140e6e9e0(GFxFontCacheManagerImpl* a1) {
         }
     }
     if ((*tabSlot)) ClearAndFree((char**)tabSlot, 0x18);
-    char** head = (char**)&a1->VectorGlyphShapeList;
-    char** node = (char**)a1->unkD58;
+    char** head = (char**)&cache->VectorGlyphShapeList;
+    char** node = (char**)cache->unkD58;
     if (node != head) {
         do {
             void* payload = node[4];
             char** next = (char**)node[1];
             if (payload) GFxResource_Release_2b2b0(payload);
-            node[0] = (char*)a1->unkD40;
-            a1->unkD40 = node;
+            node[0] = (char*)cache->unkD40;
+            cache->unkD40 = node;
             node = next;
         } while (node != head);
     }
     *head = (char*)head;
-    a1->unkD58 = head;
-    FreeChain((char*)a1->VectorGlyphShapeStorage, 0x13D8);
-    a1->VectorGlyphShapeStorage = 0;
-    a1->unkD30 = 0;
-    a1->unkD38 = 0x7F;
-    a1->unkD40 = 0;
-    if (a1->VectorGlyphCache) ClearAndFree((char**)&a1->VectorGlyphCache, 0x28);
-    LeaveCriticalSection((LPCRITICAL_SECTION)&a1->unkEB0);
+    cache->unkD58 = head;
+    FreeChain((char*)cache->VectorGlyphShapeStorage, 0x13D8);
+    cache->VectorGlyphShapeStorage = 0;
+    cache->unkD30 = 0;
+    cache->unkD38 = 0x7F;
+    cache->unkD40 = 0;
+    if (cache->VectorGlyphCache) ClearAndFree((char**)&cache->VectorGlyphCache, 0x28);
+    LeaveCriticalSection((LPCRITICAL_SECTION)&cache->unkEB0);
 }

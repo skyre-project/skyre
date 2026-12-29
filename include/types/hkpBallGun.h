@@ -51,7 +51,7 @@ struct hkpBallGun : public hkpFirstPersonGun {
     unsigned char _pad_68[0x8];
 
     // ---- class methods ----
-    SKD_METHOD void fireGun_140ba7190(hkpWorld* a2, void* a3__p); // sub_140ba7190
+    SKD_METHOD void fireGun_140ba7190(hkpWorld* world /* src: GUESS (medium) */, void* a3__p); // sub_140ba7190
 };
 
 static_assert(sizeof(hkpBallGun) == 0x70, "hkpBallGun layout");

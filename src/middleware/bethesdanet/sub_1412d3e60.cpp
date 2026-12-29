@@ -52,7 +52,7 @@ extern "C" void* BSPlatform_BSAsyncRequestMap_Find(unsigned long long key);  // 
 extern "C" void* RTDynamicCast_a97da(void*, long, void*, void*, int);  // 1415a97da
 extern "C" long long BSPlatform_OnUploadStarted(unsigned long long a1, int a2, char* a3);  // 1412d3900
 extern "C" __int64 std_shared_ptr_dtor_d1b40(__int64 a1);  // 1412d1b40
-extern "C" __int64 sub_14133e500(__int64 a1, __int64 a2, __int64 a3);
+extern "C" __int64 sub_14133e500(__int64 self, __int64 a2, __int64 a3);
 extern "C" void DestroyObject_d3a90(void*** a);  // 1412d3a90
 extern "C" void sub_1412b71c0();
 extern "C" void sub_1412deef0(void* out, long long ctx, unsigned long long arg, void* cb);
@@ -103,6 +103,7 @@ struct CallbackVoid {
 };
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1412d3e60(unsigned long long* a1, long long* a2) {
     void* req = BSPlatform_BSAsyncRequestMap_Find(a1[3]);
     if (req) {
@@ -146,10 +147,10 @@ extern "C" void sub_1412d3e60(unsigned long long* a1, long long* a2) {
             cb.f_520 = 0;
             cb.vtbl = vtbl_141ad4928;
 
-            unsigned long long v7 = a1[1];
+            unsigned long long parameter = a1[1];
             long long* v8 = ((long long* (*)())sub_1412b71c0)();
             RetObj ret;
-            sub_1412deef0(&ret, *v8, v7, &cb);
+            sub_1412deef0(&ret, *v8, parameter, &cb);
         } else {
             BSPlatform_BSUploadRequest_UploadNextChunk(a1);
         }

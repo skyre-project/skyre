@@ -2,7 +2,7 @@
 // Encodes an integer into a paged stream using 2 or 3 bytes (low tag 0/1).
 #include <stdint.h>
 
-extern "C" long long GArrayPagedBase_allocatePage_81170(void* p, unsigned long long a2);  // 140e81170
+extern "C" long long GArrayPagedBase_allocatePage_81170(void* p, unsigned long long page);  // 140e81170
 
 namespace {
 struct PagedStream {

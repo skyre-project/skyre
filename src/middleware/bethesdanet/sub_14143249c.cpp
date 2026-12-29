@@ -3,6 +3,6 @@
 
 extern "C" void* bnet_SessionStepsBase_delete(void* a1 /* src: GUESS (high) */, int a2 /* src: GUESS (high) */);  // 1414325e0
 
-extern "C" void* sub_14143249c(void* a1 /* src: GUESS (high) */, int a2 /* src: GUESS (high) */) {
-    return bnet_SessionStepsBase_delete((char*)a1 - 0x18, a2);
+extern "C" void* sub_14143249c(void* a1 /* src: GUESS (high) */, int flags /* src: GUESS (high) */) {
+    return bnet_SessionStepsBase_delete((char*)a1 - 0x18, flags);
 }

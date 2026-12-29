@@ -14,7 +14,7 @@ static_assert(sizeof(Struct_140d12570_a1) == 0xA8, "Struct_140d12570_a1 layout")
 }
 
 extern "C" GMemoryHeap* DAT_143275ae0;
-extern "C" long long GASObject_Finalize_GC(void* a1);  // 140d125c0
+extern "C" long long GASObject_Finalize_GC(void* self);  // 140d125c0
 
 extern "C" long long sub_140d12570(Struct_140d12570_a1* a1) {
     void** p = (void**)a1->unkA0;

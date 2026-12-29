@@ -139,10 +139,10 @@ extern "C" void* hkLifoAllocator_allocateFromNewSlab(Lifo* self, int n0);  // 14
 extern "C" void hkLifoAllocator_slowBlockFree(Arena* self, char* ptr, int size);  // 140aa3430
 extern "C" void hkMapBase_dtor(void* self);  // 140aa6510
 extern "C" void hkMapBase_clearAndDeallocate_a66b0(unsigned long long* arr, Alloc140aa66b0* alloc);
-extern "C" int hkMapBase_getSizeInBytesFor(int a1);  // 140aa6930
+extern "C" int hkMapBase_getSizeInBytesFor(int numOfKeys);  // 140aa6930
 extern "C" uint64_t hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(const HashTable* table, uint64_t key, uint64_t defaultVal);  // 140aa6960
 extern "C" void hkMapBase_unsigned_long_long_unsigned_long_long_init(TableView* self, TableEntry* buffer, uint32_t byteSize);  // 140aa69f0
-extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* p2, unsigned long long key, unsigned long long val);  // 140aa6a60
+extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* alloc, unsigned long long key, unsigned long long val);  // 140aa6a60
 extern "C" unsigned long long* hkStringPtr_ctor_a77f0(unsigned long long* self, unsigned long long v, int unused);  // 140aa77f0
 namespace {
 // Struct_140bb2470_entry: the part of an object this function uses; src: SHAPE (a view, class not known)

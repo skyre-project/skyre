@@ -14,21 +14,21 @@ struct Struct_1412e2680_ctx {
 static_assert(sizeof(Struct_1412e2680_ctx) == 0x1A78, "Struct_1412e2680_ctx layout");
 }
 
-extern "C" void* bnet_FixedVector_FixedVector_Copy_6be60(void* a1, void* a2);  // 14126be60
+extern "C" void* bnet_FixedVector_FixedVector_Copy_6be60(void* a1, void* other);  // 14126be60
 extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 extern "C" bool sub_14128f330(char* a);
 extern "C" void* bnet_DeleteObject_d7280(void* p);  // 1412d7280
 extern "C" void bnet_Log_BDK_Internal(void* a, const char* fmt, ...);  // 1412d7c70
 extern "C" void bnet_ReportLog_bdk_internal(void* a, const char* fmt, ...);  // 1412d7cb0
-extern "C" long long bnet_MakeOperation_AndQueueCallback_da8c0(long long a1, long long a2, long long* a3);  // 1412da8c0
-extern "C" long long bnet_Mods_ValidateHardwarePlatforms(unsigned long long* a1);  // 1412e9ed0
+extern "C" long long bnet_MakeOperation_AndQueueCallback_da8c0(long long self, long long a2, long long* a3);  // 1412da8c0
+extern "C" long long bnet_Mods_ValidateHardwarePlatforms(unsigned long long* list);  // 1412e9ed0
 extern "C" unsigned long long bnet_GetGlobalContext();  // 1412fc5f0
 extern "C" void* bnet_Network_StartRequest(char* self, void* out, void* arg);  // 1413485b0
-extern "C" void* bnet_ListCuratedRequest_ctor(void* a1, unsigned int a2, __int64 a3, const wchar_t* a4);  // 141359b30
+extern "C" void* bnet_ListCuratedRequest_ctor(void* self, unsigned int platform, __int64 options, const wchar_t* callback);  // 141359b30
 extern "C" bool bnet_Library_IsRunning();  // 1412fce70
-extern "C" bool bnet_Logger_IsMuted(unsigned int a1, unsigned int a2);  // 14128c360
-extern "C" bool bnet_Logger_GoesToReport(unsigned int a1, unsigned int a2);  // 14128c1a0
+extern "C" bool bnet_Logger_IsMuted(unsigned int a1, unsigned int level);  // 14128c360
+extern "C" bool bnet_Logger_GoesToReport(unsigned int level, unsigned int a2);  // 14128c1a0
 
 extern "C" unsigned int DAT_1420d5040;
 extern "C" void* (*DAT_143356368)(size_t);

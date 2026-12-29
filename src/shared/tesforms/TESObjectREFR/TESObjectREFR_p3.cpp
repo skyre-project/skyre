@@ -569,8 +569,8 @@ extern "C" __declspec(dllimport) void EnterCriticalSection(void*);
 extern "C" __declspec(dllimport) void LeaveCriticalSection(void*);
 extern "C" char DAT_1431dfb90[];
 extern "C" char DAT_1431dfbc8[];
-extern "C" unsigned int TESObjectREFR_GetFirstFreeMarkerIndex(TESObjectREFR* param_1, Actor* param_2, char param_3);  // 1402ff700
-extern "C" bool TESObjectREFR_SetMarkerUsed(TESObjectREFR* param_1, unsigned param_2, void** param_3, char param_4, char param_5);  // 1402ff270
+extern "C" unsigned int TESObjectREFR_GetFirstFreeMarkerIndex(TESObjectREFR* self, Actor* targetRef, char param_3);  // 1402ff700
+extern "C" bool TESObjectREFR_SetMarkerUsed(TESObjectREFR* self, unsigned param_2, void** expectedOwner, char create, char skipOwnerCheck);  // 1402ff270
 namespace {
 struct LockGuard {
     char* p;
@@ -619,7 +619,7 @@ extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunc
 extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0
 extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 140eb1040
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
-extern "C" long long BGSAnimationSystemUtils_RequestAnimationSet_d9f90(TESObjectREFR* a1, int* a2, void* a3, unsigned a4, unsigned a5, long long a6, long long a7, long long a8, bool a9);  // 1407d9f90
+extern "C" long long BGSAnimationSystemUtils_RequestAnimationSet_d9f90(TESObjectREFR* self, int* id, void* a3, unsigned a4, unsigned a5, long long a6, long long a7, long long a8, bool a9);  // 1407d9f90
 extern "C" char DAT_1417efb40[];
 extern "C" char DAT_1417e1408[];
 namespace {
@@ -643,7 +643,7 @@ static_assert(sizeof(Struct_140755b40_holderObj) == 0x18, "Struct_140755b40_hold
 }
 typedef void* P;
 extern "C" P TESObjectREFR_FindReferenceFor3D(P node);  // 1402eece0
-extern "C" NiCollisionObject* bhkNiCollisionObject_Getbhk(char* a1);  // 1403fca90
+extern "C" NiCollisionObject* bhkNiCollisionObject_Getbhk(char* self);  // 1403fca90
 extern "C" unsigned long long Actor_GetCharController(char* a);  // 140675310
 extern "C" bhkRefObject* bhkCharacterController_GetSupportBody(bhkCharacterController* a);  // 141066160
 extern "C" char* sub_1410661d0(bhkCharacterController* a);
@@ -895,9 +895,9 @@ struct M3 {
     float m[9];
 };
 }
-extern "C" void NiMatrix3_FromEulerAnglesXYZ(M3* out, float a2, float a3, float a4);  // 140ede280
+extern "C" void NiMatrix3_FromEulerAnglesXYZ(M3* out, float angleX, float angleY, float angleZ);  // 140ede280
 extern "C" void NiQuaternion_FromRotation(float* q, const float* m);  // 140ef9250
-extern "C" char bhkRigidBody_SetMotionType(bhkRefObject* a1, int a2);  // 1410586b0
+extern "C" char bhkRigidBody_SetMotionType(bhkRefObject* self, int newState);  // 1410586b0
 extern "C" void NiQuaternion_ToRotation(float* q, float* dst);  // 1402fbdf0
 extern "C" void bhkNiCollisionObject_ForceNoSync(bhkNiCollisionObject* self);  // 14106b580
 namespace {
@@ -1005,7 +1005,7 @@ struct Struct_1402f5cd0_node {
 };
 static_assert(sizeof(Struct_1402f5cd0_node) == 0x128, "Struct_1402f5cd0_node layout");
 }
-extern "C" BSMultiBoundOBB* BSMultiBoundOBB_ctor(void* param_1);  // 140fcf800
+extern "C" BSMultiBoundOBB* BSMultiBoundOBB_ctor(void* self);  // 140fcf800
 extern "C" bool BSMultiBoundOBB_IsRotationAxisAligned(const float* a);  // 140fd0af0
 extern "C" void NiMatrix3_ExtractAngleAndAxis(const void* mat, float* outZ, float* outY, float* outX, float* outW);  // 140edd980
 extern "C" void* RTDynamicCast_a97da(void* ptr, long vfDelta, void* fromType, void* toType, int isReference);  // 1415a97da

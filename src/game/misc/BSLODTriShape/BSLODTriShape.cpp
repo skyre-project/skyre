@@ -17,7 +17,7 @@ struct NiTriShape;
 
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void sub_140f17b80(void* aw1, void* aw2, long long aw3);
-extern "C" NiTriShape* NiTriShape_ctor_183f0(void* a1);  // 140f183f0
+extern "C" NiTriShape* NiTriShape_ctor_183f0(void* self);  // 140f183f0
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
@@ -59,7 +59,7 @@ extern "C" char DAT_141a4f990[];
 extern "C" void NiTriShape_dtor_183c0(void* a);  // 140f183c0
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" bool NiSkinPartition_GetLevelActive(void* p, unsigned int a, unsigned int b);
-extern "C" unsigned int BSLODTriShape_GetNumPrimitivesAtLodMode(void* p, unsigned int a2);
+extern "C" unsigned int BSLODTriShape_GetNumPrimitivesAtLodMode(void* p, unsigned int mode);
 // The number of triangles to draw: those of the first `mode` parts of the mesh, or with kOnePart those of a single part.
 namespace {
 

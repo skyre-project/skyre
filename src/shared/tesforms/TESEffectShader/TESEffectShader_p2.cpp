@@ -55,7 +55,7 @@ struct Struct_14026c0f0_obj {
 static_assert(sizeof(Struct_14026c0f0_obj) == 0x88, "Struct_14026c0f0_obj layout");
 }
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
-extern "C" void TESEffectShader_ResetEffectShaderData(TESEffectShader* a1, void* obj, NiAVObject* a2, NiSourceTexture* a3, void* a4, void* a5);
+extern "C" void TESEffectShader_ResetEffectShaderData(TESEffectShader* self, void* obj, NiAVObject* root, NiSourceTexture* a3, void* a4, void* a5);
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" unsigned int DAT_14369a278;

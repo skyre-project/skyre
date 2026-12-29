@@ -28,8 +28,8 @@ struct Frame {
 };
 }
 
-extern "C" char NodeAndTangentFunctor_GroundNodeAndTangentModifyFunctor_call(long long a1, void* a2, int a3, void* a4, void* a5);  // 1412437f0
-extern "C" float AngleSinCosArc_GetAngleLength(void* a1);  // 141244080
+extern "C" char NodeAndTangentFunctor_GroundNodeAndTangentModifyFunctor_call(long long a1, void* pos, int flipFlag, void* scaleSrc, void* record);  // 1412437f0
+extern "C" float AngleSinCosArc_GetAngleLength(void* self);  // 141244080
 extern "C" __m128 sincosf_a8050(float x);  // 1415a8050
 extern "C" unsigned char BSPathSmootherRayCast_SimpleCheckArcAgainstNavMesh(void* tr, void* a2, void* pt, void* out);  // 14120b960
 

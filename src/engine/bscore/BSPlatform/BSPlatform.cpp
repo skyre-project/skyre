@@ -53,7 +53,7 @@ extern "C" const char* sub_140a68c40(void* mgr, const char* p);
 extern "C" unsigned int* sub_140a68e60(void* mgr, void* p, void* q);
 extern "C" long long* BSStringT_Assign(MarketplaceContentEntry* self, const char* p);  // 1415bda60
 extern "C" void* Rec_ctor_e7ac0(void* self, const void* o);  // 140ce7ac0
-extern "C" void MarketplaceContent_SetFileRecord(void* a1, void* a2);  // 1415bd960
+extern "C" void MarketplaceContent_SetFileRecord(void* self, void* a2);  // 1415bd960
 extern "C" void MarketplaceContentEntry_SetSize(MarketplaceContentEntry* a, unsigned long long b);  // 1415bd7c0
 extern "C" void sub_1415bd850(void* a, unsigned char b);
 extern "C" void sub_1415bd860(void* a, unsigned char b);

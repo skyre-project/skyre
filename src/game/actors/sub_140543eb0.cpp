@@ -12,7 +12,7 @@ struct Struct_140543eb0_a1 {
 static_assert(sizeof(Struct_140543eb0_a1) == 0x10, "Struct_140543eb0_a1 layout");
 }
 
-extern "C" unsigned BSAnimationGraphManager_ForEachAnimationGraph(BSAnimationGraphManager* a1, long long a2);  // 140544260
+extern "C" unsigned BSAnimationGraphManager_ForEachAnimationGraph(BSAnimationGraphManager* self, long long a2);  // 140544260
 
 // Packs {this+8, a4, a5, a3} into a stack block, calls sub_140544260(a2, block), returns true.
 extern "C" bool sub_140543eb0(Struct_140543eb0_a1* owner /* src: GUESS (low) */, BSAnimationGraphManager* animationGraphManager, s64 a3, s64 a4, s64 a5) {

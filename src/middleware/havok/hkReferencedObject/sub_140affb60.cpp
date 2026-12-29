@@ -25,9 +25,9 @@ struct Struct_140affb60_p2 {
 };
 static_assert(sizeof(Struct_140affb60_p2) == 0x28, "Struct_140affb60_p2 layout");
 }
-extern "C" long long hkbUtils_findMemberByPath(long long p3, unsigned long long key, unsigned char* out1, void* out2, void* out3, int** out4);  // 140aeff80
+extern "C" long long hkbUtils_findMemberByPath(long long rootObject, unsigned long long key, unsigned char* out1, void* out2, void* out3, int** out4);  // 140aeff80
 extern "C" long long* hkClassMember_getAttribute(unsigned long long a, const char* name);  // 140ab1130
-extern "C" void sub_140affb60(hkbVariableBindingSet* self, Struct_140affb60_p2* p2, long long p3) {
+extern "C" void sub_140affb60(hkbVariableBindingSet* self, Struct_140affb60_p2* rec /* src: GUESS (low) */, long long rootObject /* src: GUESS (medium) */) {
     union {
         unsigned char b;
         char b_room[0x10];
@@ -35,22 +35,22 @@ extern "C" void sub_140affb60(hkbVariableBindingSet* self, Struct_140affb60_p2* 
     int* l20 = 0;
     unsigned long long l18[2];
     l18[0] = 0;
-    long long l1 = hkbUtils_findMemberByPath(p3, *(unsigned long long*)p2 & 0xfffffffffffffffeULL, &b, (unsigned long long*)p2 + 1, l18, &l20);
+    long long l1 = hkbUtils_findMemberByPath(rootObject, *(unsigned long long*)rec & 0xfffffffffffffffeULL, &b, (unsigned long long*)rec + 1, l18, &l20);
     if (l1 == 0) {
-        p2->unk10 = 0xffffffffu;
+        rec->unk10 = 0xffffffffu;
         return;
     }
     if (l20 == 0) {
-        p2->unk10 = ((int)l1 - (int)p3) + 1;
+        rec->unk10 = ((int)l1 - (int)rootObject) + 1;
     } else {
-        p2->unk10 = ((int)(long long)l20 - (int)p3) + 1;
-        p2->unk14 = ((int)l1 - *l20) + 1;
+        rec->unk10 = ((int)(long long)l20 - (int)rootObject) + 1;
+        rec->unk14 = ((int)l1 - *l20) + 1;
     }
-    p2->unk22 = b;
-    p2->unk24 = 0;
+    rec->unk22 = b;
+    rec->unk24 = 0;
     long long* pl = hkClassMember_getAttribute(l18[0], "hkb.RoleAttribute");
     if (pl != 0 && (((Struct_140affb60_pl*)(*pl))->unk02 & 0x10) != 0) {
-        p2->unk24 = 1;
+        rec->unk24 = 1;
         self->hasOutputBinding = 1;
     }
 }

@@ -16,7 +16,7 @@ struct Struct_140cfccf0_self {
 static_assert(sizeof(Struct_140cfccf0_self) == 0x10, "Struct_140cfccf0_self layout");
 }
 
-extern "C" char* GString_AllocDataCopy2(void* unused, void* alloc, unsigned long long len, unsigned long long flags, const char* p5, unsigned long long n5, const char* p7, unsigned long long n7);  // 140cfdad0
+extern "C" char* GString_AllocDataCopy2(void* unused, void* alloc, unsigned long long len, unsigned long long flags, const char* str1, unsigned long long n5, const char* str2, unsigned long long n7);  // 140cfdad0
 extern "C" void* crt_memcpy(void* dst, const void* src, unsigned long long n);  // 1415a97ec
 extern "C" char DAT_1420cce00[];
 extern "C" long DAT_1420cce08;

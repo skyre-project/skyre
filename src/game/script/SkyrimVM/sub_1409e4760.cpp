@@ -27,16 +27,16 @@ struct Visitor {
 
 extern "C" void BSRecursiveLock_Lock(unsigned* lock, unsigned spins);  // 1401b4d80
 extern "C" int BSStorage_PrepareStreamBuffer(Stream* s, unsigned long long n);  // 1402fec00
-extern "C" unsigned char sub_1409af850(char* a1, void* a2, Stream* a3);
-extern "C" int Stream_WriteU16(Stream* self, unsigned short a2);  // 1409bb300
-extern "C" bool SkyrimScript_PathingCallbackMgr_Save(void* a1, Stream* a2);  // 1409c1e60
-extern "C" bool SkyrimScript_QuestCallbackMgr_SaveGame(void* a1, Stream* a2);  // 1409c7060
-extern "C" bool sub_1409cd610(void* a1, Stream* a2);
-extern "C" unsigned char sub_1409e5540(SkyrimVM* a1, __int64 a2, __int64 a3);
-extern "C" bool sub_1409e7bb0(SkyrimVM* a1, Stream* a2, char* a3);
-extern "C" void sub_1409ea660(void* a1, void* a2);
-extern "C" bool SkyrimVM_SaveInventoryEventFilters(Table* a1, Visitor* a2);  // 1409eae70
-extern "C" unsigned int sub_1409eb170(void* a1, void* a2);
+extern "C" unsigned char sub_1409af850(char* self, void* callbackCtx, Stream* stream);
+extern "C" int Stream_WriteU16(Stream* self, unsigned short value);  // 1409bb300
+extern "C" bool SkyrimScript_PathingCallbackMgr_Save(void* self, Stream* a2);  // 1409c1e60
+extern "C" bool SkyrimScript_QuestCallbackMgr_SaveGame(void* self, Stream* memStorage);  // 1409c7060
+extern "C" bool sub_1409cd610(void* self, Stream* stream);
+extern "C" unsigned char sub_1409e5540(SkyrimVM* self, __int64 visitor, __int64 streamArg);
+extern "C" bool sub_1409e7bb0(SkyrimVM* self, Stream* a2, char* a3);
+extern "C" void sub_1409ea660(void* array, void* ctx);
+extern "C" bool SkyrimVM_SaveInventoryEventFilters(Table* table, Visitor* visitor);  // 1409eae70
+extern "C" unsigned int sub_1409eb170(void* table, void* writer);
 extern "C" void sub_140a329b0(__int64 aw1);
 extern "C" void BSScript_IHandleReaderWriter_dtor(void** a);  // 14148fc10
 extern "C" void BSScript_ErrorLogger_PostError_99d90(char* self, void* a, unsigned kind);  // 141499d90

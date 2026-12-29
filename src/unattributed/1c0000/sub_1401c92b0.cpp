@@ -50,7 +50,7 @@ static_assert(sizeof(Struct_1401c92b0_owner) == 0x10, "Struct_1401c92b0_owner la
 }
 
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-extern "C" void* sub_1401c92b0(Struct_1401c92b0_owner* a1, void* (*a2)(void*, void*), Opaque_1401c92b0_callbackArg* a3);
+extern "C" void* sub_1401c92b0(Struct_1401c92b0_owner* owner, void* (*callback)(void*, void*), Opaque_1401c92b0_callbackArg* callbackArg);
 
 extern "C" void* sub_1401c92b0(Struct_1401c92b0_owner* owner /* src: GUESS (medium) */, void* (*callback /* src: GUESS (medium) */)(void*, void*), Opaque_1401c92b0_callbackArg* callbackArg /* src: GUESS (medium) */) {
     Opaque_1401c92b0_lastResult* lastResult = 0;  // src: GUESS (medium)

@@ -18,11 +18,11 @@ extern "C" char DAT_143340030[];
 extern "C" char DAT_143340688[];
 extern "C" char DAT_1433406b0[];
 
-extern "C" long long sub_14117d8a0(long long a1) {
+extern "C" long long sub_14117d8a0(long long sysAlloc /* src: GUESS (medium) */) {
     void* result;
     if (!Scaleform_HeapPT_GlobalPageTable && !Scaleform_HeapPT_GlobalRoot) {
         GHeapGlobalPageTable_Init();
-        GSysAllocWrapper_ctor(g_GHeap_SysAllocWrapper, (void*)a1);
+        GSysAllocWrapper_ctor(g_GHeap_SysAllocWrapper, (void*)sysAlloc);
         GHeapStarter_ctor(g_GHeap_Starter, g_GHeap_SysAllocWrapper, 0x8000, 0x2000);
         GHeapBookkeeper_ctor(DAT_143340030, g_GHeap_SysAllocWrapper, 0x8000);
         GLock_ctor(DAT_143340688, 0);

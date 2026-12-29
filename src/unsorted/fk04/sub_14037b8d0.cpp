@@ -33,8 +33,8 @@ static_assert(sizeof(Struct_14037b8d0_obj) == 0x1B, "Struct_14037b8d0_obj layout
 
 extern "C" bool Script_ParseParameters(void* params, const char* data, void* off, TESObjectREFR* a4, TESObjectREFR* a5, void* script, void* ctx, void*);  // 140344ca0
 extern "C" float ConsoleLog_PrintLine(void* a, void* b, ...);  // 14090f1b0
-extern "C" unsigned long SkyrimScript_Profiler_UnregisterObjectForProfile(SkyrimScript__Profiler* a1, unsigned long long a2);  // 1409c3e40
-extern "C" void* SkyrimVM_GetProfiler(SkyrimVM* a1);  // 1409e21c0
+extern "C" unsigned long SkyrimScript_Profiler_UnregisterObjectForProfile(SkyrimScript__Profiler* self, unsigned long long key);  // 1409c3e40
+extern "C" void* SkyrimVM_GetProfiler(SkyrimVM* self);  // 1409e21c0
 
 extern "C" SkyrimVM* DAT_1421a36e0;  // class: SkyrimVM (te: singleton (methods retail calls on it + heap scan))
 extern "C" void* DAT_1431dfb70;

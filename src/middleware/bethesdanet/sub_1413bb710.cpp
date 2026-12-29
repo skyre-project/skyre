@@ -22,7 +22,7 @@ static_assert(sizeof(Struct_1413bb710_a1) == 0x23038, "Struct_1413bb710_a1 layou
 }
 
 extern "C" void bnet_Request_KeepResponse_4ae70(void* a, void* b);  // 14134ae70
-extern "C" long long bnet_ResultFromCoreError(int param_1, int param_2, unsigned long long param_3);  // 1413401a0
+extern "C" long long bnet_ResultFromCoreError(int status, int code, unsigned long long errorBody);  // 1413401a0
 extern "C" unsigned char bnet_HttpResponse_HasError(char* a);  // 1413e0e90
 
 extern "C" void* sub_1413bb710(Struct_1413bb710_a1* self /* src: GUESS (medium) */, long long* out /* src: GUESS (medium) */, Struct_14137dbe0* object /* src: GUESS (low) */) {

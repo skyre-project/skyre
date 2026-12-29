@@ -21,14 +21,14 @@ extern "C" char* DAT_143230530;
 extern "C" void EHVectorConstructorIterator(void* p, unsigned long long size, unsigned long long count, void* ctor, void* dtor);  // 1415a7fc4
 extern "C" void CRT_EHVectorDestructorIterator(void* p, unsigned long long size, unsigned long long count, void* dtor);  // 1415a7e5c
 extern "C" void* GFxValue_ctor_75550(char* self);  // 140575550
-extern "C" unsigned GFxValue_Release(char* a1);  // 140575960
+extern "C" unsigned GFxValue_Release(char* self);  // 140575960
 extern "C" unsigned short Actor_GetLevel(void* a);  // 1406797a0
-extern "C" long long CharacterProgression_GetLevelInfo(unsigned** a1, float* a2, float* a3);  // 14078dc60
+extern "C" long long CharacterProgression_GetLevelInfo(unsigned** self, float* outValue, float* outFloat);  // 14078dc60
 extern "C" void GFxValue_ObjectInterface_ObjectAddRef(void* unused, char* tag, int* obj);  // 140cf6830
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
 extern "C" void* BSWin32SystemUtility_func(void);  // 141598ef0
 extern "C" char BSSystemUtility_CallVirtualSlot8(void* a);  // 1415993d0
-extern "C" long long FxDelegateArgs_Respond(long long a1, long long* a2);  // 14117a8a0
+extern "C" long long FxDelegateArgs_Respond(long long self, long long* fxResponseArgs);  // 14117a8a0
 
 namespace {
 // GFxValue as laid out on retail's stack: {pObjectInterface, Type, pad, value}

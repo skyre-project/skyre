@@ -54,12 +54,13 @@ typedef void* (*sub_1000000000000023b_fn)(unsigned int, unsigned int);
 #define sub_1000000000000023b ((sub_1000000000000023b_fn)*(void**)DAT_1417c8d50)
 extern "C" void* crt_wcsdup(void*);  // 14010b920
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" __int64 sub_14010bbf0(void* timeInfo /* src: GUESS (medium) */, __int64 unusedArg /* src: GUESS (low) */, void* locale /* src: GUESS (medium) */) {
     Struct_14010bbf0_self* self = (Struct_14010bbf0_self*)timeInfo;
     Cvtvec cvtvec;
     *(Cvtvec*)&self->unk2C = *sub_10000000000000146(locale, &cvtvec);
-    void* v5 = sub_10000000000000147(locale);
-    self->unk10 = crt_wcsdup(v5);
+    void* text = sub_10000000000000147(locale);
+    self->unk10 = crt_wcsdup(text);
     unsigned short* wideMonths = (unsigned short*)sub_10000000000000148(locale);  // src: GUESS (confidence: low) (read off the code: v6 -> unsigned short*)
     self->unk18 = crt_wcsdup(wideMonths);
     Struct_14010bbf0_p* p = (Struct_14010bbf0_p*)sub_1000000000000023b(0xD, 2);

@@ -17,17 +17,17 @@ static_assert(sizeof(Struct_1412ccd50_a1) == 0x40, "Struct_1412ccd50_a1 layout")
 }
 
 extern "C" unsigned long long MemoryManager_AllocAligned_0ec50(unsigned long long n);  // 14010ec50
-extern "C" char* Json_Reader_ctor(char* a1);  // 140a7b6b0
-extern "C" unsigned long long* Json_Value_ctor_7bad0(unsigned long long* param_1, unsigned long long* param_2);  // 140a7bad0
-extern "C" void* Json_Value_ctor_7be50(void* a1, int a2);  // 140a7be50
+extern "C" char* Json_Reader_ctor(char* self);  // 140a7b6b0
+extern "C" unsigned long long* Json_Value_ctor_7bad0(unsigned long long* param_1, unsigned long long* other);  // 140a7bad0
+extern "C" void* Json_Value_ctor_7be50(void* self, int type);  // 140a7be50
 extern "C" void Json_Value_dtor(char* v) noexcept;  // 140a7cbd0
-extern "C" void* Json_Value_assign(char* a1, char* a2);  // 140a7cd50
+extern "C" void* Json_Value_assign(char* dst, char* other);  // 140a7cd50
 extern "C" bool Json_Value_isNull(char* a);  // 140a876a0
-extern "C" long long Json_Reader_parse_88c20(char* a1, unsigned long long* a2, void* a3, bool a4);  // 140a88c20
-extern "C" __int64 Json_Reader_dtor_821a0(__int64* a1);  // 1412821a0
-extern "C" bool ReadCategories(char* a1, char** a2);  // 1412ce780
-extern "C" bool sub_1412ce990(char* a1, unsigned long long* a2);
-extern "C" unsigned char LoadTranslations(void* a1, const void* a2);  // 1412ecac0
+extern "C" long long Json_Reader_parse_88c20(char* self, unsigned long long* a2, void* root, bool collectComments);  // 140a88c20
+extern "C" __int64 Json_Reader_dtor_821a0(__int64* self);  // 1412821a0
+extern "C" bool ReadCategories(char* self, char** categories);  // 1412ce780
+extern "C" bool sub_1412ce990(char* self, unsigned long long* categories);
+extern "C" unsigned char LoadTranslations(void* translator, const void* path);  // 1412ecac0
 extern "C" void operator_delete_sized(void* p, size_t sz);  // 1415a743c
 extern "C" void ThrowStringLengthError();  // 14010f150
 extern "C" void* crt_memmove(void* d, const void* s, size_t n);  // 1415a97f2
@@ -57,7 +57,7 @@ union Local14 {
 };
 }
 
-extern "C" unsigned char sub_1412ccd50(Struct_1412ccd50_a1* self /* src: GUESS (medium) */, char* a2) {
+extern "C" unsigned char sub_1412ccd50(Struct_1412ccd50_a1* self /* src: GUESS (medium) */, char* src /* src: GUESS (medium) */) {
     Obj17 rootValue;
     Obj19 jsonReader;
     char buffer[40];
@@ -70,7 +70,7 @@ extern "C" unsigned char sub_1412ccd50(Struct_1412ccd50_a1* self /* src: GUESS (
     size_t index = 0xFFFFFFFFFFFFFFFFull;
     do
         ++index;
-    while (a2[index]);
+    while (src[index]);
 
     if (index > 0xF) {
         unsigned long long v6 = 0x7FFFFFFFFFFFFFFFull;
@@ -84,12 +84,12 @@ extern "C" unsigned char sub_1412ccd50(Struct_1412ccd50_a1* self /* src: GUESS (
         char* v7 = (char*)MemoryManager_AllocAligned_0ec50(v6 + 1);
         local.s.len = index;
         local.s.cap = v6;
-        crt_memcpy(v7, a2, index);
+        crt_memcpy(v7, src, index);
         v7[index] = 0;
         local.s.p = v7;
     } else {
         local.s.len = index;
-        crt_memmove(local.raw, a2, index);
+        crt_memmove(local.raw, src, index);
         local.raw[index] = 0;
     }
 

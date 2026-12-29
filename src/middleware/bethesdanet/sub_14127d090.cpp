@@ -42,7 +42,7 @@ struct IAllocatorFunctor;
 
 extern "C" long long* std_string_assign_0d1b0(long long* self, const void* src, unsigned long long n);  // 14010d1b0
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
-extern "C" unsigned long long* Json_Value_ctor_7bad0(unsigned long long* param_1, unsigned long long* param_2);  // 140a7bad0
+extern "C" unsigned long long* Json_Value_ctor_7bad0(unsigned long long* param_1, unsigned long long* other);  // 140a7bad0
 extern "C" void Json_Value_dtor(char* v) noexcept;  // 140a7cbd0
 extern "C" bool Json_Value_isNull(char* a);  // 140a876a0
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
@@ -62,12 +62,13 @@ extern "C" void* DAT_1417c8ed8;
 extern "C" const unsigned char xmmword_141B5C0D0[16];
 extern "C" const char str_141ad17c8[];
 
-extern "C" void sub_14127d090(Struct_14127d090_a1* self /* src: GUESS (medium) */, int a2, const char* a3) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_14127d090(Struct_14127d090_a1* self /* src: GUESS (medium) */, int a2, const char* src /* src: GUESS (medium) */) {
     if (a2 != 0) return;
     unsigned long long v15[2];
     unsigned long long si[2];
     unsigned long long v17[6];
-    unsigned long long v18[6];
+    unsigned long long root[6];
     char jsonReader[0xC0];
     unsigned char wasParsed;
     unsigned index;
@@ -77,14 +78,14 @@ extern "C" void sub_14127d090(Struct_14127d090_a1* self /* src: GUESS (medium) *
     unsigned slotIndex;
     Struct_14127d090_v14* entry;
     size_t position = -1;
-    do { ++position; } while (a3[position]);
+    do { ++position; } while (src[position]);
 
-    Json_Value_ctor_7be50(v18, 0);
+    Json_Value_ctor_7be50(root, 0);
     Json_Reader_ctor(jsonReader);
     memcpy(si, xmmword_141B5C0D0, 16);
     *(char*)v15 = 0;
-    std_string_assign_0d1b0((long long*)v15, a3, position);
-    wasParsed = Json_Reader_parse_88c20(jsonReader, v15, v18, true);
+    std_string_assign_0d1b0((long long*)v15, src, position);
+    wasParsed = Json_Reader_parse_88c20(jsonReader, v15, root, true);
     if (si[1] >= 0x10ULL) {
         unsigned long long v7 = v15[0];
         if (si[1] + 1 >= 0x1000ULL) {
@@ -95,7 +96,7 @@ extern "C" void sub_14127d090(Struct_14127d090_a1* self /* src: GUESS (medium) *
         ((void (*)(unsigned long long))operator_delete_sized)(v7);
     }
     if (wasParsed) {
-        void* userList = Json_Value_at_7d8b0(v18, "Users");
+        void* userList = Json_Value_at_7d8b0(root, "Users");
         Json_Value_ctor_7bad0(v17, (unsigned long long*)userList);
         if (!Json_Value_isNull((char*)v17)) {
             index = 0;
@@ -121,5 +122,5 @@ extern "C" void sub_14127d090(Struct_14127d090_a1* self /* src: GUESS (medium) *
         Json_Value_dtor((char*)v17);
     }
     Json_Reader_dtor_821a0(jsonReader);
-    Json_Value_dtor((char*)v18);
+    Json_Value_dtor((char*)root);
 }

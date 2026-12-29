@@ -75,11 +75,11 @@ static_assert(sizeof(Struct_140fc8190_slot) == 0x8, "Struct_140fc8190_slot layou
 }
 extern "C" char vtbl_141a691a0[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-extern "C" void sub_140fc8010(int* a1);
+extern "C" void sub_140fc8010(int* self);
 extern "C" void* BSTask_dtor_c26b0(BSTask*);  // 140fc26b0
 extern "C" void sub_140fc6bc0(char* a, char* b, char* c);
 extern "C" char* DAT_14331f570;
-extern "C" void BSTaskManager_CancelTask(long long param_1, IOTask* param_2, unsigned long long p3, unsigned long long p4);  // 140fc2e10
+extern "C" void BSTaskManager_CancelTask(long long self, IOTask* task, unsigned long long p3, unsigned long long p4);  // 140fc2e10
 extern "C" void QueuedFile_dtor_c79a0(QueuedFile*);  // 140fc79a0
 #include <stdint.h>
 #include "global_names.h"  // global names

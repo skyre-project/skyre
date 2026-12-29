@@ -61,7 +61,7 @@ extern "C" char DAT_141859580[];
 extern "C" char vtbl_1417e16e8[];
 extern "C" char vtbl_1417e1408[];
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* alloc, unsigned cap, unsigned arg);  // 140ce0a20
-extern "C" char BGSSceneAction_Load(BGSSceneAction* a1, TESFile* a2);  // 1403aad70
+extern "C" char BGSSceneAction_Load(BGSSceneAction* self, TESFile* mod);  // 1403aad70
 namespace {
 struct HeapFunctor {
     void* vt;
@@ -76,10 +76,10 @@ extern "C" void TESForm_AddCompileIndex(unsigned* hdr, TESFile* ctx);  // 1401e6
 extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
 extern "C" void TESObjectREFR_SetCurrentSceneActionComplete(Actor* self, int arg);  // 1402e6ab0
-extern "C" unsigned char Actor_IsInDialoguewithPlayer(Actor* p1);  // 140672e00
+extern "C" unsigned char Actor_IsInDialoguewithPlayer(Actor* self);  // 140672e00
 extern "C" unsigned long long Actor_GetCurrentPackage_a15c0(char* a);  // 1406a15c0
 extern "C" void AIProcess_SetCurrentPackage(char* self, TESPackage* target, Actor* ctx);  // 1406e9970
-extern "C" void AIProcess_SetupNewPackage(long long param_1);  // 1406f3ef0
+extern "C" void AIProcess_SetupNewPackage(long long self);  // 1406f3ef0
 extern "C" long long* AIProcess_ClearCurrentDataforProcess(Actor* self, Actor* process, long long param_3, long long param_4);  // 140726820
 extern "C" int* DAT_1420b7dc0[];
 extern "C" char* DAT_1431df300;

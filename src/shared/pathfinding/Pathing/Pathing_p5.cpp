@@ -105,8 +105,8 @@ struct ScrapArray;
 extern "C" void PathingRequest_dtor(PathingRequest* a);  // 1404e3290
 extern "C" NavMeshSearchMaxCost* NavMeshSearchMaxCost_ctor(void* self, void* a2, void* a3, void* a4);  // 1404f0140
 extern "C" void NavMeshSearchMaxCost_dtor(void* a);  // 1404f01c0
-extern "C" unsigned int* NavMeshSearchMaxCost_FindClosestPoint(void* self, NiPoint3* outVec, void* a3, void* node1, void* a4, void* node2, float a7);  // 1404f0530
-extern "C" PathingRequestOptimalLocation* PathingRequestOptimalLocation_ctor_f8b70(void* a1);  // 1404f8b70
+extern "C" unsigned int* NavMeshSearchMaxCost_FindClosestPoint(void* self, NiPoint3* outVec, void* a3, void* node1, void* srcVec, void* node2, float maxCost);  // 1404f0530
+extern "C" PathingRequestOptimalLocation* PathingRequestOptimalLocation_ctor_f8b70(void* self);  // 1404f8b70
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0(void* a);  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
@@ -297,7 +297,7 @@ struct Struct_1404da740_location {
 };
 static_assert(sizeof(Struct_1404da740_location) == 0x18, "Struct_1404da740_location layout");
 }
-extern "C" bool ForEachConnectedNavmeshWithinRadiusRecursive_FetchConnectedNavmeshPtrFunctor_BSTArray(void* a1, void* a2, void* a3, void* a4);  // 1404dd510
+extern "C" bool ForEachConnectedNavmeshWithinRadiusRecursive_FetchConnectedNavmeshPtrFunctor_BSTArray(void* table, void* a2, void* a3, void* a4);  // 1404dd510
 extern "C" float DAT_1417f4248;
 extern "C" float DAT_1417ed6a8;
 namespace {
@@ -310,7 +310,7 @@ struct Struct_1404da860_location {
 };
 static_assert(sizeof(Struct_1404da860_location) == 0x18, "Struct_1404da860_location layout");
 }
-extern "C" bool ForEachConnectedNavmeshWithinRadiusRecursive_dd910(void* a1, void* a2, void* a3, void* a4);  // 1404dd910
+extern "C" bool ForEachConnectedNavmeshWithinRadiusRecursive_dd910(void* node, void* a2, void* a3, void* a4);  // 1404dd910
 extern "C" bool sub_1404dd070(Struct_1404dd070* target /* src: GUESS (low) */, long long* keyPtr /* src: GUESS (medium) */);
 namespace {
 // Struct_1404dac70_rhs: the part of an object this function uses; src: SHAPE (a view, class not known)

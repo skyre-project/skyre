@@ -4,7 +4,7 @@
 // sub_140aaf220: fills a 10040-byte stack buffer via sub_140aa57b0, passes it to sub_140aaf830 with a1->+0x10, returns a1.
 
 extern "C" int hkString_snprintf(char* buf, int n, const char* fmt, ...);  // 140aa57b0
-extern "C" void hkOstream_write_hkStringBuf_const(void** p1, const char* p2);  // 140aaf830
+extern "C" void hkOstream_write_hkStringBuf_const(void** sb, const char* p2);  // 140aaf830
 extern "C" char DAT_1419bf1a4[];
 
 struct Opaque_140aaf220_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)

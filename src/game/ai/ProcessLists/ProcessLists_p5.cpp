@@ -134,7 +134,7 @@ static_assert(sizeof(Struct_1407845e0_listHead) == 0x10, "Struct_1407845e0_listH
 }
 struct Rec;
 struct MemoryManager;
-extern "C" Rec* sub_1407f5750(Rec* self, Projectile* a2, TESObjectREFR* a3);
+extern "C" Rec* sub_1407f5750(Rec* self, Projectile* source, TESObjectREFR* key);
 extern "C" void TESObjectREFR_SetTargeted(TESForm* self, bool b);  // 1402e4920
 extern "C" void sub_1407f61c0(char* p);
 namespace {

@@ -5,7 +5,7 @@
 #include "skd_ints.h"
 #include "types/GFxMovieRoot.h"
 #include "types/GFxSprite.h"
-extern "C" long long GFxMovieRoot_GetLevelMovie(GFxMovieRoot* a1, int a2);  // 140d48630
+extern "C" long long GFxMovieRoot_GetLevelMovie(GFxMovieRoot* self, int key);  // 140d48630
 
 extern "C" long long sub_140d607f0(GFxSprite* self, s64 a2) {
     GFxSprite* o = self->pParent;

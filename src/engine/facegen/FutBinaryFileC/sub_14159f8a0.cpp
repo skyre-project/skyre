@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_14159f8a0_out_str) == 0x20, "Struct_14159f8a0_out_st
 }
 
 extern "C" long long* std_string_assign_0d1b0(void* self, const void* src, unsigned long long n);  // 14010d1b0
-extern "C" void* std_string_Reallocate_grow_by_append(void* Src, unsigned long long a2, char a3, const char* a4, unsigned long long Size);  // 140115830: std::string::_Reallocate_grow_by
+extern "C" void* std_string_Reallocate_grow_by_append(void* Src, unsigned long long extraSize, char a3, const char* text, unsigned long long Size);  // 140115830: std::string::_Reallocate_grow_by
 extern "C" void* crt_memmove(void* dst, const void* src, size_t size);  // 1415a97f2
 
 extern "C" int DAT_14369a0d0;

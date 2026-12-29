@@ -33,11 +33,11 @@ extern "C" void* vtbl_1418058f8;
 
 extern "C" void dtor_14173c080(void);
 extern "C" void ActionInput_dtor_f3900(ActionInput* self);  // 1401f3900
-extern "C" ActionInput* ActionInput_ctor(ActionInput* self, int a2, void* a3, BGSKeyword* a4, void* a5);  // 1401f3a20
+extern "C" ActionInput* ActionInput_ctor(ActionInput* self, int a2, void* refA, BGSKeyword* a4, void* refB);  // 1401f3a20
 extern "C" void* ActionOutput_ctor(void* self);  // 14023fea0
 extern "C" BGSDefaultObjectManager* BGSDefaultObjectManager_ctor(void* self);  // 14031b830
 extern "C" void TESActionData_Process(char* a);  // 14078db80
-extern "C" long long PlayerControls_DoAction(PlayerControls* param_1, int param_2, unsigned int param_3);  // 1407ae440
+extern "C" long long PlayerControls_DoAction(PlayerControls* self, int action, unsigned int priority);  // 1407ae440
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac

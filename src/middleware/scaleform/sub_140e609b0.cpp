@@ -13,7 +13,7 @@ struct Struct_140e609b0_a1 {
 static_assert(sizeof(Struct_140e609b0_a1) == 0x40, "Struct_140e609b0_a1 layout");
 }
 
-extern "C" unsigned long long writeString(char* a1, unsigned long long* a2);  // 140e626f0
+extern "C" unsigned long long writeString(char* a1, unsigned long long* taggedPtr);  // 140e626f0
 
 namespace {
 struct Stream {

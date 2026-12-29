@@ -10,7 +10,7 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct NiPoint3;
-extern "C" long long NiPSysAirFieldModifier_SetDirection(NiPSysAirFieldModifier* a2, char* p);  // 140fa5f20
+extern "C" long long NiPSysAirFieldModifier_SetDirection(NiPSysAirFieldModifier* self, char* p);  // 140fa5f20
 extern "C" void NiPoint3_Unitize(NiPoint3*);  // 1402b6540
 extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;

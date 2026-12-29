@@ -90,8 +90,8 @@ struct CallbackFrame {
 
 }  // namespace
 
-extern "C" uint64_t sub_1412a4eb0(char* a1, uint64_t a2) {
-    StdFuncArgGuard arg_guard{a2};
+extern "C" uint64_t sub_1412a4eb0(char* a1, uint64_t src /* src: GUESS (medium) */) {
+    StdFuncArgGuard arg_guard{src};
     uint64_t handle = 0xFFFFFFFFFFFFFFFFULL;
     SharedPtrPair sp(a1);
     if (sp.ptr) {
@@ -133,7 +133,7 @@ extern "C" uint64_t sub_1412a4eb0(char* a1, uint64_t a2) {
             void** memory = (void**)MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x88, 0, false);
             void** asyncRequest;
             if (memory) {
-                asyncRequest = BSPlatform_BSAsyncRequest_ctor_99a70(memory, &req, (void**)a2);
+                asyncRequest = BSPlatform_BSAsyncRequest_ctor_99a70(memory, &req, (void**)src);
             } else {
                 asyncRequest = nullptr;
             }

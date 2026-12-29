@@ -41,11 +41,11 @@ struct Struct_1404620b0_state {
 static_assert(sizeof(Struct_1404620b0_state) == 0x30, "Struct_1404620b0_state layout");
 }
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(void* handle, void* out);  // 14018ff80
-extern "C" TESTopicInfo* BGSTopicSubtypeUnion_GetTopicInfo(void* a1, TESObjectREFR* a2, TESObjectREFR* a3, void* a4);  // 1403ae570
-extern "C" void BGSProcessContext_SetNodeSucceeded(void* a1);  // 1404965e0
+extern "C" TESTopicInfo* BGSTopicSubtypeUnion_GetTopicInfo(void* self, TESObjectREFR* a2, TESObjectREFR* a3, void* outFlag);  // 1403ae570
+extern "C" void BGSProcessContext_SetNodeSucceeded(void* self);  // 1404965e0
 extern "C" float AIProcess_GetEssentialDownTimer(void* a);  // 1406e9690
 extern "C" void AIProcess_SetHigh_TalkingToPC(AIProcess* a, void* b);  // 1406f51a0
-extern "C" bool PlayerCharacter_GetCanForceGreet(void* a1);  // 14074c380
+extern "C" bool PlayerCharacter_GetCanForceGreet(void* self);  // 14074c380
 extern "C" unsigned int DAT_143230774;
 extern "C" char* DAT_143230778;
 extern "C" unsigned char DAT_1420d663c;

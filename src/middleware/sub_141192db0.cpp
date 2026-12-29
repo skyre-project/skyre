@@ -3,10 +3,10 @@
 #include "types/GHeapBookkeeper.h"
 #include "types/Struct_141192db0.h"
 #include "global_names.h"  // global names
-extern "C" Struct_141192db0* sub_141192db0(GHeapBookkeeper* a1, unsigned long long a2);
+extern "C" Struct_141192db0* sub_141192db0(GHeapBookkeeper* self, unsigned long long size);
 extern "C" void GHeapAllocBitSet1_InitSegment(void* a, Struct_141192db0* b);  // 1411a5ce0
 extern "C" bool GHeapGlobalPageTable_MarkRange(void* g, void* obj, unsigned long long size);  // 141190540
-extern "C" void GHeapPageTable_SetSegmentInRange(void* g, void* p, unsigned long long size, void* p2);  // 141190a30
+extern "C" void GHeapPageTable_SetSegmentInRange(void* g, void* p, unsigned long long size, void* segment);  // 141190a30
 extern "C" void* DAT_1433408b0;
 
 extern "C" Struct_141192db0* sub_141192db0(GHeapBookkeeper* self, unsigned long long size) {

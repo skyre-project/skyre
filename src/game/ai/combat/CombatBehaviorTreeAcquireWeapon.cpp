@@ -6,10 +6,10 @@
 #include "global_names.h"
 
 extern "C" void* CombatBehaviorSequence_Create();  // 140878770
-extern "C" bool CombatTarget_IsValid(char* a1);  // 140879e60
+extern "C" bool CombatTarget_IsValid(char* self);  // 140879e60
 extern "C" char* sub_140879ed0(char* a);
 extern "C" char* ReturnArgument_79ee0(char* a);  // 140879ee0
-extern "C" void** sub_140879ef0(char* a1, void** a2);
+extern "C" void** sub_140879ef0(char* self, void** out);
 extern "C" char vtbl_141957d88[];  // CombatBehaviorRepeat, with float
 extern "C" char vtbl_141957e38[];  // CombatBehaviorContextAcquireWeapon
 extern "C" char vtbl_141957f98[];  // CombatBehaviorFindWeapon

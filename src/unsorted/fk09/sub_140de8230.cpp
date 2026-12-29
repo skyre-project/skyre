@@ -8,7 +8,7 @@ struct Table {
 };
 }  // namespace
 
-extern "C" void Hash_SetRawCapacity(Table** a1, __int64 a2, unsigned __int64 a3);  // 140dec190
+extern "C" void Hash_SetRawCapacity(Table** tablePtr, __int64 a2, unsigned __int64 requested);  // 140dec190
 
 extern "C" void sub_140de8230(Table** object /* src: GUESS (low) */, __int64 a2) {
     Table* t = *object;

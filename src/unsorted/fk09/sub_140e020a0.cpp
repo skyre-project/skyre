@@ -13,7 +13,7 @@
 extern "C" char* GRenderer_Cxform_ctor(char* a);  // 140d6dcf0
 extern "C" void GFxStream_PopulateBuffer1(char* a);  // 140d78530
 extern "C" bool GFxStream_PopulateBuffer(char* self, int need);  // 140d78540
-extern "C" __int64 GFxStream_ReadRgba(Struct_140d271d0* a1, char* a2);  // 140d79300
+extern "C" __int64 GFxStream_ReadRgba(Struct_140d271d0* self, char* out);  // 140d79300
 extern "C" char* GASFilterParams_Copy(char* a, char* b);  // 140dde680
 
 extern "C" const __m128 DAT_141810f20;

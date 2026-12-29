@@ -164,10 +164,10 @@ extern "C" void hkMapBase_dtor(unsigned long long* map);  // 140aa6510
 extern "C" void hkMapBase_clearAndDeallocate_a66b0(unsigned long long* arr, Alloc140aa66b0* alloc);
 extern "C" void hkStringPtr_dtor(void* self);  // 140aa77d0
 extern "C" void hkbNode_dtor_d1a70(Obj* self);  // 140ad1a70
-extern "C" unsigned char BSSynchronizedClipGenerator_computeStartMarkMS(BSSynchronizedClipGenerator* a1, char* a2, long long a3);  // 140bb1300
-extern "C" int BSSynchronizedClipGenerator_generateEventMap(BSSynchronizedClipGenerator* a1, char* a2);  // 140bb15e0
+extern "C" unsigned char BSSynchronizedClipGenerator_computeStartMarkMS(BSSynchronizedClipGenerator* self, char* context, long long a3);  // 140bb1300
+extern "C" int BSSynchronizedClipGenerator_generateEventMap(BSSynchronizedClipGenerator* self, char* a2);  // 140bb15e0
 extern "C" long long BSSynchronizedClipGenerator_activateClipGenerator(BSSynchronizedClipGenerator* self, BSSynchronizedClipGeneratorContext* context, hkbClipGenerator* clip);  // 140bb1980
-extern "C" char* hkaMirroredAnimation_createMirroredBinding(char* a1, char* a2, char* a3);  // 140bbc840
+extern "C" char* hkaMirroredAnimation_createMirroredBinding(char* self, char* animationBinding, char* mirroredSkeleton);  // 140bbc840
 extern "C" __m128 DAT_141829440;
 extern "C" __m128 DAT_1419ba510;
 extern "C" void* vtbl_141a02da0[];
@@ -196,7 +196,7 @@ extern "C" char* NiTransform_IsApproximatelyEqual(void*, bool*, void*, float);  
 extern "C" void* DAT_143260f70;
 extern "C" char DAT_14325cf30[];
 extern "C" char DAT_1420bce00[];
-extern "C" char* hkClass_isSuperClass(char* a1, char* a2, char* a3);  // 140ab1720
+extern "C" char* hkClass_isSuperClass(char* self, char* out, char* a3);  // 140ab1720
 extern "C" void* hkStringBuf_ctor_ad370(char* self, const char* src);  // 140aad370
 extern "C" char* hkStringBuf_ctor_ad430(char* a1, unsigned long long* a2);  // 140aad430
 extern "C" bool* hkString_beginsWith(bool* out, const char* str, const char* prefix);  // 140aa5c10

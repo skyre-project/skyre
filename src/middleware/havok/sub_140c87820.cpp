@@ -29,7 +29,7 @@ struct Struct_140c87820_shapeB {
 static_assert(sizeof(Struct_140c87820_shapeB) == 0x38, "Struct_140c87820_shapeB layout");
 }
 
-extern "C" int hkpCollideTriangleUtil_closestPointTriangle(__m128* a1, __m128* a2, float* a3, __m128* a4, char* a5);  // 140c93a60
+extern "C" int hkpCollideTriangleUtil_closestPointTriangle(__m128* point, __m128* vertices, float* cache, __m128* result, char* featureOut);  // 140c93a60
 
 extern "C" void sub_140c87820(hkpMultiSphereTriangleAgent* a1, hkpCdBody* a2, hkpCdBody* a3, void* a4, hkpCdBodyPairCollector* a5) {
     (void)a4;

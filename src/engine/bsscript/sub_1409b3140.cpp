@@ -22,7 +22,7 @@ extern "C" void BSRecursiveLock_Lock(void* lock, unsigned int spins);  // 1401b4
 extern "C" void* GetEmptyUserEvent(void);  // 140545380
 extern "C" void BSScript_BoundScript_DecRef(void* self);  // 140630200
 extern "C" char BSTHashMap_uint32_t_RefPair_InsertOrUpdate(void* a1, void* a2, void* a3, void* a4);  // 1409b6170
-extern "C" bool BSTScrapHashMap_Erase(void* a1, void* a2);  // 1409b91a0
+extern "C" bool BSTScrapHashMap_Erase(void* table, void* key);  // 1409b91a0
 extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 extern "C" void* BSFixedString_assign_b11e0(void* self, void* other);  // 140eb11e0

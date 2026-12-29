@@ -8,7 +8,7 @@ extern "C" int (*DAT_143356368)(unsigned int);
 extern "C" void* bnet_GameAccountExternalLinkResolveOperation_ctor(long long, void*, void*, void*, unsigned long long, unsigned long long, unsigned long long);  // 1413c78a0
 extern "C" void* bnet_DeleteObject_1d5b0(void* p);  // 14131d5b0
 
-extern "C" void* sub_14131bef0(void* a1, long long* a2, long long* a3, long long* a4, long long* a5, unsigned long long a6, unsigned long long a7) {
+extern "C" void* sub_14131bef0(void* a1, long long* a2, long long* a3, long long* a4, long long* a5, unsigned long long list /* src: GUESS (medium) */, unsigned long long callback /* src: GUESS (medium) */) {
     int memory = g_bnet_ModDetails_dtor_pItem(0x1b8);
     unsigned long long accountCopy[2] = {0, 0};
     long long r11 = *a5;
@@ -38,7 +38,7 @@ extern "C" void* sub_14131bef0(void* a1, long long* a2, long long* a3, long long
     }
     copy[0] = a2[0];
     copy[1] = sessionBlock;
-    ((void**)a1)[0] = bnet_GameAccountExternalLinkResolveOperation_ctor(memory, copy, gameSession, accountCopy, ownerBase, a6, a7);
+    ((void**)a1)[0] = bnet_GameAccountExternalLinkResolveOperation_ctor(memory, copy, gameSession, accountCopy, ownerBase, list, callback);
     ((void**)a1)[1] = (void*)bnet_DeleteObject_1d5b0;
     return a1;
 }

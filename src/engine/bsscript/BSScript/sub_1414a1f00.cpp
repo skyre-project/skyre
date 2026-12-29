@@ -19,11 +19,11 @@ struct Variant;
 }
 using ::Variant;
 
-extern "C" char BSScript_Stack_PopFrame(void* a1);  // 14149e420
+extern "C" char BSScript_Stack_PopFrame(void* self);  // 14149e420
 extern "C" void BSScript_Variable_Cleanup(void* v);  // 141491a00
-extern "C" void BSScript_Stack_ClearEntries(void* a1);  // 1414a1290
+extern "C" void BSScript_Stack_ClearEntries(void* rec);  // 1414a1290
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
-extern "C" void sub_1414a1f00(Struct_14149c7d0* a1);
+extern "C" void sub_1414a1f00(Struct_14149c7d0* self);
 
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 

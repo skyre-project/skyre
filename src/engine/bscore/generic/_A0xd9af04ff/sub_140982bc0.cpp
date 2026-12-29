@@ -41,8 +41,8 @@ struct Struct_140982bc0_node {
 static_assert(sizeof(Struct_140982bc0_node) == 0x58, "Struct_140982bc0_node layout");
 }
 
-extern "C" void StatsMenu_GetNodeInfo(StatsMenu* a1, void* a2, void* a3, void* a4);  // 1409794f0
-extern "C" long long* SmartPtr_Assign_82010(void* a1, void* a2);  // 140982010
+extern "C" void StatsMenu_GetNodeInfo(StatsMenu* self, void* outSlot, void* outValue, void* recRef);  // 1409794f0
+extern "C" long long* SmartPtr_Assign_82010(void* dst, void* src);  // 140982010
 
 namespace {
 struct SmartPtrArg {

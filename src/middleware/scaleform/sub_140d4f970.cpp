@@ -29,9 +29,10 @@ extern "C" GASActionBufferData* GASActionBufferData_CreateNew(void);  // 140d1ef
 extern "C" void RefCountImpl_Release(void*);  // 140cf3250
 extern "C" void GASActionBufferData_Read_2d1d0(void*, void*, unsigned int);  // 140d2d1d0
 
-extern "C" long long sub_140d4f970(GFxSwfEvent* a1p, GFxStreamContext* a2p, unsigned int a3) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_140d4f970(GFxSwfEvent* a1p, GFxStreamContext* stream /* src: GUESS (low) */, unsigned int a3) {
     GFxSwfEvent* a1 = a1p;
-    GFxStreamContext* a2 = a2p;
+    GFxStreamContext* streamContext = stream;
     struct Hdr {
         unsigned int a;
         unsigned int b;
@@ -44,21 +45,21 @@ extern "C" long long sub_140d4f970(GFxSwfEvent* a1p, GFxStreamContext* a2p, unsi
     v.c = 0xFF000000u;
     v.d = 0;
     *(Hdr*)a1 = v;
-    if (a2->CurBitIndex)
-        ++((*(int64_t*)&a2->CurByteIndex));
-    long long pos = *(int64_t*)&a2->CurByteIndex;
-    a2->CurBitIndex = 0;
-    char* data = (char*)a2->pData;
+    if (streamContext->CurBitIndex)
+        ++((*(int64_t*)&streamContext->CurByteIndex));
+    long long pos = *(int64_t*)&streamContext->CurByteIndex;
+    streamContext->CurBitIndex = 0;
+    char* data = (char*)streamContext->pData;
     unsigned int v7 = (unsigned char)data[pos + 3];
     v7 = (v7 << 8) | (unsigned char)data[pos + 2];
     v7 = (v7 << 8) | (unsigned char)data[pos + 1];
     v7 = (v7 << 8) | (unsigned char)data[pos];
     long long p4 = pos + 4;
-    (*(int64_t*)&a2->CurByteIndex) = p4;
+    (*(int64_t*)&streamContext->CurByteIndex) = p4;
     if (((*(unsigned int*)a1) & 0x20000) != 0) {
         unsigned char cl = data[p4];
         p4 = p4 + 1;
-        (*(int64_t*)&a2->CurByteIndex) = p4;
+        (*(int64_t*)&streamContext->CurByteIndex) = p4;
         --v7;
         (((Struct_140d4f970_a1_2*)a1)->unk08) = cl;
     }
@@ -67,18 +68,18 @@ extern "C" long long sub_140d4f970(GFxSwfEvent* a1p, GFxStreamContext* a2p, unsi
     if (old)
         RefCountImpl_Release(old);
     a1->pActionOpData = v12;
-    GASActionBufferData_Read_2d1d0(v12, a2, v7);
+    GASActionBufferData_Read_2d1d0(v12, streamContext, v7);
     GASActionBufferData* obj = a1->pActionOpData;
     long long result = (long long)obj;
-    unsigned int v14 = obj->BufferLen;
-    if (v14 != v7) {
-        long long r = *(int64_t*)&a2->CurByteIndex;
-        if (v14 >= v7) {
-            r -= (long long)(v14 - v7);
+    unsigned int bufferLen = obj->BufferLen;
+    if (bufferLen != v7) {
+        long long r = *(int64_t*)&streamContext->CurByteIndex;
+        if (bufferLen >= v7) {
+            r -= (long long)(bufferLen - v7);
         } else {
-            unsigned int v15 = v7 - v14;
+            unsigned int v15 = v7 - bufferLen;
             if (v15) {
-                unsigned int v16 = (unsigned int)(int32_t)a2->CurBitIndex;
+                unsigned int v16 = (unsigned int)(int32_t)streamContext->CurBitIndex;
                 unsigned long long v17 = v15;
                 do {
                     bool z = (v16 == 0);
@@ -89,10 +90,10 @@ extern "C" long long sub_140d4f970(GFxSwfEvent* a1p, GFxStreamContext* a2p, unsi
                     r = v19 + 1;
                     --v17;
                 } while (v17);
-                a2->CurBitIndex = 0;
+                streamContext->CurBitIndex = 0;
             }
         }
-        (*(int64_t*)&a2->CurByteIndex) = r;
+        (*(int64_t*)&streamContext->CurByteIndex) = r;
         result = r;
     }
     return result;

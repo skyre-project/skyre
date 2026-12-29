@@ -78,16 +78,16 @@ extern "C" bool TESObjectREFR_GetRefPersists(char* a);  // 1402e4ac0
 extern "C" void BGSVisitProceduresInitActorLocation_dtor(void** t);  // 140496410
 extern "C" int PackageLocation_GetLocType(char* a);  // 1404a3480
 extern "C" void* Pathing_MakePathingLocation_d75a0(void* a, void* out, void* c, void* d, void* e);  // 1404d75a0
-extern "C" BSPathfindingTemporary* BSPathfindingTemporary_PathingRequestClosePoint_delete(void* a1, char a2);  // 1404def70
+extern "C" BSPathfindingTemporary* BSPathfindingTemporary_PathingRequestClosePoint_delete(void* self, char freeFlags);  // 1404def70
 extern "C" void PathingRequest_dtor(void** a);  // 1404e3290
 extern "C" PathingRequestClosePoint* PathingRequestClosePoint_ctor_f2240(PathingRequestClosePoint* self);  // 1404f2240
 extern "C" unsigned char Actor_IsAllowedToSwim(Actor* self);  // 140674540
-extern "C" unsigned Actor_WarpTo(Actor* param_1, long long param_2, float param_3, float param_4, long long param_5, long long param_6, char param_7);  // 140677370
+extern "C" unsigned Actor_WarpTo(Actor* self, long long pos, float heading, float param_4, long long destCell, long long destWorldspace, char param_7);  // 140677370
 extern "C" void Actor_UnlockLockDoorsProcedure(Actor* self);  // 14067f6f0
-extern "C" void Actor_WarpActorAndFollowers_845f0(Actor* a1, void* a2, float a3, float a4, long long a5, long long a6, unsigned char a7, unsigned char a8, unsigned char a9);  // 1406845f0
+extern "C" void Actor_WarpActorAndFollowers_845f0(Actor* self, void* a2, float a3, float a4, long long target1, long long target2, unsigned char a7, unsigned char a8, unsigned char a9);  // 1406845f0
 extern "C" void Actor_WarpActorAndFollowers_846b0(Actor* a, char* obj, unsigned char p3, unsigned char p4, unsigned char p5);  // 1406846b0
 extern "C" void Actor_UpdatePackageStartLocation(Actor* s);  // 1406a2200
-extern "C" void** BSTSmartPointer_assign(void** a1, PathingRequestClosePoint* a2);  // 1406bb180
+extern "C" void** BSTSmartPointer_assign(void** slot, PathingRequestClosePoint* newObj);  // 1406bb180
 extern "C" bool AIProcess_VisitProcedureTree(AIProcess* actor, Actor* arg, char* state, void* extra, float time, bool flag, bool done);  // 1406e7dd0
 extern "C" bool AIProcess_CheckforNewPackage(long long* self, Actor* a, unsigned char force);  // 1406e8240
 extern "C" unsigned int AIProcess_ComputeLastTimeProcessed(char* a);  // 1406e8370

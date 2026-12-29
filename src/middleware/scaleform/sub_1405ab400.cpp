@@ -38,7 +38,7 @@ extern "C" char DAT_141b58020[];
 extern "C" void* DAT_1432049c0;
 
 // returns sub_1405f4ee0's result (retail tail-jumps; the caller at 0x1405a7cb6 compares it with -1)
-extern "C" long long sub_1405ab400(Struct_1405869a0* object /* src: GUESS (low) */, unsigned a2) {
+extern "C" long long sub_1405ab400(Struct_1405869a0* object /* src: GUESS (low) */, unsigned command /* src: GUESS (low) */) {
     MarketplaceContent* namedEntry = (MarketplaceContent*)FindMarketplaceContent(object);
     const char* unk18 = str_Empty_19;
     bool bpl = false;
@@ -79,7 +79,7 @@ extern "C" long long sub_1405ab400(Struct_1405869a0* object /* src: GUESS (low) 
         }
     }
     unsigned v12 = 0xd3;
-    if (a2 == 0x26) v12 = 0xdc;
+    if (command == 0x26) v12 = 0xdc;
     if (object->unk18) unk18 = (const char*)object->unk18;
     return BNETRequester_StartRequest_f4ee0(g_pRequester, v12, unk18, bpl);
 }

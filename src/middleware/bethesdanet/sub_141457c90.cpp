@@ -18,7 +18,7 @@ struct Struct_141457c90_a1 {
 };
 static_assert(sizeof(Struct_141457c90_a1) == 0x28, "Struct_141457c90_a1 layout");
 }
-extern "C" void FixedString_Append_ae090(unsigned long long* a1, const char* a2, unsigned long long a3);  // 1412ae090
+extern "C" void FixedString_Append_ae090(unsigned long long* self, const char* text, unsigned long long length);  // 1412ae090
 extern "C" void* sub_141457c90(Struct_141457c90_a1* self, void* object /* src: GUESS (low) */) {
     try {
         unsigned long long* d = (unsigned long long*)self;

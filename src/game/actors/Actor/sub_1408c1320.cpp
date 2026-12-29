@@ -18,7 +18,7 @@ extern "C" void* vtbl_141962c50[];
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" CombatPath* CombatPath_ctor(CombatPath* self, Actor* src);  // 1408d8ba0
 extern "C" void CombatPath_BuildRequest(void* param_1);  // 1408da190
-extern "C" void CombatPath_SetSpeed_d95e0(void* self, int param_2);  // 1408d95e0
+extern "C" void CombatPath_SetSpeed_d95e0(void* self, int speedIndex);  // 1408d95e0
 
 namespace {
 

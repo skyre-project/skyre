@@ -27,19 +27,20 @@ extern "C" void hkReferencedObject_AddReference(char* obj);  // 140aa26b0
 extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
 extern "C" void hkpSimulationIsland_RemoveAction(char* a, char* b);  // 140b7be10
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140b60a10(ahkpWorld* self, hkpRigidBody* entity, ArrData* actionsToBeMoved) {
     long long result;
     int index = 0;
     if (entity->actions.size) {
         unsigned long long offset = 0;
         do {
-            Struct_140b60a10_v8* v8 = (Struct_140b60a10_v8*)*(char**)((char*)entity->actions.data + offset);
-            if (v8->unk18 == (char*)self->fixedIsland) {
+            Struct_140b60a10_v8* action = (Struct_140b60a10_v8*)*(char**)((char*)entity->actions.data + offset);
+            if (action->unk18 == (char*)self->fixedIsland) {
                 if (actionsToBeMoved->count == (int)(actionsToBeMoved->cap & 0x3FFFFFFF))
                     hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, actionsToBeMoved, 8);
-                actionsToBeMoved->data[(int)(actionsToBeMoved->count)++] = v8;
-                hkReferencedObject_AddReference((char*)v8);
-                hkpSimulationIsland_RemoveAction((char*)self->fixedIsland, (char*)v8);
+                actionsToBeMoved->data[(int)(actionsToBeMoved->count)++] = action;
+                hkReferencedObject_AddReference((char*)action);
+                hkpSimulationIsland_RemoveAction((char*)self->fixedIsland, (char*)action);
                 *(unsigned char*)&self->fixedIsland->actionListCleanupNeeded =
                     (*(unsigned char*)&self->fixedIsland->actionListCleanupNeeded & 0xCF) | 0x10;
                 hkpSimulationIsland* fixedIsland = self->fixedIsland;

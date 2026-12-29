@@ -34,16 +34,16 @@ struct Array {
 };
 }  // namespace
 
-extern "C" bool* sub_14114e8a0(void* a1, bool* a2, const Array* a3, const Edge* a4) {
-    uintptr_t t0 = a4->tri;
-    int64_t e0 = a4->idx;
+extern "C" bool* sub_14114e8a0(void* a1, bool* a2, const Array* arr /* src: GUESS (medium) */, const Edge* pair /* src: GUESS (low) */) {
+    uintptr_t t0 = pair->tri;
+    int64_t e0 = pair->idx;
     uintptr_t opp = ((const uintptr_t*)((Struct_14114e8a0_t0_h*)t0)->unk28)[e0] & ~uintptr_t(3);
     int next0 = (9 >> (static_cast<uint8_t>(e0) * 2)) & 3;
     const __m128* v7 = *ARRAY_ELEMENT(const __m128*, ((Struct_14114e8a0_t0_h*)t0)->unk10, next0);
 
-    int64_t count = a3->size;
+    int64_t count = arr->size;
     if (count > 0) {
-        const __m128i* ptr = reinterpret_cast<const __m128i*>(a3->data);
+        const __m128i* ptr = reinterpret_cast<const __m128i*>(arr->data);
         int64_t i = 0;
         while (true) {
             __m128i curVec = _mm_loadu_si128(ptr);

@@ -68,7 +68,7 @@ extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" TESFile* TESForm_GetFile(TESForm* form, int n);  // 1401e5ae0
 extern "C" unsigned int TESForm_SetInitialized(char* a, char* b);  // 1401e60b0
 extern "C" void TESForm_AddCompileIndex(unsigned* hdr, TESFile* ctx);  // 1401e6d00
-extern "C" long long TESCondition_InitItem(void** a1, TESForm* a2);  // 1404a6940
+extern "C" long long TESCondition_InitItem(void** self, TESForm* apOwner);  // 1404a6940
 extern "C" void* RTDynamicCast_a97da(void* obj, long off, void* from, void* to, int flags);  // 1415a97da
 extern "C" char desc_1420dc168[];
 extern "C" char desc_1420db9f8[];
@@ -81,8 +81,8 @@ extern "C" char vtbl_141857280[];
 extern "C" char vtbl_141857218[];
 extern "C" char vtbl_1418571b0[];
 extern "C" void TESForm_LoadForm(char* a, char* b);  // 1401e6900
-extern "C" void TESCondition_Load(char* a1, TESFile* a2);  // 1404a6870
-extern "C" void TESDescription_LoadDescriptionData(char* a1, TESFile* a2);  // 1401e12f0
+extern "C" void TESCondition_Load(char* self, TESFile* apFile);  // 1404a6870
+extern "C" void TESDescription_LoadDescriptionData(char* self, TESFile* other);  // 1401e12f0
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(unsigned long long* out, unsigned long long size, unsigned long long align);  // 140cddf40
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(unsigned long long* pp);  // 140cddfd0
 extern "C" void TESFullName_LoadFullNameChunk(char* self, TESFile* rec);  // 1401e83d0

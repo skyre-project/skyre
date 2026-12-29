@@ -5,9 +5,9 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 
-extern "C" void GMutex_dtor(void** a1);  // 140e13a00
-extern "C" long long GWaitConditionImpl_dtor(char** a1);  // 140e13af0
-extern "C" long long GMutexImpl_Unlock(char* a1, char* a2);  // 140e14e50
+extern "C" void GMutex_dtor(void** self);  // 140e13a00
+extern "C" long long GWaitConditionImpl_dtor(char** self);  // 140e13af0
+extern "C" long long GMutexImpl_Unlock(char* self, char* mutex);  // 140e14e50
 extern "C" char GWaitConditionImpl_Wait(LPCRITICAL_SECTION lpCriticalSection, char* a2, DWORD a3);  // 140e14f00
 
 extern "C" void* DAT_143276810;

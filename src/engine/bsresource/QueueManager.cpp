@@ -4,7 +4,7 @@
 #include <windows.h>
 #include <intrin.h>
 #include <stdint.h>
-extern "C" void sub_140bc6440(void* a1);
+extern "C" void sub_140bc6440(void* self);
 extern "C" void BSResource_LockFreePool_Release(void* pool, unsigned long long obj);
 extern "C" void BSResource_DAP_Deallocate(void* p);
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));

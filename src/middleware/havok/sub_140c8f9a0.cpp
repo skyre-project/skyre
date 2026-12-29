@@ -15,10 +15,10 @@ struct Opaque_140c8f9a0_a1;  // src: SHAPE (opaque placeholder: the pointer is o
 struct Opaque_140c8f9a0_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_140c8f9a0_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_140c8f9a0_a4;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" long long sub_140c8f9a0(Opaque_140c8f9a0_a1* a1, Opaque_140c8f9a0_a2* a2, Opaque_140c8f9a0_a3* a3, Opaque_140c8f9a0_a4* a4) {
+extern "C" long long sub_140c8f9a0(Opaque_140c8f9a0_a1* bodyA /* src: GUESS (medium) */, Opaque_140c8f9a0_a2* bodyB /* src: GUESS (medium) */, Opaque_140c8f9a0_a3* input /* src: GUESS (medium) */, Opaque_140c8f9a0_a4* contactMgr /* src: GUESS (medium) */) {
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* o = tls->heap;
     hkpMultiSphereAgent* r = (hkpMultiSphereAgent*)o->blockAlloc(0x68);
     r->memSizeAndFlags = 0x68;
-    return hkpMultiSphereAgent_ctor(r, a1, a2, a3, a4);
+    return hkpMultiSphereAgent_ctor(r, bodyA, bodyB, input, contactMgr);
 }

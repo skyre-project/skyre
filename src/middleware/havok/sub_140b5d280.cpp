@@ -25,42 +25,42 @@ static_assert(sizeof(Struct_140b5d280_r11) == 0x70, "Struct_140b5d280_r11 layout
 extern "C" void hkpPhysicsSystem_addRigidBody(void* a, void* b);  // 140b7ae20
 
 struct Opaque_140b5d280_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" char* sub_140b5d280(char* a1, hkpWorld* a2, Opaque_140b5d280_a3* a3) {
+extern "C" char* sub_140b5d280(char* hasAdded /* src: GUESS (low) */, hkpWorld* world /* src: GUESS (low) */, Opaque_140b5d280_a3* system /* src: GUESS (low) */) {
     bool bl = false;
-    hkpSimulationIsland* rdi = (hkpSimulationIsland*)(void*)a2->fixedIsland;
+    hkpSimulationIsland* rdi = (hkpSimulationIsland*)(void*)world->fixedIsland;
     if (rdi) {
         int esi = 0;
         if (rdi->entities.unk08 > 0) {
             long long rbx = 0;
             do {
                 if (rbx || *(char**)rdi->entities.unk00 == nullptr || ((char**)rdi->entities.unk00)[0] && ((Struct_140b5d280_unk60*)(((char**)rdi->entities.unk00)[0]))->unk20)
-                    hkpPhysicsSystem_addRigidBody(a3, ((void**)rdi->entities.unk00)[rbx]);
+                    hkpPhysicsSystem_addRigidBody(system, ((void**)rdi->entities.unk00)[rbx]);
                 ++esi;
                 ++rbx;
             } while (esi < rdi->entities.unk08);
         }
         bl = rdi->entities.unk08 > 0;
     }
-    char** r14 = (char**)(int64_t)a2->inactiveSimulationIslands.data;
-    if (r14 != r14 + a2->inactiveSimulationIslands.size) {
+    char** r14 = (char**)(int64_t)world->inactiveSimulationIslands.data;
+    if (r14 != r14 + world->inactiveSimulationIslands.size) {
         do {
             Struct_140b5d280_r11* r11 = (Struct_140b5d280_r11*)*r14;
             int ebp = 0;
             if (r11->unk68 > 0) {
                 long long rsi = 0;
                 do {
-                    hkpPhysicsSystem_addRigidBody(a3, *(void**)(rsi + (char*)r11->unk60));
+                    hkpPhysicsSystem_addRigidBody(system, *(void**)(rsi + (char*)r11->unk60));
                     ++ebp;
                     rsi += 8;
                 } while (ebp < r11->unk68);
             }
             ++r14;
-        } while (r14 != (char**)(int64_t)a2->inactiveSimulationIslands.data + a2->inactiveSimulationIslands.size);
+        } while (r14 != (char**)(int64_t)world->inactiveSimulationIslands.data + world->inactiveSimulationIslands.size);
     }
-    if (a2->inactiveSimulationIslands.size > 0 || bl) {
-        *a1 = 1;
-        return a1;
+    if (world->inactiveSimulationIslands.size > 0 || bl) {
+        *hasAdded = 1;
+        return hasAdded;
     }
-    *a1 = 0;
-    return a1;
+    *hasAdded = 0;
+    return hasAdded;
 }

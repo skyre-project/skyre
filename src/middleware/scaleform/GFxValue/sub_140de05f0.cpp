@@ -4,8 +4,8 @@
 // Opaque_140de05f0_gvclass: an object the code only passes on; src: SHAPE (class not known)
 struct GVClass_141a3a248;
 
-extern "C" GVClass_141a3a248* GASGlowFilterObject_delete(GVClass_141a3a248* a1, char a2);  // 140de0720
+extern "C" GVClass_141a3a248* GASGlowFilterObject_delete(GVClass_141a3a248* self, char flags);  // 140de0720
 
-extern "C" GVClass_141a3a248* sub_140de05f0(GVClass_141a3a248* a1 /* src: GUESS (high) (pointer to the sub-object, 0x20 past the enclosing object) */, char a2 /* src: GUESS (low) (second argument left in dl by the caller, passed through unchanged) */) {
-    return GASGlowFilterObject_delete((GVClass_141a3a248*)((char*)a1 - 0x20), a2);
+extern "C" GVClass_141a3a248* sub_140de05f0(GVClass_141a3a248* self /* src: GUESS (high) (pointer to the sub-object, 0x20 past the enclosing object) */, char flags /* src: GUESS (low) (second argument left in dl by the caller, passed through unchanged) */) {
+    return GASGlowFilterObject_delete((GVClass_141a3a248*)((char*)self - 0x20), flags);
 }

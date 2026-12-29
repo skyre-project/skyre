@@ -55,7 +55,7 @@ extern "C" char DAT_141b58020[];
 
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
 extern "C" MarketplaceContent* FindMarketplaceContent(void* obj);  // 1405869a0
-extern "C" void MarketplaceContent_NotifyChanged(MarketplaceContent* a1);  // 14058c530
+extern "C" void MarketplaceContent_NotifyChanged(MarketplaceContent* self);  // 14058c530
 extern "C" bool MarketplaceContent_RefreshFromLookup(void* a1);  // 1415bd060
 extern "C" void MarketplaceContentEntry_SetSize(MarketplaceContentEntry* a, unsigned long long b);  // 1415bd7c0
 extern "C" void sub_1415bd860(void* a, unsigned char b);

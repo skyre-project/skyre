@@ -94,22 +94,22 @@ struct Obj;
 
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
 extern "C" void* GetSharedRandomGenerator();  // 1401ea850
-extern "C" char* FixedStrings_ctor(char* a1);  // 140224be0
+extern "C" char* FixedStrings_ctor(char* self);  // 140224be0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
-extern "C" void ScrapArray_Clear_d0e70(char* a1);  // 1402d0e70
-extern "C" char Actor_ReserveFurniture(long long a1, long long a2);  // 1406794c0
-extern "C" void Actor_ClearFurnitureReservation(char* a1);  // 140679590
-extern "C" bool Actor_HasLineOfSight(void* a1, void* a2, float* a3, float* a4, unsigned a5);  // 1408689e0
+extern "C" void ScrapArray_Clear_d0e70(char* self);  // 1402d0e70
+extern "C" char Actor_ReserveFurniture(long long self, long long a2);  // 1406794c0
+extern "C" void Actor_ClearFurnitureReservation(char* self);  // 140679590
+extern "C" bool Actor_HasLineOfSight(void* self, void* target, float* startOffset, float* endOffset, unsigned layerParam);  // 1408689e0
 extern "C" float CombatUtilities_CalculateDistanceSquared_6a730(void* a, void* b);  // 14086a730
 extern "C" void CombatBehaviorThread_Ascend(char* a);  // 140872fa0
 extern "C" void CombatBehaviorThread_SetStatus(char* a, bool b);  // 1408732d0
-extern "C" volatile long** BSTSmartPointer_CombatPath_Set(volatile long** a1, volatile long* a2);  // 140887e20
-extern "C" bool CombatBehaviorPerchAttack_CheckTargetAngle(void* a1, float* a2, float* a3);  // 1408ac630
-extern "C" int sub_1408aedf0(char* a1, void** a2);
-extern "C" volatile signed __int32** BSTSmartPointer_CombatDisableActionController_assign(volatile signed __int32** a1, volatile signed __int32* a2);  // 1408af380
-extern "C" char* CombatDisableActionController_ctor(char* a1, char* a2);  // 1408bcb50
+extern "C" volatile long** BSTSmartPointer_CombatPath_Set(volatile long** slot, volatile long* newObj);  // 140887e20
+extern "C" bool CombatBehaviorPerchAttack_CheckTargetAngle(void* self, float* a2, float* a3);  // 1408ac630
+extern "C" int sub_1408aedf0(char* entries, void** container);
+extern "C" volatile signed __int32** BSTSmartPointer_CombatDisableActionController_assign(volatile signed __int32** slot, volatile signed __int32* newObj);  // 1408af380
+extern "C" char* CombatDisableActionController_ctor(char* self, char* target);  // 1408bcb50
 extern "C" void CombatPath_Start(long long* p);  // 1408d9000
-extern "C" void* CombatPathUtilities_CreateLandingPath_ed8d0(char* a1, char* a2, unsigned a3, int a4);  // 1408ed8d0
+extern "C" void* CombatPathUtilities_CreateLandingPath_ed8d0(char* self, char* ref, unsigned a3, int a4);  // 1408ed8d0
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" unsigned BSRandom_UnsignedInt(unsigned* rng, unsigned n);  // 140ce44e0
 extern "C" unsigned long long BSUtilities_GetObjectByName(Obj* obj, void* key, bool fallback);  // 140fddac0

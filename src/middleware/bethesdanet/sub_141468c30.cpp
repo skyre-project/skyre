@@ -15,22 +15,22 @@ struct Struct_141468c30_formattedLine {
 static_assert(sizeof(Struct_141468c30_formattedLine) == 0x18, "Struct_141468c30_formattedLine layout");
 }
 
-extern "C" bool bnet_Logger_GoesToReport(int a1, unsigned int a2);  // 14128c1a0
+extern "C" bool bnet_Logger_GoesToReport(int level, unsigned int a2);  // 14128c1a0
 extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
-extern "C" bool bnet_Logger_IsMuted(unsigned int a1, int a2);  // 14128c360
+extern "C" bool bnet_Logger_IsMuted(unsigned int a1, int level);  // 14128c360
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 extern "C" size_t bnet_StringLength(const char* s);  // 14128eb90
 extern "C" void bnet_MemCompare();  // 14128ec60
 extern "C" void bnet_Log_BDK_Network_f8170(void* ctx, const char* fmt, ...);  // 1412f8170
 extern "C" void bnet_ReportLog_bdk_network_f81e0(void* ctx, const char* fmt, ...);  // 1412f81e0
-extern "C" void* FixedString_Format_d7100(void* a1, const char* a2, ...);  // 1413d7100
-extern "C" void FixedString_Append_63bc0(char* a1, const char* a2, uint64_t a3);  // 141463bc0
-extern "C" void FixedString_Append_63cd0(char* a1, const char* a2, unsigned long long a3);  // 141463cd0
+extern "C" void* FixedString_Format_d7100(void* self, const char* format, ...);  // 1413d7100
+extern "C" void FixedString_Append_63bc0(char* self, const char* text, uint64_t length);  // 141463bc0
+extern "C" void FixedString_Append_63cd0(char* self, const char* text, unsigned long long length);  // 141463cd0
 extern "C" void* FixedString_32_Assign_Wide(void* dst, const void* src, uint64_t maxLen);  // 14146c150
 extern "C" void* FixedString_128_FixedString_Wide(void* dst, const void* src, uint64_t maxLen);  // 14146c960
 extern "C" long long bnet_FixedText1024_Format(char* self, const char* fmt, ...);  // 14146e150
-extern "C" long long bnet_FixedText200_Format(long long a1, char* a2, ...);  // 14146e1d0
-extern "C" int crt_memcpy_s_6e6c0(void* a1, size_t a2, const void* a3, size_t a4);  // 14146e6c0
+extern "C" long long bnet_FixedText200_Format(long long self, char* a2, ...);  // 14146e1d0
+extern "C" int crt_memcpy_s_6e6c0(void* to, size_t room, const void* from, size_t size);  // 14146e6c0
 
 extern "C" unsigned int DAT_1420d5020;
 

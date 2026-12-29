@@ -10,9 +10,9 @@
 // Opaque_140debed0_allocCtx: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140debed0_allocCtx;
 
-extern "C" long long sub_140de8370(void* a1);
-extern "C" unsigned long long ScaleformHashTable_HashKey16(void* a1, const void* a2);  // 140de78e0
-extern "C" void ScaleformHashTable_CheckGrowForInsert(void* a1, void* a2);  // 140de81e0
+extern "C" long long sub_140de8370(void* table);
+extern "C" unsigned long long ScaleformHashTable_HashKey16(void* a1, const void* key);  // 140de78e0
+extern "C" void ScaleformHashTable_CheckGrowForInsert(void* a1, void* allocCtx);  // 140de81e0
 extern "C" void* DAT_143275ae0;
 
 namespace {

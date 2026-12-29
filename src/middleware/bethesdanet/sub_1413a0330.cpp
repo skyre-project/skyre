@@ -11,26 +11,26 @@ extern "C" void std_Uninitialized_copy_0x88(char* a, char* b, char* c, char** d)
 extern "C" char* (*DAT_143356368)(long long);
 extern "C" void (*DAT_143356370)(char*);
 
-extern "C" char* sub_1413a0330(char** a1, long long a2) {
-    long long usedCount = (long long)(a1[1] - a1[0]) / 0x88;
-    long long off = 0x88 * a2;
+extern "C" char* sub_1413a0330(char** allocator /* src: GUESS (medium) */, long long capacity /* src: GUESS (low) */) {
+    long long usedCount = (long long)(allocator[1] - allocator[0]) / 0x88;
+    long long off = 0x88 * capacity;
     char* v6 = g_bnet_ModDetails_dtor_pItem(off);
     try {
-        std_Uninitialized_copy_0x88(a1[0], a1[1], v6, a1);
+        std_Uninitialized_copy_0x88(allocator[0], allocator[1], v6, allocator);
     } catch (...) {
-        char* newBuffer = ReturnArgument_a0250((char*)a1);
-        sub_1413a0490(newBuffer, v6, a2);
+        char* newBuffer = ReturnArgument_a0250((char*)allocator);
+        sub_1413a0490(newBuffer, v6, capacity);
         throw;
     }
-    if (a1[0]) {
-        std_Destroy_range_0x88_9ea80(a1[0], a1[1], a1);
+    if (allocator[0]) {
+        std_Destroy_range_0x88_9ea80(allocator[0], allocator[1], allocator);
         if (g_bnet_ModDetails_dtor_pItem) {
             if (g_bnet_ModDetails_dtor_ptr)
-                g_bnet_ModDetails_dtor_ptr(a1[0]);
+                g_bnet_ModDetails_dtor_ptr(allocator[0]);
         }
     }
-    a1[0] = v6;
-    a1[1] = v6 + usedCount * 0x88;
-    a1[2] = v6 + off;
+    allocator[0] = v6;
+    allocator[1] = v6 + usedCount * 0x88;
+    allocator[2] = v6 + off;
     return v6 + off;
 }

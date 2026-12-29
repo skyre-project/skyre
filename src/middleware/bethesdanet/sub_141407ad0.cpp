@@ -19,7 +19,7 @@ struct Struct_141407ad0_a1 {
 static_assert(sizeof(Struct_141407ad0_a1) == 0x20, "Struct_141407ad0_a1 layout");
 }
 
-extern "C" void* JsonText_FromDouble(void* out, double v, void* a3, void* a4);  // 141300100
+extern "C" void* JsonText_FromDouble(void* out, double v, void* a3, void* formatArgs);  // 141300100
 extern "C" char bnet_FixedString_Append_00740(void* self, void* p);  // 141300740
 extern "C" void crt_security_check_cookie(unsigned long long cookie);  // 1415a89e0
 extern "C" unsigned long long DAT_1420da488;

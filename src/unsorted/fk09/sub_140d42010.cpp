@@ -41,19 +41,19 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" void** GString_ctor_fc860(void** out, const char* str);  // 140cfc860
 extern "C" void** GString_ctor_fc9d0(void** self);  // 140cfc9d0
 extern "C" void GString_assign_fd1f0(unsigned long long* self, unsigned long long* src);  // 140cfd1f0
-extern "C" void** GASStringManager_CreateStringNode_09c80(long long p1, char* p2);  // 140d09c80
+extern "C" void** GASStringManager_CreateStringNode_09c80(long long self, char* str);  // 140d09c80
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" void GASValue_SetAsObject(char* var, char* obj);  // 140d0d6d0
 extern "C" GFxSprite* GASObjectInterface_ToSprite_14810(void** self);  // 140d14810
-extern "C" GFxASCharacter* GASEnvironment_FindTarget(GASEnvironment* a1, char*** a2, char a3, long long a4);  // 140d24cb0
+extern "C" GFxASCharacter* GASEnvironment_FindTarget(GASEnvironment* self, char*** a2, char a3, long long a4);  // 140d24cb0
 extern "C" void GFxCharacterHandle_dtor(char* p);  // 140d30920
 extern "C" GFxCharacterHandle* GFxASCharacter_CreateCharacterHandle(GFxASCharacter* p);  // 140d31c90
 extern "C" void* GFxCharacter_GetVersion(void* self);  // 140d35710
-extern "C" long long GFxMovieRoot_AddMovieLoadQueueEntry(Struct_140d3ddb0* a1, Struct_140d3db60* a2);  // 140d42820
-extern "C" int GFxMovieRoot_ParseLevelName(char* a1, char** a2, char a3);  // 140d4c9c0
+extern "C" long long GFxMovieRoot_AddMovieLoadQueueEntry(Struct_140d3ddb0* self, Struct_140d3db60* pentry);  // 140d42820
+extern "C" int GFxMovieRoot_ParseLevelName(char* a1, char** a2, char isCaseSensitive);  // 140d4c9c0
 
 // locals: src: GUESS (confidence: medium) (named from their use)
-extern "C" void sub_140d42010(Struct_140d3ddb0* movieRoot /* src: GUESS (medium) */, Opaque_140d42010_a2* path /* src: GUESS (medium) */, const char* url /* src: GUESS (medium) */, GASEnvironment* environment /* src: GUESS (medium) */, int a5, Opaque_140d42010_a6* listener /* src: GUESS (medium) */) {  // src: GUESS (confidence: low) (read off the code: environment -> GASEnvironment)
+extern "C" void sub_140d42010(Struct_140d3ddb0* movieRoot /* src: GUESS (medium) */, Opaque_140d42010_a2* path /* src: GUESS (medium) */, const char* url /* src: GUESS (medium) */, GASEnvironment* environment /* src: GUESS (medium) */, int method /* src: GUESS (low) */, Opaque_140d42010_a6* listener /* src: GUESS (medium) */) {  // src: GUESS (confidence: low) (read off the code: environment -> GASEnvironment)
     unsigned long long str1;
     unsigned long long str2;
     Obj* targetName;
@@ -138,7 +138,7 @@ extern "C" void sub_140d42010(Struct_140d3ddb0* movieRoot /* src: GUESS (medium)
         }
 
         node->unk20 = objD0;
-        node->unk0C = a5;
+        node->unk0C = method;
         *(int*)&node->unk18 = -1;
         node->unk00 = nullptr;
         GString_assign_fd1f0(&node->unk10, &str1);
@@ -181,7 +181,7 @@ extern "C" void sub_140d42010(Struct_140d3ddb0* movieRoot /* src: GUESS (medium)
         }
 
         node->unk20 = nullptr;
-        node->unk0C = a5;
+        node->unk0C = method;
         node->unk18 = frameIdx;
         node->unk00 = nullptr;
         GString_assign_fd1f0(&node->unk10, &str2);

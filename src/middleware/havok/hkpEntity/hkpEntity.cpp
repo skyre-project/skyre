@@ -299,9 +299,9 @@ void hkpEntity::AddContactListener(void* v) {
 }
 
 // sub_140b4af40  name: hkpEntity::RemoveContactListener  // src: COMMONLIB (CommonLibSSE-po3)
-// sub_140b4af40: clear the slot of a2 in the pointer array (a1+0x290, u16 count at a1+0x298); retail quirk kept:
-// when a2 is not found the index is -1 and the store goes to element -1
-void hkpEntity::RemoveContactListener(long long a2) {
+// sub_140b4af40: clear the slot of listener in the pointer array (a1+0x290, u16 count at a1+0x298); retail quirk kept:
+// when listener is not found the index is -1 and the store goes to element -1
+void hkpEntity::RemoveContactListener(long long listener /* src: GUESS (low) */) {
     SKD_FN(140b4af40);
     int idx = 0;
     long long n = this->contactListeners.size;
@@ -309,7 +309,7 @@ void hkpEntity::RemoveContactListener(long long a2) {
         long long* p = (long long*)this->contactListeners.data;
         long long i = 0;
         for (;;) {
-            if (*p == a2)
+            if (*p == listener)
                 goto found;
             ++idx;
             ++i;

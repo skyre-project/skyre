@@ -19,7 +19,7 @@ struct Struct_14034fef0_scriptRef {
 static_assert(sizeof(Struct_14034fef0_scriptRef) == 0x38, "Struct_14034fef0_scriptRef layout");
 }
 
-extern "C" void TESActorBaseData_SetFlagBit(TESActorBaseData* self, unsigned int p2, char p3, char p4);  // 1401dd2c0
+extern "C" void TESActorBaseData_SetFlagBit(TESActorBaseData* self, unsigned int flagMask, char setValue, char p4);  // 1401dd2c0
 extern "C" bool Script_ParseParameters(char* params, char* data, unsigned* off, TESObjectREFR* a4, long long a5, Script* script, long long ctx, ...);  // 140344ca0
 extern "C" void ConsoleLog_PrintLine(ConsoleLog* a, void* b, ...);  // 14090f1b0
 extern "C" unsigned int DAT_14369a278;

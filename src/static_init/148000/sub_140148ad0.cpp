@@ -21,9 +21,9 @@ struct Guard {
 };
 }
 
-extern "C" void sub_140148ad0(Struct_140148ad0_a1* effect /* src: GUESS (medium) */, char* a2) {
-    if (a2) {
-        TESCondition_Copy((char*)&effect->unk20, a2, 0);
+extern "C" void sub_140148ad0(Struct_140148ad0_a1* effect /* src: GUESS (medium) */, char* srcList /* src: GUESS (medium) */) {
+    if (srcList) {
+        TESCondition_Copy((char*)&effect->unk20, srcList, 0);
     } else {
         Guard g;
         TESCondition_ctor((char*)&g.p);

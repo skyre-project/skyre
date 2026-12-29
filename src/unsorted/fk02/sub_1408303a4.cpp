@@ -2,7 +2,7 @@
 // sub_1408303a4: adjustor thunk (-0x18) forwarding to sub_14083c720
 #include "types/AutoRegisterCombatMagicCaster.h"
 #include "types/AutoRegisterCombatObject.h"
-extern "C" AutoRegisterCombatMagicCaster* AutoRegisterCombatMagicCaster_CombatMagicCasterSummon_delete(void* a1, char a2);  // 14083c720
+extern "C" AutoRegisterCombatMagicCaster* AutoRegisterCombatMagicCaster_CombatMagicCasterSummon_delete(void* self, char flags);  // 14083c720
 
 extern "C" AutoRegisterCombatMagicCaster* sub_1408303a4(AutoRegisterCombatObject* subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
     return AutoRegisterCombatMagicCaster_CombatMagicCasterSummon_delete((char*)subobject - 0x18, deleteFlags);

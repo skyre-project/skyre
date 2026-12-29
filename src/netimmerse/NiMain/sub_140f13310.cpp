@@ -13,7 +13,7 @@ extern "C" int DAT_14369ac98;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
 extern "C" char* sub_140f131c0(void* p);
-extern "C" long long NiPointer_Release_131d0(void* a1);  // 140f131d0
+extern "C" long long NiPointer_Release_131d0(void* objSlot);  // 140f131d0
 
 namespace {
 struct Elem {

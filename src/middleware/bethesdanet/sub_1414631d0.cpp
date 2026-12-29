@@ -18,13 +18,13 @@ extern "C" char DAT_141b1c918[];
 extern "C" char DAT_141b1c828[];
 extern "C" long long DAT_143356640;
 
-extern "C" void* sub_1414631d0(Struct_1414631d0_p* p, char a2) {
+extern "C" void* sub_1414631d0(Struct_1414631d0_p* p, char flags /* src: GUESS (medium) */) {
     void** self = (void**)p;
     ((void (*)(void*))&bnet_OwnedPointer_dtor_81d80)(&p->unk10);
     self[1] = bnet_SecureSocket_CounterBase_vftable;
     _InterlockedExchangeAdd64(&g_bnet_SecureSocketCount, -1);
     self[0] = bnet_SocketInterface_vftable;
-    if ((a2 & 1) != 0)
+    if ((flags & 1) != 0)
         ((void (*)(void*, int))&operator_delete_sized)(p, 0x20);
     return p;
 }

@@ -35,7 +35,7 @@ extern "C" void* MemoryManager_Allocate_0ba30(unsigned long long size);  // 1401
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" bool Archive_FindDirectory(void* self, void* key, void* outIndex, const char* path);  // 140eb8380
 extern "C" char* Archive_GetFileString(void* self, unsigned long long sec, unsigned long long blk);  // 140eb8db0
-extern "C" void QuickSortHashArray(void* a1, int a2, int a3);  // 140eba2c0
+extern "C" void QuickSortHashArray(void* array, int lo, int hi);  // 140eba2c0
 extern "C" void* BSHash_ctor(void* out, const char* path, int mode);  // 140ec4230
 
 namespace {

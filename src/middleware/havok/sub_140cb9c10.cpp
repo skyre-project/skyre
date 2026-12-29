@@ -24,9 +24,9 @@ static_assert(sizeof(Struct_140cb9c10_a2) == 0x98, "Struct_140cb9c10_a2 layout")
 }
 extern "C" void hkMatrix3f_setTranspose(void* dst, void* src);  // 140aaae10
 
-extern "C" void sub_140cb9c10(Struct_140cb9c10_a1* a1, Struct_140cb9c10_a2* a2) {
-    hkMatrix3f_setTranspose(a1, a2);
-    hkMatrix3f_setTranspose(&a1->unk30, &a2->unk60);
-    hkMatrix3f_setTranspose(&a1->unk60, &a2->unk30);
-    hkMatrix3f_setTranspose(&a1->unk90, &a2->unk90);
+extern "C" void sub_140cb9c10(Struct_140cb9c10_a1* link /* src: GUESS (low) */, Struct_140cb9c10_a2* a2) {
+    hkMatrix3f_setTranspose(link, a2);
+    hkMatrix3f_setTranspose(&link->unk30, &a2->unk60);
+    hkMatrix3f_setTranspose(&link->unk60, &a2->unk30);
+    hkMatrix3f_setTranspose(&link->unk90, &a2->unk90);
 }

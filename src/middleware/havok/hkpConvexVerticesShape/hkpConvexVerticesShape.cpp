@@ -63,7 +63,7 @@ struct LocalArray {
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(Lifo* self, int n0);  // 140aa31a0
 extern "C" void hkLifoAllocator_slowBlockFree(Lifo* self, void* p, int n);  // 140aa3430
 extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);  // 140aa3c80
-extern "C" void hkVector4_setRotatedDir(void* a1, void* a2, void* a3);  // 140aa7180
+extern "C" void hkVector4_setRotatedDir(void* result, void* columns, void* direction);  // 140aa7180
 extern "C" __m128 DAT_141864da0;
 extern "C" unsigned int DAT_14325a844;
 extern "C" __m128 xmmword_1417F3DB0;
@@ -115,24 +115,24 @@ extern "C" void** hkErrStream_ctor(void** self, char* buf, int size);  // 140aa6
 extern "C" void hkOstream_dtor_aeed0(void** self);  // 140aaeed0
 extern "C" void* hkOstream_write_char_const(char* self, const char* str);  // 140aaf000
 extern "C" void sub_140bf84b0(char* a, char* b);
-extern "C" void hkpConvexVerticesShape_setConnectivity(hkpConvexVerticesShape* a1, hkpConvexVerticesConnectivity* a2, unsigned char a3);  // 140c3b920
-extern "C" hkpConvexVerticesShape* hkpShapeShrinker_shrinkConvexVerticesShape(char* a1, float a2, float a3, float a4, void* a5, unsigned char a6);  // 1410c3e20
+extern "C" void hkpConvexVerticesShape_setConnectivity(hkpConvexVerticesShape* self, hkpConvexVerticesConnectivity* connectivity, unsigned char sortPlanes);  // 140c3b920
+extern "C" hkpConvexVerticesShape* hkpShapeShrinker_shrinkConvexVerticesShape(char* shape, float a2, float a3, float a4, void* a5, unsigned char a6);  // 1410c3e20
 extern "C" void sub_1410eec00(char* a, char* b);
 extern "C" void sub_1410eec30(char* a, char* b);
 extern "C" void sub_1410eec60(char* a, char* b);
-extern "C" void hkgpConvexHull_BuildConfig_ctor(void* a1);  // 1410f0e20
+extern "C" void hkgpConvexHull_BuildConfig_ctor(void* self);  // 1410f0e20
 extern "C" void* hkgpConvexHull_ctor(void* a1);  // 1410f0e90
 extern "C" void** hkgpConvexHull_dtor_f0f00(void** a1);  // 1410f0f00
-extern "C" unsigned int hkgpConvexHull_build_f1130(void* a1, ArrSrc* a2, void* a3);  // 1410f1130
+extern "C" unsigned int hkgpConvexHull_build_f1130(void* a1, ArrSrc* points, void* config);  // 1410f1130
 extern "C" char* hkgpConvexHull_decimateVertices(char* self, char* out, unsigned int v, char flag);  // 1410f1ba0
-extern "C" long long hkgpConvexHull_buildIndices(char* a1, float a2, bool a3);  // 1410f2f40
+extern "C" long long hkgpConvexHull_buildIndices(char* self, float minCosAngle, bool forceRebuild);  // 1410f2f40
 extern "C" void sub_1410f2fa0(char* a);
 extern "C" unsigned int hkgpConvexHull_getDimensions(char* a);  // 1410f3230
 extern "C" char* hkgpConvexHull_getProjectionPlane(char* a);  // 1410f34d0
 extern "C" void hkgpConvexHull_fetchPositions(char* a1, int a2, char* a3);  // 1410f5070
-extern "C" void* hkgpConvexHull_fetchPlanes(void* a1, ArrData_1410ee650* a2);  // 1410f51a0
+extern "C" void* hkgpConvexHull_fetchPlanes(void* self, ArrData_1410ee650* planes);  // 1410f51a0
 extern "C" void hkgpConvexHull_fetchBevelPlanes(char* a, float b, ArrData_1410ee650* c);  // 1410f5260
-extern "C" void hkgpConvexHull_generateIndexedFaces(char* a1, int a2, ArrData_1410ee650* a3, ArrData_1410ee650* a4, unsigned char a5);  // 1410f5270
+extern "C" void hkgpConvexHull_generateIndexedFaces(char* self, int inputs, ArrData_1410ee650* verticesPerFace, ArrData_1410ee650* indices, unsigned char maximizeArea);  // 1410f5270
 namespace {
 // Gathers element j of three 4-float rows plus w into one __m128 lane set.
 inline __m128 pack(const float* r /* src: GUESS (medium) row block */, int j /* src: GUESS (medium) column index */, float w /* src: GUESS (medium) fourth component */) {
@@ -357,7 +357,7 @@ void hkpConvexVerticesShape::getAabbImpl(void* a2__p, float a3, void* a4__p) {
 // Stores the vertex count at this+0x60, packs the points (xyz, byte stride a3) into the
 // 4-wide SoA blocks of the array at this+0x50 (0x30 bytes per block of 4 points, last point replicated
 // into the padding lanes), then derives half-extents (this+0x30) and centre (this+0x40) from the AABB.
-void hkpConvexVerticesShape::copyVertexData(char* a2, int a3, int a4) {
+void hkpConvexVerticesShape::copyVertexData(char* pts /* src: GUESS (medium) */, int a3, int a4) {
     SKD_FN(140c3b990);
     long long stride = a3;
     int count = a4;
@@ -371,7 +371,7 @@ void hkpConvexVerticesShape::copyVertexData(char* a2, int a3, int a4) {
     }
     this->rotatedVertices.size = blocks;
 
-    char* p = a2;
+    char* p = pts;
     int i = 0;
     for (; i < count; ++i) {
         put((char*)this, i, (const unsigned int*)p);
@@ -382,7 +382,7 @@ void hkpConvexVerticesShape::copyVertexData(char* a2, int a3, int a4) {
         put((char*)this, i, (const unsigned int*)p);
 
     __m128 aabb[2];
-    ComputeStridedPointsAABB((const float*)a2, count, (int)stride, aabb);
+    ComputeStridedPointsAABB((const float*)pts, count, (int)stride, aabb);
     __m128 mn = aabb[0];
     __m128 mx = aabb[1];
     const __m128 half = _mm_set1_ps(0.5f);
@@ -391,12 +391,13 @@ void hkpConvexVerticesShape::copyVertexData(char* a2, int a3, int a4) {
 }
 
 // sub_1410ee650  name: hkpConvexVerticesShape::hkpConvexVerticesShape  // src: EXE (RTTI hkpConvexVerticesShape; stores its vtable into this last (constructor), in no vtable slot)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1410ee650: hkpConvexVerticesShape constructor from vertices and build config
-char* hkpConvexVerticesShape::ctor(void* a2__p, char* a3) {
+char* hkpConvexVerticesShape::ctor(void* a2__p, char* config /* src: GUESS (low) */) {
     SKD_FN(1410ee650);
-    ArrSrc* a2 = (ArrSrc*)a2__p;
+    ArrSrc* points = (ArrSrc*)a2__p;
     char res_out[16];
-    this->radius = ((Struct_1410ee650_a3*)a3)->unk04;
+    this->radius = ((Struct_1410ee650_a3*)config)->unk04;
     *(unsigned int*)&this->memSizeAndFlags = 0x1FFFF;
     this->userData = 0;
     this->type = 6;
@@ -419,7 +420,7 @@ char* hkpConvexVerticesShape::ctor(void* a2__p, char* a3) {
     hkgpConvexHull_BuildConfig_ctor(&cfg);
     cfg.byte0 = 1;
     cfg.flagsD[0] = cfg.flagsD[1] = 1;
-    hkgpConvexHull_build_f1130(builder, a2, &cfg);
+    hkgpConvexHull_build_f1130(builder, points, &cfg);
 
     if (hkgpConvexHull_getDimensions((char*)builder) == 0xFFFFFFFF) {
         OstreamLocal os;
@@ -432,8 +433,8 @@ char* hkpConvexVerticesShape::ctor(void* a2__p, char* a3) {
         hkOstream_dtor_aeed0(&os.vftable);
     }
 
-    if (((Struct_1410ee650_a3*)a3)->unk08 > 3 && hkgpConvexHull_getDimensions((char*)builder) == 3) {
-        hkgpConvexHull_decimateVertices((char*)builder, res_out, *(unsigned int*)&((Struct_1410ee650_a3*)a3)->unk08, 1);
+    if (((Struct_1410ee650_a3*)config)->unk08 > 3 && hkgpConvexHull_getDimensions((char*)builder) == 3) {
+        hkgpConvexHull_decimateVertices((char*)builder, res_out, *(unsigned int*)&((Struct_1410ee650_a3*)config)->unk08, 1);
     }
 
     hkgpConvexHull_buildIndices((char*)builder, kFloat_0p99999, false);
@@ -446,7 +447,7 @@ char* hkpConvexVerticesShape::ctor(void* a2__p, char* a3) {
 
     ArrData_1410ee650* planeEqs = (ArrData_1410ee650*)&this->planeEquations;
     hkgpConvexHull_fetchPlanes(builder, planeEqs);
-    hkgpConvexHull_fetchBevelPlanes((char*)builder, ((Struct_1410ee650_a3*)a3)->unk14, planeEqs);
+    hkgpConvexHull_fetchBevelPlanes((char*)builder, ((Struct_1410ee650_a3*)config)->unk14, planeEqs);
 
     if (hkgpConvexHull_getDimensions((char*)builder) == 2) {
         __m128 v8 = *(__m128*)hkgpConvexHull_getProjectionPlane((char*)builder);
@@ -475,8 +476,8 @@ char* hkpConvexVerticesShape::ctor(void* a2__p, char* a3) {
 
     this->copyVertexData((char*)verts.data, 0x10, verts.size);
 
-    bool doShrink = (((Struct_1410ee650_a3*)a3)->unk01 != 0) && (((Struct_1410ee650_a3*)a3)->unk04 > 0.0f);
-    if (*(unsigned char*)a3 != 0 || doShrink) {
+    bool doShrink = (((Struct_1410ee650_a3*)config)->unk01 != 0) && (((Struct_1410ee650_a3*)config)->unk04 > 0.0f);
+    if (*(unsigned char*)config != 0 || doShrink) {
         ArrData_1410ee650 arr1;
         arr1.data = nullptr;
         arr1.size = 0;
@@ -522,11 +523,11 @@ char* hkpConvexVerticesShape::ctor(void* a2__p, char* a3) {
         if (doShrink) {
             hkpConvexVerticesShape* shrunk = hkpShapeShrinker_shrinkConvexVerticesShape(
                 (char*)this,
-                ((Struct_1410ee650_a3*)a3)->unk04,
-                ((Struct_1410ee650_a3*)a3)->unk0C,
-                ((Struct_1410ee650_a3*)a3)->unk10,
+                ((Struct_1410ee650_a3*)config)->unk04,
+                ((Struct_1410ee650_a3*)config)->unk0C,
+                ((Struct_1410ee650_a3*)config)->unk10,
                 nullptr,
-                ((Struct_1410ee650_a3*)a3)->unk02);
+                ((Struct_1410ee650_a3*)config)->unk02);
             if (!shrunk || shrunk == this) {
                 sub_1410f2fa0((char*)builder);
             } else {
@@ -560,7 +561,7 @@ char* hkpConvexVerticesShape::ctor(void* a2__p, char* a3) {
         }
     }
 
-    if (*(unsigned char*)a3 == 0) {
+    if (*(unsigned char*)config == 0) {
         hkpConvexVerticesConnectivity* connPtr = this->connectivity;
         if (connPtr) {
             ((void (*)(hkpConvexVerticesConnectivity*, int))(*(const hkpConvexVerticesConnectivity_vtbl**)connPtr)->__vecDelDtor)(connPtr, 1);

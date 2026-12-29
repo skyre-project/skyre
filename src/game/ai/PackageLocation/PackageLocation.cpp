@@ -95,10 +95,10 @@ extern "C" TESWorldSpace* TESObjectREFR_GetPackageStartLocationWorld(Actor* self
 extern "C" TESObjectCELL* TESObjectREFR_GetPackageStartLocationInteriorCell(Actor* self);  // 140303b30
 extern "C" char* TESObjectREFR_GetPackageStartLocationCoord(Actor* self);  // 140303b60
 extern "C" unsigned* TESQuest_GetAliasedRef(TESQuest* self, unsigned* out, unsigned key);  // 1403d8590
-extern "C" BGSAIWorldLocationPointRadius* BGSAIWorldLocationPointRadius_Create_48ee0(unsigned int* a1, void* a2, void* a3, float a4, int a5);  // 140448ee0
+extern "C" BGSAIWorldLocationPointRadius* BGSAIWorldLocationPointRadius_Create_48ee0(unsigned int* point, void* cell, void* worldSpace, float radius, int a5);  // 140448ee0
 extern "C" void* BGSAIWorldLocationRefRadius_Allocate(char** a1, float a2);  // 140448940
 extern "C" char* BGSAIWorldLocationInteriorCell_Allocate(char* a1);  // 1404494c0
-extern "C" BGSAIWorldLocationPointRadius* BGSAIWorldLocationPointRadius_Create_48fb0(char* a1, TESObjectCELL* a2, TESWorldSpace* a3, float a4);  // 140448fb0
+extern "C" BGSAIWorldLocationPointRadius* BGSAIWorldLocationPointRadius_Create_48fb0(char* pos, TESObjectCELL* cell, TESWorldSpace* worldSpace, float a4);  // 140448fb0
 extern "C" long long BGSPackageDataList_GetByUID(Struct_14044bcd0* self, char key);
 namespace {
 inline void addref(char* o /* src: GUESS (high) */) { _InterlockedIncrement((volatile long*)&((TESObjectREFR*)o)->_refCount); }
@@ -141,7 +141,7 @@ struct Loc3 {
     char* out;
 };
 }
-extern "C" bool sub_140449940(float* a1, long long* a2, float a3);
+extern "C" bool sub_140449940(float* self, long long* a2, float baseRadius);
 extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
 namespace {

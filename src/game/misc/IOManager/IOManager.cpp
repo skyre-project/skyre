@@ -80,7 +80,7 @@ static __forceinline void MMGuard() {
 extern "C" long long Container_ResetElements(long long arg);  // 140fc7610
 extern "C" char IOManager_Shutdown(void*);  // 140fc34a0
 typedef void (*Fn)();
-extern "C" int BSQueuedResourceCollection_ProcessDeferredJobs(long long* param_1, long long param_2, long long param_3, long long param_4);  // 140ecd910
+extern "C" int BSQueuedResourceCollection_ProcessDeferredJobs(long long* self, long long context, long long param_3, long long param_4);  // 140ecd910
 extern "C" char DAT_141a690c0[];
 extern "C" char DAT_14331b50c;
 extern "C" bool BSResource_IEntryDB_QIsPrimaryLoadingThread(void);  // 140ecdb80

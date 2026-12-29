@@ -14,9 +14,9 @@ struct Struct_140600d60_pins_el {
 static_assert(sizeof(Struct_140600d60_pins_el) == 0x1C, "Struct_140600d60_pins_el layout");
 }
 
-extern "C" long long sub_140602b80(volatile int** a1, long long* a2);
-extern "C" void ResolveCapsuleCollisions(void* a1, void* a2);  // 140602740
-extern "C" void sub_140602da0(void* a1, void* a2, volatile int** a3);
+extern "C" long long sub_140602b80(volatile int** refHolder, long long* a2);
+extern "C" void ResolveCapsuleCollisions(void* capsules, void* vertices);  // 140602740
+extern "C" void sub_140602da0(void* particles, void* pins, volatile int** objRef);
 
 extern "C" float DAT_141900e18;
 extern "C" float DAT_141900e1c;

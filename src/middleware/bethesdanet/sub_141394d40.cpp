@@ -36,7 +36,7 @@ struct Struct_141394d40_u {
 static_assert(sizeof(Struct_141394d40_u) == 0x10, "Struct_141394d40_u layout");
 }
 
-extern "C" void* bnet_std_Functional_ctor_8c3b0(void* out, void* blk, void* a3, void* a4);  // 14138c3b0
+extern "C" void* bnet_std_Functional_ctor_8c3b0(void* out, void* blk, void* buffer, void* room);  // 14138c3b0
 extern "C" void sub_141391370(void* blk);
 
 namespace {
@@ -53,7 +53,7 @@ struct Guard {
 };
 }
 
-extern "C" void* sub_141394d40(Struct_141394d40_a1* a1, void** a2, void* a3, void* a4) {
+extern "C" void* sub_141394d40(Struct_141394d40_a1* a1, void** a2, void* buffer /* src: GUESS (medium) */, void* room /* src: GUESS (medium) */) {
     Blk b;
     b.f[0] = 0;
     b.f[1] = 0;
@@ -79,7 +79,7 @@ extern "C" void* sub_141394d40(Struct_141394d40_a1* a1, void** a2, void* a3, voi
     char v16[16];
     (*(void (**)(void*, void*))(*(char**)obj + 0x18))(obj, v16);
     Fn out;
-    void** r = (void**)bnet_std_Functional_ctor_8c3b0(&out, &b, a3, a4);
+    void** r = (void**)bnet_std_Functional_ctor_8c3b0(&out, &b, buffer, room);
     a2[0] = r[0];
     a2[1] = r[1];
     r[0] = 0;

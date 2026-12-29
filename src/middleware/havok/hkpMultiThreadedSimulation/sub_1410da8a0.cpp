@@ -273,25 +273,25 @@ extern "C" char DAT_1419c09c0[];
 
 extern "C" void EmptyFunction_58ae0();  // 140b58ae0
 extern "C" unsigned long long hkpWorld_GetMemoryWatchDog(char* a);  // 140b58b00
-extern "C" __int64 hkpWorld_lock(__int64 a1);  // 140b58b50
+extern "C" __int64 hkpWorld_lock(__int64 self);  // 140b58b50
 extern "C" void hkpWorld_unlock(char* a);  // 140b58b80
 extern "C" int* hkpWorld_checkConstraintsViolated(char* self);  // 140b5c350
 extern "C" void hkpWorld_executePendingOperations(char* a);  // 140b5c3e0
 extern "C" void hkpWorld_executePendingBodyOperations(char* a);  // 140b5c400
-extern "C" void hkpWorldOperationUtil_internalMergeTwoIslands(char* a1, char* a2, char* a3);  // 140b5eef0
+extern "C" void hkpWorldOperationUtil_internalMergeTwoIslands(char* self, char* a2, char* a3);  // 140b5eef0
 extern "C" void hkAlgorithm_quickSortRecursive_61fa0(void** arr, int lo, int hi, Cmp less);  // 140b61fa0
-extern "C" unsigned long long hkpWorldCallbackUtil_firePostCollideCallback(char* a1, char* a2);  // 140b6b7c0
+extern "C" unsigned long long hkpWorldCallbackUtil_firePostCollideCallback(char* world, char* stepInfo);  // 140b6b7c0
 extern "C" unsigned long long hkpWorldMemoryUtil_tryToRecoverFromMemoryErrors(char* a1);  // 140b7c4a0
-extern "C" hkpAgentNnEntry* hkpWorldAgentUtil_addAgent(char* a1, char* a2, hkpProcessCollisionInput* a3);  // 140b7ed40
+extern "C" hkpAgentNnEntry* hkpWorldAgentUtil_addAgent(char* collA, char* collB, hkpProcessCollisionInput* input);  // 140b7ed40
 extern "C" void hkpWorldAgentUtil_removeAgentAndItsToiEvents(char* self);  // 140b7eff0
 extern "C" void hkJobQueue_addJob_f9010(char* self, int a2, long long a3, long long a4);  // 140bf9010
 extern "C" unsigned int sub_140bf9080(char* a);
 extern "C" void hkJobQueue_setMasterThreadFinishingFlags(void* self, int a2, long long a3, long long a4);  // 140bf9090
 extern "C" void hkpTypedBroadPhaseDispatcher_removeDuplicates(PairArr* added, PairArr* removed);  // 140c03d90
-extern "C" unsigned long long* hkAgentNnMachine_ProcessAgent(__m128* a1, __int64 a2, __int64 a3);  // 140c05d80
-extern "C" char* hkAgentNnMachine_FindAgent(char* a1, char* a2);  // 140c07010
+extern "C" unsigned long long* hkAgentNnMachine_ProcessAgent(__m128* entry, __int64 input, __int64 output);  // 140c05d80
+extern "C" char* hkAgentNnMachine_FindAgent(char* ownerA, char* ownerB);  // 140c07010
 extern "C" void hkpMultiThreadedSimulation_addToiEventWithCriticalSectionLock(char* a1, void* a2, void* a3, char* a4);  // 1410dbcb0
-extern "C" void NormalizeAndSortPairArray(void* a1);  // 1410dcfb0
+extern "C" void NormalizeAndSortPairArray(void* arr);  // 1410dcfb0
 extern "C" char* sub_1410dd030(char* a, char* b, char* c);
 
 namespace {

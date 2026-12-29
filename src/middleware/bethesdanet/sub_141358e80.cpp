@@ -16,11 +16,11 @@ extern "C" void bnet_FixedVector_dtor_6df90(char* self);  // 14126df90
 extern "C" void bnet_AccountRecord_dtor(char* self) noexcept;  // 14126ee30
 extern "C" void bnet_Mods_BundleInfo_dtor(char* self);  // 141354440
 
-extern "C" void sub_141358e80(Struct_141358e80_a1* a1) {
-    if (a1) {
-        bnet_FixedVector_dtor_6dfc0((char*)&a1->unkA350);
-        bnet_FixedVector_dtor_6df90((char*)&a1->unk5F50);
-        bnet_AccountRecord_dtor((char*)&a1->unk59A8);
-        bnet_Mods_BundleInfo_dtor((char*)a1);
+extern "C" void sub_141358e80(Struct_141358e80_a1* details /* src: GUESS (medium) */) {
+    if (details) {
+        bnet_FixedVector_dtor_6dfc0((char*)&details->unkA350);
+        bnet_FixedVector_dtor_6df90((char*)&details->unk5F50);
+        bnet_AccountRecord_dtor((char*)&details->unk59A8);
+        bnet_Mods_BundleInfo_dtor((char*)details);
     }
 }

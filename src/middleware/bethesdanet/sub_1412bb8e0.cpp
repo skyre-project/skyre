@@ -19,7 +19,7 @@ struct Struct_1412bb8e0_a2 {
 };
 static_assert(sizeof(Struct_1412bb8e0_a2) == 0x21, "Struct_1412bb8e0_a2 layout");
 }
-extern "C" void FixedString_Append_71380(unsigned long long* a1, const char* src, unsigned long long n);  // 141271380
+extern "C" void FixedString_Append_71380(unsigned long long* self, const char* src, unsigned long long n);  // 141271380
 
 extern "C" void* sub_1412bb8e0(void* p1, void* p2) {
     try {

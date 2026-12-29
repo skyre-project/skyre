@@ -28,11 +28,11 @@ struct Struct_140835fb0_entry {
 static_assert(sizeof(Struct_140835fb0_entry) == 0x18, "Struct_140835fb0_entry layout");
 }
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
-extern "C" bool CombatMagicCaster_CheckTargetValid_33780(char* a1, long long a2, long long* a3);  // 140833780
-extern "C" bool CombatMagicCaster_CheckStartCast_339f0(char* a1, char* a2);  // 1408339f0
+extern "C" bool CombatMagicCaster_CheckTargetValid_33780(char* self, long long a2, long long* a3);  // 140833780
+extern "C" bool CombatMagicCaster_CheckStartCast_339f0(char* self, char* apCombatController);  // 1408339f0
 extern "C" float CombatUtilities_GetAttackerTargetExtents(char* p1, char* p2);  // 1408669a0
 extern "C" float CombatUtilities_CalculateDistanceSquared_6a730(void* a, void* b);  // 14086a730
-extern "C" void CombatUtilities_CalculateItemRanges(char* a1, char* obj, float* out0, float* out1, char* extra);  // 14086aca0
+extern "C" void CombatUtilities_CalculateItemRanges(char* self, char* obj, float* out0, float* out1, char* extra);  // 14086aca0
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" float DAT_1420a2e00;
 extern "C" float DAT_14324430c;

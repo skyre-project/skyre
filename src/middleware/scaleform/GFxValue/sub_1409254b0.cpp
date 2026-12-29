@@ -5,12 +5,12 @@
 #include "global_names.h"  // global names
 
 extern "C" bool sub_14014f0a0(void* a1, void* a2);
-extern "C" void BSTSmallArray_PushBack_Dword(void* a1, const unsigned int* a2);  // 14091e660
+extern "C" void BSTSmallArray_PushBack_Dword(void* self, const unsigned int* val);  // 14091e660
 extern "C" void CraftingSubMenus_AlchemyMenu_UpdateIngredientList(void* a1);  // 140927e40
 extern "C" void UIUtils_PlayMenuSound_920a0(void* arg);  // 1409920a0
 extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
-extern "C" char GFxValue_ObjectInterface_SetElement(__int64* a1, __int64 a2, unsigned int a3, __int64 a4);  // 140cf8100
+extern "C" char GFxValue_ObjectInterface_SetElement(__int64* self, __int64 arrayHandle, unsigned int index, __int64 value);  // 140cf8100
 
 extern "C" char str_141973cd0[];
 extern "C" char str_141973eb8[];

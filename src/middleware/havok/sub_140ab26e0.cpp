@@ -14,17 +14,18 @@ struct Struct_140ab26e0_src {
 };
 static_assert(sizeof(Struct_140ab26e0_src) == 0x20, "Struct_140ab26e0_src layout");
 }
-extern "C" void* hkArrayBase_hkStackTracer_CallTree_Node_insertAt(void* a1, void* v3, unsigned r8, void* r9, unsigned stk);  // 140ab32a0
+extern "C" void* hkArrayBase_hkStackTracer_CallTree_Node_insertAt(void* self, void* alloc, unsigned r8, void* r9, unsigned stk);  // 140ab32a0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140ab26e0(hkStackTracer__CallTree* a1, Struct_140ab26e0_src* rhs /* name src: FO4_PDB */) {
     hkStackTracer__CallTree* self = a1;
     Struct_140ab26e0_src* src = rhs;
     *(unsigned int*)&self->nodes.capacityAndFlags = 0x80000000u;
     *(unsigned long long*)&self->nodes.data = 0;
     *(unsigned int*)&self->nodes.size = 0;
-    void* v3 = src->unk10;
-    *(void**)&self->allocator = v3;
-    hkArrayBase_hkStackTracer_CallTree_Node_insertAt(a1, v3, 0, src->unk00, src->unk08);
+    void* alloc = src->unk10;
+    *(void**)&self->allocator = alloc;
+    hkArrayBase_hkStackTracer_CallTree_Node_insertAt(a1, alloc, 0, src->unk00, src->unk08);
     *(unsigned int*)&self->rootNode = src->unk18;
     *(unsigned int*)&self->firstFreeNode = src->unk1C;
     return a1;

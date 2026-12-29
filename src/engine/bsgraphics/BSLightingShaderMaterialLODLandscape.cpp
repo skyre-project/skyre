@@ -77,7 +77,7 @@ extern "C" void BSLightingShaderMaterialBase_ReceiveValuesFromRootMaterial(BSLig
 extern "C" NiSourceTexture* DAT_143336448;
 extern "C" void operator_delete_sized(void* p, unsigned long long n);  // 1415a743c
 struct BSShaderMaterial;
-extern "C" void BSLightingShaderMaterialBase_CopyMembers(BSLightingShaderMaterialBase* param_1, const BSShaderMaterial* param_2);
+extern "C" void BSLightingShaderMaterialBase_CopyMembers(BSLightingShaderMaterialBase* self, const BSShaderMaterial* param_2);
 // Opaque_141527f10_v4: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_141527f10_v4;
 

@@ -26,8 +26,8 @@ struct Opaque_1401f6980_arr;
 // Opaque_1401f6980_entry: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1401f6980_entry;
 extern "C" char vtbl_1417fc9a0[];
-extern "C" unsigned long long BSVisit_TraverseScenegraphAVObjects(void** p1, void** p2);  // 1401f7600
-extern "C" unsigned long long BSVisit_TraverseScenegraphAVObjects_f7720(void** p1, void** p2);  // 1401f7720
+extern "C" unsigned long long BSVisit_TraverseScenegraphAVObjects(void** form, void** owner);  // 1401f7600
+extern "C" unsigned long long BSVisit_TraverseScenegraphAVObjects_f7720(void** apAVObject, void** p2);  // 1401f7720
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0(char* a);  // 140ce0ca0
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0

@@ -24,8 +24,8 @@ struct Struct_140e87db0_a1 {
 static_assert(sizeof(Struct_140e87db0_a1) == 0xA8, "Struct_140e87db0_a1 layout");
 }
 
-extern "C" long long GStrokerAA_addTriangle(char* a1, unsigned int a2, unsigned int a3, int a4);  // 140e87b80
-extern "C" unsigned int GStrokerAA_addVertex(void* a1, float a2, float a3, int a4);  // 140e87bf0
+extern "C" long long GStrokerAA_addTriangle(char* self, unsigned int firstVertex, unsigned int secondVertex, int thirdVertex);  // 140e87b80
+extern "C" unsigned int GStrokerAA_addVertex(void* self, float a2, float a3, int id);  // 140e87bf0
 
 namespace {
 __forceinline float minss(float a, float b) {
@@ -33,7 +33,7 @@ __forceinline float minss(float a, float b) {
 }
 }
 
-extern "C" void sub_140e87db0(GStrokerAA* a1, const float* a2, const GStrokerAA__WidthsType* a3, const GStrokerAA__JoinParamType* a4, int a5) {
+extern "C" void sub_140e87db0(GStrokerAA* self /* src: GUESS (medium) */, const float* a2, const GStrokerAA__WidthsType* a3, const GStrokerAA__JoinParamType* a4, int a5) {
     bool hasFlag = (((const char*)a4)[0xD9] != 0) || (((const char*)a4)[0xDA] != 0);
     float x = a2[0];
     float y = a2[1];
@@ -74,16 +74,16 @@ extern "C" void sub_140e87db0(GStrokerAA* a1, const float* a2, const GStrokerAA_
             float by = y - a4->dy1SolidL;
             t2 = (((p24 - c1) + a3->totalWidthL - *(const float*)((const char*)a3 + 0x0)) + (p2c - c1)) / (d1 + d1);
             idx0 = GStrokerAA_addVertex(
-                a1,
+                self,
                 (a4->xSolidMiterL - bx) * t1 + bx,
                 (a4->ySolidMiterL - by) * t1 + by,
-                a1->StyleLeft);
+                self->StyleLeft);
         } else {
             idx0 = GStrokerAA_addVertex(
-                a1,
+                self,
                 x - *(const float*)((const char*)a4 + 0x0),
                 y - a4->dy1SolidL,
-                a1->StyleLeft);
+                self->StyleLeft);
             float c1 = a4->dbTotalL;
             float d1 = a4->dMiterThisL - c1;
             if (d1 == 0.0f) {
@@ -97,7 +97,7 @@ extern "C" void sub_140e87db0(GStrokerAA* a1, const float* a2, const GStrokerAA_
             float bx = a2[0] - a4->dx1TotalL;
             float by = a2[1] - a4->dy1TotalL;
             idx2 = GStrokerAA_addVertex(
-                a1,
+                self,
                 (a4->xMiterThisL - bx) * t2 + bx,
                 (a4->yMiterThisL - by) * t2 + by,
                 -1);
@@ -107,53 +107,53 @@ extern "C" void sub_140e87db0(GStrokerAA* a1, const float* a2, const GStrokerAA_
 
         unsigned int idx1;
         if (((const char*)a3)[0x38]) {
-            idx1 = GStrokerAA_addVertex(a1, mx, my, a1->StyleRight);
+            idx1 = GStrokerAA_addVertex(self, mx, my, self->StyleRight);
         } else {
             idx1 = idx0;
         }
 
         unsigned int idx3;
         if (((const char*)a3)[0x37]) {
-            idx3 = GStrokerAA_addVertex(a1, vx, vy, -1);
+            idx3 = GStrokerAA_addVertex(self, vx, vy, -1);
         } else {
             idx3 = idx1;
         }
 
         if (((const char*)a3)[0x34] || ((const char*)a3)[0x35]) {
-            GStrokerAA_addTriangle((char*)a1, a1->SolidL, idx1, idx0);
-            GStrokerAA_addTriangle((char*)a1, a1->SolidL, a1->SolidR, idx1);
+            GStrokerAA_addTriangle((char*)self, self->SolidL, idx1, idx0);
+            GStrokerAA_addTriangle((char*)self, self->SolidL, self->SolidR, idx1);
         }
         if (((const char*)a3)[0x36]) {
-            GStrokerAA_addTriangle((char*)a1, a1->TotalL, a1->SolidL, idx0);
-            GStrokerAA_addTriangle((char*)a1, a1->TotalL, idx0, idx2);
+            GStrokerAA_addTriangle((char*)self, self->TotalL, self->SolidL, idx0);
+            GStrokerAA_addTriangle((char*)self, self->TotalL, idx0, idx2);
         }
         if (((const char*)a3)[0x37]) {
-            GStrokerAA_addTriangle((char*)a1, a1->SolidR, idx3, idx1);
-            GStrokerAA_addTriangle((char*)a1, a1->SolidR, a1->TotalR, idx3);
+            GStrokerAA_addTriangle((char*)self, self->SolidR, idx3, idx1);
+            GStrokerAA_addTriangle((char*)self, self->SolidR, self->TotalR, idx3);
         }
 
-        a1->TotalL = idx2;
-        a1->SolidL = idx0;
-        a1->SolidR = idx1;
-        a1->TotalR = idx3;
+        self->TotalL = idx2;
+        self->SolidL = idx0;
+        self->SolidR = idx1;
+        self->TotalR = idx3;
 
         if (hasFlag) {
-            a1->SolidR = GStrokerAA_addVertex(
-                a1,
+            self->SolidR = GStrokerAA_addVertex(
+                self,
                 a4->dx2SolidR + a2[0],
                 a4->dy2SolidR + a2[1],
-                a1->StyleRight);
+                self->StyleRight);
             if (((const char*)a3)[0x37]) {
                 idx1 = GStrokerAA_addVertex(
-                    a1,
+                    self,
                     a4->dx2TotalR + a2[0],
                     a4->dy2TotalR + a2[1],
                     -1);
             }
-            a1->TotalR = idx1;
+            self->TotalR = idx1;
         }
 
-        if (a3->totalWidthL - a4->dbTotalL > ((*(const float*)&a1->Tolerance) * 0.25f) * 0.25f) {
+        if (a3->totalWidthL - a4->dbTotalL > ((*(const float*)&self->Tolerance) * 0.25f) * 0.25f) {
             if (((const char*)a3)[0x38]) {
                 float px, py;
                 if (!a5) {
@@ -165,14 +165,14 @@ extern "C" void sub_140e87db0(GStrokerAA* a1, const float* a2, const GStrokerAA_
                     px = a2[0] - a4->dx2SolidL;
                     py = a2[1] - a4->dy2SolidL;
                 }
-                idx0 = GStrokerAA_addVertex(a1, px, py, a1->StyleLeft);
+                idx0 = GStrokerAA_addVertex(self, px, py, self->StyleLeft);
             }
             unsigned int idx2_next;
             if (((const char*)a3)[0x36]) {
                 float bx = a2[0] - a4->dx2TotalL;
                 float by = a2[1] - a4->dy2TotalL;
                 idx2_next = GStrokerAA_addVertex(
-                    a1,
+                    self,
                     (a4->xMiterThisL - bx) * t2 + bx,
                     (a4->yMiterThisL - by) * t2 + by,
                     -1);
@@ -180,14 +180,14 @@ extern "C" void sub_140e87db0(GStrokerAA* a1, const float* a2, const GStrokerAA_
                 idx2_next = idx0;
             }
             if (((const char*)a3)[0x34]) {
-                GStrokerAA_addTriangle((char*)a1, a1->SolidR, idx0, a1->SolidL);
+                GStrokerAA_addTriangle((char*)self, self->SolidR, idx0, self->SolidL);
             }
             if (((const char*)a3)[0x36]) {
-                GStrokerAA_addTriangle((char*)a1, a1->SolidL, idx0, a1->TotalL);
-                GStrokerAA_addTriangle((char*)a1, a1->TotalL, idx0, idx2_next);
+                GStrokerAA_addTriangle((char*)self, self->SolidL, idx0, self->TotalL);
+                GStrokerAA_addTriangle((char*)self, self->TotalL, idx0, idx2_next);
             }
-            a1->SolidL = idx0;
-            a1->TotalL = idx2_next;
+            self->SolidL = idx0;
+            self->TotalL = idx2_next;
         }
     } else {
         float vx, vy;
@@ -224,16 +224,16 @@ extern "C" void sub_140e87db0(GStrokerAA* a1, const float* a2, const GStrokerAA_
             float by = y + a4->dy1SolidR;
             t2 = (((p28 - c1) + a3->totalWidthR - a3->solidWidthR) + (p30 - c1)) / (d1 + d1);
             idx0 = GStrokerAA_addVertex(
-                a1,
+                self,
                 (a4->xSolidMiterR - bx) * t1 + bx,
                 (a4->ySolidMiterR - by) * t1 + by,
-                a1->StyleRight);
+                self->StyleRight);
         } else {
             idx0 = GStrokerAA_addVertex(
-                a1,
+                self,
                 x + a4->dx1SolidR,
                 y + a4->dy1SolidR,
-                a1->StyleRight);
+                self->StyleRight);
             float c1 = a4->dbTotalR;
             float d1 = a4->dMiterThisR - c1;
             if (d1 == 0.0f) {
@@ -247,7 +247,7 @@ extern "C" void sub_140e87db0(GStrokerAA* a1, const float* a2, const GStrokerAA_
             float bx = a4->dx1TotalR + a2[0];
             float by = a4->dy1TotalR + a2[1];
             idx2 = GStrokerAA_addVertex(
-                a1,
+                self,
                 (a4->xMiterThisR - bx) * t2 + bx,
                 (a4->yMiterThisR - by) * t2 + by,
                 -1);
@@ -257,53 +257,53 @@ extern "C" void sub_140e87db0(GStrokerAA* a1, const float* a2, const GStrokerAA_
 
         unsigned int idx1;
         if (((const char*)a3)[0x38]) {
-            idx1 = GStrokerAA_addVertex(a1, mx, my, a1->StyleLeft);
+            idx1 = GStrokerAA_addVertex(self, mx, my, self->StyleLeft);
         } else {
             idx1 = idx0;
         }
 
         unsigned int idx3;
         if (((const char*)a3)[0x36]) {
-            idx3 = GStrokerAA_addVertex(a1, vx, vy, -1);
+            idx3 = GStrokerAA_addVertex(self, vx, vy, -1);
         } else {
             idx3 = idx1;
         }
 
         if (((const char*)a3)[0x34] || ((const char*)a3)[0x35]) {
-            GStrokerAA_addTriangle((char*)a1, a1->SolidR, idx0, idx1);
-            GStrokerAA_addTriangle((char*)a1, a1->SolidR, idx1, a1->SolidL);
+            GStrokerAA_addTriangle((char*)self, self->SolidR, idx0, idx1);
+            GStrokerAA_addTriangle((char*)self, self->SolidR, idx1, self->SolidL);
         }
         if (((const char*)a3)[0x37]) {
-            GStrokerAA_addTriangle((char*)a1, a1->TotalR, idx0, a1->SolidR);
-            GStrokerAA_addTriangle((char*)a1, a1->TotalR, idx2, idx0);
+            GStrokerAA_addTriangle((char*)self, self->TotalR, idx0, self->SolidR);
+            GStrokerAA_addTriangle((char*)self, self->TotalR, idx2, idx0);
         }
         if (((const char*)a3)[0x36]) {
-            GStrokerAA_addTriangle((char*)a1, a1->SolidL, idx1, idx3);
-            GStrokerAA_addTriangle((char*)a1, a1->SolidL, idx3, a1->TotalL);
+            GStrokerAA_addTriangle((char*)self, self->SolidL, idx1, idx3);
+            GStrokerAA_addTriangle((char*)self, self->SolidL, idx3, self->TotalL);
         }
 
-        a1->TotalR = idx2;
-        a1->SolidL = idx1;
-        a1->TotalL = idx3;
-        a1->SolidR = idx0;
+        self->TotalR = idx2;
+        self->SolidL = idx1;
+        self->TotalL = idx3;
+        self->SolidR = idx0;
 
         if (hasFlag) {
-            a1->SolidL = GStrokerAA_addVertex(
-                a1,
+            self->SolidL = GStrokerAA_addVertex(
+                self,
                 a2[0] - a4->dx2SolidL,
                 a2[1] - a4->dy2SolidL,
-                a1->StyleLeft);
+                self->StyleLeft);
             if (((const char*)a3)[0x36]) {
                 idx1 = GStrokerAA_addVertex(
-                    a1,
+                    self,
                     a2[0] - a4->dx2TotalL,
                     a2[1] - a4->dy2TotalL,
                     -1);
             }
-            a1->TotalL = idx1;
+            self->TotalL = idx1;
         }
 
-        if (a3->totalWidthR - a4->dbTotalR > ((*(const float*)&a1->Tolerance) * 0.25f) * 0.25f) {
+        if (a3->totalWidthR - a4->dbTotalR > ((*(const float*)&self->Tolerance) * 0.25f) * 0.25f) {
             if (((const char*)a3)[0x38]) {
                 float px, py;
                 if (!a5) {
@@ -315,14 +315,14 @@ extern "C" void sub_140e87db0(GStrokerAA* a1, const float* a2, const GStrokerAA_
                     px = a2[0] + a4->dx2SolidR;
                     py = a2[1] + a4->dy2SolidR;
                 }
-                idx0 = GStrokerAA_addVertex(a1, px, py, a1->StyleRight);
+                idx0 = GStrokerAA_addVertex(self, px, py, self->StyleRight);
             }
             unsigned int idx2_next;
             if (((const char*)a3)[0x37]) {
                 float bx = a4->dx2TotalR + a2[0];
                 float by = a4->dy2TotalR + a2[1];
                 idx2_next = GStrokerAA_addVertex(
-                    a1,
+                    self,
                     (a4->xMiterThisR - bx) * t2 + bx,
                     (a4->yMiterThisR - by) * t2 + by,
                     -1);
@@ -330,14 +330,14 @@ extern "C" void sub_140e87db0(GStrokerAA* a1, const float* a2, const GStrokerAA_
                 idx2_next = idx0;
             }
             if (((const char*)a3)[0x35]) {
-                GStrokerAA_addTriangle((char*)a1, a1->SolidL, a1->SolidR, idx0);
+                GStrokerAA_addTriangle((char*)self, self->SolidL, self->SolidR, idx0);
             }
             if (((const char*)a3)[0x37]) {
-                GStrokerAA_addTriangle((char*)a1, a1->SolidR, a1->TotalR, idx0);
-                GStrokerAA_addTriangle((char*)a1, a1->TotalR, idx2_next, idx0);
+                GStrokerAA_addTriangle((char*)self, self->SolidR, self->TotalR, idx0);
+                GStrokerAA_addTriangle((char*)self, self->TotalR, idx2_next, idx0);
             }
-            a1->SolidR = idx0;
-            a1->TotalR = idx2_next;
+            self->SolidR = idx0;
+            self->TotalR = idx2_next;
         }
     }
 }

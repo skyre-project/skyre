@@ -83,7 +83,7 @@ extern "C" Xf* hkaPose_calculateBoneModelSpace(void** self, int idx);  // 140aa0
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
 extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);  // 140aa3c80
 extern "C" char* IsBoundingBoxValid(void* aabb, char* outFlag);  // 141101660
-extern "C" void hkpAabbPhantom_setAabb(hkpAabbPhantom* a1, void* aabb);  // 140b4ef10
+extern "C" void hkpAabbPhantom_setAabb(hkpAabbPhantom* self, void* aabb);  // 140b4ef10
 extern "C" void sub_1410c5510(void* entry);
 extern "C" void hkaSkeletonUtils_getDescendants(void* skel, __int64 boneIdx, void* outArr, int flag);  // 140bf27d0
 
@@ -91,7 +91,7 @@ extern "C" __m128 DAT_141867480;
 extern "C" __m128 DAT_141867490;
 extern "C" void** DAT_1420bce08;
 
-extern "C" unsigned char* sub_1410c5620(hkaDetectRagdollPenetration* a1, uint8_t* a2, void** a3, ArrData* a4) {
+extern "C" unsigned char* sub_1410c5620(hkaDetectRagdollPenetration* a1, uint8_t* outFlag /* src: GUESS (low) */, void** pose /* src: GUESS (low) */, ArrData* a4) {
     a4->size = 0;
     int idx = 1;
     if (!a1->ragdollIsOut) {
@@ -103,8 +103,8 @@ extern "C" unsigned char* sub_1410c5620(hkaDetectRagdollPenetration* a1, uint8_t
             do {
                 short parent = ((short*)a1->setup.ragdollSkeleton->parentIndices.data)[i];
                 if (((int*)a1->boneStates.data)[parent]) {
-                    __m128 p0 = *getTransformPos(a3, parent, hkaPose_calculateBoneModelSpace);
-                    __m128 p1 = *getTransformPos(a3, idx, hkaPose_calculateBoneModelSpace);
+                    __m128 p0 = *getTransformPos(pose, parent, hkaPose_calculateBoneModelSpace);
+                    __m128 p1 = *getTransformPos(pose, idx, hkaPose_calculateBoneModelSpace);
                     aabb.min = _mm_min_ps(_mm_min_ps(aabb.min, p0), p1);
                     aabb.max = _mm_max_ps(_mm_max_ps(aabb.max, p0), p1);
                 }
@@ -120,8 +120,8 @@ extern "C" unsigned char* sub_1410c5620(hkaDetectRagdollPenetration* a1, uint8_t
             do {
                 short parent = ((short*)a1->setup.ragdollSkeleton->parentIndices.data)[j];
                 if (((int*)a1->boneStates.data)[parent]) {
-                    __m128 posParent = *getTransformPos(a3, parent, hkaPose_calculateBoneModelSpace);
-                    __m128 posCur = *getTransformPos(a3, idx, hkaPose_calculateBoneModelSpace);
+                    __m128 posParent = *getTransformPos(pose, parent, hkaPose_calculateBoneModelSpace);
+                    __m128 posCur = *getTransformPos(pose, idx, hkaPose_calculateBoneModelSpace);
                     __m128 out1;
                     __m128 out2;
                     hkaRagdollRaycastInterface* obj = a1->setup.raycastInterface;
@@ -201,10 +201,10 @@ extern "C" unsigned char* sub_1410c5620(hkaDetectRagdollPenetration* a1, uint8_t
                 children.capAndFlags = 0x80000000u;
             } while (m < a4->size);
         }
-        *a2 = 1;
+        *outFlag = 1;
     } else {
         a1->ragdollIsOut = 1;
-        *a2 = 0;
+        *outFlag = 0;
     }
-    return a2;
+    return outFlag;
 }

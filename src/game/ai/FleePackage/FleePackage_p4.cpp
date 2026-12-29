@@ -25,7 +25,7 @@ extern "C" unsigned DAT_14219e55c;
 extern "C" TESDataHandler* DAT_14219ded8;
 extern "C" float DAT_141835a28;
 extern "C" char FleePackage_EvaluateReferenceforTeleportDoor(TESObjectREFR* a1, Actor* a2);  // 1407badc0
-extern "C" unsigned* CreateRefHandle(unsigned* param_1, TESObjectREFR* param_2);  // 14017e640
+extern "C" unsigned* CreateRefHandle(unsigned* outHandle, TESObjectREFR* refr);  // 14017e640
 extern "C" bool TESObjectREFR_GetRefPersists(char* a);  // 1402e4ac0
 extern "C" void TESDataHandler_EnumReferencesCloseToPoint(void* a, TESObjectCELL* b, void* c, float d, void* e, float f, void* g, void* h);  // 1401ba6c0
 

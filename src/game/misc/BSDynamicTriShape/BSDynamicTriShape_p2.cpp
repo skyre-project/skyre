@@ -11,7 +11,7 @@
 #include "field_vcall_fixed_strings_ref.h"
 #include "global_names.h"  // global names
 struct NiCloningProcess;
-extern "C" void* BSGeometry_CopyMembers(void* a1, void* a2, NiCloningProcess* a3);
+extern "C" void* BSGeometry_CopyMembers(void* self, void* dst, NiCloningProcess* ctx);
 extern "C" long long crt_NiMalloc(long long id);
 extern "C" void crt_NiFree(const char* a);
 extern "C" void* crt_memcpy(void* d, const void* s, unsigned long long n);

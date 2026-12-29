@@ -12,7 +12,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, void* t, void* p);  // 140cf6890
 extern "C" bool GFxValue_ObjectInterface_SetMember(void* self, void* slot2, const void* key, void* arg, char resolve);  // 140cf8350
 extern "C" char str_1418eecd4[];
-extern "C" long long Inventory3DManager_LoadInventoryItem_3de00(void* param_1, TESForm* param_2, char*);  // 14093de00
+extern "C" long long Inventory3DManager_LoadInventoryItem_3de00(void* self, TESForm* form, char*);  // 14093de00
 extern "C" Inventory3DManager* DAT_1432309f8;
 
 // sub_14091d890  name: CraftingSubMenus::EnchantConstructMenu::CategoryListEntry::~CategoryListEntry  // src: EXE (RTTI CraftingSubMenus::EnchantConstructMenu::CategoryListEntry; scalar deleting destructor stores vtbl_141973d48)

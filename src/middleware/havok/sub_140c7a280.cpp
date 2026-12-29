@@ -38,22 +38,22 @@ struct Struct_140c7a280_a3 {
 };
 static_assert(sizeof(Struct_140c7a280_a3) == 0x14, "Struct_140c7a280_a3 layout");
 }
-extern "C" void* hkpGskfAgent_createGskfAgent(void* a1, void* a2, void* a3, void* a4);  // 140cc37f0
+extern "C" void* hkpGskfAgent_createGskfAgent(void* bodyA, void* bodyB, void* input, void* mgr);  // 140cc37f0
 extern "C" void fk01_ctor(void* p);  // 140c90140
 extern "C" char DAT_141a19a50[];
 extern "C" unsigned int DAT_14325a844;
 extern "C" __declspec(dllimport) void* TlsGetValue(unsigned int);
 
-extern "C" void* sub_140c7a280(void* a1, void* a2, Struct_140c7a280_a3* a3, void* a4) {
-    float v5 = a3->unk10;
-    if (v5 >= ((Struct_140c7a280_a1*)(*(char**)a1))->unk3C * 1.999f || v5 >= ((Struct_140c7a280_a2*)(*(char**)a2))->unk3C * 1.999f) {
-        return hkpGskfAgent_createGskfAgent(a1, a2, a3, a4);
+extern "C" void* sub_140c7a280(void* bodyA /* src: GUESS (medium) */, void* bodyB /* src: GUESS (medium) */, Struct_140c7a280_a3* input /* src: GUESS (medium) */, void* mgr /* src: GUESS (medium) */) {
+    float v5 = input->unk10;
+    if (v5 >= ((Struct_140c7a280_a1*)(*(char**)bodyA))->unk3C * 1.999f || v5 >= ((Struct_140c7a280_a2*)(*(char**)bodyB))->unk3C * 1.999f) {
+        return hkpGskfAgent_createGskfAgent(bodyA, bodyB, input, mgr);
     }
     hkMemoryRouter* value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = value->heap;
     hkpBoxBoxAgent* self = (hkpBoxBoxAgent*)obj->blockAlloc(0x60);
     *(unsigned int*)&self->memSizeAndFlags = 0x1FFFF;
-    *(void**)&self->contactMgr = a4;
+    *(void**)&self->contactMgr = mgr;
     *(void**)self = hkpBoxBoxAgent_vftable;
     fk01_ctor(((Struct_140c7a280_self*)self)->unk20);
     return self;

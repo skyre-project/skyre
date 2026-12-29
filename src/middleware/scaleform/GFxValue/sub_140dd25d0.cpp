@@ -95,10 +95,10 @@ extern "C" void GASPagedStack_GASValue_32_PopPage(long long* p);  // 140cf69d0
 extern "C" void GASPagedStack_GASValue_32_PushPage(long long* p);  // 140cf6b80
 extern "C" unsigned long long* GASStringManager_CreateConstStringNode(char* pool, const char* str, size_t len, unsigned flags);  // 140d09b20
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
-extern "C" void* GASValue_ctor_0b700(char* p1, char* p2);  // 140d0b700
+extern "C" void* GASValue_ctor_0b700(char* dst, char* src);  // 140d0b700
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" long long GASValue_ToObject(char* node, long long* ctx);  // 140d0e3b0
-extern "C" void GASAsBroadcaster_BroadcastMessage(char* self, char* v7, unsigned long long** pv, int flag, int idx);  // 140db8f50
+extern "C" void GASAsBroadcaster_BroadcastMessage(char* self, char* pthis, unsigned long long** pv, int flag, int idx);  // 140db8f50
 
 extern "C" void sub_140dd25d0(GASEnvironment* environment, GASEnvironment* imeName) {
     char* stringContext_pContext = (char*)&environment->StringContext_pContext;

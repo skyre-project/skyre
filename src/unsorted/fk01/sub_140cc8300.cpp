@@ -10,25 +10,25 @@ extern "C" __m128 DAT_1419ba4b0;
 extern "C" __m128 DAT_141a1b180;
 
 // locals: src: GUESS (confidence: low) (named from their use)
-extern "C" __m128* sub_140cc8300(clib::BSTArray<void>* a1, __m128* simplex /* src: GUESS (low) */) {
+extern "C" __m128* sub_140cc8300(clib::BSTArray<void>* polytope /* src: GUESS (low) */, __m128* simplex /* src: GUESS (low) */) {
     int clearIndex = 0;
-    if ((int32_t)a1->size > 0) {
-        int32_t* clearPtr = (int32_t*)((int64_t)a1 + 0x1174);
+    if ((int32_t)polytope->size > 0) {
+        int32_t* clearPtr = (int32_t*)((int64_t)polytope + 0x1174);
         do {
             *clearPtr = 0;
             clearPtr += 0x20;
             ++clearIndex;
-        } while (clearIndex < (int32_t)a1->size);
+        } while (clearIndex < (int32_t)polytope->size);
     }
 
     int colIndex = 0;
-    if ((int32_t)a1->capacity > 0) {
-        int64_t* colPtr = (int64_t*)((int64_t)a1 + 0x50);
+    if ((int32_t)polytope->capacity > 0) {
+        int64_t* colPtr = (int64_t*)((int64_t)polytope + 0x50);
         do {
             *colPtr = 0;
             colPtr += 8;
             ++colIndex;
-        } while (colIndex < (int32_t)a1->capacity);
+        } while (colIndex < (int32_t)polytope->capacity);
     }
 
     float scale = str_Fff;

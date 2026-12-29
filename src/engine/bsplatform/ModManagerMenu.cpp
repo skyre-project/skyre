@@ -90,38 +90,38 @@ extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserv
 extern "C" unsigned BSTArray_AppendStringSlot(long long* arr, void* src);  // 1401447d0
 extern "C" char* TESDataHandler_GetListFile(char* self, const char* name);  // 1401bd730
 extern "C" unsigned int TESFile_SetChecked(char* a, char* b);  // 1401ce4e0
-extern "C" long long ContentMenu_InitLogin(void* a1, long long* a2, long long* a3, long long* a4, long long* a5);  // 14056fe00
+extern "C" long long ContentMenu_InitLogin(void* a1, long long* moviePtr, long long* a3, long long* a4, long long* a5);  // 14056fe00
 extern "C" void ContentMenu_LoadImageForObject(char* a1, void* a2);  // 140570af0
-extern "C" char ContentMenu_CancelImageForObject(char* a1, char* a2);  // 140571400
-extern "C" char ContentMenu_ReleaseImageOfObject(char* a1, char* a2);  // 140571640
+extern "C" char ContentMenu_CancelImageForObject(char* menu, char* pargs);  // 140571400
+extern "C" char ContentMenu_ReleaseImageOfObject(char* menu, char* movieObject);  // 140571640
 extern "C" void ContentMenu_DropImageResponses(char* a1);  // 1405716f0
 extern "C" void ContentMenu_RefreshLibraryList(char* a1);  // 140571af0
 extern "C" long long ContentMenu_AcceptLegalDocument(long long a1, int a2);  // 140572020
 extern "C" void ContentMenu_CreateQuickAccount(char* a1, void* a2, unsigned char a3, unsigned char a4);  // 140572070
-extern "C" void ModManagerMenu_ShowEULA(char* a1);  // 140572460
-extern "C" void ContentMenu_LogIn(char* a1, void* a2, void* a3);  // 140572570
+extern "C" void ModManagerMenu_ShowEULA(char* menu);  // 140572460
+extern "C" void ContentMenu_LogIn(char* a1, void* a2, void* argument);  // 140572570
 extern "C" void** MessageBoxData_ctor_821b0(void** self) noexcept;  // 1405821b0
-extern "C" void ModManagerMenu_OnFollowSyncingRequested(void* a1);  // 1405b29b0
-extern "C" void ModManagerMenu_RequestUnfollow(void* a1);  // 1405b2b40
-extern "C" long long sub_1405b2cd0(long long* a1);
+extern "C" void ModManagerMenu_OnFollowSyncingRequested(void* self);  // 1405b29b0
+extern "C" void ModManagerMenu_RequestUnfollow(void* entry);  // 1405b2b40
+extern "C" long long sub_1405b2cd0(long long* movieObject);
 extern "C" long long ModManagerMenu_DownloadObject(char* a1);  // 1405b3080
 extern "C" __int64 ModManagerMenu_ToggleInstall(char* a1);  // 1405b32e0
 extern "C" bool ModManager_InstallFromFileList(void* a1);  // 1405b3840
-extern "C" void ModManager_UninstallFromFileList(void* a1, bool a2);  // 1405b3bc0
+extern "C" void ModManager_UninstallFromFileList(void* recs, bool a2);  // 1405b3bc0
 extern "C" unsigned int sub_1405b3ff0(char* a1, char a2);
-extern "C" unsigned char ModManagerMenu_ConfirmDelete(long long* a1);  // 1405b40a0
+extern "C" unsigned char ModManagerMenu_ConfirmDelete(long long* movieObject);  // 1405b40a0
 extern "C" unsigned char sub_1405b4220(char* a1);
-extern "C" long long ModManager_SaveLoadOrder(char a1);  // 1405b4af0
+extern "C" long long ModManager_SaveLoadOrder(char flag);  // 1405b4af0
 extern "C" char ModManagerMenu_CloseWhenIdle();  // 1405b51e0
 extern "C" long long ModManagerMenu_ApplyQueuedChanges();  // 1405b55b0
-extern "C" void ModManagerMenu_SetPendingName(void* a1, const char* a2);  // 1405b70a0
-extern "C" void GFxValue_SetNull(char* a1, char a2);  // 1405b8130
-extern "C" bool ContainsKeyLocked(void* a1, unsigned int a2);  // 1405f3cf0
-extern "C" long long BNETRequester_StartRequest_f4ee0(void* a1, unsigned a2, void* a3, bool a4);  // 1405f4ee0
-extern "C" unsigned char BNETRequester_CompleteRequest(char* a1, unsigned int a2, void* a3);  // 1405f6bc0
+extern "C" void ModManagerMenu_SetPendingName(void* a1, const char* src);  // 1405b70a0
+extern "C" void GFxValue_SetNull(char* self, char a2);  // 1405b8130
+extern "C" bool ContainsKeyLocked(void* self, unsigned int key);  // 1405f3cf0
+extern "C" long long BNETRequester_StartRequest_f4ee0(void* self, unsigned requestCode, void* srcName, bool flag);  // 1405f4ee0
+extern "C" unsigned char BNETRequester_CompleteRequest(char* self, unsigned int a2, void* a3);  // 1405f6bc0
 extern "C" void ModManager_GetDownloadPath(SrcObj* a1, void* a2, void* a3);  // 1406476e0
-extern "C" unsigned short sub_14095b040(char a1);
-extern "C" unsigned char MessageBoxMenu_QueueMessage(long long param_1);  // 140962a90
+extern "C" unsigned short sub_14095b040(char forModMenu);
+extern "C" unsigned char MessageBoxMenu_QueueMessage(long long self);  // 140962a90
 extern "C" void UIUtils_PlayMenuSound_920a0(Struct_1401bb0c0* arg);  // 1409920a0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
@@ -440,8 +440,8 @@ struct SharedPtrArg {
 extern "C" char DAT_1432112a0[];
 extern "C" unsigned DAT_143211378;
 extern "C" SharedPtrArg* SharedPointerQueue_PopFront(void* q, SharedPtrArg* out);  // 1405f3d60
-extern "C" bool BethesdaNetClient_HandleEvent(char* self, SharedPtrArg a2, bool* a3);  // 1405703d0
-extern "C" void ContentMenu_OnLoginError(void* a1, unsigned int a2);  // 1405727a0
+extern "C" bool BethesdaNetClient_HandleEvent(char* self, SharedPtrArg event, bool* keepEvent);  // 1405703d0
+extern "C" void ContentMenu_OnLoginError(void* a1, unsigned int code);  // 1405727a0
 extern "C" void UpdateGFxEntryDetails(SharedPtrArg a1, bool* a2);  // 1405b5a10
 extern "C" void ModManagerMenu_OnDetails(void* a1, void* a2);  // 1405b5ff0
 

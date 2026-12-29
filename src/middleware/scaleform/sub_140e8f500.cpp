@@ -94,8 +94,8 @@ struct Struct_140e8f500_v8 {
 static_assert(sizeof(Struct_140e8f500_v8) == 0x18, "Struct_140e8f500_v8 layout");
 }
 extern "C" long long GArrayPagedBase_allocatePage_8efa0(char* a1, unsigned long long a2);  // 140e8efa0
-extern "C" long long GTessellator_growMonotone(unsigned long long* a1, unsigned long long* a2, int a3);  // 140e91320
-extern "C" char* GTessellator_startMonotone_92f80(char* a1, int a2);  // 140e92f80
+extern "C" long long GTessellator_growMonotone(unsigned long long* self, unsigned long long* tessellatorMonotoneType, int vertex);  // 140e91320
+extern "C" char* GTessellator_startMonotone_92f80(char* self, int style);  // 140e92f80
 
 namespace {
 struct Elem {

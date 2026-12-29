@@ -13,18 +13,18 @@ struct Struct_14097fc80_ret {
 };
 }
 
-extern "C" void* ActorValueList_GetActorValueName(unsigned int a1);  // 140442fd0
-extern "C" char* ActorValueList_GetActorValueInfo(unsigned int a1);  // 1404432f0
-extern "C" char* BSTScrapHashMap_BGSSkillPerkTreeNode_bool_ctor(char* a1);  // 1404469c0
-extern "C" long long ActorValueInfo_FreeEntryArray(char* a1);  // 140446b20
-extern "C" unsigned int StatsMenu_GetTreeActorValue(StatsMenu* a1, unsigned int a2);  // 140979680
-extern "C" void StatsMenu_perk_tree_CountAvailablePerks(void* a1, void* a2);  // 140981130
-extern "C" char GFxValue_ObjectInterface_GetDisplayInfo(unsigned long long* a1, void* a2, char* a3);  // 140cf5500
-extern "C" char GFxValue_ObjectInterface_GotoAndPlay_f5dc0(void** a1, void* a2, int a3, unsigned char a4);  // 140cf5dc0
+extern "C" void* ActorValueList_GetActorValueName(unsigned int actorValueIndex);  // 140442fd0
+extern "C" char* ActorValueList_GetActorValueInfo(unsigned int idx);  // 1404432f0
+extern "C" char* BSTScrapHashMap_BGSSkillPerkTreeNode_bool_ctor(char* table);  // 1404469c0
+extern "C" long long ActorValueInfo_FreeEntryArray(char* self);  // 140446b20
+extern "C" unsigned int StatsMenu_GetTreeActorValue(StatsMenu* self, unsigned int idx);  // 140979680
+extern "C" void StatsMenu_perk_tree_CountAvailablePerks(void* node, void* visited);  // 140981130
+extern "C" char GFxValue_ObjectInterface_GetDisplayInfo(unsigned long long* self, void* pdata, char* pinfo);  // 140cf5500
+extern "C" char GFxValue_ObjectInterface_GotoAndPlay_f5dc0(void** self, void* characterHandle, int frame, unsigned char stop);  // 140cf5dc0
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
-extern "C" char GFxValue_ObjectInterface_SetDisplayInfo(unsigned long long* a1, void* a2, char* a3);  // 140cf7330
-extern "C" char GFxValue_ObjectInterface_SetText_f8450(void** a1, void* a2, void* a3, unsigned char a4);  // 140cf8450
-extern "C" long long NiMatrix4_SetIdentity(char* a1);  // 140d02350
+extern "C" char GFxValue_ObjectInterface_SetDisplayInfo(unsigned long long* self, void* pdata, char* info);  // 140cf7330
+extern "C" char GFxValue_ObjectInterface_SetText_f8450(void** self, void* pdata, void* ptext, unsigned char ishtml);  // 140cf8450
+extern "C" long long NiMatrix4_SetIdentity(char* matrix);  // 140d02350
 
 extern "C" char* DAT_143230778;
 

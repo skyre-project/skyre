@@ -23,8 +23,8 @@ extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
 extern "C" void GASFnCall_ThisPtrError(char* a, const char* b, int c, int d);  // 140d0dd80
 extern "C" double GASValue_ToNumber(Val* v, char* env);  // 140d0e090
 extern "C" long long GASValue_ToObject(char* node, long long* ctx);  // 140d0e3b0
-extern "C" long long GFxObject_GetRectangleProperties(char* a1, char* a2, char* a3);  // 140da8620
-extern "C" void GASRectangleObject_GetProperties_a8cf0(char* a1, char* a2, double* a3);  // 140da8cf0
+extern "C" long long GFxObject_GetRectangleProperties(char* environment, char* a2, char* a3);  // 140da8620
+extern "C" void GASRectangleObject_GetProperties_a8cf0(char* self, char* env, double* out);  // 140da8cf0
 
 }  // namespace
 extern "C" void sub_140da6ba0(GASFnCall* a1) {

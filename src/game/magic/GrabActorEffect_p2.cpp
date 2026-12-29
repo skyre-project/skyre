@@ -13,7 +13,7 @@ extern "C" PlayerCharacter* DAT_143230778;
 extern "C" float DAT_1417f423c;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(void* handle, void* out);  // 14018ff80
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(void* handle, void* out);  // 1402676c0
-extern "C" char* PlayerCharacter_CreateMouseSpring(PlayerCharacter* a1, char* a2, unsigned int a3, float a4, bool a5);  // 140752630
+extern "C" char* PlayerCharacter_CreateMouseSpring(PlayerCharacter* self, char* ref, unsigned int grabType, float distance, bool forceGrab);  // 140752630
 namespace {
 
 struct TagScope {

@@ -12,9 +12,9 @@ struct Struct_141339780_self {
 static_assert(sizeof(Struct_141339780_self) == 0x18, "Struct_141339780_self layout");
 }
 
-extern "C" void** bnet_std_Functional_ctor_32790(void** a1, void** a2, void** a3, unsigned long long a4);  // 141332790
+extern "C" void** bnet_std_Functional_ctor_32790(void** self, void** lambda, void** buffer, unsigned long long room);  // 141332790
 
-extern "C" void** sub_141339780(Struct_141339780_self* self, void** out, void** a3, unsigned long long a4) {
+extern "C" void** sub_141339780(Struct_141339780_self* self, void** out, void** buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     struct Tmp {
         void* p;
         void (*fn)(void*);
@@ -32,7 +32,7 @@ extern "C" void** sub_141339780(Struct_141339780_self* self, void** out, void** 
     }
     sp.p = self->unk08;
     sp.c = ctl;
-    void** r = bnet_std_Functional_ctor_32790((void**)&t, (void**)&sp, a3, a4);
+    void** r = bnet_std_Functional_ctor_32790((void**)&t, (void**)&sp, buffer, room);
     out[0] = r[0];
     out[1] = r[1];
     r[0] = 0;

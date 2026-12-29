@@ -17,6 +17,7 @@ extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize)
 extern "C" void hkCachedHashMap_insert_b5b10(Tab140ab5b10* t, const char* key, void* val);
 
 struct Opaque_140c599f0_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int sub_140c599f0(hkPackfileWriter* self, Opaque_140c599f0_a2* sectionTag /* name src: FO4_PDB */) {
     union {
         unsigned int v9;
@@ -25,10 +26,10 @@ extern "C" int sub_140c599f0(hkPackfileWriter* self, Opaque_140c599f0_a2* sectio
     v9 = 0;
     if (!hkCachedHashMap_get_b5920(&self->sectionTagToIndex, sectionTag, (void**)&v9))
         return v9;
-    void* v5 = hkString_strDup_a5e80(sectionTag);
+    void* key = hkString_strDup_a5e80(sectionTag);
     int unk98 = self->knownSections.size;
-    void* copy = v5;
-    hkCachedHashMap_insert_b5b10((Tab140ab5b10*)&self->sectionTagToIndex, (const char*)v5, (void*)(long long)unk98);
+    void* copy = key;
+    hkCachedHashMap_insert_b5b10((Tab140ab5b10*)&self->sectionTagToIndex, (const char*)key, (void*)(long long)unk98);
     ArrData* unk90 = (ArrData*)&self->knownSections.data;
     if (unk90->count == (int)(unk90->cap & 0x3FFFFFFF))
         hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, unk90, 8);

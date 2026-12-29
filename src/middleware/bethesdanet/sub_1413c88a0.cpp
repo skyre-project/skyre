@@ -13,13 +13,13 @@ struct SubTmp {
     void* p;
     void (*fn)(void*);
 };
-extern "C" void* bnet_std_Functional_ctor_c8280(void* out, void** key, void* a3, unsigned long long a4);  // 1413c8280
+extern "C" void* bnet_std_Functional_ctor_c8280(void* out, void** key, void* buffer, unsigned long long room);  // 1413c8280
 
-extern "C" void** sub_1413c88a0(Struct_1413c88a0_a1* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, void* a3, unsigned long long a4) {
+extern "C" void** sub_1413c88a0(Struct_1413c88a0_a1* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     void* unk08 = self->unk08;
     SubTmp t;
     try {
-        void** r = (void**)bnet_std_Functional_ctor_c8280(&t, &unk08, a3, a4);
+        void** r = (void**)bnet_std_Functional_ctor_c8280(&t, &unk08, buffer, room);
         out[0] = r[0];
         out[1] = r[1];
         r[0] = 0;

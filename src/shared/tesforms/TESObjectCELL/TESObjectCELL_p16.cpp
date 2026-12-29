@@ -51,7 +51,7 @@ struct Ref {
 extern "C" BGSListForm* ExtraDataList_GetLockList(void*);  // 1401645a0
 extern "C" bhkWorld* ExtraDataList_GetbhkWorld(void* list);  // 14016f140
 extern "C" char DAT_1421a0598[];
-extern "C" __int64 sub_1402d04f0(NiAVObject* a1, void* a2);
+extern "C" __int64 sub_1402d04f0(NiAVObject* self, void* ctx);
 extern "C" char* DAT_1431df300;
 extern "C" void BSRecursiveLock_Lock(unsigned* lock, unsigned spins);  // 1401b4d80
 extern "C" void TESObjectCELL_UpdateSeenDataForPlayerLoc(char* a1, TESObjectCELL* a2);  // 1402c8720
@@ -95,7 +95,7 @@ struct Slot {
     void* next;
 };
 }
-extern "C" long long sub_1402ce040(long long a1, long long a2);
+extern "C" long long sub_1402ce040(long long owner, long long outArr);
 namespace {
 struct TagScope_1402c1720 {
     unsigned old;

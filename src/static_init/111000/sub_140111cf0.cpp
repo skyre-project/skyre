@@ -43,16 +43,16 @@ extern "C" void std_map_lower_bound(void* map, void** out, Struct_1401105e0* key
 extern "C" void* std_Tree_Buynode_12970(void*, void*, void** key);  // 140112970
 extern "C" void std_Tree_Insert_hint_129d0(void*, void** out, void* where, void* key, void* node);  // 1401129d0
 
-extern "C" char* sub_140111cf0(char* object /* src: GUESS (low) */, Struct_140111cf0_a2* out /* src: GUESS (medium) */, Struct_1401105e0* a3) {
-    std_map_lower_bound(object, (void**)&object, a3);
+extern "C" char* sub_140111cf0(char* object /* src: GUESS (low) */, Struct_140111cf0_a2* out /* src: GUESS (medium) */, Struct_1401105e0* key /* src: GUESS (medium) */) {
+    std_map_lower_bound(object, (void**)&object, key);
     Struct_140111cf0_v7* v7 = (Struct_140111cf0_v7*)object;
     if ((char*)v7 != *(char**)g_pNode_2) {
         const char* unk20 = (char*)&v7->unk20;
         if (*(size_t*)&v7->unk38 >= 0x10) unk20 = *(const char**)&v7->unk20;
-        const char* v9 = (char*)a3;
-        if (*(size_t*)&a3->unk18 >= 0x10) v9 = *(const char**)a3;
+        const char* v9 = (char*)key;
+        if (*(size_t*)&key->unk18 >= 0x10) v9 = *(const char**)key;
         size_t whereLength = *(size_t*)&v7->unk30;
-        size_t size = *(size_t*)&a3->unk10;
+        size_t size = *(size_t*)&key->unk10;
         if (whereLength < size) size = whereLength;
         int order = memcmp(v9, unk20, size);
         if (order) {
@@ -61,13 +61,13 @@ extern "C" char* sub_140111cf0(char* object /* src: GUESS (low) */, Struct_14011
                 out->unk08 = 0;
                 return (char*)out;
             }
-        } else if (*(size_t*)&a3->unk10 >= whereLength) {
+        } else if (*(size_t*)&key->unk10 >= whereLength) {
             out->unk00 = (char*)v7;
             out->unk08 = 0;
             return (char*)out;
         }
     }
-    object = (char*)a3;
+    object = (char*)key;
     Struct_140111cf0_v13* entry = (Struct_140111cf0_v13*)std_Tree_Buynode_12970(0, 0, (void**)&object);
     std_Tree_Insert_hint_129d0(0, (void**)&object, v7, (char*)&entry->unk20, entry);
     out->unk00 = object;

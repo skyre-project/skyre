@@ -17,8 +17,9 @@ extern "C" void png_write_data_a1850(char* self, void* data, unsigned long long 
 
 typedef void (*buf_fn_t)(char*, char*, int);
 
-extern "C" void sub_1411afe10(char* self, char* kw, char* text, __int64 unusedArg /* src: GUESS (low) */, int a5) {
-    void* v11 = 0;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_1411afe10(char* self, char* kw, char* text, __int64 unusedArg /* src: GUESS (low) */, int code /* src: GUESS (low) */) {
+    void* keyword = 0;
     // splitlocal_fix: retail stack record rsp+0x38..0x4c {v12 +0x0, v13 +0x8, v14 +0xc} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v12[0x8 + 0x20];
     using slf_v12_t0 = long long;
@@ -43,16 +44,16 @@ extern "C" void sub_1411afe10(char* self, char* kw, char* text, __int64 unusedAr
     v12 = 0;
     compressedLength = 0;
     __int64 keyLength;
-    if (kw && (keyLength = png_check_keyword(self, kw, &v11)) != 0) {
-        if (text && *text && a5 != -1) {
-            int v9 = a5;
+    if (kw && (keyLength = png_check_keyword(self, kw, &keyword)) != 0) {
+        if (text && *text && code != -1) {
+            int type = code;
             unsigned long long index = 0xFFFFFFFFFFFFFFFFull;
             do { ++index; } while (text[index]);
-            png_free(self, v11);
-            int clen = CompressDataToChunks(self, text, index, v9, &v12);
+            png_free(self, keyword);
+            int clen = CompressDataToChunks(self, text, index, type, &v12);
             png_write_chunk_start(self, "zTXt", keyLength + 2 + clen);
             png_write_chunk_data_ad2e0(self, kw, keyLength + 1);
-            v16 = v9;
+            v16 = type;
             if (self) {
                 ((buf_fn_t)(void*)png_calculate_crc)(self, &v16, 1);
                 png_write_data_a1850(self, &v16, 1);
@@ -60,8 +61,8 @@ extern "C" void sub_1411afe10(char* self, char* kw, char* text, __int64 unusedAr
             sub_1411ad400(self, &v12);
             png_write_chunk_end_ad330(self);
         } else {
-            png_write_tEXt(self, v11, text, 0);
-            png_free(self, v11);
+            png_write_tEXt(self, keyword, text, 0);
+            png_free(self, keyword);
         }
     } else {
         png_warning_a16f0(self, "Empty keyword in zTXt chunk");

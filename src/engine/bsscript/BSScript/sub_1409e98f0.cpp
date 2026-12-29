@@ -21,7 +21,7 @@ struct Variant {
 
 extern "C" void BSScript_Object_Dtor(void* r);  // 14148e1a0
 extern "C" int BSScript_Object_DecRef(BSScript__Object* self);  // 14148ef60
-extern "C" void BSScript_Variable_FromObject_90830(void* self, void* param_2);  // 141490830
+extern "C" void BSScript_Variable_FromObject_90830(void* self, void* srcObj);  // 141490830
 extern "C" void BSScript_Variable_Cleanup(void* v);  // 141491a00
 extern "C" void BSScript_Variable_Assign(void* dst, void* src);  // 141491b00
 extern "C" void BSScript_ObjectTypeInfo_dtor(BSScript__ObjectTypeInfo* self);  // 141491e00

@@ -9,7 +9,7 @@ struct Opaque_140453620_array;
 extern "C" bool BSTArrayHeapAllocator_Allocate(void* arr, unsigned int want, int elemSize);  // 140ce0cd0
 extern "C" bool BSTArrayHeapAllocator_Reallocate(void* arr, unsigned int want, unsigned int front, unsigned int gap, unsigned int tail, unsigned int elemSz);  // 140ce0d50
 extern "C" void BSTArray_ConstructDefaultItems_53370(void* arr, unsigned idx, unsigned cnt);  // 140453370
-extern "C" long long sub_1404533f0(char** a1, unsigned int a2, unsigned int a3);
+extern "C" long long sub_1404533f0(char** records, unsigned int startIndex, unsigned int count);
 
 extern "C" unsigned int sub_140453620(Opaque_140453620_array* array /* src: GUESS (medium) */, unsigned want /* src: GUESS (high) */) {
     clib::BSTArray<void>* hdr = (clib::BSTArray<void>*)array;  // byte view of the array header  // src: GUESS (medium)

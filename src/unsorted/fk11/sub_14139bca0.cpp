@@ -55,8 +55,8 @@ struct Struct_14139bca0_a1 {
 static_assert(sizeof(Struct_14139bca0_a1) == 0x20, "Struct_14139bca0_a1 layout");
 }
 
-extern "C" void std_Destroy_range_0x20(void* a1, void* a2, void* a3);  // 1413093e0
-extern "C" void* std_Move(void* a1, void* a2, void* a3);  // 14138ed70
+extern "C" void std_Destroy_range_0x20(void* a1, void* a2, void* last);  // 1413093e0
+extern "C" void* std_Move(void* first, void* last, void* to);  // 14138ed70
 extern "C" void bnet_SmallVector_DestroyInline30_93de0(void* a1);  // 141393de0
 
 namespace {

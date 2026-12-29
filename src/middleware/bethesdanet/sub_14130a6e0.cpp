@@ -16,7 +16,7 @@ extern "C" void bnet_TaskList_dtor(void** self) noexcept;  // 1413825b0
 extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 
-extern "C" char* sub_14130a6e0(Struct_14130a390* self, char a2) {
+extern "C" char* sub_14130a6e0(Struct_14130a390* self, char flags /* src: GUESS (medium) */) {
     self->unk00 = DAT_141ae8948;
     self->unk18 = DAT_141ae8998;
     self->unk120 = DAT_141ae89a8;
@@ -30,7 +30,7 @@ extern "C" char* sub_14130a6e0(Struct_14130a390* self, char a2) {
     CRT_EHVectorDestructorIterator(&self->unkF0, 0x18, 2, std_vector_dtor_0a340);
     self->unkE0 = bnet_IProducerConsumerQueue_Job_vftable;
     bnet_TaskList_dtor((void**)self);
-    if (a2 & 1)
+    if (flags & 1)
         ((void (*)(char*, unsigned int))operator_delete_sized)((char*)self, 0x160);
     return (char*)self;
 }

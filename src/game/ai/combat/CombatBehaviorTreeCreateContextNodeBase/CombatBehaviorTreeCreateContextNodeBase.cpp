@@ -581,8 +581,8 @@ extern "C" char DAT_143255540[];
 extern "C" int DAT_143255548;
 extern "C" void dtor_1417a26d0(void);
 extern "C" void AITimer_LoadGame(float* self, BGSLoadGameBuffer* stream);  // 140736f20
-extern "C" void AITimeStamp_LoadGame(float* a1, BGSLoadGameBuffer* a2);  // 140736ff0
-extern "C" void CombatBehaviorContextMelee_GatherAttackData(char* a1);  // 1408b8e30
+extern "C" void AITimeStamp_LoadGame(float* self, BGSLoadGameBuffer* apLoadGameBuffer);  // 140736ff0
+extern "C" void CombatBehaviorContextMelee_GatherAttackData(char* self);  // 1408b8e30
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" void dtor_1408ba9e0(void*);

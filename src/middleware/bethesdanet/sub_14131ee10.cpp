@@ -9,20 +9,21 @@ extern "C" void* (*DAT_143356368)(unsigned long);
 extern "C" long long bnet_Account_CredentialsAuthenticateRequest_ctor(void* rcx, void* rdx, long long r8, long long r9,
                                    long long s5, long long s6, long long s7);
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_14131ee10(long long* a1, long long* userNamePtr /* src: GUESS (medium) */, long long* passwordPtr /* src: GUESS (medium) */, long long* a4,
-                                   long long a5, long long a6) {
+                                   long long list /* src: GUESS (medium) */, long long callback /* src: GUESS (medium) */) {
     void* blk = g_bnet_ModDetails_dtor_pItem(0x1B8);
     long long controlBlock = a1[1];
     long long t = *a4;
-    long long v12 = t ? t + 8 : 0;
+    long long servicePart = t ? t + 8 : 0;
     __m128i v = _mm_setzero_si128();
     if (controlBlock) {
         _InterlockedIncrement((volatile long*)(controlBlock + 8));
         controlBlock = a1[1];
     }
-    long long v13 = *passwordPtr;
-    long long v14 = *userNamePtr;
+    long long password = *passwordPtr;
+    long long userName = *userNamePtr;
     ((long long*)&v)[0] = a1[0];
     ((long long*)&v)[1] = controlBlock;
-    return bnet_Account_CredentialsAuthenticateRequest_ctor(blk, &v, v14, v13, v12, a5, a6);
+    return bnet_Account_CredentialsAuthenticateRequest_ctor(blk, &v, userName, password, servicePart, list, callback);
 }

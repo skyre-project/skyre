@@ -2,8 +2,8 @@
 // sub_140d14840: if vfunc[+0x10](this) == 2 return (char*)this - 0x98, else nullptr.
 #include "types/GASObjectInterface.h"
 #include "types/GFxSprite.h"
-extern "C" GFxSprite* sub_140d14840(GASObjectInterface* a1) {
-    if (((unsigned (*)(GASObjectInterface*))a1->vtbl->GASObjectInterface_02)(a1) == 2)
-        return (GFxSprite*)((char*)a1 - 0x98);
+extern "C" GFxSprite* sub_140d14840(GASObjectInterface* objectInterface /* src: GUESS (low) */) {
+    if (((unsigned (*)(GASObjectInterface*))objectInterface->vtbl->GASObjectInterface_02)(objectInterface) == 2)
+        return (GFxSprite*)((char*)objectInterface - 0x98);
     return nullptr;
 }

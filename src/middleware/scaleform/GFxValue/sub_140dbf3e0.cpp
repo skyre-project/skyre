@@ -68,9 +68,9 @@ extern "C" void GASPagedStack_GASValue_32_PopPage(long long* p);  // 140cf69d0
 extern "C" void GASPagedStack_GASValue_32_PushPage(long long* p);  // 140cf6b80
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
-extern "C" unsigned long long* GASValueProperty_delete_27890(void* a1, unsigned long long* a2, char** a3);  // 140d27890
-extern "C" void* GFxMovieRoot_GetLevelMovie(void* a1, int a2);  // 140d48630
-extern "C" char GASAsBroadcaster_BroadcastMessage(void* a1, void* a2, void* a3, int a4, int a5);  // 140db8f50
+extern "C" unsigned long long* GASValueProperty_delete_27890(void* self, unsigned long long* out, char** a3);  // 140d27890
+extern "C" void* GFxMovieRoot_GetLevelMovie(void* self, int key);  // 140d48630
+extern "C" char GASAsBroadcaster_BroadcastMessage(void* environment, void* pthis, void* eventName, int a4, int firstArgBottomIndex);  // 140db8f50
 
 namespace {
 struct StackParam {

@@ -31,7 +31,7 @@ struct Struct_1406bb650_srcList {
 static_assert(sizeof(Struct_1406bb650_srcList) == 0x18, "Struct_1406bb650_srcList layout");
 }
 struct IAllocatorFunctor;
-extern "C" unsigned long long sub_1406c0a60(BGSRefAlias* a1);
+extern "C" unsigned long long sub_1406c0a60(BGSRefAlias* self);
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
 extern "C" char DAT_1417efb40[];
 extern "C" char DAT_1417e1408[];

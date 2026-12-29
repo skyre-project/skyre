@@ -7,12 +7,12 @@
 #include "global_names.h"  // global names
 
 extern "C" unsigned int DAT_14325a844;
-extern "C" long long hkbTwistModifier_ctor_19440(hkbTwistModifier* self, hkbTwistModifier* a1);  // 140b19440
+extern "C" long long hkbTwistModifier_ctor_19440(hkbTwistModifier* self, hkbTwistModifier* mod);  // 140b19440
 
-extern "C" long long sub_140b196a0(hkbTwistModifier* a1) {
+extern "C" long long sub_140b196a0(hkbTwistModifier* mod /* src: GUESS (medium) */) {
     hkMemoryRouter* value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = value->heap;
     hkbTwistModifier* r = (hkbTwistModifier*)obj->blockAlloc(0x90);
     r->memSizeAndFlags = 0x90;
-    return hkbTwistModifier_ctor_19440(r, a1);
+    return hkbTwistModifier_ctor_19440(r, mod);
 }

@@ -3,8 +3,9 @@
 
 extern "C" void* crt_memmove(void* dst, const void* src, uint64_t n);  // 1415a97f2
 
-extern "C" long long sub_1401183e0(void* Src, long long sourceEnd /* src: GUESS (medium) */, void* a3) {
-    long long v4 = sourceEnd - (long long)Src;
-    crt_memmove(a3, Src, (uint64_t)v4);
-    return (long long)a3 + v4;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_1401183e0(void* Src, long long sourceEnd /* src: GUESS (medium) */, void* dst /* src: GUESS (medium) */) {
+    long long size = sourceEnd - (long long)Src;
+    crt_memmove(dst, Src, (uint64_t)size);
+    return (long long)dst + size;
 }

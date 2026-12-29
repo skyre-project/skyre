@@ -67,7 +67,7 @@ struct NiColorExtraDataObj {
 };
 }
 extern "C" void NiColorA_LoadBinary_f31c0(void*, NiStream*);  // 140ef31c0
-extern "C" int NiColorA_SaveBinary_f32b0(void* a1, NiStream* a2);  // 140ef32b0
+extern "C" int NiColorA_SaveBinary_f32b0(void* self, NiStream* niStream);  // 140ef32b0
 extern "C" char DAT_141a4d288[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 namespace {

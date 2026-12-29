@@ -38,9 +38,9 @@ static_assert(sizeof(Struct_1414687f0_v5) == 0x28, "Struct_1414687f0_v5 layout")
 }
 
 extern "C" void bnet_JobQueueSet_Push_dd9e0(char** self, long long* rec);  // 1412dd9e0
-extern "C" void FixedString_512_Append(long long* p1, long long p2, unsigned long long p3);  // 1413049c0
+extern "C" void FixedString_512_Append(long long* str, long long from, unsigned long long size);  // 1413049c0
 extern "C" long long* FixedString_FixedString_Move_60320(long long* dst, long long* src);  // 141460320
-extern "C" unsigned long long sub_14146c010(void** a1);
+extern "C" unsigned long long sub_14146c010(void** self);
 
 extern "C" void* DAT_143356368;
 extern "C" void (*DAT_143356370)(void*);

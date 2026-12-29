@@ -56,7 +56,7 @@ extern "C" void hkMapBase_clearAndDeallocate_a66b0(unsigned long long* arr, Allo
 extern "C" unsigned int hkMapBase_getSizeInBytesFor(int n);  // 140aa6930
 extern "C" unsigned int hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(Map* m, unsigned long long key, unsigned long long defVal);  // 140aa6960
 extern "C" void hkMapBase_unsigned_long_long_unsigned_long_long_init(Map* m, void* buf, unsigned int sizeBytes);  // 140aa69f0
-extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* p2, unsigned long long key, unsigned long long val);  // 140aa6a60
+extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* alloc, unsigned long long key, unsigned long long val);  // 140aa6a60
 extern "C" unsigned long long* hkStringPtr_ctor_a77f0(unsigned long long* self, unsigned long long v, int unused);  // 140aa77f0
 
 namespace {

@@ -83,8 +83,8 @@ struct RefObj;
 
 extern "C" long RefCountImpl_AddRef(void* self);  // 140cf31e0
 extern "C" void RefCountImpl_Release(void* p);  // 140cf3250
-extern "C" long long GHashSet_Add_e6a70(void* a1, void* a2, void* a3, unsigned long long a4);  // 140de6a70
-extern "C" void GArrayDataBase_GFxAmpMovieFunctionStats_FuncStats_Reserve(void* a1, void* a2, long long a3);  // 140deb080
+extern "C" long long GHashSet_Add_e6a70(void* table, void* a2, void* entry, unsigned long long hash);  // 140de6a70
+extern "C" void GArrayDataBase_GFxAmpMovieFunctionStats_FuncStats_Reserve(void* self, void* pheapAddr, long long newCapacity);  // 140deb080
 
 extern "C" void sub_140e5be70(Struct_140e5be70_dst* dst /* src: GUESS (medium) */, Struct_140e5be70_src* src /* src: GUESS (medium) */) {
     u64 skipCount = 0;  // src: GUESS (low)

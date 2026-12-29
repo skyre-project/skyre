@@ -12,8 +12,8 @@ struct Struct_140e1a9a0_p {
 };
 static_assert(sizeof(Struct_140e1a9a0_p) == 0x20, "Struct_140e1a9a0_p layout");
 }
-extern "C" __int64 GFxGlyphPathIterator_GArrayUnsafeLH_POD_readPathHeader(void* a3);  // 140e1f980
-extern "C" void GFxGlyphPathIterator_GArrayUnsafeLH_POD_ReadBounds(void* a3, unsigned int value);  // 140e1d6e0
+extern "C" __int64 GFxGlyphPathIterator_GArrayUnsafeLH_POD_readPathHeader(void* self);  // 140e1f980
+extern "C" void GFxGlyphPathIterator_GArrayUnsafeLH_POD_ReadBounds(void* self, unsigned int value);  // 140e1d6e0
 
 extern "C" __int64 sub_140e1a9a0(Struct_140e1a9a0_p* a1, int a2, void* a3) {
     Struct_140e1a9a0_p* p = a1;

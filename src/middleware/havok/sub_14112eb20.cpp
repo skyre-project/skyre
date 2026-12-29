@@ -17,11 +17,11 @@ __forceinline void put8(char* p, char v) {
 }
 }
 
-extern "C" long long sub_14112eb20(hkpMoppCodeGenerator* p, char a2, int operand /* src: GUESS (medium) */) {
+extern "C" long long sub_14112eb20(hkpMoppCodeGenerator* p, char code /* src: GUESS (low) */, int operand /* src: GUESS (medium) */) {
     put8((char*)p, operand);
     put8((char*)p, operand >> 8);
     put8((char*)p, operand >> 16);
-    put8((char*)p, a2);
+    put8((char*)p, code);
     long long result = (unsigned int)p->unk14;
     if ((int)result >= p->unk10)
         return hkpMoppCodeGenerator_resize(p);

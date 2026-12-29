@@ -34,7 +34,7 @@ struct TableEntry {
 }
 
 extern "C" GASCFunctionObject* GASCFunctionObject_ctor_16080(void** self, void** str, void* owner);  // 140d16080
-extern "C" void GASNumberCtorFunction_GlobalCtor(char* a1);  // 140db5010
+extern "C" void GASNumberCtorFunction_GlobalCtor(char* call);  // 140db5010
 extern "C" unsigned long long* GASStringManager_CreateConstStringNode(char* pool, const char* str, size_t len, unsigned flags);  // 140d09b20
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" void GASValue_dtor(char* a);  // 140d0be30

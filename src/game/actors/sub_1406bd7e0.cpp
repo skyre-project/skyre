@@ -4,7 +4,7 @@
 #include "types/Struct_1406c29a0.h"
 #include <windows.h>
 extern "C" void NiPointer_Release_9adc0(void* p);  // 14019adc0
-extern "C" long long sub_1406c29a0(void* a1, char a2);
+extern "C" long long sub_1406c29a0(void* listHead, char a2);
 extern "C" void Free_e3eb0(void* unused, void* p);  // 140ce3eb0
 
 extern "C" void sub_1406bd7e0(Struct_1406c29a0* self, unsigned char freeNodes /* src: GUESS (medium) */) {

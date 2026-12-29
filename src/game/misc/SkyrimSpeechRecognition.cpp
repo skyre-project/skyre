@@ -40,12 +40,12 @@ extern "C" void DebugPrint_Stripped_1fe70(const char* fmt, ...);  // 14021fe70
 extern "C" int TESShout_GetHighestUnlockedVariation(void* a);  // 140387df0
 extern "C" unsigned long long Actor_GetEquippedShout(char* a);  // 1406d7070
 extern "C" unsigned long long Actor_GetEquippedPower(char* a);  // 1406d7090
-extern "C" char Actor_Shout(char* a1, char* a2, int a3, char* a4);  // 1406d8df0
+extern "C" char Actor_Shout(char* self, char* a2, int index, char* a4);  // 1406d8df0
 extern "C" unsigned int Actor_GetCurrentVoiceState(char* a);  // 1406d9250
 extern "C" void ActorEquipManager_EquipShout(void* a, void* b, void* c);  // 1406dc5d0
-extern "C" void Menu_SendUserEvent(void* a1, unsigned char a2);  // 14098e7b0
+extern "C" void Menu_SendUserEvent(void* a1, unsigned char flag);  // 14098e7b0
 extern "C" void SendHUDMessage_ShowHUDMessage(const char* text, void* ctx, bool dedupe);  // 140991a30
-extern "C" void FavoritesMenu_ProcessHotkeyEvent(void* a1, void* a2);  // 140a67280
+extern "C" void FavoritesMenu_ProcessHotkeyEvent(void* a1, void* userEvent);  // 140a67280
 extern "C" unsigned long long BSInputEventQueue_EnqueueKinectEvent(char* self, char** a2, char** a3);  // 140cfb640
 extern "C" char DAT_1420bccd8;
 extern "C" float DAT_1420bcd08;

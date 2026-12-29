@@ -11,15 +11,15 @@ struct Struct_140d7e8e0_p {
 static_assert(sizeof(Struct_140d7e8e0_p) == 0x10, "Struct_140d7e8e0_p layout");
 }
 
-extern "C" void* GHashSetBase_setRawCapacity_83670(void** a1, void* a2, unsigned long long a3);  // 140d83670
+extern "C" void* GHashSetBase_setRawCapacity_83670(void** table, void* a2, unsigned long long capacity);  // 140d83670
 
-extern "C" unsigned long long sub_140d7e8e0(void** a1, void* a2) {
-    Struct_140d7e8e0_p* p = (Struct_140d7e8e0_p*)*a1;
+extern "C" unsigned long long sub_140d7e8e0(void** table /* src: GUESS (medium) */, void* a2) {
+    Struct_140d7e8e0_p* p = (Struct_140d7e8e0_p*)*table;
     if (!p)
-        return (unsigned long long)GHashSetBase_setRawCapacity_83670(a1, a2, 8);
+        return (unsigned long long)GHashSetBase_setRawCapacity_83670(table, a2, 8);
     unsigned long long cap = p->unk08;
     unsigned long long count = p->unk00;
     if (count * 5 > cap * 4 + 4)
-        return (unsigned long long)GHashSetBase_setRawCapacity_83670(a1, a2, cap * 2 + 2);
+        return (unsigned long long)GHashSetBase_setRawCapacity_83670(table, a2, cap * 2 + 2);
     return count;
 }

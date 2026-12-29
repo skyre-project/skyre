@@ -87,7 +87,7 @@ extern "C" char vtbl_1417e1408[];  // BSTArrayBase::IAllocatorFunctor
 
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
 extern "C" float Actor_GetCurrentSpeed(Actor* actor);  // 140685d70
-extern "C" float IMovementState_DenormalizeRotationSpeed(IMovementState* a1, float a2);  // 1411d6ba0
+extern "C" float IMovementState_DenormalizeRotationSpeed(IMovementState* self, float a2);  // 1411d6ba0
 extern "C" void NiMatrix3_FromEulerAnglesZXY(float* out, float a, float b, float c);  // 140edf900: matrix from euler angles
 extern "C" float acosf_a98fa(float x);  // 1415a98fa: acosf
 extern "C" __m128 sincosf_a8050(float x);  // 1415a8050: sincosf: {sin, cos}

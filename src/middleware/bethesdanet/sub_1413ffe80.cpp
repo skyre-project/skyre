@@ -4,7 +4,7 @@
 extern "C" char DAT_141b58020[];
 extern "C" long long ConvertReleaseNotesPerHardware(void*, void*, void*, unsigned long long*, long long);  // 1414013a0
 
-extern "C" long long sub_1413ffe80(long long a1, long long a2, unsigned long long* out /* src: GUESS (medium) */, long long a4) {
+extern "C" long long sub_1413ffe80(long long json /* src: GUESS (medium) */, long long notes /* src: GUESS (medium) */, unsigned long long* out /* src: GUESS (medium) */, long long request /* src: GUESS (medium) */) {
     *out = 0;
-    return ConvertReleaseNotesPerHardware(str_Empty_19, (void*)a1, (void*)a2, out, a4);
+    return ConvertReleaseNotesPerHardware(str_Empty_19, (void*)json, (void*)notes, out, request);
 }

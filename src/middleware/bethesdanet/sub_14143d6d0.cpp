@@ -6,10 +6,10 @@
 #include "global_names.h"  // global names
 
 extern "C" void bnet_Request_AddStandardHeaders(void* req);  // 1413d4000
-extern "C" char* bnet_Url_ctor(char* self, void* a2);  // 1413e5980
+extern "C" char* bnet_Url_ctor(char* self, void* text);  // 1413e5980
 extern "C" void bnet_Url_AppendParameter(void* a, void* unused, void* c);  // 1413e5fe0
 extern "C" void* bnet_Catalog_ListCategoryPathRequest_Base_ctor(char* self, unsigned int a2, void* a3, int a4, const wchar_t* a5, unsigned char a6, unsigned char a7);  // 14143d090
-extern "C" void* FixedString_FixedString_Format_9deb0(void* a1, const char* a2, ...);  // 14139deb0
+extern "C" void* FixedString_FixedString_Format_9deb0(void* self, const char* format, ...);  // 14139deb0
 
 extern "C" char DAT_141b17478[];
 extern "C" char DAT_141af4438[];

@@ -2,13 +2,13 @@
 // name: hkpRayCastQueryJobQueueUtils::registerWithJobQueue  // src: GUESS (confidence: medium) (fills the job type table with its pop and finish functions and registers it for job type 8)
 extern "C" __int64 hkJobQueue_registerJobHandler(__int64, int, void*);  // 140bf9680
 extern "C" void hkpRayCastQueryJobQueueUtils_popRayCastQueryJob();  // 141124990
-extern "C" int hkpRayCastQueryJobQueueUtils_finishRayCastQueryJob(void* a1, void* a2, char* a3, char* a4);  // 141124a70
+extern "C" int hkpRayCastQueryJobQueueUtils_finishRayCastQueryJob(void* self, void* queue, char* data, char* jobIn);  // 141124a70
 extern "C" void hkCpuShapeRayCastJob();  // 1411262c0
 extern "C" void hkCpuWorldRayCastJob();  // 141126b40
-extern "C" int hkCpuKdTreeBuildJobFast(void* lpCriticalSection, __int64 a2);  // 141127860
+extern "C" int hkCpuKdTreeBuildJobFast(void* lpCriticalSection, __int64 oldJob);  // 141127860
 extern "C" void hkCpuKdTreeBuildFastDistributedJob();  // 141127960
-extern "C" unsigned int hkCpuKdTreeBuildFastDistributedSubJob(void* a1, char* a2);  // 141127d30
-extern "C" unsigned int hkCpuKdTreeBuildSetupJob(void* self, char* a2);  // 141127720
+extern "C" unsigned int hkCpuKdTreeBuildFastDistributedSubJob(void* a1, char* oldJob);  // 141127d30
+extern "C" unsigned int hkCpuKdTreeBuildSetupJob(void* self, char* oldJob);  // 141127720
 extern "C" void hkCpuKdTreeBuildCoordinatorJob();  // 1411274f0
 extern "C" long long hkCpuAutoRayBundleJob(void* p, char* a2);  // 141127f70
 extern "C" void* DAT_14333adc0[];
@@ -28,7 +28,7 @@ struct Desc {
 }
 
 // Builds a 2-entry descriptor and fills the 8-slot dispatch table at DAT_14333adc0, then calls sub_140bf9680.
-extern "C" __int64 sub_14110c760(__int64 a1) {
+extern "C" __int64 sub_14110c760(__int64 queue /* src: GUESS (low) */) {
     Desc v4;
     v4.p = &hkpRayCastQueryJobQueueUtils_processFuncs[0];
     v4.n = 8;
@@ -42,5 +42,5 @@ extern "C" __int64 sub_14110c760(__int64 a1) {
     hkpRayCastQueryJobQueueUtils_processFuncs[5] = (void*)&hkCpuKdTreeBuildSetupJob;
     hkpRayCastQueryJobQueueUtils_processFuncs[6] = (void*)&hkCpuKdTreeBuildCoordinatorJob;
     hkpRayCastQueryJobQueueUtils_processFuncs[7] = (void*)&hkCpuAutoRayBundleJob;
-    return hkJobQueue_registerJobHandler(a1, 3, &v4);
+    return hkJobQueue_registerJobHandler(queue, 3, &v4);
 }

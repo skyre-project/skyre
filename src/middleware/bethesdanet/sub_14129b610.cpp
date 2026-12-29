@@ -2,7 +2,7 @@
 // sub_14129b610: destroy elements and free array at +0x18
 #include <stdint.h>
 
-extern "C" unsigned AsyncResult_Wait(char* a1);  // 14129c100
+extern "C" unsigned AsyncResult_Wait(char* result);  // 14129c100
 extern "C" void BSFixedString_Release(char** str);  // 140eb1100
 extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0

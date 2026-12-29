@@ -44,8 +44,8 @@ struct TempEntry {
     int pad;
 };
 }
-extern "C" unsigned BSTArray_Add_a2010(unsigned* a1, char* a2);  // 1407a2010
-extern "C" unsigned BSTArray_Add_a20d0(unsigned* a1, void* const* a2);  // 1407a20d0
+extern "C" unsigned BSTArray_Add_a2010(unsigned* array, char* element);  // 1407a2010
+extern "C" unsigned BSTArray_Add_a20d0(unsigned* array, void* const* elem);  // 1407a20d0
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" void BSTArrayBase_dtor_e0ca0(void* a);  // 140ce0ca0

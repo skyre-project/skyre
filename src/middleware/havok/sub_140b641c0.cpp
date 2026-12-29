@@ -30,8 +30,8 @@ struct Struct_140b641c0_v8 {
 static_assert(sizeof(Struct_140b641c0_v8) == 0x48, "Struct_140b641c0_v8 layout");
 }
 
-extern "C" void* hkpConstraintInstance_FindModifierAtom(hkpConstraintInstance* param_1, int param_2);  // 140b83270
-extern "C" void hkpWorldConstraintUtil_addModifier(long long param_1, long long* param_2, short* param_3);  // 140b82f10
+extern "C" void* hkpConstraintInstance_FindModifierAtom(hkpConstraintInstance* self, int param_2);  // 140b83270
+extern "C" void hkpWorldConstraintUtil_addModifier(long long self, long long* constraintOwner, short* param_3);  // 140b82f10
 extern "C" unsigned int DAT_14325a844;
 
 extern "C" long long sub_140b641c0(hkpConstraintInstance* a1, __m128* a2, __m128* a3) {

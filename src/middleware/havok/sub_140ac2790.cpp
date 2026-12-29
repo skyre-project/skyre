@@ -16,7 +16,7 @@ struct Struct_140ac2790_ent {
 struct Map;
 extern "C" int hkMapBase_findKey(char* m, unsigned long long key);  // 140aa6700
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
-extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* p2, unsigned long long key, unsigned long long val);  // 140aa6a60
+extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* alloc, unsigned long long key, unsigned long long val);  // 140aa6a60
 extern "C" char DAT_1420bce08[];
 
 extern "C" int sub_140ac2790(hkTrackerLayoutCalculator* self, hkTrackerTypeTreeNode* trackerTypeTreeNode, hkTrackerTypeLayout* layout) {

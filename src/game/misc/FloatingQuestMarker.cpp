@@ -35,13 +35,13 @@ struct Struct_14093a090_unk28 {
 static_assert(sizeof(Struct_14093a090_unk28) == 0x20, "Struct_14093a090_unk28 layout");
 }
 struct PlayerCharacter;
-extern "C" char GFxValue_ObjectInterface_GetDisplayInfo(unsigned long long* a1, void* a2, char* a3);  // 140cf5500
-extern "C" char GFxValue_ObjectInterface_GotoAndPlay_f5dc0(void** a1, void* a2, int a3, unsigned char a4);  // 140cf5dc0
+extern "C" char GFxValue_ObjectInterface_GetDisplayInfo(unsigned long long* self, void* pdata, char* pinfo);  // 140cf5500
+extern "C" char GFxValue_ObjectInterface_GotoAndPlay_f5dc0(void** self, void* characterHandle, int frame, unsigned char stop);  // 140cf5dc0
 extern "C" void GFxValue_ObjectInterface_ObjectAddRef(void* /*unused*/, char* tag, int* obj);  // 140cf6830
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
-extern "C" char GFxValue_ObjectInterface_SetDisplayInfo(unsigned long long* a1, void* a2, char* a3);  // 140cf7330
-extern "C" long long NiMatrix4_SetIdentity(char* a1);  // 140d02350
-extern "C" char NiCamera_WorldPtToScreenPt3(float* a1, float* a2, float* a3, float* a4, float* a5, float* a6, float a7);  // 140ef1180
+extern "C" char GFxValue_ObjectInterface_SetDisplayInfo(unsigned long long* self, void* pdata, char* info);  // 140cf7330
+extern "C" long long NiMatrix4_SetIdentity(char* matrix);  // 140d02350
+extern "C" char NiCamera_WorldPtToScreenPt3(float* worldToCamera, float* port, float* point, float* screenX, float* screenY, float* depth, float zeroTolerance);  // 140ef1180
 extern "C" float DAT_141829404;
 extern "C" float DAT_141b5be28;
 extern "C" float DAT_141b5bf14;

@@ -46,7 +46,7 @@ static_assert(sizeof(Struct_140ea3620_p) == 0x10, "Struct_140ea3620_p layout");
 }
 
 extern "C" void crt_security_check_cookie(unsigned long long cookie);  // 1415a89e0
-extern "C" void* FindEntryById(void* a1, bool f);  // 140ea47c0
+extern "C" void* FindEntryById(void* id, bool f);  // 140ea47c0
 extern "C" int scePad_SetFeatureReport(unsigned int id, void* buf, unsigned int size);  // 140ea6320
 
 extern "C" int sub_140ea3620(void* a1, const unsigned char* a2) {

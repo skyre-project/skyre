@@ -90,7 +90,7 @@ struct Struct_1405510d0_elem {
 };
 static_assert(sizeof(Struct_1405510d0_elem) == 0x10, "Struct_1405510d0_elem layout");
 }
-extern "C" int AnimationSetDataSingleton_AppendGraphAnimations(long long a2, long long elem);  // 140544ab0
+extern "C" int AnimationSetDataSingleton_AppendGraphAnimations(long long ctx, long long elem);  // 140544ab0
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long ms);
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
@@ -454,7 +454,7 @@ static_assert(sizeof(Struct_140bc1a80_self) == 0x58, "Struct_140bc1a80_self layo
 extern "C" __int64 BShkbAnimationGraph_SetVariables(void* elem, void* ctx);  // 140bcf570
 struct IAllocatorFunctor_140bc3410;
 extern "C" int FindIndexByKey(void* a1, void* a2, void* a3);  // 140bc30d0
-extern "C" void BSTArray_ReleaseRange(void* a1, unsigned int a2, unsigned int a3);  // 140bc3fb0
+extern "C" void BSTArray_ReleaseRange(void* self, unsigned int startIdx, unsigned int releaseCount);  // 140bc3fb0
 extern "C" void* vtbl_1417e16e8[];
 extern "C" char DAT_14326737c[];
 struct IAllocatorFunctor_140bc3410 {
@@ -741,7 +741,7 @@ unsigned char BSAnimationGraphManager::QueryAnimations(float f /* src: GUESS (lo
 
 // sub_140bc1c10  name: BSAnimationGraphManager::RegisterSubGraph  // src: GUESS (confidence: low) (locks self+0xA8, scans subManagers for handle, inserts new one with refcount bump, returns found)
 // sub_140bc1c10: locked weak-ref rebind helper; scans table for *a2, takes/releases guard locks.
-bool BSAnimationGraphManager::RegisterSubGraph(volatile int** handleSlot /* src: GUESS (medium) */, unsigned char doNotify /* src: GUESS (low) */, void* arg4 /* src: GUESS (low) */) {
+bool BSAnimationGraphManager::RegisterSubGraph(volatile int** handleSlot /* src: GUESS (medium) */, unsigned char doNotify /* src: GUESS (low) */, void* added /* src: GUESS (low) */) {
     SKD_FN(140bc1c10);
     // updateLock is at +0xA8
     Guard g1((char*)&this->dependentManagerLock);  // src: GUESS (low)
@@ -767,7 +767,7 @@ bool BSAnimationGraphManager::RegisterSubGraph(volatile int** handleSlot /* src:
         sub_140bc1b10(&this->subManagers, &targetCopy, doNotify);
         if (doNotify) {
             Guard g2((char*)*handleSlot + 0xa0);  // src: GUESS (low)
-            BSAnimationGraphManager_ReconcileBoundChannels_c22d0(*handleSlot, arg4, (char*)*handleSlot + 0x28);
+            BSAnimationGraphManager_ReconcileBoundChannels_c22d0(*handleSlot, added, (char*)*handleSlot + 0x28);
         }
         found = true;
     }

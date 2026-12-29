@@ -68,7 +68,7 @@ static_assert(sizeof(Struct_1403abd10_heldRef) == 0x18, "Struct_1403abd10_heldRe
 extern "C" char DAT_141859580[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" bool TESFile_ReadData(char* s, void* dst, unsigned n);  // 1401cdd10
-extern "C" char BGSSceneAction_Load(BGSSceneAction* a1, TESFile* a2);  // 1403aad70
+extern "C" char BGSSceneAction_Load(BGSSceneAction* self, TESFile* mod);  // 1403aad70
 namespace {
 // Reads a 32-bit field at +off and byte-swaps it for big-endian files.
 inline void rdDword(char* file /* src: GUESS (medium) */, char* off /* src: GUESS (medium) */) {
@@ -115,11 +115,11 @@ struct RefGuard {
 }
 extern "C" void* ExtraDataList_GetExtraDataByType(char* self);  // 1401692e0
 extern "C" unsigned* AIProcess_GetCurrentHeadTrackTarget(AIProcess* a, void* b, int c);  // 1406ff0a0
-extern "C" bool Actor_CalculateIsFacingActor(Actor* self, char* a2);  // 140674dc0
+extern "C" bool Actor_CalculateIsFacingActor(Actor* self, char* target);  // 140674dc0
 extern "C" void sub_1406a02f0(Actor* a, unsigned b);
 extern "C" unsigned char AIProcess_GetGreetingFlag(char* a);  // 1406f5250
 extern "C" bool ModelLoader_IsReferenceQueued(char* a, char* b);  // 140196600
-extern "C" long long TESTopic_GetMatchingInfo_ef350(long long a1, Actor* a2, void* a3);  // 1403ef350
+extern "C" long long TESTopic_GetMatchingInfo_ef350(long long self, Actor* actor, void* a3);  // 1403ef350
 extern "C" char* DAT_14219e5e8;
 namespace {
 typedef char (*vb1_t)(void*);  // bool f(this)

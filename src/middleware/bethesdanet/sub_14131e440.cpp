@@ -16,9 +16,10 @@ struct SP {
 };
 }
 
-extern "C" void* sub_14131e440(void** a1, void** a2, void** a3, void** a4, void* a5, void* a6) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_14131e440(void** a1, void** a2, void** a3, void** a4, void* list /* src: GUESS (medium) */, void* callback /* src: GUESS (medium) */) {
     void* obj = g_bnet_ModDetails_dtor_pItem(0x1b8);
-    void* v13 = *a4 ? (char*)*a4 + 8 : 0;
+    void* service = *a4 ? (char*)*a4 + 8 : 0;
     SP accountCopy;
     accountCopy.p = 0;
     accountCopy.c = 0;
@@ -37,5 +38,5 @@ extern "C" void* sub_14131e440(void** a1, void** a2, void** a3, void** a4, void*
     if (a1[1]) { _InterlockedIncrement((volatile long*)((char*)a1[1] + 8)); }
     copy.c = a1[1];
     copy.p = a1[0];
-    return bnet_GameAccountLinkResolveOperation_ctor(obj, &copy, &gameSession, &accountCopy, v13, a5, a6);
+    return bnet_GameAccountLinkResolveOperation_ctor(obj, &copy, &gameSession, &accountCopy, service, list, callback);
 }

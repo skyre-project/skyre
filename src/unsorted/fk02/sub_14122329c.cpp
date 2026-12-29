@@ -3,7 +3,7 @@
 #include "types/IMovementTweenerAgent.h"
 #include "types/MovementTweenerAgentFixedDelta.h"
 struct MovementTweenerAgentFixedDelta;
-extern "C" MovementTweenerAgentFixedDelta* MovementTweenerAgentFixedDelta_dtor_23300(MovementTweenerAgentFixedDelta* self, unsigned char a2);  // 141223300
+extern "C" MovementTweenerAgentFixedDelta* MovementTweenerAgentFixedDelta_dtor_23300(MovementTweenerAgentFixedDelta* self, unsigned char flags);  // 141223300
 
 extern "C" MovementTweenerAgentFixedDelta* sub_14122329c(IMovementTweenerAgent* self, unsigned char deleteFlags /* src: GUESS (medium) */) {
     return MovementTweenerAgentFixedDelta_dtor_23300((MovementTweenerAgentFixedDelta*)((char*)self - 0x18), deleteFlags);

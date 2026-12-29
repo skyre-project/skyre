@@ -20,8 +20,8 @@ static_assert(sizeof(Struct_141387040_a1) == 0xB0, "Struct_141387040_a1 layout")
 extern "C" void WeakPtr_Lock_132d0(void* weakThis, void* outShared);  // 1414132d0
 extern "C" void bnet_SharedMutex_lock(void* lock);  // 1413821f0
 extern "C" void bnet_SharedMutex_unlock(void* lock);  // 141382250
-extern "C" unsigned long long* bnet_Session_GetTime800_Locked(char* a1, unsigned long long* a2);  // 141308a60
-extern "C" void* bnet_Session_GetTime7F8_Locked(char* a1, void** a2);  // 141308820
+extern "C" unsigned long long* bnet_Session_GetTime800_Locked(char* self, unsigned long long* out);  // 141308a60
+extern "C" void* bnet_Session_GetTime7F8_Locked(char* self, void** out);  // 141308820
 
 namespace {
 struct RefCountBase {

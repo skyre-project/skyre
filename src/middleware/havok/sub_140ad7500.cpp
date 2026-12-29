@@ -13,7 +13,7 @@ extern "C" unsigned long DAT_14325a844;
 extern "C" char DAT_1420bce08[];  // hkContainerHeapAllocator-style allocator
 extern "C" void* vtbl_1419c0fb8[];  // hkbCharacter
 extern "C" void* vtbl_141820b98[];  // hkBaseObject
-extern "C" void hkbCharacter_freePoseLocal(hkbCharacter* param_1);  // 140ad80f0
+extern "C" void hkbCharacter_freePoseLocal(hkbCharacter* self);  // 140ad80f0
 extern "C" void hkbCharacter_setWorldFromModelPointer(hkbCharacter* self, void* v, unsigned char flag);  // 140ad7e30
 extern "C" void hkbEventQueue_dtor(void** self);  // 140ad18d0
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770

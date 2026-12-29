@@ -99,19 +99,19 @@ struct Val;
 extern "C" char vtbl_141a279a8[];
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" long long* GString_ctor_fc5b0(long long* a1, void* a2, long long a3);  // 140cfc5b0
+extern "C" long long* GString_ctor_fc5b0(long long* outStr, void* a2, long long length);  // 140cfc5b0
 extern "C" void** GString_ctor_fc860(void** out, const char* str);  // 140cfc860
-extern "C" void** GString_ctor_fc900(void** a1, const void* a2, size_t a3);  // 140cfc900
+extern "C" void** GString_ctor_fc900(void** outStr, const void* src, size_t len);  // 140cfc900
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
-extern "C" bool GASValue_ToBool(char* p1, long long p2);  // 140d0dde0
+extern "C" bool GASValue_ToBool(char* p1, long long environment);  // 140d0dde0
 extern "C" double GASValue_ToNumber(Val* v, char* env);  // 140d0e090
 extern "C" long long GASValue_ToObject(char* node, long long* ctx);  // 140d0e3b0
 extern "C" long long* GASValue_ToStringImpl(char* v, long long* out, long long ctx, int base, char noMeta);  // 140d0ead0
-extern "C" void sub_140d6fd00(void* a1, double a2);
+extern "C" void sub_140d6fd00(void* self, double a2);
 extern "C" void sub_140d70770(void** a);
 extern "C" void GDoubleFormatter_Convert(void* a1);  // 140d71090
 extern "C" unsigned long long sub_140d729a0(char* a);
-extern "C" void* GHashSetBase_add(void* a1, void* a2, void* a3, long long a4);  // 140dcc5b0
+extern "C" void* GHashSetBase_add(void* a1, void* heapOwner, void* a3, long long a4);  // 140dcc5b0
 
 namespace {
 

@@ -79,20 +79,20 @@ static_assert(sizeof(Struct_140daaaf0_obj) == 0x70, "Struct_140daaaf0_obj layout
 extern "C" void GRefCountNTSImpl_Release(void* self);  // 140cf3270
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" float* GMatrix2D_Prepend(float* a, const float* b);  // 140d039e0
-extern "C" long long GFxMatrix2D_SetIdentity(unsigned long long* a1);  // 140d03aa0
+extern "C" long long GFxMatrix2D_SetIdentity(unsigned long long* matrix);  // 140d03aa0
 extern "C" unsigned char* GASValue_ctor_0bb00(unsigned char* out, char* o);  // 140d0bb00
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" void GASValue_assign(unsigned char* dst, unsigned char* src);  // 140d0be80
 extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
 extern "C" void GASValue_SetAsObject(char* var, char* obj);  // 140d0d6d0
 extern "C" void GASObjectInterface_GetMember(char* a, char* b);  // 140d12890
-extern "C" char* GFxCharacterHandle_ResolveCharacter(void* a1, void* a2);  // 140d37030
+extern "C" char* GFxCharacterHandle_ResolveCharacter(void* self, void* poot);  // 140d37030
 extern "C" char* GRenderer_Cxform_ctor(char* a);  // 140d6dcf0
 extern "C" void GRenderer_Cxform_Concatenate(char* a, const char* b);  // 140d6e3e0
-extern "C" void** GASMatrixObject_ctor(void** a1, char* a2);  // 140da25b0
+extern "C" void** GASMatrixObject_ctor(void** self, char* environment);  // 140da25b0
 extern "C" void GASMatrixObject_SetMatrixTwips(char* a1, char* a2, const float* a3);  // 140da3b80
-extern "C" void** GASColorTransformObject_ctor(void** a1, GASEnvironment* a2);  // 140da47c0
-extern "C" void GASRectangleObject_SetProperties_a9780(char* a1, char* a2, double* a3);  // 140da9780
+extern "C" void** GASColorTransformObject_ctor(void** self, GASEnvironment* environment);  // 140da47c0
+extern "C" void GASRectangleObject_SetProperties_a9780(char* self, char* environment, double* rect);  // 140da9780
 
 namespace {
 struct RectF {
@@ -108,7 +108,7 @@ struct Cxform {
 };
 }  // namespace
 
-extern "C" bool sub_140daaaf0(GASTransformObject__GASObjectInterface* a1, GASEnvironment* a2, const char*** a3, GASValue* a4) {
+extern "C" bool sub_140daaaf0(GASTransformObject__GASObjectInterface* a1, GASEnvironment* environment /* src: GUESS (medium) */, const char*** a3, GASValue* dst /* src: GUESS (medium) */) {
     const char* name = **a3;
     if (!strcmp(name, "pixelBounds")) {
         void* h = a1->unk48;
@@ -124,14 +124,14 @@ extern "C" bool sub_140daaaf0(GASTransformObject__GASObjectInterface* a1, GASEnv
                 d.x = (double)(int)((r.x1 / 20.0f) + 0.5f);
                 d.w = (double)(int)(((r.x2 - r.x1) / 20.0f) + 0.5f) + d.x;
                 d.h = (double)(int)(((r.y2 - r.y1) / 20.0f) + 0.5f) + d.y;
-                GASRectangleObject_SetProperties_a9780(rectObj, (char*)a2, &d.x);
-                GASValue_SetAsObject((char*)a4, (char*)a1->unk68);
+                GASRectangleObject_SetProperties_a9780(rectObj, (char*)environment, &d.x);
+                GASValue_SetAsObject((char*)dst, (char*)a1->unk68);
                 GRefCountNTSImpl_Release(ch);
                 return true;
             }
         }
-        GASValue_DropRefs((unsigned char*)a4);
-        a4->T = 0;
+        GASValue_DropRefs((unsigned char*)dst);
+        dst->T = 0;
         return false;
     }
 
@@ -143,13 +143,13 @@ extern "C" bool sub_140daaaf0(GASTransformObject__GASObjectInterface* a1, GASEnv
                 ++ch->unk08;
                 Struct_140daaaf0_ct* ct = (Struct_140daaaf0_ct*)a1->unk60;
                 *(Cxform*)&ct->unk68 = *(const Cxform*)ch->unk38;
-                GASValue_SetAsObject((char*)a4, (char*)a1->unk60);
+                GASValue_SetAsObject((char*)dst, (char*)a1->unk60);
                 GRefCountNTSImpl_Release(ch);
                 return true;
             }
         }
-        GASValue_DropRefs((unsigned char*)a4);
-        a4->T = 0;
+        GASValue_DropRefs((unsigned char*)dst);
+        dst->T = 0;
         return false;
     }
 
@@ -162,14 +162,14 @@ extern "C" bool sub_140daaaf0(GASTransformObject__GASObjectInterface* a1, GASEnv
                 char* matObj = (char*)a1->unk58;
                 float m[6];
                 memcpy(m, ((Struct_140daaaf0_ch_2*)ch)->unk58, sizeof(m));
-                GASMatrixObject_SetMatrixTwips(matObj, (char*)(void**)&a2->StringContext_pContext, m);
-                GASValue_SetAsObject((char*)a4, (char*)a1->unk58);
+                GASMatrixObject_SetMatrixTwips(matObj, (char*)(void**)&environment->StringContext_pContext, m);
+                GASValue_SetAsObject((char*)dst, (char*)a1->unk58);
                 GRefCountNTSImpl_Release(ch);
                 return true;
             }
         }
-        GASValue_DropRefs((unsigned char*)a4);
-        a4->T = 0;
+        GASValue_DropRefs((unsigned char*)dst);
+        dst->T = 0;
         return false;
     }
 
@@ -190,15 +190,15 @@ extern "C" bool sub_140daaaf0(GASTransformObject__GASObjectInterface* a1, GASEnv
                 GRefCountNTSImpl_Release(ch);
             }
         }
-        void* heap = ((Struct_140daaaf0_unkF0*)(void*)a2->StringContext_pContext)->unk520;
+        void* heap = ((Struct_140daaaf0_unkF0*)(void*)environment->StringContext_pContext)->unk520;
         void** mem = (*(void** (**)(void*, size_t, int))(*(uintptr_t*)heap + 0x50))(heap, 0x88, 0);
         if (mem) {
-            obj = (Struct_140daaaf0_obj*)GASColorTransformObject_ctor(mem, a2);
+            obj = (Struct_140daaaf0_obj*)GASColorTransformObject_ctor(mem, environment);
         }
         *(Cxform*)&obj->unk68 = cx;
         unsigned char val[32];
         unsigned char* v = GASValue_ctor_0bb00(val, (char*)obj);
-        GASValue_assign((unsigned char*)a4, v);
+        GASValue_assign((unsigned char*)dst, v);
         GASValue_dtor((char*)val);
     } else if (!strcmp(name, "concatenatedMatrix")) {
         float m[6];
@@ -216,22 +216,22 @@ extern "C" bool sub_140daaaf0(GASTransformObject__GASObjectInterface* a1, GASEnv
                 GRefCountNTSImpl_Release(ch);
             }
         }
-        void* heap = ((Struct_140daaaf0_unkF0*)(void*)a2->StringContext_pContext)->unk520;
+        void* heap = ((Struct_140daaaf0_unkF0*)(void*)environment->StringContext_pContext)->unk520;
         void** mem = (*(void** (**)(void*, size_t, int))(*(uintptr_t*)heap + 0x50))(heap, 0x68, 0);
         if (mem) {
-            obj = (Struct_140daaaf0_obj*)GASMatrixObject_ctor(mem, (char*)a2);
+            obj = (Struct_140daaaf0_obj*)GASMatrixObject_ctor(mem, (char*)environment);
         }
-        GASMatrixObject_SetMatrixTwips((char*)obj, (char*)(void**)&a2->StringContext_pContext, m);
+        GASMatrixObject_SetMatrixTwips((char*)obj, (char*)(void**)&environment->StringContext_pContext, m);
         unsigned char val[32];
         unsigned char* v = GASValue_ctor_0bb00(val, (char*)obj);
-        GASValue_assign((unsigned char*)a4, v);
+        GASValue_assign((unsigned char*)dst, v);
         GASValue_dtor((char*)val);
         if (!obj) {
             return true;
         }
     } else {
         typedef bool (*BaseGetMemberFn)(char*, char*, const char***, unsigned char*);
-        return ((BaseGetMemberFn)(uintptr_t)GASObjectInterface_GetMember)((char*)a1, (char*)a2, a3, (unsigned char*)a4);
+        return ((BaseGetMemberFn)(uintptr_t)GASObjectInterface_GetMember)((char*)a1, (char*)environment, a3, (unsigned char*)dst);
     }
 
     int rc = obj->unk10;

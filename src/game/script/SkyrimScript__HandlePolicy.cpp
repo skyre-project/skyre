@@ -45,7 +45,7 @@ static_assert(sizeof(Struct_1409ba4a0_e) == 0x18, "Struct_1409ba4a0_e layout");
 extern "C" void** BSAutoLock_BSSpinLock_ctor(void** guard, volatile unsigned long* lock);  // 140199fa0
 extern "C" void BGSDynamicPersistenceManager_ProcessPendingReferences(void* self);  // 1409bad10
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
-extern "C" unsigned char BSTHashMap_Erase_bbb20(void* a1, unsigned long long* a2);  // 1409bbb20
+extern "C" unsigned char BSTHashMap_Erase_bbb20(void* self, unsigned long long* keyPtr);  // 1409bbb20
 extern "C" bool ScatterTable_Insert_bb160(void* self, const uint64_t* key, const uint8_t* val);  // 1409bb160
 extern "C" void BSTHashMap_unsigned_int64_bool_dtor(char* self);  // 1409bb380
 extern "C" char DAT_1420bca00[];

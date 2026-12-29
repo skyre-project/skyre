@@ -48,27 +48,27 @@ extern "C" unsigned int DAT_1420d5024;
 
 extern "C" void bnet_Logger_Log_bnet_BdkMemoryLogT(void* a, const char* fmt, ...);  // 1412586a0
 extern "C" void bnet_ReportLog_bdk_memory(void* a, const char* fmt, ...);  // 1412586e0
-extern "C" bool bnet_Logger_GoesToReport(int a1, unsigned int a2);  // 14128c1a0
+extern "C" bool bnet_Logger_GoesToReport(int level, unsigned int a2);  // 14128c1a0
 extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
-extern "C" bool bnet_Logger_IsMuted(unsigned int a1, int a2);  // 14128c360
+extern "C" bool bnet_Logger_IsMuted(unsigned int a1, int level);  // 14128c360
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
-extern "C" void* FixedString_FixedString_Move_4aca0(void* a1, void* a2);  // 14144aca0
-extern "C" __int64 std_vector_Emplace_reallocate_516e0(__int64* a1, __int64 a2, __int64 a3);  // 1414516e0
-extern "C" long long std_vector_emplace_back_52400(long long* a1);  // 141452400
-extern "C" void bnet_FixedVector_0x60_Destroy_Inline40(void* a1);  // 141453d50
-extern "C" char* std_vector_Reallocate_55dd0(char** a1, long long a2);  // 141455dd0
+extern "C" void* FixedString_FixedString_Move_4aca0(void* self, void* other);  // 14144aca0
+extern "C" __int64 std_vector_Emplace_reallocate_516e0(__int64* self, __int64 place, __int64 value);  // 1414516e0
+extern "C" long long std_vector_emplace_back_52400(long long* self);  // 141452400
+extern "C" void bnet_FixedVector_0x60_Destroy_Inline40(void* base);  // 141453d50
+extern "C" char* std_vector_Reallocate_55dd0(char** allocator, long long a2);  // 141455dd0
 extern "C" __declspec(noreturn) void std_vector_Xlen_564c0();
 
-extern "C" __int64 sub_141456ca0(Struct_141456ca0_a1_el* a1) {
-    if (*(long long*)&a1->unk00 != ((__int64*)a1)[1]) {
-        std_vector_emplace_back_52400((__int64*)a1);
-        ((__int64*)a1)[3] = (((__int64*)a1)[1] - *(long long*)&a1->unk00) / 0x60;
-        return ((__int64*)a1)[1] - 0x60;
+extern "C" __int64 sub_141456ca0(Struct_141456ca0_a1_el* allocator /* src: GUESS (medium) */) {
+    if (*(long long*)&allocator->unk00 != ((__int64*)allocator)[1]) {
+        std_vector_emplace_back_52400((__int64*)allocator);
+        ((__int64*)allocator)[3] = (((__int64*)allocator)[1] - *(long long*)&allocator->unk00) / 0x60;
+        return ((__int64*)allocator)[1] - 0x60;
     }
 
-    uint64_t newSize = (uint64_t)((__int64*)a1)[3] + 1;
+    uint64_t newSize = (uint64_t)((__int64*)allocator)[3] + 1;
     if (newSize <= 8) {
-        Struct_141456ca0_endPtr* endPtr = (Struct_141456ca0_endPtr*)a1[newSize].unk00;
+        Struct_141456ca0_endPtr* endPtr = (Struct_141456ca0_endPtr*)allocator[newSize].unk00;
         memset((char*)endPtr - 0x38, 0, 0x58);
         _ReadWriteBarrier();
         char* elem = (char*)endPtr - 0x40;
@@ -84,7 +84,7 @@ extern "C" __int64 sub_141456ca0(Struct_141456ca0_a1_el* a1) {
         *(uint64_t*)((char*)endPtr - 0x20) = *(uint64_t*)((char*)endPtr - 0x28);
         endPtr->unk08 = 0;
         endPtr->unk18 = 0;
-        ++((__int64*)a1)[3];
+        ++((__int64*)allocator)[3];
         return (__int64)elem;
     }
 
@@ -103,22 +103,22 @@ extern "C" __int64 sub_141456ca0(Struct_141456ca0_a1_el* a1) {
         }
     }
 
-    uint64_t cap = (((__int64*)a1)[2] - *(long long*)&a1->unk00) / 0x60;
+    uint64_t cap = (((__int64*)allocator)[2] - *(long long*)&allocator->unk00) / 0x60;
     if (newSize > cap) {
         if (newSize > 0x2AAAAAAAAAAAAAALL) {
             std_vector_Xlen_564c0();
         }
-        std_vector_Reallocate_55dd0((char**)a1, newSize);
+        std_vector_Reallocate_55dd0((char**)allocator, newSize);
     }
 
     uint64_t i = 0;
-    if ((uint64_t)((__int64*)a1)[3] > 0) {
-        uint8_t* p = (uint8_t*)a1 + 0x78;
+    if ((uint64_t)((__int64*)allocator)[3] > 0) {
+        uint8_t* p = (uint8_t*)allocator + 0x78;
         do {
-            Struct_141456ca0_dst* dst = (Struct_141456ca0_dst*)((__int64*)a1)[1];
+            Struct_141456ca0_dst* dst = (Struct_141456ca0_dst*)((__int64*)allocator)[1];
             uint8_t* src = p - 0x58;
-            if (((__int64*)a1)[2] == (__int64)dst) {
-                std_vector_Emplace_reallocate_516e0((__int64*)a1, (__int64)dst, (__int64)src);
+            if (((__int64*)allocator)[2] == (__int64)dst) {
+                std_vector_Emplace_reallocate_516e0((__int64*)allocator, (__int64)dst, (__int64)src);
             } else {
                 dst->unk00 = *(uint64_t*)src;
                 dst->unk08 = *(uint64_t*)(p - 0x50);
@@ -132,15 +132,15 @@ extern "C" __int64 sub_141456ca0(Struct_141456ca0_a1_el* a1) {
                     dst->unk50 = *(uint64_t*)(p - 0x08);
                     *p = 0;
                 }
-                ((__int64*)a1)[1] += 0x60;
+                ((__int64*)allocator)[1] += 0x60;
             }
             ++i;
             p += 0x60;
-        } while (i < (uint64_t)((__int64*)a1)[3]);
+        } while (i < (uint64_t)((__int64*)allocator)[3]);
     }
 
-    bnet_FixedVector_0x60_Destroy_Inline40(a1);
-    std_vector_emplace_back_52400((__int64*)a1);
-    ((__int64*)a1)[3] = (((__int64*)a1)[1] - *(long long*)&a1->unk00) / 0x60;
-    return ((__int64*)a1)[1] - 0x60;
+    bnet_FixedVector_0x60_Destroy_Inline40(allocator);
+    std_vector_emplace_back_52400((__int64*)allocator);
+    ((__int64*)allocator)[3] = (((__int64*)allocator)[1] - *(long long*)&allocator->unk00) / 0x60;
+    return ((__int64*)allocator)[1] - 0x60;
 }

@@ -386,11 +386,11 @@ extern "C" void BSCompoundFrustum_AddOcclusionShapeIfBaseVisible(char* a, char* 
 extern "C" void BSCompoundFrustum_EndGroup(BSCompoundFrustum* self);  // 140ff7d90
 extern "C" void BSPortalGraphEntry_AddRoomToAccumList(BSPortalGraphEntry* self, void* obj);  // 140fd95c0
 extern "C" void BSCompoundFrustum_PrethreadOpList(Struct_140ff79c0* self);  // 140ff9360
-extern "C" bool BSCompoundFrustum_ProcessPlane(char* self, void* p2);  // 140ff79c0
+extern "C" bool BSCompoundFrustum_ProcessPlane(char* self, void* apPlane);  // 140ff79c0
 extern "C" void BSCompoundFrustum_StartGroupIntersection(char* self);  // 140ff7ce0
 extern "C" void BSCompoundFrustum_AddCompoundFrustum(BSCompoundFrustum* self, Struct_140ff79c0* other);  // 140ff8820
 extern "C" long long BSCompoundFrustum_AddPortal(char* a1, char* a2, int a3);  // 140ff7df0
-extern "C" void BSCompoundFrustum_AddOcclusionShapeIfVisible(void* a, char* o, void* p3);  // 140ff7f50
+extern "C" void BSCompoundFrustum_AddOcclusionShapeIfVisible(void* a, char* o, void* apCompoundFrustum);  // 140ff7f50
 extern "C" void BSCompoundFrustum_BuildForPortal(void* dst, void* src, char* ctx);  // 140ff8e30
 extern "C" void BSCompoundFrustum_MakeIntoUnion(char* a);  // 140ff8bb0
 extern "C" void BSCompoundFrustum_Reset(char* a);  // 140ff7720
@@ -459,11 +459,11 @@ struct Struct_1415389b0_subObj {
 static_assert(sizeof(Struct_1415389b0_subObj) == 0x30198, "Struct_1415389b0_subObj layout");
 }
 extern "C" void BSPortalGraphEntry_ClearVisibility(BSPortalGraphEntry* self);  // 140fd96a0
-extern "C" void sub_14153b0e0(void* a1);
-extern "C" void BSShadowLight_UpdateShadowSlots(void* a1);  // 14155d110
-extern "C" char BSPortalGraphEntry_GetHasSharedVisibleRoom(void* a1, BSPortalGraphEntry* a2);  // 140fd97a0
-extern "C" void ShadowSceneNode_SetShadowAccumFlag(ShadowSceneNode* a1, void* a2, unsigned int a3, unsigned int a4);  // 14150fe80
-extern "C" void NiCamera_ScreenSpaceBoundBound(NiCamera* a1, void* a2, void* a3, void* a4, float a5);  // 140ef04b0
+extern "C" void sub_14153b0e0(void* obj);
+extern "C" void BSShadowLight_UpdateShadowSlots(void* self);  // 14155d110
+extern "C" char BSPortalGraphEntry_GetHasSharedVisibleRoom(void* self, BSPortalGraphEntry* other);  // 140fd97a0
+extern "C" void ShadowSceneNode_SetShadowAccumFlag(ShadowSceneNode* self, void* entry, unsigned int start, unsigned int count);  // 14150fe80
+extern "C" void NiCamera_ScreenSpaceBoundBound(NiCamera* self, void* kSBound, void* kMinBound, void* kMaxBound, float fZeroTolerance);  // 140ef04b0
 extern "C" bool DAT_1420d6810;
 extern "C" unsigned int DAT_1433357f8;
 extern "C" unsigned int DAT_1433357fc;

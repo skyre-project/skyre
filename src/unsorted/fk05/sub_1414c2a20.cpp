@@ -48,8 +48,8 @@ struct IAllocatorFunctor;
 
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
-extern "C" void BSScript_Internal_SuspendedStack_dtor(void* a1);  // 1414c7a60
-extern "C" void BSTArray_RemoveRange_ccb40(void* a1, unsigned int a2, unsigned int a3);  // 1414ccb40
+extern "C" void BSScript_Internal_SuspendedStack_dtor(void* self);  // 1414c7a60
+extern "C" void BSTArray_RemoveRange_ccb40(void* self, unsigned int index, unsigned int removeCount);  // 1414ccb40
 
 namespace {
 

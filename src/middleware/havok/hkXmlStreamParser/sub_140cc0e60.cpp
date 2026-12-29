@@ -11,16 +11,16 @@ struct Struct_140cc0e60_s {
 static_assert(sizeof(Struct_140cc0e60_s) == 0x10, "Struct_140cc0e60_s layout");
 }
 
-extern "C" int hkXmlStreamParser_getValue(void* a1, void* a2, void* out);  // 140cc0d80
-extern "C" int ParseFloatFromStringSpan(void* span, void* a3);  // 140cc13d0
+extern "C" int hkXmlStreamParser_getValue(void* self, void* key, void* out);  // 140cc0d80
+extern "C" int ParseFloatFromStringSpan(void* span, void* floatOut);  // 140cc13d0
 
 struct Opaque_140cc0e60_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_140cc0e60_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_140cc0e60_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" int sub_140cc0e60(Opaque_140cc0e60_a1* a1, Opaque_140cc0e60_a2* a2, Opaque_140cc0e60_a3* a3) {
+extern "C" int sub_140cc0e60(Opaque_140cc0e60_a1* a1, Opaque_140cc0e60_a2* key /* src: GUESS (medium) */, Opaque_140cc0e60_a3* floatOut /* src: GUESS (medium) */) {
     __m128i v = _mm_setzero_si128();
     Struct_140cc0e60_s* s = (Struct_140cc0e60_s*)&v;
-    if (hkXmlStreamParser_getValue(a1, a2, &v))
+    if (hkXmlStreamParser_getValue(a1, key, &v))
         return 1;
     char* b = (char*)s->unk00;
     if (*b != 0x22)
@@ -30,5 +30,5 @@ extern "C" int sub_140cc0e60(Opaque_140cc0e60_a1* a1, Opaque_140cc0e60_a2* a2, O
         return 1;
     s->unk08 = e;
     s->unk00 = b + 1;
-    return ParseFloatFromStringSpan(&v, a3);
+    return ParseFloatFromStringSpan(&v, floatOut);
 }

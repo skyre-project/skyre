@@ -32,9 +32,9 @@ struct TempBuf {
 };
 }
 
-extern "C" void sub_1412f4df0(Buf* object /* src: GUESS (low) */, const void* a2, long long a3) {
+extern "C" void sub_1412f4df0(Buf* object /* src: GUESS (low) */, const void* mid /* src: GUESS (medium) */, long long a3) {
     JsonWriter_BeginMember((char*)object);
-    JsonWriter_WriteKey(object, a2);
+    JsonWriter_WriteKey(object, mid);
     TempBuf numberText(a3);
     const char* s = (const char*)numberText.ptr;
     if ((const char*)numberText.pad[1] == s)

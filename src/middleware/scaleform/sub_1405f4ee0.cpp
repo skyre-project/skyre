@@ -35,7 +35,7 @@ extern "C" void BSPlatform_ContentId_IsSet_AndRelease(void* req);  // 14125b1d0
 extern "C" char* BSWin32SystemUtility_func();  // 141598ef0
 extern "C" long long BSPlatform_BSBethesdaPlatform_RequestContentDetails(void* mgr, void* req, void* fn);  // 141254ab0
 extern "C" long long BSPlatform_BSBethesdaPlatform_DispatchContentRequest(void* mgr, void* req, void* fn);  // 141256730
-extern "C" void BNETRequester_OnRequestDone_fa660(int a1, void* a2, void* a3);  // 1405fa660
+extern "C" void BNETRequester_OnRequestDone_fa660(int responseType, void* a2, void* a3);  // 1405fa660
 
 namespace {
 struct Str {
@@ -65,13 +65,13 @@ struct Fn {  // std::function<void(BNetResult, u64, const BSUserContent&)> with 
 };
 }
 
-extern "C" long long sub_1405f4ee0(Struct_1405f4ee0_a1* self /* src: GUESS (medium) */, unsigned a2, void* a3, bool a4) {
+extern "C" long long sub_1405f4ee0(Struct_1405f4ee0_a1* self /* src: GUESS (medium) */, unsigned requestCode /* src: GUESS (medium) */, void* srcName /* src: GUESS (medium) */, bool flag /* src: GUESS (medium) */) {
     if (!BSWin32SystemUtility_func()[0x11f]) {
-        BNETRequester_QueueRequestResponse(self, a2, a3, 0x30);
+        BNETRequester_QueueRequestResponse(self, requestCode, srcName, 0x30);
         return -1;
     }
     Content c;
-    BSPlatform_ContentId_SetFromPath(&c, a3);
+    BSPlatform_ContentId_SetFromPath(&c, srcName);
     Req r;
     r.self = &r;
     r.id0 = c.id0;
@@ -85,7 +85,7 @@ extern "C" long long sub_1405f4ee0(Struct_1405f4ee0_a1* self /* src: GUESS (medi
     BSPlatform_ContentId_IsSet_AndRelease(&r);
     Fn f;
     long long h;
-    if (a4) {
+    if (flag) {
         f.vt = std_Func_impl_no_alloc_void_cdecl_BSPlatform_BNetResult_unsigned_int64_BSPlatform_BSUserContent_const_ptr64_vo;
         f.fn = (void*)BNETRequester_OnRequestDone_fa660;
         ((Struct_1405f4ee0_f*)(&f))->unk38 = &f;
@@ -97,8 +97,8 @@ extern "C" long long sub_1405f4ee0(Struct_1405f4ee0_a1* self /* src: GUESS (medi
         h = BSPlatform_BSBethesdaPlatform_RequestContentDetails(g_pBSPlatform_BSBethesdaPlatform, BSPlatform_ContentId_ContentId_Copy(&r, &c), &f);
     }
     if (h == -1)
-        BNETRequester_QueueRequestResponse(self, a2, a3, 2);
+        BNETRequester_QueueRequestResponse(self, requestCode, srcName, 2);
     else
-        BNETRequestList_Add(&self->unk08, a2, a3, h);
+        BNETRequestList_Add(&self->unk08, requestCode, srcName, h);
     return h;
 }

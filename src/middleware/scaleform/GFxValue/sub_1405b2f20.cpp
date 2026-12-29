@@ -8,7 +8,7 @@ struct VObj;
 extern "C" bool GFxValue_ObjectInterface_GetMember(void** ctx, VObj* obj, void* x, char* var, bool flag);  // 140cf5a40
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
 extern "C" bool GFxValue_ObjectInterface_SetMember(void** self, char* slot2, void* key, void* arg, char resolve);  // 140cf8350
-extern "C" unsigned long long BNETRequester_StartRequest_f5350(char* self, unsigned p2, unsigned char* p3, unsigned p4, void* p5);  // 1405f5350
+extern "C" unsigned long long BNETRequester_StartRequest_f5350(char* self, unsigned requestCode, unsigned char* srcName, unsigned kind, void* reportReason);  // 1405f5350
 extern "C" unsigned char GFxValue_ObjectInterface_Invoke(void** self, char* slot2, long long extra, const char* name, char* recs, unsigned count, char resolve);  // 140cf6160
 
 extern "C" char DAT_141b58020;
@@ -47,14 +47,14 @@ struct GFxVal {
 
 }  // namespace
 
-extern "C" void sub_1405b2f20(GFxVal* pargs, unsigned int a2) {
+extern "C" void sub_1405b2f20(GFxVal* pargs, unsigned int kind /* src: GUESS (medium) */) {
     GFxVal contentId;
     GFxValue_ObjectInterface_GetMember((void**)pargs->pObj, (VObj*)pargs->pPtr, "contentId", (char*)&contentId, (pargs->type & 0x8F) == 8);
 
     pargs->SetMember("reportSyncing", GFxVal(true));
 
     unsigned char* str = ((contentId.type & 0x40) != 0) ? *contentId.ppStr : contentId.pStr;
-    BNETRequester_StartRequest_f5350(g_pRequester, 6, str, a2, &str_Empty_19);
+    BNETRequester_StartRequest_f5350(g_pRequester, 6, str, kind, &str_Empty_19);
 
     GFxValue_ObjectInterface_Invoke(
         g_ModManagerMenu_Call_pGFxVal,

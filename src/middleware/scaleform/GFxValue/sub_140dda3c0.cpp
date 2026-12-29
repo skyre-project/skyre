@@ -68,12 +68,12 @@ extern "C" void GFxLogBase_LogParse_634c0(void* s, const char* fmt, ...);  // 14
 extern "C" void GFxStream_PopulateBuffer1(char* s);  // 140d78530
 extern "C" bool GFxStream_PopulateBuffer(Struct_140d271d0* s, int need);  // 140d78540
 extern "C" unsigned short GFxLoadProcess_ReadU16(char* self);  // 140d4faa0
-extern "C" int GFxStream_ReadMatrix(void* a1, void* a2);  // 140d78d90
-extern "C" int GFxStream_ReadCxformRgba(void* a1, float* a2);  // 140d789a0
+extern "C" int GFxStream_ReadMatrix(void* self, void* matrix2D);  // 140d78d90
+extern "C" int GFxStream_ReadCxformRgba(void* self, float* pcxform);  // 140d789a0
 extern "C" char* GRenderer_Cxform_ctor(char* a);  // 140d6dcf0
 extern "C" unsigned ReadFilterList(char* a1, char* a2, unsigned long long a3);  // 140e020a0
-extern "C" void GArrayData_Resize_36ed0(long long* a1, unsigned long long a2);  // 140d36ed0
-extern "C" void GArrayDataBase_Reserve_36d40(Struct_140d7c720* a1, void* a2, unsigned long long a3);  // 140d36d40
+extern "C" void GArrayData_Resize_36ed0(long long* self, unsigned long long size);  // 140d36ed0
+extern "C" void GArrayDataBase_Reserve_36d40(Struct_140d7c720* self, void* pheapAddr, unsigned long long newCapacity);  // 140d36d40
 extern "C" void GArray_CopyFilterDescs(char* dst, unsigned long long n, char* src);  // 140d31650
 
 namespace {

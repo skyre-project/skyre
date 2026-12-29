@@ -51,13 +51,13 @@ extern "C" float sub_140d03900(char* a);
 extern "C" double GMatrix2D_GetXScale(float* a);  // 140d03910
 extern "C" float sub_140d03930(char* a);
 extern "C" double GMatrix2D_GetYScale(float* a);  // 140d03940
-extern "C" long long GFxMatrix2D_SetIdentity(unsigned long long* a1);  // 140d03aa0
+extern "C" long long GFxMatrix2D_SetIdentity(unsigned long long* matrix);  // 140d03aa0
 extern "C" long long GASValue_ToObject(char* node, long long* ctx);  // 140d0e3b0
-extern "C" char GASObject_SetMember(char* a1, char* a2, long long* a3, char* a4, char* a5);  // 140d13d30
-extern "C" void* GFxASCharacter_GetGeomData(char* a1, char* a2);  // 140d33ab0
-extern "C" char* GFxCharacterHandle_ResolveCharacter(void* a1, void* a2);  // 140d37030
-extern "C" __int64 GFxASCharacter_SetGeomData(char* a1, char* a2);  // 140d375c0
-extern "C" float* GASMatrixObject_GetMatrixTwips(char* a1, float* a2, char* a3);  // 140da2a90
+extern "C" char GASObject_SetMember(char* a1, char* environment, long long* a3, char* a4, char* a5);  // 140d13d30
+extern "C" void* GFxASCharacter_GetGeomData(char* self, char* a2);  // 140d33ab0
+extern "C" char* GFxCharacterHandle_ResolveCharacter(void* self, void* poot);  // 140d37030
+extern "C" __int64 GFxASCharacter_SetGeomData(char* self, char* geomDataType);  // 140d375c0
+extern "C" float* GASMatrixObject_GetMatrixTwips(char* self, float* out, char* env);  // 140da2a90
 
 namespace {
 struct DisplayInfo {
@@ -73,7 +73,7 @@ struct DisplayInfo {
 };
 }  // namespace
 
-extern "C" char sub_140dab3b0(GASTransformObject* a1, long long* a2, long long* a3, char* a4, char* a5) {
+extern "C" char sub_140dab3b0(GASTransformObject* a1, long long* environment /* src: GUESS (medium) */, long long* a3, char* a4, char* a5) {
     const char* name = *(const char**)*a3;
     if (strcmp(name, "pixelBounds") == 0)
         return 1;
@@ -86,7 +86,7 @@ extern "C" char sub_140dab3b0(GASTransformObject* a1, long long* a2, long long* 
         if (!ch)
             return 1;
         ++((Struct_140dab3b0_ch*)ch)->unk08;
-        Struct_140dab3b0_obj* obj = (Struct_140dab3b0_obj*)GASValue_ToObject(a4, a2);
+        Struct_140dab3b0_obj* obj = (Struct_140dab3b0_obj*)GASValue_ToObject(a4, environment);
         if (obj) {
             obj->unk10 = (obj->unk10 + 1) & 0x8FFFFFFFu;
             char* sub = (char*)((Struct_140dab3b0_obj_2*)obj)->unk20;
@@ -114,13 +114,13 @@ extern "C" char sub_140dab3b0(GASTransformObject* a1, long long* a2, long long* 
         if (!ch)
             return 1;
         ++ch->unk08;
-        Struct_140dab3b0_obj* obj = (Struct_140dab3b0_obj*)GASValue_ToObject(a4, a2);
+        Struct_140dab3b0_obj* obj = (Struct_140dab3b0_obj*)GASValue_ToObject(a4, environment);
         if (obj) {
             obj->unk10 = (obj->unk10 + 1) & 0x8FFFFFFFu;
             char* sub = (char*)((Struct_140dab3b0_obj_2*)obj)->unk20;
             if ((*(unsigned int (**)(char*))(*(char**)sub + 0x10))(sub) == 0xF) {
                 float mat[6];
-                GASMatrixObject_GetMatrixTwips((char*)obj, mat, (char*)a2);
+                GASMatrixObject_GetMatrixTwips((char*)obj, mat, (char*)environment);
                 float m2 = mat[2] * 20.0f;
                 float m5 = mat[5] * 20.0f;
                 float m0 = mat[0];
@@ -169,5 +169,5 @@ extern "C" char sub_140dab3b0(GASTransformObject* a1, long long* a2, long long* 
         return 1;
     }
 
-    return GASObject_SetMember((char*)a1, (char*)a2, a3, a4, a5);
+    return GASObject_SetMember((char*)a1, (char*)environment, a3, a4, a5);
 }

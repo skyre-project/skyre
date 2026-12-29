@@ -4,20 +4,20 @@
 #include <stddef.h>
 #include "global_names.h"  // global names
 
-extern "C" void BSSystemFileStorage_GetPosition_c3460(char* a1, long long* a2);  // 140ec3460
-extern "C" int BSSystemFileStorage_Read_c36a0(char* a1, unsigned long long a2, void* a3);  // 140ec36a0
+extern "C" void BSSystemFileStorage_GetPosition_c3460(char* self, long long* out);  // 140ec3460
+extern "C" int BSSystemFileStorage_Read_c36a0(char* self, unsigned long long size, void* buf);  // 140ec36a0
 extern "C" void bnet_Logger_Log_bnet_BdkMemoryLogT(void* a, const char* fmt, ...);  // 1412586a0
 extern "C" void bnet_ReportLog_bdk_memory(void* a, const char* fmt, ...);  // 1412586e0
-extern "C" bool bnet_Logger_GoesToReport(int a1, unsigned int a2);  // 14128c1a0
+extern "C" bool bnet_Logger_GoesToReport(int level, unsigned int a2);  // 14128c1a0
 extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
-extern "C" bool bnet_Logger_IsMuted(unsigned int a1, int a2);  // 14128c360
+extern "C" bool bnet_Logger_IsMuted(unsigned int a1, int level);  // 14128c360
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
-extern "C" unsigned long long bnet_StringLength(const char* a1);  // 14128eb90
-extern "C" void FixedString_Append_d24d0(unsigned long long* a1, const char* a2, unsigned long long a3);  // 1412d24d0
-extern "C" void FixedString_Append_d26e0(unsigned long long* a1, const char* a2, unsigned long long a3);  // 1412d26e0
-extern "C" void* bnet_Md5_ctor(void* a1);  // 14133df30
+extern "C" unsigned long long bnet_StringLength(const char* str);  // 14128eb90
+extern "C" void FixedString_Append_d24d0(unsigned long long* self, const char* text, unsigned long long length);  // 1412d24d0
+extern "C" void FixedString_Append_d26e0(unsigned long long* self, const char* text, unsigned long long length);  // 1412d26e0
+extern "C" void* bnet_Md5_ctor(void* dest);  // 14133df30
 extern "C" void bnet_Md5_dtor(void** self);  // 14133df90
-extern "C" unsigned long long bnet_Md5_Finish(long long* a1, int a2);  // 14133dff0
+extern "C" unsigned long long bnet_Md5_Finish(long long* self, int format);  // 14133dff0
 extern "C" void md5_process_Thunk();  // 14133e170
 
 extern "C" unsigned int DAT_1420d5024;

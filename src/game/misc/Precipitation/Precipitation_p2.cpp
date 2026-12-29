@@ -92,9 +92,9 @@ struct Struct_14040eed0_subData {
 };
 static_assert(sizeof(Struct_14040eed0_subData) == 0x30, "Struct_14040eed0_subData layout");
 }
-extern "C" void UpdateParticles_10500(NiAVObject* a1, float a2, float a3, float a4);  // 140410500
-extern "C" void TESWaterSystem_ToggleWaterRipples(TESWaterSystem* a1, bool a2, float a3);  // 14052daa0
-extern "C" void Precipitation_UpdateRainOcclusionData(Precipitation* a1, BGSShaderParticleGeometryData* a2);  // 14040fed0
+extern "C" void UpdateParticles_10500(NiAVObject* self, float a2, float a3, float a4);  // 140410500
+extern "C" void TESWaterSystem_ToggleWaterRipples(TESWaterSystem* self, bool enable, float value);  // 14052daa0
+extern "C" void Precipitation_UpdateRainOcclusionData(Precipitation* self, BGSShaderParticleGeometryData* geometryData);  // 14040fed0
 extern "C" float DAT_141839e5c;
 extern "C" float DAT_141839e58;
 extern "C" float DAT_141b5bdc4;
@@ -278,10 +278,10 @@ extern "C" float BSGraphics_Renderer_RestorePreviousClearColor(void* a);  // 141
 extern "C" long long BSGraphics_Renderer_ClearDepthStencil(void* a, unsigned int b);  // 14100a530
 extern "C" void BSGraphics_Renderer_SetRenderTarget(void* unused, unsigned int slot, int v, int mode, char flush);  // 1410155b0
 extern "C" void BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(void* unused, unsigned slot, void* a3, void* a4, char flush);  // 141015670
-extern "C" void BSGraphics_State_SetCameraData(BSGraphics__State* a1, NiCamera* a2, unsigned int a3);  // 14101c660
-extern "C" long long BSGraphics_Renderer_SubmitAccumulator(NiCamera* a1, BSShaderAccumulator* a2, unsigned int a3);  // 141515230
-extern "C" void NiBackToFrontAccumulator_ClearItemsList(void* a1);  // 141520990
-extern "C" long long BSShaderAccumulator_RenderFirstPersonView_End(void* a1, bool a2);  // 1415212d0
+extern "C" void BSGraphics_State_SetCameraData(BSGraphics__State* self, NiCamera* key, unsigned int flags);  // 14101c660
+extern "C" long long BSGraphics_Renderer_SubmitAccumulator(NiCamera* camera, BSShaderAccumulator* accumulator, unsigned int flags);  // 141515230
+extern "C" void NiBackToFrontAccumulator_ClearItemsList(void* self);  // 141520990
+extern "C" long long BSShaderAccumulator_RenderFirstPersonView_End(void* self, bool forced);  // 1415212d0
 extern "C" __m128 DAT_141b54650;
 extern "C" __m128 DAT_141b547d0;
 extern "C" __m128 DAT_141b54950;

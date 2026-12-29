@@ -18,11 +18,11 @@ extern "C" int DAT_1420baab8;
 extern "C" ExtraTextDisplayData* ExtraDataList_GetTextData(void* self);  // 140162e90
 extern "C" const char* TESForm_GetFullName(TESForm* form);  // 1401e8460
 extern "C" void* GFxValue_ctor_75550(void* self);  // 140575550
-extern "C" unsigned int GFxValue_Release(GFxValue* a1);  // 140575960
+extern "C" unsigned int GFxValue_Release(GFxValue* self);  // 140575960
 extern "C" long long* GFxValue_assign(void* a, void* b);  // 1405759c0
-extern "C" void sub_140916890(void* a1, const char* a2);
+extern "C" void sub_140916890(void* a1, const char* src);
 extern "C" void sub_140916970();
-extern "C" unsigned char ControlMap_SetTextEntryMode(ControlMap* a1, bool a2);  // 140cefd60
+extern "C" unsigned char ControlMap_SetTextEntryMode(ControlMap* self, bool inc);  // 140cefd60
 extern "C" unsigned char GFxValue_ObjectInterface_Invoke(void* self, void* slot2, long long extra, const char* name, void* recs, unsigned int count, char resolve);  // 140cf6160
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, void* t, void* p);  // 140cf6890
 extern "C" unsigned long long BSInputDeviceManager_QVkeyboard(void* a);  // 140cf98b0

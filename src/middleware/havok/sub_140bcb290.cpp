@@ -113,17 +113,18 @@ extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int el
 extern "C" void hkString_memSet(char* a, char* b, char* c);  // 140aa5f90
 extern "C" char* hkbContext_ctor(char* a, char* b, char* c, char* d, unsigned long long e);  // 140acae30
 extern "C" long long hkbBehaviorGraph_generate(hkbBehaviorGraph* a1, long long a2, long long a3, char a4, int a5, unsigned char a6);  // 140acd1d0
-extern "C" long long hkLocalArray_void_dtor_d1920(char* a1);  // 140ad1920
+extern "C" long long hkLocalArray_void_dtor_d1920(char* self);  // 140ad1920
 extern "C" void* hkbCharacter_accessPoseLocal(char* self);  // 140ad7d00
 extern "C" bool BShkbAnimationGraph_IsRagdollInWorld(BShkbAnimationGraph* self);  // 140bcae00
-extern "C" void BShkbAnimationGraph_UpdateFloatControllers(BShkbAnimationGraph* a1, long long a2);  // 140bcbf70
-extern "C" void BShkbAnimationGraph_InterpPose(char* a1, unsigned int a2);  // 140bcc7e0
-extern "C" long long SetBoneNodeTransforms(char* a1, char* a2, int a3);  // 140bdfa20
+extern "C" void BShkbAnimationGraph_UpdateFloatControllers(BShkbAnimationGraph* self, long long context);  // 140bcbf70
+extern "C" void BShkbAnimationGraph_InterpPose(char* self, unsigned int interpolates);  // 140bcc7e0
+extern "C" long long SetBoneNodeTransforms(char* pose, char* nodes, int numBones);  // 140bdfa20
 extern "C" unsigned hkJobQueue_processAllJobs(char* a1);  // 140bf9330
 extern "C" void hkbCpuBehaviorJob_processGenerateBehaviorGraphJobHelper(void* a1, char* a2);  // 140c41730
 
-extern "C" long long sub_140bcb290(BShkbAnimationGraph* a1, bool a2) {
-    BShkbAnimationGraph* const self_ = a1;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_140bcb290(BShkbAnimationGraph* self /* src: GUESS (medium) */, bool a2) {
+    BShkbAnimationGraph* const self_ = self;
     char v47[80];
 
     bhkWorld* v4 = self_->physicsWorld;
@@ -134,7 +135,7 @@ extern "C" long long sub_140bcb290(BShkbAnimationGraph* a1, bool a2) {
         v5 = nullptr;
     }
 
-    hkbContext_ctor(v47, (char*)&a1->characterInstance, v5, nullptr, 0);
+    hkbContext_ctor(v47, (char*)&self->characterInstance, v5, nullptr, 0);
 
     Struct_140bccd60* v6 = (Struct_140bccd60*)self_->generatorOutputs[0];
     int v7 = 0;
@@ -253,16 +254,16 @@ extern "C" long long sub_140bcb290(BShkbAnimationGraph* a1, bool a2) {
     }
 
     *(uint32_t*)&((Struct_140bcab40*)(*(char**)self_->generatorOutputs[0]))->unk38 = 0x3F800000u;
-    BShkbAnimationGraph_UpdateFloatControllers(a1, (long long)self_->generatorOutputs[0]);
-    BShkbAnimationGraph_InterpPose((char*)a1, *(uint16_t*)&self_->unk240);
+    BShkbAnimationGraph_UpdateFloatControllers(self, (long long)self_->generatorOutputs[0]);
+    BShkbAnimationGraph_InterpPose((char*)self, *(uint16_t*)&self_->unk240);
 
     bool res = BShkbAnimationGraph_IsRagdollInWorld(self_);
     long long result = (unsigned char)res;
     if (!res) {
-        uint16_t v24 = *(uint16_t*)&self_->unk240;
-        if (v24) {
-            char* v25 = (char*)hkbCharacter_accessPoseLocal((char*)&a1->characterInstance);
-            return SetBoneNodeTransforms(v25, (char*)&a1->boneNodes, v24);
+        uint16_t numBones = *(uint16_t*)&self_->unk240;
+        if (numBones) {
+            char* pose = (char*)hkbCharacter_accessPoseLocal((char*)&self->characterInstance);
+            return SetBoneNodeTransforms(pose, (char*)&self->boneNodes, numBones);
         }
     }
     return result;

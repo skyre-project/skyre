@@ -46,7 +46,7 @@ extern "C" char DAT_14181aba0[];  // unit axis
 
 extern "C" void hkQuaternion_set(void* quatOut, void* rotation);  // 140aa4730
 extern "C" void hkRotation_set(void* rotationOut, void* quat);  // 140aa3f40
-extern "C" void hkQuaternion_ComputeRelativeRotationAngle(__m128* a1, __m128* a2, __m128* a3, float* a4);  // 140aa4d50
+extern "C" void hkQuaternion_ComputeRelativeRotationAngle(__m128* srcQuat, __m128* stepQuat, __m128* outQuat, float* outAngle);  // 140aa4d50
 extern "C" char* sub_140b65860(void* data, void* tmp);
 extern "C" void hkpRagdollConstraintData_setTargetRelativeOrientationOfBodies(void* data, void* rotation);  // 140b657a0
 

@@ -69,11 +69,11 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" UIMessageQueue* DAT_1421a05c0;
 extern "C" InterfaceStrings* DAT_1421a05c8;  // class: InterfaceStrings (src: COMMONLIB InterfaceStrings::Singleton; layout checked against the original constructor)
 extern "C" unsigned long long Actor_GetActorBase(char* a);  // 14069dcd0
-extern "C" long long ReleaseGFxValueArray(char* a1, long long a2);  // 140905220
+extern "C" long long ReleaseGFxValueArray(char* entries, long long count);  // 140905220
 extern "C" unsigned long long GFxValueArray_PushBack(char* a1, char* a2);  // 140905790
-extern "C" void MenuControls_RegisterHandler(char* a1, char* a2);  // 14095f4b0
+extern "C" void MenuControls_RegisterHandler(char* self, char* entry);  // 14095f4b0
 extern "C" void RaceSexMenu_RefreshHeadParts();  // 14096ab10
-extern "C" void** RaceSexMenu_AllowHeadTracking(char* a1);  // 14096b930
+extern "C" void** RaceSexMenu_AllowHeadTracking(char* self);  // 14096b930
 extern "C" void* sub_140971640(void);
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
 extern "C" void NiQuaternion_FromRotation(float* q, const float* m);  // 140ef9250
@@ -135,8 +135,8 @@ struct Provider_140967d40 {
 };
 
 }
-extern "C" long long AIProcess_SetHeadtrackTarget(void* self, void* obj, float* v3);  // 140723510
-extern "C" char* Actor_GetLookingAtLocation(void* a1, float* out3);  // 140692c20
+extern "C" long long AIProcess_SetHeadtrackTarget(void* self, void* obj, float* value);  // 140723510
+extern "C" char* Actor_GetLookingAtLocation(void* self, float* out3);  // 140692c20
 extern "C" __m128 sincosf_a8050(float x);  // 1415a8050
 extern "C" float* NiMatrix3_times(const float* A, float* out, const float* B);  // 1401d6580
 extern "C" char DAT_143258578[];

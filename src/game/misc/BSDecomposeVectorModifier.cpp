@@ -54,7 +54,7 @@ extern "C" char* hkStringPtr_ctor_a76c0(char* subobject /* src: GUESS (low) */);
 extern "C" char* hkStringPtr_ctor_a77c0(char* a);  // 140aa77c0
 extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long);
 extern "C" unsigned int DAT_14325a844;
-extern "C" void* BSDecomposeVectorModifier_ctor_b6470(void* rec, void* a1);  // 140bb6470
+extern "C" void* BSDecomposeVectorModifier_ctor_b6470(void* rec, void* mod);  // 140bb6470
 extern "C" void hkStringPtr_dtor(void* self, unsigned int a2, void* a3, void* a4);  // 140aa77d0
 extern "C" void hkbNode_dtor_d1a70(void* self);  // 140ad1a70
 extern "C" void crt_global_delete(void* block, unsigned int size);  // 141177a80

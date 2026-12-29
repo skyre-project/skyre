@@ -2,7 +2,7 @@
 // sub_140ab0190: forwards args to sub_140ab0540 and returns its first argument.
 #include "types/hkClassMemberAccessor.h"
 #include <windows.h>
-extern "C" void hkClassMemberAccessor_connect(void* a1, void* a2, void* a3, void* a4);  // 140ab0540
+extern "C" void hkClassMemberAccessor_connect(void* self, void* a2, void* a3, void* a4);  // 140ab0540
 struct Opaque_140ab0190_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_140ab0190_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_140ab0190_a4;  // src: SHAPE (opaque placeholder: the pointer is only passed on)

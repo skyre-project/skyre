@@ -27,14 +27,14 @@ extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserv
 extern "C" char* std_vector_BSString_Emplace_reallocate(Vec* v, char* where, const BSStr* val);  // 140117910
 extern "C" char DAT_141b58020[];
 
-extern "C" char sub_1401174c0(Vec* object /* src: GUESS (low) */, const BSStr* a2) {
+extern "C" char sub_1401174c0(Vec* object /* src: GUESS (low) */, const BSStr* val /* src: GUESS (medium) */) {
     Struct_1401174c0_self* self = (Struct_1401174c0_self*)object;
     Struct_1401174c0_v3* unk08 = (Struct_1401174c0_v3*)self->unk08;
     if (self->unk10 == (char*)unk08)
-        return (char)(size_t)std_vector_BSString_Emplace_reallocate(object, (char*)unk08, a2);
+        return (char)(size_t)std_vector_BSString_Emplace_reallocate(object, (char*)unk08, val);
     unk08->unk00 = 0;
     unk08->unk08 = 0;
-    char* string = *(char**)a2;
+    char* string = *(char**)val;
     char* chars = (char*)str_Empty_19;
     if (string)
         chars = string;

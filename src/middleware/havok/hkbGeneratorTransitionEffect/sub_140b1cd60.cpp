@@ -10,11 +10,11 @@
 // hkbGeneratorTransitionEffect in sub_140b1cd60: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
 extern "C" unsigned int DAT_14325a844;
-extern "C" void* hkbGeneratorTransitionEffect_ctor_1c7d0(void* obj, void* a1);  // 140b1c7d0
+extern "C" void* hkbGeneratorTransitionEffect_ctor_1c7d0(void* obj, void* gte);  // 140b1c7d0
 
-extern "C" void* sub_140b1cd60(hkbGeneratorTransitionEffect* a1) {
+extern "C" void* sub_140b1cd60(hkbGeneratorTransitionEffect* gte /* src: GUESS (medium) */) {
     hkMemoryRouter* value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkbGeneratorTransitionEffect* obj = (hkbGeneratorTransitionEffect*)(char*)value->heap->blockAlloc(0x90);
     obj->memSizeAndFlags = 0x90;
-    return hkbGeneratorTransitionEffect_ctor_1c7d0(obj, a1);
+    return hkbGeneratorTransitionEffect_ctor_1c7d0(obj, gte);
 }

@@ -419,7 +419,7 @@ namespace {
 typedef void (*CallbackFn)(char*, char*);
 typedef void (*Fn2)(void*, void*);
 }
-extern "C" __int64 sub_1403f37e0(char* a1, CallbackFn a2, bool a3);
+extern "C" __int64 sub_1403f37e0(char* a1, CallbackFn a2, bool clearTable);
 extern "C" void EmptyFunction_f47f0(char*, char*);  // 1403f47f0
 namespace {
 struct Struct_1403f2f20_cursor;

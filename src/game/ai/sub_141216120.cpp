@@ -37,7 +37,7 @@ struct Struct_141216120_base {
 static_assert(sizeof(Struct_141216120_base) == 0x18, "Struct_141216120_base layout");
 }
 
-extern "C" void BSTSmallArrayHeapAllocatorCore_Adopt(MovementPlannerAgentNavmeshBounds* a1, MovementPlannerAgentNavmeshBounds* a2, int a3, int a4, unsigned int a5);  // 140ce2970
+extern "C" void BSTSmallArrayHeapAllocatorCore_Adopt(MovementPlannerAgentNavmeshBounds* self, MovementPlannerAgentNavmeshBounds* src, int newCount, int elemSize, unsigned int inlineBytes);  // 140ce2970
 
 extern "C" long long sub_141216120(Struct_141216120_base* self, Struct_141216120_src* src /* src: GUESS (medium) */) {
     Struct_141216120_base* base = self;  // src: GUESS (medium) (alias of self, byte-addressed)

@@ -72,7 +72,7 @@ extern "C" char DAT_1420db9f8[];
 extern "C" char DAT_14210d248[];
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
-extern "C" short ProcessLists_GetCrimeIndex(void* g, int c, void* v7);  // 140782870
+extern "C" short ProcessLists_GetCrimeIndex(void* g, int c, void* crimeItem);  // 140782870
 extern "C" ProcessLists* DAT_14219e570;
 extern "C" void* ProcessLists_GetCrimeByIndex(void* p, int c, unsigned short w);  // 1407828c0
 namespace {

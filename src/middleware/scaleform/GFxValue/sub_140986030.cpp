@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_140986030_DAT_143230778) == 0x9C8, "Struct_140986030
 
 extern "C" void* DAT_143230778;
 
-extern "C" void PlayerCharacter_PlayerSkills_GetSkillData(void* mgr, unsigned int actorVal, int* a3, float* curVal, float* maxVal, void* a6);  // 14078dc10
+extern "C" void PlayerCharacter_PlayerSkills_GetSkillData(void* mgr, unsigned int actorVal, int* out, float* curVal, float* maxVal, void* factor);  // 14078dc10
 extern "C" unsigned char GFxValue_ObjectInterface_Invoke(void** self, char* slot2, long long extra, const char* name, char* recs, unsigned count, char resolve);  // 140cf6160
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
 

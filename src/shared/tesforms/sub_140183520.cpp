@@ -13,7 +13,7 @@ static_assert(sizeof(Struct_140183520_self) == 0x18, "Struct_140183520_self layo
 }
 
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
-extern "C" unsigned int BSTArray_PushBack_8fc50(void* a1, void* a2);  // 14018fc50
+extern "C" unsigned int BSTArray_PushBack_8fc50(void* array, void* value);  // 14018fc50
 
 namespace {
 struct TagScope {

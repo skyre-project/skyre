@@ -31,7 +31,7 @@ struct Opaque_1404e1860_child;
 extern "C" unsigned DAT_14219e55c;
 extern "C" char* DAT_1431df208;
 extern "C" float DAT_1420aa2f8;
-extern "C" unsigned int* CreateRefHandle(void* param_1, TESObjectREFR* param_2);  // 14017e640
+extern "C" unsigned int* CreateRefHandle(void* outHandle, TESObjectREFR* refr);  // 14017e640
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(void* handle, void* out);  // 14017ed00
 extern "C" bool TESObjectDOOR_TestFlagsBit1(void* a);  // 1402830d0
 extern "C" void Pathing_GetFormByNumericID(void* a, void* b);  // 1404db7d0

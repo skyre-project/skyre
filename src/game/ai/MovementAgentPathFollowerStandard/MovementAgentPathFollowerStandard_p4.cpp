@@ -96,25 +96,25 @@ struct Struct_1411d1ff0_target {
 static_assert(sizeof(Struct_1411d1ff0_target) == 0x18, "Struct_1411d1ff0_target layout");
 }
 extern "C" __declspec(thread) int boot_tls2a08;
-extern "C" bool BSPathingSolution_ComputeLocationFromParameter(void* self, float a2, float* out);  // 1411d8b00
+extern "C" bool BSPathingSolution_ComputeLocationFromParameter(void* self, float afCurrentSplineParameter, float* out);  // 1411d8b00
 extern "C" bool PathFollowerStateFollowPathToParameter_ComputeCurrentPathDirection_46250(char* a1, float* a2, float a3, float* a4, float* a5);  // 141246250
 extern "C" float NiPoint3_GetZAngleFromVector(float* v);  // 140edbdc0
 extern "C" __m128 sincosf_a8050(float x, float x2, float x3);  // 1415a8050
-extern "C" char MovementAgentPathFollowerStandard_GetCurrentGoalFaceTarget(MovementAgentPathFollowerStandard* a1, char* a2);  // 1411d1ff0
-extern "C" void BSPathingFaceTarget_ComputeTargetAngle(void* a1, const float* a2, const float* a3, float a4, float* a5);  // 141244480
+extern "C" char MovementAgentPathFollowerStandard_GetCurrentGoalFaceTarget(MovementAgentPathFollowerStandard* self, char* a2);  // 1411d1ff0
+extern "C" void BSPathingFaceTarget_ComputeTargetAngle(void* targetData, const float* origin, const float* a3, float a4, float* outAngles);  // 141244480
 extern "C" float IMovementState_DenormalizeSpeed(IMovementInterface* obj, float scale);  // 1411d6ac0
-extern "C" MovementAgentPathFollowerStandard* MovementAgentPathFollowerStandard_ctor_d25d0(void** a1);  // 1411d25d0
+extern "C" MovementAgentPathFollowerStandard* MovementAgentPathFollowerStandard_ctor_d25d0(void** self);  // 1411d25d0
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void sub_1417b60a0();
 extern "C" bool BSNavmeshMath_FindPointOnCircleAtGivenOffsetFromLine(float* pos, float* q, float* vec, float* pt, float dist, float* out);  // 1411fd0e0
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
-extern "C" char* PathIdleData_ctor(char* a1);  // 1411d26a0
-extern "C" volatile long** BSTSmartPointer_PathIdleData_assign(volatile long** a1, volatile long* a2);  // 1411d28e0
-extern "C" char* IdleResultMovementData_assign(char* a1, char* a2);  // 1411d2950
-extern "C" long long BSPathingSolution_FindClosestPointOnPath(void* a1, void* a2, float a3, void* a4, void* a5);  // 1411d9020
-extern "C" void MovementCorrection_SetupCorrectionTargetPosVelAndIdle(char* a1, void* a2, float* a3, float* a4, float* a5, float* a6);  // 141218a40
+extern "C" char* PathIdleData_ctor(char* self);  // 1411d26a0
+extern "C" volatile long** BSTSmartPointer_PathIdleData_assign(volatile long** slot, volatile long* newObj);  // 1411d28e0
+extern "C" char* IdleResultMovementData_assign(char* dst, char* src);  // 1411d2950
+extern "C" long long BSPathingSolution_FindClosestPointOnPath(void* self, void* a2, float a3, void* a4, void* a5);  // 1411d9020
+extern "C" void MovementCorrection_SetupCorrectionTargetPosVelAndIdle(char* a1, void* block, float* a3, float* a4, float* a5, float* a6);  // 141218a40
 extern "C" void BSFixedString_Release(char** str);  // 140eb1100
 extern "C" char DAT_143350a30[];
 extern "C" char DAT_14331c458[];
@@ -124,7 +124,7 @@ extern "C" int DAT_143350978;
 extern "C" char DAT_141abe460[];
 extern "C" char DAT_1420d3f00[];
 // Setting: float at +8
-extern "C" bool IMovementState_CanStrafe(long long* a1);  // 1411d69f0
+extern "C" bool IMovementState_CanStrafe(long long* self);  // 1411d69f0
 extern "C" long long MovementPlannerArbiter_CheckVelocityAgainstMovingSpheres(char* a1, float* a2, float* a3, char a4, float* a5);  // 1412250c0
 extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970

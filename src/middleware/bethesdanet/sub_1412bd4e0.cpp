@@ -20,11 +20,11 @@ struct Guard {
 };
 }
 
-extern "C" void* bnet_std_Functional_ctor_bb570(void* sret, void* p, void* a3, unsigned long long a4);  // 1412bb570
+extern "C" void* bnet_std_Functional_ctor_bb570(void* sret, void* p, void* buffer, unsigned long long room);  // 1412bb570
 
-extern "C" unsigned long long* sub_1412bd4e0(Struct_1412bd4e0_self* self, unsigned long long* out, void* a3, unsigned long long a4) {
+extern "C" unsigned long long* sub_1412bd4e0(Struct_1412bd4e0_self* self, unsigned long long* out, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     Guard g;
-    unsigned long long* v = (unsigned long long*)bnet_std_Functional_ctor_bb570(&g, &self->unk08, a3, a4);
+    unsigned long long* v = (unsigned long long*)bnet_std_Functional_ctor_bb570(&g, &self->unk08, buffer, room);
     out[0] = v[0];
     out[1] = v[1];
     v[0] = 0;

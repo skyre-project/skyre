@@ -175,16 +175,16 @@ struct Struct_140e6f580_v31 {
 };
 static_assert(sizeof(Struct_140e6f580_v31) == 0x40, "Struct_140e6f580_v31 layout");
 }
-extern "C" void* GHashSetBase_GFxFontResource_Set(unsigned long long* a1, unsigned long long a2, unsigned long long* a3);  // 140e6d1c0
-extern "C" void GFxFontResource_AddDisposeHandler(char* a1, long long a2);  // 140e192c0
-extern "C" long long GFxLogBase_GFxLog_LogWarning(long long a1, const char* a2, ...);  // 140d816c0
-extern "C" void GFxFontCacheManagerImpl_GlyphTable_Remove(unsigned long long* a1, unsigned long long* a2);  // 140e701d0
-extern "C" void* GListAllocBase_Free(void* a1, void** a2);  // 140e6f220
+extern "C" void* GHashSetBase_GFxFontResource_Set(unsigned long long* a1, unsigned long long heapAddr, unsigned long long* a3);  // 140e6d1c0
+extern "C" void GFxFontResource_AddDisposeHandler(char* self, long long a2);  // 140e192c0
+extern "C" long long GFxLogBase_GFxLog_LogWarning(long long self, const char* format, ...);  // 140d816c0
+extern "C" void GFxFontCacheManagerImpl_GlyphTable_Remove(unsigned long long* self, unsigned long long* glyph);  // 140e701d0
+extern "C" void* GListAllocBase_Free(void* self, void** element);  // 140e6f220
 extern "C" void GFxResource_AddRef_26370(char* a1);  // 140e26370
-extern "C" char* GFxShapeNoStyles_ctor(void* a1, unsigned a2);  // 140e24970
-extern "C" void GFxResource_Release_2b2b0(void* a1);  // 140e2b2b0
-extern "C" void GHashSetBase_GFxFontCacheManagerImpl_VectorGlyphKey_add(unsigned long long* a1, unsigned long long* a2, void* a3, unsigned long long a4);  // 140e6d690
-extern "C" void GFxFontCacheManagerImpl_copyAndTransformShape(GFxFontCacheManagerImpl* a1, char* a2, char* a3, void* a4, char a5, char a6, float a7, float a8, int a9);  // 140e70b50
+extern "C" char* GFxShapeNoStyles_ctor(void* self, unsigned a2);  // 140e24970
+extern "C" void GFxResource_Release_2b2b0(void* shape);  // 140e2b2b0
+extern "C" void GHashSetBase_GFxFontCacheManagerImpl_VectorGlyphKey_add(unsigned long long* self, unsigned long long* pmemAddr, void* key, unsigned long long hashValue);  // 140e6d690
+extern "C" void GFxFontCacheManagerImpl_copyAndTransformShape(GFxFontCacheManagerImpl* self, char* dst, char* source, void* bbox, char fauxBold, char fauxItalic, float offx, float offy, int outline);  // 140e70b50
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 namespace {
@@ -214,8 +214,9 @@ inline void ListPushFront(long long* head, long long* n) {
 }
 }  // namespace
 
-extern "C" GFxShapeBase* sub_140e6f580(GFxFontCacheManagerImpl* a1, GFxFontResource* a2, unsigned int a3, unsigned int a4, char a5, char a6, float a7,
-                                       float a8, int a9, Struct_140e6f580_a10* a10) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" GFxShapeBase* sub_140e6f580(GFxFontCacheManagerImpl* a1, GFxFontResource* a2, unsigned int a3, unsigned int a4, char fauxBold /* src: GUESS (medium) */, char fauxItalic /* src: GUESS (medium) */, float offx /* src: GUESS (medium) */,
+                                       float offy /* src: GUESS (medium) */, int outline /* src: GUESS (medium) */, Struct_140e6f580_a10* a10) {
     unsigned long long key2 = (unsigned long long)a2;
     // font set lookup
     bool found1 = false;
@@ -246,8 +247,8 @@ extern "C" GFxShapeBase* sub_140e6f580(GFxFontCacheManagerImpl* a1, GFxFontResou
     char* v21 = 0;
     if (!(font->unk1C & 0x20) || !((Fn20)((void**)font->unk00)[0x20 / 8])(font, a3, a4)) a4 = 0;
 
-    unsigned int v23 = (unsigned char)(a6 | (2 * a5));
-    unsigned long long hash = ((unsigned long long)a2 >> 6) ^ (unsigned char)a9 ^ (unsigned char)a4 ^ (unsigned char)v23 ^ (unsigned short)a3 ^ (unsigned long long)a2;
+    unsigned int v23 = (unsigned char)(fauxItalic | (2 * fauxBold));
+    unsigned long long hash = ((unsigned long long)a2 >> 6) ^ (unsigned char)outline ^ (unsigned char)a4 ^ (unsigned char)v23 ^ (unsigned short)a3 ^ (unsigned long long)a2;
     Struct_140e6f580_v27* v27 = 0;
     Struct_140e6f580_t2* t2 = (Struct_140e6f580_t2*)a1->VectorGlyphCache;
     if (t2) {
@@ -258,7 +259,7 @@ extern "C" GFxShapeBase* sub_140e6f580(GFxFontCacheManagerImpl* a1, GFxFontResou
             bool miss = false;
             while (((Struct_140e6f580_t2_b*)((char*)t2 + off))->unk18 != i || ((Struct_140e6f580_t2_b*)((char*)t2 + off))->unk20 != (unsigned long long)a2 ||
                    ((Struct_140e6f580_t2_b*)((char*)t2 + off))->unk28 != (unsigned short)a3 || ((Struct_140e6f580_t2_b*)((char*)t2 + off))->unk2A != (unsigned char)a4 ||
-                   ((Struct_140e6f580_t2_b*)((char*)t2 + off))->unk2B != (unsigned char)v23 || ((Struct_140e6f580_t2_b*)((char*)t2 + off))->unk2C != (unsigned char)a9) {
+                   ((Struct_140e6f580_t2_b*)((char*)t2 + off))->unk2B != (unsigned char)v23 || ((Struct_140e6f580_t2_b*)((char*)t2 + off))->unk2C != (unsigned char)outline) {
                 idx = ((Struct_140e6f580_t2_b*)((char*)t2 + off))->unk10;
                 if (idx == -1) {
                     miss = true;
@@ -279,8 +280,8 @@ extern "C" GFxShapeBase* sub_140e6f580(GFxFontCacheManagerImpl* a1, GFxFontResou
         return (GFxShapeBase*)(*(long long*)&((GFxFontCacheManagerImpl__VectorGlyphShape*)(*v28))->pShape);
     }
 
-    Struct_140e6f580_v31* v31 = (Struct_140e6f580_v31*)((Fn30)((void**)font->unk00)[0x30 / 8])(font, a3, a4);
-    if (v31) {
+    Struct_140e6f580_v31* shape = (Struct_140e6f580_v31*)((Fn30)((void**)font->unk00)[0x30 / 8])(font, a3, a4);
+    if (shape) {
         Struct_140e6f580_node* node;
         unsigned long long used = 0;
         if (a1->VectorGlyphCache) used = *(unsigned long long*)a1->VectorGlyphCache;
@@ -333,7 +334,7 @@ extern "C" GFxShapeBase* sub_140e6f580(GFxFontCacheManagerImpl* a1, GFxFontResou
             node->unk18 = a3;
             node->unk1A = a4;
             node->unk1B = v23;
-            node->unk1C = a9;
+            node->unk1C = outline;
 
             void* alloc = (void*)a1->pHeap;
             char* obj = ((char* (*)(void*, unsigned, unsigned long long))(*(void***)alloc)[0x50 / 8])(alloc, 0x70, 0);
@@ -341,14 +342,14 @@ extern "C" GFxShapeBase* sub_140e6f580(GFxFontCacheManagerImpl* a1, GFxFontResou
             if (node->unk20) GFxResource_Release_2b2b0(node->unk20);
             node->unk20 = v21;
 
-            alignas(16) unsigned char v49[16];
-            for (int q = 0; q < 16; ++q) v49[q] = 0;
-            if (v31->unk39)
-                ((void (*)(void*, void*))((void**)v31->unk00)[0x28 / 8])(v31, v49);
+            alignas(16) unsigned char bbox[16];
+            for (int q = 0; q < 16; ++q) bbox[q] = 0;
+            if (shape->unk39)
+                ((void (*)(void*, void*))((void**)shape->unk00)[0x28 / 8])(shape, bbox);
             else
-                ((void (*)(void*, unsigned, void*))((void**)font->unk00)[0x60 / 8])(font, a3, v49);
-            unsigned char a9b = a9;
-            GFxFontCacheManagerImpl_copyAndTransformShape(a1, node->unk20, (char*)v31, v49, a5, a6, a7, a8, a9);
+                ((void (*)(void*, unsigned, void*))((void**)font->unk00)[0x60 / 8])(font, a3, bbox);
+            unsigned char a9b = outline;
+            GFxFontCacheManagerImpl_copyAndTransformShape(a1, node->unk20, (char*)shape, bbox, fauxBold, fauxItalic, offx, offy, outline);
 
             Key k2;
             k2.a2 = (unsigned long long)a2;
@@ -357,11 +358,11 @@ extern "C" GFxShapeBase* sub_140e6f580(GFxFontCacheManagerImpl* a1, GFxFontResou
             k2.fl = v23;
             k2.a9 = a9b;
             Struct_140e6f580_payload* payload = (Struct_140e6f580_payload*)node->unk20;
-            payload->unk08 = *(unsigned long long*)v49;
-            payload->unk10 = ((Struct_140e6f580_v49*)v49)->unk08;
+            payload->unk08 = *(unsigned long long*)bbox;
+            payload->unk10 = ((Struct_140e6f580_v49*)bbox)->unk08;
             payload->unk38 |= 0x10;
             payload->unk38 |= 0x08;
-            payload->unk39 = v31->unk39;
+            payload->unk39 = shape->unk39;
             ListPushFront((long long*)&a1->VectorGlyphShapeList, (long long*)node);
             Pair pr;
             pr.key = &k2;
@@ -373,6 +374,6 @@ extern "C" GFxShapeBase* sub_140e6f580(GFxFontCacheManagerImpl* a1, GFxFontResou
             v21 = node->unk20;
         }
     }
-    if (v31) GFxResource_Release_2b2b0(v31);
+    if (shape) GFxResource_Release_2b2b0(shape);
     return (GFxShapeBase*)v21;
 }

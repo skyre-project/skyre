@@ -58,11 +58,11 @@ struct Struct_140a427a0_child2 {
 static_assert(sizeof(Struct_140a427a0_child2) == 0x138, "Struct_140a427a0_child2 layout");
 }
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
-extern "C" char* sub_1402754e0(char* a1);
-extern "C" bool sub_140275530(char* a1, float a2, char a3);
+extern "C" char* sub_1402754e0(char* self);
+extern "C" bool sub_140275530(char* self, float rate, char increase);
 extern "C" void TESObjectREFR_Enable(void** self);  // 1402f2840
 extern "C" void* BSScript_GetNoneVariable(void);  // 1409f1e30
-extern "C" unsigned GameScript_GetFadeStatus(int a1);  // 140a56c80
+extern "C" unsigned GameScript_GetFadeStatus(int key);  // 140a56c80
 extern "C" DWORD SkyrimScript_RemoveMatchingEntries(int a1);  // 140a5d9f0
 extern "C" void BSScript_Variable_Assign(unsigned long long* dst, unsigned long long* src);  // 141491b00
 extern "C" unsigned DAT_143275610;
@@ -70,7 +70,7 @@ extern "C" float DAT_141b5bdc4;
 extern "C" unsigned char DAT_1420d663c;
 extern "C" float DAT_141b5be28;
 extern "C" int BSStorage_PrepareStreamBuffer(struct Stream* s, unsigned long long n);  // 1402fec00
-extern "C" char GameScript_WriteFormIDToSave(void* a2, unsigned int n);  // 1409cf9b0
+extern "C" char GameScript_WriteFormIDToSave(void* self, unsigned int n);  // 1409cf9b0
 extern "C" unsigned char SkyrimScript_ReadFormIDFromSave(BSMemStorage* a, void* b);  // 1409cfa00
 extern "C" SkyrimVM* DAT_1421a36e0;
 extern "C" void SkyrimScript_DelayFunctor_dtor_b2650(void** a);  // 1409b2650

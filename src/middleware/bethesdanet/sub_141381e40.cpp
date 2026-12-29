@@ -43,7 +43,7 @@ static_assert(sizeof(Struct_141381e40_a1) == 0x23030, "Struct_141381e40_a1 layou
 
 extern "C" void FixedString_Append_8baf0(char* self, const void* src, unsigned long long n);  // 14128baf0
 extern "C" long long UnescapeJsonUnicode_Append_49ca0(const char* src, long long len, char* buf);  // 141349ca0
-extern "C" int crt_memcpy_s_82120(void* a1, size_t a2, const void* a3, size_t a4);  // 141382120
+extern "C" int crt_memcpy_s_82120(void* to, size_t room, const void* from, size_t size);  // 141382120
 extern "C" long long* bnet_HttpResponse_GetErrorMessage(char* self, long long* out);  // 1413e07b0
 
 namespace {

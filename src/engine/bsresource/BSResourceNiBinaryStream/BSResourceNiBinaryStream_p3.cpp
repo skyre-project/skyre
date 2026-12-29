@@ -30,7 +30,7 @@ static_assert(sizeof(Struct_140f018a0_unk00) == 0x40, "Struct_140f018a0_unk00 la
 // Opaque_140f01a70_fallback: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140f01a70_fallback;
 extern "C" unsigned int BufferedStream_Read(void*, void*, unsigned long long, unsigned long long, void*);  // 140f01f10
-extern "C" unsigned int BSBufferedStream_Write(void* obj, void* a2, unsigned long long a3, unsigned long long, void* out);  // 140f02100
+extern "C" unsigned int BSBufferedStream_Write(void* obj, void* buf, unsigned long long reqSize, unsigned long long, void* out);  // 140f02100
 extern "C" unsigned BSResourceNiBinaryStream_Read_01830(BSResourceNiBinaryStream* stream /* src: GUESS (low) */, char* buf /* src: GUESS (low) */, unsigned size /* src: GUESS (low) */);  // 140f01830
 extern "C" void SwapEndianFieldRecords(void* buf, unsigned int total_size, void* field_sizes, unsigned int field_count);  // 140eae2e0
 typedef unsigned long long u64;
@@ -43,7 +43,7 @@ extern "C" void MemoryManager_Free_21210(void* p);  // 140121210
 struct MemoryManager;
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" unsigned BSResourceNiBinaryStream_Read_018a0(BSResourceNiBinaryStream* a1, const void* a2, unsigned a3);  // 140f018a0
+extern "C" unsigned BSResourceNiBinaryStream_Read_018a0(BSResourceNiBinaryStream* self, const void* a2, unsigned a3);  // 140f018a0
 
 // sub_140f01720  name: BSResourceNiBinaryStream::GetLine  // src: LE_MAP (?GetLine@BSResourceNiBinaryStream@@QAEIPADIH@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_140f01720: bounded read loop over object reader (direct or vtable), copies bytes until terminator/zero-read/count limit

@@ -20,9 +20,9 @@ struct PairGuard {
 };
 }
 // move-out of a 16-byte pair from sub_1412bb4b0 result; deleter guard
-extern "C" void** sub_1412bd480(Struct_1412bd480_a1* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, void** a3, unsigned long long a4) {
+extern "C" void** sub_1412bd480(Struct_1412bd480_a1* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, void** buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     PairGuard g;
-    void** v = (void**)bnet_std_Functional_ctor_bb4b0(&g, &self->unk08, a3, a4);
+    void** v = (void**)bnet_std_Functional_ctor_bb4b0(&g, &self->unk08, buffer, room);
     out[0] = v[0];
     out[1] = v[1];
     v[0] = 0;

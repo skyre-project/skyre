@@ -14,7 +14,7 @@ static_assert(sizeof(Struct_140d6d290_a1) == 0x80, "Struct_140d6d290_a1 layout")
 }
 
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
-extern "C" void GArrayData_Resize_6d620(long long* a1, unsigned long long a2);  // 140d6d620
+extern "C" void GArrayData_Resize_6d620(long long* self, unsigned long long newSize);  // 140d6d620
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" void sub_140d6d290(Struct_140d6d290_a1* a1, int a2, int a3) {

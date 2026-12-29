@@ -161,7 +161,7 @@ extern "C" char vtbl_1417e1408[];  // BSTArrayBase::IAllocatorFunctor
 
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
 extern "C" int Actor_GetProcessLevel_af250(char* self);  // 1406af250
-extern "C" void IMovementState_GetDirectionAngles(char* a1, float* a2);  // 1411d6040
+extern "C" void IMovementState_GetDirectionAngles(char* self, float* outAngles);  // 1411d6040
 extern "C" void MovementUtils_ComputeDirectionFromEulerAngles(float* euler, float* outForward);  // 14120e310
 extern "C" unsigned int sub_1404f7680(char* builder, float* center);
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
@@ -176,15 +176,15 @@ extern "C" void* BSPathingLocation_ctor_b6810(void* out, void* pos, void* space)
 extern "C" void BSPathingLocation_ctor_b6600(void* dst, void* src);  // 1411b6600
 extern "C" void* BSPathingLocation_assign(void* dst, void* src);  // 1411b6ae0
 extern "C" void BSPathingLocation_dtor_b6ab0(void* self);  // 1411b6ab0
-extern "C" Struct_1411b6600* BSVirtualPathingNode_ctor_03710(void* a1, void* a2);  // 141203710
-extern "C" Struct_1411b6600* BSPathBuilder_ctor_03cd0(void* a1, void* a2, unsigned int* a3);  // 141203cd0
+extern "C" Struct_1411b6600* BSVirtualPathingNode_ctor_03710(void* self, void* a2);  // 141203710
+extern "C" Struct_1411b6600* BSPathBuilder_ctor_03cd0(void* self, void* arLocation, unsigned int* arTangent);  // 141203cd0
 extern "C" float MovementUtils_ComputeHeadingOffsetBetweenVectors(float* a, void* b);  // 14120e4f0
 extern "C" float MovementUtils_ComputeHeadingFromVector(float* v);  // 14120e4a0
 extern "C" float MovementUtils_ComputePitchFromVector(float* v);  // 14120e4c0
 extern "C" void PathBuilderFlight_AppendWaypoint(char* a, char* b);  // 1404f3a10
 #include <stdint.h>
 #include "global_names.h"  // global names
-extern "C" void BSTArray_Add_f9830(Struct_140502030* a1, void* a2, float* a3);  // 1404f9830
+extern "C" void BSTArray_Add_f9830(Struct_140502030* self, void* a2, float* vec3);  // 1404f9830
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void PathBuilderFlight_GetFlightPositions(char** builder, void* outPts, float radius, float* rot);  // 140500470
 extern "C" void PathBuilderFlight_PadSolution(char** builder, char** path, float radius);  // 140502030

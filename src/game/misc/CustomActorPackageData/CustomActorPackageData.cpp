@@ -81,7 +81,7 @@ struct Guard {
     ~Guard() { BSFixedString_Release((clib::BSFixedString*)this); }
 };
 }
-extern "C" unsigned long long TESCustomPackageData_GetProcedureTree(long long param_1);  // 14049f280
+extern "C" unsigned long long TESCustomPackageData_GetProcedureTree(long long node);  // 14049f280
 extern "C" void SaveGameWarning(void* a, ...);  // 140614100
 extern "C" char TESCustomPackageData_BuildKeepAnEyeOnProcedureTree(long long a);  // 14049f360
 extern "C" void TESCustomPackageData_BuildWarnToLeaveProcedureTree(long long a);  // 14049f570

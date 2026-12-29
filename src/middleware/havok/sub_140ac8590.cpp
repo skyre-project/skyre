@@ -230,13 +230,13 @@ struct Struct_140ac8590_tls2 {
 static_assert(sizeof(Struct_140ac8590_tls2) == 0x28, "Struct_140ac8590_tls2 layout");
 }
 
-extern "C" void hkbRagdollDriver_addRagdollToWorld(char* a1, long long a2, long long a3, float a4);  // 140aca320
+extern "C" void hkbRagdollDriver_addRagdollToWorld(char* self, long long a2, long long a3, float a4);  // 140aca320
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(void* self, int n);  // 140aa31a0
 extern "C" void hkArrayUtil_reserve(void* alloc, void* arr, int count, int elemSize);  // 140aa36f0
 extern "C" void hkString_memCpy(void* a, void* b, unsigned c);  // 140aa5f70
-extern "C" void hkMemoryAllocator_SizedHeaderFree(void* a1, void* a2);  // 140aa3a70
+extern "C" void hkMemoryAllocator_SizedHeaderFree(void* self, void* text);  // 140aa3a70
 extern "C" unsigned long long hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(const void* table, unsigned long long key, unsigned long long defaultVal);  // 140aa6960
-extern "C" long long hkpRigidBody_setMotionType(char* a1, int a2, int a3, int a4);  // 140b4d3f0
+extern "C" long long hkpRigidBody_setMotionType(char* entity, int newMotionType, int a3, int a4);  // 140b4d3f0
 extern "C" void* hkpWorld_addConstraint(void* self, char* item);  // 140b55940
 extern "C" char* hkpConstraintInstance_isEnabled(hkpConstraintInstance* p1, void* p2);  // 140b642c0
 extern "C" long long hkpConstraintInstance_setEnabled(void* self, bool flag);  // 140b64290

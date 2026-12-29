@@ -76,9 +76,9 @@ struct Struct_1405ef2f0_node {
 static_assert(sizeof(Struct_1405ef2f0_node) == 0x10, "Struct_1405ef2f0_node layout");
 }
 
-extern "C" long long sub_140163c40(void* param_1, void* param_2);
+extern "C" long long sub_140163c40(void* self, void* param_2);
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
-extern "C" void TESTopic_GetMatchingInfo_ef390(void* a1, void* a2, void* a3, void* a4);  // 1403ef390
+extern "C" void TESTopic_GetMatchingInfo_ef390(void* self, void* allowMask, void* viewer, void* speaker);  // 1403ef390
 #include <stdint.h>
 #include "global_names.h"  // global names
 extern "C" char* MenuTopic_DeletingDtor(char* self, unsigned flags);  // 1405f2420

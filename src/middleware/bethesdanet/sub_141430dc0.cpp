@@ -19,7 +19,7 @@ extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
 extern "C" bool bnet_Logger_GoesToReport(unsigned int a, unsigned int b);  // 14128c1a0
 extern "C" void bnet_Logger_Log_bnet_BdkMemoryLogT(void* a, const char* fmt, ...);  // 1412586a0
 extern "C" void bnet_ReportLog_bdk_memory(void* a, const char* fmt, ...);  // 1412586e0
-extern "C" void* bnet_DeleteObject_a41f0(void* a1);  // 1413a41f0
+extern "C" void* bnet_DeleteObject_a41f0(void* request);  // 1413a41f0
 
 namespace {
 struct TmpStr {
@@ -32,7 +32,7 @@ struct TmpStr {
 };
 }
 
-extern "C" void* sub_141430dc0(void** a1, void* a2, int* formatPtr /* src: GUESS (medium) */, const wchar_t* a4) {
+extern "C" void* sub_141430dc0(void** a1, void* a2, int* formatPtr /* src: GUESS (medium) */, const wchar_t* callback /* src: GUESS (medium) */) {
     void* memory = ((void* (*)(unsigned int))g_bnet_ModDetails_dtor_pItem)(0x23040);
     const char* formatName = bnet_Legal_GetFormatName(*formatPtr);
     void* listDocumentsRequest;
@@ -56,7 +56,7 @@ extern "C" void* sub_141430dc0(void** a1, void* a2, int* formatPtr /* src: GUESS
                                           "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.",
                                           "Appending FixedString with nullptr");
         }
-        listDocumentsRequest = bnet_Legal_ListDocumentsRequest_ctor_242a0(memory, a2, t.v, a4);
+        listDocumentsRequest = bnet_Legal_ListDocumentsRequest_ctor_242a0(memory, a2, t.v, callback);
     }
     *a1 = listDocumentsRequest;
     a1[1] = (void*)bnet_DeleteObject_a41f0;

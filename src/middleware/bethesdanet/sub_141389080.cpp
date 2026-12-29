@@ -5,9 +5,9 @@
 #include "global_names.h"  // global names
 
 extern "C" void* (*DAT_143356368)(unsigned int);
-extern "C" long long bnet_SessionResumeTokenRequest_ctor(void* self, void* pair, long long a2);  // 141414380
+extern "C" long long bnet_SessionResumeTokenRequest_ctor(void* self, void* pair, long long arguments);  // 141414380
 
-extern "C" long long sub_141389080(long long* a1, long long a2) {
+extern "C" long long sub_141389080(long long* a1, long long arguments /* src: GUESS (medium) */) {
     struct Pair {
         long long a;
         long long b;
@@ -22,5 +22,5 @@ extern "C" long long sub_141389080(long long* a1, long long a2) {
     long long p0 = *a1;
     v.b = r8;
     v.a = p0;
-    return bnet_SessionResumeTokenRequest_ctor(obj, &v, a2);
+    return bnet_SessionResumeTokenRequest_ctor(obj, &v, arguments);
 }

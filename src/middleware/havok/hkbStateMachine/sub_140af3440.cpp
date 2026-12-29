@@ -129,7 +129,7 @@ extern "C" char DAT_1420bce08[];
 
 extern "C" unsigned long long hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(void* table, unsigned long long key, unsigned long long defaultVal);  // 140aa6960
 extern "C" unsigned short hkbBehaviorGraph_getUniqueIdForTransitionEffect(char* self);  // 140acead0
-extern "C" unsigned long long hkMapBase_insert_a6a60(void* m, void* p2, unsigned long long key, unsigned long long val);  // 140aa6a60
+extern "C" unsigned long long hkMapBase_insert_a6a60(void* m, void* alloc, unsigned long long key, unsigned long long val);  // 140aa6a60
 extern "C" unsigned long long hkbStateMachine_getStateIndex(hkbStateMachine* self, int a2);  // 140af4a30
 
 struct Opaque_140af3440_map;  // src: SHAPE (opaque placeholder: the pointer is only passed on)

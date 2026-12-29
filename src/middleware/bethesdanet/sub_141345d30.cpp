@@ -15,11 +15,11 @@ static_assert(sizeof(Struct_141345d30_p) == 0x40, "Struct_141345d30_p layout");
 
 extern "C" void* bnet_CriticalSection_ctor(void* cs);  // 1412ed460
 
-extern "C" void* sub_141345d30(void* a1) {
-    bnet_CriticalSection_ctor(a1);
-    Struct_141345d30_p* p = (Struct_141345d30_p*)a1;
+extern "C" void* sub_141345d30(void* queue /* src: GUESS (low) */) {
+    bnet_CriticalSection_ctor(queue);
+    Struct_141345d30_p* p = (Struct_141345d30_p*)queue;
     p->unk28 = 0;
     p->unk30 = 0;
     p->unk38 = 0;
-    return a1;
+    return queue;
 }

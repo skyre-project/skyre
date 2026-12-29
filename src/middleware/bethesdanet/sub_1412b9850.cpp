@@ -36,8 +36,8 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned lo
 extern "C" char BSPlatform_BSBethesdaPlatform_IsAvailable(char* self);  // 141252f90
 extern "C" void bnet_Logger_Log_bnet_BdkMemoryLogT(void* a, const char* fmt, ...);  // 1412586a0
 extern "C" void bnet_ReportLog_bdk_memory(void* a, const char* fmt, ...);  // 1412586e0
-extern "C" void FixedString_Append_71380(unsigned long long* a1, const char* src, unsigned long long n);  // 141271380
-extern "C" unsigned long long std_vector_Emplace_reallocate_80b30(unsigned long long* a1, unsigned long long a2, unsigned long long* a3);  // 141280b30
+extern "C" void FixedString_Append_71380(unsigned long long* self, const char* src, unsigned long long n);  // 141271380
+extern "C" unsigned long long std_vector_Emplace_reallocate_80b30(unsigned long long* self, unsigned long long place, unsigned long long* item);  // 141280b30
 extern "C" void std_shared_ptr_dtor_84e80(void** self);  // 141284e80
 extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
@@ -45,15 +45,15 @@ extern "C" void BSPlatform_BSAsyncRequestMap_SetRequestName(void* a, const char*
 extern "C" void** BSAsyncRequestBase_ctor(void** self);  // 1412b1fc0
 extern "C" unsigned char BSPlatform_BSAsyncRequestMap_Add(long long a, unsigned long long b);  // 1412b2ab0
 extern "C" void sub_1412b71c0();
-extern "C" void* std_Destroy_range_bb990(void** a1, void** a2);  // 1412bb990
-extern "C" __int64 std_vector_0x88_Emplace_reallocate_bba10(__int64* a1, __int64 a2, __int64 a3);  // 1412bba10
+extern "C" void* std_Destroy_range_bb990(void** first, void** last);  // 1412bb990
+extern "C" __int64 std_vector_0x88_Emplace_reallocate_bba10(__int64* a1, __int64 a2, __int64 source);  // 1412bba10
 extern "C" void DestroyObject_bd540(void*** a);  // 1412bd540
 
-extern "C" bool bnet_Logger_GoesToReport(int a1, unsigned int a2);  // 14128c1a0
-extern "C" bool bnet_Logger_IsMuted(unsigned int a1, int a2);  // 14128c360
+extern "C" bool bnet_Logger_GoesToReport(int level, unsigned int a2);  // 14128c1a0
+extern "C" bool bnet_Logger_IsMuted(unsigned int a1, int level);  // 14128c360
 extern "C" unsigned long long bnet_StringLength(const char* s);  // 14128eb90
-extern "C" void std_allocator_construct(void* a1, unsigned long long a2, void* a3);  // 1412bbc60
-extern "C" void bnet_UGC_SendContentUsed(void* a1, unsigned long long a2, void* a3, void* a4);  // 141329fa0
+extern "C" void std_allocator_construct(void* a1, unsigned long long dest, void* source);  // 1412bbc60
+extern "C" void bnet_UGC_SendContentUsed(void* a1, unsigned long long key, void* a3, void* a4);  // 141329fa0
 
 extern "C" char vtbl_141ad47d8[];
 extern "C" char vtbl_141ad4928[];

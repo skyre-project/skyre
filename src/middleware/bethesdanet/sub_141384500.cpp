@@ -28,11 +28,11 @@ static_assert(sizeof(Struct_141384500_a2) == 0x448, "Struct_141384500_a2 layout"
 }
 extern "C" void bnet_FixedString_assign_84270(void* dst, void* src);  // 141384270
 
-extern "C" void* sub_141384500(Struct_141384500_a1* a1, Struct_141384500_a2* a2) {
-    bnet_FixedString_assign_84270(a1, a2);
-    bnet_FixedString_assign_84270(&a1->unk220, &a2->unk220);
-    a1->unk440 = a2->unk440;
-    a1->unk442 = a2->unk442;
-    a1->unk444 = a2->unk444;
+extern "C" void* sub_141384500(Struct_141384500_a1* a1, Struct_141384500_a2* other /* src: GUESS (medium) */) {
+    bnet_FixedString_assign_84270(a1, other);
+    bnet_FixedString_assign_84270(&a1->unk220, &other->unk220);
+    a1->unk440 = other->unk440;
+    a1->unk442 = other->unk442;
+    a1->unk444 = other->unk444;
     return a1;
 }

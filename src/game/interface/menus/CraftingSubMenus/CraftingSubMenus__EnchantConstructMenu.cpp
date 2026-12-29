@@ -157,14 +157,14 @@ extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, in
 extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
 extern "C" void crt_global_delete(void* block, unsigned int size);  // 141177a80
 extern "C" void** GString_ctor_fc860(void** out, const char* str);  // 140cfc860
-extern "C" void CraftingSubMenus_EnchantConstructMenu_SetSelectedItem(char* a1);  // 140926950
-extern "C" __int64 CraftingSubMenus_EnchantConstructMenu_SetSelectedCategory(__int64 a1);  // 140926720
-extern "C" void CraftingSubMenus_OnItemSelectCallback(void* a1);  // 14091f6c0
-extern "C" void sub_140926c80(void* a1);
-extern "C" void CraftingSubMenus_EnchantConstructMenu_CanFadeItemInfo(Struct_14117a8a0* a1);  // 14091ef00
-extern "C" void CraftingSubMenus_EnchantConstructMenu_EndItemRename(void* a1);  // 1409221c0
-extern "C" long long CraftingSubMenus_EnchantConstructMenu_SliderClose(char* a1);  // 140926d40
-extern "C" long long CraftingSubMenus_EnchantConstructMenu_CalculateCharge(char* a1);  // 14091ec10
+extern "C" void CraftingSubMenus_EnchantConstructMenu_SetSelectedItem(char* self);  // 140926950
+extern "C" __int64 CraftingSubMenus_EnchantConstructMenu_SetSelectedCategory(__int64 self);  // 140926720
+extern "C" void CraftingSubMenus_OnItemSelectCallback(void* params);  // 14091f6c0
+extern "C" void sub_140926c80(void* params);
+extern "C" void CraftingSubMenus_EnchantConstructMenu_CanFadeItemInfo(Struct_14117a8a0* self);  // 14091ef00
+extern "C" void CraftingSubMenus_EnchantConstructMenu_EndItemRename(void* self);  // 1409221c0
+extern "C" long long CraftingSubMenus_EnchantConstructMenu_SliderClose(char* self);  // 140926d40
+extern "C" long long CraftingSubMenus_EnchantConstructMenu_CalculateCharge(char* self);  // 14091ec10
 extern "C" void SendUIMessage_On_16ac0();  // 140916ac0
 extern "C" void SendUIMessage_On_16af0();  // 140916af0
 extern "C" void MenuConfirm_SetTrue();  // 140905d10
@@ -213,7 +213,7 @@ extern "C" void** MessageBoxData_ctor_821b0(void** self) noexcept;  // 1405821b0
 extern "C" void* TESAudio_GetNoActivationSound(void);  // 1405e9ae0
 extern "C" void** BSTSmartPointer_IMessageBoxCallback_assign(void** self, void* other);  // 14091c770
 extern "C" void InventoryMenu_BeginItemRename(char* self);  // 140924f20
-extern "C" unsigned char MessageBoxMenu_QueueMessage(long long param_1);  // 140962a90
+extern "C" unsigned char MessageBoxMenu_QueueMessage(long long self);  // 140962a90
 extern "C" void SendHUDMessage_ShowHUDMessage(const char* text, void* ctx, bool dedupe);  // 140991a30
 extern "C" void UIUtils_PlayMenuSound_92170(char* p1);  // 140992170
 extern "C" long RefCountImpl_AddRef(char* self);  // 140cf31e0
@@ -288,7 +288,7 @@ struct SlotTag {
 extern "C" BSExtraData* BaseExtraList_AddExtraData(char* self, char* node);  // 140156dc0
 extern "C" BaseExtraList* ExtraDataList_ctor(char* self);  // 140157420
 extern "C" ExtraTextDisplayData* ExtraDataList_GetTextData(void* self);  // 140162e90
-extern "C" void ItemChange_AddExtraDataHead(char* p1, void** p2, bool p3);  // 140228290
+extern "C" void ItemChange_AddExtraDataHead(char* self, void** newNode, bool mergeExisting);  // 140228290
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void BSReadWriteLock_LockForWrite(volatile unsigned long* lock);  // 140ce32d0
 extern "C" void BSReadWriteLock_UnlockForWrite(char* lock);  // 140ce3520
@@ -384,17 +384,17 @@ struct Struct_140920860_gameDefaults {
 };
 static_assert(sizeof(Struct_140920860_gameDefaults) == 0xCA0, "Struct_140920860_gameDefaults layout");
 }
-extern "C" void* ExtraDataList_SetSoul(char* a1, unsigned int a2);  // 140160a60
+extern "C" void* ExtraDataList_SetSoul(char* self, unsigned int value);  // 140160a60
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
 extern "C" TESForm* BGSDefaultObjectManager_func();  // 1401c8530
 extern "C" void* TESObjectREFR_GetInventoryChanges(char* a);  // 14022b2c0
 extern "C" void* BGSStoryEventManager_func();  // 14036dc90
-extern "C" void* BGSCraftItemEvent_ctor(void* a1, TESObjectREFR* a2, long long a3, long long a4);  // 140530710
-extern "C" __int64 BGSCreatedObjectManager_AddWeaponEnchantment(__int64 a1, __int64 a2);  // 14063f130
-extern "C" __int64 BGSCreatedObjectManager_AddArmorEnchantment(char* a1, __int64 a2);  // 14063f1d0
-extern "C" unsigned* AIProcess_GetOccupiedFurniture(void* a1, unsigned* a2);  // 140725300
-extern "C" void CraftingSubMenus_EnchantConstructMenu_RebuildList(char* a1, bool a2);  // 1409212b0
-extern "C" int BSTEventSource_ItemCrafted_Event_Notify(BSTEventSource* a1, void* a2);  // 1409242d0
+extern "C" void* BGSCraftItemEvent_ctor(void* self, TESObjectREFR* ref, long long a3, long long a4);  // 140530710
+extern "C" __int64 BGSCreatedObjectManager_AddWeaponEnchantment(__int64 self, __int64 a2);  // 14063f130
+extern "C" __int64 BGSCreatedObjectManager_AddArmorEnchantment(char* self, __int64 arEffectDataA);  // 14063f1d0
+extern "C" unsigned* AIProcess_GetOccupiedFurniture(void* self, unsigned* out);  // 140725300
+extern "C" void CraftingSubMenus_EnchantConstructMenu_RebuildList(char* self, bool a2);  // 1409212b0
+extern "C" int BSTEventSource_ItemCrafted_Event_Notify(BSTEventSource* self, void* a2);  // 1409242d0
 extern "C" char* ItemCrafted_GetEventSource();  // 140924920
 extern "C" void HUDMenu_ShowPlayerItemMessage(TESBoundObject* item, unsigned n, bool added, bool notify, const char* name);  // 140935d60
 extern "C" void UIUtils_PlayMenuSound_920a0(void* arg);  // 1409920a0

@@ -4,7 +4,7 @@
 extern "C" long long bnet_StringLength(long long);  // 14128eb90
 extern "C" long long FixedStringW_Assign_Utf8_d6de0(long long, long long, unsigned long long);  // 1413d6de0
 
-extern "C" long long sub_1413d6da0(long long a1, long long a2) {
-    unsigned long long stringLength = (unsigned long long)bnet_StringLength(a2);
-    return FixedStringW_Assign_Utf8_d6de0(a1, a2, stringLength + 1);
+extern "C" long long sub_1413d6da0(long long a1, long long str /* src: GUESS (medium) */) {
+    unsigned long long stringLength = (unsigned long long)bnet_StringLength(str);
+    return FixedStringW_Assign_Utf8_d6de0(a1, str, stringLength + 1);
 }

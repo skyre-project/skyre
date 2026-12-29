@@ -33,12 +33,12 @@ extern "C" void* bnet_SessionRequest_ctor_81470(void* mem, long long a2, long lo
 extern "C" void bnet_DeleteObject_ede90(void* p);  // 1412ede90
 extern "C" void* DAT_143356368;
 
-extern "C" void* sub_1412f6510(char* a1, long long a2, long long a3, long long a4, char* a5) {
+extern "C" void* sub_1412f6510(char* a1, long long event /* src: GUESS (medium) */, long long text /* src: GUESS (medium) */, long long severity /* src: GUESS (low) */, char* callback /* src: GUESS (medium) */) {
     Guard g;
     Pair o;
-    void* copy = (*(void* (**)(void*, void*))(*(char**)a5 + 0x18))(a5, &g.v);
+    void* copy = (*(void* (**)(void*, void*))(*(char**)callback + 0x18))(callback, &g.v);
     void* mem = ((void* (*)(unsigned))g_bnet_ModDetails_dtor_pItem)(0x23040);
-    o.p = bnet_SessionRequest_ctor_81470(mem, a2, a3, a4, copy);
+    o.p = bnet_SessionRequest_ctor_81470(mem, event, text, severity, copy);
     o.d = (void (*)(void*))bnet_DeleteObject_ede90;
     Struct_1412f6510_t* t = (Struct_1412f6510_t*)bnet_GetGlobalContext();
     bnet_Network_StartRequest(t->unk1A70, a1, &o);

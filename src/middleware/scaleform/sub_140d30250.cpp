@@ -21,8 +21,8 @@ struct Struct_140d30250_a2 {
 };
 static_assert(sizeof(Struct_140d30250_a2) == 0x10, "Struct_140d30250_a2 layout");
 }
-extern "C" void* GASValue_ctor_0b700(char* p1, char* p2);  // 140d0b700
-extern "C" void GArrayDataBase_GASValue_Resize_36f90(Struct_140d36de0* p1, void* p2, unsigned long long n);  // 140d36f90
+extern "C" void* GASValue_ctor_0b700(char* dst, char* src);  // 140d0b700
+extern "C" void GArrayDataBase_GASValue_Resize_36f90(Struct_140d36de0* self, void* pheapAddr, unsigned long long n);  // 140d36f90
 
 extern "C" __int64* sub_140d30250(Struct_140d36de0* self /* src: GUESS (medium) */, Struct_140d30250_a2* object /* src: GUESS (low) */) {
     self->unk00 = 0;

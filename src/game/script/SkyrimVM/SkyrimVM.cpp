@@ -1118,13 +1118,13 @@ static_assert(sizeof(Struct_1409e3d70_created) == 0x20, "Struct_1409e3d70_create
 }
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
 extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
-extern "C" void sub_1409b2a80(void* a1);
+extern "C" void sub_1409b2a80(void* self);
 extern "C" __int64 LoadScriptArchiveOrder(__int64 a1);  // 1409ce6d0
 extern "C" void* SkyrimScript_Store_delete(void* self, unsigned flags);  // 1409cf0a0
-extern "C" void SkyrimVM_RegisterForAllGameEvents(long long a1);  // 1409e27f0
-extern "C" char* BSTArray_SkyrimVM_WaitCall_BSTArrayHeapAllocator_ctor(char* a1, unsigned a2);  // 1409ebf60
-extern "C" char* sub_1409ebfe0(char* a1, unsigned a2);
-extern "C" void sub_1409f3890(char* a1, long long a2);
+extern "C" void SkyrimVM_RegisterForAllGameEvents(long long self);  // 1409e27f0
+extern "C" char* BSTArray_SkyrimVM_WaitCall_BSTArrayHeapAllocator_ctor(char* self, unsigned count);  // 1409ebf60
+extern "C" char* sub_1409ebfe0(char* self, unsigned count);
+extern "C" void sub_1409f3890(char* self, long long target);
 extern "C" long long SkyrimScript_BindSkyrimToScript(void* a1);  // 140a325a0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void MemoryManager_OneTimeInit(MemoryManager* self, volatile int* once);  // 140cde810
@@ -1292,28 +1292,28 @@ extern "C" char DAT_1419914e0[];
 extern "C" char vtbl_1419914d0[];
 extern "C" char vtbl_141990d88[];
 extern "C" char vtbl_141990e48[];
-extern "C" void BSTHashMap_Clear_4fa20(char* a1);  // 14014fa20
-extern "C" void BSTHashMap_unsigned_int64_bool_dtor(void* a1);  // 1409bb380
-extern "C" void SkyrimScript_Logger_dtor(void* a1);  // 1409bbc30
+extern "C" void BSTHashMap_Clear_4fa20(char* table);  // 14014fa20
+extern "C" void BSTHashMap_unsigned_int64_bool_dtor(void* self);  // 1409bb380
+extern "C" void SkyrimScript_Logger_dtor(void* self);  // 1409bbc30
 extern "C" void SkyrimScript_Profiler_dtor_c3200(void** a);  // 1409c3200
-extern "C" void SkyrimScript_Profiler_Clear_c3260(char* a1);  // 1409c3260
+extern "C" void SkyrimScript_Profiler_Clear_c3260(char* self);  // 1409c3260
 extern "C" void SkyrimScript_SavePatcher_dtor(void** a);  // 1409ccc30
-extern "C" void RegisterScriptEventSinks(void* a1);  // 1409e2e30
-extern "C" __int64 sub_1409eb710(char* self, __int64 (*a2)(__int64, __int64), bool a3);
-extern "C" void BSTArray_SkyrimVM_WaitCall_BSTArrayHeapAllocator_dtor(void** a1);  // 1409ec1f0
-extern "C" void ReleaseRefCountedArray_ec2a0(volatile long*** a1);  // 1409ec2a0
-extern "C" void ReleaseRefCountedArrayEntries_ec340(void** a1);  // 1409ec340
-extern "C" void** BSTCommonLLMessageQueue_dtor(volatile long* a1);  // 1409ec440
-extern "C" void sub_1409ec7b0(char* a1);
+extern "C" void RegisterScriptEventSinks(void* sinkTable);  // 1409e2e30
+extern "C" __int64 sub_1409eb710(char* self, __int64 (*releaseEntry)(__int64, __int64), bool freeBacking);
+extern "C" void BSTArray_SkyrimVM_WaitCall_BSTArrayHeapAllocator_dtor(void** array);  // 1409ec1f0
+extern "C" void ReleaseRefCountedArray_ec2a0(volatile long*** refArray);  // 1409ec2a0
+extern "C" void ReleaseRefCountedArrayEntries_ec340(void** entries);  // 1409ec340
+extern "C" void** BSTCommonLLMessageQueue_dtor(volatile long* self);  // 1409ec440
+extern "C" void sub_1409ec7b0(char* self);
 extern "C" void EmptyFunction_ec880(void* a1);  // 1409ec880
 extern "C" void ClearAndFreeEntryArray_eca40(char* a1);  // 1409eca40
 extern "C" void BSTHashMap_unsigned_int64_unsigned_int_dtor(char* self);  // 1409ecb00
-extern "C" void BigObj_dtor(void* a1);  // 1409ecf90
+extern "C" void BigObj_dtor(void* self);  // 1409ecf90
 extern "C" void SkyrimScript_ObjectBindPolicy_ReleaseMembers(void* self);  // 1409ed2c0
-extern "C" void CompiledScriptLoader_StringTable_dtor(Tbl* a1);  // 1409ed3e0
+extern "C" void CompiledScriptLoader_StringTable_dtor(Tbl* self);  // 1409ed3e0
 extern "C" __int64 EmptyFunction_f1930(__int64 a1, __int64 a2);  // 1409f1930
-extern "C" void sub_1409f8f30(void* a1, void* a2);
-extern "C" void* GameScript_CleanupAllBindings(void* a1);  // 140a32960
+extern "C" void sub_1409f8f30(void* self, void* entry);
+extern "C" void* GameScript_CleanupAllBindings(void* apVM);  // 140a32960
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" void BSScript_IFreezeQuery_dtor(void** a);  // 141496db0
 extern "C" void BSScript_IStackCallbackSaveInterface_dtor(void** a);  // 141496dd0
@@ -1331,9 +1331,9 @@ extern "C" unsigned BSScript_Object_IncRef(char* p);  // 14148eeb0
 extern "C" unsigned* BSScript_Variable_AsObjectReference(unsigned* p);  // 141490780
 extern "C" void BSScript_Variable_Cleanup(void* variant);  // 141491a00
 extern "C" bool REFREventCallbacks_IEventCallback_LoadAndCreate(BSMemStorage* a1, void** a2);  // 1402fe8a0
-extern "C" unsigned char BSScript_Variable_ReadVariable(void* out, void* a2, void* r8, void* r9, void* a5);  // 141491000
+extern "C" unsigned char BSScript_Variable_ReadVariable(void* out, void* stream, void* r8, void* r9, void* okFlag);  // 141491000
 extern "C" void BSScript_Object_ReleaseAndFree(char* p);  // 140385410
-extern "C" long long* sub_1409ed990(long long* a1, long long* a2);
+extern "C" long long* sub_1409ed990(long long* dst, long long* src);
 namespace {
 struct VarGuard {
     unsigned long long d[2];
@@ -1351,9 +1351,9 @@ extern "C" unsigned int SkyrimVM_GetCurrentVMDaysPassed(SkyrimVM* self);  // 140
 extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 extern "C" void MemSwapViaTemp(void* a, void* b, void* c, unsigned n);  // 140ce0f40
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, void* alloc, unsigned cap, unsigned arg);  // 140ce0a20
-extern "C" unsigned HeapSiftDown(void* h, unsigned a2);  // 1409f1520
-extern "C" unsigned BSTHeap_SiftDown(void* h, unsigned a2);  // 1409f1670
-extern "C" unsigned ScriptHeap_SiftUp(void* h, unsigned a2);  // 1409f17d0
+extern "C" unsigned HeapSiftDown(void* h, unsigned index);  // 1409f1520
+extern "C" unsigned BSTHeap_SiftDown(void* h, unsigned startIndex);  // 1409f1670
+extern "C" unsigned ScriptHeap_SiftUp(void* h, unsigned startIndex);  // 1409f17d0
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
@@ -1361,7 +1361,7 @@ extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void BSScript_ZeroFunctionArguments_dtor(void** a);  // 141496cf0
 extern "C" bool PlayerCharacter_IsSleepingorResting(char* a);  // 140741350
 extern "C" float Calendar_GetDaysPassedExact(char* a);  // 140646020
-extern "C" int sub_1409f1940(char* a1, void* a2);
+extern "C" int sub_1409f1940(char* self, void* a2);
 extern "C" unsigned SkyrimScript_HandlePolicy_UpdatePersistence(SkyrimScript__HandlePolicy* self);  // 1409ba4a0
 extern "C" void BSFixedString_Release_On_ae160();  // 1417ae160
 extern "C" void BSFixedString_Release_On_ae170();  // 1417ae170
@@ -1437,7 +1437,7 @@ extern "C" void BSTScatterTable_InsertOrAssign_eba60(char* tbl, const char** key
 extern "C" char DAT_14198b170[];
 extern "C" char DAT_141991f28[];
 extern "C" unsigned long DAT_14369a278;
-extern "C" unsigned char BSTHashMap_Erase_f6380(clib::BSTScatterTable* self, unsigned long long* a2);  // 1409f6380
+extern "C" unsigned char BSTHashMap_Erase_f6380(clib::BSTScatterTable* self, unsigned long long* keyPtr);  // 1409f6380
 namespace {
 
 struct TagScope_1409da280 {
@@ -1907,7 +1907,7 @@ struct OneArg {
     void* p10;
 };
 }
-extern "C" bool SkyrimScript_FragmentSystem_GetPerkEntryFragment(void* p1, unsigned p2, unsigned short p3, void* p4, void* p5);  // 1409b54d0
+extern "C" bool SkyrimScript_FragmentSystem_GetPerkEntryFragment(void* self, unsigned key, unsigned short id, void* outName, void* p5);  // 1409b54d0
 extern "C" void* vtbl_141991c18[];
 namespace {
 struct FixedStr {
@@ -2073,10 +2073,10 @@ struct SpellCastArguments {
 };
 }
 extern "C" void BSScript_BoundScript_DecRef(int* self);  // 140630200
-extern "C" bool sub_1409b3300(char* a1, int a2, volatile long** a3);
-extern "C" __int64 sub_1409b3420(__int64 a1, int a2, __int64 a3);
-extern "C" unsigned char sub_1409b3530(char* a1, int a2, void* a3);
-extern "C" void* EventCallbackAdapter_delete(void* self, char a2);  // 1409f06a0
+extern "C" bool sub_1409b3300(char* self, int key, volatile long** outRef);
+extern "C" __int64 sub_1409b3420(__int64 self, int key, __int64 out);
+extern "C" unsigned char sub_1409b3530(char* self, int key, void* out);
+extern "C" void* EventCallbackAdapter_delete(void* self, char flags);  // 1409f06a0
 namespace {
 
 struct FixedStr_1409df7d0 {
@@ -2296,11 +2296,11 @@ extern "C" void* DAT_1432590b0;
 extern "C" void* DAT_143259130;
 extern "C" void EmptyFunction_4fd80(...);  // 14014fd80
 extern "C" void BSTHashMap_dtor_9c8f0(char* self);  // 14029c8f0
-extern "C" void BSTScatterTable_Clear_afba0(void* a1);  // 1409afba0
-extern "C" void sub_1409ba710(char* a1);
-extern "C" unsigned int sub_1409bc510(char* a1);
-extern "C" void BSScatterTable_Clear_c2120(void* a1);  // 1409c2120
-extern "C" void SkyrimScript_QuestCallbackMgr_ClearScatterTables(void* a1);  // 1409c7bc0
+extern "C" void BSTScatterTable_Clear_afba0(void* self);  // 1409afba0
+extern "C" void sub_1409ba710(char* self);
+extern "C" unsigned int sub_1409bc510(char* self);
+extern "C" void BSScatterTable_Clear_c2120(void* self);  // 1409c2120
+extern "C" void SkyrimScript_QuestCallbackMgr_ClearScatterTables(void* self);  // 1409c7bc0
 extern "C" unsigned int sub_1409cd910(char* a1);
 extern "C" void ClearLookupTable_Thunk();  // 140a329a0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
@@ -2361,7 +2361,7 @@ struct Stream;
 extern "C" int BSStorage_PrepareStreamBuffer(Stream* s, unsigned long long n);  // 1402fec00
 extern "C" int BSStream_WriteUInt32(SaveStorageWrapper* self, unsigned v);  // 1409b0ce0
 extern "C" unsigned int SkyrimVM_ScriptUpdateSaveFunctor_call(void* ctx, void* elem);  // 1409e7290
-extern "C" bool SkyrimVM_WaitingTimerSaveFunctor_call(void* a1x, void* a2x);  // 1409ea950
+extern "C" bool SkyrimVM_WaitingTimerSaveFunctor_call(void* self, void* a2x);  // 1409ea950
 namespace {
 
 struct SpinLockGuard_1409e4c90 {
@@ -2426,9 +2426,9 @@ __forceinline bool WriteUInt32(char* s, unsigned int val) {
 
 }
 extern "C" char BSTScatterTable_Insert_4f8c0(long long param_1, long long* param_2);  // 14014f8c0
-extern "C" bool SkyrimScript_PathingCallbackMgr_LoadGame(char* a1, BSMemStorage* a2);  // 1409c1f70
-extern "C" long long SkyrimScript_SoundCallbackMgr_LoadGame(char* a1, BSMemStorage* a2);  // 1409cd720
-extern "C" bool sub_1409e7d00(SkyrimVM* a1, BSMemStorage* a2, unsigned short a3, void* a4);
+extern "C" bool SkyrimScript_PathingCallbackMgr_LoadGame(char* self, BSMemStorage* stream);  // 1409c1f70
+extern "C" long long SkyrimScript_SoundCallbackMgr_LoadGame(char* self, BSMemStorage* stream);  // 1409cd720
+extern "C" bool sub_1409e7d00(SkyrimVM* self, BSMemStorage* reader, unsigned short a3, void* sink);
 extern "C" void sub_140a329c0();
 extern "C" void BSScript_IHandleReaderWriter_dtor(void** a);  // 14148fc10
 extern "C" void SkyrimScript_ObjectBindPolicy_ClearAllCallbacks(void* self);  // 1409bc0c0

@@ -145,7 +145,7 @@ extern "C" unsigned int PackageTarget_GetTargType(char* a);  // 1404a5b10
 extern "C" unsigned int sub_1404a5b80(char* a);
 extern "C" void PackageTarget_SetTargType(char* a, unsigned int b);  // 1404a5bd0
 extern "C" void PackageTarget_SetTargReferenceHandle(char* a, char* b);  // 1404a5c90
-extern "C" bool sub_140449940(float* a1, long long* a2, float a3);
+extern "C" bool sub_140449940(float* self, long long* a2, float baseRadius);
 extern "C" float dword_1420A0280;
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 namespace {

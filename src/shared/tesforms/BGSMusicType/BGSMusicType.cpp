@@ -103,9 +103,9 @@ struct Functor : IAllocatorFunctor {
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
-extern "C" bool CollectMatchingIndices(char* a1, char* a2, bool a3, int a4);  // 14055a440
-extern "C" bool SelectRandomPassingEntry(char* a1, char* a2, bool a3, unsigned a4);  // 14055a530
-extern "C" unsigned BSTArray_PushBack4(char* a1, unsigned* a2);  // 1403287b0
+extern "C" bool CollectMatchingIndices(char* array, char* scrapOwner, bool useSkipIndex, int skipIndex);  // 14055a440
+extern "C" bool SelectRandomPassingEntry(char* outPick, char* list, bool skipSet, unsigned skipIndex);  // 14055a530
+extern "C" unsigned BSTArray_PushBack4(char* array, unsigned* item);  // 1403287b0
 namespace {
 struct ScrapArr {  // allocator, data, capacity, (pad), size
     void* alloc;

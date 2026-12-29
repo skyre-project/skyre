@@ -50,8 +50,8 @@ extern "C" unsigned int DAT_143255bc4;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(unsigned* handle, char** out);  // 14018ff80
 extern "C" void TESDataHandler_CreateBarterContainer(char* mgr, char* ref);  // 1401c22f0
 extern "C" unsigned long long TESObjectREFR_GetInventoryChanges(char* a);  // 14022b2c0
-extern "C" void ItemList_AddItemsOfContainer(char* a1, char* a2, char* a3);  // 140902cf0
-extern "C" void ItemList_ClearItems(ItemList* a1);  // 140904f70
+extern "C" void ItemList_AddItemsOfContainer(char* self, char* changes, char* filter);  // 140902cf0
+extern "C" void ItemList_ClearItems(ItemList* self);  // 140904f70
 
 extern "C" char* sub_14022b2c0_ptr(char* a);
 #pragma comment(linker, "/alternatename:sub_14022b2c0_ptr=sub_14022b2c0")
@@ -103,12 +103,13 @@ struct RefPtr {
 };
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1409026a0(BarterMenu* a1) {
     RefCtx ctx(BarterMenu_hVendorRef);
     ItemList_ClearItems(a1->itemList);
     ctx.flag0 = false;
-    Opaque_1409026a0_v2* v2 = (Opaque_1409026a0_v2*)(sub_14022b2c0_ptr(g_pPlayer));
-    ItemList_AddItemsOfContainer((char*)a1->itemList, (char*)v2, reinterpret_cast<char*>(&ctx));
+    Opaque_1409026a0_v2* changes = (Opaque_1409026a0_v2*)(sub_14022b2c0_ptr(g_pPlayer));
+    ItemList_AddItemsOfContainer((char*)a1->itemList, (char*)changes, reinterpret_cast<char*>(&ctx));
 
     RefPtr tmp;
     BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&BarterMenu_hVendorRef, &tmp.p);

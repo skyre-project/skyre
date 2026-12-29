@@ -4,9 +4,9 @@
 #include <windows.h>
 #include <intrin.h>
 
-extern "C" float getVolumeFromAxes(void* a1, unsigned a2, unsigned a3, const __m128* a4);  // 141114f30
-extern "C" void getVolumeGradient(void* a1, unsigned a2, unsigned a3, void* a5, float step, void* buf);  // 141115100
-extern "C" float lineMinimize(void* a1, unsigned a2, unsigned a3, void* a5, float step, void* buf, int a6);  // 141115390
+extern "C" float getVolumeFromAxes(void* vertices, unsigned count, unsigned stride, const __m128* a4);  // 141114f30
+extern "C" void getVolumeGradient(void* vertices, unsigned count, unsigned stride, void* axes, float step, void* buf);  // 141115100
+extern "C" float lineMinimize(void* vertices, unsigned a2, unsigned stride, void* start, float step, void* buf, int a6);  // 141115390
 extern "C" void hkGeometryUtils_MakeAxes(void* p, void* buf, float f, void* q);  // 141116490
 
 struct Opaque_141113b80_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)

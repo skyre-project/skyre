@@ -10,11 +10,11 @@ struct Struct_1412a2d30_a1 {
 };
 static_assert(sizeof(Struct_1412a2d30_a1) == 0x10, "Struct_1412a2d30_a1 layout");
 }
-extern "C" void* bnet_CallbackParams_ctor_a1070(void* buf, void* a2);  // 1412a1070
+extern "C" void* bnet_CallbackParams_ctor_a1070(void* buf, void* other);  // 1412a1070
 extern "C" long long BSPlatform_OnBundlePreview(void* self, void* p);  // 14129fdb0
 
-extern "C" long long sub_1412a2d30(Struct_1412a2d30_a1* self /* src: GUESS (medium) */, void* a2) {
+extern "C" long long sub_1412a2d30(Struct_1412a2d30_a1* self /* src: GUESS (medium) */, void* other /* src: GUESS (medium) */) {
     char paramsStorage[0x450];
-    void* callbackParams = bnet_CallbackParams_ctor_a1070(paramsStorage, a2);
+    void* callbackParams = bnet_CallbackParams_ctor_a1070(paramsStorage, other);
     return BSPlatform_OnBundlePreview(&self->unk08, callbackParams);
 }

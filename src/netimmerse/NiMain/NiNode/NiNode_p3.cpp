@@ -35,7 +35,7 @@ extern "C" void NiTArray_NiPointer_NiTNewInterface_SetSize(void* arr, unsigned i
 extern "C" void NiAVObject_dtor_e0890(void*);
 extern "C" void CRT_EHVectorDestructorIterator(void* arr, unsigned long long elemSize, unsigned long long count, void* dtor);
 extern "C" void operator_delete_array_sized(void* p, unsigned long long size);
-extern "C" long long NiSmartPointerRelease(void* a1);
+extern "C" long long NiSmartPointerRelease(void* smartPtr);
 extern "C" char vtbl_141a46540[];
 extern "C" char vtbl_141a46520[];
 namespace {

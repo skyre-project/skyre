@@ -58,7 +58,7 @@ static_assert(sizeof(Struct_1411ac3e0_png_ptr) == 0x460, "Struct_1411ac3e0_png_p
 extern "C" int deflateInit2(char* strm, unsigned level, int method, int windowBits, int memLevel, unsigned strategy, const char* version, int streamSize);  // 140a99330
 extern "C" void png_calculate_crc(char* self, ...);  // 141196a30
 extern "C" void png_reset_crc(char* self);  // 141197330
-extern "C" void* png_zalloc(char* a1, unsigned a2, unsigned a3);  // 141197450
+extern "C" void* png_zalloc(char* ctx, unsigned count, unsigned elemSize);  // 141197450
 extern "C" void png_free_Thunk();  // 1411974c0
 extern "C" void png_error(char* obj, const char* s);  // 1411a14b0
 extern "C" void png_warning_a16f0(char* obj, const char* s);  // 1411a16f0

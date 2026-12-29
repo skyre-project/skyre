@@ -9,21 +9,21 @@ extern "C" void png_write_data_a1850(char* self, unsigned char* buf, unsigned in
 
 typedef void (*write3_fn)(char*, unsigned char*, unsigned int);
 
-extern "C" void sub_1411ac850(Struct_141196a30* a1, char* a2, unsigned int a3) {
+extern "C" void sub_1411ac850(Struct_141196a30* readContext /* src: GUESS (medium) */, char* a2, unsigned int a3) {
     size_t n = a3;
-    if ((!(a1->unk410 & 1) && a3 == 0) || a3 > 0x100) {
-        if (a1->unk256 != 3) {
-            png_warning_a16f0((char*)a1, "Invalid number of colors in palette");
+    if ((!(readContext->unk410 & 1) && a3 == 0) || a3 > 0x100) {
+        if (readContext->unk256 != 3) {
+            png_warning_a16f0((char*)readContext, "Invalid number of colors in palette");
             return;
         }
-        png_error((char*)a1, "Invalid number of colors in palette");
+        png_error((char*)readContext, "Invalid number of colors in palette");
     }
-    if ((a1->unk256 & 2) == 0) {
-        png_warning_a16f0((char*)a1, "Ignoring request to write a PLTE chunk in grayscale PNG");
+    if ((readContext->unk256 & 2) == 0) {
+        png_warning_a16f0((char*)readContext, "Ignoring request to write a PLTE chunk in grayscale PNG");
         return;
     }
-    a1->unk248 = n;
-    png_write_chunk_start((char*)a1, "PLTE", 3 * n);
+    readContext->unk248 = n;
+    png_write_chunk_start((char*)readContext, "PLTE", 3 * n);
     if ((unsigned int)n) {
         char* p = a2 + 2;
         do {
@@ -31,20 +31,20 @@ extern "C" void sub_1411ac850(Struct_141196a30* a1, char* a2, unsigned int a3) {
             tmp[0] = p[-2];
             tmp[1] = p[-1];
             tmp[2] = p[0];
-            png_calculate_crc((char*)a1, tmp, 3);
-            png_write_data_a1850((char*)a1, tmp, 3);
+            png_calculate_crc((char*)readContext, tmp, 3);
+            png_write_data_a1850((char*)readContext, tmp, 3);
             p += 3;
             --n;
         } while (n);
     }
     {
-        unsigned int v = a1->unk238;
+        unsigned int v = readContext->unk238;
         unsigned char tmp[4];
         tmp[0] = v >> 24;
         tmp[3] = v;
         tmp[2] = v >> 8;
         tmp[1] = v >> 16;
-        png_write_data_a1850((char*)a1, tmp, 4);
+        png_write_data_a1850((char*)readContext, tmp, 4);
     }
-    a1->flags |= 2u;
+    readContext->flags |= 2u;
 }

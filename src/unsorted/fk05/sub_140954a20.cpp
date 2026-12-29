@@ -3,7 +3,7 @@
 #include <stdint.h>
 #include <string.h>
 
-extern "C" void* MagicItemList_Item_GetName(void* a1);  // 140956da0
+extern "C" void* MagicItemList_Item_GetName(void* self);  // 140956da0
 
 namespace {
 

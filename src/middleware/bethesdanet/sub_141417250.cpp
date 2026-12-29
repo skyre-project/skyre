@@ -30,15 +30,15 @@ static_assert(sizeof(Struct_141417250_p) == 0xB0, "Struct_141417250_p layout");
 
 extern "C" void bnet_Logger_Log_bnet_BdkMemoryLogT(void* a, const char* fmt, ...);  // 1412586a0
 extern "C" void bnet_ReportLog_bdk_memory(void* a, const char* fmt, ...);  // 1412586e0
-extern "C" bool bnet_Logger_GoesToReport(int a1, unsigned int a2);  // 14128c1a0
+extern "C" bool bnet_Logger_GoesToReport(int level, unsigned int a2);  // 14128c1a0
 extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
-extern "C" bool bnet_Logger_IsMuted(unsigned int a1, int a2);  // 14128c360
+extern "C" bool bnet_Logger_IsMuted(unsigned int a1, int level);  // 14128c360
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
-extern "C" void std_vector_Emplace_reallocate_const_T(void* a1, char* a2, char* a3);  // 141415aa0
-extern "C" void std_vector_bnet_TransferEntry_resize(void* a1, size_t a2, void* a3);  // 141415c90
+extern "C" void std_vector_Emplace_reallocate_const_T(void* self, char* place, char* item);  // 141415aa0
+extern "C" void std_vector_bnet_TransferEntry_resize(void* a1, size_t size, void* a3);  // 141415c90
 extern "C" void* bnet_TransferEntry_TransferEntry_Move(char* a1, char* a2);  // 141416050
 extern "C" void bnet_FixedVector_bnet_TransferEntry_Destroy_Inline(char* a1);  // 141416a80
-extern "C" long long std_vector_bnet_TransferEntry_Reallocate(long long* a1, long long a2);  // 141417050
+extern "C" long long std_vector_bnet_TransferEntry_Reallocate(long long* a1, long long capacity);  // 141417050
 extern "C" __declspec(noreturn) void std_vector_Xlen_17110();
 
 extern "C" unsigned int DAT_1420d5024;
@@ -51,17 +51,17 @@ struct DummyEH {
 };
 }
 
-extern "C" void sub_141417250(char** a1, size_t a2) {
+extern "C" void sub_141417250(char** models /* src: GUESS (low) */, size_t size /* src: GUESS (medium) */) {
     DummyEH eh;
-    if (a1[0] != a1[1]) {
-        std_vector_bnet_TransferEntry_resize(a1, a2, a1);
-        a1[3] = (char*)((a1[1] - a1[0]) / 0xB0);
+    if (models[0] != models[1]) {
+        std_vector_bnet_TransferEntry_resize(models, size, models);
+        models[3] = (char*)((models[1] - models[0]) / 0xB0);
         return;
     }
 
-    size_t curSize = (size_t)a1[3];
-    if (a2 > curSize) {
-        if (a2 > 8) {
+    size_t curSize = (size_t)models[3];
+    if (size > curSize) {
+        if (size > 8) {
             if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkMemory, 3)) {
                 if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkMemory) <= 3) {
                     bnet_Logger_Log_bnet_BdkMemoryLogT(
@@ -76,35 +76,35 @@ extern "C" void sub_141417250(char** a1, size_t a2) {
                         "FixedVector size exceeded original capacity, memory will be allocated");
                 }
             }
-            if (a2 > (size_t)((a1[2] - a1[0]) / 0xB0)) {
-                if (a2 > 0x1745D1745D1745DULL) {
+            if (size > (size_t)((models[2] - models[0]) / 0xB0)) {
+                if (size > 0x1745D1745D1745DULL) {
                     std_vector_Xlen_17110();
                 }
-                std_vector_bnet_TransferEntry_Reallocate((long long*)a1, a2);
+                std_vector_bnet_TransferEntry_Reallocate((long long*)models, size);
             }
             size_t i = 0;
-            if (a1[3] != nullptr) {
-                char* src = (char*)(a1 + 4);
+            if (models[3] != nullptr) {
+                char* src = (char*)(models + 4);
                 do {
-                    char* end = a1[1];
-                    if (a1[2] == end) {
-                        std_vector_Emplace_reallocate_const_T(a1, end, src);
+                    char* end = models[1];
+                    if (models[2] == end) {
+                        std_vector_Emplace_reallocate_const_T(models, end, src);
                     } else {
                         bnet_TransferEntry_TransferEntry_Move(end, src);
-                        a1[1] += 0xB0;
+                        models[1] += 0xB0;
                     }
                     ++i;
                     src += 0xB0;
-                } while (i < (size_t)a1[3]);
+                } while (i < (size_t)models[3]);
             }
-            bnet_FixedVector_bnet_TransferEntry_Destroy_Inline((char*)a1);
-            std_vector_bnet_TransferEntry_resize(a1, a2, a1);
-            a1[3] = (char*)((a1[1] - a1[0]) / 0xB0);
+            bnet_FixedVector_bnet_TransferEntry_Destroy_Inline((char*)models);
+            std_vector_bnet_TransferEntry_resize(models, size, models);
+            models[3] = (char*)((models[1] - models[0]) / 0xB0);
             return;
         }
-        if (curSize < a2) {
-            char* p = (char*)((Struct_141417250_a1*)a1)->unk80 + curSize * 0xB0;
-            size_t count = a2 - curSize;
+        if (curSize < size) {
+            char* p = (char*)((Struct_141417250_a1*)models)->unk80 + curSize * 0xB0;
+            size_t count = size - curSize;
             do {
                 memset(p - 0x3F, 0, 0x8F);
                 *(uint64_t*)(p - 0x60) = 0;
@@ -126,9 +126,9 @@ extern "C" void sub_141417250(char** a1, size_t a2) {
             } while (count != 0);
         }
     } else {
-        size_t i = a2;
-        if (a2 < curSize) {
-            Struct_141417250_p* p = (Struct_141417250_p*)((char*)((Struct_141417250_a1*)a1)->unk68 + a2 * 0xB0);
+        size_t i = size;
+        if (size < curSize) {
+            Struct_141417250_p* p = (Struct_141417250_p*)((char*)((Struct_141417250_a1*)models)->unk68 + size * 0xB0);
             do {
                 void* ptr1 = (void*)p->unk00;
                 if (ptr1) {
@@ -150,8 +150,8 @@ extern "C" void sub_141417250(char** a1, size_t a2) {
                 }
                 ++i;
                 ++p;
-            } while (i < (size_t)a1[3]);
+            } while (i < (size_t)models[3]);
         }
     }
-    a1[3] = (char*)a2;
+    models[3] = (char*)size;
 }

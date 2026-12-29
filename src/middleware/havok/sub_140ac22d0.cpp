@@ -28,7 +28,7 @@ struct ArrData {
 };
 
 extern "C" void* DAT_14325bb10;
-extern "C" __int64 hkMemoryTracker_AppendBlock_Callback(__int64 a1, __int64 a2, bool a3, __int64 a4, ArrData* a5);  // 140ac23b0
+extern "C" __int64 hkMemoryTracker_AppendBlock_Callback(__int64 a1, __int64 a2, bool isUsed, __int64 a4, ArrData* a5);  // 140ac23b0
 
 }  // namespace
 extern "C" uint8_t* sub_140ac22d0(Struct_140ac22d0_a1* a1, void* a2, uint64_t a3) {

@@ -57,17 +57,17 @@ extern "C" void DialogueItem_FirstResponse(DialogueItem* self);  // 1405ec750
 extern "C" void DialogueItem_RunResult(DialogueItem* self, unsigned a, bool b);  // 1405ec7b0
 extern "C" bool Actor_GetEssential(char* self, bool alt);  // 140674000
 extern "C" unsigned Actor_GetCurrentProcessType(char* self);  // 140675520
-extern "C" void Actor_VoiceSoundFunctionEx(char* self, void* out, TESTopic* p3, char* p4, void* p5, bool p6, bool p7, bool p8);  // 14068ddc0
+extern "C" void Actor_VoiceSoundFunctionEx(char* self, void* out, TESTopic* p3, char* p4, void* p5, bool p6, bool unusedArg, bool p8);  // 14068ddc0
 extern "C" void Actor_SayToCallBack(unsigned a, bool set);  // 1406a1d70
 extern "C" unsigned Actor_GetProcessLevel_af250(char* self);  // 1406af250
-extern "C" long long AIProcess_ProcessGreet_e9d90(long long param_1, long long* param_2, TESTopic* param_3, long long param_4, bool param_5, bool param_6, bool param_7, bool param_8);  // 1406e9d90
+extern "C" long long AIProcess_ProcessGreet_e9d90(long long self, long long* param_2, TESTopic* param_3, long long param_4, bool param_5, bool param_6, bool param_7, bool activateNow);  // 1406e9d90
 extern "C" void sub_1406f1bd0(char* a, char* b);
 extern "C" void AIProcess_ClearDialogTarget(char* a);  // 1406f21f0
-extern "C" u64* AIProcess_ClearGreetingInfoData(char* a1);  // 1406f3e70
+extern "C" u64* AIProcess_ClearGreetingInfoData(char* self);  // 1406f3e70
 extern "C" void AIProcess_ClearLipAnim(char* self, char* other);  // 1406f6130
 extern "C" void AIProcess_SetActionHeadtrackTarget(char* a, char* b);  // 1406fe6b0
-extern "C" void AIProcess_ClearScriptHeadTrackTarget(char* a1, unsigned char a2);  // 1406fe7c0
-extern "C" unsigned* AIProcess_GetCurrentHeadTrackTarget(char* self, unsigned* out, unsigned a3);  // 1406ff0a0
+extern "C" void AIProcess_ClearScriptHeadTrackTarget(char* self, unsigned char flag);  // 1406fe7c0
+extern "C" unsigned* AIProcess_GetCurrentHeadTrackTarget(char* self, unsigned* out, unsigned idx);  // 1406ff0a0
 extern "C" bool PlayerCharacter_IsSleepingorResting(char* a);  // 140741350
 extern "C" void SkyrimScript_LogFormError(TESForm* item, void* a2, BSScript__Internal__VirtualMachine* obj, int a4, unsigned a5);  // 1409cf6e0
 extern "C" void operator_delete_sized(void* p, size_t sz) noexcept;  // 1415a743c

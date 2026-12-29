@@ -5,7 +5,7 @@
 
 extern "C" void bnet_JsonValue_FreeCallback(char* a);  // 1414261c0
 extern "C" void* (*DAT_143356368)(size_t);
-extern "C" void std_vector_Destroy_2b1b0(__int64 a1, void** a2, void** a3);  // 14142b1b0
+extern "C" void std_vector_Destroy_2b1b0(__int64 a1, void** first, void** last);  // 14142b1b0
 
 namespace {
 struct Pair {

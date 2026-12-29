@@ -113,15 +113,16 @@ static_assert(sizeof(Struct_140d386e0_v19) == 0x20, "Struct_140d386e0_v19 layout
 
 struct ArrHdr;
 
-extern "C" void* GASValue_ctor_0b700(char* p1, char* p2);  // 140d0b700
+extern "C" void* GASValue_ctor_0b700(char* dst, char* src);  // 140d0b700
 extern "C" long long GArray_GASValue_dtor(ArrHdr* a1);  // 140d30610
-extern "C" unsigned long long* GArrayBase_GArrayData_assign(unsigned long long* a1, Struct_140d36de0* a2);  // 140d30b60
+extern "C" unsigned long long* GArrayBase_GArrayData_assign(unsigned long long* self, Struct_140d36de0* other);  // 140d30b60
 extern "C" __int64 GHashSetBase_GHashNode_GFxEventId_GArray_GASValue_findIndex(void* t, void* key);  // 140d30130
 extern "C" void GArrayDataBase_GASValue_Resize_36f90(Struct_140d36de0* a, void* b, __int64 n);  // 140d36f90
 extern "C" void GHashSetBase_GHashNode_GFxEventId_GArray_GASValue_Add(void* t, void* t2, void* key, long long);  // 140d2ff80
 extern "C" GMemoryHeap* DAT_143275ae0;
 
-extern "C" __int64 sub_140d386e0(Struct_140d386e0_a1* self /* src: GUESS (medium) */, unsigned int* object /* src: GUESS (low) */, char* a3) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" __int64 sub_140d386e0(Struct_140d386e0_a1* self /* src: GUESS (medium) */, unsigned int* object /* src: GUESS (low) */, char* action /* src: GUESS (low) */) {
     unsigned int eventId = *object;
     __declspec(align(16)) unsigned char key[16];
     if (((eventId - 0x40) & 0xFFFFFFBF) != 0) {
@@ -136,11 +137,11 @@ extern "C" __int64 sub_140d386e0(Struct_140d386e0_a1* self /* src: GUESS (medium
     Struct_140d386e0_p* p = 0;
     if (idx >= 0)
         p = (Struct_140d386e0_p*)&((Struct_140d386e0_unkE0_el*)self->unkE0)[idx].unk20[0];
-    Struct_140d36de0* v10 = (Struct_140d36de0*)(p ? (char*)&p->unk10 : 0);
+    Struct_140d36de0* pheapAddr = (Struct_140d36de0*)(p ? (char*)&p->unk10 : 0);
 
-    if (v10) {
-        GArrayDataBase_GASValue_Resize_36f90(v10, v10, (long long)v10->unk08 + 1);
-        return (__int64)GASValue_ctor_0b700((char*)v10->unk00 + ((long long)v10->unk08 << 5) - 0x20, a3);
+    if (pheapAddr) {
+        GArrayDataBase_GASValue_Resize_36f90(pheapAddr, pheapAddr, (long long)pheapAddr->unk08 + 1);
+        return (__int64)GASValue_ctor_0b700((char*)pheapAddr->unk00 + ((long long)pheapAddr->unk08 << 5) - 0x20, action);
     }
 
     int allocationInfo = 0x143;
@@ -157,7 +158,7 @@ extern "C" __int64 sub_140d386e0(Struct_140d386e0_a1* self /* src: GUESS (medium
         v12 = 0;
     }
     GArrayDataBase_GASValue_Resize_36f90(v12, v12, (long long)v12->unk08 + 1);
-    GASValue_ctor_0b700((char*)v12->unk00 + ((long long)v12->unk08 << 5) - 0x20, a3);
+    GASValue_ctor_0b700((char*)v12->unk00 + ((long long)v12->unk08 << 5) - 0x20, action);
 
     unsigned int reloadedEventId = *object;
     // swapfixA: retail reuses the 16-byte key slot as the pair {a2, v12} handed to sub_140d2ff80 on insert

@@ -70,7 +70,7 @@ struct ArrData {
 }
 
 extern "C" TESObjectREFR* TESHavokUtilities_FindCollidableRef(char* a1);  // 140404740
-extern "C" void LoadedAreaBound_FindWarpLocation(LoadedAreaBound* a1, void* a2, void* a3, void* a4);  // 1404025e0
+extern "C" void LoadedAreaBound_FindWarpLocation(LoadedAreaBound* self, void* ref, void* in, void* out);  // 1404025e0
 extern "C" unsigned char Actor_GetRagdollPenetrationUtil(char* a);  // 140675330
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(Lifo* self, int n0);  // 140aa31a0
 extern "C" void hkLifoAllocator_slowBlockFree(Lifo* self, void* p, int n);  // 140aa3430
@@ -80,9 +80,9 @@ extern "C" unsigned int hkpEntity_getNumConstraints(char* a);  // 140b4b270
 extern "C" void* sub_140b4b3d0(char* a, unsigned int idx);
 extern "C" void bhkWorld_LockForRead(char* a);  // 14104fca0
 extern "C" void bhkWorld_UnlockForRead(char* a);  // 14104fcc0
-extern "C" void CollectConstrainedBodies_FromChainEnd(void* a1, ArrData* a2);  // 141053400
+extern "C" void CollectConstrainedBodies_FromChainEnd(void* rigidBody, ArrData* a2);  // 141053400
 extern "C" void bhkRigidBody_GetAabbLocal(bhkRefObject* self, void* out);  // 141058c70
-extern "C" bool bhkRagdollPenetrationUtil_Initialize(long long param_1, BSFadeNode* param_2, unsigned param_3);  // 14105e8f0
+extern "C" bool bhkRagdollPenetrationUtil_Initialize(long long self, BSFadeNode* apRoot, unsigned aiGroup);  // 14105e8f0
 
 extern "C" __m128 DAT_1417ed6c0;
 extern "C" float DAT_1417f423c;

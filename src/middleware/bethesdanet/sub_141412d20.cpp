@@ -5,7 +5,7 @@
 #include <stdint.h>
 
 extern "C" __declspec(noreturn) void std_vector_Xlen_12200(void);
-extern "C" long long std_vector_Reallocate_11ff0(long long* a1, long long a2);  // 141411ff0
+extern "C" long long std_vector_Reallocate_11ff0(long long* self, long long capacity);  // 141411ff0
 
 extern "C" unsigned long long sub_141412d20(long long* object /* src: GUESS (low) */, unsigned long long a2) {
     long long capacityBytes = object[2] - object[0];

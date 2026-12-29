@@ -12,7 +12,7 @@
 #include "types/bhkRefObject.h"
 #include <stdint.h>
 #include "global_names.h"  // global names
-extern "C" void* hkpCharacterProxy_dtor_9cb80(hkpCharacterProxy* a1);  // 140b9cb80
+extern "C" void* hkpCharacterProxy_dtor_9cb80(hkpCharacterProxy* self);  // 140b9cb80
 extern "C" void crt_global_delete(void* block, int size);  // 141177a80
 extern "C" unsigned long DAT_14325a844;
 namespace {

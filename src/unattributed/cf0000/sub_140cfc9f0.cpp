@@ -17,7 +17,7 @@ struct Struct_140cfc9f0_source {
 static_assert(sizeof(Struct_140cfc9f0_source) == 0x28, "Struct_140cfc9f0_source layout");
 }
 extern "C" char DAT_141b58020[];
-extern "C" void Scaleform_StringBuffer_AppendString(GStringBuffer* p1, const void* p2, unsigned long long p3);  // 140cfdf30
+extern "C" void Scaleform_StringBuffer_AppendString(GStringBuffer* buffer, const void* src, unsigned long long p3);  // 140cfdf30
 
 extern "C" void* sub_140cfc9f0(Struct_140cfca50* record /* src: GUESS (medium) */, Struct_140cfc9f0_source* source /* src: GUESS (medium) */, size_t capacity /* src: GUESS (low) */) {
     Struct_140cfca50* rec = record;  // src: GUESS (medium)

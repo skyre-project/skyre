@@ -50,7 +50,7 @@ struct TagScope_14107fb20 {
     }
 };
 }
-extern "C" void WeaponObject_Init(void* self, int a2, void* a3, NiNode* a4, long long a5, char a6);  // 1410809a0
+extern "C" void WeaponObject_Init(void* self, int a2, void* a3, NiNode* a4, long long source, char a6);  // 1410809a0
 extern "C" void operator_delete_sized(void* aw1, unsigned long long size);  // 1415a743c
 namespace {
 struct Base {
@@ -101,7 +101,7 @@ extern "C" char* DAT_1433377e0;
 extern "C" int DAT_1433377e8;
 extern "C" __declspec(thread) int boot_tls2a08;
 extern "C" NiNode* BSUtilities_GetObjectByName(void* obj, void* key, bool fallback);  // 140fddac0
-extern "C" void WeaponObject_Constrain(unsigned char a1, int a2, void* a3, void* a4, char a5);  // 1410800b0
+extern "C" void WeaponObject_Constrain(unsigned char isAttached, int collisionGroup, void* node, void* above, char isKeyframed);  // 1410800b0
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
@@ -242,14 +242,14 @@ void WeaponObject::Destruct() {
 
 // sub_14107fba0  name: WeaponObject::WeaponObject  // src: LE_MAP (??0WeaponObject@@QAE@VCFilter@@PAVNiAVObject@@1PAVbhkCollisionObject@@_N@Z, best candidate within its source file (tools: small pool), confidence: medium: score 9.2, 9.2 above the next one)
 // sub_14107fba0: WeaponObject-style ctor; calls base ctor, sets vtable, forwards args to init sub_1410809a0.
-bhkBlendCollisionObject* WeaponObject::Construct(int initArg /* src: GUESS (low) */, void* geometryRef /* src: GUESS (low) */, NiNode* sceneNode /* src: GUESS (low) */, long long arg5 /* src: GUESS (low) */, char arg6 /* src: GUESS (low) */) {
+bhkBlendCollisionObject* WeaponObject::Construct(int initArg /* src: GUESS (low) */, void* geometryRef /* src: GUESS (low) */, NiNode* sceneNode /* src: GUESS (low) */, long long source /* src: GUESS (low) */, char arg6 /* src: GUESS (low) */) {
     SKD_FN(14107fba0);
     bhkBlendCollisionObject* self /* src: GUESS (high) */ = this;
     try {
         // base ctor first, then install this class's vtable
         self->Construct_14108cd10();
         (*(void**)self) = WeaponObject_vftable;
-        WeaponObject_Init(self, initArg, geometryRef, sceneNode, arg5, arg6);
+        WeaponObject_Init(self, initArg, geometryRef, sceneNode, source, arg6);
     } catch (...) {
         throw;
     }

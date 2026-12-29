@@ -16,29 +16,29 @@ static_assert(sizeof(Struct_140ab8a50_a1) == 0x38, "Struct_140ab8a50_a1 layout")
 extern "C" int hkMapBase_findKey(char* p, unsigned long long n);  // 140aa6700
 extern "C" void* hkMemoryTracker_FindRange(char* p, unsigned long long k);  // 140abd7b0
 
-extern "C" bool* sub_140ab8a50(Struct_140ab8a50_a1* tracker /* src: GUESS (medium) */, bool* out /* src: GUESS (medium) */, unsigned long long a3) {
-    if (!a3) {
+extern "C" bool* sub_140ab8a50(Struct_140ab8a50_a1* tracker /* src: GUESS (medium) */, bool* out /* src: GUESS (medium) */, unsigned long long key /* src: GUESS (medium) */) {
+    if (!key) {
         *out = true;
         return out;
     }
-    if ((int)hkMapBase_findKey((char*)&tracker->unk20, a3) <= tracker->unk2C)
+    if ((int)hkMapBase_findKey((char*)&tracker->unk20, key) <= tracker->unk2C)
         goto yes;
     {
-        Struct_140ab88b0* foundRange = (Struct_140ab88b0*)hkMemoryTracker_FindRange((char*)&tracker->unk30, a3);
-        if (foundRange && foundRange->unk00 == a3)
+        Struct_140ab88b0* foundRange = (Struct_140ab88b0*)hkMemoryTracker_FindRange((char*)&tracker->unk30, key);
+        if (foundRange && foundRange->unk00 == key)
             goto yes;
     }
     {
-        unsigned long long k = (a3 - 0x10) & ~1ULL;
+        unsigned long long k = (key - 0x10) & ~1ULL;
         Struct_140ab88b0* nextRange = (Struct_140ab88b0*)hkMemoryTracker_FindRange((char*)&tracker->unk30, k);
         if (!nextRange)
             goto no;
         unsigned long long unk00 = nextRange->unk00;
         if (unk00 == k)
             goto yes;
-        if ((a3 & 0xF) != 0 || a3 - unk00 < 0x10)
+        if ((key & 0xF) != 0 || key - unk00 < 0x10)
             goto no;
-        if (a3 - *(int*)(a3 - 4) == unk00)
+        if (key - *(int*)(key - 4) == unk00)
             goto yes;
     }
 no:

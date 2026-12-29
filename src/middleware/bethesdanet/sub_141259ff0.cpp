@@ -20,19 +20,19 @@ extern "C" void bnet_Logger_Log_bnet_BdkMemoryLogT(void* a, const char* fmt, ...
 extern "C" void bnet_ReportLog_bdk_memory(void* a, const char* fmt, ...);  // 1412586e0
 extern "C" unsigned int DAT_1420d5024;
 
-extern "C" void sub_141259ff0(Struct_141259ff0_a1* self /* src: GUESS (medium) */, const char* a2, unsigned long long a3) {
-    if (a2) {
-        if (a3) {
-            bool ok = self->unk08 + a3 <= 0x9F;
+extern "C" void sub_141259ff0(Struct_141259ff0_a1* self /* src: GUESS (medium) */, const char* from /* src: GUESS (medium) */, unsigned long long length /* src: GUESS (medium) */) {
+    if (from) {
+        if (length) {
+            bool ok = self->unk08 + length <= 0x9F;
             FixedString_WarnUnless_5a4a0(self, ok, "Source is bigger than available space on buffer");
             unsigned long long n = 0x9F - self->unk08;
-            if (a3 < n)
-                n = a3;
-            crt_memcpy_s_5ab80((char*)self + self->unk08 + 0x10, n, a2, n);
+            if (length < n)
+                n = length;
+            crt_memcpy_s_5ab80((char*)self + self->unk08 + 0x10, n, from, n);
             self->unk08 += n;
             *((char*)self + self->unk08 + 0x10) = 0;
         }
-    } else if (a3 && !bnet_Logger_IsMuted(g_bnet_LogCategory_BdkMemory, 3)) {
+    } else if (length && !bnet_Logger_IsMuted(g_bnet_LogCategory_BdkMemory, 3)) {
         if (bnet_Logger_IsStarted() && bnet_Logger_GetCategoryLevel((char*)(unsigned long long)g_bnet_LogCategory_BdkMemory) <= 3)
             bnet_Logger_Log_bnet_BdkMemoryLogT((void*)3,
                                                "FixedString Warning: %s\nAdd BNET_FIXED_STRING_ASSERTS preprocessor flag to trigger assert.",

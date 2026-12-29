@@ -47,7 +47,7 @@ struct GFxVal {
 };
 }
 extern "C" Inventory3DManager* DAT_1432309f8;
-extern "C" unsigned int Inventory3DManager_LoadInventoryItem_3ddd0(char* a1, InventoryEntryData* a2);
+extern "C" unsigned int Inventory3DManager_LoadInventoryItem_3ddd0(char* self, InventoryEntryData* inventoryEntryData);
 
 // sub_14091d930  name: CraftingSubMenus::EnchantConstructMenu::ItemChangeEntry::~ItemChangeEntry  // src: EXE (RTTI CraftingSubMenus::EnchantConstructMenu::ItemChangeEntry; stores vtbl_141973d78 as its own vptr)
 // CraftingSubMenus::EnchantConstructMenu entry scalar deleting dtor (ItemChangeEntry -> CategoryListEntry)

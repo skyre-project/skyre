@@ -38,7 +38,7 @@ extern "C" char DAT_1417c85a8[];  // import slot (initdata/import_thunks.cpp)
 extern "C" char DAT_1417c8640[];  // import slot (initdata/import_thunks.cpp)
 extern "C" char DAT_1417c8778[];  // import slot (initdata/import_thunks.cpp)
 
-extern "C" __declspec(noreturn) void sub_140a8f520(Struct_140a8f520_a1* a1) {
+extern "C" __declspec(noreturn) void sub_140a8f520(Struct_140a8f520_a1* msg /* src: GUESS (medium) */) {
     alignas(16) char frame[0x100];
     try {
         Struct_140a8f520_obj* obj = (Struct_140a8f520_obj*)frame;  // std::ostringstream: ostream at +0, stringbuf at +8, virtual basic_ios at +0x88
@@ -54,9 +54,9 @@ extern "C" __declspec(noreturn) void sub_140a8f520(Struct_140a8f520_a1* a1) {
         obj->unk08 = std_basic_stringbuf_char_std_char_traits_char_std_allocator_char_vftable;
         obj->unk70 = 0;
         obj->unk78 = 4;
-        unsigned long long n = a1->unk10;
-        const char* s = (const char*)a1;
-        if (a1->unk18 >= 0x10) s = (const char*)a1->unk00;
+        unsigned long long n = msg->unk10;
+        const char* s = (const char*)msg;
+        if (msg->unk18 >= 0x10) s = (const char*)msg->unk00;
         std_Insert_string(obj, s, n);
         _wassert(L"false && oss.str().c_str()", L"e:\\skyrim10\\sdk10\\jsoncpp\\src\\lib_json\\jsoncpp.cpp", 0xA0Au);
         abort();

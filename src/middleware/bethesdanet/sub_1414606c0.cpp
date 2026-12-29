@@ -112,7 +112,7 @@ extern "C" void* vtbl_141ae7b00[];
 extern "C" void* vtbl_141b1dbe8[];
 
 extern "C" void* bnet_DeleteObject_5d140(void* p);  // 14145d140
-extern "C" char* bnet_BethesdaNetClient_ctor(void* a1, const void* a2, void** a3, void* a4);  // 141460ce0
+extern "C" char* bnet_BethesdaNetClient_ctor(void* self, const void* a2, void** a3, void* a4);  // 141460ce0
 extern "C" void DestroyObject_6b770(void* callable);  // 14146b770
 extern "C" long long sub_14146c010(void* self);
 extern "C" void bnet_CriticalSection_Lock(void* criticalSection);  // 1412ed490

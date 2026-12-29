@@ -75,7 +75,7 @@ struct TagScope {
     ~TagScope() { *p = old; }
 };
 }
-extern "C" __int64 bhkShape_CopyMembers(bhkShape* a1, bhkShape* a2, void* a3);  // 141082e70
+extern "C" __int64 bhkShape_CopyMembers(bhkShape* self, bhkShape* dest, void* a3);  // 141082e70
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 // module TLS +0x768

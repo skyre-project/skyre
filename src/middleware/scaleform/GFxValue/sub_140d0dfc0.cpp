@@ -21,10 +21,10 @@ extern "C" double DAT_1419b6988;
 extern "C" double DAT_1419b6978;
 extern "C" double DAT_141a27d28;
 
-extern "C" unsigned int sub_140d0dfc0(Val* a1, char* a2) {
-    if (*(char*)a1 == 4)
-        return ((Struct_140d0dfc0_a1*)a1)->unk08;
-    double v = GASValue_ToNumber(a1, a2);
+extern "C" unsigned int sub_140d0dfc0(Val* ref /* src: GUESS (low) */, char* env /* src: GUESS (medium) */) {
+    if (*(char*)ref == 4)
+        return ((Struct_140d0dfc0_a1*)ref)->unk08;
+    double v = GASValue_ToNumber(ref, env);
     if (v == 0.0 || (*(unsigned long long*)&v & 0x7FF0000000000000ULL) == 0x7FF0000000000000ULL)
         return 0;
     if (!(v < DAT_1419b6988) && !(DAT_1419b6978 < v))

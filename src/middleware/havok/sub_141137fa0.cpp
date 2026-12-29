@@ -38,10 +38,10 @@ struct Pool48 {
 };
 }  // namespace
 
-extern "C" void sub_141137fa0(Pool48* a1, uint16_t a2, char** a3, uint16_t* a4) {
+extern "C" void sub_141137fa0(Pool48* a1, uint16_t key /* src: GUESS (low) */, char** a3, uint16_t* a4) {
     int oldSize = a1->items.size;
     int cap = a1->items.cap & 0x3FFFFFFF;
-    int newSize = a2;
+    int newSize = key;
     if (cap < newSize) {
         int newCap = cap * 2;
         if (newSize >= newCap) {

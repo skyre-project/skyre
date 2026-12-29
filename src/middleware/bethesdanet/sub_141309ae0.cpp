@@ -1,8 +1,8 @@
 // name: bnet::GetPlatformName  // src: GUESS (confidence: high) (Maps a platform/store enum value (1..9) to its string name, or "(null)")
 // Maps a platform/store enum value (1..9) to its string name, or "(null)".
 
-extern "C" const char* sub_141309ae0(int a1) {
-    switch (a1) {
+extern "C" const char* sub_141309ae0(int platform /* src: GUESS (medium) */) {
+    switch (platform) {
     case 1:
         return "BNET";
     case 7:

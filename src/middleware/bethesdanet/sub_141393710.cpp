@@ -99,6 +99,7 @@ struct CtrlRef {
 }
 
 // Ref-counted request dispatch: resolves/acquires an object from a1 and forwards a2 into a1[5].
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_141393710(Struct_141393710_a1* self /* src: GUESS (medium) */, Struct_141393710_a2* object /* src: GUESS (low) */) {
     if (object->unk10 == 0) {
         CtrlRef ctrlRef;
@@ -121,13 +122,13 @@ extern "C" long long sub_141393710(Struct_141393710_a1* self /* src: GUESS (medi
                 ctrlRef.ctrl = (volatile long*)self->unk18;
             }
         }
-        Struct_141393710_v6* v6 = (Struct_141393710_v6*)ctrlRef.obj;
-        if (v6) {
-            if (!v6->unk49 || v6->unk48) {
-                bnet_Connection_Touch(v6);
-                sub_141398960(self, &ctrlRef, v6);
-                sub_141398790(self, &ctrlRef, v6);
-                v6->unk48 = 1;
+        Struct_141393710_v6* owner = (Struct_141393710_v6*)ctrlRef.obj;
+        if (owner) {
+            if (!owner->unk49 || owner->unk48) {
+                bnet_Connection_Touch(owner);
+                sub_141398960(self, &ctrlRef, owner);
+                sub_141398790(self, &ctrlRef, owner);
+                owner->unk48 = 1;
                 struct {
                     void* a;
                     void* b;
@@ -141,7 +142,7 @@ extern "C" long long sub_141393710(Struct_141393710_a1* self /* src: GUESS (medi
                 }
                 copy.a = self->unk00;
                 copy.b = unk08;
-                std_shared_ptr_dtor_08d70(v6->unk18, &copy);
+                std_shared_ptr_dtor_08d70(owner->unk18, &copy);
             }
         } else {
             object->unk10 = 0x2000000000013LL;

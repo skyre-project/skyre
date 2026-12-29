@@ -35,7 +35,7 @@ extern "C" void* ExtraDataList_GetInventoryChanges(void* self);  // 140164c20
 extern "C" const char* TESForm_GetFullName(TESForm* form);  // 1401e8460
 extern "C" void InventoryEntryData_dtor(void* self);  // 140228110
 extern "C" unsigned int InventoryEntryData_GetCountDelta(void* a);  // 140228e80
-extern "C" void ActorEquipManager_EquipObject_dc310(void* param_1, Actor* param_2, TESBoundObject* param_3, void* param_4, unsigned int param_5, long long param_6, unsigned char param_7, unsigned char param_8, unsigned char param_9, unsigned char param_10);  // 1406dc310
+extern "C" void ActorEquipManager_EquipObject_dc310(void* self, Actor* actor, TESBoundObject* form, void* filterRef, unsigned int param_5, long long handler, unsigned char param_7, unsigned char param_8, unsigned char param_9, unsigned char param_10);  // 1406dc310
 extern "C" void sub_1407481c0(void* a);
 extern "C" void SendHUDMessage_ShowHUDMessage(const char* text, void* ctx, bool dedupe);  // 140991a30
 extern "C" void SkyrimScript_LogFormError(const TESForm* item, const void* a2, BSScript__IVirtualMachine* obj, int a4, unsigned int a5);  // 1409cf6e0

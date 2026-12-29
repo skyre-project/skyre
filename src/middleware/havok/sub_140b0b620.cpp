@@ -17,10 +17,11 @@ static_assert(sizeof(Struct_140b0b620_v3) == 0xA, "Struct_140b0b620_v3 layout");
 extern "C" unsigned int DAT_14325a844;
 extern "C" __int64 hkbFootIkModifier_ctor_0aaf0(void* p, __int64 a);  // 140b0aaf0
 
-extern "C" __int64 sub_140b0b620(__int64 a1) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" __int64 sub_140b0b620(__int64 mod /* src: GUESS (medium) */) {
     hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = Value->heap;
-    Struct_140b0b620_v3* v3 = (Struct_140b0b620_v3*)obj->blockAlloc(0x100);
-    v3->unk08 = 0x100;
-    return hkbFootIkModifier_ctor_0aaf0(v3, a1);
+    Struct_140b0b620_v3* footIkModifier = (Struct_140b0b620_v3*)obj->blockAlloc(0x100);
+    footIkModifier->unk08 = 0x100;
+    return hkbFootIkModifier_ctor_0aaf0(footIkModifier, mod);
 }

@@ -114,7 +114,7 @@ static_assert(sizeof(Struct_1410085a0_renderer) == 0x2828, "Struct_1410085a0_ren
 }
 
 extern "C" void sub_141011dc0();
-extern "C" void BSScatterTable_Compact_13730(char* a1);  // 141013730
+extern "C" void BSScatterTable_Compact_13730(char* scatterTable);  // 141013730
 extern "C" long long BSGraphics_ReleaseStateObjects(void);  // 14102bb40
 
 extern "C" char DAT_141a743e0[];

@@ -20,8 +20,8 @@ static_assert(sizeof(Struct_140ac5000_a1) == 0x10, "Struct_140ac5000_a1 layout")
 }
 extern "C" int hkMapBase_void_const_findKey(void* self, unsigned long long key);  // 140ac4c00
 
-extern "C" int sub_140ac5000(Struct_140ac5000_a1* self /* src: GUESS (medium) */, unsigned long long a2, void** out /* src: GUESS (medium) */) {
-    int idx = hkMapBase_void_const_findKey(self, a2);
+extern "C" int sub_140ac5000(Struct_140ac5000_a1* self /* src: GUESS (medium) */, unsigned long long key /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */) {
+    int idx = hkMapBase_void_const_findKey(self, key);
     if (idx > self->unk0C)
         return 1;
     char* base = (char*)self->unk00;

@@ -3,7 +3,7 @@
 // sub_14016ed10: lock a1+0x18, call sub_14017e840(a1,0x8e); if non-null call sub_14017fa30, then release the lock.
 
 // ExtraDataList in sub_14016ed10: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
-extern "C" long long* BaseExtraList_GetExtraByType(long long param_1, unsigned long long param_2);  // 14017e840
+extern "C" long long* BaseExtraList_GetExtraByType(long long self, unsigned long long typeId);  // 14017e840
 extern "C" void ExtraDataList_RemoveExtra(char* self, void* a, bool b);  // 14017fa30
 extern "C" void BSReadWriteLock_LockForWrite(volatile unsigned long* lock);  // 140ce32d0
 extern "C" void BSReadWriteLock_UnlockForWrite(char* lock);  // 140ce3520

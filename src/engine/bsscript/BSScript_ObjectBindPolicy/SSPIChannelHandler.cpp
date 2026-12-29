@@ -93,22 +93,22 @@ struct Struct_1414812c0_self {
 };
 static_assert(sizeof(Struct_1414812c0_self) == 0x1270, "Struct_1414812c0_self layout");
 }
-extern "C" bool bnet_Logger_GoesToReport(int a1, int a2);  // 14128c1a0
+extern "C" bool bnet_Logger_GoesToReport(int level, int a2);  // 14128c1a0
 extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
-extern "C" bool bnet_Logger_IsMuted(int a1, int a2);  // 14128c360
+extern "C" bool bnet_Logger_IsMuted(int a1, int level);  // 14128c360
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 extern "C" void bnet_Log_BDK_Internal(void* a, const char* fmt, ...);  // 1412d7c70
 extern "C" void bnet_ReportLog_bdk_internal(void* a, const char* fmt, ...);  // 1412d7cb0
-extern "C" void* bnet_JobShard_ctor_f9660(void* a1);  // 1412f9660
+extern "C" void* bnet_JobShard_ctor_f9660(void* queue);  // 1412f9660
 extern "C" void bnet_JobShard_dtor_f9f20(void* p);  // 1412f9f20
 extern "C" unsigned long long bnet_GetGlobalContext();  // 1412fc5f0
-extern "C" void** bnet_SecurityContext_GetSharedFunctionTable(char* a1, void** a2);  // 141347980
-extern "C" void* bnet_SharedMutex_ctor(void* a1);  // 1413821d0
+extern "C" void** bnet_SecurityContext_GetSharedFunctionTable(char* self, void** out);  // 141347980
+extern "C" void* bnet_SharedMutex_ctor(void* lock);  // 1413821d0
 extern "C" void* bnet_TaskList_ctor(char* self);  // 141382570
 extern "C" void** bnet_Subscription_ctor(void** self);  // 141390450
 extern "C" char* FixedVector_resize_6e500(long long* a1, unsigned long long a2, long long a3, long long a4);  // 14146e500
-extern "C" void*** CreateSocketOperation_795f0(void*** a1, void (***a2)(void*, void*), void** a3, void* a4);  // 1414795f0
-extern "C" long long bnet_SSPIChannelHandler_ReportError(void* a1, long long a2, void* a3);  // 1414868d0
+extern "C" void*** CreateSocketOperation_795f0(void*** result, void (***a2)(void*, void*), void** callbackQueue, void* callback);  // 1414795f0
+extern "C" long long bnet_SSPIChannelHandler_ReportError(void* a1, long long error, void* text);  // 1414868d0
 extern "C" void DestroyObject_86c30(void*** a);  // 141486c30
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
 extern "C" char vtbl_141ae6418[];

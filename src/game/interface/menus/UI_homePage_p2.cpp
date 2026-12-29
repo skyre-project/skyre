@@ -94,7 +94,7 @@ extern "C" void* vtbl_141b5a570[];
 extern "C" void* vtbl_141b5a5a8[];
 extern "C" void* vtbl_141b5b570[];
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
-extern "C" void I_bottomBar_ResetButtonComponentModes(char* a1);  // 1415e4f90
+extern "C" void I_bottomBar_ResetButtonComponentModes(char* self);  // 1415e4f90
 extern "C" void UI_bottomBar_Initialize(void* self, void* arg);  // 1415e6c50
 extern "C" void* UI_bottomBar_ctor(char* self, void* parent);  // 1415e6cf0
 extern "C" void UIContainer_SetContent(long long* self, long long content);  // 1415f1cd0
@@ -103,9 +103,9 @@ extern "C" void UI_Button3_SetText(char* self, const char* text);  // 1415f2210
 extern "C" char* UI_Button3_ctor(char* self, void* a2, void* a3, const Rect16* r);  // 1415f2370
 extern "C" void CreationsMenu_RebuildBottomBar(char* self);  // 1415f2570
 extern "C" char* UI_image_ctor(char* self, void* a2);  // 1415f5e30
-extern "C" void** sub_1415fe5b0(char* a1, __int64 a2);
-extern "C" void** sub_1415fe6d0(char* a1, long long a2);
-extern "C" void UI_homePage_SetSelectedItem(Menu* m, unsigned a2, int a3, bool a4);  // 1415fee40
+extern "C" void** sub_1415fe5b0(char* self, __int64 a2);
+extern "C" void** sub_1415fe6d0(char* self, long long a2);
+extern "C" void UI_homePage_SetSelectedItem(Menu* m, unsigned index, int selection, bool updateScroll);  // 1415fee40
 namespace {
 
 static __forceinline void* MMAlloc(size_t sz) {

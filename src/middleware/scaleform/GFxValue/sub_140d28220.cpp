@@ -251,24 +251,24 @@ extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" unsigned long long GASString_GetLength(long long* p);  // 140d0a470
 extern "C" void GASString_ResolveLowercase_Impl(u64* self);  // 140d0aa20
 extern "C" unsigned char* GASValue_ctor_0bb00(unsigned char* out, GASObject* o);  // 140d0bb00
-extern "C" GFxTaggedValueSlot* GASValue_ctor_0bc90(void* a1, GFxASCharacter* a2);  // 140d0bc90
+extern "C" GFxTaggedValueSlot* GASValue_ctor_0bc90(void* self, GFxASCharacter* asCharacter);  // 140d0bc90
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" void GASValue_assign(unsigned char* dst, unsigned char* src);  // 140d0be80
-extern "C" void GASValue_SetAsCharacter(unsigned char* a1, GFxASCharacter* a2);  // 140d0d5c0
+extern "C" void GASValue_SetAsCharacter(unsigned char* self, GFxASCharacter* character);  // 140d0d5c0
 extern "C" void GASValue_SetAsObject(char* var, char* obj);  // 140d0d6d0
 extern "C" long long GASValue_ToObjectInterface(char* v, long long ctx);  // 140d0e5f0
-extern "C" GASObject* GASObject_ctor_10ed0(char* a1, void* a2);  // 140d10ed0
+extern "C" GASObject* GASObject_ctor_10ed0(char* self, void* a2);  // 140d10ed0
 extern "C" void GASFunctionRefBase_SetLocalFrame(char* v, char* ref, char weak);  // 140d17890
-extern "C" char GASLocalFrame_SetLocal(GASEnvironment* a1, uint64_t* a2, uint64_t a3);  // 140d1dac0
-extern "C" bool GASString_CompareBuiltIn_CaseCheck(unsigned long long* a1, unsigned long long* a2, bool a3);  // 140d1ed50
-extern "C" unsigned long long GASEnvironment_FindAndGetVariableRaw(void* a1, Arg* a2);  // 140d243f0
-extern "C" long long GASEnvironment_FindLocal(GASEnvironment* a1, u64* a2);  // 140d248c0
+extern "C" char GASLocalFrame_SetLocal(GASEnvironment* a1, uint64_t* a2, uint64_t src);  // 140d1dac0
+extern "C" bool GASString_CompareBuiltIn_CaseCheck(unsigned long long* self, unsigned long long* text, bool caseSensitive);  // 140d1ed50
+extern "C" unsigned long long GASEnvironment_FindAndGetVariableRaw(void* self, Arg* params);  // 140d243f0
+extern "C" long long GASEnvironment_FindLocal(GASEnvironment* environment, u64* name);  // 140d248c0
 extern "C" void GFxLogBase_LogAction(long long a1, const char* fmt, ...);  // 140d2b810
-extern "C" void GASEnvironment_SetLocal(GASEnvironment* a1, void* a2, void* a3);  // 140d2e140
-extern "C" int GFxMovieRoot_ParseLevelName(char* a1, char** a2, char a3);  // 140d4c9c0
-extern "C" GVClass_141a2c670* GASArrayObject_ctor_6aaf0(char* a1, char* a2);  // 140d6aaf0
-extern "C" void GASArrayObject_Resize(char* a1, int a2);  // 140d6d6a0
-extern "C" void GASArrayObject_SetElement(char* a1, int a2, unsigned char* a3);  // 140d6d860
+extern "C" void GASEnvironment_SetLocal(GASEnvironment* self, void* varname, void* value);  // 140d2e140
+extern "C" int GFxMovieRoot_ParseLevelName(char* a1, char** a2, char isCaseSensitive);  // 140d4c9c0
+extern "C" GVClass_141a2c670* GASArrayObject_ctor_6aaf0(char* self, char* environment);  // 140d6aaf0
+extern "C" void GASArrayObject_Resize(char* self, int newLength);  // 140d6d6a0
+extern "C" void GASArrayObject_SetElement(char* a1, int a2, unsigned char* src);  // 140d6d860
 
 extern "C" char sub_140d28220(GASEnvironment* self, GASEnvironment__GetVarParams* params) {
     Val32 v72;

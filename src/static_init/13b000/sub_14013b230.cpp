@@ -35,25 +35,26 @@ typedef void (*sub_10000000000000144_fn)(void);
 extern "C" unsigned long long MemoryManager_AllocAligned_0ec50(unsigned long long n);  // 14010ec50
 extern "C" void* crt_memcpy(void* dst, const void* src, unsigned long long n);  // 1415a97ec
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_14013b230(Struct_14013b230_self* self, unsigned long long* a2) {
     sub_1417c85a8(self);
     self->__vftable = (void*)std_basic_stringbuf_char_std_char_traits_char_std_allocator_char_vftable;
-    unsigned long long v4 = a2[2];
+    unsigned long long size = a2[2];
     char* src = (char*)a2;
     if (a2[3] >= 0x10u)
         src = (char*)*a2;
     int unk70 = 0;
-    if (v4 > 0x7FFFFFFFull) {
+    if (size > 0x7FFFFFFFull) {
         sub_10000000000000144();
         __debugbreak();
     }
-    if (v4) {
-        char* buffer = (char*)MemoryManager_AllocAligned_0ec50(v4);
-        crt_memcpy(buffer, src, v4);
-        *(char**)self->seekhigh = buffer + v4;
+    if (size) {
+        char* buffer = (char*)MemoryManager_AllocAligned_0ec50(size);
+        crt_memcpy(buffer, src, size);
+        *(char**)self->seekhigh = buffer + size;
         *(char**)self->unk18 = buffer;
         *(char**)self->unk38 = buffer;
-        *(unsigned int*)self->unk50 = (unsigned)v4;
+        *(unsigned int*)self->unk50 = (unsigned)size;
         unsigned long long unk68 = self->seekhigh;
         *(char**)self->unk20 = buffer;
         *(char**)self->unk40 = buffer;

@@ -32,7 +32,7 @@ extern "C" char DAT_1420bce08[];
 
 extern "C" char* hkpShapeCollection_ctor(char* a, char* b, char* c);  // 140b49230
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
-extern "C" void hkpListShape_setShapes(char* self, void* a2, int a3, int*, int a4);  // 140b40a30
+extern "C" void hkpListShape_setShapes(char* self, void* shapes, int numShapes, int*, int referencePolicy);  // 140b40a30
 
 struct Opaque_140b3ffa0_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 extern "C" char* sub_140b3ffa0(Struct_140b3ffa0_a1* self, Opaque_140b3ffa0_a2* shapeArray, int numShapes, int reference) {

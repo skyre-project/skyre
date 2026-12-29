@@ -43,7 +43,7 @@ struct Hold {
 };
 }
 
-extern "C" void* sub_14139a090(Struct_14139a090_a1* self /* src: GUESS (medium) */, void* a2, unsigned short a3, unsigned short a4, void* a5, void* a6) {
+extern "C" void* sub_14139a090(Struct_14139a090_a1* self /* src: GUESS (medium) */, void* a2, unsigned short system /* src: GUESS (medium) */, unsigned short message /* src: GUESS (medium) */, void* payload /* src: GUESS (medium) */, void* callback /* src: GUESS (medium) */) {
     crt_Lock_shared_ptr_spin_lock(self, a2);
     Struct_14139a090_v13* unk28 = (Struct_14139a090_v13*)self->unk28;
     if (unk28) {
@@ -55,9 +55,9 @@ extern "C" void* sub_14139a090(Struct_14139a090_a1* self /* src: GUESS (medium) 
         Hold g(unk20, (char*)unk28);
         crt_Unlock_shared_ptr_spin_lock();
         if (unk20)
-            bnet_Connection_SendNotification(unk20, a2, a3, a4, a5, a6);
+            bnet_Connection_SendNotification(unk20, a2, system, message, payload, callback);
         else
-            bnet_MakeSocketTerminatedError(self, a2, a5, a6);
+            bnet_MakeSocketTerminatedError(self, a2, payload, callback);
     }
     return a2;
 }

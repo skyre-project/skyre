@@ -2,7 +2,7 @@
 // Adjustor thunk subtracting 0x48 from this and tail-calling sub_140b9c0c0.
 #include "types/hkpDisableEntityCollisionFilter.h"
 #include "skd_derived.h"
-extern "C" __int64 hkpDisableEntityCollisionFilter_dtor_9c0c0(hkpDisableEntityCollisionFilter* a1, char a2);  // 140b9c0c0
+extern "C" __int64 hkpDisableEntityCollisionFilter_dtor_9c0c0(hkpDisableEntityCollisionFilter* self, char flags);  // 140b9c0c0
 
 extern "C" __int64 sub_140b9bcc0(hkpEntityListener* self, char flags) {
     return hkpDisableEntityCollisionFilter_dtor_9c0c0(SKD_DERIVED(hkpDisableEntityCollisionFilter, self), flags);

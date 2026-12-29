@@ -81,16 +81,16 @@ extern "C" long long GASValue_ToObject(char* node, long long* ctx);  // 140d0e3b
 extern "C" long long* GASValue_ToStringImpl(char* v, long long* out, long long ctx, int base, char noMeta);  // 140d0ead0
 extern "C" unsigned long long GASValue_ToUInt32(char* v, char* env);  // 140d0eff0
 
-extern "C" char* sub_140d967b0(Struct_140d967b0_a1* a1, GASFnCall* a2, int a3, const Struct_140d967b0_a4* a4) {
-    a1->unk00 = a4->unk00;
-    a1->unk04 = a4->unk04;
-    a1->unk08 = a4->unk08;
-    a1->unk0C = a4->unk0C;
+extern "C" char* sub_140d967b0(Struct_140d967b0_a1* a1, GASFnCall* a2, int depth /* src: GUESS (medium) */, const Struct_140d967b0_a4* current /* src: GUESS (low) */) {
+    a1->unk00 = current->unk00;
+    a1->unk04 = current->unk04;
+    a1->unk08 = current->unk08;
+    a1->unk0C = current->unk0C;
 
     if ((*(int32_t*)(uint32_t*)&a2->NArgs) < 1)
         return (char*)a1;
 
-    char* argVal = GASFnCall_Arg(a2, a3);
+    char* argVal = GASFnCall_Arg(a2, depth);
     Struct_140d967b0_obj* obj = (Struct_140d967b0_obj*)GASValue_ToObject(argVal, (long long*)(Struct_140d192f0*)a2->Env);
     if (!obj)
         return (char*)a1;

@@ -17,10 +17,10 @@ extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" char DAT_141b10480[];
 
 // Scalar deleting destructor: base dtor on this+0x10, set vptr, optional free (size 0xB0).
-extern "C" void* sub_141458cc0(Struct_141458cc0_a1* a1, char a2) {
-    bnet_Buffer_dtor_58790(&a1->unk10);
-    a1->unk00 = bnet_CustomData_Value_vftable;
-    if ((a2 & 1) != 0)
-        ((void (*)(void*, unsigned))operator_delete_sized)(a1, 0xb0);
-    return a1;
+extern "C" void* sub_141458cc0(Struct_141458cc0_a1* self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
+    bnet_Buffer_dtor_58790(&self->unk10);
+    self->unk00 = bnet_CustomData_Value_vftable;
+    if ((flags & 1) != 0)
+        ((void (*)(void*, unsigned))operator_delete_sized)(self, 0xb0);
+    return self;
 }

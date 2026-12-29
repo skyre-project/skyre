@@ -7,7 +7,7 @@
 #include "types/SCRIPT_PARAMETER.h"
 #include "types/TESObjectREFR.h"
 extern "C" bool Script_ParseParameters(char* params, char* data, unsigned* off, TESObjectREFR* a4, long long a5, Script* script, long long ctx, ...);  // 140344ca0
-extern "C" char LocAliasHasKeyword_Condition(TESObjectREFR* a3, unsigned v10, BGSKeyword* v11, long long* a7);  // 14033af40
+extern "C" char LocAliasHasKeyword_Condition(TESObjectREFR* a3, unsigned v10, BGSKeyword* keyword, long long* outValue);  // 14033af40
 
 extern "C" char sub_14036ba30(SCRIPT_PARAMETER* apParameters /* name src: FO4_PDB */, SCRIPT_FUNCTION__ScriptData* apCompiledParams /* name src: FO4_PDB */, TESObjectREFR* apRefObject /* name src: FO4_PDB */, TESObjectREFR* apContainer /* name src: FO4_PDB */, Script* apScript /* name src: FO4_PDB */, ScriptLocals* apScriptLocals /* name src: FO4_PDB */, double* afReturnValue /* name src: FO4_PDB */, int* auiOffset /* name src: FO4_PDB */) {
     unsigned uialiasID /* name src: FO4_PDB */ = 0;  // name was: parsedId (GUESS low)

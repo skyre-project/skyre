@@ -29,7 +29,7 @@ static_assert(sizeof(Struct_140abbba0_v4) == 0x20, "Struct_140abbba0_v4 layout")
 
 extern "C" void hkAlgorithm_sortList_Thunk_bc930(__int64 aw1);  // 140abc930
 extern "C" void hkAlgorithm_sortList_Thunk_bc940(__int64 aw1);  // 140abc940
-extern "C" void hkFreeList_moveTopToFree(void* a1);  // 140abc740
+extern "C" void hkFreeList_moveTopToFree(void* self);  // 140abc740
 
 extern "C" unsigned int sub_140abbba0(Struct_140abbba0_a1* self) {
     uint64_t b = self->activeBlocks;

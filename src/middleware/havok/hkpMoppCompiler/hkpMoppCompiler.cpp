@@ -146,20 +146,20 @@ extern "C" unsigned int DAT_14325a844;
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);
 extern "C" void* hkMemoryRouter_easyAlloc(void** alloc, int n);
-extern "C" void hkMemoryAllocator_SizedHeaderFree(void* a1, char* a2);
+extern "C" void hkMemoryAllocator_SizedHeaderFree(void* self, char* text);
 extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);
 extern "C" void hkString_memCpy(char* a, char* b, char* c);
 extern "C" char* hkpMoppCostFunction_ctor(char* a1, char* a2);
-extern "C" unsigned int hkpMoppCompiler_calculateRequiredBufferSize(void* a1, void* a2);
+extern "C" unsigned int hkpMoppCompiler_calculateRequiredBufferSize(void* self, void* a2);
 extern "C" unsigned int sub_141117b80(char* a);
 extern "C" void WriteBigEndianUInt32(char* a, unsigned int b);
 extern "C" void hkpMoppDefaultSplitter_ctor(void* a);
 extern "C" void hkBaseObject_dtor_29550(void** a);
-extern "C" void* hkpMoppDefaultSplitter_buildTree(void* a1p, void* a2, void* a3, void* a4, void* a5, void** a6);
-extern "C" void* hkpMoppCodeGenerator_ctor(char* a1, unsigned int a2);
+extern "C" void* hkpMoppDefaultSplitter_buildTree(void* splitter, void* a2, void* a3, void* a4, void* a5, void** a6);
+extern "C" void* hkpMoppCodeGenerator_ctor(char* self, unsigned int a2);
 extern "C" void** hkpMoppCodeGenerator_dtor_2b050(char* self);
 extern "C" void* hkpMoppDefaultCodeGenerator_CreateMoppCode(char* a1);
-extern "C" void* hkpMoppDefaultAssembler_ctor(Assembler* self, void* a2, void* a3, void* a4);
+extern "C" void* hkpMoppDefaultAssembler_ctor(Assembler* self, void* state, void* a3, void* a4);
 extern "C" void** hkpMoppDefaultAssembler_dtor_2b650(char* a1);
 
 // sub_141117570  name: hkpMoppCompiler::hkpMoppCompiler  // src: LE_MAP (??0hkpMoppCompiler@@QAE@W4hkpMoppMeshType@@@Z, best candidate within its source file (tools: small pool), confidence: medium: score 9.2, 5.9 above the next one)

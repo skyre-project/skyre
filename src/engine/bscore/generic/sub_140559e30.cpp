@@ -19,7 +19,7 @@ struct RCObj {
 extern "C" __declspec(dllimport) int _strnicmp(const char*, const char*, size_t);
 extern "C" __declspec(dllimport) int _splitpath_s(const char*, char*, size_t, char*, size_t, char*, size_t, char*, size_t);
 extern "C" char* BSResource_PrepareName(void* dst, unsigned long long size, const char* a, const void* b);  // 140ecdeb0
-extern "C" unsigned int BSResource_OpenFileAtLocation(const void* loc, void* pout, bool flag, void* p4);  // 140eceac0
+extern "C" unsigned int BSResource_OpenFileAtLocation(const void* loc, void* pout, bool flag, void* context);  // 140eceac0
 extern "C" bool BSResource_RegisterStream(void* p, void* pp);  // 140ecf090
 
 // locals: src: GUESS (confidence: low) (named from their use)

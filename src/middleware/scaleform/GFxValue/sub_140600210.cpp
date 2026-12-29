@@ -37,7 +37,7 @@ extern "C" void BSPlatform_UpdateUserContent(void*);  // 140a686f0
 extern "C" long long BSPlatform_BSBethesdaPlatform_RequestMessageOfTheDay(void*, void*);  // 141257d50
 extern "C" void InstalledContent_ReportChanges();  // 1406006b0
 extern "C" void sub_140600a20();
-extern "C" void sub_140600970(int a1, long long a2, char* a3);
+extern "C" void sub_140600970(int result, long long a2, char* message);
 extern "C" char DAT_141900790[];
 extern "C" char DAT_1419007c8[];
 extern "C" char DAT_1418fff88[];
@@ -51,7 +51,7 @@ struct FuncImpl {
 };
 }
 
-extern "C" long long sub_140600210(unsigned int a1) {
+extern "C" long long sub_140600210(unsigned int flags /* src: GUESS (low) */) {
     alignas(8) unsigned char f1_ff[0x40];  // frame_fix: retail frame object v2 (f1), class 25
     typedef FuncImpl f1_ff_t;
     f1_ff_t& f1 = *reinterpret_cast<f1_ff_t*>(f1_ff + 0x0);
@@ -62,7 +62,7 @@ extern "C" long long sub_140600210(unsigned int a1) {
     typedef FuncImpl f3_ff_t;
     f3_ff_t& f3 = *reinterpret_cast<f3_ff_t*>(f3_ff + 0x0);
     if (g_pBSPlatform_BSBethesdaPlatform[0xA] == 0) {
-        BSPlatform_BSBethesdaPlatform_Initialize(g_pBSPlatform_BSBethesdaPlatform, a1);
+        BSPlatform_BSBethesdaPlatform_Initialize(g_pBSPlatform_BSBethesdaPlatform, flags);
         f1.vt = std_Func_impl_no_alloc_void_cdecl_BSTArray_BSPlatform_BSContentId_BSTArrayHeapAllocator_const_ptr64_void_BSTAr;
         f1.fn = (void*)InstalledContent_ReportChanges;
         ((Struct_140600210_f1*)(&f1))->unk38 = &f1;

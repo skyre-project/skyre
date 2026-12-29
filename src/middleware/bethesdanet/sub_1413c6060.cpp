@@ -33,7 +33,7 @@ struct Pr {
 };
 }
 
-extern "C" __int64 sub_1413c6060(__int64* a1, __int64* a2, __int64* a3, __int64 a4) {
+extern "C" __int64 sub_1413c6060(__int64* a1, __int64* a2, __int64* a3, __int64 callback /* src: GUESS (medium) */) {
     void* obj = g_bnet_ModDetails_dtor_pItem(0x23048);
     Pr gameSession = {0, 0};
     Struct_1413c6060_r8* r8 = (Struct_1413c6060_r8*)a2[1];
@@ -53,5 +53,5 @@ extern "C" __int64 sub_1413c6060(__int64* a1, __int64* a2, __int64* a3, __int64 
     __int64 v13 = *a3;
     copy.hi = (__int64)rc;
     copy.lo = p1;
-    return bnet_Session_GameAccountLinkRequest_ctor(obj, &copy, &gameSession, v13, a4);
+    return bnet_Session_GameAccountLinkRequest_ctor(obj, &copy, &gameSession, v13, callback);
 }

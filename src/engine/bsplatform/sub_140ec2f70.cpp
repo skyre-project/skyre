@@ -42,12 +42,12 @@ extern "C" int DAT_14369ac98;
 
 extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstSize, const void* src, unsigned long long count);  // 14010c240
 extern "C" int BSStorage_PrepareStreamBuffer(void* s, unsigned long long n);  // 1402fec00
-extern "C" int Stream_WriteU16(void* self, unsigned short a2);  // 1409bb300
+extern "C" int Stream_WriteU16(void* self, unsigned short value);  // 1409bb300
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void* BSSystemFileStorage_ctor(BSSystemFileStorage* self, const void* a2, unsigned int mode, unsigned int a4);  // 140ec3260
 extern "C" void BSSystemFileStorage_dtor_c32f0(BSSystemFileStorage* self);  // 140ec32f0
 extern "C" unsigned char BSSystemFileStorage_IsGood(BSSystemFileStorage* a);  // 140ec3320
-extern "C" int BSSystemFileStorage_RefreshFileAttributes(BSSystemFileStorage* a1, void* a2);  // 140ec33a0
+extern "C" int BSSystemFileStorage_RefreshFileAttributes(BSSystemFileStorage* self, void* out);  // 140ec33a0
 extern "C" unsigned int BSSystemFileStorage_Read_c35c0(BSSystemFileStorage* self, unsigned int n, void* buf);  // 140ec35c0
 
 namespace {

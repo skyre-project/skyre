@@ -13,9 +13,9 @@ static_assert(sizeof(Struct_141345ec0_a2) == 0x48, "Struct_141345ec0_a2 layout")
 }
 
 extern "C" long long* std_vector_vector_Copy_35350(long long* a1, long long* a2);  // 141335350
-extern "C" void std_vector_assign_378f0(long long* a1, long long* a2);  // 1413378f0
+extern "C" void std_vector_assign_378f0(long long* self, long long* other);  // 1413378f0
 extern "C" long long* std_vector_unsigned_int_vector_Copy(long long* a1, unsigned long long* a2);  // 1413454a0
-extern "C" void std_vector_assign_46b40(long long* a1, unsigned long long* a2);  // 141346b40
+extern "C" void std_vector_assign_46b40(long long* self, unsigned long long* other);  // 141346b40
 
 extern "C" long long* sub_141345ec0(long long* a1, Struct_141345ec0_a2* a2) {
     std_vector_vector_Copy_35350(a1, (long long*)a2);

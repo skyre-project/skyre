@@ -23,7 +23,7 @@ static_assert(sizeof(Struct_1414ce020_self) == 0x28, "Struct_1414ce020_self layo
 
 // BSScript::Object in sub_1414ce020: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
 
-extern "C" int BSStorage_Write_unsigned_int64(void* self, unsigned long long a2);  // 141491d90
+extern "C" int BSStorage_Write_unsigned_int64(void* self, unsigned long long value);  // 141491d90
 extern "C" bool BSScript_Object_SaveObject(void* a, void* b, const BSScript__IVMSaveLoadInterface* c, const BSScript__IVirtualMachine* d);  // 14148e360
 extern "C" char BSScript_Object_SaveEmptyObject(void* a, const BSScript__IVMSaveLoadInterface* b);  // 14148e6d0
 struct BSStringPool__Entry;

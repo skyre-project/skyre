@@ -40,9 +40,9 @@ extern "C" const char* GetGlobal_34220();  // 140b34220
 extern "C" int hkString_strCmp(const unsigned char* a, const char* b);  // 140aa58f0
 extern "C" void hkArrayUtil_reserve(void* alloc, void* arr, int count, int elemSize);  // 140aa36f0
 extern "C" void* hkStringPtr_ctor_a77f0(void* self, const char* s, int unused);  // 140aa77f0
-extern "C" void* hkIstream_ctor(void* a1, void* a2, unsigned int a3);  // 140c59da0
+extern "C" void* hkIstream_ctor(void* self, void* a2, unsigned int memSize);  // 140c59da0
 extern "C" void* hkIstream_dtor(char* self);  // 140c59eb0
-extern "C" char* hkSerializeUtil_AreClassesUpToDate(char* a1, char* a2);  // 140c2c180
+extern "C" char* hkSerializeUtil_AreClassesUpToDate(char* packfileHeader, char* classReg);  // 140c2c180
 extern "C" void* hkBinaryPackfileReader_LoadOnHeap(char* a1, int a2, void* a3);  // 140c3c770
 extern "C" char DAT_1420c2888[];
 extern "C" char DAT_1420bce00[];

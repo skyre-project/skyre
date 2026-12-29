@@ -39,9 +39,9 @@ extern "C" void DestroyObject_b11c0(void*** a);  // 1412b11c0
 extern "C" void BSPlatform_BSAsyncRequestMap_SetRequestName(void* a, const char* name, unsigned long long unused3, unsigned long long unused4);  // 1412b1d50
 extern "C" unsigned char BSPlatform_BSAsyncRequestMap_Add(long long a, unsigned long long b);  // 1412b2ab0
 extern "C" void* FixedString_ctor_18400(void* a1, void* a2);  // 141318400
-extern "C" long long sub_141318540(char* a1, int a2);
+extern "C" long long sub_141318540(char* self, int a2);
 extern "C" void sub_1413188e0(void* a1, const char* a2);
-extern "C" void* sub_1413238b0(void* ret, void* a2, void* a3, void* a4);
+extern "C" void* sub_1413238b0(void* ret, void* user, void* parameter, void* source);
 
 extern "C" char vtbl_141ad7d80[];
 extern "C" char vtbl_141ad8950[];
@@ -107,7 +107,7 @@ struct CallbackObj {
 }  // namespace
 
 // sub_14125bfe0  name: BSPlatform::BSBNetAccountInfo::ValidForQuickCreate  // src: COMMUNITY (CrashLogger; the code agrees: check gating the bnet Account QuickCreate request)
-extern "C" unsigned long long sub_1412a48c0(unsigned long long a1, char** a2, Struct_1412a48c0_a3* a3) {
+extern "C" unsigned long long sub_1412a48c0(unsigned long long a1, char** a2, Struct_1412a48c0_a3* src /* src: GUESS (medium) */) {
     Guard ehGuard;
     unsigned long long result = 0xFFFFFFFFFFFFFFFFULL;
 
@@ -166,7 +166,7 @@ extern "C" unsigned long long sub_1412a48c0(unsigned long long a1, char** a2, St
             void** mem = (void**)MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x88, 0, false);
             void** constructed = nullptr;
             if (mem) {
-                constructed = BSPlatform_BSAsyncRequest_ctor_99a70(mem, &res, (void**)a3);
+                constructed = BSPlatform_BSAsyncRequest_ctor_99a70(mem, &res, (void**)src);
             }
             BSPlatform_BSAsyncRequestMap_Add(result, (unsigned long long)constructed);
             BSPlatform_BSAsyncRequestMap_SetRequestName((void*)result, "bnet::Account::QuickCreate", 0, 0);
@@ -216,10 +216,10 @@ extern "C" unsigned long long sub_1412a48c0(unsigned long long a1, char** a2, St
         }
     }
 
-    unsigned long long v17 = a3->unk38;
+    unsigned long long v17 = src->unk38;
     if (v17) {
-        (*(void (**)(unsigned long long, bool))(*(unsigned long long*)v17 + 0x20))(v17, v17 != (unsigned long long)a3);
-        a3->unk38 = 0;
+        (*(void (**)(unsigned long long, bool))(*(unsigned long long*)v17 + 0x20))(v17, v17 != (unsigned long long)src);
+        src->unk38 = 0;
     }
 
     return result;

@@ -163,9 +163,9 @@ static_assert(sizeof(Struct_140b21d20_bwRec) == 0x40, "Struct_140b21d20_bwRec la
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(void* lifo, int n);  // 140aa31a0
 extern "C" void hkLifoAllocator_slowBlockFree(void* lifo, char* ptr, int size);  // 140aa3430
 extern "C" void CopyRecordDataPlanes_Thunk(void* src, char** dst);  // 140aeca70
-extern "C" long long hkbGeneratorOutput_FillMissingBones(char** a1, long long a2);  // 140aece40
+extern "C" long long hkbGeneratorOutput_FillMissingBones(char** output, long long referencePose);  // 140aece40
 extern "C" int hkbGeneratorOutput_CountMaskedElements(char** a1);  // 140aedb30
-extern "C" long long hkbGeneratorOutput_resetTracks(char** a1);  // 140aeb9c0
+extern "C" long long hkbGeneratorOutput_resetTracks(char** output);  // 140aeb9c0
 extern "C" void hkString_memSet(void* dst, int v, unsigned n);  // 140aa5f90
 extern "C" float hkbBlenderGeneratorUtils_getGeneratorWeight(hkbBlenderGenerator* self, long long idx);  // 140b236f0
 extern "C" void hkbBlenderGeneratorUtils_accumulatePose(__m128* pose, float* sums, void* bits, void* childBits, unsigned char* anyPartial,
@@ -286,7 +286,7 @@ __forceinline bool BitSet(const unsigned* bits, int i) { return ((bits[i >> 5] >
 
 }  // namespace
 
-extern "C" void sub_140b21d20(hkbBlenderGenerator* self, char*** a2, void** a3, __m128* a4, __m128* a5) {
+extern "C" void sub_140b21d20(hkbBlenderGenerator* self, char*** a2, void** output /* src: GUESS (medium) */, __m128* a4, __m128* a5) {
     long long numChildren = self->numActiveChildren;
     int idxBytes;
     int* activeIdx = (int*)LifoAlloc(4 * (int)numChildren, &idxBytes);
@@ -302,15 +302,15 @@ extern "C" void sub_140b21d20(hkbBlenderGenerator* self, char*** a2, void** a3, 
 
     if (numChildren == 1 && thr == 0.0f) {
         // single child at full weight: copy it through
-        if ((char**)a3 != *a2)
-            CopyRecordDataPlanes_Thunk(*a2, (char**)a3);
+        if ((char**)output != *a2)
+            CopyRecordDataPlanes_Thunk(*a2, (char**)output);
         Struct_140b21d20_info* info = (Struct_140b21d20_info*)((char**)self->children.data)[(long long)activeIdx[0]];
         if (info->unk44 == 0.0f) {
-            __m128* r = (__m128*)((char*)*a3 + ((Struct_140b21d20_a3*)(*a3))->unk14);
+            __m128* r = (__m128*)((char*)*output + ((Struct_140b21d20_a3*)(*output))->unk14);
             r[0] = a4[0];
             r[1] = a4[1];
             r[2] = a4[2];
-            Struct_140b21d20_o* o = (Struct_140b21d20_o*)*a3;
+            Struct_140b21d20_o* o = (Struct_140b21d20_o*)*output;
             if (o->unk04 > 1) {
                 __m128* m = (__m128*)((char*)o + o->unk24);
                 m[0] = _mm_setzero_ps();
@@ -318,7 +318,7 @@ extern "C" void sub_140b21d20(hkbBlenderGenerator* self, char*** a2, void** a3, 
                 m[2] = _mm_load_ps(kOne);
             }
         }
-        Struct_140b21d20_o* o = (Struct_140b21d20_o*)*a3;
+        Struct_140b21d20_o* o = (Struct_140b21d20_o*)*output;
         if (o->unk04 > 2) {
             long long n = o->unk32;
             if ((int)n > 0) {
@@ -346,7 +346,7 @@ extern "C" void sub_140b21d20(hkbBlenderGenerator* self, char*** a2, void** a3, 
                 unsigned* word = bits + ((int)n >> 5);
                 *word = (*word & ~bit) | (bit & ~((unsigned)all - 1));
                 if (keepBits)
-                    hkbGeneratorOutput_FillMissingBones((char**)a3, 0);
+                    hkbGeneratorOutput_FillMissingBones((char**)output, 0);
             }
         }
         LifoFree((char*)activeIdx, idxBytes);
@@ -354,14 +354,14 @@ extern "C" void sub_140b21d20(hkbBlenderGenerator* self, char*** a2, void** a3, 
     }
 
     Profile2("LthkbBlenderGeneratorUtils::generateInternal", "Stinit");
-    ((Struct_140b21d20_a3*)(*a3))->unk18 = 1.0f;
-    if (((Struct_140b21d20_a3*)(*a3))->unk04 > 1)
-        *(float*)((char*)*a3 + 0x28) = 1.0f;
+    ((Struct_140b21d20_a3*)(*output))->unk18 = 1.0f;
+    if (((Struct_140b21d20_a3*)(*output))->unk04 > 1)
+        *(float*)((char*)*output + 0x28) = 1.0f;
     int n = 0;
-    if (((Struct_140b21d20_a3*)(*a3))->unk04 > 2) {
-        n = ((Struct_140b21d20_a3*)(*a3))->unk32;
+    if (((Struct_140b21d20_a3*)(*output))->unk04 > 2) {
+        n = ((Struct_140b21d20_a3*)(*output))->unk32;
         if (n > 0)
-            *(float*)((char*)*a3 + 0x38) = 1.0f;
+            *(float*)((char*)*output + 0x38) = 1.0f;
     }
     float sumW = 0.0f;  // xmm15
     float sumRootW = 0.0f;  // xmm13
@@ -370,17 +370,17 @@ extern "C" void sub_140b21d20(hkbBlenderGenerator* self, char*** a2, void** a3, 
     float* sums = (float*)LifoAlloc(4 * n, &sumsBytes);
     for (int i = 0; i < n; ++i)
         sums[i] = 0.0f;
-    int numTracks = ((Struct_140b21d20_a3*)(*a3))->unk04;
+    int numTracks = ((Struct_140b21d20_a3*)(*output))->unk04;
     int twBytes;
     float* trackW = (float*)LifoAlloc(4 * numTracks, &twBytes);
     for (int i = 0; i < numTracks; ++i)
         trackW[i] = 0.0f;
-    int numTW2 = hkbGeneratorOutput_CountMaskedElements((char**)a3);
+    int numTW2 = hkbGeneratorOutput_CountMaskedElements((char**)output);
     int tw2Bytes;
     float* trackW2 = (float*)LifoAlloc(4 * numTW2, &tw2Bytes);
 
     Profile("StzeroTracks");
-    hkbGeneratorOutput_resetTracks((char**)a3);
+    hkbGeneratorOutput_resetTracks((char**)output);
     Profile("Stclear pose");
 
     int passes = ((unsigned char)self->doSubtractiveBlend != 0) + 1;
@@ -401,13 +401,13 @@ extern "C" void sub_140b21d20(hkbBlenderGenerator* self, char*** a2, void** a3, 
     }
 
     {
-        Struct_140b21d20_o* o = (Struct_140b21d20_o*)*a3;
+        Struct_140b21d20_o* o = (Struct_140b21d20_o*)*output;
         __m128* r = (__m128*)((char*)o + o->unk14);
         r[0] = _mm_setzero_ps();
         if (allAdd) {
             r[1] = _mm_load_ps(kIdentQ);
             r[2] = _mm_load_ps(kOne);
-            o = (Struct_140b21d20_o*)*a3;
+            o = (Struct_140b21d20_o*)*output;
             if (o->unk04 > 1) {
                 __m128* m = (__m128*)((char*)o + o->unk24);
                 m[0] = _mm_setzero_ps();
@@ -415,7 +415,7 @@ extern "C" void sub_140b21d20(hkbBlenderGenerator* self, char*** a2, void** a3, 
                 m[2] = _mm_load_ps(kOne);
             }
             for (long long i = 0; i < n; ++i) {
-                o = (Struct_140b21d20_o*)*a3;
+                o = (Struct_140b21d20_o*)*output;
                 __m128* b = (__m128*)((char*)o + o->unk34 + 0x30 * i);
                 b[0] = _mm_setzero_ps();
                 b[1] = _mm_load_ps(kIdentQ);
@@ -424,7 +424,7 @@ extern "C" void sub_140b21d20(hkbBlenderGenerator* self, char*** a2, void** a3, 
         } else {
             r[1] = _mm_setzero_ps();
             r[2] = _mm_setzero_ps();
-            o = (Struct_140b21d20_o*)*a3;
+            o = (Struct_140b21d20_o*)*output;
             if (o->unk04 > 1) {
                 __m128* m = (__m128*)((char*)o + o->unk24);
                 m[0] = _mm_setzero_ps();
@@ -432,7 +432,7 @@ extern "C" void sub_140b21d20(hkbBlenderGenerator* self, char*** a2, void** a3, 
                 m[2] = _mm_setzero_ps();
             }
             for (long long i = 0; i < n; ++i) {
-                o = (Struct_140b21d20_o*)*a3;
+                o = (Struct_140b21d20_o*)*output;
                 __m128* b = (__m128*)((char*)o + o->unk34 + 0x30 * i);
                 b[0] = _mm_setzero_ps();
                 b[1] = _mm_setzero_ps();
@@ -442,7 +442,7 @@ extern "C" void sub_140b21d20(hkbBlenderGenerator* self, char*** a2, void** a3, 
     }
 
     Profile("Stblend loop");
-    __m128* pose = n > 0 ? (__m128*)((char*)*a3 + ((Struct_140b21d20_a3*)(*a3))->unk34) : 0;
+    __m128* pose = n > 0 ? (__m128*)((char*)*output + ((Struct_140b21d20_a3*)(*output))->unk34) : 0;
     BitField bits;
     bits.numBits = n + 1;
     bits.size = (n + 1 + 0x1f) >> 5;
@@ -485,15 +485,15 @@ extern "C" void sub_140b21d20(hkbBlenderGenerator* self, char*** a2, void** a3, 
                         hkbBlenderGeneratorUtils_accumulatePose(pose, sums, &bits, &cb, &anyPartial, n, childPose, w, bw, cnt);
                     float rw = w * info->unk44;
                     __m128 b = _mm_shuffle_ps(_mm_set_ss(rw), _mm_set_ss(rw), 0);
-                    AccumXf((__m128*)((char*)*a3 + ((Struct_140b21d20_a3*)(*a3))->unk14), (__m128*)((char*)*child + ((Struct_140b21d20_child*)(*child))->unk14), b);
-                    if (((Struct_140b21d20_a3*)(*a3))->unk04 > 1)
-                        AccumXf((__m128*)((char*)*a3 + ((Struct_140b21d20_a3*)(*a3))->unk24),
+                    AccumXf((__m128*)((char*)*output + ((Struct_140b21d20_a3*)(*output))->unk14), (__m128*)((char*)*child + ((Struct_140b21d20_child*)(*child))->unk14), b);
+                    if (((Struct_140b21d20_a3*)(*output))->unk04 > 1)
+                        AccumXf((__m128*)((char*)*output + ((Struct_140b21d20_a3*)(*output))->unk24),
                                 (__m128*)((char*)*child + ((Struct_140b21d20_child*)(*child))->unk24), b);
                     sumRootW = sumRootW + rw;
                     Profile(str_Et);
                 }
                 Profile("Ttblend tracks");
-                hkbGeneratorOutputUtils_blendInTracks((char**)child, w, (char**)a3, trackW, trackW2);
+                hkbGeneratorOutputUtils_blendInTracks((char**)child, w, (char**)output, trackW, trackW2);
                 Profile(str_Et);
             } else if (pass == 1) {
                 if (w > 1.1920929e-07f) {
@@ -502,27 +502,27 @@ extern "C" void sub_140b21d20(hkbBlenderGenerator* self, char*** a2, void** a3, 
                         hkbBlenderGeneratorUtils_accumulatePoseAdditive(pose, sums, &bits, &cb, &anyPartial, n, childPose, w, bw, cnt);
                     Profile(str_Et);
                     Profile("Ttadd tracks");
-                    hkbGeneratorOutputUtils_blendInTracks((char**)child, w, (char**)a3, trackW, trackW2);
+                    hkbGeneratorOutputUtils_blendInTracks((char**)child, w, (char**)output, trackW, trackW2);
                     Profile(str_Et);
                 }
             } else if (pass == 2) {
                 Profile("Ttsubtract bones");
                 if (n)
                     hkbBlenderGeneratorUtils_subtractPose(pose, sums, &bits, &cb, &anyPartial, n, childPose, w, bw, cnt);
-                Struct_140b21d20_o* o = (Struct_140b21d20_o*)*a3;
+                Struct_140b21d20_o* o = (Struct_140b21d20_o*)*output;
                 __m128* r = (__m128*)((char*)o + o->unk14);
                 r[0] = _mm_setzero_ps();
                 r[1] = _mm_load_ps(kIdentQ);
                 r[2] = _mm_load_ps(kOne);
-                o = (Struct_140b21d20_o*)*a3;
+                o = (Struct_140b21d20_o*)*output;
                 __m128* m = (__m128*)((char*)o + o->unk24);
                 m[0] = _mm_setzero_ps();
                 m[1] = _mm_load_ps(kIdentQ);
                 m[2] = _mm_load_ps(kOne);
                 Profile(str_Et);
                 Profile("Ttsubtract tracks");
-                hkbGeneratorOutputUtils_blendInTracks((char**)child, -1.0f, (char**)a3, trackW, trackW2);
-                hkbGeneratorOutput_ScaleExtraTracks(w, (char**)a3);
+                hkbGeneratorOutputUtils_blendInTracks((char**)child, -1.0f, (char**)output, trackW, trackW2);
+                hkbGeneratorOutput_ScaleExtraTracks(w, (char**)output);
                 Profile(str_Et);
             }
         }
@@ -572,8 +572,8 @@ extern "C" void sub_140b21d20(hkbBlenderGenerator* self, char*** a2, void** a3, 
             else
                 w3 = thr - sumRootW;
             __m128 b = _mm_shuffle_ps(_mm_set_ss(w3), _mm_set_ss(w3), 0);
-            AccumXf((__m128*)((char*)*a3 + ((Struct_140b21d20_a3*)(*a3))->unk14), a4, b);
-            Struct_140b21d20_o* o = (Struct_140b21d20_o*)*a3;
+            AccumXf((__m128*)((char*)*output + ((Struct_140b21d20_a3*)(*output))->unk14), a4, b);
+            Struct_140b21d20_o* o = (Struct_140b21d20_o*)*output;
             if (o->unk04 > 1) {
                 __m128* m = (__m128*)((char*)o + o->unk24);
                 __m128 i1 = _mm_load_ps((const float*)hkQsTransformIdentity_rotation);
@@ -591,11 +591,11 @@ extern "C" void sub_140b21d20(hkbBlenderGenerator* self, char*** a2, void** a3, 
             __m128 sw = _mm_shuffle_ps(_mm_set_ss(sumRootW), _mm_set_ss(sumRootW), 0);
             __m128 inv = _mm_div_ps(_mm_load_ps(kOne), sw);
             inv = _mm_shuffle_ps(inv, inv, 0);
-            __m128* r = (__m128*)((char*)*a3 + ((Struct_140b21d20_a3*)(*a3))->unk14);
+            __m128* r = (__m128*)((char*)*output + ((Struct_140b21d20_a3*)(*output))->unk14);
             r[0] = _mm_mul_ps(r[0], inv);
             r[2] = _mm_mul_ps(r[2], inv);
             r[1] = NormQ(r[1]);
-            Struct_140b21d20_o* o = (Struct_140b21d20_o*)*a3;
+            Struct_140b21d20_o* o = (Struct_140b21d20_o*)*output;
             if (o->unk04 > 1) {
                 __m128* m = (__m128*)((char*)o + o->unk24);
                 __m128 inv2 = _mm_div_ps(_mm_load_ps(kOne), sw);
@@ -607,7 +607,7 @@ extern "C" void sub_140b21d20(hkbBlenderGenerator* self, char*** a2, void** a3, 
         }
         if (n > 0) {
             if (dense) {
-                hkQsTransform_NormalizeByWeights((__m128*)((char*)*a3 + ((Struct_140b21d20_a3*)(*a3))->unk34), sums, n);
+                hkQsTransform_NormalizeByWeights((__m128*)((char*)*output + ((Struct_140b21d20_a3*)(*output))->unk34), sums, n);
             } else {
                 for (long long i = 0; i < n; ++i) {
                     if (BitSet(bits.data, i)) {
@@ -621,8 +621,8 @@ extern "C" void sub_140b21d20(hkbBlenderGenerator* self, char*** a2, void** a3, 
                 }
             }
         }
-        hkbGeneratorOutput_NormalizeByWeights(trackW, trackW2, (char**)a3);
-        sub_140aeca40(sumW, (char**)a3);
+        hkbGeneratorOutput_NormalizeByWeights(trackW, trackW2, (char**)output);
+        sub_140aeca40(sumW, (char**)output);
         Profile(str_Et);
     }
 
@@ -630,7 +630,7 @@ extern "C" void sub_140b21d20(hkbBlenderGenerator* self, char*** a2, void** a3, 
         if (!allAdd)
             goto check_subtract;
         if (n > 0)
-            hkbGeneratorOutput_FillMissingBones((char**)a3, 0);
+            hkbGeneratorOutput_FillMissingBones((char**)output, 0);
     }
     if (allAdd)
         goto mark_additive;
@@ -639,7 +639,7 @@ check_subtract:
         goto done;
 mark_additive:
     if (n > 0)
-        *(unsigned char*)((char*)*a3 + 0x3c) |= 1;
+        *(unsigned char*)((char*)*output + 0x3c) |= 1;
 done:
     Profile("lt");
     bits.size = 0;

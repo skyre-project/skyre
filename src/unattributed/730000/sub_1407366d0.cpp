@@ -40,9 +40,9 @@ extern "C" char vtbl_1418058c0[];
 extern "C" __declspec(thread) int boot_tls2a08;
 
 extern "C" TESForm* BGSDefaultObjectManager_func();  // 1401c8530
-extern "C" ActionInput* ActionInput_ctor(ActionInput* self, int a2, void* a3, BGSKeyword* a4, void* a5);  // 1401f3a20
+extern "C" ActionInput* ActionInput_ctor(ActionInput* self, int a2, void* refA, BGSKeyword* a4, void* refB);  // 1401f3a20
 extern "C" void* ActionOutput_ctor(void* self);  // 14023fea0
-extern "C" char Actor_SetupTweenerForNextIdleTargetLocAndOrient(Actor* a1, char* a2, unsigned char a3, void* a4, void* a5);  // 1406af270
+extern "C" char Actor_SetupTweenerForNextIdleTargetLocAndOrient(Actor* self, char* a2, unsigned char a3, void* a4, void* a5);  // 1406af270
 extern "C" void TESObjectREFR_SetLocationOnReference(void* self, const void* pos);  // 1402f0ef0
 extern "C" void* BSFixedString_assign_b11e0(void* self, void* other);  // 140eb11e0
 extern "C" void Actor_GetTweenerTimeRemaining(Actor* t);  // 1406adf80

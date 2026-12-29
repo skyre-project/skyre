@@ -40,7 +40,7 @@ typedef uint64_t u64;
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" char vtbl_141a7dba8[];
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
-extern "C" void bhkConstraint_GetCinfo(bhkRefObject* a1, char* a2);  // 141092320
+extern "C" void bhkConstraint_GetCinfo(bhkRefObject* self, char* dst);  // 141092320
 namespace {
 struct TagScope_1410b8930 {
     unsigned* slot;

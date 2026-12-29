@@ -37,7 +37,7 @@ struct Struct_1411c7960_a2 {
 static_assert(sizeof(Struct_1411c7960_a2) == 0x28, "Struct_1411c7960_a2 layout");
 }
 
-extern "C" long long CombatNavmeshSearch_WalkStraightLine(void* a1, void* a2, void* a3, void* a4);  // 1411c37b0
+extern "C" long long CombatNavmeshSearch_WalkStraightLine(void* query, void* unused2, void* unused3, void* outState);  // 1411c37b0
 
 namespace {
 

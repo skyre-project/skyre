@@ -29,7 +29,7 @@ extern "C" void GFxMatrix2D_SetIdentity(void* m);  // 140d03aa0
 extern "C" void GFxCharacter_GetWorldMatrix_35960(char* self, unsigned* out);  // 140d35960
 extern "C" void GMatrix2D_SetInverse(void* a, void* b);  // 140d03ac0
 extern "C" float* GMatrix2D_Prepend(float* a, const float* b);  // 140d039e0
-extern "C" void GMatrix2D_EncloseTransform(float* a1, float* a2, float* a3);  // 140d035f0
+extern "C" void GMatrix2D_EncloseTransform(float* self, float* result, float* rect);  // 140d035f0
 extern "C" void* GASObject_ctor_10f50(void* self, char* ctx);  // 140d10f50
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" void GASValue_SetAsObject(char* var, char* obj);  // 140d0d6d0
@@ -56,6 +56,7 @@ inline void setNum(char* v5, long long* holder, long long nameOff, float twips) 
 }
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140d56e50(GASFnCall* fnCall) {
     Struct_140d56e50_v2* result = (Struct_140d56e50_v2*)GFx_SpriteGetTarget(fnCall);
     char* v3 = (char*)result;
@@ -72,22 +73,22 @@ extern "C" char sub_140d56e50(GASFnCall* fnCall) {
             targetSprite = 0;
         float boundsRect[4];
         boundsRect[0] = boundsRect[1] = boundsRect[2] = boundsRect[3] = 0;
-        float v25[6];
+        float matrix[6];
         float v24[6];
         float v22[6];
-        GFxMatrix2D_SetIdentity(v25);
+        GFxMatrix2D_SetIdentity(matrix);
         if (targetSprite) {
             if (targetSprite != v3) {
                 GFxMatrix2D_SetIdentity(v24);
                 GFxCharacter_GetWorldMatrix_35960(targetSprite, (unsigned*)v24);
-                GMatrix2D_SetInverse(v25, v24);
+                GMatrix2D_SetInverse(matrix, v24);
                 GFxMatrix2D_SetIdentity(v24);
                 GFxCharacter_GetWorldMatrix_35960(v3, (unsigned*)v24);
-                GMatrix2D_Prepend(v25, v24);
+                GMatrix2D_Prepend(matrix, v24);
             }
             GFxMatrix2D_SetIdentity(v22);
-            float* v7 = (*(Vf68*)(*(char**)v3 + 0x68))(v3, v24, v22);
-            GMatrix2D_EncloseTransform(v25, boundsRect, v7);
+            float* rect = (*(Vf68*)(*(char**)v3 + 0x68))(v3, v24, v22);
+            GMatrix2D_EncloseTransform(matrix, boundsRect, rect);
         }
         char* heap = *(char**)&fnCall->Env->StringContext_pContext->pHeap;
         void* objectMemory = (*(Alloc*)(*(char**)heap + 0x50))(heap, 0x68, 0);

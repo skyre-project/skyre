@@ -27,7 +27,7 @@ struct Struct_140ac5990_self {
 };
 static_assert(sizeof(Struct_140ac5990_self) == 0x10, "Struct_140ac5990_self layout");
 }
-extern "C" void hkMapBase_void_const_remove_Slot(void* a1, unsigned long long i);  // 140ac5710
+extern "C" void hkMapBase_void_const_remove_Slot(void* self, unsigned long long i);  // 140ac5710
 
 // Hash-table probe-and-erase: removes every entry whose key == a2, returns count removed.
 extern "C" unsigned int sub_140ac5990(Struct_140ac5990_self* map /* src: GUESS (medium) */, unsigned long long key) {

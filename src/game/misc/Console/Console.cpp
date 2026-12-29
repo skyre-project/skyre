@@ -178,9 +178,9 @@ struct TagScope {
 extern "C" int FormatString_27190(void* a, const char* fmt, ...);  // 140127190
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
 extern "C" void Script_ExecConsoleBatch(NiBinaryStream* file, void* ctx, void* refSrc, void** logSink);  // 140343ee0
-extern "C" void ControlMap_SetTextEntryMode(void* a1, bool a2);  // 140cefd60
+extern "C" void ControlMap_SetTextEntryMode(void* self, bool inc);  // 140cefd60
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
-extern "C" __int64 GFxMovieView_Invoke(char* a1, const char* a2, const char* a3, ...);  // 140d00200
+extern "C" __int64 GFxMovieView_Invoke(char* self, const char* pmethodName, const char* methodArgFmt, ...);  // 140d00200
 extern "C" void* vtbl_141970ad0;
 extern "C" char str_141b58020[];
 extern "C" unsigned int DAT_1420ba8b0;
@@ -258,7 +258,7 @@ struct CharEvent {
 
 }
 extern "C" void** GString_ctor_fc860(void** out, const char* str);  // 140cfc860
-extern "C" long long Console_ExecuteCommand_09e00(char* a1);  // 140909e00
+extern "C" long long Console_ExecuteCommand_09e00(char* self);  // 140909e00
 extern "C" void Console_HideComplete();  // 14090a610
 extern "C" char DAT_141970d58[];
 extern "C" char DAT_141970d68[];
@@ -381,12 +381,12 @@ struct Node {
     char pad[0x28];
 };
 extern "C" unsigned long long GridCellArray_Get(char* a, unsigned int b, unsigned int c);  // 140227120
-extern "C" void ScriptLocals_dtor(void* a1);  // 140341a10
+extern "C" void ScriptLocals_dtor(void* self);  // 140341a10
 extern "C" void Script_dtor_42ac0(void** self);  // 140342ac0
-extern "C" Node* Script_CloneLocals(char* a1);  // 1403436e0
-extern "C" char Script_CompileAndRun(char* a1, char* a2, unsigned a3, char* a4);  // 140343d00
+extern "C" Node* Script_CloneLocals(char* self);  // 1403436e0
+extern "C" char Script_CompileAndRun(char* self, char* a2, unsigned a3, char* a4);  // 140343d00
 extern "C" bool Script_CompilePartialScript(void* a1, void* a2, unsigned int a3, void* a4);  // 140343dd0
-extern "C" long long Console_ExecuteCommandOnCellReferences(TESObjectCELL* a1, const char** a2);  // 14090c3a0
+extern "C" long long Console_ExecuteCommandOnCellReferences(TESObjectCELL* self, const char** a2);  // 14090c3a0
 extern "C" void operator_delete_sized(void* p, size_t size) noexcept;  // 1415a743c
 extern "C" TES* DAT_1432303b8;
 namespace {

@@ -31,7 +31,7 @@ extern "C" void bnet_DocumentStatus_ctor_abc90(void* self);  // 1412abc90
 extern "C" void DestroyObject_b1140(void*** a);  // 1412b1140
 extern "C" void BSPlatform_BSAsyncRequestMap_SetRequestName(void* a, const char* name, unsigned long long unused3, unsigned long long unused4);  // 1412b1d50
 extern "C" unsigned char BSPlatform_BSAsyncRequestMap_Add(long long a, unsigned long long b);  // 1412b2ab0
-extern "C" void bnet_Session_Resume(void* out, uint64_t a2, const char* str, void* cb);  // 1413241d0
+extern "C" void bnet_Session_Resume(void* out, uint64_t user, const char* str, void* cb);  // 1413241d0
 
 extern "C" void* vtbl_141ad7d80[];
 extern "C" void* vtbl_141ad88b0[];

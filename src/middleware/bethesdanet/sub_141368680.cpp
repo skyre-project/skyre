@@ -35,7 +35,7 @@ extern "C" void* bnet_Mods_BuildSearchCollectionUrl(void* buf, void* p);  // 141
 extern "C" void bnet_Mods_ListCollectionRequest_Base_ctor(void* self, unsigned int a, void* r8, unsigned int r9,
                                                           const wchar_t* name, bool f1, bool f2);
 extern "C" void bnet_Request_AddStandardHeaders(void* req);  // 1413d4000
-extern "C" void bnet_Request_AddLanguageHeader(void* self, unsigned int a2);  // 1413d4160
+extern "C" void bnet_Request_AddLanguageHeader(void* self, unsigned int platform);  // 1413d4160
 extern "C" void crt_security_check_cookie(unsigned long long cookie);  // 1415a89e0
 
 namespace {
@@ -53,11 +53,11 @@ struct Cleanup {
 };
 }
 
-extern "C" void* sub_141368680(void* self, unsigned int a2, Struct_141368680_a3* a3, const wchar_t* a4) {
+extern "C" void* sub_141368680(void* self, unsigned int platform /* src: GUESS (medium) */, Struct_141368680_a3* query /* src: GUESS (medium) */, const wchar_t* a4) {
     unsigned long long urlStorage[506];
     unsigned long long cookie = security_cookie ^ (unsigned long long)(&urlStorage);
     {
-        Struct_141368680_v8* searchCollectionUrl = (Struct_141368680_v8*)bnet_Mods_BuildSearchCollectionUrl(urlStorage, a3);
+        Struct_141368680_v8* searchCollectionUrl = (Struct_141368680_v8*)bnet_Mods_BuildSearchCollectionUrl(urlStorage, query);
         char* unk00 = (char*)searchCollectionUrl->unk00;
         if (searchCollectionUrl->unk10 == searchCollectionUrl->unk00)
             unk00 = (char*)&searchCollectionUrl->unk20;
@@ -66,8 +66,8 @@ extern "C" void* sub_141368680(void* self, unsigned int a2, Struct_141368680_a3*
     }
     *(void**)self = DAT_141af8360;
     bnet_Request_AddStandardHeaders(self);
-    if (*(char*)&a3->unk158)
-        bnet_Request_AddLanguageHeader(self, a2);
+    if (*(char*)&query->unk158)
+        bnet_Request_AddLanguageHeader(self, platform);
     crt_security_check_cookie(cookie ^ (unsigned long long)(&cookie));
     return self;
 }

@@ -50,7 +50,7 @@ extern "C" void* GRangeDataArray_GetIteratorAt(void* arr, void* out, long long i
 extern "C" int G_towupper(unsigned short id);  // 140cfc470
 extern "C" int G_towlower(unsigned short id);  // 140cfc3e0
 extern "C" void GArrayDataBase_GASValue_ResizeNoConstruct(void* out, void* src, size_t n);  // 140d65850
-extern "C" void GASValue_ctor_0b700(char* p1, char* p2);  // 140d0b700
+extern "C" void GASValue_ctor_0b700(char* dst, char* src);  // 140d0b700
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" void* GFxMovieRoot_ActionQueueType_InsertEntry(void* self, int kind);  // 140d4aca0
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270

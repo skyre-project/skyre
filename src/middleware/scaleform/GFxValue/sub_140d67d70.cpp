@@ -22,7 +22,7 @@ extern "C" bool GASFnCall_CheckThisPtr(GASFnCall* self, int id);  // 140d0c840
 extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
 extern "C" char GASFnCall_ThisPtrError(char* a, const char* b, long long c, long long d);  // 140d0dd80
 extern "C" void* GASFnCall_Arg(char* self, int i);  // 140d0c7f0
-extern "C" long long GASArrayObject_PushBack_6cd40(char* a1, char* a2);  // 140d6cd40
+extern "C" long long GASArrayObject_PushBack_6cd40(char* self, char* value);  // 140d6cd40
 
 extern "C" char sub_140d67d70(GASFnCall* a1) {
     if (!GASFnCall_CheckThisPtr(a1, 7))

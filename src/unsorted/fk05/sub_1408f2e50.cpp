@@ -7,7 +7,7 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 
-extern "C" bool Actor_IsHovering(Actor* a1);  // 1406a4f80
+extern "C" bool Actor_IsHovering(Actor* self);  // 1406a4f80
 extern "C" float CombatUtilities_CalculateDistanceSquared_6a730(Actor* a, Actor* b);  // 14086a730
 
 extern "C" float DAT_1420a1630;

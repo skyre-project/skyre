@@ -16,10 +16,10 @@ struct Struct_141033ae0_img {
 static_assert(sizeof(Struct_141033ae0_img) == 0x30, "Struct_141033ae0_img layout");
 }
 
-extern "C" int DirectX_ScratchImage_Initialize3D(void* a1, int a2, const void* a3, void* a4, void* a5, long long a6);  // 141020fb0
+extern "C" int DirectX_ScratchImage_Initialize3D(void* self, int a2, const void* a3, void* a4, void* a5, long long a6);  // 141020fb0
 extern "C" void DirectX_ScratchImage_Release(MemoryManager* p);  // 141021860
-extern "C" void* DirectX_ScratchImage_GetImage(const void* a1, unsigned long long a2, unsigned long long a3, unsigned long long a4);  // 141021930
-extern "C" int crt_memcpy_s_33d30(void* a1, unsigned long long a2, const void* a3, unsigned long long a4);  // 141033d30
+extern "C" void* DirectX_ScratchImage_GetImage(const void* self, unsigned long long mip, unsigned long long item, unsigned long long slice);  // 141021930
+extern "C" int crt_memcpy_s_33d30(void* to, unsigned long long room, const void* from, unsigned long long size);  // 141033d30
 
 namespace {
 struct ImageEntry {

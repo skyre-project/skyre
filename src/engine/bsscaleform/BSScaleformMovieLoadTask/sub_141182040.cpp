@@ -42,11 +42,11 @@ extern "C" unsigned long long* GString_ctor_fc640(GString* self, void* src);  //
 extern "C" unsigned long long* GFxValue_ctor_fcc30(void* self, GMemoryHeap* heap);  // 140cfcc30
 extern "C" long long Utf8Length(const void* s, long long maxBytes);  // 140d05b60
 extern "C" void GFxFontHandle_Release(void* self);  // 140d4fb80
-extern "C" long long GArray_GFxStyledText_HTMLImageTagInfo_dtor(void* a1);  // 140d8de50
+extern "C" long long GArray_GFxStyledText_HTMLImageTagInfo_dtor(void* recordArray);  // 140d8de50
 extern "C" void GFxTextParagraphFormat_FreeTabStops(void* self);  // 140dfeaf0
 extern "C" float GFxTextDocView_GetTextHeight(void* self);  // 140e4de60
 extern "C" float GFxTextDocView_GetTextWidth(GFxTextDocView* self);  // 140e4dea0
-extern "C" long long GFxTextDocView_ParseHtml_4f680(GFxTextDocView* a1, void* a2, long long a3, unsigned char a4, void* a5, GFxTextStyleManager* a6, GFxTextFormat* a7, GFxTextParagraphFormat* a8);  // 140e4f680
+extern "C" long long GFxTextDocView_ParseHtml_4f680(GFxTextDocView* self, void* str, long long length, unsigned char a4, void* a5, GFxTextStyleManager* a6, GFxTextFormat* a7, GFxTextParagraphFormat* a8);  // 140e4f680
 extern "C" void GFxDrawTextManager_CheckFontStatesChange(void* self);  // 141180f60
 extern "C" void* GFxDrawTextManager_CreateTempDoc(void* self, void* cfg, void* p3, void* p4, float x, float y);  // 141181360
 extern "C" void GFxDrawText_ProcessImageTags(void* field, void* owner, void* arr);  // 141182f20

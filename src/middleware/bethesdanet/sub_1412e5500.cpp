@@ -119,12 +119,12 @@ extern "C" bool bnet_Library_IsRunning(void* a);  // 1412fce70
 extern "C" Out* bnet_UserRegistry_Find(Out* out, unsigned long long key);  // 1413050d0
 extern "C" bool std_shared_ptr_ReleaseAndTest(SP* p);  // 141305bc0
 extern "C" void* bnet_Network_StartRequest(char* self, void* out, void* arg);  // 1413485b0
-extern "C" void* bnet_Mods_UpdateContentStatusRequest_ctor(void* a1, unsigned long long* a2, __m128i* a3, unsigned long long* a4);  // 141365fc0
+extern "C" void* bnet_Mods_UpdateContentStatusRequest_ctor(void* rbx, unsigned long long* a2, __m128i* a3, unsigned long long* a4);  // 141365fc0
 
 extern "C" unsigned int DAT_1420d5040;
 extern "C" void* (*DAT_143356368)(size_t);
 
-extern "C" void* sub_1412e5500(void* a1, unsigned long long a2, __m128i* a3, void* a4) {
+extern "C" void* sub_1412e5500(void* a1, unsigned long long key /* src: GUESS (medium) */, __m128i* a3, void* a4) {
     if (!bnet_Library_IsRunning(a1)) {
         DeleterPair tmp;
         void* r = (*(void* (**)(void*, DeleterPair*))(*(char**)a4 + 0x18))(a4, &tmp);
@@ -132,10 +132,10 @@ extern "C" void* sub_1412e5500(void* a1, unsigned long long a2, __m128i* a3, voi
     } else {
         DeleterPair req;
         (*(void* (**)(void*, DeleterPair*))(*(char**)a4 + 0x18))(a4, &req);
-        req.ptr->unk4C0 = a2;
+        req.ptr->unk4C0 = key;
 
         ScopedOut sp;
-        bnet_UserRegistry_Find(&sp.val, a2);
+        bnet_UserRegistry_Find(&sp.val, key);
 
         SP spCopy(sp.val);
         if (std_shared_ptr_ReleaseAndTest(&spCopy)) {

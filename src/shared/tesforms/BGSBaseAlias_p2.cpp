@@ -65,12 +65,12 @@ extern "C" ExtraTextDisplayData* ExtraDataList_GetTextData(void* self);  // 1401
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
 extern "C" unsigned char TES_IsCellLoaded(long long, TESObjectCELL* obj, unsigned char flag);  // 1401a2200
 extern "C" bool TESObjectREFR_GetPermanentlyPersistent(char* a);  // 1402e4b10
-extern "C" __int64 TESObjectREFR_AddQuestAlias(TESForm* a1, __int64 a2, __int64 a3, __int64 a4);  // 1402e6810
-extern "C" void TESObjectREFR_AddAliasContainerToInventory(long long a1, long long a2, long long a3, int a4);  // 1402e8760
+extern "C" __int64 TESObjectREFR_AddQuestAlias(TESForm* self, __int64 a2, __int64 a3, __int64 a4);  // 1402e6810
+extern "C" void TESObjectREFR_AddAliasContainerToInventory(long long self, long long a2, long long a3, int a4);  // 1402e8760
 extern "C" void TESObjectREFR_SetTextData(char* p, ...);  // 1402f08a0
-extern "C" char Actor_RecalcLeveledActor(void** a1, unsigned int a2);  // 140678a50
+extern "C" char Actor_RecalcLeveledActor(void** self, unsigned int a2);  // 140678a50
 extern "C" void Actor_SetFactionRank(char* self, void* item, unsigned int flag);  // 14069d450
-extern "C" char Actor_AddSpell(char* a1, char* a2, ...);  // 1406d3d60
+extern "C" char Actor_AddSpell(char* self, char* spell, ...);  // 1406d3d60
 extern "C" bool AIProcess_CheckforNewPackage(long long* self, void* a, unsigned char force);  // 1406e8240
 extern "C" unsigned char AIProcess_QTalkingtoPC(char* a);  // 1406f5180
 extern "C" void AIProcess_SetProcedureEvalTimer(char* a, float b);  // 1406f5ea0
@@ -89,7 +89,7 @@ struct TagScope {
 };
 
 }
-extern "C" void Actor_EvaluatePackage(long long* param_1, char param_2, char param_3);  // 14067f7b0
+extern "C" void Actor_EvaluatePackage(long long* self, char immediate, char resetAI);  // 14067f7b0
 extern "C" void ExtraDataList_ClearMatchingTextData(void* a, void* b, unsigned long long c);  // 140163110
 extern "C" void Actor_RemoveSpell(void* a, void* b);  // 1406d3f70
 extern "C" unsigned int DAT_14369a278;

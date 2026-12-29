@@ -177,7 +177,7 @@ extern "C" char DAT_143350950[];
 extern "C" char DAT_143351050[];
 extern "C" void BSReadWriteLock_LockForWrite(volatile unsigned long* lock);  // 140ce32d0
 extern "C" void BSReadWriteLock_UnlockForWrite(char* lock) throw(...);  // 140ce3520
-extern "C" void MovementAgentPathFollowerFlight_ProcessUpdate(char* self, __int64 a2, __int64 a3) throw(...);  // 141228eb0
+extern "C" void MovementAgentPathFollowerFlight_ProcessUpdate(char* self, __int64 scale, __int64 a3) throw(...);  // 141228eb0
 namespace {
 struct LockGuard {
     char* p;
@@ -212,7 +212,7 @@ struct LockGuard_141228580 {
     }
 };
 }
-extern "C" float BSBezierCurve_QApproximateLength(void* a1);  // 141574900
+extern "C" float BSBezierCurve_QApproximateLength(void* self);  // 141574900
 struct MovementAgentPathFollowerStandard;
 extern "C" void MovementAgentPathFollowerFlight_GetPositionAtDistance(void* curve, float distance, void* outPos);  // 141574750
 extern "C" unsigned BSPathingSolution_ComputeApproxLocationForDistance(MovementAgentPathFollowerStandard* self, float pathT, float arcLen, float* outParam, int* outPoint);  // 1411d9670
@@ -504,12 +504,12 @@ int MovementAgentPathFollowerFlight::RefreshMovementState() {
 
 // sub_1412280f0  name: MovementAgentPathFollowerFlight::UpdateSmallDelta  // src: LE_MAP (by vtable slot, confidence: high: slot 0x2 of IMovementPlannerAgent; 7 of 7 other functions with a known name in this slot have it; the LE vtable of the class too)
 // Lock this+0x88 for the call; if this+0x20 <= 2 forward (a2,a3) to sub_141228eb0 under the lock; unlock on exit.
-void MovementAgentPathFollowerFlight::UpdateSmallDelta(__int64 arg2 /* src: GUESS (low) */, __int64 arg3 /* src: GUESS (low) */) {
+void MovementAgentPathFollowerFlight::UpdateSmallDelta(__int64 scale /* src: GUESS (low) */, __int64 arg3 /* src: GUESS (low) */) {
     SKD_FN(1412280f0);
     Struct_1412280f0_self* self /* src: GUESS (medium) */ = (Struct_1412280f0_self*)this;
     LockGuard g((char*)&self->unk88);
     if (self->unk20 <= 2u)
-        MovementAgentPathFollowerFlight_ProcessUpdate((char*)self - 0x18, arg2, arg3);
+        MovementAgentPathFollowerFlight_ProcessUpdate((char*)self - 0x18, scale, arg3);
 }
 
 // sub_1412283f0  name: MovementAgentPathFollowerFlight::ClearPath  // src: FO4_PDB (order: between 141227fb0 and 141228840; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 208, here 187)

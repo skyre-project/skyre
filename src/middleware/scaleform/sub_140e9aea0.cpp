@@ -49,24 +49,24 @@ static_assert(sizeof(Struct_140e9aea0_p) == 0x20, "Struct_140e9aea0_p layout");
 }
 extern "C" void GArrayPagedBase_allocatePage_9ae00(void* a, unsigned long long b);  // 140e9ae00
 
-extern "C" unsigned int sub_140e9aea0(unsigned int* object /* src: GUESS (low) */, unsigned int a2, unsigned int a3, unsigned int a4) {
+extern "C" unsigned int sub_140e9aea0(unsigned int* object /* src: GUESS (low) */, unsigned int vertex /* src: GUESS (low) */, unsigned int next /* src: GUESS (low) */, unsigned int afterNext /* src: GUESS (low) */) {
     Struct_140e9aea0_p* p = (Struct_140e9aea0_p*)object;
     char** chunks = (char**)p->unk18;
-    char* vertexPage = chunks[a2 >> 8];
-    unsigned int vertexFlags = *(unsigned int*)(vertexPage + 12 * (unsigned long long)(unsigned char)a2 + 8);
+    char* vertexPage = chunks[vertex >> 8];
+    unsigned int vertexFlags = *(unsigned int*)(vertexPage + 12 * (unsigned long long)(unsigned char)vertex + 8);
     if ((int)vertexFlags >= 0)
-        return a2;
-    unsigned int styleFlags = ((Struct_140e9aea0_a3_el*)(chunks[a3 >> 8]))[(unsigned long long)(unsigned char)a3].unk08;
+        return vertex;
+    unsigned int styleFlags = ((Struct_140e9aea0_a3_el*)(chunks[next >> 8]))[(unsigned long long)(unsigned char)next].unk08;
     if ((int)styleFlags < 0)
-        styleFlags = ((Struct_140e9aea0_a4_el*)(chunks[a4 >> 8]))[(unsigned long long)(unsigned char)a4].unk08;
+        styleFlags = ((Struct_140e9aea0_a4_el*)(chunks[afterNext >> 8]))[(unsigned long long)(unsigned char)afterNext].unk08;
     unsigned int styleId = styleFlags & 0xFFFFFF;
     if ((vertexFlags & 0xFFFFFF) == styleId)
-        return a2;
+        return vertex;
     if ((vertexFlags & 0x8000000) == 0) {
-        *(unsigned int*)(vertexPage + 12 * (unsigned long long)(unsigned char)a2 + 8) = styleId | (vertexFlags & 0xFF000000) | 0x18000000;
-        return a2;
+        *(unsigned int*)(vertexPage + 12 * (unsigned long long)(unsigned char)vertex + 8) = styleId | (vertexFlags & 0xFF000000) | 0x18000000;
+        return vertex;
     }
-    unsigned long long vertexPosition = *(unsigned long long*)(vertexPage + 12 * (unsigned long long)(unsigned char)a2);
+    unsigned long long vertexPosition = *(unsigned long long*)(vertexPage + 12 * (unsigned long long)(unsigned char)vertex);
     unsigned int result = *object;
     unsigned int remaining = result;
     unsigned int stripStart = object[0x3C];

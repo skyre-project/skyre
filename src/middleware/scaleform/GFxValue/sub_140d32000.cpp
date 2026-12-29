@@ -31,9 +31,9 @@ struct Obj;
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" unsigned long long GASString_GetLength(long long* p);  // 140d0a470
 extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
-extern "C" int GASString_GetCharAt(char*** a1, int a2);  // 140d0a410
+extern "C" int GASString_GetCharAt(char*** self, int index);  // 140d0a410
 extern "C" void GASString_ToLower(long long* p, long long* out);  // 140d0ac40
-extern "C" int GFxASCharacter_GetStandardMemberConstant(long long* a1, long long* a2);  // 140d35390
+extern "C" int GFxASCharacter_GetStandardMemberConstant(long long* self, long long* newname);  // 140d35390
 
 extern "C" char sub_140d32000(GFxASCharacter* self, GASStringContext* stringContext, GASString* name) {
     Struct_140d32000_v16* lowercaseNode;

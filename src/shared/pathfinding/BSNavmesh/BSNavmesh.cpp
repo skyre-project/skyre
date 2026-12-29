@@ -490,16 +490,16 @@ static_assert(sizeof(ScrapArray) == 0x20, "scrap array layout");
 extern "C" char* BSTArrayBase_ctor(char* self);  // 140ce0970
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(ScrapArray* arr);  // 140ce11f0
-extern "C" unsigned char BSNavmesh_GetClosedDoorInfoForTriangle(BSNavmesh* a1, unsigned short a2, char* a3);  // 1411e6ed0
+extern "C" unsigned char BSNavmesh_GetClosedDoorInfoForTriangle(BSNavmesh* self, unsigned short key, char* a3);  // 1411e6ed0
 extern "C" char vtbl_141abfd50[];
 extern "C" void BSTArrayHeapAllocator_Deallocate(clib::BSTArray<void>* arrayHolder);  // 140ce0ed0
-extern "C" long long BSNavmeshGrid_Clear(char* a1);  // 1411dd1f0
-extern "C" void sub_1411e9760(char* a1);
+extern "C" long long BSNavmeshGrid_Clear(char* self);  // 1411dd1f0
+extern "C" void sub_1411e9760(char* self);
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" void BSTArrayHeapAllocator_dtor(void* a);  // 140ce0f30
-extern "C" void ReleaseRefCountedArrayEntries_e9630(void** a1);  // 1411e9630
+extern "C" void ReleaseRefCountedArrayEntries_e9630(void** holder);  // 1411e9630
 extern "C" void sub_1411e9340(void** self);
-extern "C" void ReleaseRefCountedEntries_e94a0(void** a1);  // 1411e94a0
+extern "C" void ReleaseRefCountedEntries_e94a0(void** self);  // 1411e94a0
 namespace {
 struct TagScope_1411debe0 {
     unsigned old;
@@ -659,11 +659,11 @@ struct IAllocatorFunctor {
 extern "C" char vtbl_1417e1408[];
 extern "C" char vtbl_1417efb40[];
 extern "C" char BSTArrayBase_InitialReserve(void*, void*** obj, unsigned int n, unsigned int a);  // 140ce09f0
-extern "C" unsigned BSNavmesh_RemoveObstacleUndoData(BSNavmesh* a1, unsigned a2);  // 1411e6610
-extern "C" char* sub_14124b080(char* a1);
+extern "C" unsigned BSNavmesh_RemoveObstacleUndoData(BSNavmesh* self, unsigned index);  // 1411e6610
+extern "C" char* sub_14124b080(char* self);
 extern "C" void sub_14124b240(void* self_);
-extern "C" void BSNavmeshObstacleManager_ApplyObstacle(char* self, char* a2, void* a3, void* a4);  // 14124b440
-extern "C" void BSNavmeshObstacleCutter_UndoNavMeshFromObstacleUndoData(char* self, char* a2, char* a3, void* a4);  // 14124c220
+extern "C" void BSNavmeshObstacleManager_ApplyObstacle(char* self, char* navmesh, void* refSlot, void* context);  // 14124b440
+extern "C" void BSNavmeshObstacleCutter_UndoNavMeshFromObstacleUndoData(char* self, char* mesh, char* block, void* borders);  // 14124c220
 extern "C" char BSNavmeshObstacleCutter_ResetNavMeshFromObstacleUndoData(char* self, BSNavmesh* a2, char* a3);  // 14124cc60
 namespace {
 struct TagScope_1411e6050 {
@@ -871,7 +871,7 @@ struct ScrapArr_1411e75a0 {
     unsigned pad2;
 };
 }
-extern "C" char sub_1411e7a20(void* a1, void* a2);
+extern "C" char sub_1411e7a20(void* src, void* dst);
 // Opaque_1411df2c0_data: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1411df2c0_data;
 struct IAllocatorFunctor_1411df2c0;

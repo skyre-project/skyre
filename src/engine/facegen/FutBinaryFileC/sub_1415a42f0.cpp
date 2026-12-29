@@ -9,8 +9,8 @@ struct Opaque_1415a42f0_headerInt2;
 // Opaque_1415a42f0_headerInt3: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1415a42f0_headerInt3;
 
-extern "C" char* ResizeUInt32Vector(char** a1, unsigned long long a2);  // 14043dd90
-extern "C" char* std_vector_short_std_allocator_short_resize(void* a1, unsigned long long a2);  // 1415a3580
+extern "C" char* ResizeUInt32Vector(char** vec, unsigned long long newCount);  // 14043dd90
+extern "C" char* std_vector_short_std_allocator_short_resize(void* vec, unsigned long long newCount);  // 1415a3580
 extern "C" void operator_delete_sized(void* a1, unsigned long long a2);  // 1415a743c
 extern "C" __declspec(dllimport) __declspec(noreturn) void _invalid_parameter_noinfo_noreturn();
 

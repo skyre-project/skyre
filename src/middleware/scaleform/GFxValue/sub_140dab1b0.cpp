@@ -55,7 +55,7 @@ static_assert(sizeof(Struct_140dab1b0_a2) == 0x530, "Struct_140dab1b0_a2 layout"
 }
 extern "C" char DAT_141a32090[];
 extern "C" char DAT_141a32118[];
-extern "C" void GASTransformCtorFunction_GlobalCtor(char* a1);  // 140dab070
+extern "C" void GASTransformCtorFunction_GlobalCtor(char* fnCall);  // 140dab070
 extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" unsigned char* GASValue_ctor_0baa0(unsigned char* self, GASFunctionRef* src);  // 140d0baa0
 extern "C" void GASValue_dtor(char* a);  // 140d0be30

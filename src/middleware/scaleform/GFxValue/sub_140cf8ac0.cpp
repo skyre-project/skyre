@@ -25,7 +25,7 @@ struct Out {
 static_assert(sizeof(Out) == 0x18 && offsetof(Out, value) == 0x10, "GFxValue layout");
 extern "C" void GFxMovieRoot_ASValue2GFxValue(void* a, void* b, void* c, Out* out);  // 140cf3700
 extern "C" char GFxValue_ReleaseManagedValue(Out* out);  // 140cf6e60
-extern "C" char sub_140cf8ac0(Struct_140cf8ac0_a1* a1, long long** a2, char* a3);
+extern "C" char sub_140cf8ac0(Struct_140cf8ac0_a1* self, long long** namePtr, char* a3);
 
 extern "C" char sub_140cf8ac0(Struct_140cf8ac0_a1* self /* src: GUESS (medium) */, long long** namePtr /* src: GUESS (medium) */, char* a3) {
     Out o;

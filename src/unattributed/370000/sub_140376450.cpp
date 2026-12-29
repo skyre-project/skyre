@@ -20,7 +20,7 @@ extern "C" void TESActionData_Process(TESActionData* a);  // 14078db80
 struct BSStringPool__Entry;
 extern "C" void ConsoleLog_PrintLine(ConsoleLog* a, void* b, ...);  // 14090f1b0
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
-extern "C" ActionInput* ActionInput_ctor(ActionInput* self, int a2, void* a3, BGSKeyword* a4, void* a5);  // 1401f3a20
+extern "C" ActionInput* ActionInput_ctor(ActionInput* self, int a2, void* refA, BGSKeyword* a4, void* refB);  // 1401f3a20
 extern "C" char DAT_1418058f8[];
 extern "C" char DAT_1418058c0[];
 extern "C" char DAT_141842680[];

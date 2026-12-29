@@ -31,7 +31,7 @@ struct Struct_140e736a0_old {
 static_assert(sizeof(Struct_140e736a0_old) == 0x1E, "Struct_140e736a0_old layout");
 }
 
-extern "C" long long GHashSetBase_GFxFontCacheManagerImpl_VectorGlyphKey_Clear(long long* a1);  // 140e6e980
+extern "C" long long GHashSetBase_GFxFontCacheManagerImpl_VectorGlyphKey_Clear(long long* self);  // 140e6e980
 extern "C" void GHashSetBase_GFxFontCacheManagerImpl_VectorGlyphKey_CheckExpand(long long** pp, long long a2);  // 140e6e410
 extern "C" float crt_logf(float x);  // 1415a993c: logf
 extern "C" GMemoryHeap* DAT_143275ae0;

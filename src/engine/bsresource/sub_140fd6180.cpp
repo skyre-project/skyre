@@ -67,7 +67,7 @@ extern "C" long long DAT_14331c518;
 extern "C" char DAT_1420b6390[];
 
 extern "C" void ReleasePooledNodeRef(NiRefObject* node);  // 14024dc20
-extern "C" void BSResource_EntryDB_BSTextureDB_DBTraits_FlushReleases(void* param_1, char param_2);  // 140fd83c0
+extern "C" void BSResource_EntryDB_BSTextureDB_DBTraits_FlushReleases(void* self, char drainAll);  // 140fd83c0
 extern "C" void* BSTextureDB_GetExtensionIDs(void);  // 140fd8670
 extern "C" unsigned int BSResource_RemoveEntryByKey(unsigned int id, void* out);  // 140ece880
 

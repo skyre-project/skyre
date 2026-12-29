@@ -24,8 +24,8 @@ static_assert(sizeof(Struct_140b95510_a1) == 0x60, "Struct_140b95510_a1 layout")
 }
 extern "C" char DAT_1432654f9;
 extern "C" void hkpProcessFlyingColors(char* p, unsigned long long, unsigned long long, long long);  // 140c28270
-extern "C" void hkpMoppObbVirtualMachine_initQuery(char* self, long long a5, long long a4, long long a6, char* out);  // 140b95d60
-extern "C" void hkpMoppEarlyExitObbVirtualMachine_queryObbOnTree(char* self, char* buf, long long v10);  // 140b955d0
+extern "C" void hkpMoppObbVirtualMachine_initQuery(char* self, long long halfExtents, long long transform, long long margin, char* out);  // 140b95d60
+extern "C" void hkpMoppEarlyExitObbVirtualMachine_queryObbOnTree(char* self, char* buf, long long code);  // 140b955d0
 
 extern "C" char* sub_140b95510(Struct_140b95510_a1* self, char* out /* src: GUESS (medium) */, Struct_140b95510_a3* code, clib::hkVector4f* bvToWorld, long long extent, long long radius) {
     // splitlocal_fix: retail stack record rsp+0x30..0x78 {v12 +0x0, v13 +0x44} as ONE object (were separate locals)

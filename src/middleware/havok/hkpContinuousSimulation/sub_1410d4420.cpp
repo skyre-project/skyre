@@ -27,22 +27,23 @@ extern "C" void hkSweptTransformUtil_freezeMotionState_02bd0(float a, void* b); 
 extern "C" void hkpEntityAabbUtil_entityBatchRecalcAabb(hkpProcessCollisionInput* a, void* b, int c);  // 140b67210
 extern "C" void hkpContinuousSimulation_collideEntitiesNarrowPhaseContinuous(char* a, void* b, int c, void* d);  // 1410d54f0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" __int64 sub_1410d4420(hkpContinuousSimulation* self, void** entityBatch, int numEntities, hkpWorld* world, char reintegrateRecollideMode) {
     ++world->criticalOperationsLockCount;
     float currentTime = self->currentTime;
     hkpProcessCollisionInput* collisionInput = world->collisionInput;
     int v10 = numEntities;
     __m128 oldTolerance = *(__m128*)&collisionInput->stepInfo.startTime;
-    float v18[4];
-    v18[1] = self->currentPsiTime;
-    float deltaTime = v18[1] - currentTime;
-    v18[0] = currentTime;
+    float info[4];
+    info[1] = self->currentPsiTime;
+    float deltaTime = info[1] - currentTime;
+    info[0] = currentTime;
     float inverseDelta = 0.0f;
-    v18[2] = deltaTime;
+    info[2] = deltaTime;
     if (deltaTime != 0.0f)
         inverseDelta = 1.0f / deltaTime;
-    v18[3] = inverseDelta;
-    *(__m128*)&collisionInput->stepInfo.startTime = *(__m128*)v18;
+    info[3] = inverseDelta;
+    *(__m128*)&collisionInput->stepInfo.startTime = *(__m128*)info;
     if ((reintegrateRecollideMode & 1) != 0) {
         long long i = 0;
         if (numEntities > 0) {
@@ -53,7 +54,7 @@ extern "C" __int64 sub_1410d4420(hkpContinuousSimulation* self, void** entityBat
                 ++i;
             } while (i < v10);
         }
-        hkRigidMotionUtilStep_833f0(v18, entityBatch, v10, 0x150);
+        hkRigidMotionUtilStep_833f0(info, entityBatch, v10, 0x150);
         hkpEntityAabbUtil_entityBatchRecalcAabb(world->collisionInput, entityBatch, v10);
     }
     self->resetCollisionInformationForEntities(entityBatch, v10, world, 1);

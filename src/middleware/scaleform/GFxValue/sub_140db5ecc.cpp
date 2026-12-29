@@ -4,8 +4,8 @@
 // GVClass_141a33e28: the Scaleform GFx value class whose method sub_140db6030 is; src: SHAPE (opaque placeholder, no class identity known here)
 struct GVClass_141a33e28;
 
-extern "C" GVClass_141a33e28* GASBooleanProto_delete(GVClass_141a33e28* self, char a2);  // 140db6030
+extern "C" GVClass_141a33e28* GASBooleanProto_delete(GVClass_141a33e28* self, char flags);  // 140db6030
 
-extern "C" GVClass_141a33e28* sub_140db5ecc(char* self /* src: GUESS (high) */, char a2 /* src: GUESS (high) (passed through unchanged in rdx) */) {
-    return GASBooleanProto_delete((GVClass_141a33e28*)(self - 0x70), a2);
+extern "C" GVClass_141a33e28* sub_140db5ecc(char* self /* src: GUESS (high) */, char flags /* src: GUESS (high) (passed through unchanged in rdx) */) {
+    return GASBooleanProto_delete((GVClass_141a33e28*)(self - 0x70), flags);
 }

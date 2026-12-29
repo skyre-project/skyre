@@ -37,13 +37,13 @@ struct Stream {
 
 extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
 extern "C" int BSStorage_PrepareStreamBuffer(void* s, unsigned long long n);  // 1402fec00
-extern "C" int Stream_WriteU16(void* self, unsigned short a2);  // 1409bb300
+extern "C" int Stream_WriteU16(void* self, unsigned short value);  // 1409bb300
 extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
 extern "C" void BSFixedString_Release(void* self);  // 140eb1100
 extern "C" void* BSFixedString_assign_b11e0(void* self, void* other);  // 140eb11e0
-extern "C" unsigned int BSScript_Internal_WritableStringTable_WriteString(void* a1, BSStorage* a2, void* a3);  // 1414ab550
-extern "C" bool BSScript_Internal_WritableStringTable_WriteStringCI(void* a1, void* a2, void* a3);  // 1414ab680
-extern "C" void BSScript_UnlinkedTypes_InstructionStream_ForEachInstruction(void* a1, void* a2);  // 1414d85d0
+extern "C" unsigned int BSScript_Internal_WritableStringTable_WriteString(void* self, BSStorage* a2, void* key);  // 1414ab550
+extern "C" bool BSScript_Internal_WritableStringTable_WriteStringCI(void* self, void* a2, void* source);  // 1414ab680
+extern "C" void BSScript_UnlinkedTypes_InstructionStream_ForEachInstruction(void* self, void* visitor);  // 1414d85d0
 
 extern "C" void* vtbl_141b2d240[];
 

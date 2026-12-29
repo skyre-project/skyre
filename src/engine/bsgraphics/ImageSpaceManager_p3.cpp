@@ -21,13 +21,13 @@ struct Struct_1414edbf0_subObj {
 };
 static_assert(sizeof(Struct_1414edbf0_subObj) == 0x90, "Struct_1414edbf0_subObj layout");
 }
-extern "C" float BSGraphics_Renderer_UpdateViewPort(void* a1, int a2, unsigned int a3, char a4);  // 141009960
+extern "C" float BSGraphics_Renderer_UpdateViewPort(void* self, int width, unsigned int height, char a4);  // 141009960
 extern "C" void BSGraphics_Renderer_ApplyState(void* self, char flag);  // 14100a050
-extern "C" void BSGraphics_Renderer_SetClearColor(void* a1, float a2, float a3, float a4, float a5);  // 14100a3f0
-extern "C" unsigned int* BSGraphics_RenderTargetManager_SetCurrentRenderTarget(void* a1, int a2, int a3, char a4);  // 141015730
-extern "C" long long ImageSpaceManager_RenderEffect_ee060(ImageSpaceManager* a1, unsigned int a2, unsigned int a3, unsigned int a4, ImageSpaceShaderParam* a5);  // 1414ee060
-extern "C" int sub_141544da0(void* a1, int a2, unsigned int a3);
-extern "C" int TESImagespaceManager_UpsampleDynamicResolution(void* a1, int a2, unsigned int a3, char a4);  // 141546520
+extern "C" void BSGraphics_Renderer_SetClearColor(void* self, float a2, float a3, float a4, float a5);  // 14100a3f0
+extern "C" unsigned int* BSGraphics_RenderTargetManager_SetCurrentRenderTarget(void* self, int a2, int a3, char flush);  // 141015730
+extern "C" long long ImageSpaceManager_RenderEffect_ee060(ImageSpaceManager* self, unsigned int index, unsigned int a3, unsigned int a4, ImageSpaceShaderParam* a5);  // 1414ee060
+extern "C" int sub_141544da0(void* self, int a2, unsigned int a3);
+extern "C" int TESImagespaceManager_UpsampleDynamicResolution(void* a1, int retOnSkip, unsigned int a3, char a4);  // 141546520
 extern "C" unsigned int DAT_1420cfc00;
 extern "C" unsigned int DAT_1420cfc18;
 extern "C" unsigned int DAT_1420cfc40;

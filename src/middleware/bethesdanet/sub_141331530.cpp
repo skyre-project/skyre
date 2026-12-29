@@ -33,8 +33,8 @@ static_assert(sizeof(Struct_141331530_v4) == 0x4D0, "Struct_141331530_v4 layout"
 extern "C" void* (*DAT_143356368)(unsigned int);
 extern "C" char DAT_141aef770[];
 extern "C" char DAT_141aef790[];
-extern "C" long long* bnet_OwnedPointer_assign_372f0(long long* a1, long long* a2);  // 1413372f0
-extern "C" char* bnet_CallbackParams_ctor_34b20(char* a1, char* a2);  // 141334b20
+extern "C" long long* bnet_OwnedPointer_assign_372f0(long long* self, long long* other);  // 1413372f0
+extern "C" char* bnet_CallbackParams_ctor_34b20(char* self, char* other);  // 141334b20
 extern "C" void* bnet_DeleteObject_31d70(void* p);  // 141331d70
 
 namespace {

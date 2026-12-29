@@ -17,14 +17,14 @@ struct Struct_140573d00_ret {
 struct BSStr;
 
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
-extern "C" void BNETRequester_QueueRequestResponse(Struct_1405f3c30* p1, unsigned p2, unsigned char* p3, unsigned p4);  // 1405f6f50
+extern "C" void BNETRequester_QueueRequestResponse(Struct_1405f3c30* p1, unsigned requestCode, unsigned char* srcName, unsigned p4);  // 1405f6f50
 extern "C" void BNETRequestList_Add(char* self, unsigned id, void* a, void* b);  // 1405f7140
 extern "C" void* BSWin32SystemUtility_func(void);  // 141598ef0
 extern "C" long long FileStreamRequests_Start(long long a, void* b);  // 1405fe750
 extern "C" void sub_1405fa0d0(int a1, void* a2, void* a3);
 extern "C" char DAT_141900228[];
 
-extern "C" unsigned long long sub_1405f6640(Struct_1405f3c30* self /* src: GUESS (medium) */, unsigned a2, unsigned char* a3, long long a4) {
+extern "C" unsigned long long sub_1405f6640(Struct_1405f3c30* self /* src: GUESS (medium) */, unsigned requestCode /* src: GUESS (medium) */, unsigned char* srcName /* src: GUESS (medium) */, long long a4) {
     if (*(char*)&((Struct_140573d00_ret*)(BSWin32SystemUtility_func()))->unk11F) {
         void* v11[9];
         v11[0] = std_BSFixedString_BSTArrayHeapAllocator_Ref_vftable;
@@ -32,14 +32,14 @@ extern "C" unsigned long long sub_1405f6640(Struct_1405f3c30* self /* src: GUESS
         v11[7] = v11;
         long long r = FileStreamRequests_Start(a4, v11);
         if (r == -1LL) {
-            BNETRequester_QueueRequestResponse(self, a2, a3, 2);
+            BNETRequester_QueueRequestResponse(self, requestCode, srcName, 2);
         } else {
-            BNETRequestList_Add((char*)&self->unk08, a2, a3, (void*)r);
+            BNETRequestList_Add((char*)&self->unk08, requestCode, srcName, (void*)r);
             self->unk78 = r;
-            BSString_Set_0d710((BSStr*)&self->unk80, (const char*)a3, 0);
+            BSString_Set_0d710((BSStr*)&self->unk80, (const char*)srcName, 0);
         }
         return r;
     }
-    BNETRequester_QueueRequestResponse(self, a2, a3, 0x30);
+    BNETRequester_QueueRequestResponse(self, requestCode, srcName, 0x30);
     return 0xFFFFFFFFFFFFFFFFULL;
 }

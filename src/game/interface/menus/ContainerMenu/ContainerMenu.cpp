@@ -30,7 +30,7 @@ static_assert(sizeof(Struct_1409132f0_p) == 0x48, "Struct_1409132f0_p layout");
 extern "C" Inventory3DManager* DAT_1432309f8;
 extern "C" void** GString_ctor_fc860(void** out, const char* str);  // 140cfc860
 extern "C" void PlayMenuAcceptSound(void*);  // 140991e00
-extern "C" void ContainerMenu_UpdateItem3D(void* a1);  // 1409112b0
+extern "C" void ContainerMenu_UpdateItem3D(void* self);  // 1409112b0
 extern "C" void ContainerMenu_RequestItemCardInfo(void*);  // 140911310
 extern "C" void UIMessageQueue_AddMessage_On_11680();  // 140911680
 extern "C" void ContainerMenu_ItemTransfer(char* a1);  // 1409116b0

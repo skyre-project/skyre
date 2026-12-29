@@ -6,9 +6,9 @@
 
 extern "C" void* sub_141480730(void*, void*, void*, void*, void*);
 
-extern "C" void* sub_141487840(void** a1, void* out /* src: GUESS (low) */, __m128i* a3, void* a4, void* a5) {
+extern "C" void* sub_141487840(void** a1, void* out /* src: GUESS (low) */, __m128i* a3, void* runner /* src: GUESS (medium) */, void* source /* src: GUESS (medium) */) {
     void* connection = *a1;
     __m128i v8 = *a3;
-    sub_141480730(connection, out, &v8, a4, a5);
+    sub_141480730(connection, out, &v8, runner, source);
     return out;
 }

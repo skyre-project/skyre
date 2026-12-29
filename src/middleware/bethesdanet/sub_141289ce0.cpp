@@ -7,18 +7,19 @@ extern "C" void std_Uninitialized_copy_8a4e0(void* a, void* begin, void* end, vo
 extern "C" void std_allocator_0x178_deallocate(void* p, void* buf, unsigned long long n);  // 14128a820
 extern "C" void* std_vector_Change_array_89790(void* a, unsigned long long buf, long long count, unsigned long long cap);  // 141289790
 
-extern "C" void* sub_141289ce0(unsigned long long* object /* src: GUESS (low) */, unsigned long long a2) {
-    long long v4 = (long long)(object[1] - object[0]) / 0x178LL;
-    unsigned long long v5 = 0x178ULL * a2;
-    if (a2 > 0xAE4C415C9882B9ULL)
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_141289ce0(unsigned long long* object /* src: GUESS (low) */, unsigned long long capacity /* src: GUESS (medium) */) {
+    long long size = (long long)(object[1] - object[0]) / 0x178LL;
+    unsigned long long v5 = 0x178ULL * capacity;
+    if (capacity > 0xAE4C415C9882B9ULL)
         v5 = 0xFFFFFFFFFFFFFFFFULL;
-    unsigned long long v6 = MemoryManager_AllocAligned_0ec50(v5);
+    unsigned long long block = MemoryManager_AllocAligned_0ec50(v5);
     try {
-        std_Uninitialized_copy_8a4e0((void*)object, (void*)object[0], (void*)object[1], (void*)v6);
+        std_Uninitialized_copy_8a4e0((void*)object, (void*)object[0], (void*)object[1], (void*)block);
     } catch (...) {
         char* newBuffer = ReturnArgument_141289bf0((char*)object);
-        std_allocator_0x178_deallocate(newBuffer, (void*)v6, a2);
+        std_allocator_0x178_deallocate(newBuffer, (void*)block, capacity);
         throw;
     }
-    return std_vector_Change_array_89790((void*)object, v6, v4, a2);
+    return std_vector_Change_array_89790((void*)object, block, size, capacity);
 }

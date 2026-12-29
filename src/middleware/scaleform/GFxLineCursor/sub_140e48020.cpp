@@ -50,10 +50,10 @@ static_assert(sizeof(Struct_140e48020_bufferNow) == 0x30, "Struct_140e48020_buff
 }
 
 extern "C" void GFxTextFormat_dtor(char* self);  // 140d403b0
-extern "C" unsigned long long GFxTextAllocator_AllocateTextFormat(long long param_1, int* param_2);  // 140dfe290
-extern "C" unsigned int* GFxTextFormat_Merge(long long param_1, unsigned int* param_2, long long param_3);  // 140dffb60
+extern "C" unsigned long long GFxTextAllocator_AllocateTextFormat(long long table, int* key);  // 140dfe290
+extern "C" unsigned int* GFxTextFormat_Merge(long long self, unsigned int* param_2, long long addedFormat);  // 140dffb60
 extern "C" unsigned long long* GFxTextParagraph_CharactersIterator_times(unsigned long long* it);  // 140e3b880
-extern "C" unsigned long long GetWideStringLength_40870(void* a1);  // 140e40870
+extern "C" unsigned long long GetWideStringLength_40870(void* self);  // 140e40870
 extern "C" long long sub_140e42450(void* a1, void* a2);
 extern "C" GMemoryHeap* DAT_143275ae0;
 

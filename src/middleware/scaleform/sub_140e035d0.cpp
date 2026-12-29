@@ -52,7 +52,7 @@ struct Struct_140e035d0_v16 {
 static_assert(sizeof(Struct_140e035d0_v16) == 0x28, "Struct_140e035d0_v16 layout");
 }
 
-extern "C" void GHashSetBase_unsigned_int_setRawCapacity(void* tbl, __int64 a2, __int64 newSize);  // 140e066a0
+extern "C" void GHashSetBase_unsigned_int_setRawCapacity(void* tbl, __int64 pheapAddr, __int64 newSize);  // 140e066a0
 
 extern "C" __int64 sub_140e035d0(long long* self, __int64 pmemAddr /* src: GUESS (medium) */, unsigned int* key /* src: GUESS (medium) */, unsigned __int64 hashValue /* src: GUESS (medium) */) {
     if (*self) {

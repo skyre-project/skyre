@@ -120,11 +120,11 @@ extern "C" __int64 hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2
 extern "C" void** hkErrStream_ctor(void** self, char* buf, int size);  // 140aa6e90
 extern "C" void hkOstream_dtor_aeed0(void** self);  // 140aaeed0
 extern "C" void* hkOstream_write_char_const(char* self, const char* str);  // 140aaf000
-extern "C" char* hkClass_isSuperClass(char* a1, char* a2, char* a3);  // 140ab1720
-extern "C" void* hkSerializeUtil_loadOnHeap_2b2f0(void* a1, unsigned int a2, void* a3, void* a4, void* a5, int a6);  // 140c2b2f0
+extern "C" char* hkClass_isSuperClass(char* self, char* out, char* a3);  // 140ab1720
+extern "C" void* hkSerializeUtil_loadOnHeap_2b2f0(void* a1, unsigned int memSize, void* errorOut, void* classReg, void* typeReg, int options);  // 140c2b2f0
 extern "C" void hkIArchive_readArrayGeneric(char* self, unsigned char* p, int size, unsigned count);  // 140cc05c0
 extern "C" void hkIArchive_readRaw(char* a, void* buf, int size);  // 140cc06e0
-extern "C" hkReferencedObject* hkResource_getContents_hkReferencedObject(long long* a1);  // 14115a1b0
+extern "C" hkReferencedObject* hkResource_getContents_hkReferencedObject(long long* self);  // 14115a1b0
 
 extern "C" hkReferencedObject* sub_141159e80(hkDisplaySerializeIStream* stream /* name src: FO4_PDB */, hkSerializeUtil__ErrorDetails* errorDetails /* name src: FO4_PDB */) {
     Struct_141159e80_tls1* tls1 = (Struct_141159e80_tls1*)TlsGetValue(hkMonitorStream_m_instance);

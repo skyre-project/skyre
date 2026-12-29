@@ -4,7 +4,7 @@
 #include "types/BSScript__Internal__VirtualMachine.h"
 #include "global_names.h"  // global names
 extern "C" long long BSFixedString_length(char* const* self);  // 140eb1380
-extern "C" void GameScript_LatentPlayerMover_MovePlayer(TeleportTravelState* a1, char* const* a2, int a3, unsigned int a4, BSScript__Internal__VirtualMachine* a5);  // 140a225c0
+extern "C" void GameScript_LatentPlayerMover_MovePlayer(TeleportTravelState* a1, char* const* a2, int mode, unsigned int a4, BSScript__Internal__VirtualMachine* newRef);  // 140a225c0
 extern "C" char DAT_14199d7b0[];
 
 // Reject when the destination check fails or the byte at +0x24 is set; log the message via logger vtbl slot 2.

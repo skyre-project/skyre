@@ -23,7 +23,7 @@ static_assert(sizeof(Struct_1412d8540_a1) == 0x10, "Struct_1412d8540_a1 layout")
 extern "C" void* (*DAT_143356368)(unsigned int);
 extern "C" long long bnet_Mods_CreateReleaseNotesRequest_ctor(void* a, void* b, long long c, long long d, long long e);  // 1413510d0
 
-extern "C" long long sub_1412d8540(Struct_1412d8540_a1* self /* src: GUESS (medium) */, long long* contentIdPtr /* src: GUESS (medium) */, long long releaseNotes /* src: GUESS (medium) */, long long a4) {
+extern "C" long long sub_1412d8540(Struct_1412d8540_a1* self /* src: GUESS (medium) */, long long* contentIdPtr /* src: GUESS (medium) */, long long releaseNotes /* src: GUESS (medium) */, long long callback /* src: GUESS (medium) */) {
     void* h = g_bnet_ModDetails_dtor_pItem(0x23040);
     long long v[2];
     v[0] = 0;
@@ -36,5 +36,5 @@ extern "C" long long sub_1412d8540(Struct_1412d8540_a1* self /* src: GUESS (medi
     long long k = *contentIdPtr;
     v[0] = self->unk00;
     v[1] = (long long)p;
-    return bnet_Mods_CreateReleaseNotesRequest_ctor(h, v, k, releaseNotes, a4);
+    return bnet_Mods_CreateReleaseNotesRequest_ctor(h, v, k, releaseNotes, callback);
 }

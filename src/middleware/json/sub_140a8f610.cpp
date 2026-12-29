@@ -15,11 +15,11 @@ extern "C" __m128i DAT_141b5c0d0;
 
 extern "C" u64* std_string_ctor_0cbc0(u64* self, u64* other);  // 14010cbc0
 extern "C" long long* std_string_assign_0d1b0(long long* self, const void* src, unsigned long long n);  // 14010d1b0
-extern "C" const void** std_string_Reallocate_grow_by_append(const void** Src, unsigned long long a2, long long a3, const void* a4, size_t Size);  // 140115830
-extern "C" void** Json_StyledWriter_dtor_7cb00(unsigned long long* a1);  // 140a7cb00
-extern "C" void* Json_StyledWriter_writeCommentAfterValueOnSameLine(char* a1, char* a2);  // 140a92bd0
-extern "C" void Json_StyledWriter_writeCommentBeforeValue(Writer* a1, char* a2);  // 140a93320
-extern "C" void Json_StyledWriter_writeValue(void* a1, char* a2);  // 140a94cc0
+extern "C" const void** std_string_Reallocate_grow_by_append(const void** Src, unsigned long long extraSize, long long a3, const void* text, size_t Size);  // 140115830
+extern "C" void** Json_StyledWriter_dtor_7cb00(unsigned long long* self);  // 140a7cb00
+extern "C" void* Json_StyledWriter_writeCommentAfterValueOnSameLine(char* writer, char* a2);  // 140a92bd0
+extern "C" void Json_StyledWriter_writeCommentBeforeValue(Writer* self, char* a2);  // 140a93320
+extern "C" void Json_StyledWriter_writeValue(void* self, char* a2);  // 140a94cc0
 
 namespace {
 

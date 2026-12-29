@@ -11,7 +11,7 @@ struct Opaque_14103b290_self;
 struct Opaque_14103bf30_ctxB;
 
 extern "C" unsigned char DAT_1420d1510[];
-extern "C" float ComputeBlockPaletteError(Opaque_14103b290_self* a1, const BC7BlockEncodeParams* a2, void* a3, void* a4, const void* a5);  // 14103bba0
+extern "C" float ComputeBlockPaletteError(Opaque_14103b290_self* a1, const BC7BlockEncodeParams* a2, void* points, void* pointCount, const void* a5);  // 14103bba0
 
 namespace {
 struct Vec6i {

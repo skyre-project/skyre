@@ -34,11 +34,11 @@ struct Rec;
 extern "C" void BSPathingLocation_ResolveNavMeshInfo_b70b0(void* a);  // 1411b70b0
 extern "C" unsigned char BSPathingLocation_HasNavMeshData(void* a);  // 1411b7080
 extern "C" unsigned long long BSNavmesh_QNavmeshInfo(char* a);  // 1411deea0
-extern "C" long long BSNavmesh_ComputeTriangleZForLocation(BSNavmesh* p1, unsigned short p2, void* p3, void* p4);  // 1411e3a50
+extern "C" long long BSNavmesh_ComputeTriangleZForLocation(BSNavmesh* self, unsigned short triIndex, void* query, void* outHeight);  // 1411e3a50
 extern "C" void* BSPathingLocation_assign(void* self, const void* src);  // 1411b6ae0
 extern "C" void BSPathingLocation_dtor_b6ab0(void* self);  // 1411b6ab0
 extern "C" char* BSPathingLocation_ctor_b6900(void* self, void* key, void* h, unsigned short w);  // 1411b6900
-extern "C" bool NavmeshStraightLineRayCast(void* p1, void* p2, void* p3, void* p4);  // 14086c310
+extern "C" bool NavmeshStraightLineRayCast(void* rayIn, void* p2, void* p3, void* outResult);  // 14086c310
 
 namespace {
 // 0x28 navmesh hit {mesh p; u16 poly w @8; u32 edge @0x10; point @0x18}: sub_14086c310 writes all of it; retail

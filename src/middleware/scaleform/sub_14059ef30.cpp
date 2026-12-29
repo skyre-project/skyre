@@ -32,8 +32,8 @@ struct BSStr;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
 extern "C" void SignalWorkerThread_At50(char* a);  // 140fc27b0
-extern "C" void* sub_14059dac0(void* a1);
-extern "C" void LockFreeQueue_Push(void* a1, void* a2);  // 14059e7e0
+extern "C" void* sub_14059dac0(void* self);
+extern "C" void LockFreeQueue_Push(void* self, void* payload);  // 14059e7e0
 
 extern "C" char DAT_141b58020[];
 extern "C" char DAT_14369a810[];

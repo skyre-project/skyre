@@ -32,13 +32,13 @@ struct Struct_141424c70_self {
 };
 static_assert(sizeof(Struct_141424c70_self) == 0x23030, "Struct_141424c70_self layout");
 }
-extern "C" void FixedString_Append_28a50(char* a1, const char* a2);  // 141328a50
+extern "C" void FixedString_Append_28a50(char* self, const char* text);  // 141328a50
 
-extern "C" void sub_141424c70(Struct_141424c70_self* self, const char* a2) {
+extern "C" void sub_141424c70(Struct_141424c70_self* self, const char* text /* src: GUESS (medium) */) {
     Struct_141424c70_o* o = (Struct_141424c70_o*)self->unk23028;
     if (o->unk2B8) return;
     Struct_141424c70_s* s = (Struct_141424c70_s*)&o->unk2B0;
     s->unk08 = nullptr;
     s->unk10 = 0;
-    FixedString_Append_28a50((char*)s, a2);
+    FixedString_Append_28a50((char*)s, text);
 }

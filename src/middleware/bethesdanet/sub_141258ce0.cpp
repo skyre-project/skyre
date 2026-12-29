@@ -133,15 +133,15 @@ static_assert(sizeof(Struct_141258ce0_opt2) == 0x10, "Struct_141258ce0_opt2 layo
 
 extern "C" void bnet_Logger_Log_bnet_BdkMemoryLogT(void* a, const char* fmt, ...);  // 1412586a0
 extern "C" void bnet_ReportLog_bdk_memory(void* a, const char* fmt, ...);  // 1412586e0
-extern "C" void* FixedString_FixedString_CopyBounded(void* a1, void* a2);  // 141258a30
-extern "C" void FixedString_Append_59dd0(char* a1, const char* a2, unsigned long long a3);  // 141259dd0
-extern "C" void FixedString_WarnUnless_5a220(void* a1, char a2, const char* a3);  // 14125a220
+extern "C" void* FixedString_FixedString_CopyBounded(void* a1, void* src);  // 141258a30
+extern "C" void FixedString_Append_59dd0(char* self, const char* text, unsigned long long length);  // 141259dd0
+extern "C" void FixedString_WarnUnless_5a220(void* a1, char condition, const char* message);  // 14125a220
 extern "C" void FixedString_WarnUnless_5a3a0(void* a1, char a2, const char* a3);  // 14125a3a0
-extern "C" int crt_memcpy_s_5ab80(void* a1, size_t a2, const void* a3, size_t a4);  // 14125ab80
+extern "C" int crt_memcpy_s_5ab80(void* to, size_t room, const void* from, size_t size);  // 14125ab80
 extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
-extern "C" bool bnet_Logger_IsMuted(unsigned int a1, unsigned int a2);  // 14128c360
-extern "C" bool bnet_Logger_GoesToReport(unsigned int a1, unsigned int a2);  // 14128c1a0
+extern "C" bool bnet_Logger_IsMuted(unsigned int a1, unsigned int level);  // 14128c360
+extern "C" bool bnet_Logger_GoesToReport(unsigned int level, unsigned int a2);  // 14128c1a0
 
 extern "C" unsigned int DAT_1420d5024;
 
@@ -170,25 +170,25 @@ __forceinline void LogFixedStringNullWarning() {
 
 }  // namespace
 
-extern "C" void* sub_141258ce0(Struct_141258ce0_a1* a1, const Struct_141258ce0_a2* a2) {
+extern "C" void* sub_141258ce0(Struct_141258ce0_a1* a1, const Struct_141258ce0_a2* other /* src: GUESS (medium) */) {
     Guard g;
 
-    a1->unk08 = a2->unk08;
-    if (a2->unk08) {
-        a1->unk00 = a2->unk00;
+    a1->unk08 = other->unk08;
+    if (other->unk08) {
+        a1->unk00 = other->unk00;
     }
 
     Struct_141258ce0_opt2* opt2 = (Struct_141258ce0_opt2*)&a1->unk10;
-    opt2->unk08 = a2->unk18;
-    if (a2->unk18) {
-        opt2->unk00 = a2->unk10;
+    opt2->unk08 = other->unk18;
+    if (other->unk18) {
+        opt2->unk00 = other->unk10;
     }
 
-    a1->unk20 = a2->unk20;
-    a1->unk24 = a2->unk24;
-    a1->unk28 = a2->unk28;
+    a1->unk20 = other->unk20;
+    a1->unk24 = other->unk24;
+    a1->unk28 = other->unk28;
 
-    const uint64_t* srcArr = (const uint64_t*)&a2->unk30;
+    const uint64_t* srcArr = (const uint64_t*)&other->unk30;
     a1->unk30 = 0;
     uint64_t idx = 0;
     uint64_t count = *srcArr;
@@ -204,16 +204,16 @@ extern "C" void* sub_141258ce0(Struct_141258ce0_a1* a1, const Struct_141258ce0_a
     }
     a1->unk30 = count;
 
-    a1->unk138 = a2->unk138;
-    a1->unk140 = a2->unk140;
-    a1->unk148 = a2->unk148;
-    a1->unk150 = a2->unk150;
+    a1->unk138 = other->unk138;
+    a1->unk140 = other->unk140;
+    a1->unk148 = other->unk148;
+    a1->unk150 = other->unk150;
 
     Struct_141258ce0_fs1* fs1 = (Struct_141258ce0_fs1*)&a1->unk158;
     fs1->unk08 = 0;
     fs1->unk10 = 0;
-    uint64_t len1 = a2->unk160;
-    const char* str1 = (const char*)&a2->unk168;
+    uint64_t len1 = other->unk160;
+    const char* str1 = (const char*)&other->unk168;
     if (str1) {
         if (len1) {
             FixedString_WarnUnless_5a220(fs1, len1 <= 0xFF, "Source is bigger than available space on buffer");
@@ -230,14 +230,14 @@ extern "C" void* sub_141258ce0(Struct_141258ce0_a1* a1, const Struct_141258ce0_a
         }
     }
 
-    FixedString_FixedString_CopyBounded(&a1->unk268, (void*)&a2->unk268);
-    FixedString_FixedString_CopyBounded(&a1->unkA78, (void*)&a2->unkA78);
+    FixedString_FixedString_CopyBounded(&a1->unk268, (void*)&other->unk268);
+    FixedString_FixedString_CopyBounded(&a1->unkA78, (void*)&other->unkA78);
 
     Struct_141258ce0_fs2* fs2 = (Struct_141258ce0_fs2*)&a1->unk1288;
     fs2->unk08 = 0;
     fs2->unk10 = 0;
-    uint64_t len2 = a2->unk1290;
-    const char* str2 = (const char*)&a2->unk1298;
+    uint64_t len2 = other->unk1290;
+    const char* str2 = (const char*)&other->unk1298;
     if (str2) {
         if (len2) {
             FixedString_WarnUnless_5a3a0(fs2, 1, "Source is bigger than available space on buffer");
@@ -255,16 +255,16 @@ extern "C" void* sub_141258ce0(Struct_141258ce0_a1* a1, const Struct_141258ce0_a
         }
     }
 
-    a1->unk1318 = a2->unk1318;
+    a1->unk1318 = other->unk1318;
 
     Struct_141258ce0_fs3* fs3 = (Struct_141258ce0_fs3*)&a1->unk1320;
     fs3->unk08 = 0;
     fs3->unk10 = 0;
-    FixedString_Append_59dd0((char*)fs3, (const char*)&a2->unk1330, a2->unk1328);
+    FixedString_Append_59dd0((char*)fs3, (const char*)&other->unk1330, other->unk1328);
 
-    _mm_storeu_ps((float*)&a1->unk1430, _mm_loadu_ps((const float*)&a2->unk1430));
-    _mm_storeu_ps((float*)&a1->unk1440, _mm_loadu_ps((const float*)&a2->unk1440));
-    _mm_storeu_ps((float*)&a1->unk1450, _mm_loadu_ps((const float*)&a2->unk1450));
+    _mm_storeu_ps((float*)&a1->unk1430, _mm_loadu_ps((const float*)&other->unk1430));
+    _mm_storeu_ps((float*)&a1->unk1440, _mm_loadu_ps((const float*)&other->unk1440));
+    _mm_storeu_ps((float*)&a1->unk1450, _mm_loadu_ps((const float*)&other->unk1450));
 
     return a1;
 }

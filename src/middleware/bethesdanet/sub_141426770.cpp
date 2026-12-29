@@ -37,17 +37,17 @@ static_assert(sizeof(Struct_141426770_node) == 0x40, "Struct_141426770_node layo
 
 extern "C" void bnet_Logger_Log_bnet_BdkMemoryLogT(void* a, const char* fmt, ...);  // 1412586a0
 extern "C" void bnet_ReportLog_bdk_memory(void* a, const char* fmt, ...);  // 1412586e0
-extern "C" bool bnet_Logger_GoesToReport(unsigned int a1, unsigned int a2);  // 14128c1a0
+extern "C" bool bnet_Logger_GoesToReport(unsigned int level, unsigned int a2);  // 14128c1a0
 extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
-extern "C" bool bnet_Logger_IsMuted(unsigned int a1, unsigned int a2);  // 14128c360
+extern "C" bool bnet_Logger_IsMuted(unsigned int a1, unsigned int level);  // 14128c360
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
-extern "C" void FixedString_Append_fb060(unsigned long long* a1, const char* a2, unsigned long long a3);  // 1412fb060
-extern "C" void bnet_Vector4_EmplaceReallocateValue(void* a1, void* a2, const void* a3);  // 141344c50
-extern "C" __int64 std_vector_Reallocate_48cb0(__int64* a1, __int64 a2);  // 141348cb0
+extern "C" void FixedString_Append_fb060(unsigned long long* self, const char* text, unsigned long long length);  // 1412fb060
+extern "C" void bnet_Vector4_EmplaceReallocateValue(void* self, void* where, const void* val);  // 141344c50
+extern "C" __int64 std_vector_Reallocate_48cb0(__int64* self, __int64 capacity);  // 141348cb0
 extern "C" __declspec(noreturn) void std_vector_Xlen_48e80(void);
 extern "C" int crt_atoi_da7d0(const char* str);  // 1413da7d0
-extern "C" int FindJsonMember_e6be0(char* a1, char* a2, void** a3, int a4);  // 1413e6be0
-extern "C" void std_vector_Emplace_reallocate_27290(void* a1, void* a2, const void* a3);  // 141427290
+extern "C" int FindJsonMember_e6be0(char* root, char* path, void** result, int wanted);  // 1413e6be0
+extern "C" void std_vector_Emplace_reallocate_27290(void* self, void* place, const void* item);  // 141427290
 
 extern "C" unsigned int DAT_1420d5024;
 extern "C" unsigned long long DAT_143356368;
@@ -80,14 +80,14 @@ struct TempStr {
 
 }  // namespace
 
-extern "C" __int64 sub_141426770(char* a1, char* a2, __int64* a3) {
+extern "C" __int64 sub_141426770(char* root /* src: GUESS (medium) */, char* path /* src: GUESS (medium) */, __int64* a3) {
     if (a3[0] != a3[1]) {
         a3[1] = a3[0];
     }
     a3[3] = 0;
 
     Struct_141426770_node* node = nullptr;
-    unsigned int err = FindJsonMember_e6be0(a1, a2, (void**)&node, 2);
+    unsigned int err = FindJsonMember_e6be0(root, path, (void**)&node, 2);
     if (err != 0) {
         return err;
     }

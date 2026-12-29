@@ -15,7 +15,7 @@ struct BGSConstructFormsInAllFilesMap {
     SKD_METHOD long long Destruct_1401fb670();          // sub_1401fb670
     SKD_METHOD void Clear();                            // sub_1401fb720
     SKD_METHOD void AddReference(TESObjectCELL* form /* src: GUESS (medium) */, unsigned int key /* src: GUESS (low) */, unsigned int addFlags /* src: GUESS (low) */); // sub_1401fb910
-    SKD_METHOD void AddReference_1401fba60(TESForm* target /* src: GUESS (low) */, unsigned int arg3 /* src: GUESS (low) */, unsigned int arg4 /* src: GUESS (low) */, unsigned int formKey /* src: GUESS (low) */, unsigned int arg6 /* src: GUESS (low) */); // sub_1401fba60
+    SKD_METHOD void AddReference_1401fba60(TESForm* target /* src: GUESS (low) */, unsigned int keyLo /* src: GUESS (low) */, unsigned int keyHi /* src: GUESS (low) */, unsigned int formKey /* src: GUESS (low) */, unsigned int arg6 /* src: GUESS (low) */); // sub_1401fba60
     SKD_METHOD unsigned* ConstructForms(bool enable /* src: GUESS (low) */); // sub_1401fbec0
     SKD_METHOD void InitConstructedForm(bool keepLockFlag /* src: GUESS (low) */); // sub_1401fc100
     SKD_METHOD TESFile* GetFileForFormID(unsigned long long formKey /* src: GUESS (medium) */); // sub_1401fc310

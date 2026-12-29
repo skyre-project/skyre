@@ -58,8 +58,8 @@ static inline void dropRefs(Value* v) {
 }
 }
 
-extern "C" void sub_140d0c350(Value* a1, GASEnvironment* a2, Value* a3) {
-    GASEnvironment* env = (GASEnvironment*)a2;
+extern "C" void sub_140d0c350(Value* self /* src: GUESS (medium) */, GASEnvironment* environment /* src: GUESS (low) */, Value* a3) {
+    GASEnvironment* env = (GASEnvironment*)environment;
     Value l, r;
     union {
         Value tmp;
@@ -67,7 +67,7 @@ extern "C" void sub_140d0c350(Value* a1, GASEnvironment* a2, Value* a3) {
     };  // stackobj: retail rsp0-0x48 next 0x40 room 0x40; sub_140d0e690 touches 0x19 through it
     l.type = 0;
     r.type = 0;
-    GASValue_assign(&l, GASValue_ToPrimitive(a1, &tmp, env, 0));
+    GASValue_assign(&l, GASValue_ToPrimitive(self, &tmp, env, 0));
     if (tmp.type >= 5) GASValue_DropRefs(&tmp);
     GASValue_assign(&r, GASValue_ToPrimitive(a3, &tmp, env, 0));
     if (tmp.type >= 5) GASValue_DropRefs(&tmp);
@@ -118,18 +118,18 @@ extern "C" void sub_140d0c350(Value* a1, GASEnvironment* a2, Value* a3) {
 
         int* out;
         GASValue_ToStringImpl(&l, (void**)&out, env, -1, 0);
-        dropRefs(a1);
-        a1->type = 5;
-        a1->ptr = out;
+        dropRefs(self);
+        self->type = 5;
+        self->ptr = out;
         int rc2 = out[4];
         out[4] = rc2;
         if (!rc2) GASStringNode_ReleaseNode(out);
     } else {
         double d = GASValue_ToNumber(&r, env);
         d = d + GASValue_ToNumber(&l, env);
-        dropRefs(a1);
-        a1->num = d;
-        a1->type = 3;
+        dropRefs(self);
+        self->num = d;
+        self->type = 3;
     }
     dropRefs(&r);
     dropRefs(&l);

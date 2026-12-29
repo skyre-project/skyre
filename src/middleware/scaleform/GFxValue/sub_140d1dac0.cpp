@@ -67,7 +67,8 @@ extern "C" long long GHashSetBase_GHashNode_GASString_GASValue_findIndex_NoCase(
 extern "C" long long GHashSetBase_GASString_findIndex_LocalFrame(void* self, void* key);  // 140d1c0c0
 extern "C" void GHashSetBase_GHashNode_GASString_GASValue_add(void* a, void* b, void* c, long long);  // 140d1ba40
 
-extern "C" char sub_140d1dac0(GASEnvironment* object /* src: GUESS (low) */, uint64_t* a2, uint64_t a3) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" char sub_140d1dac0(GASEnvironment* object /* src: GUESS (low) */, uint64_t* a2, uint64_t src /* src: GUESS (medium) */) {
     uint64_t unk190 = object->LocalFrames_Size;
     uint64_t unk188 = (uint64_t)object->LocalFrames;
     unsigned int ret = unk188;
@@ -87,24 +88,24 @@ extern "C" char sub_140d1dac0(GASEnvironment* object /* src: GUESS (low) */, uin
                     GASString_ResolveLowercase_Impl(nameNode);
                 entryIndex = GHashSetBase_GHashNode_GASString_GASValue_findIndex_NoCase(&heldFrame->unk20, &namePtr);
             }
-            uint64_t v15[2];
+            uint64_t key[2];
             if (entryIndex < 0) {
-                v15[0] = 0;
-                v15[1] = 0;
+                key[0] = 0;
+                key[1] = 0;
             } else {
-                v15[0] = (uint64_t)&heldFrame->unk20;
-                v15[1] = entryIndex;
+                key[0] = (uint64_t)&heldFrame->unk20;
+                key[1] = entryIndex;
             }
             Struct_140d1dac0_v12* tableData;
-            if (v15[0] && (tableData = (Struct_140d1dac0_v12*)*(char**)v15[0]) != 0 &&
-                (long long)v15[1] <= tableData->unk08) {
-                GASValue_assign((unsigned char*)&((Struct_140d1dac0_unk20_el*)(((Struct_140d1dac0_v12_2*)tableData)->unk20))[v15[1]],
-                                (unsigned char*)a3);
+            if (key[0] && (tableData = (Struct_140d1dac0_v12*)*(char**)key[0]) != 0 &&
+                (long long)key[1] <= tableData->unk08) {
+                GASValue_assign((unsigned char*)&((Struct_140d1dac0_unk20_el*)(((Struct_140d1dac0_v12_2*)tableData)->unk20))[key[1]],
+                                (unsigned char*)src);
             } else {
                 Struct_140d1dac0_v11* keyNode = (Struct_140d1dac0_v11*)*a2;
-                v15[0] = (uint64_t)a2;
-                v15[1] = a3;
-                GHashSetBase_GHashNode_GASString_GASValue_add(&heldFrame->unk20, &heldFrame->unk20, v15, keyNode->unk14);
+                key[0] = (uint64_t)a2;
+                key[1] = src;
+                GHashSetBase_GHashNode_GASString_GASValue_add(&heldFrame->unk20, &heldFrame->unk20, key, keyNode->unk14);
             }
             ret = heldFrame->unk10;
             if ((ret & 0x3ffffff) != 0) {

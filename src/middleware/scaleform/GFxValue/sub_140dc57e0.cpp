@@ -59,19 +59,19 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
 extern "C" void GASStringNode_ReleaseNode(void* o);  // 140d0a7e0
-extern "C" char* GASFnCall_Arg(GASFnCall* a1, unsigned int idx);  // 140d0c7f0
+extern "C" char* GASFnCall_Arg(GASFnCall* self, unsigned int idx);  // 140d0c7f0
 extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
-extern "C" void GASValue_SetAsCharacter(unsigned char* a1, long long* a2);  // 140d0d5c0
+extern "C" void GASValue_SetAsCharacter(unsigned char* self, long long* character);  // 140d0d5c0
 extern "C" GFxASCharacter* GASValue_ToASCharacter(char* v, void* x);  // 140d0dda0
-extern "C" bool GASValue_ToBool(char* p1, long long p2);  // 140d0dde0
+extern "C" bool GASValue_ToBool(char* p1, long long environment);  // 140d0dde0
 extern "C" long long* GASValue_ToStringImpl(char* v, long long* out, long long ctx, int base, char noMeta);  // 140d0ead0
 extern "C" unsigned long long GASValue_ToUInt32(char* v, void* ctx);  // 140d0eff0
 extern "C" char* GASEnvironment_GetLog(char* a);  // 140d27ac0
 extern "C" char* GASEnvironment_GetMovieRoot(char* a);  // 140d27d70
-extern "C" char GFxMovieRoot_FinalizeProcessFocusKey(char* a1, char* a2);  // 140d47b50
-extern "C" void GFxMovieRoot_InitFocusKeyInfo(char* a1, void* a2, void* a3, unsigned char a4, void* a5);  // 140d4aa40
-extern "C" void GFxMovieRoot_ProcessFocusKey(char* a1, unsigned int a2, void* a3, void* a4);  // 140d4cae0
-extern "C" __int64 GFxLogBase_GFxLog_LogWarning(__int64 a1, const char* a2, ...);  // 140d816c0
+extern "C" char GFxMovieRoot_FinalizeProcessFocusKey(char* self, char* pfocusInfo);  // 140d47b50
+extern "C" void GFxMovieRoot_InitFocusKeyInfo(char* self, void* pfocusInfo, void* keyEntry, unsigned char inclFocusEnabled, void* pfocusGroup);  // 140d4aa40
+extern "C" void GFxMovieRoot_ProcessFocusKey(char* self, unsigned int event, void* key, void* info);  // 140d4cae0
+extern "C" __int64 GFxLogBase_GFxLog_LogWarning(__int64 self, const char* format, ...);  // 140d816c0
 
 namespace {
 #pragma pack(push, 1)
@@ -98,29 +98,29 @@ struct KeyDesc {
 }
 
 // sub_140d27ac0  name: GASEnvironment::GetLog  // src: COMMUNITY (CrashLogger; the code agrees: result is used as log for warnings)
-extern "C" void sub_140dc57e0(GASFnCall* a1) {
-    unsigned char* res = (unsigned char*)((*(void**)(uint64_t*)&a1->Result));
+extern "C" void sub_140dc57e0(GASFnCall* call /* src: GUESS (low) */) {
+    unsigned char* res = (unsigned char*)((*(void**)(uint64_t*)&call->Result));
     GASValue_DropRefs(res);
     *res = 0;
 
-    int nargs = ((a1->NArgs));
+    int nargs = ((call->NArgs));
     if (!nargs)
         return;
 
     unsigned int controllerIdx = 0;
     if (nargs >= 4) {
-        char* arg3 = GASFnCall_Arg(a1, 3);
-        controllerIdx = GASValue_ToUInt32(arg3, (Struct_140d192f0*)a1->Env);
+        char* arg3 = GASFnCall_Arg(call, 3);
+        controllerIdx = GASValue_ToUInt32(arg3, (Struct_140d192f0*)call->Env);
     }
 
-    char* root = GASEnvironment_GetMovieRoot((char*)(Struct_140d192f0*)a1->Env);
+    char* root = GASEnvironment_GetMovieRoot((char*)(Struct_140d192f0*)call->Env);
     Struct_140dc57e0_focusObj* focusObj;
 
     char* arg1;
     char t1;
-    if (((*(int*)(uint32_t*)&a1->NArgs)) >= 2 && (arg1 = GASFnCall_Arg(a1, 1), (t1 = *arg1) != 0) && t1 != 10 && *GASFnCall_Arg(a1, 1) != 1) {
-        char* v = GASFnCall_Arg(a1, 1);
-        focusObj = (Struct_140dc57e0_focusObj*)GASValue_ToASCharacter(v, (Struct_140d192f0*)a1->Env);
+    if (((*(int*)(uint32_t*)&call->NArgs)) >= 2 && (arg1 = GASFnCall_Arg(call, 1), (t1 = *arg1) != 0) && t1 != 10 && *GASFnCall_Arg(call, 1) != 1) {
+        char* v = GASFnCall_Arg(call, 1);
+        focusObj = (Struct_140dc57e0_focusObj*)GASValue_ToASCharacter(v, (Struct_140d192f0*)call->Env);
         if (focusObj)
             (focusObj->unk08)++;
     } else {
@@ -149,15 +149,15 @@ extern "C" void sub_140dc57e0(GASFnCall* a1) {
     }
 
     bool includeFocusEnabled;
-    if (((*(int*)(uint32_t*)&a1->NArgs)) >= 3) {
-        char* arg2 = GASFnCall_Arg(a1, 2);
-        includeFocusEnabled = GASValue_ToBool(arg2, (long long)(Struct_140d192f0*)a1->Env);
+    if (((*(int*)(uint32_t*)&call->NArgs)) >= 3) {
+        char* arg2 = GASFnCall_Arg(call, 2);
+        includeFocusEnabled = GASValue_ToBool(arg2, (long long)(Struct_140d192f0*)call->Env);
     } else {
         includeFocusEnabled = false;
     }
 
-    long long ctx = (long long)(Struct_140d192f0*)a1->Env;
-    char* arg0 = GASFnCall_Arg(a1, 0);
+    long long ctx = (long long)(Struct_140d192f0*)call->Env;
+    char* arg0 = GASFnCall_Arg(call, 0);
     Struct_140dc57e0_strNode* strNode = 0;
     GASValue_ToStringImpl(arg0, (long long*)&strNode, ctx, -1, 0);
 
@@ -209,13 +209,13 @@ extern "C" void sub_140dc57e0(GASFnCall* a1) {
         fi.f27 = 1;
         GFxMovieRoot_ProcessFocusKey(root, 5, &kd, &fi);
         GFxMovieRoot_FinalizeProcessFocusKey(root, (char*)&fi);
-        GASValue_SetAsCharacter((unsigned char*)((*(void**)(uint64_t*)&a1->Result)), fi.p8);
+        GASValue_SetAsCharacter((unsigned char*)((*(void**)(uint64_t*)&call->Result)), fi.p8);
         if (fi.p8)
             GRefCountNTSImpl_Release(fi.p8);
     } else {
-        if (GASEnvironment_GetLog((char*)(Struct_140d192f0*)a1->Env)) {
+        if (GASEnvironment_GetLog((char*)(Struct_140d192f0*)call->Env)) {
             const char* keyStr = (const char*)strNode->unk00;
-            Struct_140dc57e0_log* log = (Struct_140dc57e0_log*)GASEnvironment_GetLog((char*)(Struct_140d192f0*)a1->Env);
+            Struct_140dc57e0_log* log = (Struct_140dc57e0_log*)GASEnvironment_GetLog((char*)(Struct_140d192f0*)call->Env);
             GFxLogBase_GFxLog_LogWarning((__int64)&log->unk18, "moveFocus: invalid string id for key: '%s'\n", keyStr);
         }
     }

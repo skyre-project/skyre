@@ -231,16 +231,16 @@ struct LockGuard_14122a3f0 {
 };
 }
 extern "C" bool BSPathingSolution_IsValid(char* p);  // 1411d7a50
-extern "C" void* BSPathingLocation_ctor_b65c0(void* a1);  // 1411b65c0
+extern "C" void* BSPathingLocation_ctor_b65c0(void* self);  // 1411b65c0
 extern "C" void BSPathingLocation_dtor_b6ab0(void* self);  // 1411b6ab0
-extern "C" unsigned char BSPathingLocation_IsCloseTo(void* a1, void* a2, float a3);  // 1411b81a0
+extern "C" unsigned char BSPathingLocation_IsCloseTo(void* self, void* aOtherLoc, float afTolerance);  // 1411b81a0
 extern "C" bool BSPathingSolution_FindClosestPointOnVirtualPath(void* self, void* pos, void* out, float* outT);  // 1411d9080
 extern "C" int BSPathingSolution_GetPrevAndNextNodeIndex(char* self, float x, int* a, int* b);  // 1411d95d0
 extern "C" float IMovementState_DenormalizeSpeed(IMovementInterface* obj, float scale);  // 1411d6ac0
-extern "C" float BSPathingSolution_ComputeVirtualDistanceBetweenParameters(char* p1, float p2, float p3);  // 1411d7cd0
-extern "C" float BSPathingSolution_ComputeVirtualPathLength(char* self, unsigned long long a2, unsigned int a3);  // 1411d7c10
+extern "C" float BSPathingSolution_ComputeVirtualDistanceBetweenParameters(char* self, float startT, float endT);  // 1411d7cd0
+extern "C" float BSPathingSolution_ComputeVirtualPathLength(char* self, unsigned long long startIndex, unsigned int endIndex);  // 1411d7c10
 extern "C" float BSPathingGoal_GetZAngle(float* a, float* b);  // 1411cb160
-extern "C" unsigned char BSVirtualPathingNode_GetActionAtNode(void* a1, void** a2);  // 141203c00
+extern "C" unsigned char BSVirtualPathingNode_GetActionAtNode(void* self, void** a2);  // 141203c00
 extern "C" bool BSPathingSolution_ComputeApproxLocationForParameter(char* self, float t, void* out);  // 1411d9970
 extern "C" char* DAT_14324ea28;
 extern "C" char DAT_143350a40[];

@@ -22,26 +22,26 @@ static_assert(sizeof(Struct_14143a220_a2) == 0x650, "Struct_14143a220_a2 layout"
 
 extern "C" int DAT_1420d5040;
 
-extern "C" bool bnet_Logger_GoesToReport(int a1, int a2);  // 14128c1a0
+extern "C" bool bnet_Logger_GoesToReport(int level, int a2);  // 14128c1a0
 extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
-extern "C" bool bnet_Logger_IsMuted(int a1, int a2);  // 14128c360
+extern "C" bool bnet_Logger_IsMuted(int a1, int level);  // 14128c360
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 extern "C" void bnet_Log_BDK_Internal(void* a, const char* fmt, ...);  // 1412d7c70
 extern "C" void bnet_ReportLog_bdk_internal(void* a, const char* fmt, ...);  // 1412d7cb0
-extern "C" void* bnet_Entitlements_ParseStatus(void* a1, const char* a2);  // 141326480
+extern "C" void* bnet_Entitlements_ParseStatus(void* self, const char* name);  // 141326480
 extern "C" char* FixedText512_Format(char* buf, const char* fmt, ...);  // 1413a06d0
 extern "C" void FindJsonMemberDefault(char* a, char* b, char* c);  // 1413e6bd0
 extern "C" int bnet_JsonNode_ReadStringView(void* a, void* b, unsigned long long* out);  // 1413e71d0
-extern "C" unsigned long long bnet_Json_ReadString_Required(unsigned long long* p1, unsigned long long p2, unsigned long long p3, char p4, char p5);  // 1413ee540
-extern "C" char ReadJsonString_0d8e0(void** a1, char* a2, void* a3, char a4, char a5);  // 14140d8e0
+extern "C" unsigned long long bnet_Json_ReadString_Required(unsigned long long* p1, unsigned long long p2, unsigned long long p3, char optional, char nullable);  // 1413ee540
+extern "C" char ReadJsonString_0d8e0(void** context, char* name, void* out, char optional, char nullable);  // 14140d8e0
 extern "C" void UnescapeJsonText_0e3e0(void* a1, void* a2);  // 14140e3e0
-extern "C" bool ReadJsonObject_38350(char** a1, char* a2, void (*a3)(long long, long long, char*, char*), long long a4);  // 141438350
-extern "C" long long ReadJsonEnum_38460(const char** a1, char* a2, long long (*a3)(char*, char*), int* a4, bool a5);  // 141438460
-extern "C" char ReadJsonString_38650(const char** a1, const char* a2, char* a3, char a4, char a5);  // 141438650
-extern "C" void ConvertEntitlement_3a780(void* a1, void* a2, uint64_t* a3, char* a4);  // 14143a780
+extern "C" bool ReadJsonObject_38350(char** context, char* name, void (*convert)(long long, long long, char*, char*), long long out);  // 141438350
+extern "C" long long ReadJsonEnum_38460(const char** context, char* name, long long (*convert)(char*, char*), int* out, bool optional);  // 141438460
+extern "C" char ReadJsonString_38650(const char** context, const char* name, char* out, char optional, char nullable);  // 141438650
+extern "C" void ConvertEntitlement_3a780(void* json, void* entitlement, uint64_t* error, char* request);  // 14143a780
 extern "C" char bnet_Entitlements_ConvertPublisherID(const char* a1, int* a2, const char* a3, const char* a4);  // 14143b1d0
-extern "C" char bnet_Json_ReadNumberMember(void** a1, const char* a2, long long* a3, char a4, char a5);  // 141448370
-extern "C" char ReadJsonDate(void** a1, char* a2, unsigned long long* a3, bool a4);  // 141448540
+extern "C" char bnet_Json_ReadNumberMember(void** a1, const char* str, long long* a3, char a4, char a5);  // 141448370
+extern "C" char ReadJsonDate(void** context, char* name, unsigned long long* out, bool optional);  // 141448540
 
 namespace {
 struct JsonParseCtx {
@@ -52,7 +52,7 @@ struct JsonParseCtx {
 };
 }
 
-extern "C" bool sub_14143a220(const char* a1, Struct_14143a220_a2* a2, uint64_t* a3, char* a4) {
+extern "C" bool sub_14143a220(const char* json /* src: GUESS (low) */, Struct_14143a220_a2* a2, uint64_t* error /* src: GUESS (low) */, char* request /* src: GUESS (low) */) {
     JsonParseCtx ctx0;
     JsonParseCtx ctx1;
     JsonParseCtx ctx2;
@@ -61,19 +61,19 @@ extern "C" bool sub_14143a220(const char* a1, Struct_14143a220_a2* a2, uint64_t*
 
     const char* fnName = "ConvertBaseMapping";
 
-    ctx0.a4 = a4;
-    ctx3.a4 = a4;
-    ctx1.a4 = a4;
-    ctx2.a4 = a4;
+    ctx0.a4 = request;
+    ctx3.a4 = request;
+    ctx1.a4 = request;
+    ctx2.a4 = request;
 
-    ctx0.a1 = a1;
-    ctx0.a3 = a3;
-    ctx3.a1 = a1;
-    ctx3.a3 = a3;
-    ctx1.a1 = a1;
-    ctx1.a3 = a3;
-    ctx2.a1 = a1;
-    ctx2.a3 = a3;
+    ctx0.a1 = json;
+    ctx0.a3 = error;
+    ctx3.a1 = json;
+    ctx3.a3 = error;
+    ctx1.a1 = json;
+    ctx1.a3 = error;
+    ctx2.a1 = json;
+    ctx2.a3 = error;
 
     ctx0.fn = fnName;
     ctx3.fn = fnName;
@@ -108,7 +108,7 @@ extern "C" bool sub_14143a220(const char* a1, Struct_14143a220_a2* a2, uint64_t*
     ctx0.fn = nullptr;
     ctx0.a1 = nullptr;
     if (!bnet_JsonNode_ReadStringView(
-            const_cast<char*>(a1),
+            const_cast<char*>(json),
             "modifyDate",
             reinterpret_cast<unsigned long long*>(&ctx0.fn))) {
         UnescapeJsonText_0e3e0(&ctx0.fn, &a2->unk5F8);
@@ -130,9 +130,9 @@ extern "C" bool sub_14143a220(const char* a1, Struct_14143a220_a2* a2, uint64_t*
     }
 
     ctx3.fn = fnName;
-    ctx3.a1 = a1;
-    ctx3.a3 = a3;
-    ctx3.a4 = a4;
+    ctx3.a1 = json;
+    ctx3.a3 = error;
+    ctx3.a4 = request;
 
     if (!bnet_Json_ReadNumberMember(
             ((void**)(&ctx3.fn)),
@@ -146,15 +146,15 @@ extern "C" bool sub_14143a220(const char* a1, Struct_14143a220_a2* a2, uint64_t*
     ReadJsonString_38650(&ctx1.fn, "annotation", (char*)&a2->unk648, 1, 1);
 
     if (reinterpret_cast<int (*)(char*, char*, char*)>(FindJsonMemberDefault)(
-            const_cast<char*>(a1),
+            const_cast<char*>(json),
             "entitlement",
             reinterpret_cast<char*>(&entitlementNode)) == 0) {
-        ConvertEntitlement_3a780(entitlementNode, &a2->unk70, a3, a4);
-        *a3 = 0;
+        ConvertEntitlement_3a780(entitlementNode, &a2->unk70, error, request);
+        *error = 0;
         return true;
     } else {
-        FixedText512_Format(a4, "%s: \"%s\" not found in JSON", fnName, "entitlement");
-        *a3 = 0x0001000000010001ULL;
+        FixedText512_Format(request, "%s: \"%s\" not found in JSON", fnName, "entitlement");
+        *error = 0x0001000000010001ULL;
         if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkInternal, 1)) {
             if (bnet_Logger_IsStarted() && static_cast<int>(bnet_Logger_GetCategoryLevel(reinterpret_cast<char*>(static_cast<uintptr_t>(static_cast<uint32_t>(g_bnet_LogCategory_BdkInternal))))) <= 1) {
                 bnet_Log_BDK_Internal(reinterpret_cast<void*>(1), "JSON response error in %s: \"%s\" not found", fnName, "entitlement");
@@ -163,7 +163,7 @@ extern "C" bool sub_14143a220(const char* a1, Struct_14143a220_a2* a2, uint64_t*
                 bnet_ReportLog_bdk_internal(reinterpret_cast<void*>(1), "JSON response error in %s: \"%s\" not found", fnName, "entitlement");
             }
         }
-        *a3 = 0;
+        *error = 0;
         return true;
     }
 }

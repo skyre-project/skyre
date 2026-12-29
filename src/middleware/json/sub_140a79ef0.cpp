@@ -4,7 +4,7 @@
 #include <stddef.h>
 
 extern "C" void* std_Tree_std_string_Json_Value_Buynode_Move(void* a1, void* a2);  // 140a78e30
-extern "C" void crt_Tree_val_Rrotate(void* a1, void* a2);  // 140a7f720
+extern "C" void crt_Tree_val_Rrotate(void* self, void* whereNode);  // 140a7f720
 extern "C" __declspec(noreturn) void std_Xlength_error_a6ca9(const char*);
 
 namespace {

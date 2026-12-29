@@ -5,9 +5,9 @@
 #include <stdint.h>
 // Opaque_1415743c0_src: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1415743c0_src;
-extern "C" long long MovementAgentPathFollowerFlight_EvaluateBezierPoint(void* a1, void* a2, float a3);
-extern "C" bool BSTArray12_CopyAssign(void* a1, void* a2);
-extern "C" bool BSTArray_Resize_74d10(void* a1, unsigned int a2);
+extern "C" long long MovementAgentPathFollowerFlight_EvaluateBezierPoint(void* a1, void* out, float a3);
+extern "C" bool BSTArray12_CopyAssign(void* src, void* dst);
+extern "C" bool BSTArray_Resize_74d10(void* arr, unsigned int count);
 // 141574d10
 namespace {
 struct Vec3 {

@@ -28,10 +28,10 @@ extern "C" unsigned int BSPlatform_GetBNetResultFromError(void* a);  // 1412b484
 extern "C" long long std_function_call_827c0(void* obj, unsigned int code, void* out);  // 1412827c0
 extern "C" void bnet_TitleStorage_Download(void* self, void* a, void* b);  // 141284f20
 
-extern "C" long long sub_14127cbd0(void* unusedArg /* src: GUESS (low) */, void* a2, void* a3, void* a4, void* a5, void* object /* src: GUESS (low) */) {
+extern "C" long long sub_14127cbd0(void* unusedArg /* src: GUESS (low) */, void* a2, void* a3, void* key /* src: GUESS (medium) */, void* a5, void* object /* src: GUESS (low) */) {
     long long result;
-    ((void (*)(void*, void*, void*))BSPlatform_LogOperationResult_Stripped)(a2, a4, a5);
-    unsigned int status = BSPlatform_GetBNetResultFromError(a4);
+    ((void (*)(void*, void*, void*))BSPlatform_LogOperationResult_Stripped)(a2, key, a5);
+    unsigned int status = BSPlatform_GetBNetResultFromError(key);
     if (status || !a3) {
         __m128i z = _mm_setzero_si128();
         result = std_function_call_827c0(object, status, &z);

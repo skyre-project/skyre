@@ -19,7 +19,7 @@ struct Tbl;
 struct BSScript__Stack;
 
 extern "C" void BSTArray_Clear_Thunk(__int64 aw1);  // 1403ba7e0
-extern "C" void CompiledScriptLoader_StringTable_dtor(Tbl* a1);  // 1409ed3e0
+extern "C" void CompiledScriptLoader_StringTable_dtor(Tbl* self);  // 1409ed3e0
 extern "C" void BSTArrayBase_dtor_e0ca0(void* a1);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* a1);  // 140ce0f30
@@ -27,24 +27,24 @@ extern "C" void BSScript_IVMObjectBindInterface_dtor(void** a);  // 141488230
 extern "C" void BSScript_IVMSaveLoadInterface_dtor(void** a);  // 141496e10
 extern "C" void BSScript_IVMDebugInterface_dtor_96e30(void** a);  // 141496e30
 extern "C" void BSScript_IVirtualMachine_dtor_96e50(void** a);  // 141496e50
-extern "C" void BSScript_Internal_ReadableTypeTable_dtor(char** a1);  // 1414ab970
-extern "C" void BSScript_Internal_WritableTypeTable_dtor(unsigned long long* a1);  // 1414ac6d0
-extern "C" void sub_1414c4c30(char* a1, void (*a2)(char*, char*), bool a3);
-extern "C" void BSTHashMap_ClearEntries_c4e10(char* a1, void (*a2)(void*, void*), bool a3);  // 1414c4e10
-extern "C" void BSTScatterTableBase_KillTable_c4f10(char* self, void (*a2)(char*, char*), bool a3);  // 1414c4f10
-extern "C" void BSTScatterTableBase_KillTable_c4ff0(char* a1, void (*a2)(char*, void**), bool a3);  // 1414c4ff0
-extern "C" void ClearElementArray_c6910(void** a1);  // 1414c6910
-extern "C" void sub_1414c6990(void** a1);
-extern "C" void sub_1414c6a90(void** a1);
-extern "C" void sub_1414c6b10(void** a1);
-extern "C" void sub_1414c6c10(void* a1);
-extern "C" void BSScript_BSTArray_RefCounted_dtor(char* a1);  // 1414c6c90
-extern "C" void BSTCommonLLMessageQueue_BSScript_Internal_FunctionMessage_dtor(void* a1);  // 1414c70d0
-extern "C" void sub_1414c71e0(char* a1);
-extern "C" void BSScatterTable_Clear_c73e0(void* a1);  // 1414c73e0
-extern "C" void sub_1414c74c0(char* a1);
-extern "C" void sub_1414c7580(char* a1);
-extern "C" void sub_1414c7ac0(char* a1);
+extern "C" void BSScript_Internal_ReadableTypeTable_dtor(char** self);  // 1414ab970
+extern "C" void BSScript_Internal_WritableTypeTable_dtor(unsigned long long* self);  // 1414ac6d0
+extern "C" void sub_1414c4c30(char* self, void (*releaseSlot)(char*, char*), bool freeStore);
+extern "C" void BSTHashMap_ClearEntries_c4e10(char* self, void (*destroyFn)(void*, void*), bool freeBuffer);  // 1414c4e10
+extern "C" void BSTScatterTableBase_KillTable_c4f10(char* self, void (*a2)(char*, char*), bool releaseBuffer);  // 1414c4f10
+extern "C" void BSTScatterTableBase_KillTable_c4ff0(char* self, void (*callback)(char*, void**), bool releaseBlock);  // 1414c4ff0
+extern "C" void ClearElementArray_c6910(void** holder);  // 1414c6910
+extern "C" void sub_1414c6990(void** holder);
+extern "C" void sub_1414c6a90(void** owner);
+extern "C" void sub_1414c6b10(void** refArray);
+extern "C" void sub_1414c6c10(void* arr);
+extern "C" void BSScript_BSTArray_RefCounted_dtor(char* self);  // 1414c6c90
+extern "C" void BSTCommonLLMessageQueue_BSScript_Internal_FunctionMessage_dtor(void* self);  // 1414c70d0
+extern "C" void sub_1414c71e0(char* self);
+extern "C" void BSScatterTable_Clear_c73e0(void* self);  // 1414c73e0
+extern "C" void sub_1414c74c0(char* self);
+extern "C" void sub_1414c7580(char* self);
+extern "C" void sub_1414c7ac0(char* self);
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 

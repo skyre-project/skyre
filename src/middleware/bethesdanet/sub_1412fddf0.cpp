@@ -16,16 +16,16 @@ static_assert(sizeof(Struct_1412fddf0_self) == 0xDA30, "Struct_1412fddf0_self la
 
 extern "C" unsigned int DAT_1420d5020;
 
-extern "C" bool bnet_Logger_GoesToReport(int a1, unsigned int a2);  // 14128c1a0
+extern "C" bool bnet_Logger_GoesToReport(int level, unsigned int a2);  // 14128c1a0
 extern "C" unsigned int bnet_Logger_GetCategoryLevel(char* a);  // 14128c340
-extern "C" bool bnet_Logger_IsMuted(unsigned int a1, int a2);  // 14128c360
+extern "C" bool bnet_Logger_IsMuted(unsigned int a1, int level);  // 14128c360
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 extern "C" void bnet_Log_BDK_Network_f8170(void* ctx, const char* fmt, ...);  // 1412f8170
 extern "C" void bnet_ReportLog_bdk_network_f81e0(void* ctx, const char* fmt, ...);  // 1412f81e0
 extern "C" void* bnet_GetLibrarySettings(void);  // 1412fc810
 extern "C" char* bnet_File_OpenRead(char* self, const char* path);  // 141388ba0
-extern "C" int File_Close(void* a1);  // 141388cb0
-extern "C" size_t bnet_FileReader_Read(char* a1, void* a2, size_t a3);  // 141388d30
+extern "C" int File_Close(void* self);  // 141388cb0
+extern "C" size_t bnet_FileReader_Read(char* self, void* buffer, size_t bytes);  // 141388d30
 
 namespace {
 struct CertFile {

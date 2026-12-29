@@ -82,19 +82,19 @@ extern "C" char DAT_1420bca20[];
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 
-extern "C" void BSTScatterTable_Initialize(void* a1, unsigned int a2);  // 1409bfc70
-extern "C" void BSTScatterTableBase_dtor_bff00(void* a1);  // 1409bff00
-extern "C" void SkyrimScript_ObjectBindPolicy_ClearAttachedTable(char* a1);  // 1409bffc0
-extern "C" unsigned int SkyrimScript_ConvertPropertyFunctor_call(void* a1, void* a2, void* a3);  // 1409c02d0
+extern "C" void BSTScatterTable_Initialize(void* self, unsigned int entryCount);  // 1409bfc70
+extern "C" void BSTScatterTableBase_dtor_bff00(void* header);  // 1409bff00
+extern "C" void SkyrimScript_ObjectBindPolicy_ClearAttachedTable(char* self);  // 1409bffc0
+extern "C" unsigned int SkyrimScript_ConvertPropertyFunctor_call(void* a1, void* propName, void* a3);  // 1409c02d0
 extern "C" void EmptyFunction_c1390(void* a1, void* a2);  // 1409c1390
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" void ScrapHeap_Deallocate(char* heap, u64 p);  // 140cdfc60
-extern "C" float BSFixedString_Release(void* a1);  // 140eb1100
+extern "C" float BSFixedString_Release(void* str);  // 140eb1100
 extern "C" void BSScript_Variable_Cleanup(Variant* v);  // 141491a00
 extern "C" void BSScript_ObjectTypeInfo_dtor(char* self);  // 141491e00
 extern "C" void** sub_141498b60(void** a1);
 extern "C" void BSScript_MergedBoundScript_GetProperties(char* a, char* b);  // 141498c70
-extern "C" unsigned int BSScript_MergedBoundScript_GetPropertyCount(void** a1);  // 141498c90
+extern "C" unsigned int BSScript_MergedBoundScript_GetPropertyCount(void** self);  // 141498c90
 extern "C" void operator_delete_sized(void* p, size_t size) noexcept;  // 1415a743c
 
 namespace {

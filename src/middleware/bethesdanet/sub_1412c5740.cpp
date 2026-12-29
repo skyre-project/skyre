@@ -48,7 +48,7 @@ extern "C" unsigned long long* sub_1412b71c0();
 extern "C" void** BSPlatform_BSAsyncRequest_ctor_c8280(void** self, void* unused, void** src);  // 1412c8280
 extern "C" void bnet_Mods_UpdateCollectionParameters_dtor(char* self);  // 1412c8b90
 extern "C" void DestroyObject_cbb60(void*** a);  // 1412cbb60
-extern "C" char* bnet_Mods_StartUpdateCollection(char* a1, unsigned long long a2, const char* a3, void* a4, void* a5);  // 1412e7fd0
+extern "C" char* bnet_Mods_StartUpdateCollection(char* a1, unsigned long long key, const char* pathSuffix, void* metadata, void* a5);  // 1412e7fd0
 
 extern "C" void* vtbl_141adfda8[];
 extern "C" void* vtbl_141ae03e0[];
@@ -131,11 +131,11 @@ struct AllocTask {
 
 }  // namespace
 
-extern "C" long long sub_1412c5740(Struct_1412c5740_a1* a1, Struct_1412c5740_a2* a2, void** a3) {
+extern "C" long long sub_1412c5740(Struct_1412c5740_a1* a1, Struct_1412c5740_a2* source /* src: GUESS (medium) */, void** src /* src: GUESS (medium) */) {
     long long result = -1;
     if (BSPlatform_BSBethesdaPlatform_IsAvailable(a1->unk08)) {
         CollectionData col;
-        sub_1412770e0(a2, col.raw);
+        sub_1412770e0(source, col.raw);
 
         CallbackBuf cb;
         cb.callable_vptr = vtbl_141ae03e0;
@@ -155,18 +155,18 @@ extern "C" long long sub_1412c5740(Struct_1412c5740_a1* a1, Struct_1412c5740_a2*
         cb.vptr = vtbl_141adfda8;
 
         ReqId req;
-        req.f0 = a2->unkB0;
-        req.f4 = a2->unkB4;
+        req.f0 = source->unkB0;
+        req.f4 = source->unkB4;
         req.s1.data = nullptr;
         req.s1.len = 0;
         const char* defStr = &str_Empty_19;
-        const char* s1Src = a2->unkB8;
+        const char* s1Src = source->unkB8;
         if (!s1Src) s1Src = defStr;
         BSString_Set_0d710(&req.s1, s1Src, 0);
 
         req.s2.data = nullptr;
         req.s2.len = 0;
-        const char* s2Src = a2->unkC8;
+        const char* s2Src = source->unkC8;
         if (s2Src) defStr = s2Src;
         BSString_Set_0d710(&req.s2, defStr, 0);
 
@@ -190,18 +190,18 @@ extern "C" long long sub_1412c5740(Struct_1412c5740_a1* a1, Struct_1412c5740_a2*
             void* mem = AllocTask::operator new(0x88);
             void** task = nullptr;
             if (mem) {
-                task = BSPlatform_BSAsyncRequest_ctor_c8280((void**)mem, &res, a3);
+                task = BSPlatform_BSAsyncRequest_ctor_c8280((void**)mem, &res, src);
             }
             BSPlatform_BSAsyncRequestMap_Add(result, (unsigned long long)task);
             BSPlatform_BSAsyncRequestMap_SetRequestName((void*)result, "bnet::Mods::UpdateCollection", 0, 0);
         }
         std_shared_ptr_dtor_84e80(res.inner);
     }
-    void** fn = (void**)a3[7];
+    void** fn = (void**)src[7];
     if (fn) {
-        bool not_local = (fn != a3);
+        bool not_local = (fn != src);
         (*(void (**)(void**, bool))(*(char**)fn + 0x20))(fn, not_local);
-        a3[7] = nullptr;
+        src[7] = nullptr;
     }
     return result;
 }

@@ -9,7 +9,7 @@
 struct TESObjectREFR;
 
 extern "C" bool Script_ParseParameters(void* params, const char* data, void* off, TESObjectREFR* a4, TESObjectREFR* a5, void* script, void* ctx, void*);  // 140344ca0
-extern "C" char GetInfamyViolent_Condition(TESObjectREFR* a1, long long a2, int a3, long long* a4);  // 14033e100
+extern "C" char GetInfamyViolent_Condition(TESObjectREFR* a1, long long form, int a3, long long* crimeGold);  // 14033e100
 
 extern "C" char sub_140368c70(SCRIPT_PARAMETER* apParameters /* name src: FO4_PDB */, SCRIPT_FUNCTION__ScriptData* apCompiledParams /* name src: FO4_PDB */, TESObjectREFR* apRefObject /* name src: FO4_PDB */ /* src: GUESS (low) */, TESObjectREFR* apContainer /* name src: FO4_PDB */, Script* apScript /* name src: FO4_PDB */, ScriptLocals* apScriptLocals /* name src: FO4_PDB */, double* arReturnValue /* name src: FO4_PDB */, int* arOffset /* name src: FO4_PDB */) {
     long long slots[3];  // src: GUESS (low) out-values passed to ParseParameters

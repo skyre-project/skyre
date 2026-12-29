@@ -20,8 +20,8 @@ extern "C" char* hkFreeList_addSpace(char* p);  // 140abbf50
 extern "C" char* hkTrackerTypeTreeNode_ctor(char* a, char* b);  // 140abb950
 
 // Pool allocator fast path: free-list pop, bump-allocate, or refill, then forward to sub_140abb950.
-extern "C" hkTrackerTypeTreeNode* /* src: FO4_PDB */ sub_140abe170(hkTrackerTypeTreeCache* a1, int type /* name src: FO4_PDB */) {
-    hkFreeList* r8 = &a1->nodeFreeList;
+extern "C" hkTrackerTypeTreeNode* /* src: FO4_PDB */ sub_140abe170(hkTrackerTypeTreeCache* cache /* src: GUESS (medium) */, int type /* name src: FO4_PDB */) {
+    hkFreeList* r8 = &cache->nodeFreeList;
     char* v3 = (char*)r8->free;
     if (v3) {
         --*(long long*)&r8->numFreeElements;

@@ -49,8 +49,8 @@ extern "C" void* GetEmptyUserEvent(void);  // 140545380
 extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
 extern "C" void BSFixedString_Release(void* self);  // 140eb1100
 extern "C" void BSScript_ObjectTypeInfo_dtor(BSScript__ObjectTypeInfo* self);  // 141491e00
-extern "C" unsigned int BSScript_Internal_WritableStringTable_WriteString(void* a1, BSStorage* a2, void* a3);  // 1414ab550
-extern "C" unsigned int BSScript_ObjectTypeInfo_ForEachVariable_adb40(void* a1, void* a2, int a3);  // 1414adb40
+extern "C" unsigned int BSScript_Internal_WritableStringTable_WriteString(void* self, BSStorage* a2, void* key);  // 1414ab550
+extern "C" unsigned int BSScript_ObjectTypeInfo_ForEachVariable_adb40(void* node, void* state, int a3);  // 1414adb40
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 
 namespace {

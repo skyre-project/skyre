@@ -17,10 +17,10 @@ extern "C" void EmptyFunction_2e040();  // 14032e040
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" void TESForm_LoadForm(char* a, char* b);  // 1401e6900
 extern "C" void TESModel_LoadModelChunk(long long* self, TESFile* rec);  // 1401eade0
-extern "C" char DecalData_Load(char* a1, TESFile* a2);  // 14032e070
+extern "C" char DecalData_Load(char* self, TESFile* file);  // 14032e070
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(unsigned long long* out, unsigned long long size, unsigned long long align);  // 140cddf40
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(unsigned long long* pp);  // 140cddfd0
-extern "C" void TESForm_LoadData(char* form, TESFile* rec, char* a3, unsigned short a4);  // 1401e37d0
+extern "C" void TESForm_LoadData(char* form, TESFile* rec, char* dst, unsigned short dstMax);  // 1401e37d0
 namespace {
 inline void swap5(char* base /* src: GUESS (high) */) {
     for (unsigned off = 0x48; off <= 0x58; off += 4)

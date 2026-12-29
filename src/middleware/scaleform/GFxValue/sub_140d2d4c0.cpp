@@ -50,7 +50,7 @@ static_assert(sizeof(Struct_140d2d4c0_v10) == 0x18, "Struct_140d2d4c0_v10 layout
 typedef unsigned long long u64;
 
 extern "C" void GASString_ResolveLowercase_Impl(u64* self);  // 140d0aa20
-extern "C" void GASFunctionRefBase_Assign(long long* p1, long long* p2);  // 140d16820
+extern "C" void GASFunctionRefBase_Assign(long long* p1, long long* other);  // 140d16820
 extern "C" long long GHashSet_FindIndexByResolvedKey(void* self, void* key);  // 140d1be50
 extern "C" long long GHashSetBase_GASString_findIndex_CaseCheck(void* self, void* key);  // 140d1c030
 extern "C" void GHashSetBase_GHashNode_GASString_GASFunctionRef_Add(void* a, void* b, void* c, unsigned long long);  // 140d1b860

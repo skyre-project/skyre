@@ -81,22 +81,22 @@ struct Struct_1415ee050_p5 {
 static_assert(sizeof(Struct_1415ee050_p5) == 0xA8, "Struct_1415ee050_p5 layout");
 }
 
-extern "C" char* std_vector_Emplace_reallocate_2fcf0(char** a1, char* a2, int* a3);  // 14012fcf0
+extern "C" char* std_vector_Emplace_reallocate_2fcf0(char** self, char* where, int* value);  // 14012fcf0
 extern "C" void ClearOwnedElementVector(char** v);  // 140131400
 extern "C" void SendMarketplaceEvent(unsigned code);  // 1415c1c10
 extern "C" void* FindMarketplaceCategory(const char* Src);  // 1415cfa00
-extern "C" long long OfflineLoadOrder_ResetView(char* a1);  // 1415e00f0
+extern "C" long long OfflineLoadOrder_ResetView(char* self);  // 1415e00f0
 extern "C" void MenuList_ShowNoContentPlaceholder(char* self);  // 1415e0c60
-extern "C" void I_bottomBar_ResetButtonComponentModes(char* a1);  // 1415e4f90
-extern "C" long long LoadOrder_UpdateSelectedEntryInfo(char* a1);  // 1415f7c00
+extern "C" void I_bottomBar_ResetButtonComponentModes(char* self);  // 1415e4f90
+extern "C" long long LoadOrder_UpdateSelectedEntryInfo(char* self);  // 1415f7c00
 extern "C" void LoadOrder_RefreshList(char* self);  // 1415f8a10
 
-extern "C" void sub_1415fc560(void* a1);
-extern "C" void FilterSideBar_UpdateLayout_1e830(void* a1);  // 14161e830
-extern "C" void SearchResultsPage_RefreshListItems(void* a1);  // 1416157d0
-extern "C" void SearchResultsPage_ShowCategory(void* a1, void* a2, unsigned int a3, unsigned int a4);  // 141616190
-extern "C" void SearchResultsPage_ShowSearch(void* a1, void* a2, unsigned int a3, unsigned int a4);  // 141615e40
-extern "C" void UI_detailsPage_SetItem(void* a1, Struct_1415cad60* a2);
+extern "C" void sub_1415fc560(void* self);
+extern "C" void FilterSideBar_UpdateLayout_1e830(void* self);  // 14161e830
+extern "C" void SearchResultsPage_RefreshListItems(void* self);  // 1416157d0
+extern "C" void SearchResultsPage_ShowCategory(void* self, void* a2, unsigned int order, unsigned int direction);  // 141616190
+extern "C" void SearchResultsPage_ShowSearch(void* self, void* title, unsigned int order, unsigned int direction);  // 141615e40
+extern "C" void UI_detailsPage_SetItem(void* self, Struct_1415cad60* record);
 
 extern "C" char vtbl_141b58240[];
 extern "C" char DAT_1420db8b0[];

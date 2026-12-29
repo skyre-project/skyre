@@ -6,7 +6,7 @@
 
 struct IAllocatorFunctor;
 
-extern "C" void BSTArray_QuickSortRecursive(void* a1, const void* a2, unsigned int a3, unsigned int a4);  // 1409a4470
+extern "C" void BSTArray_QuickSortRecursive(void* array, const void* compare, unsigned int first, unsigned int last);  // 1409a4470
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
 extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0

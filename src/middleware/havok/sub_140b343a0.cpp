@@ -3,9 +3,9 @@
 #include "global_names.h"  // global names
 struct Alloc140aa66b0;
 extern "C" char DAT_1420bce08[];
-extern "C" void hkClass_updateMetadataInplace_01400(long long* a1, unsigned int a2);  // 140c01400
+extern "C" void hkClass_updateMetadataInplace_01400(long long* a1, unsigned int sourceVersion);  // 140c01400
 extern "C" char* sub_140b2f430(char* a);
-extern "C" __int64 hkStructureLayout_computeMemberOffsetsInplace(__int64 a1, __int64 a2, __int64 a3, unsigned int a4);  // 140b2f460
+extern "C" __int64 hkStructureLayout_computeMemberOffsetsInplace(__int64 self, __int64 klass, __int64 classesDone, unsigned int recurse);  // 140b2f460
 extern "C" void hkMapBase_clearAndDeallocate_a66b0(unsigned long long* arr, Alloc140aa66b0* alloc);
 extern "C" void hkMapBase_dtor();  // 140aa6510
 

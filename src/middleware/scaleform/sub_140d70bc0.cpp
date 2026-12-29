@@ -24,7 +24,7 @@ static_assert(sizeof(Struct_140d70bc0_v8) == 0x28, "Struct_140d70bc0_v8 layout")
 }
 extern "C" void* AppendCharLeft(void* buf, void* cur, int v);  // 140d70b50
 
-extern "C" void* sub_140d70bc0(GDoubleFormatter* a1, char a2, bool a3);
+extern "C" void* sub_140d70bc0(GDoubleFormatter* self, char negative, bool show_sign);
 
 extern "C" void* sub_140d70bc0(GDoubleFormatter* self, char negative, bool show_sign) {
     Struct_140d70bc0* parentFmt = (Struct_140d70bc0*)self->pParentFmt;

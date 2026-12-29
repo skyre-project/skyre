@@ -179,8 +179,8 @@ namespace {
 struct Stream_1409d7080;
 }
 extern "C" int BSStorage_PrepareStreamBuffer(Stream_1409d7080* s, unsigned long long n);  // 1402fec00
-extern "C" void BSScript_Variable_FromObject_90830(unsigned* self, long long* param_2);  // 141490830
-extern "C" bool BSScript_Variable_WriteVariable(unsigned* a1, char* a2, char* a3);  // 141490c60
+extern "C" void BSScript_Variable_FromObject_90830(unsigned* self, long long* srcObj);  // 141490830
+extern "C" bool BSScript_Variable_WriteVariable(unsigned* self, char* stream, char* ctx);  // 141490c60
 namespace {
 struct Variant_1409d7080;
 }
@@ -389,9 +389,9 @@ struct InitGuard {
 
 }
 extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
-extern "C" unsigned char sub_1409b4dd0(char* a1, unsigned a2, char** a3, char** a4);
-extern "C" long long sub_1409b4f30(char* a1, unsigned a2, char** a3, char** a4);
-extern "C" __int64 sub_1409b5090(char* a1, unsigned a2, char** a3, char** a4);
+extern "C" unsigned char sub_1409b4dd0(char* self, unsigned key, char** outA, char** outB);
+extern "C" long long sub_1409b4f30(char* self, unsigned key, char** foundOut, char** fallbackOut);
+extern "C" __int64 sub_1409b5090(char* self, unsigned formId, char** outA, char** outB);
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0
 extern "C" void BSFixedString_Release_On_ae260();  // 1417ae260
 extern "C" void BSFixedString_Release_On_ae270();  // 1417ae270
@@ -484,8 +484,8 @@ struct PackageEvent {
 };
 
 }
-extern "C" bool SkyrimScript_FragmentSystem_GetQuestFragment(void* a1, int a2, int a3, int a4, void* a5, void* a6);  // 1409b2f50
-extern "C" void* EventCallbackAdapter_delete(void* self, char a2);  // 1409f06a0
+extern "C" bool SkyrimScript_FragmentSystem_GetQuestFragment(void* self, int a2, int a3, int a4, void* a5, void* a6);  // 1409b2f50
+extern "C" void* EventCallbackAdapter_delete(void* self, char flags);  // 1409f06a0
 extern "C" char vtbl_141991d38[];
 namespace {
 
@@ -564,8 +564,8 @@ struct RequestData {
 };
 
 }
-extern "C" bool sub_1409b40a0(char* a1, unsigned a2, void* a3, void* a4);
-extern "C" bool sub_1409b41f0(char* a1, unsigned a2, char** a3, char** a4);
+extern "C" bool sub_1409b40a0(char* self, unsigned key, void* outValueSlot, void* outResultSlot);
+extern "C" bool sub_1409b41f0(char* self, unsigned key, char** outFirst, char** outSecond);
 namespace {
 
 struct FixedStr_1409de930 {
@@ -659,11 +659,11 @@ struct ZeroArgs_1409de930 {
 
 }
 extern "C" unsigned long long SkyrimScript_HandlePolicy_GetHandleForFormID(char* a);  // 1409ba420
-extern "C" void sub_1409bbfc0(void* a1, unsigned long long a2, unsigned long long a3);
-extern "C" int SkyrimScript_ObjectBindPolicy_HandleObjectDeletion(void* a1, unsigned long long a2);  // 1409bc750
-extern "C" unsigned long SkyrimScript_Profiler_UnregisterObjectForProfile(char* a1, unsigned long long a2);  // 1409c3e40
-extern "C" int sub_1409c3f30(char* a1, unsigned long long a2, unsigned long long a3);
-extern "C" unsigned SkyrimVM_UnregisterObjectHandle(char* a1, void* a2);  // 1409da9f0
+extern "C" void sub_1409bbfc0(void* self, unsigned long long a2, unsigned long long a3);
+extern "C" int SkyrimScript_ObjectBindPolicy_HandleObjectDeletion(void* self, unsigned long long key);  // 1409bc750
+extern "C" unsigned long SkyrimScript_Profiler_UnregisterObjectForProfile(char* self, unsigned long long key);  // 1409c3e40
+extern "C" int sub_1409c3f30(char* self, unsigned long long key, unsigned long long value);
+extern "C" unsigned SkyrimVM_UnregisterObjectHandle(char* self, void* key);  // 1409da9f0
 extern "C" void operator_delete_sized(void* p, size_t size);  // 1415a743c
 namespace {
 

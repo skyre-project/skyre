@@ -11,11 +11,11 @@ struct Rec {
     bool b0, b1;
 };
 extern "C" void hkpCollisionDispatcher_registerCollisionAgent(void* reg, Rec* rec, int a, int b);  // 140b34770
-extern "C" hkpMultiRayConvexAgent* hkpMultiRayConvexAgent_createConvexMultiRayAgent(char* a1, void** a2, void* a3, void* a4);  // 140c89470
-extern "C" void* hkpSymmetricAgentLinearCast_staticGetPenetrations_89bb0(hkpCdBody* a1, hkpCdBody* a2, hkpCollisionInput* a3, hkpCdBodyPairCollector* a4);  // 140c89bb0
-extern "C" void* hkpSymmetricAgentLinearCast_staticGetClosestPoints_89b70(hkpCdBody* a1, hkpCdBody* a2, hkpCollisionInput* a3, hkpCdPointCollector* a4);  // 140c89b70
+extern "C" hkpMultiRayConvexAgent* hkpMultiRayConvexAgent_createConvexMultiRayAgent(char* bodyA, void** bodyB, void* input, void* mgr);  // 140c89470
+extern "C" void* hkpSymmetricAgentLinearCast_staticGetPenetrations_89bb0(hkpCdBody* bodyA, hkpCdBody* bodyB, hkpCollisionInput* input, hkpCdBodyPairCollector* collector);  // 140c89bb0
+extern "C" void* hkpSymmetricAgentLinearCast_staticGetClosestPoints_89b70(hkpCdBody* bodyA, hkpCdBody* bodyB, hkpCollisionInput* input, hkpCdPointCollector* collector);  // 140c89b70
 extern "C" void hkpSymmetricAgent_staticLinearCast_89bf0();  // 140c89bf0
-extern "C" long long hkpMultiRayConvexAgent_createMultiRayConvexAgent(void* a1, void* a2, void* a3, void* a4);  // 140c893e0
+extern "C" long long hkpMultiRayConvexAgent_createMultiRayConvexAgent(void* bodyA, void* bodyB, void* input, void* mgr);  // 140c893e0
 extern "C" void hkpMultiRayConvexAgent_staticGetPenetrations();  // 140c88ae0
 extern "C" void bhkMultiRayShape_CastRaysAgainstConvex();  // 140c88fc0
 extern "C" void hkpIterativeLinearCastAgent_staticLinearCast();  // 140cc2120

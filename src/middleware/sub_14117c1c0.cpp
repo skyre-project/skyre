@@ -15,7 +15,7 @@ struct Struct_14117c1c0_a1 {
 static_assert(sizeof(Struct_14117c1c0_a1) == 0xD0, "Struct_14117c1c0_a1 layout");
 }
 
-extern "C" __int64 GHeapAllocEngine_Alloc_939c0(void* p, __int64 a2);  // 1411939c0
+extern "C" __int64 GHeapAllocEngine_Alloc_939c0(void* p, __int64 size);  // 1411939c0
 
 extern "C" __int64 sub_14117c1c0(Struct_14117c1c0_a1* self, __int64 size) {
     if (!self->unkC0)

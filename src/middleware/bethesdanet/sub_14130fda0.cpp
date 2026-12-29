@@ -25,7 +25,7 @@ struct FlagRec {
     char f;
 };
 
-extern "C" void* sub_14130fda0(void** a1, void** a2, char* a3, void* a4) {
+extern "C" void* sub_14130fda0(void** a1, void** a2, char* a3, void* contentType /* src: GUESS (medium) */) {
     void* r10 = ((AllocFn)g_bnet_ModDetails_dtor_pItem)(0x23040);
     Struct_14130fda0_v9* controlBlock = (Struct_14130fda0_v9*)a1[1];
     char ch = *a3;
@@ -39,5 +39,5 @@ extern "C" void* sub_14130fda0(void** a1, void** a2, char* a3, void* a4) {
     void* v13 = *a2;
     pairRef.q = controlBlock;
     pairRef.p = sessionObject;
-    return bnet_Wallet_BalanceRequest_ctor_9d100(r10, &pairRef, v13, &flagRec, a4);
+    return bnet_Wallet_BalanceRequest_ctor_9d100(r10, &pairRef, v13, &flagRec, contentType);
 }

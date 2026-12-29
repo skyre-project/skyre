@@ -70,7 +70,8 @@ __forceinline void releaseCtrl(Ctrl* c) {
 }
 }
 
-extern "C" char* sub_141473580(char* a1, unsigned long long a2, void* a3, void** a4) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" char* sub_141473580(char* a1, unsigned long long key /* src: GUESS (medium) */, void* a3, void** a4) {
     Frame guard;
     bool ok = !bnet_Library_IsRunning();
     Struct_141473580_v9* v9 = (Struct_141473580_v9*)*a4;
@@ -83,9 +84,9 @@ extern "C" char* sub_141473580(char* a1, unsigned long long a2, void* a3, void**
     } else {
         Holder h17;
         ((void (*)(void**, Holder*))&v9->unk18)(a4, &h17);
-        ((Struct_141473580_obj*)h17.obj)->unk4B8 = a2;
+        ((Struct_141473580_obj*)h17.obj)->unk4B8 = key;
         Out out;
-        bnet_UserRegistry_Find(&out, a2);
+        bnet_UserRegistry_Find(&out, key);
         if (DAT_1433d36a8 == out.lock) {
             bnet_MakeErrorResult_AndQueueCallback_da290(a1, (void*)0x3000000000000ULL, &h17);
             if (out.ctrl)
@@ -93,10 +94,10 @@ extern "C" char* sub_141473580(char* a1, unsigned long long a2, void* a3, void**
             if (h17.dtor)
                 h17.dtor(h17.obj);
         } else {
-            const char* v16 = bnet_User_GetText_Locked_05590(out.lock);
+            const char* token = bnet_User_GetText_Locked_05590(out.lock);
             void* mem = ((void* (*)(unsigned int))g_bnet_ModDetails_dtor_pItem)(0x23040);
             Holder h19;
-            h19.obj = bnet_Entitlements_FulfillFirstPartyRequest_ctor_87cb0(mem, v16, a3, &h17);
+            h19.obj = bnet_Entitlements_FulfillFirstPartyRequest_ctor_87cb0(mem, token, a3, &h17);
             h19.dtor = (void (*)(void*))bnet_DeleteObject_729e0;
             volatile unsigned long long pad[2] = {0, 0};
             Struct_141473580_root* root = (Struct_141473580_root*)bnet_GetGlobalContext();

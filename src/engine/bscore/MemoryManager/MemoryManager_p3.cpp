@@ -28,13 +28,13 @@ extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" int DAT_142079eb0;
 extern "C" int DAT_142077768;
-extern "C" long long LoadJpegImage_a01a0(void* a1, void* a2, void* a3, void* a4, unsigned int a5);  // 1405a01a0
+extern "C" long long LoadJpegImage_a01a0(void* a1, void* out_x, void* out_y, void* comp, unsigned int req_comp);  // 1405a01a0
 extern "C" void stbi_idct_block_9be40();  // 14059be40
 extern "C" void stbi_YCbCr_to_RGB_row_9c8d0();  // 14059c8d0
-extern "C" unsigned char* stbi_resample_row_hv_2(unsigned char* a1, const unsigned char* a2, const unsigned char* a3, int a4);  // 14059c7b0
+extern "C" unsigned char* stbi_resample_row_hv_2(unsigned char* output, const unsigned char* nearRow, const unsigned char* farRow, int width);  // 14059c7b0
 extern "C" BSSmallBlockAllocator DAT_143273bc0;
 extern "C" char DAT_143274e30[];
-extern "C" CompactingStore__Store* CompactingStore_Store_ctor(CompactingStore__Store* self, unsigned long long a2, unsigned long long a3);  // 140ce4a40
+extern "C" CompactingStore__Store* CompactingStore_Store_ctor(CompactingStore__Store* self, unsigned long long initialSize, unsigned long long maxSize);  // 140ce4a40
 extern "C" void MemoryManager_SpecifyPools(MemoryManager* a);  // 14063b490
 extern "C" void BSScript_BoundScript_SimpleValue_DestructValue(void* p);  // 141497c50
 

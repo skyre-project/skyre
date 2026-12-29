@@ -60,13 +60,13 @@ struct Struct_140dc40f0_a1 {
 };
 static_assert(sizeof(Struct_140dc40f0_a1) == 0xF8, "Struct_140dc40f0_a1 layout");
 }
-extern "C" char* GASValue_ToObject(char* a1, char* a2);  // 140d0e3b0
+extern "C" char* GASValue_ToObject(char* self, char* environment);  // 140d0e3b0
 extern "C" void GASPagedStack_GASValue_32_PushPage(char** p);  // 140cf6b80
-extern "C" GFxTaggedValueSlot* GASValue_ctor_0bc90(void* a1, const char* a2);  // 140d0bc90
-extern "C" void* GASValue_ctor_0b700(char* p1, void* p2);  // 140d0b700
+extern "C" GFxTaggedValueSlot* GASValue_ctor_0bc90(void* self, const char* asCharacter);  // 140d0bc90
+extern "C" void* GASValue_ctor_0b700(char* dst, void* src);  // 140d0b700
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" unsigned* GASStringManager_CreateConstStringNode(void* pool, const char* str, unsigned long long len, unsigned flags);  // 140d09b20
-extern "C" char GASAsBroadcaster_BroadcastMessage(char* a1, void* a2, void* a3, int a4, int a5);  // 140db8f50
+extern "C" char GASAsBroadcaster_BroadcastMessage(char* environment, void* pthis, void* eventName, int a4, int firstArgBottomIndex);  // 140db8f50
 extern "C" void GASStringNode_ReleaseNode(unsigned* o);  // 140d0a7e0
 extern "C" void GASPagedStack_GASValue_32_PopPage(char** p);  // 140cf69d0
 

@@ -3,7 +3,7 @@
 #include <windows.h>
 #include "skd_ints.h"
 
-extern "C" long long stbi_load_main(long long a1, int* a2, int* a3, int* a4);  // 1415de580
+extern "C" long long stbi_load_main(long long ctx, int* outW, int* outH, int* outComp);  // 1415de580
 
 namespace {
 // Field offsets follow the retail layout: buf@0x00, v7@0x10, v8@0x30, v9@0xB8, v10@0xC0, v11@0xC8.

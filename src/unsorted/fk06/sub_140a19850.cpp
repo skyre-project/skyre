@@ -83,12 +83,12 @@ extern "C" void crt_memcpy_s_0c240(void* dst, size_t dstSize, const void* src, s
 extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
 extern "C" int FormatString_27190(void* a, const char* fmt, ...);  // 140127190
-extern "C" char TESDescription_GetDescription(char* a1, BSStr* a2, char* a3, int a4);  // 1401e1380
+extern "C" char TESDescription_GetDescription(char* self, BSStr* outStr, char* form, int subRecordType);  // 1401e1380
 extern "C" char* SkipIDTagPrefix(char** p);  // 14020d100
 extern "C" bool BGSMessage_IsValidMessageText(unsigned char* a1);  // 140324370
 extern "C" void BGSQuestInstanceText_ParseString(void* a, TESQuest* p, int n);  // 140399c40
-extern "C" unsigned int TESCondition_IsTrue_a6e20(void* p1, void* p2, void* p3);  // 1404a6e20
-extern "C" unsigned char MessageBoxMenu_Create_62940(const char** p1, char** p2, bool p3, unsigned int p4, int p5, char* p6);  // 140962940
+extern "C" unsigned int TESCondition_IsTrue_a6e20(void* self, void* p2, void* p3);  // 1404a6e20
+extern "C" unsigned char MessageBoxMenu_Create_62940(const char** self, char** p2, bool p3, unsigned int messageType, int p5, char* p6);  // 140962940
 extern "C" void SendHUDMessage_ShowHUDMessage(const char* text, Struct_1401bb0c0* ctx, bool dedupe);  // 140991a30
 extern "C" void SkyrimScript_LogFormError(BGSScene* item, void* a2, VObj* obj, int a4, unsigned a5);  // 1409cf6e0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250

@@ -57,9 +57,9 @@ struct Struct_140b7d3b0_v28 {
 static_assert(sizeof(Struct_140b7d3b0_v28) == 0x20, "Struct_140b7d3b0_v28 layout");
 }
 
-extern "C" unsigned __int64 hkpEntityCallbackUtil_fireContactPointAddedInternal(void* a1, void* a2);  // 140b68ab0
-extern "C" unsigned __int64 hkpWorldCallbackUtil_fireContactPointAdded(void* a1, void* a2);  // 140b6c830
-extern "C" unsigned __int16 hkpSimpleContactConstraintData_allocateContactPoint(void* a1, void* a2, __m128** a3, uint8_t** a4);  // 140b8cd10
+extern "C" unsigned __int64 hkpEntityCallbackUtil_fireContactPointAddedInternal(void* entity, void* event);  // 140b68ab0
+extern "C" unsigned __int64 hkpWorldCallbackUtil_fireContactPointAdded(void* world, void* event);  // 140b6c830
+extern "C" unsigned __int16 hkpSimpleContactConstraintData_allocateContactPoint(void* self, void* owner, __m128** pointOut, uint8_t** propertiesOut);  // 140b8cd10
 
 namespace {
 struct ContactEvent {

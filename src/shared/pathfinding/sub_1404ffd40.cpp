@@ -130,7 +130,7 @@ extern "C" char DAT_14331c458[];  // NiPoint3 zero
 extern "C" unsigned char BSTArrayBase_SetAllocSize(void* base, void* functor, unsigned cur, unsigned req, int elemSize);  // 140ce0c10
 extern "C" void PathBuilderFlight_AppendWaypoint(char* a, char* b);  // 1404f3a10
 extern "C" void BSPathingSolution_SetLoadedVirtualNodeIndices(char* a, long long b, long long c);  // 1411d7bc0
-extern "C" unsigned BSTArray_Add_f9830(char* a1, void* a2, float* a3);  // 1404f9830
+extern "C" unsigned BSTArray_Add_f9830(char* self, void* a2, float* vec3);  // 1404f9830
 extern "C" void* BSPathingLocation_assign(void* dst, void* src);  // 1411b6ae0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970

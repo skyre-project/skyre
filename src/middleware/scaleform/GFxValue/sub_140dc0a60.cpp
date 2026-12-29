@@ -27,7 +27,7 @@ extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" long long* GASValue_ToFunction(char* src, long long* dst, void*);  // 140d0df40
 extern "C" char* GASValue_ctor_0bc20(char* self, long long a, void* fn);  // 140d0bc20
-extern "C" void GASMouseCtorFunction_SetCursorType_c1a10(char* a1);  // 140dc1a10
+extern "C" void GASMouseCtorFunction_SetCursorType_c1a10(char* fnCall);  // 140dc1a10
 
 namespace {
 struct Out {

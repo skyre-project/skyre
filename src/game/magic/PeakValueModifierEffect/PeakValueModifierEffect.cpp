@@ -39,7 +39,7 @@ extern "C" long long ValueModifierEffect_ClearTargetImpl(ValueModifierEffect* se
 extern "C" void* RTDynamicCast_a97da(void*, long, void*, void*, int);  // 1415a97da
 extern "C" char DAT_1421046b8[];
 extern "C" char DAT_142103700[];
-extern "C" void ValueModifierEffect_OnAdd(__int64 a1, __int64 a2);  // 1405e7050
+extern "C" void ValueModifierEffect_OnAdd(__int64 self, __int64 apOriginalTarget);  // 1405e7050
 struct Effect;
 extern "C" char* ActiveEffect_QEffectSetting(char* a);  // 1405bb090
 extern "C" void ActiveEffect_UpdateEffect(Effect* self, float delta);  // 1405bcde0
@@ -53,7 +53,7 @@ __forceinline bool test_bit10(unsigned int v) {
     return ((v >> 10) & 1) != 0;
 }
 }
-extern "C" void ActiveEffect_EvaluateConditions_bb470(ActiveEffect* self, float a2, char a3);  // 1405bb470
+extern "C" void ActiveEffect_EvaluateConditions_bb470(ActiveEffect* self, float delta, char force);  // 1405bb470
 namespace {
 __forceinline bool test_bit15(unsigned int v) {
     return ((v >> 15) & 1) != 0;

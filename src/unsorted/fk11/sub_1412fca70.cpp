@@ -11,7 +11,7 @@ struct Struct_1412fca70_a1 {
 static_assert(sizeof(Struct_1412fca70_a1) == 0x1A78, "Struct_1412fca70_a1 layout");
 }
 
-extern "C" __int64 bnet_OperationQueues_GetCount(__int64 a1);  // 141383500
+extern "C" __int64 bnet_OperationQueues_GetCount(__int64 self);  // 141383500
 
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" __int64 sub_1412fca70(Struct_1412fca70_a1* owner /* src: GUESS (low) */) {

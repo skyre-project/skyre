@@ -9,6 +9,6 @@ struct Struct_141482aa0_self;
 
 extern "C" void* bnet_SecureSocket_SendTask_delete(Struct_141482aa0_self* self /* src: GUESS (high) */, int a2 /* src: GUESS (high) */);
 
-extern "C" void* sub_14148212c(char* self /* src: GUESS (high) */, int a2 /* src: GUESS (low) (register rdx passed through unchanged by the jmp) */) {
-    return bnet_SecureSocket_SendTask_delete((Struct_141482aa0_self*)(self - 0x120), a2);
+extern "C" void* sub_14148212c(char* self /* src: GUESS (high) */, int flags /* src: GUESS (low) (register rdx passed through unchanged by the jmp) */) {
+    return bnet_SecureSocket_SendTask_delete((Struct_141482aa0_self*)(self - 0x120), flags);
 }

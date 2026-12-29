@@ -57,7 +57,7 @@ extern "C" unsigned int DAT_1421a4280[];
 extern "C" char* DAT_143230778;
 
 extern "C" TESForm* BGSDefaultObjectManager_GetDefaultObject(int index);  // 140154440
-extern "C" unsigned* CreateRefHandle(unsigned* param_1, TESObjectREFR* param_2);  // 14017e640
+extern "C" unsigned* CreateRefHandle(unsigned* outHandle, TESObjectREFR* refr);  // 14017e640
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
 extern "C" void TESObjectREFR_VoiceSoundFunction(TESObjectREFR* self, int* out, long long p3, long long p4, long long p5);  // 1402dfef0
@@ -72,14 +72,14 @@ extern "C" bool Actor_GetEssential(Actor* self, bool alt);  // 140674000
 extern "C" unsigned int Actor_GetCurrentProcessType(Actor* self);  // 140675520
 extern "C" void Actor_VoiceSoundFunctionEx(Actor* self, void* out, char* item, Actor* actor, void* slot, bool b1, bool b2, bool b3);  // 14068ddc0
 extern "C" void Actor_SayToCallBack(unsigned int a, char set);  // 1406a1d70
-extern "C" long long AIProcess_ProcessGreet_e9d90(long long param_1, long long* param_2, long long param_3, long long param_4, char param_5, char param_6, char param_7, char param_8);  // 1406e9d90
+extern "C" long long AIProcess_ProcessGreet_e9d90(long long self, long long* param_2, long long param_3, long long param_4, char param_5, char param_6, char param_7, char activateNow);  // 1406e9d90
 extern "C" void sub_1406f1bd0(char* a, char* b);
 extern "C" void AIProcess_ClearDialogTarget(char* a);  // 1406f21f0
-extern "C" uint64_t* AIProcess_ClearGreetingInfoData(char* a1);  // 1406f3e70
+extern "C" uint64_t* AIProcess_ClearGreetingInfoData(char* self);  // 1406f3e70
 extern "C" void AIProcess_ClearLipAnim(char* self, Actor* other);  // 1406f6130
 extern "C" void AIProcess_SetActionHeadtrackTarget(char* a, char* b);  // 1406fe6b0
-extern "C" void AIProcess_ClearScriptHeadTrackTarget(char* a1, unsigned char a2);  // 1406fe7c0
-extern "C" unsigned* AIProcess_GetCurrentHeadTrackTarget(char* a1, void* out, int a3);  // 1406ff0a0
+extern "C" void AIProcess_ClearScriptHeadTrackTarget(char* self, unsigned char flag);  // 1406fe7c0
+extern "C" unsigned* AIProcess_GetCurrentHeadTrackTarget(char* self, void* out, int idx);  // 1406ff0a0
 extern "C" bool PlayerCharacter_IsSleepingorResting(char* a);  // 140741350
 extern "C" void BSReadWriteLock_LockForWrite(volatile unsigned long* lock);  // 140ce32d0
 extern "C" void BSReadWriteLock_UnlockForWrite(char* lock);  // 140ce3520

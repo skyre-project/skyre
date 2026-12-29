@@ -33,8 +33,8 @@ static_assert(sizeof(Struct_1412d33c0_out) == 0x10, "Struct_1412d33c0_out layout
 extern "C" void* (*DAT_143356368)(unsigned int);
 extern "C" char vtbl_141ae1758[];
 extern "C" char vtbl_141ae1778[];
-extern "C" char* bnet_CallbackParams_CallbackParams_MoveText(void* a1, void* a2);  // 1412d15b0
-extern "C" void* bnet_std_Functional_assign_d1d10(void* a1, void* a2);  // 1412d1d10
+extern "C" char* bnet_CallbackParams_CallbackParams_MoveText(void* self, void* a2);  // 1412d15b0
+extern "C" void* bnet_std_Functional_assign_d1d10(void* target, void* source);  // 1412d1d10
 extern "C" void* bnet_DeleteObject_d0580(void* p);  // 1412d0580
 
 namespace {

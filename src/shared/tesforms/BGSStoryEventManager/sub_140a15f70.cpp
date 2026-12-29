@@ -14,7 +14,7 @@ extern "C" char* DAT_1421a36e8;
 extern "C" unsigned DAT_1420b3a6c;
 extern "C" char str_14199a450[];
 extern "C" void* BGSStoryEventManager_func();  // 14036dc90
-extern "C" void* BGSScriptEvent_ctor(void* self, BGSKeyword* a3, BGSLocation* a4, TESObjectREFR* a5, TESObjectREFR* a6, int a7, int a8);  // 1405303c0
+extern "C" void* BGSScriptEvent_ctor(void* self, BGSKeyword* apKeyword, BGSLocation* apLocation, TESObjectREFR* apRef1, TESObjectREFR* apRef2, int auiValue1, int auiValue2);  // 1405303c0
 
 extern "C" long long sub_140a15f70(BSScript__Internal__VirtualMachine* self /* src: GUESS (medium) */, unsigned eventId /* src: GUESS (low) */, BGSKeyword* eventData0 /* src: GUESS (low) */, BGSLocation* eventData1 /* src: GUESS (low) */, TESObjectREFR* eventData2 /* src: GUESS (low) */, TESObjectREFR* eventData3 /* src: GUESS (low) */, int flagA /* src: GUESS (low) */, int flagB /* src: GUESS (low) */) {
     char eventRecord[40];  // src: GUESS (medium) 40-byte event record filled by sub_1405303c0

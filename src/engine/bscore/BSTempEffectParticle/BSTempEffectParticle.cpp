@@ -119,13 +119,13 @@ extern "C" void NiCloningProcess_TableType_NiObject_NiObject_dtor(char* self) no
 extern "C" void BSTArrayBase_ClearAndDeallocate(char* self);  // 14020aea0
 extern "C" unsigned char TESObjectREFR_AddMasterParticleAddonNodes(char* p1);  // 1402e5e10
 extern "C" float BSTempEffectParticle_GetControllerLifetime(BSTempEffectParticle* a, void* obj);  // 1404af850
-extern "C" void sub_1404afc70(BSTempEffectParticle* param_1, long long* param_2, long long param_3, unsigned int* param_4);
+extern "C" void sub_1404afc70(BSTempEffectParticle* self, long long* node, long long table, unsigned int* outCount);
 extern "C" void TaskQueueInterface_QueueNodeAttach(void* a, NiAVObject* p1, NiNode* p2, unsigned char b, unsigned char c);  // 140667a80
 extern "C" bool TaskQueueInterface_ShouldUseTaskQueue();  // 1406e49e0
 extern "C" long long crt_NiMalloc(long long id);  // 140eac790
 extern "C" void crt_NiFree(char* a);  // 140eaca30
 extern "C" NiAVObject* NiObject_Clone_dc920(void* self, void* x);  // 140edc920
-extern "C" void NiTimeController_StartAnimations(char* p1);  // 140ef84e0
+extern "C" void NiTimeController_StartAnimations(char* self);  // 140ef84e0
 // 140ef84e0
 namespace {
 typedef int (*fn_140fc92c0_t)(void*, char**, void*);

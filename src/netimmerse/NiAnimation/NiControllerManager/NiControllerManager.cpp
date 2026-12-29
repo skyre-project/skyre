@@ -172,7 +172,7 @@ extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140
 extern "C" void NiTArray_NiPointer_NiTNewInterface_AddLastEmpty(void* a, void* b);  // 140f53620
 extern "C" void BSTScatterTable_BSFixedString_insert_or_assign(void* a, void* b, void* c, void* d);  // 140f52e00
 extern "C" void* NiTNewInterface_NiPointer_NiControllerSequence_Allocate(unsigned int count);  // 140f53810
-extern "C" long long NiPointer_Release_20e30(void** a1);  // 140220e30
+extern "C" long long NiPointer_Release_20e30(void** slot);  // 140220e30
 extern "C" void CRT_EHVectorDestructorIterator(void* arr, unsigned long long elemSize, unsigned long long count, void* dtor);  // 1415a7e5c
 extern "C" void operator_delete_array_sized(void* p, unsigned long long size);  // 1415a7f50
 namespace {
@@ -258,7 +258,7 @@ extern "C" char DAT_14331c4a8[];
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" void NiControllerSequence_ClearTargets(void* p);  // 140f57cb0
 extern "C" void NiTObjectArray_AppendRef(char* list, long long* ref);  // 140f534d0
-extern "C" void NiControllerSequence_PopulatePoseSequence(NiControllerSequence* a2, void* v8, unsigned seq, long long a3, bool flag);  // 140f58510
+extern "C" void NiControllerSequence_PopulatePoseSequence(NiControllerSequence* self, void* dst, unsigned seq, long long a3, bool flag);  // 140f58510
 extern "C" char DAT_141a51ef0[];
 namespace {
 struct NameGuard {

@@ -49,7 +49,7 @@ extern "C" GASCFunctionObject* GASCFunctionObject_ctor_16080(GASCFunctionObject*
 extern "C" void GHashSetBase_GHashNode_GASBuiltinType_GASClassRegistration_add(long long** pt, void* ctx, void** kv, unsigned long long hash);  // 140d1bc20
 extern "C" unsigned long long GASGlobalContext_GetPrototype(char* self, int key);  // 140d27de0
 extern "C" void* GASColorTransformProto_ctor(void* self, void* key, unsigned long long k, void* out);  // 140da4830
-extern "C" void GASColorTransformCtorFunction_GlobalCtor(char* a1);  // 140da56e0
+extern "C" void GASColorTransformCtorFunction_GlobalCtor(char* fnCall);  // 140da56e0
 extern "C" char DAT_141a31550[];
 extern "C" char DAT_141a315d8[];
 

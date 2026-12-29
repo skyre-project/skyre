@@ -2,7 +2,7 @@
 // Adjustor thunk (offset 0x10) forwarding to sub_1408a25f0.
 #include "types/AutoRegisterCombatPathingRequestGeneric.h"
 struct AutoRegisterCombatPathingRequestGeneric;
-extern "C" AutoRegisterCombatPathingRequestGeneric* AutoRegisterCombatPathingRequestGeneric_delete_a25f0(void* a1, char a2);  // 1408a25f0
+extern "C" AutoRegisterCombatPathingRequestGeneric* AutoRegisterCombatPathingRequestGeneric_delete_a25f0(void* self, char deleteFlags);  // 1408a25f0
 
 extern "C" AutoRegisterCombatPathingRequestGeneric* sub_14089e944(void** subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
     return AutoRegisterCombatPathingRequestGeneric_delete_a25f0(subobject - 2, deleteFlags);

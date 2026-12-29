@@ -2,8 +2,8 @@
 // sub_14093ce70: resizes a 0x18-byte element array (BSTArray<GFxValue>), cleaning up or constructing elements as needed.
 #include <stdint.h>
 
-extern "C" char* ClearArrayEntries(char** a1, unsigned a2, unsigned a3);  // 14093c860
-extern "C" __int64 BSTArray_GFxValue_ConstructElements(__int64* a1, unsigned int a2, unsigned int a3);  // 14093c910
+extern "C" char* ClearArrayEntries(char** arrayBase, unsigned start, unsigned count);  // 14093c860
+extern "C" __int64 BSTArray_GFxValue_ConstructElements(__int64* a1, unsigned int start, unsigned int numElements);  // 14093c910
 extern "C" bool BSTArrayHeapAllocator_Allocate(void** arr, unsigned want, int elemSize);  // 140ce0cd0
 extern "C" bool BSTArrayHeapAllocator_Reallocate(void** arr, unsigned want, unsigned front, unsigned gap, unsigned tail, unsigned elemSz);  // 140ce0d50
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
@@ -24,13 +24,13 @@ struct Arr {
 };
 }  // namespace
 
-extern "C" bool sub_14093ce70(Arr* a1, unsigned int a2) {
+extern "C" bool sub_14093ce70(Arr* arrayBase /* src: GUESS (medium) */, unsigned int want /* src: GUESS (medium) */) {
     bool res = true;
     try {
-        if (!a2) {
-            Elem* p = a1->data;
+        if (!want) {
+            Elem* p = arrayBase->data;
             if (p) {
-                unsigned int n = a1->size;
+                unsigned int n = arrayBase->size;
                 if (n) {
                     uintptr_t cnt = n;
                     do {
@@ -43,34 +43,34 @@ extern "C" bool sub_14093ce70(Arr* a1, unsigned int a2) {
                     } while (cnt);
                 }
             }
-            a1->size = a2;
+            arrayBase->size = want;
             return res;
         }
 
-        unsigned int curSize = a1->size;
-        if (a2 == curSize) {
-            a1->size = a2;
+        unsigned int curSize = arrayBase->size;
+        if (want == curSize) {
+            arrayBase->size = want;
             return true;
         }
 
-        unsigned int cap = a1->cap;
-        if (a2 > cap) {
+        unsigned int cap = arrayBase->cap;
+        if (want > cap) {
             if (cap)
-                res = BSTArrayHeapAllocator_Reallocate((void**)a1, a2, curSize, 0, 0, 0x18);
+                res = BSTArrayHeapAllocator_Reallocate((void**)arrayBase, want, curSize, 0, 0, 0x18);
             else
-                res = BSTArrayHeapAllocator_Allocate((void**)a1, a2, 0x18);
+                res = BSTArrayHeapAllocator_Allocate((void**)arrayBase, want, 0x18);
 
             if (res) {
-                ClearArrayEntries((char**)a1, a1->size, a2 - a1->size);
-                a1->size = a2;
+                ClearArrayEntries((char**)arrayBase, arrayBase->size, want - arrayBase->size);
+                arrayBase->size = want;
             }
         } else {
-            if (a2 >= curSize) {
-                ClearArrayEntries((char**)a1, curSize, a2 - curSize);
+            if (want >= curSize) {
+                ClearArrayEntries((char**)arrayBase, curSize, want - curSize);
             } else {
-                BSTArray_GFxValue_ConstructElements((__int64*)a1, a2, curSize - a2);
+                BSTArray_GFxValue_ConstructElements((__int64*)arrayBase, want, curSize - want);
             }
-            a1->size = a2;
+            arrayBase->size = want;
         }
     } catch (...) {
         throw;

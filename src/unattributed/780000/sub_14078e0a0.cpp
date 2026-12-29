@@ -2,7 +2,7 @@
 // sub_14078e0a0: range-checked per-index float update with looped sub_14078dcb0 calls.
 #include <windows.h>
 #include "skd_ints.h"
-extern "C" void CharacterProgression_UseSkill(float** a1, unsigned a2, float a3, int a4, int a5, bool a6, bool a7);  // 14078dcb0
+extern "C" void CharacterProgression_UseSkill(float** self, unsigned skillId, float xpGain, int a4, int a5, bool applyMult, bool suppressNotify);  // 14078dcb0
 
 extern "C" void sub_14078e0a0(float** table /* src: GUESS (low) */, unsigned index /* src: GUESS (medium) */, unsigned count /* src: GUESS (medium) */) {
     // Only indices 6..23 are valid; anything else is ignored.

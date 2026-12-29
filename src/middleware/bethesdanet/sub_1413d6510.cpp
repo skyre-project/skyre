@@ -27,9 +27,9 @@ extern "C" bool bnet_Logger_IsMuted(unsigned int a, unsigned int b);  // 14128c3
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 extern "C" unsigned long long bnet_StringLength(const char* s);  // 14128eb90
 extern "C" unsigned long long wcslen16(const unsigned short* s);  // 14128ebf0
-extern "C" void* FixedStringW_FixedStringW_Utf8_d3610(void* a1, void* a2);  // 1413d3610
-extern "C" void FixedString_Append_d50f0(unsigned long long* a1, const void* a2, unsigned long long a3);  // 1413d50f0
-extern "C" void FixedStringW_Assign_Utf8_d6de0(unsigned long long* a1, const char* a2, unsigned long long a3);  // 1413d6de0
+extern "C" void* FixedStringW_FixedStringW_Utf8_d3610(void* self, void* a2);  // 1413d3610
+extern "C" void FixedString_Append_d50f0(unsigned long long* self, const void* text, unsigned long long length);  // 1413d50f0
+extern "C" void FixedStringW_Assign_Utf8_d6de0(unsigned long long* a1, const char* text, unsigned long long length);  // 1413d6de0
 
 extern "C" unsigned int DAT_1420d5024;
 extern "C" unsigned long long DAT_143356368;
@@ -68,9 +68,9 @@ struct FixedWString {
 
 }  // namespace
 
-extern "C" void* sub_1413d6510(FixedWString<1>* self /* src: GUESS (medium) */, void* a2, unsigned int a3, const char* object /* src: GUESS (low) */) {
-    if (a2) {
-        Struct_1413d6510_v6* server = (Struct_1413d6510_v6*)(*(uintptr_t (**)(void*, unsigned int))(*(uintptr_t*)a2 + 8))(a2, a3);
+extern "C" void* sub_1413d6510(FixedWString<1>* self /* src: GUESS (medium) */, void* world /* src: GUESS (low) */, unsigned int a3, const char* object /* src: GUESS (low) */) {
+    if (world) {
+        Struct_1413d6510_v6* server = (Struct_1413d6510_v6*)(*(uintptr_t (**)(void*, unsigned int))(*(uintptr_t*)world + 8))(world, a3);
         const uint16_t* unk220 = (const uint16_t*)server->unk220;
         intptr_t nameLength = (const uint16_t*)server->unk230 - unk220;
         const uint16_t* unk240 = (const uint16_t*)&server->unk240;

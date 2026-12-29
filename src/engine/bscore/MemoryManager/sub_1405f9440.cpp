@@ -56,7 +56,7 @@ static_assert(sizeof(Struct_1405f9440_record) == 0x28, "Struct_1405f9440_record 
 }
 
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
-extern "C" char* BSTArray_ModListRecord_ctor(void* a1, void* a2);  // 1405fbd30
+extern "C" char* BSTArray_ModListRecord_ctor(void* dstArray, void* srcArray);  // 1405fbd30
 extern "C" void BNETRequester_QueueResponse(void* self, void* pair);  // 1405f7ea0
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" char DAT_141b58020[];

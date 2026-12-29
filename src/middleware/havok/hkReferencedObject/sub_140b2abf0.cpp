@@ -18,7 +18,7 @@ struct ArrData {
 };
 
 extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
-extern "C" __int64 hkbBehaviorLinkingUtils_linkBehaviors(ArrData* ctx, __int64 a2, __int64 a3, __int64 a4, __int64 a5);  // 140b2ace0
+extern "C" __int64 hkbBehaviorLinkingUtils_linkBehaviors(ArrData* ctx, __int64 attributeLinker, __int64 variableLinker, __int64 eventLinker, __int64 characterPropertyLinker);  // 140b2ace0
 extern "C" char DAT_1420bce08[];
 
 extern "C" __int64 sub_140b2abf0(hkbBehaviorGraph* rootBehavior /* name src: FO4_PDB */, __int64 attributeLinker /* name src: FO4_PDB */, __int64 variableLinker /* name src: FO4_PDB */, __int64 eventLinker /* name src: FO4_PDB */, __int64 characterPropertyLinker /* name src: FO4_PDB */) {

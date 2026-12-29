@@ -34,7 +34,7 @@ extern "C" unsigned int* ExtraDataList_GetContainerReferenceHandle(void* a, void
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(void* handle, void* out);  // 14017ebe0
 extern "C" bool TESContainer_ContainerCanHoldType(char type);  // 1401e0bf0
 extern "C" unsigned long long TESObjectREFR_GetInventoryChanges(char* a);  // 14022b2c0
-extern "C" bool InventoryChanges_RemoveReference(void* self, TESObjectREFR* obj, Actor* arg3, char flag);  // 140230cc0
+extern "C" bool InventoryChanges_RemoveReference(void* self, TESObjectREFR* obj, Actor* forceMode, char flag);  // 140230cc0
 extern "C" bool Script_ParseParameters(char* params, char* data, unsigned* off, TESObjectREFR* a4, long long a5, Script* script, long long ctx, ...);  // 140344ca0
 extern "C" void HUDMenu_ShowPlayerItemMessage(TESBoundObject* item, unsigned int n, bool added, bool notify, const char* name);  // 140935d60
 extern "C" TESContainer* TESObjectREFR_GetContainer(TESObjectREFR* h);  // 1402e8660

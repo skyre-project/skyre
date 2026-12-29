@@ -60,7 +60,7 @@ extern "C" char DAT_141a1a1f0[];
 extern "C" void* hkpMoppAgent_ctor(void* a, void* b);  // 140c80970
 
 struct Opaque_140c808c0_a4;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
-extern "C" void* sub_140c808c0(void* a1, void* a2, void* a3, Opaque_140c808c0_a4* a4) {
+extern "C" void* sub_140c808c0(void* a1, void* a2, void* a3, Opaque_140c808c0_a4* contactMgr /* src: GUESS (medium) */) {
     Struct_140c808c0_r8* r8 = (Struct_140c808c0_r8*)((Struct_140c808c0_a1*)(*(char**)a1))->unk28;
     Struct_140c808c0_rc* rc = (Struct_140c808c0_rc*)((Struct_140c808c0_a2*)(*(char**)a2))->unk28;
     unsigned int eax = rc->unk28;
@@ -70,7 +70,7 @@ extern "C" void* sub_140c808c0(void* a1, void* a2, void* a3, Opaque_140c808c0_a4
         char* obj = tv->unk58;
         Struct_140c808c0_v* v = (Struct_140c808c0_v*)(*(void* (**)(void*, unsigned int))(*(char**)obj + 8))(obj, 0x50);
         v->unk08 = 0x50;
-        void* r = hkpMoppAgent_ctor(v, a4);
+        void* r = hkpMoppAgent_ctor(v, contactMgr);
         *(void**)v = hkpSymmetricAgent_hkpMoppAgent_vftable;
         return v;
     } else {
@@ -78,6 +78,6 @@ extern "C" void* sub_140c808c0(void* a1, void* a2, void* a3, Opaque_140c808c0_a4
         char* obj = tv->unk58;
         Struct_140c808c0_v* v = (Struct_140c808c0_v*)(*(void* (**)(void*, unsigned int))(*(char**)obj + 8))(obj, 0x50);
         v->unk08 = 0x50;
-        return hkpMoppAgent_ctor(v, a4);
+        return hkpMoppAgent_ctor(v, contactMgr);
     }
 }

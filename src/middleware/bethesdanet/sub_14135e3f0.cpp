@@ -41,7 +41,7 @@ extern "C" char DAT_141af6068[];
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
-extern "C" void* sub_14135ec20(void* buf, void* a3);
+extern "C" void* sub_14135ec20(void* buf, void* query);
 extern "C" void* bnet_Request_ctor_d39a0(void* self, int id, void* arg, int q, unsigned char a, unsigned char b);  // 1413d39a0
 extern "C" void JsonWriter_ctor_ffec0(void* self);  // 1412ffec0
 extern "C" void bnet_Request_AddAgentHeader_5e8a0(void* self);  // 14135e8a0
@@ -65,7 +65,7 @@ struct Cleanup20 {
 };
 }
 
-extern "C" unsigned long long* sub_14135e3f0(Struct_14135e3f0_a1* self, unsigned long long* a2, Struct_14135e3f0_a3* a3, unsigned long long* a4) {
+extern "C" unsigned long long* sub_14135e3f0(Struct_14135e3f0_a1* self, unsigned long long* session /* src: GUESS (medium) */, Struct_14135e3f0_a3* query /* src: GUESS (medium) */, unsigned long long* callback /* src: GUESS (medium) */) {
     unsigned long long v20[506];
     unsigned long long tokenSession[2];
     unsigned long long releasedSession[2];
@@ -74,17 +74,17 @@ extern "C" unsigned long long* sub_14135e3f0(Struct_14135e3f0_a1* self, unsigned
     Struct_14135e3f0_v8* urlText;
     unsigned long long unk20;
 
-    urlText = (Struct_14135e3f0_v8*)sub_14135ec20(v20, a3);
+    urlText = (Struct_14135e3f0_v8*)sub_14135ec20(v20, query);
     unk20 = *(unsigned long long*)urlText;
     if (((unsigned long long*)urlText)[2] == *(unsigned long long*)urlText)
         unk20 = (unsigned long long)&urlText->unk20;
     bnet_Request_ctor_d39a0(self, 0xA, (void*)unk20, 0, 0, 0);
     self->unk00 = bnet_Mods_ListContentRequest_Base_vftable;
     JsonWriter_ctor_ffec0(&self->unk21FB8);
-    ((unsigned long long*)self)[0x4605] = a4[0];
-    ((unsigned long long*)self)[0x4606] = a4[1];
-    a4[0] = 0;
-    a4[1] = 0;
+    ((unsigned long long*)self)[0x4605] = callback[0];
+    ((unsigned long long*)self)[0x4606] = callback[1];
+    callback[0] = 0;
+    callback[1] = 0;
     ((unsigned long long*)self)[0x4607] = 0;
     bnet_Request_AddAgentHeader_5e8a0(self);
     v15 = L"application/json";
@@ -97,30 +97,30 @@ extern "C" unsigned long long* sub_14135e3f0(Struct_14135e3f0_a1* self, unsigned
     tokenSession[0] = 0;
     tokenSession[1] = 0;
     {
-        unsigned long long c = a2[1];
+        unsigned long long c = session[1];
         if (c) {
             _InterlockedIncrement((volatile long*)(c + 8));
-            c = a2[1];
+            c = session[1];
         }
-        tokenSession[0] = a2[0];
+        tokenSession[0] = session[0];
         tokenSession[1] = c;
     }
     bnet_Request_AddSessionToken(self, tokenSession, false);
-    if (a3->unk158) {
+    if (query->unk158) {
         releasedSession[0] = 0;
         releasedSession[1] = 0;
         {
-            unsigned long long c = a2[1];
+            unsigned long long c = session[1];
             if (c) {
                 _InterlockedIncrement((volatile long*)(c + 8));
-                c = a2[1];
+                c = session[1];
             }
-            releasedSession[0] = a2[0];
+            releasedSession[0] = session[0];
             releasedSession[1] = c;
         }
         AddLanguageHeader(self, releasedSession);
     }
-    controlBlock = (volatile long*)a2[1];
+    controlBlock = (volatile long*)session[1];
     if (controlBlock) {
         if (_InterlockedExchangeAdd(controlBlock + 2, -1) == 1) {
             (*(void (**)(volatile long*))(*(char**)controlBlock))(controlBlock);

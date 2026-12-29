@@ -81,10 +81,11 @@ extern "C" uint32_t DAT_14325a844;
 
 extern "C" void* hkLifoAllocator_allocateFromNewSlab(Lifo* self, int n0);  // 140aa31a0
 extern "C" void hkLifoAllocator_slowBlockFree(Lifo* self, void* p, int n0);  // 140aa3430
-extern "C" int hkpCollectionCollectionAgent3_process_gatherShapeKeys(const CollInput* a1, void* a2, void* a3, void* a4);  // 140c32100
+extern "C" int hkpCollectionCollectionAgent3_process_gatherShapeKeys(const CollInput* a1, void* shapes, void* a3, void* a4);  // 140c32100
 extern "C" void hkAgent1nMachine_Process(char* a1, CollInput* a2, void* a3, void* a4, void* a5);  // 140c9df80
 extern "C" void hkAgent1nMachine_ProcessPairs(char* a1, const CollInput* a2, void* a3, void* a4, void* a5, void* a6);  // 140c9f1b0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char* sub_140c33280(const CollInput* a1, void* a2, Struct_140c33280_a3* a3, void* a4, clib::hkVector4f* a5) {
     (void)a2;
     (void)a4;
@@ -99,7 +100,7 @@ extern "C" char* sub_140c33280(const CollInput* a1, void* a2, Struct_140c33280_a
 
     // hkfix: f00/f08 point AT the object pointer (mov rax,[r14]; mov rcx,[rax]; mov rax,[rcx]): one deref, not two.
     hkpShape* obj0 = *(hkpShape**)a1->f00;
-    void* v10 = obj0->getContainer();
+    void* shapes = obj0->getContainer();
 
     hkpShape* obj1 = *(hkpShape**)a1->f08;
     void* v11 = obj1->getContainer();
@@ -120,7 +121,7 @@ extern "C" char* sub_140c33280(const CollInput* a1, void* a2, Struct_140c33280_a
         mon->m_current = (char*)&cur->unk10;
     }
 
-    int64_t count = hkpCollectionCollectionAgent3_process_gatherShapeKeys(a1, v10, v11, buf1);
+    int64_t count = hkpCollectionCollectionAgent3_process_gatherShapeKeys(a1, shapes, v11, buf1);
     if (count >= 0) {
         cur = (Struct_140c33280_cur*)mon->m_current;
         if ((char*)cur < mon->m_capacityMinus16) {
@@ -202,7 +203,7 @@ extern "C" char* sub_140c33280(const CollInput* a1, void* a2, Struct_140c33280_a
                 lifo3->stack.cur = buf2;
             }
         } else {
-            hkAgent1nMachine_ProcessPairs((char*)&a3->unk08, a1, v10, v11, buf1, a5);
+            hkAgent1nMachine_ProcessPairs((char*)&a3->unk08, a1, shapes, v11, buf1, a5);
         }
 
         cur = (Struct_140c33280_cur*)mon->m_current;

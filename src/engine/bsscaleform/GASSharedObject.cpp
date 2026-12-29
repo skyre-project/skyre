@@ -14,7 +14,7 @@ struct Opaque_140dce3b0_a1;
 struct Opaque_140dce3b0_a4;
 // Opaque_140dce3b0_a5: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140dce3b0_a5;
-extern "C" char GASObject_SetMember(GASObject* a1, GASEnvironment* a2, void* a3, const GASValue* a4, const GASPropFlags* a5);
+extern "C" char GASObject_SetMember(GASObject* a1, GASEnvironment* environment, void* a3, const GASValue* a4, const GASPropFlags* a5);
 
 // sub_140dce3b0  name: GASSharedObject::SetMember  // src: SCALEFORM_SDK (slot 3 of GASSharedObject's vtable 141a377b0 in the GFx 3.3.94 library)
 // sub_140dce3b0: returns 1 if **a3 equals "Data", else tail-calls sub_140d13d30

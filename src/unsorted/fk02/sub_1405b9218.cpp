@@ -2,7 +2,7 @@
 // sub_1405b9218: [thunk] adjustor{-0x38} to sub_1405b9290
 #include "types/LoadWaitSpinner.h"
 struct LoadWaitSpinner;
-extern "C" LoadWaitSpinner* LoadWaitSpinner_dtor_b9290(void* a1, char a2);  // 1405b9290
+extern "C" LoadWaitSpinner* LoadWaitSpinner_dtor_b9290(void* self, char flags);  // 1405b9290
 
 extern "C" LoadWaitSpinner* sub_1405b9218(char* subobject /* src: GUESS (medium) */, char deleteFlags /* src: GUESS (medium) */) {
     return LoadWaitSpinner_dtor_b9290(subobject - 0x38, deleteFlags);

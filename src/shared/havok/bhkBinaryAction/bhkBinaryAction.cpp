@@ -171,7 +171,7 @@ extern "C" void NiStream_ReadLinkID(char* self) noexcept;  // 140ee50f0
 struct NiStream;
 extern "C" void* NiStream_GetObjectFromLinkID(NiStream* s);  // 140ee5390
 extern "C" void bhkSerializable_RegisterStreamables();  // 1410827c0
-extern "C" __int64 bhkSerializable_SaveBinary(bhkSerializable* a1, NiStream* a2);  // 1410827d0
+extern "C" __int64 bhkSerializable_SaveBinary(bhkSerializable* self, NiStream* stream);  // 1410827d0
 extern "C" void** bhkAction_dtor_93160(bhkAction* self);  // 141093160
 extern "C" char DAT_141a90450[];
 extern "C" int DAT_14333ace0;
@@ -190,9 +190,9 @@ struct TagScope {
     }
 };
 }
-extern "C" bool bhkAction_RemoveFromCurrentWorld(bhkAction* a1);  // 1410932b0
-extern "C" __int64 bhkWorld_GetFixedhkpRigidBody(bhkSerializable* a1);  // 14104b6d0
-extern "C" void hkpBinaryAction_setEntityB(char* self, char* a2);  // 140c2e480
+extern "C" bool bhkAction_RemoveFromCurrentWorld(bhkAction* self);  // 1410932b0
+extern "C" __int64 bhkWorld_GetFixedhkpRigidBody(bhkSerializable* self);  // 14104b6d0
+extern "C" void hkpBinaryAction_setEntityB(char* self, char* entity);  // 140c2e480
 namespace {
 struct TagScope_1410edd40 {
     unsigned old;

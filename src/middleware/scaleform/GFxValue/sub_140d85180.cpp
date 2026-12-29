@@ -23,11 +23,11 @@ extern "C" unsigned long long GString_BernsteinHashFunctionCIS(unsigned long lon
 
 typedef unsigned long long u64;
 
-extern "C" u64 sub_140d85180(long long* a1, u64* a2) {
-    if (!*a1)
+extern "C" u64 sub_140d85180(long long* table /* src: GUESS (medium) */, u64* a2) {
+    if (!*table)
         return 0xFFFFFFFFFFFFFFFFull;
     u64 h = GString_BernsteinHashFunctionCIS((*a2 & ~3ull) + 0xC, *(u64*)(*a2 & ~3ull) & 0x7FFFFFFFFFFFFFFFull, 0x1505);
-    Struct_140d85180_v6* v6 = (Struct_140d85180_v6*)(*a1);
+    Struct_140d85180_v6* v6 = (Struct_140d85180_v6*)(*table);
     u64 v7 = h & (u64)v6->unk08;
     u64 v8 = v7;
     long long* v9 = (long long*)&((Struct_140d85180_unk10_el*)(&v6->unk10))[v7];

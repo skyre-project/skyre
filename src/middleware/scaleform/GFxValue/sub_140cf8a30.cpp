@@ -20,14 +20,14 @@ extern "C" void StringCopyW(void* a, void* b, void* c);  // 140cfc540
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 // Dispatch on flags at a1+8; release a refcounted handle and possibly invoke vtable slot 0x60.
-extern "C" long long sub_140cf8a30(GFxValue* self, char* pbuff /* src: GUESS (medium) */, void* a3) {
+extern "C" long long sub_140cf8a30(GFxValue* self, char* pbuff /* src: GUESS (medium) */, void* numCharacters /* src: GUESS (medium) */) {
     if ((unsigned char)(self->Type & 0x8f) == 5) {
-        StringCopyW(pbuff, a3, (*(void**)&self->Value));
+        StringCopyW(pbuff, numCharacters, (*(void**)&self->Value));
         return (long long)pbuff;
     }
     unsigned long long textStorage;
     unsigned long long* textPtr = (unsigned long long*)GFxValue_ToString(self, &textStorage);
-    GUTF8Util_DecodeString(pbuff, ((GString__DataDesc*)(*textPtr & ~3ULL))->Data, a3);
+    GUTF8Util_DecodeString(pbuff, ((GString__DataDesc*)(*textPtr & ~3ULL))->Data, numCharacters);
     if (_InterlockedExchangeAdd(&((GString__DataDesc*)(textStorage & ~3ULL))->RefCount, -1) == 1) {
         GMemoryHeap* o = GMemory_pGlobalHeap;
         o->vtbl->Free(o, (void*)(textStorage & ~3ULL));

@@ -15,10 +15,10 @@ static_assert(sizeof(Struct_141301110_a2) == 0x28, "Struct_141301110_a2 layout")
 extern "C" void JsonWriter_BeginMember(char* self);  // 1413006c0
 extern "C" char bnet_FixedString_Append_00740(char* self, long long v);  // 141300740
 
-extern "C" char sub_141301110(char* object /* src: GUESS (low) */, Struct_141301110_a2* a2) {
+extern "C" char sub_141301110(char* object /* src: GUESS (low) */, Struct_141301110_a2* json /* src: GUESS (low) */) {
     JsonWriter_BeginMember(object);
-    long long v = a2->unk00;
-    if (a2->unk10 == a2->unk00)
-        v = (long long)&a2->unk20;
+    long long v = json->unk00;
+    if (json->unk10 == json->unk00)
+        v = (long long)&json->unk20;
     return bnet_FixedString_Append_00740(object, v);
 }

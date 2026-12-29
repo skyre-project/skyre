@@ -42,7 +42,7 @@ struct Opaque_140555290_extra;
 struct Opaque_140555290_items;
 
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
-extern "C" unsigned char BShkbAnimationGraph_GetVariableImpl_d35a0(BShkbAnimationGraph* obj, void* a2, void* a3);  // 140bd35a0
+extern "C" unsigned char BShkbAnimationGraph_GetVariableImpl_d35a0(BShkbAnimationGraph* obj, void* a2, void* out);  // 140bd35a0
 extern "C" unsigned int DAT_14369a278;
 
 namespace {

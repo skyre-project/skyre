@@ -271,19 +271,19 @@ extern "C" char DAT_143350980[];
 extern "C" void* DAT_143242340;
 extern "C" long long DAT_143242338;
 extern "C" void* DAT_143242330;
-extern "C" long long MovementControllerNPC_DoSetAnimationDriven(MovementControllerNPC* a1);  // 140798500
-extern "C" long long MovementControllerNPC_DoSetMotionDrivenControls(MovementControllerNPC* a1);  // 140798570
-extern "C" long long MovementControllerNPC_DoSetMotionDrivenLand(MovementControllerNPC* a1);  // 140798450
-extern "C" long long MovementControllerNPC_DoSetMotionDrivenFlight(MovementControllerNPC* a1);  // 1407984d0
-extern "C" long long MovementControllerNPC_DoSetAnimationDrivenAllowPlannerRotation(MovementControllerNPC* a1);  // 1407986b0
-extern "C" long long MovementControllerNPC_DoSetAnimationDrivenAllowControlsRotation(MovementControllerNPC* a1);  // 1407986e0
-extern "C" long long MovementControllerNPC_DoSetNodeFollowing(MovementControllerNPC* a1);  // 140798710
-extern "C" long long MovementControllerNPC_DoSetMotionDrivenLandLow(MovementControllerNPC* a1);  // 140798820
-extern "C" long long MovementControllerNPC_DoSetMotionDrivenFlightLow(MovementControllerNPC* a1);  // 140798850
-extern "C" long long MovementControllerNPC_DoSetStaticPathing(MovementControllerNPC* a1);  // 140798880
-extern "C" long long MovementControllerNPC_DoSetKeepOffsetFromActor(MovementControllerNPC* a1);  // 140798900
-extern "C" long long MovementControllerNPC_DoSetMotionDrivenHorseControls(MovementControllerNPC* a1);  // 1407985d0
-extern "C" long long Actor_HandleMovementMessage(void* p1, MovementMessageMovementTypeChange* p2);  // 1406a98a0
+extern "C" long long MovementControllerNPC_DoSetAnimationDriven(MovementControllerNPC* self);  // 140798500
+extern "C" long long MovementControllerNPC_DoSetMotionDrivenControls(MovementControllerNPC* self);  // 140798570
+extern "C" long long MovementControllerNPC_DoSetMotionDrivenLand(MovementControllerNPC* self);  // 140798450
+extern "C" long long MovementControllerNPC_DoSetMotionDrivenFlight(MovementControllerNPC* self);  // 1407984d0
+extern "C" long long MovementControllerNPC_DoSetAnimationDrivenAllowPlannerRotation(MovementControllerNPC* self);  // 1407986b0
+extern "C" long long MovementControllerNPC_DoSetAnimationDrivenAllowControlsRotation(MovementControllerNPC* self);  // 1407986e0
+extern "C" long long MovementControllerNPC_DoSetNodeFollowing(MovementControllerNPC* self);  // 140798710
+extern "C" long long MovementControllerNPC_DoSetMotionDrivenLandLow(MovementControllerNPC* self);  // 140798820
+extern "C" long long MovementControllerNPC_DoSetMotionDrivenFlightLow(MovementControllerNPC* self);  // 140798850
+extern "C" long long MovementControllerNPC_DoSetStaticPathing(MovementControllerNPC* self);  // 140798880
+extern "C" long long MovementControllerNPC_DoSetKeepOffsetFromActor(MovementControllerNPC* self);  // 140798900
+extern "C" long long MovementControllerNPC_DoSetMotionDrivenHorseControls(MovementControllerNPC* self);  // 1407985d0
+extern "C" long long Actor_HandleMovementMessage(void* self, MovementMessageMovementTypeChange* p2);  // 1406a98a0
 extern "C" int Actor_GetDesiredProcessLevel(void*);  // 140688e40
 extern "C" unsigned char FindArbiterByNameFunctor_16030(void* p, void* a2, void* a3);  // 141216030
 extern "C" bool FindAgentByNameFunctor_160b0(void* obj, void* arg);  // 1412160b0

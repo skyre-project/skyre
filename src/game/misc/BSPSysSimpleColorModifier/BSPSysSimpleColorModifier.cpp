@@ -196,8 +196,8 @@ struct Struct_14157d790_v9 {
 static_assert(sizeof(Struct_14157d790_v9) == 0x10, "Struct_14157d790_v9 layout");
 }
 extern "C" char DAT_14331f1d8[];
-extern "C" void* NiMeshPSysData_GetPool(void* a1, unsigned int a2);
-extern "C" unsigned int NiAVObject_RefreshShaderPropertyRecursive(void* a1, void* a2);
+extern "C" void* NiMeshPSysData_GetPool(void* self, unsigned int index);
+extern "C" unsigned int NiAVObject_RefreshShaderPropertyRecursive(void* obj, void* a2);
 extern "C" void BSShaderProperty_SetMaterial(BSShaderProperty* self, void* a, bool force);
 // 1414e8000
 namespace {

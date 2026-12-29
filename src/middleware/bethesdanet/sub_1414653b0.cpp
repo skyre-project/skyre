@@ -11,7 +11,7 @@ static_assert(sizeof(Struct_1414653b0_a1) == 0x10, "Struct_1414653b0_a1 layout")
 }
 extern "C" void* (*DAT_143356368)(unsigned long long);  // the allocation function of the library
 extern "C" char DAT_141b1d890[];
-extern "C" void* bnet_DeleteObject_5d000(void* a1);  // 14145d000
+extern "C" void* bnet_DeleteObject_5d000(void* callable);  // 14145d000
 extern "C" void sub_14145cfd0(char* a);
 
 extern "C" void** sub_1414653b0(Struct_1414653b0_a1* a1, void** a2) {

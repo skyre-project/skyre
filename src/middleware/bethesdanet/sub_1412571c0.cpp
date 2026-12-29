@@ -6,7 +6,7 @@
 extern "C" void* vtbl_141acd7f8[];
 extern "C" void BSPlatform_ContentId_dtor(char* self);  // 14125ad10
 extern "C" char* BSPlatform_ContentId_GetText(char* a);  // 14125b070
-extern "C" int64_t BSPlatform_Mods_Telemetry_SendBundleViewEvent(uint64_t a1, void** a2);  // 1412b9cb0
+extern "C" int64_t BSPlatform_Mods_Telemetry_SendBundleViewEvent(uint64_t a1, void** src);  // 1412b9cb0
 
 namespace {
 struct ScopedA2 {
@@ -24,8 +24,8 @@ struct Req {
 };
 }
 
-extern "C" unsigned int sub_1412571c0(char* a1, char* a2, uint64_t a3, uint64_t a4, char a5) {
-    ScopedA2 guard{a2};
+extern "C" unsigned int sub_1412571c0(char* a1, char* content /* src: GUESS (low) */, uint64_t a3, uint64_t a4, char a5) {
+    ScopedA2 guard{content};
     unsigned int res = 4;
     if (a1[9]) {
         Req req;
@@ -33,7 +33,7 @@ extern "C" unsigned int sub_1412571c0(char* a1, char* a2, uint64_t a3, uint64_t 
         req.p2 = 0;
         req.flag = 0;
         _ReadWriteBarrier();
-        req.p0 = BSPlatform_ContentId_GetText(a2);
+        req.p0 = BSPlatform_ContentId_GetText(content);
         req.p1 = a3;
         req.p2 = a4;
         req.flag = a5;

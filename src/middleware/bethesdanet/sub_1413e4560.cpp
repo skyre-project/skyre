@@ -54,10 +54,10 @@ extern "C" bool bnet_Logger_IsMuted(unsigned int a, unsigned int b);  // 14128c3
 extern "C" bool bnet_Logger_IsStarted();  // 14128c380
 extern "C" unsigned long long bnet_StringLength(const char* s);  // 14128eb90
 extern "C" unsigned long long wcslen16(const unsigned short* s);  // 14128ebf0
-extern "C" void FixedString_Append_18560(unsigned long long* a1, const char* a2, unsigned long long a3);  // 141318560
-extern "C" void FixedString_Append_47460(char* a1, const char* a2, unsigned long long a3);  // 141347460
-extern "C" long long HttpConnection_Open(char* a1, char* a2);  // 1413d2de0
-extern "C" void FixedString_Assign_Wide_e4c10(long long* a1, const wchar_t* a2, unsigned long long a3);  // 1413e4c10
+extern "C" void FixedString_Append_18560(unsigned long long* self, const char* text, unsigned long long length);  // 141318560
+extern "C" void FixedString_Append_47460(char* self, const char* text, unsigned long long length);  // 141347460
+extern "C" long long HttpConnection_Open(char* self, char* server);  // 1413d2de0
+extern "C" void FixedString_Assign_Wide_e4c10(long long* a1, const wchar_t* text, unsigned long long length);  // 1413e4c10
 
 extern "C" unsigned int DAT_1420d5024;
 extern "C" void* DAT_143356368;

@@ -14,14 +14,14 @@ struct Struct_141189cf0_v6 {
 static_assert(sizeof(Struct_141189cf0_v6) == 0x88, "Struct_141189cf0_v6 layout");
 }
 
-extern "C" void GRendererD3D1xImpl_ApplyBlendMode(GVClass_141ab7768* a1, unsigned int a2, bool a3);  // 1411882a0
+extern "C" void GRendererD3D1xImpl_ApplyBlendMode(GVClass_141ab7768* self, unsigned int blendMode, bool sourceAlpha);  // 1411882a0
 extern "C" long long GRendererD3D1xImpl_ApplyMatrix(char* a1, const float* a2);  // 1411884f0
 extern "C" __int64 GRendererD3D1xImpl_ApplyPShaderCxform(GVClass_141ab7768* a1, char* a2);  // 1411887a0
-extern "C" long long D3D1xRenderer_LockVertices(char* a1, int a2, int a3);  // 14118d6b0
+extern "C" long long D3D1xRenderer_LockVertices(char* self, int count, int vertexSize);  // 14118d6b0
 extern "C" long long GRendererD3D1xImpl_SetPixelShader(GVClass_141ab7768* self, int idx);  // 14118ff70
 extern "C" long long sub_14118ffc0(GVClass_141ab7768* a1);
-extern "C" void GRendererD3D1xImpl_SetVertexShader(GVClass_141ab7768* a1, unsigned int a2);  // 141190100
-extern "C" bool GTextureImplNode_CallRecreate_a4740(void* a1);  // 1411a4740
+extern "C" void GRendererD3D1xImpl_SetVertexShader(GVClass_141ab7768* self, unsigned int index);  // 141190100
+extern "C" bool GTextureImplNode_CallRecreate_a4740(void* self);  // 1411a4740
 
 namespace {
 struct QuadSrc {
@@ -45,30 +45,30 @@ struct VertexDst {
 };
 }
 
-extern "C" void sub_141189cf0(GVClass_141ab7768* a1, const char* a2, __int64 a3, int a4, int a5, GVClass_141ab7618* a6, const float* a7) {
+extern "C" void sub_141189cf0(GVClass_141ab7768* self /* src: GUESS (medium) */, const char* a2, __int64 a3, int a4, int a5, GVClass_141ab7618* a6, const float* a7) {
     (void)a3;
     __int64 baseIdx = a4;
     __int64 count = a5;
-    if (!a1->unkC0 || !a2 || !a6)
+    if (!self->unkC0 || !a2 || !a6)
         return;
 
     if (a6->unk70 == nullptr && !GTextureImplNode_CallRecreate_a4740(a6))
         return;
 
-    GRendererD3D1xImpl_ApplyPShaderCxform(a1, (char*)&a1->unk534);
-    GRendererD3D1xImpl_ApplyBlendMode(a1, a1->unk720, false);
+    GRendererD3D1xImpl_ApplyPShaderCxform(self, (char*)&self->unk534);
+    GRendererD3D1xImpl_ApplyBlendMode(self, self->unk720, false);
 
     int shaderIdx;
     auto vtbl6 = *reinterpret_cast<char**>(a6);
     auto getType = *reinterpret_cast<int (**)(void*)>(vtbl6 + 0x78);
     if (getType(a6) == 2) {
-        int mode = a1->unk720;
+        int mode = self->unk720;
         if (mode == 3 || mode == 6)
             shaderIdx = 10;
         else
             shaderIdx = 9;
     } else if ((*reinterpret_cast<int (**)(void*)>(*reinterpret_cast<char**>(a6) + 0x78))(a6) == 1) {
-        int mode = a1->unk720;
+        int mode = self->unk720;
         if (mode == 3 || mode == 6)
             shaderIdx = 8;
         else
@@ -76,7 +76,7 @@ extern "C" void sub_141189cf0(GVClass_141ab7768* a1, const char* a2, __int64 a3,
     } else if (a6->unk48 == 0x41) {
         shaderIdx = 4;
     } else {
-        int mode = a1->unk720;
+        int mode = self->unk720;
         if (mode == 3)
             shaderIdx = 6;
         else {
@@ -86,23 +86,23 @@ extern "C" void sub_141189cf0(GVClass_141ab7768* a1, const char* a2, __int64 a3,
         }
     }
 
-    GRendererD3D1xImpl_SetPixelShader(a1, shaderIdx);
+    GRendererD3D1xImpl_SetPixelShader(self, shaderIdx);
 
     Struct_141189cf0_v6* v6 = (Struct_141189cf0_v6*)*reinterpret_cast<char**>(a6);
     int t = (((int (*)(void*))v6->unk78))(a6);
     (((void (*)(void*, unsigned int, unsigned int, unsigned int, bool))v6->unk80))(
         a6, 0, 1, 1, t == 0);
 
-    if ((int)a1->unkC8 != 2) {
-        void* ctx = a1->unk498;
-        a1->unkC8 = 2;
+    if ((int)self->unkC8 != 2) {
+        void* ctx = self->unk498;
+        self->unkC8 = 2;
         (*reinterpret_cast<void (**)(void*, void*)>(*reinterpret_cast<char**>(ctx) + 0x88))(
-            ctx, a1->unkF8);
+            ctx, self->unkF8);
     }
 
-    GRendererD3D1xImpl_SetVertexShader(a1, 2);
-    GRendererD3D1xImpl_ApplyMatrix((char*)a1, a7);
-    sub_14118ffc0(a1);
+    GRendererD3D1xImpl_SetVertexShader(self, 2);
+    GRendererD3D1xImpl_ApplyMatrix((char*)self, a7);
+    sub_14118ffc0(self);
 
     int done = 0;
     if (count > 0) {
@@ -112,7 +112,7 @@ extern "C" void sub_141189cf0(GVClass_141ab7768* a1, const char* a2, __int64 a3,
             if (6 * (static_cast<int>(count) - done) < 0x480)
                 batchVerts = 6 * (static_cast<int>(count) - done);
 
-            char* locked = reinterpret_cast<char*>(D3D1xRenderer_LockVertices((char*)&a1->unk688, batchVerts, 0x14));
+            char* locked = reinterpret_cast<char*>(D3D1xRenderer_LockVertices((char*)&self->unk688, batchVerts, 0x14));
             if (!locked)
                 return;
 
@@ -199,24 +199,24 @@ extern "C" void sub_141189cf0(GVClass_141ab7768* a1, const char* a2, __int64 a3,
                 } while (vCount < batchVerts);
             }
 
-            void* devCtx = a1->unk690;
+            void* devCtx = self->unk690;
             (*reinterpret_cast<void (**)(void*, void*, unsigned int)>(*reinterpret_cast<char**>(devCtx) + 0x78))(
-                devCtx, a1->unk6C8, 0);
+                devCtx, self->unk6C8, 0);
 
-            devCtx = a1->unk690;
+            devCtx = self->unk690;
             (*reinterpret_cast<void (**)(void*, unsigned int, unsigned int, void*, void*, void*)>(
                 *reinterpret_cast<char**>(devCtx) + 0x90))(
-                devCtx, 0, 1, &a1->unk6C8, &a1->unk6F8, &a1->unk6EC);
+                devCtx, 0, 1, &self->unk6C8, &self->unk6F8, &self->unk6EC);
 
             if (vertsWritten) {
-                void* ctx = a1->unk498;
+                void* ctx = self->unk498;
                 (*reinterpret_cast<void (**)(void*, unsigned int)>(*reinterpret_cast<char**>(ctx) + 0xC0))(ctx, 4);
 
-                ctx = a1->unk498;
+                ctx = self->unk498;
                 (*reinterpret_cast<void (**)(void*, unsigned int, unsigned int)>(*reinterpret_cast<char**>(ctx) + 0x68))(
-                    ctx, vertsWritten, a1->unk6F0);
+                    ctx, vertsWritten, self->unk6F0);
 
-                ++a1->unk670;
+                ++self->unk670;
             }
 
             if (cur >= count)
@@ -224,5 +224,5 @@ extern "C" void sub_141189cf0(GVClass_141ab7768* a1, const char* a2, __int64 a3,
         }
     }
 
-    a1->unk668 += 2 * static_cast<int>(count);
+    self->unk668 += 2 * static_cast<int>(count);
 }

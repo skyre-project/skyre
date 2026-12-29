@@ -65,10 +65,10 @@ extern "C" __int64 GHashSetBase_GHashNode_GFxResourceId_GPtr_GFxImageResource_Ad
 extern "C" void GFxResource_AddRef_077d0(void* p);  // 140d077d0
 extern "C" void GFxResource_Release_07fb0(void** self);  // 140d07fb0
 
-extern "C" __int64 sub_140e1f0f0(__int64* object /* src: GUESS (low) */, unsigned char* a2, Struct_140e18470* a3) {
+extern "C" __int64 sub_140e1f0f0(__int64* object /* src: GUESS (low) */, unsigned char* a2, Struct_140e18470* handle /* src: GUESS (low) */) {
     __int64 keyValuePair[3];
     __int64 highHash = a2[2] + 0x1003FLL * a2[3];
-    keyValuePair[1] = (__int64)a3;
+    keyValuePair[1] = (__int64)handle;
     __int64 secondByte = a2[1];
     __int64 firstByte = *a2;
     keyValuePair[0] = (__int64)a2;
@@ -93,8 +93,8 @@ extern "C" __int64 sub_140e1f0f0(__int64* object /* src: GUESS (low) */, unsigne
         return GHashSetBase_GHashNode_GFxResourceId_GPtr_GFxImageResource_Add(object, object, keyValuePair, v9);
     Struct_140e1f0f0_v15* foundEntry = (Struct_140e1f0f0_v15*)&((Struct_140e1f0f0_tableData_el*)tableData)[unk00];
     foundEntry->unk20 = *(int*)a2;
-    if (!a3->unk00) {
-        __int64 unk08 = (long long)a3->unk08;
+    if (!handle->unk00) {
+        __int64 unk08 = (long long)handle->unk08;
         if (unk08)
             GFxResource_AddRef_077d0((void*)unk08);
     }
@@ -103,8 +103,8 @@ extern "C" __int64 sub_140e1f0f0(__int64* object /* src: GUESS (low) */, unsigne
         if (unk30)
             GFxResource_Release_07fb0((void**)unk30);
     }
-    foundEntry->unk28 = a3->unk00;
-    __int64 result = (long long)a3->unk08;
+    foundEntry->unk28 = handle->unk00;
+    __int64 result = (long long)handle->unk08;
     foundEntry->unk30 = result;
     return result;
 }

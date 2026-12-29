@@ -40,7 +40,7 @@ struct Rect {
 };
 }
 
-extern "C" void UI_Text_ctor_f4e80(void* self, UI_element* arg2, void* strCopyPtr, const Rect* rect, const Rect* copy);  // 1415f4e80
+extern "C" void UI_Text_ctor_f4e80(void* self, UI_element* parent, void* strCopyPtr, const Rect* rect, const Rect* copy);  // 1415f4e80
 
 extern "C" UI_Text3* sub_1415e8bd0(UI_Text3* self, UI_element* parentElement /* src: GUESS (low) */, Str text /* src: GUESS (medium) */, void* /*a4*/, const Rect* rect /* src: GUESS (medium) */) {
     // The base ctor consumes (destroys) the temporary string copy, so it is only cleaned up here on unwind.

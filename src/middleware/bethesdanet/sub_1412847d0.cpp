@@ -26,8 +26,8 @@ extern "C" void* (*DAT_143356368)(unsigned);
 extern "C" char DAT_141ad18a8[];
 extern "C" char DAT_141ad18c8[];
 extern "C" void* bnet_DeleteObject_7f180(void* p);  // 14127f180
-extern "C" char* bnet_CallbackParams_ctor_81040(char* a1, char* a2);  // 141281040
-extern "C" long long* bnet_std_Functional_assign_82620(long long* a1, long long* a2);  // 141282620
+extern "C" char* bnet_CallbackParams_ctor_81040(char* self, char* other);  // 141281040
+extern "C" long long* bnet_std_Functional_assign_82620(long long* target, long long* source);  // 141282620
 
 extern "C" void** sub_1412847d0(Struct_14127e770* self /* src: GUESS (medium) */, void** a2) {
     Struct_1412847d0* newCallback = (Struct_1412847d0*)g_bnet_ModDetails_dtor_pItem(0x4d0);

@@ -161,8 +161,8 @@ struct UCObj : UCBase {
     }
 };
 }
-extern "C" void sub_14126ae70(void* self, void* a2);
-extern "C" void GetDownloadInfo_92260(void* a2, void* p1, void* p2, void* p3, void* p4);  // 141292260
+extern "C" void sub_14126ae70(void* self, void* record);
+extern "C" void GetDownloadInfo_92260(void* entry, void* options, void* version, void* title, void* size);  // 141292260
 namespace {
 struct BaseInit {
     char* p;
@@ -183,7 +183,7 @@ struct UCObj_14125d050 : UCBase_14125d050 {
     }
 };
 }
-extern "C" void sub_14125f4b0(void* self, long long a2);
+extern "C" void sub_14125f4b0(void* self, long long details);
 namespace {
 struct UCBase_14125d0a0 {
     __forceinline UCBase_14125d0a0(void* p) { BSPlatform_BSUserContent_ctor_5cd20(p); }
@@ -218,7 +218,7 @@ struct RefObj {
     volatile long ref2;
 };
 }
-extern "C" void BSTArray_ReleaseRefEntries(void* a1, bool a2);  // 140575d80
+extern "C" void BSTArray_ReleaseRefEntries(void* self, bool a2);  // 140575d80
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void sub_140ce80e0(char* a, __int64 aw2, __int64 aw3, __int64 aw4);
 extern "C" void* BSPlatform_ContentId_Clear(void* self);  // 14125b000
@@ -295,7 +295,7 @@ extern "C" void ForEachFlaggedTreeNode(void* visitor);  // 140586c40
 extern "C" unsigned char sub_1405895f0(void* self);
 extern "C" long long MissingContent_DownloadNext(void);  // 140598e00
 extern "C" void BSPlatform_NotifyCreationsAllDownloaded(void);  // 14059b480
-extern "C" int* GetInstalledContentVersion(void* a1, void* a2, void* a3);  // 140a68d70
+extern "C" int* GetInstalledContentVersion(void* a1, void* out, void* rec);  // 140a68d70
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* mm, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void MemoryManager_OneTimeInit(MemoryManager* mm, void* once);  // 140cde810
 extern "C" void BSTArrayBase_dtor_e0ca0(void*);  // 140ce0ca0
@@ -401,10 +401,10 @@ BSPlatform__BSUserContent* BSPlatform__BSUserContent::BSUserContent_14125cf90(ch
 // sub_14125d050  name: BSUserContentCollection::BSUserContentCollection  // src: GUESS (confidence: medium) (placement-new constructor sets vtable at DAT_1418f0928, calls base init and a second init with arg2;)
 // sub_14125d050: cloned from sub_141275120 (same instruction shape; address references re-pointed by shapeclone.py)
 // CMFCRibbonTabsGroup-family ctor: BSUserContentCollection::BSUserContentCollection(arg) -> this
-BSPlatform__BSUserContent* BSPlatform__BSUserContent::BSUserContentCollection_14125d050(long long arg2 /* src: GUESS (low) */) {
+BSPlatform__BSUserContent* BSPlatform__BSUserContent::BSUserContentCollection_14125d050(long long bundle /* src: GUESS (low) */) {
     SKD_FN(14125d050);
     __assume(this != nullptr);
-    new ((void*)this) UCObj_14125d050((void*)this, arg2);
+    new ((void*)this) UCObj_14125d050((void*)this, bundle);
     return this;
 }
 

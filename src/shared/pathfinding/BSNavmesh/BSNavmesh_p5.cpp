@@ -524,7 +524,7 @@ static_assert(sizeof(Struct_1411e5ef0_ctxB) == 0x10, "Struct_1411e5ef0_ctxB layo
 }
 extern "C" void sub_14124b080(void* self);
 extern "C" void sub_14124b240(void* self);
-extern "C" unsigned char BSNavmeshObstacleManager_ApplyObstacle(void* self, void* a1, void* a2, void* a3);  // 14124b440
+extern "C" unsigned char BSNavmeshObstacleManager_ApplyObstacle(void* self, void* navmesh, void* refSlot, void* context);  // 14124b440
 // 14124b440
 namespace {
 
@@ -638,7 +638,7 @@ struct Struct_1411df560_self {
 };
 static_assert(sizeof(Struct_1411df560_self) == 0x30, "Struct_1411df560_self layout");
 }
-extern "C" long long BSNavmeshTriangle_SetEdgeCover(void* p, unsigned short a3, unsigned short a4, unsigned char a5, unsigned char a6);  // 1411fe0d0
+extern "C" long long BSNavmeshTriangle_SetEdgeCover(void* p, unsigned short slot, unsigned short count, unsigned char flagA, unsigned char flagB);  // 1411fe0d0
 namespace {
 // Struct_BSNavmesh_triangles_data_el_2: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_BSNavmesh_triangles_data_el_2 {

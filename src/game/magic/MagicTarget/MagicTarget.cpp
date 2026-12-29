@@ -253,7 +253,7 @@ struct Table;
 }
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
 extern "C" Table* ScriptEventSourceHolder_ctor(Table* self);  // 1401acfc0
-extern "C" bool MagicTarget_CheckAddEffect(void* a1, void** a2);  // 1405d30d0
+extern "C" bool MagicTarget_CheckAddEffect(void* self, void** data);  // 1405d30d0
 extern "C" void BSTEventSource_Event_SendEvent_d4e30(void* self, void* rec);  // 1405d4e30
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
@@ -338,11 +338,11 @@ struct Obj_1405d2750;
 }
 extern "C" void* MagicItem_GetUsageMonitorEffect(char* self);  // 140151990
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
-extern "C" long long* ImageSpaceModifierInstanceForm_Trigger_a3940(TESImageSpaceModifier* param_1, float param_2, long long param_3);  // 1402a3940
+extern "C" long long* ImageSpaceModifierInstanceForm_Trigger_a3940(TESImageSpaceModifier* self, float param_2, long long param_3);  // 1402a3940
 extern "C" void BGSEntryPoint_HandleEntryPoint(int id_, Obj_1405d2750* obj, ...);  // 14038cff0
 extern "C" float ActiveEffect_GetMagnitude(char* self);  // 1405bb0a0
 extern "C" void MagicCaster_CastAddiction(void* a, void* unused, unsigned char f);  // 1405ca4c0
-extern "C" bool IsSpellTargetFunctor_Accept(void* self, void* a2);  // 1405d44d0
+extern "C" bool IsSpellTargetFunctor_Accept(void* self, void* activeEffect);  // 1405d44d0
 extern "C" char* MersenneTwister_ctor(char* a);  // 140ce4400
 extern "C" unsigned BSRandom_UnsignedInt(unsigned* rng, unsigned n);  // 140ce44e0
 extern "C" void dtor_14173f640();

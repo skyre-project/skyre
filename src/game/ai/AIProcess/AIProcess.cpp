@@ -418,7 +418,7 @@ extern "C" bool Pathing_ComputeLowPathDistance(void* a, void* b, void* c, float*
 extern "C" void Actor_PutItemInReference(TESObjectREFR* self, TESBoundObject* item, void* unused, char* src, int count, int filter);  // 14068a6c0
 extern "C" unsigned char Actor_SetPathfindingGoal_a57e0(Actor* self, void* a, TESObjectCELL* b, TESWorldSpace* c, float d, Opaque_1406a57e0_e* e);
 extern "C" bool Actor_IsPathingComplete(Actor* self);  // 1406a6940
-extern "C" char AIProcess_CheckIfHasObject_LowOrMiddleHigh(AIProcess* a1, Actor* a2, int a3);  // 140732930
+extern "C" char AIProcess_CheckIfHasObject_LowOrMiddleHigh(AIProcess* self, Actor* a2, int a3);  // 140732930
 extern "C" void BSPathingLocation_dtor_b6ab0(Struct_1411b6ab0* self);
 extern "C" void operator_delete_sized(void* p, size_t size) noexcept;  // 1415a743c
 namespace {
@@ -564,11 +564,11 @@ extern "C" void BSRecursiveLock_Lock(unsigned* lock, unsigned spins);  // 1401b4
 extern "C" TESForm* BGSDefaultObjectManager_func();  // 1401c8530
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
 extern "C" unsigned* TESObjectREFR_GetMarkerUser(TESObjectREFR* self, unsigned* out, unsigned a, unsigned char flag);  // 1402ff140
-extern "C" bool TESObjectREFR_SetMarkerUsed(TESObjectREFR* param_1, unsigned param_2, void** param_3, char param_4, char param_5);  // 1402ff270
-extern "C" bool TESObjectREFR_SetMarkerReserved(TESObjectREFR* self, unsigned int p2, long long p3, char p4, char p5);  // 1402ff520
+extern "C" bool TESObjectREFR_SetMarkerUsed(TESObjectREFR* self, unsigned param_2, void** expectedOwner, char create, char skipOwnerCheck);  // 1402ff270
+extern "C" bool TESObjectREFR_SetMarkerReserved(TESObjectREFR* self, unsigned int p2, long long targetRef, char allowCreate, char allowMismatch);  // 1402ff520
 extern "C" unsigned char TESObjectREFR_IsFurniture_ffa40(char* a);  // 1402ffa40
 extern "C" unsigned char TESObjectREFR_IsFurniture_ffa60(char* a);  // 1402ffa60
-extern "C" void Actor_StartFurnitureScaleAnim(void** self, float p2);  // 140679670
+extern "C" void Actor_StartFurnitureScaleAnim(void** self, float magnitude);  // 140679670
 extern "C" void sub_14068cb60(char* t, int a, void* b);
 extern "C" void Actor_SetChaseBip(long long self, char flag);  // 14068f290
 extern "C" void Actor_HideShield(char* self, unsigned char flag);  // 140691fe0
@@ -576,8 +576,8 @@ extern "C" unsigned long long sub_1406a0f50(char* self);
 extern "C" void Actor_ClearPath(char* self);  // 1406a61f0
 extern "C" bool AIProcess_TestByte136Flag8(char* a);  // 1406ea000
 extern "C" bool sub_1406f63a0(char* self);
-extern "C" void SitSleepIdleHandlerHelper_SetActorSitSleepState(AIProcess* self, char* a2, unsigned int a3, unsigned int* a4, unsigned int a5);  // 1407246a0
-extern "C" bool PlayFurnitureAnimation(char* self, char* a2, bool a3, void* a4, float a5, long long a6, long long a7);  // 1407366d0
+extern "C" void SitSleepIdleHandlerHelper_SetActorSitSleepState(AIProcess* self, char* actor, unsigned int newState, unsigned int* handle, unsigned int a5);  // 1407246a0
+extern "C" bool PlayFurnitureAnimation(char* self, char* actor, bool a3, void* position, float zOffset, long long a6, long long resultOut);  // 1407366d0
 extern "C" void BSReadWriteLock_LockForRead(unsigned* lock);  // 140ce3250
 extern "C" void BSReadWriteLock_UnlockForRead(void* p);  // 140ce3510
 extern "C" float DAT_141b5bdd0;
@@ -641,7 +641,7 @@ extern "C" void Actor_Stagger(long long*, float, char*);  // 14069fc00
 extern "C" long long* Actor_GetCharController(long long*);  // 140675310
 extern "C" void bhkCharacterController_SetVelocityModifier(long long*, void*, float);  // 141065f50
 extern "C" void AIProcess_ComputeLastTimeProcessed(long long);  // 1406e8370
-extern "C" bool bhkRagdollPenetrationUtil_Initialize(long long param_1, long long param_2, unsigned param_3);  // 14105e8f0
+extern "C" bool bhkRagdollPenetrationUtil_Initialize(long long self, long long apRoot, unsigned aiGroup);  // 14105e8f0
 extern "C" void Actor_SetHavokWeapon_c7cb0(long long*, unsigned);  // 1406c7cb0
 extern "C" void IAnimationGraphManagerHolder_HasRagdoll(long long*, char*);  // 1406b7c40
 extern "C" void bhkWorld_SetMotion(long long, int, int, int, int);  // 14104cb90
@@ -657,14 +657,14 @@ extern "C" long long* BGSArrestEvent_ctor(long long* out, TESObjectREFR* a, char
 extern "C" unsigned BGSStoryEventManager_AddEvent_Impl(BGSStoryEventManager* self, unsigned a, void* b);  // 1405339b0
 extern "C" TESObjectREFR* MenuTopicManager_GetActorIsInDialogue(MenuTopicManager* self);  // 1405f06c0
 extern "C" void MenuTopicManager_SpeakerShutMenu(MenuTopicManager* self, char* target, bool closeMenu);  // 1405f0ad0
-extern "C" unsigned char Actor_IsInDialoguewithPlayer(Actor* p1);  // 140672e00
+extern "C" unsigned char Actor_IsInDialoguewithPlayer(Actor* self);  // 140672e00
 extern "C" TESFaction* Actor_GetCrimeTrackingFaction(TESObjectREFR* self);  // 14067ea40
 extern "C" unsigned char Actor_IsAlarmed(char* a);  // 140681d60
 extern "C" unsigned char Actor_IsPlayerResistingArrest(TESObjectREFR* self);  // 140684450
 extern "C" void Actor_EndInterruptPackage(Actor* self, char quick);  // 140687080
 extern "C" unsigned char Actor_Request360LOS(Actor* self, Actor* a, unsigned b);  // 1406a2460
 extern "C" bool Actor_RequestRotate_a5bf0(Actor* self, float* v, float t);  // 1406a5bf0
-extern "C" void AIProcess_ProcessFollow(AIProcess* self, Actor* a2, void* a3, unsigned int a4, bool a5);  // 1406e9cd0
+extern "C" void AIProcess_ProcessFollow(AIProcess* self, Actor* actor, void* useFallback, unsigned int a4, bool preferRun);  // 1406e9cd0
 extern "C" unsigned int AIProcess_GetEndAlarmOnActor(char* a);  // 1406eb4e0
 extern "C" void AIProcess_SetEndAlarm(char* a, unsigned char b);  // 1406eb4f0
 extern "C" unsigned char AIProcess_QTalkingtoPC(char* a);  // 1406f5180
@@ -779,7 +779,7 @@ static_assert(sizeof(Struct_140701e60_boxShape) == 0x28, "Struct_140701e60_boxSh
 extern "C" long long AIProcess_SetRefreshFlareFlags(char* self);  // 140727200
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" bhkRefObject* bhkRefObject_ctor(void** self);  // 141082510
-extern "C" bhkCharacterController* AIProcess_GetCharController(AIProcess* a1);  // 140722110
+extern "C" bhkCharacterController* AIProcess_GetCharController(AIProcess* self);  // 140722110
 namespace {
 // hkpSimpleShapePhantom construction info (0x70 bytes, built on the stack)
 struct PhantomInfo {

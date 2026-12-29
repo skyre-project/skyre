@@ -48,7 +48,7 @@ struct Struct_140b1b4e0_pd8 {
 static_assert(sizeof(Struct_140b1b4e0_pd8) == 0x18, "Struct_140b1b4e0_pd8 layout");
 }
 
-extern "C" int hkbSymbolIdMap_translateId(void* a1, void* a2, int a3);  // 140af0420
+extern "C" int hkbSymbolIdMap_translateId(void* from, void* to, int id);  // 140af0420
 extern "C" float DAT_141b5be14;
 
 namespace {
@@ -74,7 +74,7 @@ extern "C" void sub_140b1b4e0(
     void*** a3,
     float time,
     int a5,
-    Opaque_140b1b4e0_a6* a6,
+    Opaque_140b1b4e0_a6* from /* src: GUESS (medium) */,
     int32_t* nextSampleIndex) {
     int32_t count = self->numSamples;
     if (!count) {
@@ -111,7 +111,7 @@ extern "C" void sub_140b1b4e0(
     Struct_140b1b4e0_p0* p0 = (Struct_140b1b4e0_p0*)(*a3);
     Struct_140b1b4e0_p58* p58 = (Struct_140b1b4e0_p58*)*(char**)&p0->unk58;
     void* map = *(void**)&p58->unkC8;
-    int32_t wordIdx = hkbSymbolIdMap_translateId(a6, map, self->variableIndex);
+    int32_t wordIdx = hkbSymbolIdMap_translateId(from, map, self->variableIndex);
     if (wordIdx != -1) {
         Struct_140b1b4e0_p0_2* p0_2 = (Struct_140b1b4e0_p0_2*)(*a3);
         Struct_140b1b4e0_p58_2* p58_2 = (Struct_140b1b4e0_p58_2*)*(char**)&p0_2->unk58;

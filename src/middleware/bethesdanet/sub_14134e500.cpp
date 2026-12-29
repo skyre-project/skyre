@@ -16,7 +16,7 @@ extern "C" const uint16_t DAT_141af2148[];
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
-extern "C" void* sub_14134e500(char* a1) {
+extern "C" void* sub_14134e500(char* self /* src: GUESS (medium) */) {
     struct Hdr {
         int64_t lo;
         int64_t hi;
@@ -35,7 +35,7 @@ extern "C" void* sub_14134e500(char* a1) {
     v5.v8 = 0;
     uint64_t n = wcslen16(wstr_XBNETAgent);
     FixedStringW_48_Append((int64_t*)&v5, wstr_XBNETAgent, n);
-    bnet_Request_AddHeader_49860(a1, &v5, v2);
+    bnet_Request_AddHeader_49860(self, &v5, v2);
     void* result = g_bnet_ModDetails_dtor_ptr;
     if (v5.lo) {
         if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr) {

@@ -82,7 +82,7 @@ struct RefRel {
     }
 };
 }
-extern "C" bool CombatNavmeshSearchT_TestSweptClearance(void* target, void* a2, float* pos, float radius);  // 140869a20
+extern "C" bool CombatNavmeshSearchT_TestSweptClearance(void* target, void* start, float* pos, float radius);  // 140869a20
 extern "C" float DAT_1417e2820;
 namespace {
 

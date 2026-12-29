@@ -15,7 +15,7 @@ struct Struct_141294cc0_a1 {
 static_assert(sizeof(Struct_141294cc0_a1) == 0x10, "Struct_141294cc0_a1 layout");
 }
 
-extern "C" unsigned long long* bnet_std_Functional_ctor_937e0(void* out, void* srcptr, void* a3, unsigned long long a4);  // 1412937e0
+extern "C" unsigned long long* bnet_std_Functional_ctor_937e0(void* out, void* srcptr, void* buffer, unsigned long long room);  // 1412937e0
 
 namespace {
 struct CbGuard {
@@ -27,10 +27,10 @@ struct CbGuard {
 };
 }
 
-extern "C" unsigned long long* sub_141294cc0(Struct_141294cc0_a1* self /* src: GUESS (medium) */, unsigned long long* out /* src: GUESS (medium) */, void* a3, unsigned long long a4) {
+extern "C" unsigned long long* sub_141294cc0(Struct_141294cc0_a1* self /* src: GUESS (medium) */, unsigned long long* out /* src: GUESS (medium) */, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     CbGuard g;
     unsigned long long src = self->unk08;
-    unsigned long long* v = bnet_std_Functional_ctor_937e0(&g, &src, a3, a4);
+    unsigned long long* v = bnet_std_Functional_ctor_937e0(&g, &src, buffer, room);
     out[0] = v[0];
     out[1] = v[1];
     v[0] = 0;

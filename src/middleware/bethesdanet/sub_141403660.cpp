@@ -9,28 +9,28 @@ extern "C" void std_Destroy_range_0xAB58(void* b, void* e, void* self);  // 1413
 extern "C" char* ReturnArgument_02c70(char* a);  // 141402c70
 extern "C" void sub_1414046f0(char* a, char* b);
 
-extern "C" __int64 sub_141403660(__int64* a1, __int64 a2) {
-    __int64 usedCount = (a1[1] - a1[0]) / 0xAB58;
+extern "C" __int64 sub_141403660(__int64* allocator /* src: GUESS (medium) */, __int64 a2) {
+    __int64 usedCount = (allocator[1] - allocator[0]) / 0xAB58;
     __int64 byteCount = 0xAB58 * a2;
     char* newBuffer = (char*)g_bnet_ModDetails_dtor_pItem(byteCount);  // allocation is outside the try (retail EH state)
     char* v11;
     try {
         v11 = newBuffer;
-        std_Uninitialized_move_f89a0((void*)a1[0], (void*)a1[1], newBuffer, a1);
+        std_Uninitialized_move_f89a0((void*)allocator[0], (void*)allocator[1], newBuffer, allocator);
     } catch (...) {
-        char* oldAllocator = ReturnArgument_02c70((char*)a1);
+        char* oldAllocator = ReturnArgument_02c70((char*)allocator);
         sub_1414046f0(oldAllocator, v11);
         throw;
     }
-    if (a1[0]) {
-        std_Destroy_range_0xAB58((void*)a1[0], (void*)a1[1], a1);
+    if (allocator[0]) {
+        std_Destroy_range_0xAB58((void*)allocator[0], (void*)allocator[1], allocator);
         if (g_bnet_ModDetails_dtor_pItem) {
             if (g_bnet_ModDetails_dtor_ptr)
-                g_bnet_ModDetails_dtor_ptr((void*)a1[0]);
+                g_bnet_ModDetails_dtor_ptr((void*)allocator[0]);
         }
     }
-    a1[0] = (__int64)newBuffer;
-    a1[1] = (__int64)(newBuffer + usedCount * 0xAB58);
-    a1[2] = byteCount + (__int64)newBuffer;
+    allocator[0] = (__int64)newBuffer;
+    allocator[1] = (__int64)(newBuffer + usedCount * 0xAB58);
+    allocator[2] = byteCount + (__int64)newBuffer;
     return byteCount + (__int64)newBuffer;
 }

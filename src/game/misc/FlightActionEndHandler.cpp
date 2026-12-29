@@ -5,7 +5,7 @@
 #include "global_names.h"  // global names
 struct Actor;
 extern "C" bool TaskQueueInterface_ShouldUseTaskQueue();  // 1406e49e0
-extern "C" void TaskQueueInterface_QueueTask_68780(void* a1, Actor* a2, char a3);  // 140668780
+extern "C" void TaskQueueInterface_QueueTask_68780(void* self, Actor* arg, char flag);  // 140668780
 extern "C" void* DAT_143242650;
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" char DAT_141937e30[];

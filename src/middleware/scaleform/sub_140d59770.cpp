@@ -49,7 +49,7 @@ struct Struct_140d59770_ctx {
 static_assert(sizeof(Struct_140d59770_ctx) == 0x60, "Struct_140d59770_ctx layout");
 }
 extern "C" void GASObject_ForEachChild_GC_GRefCountBaseGC_323_ScanInUseFunctor(long long p1, long long p2);  // 140d10210
-extern "C" void GASFunctionRefBase_ForEachChild_GC_15c20(long long p1, long long p2);  // 140d15c20
+extern "C" void GASFunctionRefBase_ForEachChild_GC_15c20(long long pair, long long ctx);  // 140d15c20
 
 extern "C" void sub_140d59770(void* object /* src: GUESS (low) */, long long prcc /* src: GUESS (medium) */) {
     Struct_140d59770* self = (Struct_140d59770*)object;

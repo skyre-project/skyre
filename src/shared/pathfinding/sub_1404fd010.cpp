@@ -358,7 +358,7 @@ extern "C" float DAT_14331c460;
 
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(unsigned* handle, char** out);  // 14017ed00
 extern "C" void PathBuilderFlight_CollectActionInfo(unsigned int a1, char** a2, ScrapArray* a3, void* a4);  // 140500240
-extern "C" void PathBuilderFlight_GetFlightPositions(char** a1, ScrapArray* a2, float a3, float* a4);  // 140500470
+extern "C" void PathBuilderFlight_GetFlightPositions(char** builder, ScrapArray* outPoints, float radius, float* rot);  // 140500470
 extern "C" bool PathBuilderFlight_ValidateVector(char** a1, float* a2, float* a3, float a4);  // 140501a40
 extern "C" void PathBuilderFlight_PadSolution(char** a1, char** a2, float a3);  // 140502030
 extern "C" void PathBuilderFlight_CalculateTangents(char** a1);  // 140502330
@@ -375,9 +375,9 @@ extern "C" void BSPathingLocation_dtor_b6ab0(Struct_1411b6ab0* self);
 extern "C" Rec* BSPathingLocation_assign(Rec* self, const Rec* src);  // 1411b6ae0
 extern "C" char* BSPathingLocation_GetCell(char* a);  // 1411b7070
 extern "C" float BSPathingGoal_GetZAngle(float* a, float* b);  // 1411cb160
-extern "C" void IMovementState_GetDirectionAngles(void** a1, float* a2);  // 1411d6040
-extern "C" Struct_1411b6600* BSVirtualPathingNode_ctor_03710(void* a1, Struct_1411b6ab0* a2);  // 141203710
-extern "C" Struct_1411b6600* BSPathBuilder_ctor_03cd0(void* a1, Struct_1411b6ab0* a2, unsigned int* a3);  // 141203cd0
+extern "C" void IMovementState_GetDirectionAngles(void** self, float* outAngles);  // 1411d6040
+extern "C" Struct_1411b6600* BSVirtualPathingNode_ctor_03710(void* self, Struct_1411b6ab0* a2);  // 141203710
+extern "C" Struct_1411b6600* BSPathBuilder_ctor_03cd0(void* self, Struct_1411b6ab0* arLocation, unsigned int* arTangent);  // 141203cd0
 extern "C" void BSPathingNode_dtor(char* self);  // 141203e30
 extern "C" __m128 sincosf_a8050(float x);  // 1415a8050
 

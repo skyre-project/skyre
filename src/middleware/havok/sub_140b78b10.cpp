@@ -15,21 +15,21 @@ struct Struct_140b78b10_a3 {
 static_assert(sizeof(Struct_140b78b10_a3) == 0x28, "Struct_140b78b10_a3 layout");
 }
 
-extern "C" void hkVector4_setTransformedPos_a71c0(void* a1, const __m128* a2, const __m128* a3);  // 140aa71c0
-extern "C" void hkMatrix3_setMul(void* a1, const __m128* a2, const __m128* a3);  // 140aaae50
-extern "C" float* hkpGenericConstraintData_constrainAllLinearW(__int64 a1, __int64 a2, __int64 a3, __int64 a4, __int64 a5, __int64 a6, float** a7);  // 140b789d0
-extern "C" long long hkpGenericConstraintData_setLinearFrictionW(void* a1, int** a2, int** a3, void* a4, __m128* a5, char* a6, void* a7);  // 140b78a80
-extern "C" float sub_140b797b0(__int64 a1, void* a2);
-extern "C" void BuildGenericAngularMotor(__int64 a1, char** a2, float** a3, Struct_140b78b10* a4, char* a5, char* a6, __int64* a7);  // 140b79840
-extern "C" void hk1dAngularLimitBuildJacobian(void* a1, void* a2, void* a3);  // 140c22910
-extern "C" float* buildLinearJacobian_23430(__m128* a1, __int64 a2, float** a3);  // 140c23430
-extern "C" void hk1dAngularBilateralConstraintBuildJacobian(void* a1, void* a2, void* a3);  // 140c23a40
+extern "C" void hkVector4_setTransformedPos_a71c0(void* dst, const __m128* mat, const __m128* vec);  // 140aa71c0
+extern "C" void hkMatrix3_setMul(void* dst, const __m128* a2, const __m128* a3);  // 140aaae50
+extern "C" float* hkpGenericConstraintData_constrainAllLinearW(__int64 self, __int64 currentCommand, __int64 currentData, __int64 scheme, __int64 vars, __int64 constraintQueryIn, float** out);  // 140b789d0
+extern "C" long long hkpGenericConstraintData_setLinearFrictionW(void* self, int** currentCommand, int** currentData, void* scheme, __m128* vars, char* constraintQueryIn, void* out);  // 140b78a80
+extern "C" float sub_140b797b0(__int64 axis, void* frames);
+extern "C" void BuildGenericAngularMotor(__int64 a1, char** command, float** data, Struct_140b78b10* scheme, char* state, char* in, __int64* jacobianEnd);  // 140b79840
+extern "C" void hk1dAngularLimitBuildJacobian(void* constraint, void* input, void* next);  // 140c22910
+extern "C" float* buildLinearJacobian_23430(__m128* constraint, __int64 input, float** next);  // 140c23430
+extern "C" void hk1dAngularBilateralConstraintBuildJacobian(void* constraint, void* input, void* next);  // 140c23a40
 extern "C" void hkBilateralConstraintBuildJacobian(void* a1, void* a2, void* a3);  // 140c23b50
 extern "C" void sub_140c23d10(void* a1, void* a2, void* a3);
 extern "C" void hkpConstraintAngle_CalcConeOrTwistAngle(void* a1, void* a2, void* a3, void* a4, void* a5, void* a6);  // 140c25ab0
-extern "C" void hkpConstraintMotor_calcMotorData(__int64 a1, void* a2, void* a3);  // 140c25bc0
-extern "C" void sub_140c25d90(void* a1, void* a2, void* a3, __int64 a4, void* a5);
-extern "C" void hk1dLinearVelocityMotorCommitJacobian(void* a1, void* a2, __int64 a3, void* a4);  // 140c25ec0
+extern "C" void hkpConstraintMotor_calcMotorData(__int64 motor, void* in, void* out);  // 140c25bc0
+extern "C" void sub_140c25d90(void* axis, void* pivot, void* in, __int64 element, void* motorInput);
+extern "C" void hk1dLinearVelocityMotorCommitJacobian(void* a1, void* a2, __int64 out, void* a4);  // 140c25ec0
 
 extern "C" const float DAT_1417ed6a0;
 extern "C" const float DAT_141814590;
@@ -95,10 +95,10 @@ static_assert(offsetof(Frame, pv) == 0x70 && offsetof(Frame, matA) == 0xc0 && of
               "frame");
 }  // namespace
 
-extern "C" __int64 sub_140b78b10(__int64 a1, Struct_140b78b10* a2, Struct_140b78b10_a3* a3, __int64* a4) {
-    __m128* v4 = (__m128*)a2->unk10;
-    uint64_t* v6 = (uint64_t*)a2->unk30;
-    int* v8 = (int*)a2->unk20;
+extern "C" __int64 sub_140b78b10(__int64 a1, Struct_140b78b10* scheme /* src: GUESS (medium) */, Struct_140b78b10_a3* a3, __int64* next /* src: GUESS (medium) */) {
+    __m128* v4 = (__m128*)scheme->unk10;
+    uint64_t* v6 = (uint64_t*)scheme->unk30;
+    int* v8 = (int*)scheme->unk20;
     int* v101;
     __m128* v66 = v4;
     int v84 = 0;
@@ -193,13 +193,13 @@ extern "C" __int64 sub_140b78b10(__int64 a1, Struct_140b78b10* a2, Struct_140b78
             b50.v[0] = pv.p0;
             b50.v[2] = pv.d[idx];
             b50.v[1] = pv.p1;
-            buildLinearJacobian_23430(b50.v, (__int64)&ctx, (float**)a4);
+            buildLinearJacobian_23430(b50.v, (__int64)&ctx, (float**)next);
             ++v84;
             v8 += 2;
             break;
         }
         case 7:
-            hkpGenericConstraintData_constrainAllLinearW(a1, (__int64)&v101, (__int64)&v66, (__int64)a2, (__int64)&pv.p0, (__int64)&ctx, (float**)a4);
+            hkpGenericConstraintData_constrainAllLinearW(a1, (__int64)&v101, (__int64)&v66, (__int64)scheme, (__int64)&pv.p0, (__int64)&ctx, (float**)next);
             ++v8;
             break;
         case 8: {
@@ -236,11 +236,11 @@ extern "C" __int64 sub_140b78b10(__int64 a1, Struct_140b78b10* a2, Struct_140b78
             b50.v[1] = matA.r[kAxisModulo3[idx + 1]];
             b50.v[0] = matA.r[kAxisModulo3[idx + 2]];
             b50.v[2] = matB.r[idx];
-            hk1dAngularBilateralConstraintBuildJacobian(&b50, &ctx, a4);
+            hk1dAngularBilateralConstraintBuildJacobian(&b50, &ctx, next);
             __m128 tmp0 = b50.v[0];
             b50.v[0] = _mm_xor_ps(b50.v[1], kMask_AllS);
             b50.v[1] = tmp0;
-            hk1dAngularBilateralConstraintBuildJacobian(&b50, &ctx, a4);
+            hk1dAngularBilateralConstraintBuildJacobian(&b50, &ctx, next);
             v84 += 2;
             ++v8;
             break;
@@ -249,22 +249,22 @@ extern "C" __int64 sub_140b78b10(__int64 a1, Struct_140b78b10* a2, Struct_140b78
             b70.v[0] = matA.r[0];
             b70.v[1] = matA.r[2];
             b70.v[2] = matB.r[1];
-            hk1dAngularBilateralConstraintBuildJacobian(&b70, &ctx, a4);
+            hk1dAngularBilateralConstraintBuildJacobian(&b70, &ctx, next);
             b50.v[0] = matA.r[1];
             b50.v[1] = b70.v[0];
             b50.v[2] = matB.r[2];
-            hk1dAngularBilateralConstraintBuildJacobian(&b50, &ctx, a4);
+            hk1dAngularBilateralConstraintBuildJacobian(&b50, &ctx, next);
             __m128 tmp = b50.v[0];
             b50.v[2] = matB.r[0];
             b50.v[0] = b70.v[1];
             b50.v[1] = tmp;
-            hk1dAngularBilateralConstraintBuildJacobian(&b50, &ctx, a4);
+            hk1dAngularBilateralConstraintBuildJacobian(&b50, &ctx, next);
             v84 += 3;
             ++v8;
             break;
         }
         case 14:
-            BuildGenericAngularMotor(a1, (char**)&v101, (float**)&v66, a2, (char*)&pv.p0, (char*)&ctx, a4);
+            BuildGenericAngularMotor(a1, (char**)&v101, (float**)&v66, scheme, (char*)&pv.p0, (char*)&ctx, next);
             v8 = v101 + 1;
             v4 = v66;
             break;
@@ -274,7 +274,7 @@ extern "C" __int64 sub_140b78b10(__int64 a1, Struct_140b78b10* a2, Struct_140b78
             uint64_t tbl = ctx.m[7].m128_u64[1];
             ++v4;
             v66 = v4;
-            __int64 obj = ((__int64*)a2->unk40)[idx];
+            __int64 obj = ((__int64*)scheme->unk40)[idx];
             __m128 dvec = pv.d[*v8];
             __m128 prod = _mm_mul_ps(_mm_sub_ps(pv.p0, pv.p1), dvec);
             v99 = dvec;
@@ -282,7 +282,7 @@ extern "C" __int64 sub_140b78b10(__int64 a1, Struct_140b78b10* a2, Struct_140b78
                         (_mm_shuffle_ps(prod, prod, 0x55).m128_f32[0] + prod.m128_f32[0]);
             *(float*)&v101 = dot;
             if (obj) {
-                __int64 a4_val = *a4;
+                __int64 a4_val = *next;
                 sarg.u64 = 0;
                 sub_140c25d90(&v99, &pv.p1, &ctx, a4_val, &sarg);
                 uint64_t entry = ((uint64_t*)tbl)[v84];
@@ -291,7 +291,7 @@ extern "C" __int64 sub_140b78b10(__int64 a1, Struct_140b78b10* a2, Struct_140b78
                 sarg.u64 = entry;
                 sarg.i0 = 0;
                 hkpConstraintMotor_calcMotorData(obj, &sarg, &b70);
-                hk1dLinearVelocityMotorCommitJacobian(&b70, &ctx, a4_val, a4);
+                hk1dLinearVelocityMotorCommitJacobian(&b70, &ctx, a4_val, next);
             }
             ++v84;
             ++v8;
@@ -307,7 +307,7 @@ extern "C" __int64 sub_140b78b10(__int64 a1, Struct_140b78b10* a2, Struct_140b78
             v66 = v4;
             b50.i0 = cur_v4->m128_i32[0];
             b50.i1 = cur_v4->m128_i32[1];
-            hkBilateralConstraintBuildJacobian(&b50, &ctx, a4);
+            hkBilateralConstraintBuildJacobian(&b50, &ctx, next);
             ++v84;
             ++v8;
             break;
@@ -338,7 +338,7 @@ extern "C" __int64 sub_140b78b10(__int64 a1, Struct_140b78b10* a2, Struct_140b78
                 }
             }
             cur_v4->m128_f32[2] = angle;
-            hk1dAngularLimitBuildJacobian(&b70, &ctx, a4);
+            hk1dAngularLimitBuildJacobian(&b70, &ctx, next);
             ++v84;
             ++v8;
             break;
@@ -380,7 +380,7 @@ extern "C" __int64 sub_140b78b10(__int64 a1, Struct_140b78b10* a2, Struct_140b78
             v66 = v4;
             b50.v[1].m128_f32[0] = cur_v4->m128_f32[0];
             b50.v[1].m128_f32[1] = cur_v4->m128_f32[1];
-            hk1dAngularLimitBuildJacobian(&b50, &ctx, a4);
+            hk1dAngularLimitBuildJacobian(&b50, &ctx, next);
             ++v84;
             ++v8;
             break;
@@ -395,7 +395,7 @@ extern "C" __int64 sub_140b78b10(__int64 a1, Struct_140b78b10* a2, Struct_140b78
             v66 = v4;
             b50.v[1].m128_f32[0] = cur_v4->m128_f32[0];
             b50.v[1].m128_f32[1] = cur_v4->m128_f32[1];
-            hk1dAngularLimitBuildJacobian(&b50, &ctx, a4);
+            hk1dAngularLimitBuildJacobian(&b50, &ctx, next);
             ++v84;
             ++v8;
             break;
@@ -409,13 +409,13 @@ extern "C" __int64 sub_140b78b10(__int64 a1, Struct_140b78b10* a2, Struct_140b78
             b70.v[1].m128_f32[0] = cur_v4->m128_f32[0];
             b70.v[1].m128_i32[1] = 1;
             b70.v[0].m128_u64[1] = ctx.m[7].m128_u64[1] + 8LL * v84;
-            sub_140c23d10(&b70, &ctx, a4);
+            sub_140c23d10(&b70, &ctx, next);
             ++v84;
             ++v8;
             break;
         }
         case 21:
-            hkpGenericConstraintData_setLinearFrictionW((void*)a1, &v101, (int**)&v66, a2, &pv.p0, (char*)&ctx, a4);
+            hkpGenericConstraintData_setLinearFrictionW((void*)a1, &v101, (int**)&v66, scheme, &pv.p0, (char*)&ctx, next);
             v8 = v101 + 1;
             v4 = v66;
             break;

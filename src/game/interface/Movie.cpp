@@ -47,7 +47,7 @@ extern "C" float MoviePlayer_CalculateScale(void*, unsigned int, unsigned int, u
 extern "C" float sub_1411b4330(void*, float, unsigned int, unsigned char);
 extern "C" float sub_1411b4390(void*, float, unsigned int, unsigned char);
 extern "C" char* Open_RAD_3D_image_pow2(unsigned int, unsigned int, int, unsigned int, float, float, float);  // 1411b2990
-extern "C" __int64 Movie_OpenBink(Struct_1411b1dc0* a1, const char* a2, char a3, char a4, char a5);
+extern "C" __int64 Movie_OpenBink(Struct_1411b1dc0* self, const char* filename, char suppressError, char useStat, char forceBuffer);
 namespace {
 // Struct_1411b2050_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411b2050_unk00 {
@@ -77,14 +77,14 @@ extern "C" char DAT_143335600[];
 extern "C" char DAT_1433363a0[];
 extern "C" char DAT_143336401[];
 extern "C" char DAT_1420d6868[];
-extern "C" bool BSGraphics_MapBuffer(void* a1, void* a2, unsigned int a3, void* a4);  // 14100e410
+extern "C" bool BSGraphics_MapBuffer(void* a1, void* resource, unsigned int mapType, void* mappedResource);  // 14100e410
 extern "C" void sub_14100e460(void* a, void* b);
 extern "C" void BSGraphics_State_SetCameraViewport(void* a, const void* b);  // 14101cd00
 extern "C" void BSGraphics_Renderer_SetRenderTarget(void* unused, unsigned int slot, int v, int mode, char flush);  // 1410155b0
 extern "C" int GetDepthStencilTarget_MAIN();  // 141015790
 extern "C" void BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(void* unused, unsigned slot, int v, int mode, char flush);  // 141015670
 extern "C" void BSGraphics_Renderer_ApplyState(void* self, char flag);  // 14100a050
-extern "C" long long BSGraphics_Renderer_Begin(void* a1, unsigned int a2);  // 141009d30
+extern "C" long long BSGraphics_Renderer_Begin(void* self, unsigned int slot);  // 141009d30
 extern "C" long long BSGraphics_Renderer_End();  // 141009f70
 extern "C" void sub_1411b3400(void* a);
 namespace {
@@ -124,8 +124,8 @@ struct Struct_1411b1be0_self {
 };
 static_assert(sizeof(Struct_1411b1be0_self) == 0x2C, "Struct_1411b1be0_self layout");
 }
-extern "C" bool Movie_Update(MoviePlaybackEntry* a1, long long a2, char a3, char a4);  // 1411b2050
-extern "C" void MoviePlaybackEntry_Shutdown(MoviePlaybackEntry* a1);  // 1411b22e0
+extern "C" bool Movie_Update(MoviePlaybackEntry* self, long long a2, char forceContinue, char skipBlit);  // 1411b2050
+extern "C" void MoviePlaybackEntry_Shutdown(MoviePlaybackEntry* self);  // 1411b22e0
 
 // sub_1411b1dc0  name: Movie::OpenBink  // src: LE_MAP (?OpenBink@Movie@@QAE_NPBD_N11@Z, matched by unique string "MOVIE: Could not open %s for playback.")
 // Opens a Bink video at a path built from the "video" prefix + a2; optional stat-based buffer flag, thread-affine semaphore handoff.

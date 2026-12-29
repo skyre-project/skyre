@@ -21,10 +21,10 @@ struct Tmp {
 };
 }
 
-extern "C" void* sub_141469940(Struct_141469940_self* self, unsigned long long* out, void* a3, unsigned long long a4) {
+extern "C" void* sub_141469940(Struct_141469940_self* self, unsigned long long* out, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     try {
         Tmp t;
-        unsigned long long* v = (unsigned long long*)bnet_std_Functional_ctor_5d200(&t, &self->unk08, a3, a4);
+        unsigned long long* v = (unsigned long long*)bnet_std_Functional_ctor_5d200(&t, &self->unk08, buffer, room);
         out[0] = v[0];
         out[1] = v[1];
         v[0] = 0;

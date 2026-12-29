@@ -19,7 +19,7 @@ static_assert(sizeof(Struct_140e6b3d0_img) == 0x38, "Struct_140e6b3d0_img layout
 }
 
 extern "C" GMemoryHeap* DAT_143275ae0;
-extern "C" char* GImage_CreateImage(unsigned fmt, unsigned width, unsigned height, void* a4);  // 140e6a2d0
+extern "C" char* GImage_CreateImage(unsigned fmt, unsigned width, unsigned height, void* alloc);  // 140e6a2d0
 extern "C" void GArrayData_Resize_6baa0(void* arr, unsigned long long count);  // 140e6baa0
 extern "C" bool ConvertImageScanlines(unsigned char* src, unsigned srcBpp, unsigned srcFmt, unsigned srcPitch,
                                       unsigned char* dst, unsigned dstBpp, unsigned dstFmt, unsigned dstPitch, void* palette);
@@ -51,7 +51,7 @@ __forceinline unsigned short ReadU16(void* f) {
 }
 }
 
-extern "C" char* sub_140e6b3d0(void* file, unsigned fmt, void* a3) {
+extern "C" char* sub_140e6b3d0(void* file, unsigned fmt, void* alloc /* src: GUESS (medium) */) {
     unsigned char rowBuf[0x4000];  // rbp+0x3b0
     TgaPalette pal;
 
@@ -140,7 +140,7 @@ extern "C" char* sub_140e6b3d0(void* file, unsigned fmt, void* a3) {
         }
     }
 
-    Struct_140e6b3d0_img* img = (Struct_140e6b3d0_img*)GImage_CreateImage(fmt, width, height, a3);
+    Struct_140e6b3d0_img* img = (Struct_140e6b3d0_img*)GImage_CreateImage(fmt, width, height, alloc);
     if (!img)
         return 0;
 

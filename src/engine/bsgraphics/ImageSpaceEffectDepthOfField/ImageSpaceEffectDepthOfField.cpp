@@ -131,7 +131,7 @@ extern "C" long long crt_NiMalloc(long long id);  // 140eac790
 extern "C" void crt_NiFree(void* p);  // 140eaca30
 extern "C" void EHVectorConstructorIterator(void* base, unsigned long long, unsigned long long, void* ctor, void* dtor);  // 1415a7fc4
 extern "C" void ImageSpaceTexture_ctor();  // 14043df10
-extern "C" __int64 ReleaseRefCountedSlot_54ed0(volatile long** a1);  // 141554ed0
+extern "C" __int64 ReleaseRefCountedSlot_54ed0(volatile long** refSlot);  // 141554ed0
 extern "C" char vtbl_141b47fb0[];
 extern "C" char vtbl_141b48018[];
 extern "C" unsigned DAT_1434364cc;
@@ -182,10 +182,10 @@ __forceinline void SetBool(ArrayHdr* a /* src: GUESS (high) */, unsigned short i
 extern "C" void BSGraphics_Renderer_ApplyState(long long self, char flag);  // 14100a050
 extern "C" void BSGraphics_Renderer_SetClearColor(char* self, float r, float g, float b, float a);  // 14100a3f0
 extern "C" float BSGraphics_Renderer_RestorePreviousClearColor(char* a);  // 14100a460
-extern "C" unsigned BSGraphics_State_FlushDeferredState(char a1);  // 141010de0
+extern "C" unsigned BSGraphics_State_FlushDeferredState(char keepOnly400);  // 141010de0
 extern "C" void BSGraphics_Renderer_SetRenderTarget(void* unused, unsigned slot, int v, int mode, char flush);  // 1410155b0
-extern "C" unsigned* BSGraphics_RenderTargetManager_SetCurrentRenderTarget(void* a1, int a2, int a3, char a4);  // 141015730
-extern "C" int sub_1415404b0(void* a1, int a2, int a3, int a4, bool a5);
+extern "C" unsigned* BSGraphics_RenderTargetManager_SetCurrentRenderTarget(void* self, int a2, int a3, char flush);  // 141015730
+extern "C" int sub_1415404b0(void* self, int a2, int a3, int a4, bool a5);
 extern "C" unsigned int sub_1415550b0(char* a);
 extern "C" char DAT_1420d8ce0;
 extern "C" char DAT_1420d8f08;
@@ -222,8 +222,8 @@ __forceinline long long Entry(Struct_1415504c0_Entry_a2* a2, unsigned index) {
     return tbl[index];
 }
 }
-extern "C" void ImageSpaceEffectDepthOfField_SetShaderParams(ImageSpaceEffect* a1);  // 141551b90
-extern "C" void ImageSpaceTexture_GetDimensions(void* a1, int* a2, int* a3);  // 141555030
+extern "C" void ImageSpaceEffectDepthOfField_SetShaderParams(ImageSpaceEffect* self);  // 141551b90
+extern "C" void ImageSpaceTexture_GetDimensions(void* self, int* outFirst, int* outSecond);  // 141555030
 extern "C" float DAT_141829400;
 extern "C" float DAT_141b48068;
 extern "C" float DAT_141b5be28;

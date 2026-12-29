@@ -113,9 +113,9 @@ struct KeyValue {
 static_assert(offsetof(KeyValue, v) == 0x10, "pair layout");
 }
 
-extern "C" Value* sub_140a7d610(Value** a1, unsigned a2) {
+extern "C" Value* sub_140a7d610(Value** dst /* src: GUESS (medium) */, unsigned idx /* src: GUESS (low) */) {
     Struct_140a7d610_outNode* outNode = 0;
-    unsigned char type = *((unsigned char*)((Struct_140a7d610_a1*)a1)->unk08);
+    unsigned char type = *((unsigned char*)((Struct_140a7d610_a1*)dst)->unk08);
     if (type == 0) {
         Value tmp;
         tmp.bits = 6;
@@ -132,7 +132,7 @@ extern "C" Value* sub_140a7d610(Value** a1, unsigned a2) {
             head = map;
         }
         tmp.value = head;
-        Json_Value_assign(a1, &tmp);
+        Json_Value_assign(dst, &tmp);
     } else if (type != 6) {
         std::ostringstream oss;
         std_write_82b80((long long*)&oss, "in Json::Value::operator[](ArrayIndex): requires arrayValue");
@@ -142,8 +142,8 @@ extern "C" Value* sub_140a7d610(Value** a1, unsigned a2) {
 
     CZString key;
     key.cstr = 0;
-    key.index = a2;
-    char** map = (char**)*a1;
+    key.index = idx;
+    char** map = (char**)*dst;
     Struct_140a7d610_head* head = (Struct_140a7d610_head*)*map;
     Struct_140a7d610_best* best = (Struct_140a7d610_best*)head;
     Struct_140a7d610_node* node = (Struct_140a7d610_node*)head->unk08;
@@ -151,10 +151,10 @@ extern "C" Value* sub_140a7d610(Value** a1, unsigned a2) {
         void* cstr = node->unk20;
         bool less;
         if (!cstr) {
-            less = node->unk28 < a2;
+            less = node->unk28 < idx;
         } else {
             unsigned thisLen = node->unk28 >> 2;
-            unsigned otherLen = a2 >> 2;
+            unsigned otherLen = idx >> 2;
             unsigned n = otherLen;
             if (otherLen >= thisLen)
                 n = thisLen;
@@ -178,11 +178,11 @@ extern "C" Value* sub_140a7d610(Value** a1, unsigned a2) {
         bool hit;
         if (cstr) {
             unsigned len = best->unk28 >> 2;
-            if (len != (a2 >> 2))
+            if (len != (idx >> 2))
                 goto insert;
             hit = crt_memcmp(cstr, 0, len) == 0;
         } else {
-            hit = best->unk28 == a2;
+            hit = best->unk28 == idx;
         }
         if (hit)
             return (Value*)&best->unk30;
@@ -192,7 +192,7 @@ insert: {
     KeyValue kv;
     Json_Value_CZString_ctor(&kv.key, &key);
     Json_Value_ctor_7bad0(&kv.v, nullValue);
-    char** m = (char**)*a1;
+    char** m = (char**)*dst;
     char* n = std_Tree_Buynode(m, &kv);
     std_Tree_Insert_hint_7a180(m, (void**)&outNode, best, n + 0x20, n);
     return (Value*)&outNode->unk30;

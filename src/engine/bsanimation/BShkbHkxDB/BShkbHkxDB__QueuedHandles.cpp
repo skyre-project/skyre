@@ -45,7 +45,7 @@ static_assert(sizeof(Struct_140bc5800_resolved) == 0x10, "Struct_140bc5800_resol
 
 // Opaque_140bc5800_req: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140bc5800_req;
-extern "C" BSQueuedResourceCollectionBase* BSQueuedResourceCollectionBase_ctor_c8380(void* self, unsigned char a2, QueuedFile* a3);  // 140fc8380
+extern "C" BSQueuedResourceCollectionBase* BSQueuedResourceCollectionBase_ctor_c8380(void* self, unsigned char prio, QueuedFile* arg);  // 140fc8380
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" char DAT_141a060a8[];
 extern "C" char DAT_141a06148[];
@@ -59,7 +59,7 @@ extern "C" char* DAT_1420c5a40;
 extern "C" void (*DAT_142079500)();
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" bool BSResource_EntryCache_FindOrCreateEntry(void* self, void* id, void* out, bool create);  // 140bc80a0
-extern "C" void BSResource_EntryQueue_Push_c8620(void* base, void* p2, unsigned int p3);  // 140bc8620
+extern "C" void BSResource_EntryQueue_Push_c8620(void* base, void* node, unsigned int selector);  // 140bc8620
 extern "C" unsigned int BSResource_EntryDB_BShkbHkxDB_DBTraits_RequestEntry(void* mgr, const char* name, void* req, void* last, int prio, const void* data);  // 140bc8d50
 extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb0f90
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
@@ -87,7 +87,7 @@ namespace {
 extern "C" volatile long DAT_14331f578;
 extern "C" volatile long DAT_14331f57c;
 struct BShkbHkxDB__QueuedHandles;
-extern "C" long long BShkbHkxDB_QueuedHandles_dtor(BShkbHkxDB__QueuedHandles* a1, char a2);  // 140bc6f40
+extern "C" long long BShkbHkxDB_QueuedHandles_dtor(BShkbHkxDB__QueuedHandles* self, char flags);  // 140bc6f40
 
 // sub_140bc5560  name: BShkbHkxDB::QueuedHandles::QueuedHandles  // src: FO4_PDB (order: between 140bc4f00 and 140bc5a40; position, no other candidate close, 2 direct neighbours paired; FO4 size 116, here 120)
 // sub_140bc5560: BShkbHkxDB::QueuedHandles ctor (BSQueuedResourceCollection base, sub-object at +0x80)

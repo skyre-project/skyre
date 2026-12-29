@@ -72,36 +72,36 @@ static_assert(sizeof(Struct_1413fe9a0_a2) == 0x5750, "Struct_1413fe9a0_a2 layout
 
 typedef void* FnPtr;
 
-extern "C" char bnet_Json_ReadString_Required(const char** a1, const char* a2, void* a3, char a4, char a5);  // 1413ee540
+extern "C" char bnet_Json_ReadString_Required(const char** a1, const char* a2, void* a3, char optional, char nullable);  // 1413ee540
 extern "C" int bnet_JsonNode_ReadStringView(void* a, const char* b, unsigned long long* out);  // 1413e71d0
-extern "C" long long UnescapeJsonText_efa30(char** a1, long long a2);  // 1413efa30
+extern "C" long long UnescapeJsonText_efa30(char** json, long long out);  // 1413efa30
 extern "C" int bnet_ParseLanguage(const char* s);  // 141301ba0
-extern "C" char ReadJsonList_e9750(const char** a1, const char* a2, FnPtr fn, void* a4, char a5, char a6);  // 1413e9750
+extern "C" char ReadJsonList_e9750(const char** context, const char* name, FnPtr fn, void* out, char optional, char nullable);  // 1413e9750
 extern "C" char bnet_Json_ReadString(const char** a1, const char* a2, void* a3, char a4, char a5);  // 1413ede40
-extern "C" char ReadJsonString_eeae0(const char** a1, const char* a2, void* a3, char a4, char a5);  // 1413eeae0
-extern "C" char ReadJsonString_edc60(const char** a1, const char* a2, void* a3, char a4, char a5);  // 1413edc60
-extern "C" int bnet_JsonNode_ReadFixedString(void* a1, const char* a2, void* a3);  // 1413e7030
-extern "C" char* FixedString_assign_fbe90(char* a1, const char* a2);  // 1413fbe90
-extern "C" char ReadJsonString_ee900(const char** a1, const char* a2, void* a3, char a4, char a5);  // 1413ee900
-extern "C" char FindJsonMember_488d0(const char** a1, const char* a2, void* a3, char a4);  // 1414488d0
-extern "C" void UnescapeJsonText_bf730(void* a1, void* a2);  // 1413bf730
-extern "C" long long* std_optional_assign_e7bc0(char* a1, void* a2);  // 1413e7bc0
-extern "C" long long std_vector_dtor_6dbf0(void* a1);  // 14126dbf0
-extern "C" char ReadJsonTime(const char** a1, const char* a2, void* a3, char a4, char a5);  // 141447fc0
-extern "C" char ReadJsonBool(const char** a1, const char* a2, void* a3, char a4, char a5);  // 141447b10
-extern "C" char ReadJsonList_e9450(const char** a1, const char* a2, FnPtr fn, void* a4, char a5, char a6);  // 1413e9450
-extern "C" char bnet_Json_ReadArray_e82a0(const char** a1, const char* a2, FnPtr fn, void* a4, char a5, char a6);  // 1413e82a0
-extern "C" char bnet_Json_ReadArray_e8590(const char** a1, const char* a2, FnPtr fn, void* a4, char a5, char a6);  // 1413e8590
-extern "C" char bnet_Json_ReadArray_e7cb0(const char** a1, const char* a2, FnPtr fn, void* a4, char a5, char a6);  // 1413e7cb0
-extern "C" char ReadJsonObject_ec770(const char** a1, const char* a2, FnPtr fn, void* a4, char a5, char a6);  // 1413ec770
-extern "C" char bnet_Json_ConvertEnum(const char** a1, const char* a2, FnPtr fn, void* a4, char a5);  // 1413ed0b0
-extern "C" char ReadJsonEnum_ed4a0(const char** a1, const char* a2, FnPtr fn, void* a4, char a5);  // 1413ed4a0
-extern "C" bool ReadJsonString_ef3c0(const char** a1, const char* a2, void* a3, bool a4, bool a5);  // 1413ef3c0
-extern "C" char bnet_Json_ReadArray_e8880(const char** a1, const char* a2, FnPtr fn, void* a4, char a5, char a6);  // 1413e8880
+extern "C" char ReadJsonString_eeae0(const char** context, const char* name, void* out, char optional, char nullable);  // 1413eeae0
+extern "C" char ReadJsonString_edc60(const char** context, const char* name, void* out, char optional, char nullable);  // 1413edc60
+extern "C" int bnet_JsonNode_ReadFixedString(void* a1, const char* str, void* a3);  // 1413e7030
+extern "C" char* FixedString_assign_fbe90(char* self, const char* text);  // 1413fbe90
+extern "C" char ReadJsonString_ee900(const char** context, const char* name, void* out, char optional, char nullable);  // 1413ee900
+extern "C" char FindJsonMember_488d0(const char** context, const char* member, void* out, char optional);  // 1414488d0
+extern "C" void UnescapeJsonText_bf730(void* json, void* out);  // 1413bf730
+extern "C" long long* std_optional_assign_e7bc0(char* self, void* other);  // 1413e7bc0
+extern "C" long long std_vector_dtor_6dbf0(void* self);  // 14126dbf0
+extern "C" char ReadJsonTime(const char** context, const char* name, void* out, char optional, char nullable);  // 141447fc0
+extern "C" char ReadJsonBool(const char** context, const char* name, void* out, char optional, char nullable);  // 141447b10
+extern "C" char ReadJsonList_e9450(const char** context, const char* name, FnPtr fn, void* out, char optional, char nullable);  // 1413e9450
+extern "C" char bnet_Json_ReadArray_e82a0(const char** a1, const char* path, FnPtr fn, void* a4, char a5, char a6);  // 1413e82a0
+extern "C" char bnet_Json_ReadArray_e8590(const char** a1, const char* path, FnPtr fn, void* extra, char a5, char a6);  // 1413e8590
+extern "C" char bnet_Json_ReadArray_e7cb0(const char** a1, const char* path, FnPtr fn, void* a4, char a5, char a6);  // 1413e7cb0
+extern "C" char ReadJsonObject_ec770(const char** context, const char* name, FnPtr fn, void* out, char optional, char nullable);  // 1413ec770
+extern "C" char bnet_Json_ConvertEnum(const char** self, const char* a2, FnPtr fn, void* out, char optional);  // 1413ed0b0
+extern "C" char ReadJsonEnum_ed4a0(const char** context, const char* name, FnPtr fn, void* out, char optional);  // 1413ed4a0
+extern "C" bool ReadJsonString_ef3c0(const char** context, const char* name, void* out, bool optional, bool nullable);  // 1413ef3c0
+extern "C" char bnet_Json_ReadArray_e8880(const char** a1, const char* path, FnPtr fn, void* buffer, char a5, char a6);  // 1413e8880
 extern "C" int FindJsonMemberDefault(const void* a, const char* b, void* c);  // 1413e6bd0
-extern "C" void bnet_Mods_ConvertStats(long long a1, char* a2, long long* a3, long long a4);  // 1414016b0
-extern "C" char ReadJsonUInt64(const char** a1, const char* a2, void* a3, char a4, char a5);  // 141448b90
-extern "C" long long std_vector_dtor_6e430(void* a1);  // 14126e430
+extern "C" void bnet_Mods_ConvertStats(long long a1, char* a2, long long* a3, long long buf);  // 1414016b0
+extern "C" char ReadJsonUInt64(const char** context, const char* name, void* out, char optional, char nullable);  // 141448b90
+extern "C" long long std_vector_dtor_6e430(void* self);  // 14126e430
 extern "C" void bnet_ConvertLanguage(void);  // 141400380
 extern "C" void ConvertHardwarePlatforms(void);  // 141400330
 extern "C" void ConvertCategory_fdc60(void);  // 1413fdc60
@@ -148,6 +148,7 @@ __forceinline void mkctx(const char** c, const char* a1, const char* a3, const c
 }
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_1413fe9a0(const char* object /* src: GUESS (low) */, Struct_1413fe9a0_a2* a2, char* a3, const char* a4) {
     const char* v23[4];
     const char* nameContext[4];
@@ -173,11 +174,11 @@ extern "C" char sub_1413fe9a0(const char* object /* src: GUESS (low) */, Struct_
 
     BnetStr locale;
     locale.init();
-    unsigned long long v19[2];
-    v19[0] = 0;
-    v19[1] = 0;
-    if (!bnet_JsonNode_ReadStringView((void*)object, "default_locale", v19)) {
-        UnescapeJsonText_efa30((char**)v19, (long long)&locale);
+    unsigned long long json[2];
+    json[0] = 0;
+    json[1] = 0;
+    if (!bnet_JsonNode_ReadStringView((void*)object, "default_locale", json)) {
+        UnescapeJsonText_efa30((char**)json, (long long)&locale);
         a2->unk58 = bnet_ParseLanguage(locale.c_str());
     }
     if (!ReadJsonList_e9750(v23, "supported_locales", (FnPtr)bnet_ConvertLanguage, &a2->unk60, 0, 0)) goto done;
@@ -200,18 +201,18 @@ extern "C" char sub_1413fe9a0(const char* object /* src: GUESS (low) */, Struct_
     {
         BnetStr b;
         b.init();
-        v19[0] = 0;
-        v19[1] = 0;
-        if (!bnet_JsonNode_ReadStringView((void*)object, "published_buid", v19)) {
-            UnescapeJsonText_bf730(v19, &b);
+        json[0] = 0;
+        json[1] = 0;
+        if (!bnet_JsonNode_ReadStringView((void*)object, "published_buid", json)) {
+            UnescapeJsonText_bf730(json, &b);
             std_optional_assign_e7bc0((char*)&a2->unk6F0, &b);
         }
         std_vector_dtor_6dbf0(&b);
         b.init();
-        v19[0] = 0;
-        v19[1] = 0;
-        if (!bnet_JsonNode_ReadStringView((void*)object, "deleted_buid", v19)) {
-            UnescapeJsonText_bf730(v19, &b);
+        json[0] = 0;
+        json[1] = 0;
+        if (!bnet_JsonNode_ReadStringView((void*)object, "deleted_buid", json)) {
+            UnescapeJsonText_bf730(json, &b);
             std_optional_assign_e7bc0((char*)&a2->unk740, &b);
         }
         std_vector_dtor_6dbf0(&b);
@@ -262,8 +263,8 @@ extern "C" char sub_1413fe9a0(const char* object /* src: GUESS (low) */, Struct_
     ReadJsonEnum_ed4a0(statusContext, "status", (FnPtr)bnet_Mods_ParseContentStatus, &a2->unk1370, 1);
     ReadJsonString_ef3c0(stringContext, "error_info", &a2->unk1378, 1, 1);
     if (!bnet_Json_ReadArray_e8880(v23, "catalog_info", (FnPtr)bnet_Mods_ConvertMarketplaceData, &a2->unk1418, 0, 0)) goto done;
-    if (!FindJsonMemberDefault(object, "stats", v19))
-        bnet_Mods_ConvertStats(v19[0], (char*)&a2->unk5438, (long long*)a3, (long long)a4);
+    if (!FindJsonMemberDefault(object, "stats", json))
+        bnet_Mods_ConvertStats(json[0], (char*)&a2->unk5438, (long long*)a3, (long long)a4);
     ReadJsonUInt64(listContext, "legacy_content_id", &a2->unk5748, 1, 0);
 done:
     return std_vector_dtor_6e430(&locale);

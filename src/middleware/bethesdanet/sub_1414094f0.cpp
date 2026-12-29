@@ -4,7 +4,7 @@
 extern "C" void* (*DAT_143356368)(unsigned __int64);
 extern "C" void* bnet_CustomData_StringValue_StringValue_Copy(void* a, void* b);  // 141409a10
 
-extern "C" void* sub_1414094f0(void* a1) {
+extern "C" void* sub_1414094f0(void* src /* src: GUESS (medium) */) {
     void* v2 = g_bnet_ModDetails_dtor_pItem(0xB0);
-    return bnet_CustomData_StringValue_StringValue_Copy(v2, a1);
+    return bnet_CustomData_StringValue_StringValue_Copy(v2, src);
 }

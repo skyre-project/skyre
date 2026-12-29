@@ -22,10 +22,10 @@ extern "C" unsigned int PackageTarget_GetTargType(void* a);  // 1404a5b10
 extern "C" char* PackageTarget_GetTargObject(char* a);  // 1404a5b20
 extern "C" unsigned int PackageTarget_GetTargObjectType(PackageTargetCriteria* a);  // 1404a5b40
 extern "C" unsigned char TESObjectREFR_IsFurniture_ffa40(TESObjectREFR* a);  // 1402ffa40
-extern "C" unsigned int TESObjectREFR_GetFirstFreeMarkerIndex(TESObjectREFR* param_1, const Actor* param_2, char param_3);  // 1402ff700
+extern "C" unsigned int TESObjectREFR_GetFirstFreeMarkerIndex(TESObjectREFR* self, const Actor* targetRef, char param_3);  // 1402ff700
 extern "C" ObjectListItem* ObjectListItem_ctor(void* a);  // 1404511d0
 extern "C" char* ObjectListItem_dtor_50da0(void* a);  // 140450da0
-extern "C" unsigned int* CreateRefHandle(void* param_1, TESObjectREFR* param_2);  // 14017e640
+extern "C" unsigned int* CreateRefHandle(void* outHandle, TESObjectREFR* refr);  // 14017e640
 extern "C" int DAT_14219e55c;
 extern "C" unsigned long long TESObjectREFR_GetInventoryChanges(char* a);  // 14022b2c0
 namespace {

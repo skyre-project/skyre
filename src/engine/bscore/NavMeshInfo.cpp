@@ -23,9 +23,9 @@ extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstSize, const 
 extern "C" void* BSTSmartPointer_ctor(void* p);  // 1404c3770
 extern "C" void BSTSmartPointer_Release_c3850(void* p);  // 1404c3850
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
-extern "C" void* BSCompressedNavmeshBounds_ctor(void* a1);  // 1411ecb00
-extern "C" void BSCompressedNavmeshBounds_dtor(void* a1);  // 1411ecb70
-extern "C" void BSCompressedNavmeshBounds_CopyTo(void* p1, void* p2);  // 1411ed090
+extern "C" void* BSCompressedNavmeshBounds_ctor(void* self);  // 1411ecb00
+extern "C" void BSCompressedNavmeshBounds_dtor(void* self);  // 1411ecb70
+extern "C" void BSCompressedNavmeshBounds_CopyTo(void* self, void* p2);  // 1411ed090
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 extern "C" void operator_delete_array_sized(void* p, unsigned long long size);  // 1415a7f50
@@ -134,7 +134,7 @@ static_assert(sizeof(Struct_1404c3380_cur) == 0x10, "Struct_1404c3380_cur layout
 }
 extern "C" __declspec(dllimport) int* _errno(void);
 extern "C" __declspec(dllimport) void _invalid_parameter_noinfo(void);
-extern "C" int BSNavmeshInfo_PrintDebugText(int* a1, char* a2, unsigned int a3);  // 1411eacf0
+extern "C" int BSNavmeshInfo_PrintDebugText(int* self, char* dst, unsigned int cap);  // 1411eacf0
 namespace {
 struct RefObj_1404c3380 {
     void** vt;

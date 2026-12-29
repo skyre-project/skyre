@@ -9,8 +9,8 @@ struct BSScript__Object;
 
 extern "C" void BSScript_Object_ReleaseHeld(void* pp) noexcept;  // 140383b70
 extern "C" void BSScript_BoundScript_DecRef(void* self);  // 140630200
-extern "C" void BSScript_Object_ReleaseAndFree(BSScript__Object* a1);  // 140385410
-extern "C" void* GameScript_ObjectBindPolicy_QueuedObject_ctor(void* a1, void* a2);  // 1409bfd80
+extern "C" void BSScript_Object_ReleaseAndFree(BSScript__Object* self);  // 140385410
+extern "C" void* GameScript_ObjectBindPolicy_QueuedObject_ctor(void* self, void* a2);  // 1409bfd80
 
 namespace {
 // The payload is only live when type == 1 (see sub_1409bf770): no member destructors, else C++ ran them a second

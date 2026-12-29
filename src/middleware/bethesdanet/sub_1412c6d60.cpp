@@ -3,14 +3,14 @@
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
-extern "C" void* sub_1412c6d60(char* a1) {
+extern "C" void* sub_1412c6d60(char* callable /* src: GUESS (low) */) {
     void* r = nullptr;
-    if (a1) {
-        r = (*(void* (**)(void*, void*))(*(char**)a1))(a1, nullptr);
+    if (callable) {
+        r = (*(void* (**)(void*, void*))(*(char**)callable))(callable, nullptr);
         if (g_bnet_ModDetails_dtor_pItem) {
             r = g_bnet_ModDetails_dtor_ptr;
             if (r)
-                return ((void* (*)(void*))r)(a1);
+                return ((void* (*)(void*))r)(callable);
         }
     }
     return r;

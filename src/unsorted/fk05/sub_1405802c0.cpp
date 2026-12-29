@@ -32,17 +32,17 @@ struct MemoryManager;
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
 extern "C" void sub_14057fe00();
 extern "C" void EmptyFunction_80650();  // 140580650
-extern "C" void MarketplaceContentCollection_ResolveLocalizedKeys(PtrVec* a1);  // 140580660
+extern "C" void MarketplaceContentCollection_ResolveLocalizedKeys(PtrVec* keyVec);  // 140580660
 extern "C" void sub_1405808d0();
-extern "C" void BSPlatform_DispatchBoolEvent(char a1, unsigned int a2);  // 140581b00
-extern "C" unsigned long long std_vector_BSString_EmplaceReallocate(unsigned long long* a1, char** a2, char** a3);  // 140581fb0
+extern "C" void BSPlatform_DispatchBoolEvent(char a1, unsigned int code);  // 140581b00
+extern "C" unsigned long long std_vector_BSString_EmplaceReallocate(unsigned long long* vec, char** pos, char** src);  // 140581fb0
 extern "C" bool MarketplaceDataProducer_HandleCommand(void* self, unsigned int cmd, PtrVec* args);  // 140591080
 extern "C" unsigned int GetSetting_bCheckForMissingContentOnStartup_Gameplay();  // 140623d80
 extern "C" void SetSetting_bCheckForMissingContentOnStartup_Gameplay(unsigned char a);  // 140623d90
-extern "C" void SetMenuMusicEnabled(char a1);  // 14095b0d0
+extern "C" void SetMenuMusicEnabled(char enable);  // 14095b0d0
 extern "C" void MemoryManager_Deallocate_de6a0(MemoryManager* self, void* p, bool aligned);  // 140cde6a0
 extern "C" void MemoryManager_OneTimeInit(MemoryManager* self, volatile int* once);  // 140cde810
-extern "C" void ControlMap_SetTextEntryMode(char* self, bool a2);  // 140cefd60
+extern "C" void ControlMap_SetTextEntryMode(char* self, bool inc);  // 140cefd60
 extern "C" unsigned long long BSInputDeviceManager_QVkeyboard(char* a);  // 140cf98b0
 
 extern "C" char DAT_141b58020[];

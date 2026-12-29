@@ -5,14 +5,14 @@ extern "C" char DAT_141864f48[];
 extern "C" void hkConstraintCinfo_SetData(char* a, char* b);  // 141091250
 extern "C" void operator_delete_sized();  // 1415a743c
 
-extern "C" char* sub_141055170(char* a1, char a2) {
+extern "C" char* sub_141055170(char* self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
     try {
-        *(char**)a1 = hkConstraintCinfo_vftable;
-        hkConstraintCinfo_SetData(a1, 0);
-        if (a2 & 1)
-            ((void (*)(char*, unsigned int))operator_delete_sized)(a1, 0x28);
+        *(char**)self = hkConstraintCinfo_vftable;
+        hkConstraintCinfo_SetData(self, 0);
+        if (flags & 1)
+            ((void (*)(char*, unsigned int))operator_delete_sized)(self, 0x28);
     } catch (...) {
         throw;
     }
-    return a1;
+    return self;
 }

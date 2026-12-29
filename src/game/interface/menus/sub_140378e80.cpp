@@ -30,7 +30,7 @@ static_assert(sizeof(Struct_140378e80_msg) == 0x30, "Struct_140378e80_msg layout
 }
 
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
-extern "C" unsigned* CreateRefHandle(unsigned* param_1, TESObjectREFR* param_2);  // 14017e640
+extern "C" unsigned* CreateRefHandle(unsigned* outHandle, TESObjectREFR* refr);  // 14017e640
 extern "C" bool Script_ParseParameters(char* params, char* data, unsigned* off, TESObjectREFR* a4, long long a5, Script* script, long long ctx, ...);  // 140344ca0
 extern "C" void Console_CreateConsoleMenu();  // 14090a8c0
 extern "C" float ConsoleLog_PrintLine(void* a, void* b, ...);  // 14090f1b0
