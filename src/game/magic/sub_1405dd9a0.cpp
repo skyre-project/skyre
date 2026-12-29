@@ -28,7 +28,7 @@ struct Struct_1405dd9a0_holder {
 static_assert(sizeof(Struct_1405dd9a0_holder) == 0x8, "Struct_1405dd9a0_holder layout");
 }
 
-// name: RefCounted::ReleaseField20  // src: GUESS (confidence: medium) (atomic decrement at +0x28, vtbl[1] on 0x400 boundary)
+// sub_1405dd9a0  name: RefCounted::ReleaseField20  // src: GUESS (confidence: medium) (atomic decrement at +0x28, vtbl[1] on 0x400 boundary)
 // Refcounted release of *a1+0x20: atomic decrement, and on 0x400 boundary call vtbl[1].
 extern "C" long long sub_1405dd9a0(Struct_1405dd9a0_holder* holder /* src: GUESS (medium) */) {
     Struct_1405dd9a0_owner* owner = (Struct_1405dd9a0_owner*)holder->unk00;  // src: GUESS (medium)

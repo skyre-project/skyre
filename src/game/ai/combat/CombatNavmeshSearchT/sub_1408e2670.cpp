@@ -12,7 +12,7 @@ struct Struct_1408e2670_container {
 };
 static_assert(sizeof(Struct_1408e2670_container) == 0x20, "Struct_1408e2670_container layout");
 }
-// name: CombatNavmeshSearch::SortKeys  // src: GUESS (confidence: medium) (in-place quicksort of u64 keys, count at +0x18)
+// sub_1408e2670  name: CombatNavmeshSearch::SortKeys  // src: GUESS (confidence: medium) (in-place quicksort of u64 keys, count at +0x18)
 extern "C" void sub_1408e2670(Struct_1408e2670_container* container /* src: GUESS (medium) */, __int64 ctx /* src: GUESS (low) */, unsigned int first /* src: GUESS (medium) */, unsigned int last /* src: GUESS (medium) */);
 extern "C" void sub_1408e2670(Struct_1408e2670_container* container /* src: GUESS (medium) */, __int64 ctx /* src: GUESS (low) */, unsigned int first /* src: GUESS (medium) */, unsigned int last /* src: GUESS (medium) */) {
     unsigned int left;  // src: GUESS (medium)

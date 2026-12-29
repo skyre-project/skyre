@@ -20,7 +20,7 @@ struct Struct_141496410_dst {
 static_assert(sizeof(Struct_141496410_dst) == 0x8, "Struct_141496410_dst layout");
 }
 
-// name: BSTSmartPointer assign  // src: GUESS (confidence: medium) (retain/release pattern on refcount at +8)
+// sub_141496410  name: BSTSmartPointer assign  // src: GUESS (confidence: medium) (retain/release pattern on refcount at +8)
 
 // Smart-pointer assign: *dst = *src with refcount retain/release (refcount at +8, slot 0 = dtor(1)).
 extern "C" void** sub_141496410(Struct_141496410_dst* dst /* src: GUESS (high) */, Struct_141496410_dst* src /* src: GUESS (high) */) {

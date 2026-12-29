@@ -28,7 +28,7 @@ struct Struct_140e476a0_self {
 };
 static_assert(sizeof(Struct_140e476a0_self) == 0x8, "Struct_140e476a0_self layout");
 }
-// name: DestroyEntryTable  // src: GUESS (confidence: medium) (walks 0x18-stride entries, frees each +0x20 payload, marks slots -2, then frees the table and nulls )
+// sub_140e476a0  name: DestroyEntryTable  // src: GUESS (confidence: medium) (walks 0x18-stride entries, frees each +0x20 payload, marks slots -2, then frees the table and nulls )
 // sub_140e476a0 -- destroy a 0x18-stride entry table owned through *self: each live entry's +0x20
 // payload goes to sub_140d4fb80 (when non-null), the slot is marked -2, then the table is freed.
 

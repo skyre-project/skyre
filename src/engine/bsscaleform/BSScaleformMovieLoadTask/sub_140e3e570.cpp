@@ -11,7 +11,7 @@ struct Struct_140e3e570_entry {
 };
 static_assert(sizeof(Struct_140e3e570_entry) == 0x28, "Struct_140e3e570_entry layout");
 }
-// name: ReleaseEntryArray  // src: GUESS (confidence: medium) (walks a counted pointer array back to front, tearing down each entry's sub-object, refcounted payloa)
+// sub_140e3e570  name: ReleaseEntryArray  // src: GUESS (confidence: medium) (walks a counted pointer array back to front, tearing down each entry's sub-object, refcounted payloa)
 // sub_140e3e570 -- release a counted array of 0x10-byte-tagged entries, walking indices from the top
 // down: each non-null entry gets its +0x20 sub-object torn down (sub_140e3b6a0 = BSScaleformMovieLoadTask_DestroyEntryArray),
 // its +0x18 refcounted payload released (sub_140dfeaf0 at zero), and the entry itself freed via the global allocator (vt[12]).

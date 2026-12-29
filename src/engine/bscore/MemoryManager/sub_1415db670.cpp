@@ -18,7 +18,7 @@ struct Struct_1415db670_record {
 };
 static_assert(sizeof(Struct_1415db670_record) == 0xC, "Struct_1415db670_record layout");
 }
-// name: DecodeBlockRecords  // src: GUESS (confidence: low) (iterates 8x8 blocks per record, decodes each via sub_1415db7a0, then calls a writer fn-ptr at +0x476)
+// sub_1415db670  name: DecodeBlockRecords  // src: GUESS (confidence: low) (iterates 8x8 blocks per record, decodes each via sub_1415db7a0, then calls a writer fn-ptr at +0x476)
 // sub_1415db670: per-record 8x8-block loop; calls sub_1415db7a0 and the fn-ptr at +0x4768 for each block.
 
 // Opaque_1415db670_blockPtr: an object the code only passes on; src: SHAPE (class not known)

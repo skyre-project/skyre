@@ -24,7 +24,7 @@ struct Opaque_140e5a710_ptr22;
 
 // Opaque_140e5a710_ptr23: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140e5a710_ptr23;
-// name: BSScaleformManager::~BSScaleformManager  // src: GUESS (confidence: medium) (releases owned refs and arrays, then frees self when flags bit0 is set; destructor shape, exact clas)
+// sub_140e5a710  name: BSScaleformManager::~BSScaleformManager  // src: GUESS (confidence: medium) (releases owned refs and arrays, then frees self when flags bit0 is set; destructor shape, exact clas)
 // sub_140e5a710: teardown of object at a1 (releases refs/arrays, vcalls on global), returns a1; flags bit0/bit2 select final dispatch.
 
 namespace {

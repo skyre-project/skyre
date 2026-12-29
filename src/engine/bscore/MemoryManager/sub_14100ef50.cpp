@@ -35,7 +35,7 @@ struct Struct_14100ef50_wrapper {
 };
 static_assert(sizeof(Struct_14100ef50_wrapper) == 0x18, "Struct_14100ef50_wrapper layout");
 }
-// name: CreateAndBindTextureRecord  // src: GUESS (confidence: low) (indexes a table row to build a wrapper, then dispatches through a global vtable slot with a per-inde)
+// sub_14100ef50  name: CreateAndBindTextureRecord  // src: GUESS (confidence: low) (indexes a table row to build a wrapper, then dispatches through a global vtable slot with a per-inde)
 // Table-indexed lookup via sub_14100de60, then dispatch through the global vtable (a3==3 branch) or a two-step vcall with release.
 
 // Opaque_14100ef50_entry: an object the code only passes on; src: SHAPE (class not known)

@@ -20,7 +20,7 @@ static_assert(sizeof(Struct_1408bc220_owner) == 0x8, "Struct_1408bc220_owner lay
 
 // Opaque_1408bc220_thread: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1408bc220_thread;
-// name: CombatDispatch::OnObjectType  // src: GUESS (confidence: low) (dispatch on +0x14 type code)
+// sub_1408bc220  name: CombatDispatch::OnObjectType  // src: GUESS (confidence: low) (dispatch on +0x14 type code)
 extern "C" unsigned int DAT_14369a278;
 extern "C" void CombatBehaviorThread_Ascend(void* thread /* src: GUESS (medium) */);  // 140872fa0
 extern "C" void CombatBehaviorThread_SetStatus(void* thread /* src: GUESS (medium) */, void* flag /* src: GUESS (low) */);  // 1408732d0

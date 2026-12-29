@@ -33,7 +33,7 @@ struct Struct_1414a97b0_function {
     unsigned int unk98;  // 98
 };
 }
-// name: BSScript::UnlinkedTypes::Function::Swap  // src: LE_MAP (?Swap@Function@UnlinkedTypes@BSScript@@QAEXAAV123@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// sub_1414a97b0  name: BSScript::UnlinkedTypes::Function::Swap  // src: LE_MAP (?Swap@Function@UnlinkedTypes@BSScript@@QAEXAAV123@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_1414a97b0 -- UnlinkedTypes::Function swap(lhs, rhs): exchanges the two leading BSFixedStrings (return type, docstring)
 // through a temporary copy, then every scalar / array-header field of the 0xA0-byte head, and finally tail-calls the
 // InstructionStream swap (sub_1414d74d0) on the embedded streams at +0xA0.

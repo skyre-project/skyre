@@ -81,7 +81,7 @@ struct Struct_140df9f10_succ {
 static_assert(sizeof(Struct_140df9f10_succ) == 0x28, "Struct_140df9f10_succ layout");
 }
 
-// name: GFx::NamedEntry::Teardown  // src: GUESS (confidence: medium) (hash-set removal, refcount drop, allocator free)
+// sub_140df9f10  name: GFx::NamedEntry::Teardown  // src: GUESS (confidence: medium) (hash-set removal, refcount drop, allocator free)
 // sub_140df9f10 -- GFx named-entry teardown: remove this entry from its owner's hash set, release the
 // owner/target references, drop the shared name-node refcount (free via DAT_143275ae0 allocator vfunc +0x60).
 extern "C" unsigned long long GString_BernsteinHashFunctionCIS(const void* s, unsigned long long len, unsigned long long seed);  // 140cfe240
