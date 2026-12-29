@@ -9,9 +9,9 @@ extern "C" char DAT_1431e0d68[];  // x at +0, y at +4 (DAT_1431e0d6c), z at +8
 extern "C" void sub_1400239c0() {
     float* dst = (float*)g_Precipitation_float;  // src: GUESS (medium) destination NiPoint3 being initialised
     float srcX = *(float*)g_BSCubeMapCamera_SetFace_float_6;  // src: GUESS (medium) source component x
-    float srcZ = *(float*)g_BSCubeMapCamera_SetFace_float_8;  // src: GUESS (medium) source component z
-    dst[0] = -srcX;
     float srcY = *(float*)g_BSCubeMapCamera_SetFace_float_7;  // src: GUESS (medium) source component y
-    dst[2] = -srcZ;
+    dst[0] = -srcX;
+    float srcZ = *(float*)g_BSCubeMapCamera_SetFace_float_8;  // src: GUESS (medium) source component z
     dst[1] = -srcY;
+    dst[2] = -srcZ;
 }

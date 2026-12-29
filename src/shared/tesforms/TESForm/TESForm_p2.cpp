@@ -1062,7 +1062,7 @@ void TESForm::ReleaseGlobalFormArray() {
             Opaque_1401e2b20_entry* entry = (Opaque_1401e2b20_entry*)((void**)TESFileContainer_GetMaster_ArrayA)[index];  // src: GUESS (medium)
             if (entry != 0) {
                 sub_1401e2c50(entry);
-                MemoryManager_FreeBlock_0ba70(entry, 0x10);
+                operator_delete_sized(entry, 0x10);
                 count = g_TESForm_ReleaseGlobalFormArray_BSTArrayBase;
             }
             index++;

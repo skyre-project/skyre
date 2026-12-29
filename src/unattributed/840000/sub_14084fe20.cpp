@@ -18,6 +18,6 @@ extern "C" unsigned sub_14084fe20(void) throw(...) {
     // src: GUESS (medium)
     // src: GUESS (medium)
     // src: GUESS (low)
-    static unsigned id = CombatMagicCasterCloak_GetObjectType_508f0() ^ BSCRC32_Hash("CombatInventoryItemMagicT") ^ CombatInventoryItemStaff_GetClassType();
+    static unsigned id = CombatInventoryItemStaff_GetClassType() ^ BSCRC32_Hash("CombatInventoryItemMagicT") ^ CombatMagicCasterCloak_GetObjectType_508f0();
     return id;
 }

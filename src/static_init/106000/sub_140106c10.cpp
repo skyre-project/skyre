@@ -16,10 +16,10 @@ extern "C" void sub_140106c10() {
     xmm0 = X16{};
     xmm0.f[0] = *(float*)NiPoint3_ZERO;
     xmm1 = X16{};
-    xmm1.f[0] = *(float*)g_HighProcessData_ctor_float;
+    xmm1.f[0] = *(float*)g_HighProcessData_ctor_float_2;
     *(float*)g_ComputeWaterReflectionEdgePoints_float = xmm0.f[0];
     xmm0 = X16{};
-    xmm0.f[0] = *(float*)g_HighProcessData_ctor_float_2;
-    *(float*)g_ComputeWaterReflectionEdgePoints_float_3 = xmm0.f[0];
-    *(float*)g_ComputeWaterReflectionEdgePoints_float_2 = xmm1.f[0];
+    xmm0.f[0] = *(float*)g_HighProcessData_ctor_float;
+    *(float*)g_ComputeWaterReflectionEdgePoints_float_2 = xmm0.f[0];
+    *(float*)g_ComputeWaterReflectionEdgePoints_float_3 = xmm1.f[0];
 }

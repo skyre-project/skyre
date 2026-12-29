@@ -248,12 +248,12 @@ void BSLightingShaderProperty::SetRefractionRecurse(NiAVObject* self, unsigned c
 void BSLightingShaderProperty::InitINISettings() {
     SKD_FN(141519140);
     F(g_BSLightingShaderProperty_float) = F(fSpecularLODFadeStart_LightingShader);
-    F(g_BSLightingShaderProperty_float_3) = F(fEnvmapLODFadeStart_LightingShader);
     F(g_BSLightingShaderProperty_float_2) = F(fSpecularLODFadeEnd_LightingShader);
-    F(g_BSLightingShaderProperty_float_5) = F(fDecalLODFadeStart_LightingShader);
+    F(g_BSLightingShaderProperty_float_3) = F(fEnvmapLODFadeStart_LightingShader);
     F(g_BSLightingShaderProperty_float_4) = F(fEnvmapLODFadeEnd_LightingShader);
-    F(g_BSLightingShaderProperty_InitINISettings_float) = F(fEyeEnvmapLODEnd_LightingShader);
+    F(g_BSLightingShaderProperty_float_5) = F(fDecalLODFadeStart_LightingShader);
     F(g_BSLightingShaderProperty_float_6) = F(fDecalLODFadeEnd_LightingShader);
+    F(g_BSLightingShaderProperty_InitINISettings_float) = F(fEyeEnvmapLODEnd_LightingShader);
 }
 
 // sub_141519430  name: BSLightingShaderProperty::MakeValidForRendering  // src: FO4_PDB (?MakeValidForRendering@BSLightingShaderProperty@@QEAAXPEAVBSGeometry@@@Z, best candidate within its source file (tools: small pool), confidence: medium: score 13.7, 2.8 above the next one)

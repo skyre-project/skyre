@@ -19,6 +19,6 @@ extern "C" unsigned sub_14084e5f0() throw(...) {
     // src: GUESS (medium) (per-thread TLS block)
     // src: GUESS (medium) (hash of type name string)
     // src: GUESS (low) (intermediate XOR of hashes)
-    static unsigned id = CombatMagicCasterInvisibility_GetObjectType_509f0() ^ CombatInventoryItemPotion_GetClassType() ^ BSCRC32_Hash("CombatInventoryItemMagicT");
+    static unsigned id = CombatInventoryItemPotion_GetClassType() ^ CombatMagicCasterInvisibility_GetObjectType_509f0() ^ BSCRC32_Hash("CombatInventoryItemMagicT");
     return id;
 }

@@ -711,7 +711,7 @@ char Inventory3DManager::ProcessThumbstick(Struct_14093e5a0* src /* src: GUESS (
 char Inventory3DManager::ProcessMouseMove(Struct_14093e620* mouseDelta /* src: GUESS (low) */) {
     SKD_FN(14093e620);
     if (g_Inventory3DManager_flag) {
-        float scale = fInventory3DItemRotMouseSpeed_Interface * g_TweenMenuCameraState_Update_float;  // src: GUESS (medium)
+        float scale = g_TweenMenuCameraState_Update_float * fInventory3DItemRotMouseSpeed_Interface;  // src: GUESS (medium)
         float scaled[2];  // src: GUESS (medium) x and y of the rotation input
         scaled[0] = -((float)mouseDelta->unk28 * scale);
         scaled[1] = (float)mouseDelta->unk2C * scale;

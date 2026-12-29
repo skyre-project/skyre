@@ -452,7 +452,7 @@ char MovementAgentPathFollowerStandard::GetCurrentGoalFaceTarget(Struct_1411d1ff
             angle = ((float (*)(char*))MovementUtils_ComputeHeadingFromVector)((char*)&pathNode->unk38);
         }
         out->unk10 = angle;
-        out->unk14 = fTeleportNodeAngleTolerance_Pathfinding * kFloat_0p01745329;
+        out->unk14 = kFloat_0p01745329 * fTeleportNodeAngleTolerance_Pathfinding;
         *(float*)&out->unk04 = *(float*)NiPoint3_ZERO;
         *(float*)&out->unk08 = *(float*)&((Struct_1411d1ff0_DAT_14331c458*)NiPoint3_ZERO)->unk04;
         *(float*)&out->unk0C = *(float*)&((Struct_1411d1ff0_DAT_14331c458*)NiPoint3_ZERO)->unk08;

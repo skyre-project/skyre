@@ -14,6 +14,6 @@ extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" unsigned sub_14084de10(void) throw(...) {
     // src: GUESS (medium) (hash of the type name string)
     // src: GUESS (low) (XOR of first key part)
-    static unsigned id = CombatMagicCasterLight_GetObjectType_50a70() ^ CombatInventoryItemMagic_GetClassType() ^ BSCRC32_Hash("CombatInventoryItemMagicT");
+    static unsigned id = CombatInventoryItemMagic_GetClassType() ^ CombatMagicCasterLight_GetObjectType_50a70() ^ BSCRC32_Hash("CombatInventoryItemMagicT");
     return id;
 }

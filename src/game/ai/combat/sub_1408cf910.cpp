@@ -24,7 +24,7 @@ unsigned CombatPathingRequestGeneric_HashName_1408cf910(const char* name) {
 // The cached key: the name hash combined with the two other keys.
 unsigned CombatPathingRequestGeneric_ComputeKey_1408cf910() {
     const unsigned name = CombatPathingRequestGeneric_HashName_1408cf910(str_CombatPathingRequestGeneric);
-    return CombatNavmeshSearch_GetSearchPolicy() ^ CombatPathingGoalPolicySearch_GetClassType() ^ name;
+    return CombatPathingGoalPolicySearch_GetClassType() ^ CombatNavmeshSearch_GetSearchPolicy() ^ name;
 }
 }
 

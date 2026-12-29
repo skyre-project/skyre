@@ -16,10 +16,10 @@ extern "C" void sub_1400e6040() {
     xmm0 = X16{};
     xmm0.f[0] = *(float*)NiPoint3_ZERO;
     xmm1 = X16{};
-    xmm1.f[0] = *(float*)g_HighProcessData_ctor_float;
+    xmm1.f[0] = *(float*)g_HighProcessData_ctor_float_2;
     *(float*)NiPosKey_ms_kDefault = xmm0.f[0];
     xmm0 = X16{};
-    xmm0.f[0] = *(float*)g_HighProcessData_ctor_float_2;
-    *(float*)g_NiPosKey_GenInterpDefault_float_2 = xmm0.f[0];
-    *(float*)g_NiPosKey_GenInterpDefault_float = xmm1.f[0];
+    xmm0.f[0] = *(float*)g_HighProcessData_ctor_float;
+    *(float*)g_NiPosKey_GenInterpDefault_float = xmm0.f[0];
+    *(float*)g_NiPosKey_GenInterpDefault_float_2 = xmm1.f[0];
 }
