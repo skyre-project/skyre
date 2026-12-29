@@ -11,6 +11,6 @@ extern "C" char str_1419dd770[];
 
 extern "C" void sub_140ae72e0(hkbBehaviorReferenceGenerator* self, hkStatisticsCollector* collector) {
     hkStatisticsCollectorUtil_addClassContents(self, hkbBehaviorReferenceGeneratorClass, collector);
-    collector->addReferencedObject(str_1419dd770, (hkReferencedObject*)self->behavior, 0);
+    collector->addReferencedObject(str_hkbBehaviorGraph, (hkReferencedObject*)self->behavior, 0);
     self->hkReferencedObject::calcContentStatistics(collector, hkbGeneratorClass);
 }

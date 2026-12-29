@@ -20,7 +20,7 @@ extern "C" hkbManualSelectorGenerator* sub_140b03240(hkbManualSelectorGenerator*
     hkStringPtr_ctor_a76c0((char*)&a1->name);
     a1->id = 0xFFFF;
     a1->cloneState = 0;
-    *(void**)a1 = DAT_1419de528;
+    *(void**)a1 = hkbManualSelectorGenerator_vftable;
     a1->generators.data = 0;
     a1->generators.size = 0;
     a1->generators.capacityAndFlags = 0x80000000;

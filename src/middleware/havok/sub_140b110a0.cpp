@@ -62,7 +62,7 @@ extern "C" char sub_140b110a0(hkbHandIkControlsModifier* self, Opaque_140b110a0_
     char result;
     Struct_140b110a0_v8* current;
     if (self->hands.size > 4) {
-        hkStringPtr_ctor_a77f0(character, DAT_1419e4880);
+        hkStringPtr_ctor_a77f0(character, str_TooManyHands);
         return 0;
     }
     hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
@@ -81,13 +81,13 @@ extern "C" char sub_140b110a0(hkbHandIkControlsModifier* self, Opaque_140b110a0_
         for (;;) {
             long long handIndex = ((Struct_140b110a0_data*)((char*)self->hands.data + offset))->unk60;
             if (((char*)current)[handIndex]) {
-                hkStringPtr_ctor_a77f0(character, DAT_1419e4890);
+                hkStringPtr_ctor_a77f0(character, str_EachHandMustHaveAUniqueIndex);
                 result = 0;
                 goto L13;
             }
             ((char*)current)[handIndex] = 1;
             if (((Struct_140b110a0_data*)((char*)self->hands.data + offset))->unk60 >= 4) {
-                hkStringPtr_ctor_a77f0(character, DAT_1419e48b8);
+                hkStringPtr_ctor_a77f0(character, str_InvalidHandIndex);
                 result = 0;
                 goto L13;
             }

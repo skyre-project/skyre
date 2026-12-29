@@ -169,7 +169,7 @@ __forceinline void UnlockWorld(char* world) {
 }  // namespace
 
 extern "C" void sub_1410d5600(Struct_1410d5600_a1* a1, hkStepInfo* a2) {
-    TimerBegin(str_1419f5938);
+    TimerBegin(str_TtCollide);
 
     if (a1->unk38) {
         int64_t idx = a1->unk48 - 1;
@@ -220,7 +220,7 @@ extern "C" void sub_1410d5600(Struct_1410d5600_a1* a1, hkStepInfo* a2) {
         if (hkOutOfMemoryState == 1)
             break;
         if (a1->unk18->unk250) {
-            TimerBegin(str_1419f5948);
+            TimerBegin(str_TtIslandPostCollideCb);
             hkpWorldCallbackUtil_fireIslandPostCollideCallback(a1->unk18, island, a2);
             TimerEnd();
         }

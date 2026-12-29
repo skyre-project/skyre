@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: `dynamic initializer for 'kProcedureEatParamTypes''  // src: LE_MAP (??__EkProcedureEatParamTypes@@YAXXZ, matched by unique string "CreateFakeFood")
 // sub_140082890: compiler-generated static-initializer (package-data definition table), VA 0x140082890, 248 bytes.
 // Fills definition-table slots; the type-check singletons are thread-safe function-local statics of
@@ -32,7 +33,7 @@ extern "C" void sub_140082890()
 {
     DAT_1420b1258 = GetTypeCheck<BGSPackageDataTargetSelector, BGSPackageDataTargetSelector>();
     DAT_1420b1260 = false;
-    DAT_1420b1268 = (void*)str_1418ca388;
+    DAT_1420b1268 = (void*)str_CreateFakeFood;
     DAT_1420b1270 = GetTypeCheck<BGSPackageDataBool, BGSPackageDataBool>();
     DAT_1420b1278 = false;
 }

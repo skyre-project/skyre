@@ -12,7 +12,7 @@ extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" Struct_140ab59a0* hkCachedHashMap_ctor_b5560(void** out);  // 140ab5560
 
 extern "C" char* sub_140c63f80(hkDataWorldNative* self, unsigned char accessSerializeIgnored /* name src: FO4_PDB */) {
-    (*(void**)self) = DAT_141a18928;
+    (*(void**)self) = hkDataWorldNative_vftable;
     self->unk08 = 0x1ffff;
     self->unk10 = 0;
     self->unk18 = 0;

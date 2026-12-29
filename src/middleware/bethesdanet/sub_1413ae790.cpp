@@ -21,7 +21,7 @@ extern "C" char DAT_141b58020;
 extern "C" const char* bnet_Request_GetDefaultErrorMessage(Struct_1413ae790_owner* owner /* src: GUESS (high) */, int statusCode /* src: GUESS (high) */);  // 1413d67b0
 
 extern "C" const char* sub_1413ae790(Struct_1413ae790_owner* owner /* src: GUESS (high) */, int statusCode /* src: GUESS (high) */) {
-    const char* text = (statusCode == 0x191) ? &DAT_141b04100 : &str_Empty_19;
+    const char* text = (statusCode == 0x191) ? &str_PossibleCausesInvalidOrMissingXClientAPI_2 : &str_Empty_19;
     if (*text)
         return text;
     const char* record = owner->unk23028 ? owner->unk23028 + 0x2C0 : nullptr;

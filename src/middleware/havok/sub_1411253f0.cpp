@@ -13,9 +13,9 @@ extern "C" void crt_global_delete();  // 141177a80
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 
 extern "C" void* sub_1411253f0(void* a1, char a2) {
-    ((char**)a1)[2] = DAT_141a98618;
-    ((char**)a1)[1] = DAT_141a98640;
-    ((char**)a1)[0] = DAT_1419f4ef8;
+    ((char**)a1)[2] = hkKdTreeCastCollector_vftable;
+    ((char**)a1)[1] = hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb16_unsigned_short_Collector_vftable;
+    ((char**)a1)[0] = hkpBroadPhaseCastCollector_vftable;
     if ((a2 & 1) != 0) {
         if ((a2 & 4) == 0) {
             hkMemoryRouter* v = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);

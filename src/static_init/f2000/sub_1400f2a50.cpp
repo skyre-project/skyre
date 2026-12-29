@@ -22,12 +22,12 @@ extern "C" int sub_1400f2a50(void* a1) {
             savedID = MovementMessageWarpToLocation_GetClassType_icrc;
         }
         int v5 = savedID;
-        DAT_143350a78 = (void*)DAT_141ac45f8;
+        DAT_143350a78 = (void*)AutoRegisterFactory_BSTDerivedCreator_MovementMessageWarpToLocation_MovementMessage_BSTSmartPointerPathingFact;
         void** factory = &DAT_143350a78;
         Struct_1407a6be0* factoryTable = (Struct_1407a6be0*)((char*)BSTSingletonImplicit_QInstance_a6e20(a1) + 8);  // src: GUESS (confidence: low) (read off the code: v2 -> Struct_1407a6be0)
         char inserted;
         BSTScatterTable_Insert_a6be0(factoryTable, (unsigned*)&v5, (void**)&factory, &inserted);
-        DAT_143350a78 = (void*)DAT_141ac4638;
+        DAT_143350a78 = (void*)AutoRegisterPathing_MovementMessageWarpToLocation_BSTSmartPointerPathingFactoryManager_MovementMessage_64_vfta;
         return crt_atexit(sub_1417b6a80);
     } catch (...) {
         throw;

@@ -6,7 +6,7 @@
 
 extern "C" int DAT_143350a74;
 extern "C" void* DAT_143350a68;
-extern "C" char DAT_141ac45b0[];
+extern "C" char str_141ac45b0[];
 extern "C" char DAT_141ac4418[];
 extern "C" char DAT_141ac4458[];
 extern "C" void sub_1417b6a70(void);
@@ -20,16 +20,16 @@ extern "C" int sub_1400f29c0(void* a1) {
     try {
         int savedID = MovementMessageActivateDoor_GetClassType_icrc;
         if (!savedID) {
-            BSCRC32_GenerateCRC_e2240((unsigned*)&MovementMessageActivateDoor_GetClassType_icrc, (const char*)DAT_141ac45b0, 0);
+            BSCRC32_GenerateCRC_e2240((unsigned*)&MovementMessageActivateDoor_GetClassType_icrc, (const char*)str_MovementMessageActivateDoor, 0);
             savedID = MovementMessageActivateDoor_GetClassType_icrc;
         }
         int v5 = savedID;
-        DAT_143350a68 = (void*)DAT_141ac4418;
+        DAT_143350a68 = (void*)AutoRegisterFactory_BSTDerivedCreator_MovementMessageActivateDoor_MovementMessage_BSTSmartPointerPathingFactor;
         void** factory = &DAT_143350a68;
         char inserted;
         char* factoryTable = (char*)BSTSingletonImplicit_QInstance_a6e20(a1) + 8;
         BSTScatterTable_Insert_a6be0(factoryTable, &v5, (void**)&factory, &inserted);
-        DAT_143350a68 = (void*)DAT_141ac4458;
+        DAT_143350a68 = (void*)AutoRegisterPathing_MovementMessageActivateDoor_BSTSmartPointerPathingFactoryManager_MovementMessage_64_vftabl;
         return crt_atexit(sub_1417b6a70);
     } catch (...) {
         throw;

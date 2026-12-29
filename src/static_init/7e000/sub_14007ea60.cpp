@@ -48,7 +48,7 @@ extern "C" void sub_14007ea60()
 {
     {
     char key[16];
-    void* id = BSFixedString_ctor_b0f90(key, str_1418bc848);
+    void* id = BSFixedString_ctor_b0f90(key, str_hkPhoneme);
     DAT_1431e1110 = vtbl_1418bc810;
     if (CreateFactoryInstanceFromRecord_guard > _Init_thread_epoch) {
         _Init_thread_header(&CreateFactoryInstanceFromRecord_guard);

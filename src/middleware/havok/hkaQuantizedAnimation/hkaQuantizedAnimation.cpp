@@ -108,7 +108,7 @@ char* hkaQuantizedAnimation::ctor(char* binding /* name src: FO4_PDB */, char* s
     long long v7 = 0;
     int sz;
     hkaAnimation_ctor((char*)this, ((Struct_140bfe6a0_binding*)binding)->unk18, skeleton);
-    *(void**)this = DAT_141a0ba70;
+    *(void**)this = hkaQuantizedAnimation_vftable;
     this->data.data = nullptr;
     this->data.size = 0;
     *(unsigned int*)&this->data.capacityAndFlags = 0x80000000;
@@ -183,7 +183,7 @@ char* hkaQuantizedAnimation::ctor_feaf0(char* binding /* name src: FO4_PDB */, l
     SKD_FN(140bfeaf0);
     char v12[56];
     ((void (*)(char* a, char* b, int))hkaAnimation_ctor)((char*)this, ((Struct_140bfeaf0_binding*)binding)->unk18, skeleton);
-    *(void**)this = DAT_141a0ba70;
+    *(void**)this = hkaQuantizedAnimation_vftable;
     this->data.data = nullptr;
     this->data.size = 0;
     *(unsigned int*)&this->data.capacityAndFlags = 0x80000000u;

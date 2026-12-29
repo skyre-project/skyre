@@ -46,7 +46,7 @@ extern "C" float sub_140b497a0(Struct_140b497a0_a1* a1, void* a2) {
     Struct_140b497a0_cur* cur = (Struct_140b497a0_cur*)value->unk08;
     unsigned long long v4 = 0;
     if ((unsigned long long)cur < value->unk18) {
-        *(const char**)&cur->unk00 = DAT_1419eb3e0;
+        *(const char**)&cur->unk00 = str_TthkpShapeCollectionGetMaximumProjection;
         unsigned long long t = __rdtsc();
         v4 = (t >> 32) << 32;
         cur->unk08 = (unsigned)t;

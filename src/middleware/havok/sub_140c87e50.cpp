@@ -106,7 +106,7 @@ extern "C" void sub_140c87e50(Struct_140c87e50_a1* a1, __m128** a2, Struct_140c8
     Struct_140c87e50_tls* tls = (Struct_140c87e50_tls*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140c87e50_cur* cur = (Struct_140c87e50_cur*)tls->unk08;
     if ((uint64_t)cur < tls->unk18) {
-        cur->unk00 = str_141a1a908;
+        cur->unk00 = str_TtMultiSphereTriangle;
         cur->unk08 = __rdtsc();
         tls->unk08 = (uint64_t)&cur->unk10;
     }

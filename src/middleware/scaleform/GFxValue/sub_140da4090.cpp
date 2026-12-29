@@ -107,7 +107,7 @@ __forceinline void NumberToString(Struct_140da4090_fnCall* fn, Struct_140da4090_
 
 extern "C" void sub_140da4090(Struct_140da4090_fnCall* fn /* src: GUESS (high) */) {
     if (!GASFnCall_CheckThisPtr(fn, 0x12)) {
-        GASFnCall_ThisPtrError(fn, DAT_141a2d4f8, 0, 0);
+        GASFnCall_ThisPtrError(fn, str_ColorTransform, 0, 0);
         return;
     }
 
@@ -129,21 +129,21 @@ extern "C" void sub_140da4090(Struct_140da4090_fnCall* fn /* src: GUESS (high) *
 
     Struct_140da4090_stringBuffer text;
     GStringBuffer_ctor_fcaa0(&text, GMemory_pGlobalHeap);
-    Scaleform_StringBuffer_AppendString(&text, DAT_141a31700, ~0ull);
+    Scaleform_StringBuffer_AppendString(&text, str_redMultiplier, ~0ull);
     Scaleform_StringBuffer_AppendString(&text, parts[0]->data, ~0ull);
-    Scaleform_StringBuffer_AppendString(&text, DAT_141a31710, ~0ull);
+    Scaleform_StringBuffer_AppendString(&text, str_greenMultiplier, ~0ull);
     Scaleform_StringBuffer_AppendString(&text, parts[1]->data, ~0ull);
-    Scaleform_StringBuffer_AppendString(&text, DAT_141a31728, ~0ull);
+    Scaleform_StringBuffer_AppendString(&text, str_blueMultiplier, ~0ull);
     Scaleform_StringBuffer_AppendString(&text, parts[2]->data, ~0ull);
-    Scaleform_StringBuffer_AppendString(&text, DAT_141a31740, ~0ull);
+    Scaleform_StringBuffer_AppendString(&text, str_alphaMultiplier, ~0ull);
     Scaleform_StringBuffer_AppendString(&text, parts[3]->data, ~0ull);
-    Scaleform_StringBuffer_AppendString(&text, DAT_141a31758, ~0ull);
+    Scaleform_StringBuffer_AppendString(&text, str_redOffset, ~0ull);
     Scaleform_StringBuffer_AppendString(&text, parts[4]->data, ~0ull);
-    Scaleform_StringBuffer_AppendString(&text, DAT_141a31768, ~0ull);
+    Scaleform_StringBuffer_AppendString(&text, str_greenOffset, ~0ull);
     Scaleform_StringBuffer_AppendString(&text, parts[5]->data, ~0ull);
-    Scaleform_StringBuffer_AppendString(&text, DAT_141a31778, ~0ull);
+    Scaleform_StringBuffer_AppendString(&text, str_blueOffset, ~0ull);
     Scaleform_StringBuffer_AppendString(&text, parts[6]->data, ~0ull);
-    Scaleform_StringBuffer_AppendString(&text, DAT_141a31788, ~0ull);
+    Scaleform_StringBuffer_AppendString(&text, str_alphaOffset, ~0ull);
     Scaleform_StringBuffer_AppendString(&text, parts[7]->data, ~0ull);
     Scaleform_StringBuffer_AppendString(&text, str_Char29, ~0ull);
 

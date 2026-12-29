@@ -36,7 +36,7 @@ extern "C" unsigned DAT_14369a278;
 extern "C" int sub_1400f4b30(void) {
   try {
     void* v0 = BSFixedString_GetDirectionPassThrough();
-    DAT_1433510e8 = DAT_141ac8748;
+    DAT_1433510e8 = AutoRegisterFactory_BSTDerivedCreator_MovementHandlerAgentDirectionPassThrough_MovementAgent_BSTCreateFactoryM;
     unsigned idx = g_tls_index;
     ModuleTlsBlock* tlsb = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)idx * 8);
     if (MovementControllerAI_LoadSet_guard_2 > tlsb->initThreadEpoch) {
@@ -53,7 +53,7 @@ extern "C" int sub_1400f4b30(void) {
     }
     long long* v4 = (long long*)&DAT_1433510e8;
     BSTScatterTable_InsertOrAssign_a3560((long long)MovementControllerAI_LoadSet_static_data_4, (long long*)v0, (long long*)&v4);
-    DAT_1433510e8 = DAT_141ac8788;
+    DAT_1433510e8 = AutoRegisterMovementAgentCreator_MovementHandlerAgentDirectionPassThrough_vftable;
     sub_141220170(5, v0);
     return crt_atexit(dtor_1417b7590);
   } catch (...) {

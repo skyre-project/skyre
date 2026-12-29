@@ -45,7 +45,7 @@ extern "C" void sub_14128c3f0(int a1, int a2, const char* a3, const char* a4, va
     buffer[0] = 0;
     char prefixStorage[8];
     const char* logLevelName = GetLogLevelName(a1);
-    bnet_FixedString_Format_8d8e0(prefixStorage, DAT_141ad2708, a3, logLevelName);
+    bnet_FixedString_Format_8d8e0(prefixStorage, str_Log, a3, logLevelName);
     long long prefixEnd = prefixLength;
     if (DAT_1420d4ff0[g_bnet_WebSocketJob_CheckReceiveFrame_index]) {
         char buf[0x800];

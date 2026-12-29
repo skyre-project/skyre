@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: bnet::Mods::ListCollectionRequest::Base::Base  // src: GUESS (confidence: medium) (constructor: sets up the base request, sets the vtable 141af5c30 and stores the arguments; class from base of the collection list requests)
 // sub_141368430: ctor-like init; sets vtable, moves 16-byte src pair to +0x23028, adds "Accept: application/json" header.
 
@@ -18,8 +19,8 @@ extern "C" void JsonWriter_ctor_ffec0(void* self);  // 1412ffec0
 extern "C" void bnet_Request_AddAgentHeader_5d7f0(void* self);  // 14135d7f0
 extern "C" void bnet_Request_AddHeader_49740(char* self, void* /*unused*/, void** src);  // 141349740
 extern "C" char DAT_141af5c30[];
-extern "C" char DAT_141af2028[];
-extern "C" char DAT_141b0d650[];
+extern "C" char str_141af2028[];
+extern "C" char str_141b0d650[];
 
 extern "C" void* sub_141368430(Struct_141368430_self* self, int a2, void* a3, int a4, void* a5, unsigned char a6, unsigned char a7) {
     bnet_Request_ctor_d39a0(self, a2, a3, a4, a6, a7);
@@ -31,7 +32,7 @@ extern "C" void* sub_141368430(Struct_141368430_self* self, int a2, void* a3, in
     *((unsigned long long*)a5 + 1) = 0;
     self->unk23038 = 0;
     bnet_Request_AddAgentHeader_5d7f0(self);
-    a5 = DAT_141b0d650;
-    bnet_Request_AddHeader_49740((char*)self, DAT_141af2028, &a5);
+    a5 = wstr_ApplicationJson;
+    bnet_Request_AddHeader_49740((char*)self, wstr_Accept, &a5);
     return self;
 }

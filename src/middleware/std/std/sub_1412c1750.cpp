@@ -1,6 +1,7 @@
 // name: std::_Ref_count_obj<BSPlatform::BNet::ContentQuery>::_Ref_count_obj  // src: GUESS (confidence: medium) (sets the counts and the vtable 141ade810 and constructs the content query, "No Description", behind them)
 // locals: src: GUESS (confidence: medium) (named from their use)
 #include <windows.h>
+#include "global_names.h"
 
 namespace {
 // Struct_1412c1750_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -67,7 +68,7 @@ struct Guard {
 extern "C" char* sub_1412c1750(Struct_1412c1750_a1* self /* src: GUESS (medium) */, Struct_1412c1750_a2* a2, int* a3, long long* a4, char** a5) {
     self->unk08 = 1;
     self->unk0C = 1;
-    self->unk00 = DAT_141ade810;
+    self->unk00 = std_Ref_count_obj_BSPlatform_searchResultHandler_vftable;
     Struct_1412c1750_v8* unk10 = (Struct_1412c1750_v8*)&self->unk10;
     char buf[56];
     Guard g;
@@ -98,7 +99,7 @@ extern "C" char* sub_1412c1750(Struct_1412c1750_a1* self /* src: GUESS (medium) 
     BSTArrayBase_ctor((char*)&unk10->unk88);
     unk10->unk90 = nullptr;
     unk10->unk98 = 0;
-    BSString_Set_0d710((BSStr*)&unk10->unk90, DAT_141ade710, 0);
+    BSString_Set_0d710((BSStr*)&unk10->unk90, str_NoDescription, 0);
     if (v11)
         BSString_Set_0d710((BSStr*)&unk10->unk90, v11, 0);
     return (char*)self;

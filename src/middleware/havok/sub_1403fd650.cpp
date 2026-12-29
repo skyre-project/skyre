@@ -76,16 +76,16 @@ extern "C" void sub_1403fd650() {
     hkMemoryRouter* v2 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Struct_1403fd650_q* q = (Struct_1403fd650_q*)v2->heap->blockAlloc(0x10);
     q->unk08 = 0x1ffff;
-    q->unk00 = DAT_141866d60;
+    q->unk00 = HavokStreambufFactory_vftable;
     if (DAT_14325a8a0)
         RefCountedObject_Release(DAT_14325a8a0);
     DAT_14325a8a0 = q;
 
     char Buffer[296];
     GetCurrentDirectoryA(0x104, Buffer);
-    char* m = crt_strstr_a97e6(Buffer, str_1417f95a8);
+    char* m = crt_strstr_a97e6(Buffer, str_TES4);
     if (!m)
-        m = crt_strstr_a97e6(Buffer, str_141866e44);
+        m = crt_strstr_a97e6(Buffer, str_tes4);
     if (m) {
         unsigned long long n = m - Buffer;
         strncpy_s((char*)&s->tes4RootPath, n + 1, Buffer, n);

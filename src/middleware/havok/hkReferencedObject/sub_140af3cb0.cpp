@@ -52,7 +52,7 @@ extern "C" void sub_140af3cb0(Struct_140af3cb0_a1* self, int eventId, hkReferenc
         hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkbStateMachine__EventPropertyArray* eventPropertyArray = (hkbStateMachine__EventPropertyArray*)(char*)Value->heap->blockAlloc(0x20);
         *(int*)&eventPropertyArray->memSizeAndFlags = 0x1FFFF;
-        *(void**)eventPropertyArray = DAT_1419e2948;
+        *(void**)eventPropertyArray = hkbStateMachine_EventPropertyArray_vftable;
         eventPropertyArray->events.data = 0;
         eventPropertyArray->events.size = 0;
         eventPropertyArray->events.capacityAndFlags = 0x80000000;

@@ -11,7 +11,7 @@ extern "C" char DAT_141820b98[];
 extern "C" char DAT_1420bce08[];
 
 extern "C" void* sub_140ba1a90(hkpPhysicsData* self) {
-    *(void**)self = DAT_1419fac20;
+    *(void**)self = hkpPhysicsData_vftable;
     hkpWorldCinfo* worldCinfo = self->worldCinfo;
     if (worldCinfo)
         hkReferencedObject_RemoveReference((RefObj*)worldCinfo);

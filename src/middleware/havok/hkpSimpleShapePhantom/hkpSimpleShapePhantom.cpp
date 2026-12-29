@@ -38,8 +38,8 @@ struct Struct_140b62350_colInput {
 static_assert(sizeof(Struct_140b62350_colInput) == 0x58, "Struct_140b62350_colInput layout");
 }
 extern "C" void hkpPhantom_updateBroadPhase(char* self, void* arg);  // 140b6f9f0
-extern "C" float dword_141829400;
-extern "C" float dword_141B5BE14;
+extern "C" float DAT_141829400;
+extern "C" float DAT_141b5be14;
 namespace {
 struct alignas(16) Aabb {
     __m128 m_min;
@@ -87,7 +87,7 @@ void hkpSimpleShapePhantom::setPositionAndLinearCast(void* a2__p, void* a3__p, v
     hkpWorld* world = this->world;
     hkpProcessCollisionInput* colInput = world->collisionInput;
 
-    float extraRadius = colInput->tolerance * dword_141B5BE14 + ((const float*)a3)[5];
+    float extraRadius = colInput->tolerance * kFloat_0p5_copy3 + ((const float*)a3)[5];
 
     Aabb aabb;
     (*(void(__fastcall**)(void*, void*, float, void*))(*(uint64_t*)shape + 0x38))(
@@ -102,7 +102,7 @@ void hkpSimpleShapePhantom::setPositionAndLinearCast(void* a2__p, void* a3__p, v
 
     world = this->world;
     LinearCastInput castIn;
-    castIn.m_maxExtraPenetration = dword_141829400;
+    castIn.m_maxExtraPenetration = kFloat_1p192093em7;
     castIn.f0c = 0;
 
     colInput = world->collisionInput;

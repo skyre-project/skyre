@@ -17,8 +17,8 @@ extern "C" long long DAT_143267108;
 extern "C" void* sub_1400dd840(void) {
     Opaque_1400dd840_r* r = (Opaque_1400dd840_r*)(BSSpeedSamplerModifier_getVtable());
     DAT_143267100 = r;
-    BSSpeedSamplerModifierTypeInfo = (void*)str_141a00658;
-    DAT_1432670e8 = (void*)str_141a006f0;
+    BSSpeedSamplerModifierTypeInfo = (void*)str_BSSpeedSamplerModifier;
+    DAT_1432670e8 = (void*)str_BSSpeedSamplerModifier_2;
     DAT_1432670f0 = (void*)BSSpeedSamplerModifier_BSSpeedSamplerModifier_IfNotNull;
     DAT_1432670f8 = (void*)sub_140bb00a0;
     DAT_143267108 = 0x60;

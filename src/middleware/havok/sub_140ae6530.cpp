@@ -22,5 +22,5 @@ extern "C" void** sub_140ae6530() {
     o.c = 0;
     o.vt = hkbNode_vftable;
     hkStringPtr_ctor_a77c0(v1);
-    return (void**)DAT_1419e0990;
+    return (void**)hkbGetWorldFromModelModifier_vftable;
 }

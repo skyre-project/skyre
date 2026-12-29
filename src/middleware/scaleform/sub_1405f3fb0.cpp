@@ -38,7 +38,7 @@ extern "C" long long DAT_1431e0138;
 extern "C" long long sub_1405f3fb0(Struct_1405f3fb0_a1* self /* src: GUESS (medium) */, unsigned a2, void* a3, void* a4, Struct_1405f3fb0_a5* a5, void* a6) {
     if (*(char*)&((Struct_140573d00_ret*)(BSWin32SystemUtility_func()))->unk11F != 0) {
         void* callbackStorage[9];
-        callbackStorage[0] = DAT_1418efac8;
+        callbackStorage[0] = std_Func_impl_no_alloc_void_cdecl_BSPlatform_BNetResult_unsigned_int64_void_BSPlatform_BNetResult_unsigned_int;
         callbackStorage[1] = (void*)sub_1405f9ea0;
         callbackStorage[7] = callbackStorage;
         long long v11 = (*(long long (**)(long long, void*, void*, void*))a5)(

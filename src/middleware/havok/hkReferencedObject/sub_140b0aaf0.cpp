@@ -24,7 +24,7 @@ extern "C" void* sub_140b0aaf0(hkbFootIkModifier* footIkModifier /* src: GUESS (
     void** unk80 = (void**)(unsigned long long*)&footIkModifier->legs.data;
     (*(void**)footIkModifier) = hkbModifier_vftable;
     *(char*)&footIkModifier->enable = src->enable;
-    (*(void**)footIkModifier) = DAT_1419e0558;
+    (*(void**)footIkModifier) = hkbFootIkModifier_vftable;
     *(unsigned int*)&footIkModifier->gains.onOffGain = 0x3E4CCCCD;
     *(unsigned int*)&footIkModifier->gains.groundAscendingGain = 0x3F800000;
     *(unsigned int*)&footIkModifier->gains.groundDescendingGain = 0x3F800000;

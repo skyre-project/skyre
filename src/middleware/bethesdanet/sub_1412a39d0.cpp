@@ -3,6 +3,7 @@
 // ~0 if there is no platform yet or if one of the texts has characters that cannot be right: onResult is then called at once.
 #include "bnet_document_status.h"
 #include "bs_async_request_start.h"
+#include "global_names.h"
 
 struct Platform {
     char unk00[10];                     // 00
@@ -92,7 +93,7 @@ static __forceinline bool IsValidText(const char* text, bool (*isPermitted)(unsi
 }
 
 static __forceinline void Construct(AuthenticateCallback* self, AccountManager* manager) {
-    self->callableBuffer[0] = DAT_141ad8810;
+    self->callableBuffer[0] = bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_bnet_UniquePtr_bne_21;
     self->callableBuffer[1] = manager;
     self->callable.object = self->callableBuffer;
     self->callable.deleter = DestroyObject_b1170;
@@ -103,7 +104,7 @@ static __forceinline void Construct(AuthenticateCallback* self, AccountManager* 
     bnet_DocumentStatus_ctor_abc90(self->documents);
     self->userData = nullptr;
     self->hasAnswer = false;
-    self->vtbl = DAT_141ad7d80;
+    self->vtbl = bnet_Callback_bnet_UniquePtr_bnet_Account_AuthResult_bnet_Account_AuthenticationStatus_vftable;
 }
 
 static __forceinline void CallWithError(msvc::Function* onResult, int error) {

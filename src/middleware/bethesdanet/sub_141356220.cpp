@@ -42,10 +42,10 @@ extern "C" void* sub_141356220(void* self, long long* a2, Struct_141356220_a3* o
     long long tokenSession[2];
     long long languageSession[2];
 
-    Struct_141356220_v8* url = (Struct_141356220_v8*)bnet_Url_ctor((char*)v20, DAT_141af4490);
+    Struct_141356220_v8* url = (Struct_141356220_v8*)bnet_Url_ctor((char*)v20, str_ugcmodsV2Collection_3);
     bnet_Url_AppendPath((char*)v20, object->unk00);
     if (!bnet_IsNullOrEmpty(object->unk08))
-        bnet_Url_AppendParameter(v20, DAT_141aed590, object->unk08);
+        bnet_Url_AppendParameter(v20, str_product, object->unk08);
 
     void* p = (void*)((long long*)url)[0];
     if (((long long*)url)[2] == ((long long*)url)[0])

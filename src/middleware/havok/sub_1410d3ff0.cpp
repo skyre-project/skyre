@@ -3,6 +3,7 @@
 #include "types/hkpCollisionInput.h"
 #include "types/hkpCdBodyPairCollector.h"
 #include "types/hkpCdBody.h"
+#include "global_names.h"
 namespace {
 struct FlipCollector {
     void** vt;
@@ -16,6 +17,6 @@ extern "C" void* sub_1410d3ff0(hkpCdBody* bodyA, hkpCdBody* bodyB, hkpCollisionI
     FlipCollector c;
     c.p = collector;
     c.flag = 0;
-    c.vt = (void**)DAT_141a19b18;
+    c.vt = (void**)hkpSymmetricAgentFlipBodyCollector_vftable;
     return hkpHeightFieldAgent_staticGetPenetrations(bodyB, bodyA, input, &c);
 }

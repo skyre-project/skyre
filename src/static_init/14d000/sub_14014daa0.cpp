@@ -3,6 +3,7 @@
 #include "types/EnchantmentItem.h"
 #include <windows.h>
 #include <stdint.h>
+#include "global_names.h"
 
 extern "C" void MagicItem_ctor(void*);  // 14014fff0
 extern "C" void MagicItem_InitializeData();  // 1401500b0
@@ -16,9 +17,9 @@ extern "C" void* sub_14014daa0(EnchantmentItem* self) {
     } catch (...) {
         throw;
     }
-    (*(void**)self) = DAT_1417e1aa0;
-    *(void**)&static_cast<TESFullName&>(*self) = DAT_1417e1e30;
-    *(void**)&static_cast<BGSKeywordForm&>(*self) = DAT_1417e1e68;
+    (*(void**)self) = EnchantmentItem_vftable;
+    *(void**)&static_cast<TESFullName&>(*self) = EnchantmentItem_vftable_30;
+    *(void**)&static_cast<BGSKeywordForm&>(*self) = EnchantmentItem_vftable_40;
     self->data.costOverride = -1;
     self->formType = 0x15;
     self->data.costOverride = -1;

@@ -30,17 +30,17 @@ extern "C" void** sub_1412a9960(void** self, void** a2, void** buffer /* src: GU
         }
         void** copy = (void**)g_bnet_ModDetails_dtor_pItem(0x10);
         self[0] = copy;
-        copy[0] = DAT_141ad87e8;
+        copy[0] = bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_bnet_UniquePtr_bne_20;
         copy[1] = *a2;
-        copy[0] = DAT_141ad8810;
+        copy[0] = bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_bnet_UniquePtr_bne_21;
         self[1] = (void*)bnet_DeleteObject_a9220;
         return self;
     } else {
         self[0] = buffer;
-        buffer[0] = DAT_141ad87e8;
+        buffer[0] = bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_bnet_UniquePtr_bne_20;
         buffer[1] = *a2;
         self[1] = (void*)DestroyObject_b1170;
-        buffer[0] = DAT_141ad8810;
+        buffer[0] = bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_bnet_UniquePtr_bne_21;
         return self;
     }
 }

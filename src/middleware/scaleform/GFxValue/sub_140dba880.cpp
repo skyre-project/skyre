@@ -3,6 +3,7 @@
 // Reconstructed: checks type 0x23 on the object, applies a time-delta adjustment to the record at +0x10/+0x20 and returns the result.
 #include "types/GASFnCall.h"
 #include "types/Struct_140dba5c0.h"
+#include "global_names.h"
 
 namespace {
 // Struct_140dba880_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -26,7 +27,7 @@ extern "C" char DAT_141a2d528[];
 
 extern "C" long long sub_140dba880(GASFnCall* fnCall) {
     if (!GASFnCall_CheckThisPtr(fnCall, 0x23)) {
-        GASFnCall_ThisPtrError((char*)fnCall, DAT_141a2d528, 0, 0);
+        GASFnCall_ThisPtrError((char*)fnCall, str_Date, 0, 0);
         return 0;
     }
     char* result = (char*)fnCall->ThisPtr;

@@ -41,7 +41,7 @@ extern "C" void BSFixedString_Release(void* p);  // 140eb1100
 
 extern "C" void* vtbl_1417e1408[];
 extern "C" void* vtbl_1417e16e8[];
-extern "C" char str_141b58020[];
+extern "C" char DAT_141b58020[];
 extern "C" void* DAT_143210eb0;
 
 namespace {
@@ -152,7 +152,7 @@ extern "C" long long sub_140649e00(Struct_140648d70* self /* src: GUESS (medium)
                 Rec rec;
                 Rec_ctor_e7ac0(&rec, recOff + (char*)self->unkD8 + 0x48);
                 Struct_140649e00_entry* entry = (Struct_140649e00_entry*)(recOff + (char*)self->unkD8);  // src: GUESS (medium)
-                const char* defStr = str_141b58020;  // src: GUESS (low)
+                const char* defStr = str_Empty_19;  // src: GUESS (low)
                 const char* str1 = defStr;  // src: GUESS (low)
                 if (entry->unk00)
                     str1 = (const char*)entry->unk00;

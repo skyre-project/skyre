@@ -9,5 +9,5 @@ extern "C" char desc_141a134d0[];
 extern "C" char desc_1420c7f30[];
 
 extern "C" void* sub_1400e2000(void) {
-    return hkClass_ctor(DAT_143272a70, str_141a15a88, hkReferencedObjectClass, 0x40, (void*)0, 0, desc_141a134d0, 1, desc_1420c7f30, 5, (void*)0, (void*)0, 0, 1);
+    return hkClass_ctor(DAT_143272a70, str_hkxIndexBuffer, hkReferencedObjectClass, 0x40, (void*)0, 0, desc_141a134d0, 1, desc_1420c7f30, 5, (void*)0, (void*)0, 0, 1);
 }

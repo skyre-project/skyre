@@ -46,7 +46,7 @@ extern "C" char* hkPlatformObjectWriter_Cache_ctor(char* a);  // 140cb9e00
 extern "C" hkPlatformObjectWriter* sub_140cb9ff0(hkPlatformObjectWriter* a1, int* layout /* name src: FO4_PDB */, hkReferencedObject* cache /* name src: FO4_PDB */, int flags /* name src: FO4_PDB */) {
     int v13;
     *(int*)&a1->memSizeAndFlags = 0x1ffff;
-    *(void**)a1 = DAT_141a1b8f8;
+    *(void**)a1 = hkPlatformObjectWriter_vftable;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* mm = tls->heap;
     Struct_140cb9ff0_v8* v8 = (Struct_140cb9ff0_v8*)(char*)mm->blockAlloc(0x20);

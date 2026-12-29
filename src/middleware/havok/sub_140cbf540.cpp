@@ -15,7 +15,7 @@ extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" Struct_140ab59a0* hkCachedHashMap_ctor_b5560(void** out);  // 140ab5560
 
 extern "C" char* sub_140cbf540(hkPackfileData* self) {
-    (*(void**)self) = DAT_141a1b990;
+    (*(void**)self) = hkPackfileData_vftable;
     self->unk10 = 0;
     self->unk18 = 0;
     self->unk08 = 0x1FFFF;

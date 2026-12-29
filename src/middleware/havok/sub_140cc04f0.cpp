@@ -15,7 +15,7 @@ extern "C" hkMemoryStreamReader* hkMemoryStreamReader_ctor(hkMemoryStreamReader*
 struct Opaque_140cc04f0_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 extern "C" hkIArchive* sub_140cc04f0(hkIArchive* self, const Opaque_140cc04f0_a2* mem, unsigned int memSize, char byteswap) {
     *(unsigned int*)&self->memSizeAndFlags = 0x1ffff;
-    *(void**)self = DAT_141a1ba48;
+    *(void**)self = hkIArchive_vftable;
     *(char*)&self->byteSwap = byteswap;
     hkMemoryRouter* value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = value->heap;

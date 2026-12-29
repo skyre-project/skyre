@@ -51,7 +51,7 @@ extern "C" hkDataArrayImpl* /* src: LE_MAP */ sub_140c65ba0(hkDataArrayNative* s
     char* unk10 = (char*)self->unk10;
     int unk24 = self->unk24;
     int unk20 = self->unk20;
-    result->unk00 = DAT_141a18ae8;
+    result->unk00 = hkDataArrayNative_vftable;
     result->unk10 = unk10;
     result->unk20 = unk20;
     result->unk24 = unk24;

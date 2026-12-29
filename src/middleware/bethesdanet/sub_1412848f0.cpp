@@ -45,7 +45,7 @@ struct Holder {
 
 extern "C" void** sub_1412848f0(Struct_1412848f0_a1* a1, void** out) {
     Struct_1412848f0_obj* obj = (Struct_1412848f0_obj*)g_bnet_ModDetails_dtor_pItem(0x4d0);
-    obj->unk00 = DAT_141ad1748;
+    obj->unk00 = bnet_detail_CallbackImpl_1_bnet_UniquePtr_bnet_MOTD_Messages_bnet_HttpResponseInfo_vftable;
     void** dst = (void**)&obj->unk08;
     dst[0] = 0;
     dst[1] = 0;
@@ -71,7 +71,7 @@ extern "C" void** sub_1412848f0(Struct_1412848f0_a1* a1, void** out) {
     }
     bnet_CallbackParams_ctor_810c0(&obj->unk78, &a1->unk78);
     ((char*)obj)[0x4c8] = ((char*)a1)[0x4c8];
-    obj->unk00 = DAT_141ad1768;
+    obj->unk00 = bnet_Callback_bnet_UniquePtr_bnet_MOTD_Messages_bnet_HttpResponseInfo_vftable;
     out[0] = obj;
     out[1] = (void*)bnet_DeleteObject_7f1c0;
     return out;

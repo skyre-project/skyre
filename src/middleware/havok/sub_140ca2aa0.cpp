@@ -28,7 +28,7 @@ extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" void** hkxAttributeHolder_dtor_a1fb0(hkxAttributeHolder* self);  // 140ca1fb0
 
 extern "C" void** sub_140ca2aa0(hkxNode* a1) {
-    *(void**)a1 = DAT_141a15528;
+    *(void**)a1 = hkxNode_vftable;
     hkStringPtr_dtor((char*)&a1->userProperties);
     long long i = a1->annotations.size - 1;
     if (i >= 0) {

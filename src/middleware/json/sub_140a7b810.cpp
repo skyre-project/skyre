@@ -3,6 +3,7 @@
 // enableYAMLCompatibility and dropNullPlaceholders both false.
 
 #include <cstddef>
+#include "global_names.h"
 
 namespace {
 // Struct_140a7b810_builder: the StreamWriterBuilder object this constructor fills; src: SHAPE (no class identity beyond the vtable)
@@ -85,8 +86,8 @@ extern "C" void* sub_140a7b810(void* self /* src: GUESS (high) */) {
     setting.unk10 = nullptr;
     setting.unk18 = nullptr;
     setting.unk20 = nullptr;
-    setting.text = Json_Value_duplicateAndPrefixStringValue(DAT_141817284, 3u);
-    SetSetting(builder, DAT_1419b3ea0, DAT_1419b3eac, &setting);
+    setting.text = Json_Value_duplicateAndPrefixStringValue(str_All, 3u);
+    SetSetting(builder, str_commentStyle, DAT_1419b3eac, &setting);
 
     // indentation = "\t"
     setting.kind = 4;
@@ -95,7 +96,7 @@ extern "C" void* sub_140a7b810(void* self /* src: GUESS (high) */) {
     setting.unk18 = nullptr;
     setting.unk20 = nullptr;
     setting.text = Json_Value_duplicateAndPrefixStringValue(DAT_1419b6958, 1u);
-    SetSetting(builder, DAT_1419b3eb0, DAT_1419b3ebb, &setting);
+    SetSetting(builder, str_indentation, DAT_1419b3ebb, &setting);
 
     // enableYAMLCompatibility = false
     setting.kind = 5;
@@ -104,7 +105,7 @@ extern "C" void* sub_140a7b810(void* self /* src: GUESS (high) */) {
     setting.unk18 = nullptr;
     setting.unk20 = nullptr;
     setting.textByte = 0;
-    SetSetting(builder, DAT_1419b6900, DAT_1419b6917, &setting);
+    SetSetting(builder, str_enableYAMLCompatibility, DAT_1419b6917, &setting);
 
     // dropNullPlaceholders = false
     setting.kind = 5;
@@ -113,7 +114,7 @@ extern "C" void* sub_140a7b810(void* self /* src: GUESS (high) */) {
     setting.unk18 = nullptr;
     setting.unk20 = nullptr;
     setting.textByte = 0;
-    SetSetting(builder, DAT_1419b6918, DAT_1419b692c, &setting);
+    SetSetting(builder, str_dropNullPlaceholders, DAT_1419b692c, &setting);
 
     return self;
 }

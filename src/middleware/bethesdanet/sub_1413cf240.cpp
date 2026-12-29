@@ -29,13 +29,13 @@ static_assert(sizeof(Struct_1413cf240_vs) == 0x28, "Struct_1413cf240_vs layout")
 
 extern "C" char DAT_141b0a5a0[];
 extern "C" char DAT_141b0a628[];
-extern "C" char DAT_141b0d650[];
+extern "C" char str_141b0d650[];
 extern "C" char DAT_141b09fa8[];
 extern "C" char DAT_141b09fc0[];
 extern "C" char DAT_141b0a6b0[];
 extern "C" char DAT_141b09fd8[];
-extern "C" char DAT_141aed6d4[];
-extern "C" char DAT_141af2028[];
+extern "C" char str_141aed6d4[];
+extern "C" char str_141af2028[];
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
@@ -92,7 +92,7 @@ extern "C" char* sub_1413cf240(Struct_14134b2f0* self, unsigned long long* a2, l
         numberText[1] = 0;
         textLength = 0;
     }
-    bnet_Url_AppendPath((char*)v22, DAT_141b0a6b0);
+    bnet_Url_AppendPath((char*)v22, str_combinedEntitlements);
     unk20 = *(unsigned long long*)url;
     if (((unsigned long long*)url)[2] == *(unsigned long long*)url)
         unk20 = (unsigned long long)&url->unk20;

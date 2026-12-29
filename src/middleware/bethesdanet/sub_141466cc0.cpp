@@ -18,7 +18,7 @@ extern "C" void DestroyObject_6b730(void*** a);  // 14146b730
 
 extern "C" char off_141b1ca78[];
 extern "C" char off_141b1d9a0[];
-extern "C" unsigned int dword_1420d5020;
+extern "C" unsigned int DAT_1420d5020;
 extern "C" long long DAT_143356368;
 extern "C" void (*DAT_143356370)(long long);
 
@@ -119,11 +119,11 @@ extern "C" void sub_141466cc0(uint64_t* a1) {
                 s, &res, &span_copy, &zero_arg, &ctx.vtbl);
             bnet_MoveListNode_Locked(a1 + 13, r);
         }
-        if (!bnet_Logger_IsMuted(dword_1420d5020, 0)) {
-            if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)dword_1420d5020) <= 0) {
+        if (!bnet_Logger_IsMuted(g_bnet_WebSocketJob_CheckReceiveFrame_index, 0)) {
+            if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_WebSocketJob_CheckReceiveFrame_index) <= 0) {
                 bnet_Log_BDK_Network_f8170(0, "WebSocket - Sending frame, %zu bytes (WebSocketJob OperationId : %llu)", a1[21], a1[14]);
             }
-            if (bnet_Logger_GoesToReport(0, dword_1420d5020)) {
+            if (bnet_Logger_GoesToReport(0, g_bnet_WebSocketJob_CheckReceiveFrame_index)) {
                 bnet_ReportLog_bdk_network_f81e0(0, "WebSocket - Sending frame, %zu bytes (WebSocketJob OperationId : %llu)", a1[21], a1[14]);
             }
         }

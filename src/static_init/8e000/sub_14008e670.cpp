@@ -50,6 +50,6 @@ extern "C" void sub_14008e670()
         idx = BSTArrayBase_AddUninitialized(DAT_1432042a8, &f, DAT_1432042a0, 0x18);
     }
     if (idx != 0xFFFFFFFFu)
-        BGSStoryEventMember_ctor(DAT_143204298 + (unsigned long long)idx * 0x18, 0, str_1418410ac, str_R1);
-    BGSFlatterNPCEvent_uiIndex = BGSStoryEventManager_RegisterEvent(BGSStoryEventManager_func(), str_141862738, DAT_1418e65b4, (const void*)&DAT_143204298, false);
+        BGSStoryEventMember_ctor(DAT_143204298 + (unsigned long long)idx * 0x18, 0, str_Actor, str_R1);
+    BGSFlatterNPCEvent_uiIndex = BGSStoryEventManager_RegisterEvent(BGSStoryEventManager_func(), str_Flatter, str_FLAT, (const void*)&DAT_143204298, false);
 }

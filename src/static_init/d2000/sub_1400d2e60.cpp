@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: `dynamic initializer for 'hkbRoleAttributeClass''  // src: LE_MAP (??__EhkbRoleAttributeClass@@YAXXZ, matched by unique string "hkbRoleAttribute")
 // sub_1400d2e60 (SkyrimSE.exe 1.7.104.0): compiler-generated static-initializer thunk.
 // Registers a Havok behavior-graph class descriptor: calls the hkClass
@@ -15,5 +16,5 @@ void hkClass_ctor(void*, const char*, void*, unsigned, void*, int, void*, int, v
 
 extern "C" void sub_1400d2e60()
 {
-    hkClass_ctor(DAT_14325bc20, str_1419dd340, 0, 4, 0, 0, DAT_1419c2f90, 2, DAT_1420be450, 2, 0, 0, 0, 0);
+    hkClass_ctor(DAT_14325bc20, str_hkbRoleAttribute, 0, 4, 0, 0, DAT_1419c2f90, 2, DAT_1420be450, 2, 0, 0, 0, 0);
 }

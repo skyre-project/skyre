@@ -64,12 +64,12 @@ __forceinline void TraceTag(unsigned long idx, const char* name) {
 
 struct Opaque_140c33050_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 extern "C" unsigned int* sub_140c33050(hkpCollectionCollectionAgent3* a1, Struct_140c33050_a2* a2, Opaque_140c33050_a3* a3, hkpShapeKeyTrackConsumer* a4) {
-    TraceTag(hkMonitorStream_m_instance, DAT_141a11d80);
+    TraceTag(hkMonitorStream_m_instance, str_TtProcessCollCollNar);
     unsigned int v11 = *(unsigned int*)a2;
     void* v12 = (*(void* (**)(void*))(*(char**)(*(char**)((void**)a1)[0]) + 0x20))(*(void**)((void**)a1)[0]);
     void* v13 = (*(void* (**)(void*))(*(char**)(*(char**)((void**)a1)[1]) + 0x20))(*(void**)((void**)a1)[1]);
     unsigned long long v15 = hkpShapeKeyTrackConsumer_getShapeKeysInBuffer(a3, v11);
-    TraceTag(hkMonitorStream_m_instance, DAT_141a11be8);
+    TraceTag(hkMonitorStream_m_instance, str_StNarrow);
     void** v19 = (void**)((void**)a1)[2];
     void* ctx = a2->unk08;
     if (v19) {

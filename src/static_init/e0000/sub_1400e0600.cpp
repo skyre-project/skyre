@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: Register_hkpRackAndPinionConstraintAtom  // src: GUESS (confidence: medium) (static-init thunk passing the class-name string to sub_140ab1660 with fixed type-info arguments)
 // sub_1400e0600: static-init thunk that registers "hkpRackAndPinionConstraintAtom" via sub_140ab1660.
 extern "C" long long hkClass_ctor(void* a1, void* a2, void* a3, unsigned a4,
@@ -10,7 +11,7 @@ extern "C" char str_141a0fb28[];
 extern "C" char off_141a0ddd0[];
 
 extern "C" long long sub_1400e0600(void) {
-    return hkClass_ctor(DAT_143270ac0, str_141a0fb28, DAT_143270c50, 0xC,
+    return hkClass_ctor(DAT_143270ac0, str_hkpRackAndPinionConstraintAtom, DAT_143270c50, 0xC,
                          (void*)0, (void*)0, (void*)0, 0,
                          off_141a0ddd0, 5, (void*)0, (void*)0,
                          0, 0);

@@ -99,7 +99,7 @@ extern "C" long long* sub_141342b60(long long* self, long long a2, long long a3,
     (*(void (**)(long long*, void*))(*(char**)a5 + 0x18))(a5, &obj->unk21FC0);
     ((long long*)obj)[0x43FA] = a3;
     if (a7)
-        bnet_Request_AddHeader_d4050(obj, DAT_141af10c0);
+        bnet_Request_AddHeader_d4050(obj, str_applicationOctetStream);
     self[0] = (long long)obj;
     self[1] = (long long)bnet_DeleteObject_42550;
     return self;

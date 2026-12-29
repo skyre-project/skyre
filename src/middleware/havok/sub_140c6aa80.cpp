@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "types/Struct_140ab59a0.h"
 #include "types/hkOArchive.h"
+#include "global_names.h"
 
 namespace {
 // Struct_140c6aa80_a4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -75,8 +76,8 @@ extern "C" void hkCachedHashMap_insert_b5b10(Tab140ab5b10* t, const char* key, v
 extern "C" hkOArchive* hkOArchive_ctor(char* a1, void* a2, char a3);  // 140ab7730
 extern "C" unsigned int hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_insert(void* a1, long long a2, void* a3, int a4);  // 140c6c060
 
-extern "C" void** off_1420BCE00;
-extern "C" void** off_1420BCE08;
+extern "C" void** DAT_1420bce00;
+extern "C" void** DAT_1420bce08;
 
 struct Opaque_140c6aa80_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 extern "C" char* sub_140c6aa80(Struct_140c6aa80_a1* a1, Opaque_140c6aa80_a2* a2, void* a3, Struct_140c6aa80_a4* a4) {
@@ -109,11 +110,11 @@ extern "C" char* sub_140c6aa80(Struct_140c6aa80_a1* a1, Opaque_140c6aa80_a2* a2,
 
     __m128i zero = _mm_setzero_si128();
     __m128i key = zero;
-    hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_insert(&a1->unk58, (long long)&off_1420BCE08, &key, 0);
+    hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_insert(&a1->unk58, (long long)&hkContainerHeapAllocator_s_alloc, &key, 0);
 
     ArrData* arr78 = (ArrData*)&a1->unk78;
     if ((uint32_t)arr78->size == (arr78->cap & 0x3FFFFFFF)) {
-        hkArrayUtil_reserveMore(&off_1420BCE00, arr78, 0x18);
+        hkArrayUtil_reserveMore(&hkContainerTempAllocator_s_alloc, arr78, 0x18);
     }
     int64_t idx = arr78->size;
     Struct_140c6aa80_elem* elem = &arr78->data[idx];
@@ -128,7 +129,7 @@ extern "C" char* sub_140c6aa80(Struct_140c6aa80_a1* a1, Opaque_140c6aa80_a2* a2,
         uint32_t n = cap1 * 2;
         int req = 0x200;
         if (n > 0x200) req = n;
-        hkArrayUtil_reserve(&off_1420BCE00, arr68, req, 1);
+        hkArrayUtil_reserve(&hkContainerTempAllocator_s_alloc, arr68, req, 1);
     }
 
     uint32_t cap2 = arr78->cap & 0x3FFFFFFF;
@@ -136,7 +137,7 @@ extern "C" char* sub_140c6aa80(Struct_140c6aa80_a1* a1, Opaque_140c6aa80_a2* a2,
         uint32_t n = cap2 * 2;
         int req = 0x80;
         if (n > 0x80) req = n;
-        hkArrayUtil_reserve(&off_1420BCE00, arr78, req, 0x18);
+        hkArrayUtil_reserve(&hkContainerTempAllocator_s_alloc, arr78, req, 0x18);
     }
 
     return (char*)a1;

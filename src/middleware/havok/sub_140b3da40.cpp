@@ -17,7 +17,7 @@ extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" void hkStringPtr_dtor(void* p);  // 140aa77d0
 
 extern "C" void* sub_140b3da40(hkpShapeInfo* self) {
-    *(void**)self = DAT_1419ea630;
+    *(void**)self = hkpShapeInfo_vftable;
     unsigned capacityAndFlags = self->childTransforms.capacityAndFlags;
     self->childTransforms.size = 0;
     if ((int)capacityAndFlags >= 0) {

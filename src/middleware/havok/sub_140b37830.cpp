@@ -7,7 +7,7 @@ extern "C" char DAT_1419e6bb8[];
 extern "C" void hkReferencedObject_AddReference(char* obj);  // 140aa26b0
 
 extern "C" hkpConvexTransformShapeBase* sub_140b37830(hkpConvexTransformShapeBase* self, int type, float radius, char* childShape, int reference) {
-    *(void**)self = DAT_1419e6ea0;
+    *(void**)self = hkpConvexTransformShapeBase_vftable;
     self->radius = radius;
     *(int*)&self->memSizeAndFlags = 0x1FFFF;
     self->userData = 0;

@@ -15,8 +15,8 @@ extern "C" void** sub_140adf230(hkbSetWorldFromModelModifier* a1) {
         *(void**)a1 = hkbNode_vftable;
         hkStringPtr_ctor_a77c0((char*)&a1->name);
         a1->id = 0xFFFF;
-        *(void**)a1 = DAT_1419e1de0;
-        return (void**)DAT_1419e1de0;
+        *(void**)a1 = hkbSetWorldFromModelModifier_vftable;
+        return (void**)hkbSetWorldFromModelModifier_vftable;
     }
     return 0;
 }

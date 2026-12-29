@@ -8,9 +8,9 @@ extern "C" void* DAT_14207a7c8;
 
 extern "C" void** sub_141745720() {
   try {
-    DAT_14207a7c8 = (void*)ConcreteFormFactory_BGSAddonNode_94_vftable;
+    g_ConcreteFormFactory_BGSAddonNode_94 = (void*)ConcreteFormFactory_BGSAddonNode_94_vftable;
     IFormFactory_UnregisterFormFactory((unsigned char)0x5e);
-    DAT_14207a7c8 = (void*)IFormFactory_vftable;
+    g_ConcreteFormFactory_BGSAddonNode_94 = (void*)IFormFactory_vftable;
     return (void**)IFormFactory_vftable;
   } catch (...) {
     throw;

@@ -110,7 +110,7 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" char vtbl_141a3c280[];
 extern "C" char vtbl_141a2b938[];
 extern "C" char vtbl_141a3be78[];
-extern "C" char str_141b58020[];
+extern "C" char DAT_141b58020[];
 
 extern "C" void RefCountImpl_Release(RefObj* p);  // 140cf3250
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
@@ -256,7 +256,7 @@ extern "C" unsigned int sub_140df8e00(GFxImageFileResourceCreator* a1, Struct_14
         if (v8)
             goto success_path;
         if (bindData.state < 2) {
-            BSFixedString_Set(&errStr, str_141b58020);
+            BSFixedString_Set(&errStr, str_Empty_19);
         } else {
             const char* msg = (const char*)GFxResourceLib_ResourceSlot_GetError(bindData.res);
             BSFixedString_Set(&errStr, msg);

@@ -4,6 +4,7 @@
 #include <windows.h>
 #include "skd_ints.h"
 #include <stdint.h>
+#include "global_names.h"
 #pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 // Computes min/max/range of three packed bytes, stores max to *value, a ratio to *saturation, and a signed-divided hue-like value to *hue.
 namespace {
@@ -36,9 +37,9 @@ struct Struct_140e75c80_bgr {
 };
 static_assert(sizeof(Struct_140e75c80_bgr) == 0x8, "Struct_140e75c80_bgr layout");
 }
-extern "C" float flt_141B5BE28;
-extern "C" double qword_141977C40;
-extern "C" float flt_141B5BF6C;
+extern "C" float DAT_141b5be28;
+extern "C" double DAT_141977c40;
+extern "C" float DAT_141b5bf6c;
 
 // sub_140e75590  name: GColor::GetHSV  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.648; declared void GColor::GetHSV(int *,int *,int *)const)
 // Computes min/max/range of three packed bytes, stores max to *value, a ratio to *saturation, and a signed-divided hue-like value to *hue.
@@ -201,9 +202,9 @@ void GColor::SetHSV_140e75c80(float h, float s, float v) {
         r = v;
         b = v;
     } else {
-        float unit = flt_141B5BE28;  // src: GUESS (high) constant 1.0f
+        float unit = kFloat_1_copy10;  // src: GUESS (high) constant 1.0f
         if (h != unit)
-            hueSector = (float)((double)h * qword_141977C40);
+            hueSector = (float)((double)h * kDouble_6);
         int sector = (int)hueSector;  // src: GUESS (high) integer sector index
         float vMin = (unit - s) * v;  // src: GUESS (medium) v * (1 - s)
         float frac = hueSector - (float)sector;  // src: GUESS (high) fractional part within sector
@@ -242,7 +243,7 @@ void GColor::SetHSV_140e75c80(float h, float s, float v) {
             break;
         }
     }
-    float channelScale = flt_141B5BF6C;  // src: GUESS (medium) maps 0..1 to 0..255
+    float channelScale = kFloat_255;  // src: GUESS (medium) maps 0..1 to 0..255
     bgr->unk02 = (uint8_t)(int)(r * channelScale);
     bgr->unk01 = (uint8_t)(int)(g * channelScale);
     bgr->unk00 = (uint8_t)(int)(b * channelScale);

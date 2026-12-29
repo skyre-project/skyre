@@ -119,7 +119,7 @@ static __forceinline void AddClearSession(SessionOperation* self, const bnet::Sh
 
 static __forceinline void AddLogout(SessionOperation* self, const bnet::SharedOperation* session) {
     bnet::TemporaryPointer callback;
-    callback.object = bnet::NewCallback<OwnCallback>(DAT_141ad4928, {DAT_141b05400, DestroyObject_b46a0}, self);
+    callback.object = bnet::NewCallback<OwnCallback>(bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_vftable, {DAT_141b05400, DestroyObject_b46a0}, self);
     callback.deleter = bnet_DeleteObject_99090;
     void* memory = g_bnet_ModDetails_dtor_pItem(bnet::kRequestSize);
     alignas(bnet::SharedOperation) char copy[sizeof(bnet::SharedOperation)];  // the request destroys it
@@ -133,7 +133,7 @@ static __forceinline void ReportLogout(const bnet::SharedOperation* session, con
     if (!settings->isTelemetryEnabled || settings->isTelemetryStopped)
         return;
     LocalCallback<TelemetryCallback> callback;
-    bnet::ConstructCallback(&callback, DAT_141addbf8, {DAT_141b05368, DestroyObject_b46b0}, nullptr);  // the lambda captured nothing
+    bnet::ConstructCallback(&callback, bnet_Callback_bnet_Telemetry_EventResponse_bnet_HttpResponseInfo_vftable, {DAT_141b05368, DestroyObject_b46b0}, nullptr);  // the lambda captured nothing
     AsyncOperationProxy proxy;
     sub_1412f7430(&proxy, session, text, &callback);
     std_shared_ptr_dtor_81f80(&proxy);

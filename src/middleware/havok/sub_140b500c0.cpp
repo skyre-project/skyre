@@ -15,7 +15,7 @@ extern "C" hkpUnaryAction* sub_140b500c0(hkpUnaryAction* self, char* object /* s
     self->island = 0;
     hkStringPtr_ctor_a76c0((char*)&self->name);
     *(char**)&self->entity = object;
-    *(void**)self = DAT_1419ebf30;
+    *(void**)self = hkpUnaryAction_vftable;
     if (object)
         hkReferencedObject_AddReference(object);
     return self;

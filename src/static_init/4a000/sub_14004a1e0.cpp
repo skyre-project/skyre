@@ -1,11 +1,12 @@
 // name: Setting_fDamageStrengthBase_Init  // src: EXE (the SettingT<GameSettingCollection> at 1420a7098 is the setting "fDamageStrengthBase")
 #include "types/SettingInit.h"
+#include "global_names.h"
 extern "C" char DAT_1420a7098[];
 extern "C" void dtor_1417660b0();
 extern "C" int crt_atexit(void (*)());
 
 #pragma optimize("s", on)  // the original built this one for size
 extern "C" void sub_14004a1e0() throw(...) {
-    AddSetting<GameSettings>(DAT_1420a7098);
+    AddSetting<GameSettings>(fDamageStrengthBase_Setting);
     crt_atexit(dtor_1417660b0);
 }

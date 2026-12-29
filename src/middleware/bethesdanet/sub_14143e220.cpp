@@ -63,6 +63,6 @@ extern "C" void* sub_14143e220(void* unusedArg /* src: GUESS (low) */, void* url
     char* unk00 = numberText->unk00;
     if (numberText->unk10 == (unsigned long long)numberText->unk00)
         unk00 = (char*)&numberText->unk20;
-    bnet_Url_AppendParameter(urlOut, DAT_141afa860, unk00);
+    bnet_Url_AppendParameter(urlOut, str_catalogId, unk00);
     return urlOut;
 }

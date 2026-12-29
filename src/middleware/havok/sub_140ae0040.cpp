@@ -14,7 +14,7 @@ extern "C" hkbSequence* sub_140ae0040(hkbSequence* a1) {
     *(void**)a1 = hkbNode_vftable;
     hkStringPtr_ctor_a77c0((char*)&a1->name);
     a1->id = 0xFFFF;
-    *(void**)a1 = DAT_1419e2418;
+    *(void**)a1 = hkbSequence_vftable;
     a1->variableIdMap = 0;
     a1->eventIdMap = 0;
     a1->nextSampleEvents.data = 0;

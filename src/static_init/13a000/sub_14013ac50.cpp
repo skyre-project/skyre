@@ -23,7 +23,7 @@ typedef void (*sub_1000000000000012f_fn)(char* p);
 extern "C" char* sub_14013ac50(char* a1, char a2) {
   char* obj = a1 - 0x98;
   long long d = (long long)*(int*)(*(char**)obj + 4);
-  *(void**)(obj + d) = (void*)DAT_1418406d8;
+  *(void**)(obj + d) = (void*)std_basic_stringstream_char_std_char_traits_char_std_allocator_char_vftable_98;
   Struct_14013ac50_vt* vt = (Struct_14013ac50_vt*)*(char**)obj;
   long long d2 = (long long)vt->unk04;
   *(int*)(a1 + d2 - 0x9c) = (int)(d2 - 0x98);

@@ -141,7 +141,7 @@ static_assert(sizeof(Struct_1411789d0_vtbl) == 0xF8, "Struct_1411789d0_vtbl layo
 }
 extern "C" char* DAT_14369b060;
 extern "C" void* DAT_143275ae0;
-extern "C" const float dword_141B5BE14;
+extern "C" const float DAT_141b5be14;
 extern "C" __int64 BSScaleformManager_GetTextManager(char* a1, __int64* a2) throw(...);  // 141170350
 extern "C" float* MeasureTextExtents(char* a1, float* a2, unsigned long long* a3, float a4, char* a5);  // 141182710
 extern "C" void GRefCountNTSImpl_Release(void* self) throw(...);  // 140cf3270
@@ -739,7 +739,7 @@ void DebugText::SetPositionAligned(float baseX /* src: GUESS (medium) */, float 
         int alignCaseNext = alignCase - 1;  // src: GUESS (low)
         if (alignCaseNext == 0) {
             (((void (*)(void*, unsigned int))vtbl->unkF0))(this, 2);
-            textX = baseX - extent[0] * dword_141B5BE14;
+            textX = baseX - extent[0] * kFloat_0p5_copy3;
         } else if (alignCaseNext == 1) {
             (((void (*)(void*, unsigned int))vtbl->unkF0))(this, 1);
             textX = baseX - extent[0];

@@ -11,7 +11,7 @@ extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" void hkStringPtr_dtor(void* obj, void* a2 = 0, unsigned int a3 = 0);  // 140aa77d0
 
 extern "C" void** sub_140b33280(hkMemoryResourceContainer* self) {
-    *(void**)self = DAT_1419e66c8;
+    *(void**)self = hkMemoryResourceContainer_vftable;
     void** arr = (void**)self->children.data;
     int n = self->children.size - 1;
     for (long long i = n; i >= 0; arr[i--] = 0) {

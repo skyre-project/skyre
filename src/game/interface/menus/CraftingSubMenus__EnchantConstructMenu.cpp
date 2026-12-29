@@ -28,7 +28,7 @@ extern "C" bool GFxValue_ObjectInterface_SetMember(void** self, char* slot2, voi
 extern "C" char vtbl_141973df0[];
 extern "C" char vtbl_141973e38[];
 extern "C" char vtbl_141973dd8[];
-extern "C" char str_141b58020[];
+extern "C" char DAT_141b58020[];
 extern "C" char* DAT_1420afec0;
 extern "C" char* DAT_1420afed8;
 extern "C" char* DAT_1420b0028;
@@ -224,7 +224,7 @@ CraftingSubMenus__EnchantConstructMenu* CraftingSubMenus__EnchantConstructMenu::
     if (((categoryList->type & 0x8F) - 6) <= 2) {
         const char* categoryNames[5];  // src: GUESS (medium)
         categoryNames[0] = sDisenchant;
-        categoryNames[1] = str_141b58020;
+        categoryNames[1] = str_Empty_19;
         categoryNames[2] = sItem_value;
         categoryNames[3] = sEnchantment;
         categoryNames[4] = sSoulGem;

@@ -214,7 +214,7 @@ __forceinline void Push(char* self, char* obj) {
 extern "C" char* sub_140ad8ca0(hkbWorld* self, Struct_140ad8ca0_a2* cinfo /* name src: FO4_PDB */) {
     char* unk10 = 0;
     *(unsigned int*)&self->memSizeAndFlags = 0x1ffff;
-    (*(void**)self) = DAT_1419c1000;
+    (*(void**)self) = hkbWorld_vftable;
     self->unk10 = 0;
     self->unk18 = 0;
     self->unk1C = 0x80000000;
@@ -312,13 +312,13 @@ extern "C" char* sub_140ad8ca0(hkbWorld* self, Struct_140ad8ca0_a2* cinfo /* nam
 
         hkbFootIkSceneModifier* footIkSceneModifier = (hkbFootIkSceneModifier*)TlsAlloc(0x10);
         ((void**)footIkSceneModifier)[1] = 0;
-        *(void**)footIkSceneModifier = DAT_1419c1048;
+        *(void**)footIkSceneModifier = hkbFootIkSceneModifier_vftable;
         *(unsigned int*)&footIkSceneModifier->memSizeAndFlags = 0x1ffff;
         Push((char*)self, (char*)footIkSceneModifier);
 
         hkbHandIkSceneModifier* handIkSceneModifier = (hkbHandIkSceneModifier*)TlsAlloc(0x10);
         ((void**)handIkSceneModifier)[1] = 0;
-        *(void**)handIkSceneModifier = DAT_1419c1070;
+        *(void**)handIkSceneModifier = hkbHandIkSceneModifier_vftable;
         *(unsigned int*)&handIkSceneModifier->memSizeAndFlags = 0x1ffff;
         Push((char*)self, (char*)handIkSceneModifier);
 
@@ -337,7 +337,7 @@ extern "C" char* sub_140ad8ca0(hkbWorld* self, Struct_140ad8ca0_a2* cinfo /* nam
 
         hkbHandIkFixupSceneModifier* fixupSceneModifier = (hkbHandIkFixupSceneModifier*)TlsAlloc(0x10);
         ((void**)fixupSceneModifier)[1] = 0;
-        *(void**)fixupSceneModifier = DAT_1419c1098;
+        *(void**)fixupSceneModifier = hkbHandIkFixupSceneModifier_vftable;
         *(unsigned int*)&fixupSceneModifier->memSizeAndFlags = 0x1ffff;
         Push((char*)self, (char*)fixupSceneModifier);
     }

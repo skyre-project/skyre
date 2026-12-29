@@ -28,11 +28,11 @@ extern "C" char sub_140eaacf0(GFILEFile* a1) {
     unsigned v2 = *(unsigned int*)&a1->unk28;
     const char* v3;
     if (v2 & 4) {
-        v3 = (v2 & 1) ? DAT_141a413b8 : str_wb;
+        v3 = (v2 & 1) ? str_wB : str_wb;
     } else if (v2 & 8) {
-        v3 = (v2 & 1) ? DAT_141a413c0 : str_ab_2;
+        v3 = (v2 & 1) ? str_aB : str_ab_2;
     } else {
-        v3 = (v2 & 2) ? DAT_141a413c4 : str_rb;
+        v3 = (v2 & 2) ? str_rB : str_rb;
     }
     long long n = Utf8Length((const unsigned char*)((uintptr_t)a1->unk10 & ~(uintptr_t)3) + 0xC, -1);
     wchar_t* path = (wchar_t*)(long long)GMemory_pGlobalHeap->vtbl->Alloc_A(GMemory_pGlobalHeap, 2 * n + 2, 0);

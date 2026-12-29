@@ -13,7 +13,7 @@ extern "C" hkbEventsFromRangeModifierInternalState* sub_140b0a3e0() {
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tls->heap;
     hkbEventsFromRangeModifierInternalState* result = (hkbEventsFromRangeModifierInternalState*)obj->blockAlloc(0x20);
-    *(void**)result = DAT_1419e0340;
+    *(void**)result = hkbEventsFromRangeModifierInternalState_vftable;
     *(unsigned int*)&result->memSizeAndFlags = 0x1FFFF;
     result->wasActiveInPreviousFrame.data = 0;
     result->wasActiveInPreviousFrame.size = 0;

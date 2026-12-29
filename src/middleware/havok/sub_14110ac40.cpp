@@ -159,9 +159,9 @@ extern "C" unsigned int hkJobQueue_finishJobAndGetNextJob(void*, void*, void*, i
 extern "C" __int64 hkSimpleContactConstraintData_fireCallbacks(void*, void*, void*, int);  // 140b8d310
 extern "C" unsigned long DAT_14325a8e0;
 extern "C" unsigned long DAT_14325a844;
-extern "C" char DAT_1419f5970[];
+extern "C" char str_1419f5970[];
 extern "C" char DAT_141a980a8[];
-extern "C" char DAT_1419ba240[];
+extern "C" char str_1419ba240[];
 
 struct Opaque_14110ac40_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 extern "C" __int64 sub_14110ac40(Struct_14110ac40_a1* a1, Opaque_14110ac40_a2* a2, Struct_1410db0c0* a3) {
@@ -176,8 +176,8 @@ extern "C" __int64 sub_14110ac40(Struct_14110ac40_a1* a1, Opaque_14110ac40_a2* a
         unsigned long long v15 = Value->unk08;
         if (v15 < Value->unk18) {
             Struct_14110ac40_p* p = (Struct_14110ac40_p*)v15;
-            p->unk00 = DAT_1419f5970;
-            p->unk10 = DAT_141a980a8;
+            p->unk00 = str_LtIntegrate;
+            p->unk10 = str_StConstraintCallbacks;
             p->unk08 = __rdtsc();
             Value->unk08 = v15 + 0x18;
         }
@@ -224,7 +224,7 @@ extern "C" __int64 sub_14110ac40(Struct_14110ac40_a1* a1, Opaque_14110ac40_a2* a
         unsigned long long v28 = v27->unk08;
         if (v28 < v27->unk18) {
             Struct_14110ac40_p2* p2 = (Struct_14110ac40_p2*)v28;
-            p2->unk00 = DAT_1419ba240;
+            p2->unk00 = str_lt;
             p2->unk08 = __rdtsc();
             v27->unk08 = v28 + 0x10;
         }

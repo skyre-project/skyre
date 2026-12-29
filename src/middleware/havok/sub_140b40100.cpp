@@ -25,9 +25,9 @@ extern "C" void** sub_140b40100(hkpListShape* self) {
     int index;
     long long innerIndex;
     int capacityAndFlags;
-    *(void**)self = DAT_1419eb078;
+    *(void**)self = hkpListShape_vftable;
     index = 0;
-    ((Struct_140b40100_self*)self)->unk20 = DAT_1419eb0e8;
+    ((Struct_140b40100_self*)self)->unk20 = hkpListShape_vftable_20;
     if (self->childInfo.size > 0) {
         innerIndex = 0;
         do {

@@ -21,7 +21,7 @@ struct FlipArg {
 extern "C" long long sub_140c8ae30(hkpCdBody* bodyA, hkpCdBody* bodyB, hkpCollisionInput* input, hkpCdPointCollector* collector) {
     FlipArg o;
     o.p = collector;
-    o.vt = DAT_141a19ad8;
+    o.vt = hkpSymmetricAgentFlipCollector_vftable;
     o.f = kFloat_3p40282e38;
     return hkpTransformAgent_staticGetClosestPoints(bodyB, bodyA, input, &o);
 }

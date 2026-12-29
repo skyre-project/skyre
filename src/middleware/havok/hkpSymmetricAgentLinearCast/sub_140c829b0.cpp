@@ -16,7 +16,7 @@ extern "C" void* sub_140c829b0(Opaque_140c829b0_a1* self, hkpCdBody* bodyA, Opaq
         float f;
         void* a5;
     } v;
-    v.vt = DAT_141a19ad8;
+    v.vt = hkpSymmetricAgentFlipCollector_vftable;
     v.a5 = collector;
     v.f = f;
     return hkpSphereCapsuleAgent_getClosestPoints(self, bodyB, bodyA, input, &v);

@@ -8,6 +8,6 @@ extern "C" void bnet_detail_CallbackImpl_ctor(void* self, void* a1);  // 14128b0
 extern "C" void* sub_14128b030(void* a1) {
     void* v2 = ((void* (*)(unsigned int))g_bnet_ModDetails_dtor_pItem)(0x6d8);
     bnet_detail_CallbackImpl_ctor(v2, a1);
-    *(void**)v2 = DAT_141addbf8;
+    *(void**)v2 = bnet_Callback_bnet_Telemetry_EventResponse_bnet_HttpResponseInfo_vftable;
     return v2;
 }

@@ -71,7 +71,7 @@ extern "C" void* sub_140c85500(hkpCapsuleTriangleAgent* a1, hkpCdBody* a2, __m12
     Struct_140c85500_value* value = (Struct_140c85500_value*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140c85500_cur* cur = (Struct_140c85500_cur*)value->unk08;
     if ((unsigned long long)cur < value->unk18) {
-        cur->unk00 = (unsigned long long)DAT_141a1a6f0;
+        cur->unk00 = (unsigned long long)str_TtCapsTriangle;
         cur->unk08 = __rdtsc();
         value->unk08 = (unsigned long long)&cur->unk10;
     }

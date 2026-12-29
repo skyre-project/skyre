@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: hkpPhysicsSystemWithContacts_finishLoadedObject  // src: EXE (hkTypeInfo record 143265c40 "hkpPhysicsSystemWithContacts": finish function)
 
 namespace {
@@ -14,10 +15,10 @@ extern "C" char DAT_1419fa790[];
 
 extern "C" void** sub_140b9b640(Struct_140b9b640_a* a) {
     if (a) {
-        ((void**)a)[0] = DAT_1419f4a70;
+        ((void**)a)[0] = hkpPhysicsSystem_vftable;
         hkStringPtr_ctor_a77c0((char*)&a->unk50);
-        ((void**)a)[0] = DAT_1419fa790;
-        return (void**)DAT_1419fa790;
+        ((void**)a)[0] = hkpPhysicsSystemWithContacts_vftable;
+        return (void**)hkpPhysicsSystemWithContacts_vftable;
     }
     return 0;
 }

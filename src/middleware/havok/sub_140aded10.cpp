@@ -18,8 +18,8 @@ extern "C" void** sub_140aded10(hkbMoveCharacterModifier* a1) {
         *(void**)a1 = hkbNode_vftable;
         hkStringPtr_ctor_a77c0((char*)&a1->name);
         a1->id = 0xFFFF;
-        *(void**)a1 = DAT_1419e1158;
-        return (void**)DAT_1419e1158;
+        *(void**)a1 = hkbMoveCharacterModifier_vftable;
+        return (void**)hkbMoveCharacterModifier_vftable;
     }
     return 0;
 }

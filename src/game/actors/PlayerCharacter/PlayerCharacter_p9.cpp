@@ -1375,7 +1375,7 @@ extern "C" void ActionOutput_ctor(void*);  // 14023fea0
 extern "C" void TESActionData_Process(void*);  // 14078db80
 extern "C" void BSFixedString_Release(void*);  // 140eb1100
 extern "C" void ActionInput_dtor_f3900(void*);  // 1401f3900
-extern "C" long long qword_1431A42F8;
+extern "C" long long DAT_1431a42f8;
 extern "C" char vtbl_1418058f8[];
 extern "C" char vtbl_1418058c0[];
 namespace {
@@ -3723,7 +3723,7 @@ void PlayerCharacter::AutoAmmo() {
                 Struct_140231280* firstItem = (Struct_140231280*)actionList->extraLists;  // src: GUESS (low)
                 BaseExtraList* firstArg = (BaseExtraList*)(firstItem ? (long long)firstItem->unk00 : 0);  // src: GUESS (low)
                 TESBoundObject* entry = actionList->object;  // src: GUESS (low)
-                Struct_1406de5c0* manager = (Struct_1406de5c0*)qword_1431A42F8;  // src: GUESS (medium)
+                Struct_1406de5c0* manager = (Struct_1406de5c0*)ActorEquipManager_pInstance;  // src: GUESS (medium)
                 int cnt = ((int (*)(long long*))InventoryEntryData_GetCountDelta)((long long*)actionList);  // src: GUESS (medium)
                 ActorEquipManager_EquipObject_dc310(manager, (long long)self, entry, firstArg, cnt, 0, 0, 0, 1, 0);
                 int n = ((int (*)(long long*))InventoryEntryData_GetCountDelta)((long long*)actionList);  // src: GUESS (medium)
@@ -3739,7 +3739,7 @@ void PlayerCharacter::AutoAmmo() {
         }
     }
     if (ammo && !actionList)
-        ActorEquipManager_UnequipObject(qword_1431A42F8, (long long)self, ammo, 0, 1, 0, 0, 0, 1, 0, 0);
+        ActorEquipManager_UnequipObject(ActorEquipManager_pInstance, (long long)self, ammo, 0, 1, 0, 0, 0, 1, 0, 0);
 }
 
 // sub_140778b30  name: PlayerCharacter::ReleaseIronsightsDOFInstance  // src: GUESS (confidence: low) (self is PlayerCharacter; the slot is released via callee and nulled; member name comes only from source guess)

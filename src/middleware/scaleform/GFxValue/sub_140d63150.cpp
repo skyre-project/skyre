@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Table slot lookup: retain/release the cached entry at a1[idx], then test whether it equals a2 and its flag byte is set.
 #include "types/GFxButtonCharacter.h"
+#include "global_names.h"
 
 namespace {
 // Struct_140d63150_movieRoot_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -48,7 +49,7 @@ struct Struct_140d63150_v9 {
 static_assert(sizeof(Struct_140d63150_v9) == 0x10, "Struct_140d63150_v9 layout");
 }
 extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
-extern "C" void* DAT_143275AE0;
+extern "C" void* DAT_143275ae0;
 
 extern "C" bool sub_140d63150(char* movieRoot /* src: GUESS (medium) */, GFxButtonCharacter* buttonCharacter, unsigned int controllerIndex /* src: GUESS (medium) */) {
     void* unk08 = 0;
@@ -64,7 +65,7 @@ extern "C" bool sub_140d63150(char* movieRoot /* src: GUESS (medium) */, GFxButt
             GRefCountNTSImpl_Release(unk08);
         } else {
             if ((weakProxy->unk00)-- == 1) {
-                void* obj = DAT_143275AE0;
+                void* obj = GMemory_pGlobalHeap;
                 (*(void (**)(void*))(*(char**)obj + 0x60))(obj);
             }
             ((void**)movieRoot)[groupOffset] = 0;

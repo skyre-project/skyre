@@ -39,7 +39,7 @@ extern "C" void UIMessageQueue_AddMessage_On_75370();  // 140975370
 extern "C" void PlayMenuAcceptSound();  // 140991e00
 extern "C" char DAT_141b5a298[];
 extern "C" char DAT_141b544bc[];
-extern "C" char DAT_14184ce08[];
+extern "C" char str_14184ce08[];
 extern "C" GMemoryHeap* DAT_143275ae0;
 namespace {
 struct HandleGuard {  // src: GUESS (medium) (RAII release of a refcounted handle)
@@ -244,7 +244,7 @@ long long SleepWaitMenu::Accept_140975190(FxDelegateHandler__CallbackProcessor* 
     }
 
     long long handle;  // src: GUESS (medium) (refcounted handle filled by sub_140cfc860)
-    GString_ctor_fc860((void**)&handle, DAT_14184ce08);
+    GString_ctor_fc860((void**)&handle, str_PlaySound);
     invokeResult = ((long long (*)(void*, void*, void*))(*(const FxDelegateHandler__CallbackProcessor_vtbl**)(processor))->Process)(processor, &handle, (void*)PlayMenuAcceptSound);
     if (_InterlockedExchangeAdd((volatile long*)((handle & ~3LL) + 8), -1) == 1)
         return ((long long (*)(void*, void*))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, (void*)(handle & ~3LL));

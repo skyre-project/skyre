@@ -44,7 +44,7 @@ extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int el
 extern "C" void* hkNativePackfileUtils_LoadSections(void* a1, int a2, char* a3, int a4, void* a5);  // 140c3c950
 extern "C" void hkArray_char_hkContainerHeapAllocator_swap(char* a, char* b);  // 140c3d890
 
-extern "C" void** off_1420bce08[];
+extern "C" void** DAT_1420bce08[];
 extern "C" unsigned int DAT_14325a844;
 extern "C" char vtbl_141a12088[];
 
@@ -59,7 +59,7 @@ extern "C" void* sub_140c3c770(Opaque_140c3c770_a1* a1, int a2, hkTypeInfoRegist
     int reqSize = hkNativePackfileUtils_getRequiredSize(a1);
     if (reqSize > 0) {
         int allocCount = reqSize < 0 ? 0 : reqSize;
-        hkArrayUtil_reserve(off_1420bce08, &arr, allocCount, 1);
+        hkArrayUtil_reserve(hkContainerHeapAllocator_s_alloc, &arr, allocCount, 1);
         buf = arr.data;
     }
     arr.size = reqSize;
@@ -85,8 +85,8 @@ extern "C" void* sub_140c3c770(Opaque_140c3c770_a1* a1, int a2, hkTypeInfoRegist
     int cap = arr.capAndFlags;
     arr.size = 0;
     if (cap >= 0) {
-        (*(void(__fastcall**)(void***, char*, int))((char*)*off_1420bce08 + 0x20))(
-            off_1420bce08,
+        (*(void(__fastcall**)(void***, char*, int))((char*)*hkContainerHeapAllocator_s_alloc + 0x20))(
+            hkContainerHeapAllocator_s_alloc,
             arr.data,
             cap & 0x3FFFFFFF);
     }

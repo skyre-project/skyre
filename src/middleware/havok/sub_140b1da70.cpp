@@ -2,6 +2,7 @@
 // sub_140b1da70: accumulates weighted float values into an indexed destination array
 #include <stdint.h>
 #include <intrin.h>
+#include "global_names.h"
 
 namespace {
 // Struct_140b1da70_indices: the fields this code uses; src: SHAPE (3 accesses, class not known)
@@ -13,8 +14,8 @@ struct Struct_140b1da70_indices {
 };
 }
 
-extern "C" float dword_141867468;
-extern "C" float flt_141B5BE28;
+extern "C" float DAT_141867468;
+extern "C" float DAT_141b5be28;
 
 namespace {
 struct IndexTable {
@@ -33,8 +34,8 @@ extern "C" void sub_140b1da70(
     float* a6) {
     bool no_map = (a4->count == 0);
     int i = 0;
-    float magic = dword_141867468;
-    __m128 one = _mm_set_ss(flt_141B5BE28);
+    float magic = kFloat_3p40282e38;
+    __m128 one = _mm_set_ss(kFloat_1_copy10);
 
     if (a1 >= 4) {
         int i2 = 2;

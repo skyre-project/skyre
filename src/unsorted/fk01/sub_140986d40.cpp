@@ -59,7 +59,7 @@ extern "C" UIMessageQueue* DAT_1421a05c0;
 extern "C" InterfaceStrings* DAT_1421a05c8;  // class: InterfaceStrings (src: COMMONLIB InterfaceStrings::Singleton; layout checked against the original constructor)
 extern "C" char DAT_14369a810[];
 extern "C" int DAT_14369ac98;
-extern "C" char str_141b58020[];
+extern "C" char DAT_141b58020[];
 
 namespace {
 
@@ -150,12 +150,12 @@ extern "C" unsigned int sub_140986d40(IMenu* menuObject /* src: GUESS (medium) *
                         }
                     }
                     GFxVal arg;
-                    const char* titlePtr = titleStr.data ? titleStr.data : str_141b58020;
+                    const char* titlePtr = titleStr.data ? titleStr.data : str_Empty_19;
                     arg.type = 4;
                     arg.val = (char*)titlePtr;
                     helpTitle.Invoke("SetText", 0, &arg, 1);
 
-                    const char* descPtr = descStr.data ? descStr.data : str_141b58020;
+                    const char* descPtr = descStr.data ? descStr.data : str_Empty_19;
                     arg.SetString(descPtr);
                     helpText.SetMember("text", &arg);
 

@@ -9,7 +9,7 @@ extern "C" char DAT_1419ff5e0[];
 extern "C" long long hkClass_ctor(void*, void*, void*, unsigned, void*, unsigned, void*, unsigned, void*, unsigned, void*, void*, unsigned, unsigned);  // 140ab1660
 
 extern "C" long long sub_1400dd3c0() {
-    return hkClass_ctor(DAT_143266e30, DAT_141a02c20, hkbModifierClass, 0xE0u,
+    return hkClass_ctor(DAT_143266e30, str_BSLookAtModifier, hkbModifierClass, 0xE0u,
                          (void*)0, 0u, (void*)0, 0u,
                          DAT_1419fdab0, 0x13u,
                          DAT_1419ff5e0, (void*)0, 0u, 4u);

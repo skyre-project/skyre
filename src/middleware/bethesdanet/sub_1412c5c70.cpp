@@ -55,7 +55,7 @@ extern "C" long long sub_1412c5c70(Struct_1412c5c70_a1* self /* src: GUESS (medi
     void* callbackStorage[18];
 
     if (BSPlatform_BSBethesdaPlatform_IsAvailable(self->unk08)) {
-        callbackStorage[0] = DAT_141ae0480;
+        callbackStorage[0] = bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_bnet_std_void_t_bn_19;
         callbackPtr = callbackStorage;
         v18 = (void*)DestroyObject_cbb50;
         callbackStorage[0xC] = (void*)-1;
@@ -63,7 +63,7 @@ extern "C" long long sub_1412c5c70(Struct_1412c5c70_a1* self /* src: GUESS (medi
         callbackStorage[0xF] = (void*)-1;
         callbackStorage[0x11] = 0;
         *(char*)&callbackStorage[0x12] = 0;
-        v16 = (void**)DAT_141ad4928;
+        v16 = (void**)bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_vftable;
         char* rbx = (char*)((void* (*)())sub_1412b71c0)();
         char* v7 = BSPlatform_ContentId_GetText(object);
         sub_1412e0380(out, *(void**)rbx, v7, &v16);
@@ -81,7 +81,7 @@ extern "C" long long sub_1412c5c70(Struct_1412c5c70_a1* self /* src: GUESS (medi
             else
                 asyncRequest = nullptr;
             BSPlatform_BSAsyncRequestMap_Add(result, (unsigned long long)asyncRequest);
-            BSPlatform_BSAsyncRequestMap_SetRequestName((void*)result, DAT_141adfe50, 0, 0);
+            BSPlatform_BSAsyncRequestMap_SetRequestName((void*)result, str_bnetModsDeleteCollection, 0, 0);
         }
         std_shared_ptr_dtor_84e80(callbackHolder);
     }

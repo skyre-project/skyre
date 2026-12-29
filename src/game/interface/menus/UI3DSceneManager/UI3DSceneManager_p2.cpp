@@ -110,7 +110,7 @@ extern "C" void* BSShaderAccumulator_ctor(void* self, int arg);  // 14151dea0
 extern "C" ShadowSceneNode* ShadowSceneNode_ctor(void* self, int a, int b, int c, int d, int e, int f);  // 14150ba50
 extern "C" unsigned long long BSShaderManager_SetShadowSceneNode(void* a, void* obj);  // 1414ec000
 extern "C" NiNode* NiNode_Ctor(NiNode* self, unsigned short arg);  // 140ee1940
-extern "C" char unk_14369a810[];
+extern "C" char DAT_14369a810[];
 extern "C" int DAT_14369ac98;
 extern "C" char DAT_141914600[];
 extern "C" float DAT_1420d6b88;
@@ -140,8 +140,8 @@ struct RefObj {
 
 inline void* allocMM(unsigned long long size) {
     if (MemoryManager_Instance_uiinitFence != 2)
-        ((MemoryManager*)unk_14369a810)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned((MemoryManager*)unk_14369a810, size, 0, false);
+        ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
+    return MemoryManager_Allocate_size_align_aligned((MemoryManager*)MemoryManager_Instance_cbuffer, size, 0, false);
 }
 
 inline void assignRef(void** slot, void* nv) {

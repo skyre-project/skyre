@@ -117,7 +117,7 @@ extern "C" long long sub_1411272a0(void* a1, Struct_1411272a0_p* a2, Struct_1411
         if (rayHitCollector) {
             void* unk30 = p->unk30;
             unsigned unk38 = p->unk38;
-            *(void**)rayHitCollector = DAT_141a987e8;
+            *(void**)rayHitCollector = hkpFixedBufferRayHitCollector_vftable;
             *(void**)&rayHitCollector->rayCastOutputBase = unk30;
             *(void**)&rayHitCollector->nextFreeOutput = unk30;
             *(int*)&rayHitCollector->earlyOutHitFraction = 0x3f800000;

@@ -153,7 +153,7 @@ struct ListenerPair {
 char* hkpCachingShapePhantom::ctor(void* a2, char* a3, int flag) {
     SKD_FN(140b66080);
     hkpShapePhantom_ctor((hkpShapePhantom*)this, (hkpShape*)a2, (const clib::hkTransformf*)a3);
-    *(void**)this = (void*)DAT_1419f4688;
+    *(void**)this = (void*)hkpCachingShapePhantom_vftable;
     this->collisionDetails.data = 0;
     this->collisionDetails.size = 0;
     this->collisionDetails.capacityAndFlags = 0x80000000u;

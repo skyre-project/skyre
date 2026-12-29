@@ -3,6 +3,7 @@
 // "hk.PostFinish" is put on the post-finish list, a referenced object gets its size and reference count, and the type
 // registry finishes it by its class name.
 #include "havok_object.h"
+#include "global_names.h"
 
 namespace {
 struct Struct_140c66c20_made {  // an object the copier made
@@ -69,7 +70,7 @@ extern "C" bool* hkClass_hasVtable(const void* klass, bool* result);  // 140ab1c
 extern "C" void sub_140c66c20(Struct_140c66c20_copier* self /* src: GUESS (high) */, Struct_140c66c20_registry* registry /* src: GUESS (high) */) {
     for (int slot = NextUsed(self, 0); slot <= self->made.hashMod; slot = NextUsed(self, slot + 1)) {
         const Struct_140c66c20_made made = ((const Struct_140c66c20_slot*)self->made.elem)[slot].made;
-        if (hkClass_getAttribute(made.klass, DAT_141a18d40)) {
+        if (hkClass_getAttribute(made.klass, str_hkPostFinish)) {
             const Struct_140c66c20_postFinish entry = {made.object, made.klass};
             havok::PushBack(self->postFinish, entry);
         }

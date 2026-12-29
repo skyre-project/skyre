@@ -1,6 +1,7 @@
 // name: hkbModifierList::isValid  // src: LE_MAP (?isValid@hkbModifierList@@UBE_NAAVhkStringPtr@@@Z, matched by vtable slot 0xa of hkbModifierList)
 // Validates a modifier list: returns 1 if no entry is null, else reports error and returns 0.
 #include "types/hkbModifierList.h"
+#include "global_names.h"
 extern "C" void* hkStringPtr_ctor_a77f0(void* self, void* a);  // 140aa77f0
 extern "C" char DAT_1419e49d8[];
 
@@ -17,6 +18,6 @@ extern "C" char sub_140b13700(hkbModifierList* a1, Opaque_140b13700_a2* a2) {
         if (i >= n)
             return 1;
     }
-    hkStringPtr_ctor_a77f0(a2, DAT_1419e49d8);
+    hkStringPtr_ctor_a77f0(a2, str_ThereIsANullModifierInAModifierList);
     return 0;
 }

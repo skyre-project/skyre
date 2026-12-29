@@ -37,7 +37,7 @@ extern "C" void* sub_140baf1f0(Struct_140baf1f0_a1* a1, float a2, int a3, Opaque
     hkMemoryAllocator* mm = tls->heap;
     hkbStringEventPayload* v7 = (hkbStringEventPayload*)mm->blockAlloc(0x18);
     *(int*)&v7->memSizeAndFlags = 0x1ffff;
-    *(void**)v7 = DAT_1419dd3d8;
+    *(void**)v7 = hkbStringEventPayload_vftable;
     hkStringPtr_ctor_a76c0((char*)&v7->data);
     hkStringPtr_ctor_a77f0(&v7->data, a4);
     v7->AddReference();

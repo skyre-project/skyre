@@ -16,7 +16,7 @@ extern "C" void hkpWorldOperationUtil_removeConstraintImmediately(char* self, ch
 
 // hkpSimpleConstraintContactMgr teardown: vtable set, conditional detach, member cleanup, base vtable
 extern "C" void** sub_140b7d2c0(void** a1) {
-    *a1 = DAT_1419f6168;
+    *a1 = hkpSimpleConstraintContactMgr_vftable;
     if (((Struct_140b7d2c0_xD*)a1[0xD])->unk04) {
         hkpWorldOperationUtil_removeConstraintImmediately((char*)a1[3], (char*)(a1 + 0xF), 1);
     }

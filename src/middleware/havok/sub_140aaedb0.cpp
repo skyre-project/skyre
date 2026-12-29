@@ -3,6 +3,7 @@
 #include "types/hkOstream.h"
 #include "types/hkArrayStreamWriter.h"
 #include "havok_thread_heap.h"
+#include "global_names.h"
 
 namespace {
 constexpr int kArrayIsBorrowed = 1;
@@ -14,7 +15,7 @@ extern "C" hkArrayStreamWriter* hkArrayStreamWriter_ctor(void* memory, void* arr
 
 extern "C" hkOstream* sub_140aaedb0(hkOstream* self, void* array) {
     *(unsigned*)&self->memSizeAndFlags = kNewObject;
-    *(void**)self = DAT_1419bf0a0;
+    *(void**)self = hkOstream_vftable;
     void* memory = havok::AllocateObject<sizeof(hkArrayStreamWriter)>();
     self->writer = hkArrayStreamWriter_ctor(memory, array, kArrayIsBorrowed);
     return self;

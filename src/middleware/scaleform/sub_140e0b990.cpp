@@ -4,6 +4,7 @@
 #include "types/Struct_140e0b990.h"
 #include "types/Struct_140d7fde0.h"
 #include <windows.h>
+#include "global_names.h"
 
 namespace {
 // Struct_140e0b990_record: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -36,7 +37,7 @@ extern "C" char DAT_141a3ccc0[];
 extern "C" char DAT_141a2ab68[];
 
 extern "C" void* sub_140e0b990(Struct_140e0b990* task /* src: GUESS (medium) */) {
-    GFxLogBase_LogParse_2b8b0(&(task->unk20), DAT_141a3d110);
+    GFxLogBase_LogParse_2b8b0(&(task->unk20), str_PlaceObject2);
     unsigned int* stateBlock = (unsigned int*)task->unk3E8;  // src: GUESS (low)
     if (!stateBlock)
         stateBlock = (unsigned int*)((Struct_140e0b990_task*)task)->unk48;

@@ -8,7 +8,7 @@
 // Opaque_140e34120_a1: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140e34120_a1;
 
-extern "C" char off_141a3ec10[];
+extern "C" char DAT_141a3ec10[];
 extern "C" char off_141a3ec30[];
 extern "C" GMemoryHeap* DAT_143275ae0;
 
@@ -59,7 +59,7 @@ extern "C" uint8_t sub_140e34120(Opaque_140e34120_a1* a1, long long a2, s64 a3) 
 
     uint8_t res = GFxCSSParser_Parse_wchar_t(&st, a2, a3, &cb, &out);
 
-    cb.vtbl = off_141a3ec10;
+    cb.vtbl = Scaleform_vftable_with_Destruct_348a0;
     GMemoryHeap* alloc1 = GMemory_pGlobalHeap;
     alloc1->vtbl->Free(alloc1, out.data);
     GMemoryHeap* alloc2 = GMemory_pGlobalHeap;

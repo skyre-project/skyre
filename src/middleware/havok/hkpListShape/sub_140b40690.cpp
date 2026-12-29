@@ -70,7 +70,7 @@ extern "C" void sub_140b40690(hkpListShape* self, hkpShapeRayCastInput* a2, hkpC
     Struct_140b40690_tls* tls = (Struct_140b40690_tls*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140b40690_cur* cur = (Struct_140b40690_cur*)tls->unk08;
     if ((char*)cur < (char*)tls->unk18) {
-        *(const void**)&cur->unk00 = DAT_1419eb120;
+        *(const void**)&cur->unk00 = str_TtrcList;
         unsigned __int64 tsc = __rdtsc();
         cur->unk08 = (unsigned int)tsc;
         tls->unk08 = (char*)&cur->unk10;

@@ -4,6 +4,7 @@
 #include "types/hkpCdBody.h"
 #include <windows.h>
 #include <stdint.h>
+#include "global_names.h"
 
 extern "C" char DAT_141a19b18[];
 extern "C" void* hkpBvAgent_getPenetrations(void*, void*, void*, void*, void*);  // 140c7aeb0
@@ -20,7 +21,7 @@ struct Opaque_140c7baf0_a1;  // src: SHAPE (opaque placeholder: the pointer is o
 extern "C" void* sub_140c7baf0(Opaque_140c7baf0_a1* self, hkpCdBody* bodyA, hkpCdBody* bodyB, hkpCollisionInput* input, long long collector) {
     FlipCollector c;
     c.flag = 0;
-    c.vt = (void**)DAT_141a19b18;
+    c.vt = (void**)hkpSymmetricAgentFlipBodyCollector_vftable;
     c.data = collector;
     return hkpBvAgent_getPenetrations(self, bodyB, bodyA, input, &c);
 }

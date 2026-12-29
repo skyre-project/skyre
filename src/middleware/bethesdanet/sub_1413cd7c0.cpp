@@ -6,10 +6,11 @@
 #include <string.h>
 #include <stdint.h>
 #include <stddef.h>
+#include "global_names.h"
 
 extern "C" char DAT_141b09e98[];
-extern "C" char DAT_141b0d650[];
-extern "C" char DAT_141af2028[];
+extern "C" char str_141b0d650[];
+extern "C" char str_141af2028[];
 extern "C" void JsonWriter_ctor_ffec0(void* self);  // 1412ffec0
 extern "C" void bnet_Request_AddAgentHeader_ccc10(void* self);  // 1413ccc10
 extern "C" void bnet_Request_AddHeader_49740(char* self, void* /*unused*/, void** src);  // 141349740

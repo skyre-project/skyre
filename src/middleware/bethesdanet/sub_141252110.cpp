@@ -46,7 +46,7 @@ static __forceinline void Delete(T** object, void (*destroy)(T* self)) {
 }
 
 extern "C" void sub_141252110(Platform* self) {
-    self->vtbl = DAT_141acd4c0;
+    self->vtbl = BSPlatform_BSBethesdaPlatform_vftable;
     BSPlatform_BSBethesdaPlatform_Shutdown(self);
     Delete(&self->requests, sub_1412b7db0);
     Delete(&self->catalog, StringList_Clear_AtOffset_0x28);

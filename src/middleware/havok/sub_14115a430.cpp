@@ -12,7 +12,7 @@ extern "C" void* hkCriticalSection_ctor(void* cs, unsigned long spin);  // 140aa
 extern "C" void* sub_14115a430(hkProcessFactory* a1) {
     hkProcessFactory* p = a1;
     *(unsigned int*)&p->memSizeAndFlags = 0x1ffff;
-    *(void**)p = DAT_141a995b0;
+    *(void**)p = hkProcessFactory_vftable;
     p->freeTag = 0;
     p->name2creationFunction.data = 0;
     p->name2creationFunction.size = 0;

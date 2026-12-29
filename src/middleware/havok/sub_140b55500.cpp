@@ -96,7 +96,7 @@ extern "C" void hkpEntity_FireEntityRemovedCallbacks(void* e);  // 140b680b0
 extern "C" void hkpWorldCallbackUtil_fireEntityRemoved(hkpWorld* param_1, void* param_2);  // 140b6a160
 extern "C" void hkpTypedBroadPhaseDispatcher_removePairs(char* tbl, char** pair, int n);  // 140c042b0
 
-extern "C" char DAT_1419ba240[];
+extern "C" char str_1419ba240[];
 extern "C" void** DAT_1420bce00;
 extern "C" void** DAT_1420bce08;
 extern "C" unsigned DAT_14325a844;
@@ -223,7 +223,7 @@ extern "C" void sub_140b55500(hkpWorld* self, void** ents, int n) {
                 i = i + 1;
             } while (i != cnt);
         }
-        TIMER_STAMP(DAT_1419ba240);
+        TIMER_STAMP(str_lt);
         self->criticalOperationsLockCount = self->criticalOperationsLockCount - 1;
         if (self->criticalOperationsLockCount == 0 && *(char*)&self->blockExecutingPendingOperations == 0) {
             if (self->pendingOperationsCount != 0) hkpWorld_executePendingOperations((char*)self);

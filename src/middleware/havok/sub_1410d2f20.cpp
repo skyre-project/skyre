@@ -161,7 +161,7 @@ extern "C" void sub_1410d2f20(CdBody* bodyA, CdBody* bodyB, const __m128* input,
     in.rayShapeCollectionFilter = 0;
     in.maxExtraPenetration = input[7].m128_f32[0];
     RayForwardingCollector coll;
-    coll.vt = DAT_141a96160;
+    coll.vt = hkHeightFieldRayForwardingCollector_vftable;
     coll.earlyOutHitFraction = 1.0f;
     coll.path = input[6];
     coll.bodyA = bodyA;

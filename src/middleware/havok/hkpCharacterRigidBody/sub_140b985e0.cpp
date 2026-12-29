@@ -75,9 +75,9 @@ extern "C" float crt_cosf(float x);  // 1415a98e8
 extern "C" hkpCharacterRigidBody* sub_140b985e0(hkpCharacterRigidBody* a1, Struct_140b985e0_a2* a2) {
     __declspec(align(16)) char info[0xD0];
     *(int*)&a1->memSizeAndFlags = 0x1FFFF;
-    *(void**)a1 = DAT_1419f69b0;
-    a1->__vftable_hkpEntityListener_ = DAT_1419f69e8;
-    a1->__vftable_hkpWorldPostSimulationListener_ = DAT_1419f6a20;
+    *(void**)a1 = hkpCharacterRigidBody_vftable;
+    a1->__vftable_hkpEntityListener_ = hkpCharacterRigidBody_vftable_10;
+    a1->__vftable_hkpWorldPostSimulationListener_ = hkpCharacterRigidBody_vftable_18;
     a1->verticalContactPoints.data = 0;
     a1->verticalContactPoints.size = 0;
     a1->verticalContactPoints.capacityAndFlags = 0x80000000;

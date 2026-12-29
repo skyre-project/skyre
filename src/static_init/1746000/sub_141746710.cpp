@@ -14,8 +14,8 @@ struct Guard {
 
 extern "C" void** sub_141746710() {
     Guard g;
-    DAT_14207af20 = (void*)ConcreteFormFactory_TESObjectANIO_83_vftable;
+    g_ConcreteFormFactory_TESObjectANIO_83 = (void*)ConcreteFormFactory_TESObjectANIO_83_vftable;
     IFormFactory_UnregisterFormFactory(0x53);
-    DAT_14207af20 = (void*)IFormFactory_vftable;
+    g_ConcreteFormFactory_TESObjectANIO_83 = (void*)IFormFactory_vftable;
     return (void**)IFormFactory_vftable;
 }

@@ -14,6 +14,6 @@ extern "C" hkbManualSelectorGeneratorInternalState* sub_140b039a0(void) {
     hkMemoryAllocator* obj = value->heap;
     hkbManualSelectorGeneratorInternalState* result = (hkbManualSelectorGeneratorInternalState*)obj->blockAlloc(0x18);
     *(unsigned int*)&result->memSizeAndFlags = 0x1FFFF;
-    *(void**)result = DAT_1419de650;
+    *(void**)result = hkbManualSelectorGeneratorInternalState_vftable;
     return result;
 }

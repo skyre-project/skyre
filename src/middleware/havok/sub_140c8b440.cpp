@@ -29,6 +29,6 @@ extern "C" void* sub_140c8b440(Opaque_140c8b440_a1* bodyA, Opaque_140c8b440_a2* 
     Struct_140c8b440_v9* result = (Struct_140c8b440_v9*)obj->blockAlloc(0x30);
     result->unk08 = 0x30;
     hkpListAgent_ctor(result, bodyB, bodyA, input, contactMgr);
-    result->unk00 = DAT_141a1acb8;
+    result->unk00 = hkpSymmetricAgent_hkpListAgent_vftable;
     return result;
 }

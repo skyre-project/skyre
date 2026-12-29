@@ -29,7 +29,7 @@ __declspec(noinline) void json_fail(const char* msg, unsigned line) {
         *(int*)((char*)v8p + vb[1]) = vb[1] - 0x88;
     }
     ((void (*)(void*))(*(void**)import_0_basic_streambuf_DU_char_traits_D_std_std_IEAA_XZ))(obj + 8);
-    *(void**)(obj + 8) = DAT_141840168;
+    *(void**)(obj + 8) = std_basic_stringbuf_char_std_char_traits_char_std_allocator_char_vftable;
     *(unsigned long long*)(obj + 8 + 0x68) = 0;
     *(int*)(obj + 0x78) = 4;
     std_write_82b80((long long*)obj, (char*)msg);

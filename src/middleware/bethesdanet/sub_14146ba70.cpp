@@ -166,7 +166,7 @@ extern "C" Struct_14146ba70_proxy* sub_14146ba70(Struct_14146ba70_socket* self /
         message.unk18 = 0;
         message.unk20 = false;
         message.unk8 = 0;
-        FixedString_512_Append(&message, DAT_141b00840, bnet_StringLength(DAT_141b00840));
+        FixedString_512_Append(&message, str_SocketWasTerminatedDuringRequest, bnet_StringLength(str_SocketWasTerminatedDuringRequest));
         FixedString_FixedString_Copy_627a0(((Struct_14146ba70_response*)response.object)->unk110, &message);
         if (message.data && g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
             g_bnet_ModDetails_dtor_ptr(message.data);
@@ -189,9 +189,9 @@ extern "C" Struct_14146ba70_proxy* sub_14146ba70(Struct_14146ba70_socket* self /
 
     if (!bnet_Logger_IsMuted(g_bnet_WebSocketJob_CheckReceiveFrame_index, 0)) {
         if (bnet_Logger_IsStarted() && bnet_Logger_GetCategoryLevel(g_bnet_WebSocketJob_CheckReceiveFrame_index) <= 0)
-            bnet_Log_BDK_Network_f8170(0, DAT_141b1cec0, buffer->size, self->operationId);
+            bnet_Log_BDK_Network_f8170(0, str_WebSocketStartingReceivingBytes, buffer->size, self->operationId);
         if (bnet_Logger_GoesToReport(0, g_bnet_WebSocketJob_CheckReceiveFrame_index))
-            bnet_ReportLog_bdk_network_f81e0(0, DAT_141b1cec0, buffer->size, self->operationId);
+            bnet_ReportLog_bdk_network_f81e0(0, str_WebSocketStartingReceivingBytes, buffer->size, self->operationId);
     }
 
     Struct_14146ba70_operation* op = (Struct_14146ba70_operation*)g_bnet_ModDetails_dtor_pItem(sizeof(Struct_14146ba70_operation));

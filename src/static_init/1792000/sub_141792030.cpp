@@ -11,7 +11,7 @@ extern "C" void* DAT_1420b49e0;
 #include "static_temp_effect_factory.h"
 
 extern "C" void sub_141792030() {
-    StaticTempEffectFactory<0xb>* factory = (StaticTempEffectFactory<0xb>*)&DAT_1420b49e0;
+    StaticTempEffectFactory<0xb>* factory = (StaticTempEffectFactory<0xb>*)&g_ConcreteTempEffectFactory_SummonPlacementEffect_11;
     factory->vtbl = ConcreteTempEffectFactory_SummonPlacementEffect_11_vftable;
     factory->~StaticTempEffectFactory();
 }

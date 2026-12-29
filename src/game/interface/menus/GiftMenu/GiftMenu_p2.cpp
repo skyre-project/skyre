@@ -101,7 +101,7 @@ extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long lon
 extern "C" void __cdecl GFxValue_ctor_75550(void*);  // 140575550
 extern "C" void __cdecl GFxValue_Release(void*);  // 140575960
 extern "C" char DAT_14196f5d8[];
-extern "C" unsigned DAT_14325668C;
+extern "C" unsigned DAT_14325668c;
 namespace {
 struct VecGuard {
     // one record {vtable, values, index} as in retail (was: separate locals -> the provider read stale stack)
@@ -262,7 +262,7 @@ void GiftMenu::UpdatePlayerInfo() {
     TESObjectREFR* handleRef = 0;  // src: GUESS (medium)
     unsigned* handle = &(*(unsigned*)&GiftMenu_hSourceRef);  // src: GUESS (medium)
     if ((*(unsigned*)&GiftMenu_hSourceRef) == (*(unsigned*)&hPlayer))
-        handle = &DAT_14325668C;
+        handle = &GiftMenu_hDestRef;
     handleRef = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_8ff80(handle, &handleRef);
     Provider* provider;  // src: GUESS (low)

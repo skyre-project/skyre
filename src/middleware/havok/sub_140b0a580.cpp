@@ -19,7 +19,7 @@ extern "C" char* sub_140b0a580(hkbFootIkControlsModifier* self, hkbFootIkControl
     hkbNode_ctor((void**)self, (char*)mod);
     (*(void**)self) = hkbModifier_vftable;
     *(unsigned char*)&self->enable = mod->enable;
-    (*(void**)self) = DAT_1419e03e8;
+    (*(void**)self) = hkbFootIkControlsModifier_vftable;
     *(unsigned int*)&self->controlData.gains.onOffGain = 0x3E4CCCCD;
     *(unsigned int*)&self->controlData.gains.groundAscendingGain = 0x3F800000;
     *(unsigned int*)&self->controlData.gains.groundDescendingGain = 0x3F800000;

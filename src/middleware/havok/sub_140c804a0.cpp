@@ -3,6 +3,7 @@
 #include "types/hkpCollisionInput.h"
 #include "types/hkpCdBody.h"
 #include "types/hkpCdBodyPairCollector.h"
+#include "global_names.h"
 extern "C" void* hkpBvTreeAgent_staticGetPenetrations(void* a1, void* a2, void* a3, void* a4);  // 140c7bff0
 extern "C" char DAT_141a19b18[];
 
@@ -15,6 +16,6 @@ extern "C" void* sub_140c804a0(hkpCdBody* bodyA, hkpCdBody* bodyB, hkpCollisionI
     Obj o;
     o.x = (long long)collector;
     o.flag = 0;
-    o.vt = DAT_141a19b18;
+    o.vt = hkpSymmetricAgentFlipBodyCollector_vftable;
     return hkpBvTreeAgent_staticGetPenetrations(bodyB, bodyA, input, &o);
 }

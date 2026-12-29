@@ -34,7 +34,7 @@ extern "C" void sub_14057c650(unsigned int a1) {
         }
         if (g_BNetAccountMenu_OnLoginAnswer_flag_2) {
             void* v2[8];
-            v2[0] = DAT_1418eef38;
+            v2[0] = std_Func_impl_no_alloc_void_cdecl_void_ptr64_BSPlatform_BNetResult_void_void_ptr64_BSPlatform_BNetResult_vftab;
             v2[1] = (void*)&BNetAccountMenu_OnLoginAnswer;
             v2[7] = v2;
             BNetLogin_Start(v2, 0);

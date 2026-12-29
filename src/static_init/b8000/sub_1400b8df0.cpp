@@ -11,6 +11,6 @@ extern "C" char DAT_143257d58[];
 extern "C" char DAT_1418172d4[];
 
 extern "C" void sub_1400b8df0(void) {
-  BSFixedString_ctor_b0f90(g_strAll_3, DAT_1418172d4);
+  BSFixedString_ctor_b0f90(g_strAll_3, str_All_2);
   atexit((void(*)(void))BSFixedString_Release_On_a6ff0);
 }

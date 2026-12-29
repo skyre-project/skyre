@@ -2,6 +2,7 @@
 #include "types/hkStreamReader.h"
 #include "types/hkSerializeDeprecated.h"
 #include <windows.h>
+#include "global_names.h"
 
 namespace {
 // Struct_140c79190_errorOut: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -20,7 +21,7 @@ struct Opaque_140c79190_a3;  // src: SHAPE (opaque placeholder: the pointer is o
 extern "C" int sub_140c79190(hkSerializeDeprecated* a1, hkStreamReader* sr /* name src: FO4_PDB */ /* src: LE_MAP */, Opaque_140c79190_a3* details /* name src: FO4_PDB */, Struct_140c79190_errorOut* errorOut /* name src: FO4_PDB */) {
     if (errorOut) {
         *(int*)errorOut = 7;
-        hkStringPtr_ctor_a77f0(errorOut->unk08, DAT_141a198d0, details);
+        hkStringPtr_ctor_a77f0(errorOut->unk08, str_PackfileVersioningSupportIsNotLinked, details);
     }
     return 0;
 }

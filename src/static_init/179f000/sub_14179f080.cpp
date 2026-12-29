@@ -17,10 +17,10 @@ struct SettingGuard {
 }
 
 extern "C" void sub_14179f080(void) {
-    SettingGuard g = { DAT_1420b87b8 };
-    *(void**)DAT_1420b87b8 = (void*)SettingT_INISettingCollection_vftable;
+    SettingGuard g = { fLookGraphY1_Controls_Setting };
+    *(void**)fLookGraphY1_Controls_Setting = (void*)SettingT_INISettingCollection_vftable;
     INISettingCollection* v0 = (INISettingCollection*)SettingT_INISettingCollection_InitCollection();
-    v0->RemoveSetting((void*)DAT_1420b87b8);
+    v0->RemoveSetting((void*)fLookGraphY1_Controls_Setting);
 }
 
 #pragma comment(linker, "/include:sub_14019d780")

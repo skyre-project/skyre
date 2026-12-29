@@ -2,6 +2,7 @@
 // Constructor: vtable set, member init, move 16-byte source pair, call Accept header setter.
 #include <windows.h>
 #include <stdint.h>
+#include "global_names.h"
 
 namespace {
 // Struct_141377440_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -20,8 +21,8 @@ extern "C" void bnet_Request_ctor_d3800(char* self, void* a2, int a3, void* a4, 
 extern "C" void JsonWriter_ctor_ffec0(char* p);  // 1412ffec0
 extern "C" void bnet_Request_AddHeader_49740(char* self, void* /*unused*/, void** src);  // 141349740
 extern "C" char DAT_141afb810[];
-extern "C" char DAT_141b0d650[];
-extern "C" char DAT_141af2028[];
+extern "C" char str_141b0d650[];
+extern "C" char str_141af2028[];
 
 extern "C" void* sub_141377440(Struct_141377440_a1* self, long long a2, int a3, long long a4, int a5, void* a6, char a7, char a8, char a9) {
     bnet_Request_ctor_d3800((char*)self, (void*)a2, a3, (void*)a4, a5, a7, a8, a9);
@@ -32,7 +33,7 @@ extern "C" void* sub_141377440(Struct_141377440_a1* self, long long a2, int a3, 
     ((void**)a6)[0] = 0;
     ((void**)a6)[1] = 0;
     self->unk23038 = 0;
-    a6 = DAT_141b0d650;
-    bnet_Request_AddHeader_49740((char*)self, DAT_141af2028, &a6);
+    a6 = wstr_ApplicationJson;
+    bnet_Request_AddHeader_49740((char*)self, wstr_Accept, &a6);
     return self;
 }

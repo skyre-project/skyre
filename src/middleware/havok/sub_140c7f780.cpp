@@ -52,11 +52,11 @@ extern "C" hkpShapeCollectionAgent* sub_140c7f780(void* bodyA, void* bodyB, Stru
     rec = (hkpShapeCollectionAgent*)tls_alloc(0x68);
     rec->memSizeAndFlags = 0x68;
     rec->ctor((void**)bodyB, (char*)bodyA, (char**)input, (char*)mgr);
-    *(void**)rec = DAT_141a1a088;
+    *(void**)rec = hkpSymmetricAgent_hkpShapeCollectionAgent_vftable;
     return rec;
 tail50:
     rec->memSizeAndFlags = 0x50;
     hkpBvTreeStreamAgent_ctor(rec, bodyB, bodyA, input, contactMgr);
-    *(void**)rec = DAT_141a19f98;
+    *(void**)rec = hkpSymmetricAgent_hkpBvTreeStreamAgent_vftable;
     return rec;
 }

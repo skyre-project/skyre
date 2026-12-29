@@ -68,7 +68,7 @@ struct Struct_14154d700_v19 {
 };
 static_assert(sizeof(Struct_14154d700_v19) == 0x90, "Struct_14154d700_v19 layout");
 }
-extern "C" char str_1418401e4[];
+extern "C" char DAT_1418401e4[];
 extern "C" char DAT_141b477a0[];
 extern "C" char DAT_141b477f8[];
 extern "C" char DAT_141b47810[];
@@ -157,7 +157,7 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 BSWaterShader* BSWaterShader::Construct() {
     SKD_FN(14154d080);
     // BSShader base ctor runs first, then this class's fields and vptrs are set
-    this->BSShader::Construct(str_1418401e4);
+    this->BSShader::Construct(str_Water);
     this->shaderType = 3;
     (*(void**)this) = BSWaterShader_vftable;
     (*(void**)&static_cast<NiBoneMatrixSetterI&>(*this)) = BSWaterShader_vftable_NiBoneMatrixSetterI;

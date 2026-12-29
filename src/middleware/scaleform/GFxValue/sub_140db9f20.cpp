@@ -4,6 +4,7 @@
 #include "types/GASFnCall.h"
 #include <windows.h>
 #include <intrin.h>
+#include "global_names.h"
 
 extern "C" bool GASFnCall_CheckThisPtr(GASFnCall* self, int id);  // 140d0c840
 extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
@@ -28,5 +29,5 @@ extern "C" int sub_140db9f20(GASFnCall* a1) {
         v4->T = 3;
         return (char)v2;
     }
-    return ((char (*)(char*, char*))GASFnCall_ThisPtrError)((char*)a1, DAT_141a2d528);
+    return ((char (*)(char*, char*))GASFnCall_ThisPtrError)((char*)a1, str_Date);
 }

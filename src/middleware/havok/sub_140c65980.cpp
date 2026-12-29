@@ -57,12 +57,12 @@ extern "C" hkDataObjectImpl* sub_140c65980(hkVariant* object /* src: GUESS (low)
             char buffer[512];
             hkErrStream_ctor(errorStream, buffer, 0x200);
             char* v8 = (char*)hkClass_getName((char*)(void*)object->class_);
-            void* afterPrefix = hkOstream_write_char_const((char*)errorStream, DAT_141a18ce0);
+            void* afterPrefix = hkOstream_write_char_const((char*)errorStream, str_IgnoreObjectAt0x);
             Struct_140aaf000* afterObject = hkOstream_write_void_const(afterPrefix, object->object);
-            void* afterMiddle = hkOstream_write_char_const((char*)afterObject, DAT_141a18cf8);
+            void* afterMiddle = hkOstream_write_char_const((char*)afterObject, str_Class);
             void* afterClass = hkOstream_write_char_const((char*)afterMiddle, v8);
-            hkOstream_write_char_const((char*)afterClass, DAT_141a18d08);
-            ((hkError*)hkSingleton_hkError_s_instance)->message(1, 0x1800473a, buffer, DAT_141a18a50, 0x2f3);
+            hkOstream_write_char_const((char*)afterClass, str_isNotRegisteredInTheProvided);
+            ((hkError*)hkSingleton_hkError_s_instance)->message(1, 0x1800473a, buffer, str_DataNativeHkDataObjectNativeCpp, 0x2f3);
             hkOstream_dtor_aeed0(errorStream);
             object->object = 0;
             *(void**)&object->class_ = 0;
@@ -72,7 +72,7 @@ extern "C" hkDataObjectImpl* sub_140c65980(hkVariant* object /* src: GUESS (low)
     hkMemoryAllocator* mm = Value->heap;
     Struct_140c65980_obj* obj = (Struct_140c65980_obj*)mm->blockAlloc(0x28);
     obj->unk08 = 0xffff;
-    obj->unk00 = DAT_141a18c18;
+    obj->unk00 = hkDataObjectNative_vftable;
     sub_140ab05b0((char*)&obj->unk10, (char*)object);
     obj->unk20 = a2;
     return (hkDataObjectImpl*)obj;

@@ -8,7 +8,7 @@ extern "C" char desc_141a12e88[];
 extern "C" long long hkClass_ctor(void*, const char*, void*, int, void*, int, void*, int, void*, int, void*, void*, int, int);  // 140ab1660
 
 extern "C" long long sub_1400e1ed0() {
-    return hkClass_ctor(DAT_143272200, str_141a15500, hkReferencedObjectClass, 0x20,
+    return hkClass_ctor(DAT_143272200, str_hkxEnvironment, hkReferencedObjectClass, 0x20,
                          (void*)0, 0, (void*)0, 0, desc_141a12e88, 1,
                          (void*)0, (void*)0, 0, 1);
 }

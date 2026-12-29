@@ -40,7 +40,7 @@ extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, in
 extern "C" bool GFxValue_ObjectInterface_SetMember(void** self, char* slot2, void* key, void* arg, char resolve);  // 140cf8350
 extern "C" char DAT_143258258[];
 extern "C" char DAT_143258270[];
-extern "C" char str_14197b6e8[];
+extern "C" char DAT_14197b6e8[];
 
 extern "C" long long sub_14095d5d0(Struct_14095d5d0_a1* loginObject /* src: GUESS (medium) */, Struct_14095d5d0_a2* codeObject /* src: GUESS (medium) */) {
     if (g_MainMenu_dtor_57fd0_data != (char*)loginObject) {
@@ -74,7 +74,7 @@ extern "C" long long sub_14095d5d0(Struct_14095d5d0_a1* loginObject /* src: GUES
     volatile unsigned long long pobj;
     *(volatile char*)&pobj = 1;
     GFxValue_ObjectInterface_SetMember(*(void***)g_MainMenu_dtor_57fd0_data_2, (char*)((Struct_14095d5d0_DAT_143258258*)g_MainMenu_dtor_57fd0_data_2)->unk10,
-                                       str_14197b6e8, &v5,
+                                       str_UseSkipInsteadOfCancel, &v5,
                                        (unsigned char)(((Struct_14095d5d0_DAT_143258258*)g_MainMenu_dtor_57fd0_data_2)->unk08 & 0x8f) == 8);
     long long res = booleanType >> 6;
     if ((unsigned char)(booleanType >> 6) & 1) {

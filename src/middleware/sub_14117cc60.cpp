@@ -44,7 +44,7 @@ extern "C" GMemoryHeap* sub_14117cc60(__m128i* a1) {
     f.c = _mm_loadu_si128(a1 + 2);
     f.one = 1;
     f.hi = ((unsigned long long*)a1)[7];
-    GMemory_pGlobalHeap = (GMemoryHeap*)GHeapRoot_CreateHeap(Scaleform_HeapPT_GlobalRoot, DAT_141839f50, 0, &f);
+    GMemory_pGlobalHeap = (GMemoryHeap*)GHeapRoot_CreateHeap(Scaleform_HeapPT_GlobalRoot, str_Global, 0, &f);
     LeaveCriticalSection(cs);
     return GMemory_pGlobalHeap;
 }

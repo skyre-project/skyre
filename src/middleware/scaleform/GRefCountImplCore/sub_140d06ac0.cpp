@@ -62,7 +62,7 @@ extern "C" void* sub_140d06ac0(GFxResourceWeakLib* self, GFxResourceLib* a2) {
     req.f28 = 0;
     req.f30 = 7;
     req.f38 = 0;
-    void* res = GMemory_pGlobalHeap->vtbl->CreateHeap(GMemory_pGlobalHeap, DAT_141a27a38, &req);
+    void* res = GMemory_pGlobalHeap->vtbl->CreateHeap(GMemory_pGlobalHeap, str_ResourceLibImages, &req);
     void* old = a1->unk48;
     if (old)
         (*(void (**)(void*))(*(char**)old + 0x40))(old);

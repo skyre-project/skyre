@@ -26,7 +26,7 @@ extern "C" char DAT_141820b98[];
 extern "C" void hkStringPtr_dtor(void*);  // 140aa77d0
 
 extern "C" void* sub_140aff310(hkbVariableBindingSet* self) {
-    *(void**)self = DAT_1419dd498;
+    *(void**)self = hkbVariableBindingSet_vftable;
     if ((self->memSizeAndFlags & 0x7FFF) != 0) {
         int remaining = self->bindings.size - 1;
         if (remaining >= 0) {

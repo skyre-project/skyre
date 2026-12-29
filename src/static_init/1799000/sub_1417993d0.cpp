@@ -1,7 +1,8 @@
 // name: Setting_fUpdateDelaySecondsMin_HeadTracking_AtExit  // src: EXE (the SettingT<INISettingCollection> at 1420b6ab8 is the setting "fUpdateDelaySecondsMin:HeadTracking")
 #include "types/SettingInit.h"
+#include "global_names.h"
 extern "C" char DAT_1420b6ab8[];
 
 extern "C" void sub_1417993d0() {
-    DestroySetting<IniSettings>(DAT_1420b6ab8);
+    DestroySetting<IniSettings>(fUpdateDelaySecondsMin_HeadTracking_Setting);
 }

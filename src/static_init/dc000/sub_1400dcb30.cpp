@@ -17,8 +17,8 @@ extern "C" long long sub_1400dcb30() {
     long long result;
     result = BSDistTriggerModifier_getVtable();
     DAT_143266a90 = result;
-    BSDistTriggerModifierTypeInfo = (long long)DAT_141a02b50;
-    DAT_143266a78 = (long long)DAT_141a02cf8;
+    BSDistTriggerModifierTypeInfo = (long long)str_BSDistTriggerModifier;
+    DAT_143266a78 = (long long)str_BSDistTriggerModifier_2;
     DAT_143266a80 = (long long)BSDistTriggerModifier_BSDistTriggerModifier_IfNotNull;
     DAT_143266a88 = (long long)sub_140bafe30;
     DAT_143266a98 = 0x80;

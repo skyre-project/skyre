@@ -1,11 +1,12 @@
 // name: Setting_fCombatGuardRadiusMin_Init  // src: EXE (the SettingT<GameSettingCollection> at 1420a4bf0 is the setting "fCombatGuardRadiusMin")
 #include "types/SettingInit.h"
+#include "global_names.h"
 extern "C" char DAT_1420a4bf0[];
 extern "C" void dtor_1417645d0();
 extern "C" int crt_atexit(void (*)());
 
 #pragma optimize("s", on)  // the original built this one for size
 extern "C" void sub_1400476e0() throw(...) {
-    AddSetting<GameSettings>(DAT_1420a4bf0);
+    AddSetting<GameSettings>(fCombatGuardRadiusMin_Setting);
     crt_atexit(dtor_1417645d0);
 }

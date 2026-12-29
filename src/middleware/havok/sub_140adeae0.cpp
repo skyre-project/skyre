@@ -15,9 +15,9 @@ extern "C" void* sub_140adeae0(hkbHandIkModifier* p) {
     *(void**)p = hkbNode_vftable;
     hkStringPtr_ctor_a77c0((char*)&p->name);
     p->id = 0xFFFF;
-    *(void**)p = DAT_1419e0cb0;
+    *(void**)p = hkbHandIkModifier_vftable;
     p->internalHandData.data = 0;
     p->internalHandData.size = 0;
     p->internalHandData.capacityAndFlags = 0x80000000u;
-    return DAT_1419e0cb0;
+    return hkbHandIkModifier_vftable;
 }

@@ -66,7 +66,7 @@ extern "C" float sub_141151b70(hkgpMesh__CollideShapeTriangle* self /* src: GUES
     long long unk29 = self->unk29;
     char* unk18 = self->unk18;
     void* planeCollector[2];
-    planeCollector[0] = DAT_141a98f70;
+    planeCollector[0] = hkgpMesh_TriangleShape_vftable;
     planeCollector[1] = unk20;
     float r3 = (*(float (**)(void*, void*, void*, long long))(*(char**)unk10 + 8))(unk10, unk18, planeCollector, unk29);
     if (r3 > self->unk08)

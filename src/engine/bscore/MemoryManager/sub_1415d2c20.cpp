@@ -33,7 +33,7 @@ struct TC;
 extern "C" int DAT_14369acb0;
 extern "C" void* DAT_14369ade0;
 extern "C" GMemoryHeap* DAT_143275ae0;
-extern "C" char DAT_141b584c8[];
+extern "C" char str_141b584c8[];
 extern "C" float DAT_141b5bee8;
 extern "C" void GFxDrawTextManager_SetDisplayState();  // 1415d3370
 extern "C" char* sub_141181d10(void* a);

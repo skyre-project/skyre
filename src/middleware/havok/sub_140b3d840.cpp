@@ -18,6 +18,6 @@ static_assert(sizeof(Struct_140b3d840_shape) == 0x28, "Struct_140b3d840_shape la
 extern "C" void sub_140b3d840(hkpShape* shape /* src: GUESS (high) */, int finishing /* src: HAVOK_SDK (hkFinishLoadedObjectFlag) */) {
     if (!shape)
         return;
-    havok::FinishShape(shape, finishing, kTransformShapeType, DAT_1419ea508);
+    havok::FinishShape(shape, finishing, kTransformShapeType, hkpTransformShape_vftable);
     ((Struct_140b3d840_shape*)shape)->containerVtbl = hkpSingleShapeContainer_vftable;
 }

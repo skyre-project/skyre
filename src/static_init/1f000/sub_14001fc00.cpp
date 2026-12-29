@@ -10,6 +10,6 @@ extern "C" void* DAT_1431e0550;
 extern "C" const char DAT_14185d2e8[];
 
 extern "C" void sub_14001fc00() {
-  try { BSFixedString_ctor_b0f90(&PronounObjSubTag, DAT_14185d2e8); } catch (...) { throw; }
+  try { BSFixedString_ctor_b0f90(&PronounObjSubTag, str_PronounObj); } catch (...) { throw; }
   crt_atexit(BSFixedString_Release_On_PronounObjSubTag);
 }

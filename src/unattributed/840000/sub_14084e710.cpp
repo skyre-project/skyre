@@ -9,7 +9,7 @@ extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 extern "C" unsigned CombatInventoryItemPotion_GetClassType();  // 1408505f0
 extern "C" unsigned CombatMagicCasterOffensive_GetObjectType_50af0();  // 140850af0
-extern "C" char str_14194fc50[];
+extern "C" char DAT_14194fc50[];
 extern "C" unsigned DAT_14369a278;
 extern "C" int DAT_143254620;
 extern "C" unsigned DAT_14325461c;
@@ -34,7 +34,7 @@ extern "C" unsigned int sub_14084e710() {
     {
         InitGuard g;
         // sub_140854f50 is BSCRC32_Hash
-        unsigned strHash = BSCRC32_Hash(str_14194fc50);  // src: GUESS (medium) hash of the constant string
+        unsigned strHash = BSCRC32_Hash(str_CombatInventoryItemMagicT);  // src: GUESS (medium) hash of the constant string
         // sub_1408505f0 is GetCombatInventoryItemPotionKey
         unsigned combinedHash = CombatInventoryItemPotion_GetClassType() ^ strHash;  // src: GUESS (medium) XOR of two hash sources
         // sub_140850af0 is GetCachedCombatMagicCasterOffensiveID

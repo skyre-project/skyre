@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: bnet::Session::ExternalAuthRequest::ExternalAuthRequest  // src: GUESS (confidence: medium) (constructor: sets the vtable 141b161c8 and stores the arguments; class from url /external-login)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_141435330: builds the /external-login request (scheme/token/language fields) into a1 and clears the a3 flag byte.
@@ -50,19 +51,19 @@ extern "C" void JsonWriter_EndObject(Q* self);  // 1413010b0
 extern "C" void sub_1413d4330(long long param_1, void* param_2);
 
 extern "C" void* sub_141435330(Struct_141435330_a1* self, Struct_141435330_a2* object /* src: GUESS (low) */, Struct_141435330_a3* a3, long long a4) {
-    SessionTokenRequest_ctor(self, DAT_141b16190, true, (void**)a4, 0x10);
+    SessionTokenRequest_ctor(self, str_externalLogin, true, (void**)a4, 0x10);
     self->unk00 = DAT_141b161c8;
-    sub_1413d4330((long long)self, DAT_141afaa60);
+    sub_1413d4330((long long)self, str_token);
     JsonWriter_BeginObject((char*)&self->unk21FB8);
     void* platformName = GetPlatformName_18980(object->unk08);
-    JsonWriter_WriteTextMember(&self->unk21FB8, DAT_141b16250, platformName);
+    JsonWriter_WriteTextMember(&self->unk21FB8, str_scheme, platformName);
     void* unk10 = object->unk10;
     if (object->unk20 == unk10)
         unk10 = &object->unk30;
-    JsonWriter_WriteTextMember(&self->unk21FB8, DAT_141afaa60, unk10);
+    JsonWriter_WriteTextMember(&self->unk21FB8, str_token, unk10);
     if (*((char*)a3->unk04)) {
         void* languageName = ((void* (*)(unsigned int))bnet_GetLanguageTag_Thunk)(*(unsigned*)a3);
-        JsonWriter_WriteTextMember(&self->unk21FB8, DAT_141a398c0, languageName);
+        JsonWriter_WriteTextMember(&self->unk21FB8, str_language, languageName);
     }
     JsonWriter_EndObject((Q*)&self->unk21FB8);
     if (*((char*)a3->unk04))

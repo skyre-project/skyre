@@ -1,7 +1,8 @@
 // name: Setting_fTAAPostOverlay_Display_AtExit  // src: EXE (the SettingT<INISettingCollection> at 1420d8c98 is the setting "fTAAPostOverlay:Display")
 #include "types/SettingInit.h"
+#include "global_names.h"
 extern "C" char DAT_1420d8c98[];
 
 extern "C" void sub_1417c5560() {
-    DestroySetting<IniSettings>(DAT_1420d8c98);
+    DestroySetting<IniSettings>(fTAAPostOverlay_Display_Setting);
 }

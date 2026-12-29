@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include <intrin.h>
 #include <stddef.h>
+#include "global_names.h"
 #pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
 
 namespace {
@@ -55,8 +56,8 @@ extern "C" int* Scaleform_GFx_TextField_UpdateAndGetGeomData(GFxEditTextCharacte
 extern "C" void crt_security_check_cookie(unsigned long long cookie);  // 1415a89e0
 
 extern "C" __m128 xmmword_14183F3D0;
-extern "C" double qword_141971BE0;
-extern "C" float dword_141B5BF14;
+extern "C" double DAT_141971be0;
+extern "C" float DAT_141b5bf14;
 
 namespace {
 struct MetricsBuf {
@@ -96,11 +97,11 @@ extern "C" int64_t sub_140d93d30(GFxEditTextCharacter* a1, GFxValue__DisplayInfo
 
     Scaleform_GFx_TextField_UpdateAndGetGeomData(a1, &metrics.x, false);
 
-    float rawScale = a1->unk50 * dword_141B5BF14;
+    float rawScale = a1->unk50 * kFloat_100;
     double d7 = metrics.unk18;
     __m128 d8 = metrics.unk08;
-    double dx = (double)metrics.x / qword_141971BE0;
-    double dy = (double)metrics.y / qword_141971BE0;
+    double dx = (double)metrics.x / kDouble_20;
+    double dy = (double)metrics.y / kDouble_20;
     double d6 = rawScale;
 
     char flag = ((char (*)(char*))((const GFxEditTextCharacter_vtbl*)a1->__vftable)->GetVisible)((char*)a1);

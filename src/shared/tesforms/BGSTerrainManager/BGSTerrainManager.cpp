@@ -167,9 +167,9 @@ extern "C" float BSFixedString_Release(void*);  // 140eb1100
 extern "C" Node* NiNode_Ctor(Node* self, unsigned short n);  // 140ee1940
 extern "C" void NiObjectNET_SetName(void* a, char** b);  // 140eeac80
 extern "C" char* DAT_143203530;
-extern "C" const char str_1418e2950[];
+extern "C" const char DAT_1418e2950[];
 extern "C" const char str_1418e2954[];
-extern "C" const char str_1418e2958[];
+extern "C" const char DAT_1418e2958[];
 extern "C" const char str_1418e295c[];
 extern "C" __declspec(thread) unsigned int core1_tlsAllocTag;
 namespace {
@@ -415,7 +415,7 @@ struct MainObj {
             } while (rem);
 
             {
-                FixedStr s0(str_1418e2950);
+                FixedStr s0(str_4_2);
                 NiObjectNET_SetName((*(Node**)&g_pNiNode_3), &s0.data);
             }
             {
@@ -423,7 +423,7 @@ struct MainObj {
                 NiObjectNET_SetName((*(Node**)&g_BGSTerrainManager_pNode), &s1.data);
             }
             {
-                FixedStr s2(str_1418e2958);
+                FixedStr s2(str_16_2);
                 NiObjectNET_SetName((*(Node**)&g_BGSTerrainManager_pNode_2), &s2.data);
             }
             {

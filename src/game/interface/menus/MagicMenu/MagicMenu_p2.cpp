@@ -123,7 +123,7 @@ extern "C" bool GFxValue_ObjectInterface_SetMember(void* self, void* slot2, cons
 extern "C" void GFxMovieView_CreateString(GFxMovieView* a1, void* a2, const char* a3);  // 14116f100
 extern "C" long long FxDelegateArgs_Respond(FxDelegateArgs* a1, void* a2);  // 14117a8a0
 extern "C" void* vtbl_14196f5d8[];
-extern "C" char str_141b58020[];
+extern "C" char DAT_141b58020[];
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 namespace {
@@ -185,7 +185,7 @@ struct BSStringGuard {
     __forceinline BSStringGuard(const char* src) {
         s.data = nullptr;
         *(uint32_t*)&s.len = 0;
-        BSString_Set_0d710(&s, src ? src : str_141b58020, 0);
+        BSString_Set_0d710(&s, src ? src : str_Empty_19, 0);
     }
     __forceinline ~BSStringGuard() {
         char* p = s.data;
@@ -489,7 +489,7 @@ void MagicMenu::RequestItemCardInfo(FxDelegateArgs* self) {
                 BSStringGuard str(selectedItem->str);
                 ItemCard_ExpandSurvivalTags(&str.s);
                 GFxVal effectsText;
-                const char* cstr = str.s.data ? str.s.data : str_141b58020;
+                const char* cstr = str.s.data ? str.s.data : str_Empty_19;
                 GFxMovieView_CreateString((GFxMovieView*)cardContext->unk10, &effectsText, cstr);
                 cardContext->unk38->SetMember("effects", &effectsText);
             }

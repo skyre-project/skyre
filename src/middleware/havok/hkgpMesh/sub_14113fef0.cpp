@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: hkgpMesh::hkgpMesh  // src: LE_MAP (??0hkgpMesh@@QAE@XZ, matched by the vtables it references: hkgpMesh)
 // sub_14113fef0: hkgpMesh-style object constructor; zero-inits fields, sets vtables, calls two init helpers, returns this.
 
@@ -49,7 +50,7 @@ extern "C" void* sub_14113fef0(void* a1) {
     self->unk28 = 0;
     self->unk30 = 0;
     self->unk38 = 0;
-    self->unk00 = DAT_141a98ff0;
+    self->unk00 = hkgpMesh_vftable;
     hkAabbTree_ctor(&self->unk50);
     self->unkD0 = 0;
     self->unkD8 = 0;
@@ -60,7 +61,7 @@ extern "C" void* sub_14113fef0(void* a1) {
     self->unkF0 = 0;
     self->unkF8 = 0;
     self->unkFC = 0x80000000;
-    self->unk40 = DAT_1420d2f30;
+    self->unk40 = g_IConvexOverlapImpl;
     self->unk100 = 0;
     self->unk10C = 0x2EDBE6FF;
     self->unk110 = 0x2EBE70E6;

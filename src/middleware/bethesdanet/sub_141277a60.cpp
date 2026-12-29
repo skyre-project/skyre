@@ -65,7 +65,7 @@ extern "C" void sub_1412b71c0();
 
 extern "C" char DAT_14369a810[];
 extern "C" int DAT_14369ac98;
-extern "C" char str_141b58020[];
+extern "C" char DAT_141b58020[];
 
 namespace {
 
@@ -151,17 +151,17 @@ extern "C" void sub_141277a60(Struct_141277a60_a1* self /* src: GUESS (medium) *
     const char* accountText = BSPlatform_GetAccountText_8fc90(*globalContext);
     const char* titleText;
     if (!accountText || (FormatString_27190(&str, " %s's Collection", accountText), data = str.data, (titleText = (const char*)data) == nullptr)) {
-        titleText = str_141b58020;
+        titleText = str_Empty_19;
     }
 
     ResetField((char*)&object->unk110);
     FixedString_Append_70c10(&object->unk110, (void*)titleText);
 
     ResetField((char*)&object->unk170);
-    FixedString_Assign_OrWarn_70450(&object->unk170, str_141b58020);
+    FixedString_Assign_OrWarn_70450(&object->unk170, str_Empty_19);
 
     ResetField((char*)&object->unk290);
-    FixedString_Assign_OrWarn_70450(&object->unk290, str_141b58020);
+    FixedString_Assign_OrWarn_70450(&object->unk290, str_Empty_19);
 
     TempArray arr;
     int platformKind = BSPlatform_GetPlatformKind();
@@ -198,7 +198,7 @@ extern "C" void sub_141277a60(Struct_141277a60_a1* self /* src: GUESS (medium) *
             entry.f28 = BSPlatform_ContentId_GetText((char*)elem);
 
             const char* s = *(const char**)(*(char**)self + offset + 0x30);
-            entry.f10 = s ? s : str_141b58020;
+            entry.f10 = s ? s : str_Empty_19;
             entry.f18 = 1;
 
             FixedVector_push_back_7ad30(&object->unk418, &entry);

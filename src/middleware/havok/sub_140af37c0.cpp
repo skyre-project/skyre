@@ -21,7 +21,7 @@ extern "C" char DAT_1420bce08[];
 
 extern "C" void** sub_140af37c0(hkbStateMachine__TransitionInfoArray* self) {
     long long size = self->transitions.size;
-    *(void**)self = DAT_1419e2928;
+    *(void**)self = hkbStateMachine_TransitionInfoArray_vftable;
     if (size > 0) {
         long long offset = 0;
         do {

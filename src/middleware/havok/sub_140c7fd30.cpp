@@ -13,7 +13,7 @@ extern "C" unsigned int DAT_14325a844;
 extern "C" void crt_global_delete();  // 141177a80
 
 extern "C" hkpBvTreeStreamAgent* sub_140c7fd30(hkpBvTreeStreamAgent* a1, char a2) {
-    *(void**)a1 = DAT_141a19ea8;
+    *(void**)a1 = hkpBvTreeStreamAgent_vftable;
     unsigned int v4 = a1->agentTrack.sectors.capacityAndFlags;
     a1->agentTrack.sectors.size = 0;
     if ((int)v4 >= 0) {

@@ -53,7 +53,7 @@ extern "C" void* sub_141293b10(void* a1) {
     p->unk70 = 0;
     p->unk78 = 0;
     sub_141292e50(p);
-    p->unk00 = DAT_141ad3dd0;
+    p->unk00 = BSPlatform_BSBNETFile_marketplaceDownload_vftable;
     p->unk80 = 0;
     p->unk88 = 0;
     p->unk90 = 0;

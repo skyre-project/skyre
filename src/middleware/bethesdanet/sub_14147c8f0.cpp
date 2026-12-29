@@ -2,6 +2,7 @@
 // sub_14147c8f0: takes one "Name: value\r\n" line off the front of a text span and returns the name and value spans.
 // If there is no ':' or no '\r', it empties the text and returns the name "header parse failure" with an empty value.
 #include <cstddef>
+#include "global_names.h"
 
 namespace {
 // Struct_14147c8f0_span: a pointer and length view of text; src: SHAPE (data at 0, size at 8)
@@ -40,7 +41,7 @@ extern "C" const char DAT_141b1f7c0[];  // "header parse failure"
 static __forceinline Struct_14147c8f0_headerLine* Fail(Struct_14147c8f0_headerLine* out, Struct_14147c8f0_span* text) {
     text->data = nullptr;
     text->size = 0;
-    const char* message = DAT_141b1f7c0;
+    const char* message = str_headerParseFailure;
     size_t length = bnet_StringLength(message);
     out->name = message;
     out->nameSize = length;

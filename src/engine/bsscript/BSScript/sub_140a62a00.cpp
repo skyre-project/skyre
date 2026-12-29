@@ -50,7 +50,7 @@ extern "C" long long DAT_143259130;
 extern "C" long long SkyrimScript_SoundCallbackMgr_ctor(void* p);  // 1409cd2c0
 extern "C" char DAT_14325a3e0[];
 extern "C" long long* BSScript_TypeTraits_TESObjectREFR_QTypeInfo(void* a1, BSScript__IVirtualMachine* a2);  // 1409fece0
-extern "C" char str_14199c790[];
+extern "C" char DAT_14199c790[];
 extern "C" char str_141845468[];
 extern "C" char str_1419b17b8[];
 extern "C" char str_1419b17c8[];
@@ -77,7 +77,7 @@ extern "C" long long sub_140a62a00(void** registrar /* src: GUESS (medium) (vtab
     {
         Struct_140a62a00_nativeFn* nativeFn = (Struct_140a62a00_nativeFn*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
         if (nativeFn) {
-            BSScript_NF_util_NativeFunctionBase_ctor(nativeFn, str_14199c790, str_Sound_copy2, 0, 1);
+            BSScript_NF_util_NativeFunctionBase_ctor(nativeFn, str_Play, str_Sound_copy2, 0, 1);
             *(void**)nativeFn = vtbl_1419b14c0;
             nativeFn->unk50 = (void*)Papyrus_Sound_Play;
             unsigned prevTag = *tlsTag;  // src: GUESS (low)

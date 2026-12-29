@@ -34,7 +34,7 @@ struct TmpGuard {
 
 extern "C" void** sub_14129f010(Struct_14127e770* self, void** out) {
     Struct_1412847d0* newCallback = (Struct_1412847d0*)g_bnet_ModDetails_dtor_pItem(0x4d0);
-    newCallback->unk00 = DAT_141ad5680;
+    newCallback->unk00 = bnet_detail_CallbackImpl_1_bnet_UniquePtr_bnet_Mods_SearchCuratedListsResponse_bnet_HttpResponseInfo_vftable;
     newCallback->unk08 = 0;
     newCallback->unk10 = 0;
     void** unk08 = (void**)&self->unk08;
@@ -61,7 +61,7 @@ extern "C" void** sub_14129f010(Struct_14127e770* self, void** out) {
     }
     bnet_CallbackParams_ctor_9dfd0(&newCallback->unk78, &self->unk78);
     newCallback->unk4C8 = self->unk4C8;
-    newCallback->unk00 = DAT_141ad56a0;
+    newCallback->unk00 = bnet_Callback_bnet_UniquePtr_bnet_Mods_SearchCuratedListsResponse_bnet_HttpResponseInfo_vftable;
     *out = newCallback;
     out[1] = reinterpret_cast<void*>(bnet_DeleteObject_9d5d0);
     return out;

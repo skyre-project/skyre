@@ -3,6 +3,7 @@
 #include "types/GMemoryHeap.h"
 #include "types/GFxMovieDataDef__LoadTaskData.h"
 #include "types/GFxLoadProcess.h"
+#include "global_names.h"
 
 namespace {
 // Struct_140e0c240_sprite: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -24,7 +25,7 @@ extern "C" void GFxResource_Release_07fb0(void** self);  // 140d07fb0
 
 extern "C" void sub_140e0c240(GFxLoadProcess* self /* src: GUESS (medium) */) {
     unsigned int flags = GFxLoadProcess_ReadU16((char*)self);  // src: GUESS (medium) value passed on as flags
-    GFxLogBase_LogParse_2b8b0(&(self->unk20), DAT_141a3d130, flags);
+    GFxLogBase_LogParse_2b8b0(&(self->unk20), str_spriteCharId, flags);
     GFxMovieDataDef__LoadTaskData* owner = (self->pLoadData);  // src: GUESS (medium) owning object at +0x38
     GMemoryHeap* obj = (GMemoryHeap*)((void*)owner->pHeap);  // src: GUESS (low) factory owner held by the owner at +0x38
     void* record = obj->vtbl->Alloc_A(obj, 0x60, 0);  // src: GUESS (low) factory-allocated record

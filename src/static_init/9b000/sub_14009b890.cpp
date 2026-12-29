@@ -29,7 +29,7 @@ extern "C" int sub_14009b890() {
     {
         TagScope t(slot);
         void* obj = ((void* (*)(unsigned int))SettingT_INISettingCollection_InitCollection)(idx);
-        (*(void (**)(void*, void*))(*(char**)obj + 8))(obj, DAT_1420b6278);
+        (*(void (**)(void*, void*))(*(char**)obj + 8))(obj, bDisableAssertQueuing_MESSAGES_Setting);
     }
     return crt_atexit(Setting_bDisableAssertQueuing_MESSAGES_AtExit);
 }

@@ -9,7 +9,7 @@ extern "C" void* hkClass_ctor(void*, const char*, void*, unsigned, void*, unsign
 extern "C" void* sub_1400e2320(void) {
     return hkClass_ctor(
         (void*)hkxMaterialPropertyClass,
-        (const char*)DAT_141a15640,
+        (const char*)str_hkxMaterialProperty,
         0u,
         8u,
         (void*)0,

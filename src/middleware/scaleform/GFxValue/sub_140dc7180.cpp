@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: GASAmpMarkerCtorFunction::SetMember  // src: SCALEFORM_SDK (slot 3 of GASAmpMarkerCtorFunction's vtable 141a370c0 in the GFx 3.3.94 library)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140dc7180: dispatch "addMarker" handler; otherwise forwards to sub_140d13d30.
@@ -32,7 +33,7 @@ extern "C" char DAT_141a36d28[];
 
 extern "C" char sub_140dc7180(char* self, char* environment, long long* name, char* value, char* flags) {
     Struct_140dc7180_r14* r14 = (Struct_140dc7180_r14*)((char* (*)(char*))GASEnvironment_GetMovieRoot)(environment);
-    if (crt_strcmp(*(const char**)*name, DAT_141a36d28) != 0)
+    if (crt_strcmp(*(const char**)*name, str_addMarker) != 0)
         return GASObject_SetMember(self, environment, name, value, flags);
     long long markerName;
     GASValue_ToStringImpl(value, &markerName, (long long)environment, -1, 0);

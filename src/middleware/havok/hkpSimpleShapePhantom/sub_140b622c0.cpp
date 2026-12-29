@@ -16,7 +16,7 @@ extern "C" void* hkpPhantom_dtor_6f4f0(void* p);  // 140b6f4f0
 extern "C" void* sub_140b622c0(hkpSimpleShapePhantom* a1) {
     hkpSimpleShapePhantom* const self_ = a1;
     hkpSimpleShapePhantom* self = a1;
-    *(void**)self = DAT_1419f4778;
+    *(void**)self = hkpSimpleShapePhantom_vftable;
     int v2 = self_->collisionDetails.capacityAndFlags;
     self_->collisionDetails.size = 0;
     if (v2 >= 0) {

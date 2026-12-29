@@ -26,7 +26,7 @@ extern "C" hkbClipGenerator* sub_140ae76a0(hkbClipGenerator* a1, char* a2) {
     hkStringPtr_ctor_a76c0((char*)&a1->name);
     a1->id = 0xFFFF;
     a1->cloneState = 0;
-    *(void**)a1 = DAT_1419e3418;
+    *(void**)a1 = hkbClipGenerator_vftable;
     hkStringPtr_ctor_a76c0((char*)&a1->animationName);
     a1->triggers = 0;
     *(uint64_t*)&a1->cropStartAmountLocalTime = 0;

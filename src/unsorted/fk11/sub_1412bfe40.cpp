@@ -2,6 +2,7 @@
 // sub_1412bfe40: dispatches user content requests across registered BNet providers and collects handles
 #include <stdint.h>
 #include <intrin.h>
+#include "global_names.h"
 
 namespace {
 // Struct_1412bfe40_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -100,7 +101,7 @@ struct IAllocatorFunctor {
 extern "C" char vtbl_1417e1408[];
 extern "C" char vtbl_1417e16e8[];
 extern "C" char vtbl_141adebe0[];
-extern "C" char str_141b58020[];
+extern "C" char DAT_141b58020[];
 
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
@@ -208,13 +209,13 @@ extern "C" uint64_t sub_1412bfe40(Struct_1412bfe40_a1* owner /* src: GUESS (low)
                 req.s1.data = nullptr;
                 *(uint32_t*)&req.s1.len = 0;
                 const char* src1 = (const char*)request->unk08;
-                if (!src1) src1 = str_141b58020;
+                if (!src1) src1 = str_Empty_19;
                 BSString_Set_0d710(&req.s1, src1, 0);
 
                 req.s2.data = nullptr;
                 *(uint32_t*)&req.s2.len = 0;
                 const char* src2 = (const char*)request->unk18;
-                if (!src2) src2 = str_141b58020;
+                if (!src2) src2 = str_Empty_19;
                 BSString_Set_0d710(&req.s2, src2, 0);
 
                 uint64_t queryHandle = (*(uint64_t (**)(char*, ReqPayload*, Func64*, unsigned int))(*(uint64_t*)elem + 0x50))(

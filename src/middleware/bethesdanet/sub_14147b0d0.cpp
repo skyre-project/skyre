@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: bnet::SocketOperation::Connect  // src: GUESS (confidence: medium) (makes the event ("Create Event" is its error text), resolves the host and starts the connection)
 
 namespace {
@@ -25,7 +26,7 @@ extern "C" long long sub_14147b0d0(void* object /* src: GUESS (low) */) {
     Struct_14147b0d0_p* p = (Struct_14147b0d0_p*)object;
     if (p->unkF8 == 0) {
         void* v2 = bnet_ErrorFromLastWinSockError();
-        return sub_14147b5e0(object, v2, DAT_141b1f4e8);
+        return sub_14147b5e0(object, v2, str_CreateEvent);
     } else {
         long long unk48 = p->unk48;
         unsigned short unkE8 = p->unkE8;

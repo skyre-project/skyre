@@ -41,10 +41,10 @@ extern "C" void** hkpWorldObject_removeProperty(hkpWorldObject* self, void** out
 extern "C" void hkReferencedObject_removeReferences(void* p, int n, int sz);  // 140aa29b0
 
 extern "C" void** sub_140ba3cb0(hkpTriggerVolume* a1) {
-    *(void**)a1 = DAT_1419fb010;
-    ((Struct_140ba3cb0_a1*)a1)->unk10 = DAT_1419fb040;
-    ((Struct_140ba3cb0_a1*)a1)->unk18 = DAT_1419fb080;
-    ((Struct_140ba3cb0_a1*)a1)->unk20 = DAT_1419fb0a0;
+    *(void**)a1 = hkpTriggerVolume_vftable;
+    ((Struct_140ba3cb0_a1*)a1)->unk10 = hkpTriggerVolume_vftable_10;
+    ((Struct_140ba3cb0_a1*)a1)->unk18 = hkpTriggerVolume_vftable_18;
+    ((Struct_140ba3cb0_a1*)a1)->unk20 = hkpTriggerVolume_vftable_20;
     hkpRigidBody* s = a1->triggerBody;
     if (s) {
         void* tmp;

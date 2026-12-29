@@ -42,8 +42,8 @@ extern "C" void std_vector_Reallocate_3e920(Struct_14143ea50_vector* self, std::
 extern "C" __declspec(noreturn) void std_vector_Xlen_3e9e0();
 
 extern "C" unsigned int DAT_1420d5024;  // log category
-extern "C" const char DAT_141acf9a0[];  // "FixedVector size exceeded original capacity, memory will be allocated"
-extern "C" const char DAT_141acf9f0[];  // "FixedVector Warning: %s\nAdd BNET_FIXED_VECTOR_ASSERTS preprocessor flag to trigger assert."
+extern "C" const char str_141acf9a0[];  // "FixedVector size exceeded original capacity, memory will be allocated"
+extern "C" const char str_141acf9f0[];  // "FixedVector Warning: %s\nAdd BNET_FIXED_VECTOR_ASSERTS preprocessor flag to trigger assert."
 
 namespace {
 // Construct a default item at the end of the heap vector, growing it if full.
@@ -83,9 +83,9 @@ extern "C" void* sub_14143ea50(Struct_14143ea50_vector* self /* src: GUESS (high
 
     if (!bnet_Logger_IsMuted(g_BSPlatform_BNet_FillContentInfo_index, 3)) {
         if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel(g_BSPlatform_BNet_FillContentInfo_index) <= 3)
-            bnet_Logger_Log_bnet_BdkMemoryLogT(3, DAT_141acf9f0, DAT_141acf9a0);
+            bnet_Logger_Log_bnet_BdkMemoryLogT(3, str_FixedVectorWarningSAddBNETFIXEDVECTORASSERTS, str_FixedVectorSizeExceededOriginalCapacity);
         if (bnet_Logger_GoesToReport(3, g_BSPlatform_BNet_FillContentInfo_index))
-            bnet_ReportLog_bdk_memory(3, DAT_141acf9f0, DAT_141acf9a0);
+            bnet_ReportLog_bdk_memory(3, str_FixedVectorWarningSAddBNETFIXEDVECTORASSERTS, str_FixedVectorSizeExceededOriginalCapacity);
     }
 
     if (newCount > (std::size_t)(self->capacityEnd - self->begin)) {

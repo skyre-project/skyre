@@ -66,7 +66,7 @@ extern "C" hkLiquidAction* sub_1410edf20(hkLiquidAction* self, Struct_1410edf20_
         result = (hkLiquidAction*)allocator->blockAlloc(sz);
         result->memSizeAndFlags = 0x50;
         hkpUnaryAction_ctor(result, (char*)*(void**)object->unk00, (char*)self->userData);
-        *(void**)result = DAT_141a97500;
+        *(void**)result = hkLiquidAction_vftable;
         _mm_storeu_si128((__m128i*)((Struct_1410edf20_v8*)result)->unk40, _mm_setzero_si128());
         _mm_storeu_si128((__m128i*)((Struct_1410edf20_v8*)result)->unk40, _mm_loadu_si128((__m128i*)((Struct_1410edf20_v8*)self)->unk40));
     }

@@ -14,6 +14,6 @@ extern "C" hkbGetWorldFromModelModifierInternalState* sub_140b10810() {
     hkMemoryAllocator* obj = tls->heap;
     hkbGetWorldFromModelModifierInternalState* r = (hkbGetWorldFromModelModifierInternalState*)obj->blockAlloc(0x30);
     *(unsigned int*)&r->memSizeAndFlags = 0x1ffff;
-    *(void**)r = DAT_1419e0aa0;
+    *(void**)r = hkbGetWorldFromModelModifierInternalState_vftable;
     return r;
 }

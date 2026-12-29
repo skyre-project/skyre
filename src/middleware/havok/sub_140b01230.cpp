@@ -42,7 +42,7 @@ extern "C" hkbBlenderGeneratorChild* sub_140b01230(hkbBlenderGeneratorChild* a1,
     a1->cachedBindables.size = 0;
     a1->cachedBindables.capacityAndFlags = 0x80000000;
     a1->areBindablesCached = 0;
-    *(void**)a1 = DAT_1419de0e8;
+    *(void**)a1 = hkbBlenderGeneratorChild_vftable;
     a1->generator = child->generator;
     a1->boneWeights = 0;
     char* v5 = (char*)a1->generator;

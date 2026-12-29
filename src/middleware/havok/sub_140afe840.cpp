@@ -77,7 +77,7 @@ extern "C" unsigned int DAT_14325a8e0;
 extern "C" char DAT_1419e4050[];
 extern "C" char DAT_1419e4080[];
 extern "C" char DAT_1419e4038[];
-extern "C" char DAT_1419ba240[];
+extern "C" char str_1419ba240[];
 extern "C" void hkbGenerateUtils_generateMultiThreaded(void* a, void* b, void* c, int d);  // 140afe130
 extern "C" void hkbSceneModifierUtils_applySceneModifiers(void* a, void* b, unsigned int c, float d);  // 140aff070
 
@@ -90,7 +90,7 @@ extern "C" void sub_140afe840(Opaque_140afe840_a1* sceneCharacters, Opaque_140af
     Struct_140afe840_p* p = (Struct_140afe840_p*)v->unk08;
     if ((char*)p < (char*)v->unk18) {
         p->unk00 = DAT_1419e4050;
-        p->unk10 = DAT_1419e4080;
+        p->unk10 = str_StgenerateMultiThreading;
         p->unk08 = __rdtsc();
         v->unk08 = &p->unk18;
     }
@@ -98,7 +98,7 @@ extern "C" void sub_140afe840(Opaque_140afe840_a1* sceneCharacters, Opaque_140af
     Struct_140afe840_v2* firstStream = (Struct_140afe840_v2*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140afe840_q* q = (Struct_140afe840_q*)firstStream->unk08;
     if ((char*)q < (char*)firstStream->unk18) {
-        q->unk00 = DAT_1419e4038;
+        q->unk00 = str_StapplySceneModifiers;
         q->unk08 = __rdtsc();
         firstStream->unk08 = &q->unk10;
     }
@@ -106,7 +106,7 @@ extern "C" void sub_140afe840(Opaque_140afe840_a1* sceneCharacters, Opaque_140af
     Struct_140afe840_v3* secondStream = (Struct_140afe840_v3*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140afe840_r* r = (Struct_140afe840_r*)secondStream->unk08;
     if ((char*)r < (char*)secondStream->unk18) {
-        r->unk00 = DAT_1419ba240;
+        r->unk00 = str_lt;
         r->unk08 = __rdtsc();
         secondStream->unk08 = &r->unk10;
     }

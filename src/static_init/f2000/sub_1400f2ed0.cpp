@@ -53,7 +53,7 @@ extern "C" int sub_1400f2ed0(void) {
     void** v4;
     char v3;
     void* v0 = MovementPostUpdateArbiter_GetArbiterType_1b970();
-    DAT_143350ae8 = (void*)DAT_141ac5008;
+    DAT_143350ae8 = (void*)AutoRegisterFactory_BSTDerivedCreator_MovementPostUpdateArbiter_MovementArbiter_BSTCreateFactoryManager_BSFixe;
     try {
         ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);
         Struct_1400f2ed0_base* base = (Struct_1400f2ed0_base*)tls[g_tls_index];
@@ -72,7 +72,7 @@ extern "C" int sub_1400f2ed0(void) {
         }
         v4 = (void**)&DAT_143350ae8;
         BSTHashMap_Insert_d54e0(MovementControllerAI_LoadSet_static_data_3, v0, &v4, &v3);
-        DAT_143350ae8 = (void*)DAT_141ac5048;
+        DAT_143350ae8 = (void*)AutoRegisterMovementArbiterCreator_MovementPostUpdateArbiter_vftable;
         sub_141220970(3, (__int64)v0);
     } catch (...) {
         throw;

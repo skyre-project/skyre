@@ -8,6 +8,6 @@ extern "C" char DAT_141a93708[];
 extern "C" void* hkClass_ctor(void*, const char*, void*, unsigned int, void*, int, void*, int, void*, int, void*, void*, int, int);  // 140ab1660
 
 extern "C" void* sub_1400edb00() {
-    return hkClass_ctor(hkpCompressedMeshShapeBigTriangleClass, (const char*)DAT_141a93df0, (void*)0, 0x10, (void*)0, 0, (void*)0, 0,
+    return hkClass_ctor(hkpCompressedMeshShapeBigTriangleClass, (const char*)str_hkpCompressedMeshShapeBigTriangle, (void*)0, 0x10, (void*)0, 0, (void*)0, 0,
                          DAT_141a93860, 6, DAT_141a93708, (void*)0, 0, 2);
 }

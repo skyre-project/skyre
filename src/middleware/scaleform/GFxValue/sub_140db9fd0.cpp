@@ -4,6 +4,7 @@
 #include "types/GASValue.h"
 #include "types/GASFnCall.h"
 #include <stdint.h>
+#include "global_names.h"
 
 namespace {
 // Struct_140db9fd0_v2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -31,6 +32,6 @@ extern "C" char sub_140db9fd0(GASFnCall* self) {
         resultValue->T = 3;
         return (char)(intptr_t)thisPtr;
     }
-    GASFnCall_ThisPtrError((char*)self, DAT_141a2d528, 0, 0);
+    GASFnCall_ThisPtrError((char*)self, str_Date, 0, 0);
     return 0;
 }

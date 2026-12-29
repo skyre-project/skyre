@@ -27,5 +27,5 @@ extern "C" void** sub_140ae5ff0(void) {
     t.c = 0;
     char v1[144];
     hkStringPtr_ctor_a77c0(v1);
-    return (void**)DAT_1419df580;
+    return (void**)hkbComputeRotationToTargetModifier_vftable;
 }

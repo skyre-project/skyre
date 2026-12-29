@@ -5,6 +5,7 @@
 #include <string.h>
 #include <stdint.h>
 #include <stddef.h>
+#include "global_names.h"
 
 namespace {
 // Struct_140c8c8f0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -51,7 +52,7 @@ extern "C" void hkpGskCache_init(void*, long long, long long, void*);  // 140c95
 struct Opaque_140c8c8f0_a5;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 extern "C" void* sub_140c8c8f0(Struct_140c8c8f0_a1* self, Struct_140c8c8f0_a2* bodyA, Struct_140c8c8f0_a3* bodyB, long long* input, Opaque_140c8c8f0_a5* mgr) {
     hkpGskfAgent_ctor(self, bodyA, bodyB, mgr);
-    self->unk00 = DAT_141a1ad30;
+    self->unk00 = hkpConvexListAgent_vftable;
     self->unk90 = *input;
     self->unk98 = 1;
     long long shapeA = bodyA->unk00;

@@ -54,7 +54,7 @@ extern "C" unsigned int* sub_140a83e70(void* Src, unsigned int Size) {
             *(int*)((char*)savedFrame + vb[1]) = vb[1] - 0x88;
         }
         ((void (*)(void*))(*(void**)import_0_basic_streambuf_DU_char_traits_D_std_std_IEAA_XZ))(&obj->unk08);
-        obj->unk08 = DAT_141840168;
+        obj->unk08 = std_basic_stringbuf_char_std_char_traits_char_std_allocator_char_vftable;
         obj->unk70 = 0;
         obj->unk78 = 4;
         std_write_82b80((long long*)obj, "in Json::Value::duplicateAndPrefixStringValue(): length too big for prefixing");

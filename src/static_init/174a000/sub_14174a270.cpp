@@ -11,9 +11,9 @@ extern "C" void* DAT_14207e3e0;
 
 extern "C" void** sub_14174a270() {
     try {
-        DAT_14207e3e0 = (void*)ConcreteFormFactory_BGSSoundOutput_131_vftable;
+        g_ConcreteFormFactory_BGSSoundOutput_131 = (void*)ConcreteFormFactory_BGSSoundOutput_131_vftable;
         IFormFactory_UnregisterFormFactory(0x83u);
-        DAT_14207e3e0 = (void*)IFormFactory_vftable;
+        g_ConcreteFormFactory_BGSSoundOutput_131 = (void*)IFormFactory_vftable;
         return (void**)IFormFactory_vftable;
     } catch (...) {
         throw;

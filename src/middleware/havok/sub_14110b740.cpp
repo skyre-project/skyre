@@ -52,26 +52,26 @@ static_assert(sizeof(Struct_14110b740_w) == 0x20, "Struct_14110b740_w layout");
 
 extern "C" long long hkJobQueue_finishJobAndGetNextJob(void* a, void* b, void* c, unsigned);  // 140bf9980
 extern "C" void hkExportImpulsesAndRhs_Thunk();  // 140c263a0
-extern "C" unsigned long dword_14325a8e0;
+extern "C" unsigned long DAT_14325a8e0;
 extern "C" char str_1419f5970[];
-extern "C" char str_141a980f8[];
+extern "C" char DAT_141a980f8[];
 extern "C" char str_1419ba240[];
 
 // Trace-record append around sub_140c263a0 and tail-call to sub_140bf9980.
 struct Opaque_14110b740_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 extern "C" long long sub_14110b740(char* a1, Opaque_14110b740_a2* a2, Struct_1410db0c0* a3) {
-    Struct_14110b740_v* v = (Struct_14110b740_v*)TlsGetValue(dword_14325a8e0);
+    Struct_14110b740_v* v = (Struct_14110b740_v*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_14110b740_cur* cur = (Struct_14110b740_cur*)v->unk08;
     if ((unsigned long long)cur < v->unk18) {
         cur->unk00 = str_LtIntegrate;
-        cur->unk10 = str_141a980f8;
+        cur->unk10 = str_StSolverExport;
         cur->unk08 = __rdtsc();
         v->unk08 = (unsigned long long)&cur->unk18;
     }
     Struct_14110afd0* p = (Struct_14110afd0*)a3->unk30;
     ((void (*)(void*, void*, void*, void*))hkExportImpulsesAndRhs_Thunk)(
         *(char**)a1 + 0x2c0, p->unk20, p->unk18, p->unk10);
-    Struct_14110b740_w* w = (Struct_14110b740_w*)TlsGetValue(dword_14325a8e0);
+    Struct_14110b740_w* w = (Struct_14110b740_w*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_14110b740_c2* c2 = (Struct_14110b740_c2*)w->unk08;
     if ((unsigned long long)c2 < w->unk18) {
         c2->unk00 = str_lt;

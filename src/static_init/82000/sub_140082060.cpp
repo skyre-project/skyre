@@ -19,9 +19,9 @@ extern "C" void sub_140082060()
 {
     {
         char out;                                                  // 1-byte out slot: lands below 'creator' like retail
-        void* creator = &DAT_1420b0f58;
+        void* creator = &g_AutoRegisterFactory_BSTDerivedCreator_BGSPackageDataRef_IPackageData_BSTCreateFactoryManager_BSFixedString_I;
         try { BSTScatterTable_Insert_502c0(BSTSingletonImplicit_QInstance_50ac0() + 8, kPackageDataRef2TypeName, &creator, &out); } catch (...) { throw; }
-        DAT_1420b0f58 = (void*)vtbl_1418c5f10;
+        g_AutoRegisterFactory_BSTDerivedCreator_BGSPackageDataRef_IPackageData_BSTCreateFactoryManager_BSFixedString_I = (void*)vtbl_1418c5f10;
     }                                                              // locals scoped so atexit stays a tail call
     crt_atexit(dtor_14178b0e0);
 }

@@ -8,7 +8,7 @@
 extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
 extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(void* rec);  // 140ce2900
 extern "C" void operator_delete_sized(__int64 aw1, unsigned long long);  // 1415a743c
-extern "C" char off_1418FE0B0[];
+extern "C" char DAT_1418fe0b0[];
 extern "C" void* DAT_1431dfd80;
 namespace {
 struct BasePart {
@@ -33,7 +33,7 @@ struct BasePart {
 
 struct FullObj : BasePart {
     __forceinline ~FullObj() {
-        vt = off_1418FE0B0;
+        vt = TESAudio_ScriptedMusicState_vftable;
         void* p = (cap < 0) ? (void*)&buf : buf;
         if (p) {
             BSTSmallArrayHeapAllocatorCore_Deallocate(&cap);

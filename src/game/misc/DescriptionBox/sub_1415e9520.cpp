@@ -135,7 +135,7 @@ extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" void* DAT_14369aea8;
 
-extern "C" char str_141b58020[];
+extern "C" char DAT_141b58020[];
 extern "C" void* vtbl_141b59880[];
 extern "C" void* vtbl_141b59a38[];
 extern "C" void* vtbl_141b59b28[];
@@ -318,7 +318,7 @@ extern "C" uint64_t sub_1415e9520(Struct_1415e9520_self* self /* src: GUESS (hig
         (*(void (**)(void*, __m128*))(*(char**)backgroundImage + 0x40))(backgroundImage, &r);
     }
 
-    UI_Button3_SetText((char*)self->unk80, str_141b58020);
+    UI_Button3_SetText((char*)self->unk80, str_Empty_19);
     UIImage3* btn_img1 = new UIImage3(nullptr);
     set_img_tex(btn_img1, find_tex(0x1c), def_sz);
     UIContainer_SetContent((long long*)self->unk80, (long long)btn_img1);
@@ -347,7 +347,7 @@ extern "C" uint64_t sub_1415e9520(Struct_1415e9520_self* self /* src: GUESS (hig
         UI_Button3_AddCallback((char*)self->unk80, firstCallback);
     }
 
-    UI_Button3_SetText((char*)self->unk90, str_141b58020);
+    UI_Button3_SetText((char*)self->unk90, str_Empty_19);
     UIImage3* btn_img2 = new UIImage3(nullptr);
     set_img_tex(btn_img2, find_tex(0x1c), def_sz);
     UIContainer_SetContent((long long*)self->unk90, (long long)btn_img2);

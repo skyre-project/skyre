@@ -123,18 +123,18 @@ extern "C" Struct_141415180_out* sub_141415180(Struct_141415180_request* self /*
     Struct_141415180_inlineString message;
     message.length = 0;
     message.text[0] = 0;
-    if (FindJsonMemberDefault(bnet_HttpResponse_GetJson(response), DAT_141aed598, &platform)) {
+    if (FindJsonMemberDefault(bnet_HttpResponse_GetJson(response), str_platform, &platform)) {
         Struct_141415180_result* result = self->result;
         if (result->errorText.length == 0) {
             result->errorText.length = 0;
             result->errorText.text[0] = 0;
-            FixedString_Append_8baf0(&result->errorText, DAT_141af24c0, bnet_StringLength(DAT_141af24c0));
+            FixedString_Append_8baf0(&result->errorText, str_platformNotFoundInJson, bnet_StringLength(str_platformNotFoundInJson));
         }
         if (!bnet_Logger_IsMuted(g_bnet_ResultFromCoreError_int, 1)) {
             if (bnet_Logger_IsStarted() && bnet_Logger_GetCategoryLevel(g_bnet_ResultFromCoreError_int) <= 1)
-                bnet_Log_BDK_Internal(1, DAT_141b11710);
+                bnet_Log_BDK_Internal(1, str_JSONResponseErrorInSessionUpgradeRequest);
             if (bnet_Logger_GoesToReport(1, g_bnet_ResultFromCoreError_int))
-                bnet_ReportLog_bdk_internal(1, DAT_141b11710);
+                bnet_ReportLog_bdk_internal(1, str_JSONResponseErrorInSessionUpgradeRequest);
         }
         self->result->code = 0x1000000010001LL;
         HandOverResult(self, out);

@@ -91,10 +91,10 @@ extern "C" void* sub_1413c1fe0(Struct_14134dc00* a1, char* a2, int a3, const cha
     char* sub_obj = (char*)&a1->unk21FB8;
     {
         Struct_1413c1fe0_v10* v10;
-        PathBuilder pb(str_141b08038, (char**)&v10);
+        PathBuilder pb(str_accountsExternalServiceScheme, (char**)&v10);
         const char* s = GetPlatformName_18980(a3);
         bnet_Url_AppendPath((char*)&pb, s);
-        bnet_Url_AppendPath((char*)&pb, str_141b08060);
+        bnet_Url_AppendPath((char*)&pb, str_secondaryIds);
 
         void* v11 = v10->unk00;
         if (*((void**)v10 + 2) == v11) {
@@ -123,8 +123,8 @@ extern "C" void* sub_1413c1fe0(Struct_14134dc00* a1, char* a2, int a3, const cha
         if (v12->unk2B8 == 0) {
             v12->unk2B8 = 0;
             v12->unk2C0 = 0;
-            unsigned long long len = bnet_StringLength(str_141b08070);
-            FixedString_Append_8baf0((char*)&v12->unk2B0, str_141b08070, len);
+            unsigned long long len = bnet_StringLength(str_MissingSessionIdSupplyAUserAuthenticated);
+            FixedString_Append_8baf0((char*)&v12->unk2B0, str_MissingSessionIdSupplyAUserAuthenticated, len);
         }
     }
 
@@ -133,7 +133,7 @@ extern "C" void* sub_1413c1fe0(Struct_14134dc00* a1, char* a2, int a3, const cha
     bnet_Request_AddHeader_d4890(a1, a2);
     bnet_Request_AddHeader_d4050(a1, str_ApplicationJson);
     JsonWriter_BeginObject(sub_obj);
-    JsonWriter_BeginArray_Named(sub_obj, str_141b080b0);
+    JsonWriter_BeginArray_Named(sub_obj, str_externalId);
 
     const char** cur = a4[0];
     uint64_t count_raw = (uint64_t)a4[1];

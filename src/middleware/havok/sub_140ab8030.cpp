@@ -2,6 +2,7 @@
 // sub_140ab8030: Havok error/report handler dispatch
 #include "types/hkDefaultError.h"
 #include <stdint.h>
+#include "global_names.h"
 
 namespace {
 // Struct_140ab8030_a1: the fields this code uses; src: SHAPE (2 accesses, class not known)
@@ -40,17 +41,17 @@ extern "C" unsigned int sub_140ab8030(hkDefaultError* a1, int a2, unsigned int a
     const char* msg = DAT_1419bfc31;
     switch (a2) {
     case 0:
-        msg = DAT_1419bfc34;
+        msg = str_Report;
         break;
     case 1:
-        msg = DAT_1419bfc40;
+        msg = str_Warning;
         break;
     case 2:
-        msg = DAT_1419bfc48;
+        msg = str_Assert;
         isError = true;
         break;
     case 3:
-        msg = DAT_1419bfc50;
+        msg = str_Error_2;
         isError = true;
         break;
     }

@@ -30,14 +30,14 @@ extern "C" void operator_delete_sized(void* ptr);  // 1415a743c
 extern "C" __declspec(dllimport) void _invalid_parameter_noinfo_noreturn();
 extern "C" __declspec(dllimport) void _wassert(const wchar_t* expr, const wchar_t* file, unsigned int line);
 
-extern "C" char str_1417fca00[];
-extern "C" char str_14183ebf0[];
+extern "C" char DAT_1417fca00[];
+extern "C" char DAT_14183ebf0[];
 extern "C" char str_141840270[];
 extern "C" char str_14190ad74[];
 extern "C" char str_141978588[];
 extern "C" wchar_t str_1419b5b30[];
 extern "C" wchar_t str_1419b67e8[];
-extern "C" char str_141b584c4[];
+extern "C" char DAT_141b584c4[];
 
 namespace {
 
@@ -118,21 +118,21 @@ extern "C" void sub_140a91800(Writer* self, long long** value) {
 
     if (self->csStyle != 2 && !Json_StyledStreamWriter_isMultineArray_87210(self, value)) {
         if ((self->child_end - self->child_begin) >> 5 != (ptrdiff_t)size) {
-            _wassert(str_1419b67e8, str_1419b5b30, 0x131au);
+            _wassert(wstr_childValuesSizeSize, wstr_eSkyrim10Sdk10JsoncppSrcLibJsonJsoncpp, 0x131au);
         }
         std_write_82b80((long long*)self->sout, str_141978588);
         if (self->indentation.size != 0) {
-            std_write_82b80((long long*)self->sout, str_141b584c4);
+            std_write_82b80((long long*)self->sout, str_Space_4);
         }
         for (unsigned int i = 0; i < size; ++i) {
             if (i != 0) {
-                std_write_82b80((long long*)self->sout, str_14183ebf0);
+                std_write_82b80((long long*)self->sout, str_Char2C);
             }
             StdString* elem = (StdString*)(self->child_begin + (u64)i * 0x20);
             std_Insert_string(self->sout, elem->c_str(), elem->size);
         }
         if (self->indentation.size != 0) {
-            std_write_82b80((long long*)self->sout, str_141b584c4);
+            std_write_82b80((long long*)self->sout, str_Space_4);
         }
         std_write_82b80((long long*)self->sout, str_Char5D);
         return;
@@ -172,7 +172,7 @@ extern "C" void sub_140a91800(Writer* self, long long** value) {
             Json_BuiltStyledStreamWriter_writeValue_92680(self, child);
             break;
         }
-        std_write_82b80((long long*)self->sout, str_1417fca00);
+        std_write_82b80((long long*)self->sout, str_Comma);
         Json_BuiltStyledStreamWriter_writeValue_92680(self, child);
     }
 

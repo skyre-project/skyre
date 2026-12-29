@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Draws/updates a rectangle-shaped element from two stored values (sub_140da6610); falls back to "Rectangle" on failure.
 #include "types/GASFnCall.h"
+#include "global_names.h"
 
 namespace {
 // Struct_140da6610_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -56,7 +57,7 @@ extern "C" long long sub_140da6610(GASFnCall* fnCall) {
         q[3] = q[3] + deltaY;
         GASRectangleObject_SetProperties_a9780(v7, reloadedEnvironment, q);
     } else {
-        GASFnCall_ThisPtrError((char*)fnCall, DAT_141a2d4e8, 0, 0);
+        GASFnCall_ThisPtrError((char*)fnCall, str_Rectangle, 0, 0);
     }
     GASValue_dtor(buffer);
     return ((long long (*)(char*))GASValue_dtor)(v15);

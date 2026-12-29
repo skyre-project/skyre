@@ -51,7 +51,7 @@ extern "C" void* sub_140b48b90(hkpStorageSampledHeightFieldShape* p, Struct_140b
     hkpStorageSampledHeightFieldShape* self = p;
     Struct_140b48b90_s* s = src;
     *(int*)&self->memSizeAndFlags = 0x1FFFF;
-    *(void**)self = DAT_1419ead18;
+    *(void**)self = hkpStorageSampledHeightFieldShape_vftable;
     *(void**)&self->userData = 0;
     self->type = 0xD;
     self->storage.data = 0;

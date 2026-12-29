@@ -2,6 +2,7 @@
 // Builds a 3-record UpdateIngredients descriptor array, calls sub_140cf6160, then runs its vector destructor on exit.
 #include "types/CraftingSubMenus__CraftingSubMenu.h"
 #include <windows.h>
+#include "global_names.h"
 
 namespace {
 // Struct_140927d50_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -46,6 +47,6 @@ extern "C" void sub_140927d50(CraftingSubMenus__CraftingSubMenu* self /* src: GU
     arr[2].a = 0;
     arr[2].b = 2;
     *(char*)&arr[2].c = showAll;
-    GFxValue_ObjectInterface_Invoke((void**)self->craftingMenu.objectInterface, (char*)self->craftingMenu.value, 0, DAT_141973a18,
+    GFxValue_ObjectInterface_Invoke((void**)self->craftingMenu.objectInterface, (char*)self->craftingMenu.value, 0, str_UpdateIngredients,
                                     (char*)arr, 3u, (self->craftingMenu.type & 0x8F) == 8);
 }

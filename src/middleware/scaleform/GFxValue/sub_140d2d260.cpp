@@ -46,7 +46,7 @@ extern "C" long long sub_140d2d260(GASActionBufferData* self, GFxStream* stream,
             Hold hold;
             hold.p = GFxStream_GetPLog((char*)stream);
             hold.k = 0x33;
-            result = GFxDisasm_Log(&hold, DAT_141a29650);
+            result = GFxDisasm_Log(&hold, str_disasmIsDisabled);
             offset = nextOffset;
         } while (ch);
     }

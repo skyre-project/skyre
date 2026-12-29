@@ -6,6 +6,7 @@
 
 #include <cstddef>
 #include <xmmintrin.h>
+#include "global_names.h"
 
 namespace {
 // Leg of a foot IK modifier, stride 0xA0; src: SHAPE (field names are from the error texts of this function)
@@ -75,9 +76,9 @@ extern "C" bool sub_140b0b370(hkbFootIkModifier* self /* src: GUESS (high) */, v
         char ankleName[32];
         char kneeName[32];
         char hipName[48];
-        hkString_sprintf_a5880(ankleName, DAT_1419e4760, legIndex);
-        hkString_sprintf_a5880(kneeName, DAT_1419e4778, legIndex);
-        hkString_sprintf_a5880(hipName, DAT_1419e4790, legIndex);
+        hkString_sprintf_a5880(ankleName, str_legsAnkleIndex, legIndex);
+        hkString_sprintf_a5880(kneeName, str_legsKneeIndex, legIndex);
+        hkString_sprintf_a5880(hipName, str_legsHipIndex, legIndex);
 
         Struct_140b0b370_leg* leg = &(*(Struct_140b0b370_leg**)&self->legs.data)[legIndex];
 
@@ -89,25 +90,25 @@ extern "C" bool sub_140b0b370(hkbFootIkModifier* self /* src: GUESS (high) */, v
         const bool hipOk = leg->hipIndex >= 0 ||
                            (bindingSet != nullptr && hkbVariableBindingSet_findBindingByMemberPath(bindingSet, hipName) != nullptr);
         if (!ankleOk || !kneeOk || !hipOk) {
-            hkStringPtr_ctor_a77f0(errorText, DAT_1419e3cd8);
+            hkStringPtr_ctor_a77f0(errorText, str_YouMustSpecifyTheThreeBonesForEachLeg);
             return false;
         }
 
         // Three bones that are all set must be different from each other.
         if (leg->ankleIndex >= 0 && leg->kneeIndex >= 0 && leg->hipIndex >= 0 &&
             (leg->ankleIndex == leg->kneeIndex || leg->kneeIndex == leg->hipIndex || leg->hipIndex == leg->ankleIndex)) {
-            hkStringPtr_ctor_a77f0(errorText, DAT_1419e3d08);
+            hkStringPtr_ctor_a77f0(errorText, str_YouMustSpecifyUniqueBoneIndicesForThe);
             return false;
         }
 
         bool isNormal = false;
         if (!*hkVector4_isNormalized3((__m128*)leg->kneeAxisLS, &isNormal, 0.0001f)) {
-            hkStringPtr_ctor_a77f0(errorText, DAT_1419e3d48);
+            hkStringPtr_ctor_a77f0(errorText, str_TheKneeAxisLSMustBeNormalized);
             return false;
         }
 
         if (leg->minKneeAngleDegrees >= leg->maxKneeAngleDegrees) {
-            hkStringPtr_ctor_a77f0(errorText, DAT_1419e3d70);
+            hkStringPtr_ctor_a77f0(errorText, str_TheMaxKneeAngleDegreesMustBeGreaterThan);
             return false;
         }
 
@@ -116,15 +117,15 @@ extern "C" bool sub_140b0b370(hkbFootIkModifier* self /* src: GUESS (high) */, v
         const float minAnkle = leg->minAnkleHeightMS;
         const float maxAnkle = leg->maxAnkleHeightMS;
         if (planted < minAnkle || planted > maxAnkle) {
-            hkStringPtr_ctor_a77f0(errorText, DAT_1419e3dc0);
+            hkStringPtr_ctor_a77f0(errorText, str_TheFootPlantedAnkleHeightMSMustBeBetween);
             return false;
         }
         if (raised < minAnkle || raised > maxAnkle) {
-            hkStringPtr_ctor_a77f0(errorText, DAT_1419e3e20);
+            hkStringPtr_ctor_a77f0(errorText, str_TheFootRaisedAnkleHeightMSMustBeBetween);
             return false;
         }
         if (planted > raised) {
-            hkStringPtr_ctor_a77f0(errorText, DAT_1419e3e80);
+            hkStringPtr_ctor_a77f0(errorText, str_TheFootPlantedAnkleHeightMSCannotBe);
             return false;
         }
 

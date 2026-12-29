@@ -145,7 +145,7 @@ extern "C" void sub_141294d80(Struct_141294d80_a1* a1, Struct_141294d80_a2* a2) 
             suf = &str_Empty_19;
         }
         const char* p0_fmt = ((char*)blk.s0_cap.m128i_u64[0] != blk.s0_ptr) ? blk.s0_ptr : blk.s0_buf;
-        FormatString_27190(&a1->unk08, str_141ad3e28, p0_fmt, suf);
+        FormatString_27190(&a1->unk08, str_ckm, p0_fmt, suf);
     }
 
     const char* s_id2 = a2->unk00;

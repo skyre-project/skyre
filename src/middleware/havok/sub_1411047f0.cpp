@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: hkbServerDebugDisplay_SendSimulationControl_1411047f0  // src: GUESS (confidence: low) (builds an hkbSimulationControlCommand on the stack with a fixed command number (0, 1 or 3) and sends it through the object at +0x10)
 // sub_1411047f0: builds a hkbSimulationControlCommand on the stack and calls sub_141123fe0(a1+0x10, &cmd).
 
@@ -22,7 +23,7 @@ struct SimCmd {
 
 extern "C" void sub_1411047f0(Struct_1411047f0_a1* a1) {
     SimCmd c;
-    c.vt = DAT_141a95890;
+    c.vt = hkbSimulationControlCommand_vftable;
     c.flags = 0x1ffff;
     c.b = 1;
     CallFunctionPointer_At8((char*)&a1->unk10, (char*)&c);

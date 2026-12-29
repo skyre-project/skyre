@@ -2,6 +2,7 @@
 // sub_140ba2a60: hkpDashpotAction constructor (base ctor call, vtable store, float fields, zero 0x40..0x60, return this)
 #include <windows.h>
 #include <intrin.h>
+#include "global_names.h"
 
 extern "C" void hkpBinaryAction_ctor(void* self, void*, void*, void*);  // 140c2e2e0
 extern "C" char DAT_1419fa040[];
@@ -25,7 +26,7 @@ struct Opaque_140ba2a60_a4;  // src: SHAPE (opaque placeholder: the pointer is o
 extern "C" void* sub_140ba2a60(Obj_sub_140ba2a60* self, Opaque_140ba2a60_a2* entityA, Opaque_140ba2a60_a3* entityB, Opaque_140ba2a60_a4* userData) {
     hkpBinaryAction_ctor(self, entityA, entityB, userData);
     *(unsigned*)(&self->unk60) = 0x3dcccccdu;
-    self->__vftable = DAT_1419fa040;
+    self->__vftable = hkpDashpotAction_vftable;
     *(unsigned*)(&self->unk64) = 0x3c23d70au;
     _mm_store_ps((float*)(&self->unk40), _mm_setzero_ps());
     _mm_store_ps((float*)(&self->unk50), _mm_setzero_ps());

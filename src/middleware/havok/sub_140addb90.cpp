@@ -15,8 +15,8 @@ extern "C" void** sub_140addb90(hkbAttachmentModifier* a1) {
         *(void**)a1 = hkbNode_vftable;
         hkStringPtr_ctor_a77c0((char*)&a1->name);
         a1->id = -1;
-        *(void**)a1 = DAT_1419dec30;
-        return (void**)DAT_1419dec30;
+        *(void**)a1 = hkbAttachmentModifier_vftable;
+        return (void**)hkbAttachmentModifier_vftable;
     }
     return (void**)a1;
 }

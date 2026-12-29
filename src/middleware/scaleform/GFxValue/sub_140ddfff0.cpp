@@ -5,6 +5,7 @@
 #include "types/GASEnvironment.h"
 #include "types/Struct_140cf42d0.h"
 #include <stdint.h>
+#include "global_names.h"
 
 namespace {
 // Struct_140ddfff0_v4: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -63,6 +64,6 @@ extern "C" void sub_140ddfff0(GASFnCall* a1) {
             }
         }
     } else {
-        GASFnCall_ThisPtrError((char*)a1, DAT_141a2d600, 0, 0);
+        GASFnCall_ThisPtrError((char*)a1, str_GlowFilter, 0, 0);
     }
 }

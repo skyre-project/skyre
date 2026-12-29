@@ -115,15 +115,15 @@ extern "C" long long sub_14056ffd0(Struct_14056ffd0* object /* src: GUESS (low) 
         object->unk158 = 2;
         ImageLoader_AllocateSlots((char*)((Struct_14056ffd0_a1*)object)->unk160, 0xFA, ((Struct_14056ffd0_a1*)object)->unk98);
         *(unsigned short*)((Struct_14056ffd0_a1*)object)->unkF9 = 0x100;
-        GFxValue_ObjectInterface_Invoke((void**)object->unk68, (char*)object->unk78, 0, DAT_1418eec60, 0, 0,
+        GFxValue_ObjectInterface_Invoke((void**)object->unk68, (char*)object->unk78, 0, str_HideNewAccountPage, 0, 0,
                                         (object->unk70 & 0x8F) == 8);
-        ContentMenu_ShowSpinner(object, DAT_1418eec78);
+        ContentMenu_ShowSpinner(object, str_LoggingYouIn);
         {
             void* systemUtility = BSWin32SystemUtility_func();
             (*(void (**)(void*, char**, char*))((*(char**)systemUtility) + 0x18))(systemUtility, &userName, &loginBuffer);
         }
         if (userName && *userName) {
-            v17[0] = DAT_1418eef38;
+            v17[0] = std_Func_impl_no_alloc_void_cdecl_void_ptr64_BSPlatform_BNetResult_void_void_ptr64_BSPlatform_BNetResult_vftab;
             v17[1] = (void*)(&ContentMenu_OnLoginStateAnswer);
             copy = v17;
             result = BNetLogin_Start(v17, (char*)object);

@@ -49,7 +49,7 @@ struct HkStringBuf {
 extern "C" bool* NiTransform_IsApproximatelyEqual(void* a, bool* b, __m128* c, float d);  // 140aa8470
 extern "C" __m128 xmmword_141829440;
 extern "C" __m128 xmmword_1419BA510;
-extern "C" float dword_141B5BDC4;
+extern "C" float DAT_141b5bdc4;
 
 namespace {
 
@@ -223,7 +223,7 @@ uint8_t* BSOffsetAnimationGenerator::SampleOffsetData(uint8_t* anyActive /* src:
         bool resBuf;  // src: GUESS (medium) out-flag written by sub_140aa8470
         __m128 zero = _mm_setzero_ps();  // src: GUESS (low)
         __m128 identityZ = xmmword_141829440;  // src: GUESS (low)
-        float eps = dword_141B5BDC4;  // src: GUESS (low) tolerance
+        float eps = kFloat_0p001;  // src: GUESS (low) tolerance
         do {
             __m128 identityY = xmmword_1419BA510;  // src: GUESS (low)
             ident[0] = zero;

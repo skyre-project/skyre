@@ -21,7 +21,7 @@ extern "C" void* DAT_143242650;
 extern "C" void* DAT_1431dfb70;
 extern "C" TESDataHandler* DAT_14219ded8;
 extern "C" unsigned int DAT_14369a278;
-extern "C" char str_14183dfe0[];
+extern "C" char DAT_14183dfe0[];
 
 extern "C" char sub_140350220(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* form /* src: GUESS (high) */, TESObjectREFR* ctxA /* src: GUESS (low) */, Script* scriptForm /* src: GUESS (medium) */, ScriptLocals* ctx /* src: GUESS (medium) */, double* unusedArg7 /* src: GUESS (low) */, unsigned* offset /* src: GUESS (medium) */) {
     char outFlags;  // src: GUESS (low)
@@ -36,7 +36,7 @@ extern "C" char sub_140350220(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, 
             if (*(char*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x600)) {
                 ConsoleLog* logSink = (ConsoleLog*)g_pConsoleLog;  // src: GUESS (low)
                 const char* editorID = form->GetFormEditorID();  // src: GUESS (medium)
-                logSink->PrintLine(str_14183dfe0, editorID);
+                logSink->PrintLine(str_SCannotBeMoved, editorID);
             }
             TESDataHandler_IsFormIDCreated(g_pTESDataHandler, (char*)(unsigned long long)scriptForm->formID);
             return 1;

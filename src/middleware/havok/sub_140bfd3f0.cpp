@@ -18,7 +18,7 @@ __forceinline void MemFree(void* p, unsigned sz) {
 
 extern "C" void** sub_140bfd3f0(hkaAnimationControl* self) {
     int i = 0;
-    *(void**)self = DAT_141a0d578;
+    *(void**)self = hkaAnimationControl_vftable;
     if (self->listeners.size > 0) {
         long long off = 0;
         do {

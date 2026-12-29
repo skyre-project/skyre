@@ -3,6 +3,7 @@
 #include "types/hkClass.h"
 #include "types/hkClassNameRegistry.h"
 #include "types/Struct_140ab59a0.h"
+#include "global_names.h"
 
 namespace {
 // Struct_140c2c3f0_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -49,7 +50,7 @@ extern "C" void* sub_140c2c3f0(Opaque_140c2c3f0_a1* object /* src: GUESS (low) *
     } tab;
     char worldStorage[80];
     reg.f = 0x1ffff;
-    reg.vt = DAT_1419e58f0;
+    reg.vt = hkTypeInfoRegistry_vftable;
     hkCachedHashMap_ctor_b5560(&tab, typeReg);
     Struct_140c2c3f0_v9* savedTypeReg = (Struct_140c2c3f0_v9*)typeReg;
     void* result = 0;

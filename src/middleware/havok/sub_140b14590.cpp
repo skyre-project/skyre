@@ -11,7 +11,7 @@ extern "C" void* sub_140b14590(hkbMirrorModifier* self, hkbMirrorModifier* mod /
     hkbNode_ctor((void**)self, (char*)mod);
     (*(void**)self) = hkbModifier_vftable;
     self->enable = mod->enable;
-    (*(void**)self) = DAT_1419e1058;
+    (*(void**)self) = hkbMirrorModifier_vftable;
     self->isAdditive = mod->isAdditive;
     return self;
 }

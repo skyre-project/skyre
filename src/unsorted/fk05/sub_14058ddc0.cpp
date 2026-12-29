@@ -2,6 +2,7 @@
 // sub_14058ddc0: updates aggregate child state/size on a record and flushes if modified
 #include "types/MarketplaceContent.h"
 #include <stdint.h>
+#include "global_names.h"
 struct MarketplaceContent;
 struct MarketplaceContentEntry;
 
@@ -50,7 +51,7 @@ struct BSStr {
     unsigned int size;
 };
 
-extern "C" char str_141b58020[];
+extern "C" char DAT_141b58020[];
 
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
 extern "C" MarketplaceContent* sub_1405869a0(void* obj);
@@ -70,7 +71,7 @@ struct ScopedBSStr {
     __forceinline ScopedBSStr(const char* src) {
         s.data = nullptr;
         s.size = 0;
-        BSString_Set_0d710(&s, src ? src : str_141b58020, 0);
+        BSString_Set_0d710(&s, src ? src : str_Empty_19, 0);
     }
     __forceinline ~ScopedBSStr() noexcept {}
 };
@@ -90,7 +91,7 @@ struct ScopedRec {
 
 extern "C" void sub_14058ddc0(MarketplaceContent* content /* src: GUESS (low) */, char* outputBuf /* src: GUESS (low) */) {
     ScopedRec rec(
-        content->unk20 ? (const char*)content->unk20 : str_141b58020);
+        content->unk20 ? (const char*)content->unk20 : str_Empty_19);
     bool ok = sub_1415bd060(rec.buf);
     char* target;
     if (outputBuf) {
@@ -125,7 +126,7 @@ extern "C" void sub_14058ddc0(MarketplaceContent* content /* src: GUESS (low) */
                 }
                 char* arr = (char*)content->unkE0.data;
                 const char* subStr = *(const char**)(arr + off + 0x18);
-                ScopedRec subRec(subStr ? subStr : str_141b58020);
+                ScopedRec subRec(subStr ? subStr : str_Empty_19);
                 if (sub_1415bd060(subRec.buf) && !subRec.buf[0xE1]) {
                     flagE1 = 0;
                 }

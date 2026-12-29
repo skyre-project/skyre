@@ -3,6 +3,7 @@
 // sub_140db58a0: type-check a value (id 0xA) else tail-call "Boolean" error; else dispatch virtual getter, store tag 2 + bool result.
 #include "types/GASValue.h"
 #include "types/GASFnCall.h"
+#include "global_names.h"
 
 extern "C" void GASValue_dtor(char* a);  // 140d0be30
 extern "C" bool GASFnCall_CheckThisPtr(GASFnCall* self, int id);  // 140d0c840
@@ -14,7 +15,7 @@ extern "C" char DAT_141a2d498[];
 extern "C" void sub_140db58a0(GASFnCall* fnCall) {
     char buffer[40];
     if (!GASFnCall_CheckThisPtr(fnCall, 0xA))
-        return GASFnCall_ThisPtrError((char*)fnCall, DAT_141a2d498, 0, 0);
+        return GASFnCall_ThisPtrError((char*)fnCall, str_Boolean, 0, 0);
     char* thisInterface = (char*)fnCall->ThisPtr;
     char* thisObject = thisInterface ? thisInterface - 0x20 : 0;
     char* primitiveValue = (*(char* (**)(char*, char*))(*(char**)thisObject + 0x20))(thisObject, buffer);

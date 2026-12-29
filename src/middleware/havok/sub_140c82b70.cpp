@@ -61,7 +61,7 @@ static_assert(sizeof(Struct_140c82b70_tls) == 0x20, "Struct_140c82b70_tls layout
 }
 
 extern "C" unsigned int DAT_14325a8e0;
-extern "C" char str_141a1a458[];
+extern "C" char DAT_141a1a458[];
 extern "C" char DAT_1419c09c0[];
 extern "C" __m128 DAT_1419ba680;
 extern "C" __m128 DAT_1419ba7e0;
@@ -79,7 +79,7 @@ extern "C" void sub_140c82b70(
     Struct_140c82b70_tls* tls = (Struct_140c82b70_tls*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140c82b70_cur* cur = (Struct_140c82b70_cur*)tls->unk08;
     if ((uint64_t)cur < tls->unk18) {
-        cur->unk00 = str_141a1a458;
+        cur->unk00 = str_TtSphereCapsule;
         cur->unk08 = __rdtsc();
         tls->unk08 = (uint64_t)&cur->unk10;
     }

@@ -14,6 +14,6 @@ extern "C" hkbTimerModifierInternalState* sub_140b19120() {
     hkMemoryAllocator* mm = tls->heap;
     hkbTimerModifierInternalState* result = (hkbTimerModifierInternalState*)mm->blockAlloc(0x18);
     *(unsigned int*)&result->memSizeAndFlags = 0x1FFFF;
-    *(void**)result = DAT_1419e1ff0;
+    *(void**)result = hkbTimerModifierInternalState_vftable;
     return result;
 }

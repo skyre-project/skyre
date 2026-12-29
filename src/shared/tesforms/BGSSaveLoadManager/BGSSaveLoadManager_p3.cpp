@@ -446,16 +446,16 @@ extern "C" const char* DAT_1420ae558;
 extern "C" const char* DAT_1420ae4b0;
 extern "C" const char* DAT_1420af098;
 extern "C" char str_14190b1b8[];
-extern "C" char str_14190b1c0[];
+extern "C" char DAT_14190b1c0[];
 extern "C" char str_14190b1c8[];
 extern "C" char str_14190b1d8[];
 extern "C" char str_14190b208[];
-extern "C" char str_14181cae8[];
+extern "C" char DAT_14181cae8[];
 extern "C" char str_1417f6b9c[];
 extern "C" char str_14190b218[];
 extern "C" char str_14190b230[];
 extern "C" char str_14190b290[];
-extern "C" char str_141b5ae48[];
+extern "C" char DAT_141b5ae48[];
 namespace {
 
 template <size_t N>
@@ -1382,7 +1382,7 @@ void BGSSaveLoadManager::CopySaveGames() {
     }
 
     BSString_Append_bacf0(pathBuf.buf, str_Saves);
-    BSString_Append_bacf0(pathBuf.buf, str_14190b1c0);
+    BSString_Append_bacf0(pathBuf.buf, str_Slash);
 
     DirIter dir(pathBuf.data ? pathBuf.data : str_Empty_19);
     bool done = false;
@@ -1496,10 +1496,10 @@ void BGSSaveLoadManager::CopySaveGames() {
                                     if (cap2 < 1) {
                                         rbx2->unk88 = 0;
                                     } else {
-                                        if (dst2 > str_14181cae8 && dst2 <= str_14181cae8 + 8) {
-                                            crt_memmove_s_0c1d0(dst2, cap2, str_14181cae8, 8);
-                                        } else if (dst2 != str_14181cae8) {
-                                            crt_memcpy_s_0c240(dst2, cap2, str_14181cae8, 8);
+                                        if (dst2 > str_Location && dst2 <= str_Location + 8) {
+                                            crt_memmove_s_0c1d0(dst2, cap2, str_Location, 8);
+                                        } else if (dst2 != str_Location) {
+                                            crt_memcpy_s_0c240(dst2, cap2, str_Location, 8);
                                         }
                                         ((char*)rbx2->unk80)[8] = 0;
                                         rbx2->unk88 = 8;
@@ -1519,7 +1519,7 @@ void BGSSaveLoadManager::CopySaveGames() {
                                 playTimeText = hdr.v52;
                             }
                             ((BGSSaveLoadFileEntry*)&hdr.v48)->PopulateFileEntryData();
-                            const char* locationText = str_141b5ae48;
+                            const char* locationText = str_Dash;
                             if (hdr.v50) {
                                 ((BGSSaveLoadFileEntry*)&hdr.v48)->PopulateFileEntryData();
                                 locationText = hdr.v50;

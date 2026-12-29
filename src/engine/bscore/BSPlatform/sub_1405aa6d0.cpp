@@ -34,7 +34,7 @@ extern "C" void MarketplaceMenu_ShowError(void* self, unsigned int v);  // 14057
 extern "C" void BSPlatform_UpdateContentEntry(void* a, void* b);  // 14058d610
 extern "C" void _invalid_parameter_noinfo_noreturn();
 extern "C" char DAT_141b58020[];
-extern "C" void* DAT_1432049C0;
+extern "C" void* DAT_1432049c0;
 extern "C" void* DAT_143211180;
 
 extern "C" char sub_1405aa6d0(Struct_140575800* holder /* src: GUESS (medium) */) {
@@ -64,7 +64,7 @@ extern "C" char sub_1405aa6d0(Struct_140575800* holder /* src: GUESS (medium) */
             char tmp[56];  // src: GUESS (low) scratch buffer
             BSPlatform_ContentId_ContentId_FromPath(tmp, name);
             if (*(unsigned*)holder->unk00 == 0xDF) {
-                long long result = sub_1405f56d0(DAT_1432049C0, 0xD8, tmp, &obj->unk38, -2);  // src: GUESS (low)
+                long long result = sub_1405f56d0(g_pRequester, 0xD8, tmp, &obj->unk38, -2);  // src: GUESS (low)
                 if (result == -1 && g_SetGlobal_a7770_ptr) {
                     MarketplaceMenu_ShowError(g_SetGlobal_a7770_ptr, result + 3);
                 }

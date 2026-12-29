@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: ConcreteObjectFormFactory_TESObjectTREE_Init  // src: GUESS (confidence: medium) (constructs global DAT_14207b150 via factory base ctor, installs TESObjectTREE factory vtable, registers atexit)
 // Static-initializer thunk (vtable form): constructs a global in place via sub_1401e2de0(tag, &global), installs its vtable,
 // then queues its dtor via atexit.  try/catch(...){throw;} reproduces the retail -2 EH frame + NOP.
@@ -9,7 +10,7 @@ extern "C" const char DAT_1418191b8[];
 extern "C" void* DAT_14207b150;
 
 extern "C" void sub_140018560() {
-  try { IFormFactory_RegisterFormFactory(0x26, &DAT_14207b150); } catch (...) { throw; }
-  DAT_14207b150 = (void*)DAT_1418191b8;
+  try { IFormFactory_RegisterFormFactory(0x26, &g_ConcreteFormFactory_TESObjectTREE_38); } catch (...) { throw; }
+  g_ConcreteFormFactory_TESObjectTREE_38 = (void*)ConcreteObjectFormFactory_TESObjectTREE_38_10_3_vftable;
   crt_atexit(sub_141747190);
 }

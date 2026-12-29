@@ -18,9 +18,9 @@ extern "C" hkDefaultClassNameRegistry* sub_140c01390() {
     hkMemoryAllocator* mm = value->heap;
     hkDefaultClassNameRegistry* v1 = (hkDefaultClassNameRegistry*)mm->blockAlloc(0x38);
     *(unsigned int*)&v1->memSizeAndFlags = 0x1ffff;
-    *(void**)v1 = DAT_1419e5730;
-    v1->name = DAT_1419e5858;
+    *(void**)v1 = hkDynamicClassNameRegistry_vftable;
+    v1->name = str_hk201020R1;
     hkCachedHashMap_ctor_b5560((void**)&v1->map);
-    *(void**)v1 = DAT_1419e5800;
+    *(void**)v1 = hkDefaultClassNameRegistry_vftable;
     return v1;
 }

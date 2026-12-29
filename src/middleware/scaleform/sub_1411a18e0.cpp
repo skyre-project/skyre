@@ -3,6 +3,7 @@
 // sub_1411a1870); if a write callback is also set (+0x118) warn twice, null it; clear the progressive callback (+0x280).
 #include "types/PngReadContext.h"
 #include "field_vcall_array_lock_bit_helpers.h"
+#include "global_names.h"
 
 namespace {
 // Struct_1411a18e0_png: the fields this code uses; src: SHAPE (3 accesses, class not known)
@@ -25,8 +26,8 @@ extern "C" void sub_1411a18e0(PngReadContext* png, void* io_ptr, void* read_fn) 
     png->ioDataFn = fn;
     if (((Struct_1411a18e0_png*)png)->unk118 != 0) {
         ((Struct_1411a18e0_png*)png)->unk118 = 0;
-        png_warning_a16f0(png, str_141ab8e20);
-        png_warning_a16f0(png, str_141ab8e68);
+        png_warning_a16f0(png, str_ItSAnErrorToSetBothReadDataFnAndWrite);
+        png_warning_a16f0(png, str_sameStructureResettingWriteDataFnToNULL);
     }
     ((Struct_1411a18e0_png*)png)->unk280 = 0;
 }

@@ -45,7 +45,7 @@ extern "C" unsigned int sub_1405b5470() {
     modsConfirmCallback = (ModManager__DeleteAllModsConfirmCallback*)MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x10, 0, 0);
     if (modsConfirmCallback) {
         modsConfirmCallback->_refCount = 0;
-        *(void**)modsConfirmCallback = DAT_1418f49c0;
+        *(void**)modsConfirmCallback = ModManager_DeleteAllModsConfirmCallback_vftable;
     }
     callback = messageBoxData->callback;
     if (modsConfirmCallback != callback) {

@@ -26,10 +26,10 @@ extern "C" unsigned long DAT_14325a844;
 
 extern "C" void* sub_141125e80(hkCpuWorldLinearCastCollector* a1, char a2) {
     Struct_141125e80_self* self = (Struct_141125e80_self*)a1;
-    self->unk18 = DAT_141a98640;
-    self->unk10 = DAT_141a98718;
-    self->unk08 = DAT_141a98618;
-    self->unk00 = DAT_1419f4ef8;
+    self->unk18 = hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb16_unsigned_short_Collector_vftable;
+    self->unk10 = hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_short_Collector_vftable;
+    self->unk08 = hkKdTreeCastCollector_vftable;
+    self->unk00 = hkpBroadPhaseCastCollector_vftable;
     if (a2 & 1) {
         if (!(a2 & 4)) {
             hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);

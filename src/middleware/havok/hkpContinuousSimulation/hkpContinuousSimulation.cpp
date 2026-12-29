@@ -268,7 +268,7 @@ void hkpContinuousSimulation::collideEntitiesOfOneIslandNarrowPhaseContinuous_to
     hkpAgentNnEntry* tlsTimer = (hkpAgentNnEntry*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_1410d63d0_curTimer* curTimer = (Struct_1410d63d0_curTimer*)(void*)tlsTimer->contactMgr;
     if ((uint64_t)curTimer < (unsigned long long)(void*)tlsTimer->collidable[0]) {
-        curTimer->unk00 = (void*)DAT_141a963a0;
+        curTimer->unk00 = (void*)str_TtNarrowPhaseTOI;
         uint64_t tsc = __rdtsc();
         curTimer->unk08 = (uint32_t)tsc;
         *(unsigned long long*)(void**)&tlsTimer->contactMgr = (uint64_t)&curTimer->unk10;

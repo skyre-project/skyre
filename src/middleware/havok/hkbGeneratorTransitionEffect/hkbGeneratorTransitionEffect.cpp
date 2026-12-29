@@ -195,7 +195,7 @@ char hkbGeneratorTransitionEffect::isValid_1cd20(void* a) {
     SKD_FN(140b1cd20);
     if ((void*)this->transitionGenerator)
         return 1;
-    hkStringPtr_ctor_a77f0(a, (void*)DAT_1419e4f70);
+    hkStringPtr_ctor_a77f0(a, (void*)str_AChildGeneratorMustBeProvided);
     return 0;
 }
 

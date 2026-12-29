@@ -11,7 +11,7 @@ extern "C" void* DAT_14207be40;
 #include "static_form_factory.h"
 
 extern "C" void sub_1417499b0() {
-    StaticFormFactory<0x61>* factory = (StaticFormFactory<0x61>*)&DAT_14207be40;
+    StaticFormFactory<0x61>* factory = (StaticFormFactory<0x61>*)&g_ConcreteFormFactory_BGSCameraPath_97;
     factory->vtbl = ConcreteFormFactory_BGSCameraPath_97_vftable;
     factory->~StaticFormFactory();
 }

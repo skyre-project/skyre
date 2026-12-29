@@ -16,7 +16,7 @@ extern "C" void SendHUDMessage_ShowHUDMessage(const char* text, void* ctx, bool 
 extern "C" void* DAT_1431df300;
 extern "C" PlayerCharacter* DAT_143230778;  // class: PlayerCharacter (te: singleton (methods retail calls on it + heap scan))
 extern "C" void* DAT_1420ac158;
-extern "C" char DAT_141817260[];
+extern "C" char str_141817260[];
 extern "C" char DAT_1419950f8[];
 
 extern "C" char sub_1409ff9b0(BSScript__Internal__VirtualMachine* self /* src: GUESS (medium) */, unsigned int errorCode /* src: GUESS (low) */, Actor* spell /* src: GUESS (medium) */, SpellItem* spellItem /* src: GUESS (medium) */, char notify /* src: GUESS (low) */) {
@@ -28,7 +28,7 @@ extern "C" char sub_1409ff9b0(BSScript__Internal__VirtualMachine* self /* src: G
             // Name read through the item's vtable; the result feeds the message format.
             const char* spellName = (const char*)((void* (*)(void*))(*(const TESFullName_vtbl**)((char*)spellItem + 0x30))->GetFullName)((char*)spellItem + 0x30);  // src: GUESS (medium); class: GUESS (confidence: medium) (read, not recorded)
             char message[1032];  // src: GUESS (medium)
-            crt_sprintf_s_18990(message, 0x400, DAT_141817260, spellName, globalName);
+            crt_sprintf_s_18990(message, 0x400, str_SS_copy4, spellName, globalName);
             SendHUDMessage_ShowHUDMessage(message, 0, true);
         }
         return added;  // src: GUESS (low)

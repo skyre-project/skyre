@@ -3,6 +3,7 @@
 // sub_140abebe0: constructor for hkDefaultMemoryTracker-style object; inits fields, sub-objects, critical section, and 0x1b-entry table.
 #include "types/hkMemoryAllocator.h"
 #include "types/hkDefaultMemoryTracker.h"
+#include "global_names.h"
 extern "C" char DAT_1419c0360[];
 extern "C" char DAT_1419c0050[];
 extern "C" void hkFreeList_ctor(void*, unsigned, int, unsigned, void*, void*);  // 140abb9a0
@@ -13,7 +14,7 @@ extern "C" void* hkCriticalSection_ctor(void* cs, unsigned long spin);  // 140aa
 extern "C" void* sub_140abebe0(hkDefaultMemoryTracker* defaultMemoryTracker, hkMemoryAllocator* allocator /* src: FO4_PDB */ /* name src: FO4_PDB */) {
     hkDefaultMemoryTracker* self = defaultMemoryTracker;
     unsigned char v6;
-    *(void**)self = DAT_1419c0360;
+    *(void**)self = hkDefaultMemoryTracker_vftable;
     self->deletedMap.elem = 0;
     self->deletedMap.numElems = 0;
     self->deletedMap.hashMod = -1;

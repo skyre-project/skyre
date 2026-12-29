@@ -7,7 +7,7 @@ extern "C" char DAT_141820b98[];
 extern "C" char DAT_1420bce08[];
 
 extern "C" void** sub_140c50af0(hkaAnimationPreviewColorContainer* self) {
-    *(void***)self = (void**)DAT_141a0bd88;
+    *(void***)self = (void**)hkaAnimationPreviewColorContainer_vftable;
     int capacityAndFlags = self->previewColor.capacityAndFlags;
     self->previewColor.size = 0;
     if (capacityAndFlags >= 0)

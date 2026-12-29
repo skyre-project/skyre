@@ -392,7 +392,7 @@ extern "C" void ReleaseRefObjArray(void* rec);  // 1405278b0
 extern "C" void sub_141048380(bhkWorldObject* a, int b, void* c);
 extern "C" void* qword_1421a05e8;
 extern "C" char* qword_143230778;
-extern "C" void* qword_143242650;
+extern "C" void* DAT_143242650;
 extern "C" const float DAT_1417ed6a8;
 namespace {
 // Struct_1405254b0_hkObj_2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -981,7 +981,7 @@ unsigned int BGSWaterCollisionManager__BGSWaterUpdateI::RemoveCollisionEntry(cha
                         if (ref->formType == FormType::kActorCharacter)
                             actorRef = ref;
                         if (actorRef) {
-                            Opaque_140525b10_notifyMgr* notifyMgr = (Opaque_140525b10_notifyMgr*)qword_143242650;  // src: GUESS (low)
+                            Opaque_140525b10_notifyMgr* notifyMgr = (Opaque_140525b10_notifyMgr*)TaskQueueInterface_pInstance;  // src: GUESS (low)
                             Opaque_140525b10_notifyArg* notifyArg = (Opaque_140525b10_notifyArg*)((Actor*)ref)->GetActorHandle((unsigned*)tmpBuf);  // src: GUESS (low)
                             TaskQueueInterface_QueueUpdateActorInWater(notifyMgr, notifyArg, 0);  // src: GUESS (low)
                         }

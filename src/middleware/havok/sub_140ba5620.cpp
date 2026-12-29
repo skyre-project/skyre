@@ -1,6 +1,7 @@
 // name: hkpConstrainedSystemFilter::hkpConstrainedSystemFilter  // src: HAVOK_SDK (between matched neighbours of the same object 0.964, 1 matched callees agree; the same declaration in the 2010.2.0-r1 x86 libraries; declared hkpConstrainedSystemFilter::hkpConstrainedSystemFilter(hkpCollisionFilter const *))
 // sub_140ba5620: hkpConstrainedSystemFilter ctor (base ctor, store +0x50, set vtables, addref arg)
 #include "types/hkpConstrainedSystemFilter.h"
+#include "global_names.h"
 
 namespace {
 // Struct_140ba5620_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -28,12 +29,12 @@ extern "C" char DAT_1419fa528[];
 extern "C" hkpConstrainedSystemFilter* sub_140ba5620(hkpConstrainedSystemFilter* a1, char* a2) {
     hkpCollisionFilter_ctor((char*)a1);
     *(char**)&a1->otherFilter = a2;
-    (*(char**)a1) = DAT_1419fa490;
-    ((Struct_140ba5620_a1*)a1)->unk10 = DAT_1419fa4b8;
-    ((Struct_140ba5620_a1*)a1)->unk18 = DAT_1419fa4d0;
-    ((Struct_140ba5620_a1*)a1)->unk20 = DAT_1419fa4f8;
-    ((Struct_140ba5620_a1*)a1)->unk28 = DAT_1419fa510;
-    ((Struct_140ba5620_a1*)a1)->unk48 = DAT_1419fa528;
+    (*(char**)a1) = hkpConstrainedSystemFilter_vftable;
+    ((Struct_140ba5620_a1*)a1)->unk10 = hkpConstrainedSystemFilter_vftable_10;
+    ((Struct_140ba5620_a1*)a1)->unk18 = hkpConstrainedSystemFilter_vftable_18;
+    ((Struct_140ba5620_a1*)a1)->unk20 = hkpConstrainedSystemFilter_vftable_20;
+    ((Struct_140ba5620_a1*)a1)->unk28 = hkpConstrainedSystemFilter_vftable_28;
+    ((Struct_140ba5620_a1*)a1)->unk48 = hkpConstrainedSystemFilter_vftable_48;
     if (a2)
         hkReferencedObject_AddReference(a2);
     return a1;

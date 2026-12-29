@@ -254,7 +254,7 @@ extern "C" void* sub_1413290e0(char* object /* src: GUESS (low) */, unsigned lon
         JsonWriter_EndObject((Q*)&buffer);
 
         StringPair stringPair;
-        stringPair.k = str_141aed048;
+        stringPair.k = str_downloadEnd;
         const char* inline_buf = buffer.inline_buf;
         if (buffer.p2 != buffer.p0)
             inline_buf = (const char*)buffer.p0;

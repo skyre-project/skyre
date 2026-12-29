@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include <xmmintrin.h>
+#include "global_names.h"
 
 namespace {
 // Struct_1414133c0_dst_2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -61,7 +62,7 @@ extern "C" int sub_1414133c0(__m128* Buf2) {
     unsigned int v2 = 0;
     int i;
     if (!Buf2)
-        crypt_argchk(DAT_141b11010, DAT_141b10fa0, 0x19);
+        crypt_argchk(str_hashNULL, str_eProjectsSkyrimhdSkyrim10Sdk10, 0x19);
     for (i = 0; i < 0x20; ++i) {
         if (crt_memcmp(DAT_14335a5c0 + ((long long)i << 7), Buf2, 0x80) == 0)
             return i;

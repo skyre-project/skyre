@@ -65,7 +65,7 @@ extern "C" void sub_140b68360(hkpRigidBody* entity) {
                 Struct_140b68360_Value* Value = (Struct_140b68360_Value*)TlsGetValue(hkMonitorStream_m_instance);
                 Struct_140b68360_v6* unk08 = (Struct_140b68360_v6*)Value->unk08;
                 if ((char*)unk08 < (char*)Value->unk18) {
-                    unk08->unk00 = DAT_1419f56a0;
+                    unk08->unk00 = str_TtsetShapeCb;
                     unsigned long long timeStamp = __rdtsc();
                     unk08->unk08 = timeStamp;
                     Value->unk08 = &unk08->unk10;

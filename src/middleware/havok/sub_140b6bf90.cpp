@@ -20,7 +20,7 @@ static_assert(sizeof(Struct_140b6bf90_cur) == 0x18, "Struct_140b6bf90_cur layout
 }
 
 extern "C" unsigned long DAT_14325a8e0;
-extern "C" char str_1419f5838[];
+extern "C" char DAT_1419f5838[];
 extern "C" char DAT_1419c09c0[];
 
 namespace {
@@ -40,7 +40,7 @@ extern "C" void sub_140b6bf90(hkpWorld* a1, hkpSimulationIsland* a2, hkStepInfo*
             MonitorStream* stream = (MonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
             Struct_140b6bf90_cur* cur = (Struct_140b6bf90_cur*)stream->current;
             if ((char*)cur < stream->memoryEnd) {
-                cur->unk00 = str_1419f5838;
+                cur->unk00 = str_TtpostIntCb;
                 cur->unk08 = __rdtsc();
                 stream->current = (char*)&cur->unk10;
             }

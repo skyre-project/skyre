@@ -18,7 +18,7 @@ extern "C" void hkCachedHashMap_dtor_b55b0(char* a);  // 140ab55b0
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 
 extern "C" void** sub_140ac3890(hkTrackerLayoutCalculator* self) {
-    *(void**)self = DAT_1419c0580;
+    *(void**)self = hkTrackerLayoutCalculator_vftable;
     hkTrackerLayoutCalculator_clear(self);
     hkMapBase_clearAndDeallocate_a66b0((unsigned long long*)&self->sizeMap, (Alloc140aa66b0*)hkContainerHeapAllocator_s_alloc);
     hkMapBase_dtor();

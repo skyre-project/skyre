@@ -2,6 +2,7 @@
 // Constructs hkpBreakableConstraintData-like object at a1 from a2, returns a1.
 #include "types/hkpBreakableConstraintData.h"
 #include "types/hkReferencedObject.h"
+#include "global_names.h"
 extern "C" char DAT_1419f5a20[];
 extern "C" char* hkpBridgeConstraintAtom_init(char* a, char* b);  // 140b70360
 
@@ -9,7 +10,7 @@ extern "C" hkpBreakableConstraintData* sub_140b75fe0(hkpBreakableConstraintData*
     *(short*)&self->memSizeAndFlags = (short)0xFFFF;
     self->referenceCount = 1;
     *(char**)&self->userData = 0;
-    *(char**)self = DAT_1419f5a20;
+    *(char**)self = hkpBreakableConstraintData_vftable;
     self->atoms.bridgeAtom.type = 1;
     *(char**)&self->constraintData = (char*)referencedObject;
     *(unsigned int*)&self->solverResultLimit = 0x41200000u;

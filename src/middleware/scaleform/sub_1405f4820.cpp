@@ -39,7 +39,7 @@ extern "C" unsigned long long sub_1405f4820(Struct_1405f4820_a1* self /* src: GU
     if (*(char*)&((Struct_1405f4820_self*)(((void* (*)(long long))BSWin32SystemUtility_func)((long long)self)))->unk11F) {
         void* callbackStorage[9];
         long long platformObject = g_pBSPlatform_BSBethesdaPlatform + a3->unk08;
-        callbackStorage[0] = DAT_1418fffc0;
+        callbackStorage[0] = std_Func_impl_no_alloc_void_cdecl_BSPlatform_BNetResult_unsigned_int64_char_const_ptr64_char_const_ptr64_void;
         callbackStorage[1] = (void*)sub_1405fa160;
         callbackStorage[7] = callbackStorage;
         long long v10 = (*(long long (**)(long long, void**))a3)(platformObject, callbackStorage);

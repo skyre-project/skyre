@@ -12,7 +12,7 @@ extern "C" char DAT_1420bce08[];
 
 extern "C" void** sub_140ab52e0(hkSimpleLocalFrame* self) {
     long long n = self->children.size;
-    *(void**)self = DAT_1419bec80;
+    *(void**)self = hkSimpleLocalFrame_vftable;
     for (long long i = 0; i < n; ++i)
         hkReferencedObject_RemoveReference((RefObj*)((void**)self->children.data)[i]);
     hkLocalFrameGroup* m = self->group;

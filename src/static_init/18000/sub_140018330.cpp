@@ -1,11 +1,12 @@
 // name: Setting_fNormalDoorFadeWait_General_Init  // src: EXE (the SettingT<INISettingCollection> at 14207b0d8 is the setting "fNormalDoorFadeWait:General")
 #include "types/SettingInit.h"
+#include "global_names.h"
 extern "C" char DAT_14207b0d8[];
 extern "C" void Setting_fNormalDoorFadeWait_General_AtExit();
 extern "C" int crt_atexit(void (*)());
 
 #pragma optimize("s", on)  // the original built this one for size
 extern "C" void sub_140018330() throw(...) {
-    AddSetting<IniSettings>(DAT_14207b0d8);
+    AddSetting<IniSettings>(fNormalDoorFadeWait_General_Setting);
     crt_atexit(Setting_fNormalDoorFadeWait_General_AtExit);
 }

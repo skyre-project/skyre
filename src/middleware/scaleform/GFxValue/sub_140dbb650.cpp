@@ -34,7 +34,7 @@ extern "C" int DAT_141a34d80[];
 
 extern "C" void sub_140dbb650(GASFnCall* a1) {
     if (!GASFnCall_CheckThisPtr(a1, 0x23)) {
-        GASFnCall_ThisPtrError((char*)a1, DAT_141a2d528, 0, 0);
+        GASFnCall_ThisPtrError((char*)a1, str_Date, 0, 0);
         return;
     }
 

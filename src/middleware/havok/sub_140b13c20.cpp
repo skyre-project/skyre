@@ -203,7 +203,7 @@ extern "C" void sub_140b13c20(hkbLookAtModifier* a1, char** context /* name src:
     Struct_140b13c20_tls* tls = (Struct_140b13c20_tls*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140b13c20_cur* cur = (Struct_140b13c20_cur*)tls->unk08;
     if ((uint64_t)cur < tls->unk18) {
-        cur->unk00 = str_1419e4a08;
+        cur->unk00 = str_TtLookAtModifier;
         uint64_t tsc = __rdtsc();
         cur->unk08 = tsc;
         tls->unk08 = (uint64_t)&cur->unk10;

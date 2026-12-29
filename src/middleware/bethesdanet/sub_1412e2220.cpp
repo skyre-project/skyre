@@ -80,7 +80,7 @@ extern "C" void bnet_Log_BDK_Internal(void* a, const char* fmt, ...);  // 1412d7
 extern "C" bool bnet_Logger_GoesToReport(unsigned int a, unsigned int b);  // 14128c1a0
 extern "C" void bnet_ReportLog_bdk_internal(void* a, const char* fmt, ...);  // 1412d7cb0
 
-extern "C" unsigned int dword_1420D5040;
+extern "C" unsigned int DAT_1420d5040;
 extern "C" void* (*DAT_143356368)(size_t);
 
 namespace {
@@ -162,11 +162,11 @@ extern "C" void* sub_1412e2220(void* object /* src: GUESS (low) */, unsigned lon
             Struct_1412e2220_ctx* ctx = (Struct_1412e2220_ctx*)bnet_GetGlobalContext();
             bnet_Network_StartRequest(ctx->unk1A70, object, &scopedTask);
         } else {
-            if (!bnet_Logger_IsMuted(dword_1420D5040, 4)) {
-                if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)dword_1420D5040) <= 4) {
+            if (!bnet_Logger_IsMuted(g_bnet_ResultFromCoreError_int, 4)) {
+                if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_ResultFromCoreError_int) <= 4) {
                     bnet_Log_BDK_Internal((void*)4, "contentId cannot be null or empty.");
                 }
-                if (bnet_Logger_GoesToReport(4, dword_1420D5040)) {
+                if (bnet_Logger_GoesToReport(4, g_bnet_ResultFromCoreError_int)) {
                     bnet_ReportLog_bdk_internal((void*)4, "contentId cannot be null or empty.");
                 }
             }

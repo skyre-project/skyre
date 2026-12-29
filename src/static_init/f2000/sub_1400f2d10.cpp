@@ -20,10 +20,10 @@ extern "C" int sub_1400f2d10(void* a1) {
         savedID = MovementMessageFreezeDirection_GetClassType_icrc;
     }
     int v5 = savedID;
-    DAT_143350ab8 = (void*)DAT_141ac4cc0;
+    DAT_143350ab8 = (void*)AutoRegisterFactory_BSTDerivedCreator_MovementMessageFreezeDirection_MovementMessage_BSTSmartPointerPathingFac;
     void** factory = &DAT_143350ab8;
     char inserted;
     BSTScatterTable_Insert_a6be0((char*)BSTSingletonImplicit_QInstance_a6e20(a1) + 8, (unsigned*)&v5, (void***)&factory, &inserted, 0xFFFFFFFFFFFFFFFEull);
-    DAT_143350ab8 = (void*)DAT_141ac4d00;
+    DAT_143350ab8 = (void*)AutoRegisterPathing_MovementMessageFreezeDirection_BSTSmartPointerPathingFactoryManager_MovementMessage_64_vft;
     return crt_atexit(sub_1417b6b10);
 }

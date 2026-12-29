@@ -26,7 +26,7 @@ void* Likes::Construct(void* param_2) {
         V4 rect = { 0.0f, 0.0f, 250.0f, 80.0f };
         this->UI_element::Construct(param_2, 0, (const float*)&rect);
 
-        *(void**)this = &DAT_141b58118;
+        *(void**)this = &Likes_vftable;
 
         UI_image* a = (UI_image*)MMAlloc(0xb8);
         void* child1 = 0;

@@ -13,7 +13,7 @@ extern "C" void* sub_140b42980(hkpCylinderShape* self, const void* vertexA, cons
     hkpCylinderShape* p = self;
     p->radius = value1;
     float v = 0.0f;
-    *(void**)p = DAT_1419eb208;
+    *(void**)p = hkpCylinderShape_vftable;
     *(unsigned int*)&p->memSizeAndFlags = 0x1FFFF;
     *(void**)&p->userData = 0;
     p->type = 2;

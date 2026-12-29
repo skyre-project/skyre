@@ -1,6 +1,7 @@
 // name: hkpMalleableConstraintData::hkpMalleableConstraintData  // src: HAVOK_SDK (between matched neighbours of the same object 0.833; the same declaration in the 2010.2.0-r1 x86 libraries; declared hkpMalleableConstraintData::hkpMalleableConstraintData(hkpConstraintData *))
 #include "types/hkpMalleableConstraintData.h"
 #include <stdint.h>
+#include "global_names.h"
 
 extern "C" char DAT_1419f5d58[];
 
@@ -12,7 +13,7 @@ extern "C" hkpMalleableConstraintData* sub_140b79a70(hkpMalleableConstraintData*
     self->referenceCount = 1;
     *(char**)&self->constraintData = a2;
     *(char**)&self->userData = 0;
-    *(void**)self = DAT_1419f5d58;
+    *(void**)self = hkpMalleableConstraintData_vftable;
     self->atoms.bridgeAtom.type = 1;
     char* constraintData = (char*)self->constraintData;
     *(unsigned int*)&self->strength = 0x3C23D70Au;

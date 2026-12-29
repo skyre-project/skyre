@@ -27,8 +27,8 @@ extern "C" char DAT_141820b98[];
 extern "C" unsigned long DAT_14325a844;
 
 extern "C" char* sub_141087290(Struct_141087290_a1* self, char flags) {
-    self->unk00 = DAT_141a84020;
-    self->unk20 = DAT_141a84098;
+    self->unk00 = hkPackedNiTriStripsShape_vftable;
+    self->unk20 = hkPackedNiTriStripsShape_vftable_20;
     volatile long* unk98 = (volatile long*)self->unk98;
     if (unk98) {
         self->unk98 = 0;

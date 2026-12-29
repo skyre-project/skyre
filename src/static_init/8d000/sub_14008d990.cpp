@@ -29,5 +29,5 @@ extern "C" void sub_14008d990()
 {
     TagScope s(0x59);
     BGSAddToPlayerInventoryEvent_CreateMembers();
-    BGSAddToPlayerInventoryEvent_uiIndex = BGSStoryEventManager_RegisterEvent(BGSStoryEventManager_func(), str_1418e6498, DAT_1418e6490, BSTArray_BGSAddToPlayerInventoryEvent_MemberArray, false);
+    BGSAddToPlayerInventoryEvent_uiIndex = BGSStoryEventManager_RegisterEvent(BGSStoryEventManager_func(), str_PlayerAddItem, str_AIPL, BSTArray_BGSAddToPlayerInventoryEvent_MemberArray, false);
 }

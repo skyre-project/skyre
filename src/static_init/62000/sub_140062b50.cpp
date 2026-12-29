@@ -1,10 +1,11 @@
 // name: Setting_iCrimeDaysInPrisonMod_Init  // src: EXE (the SettingT<GameSettingCollection> at 1420a8e80 is the setting "iCrimeDaysInPrisonMod")
 #include "types/SettingInit.h"
+#include "global_names.h"
 extern "C" char DAT_1420a8e80[];
 extern "C" void dtor_141775a10();
 extern "C" int atexit(void (*)());
 
 extern "C" void sub_140062b50() throw(...) {
-    AddSetting<GameSettings>(DAT_1420a8e80);
+    AddSetting<GameSettings>(iCrimeDaysInPrisonMod_Setting);
     atexit(dtor_141775a10);
 }

@@ -10,6 +10,6 @@ void dtor_1417a29c0();
 int crt_atexit(void (*)());
 }
 extern "C" void sub_1400b04e0() {
-  CombatBlackboardFlag_ctor(UsingCoverBlackboardFlag, str_141966560, 0);
+  CombatBlackboardFlag_ctor(UsingCoverBlackboardFlag, str_UsingCoverFlag, 0);
   crt_atexit(dtor_1417a29c0);
 }

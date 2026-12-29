@@ -2,6 +2,7 @@
 // sub_140ab2a50: extracts keys and parent indices from nodes into two output arrays
 #include <stdint.h>
 #include "skd_ints.h"
+#include "global_names.h"
 
 struct ArrData {
     void* data;
@@ -9,7 +10,7 @@ struct ArrData {
     int32_t capacity;
 };
 
-extern "C" void* off_1420BCE08;
+extern "C" void* DAT_1420bce08;
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
 
 namespace {
@@ -36,7 +37,7 @@ extern "C" void sub_140ab2a50(NodeContainer* a1, ArrData* a2, ArrData* a3) {
         if ((int)count >= newCap) {
             newCap = count;
         }
-        hkArrayUtil_reserve((void***)&off_1420BCE08, a2, newCap, 8);
+        hkArrayUtil_reserve((void***)&hkContainerHeapAllocator_s_alloc, a2, newCap, 8);
     }
     a2->size = count;
 
@@ -46,7 +47,7 @@ extern "C" void sub_140ab2a50(NodeContainer* a1, ArrData* a2, ArrData* a3) {
         if ((int)count >= newCap) {
             newCap = count;
         }
-        hkArrayUtil_reserve((void***)&off_1420BCE08, a3, newCap, 4);
+        hkArrayUtil_reserve((void***)&hkContainerHeapAllocator_s_alloc, a3, newCap, 4);
     }
     a3->size = count;
 

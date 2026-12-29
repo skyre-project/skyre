@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: GASNumberUtil::ToString  // src: LE_MAP (?ToString@GASNumberUtil@@SGPBDNQADIH@Z, matched by unique string "-Infinity")
 // sub_140d0b270: GFx number-to-string. (double v, char* buf, size_t cap, int radixOrPrec).
 // radix 10 -> integer fast path or snprintf with a precision-selected format and '.' fix-up;
@@ -28,15 +29,15 @@ extern "C" char* sub_140d0b270(double a1, char* a2, size_t a3, int a4) {
 #define BITS (*(unsigned long long*)&a1)
     if ((BITS & 0x7ff0000000000000ULL) == 0x7ff0000000000000ULL) {
         if ((BITS & 0x7ff0000000000000ULL) == 0x7ff0000000000000ULL && (BITS & 0xfffffffffffffULL) != 0) {
-            crt_strcpy_s(a2, a3, DAT_141a27bf0);
+            crt_strcpy_s(a2, a3, str_NaN);
             return a2;
         }
         if (BITS == 0x7ff0000000000000ULL) {
-            crt_strcpy_s(a2, a3, DAT_141a27bf8);
+            crt_strcpy_s(a2, a3, str_Infinity);
             return a2;
         }
         if (BITS == 0xfff0000000000000ULL) {
-            crt_strcpy_s(a2, a3, DAT_141a27c08);
+            crt_strcpy_s(a2, a3, str_Infinity_2);
             return a2;
         }
         return a2;

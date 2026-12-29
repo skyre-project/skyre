@@ -56,7 +56,7 @@ extern "C" char sub_140dcf680(GASFnCall* a1) {
             return GASValue_SetNumber(a1->Result, v7);
         }
     } else {
-        return ((char (*)(char*, char*))GASFnCall_ThisPtrError)((char*)a1, DAT_141a2d648);
+        return ((char (*)(char*, char*))GASFnCall_ThisPtrError)((char*)a1, str_TextSnapshot);
     }
     return (char)v2;
 }

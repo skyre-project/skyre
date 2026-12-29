@@ -27,7 +27,7 @@ extern "C" float DAT_1417ed6a0;
 extern "C" float DAT_141b5be64;
 extern "C" float DAT_141814590;
 static __forceinline float fsqrt_(float x) { return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(x))); }
-extern "C" float dword_141B5BDB0;
+extern "C" float DAT_141b5bdb0;
 extern "C" char DAT_1420ced70[];
 extern "C" float DAT_1420ced58;
 extern "C" float DAT_1420ced5c;
@@ -273,7 +273,7 @@ float MovementUtils::ComputeCurrentSpeedForDirection(const float* vec /* src: GU
     float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(y * y + x * x + z * z)));  // src: GUESS (medium)
 
     float nx, ny;  // src: GUESS (medium)
-    if (len <= dword_141B5BDB0) {
+    if (len <= kFloat_1em6_copy2) {
         nx = 0.0f;
         ny = 0.0f;
         len = 0.0f;

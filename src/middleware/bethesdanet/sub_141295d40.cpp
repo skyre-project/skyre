@@ -45,7 +45,7 @@ extern "C" void* RTDynamicCast_a97da(void* ptr, long offset, void* fromType, voi
 extern "C" __declspec(dllimport) __declspec(noreturn) void _invalid_parameter_noinfo_noreturn();
 
 extern "C" char vtbl_141ad3ed0[];
-extern "C" char str_141b58020[];
+extern "C" char DAT_141b58020[];
 extern "C" __m128i DAT_141b5c0d0;
 extern "C" char desc_14217baf8[];
 extern "C" char desc_14217e020[];
@@ -131,7 +131,7 @@ extern "C" void sub_141295d40(unsigned long long a1, int a2, Struct_141295d40_a3
     }
 
     const char* rawStr = a3->unk10;
-    const char* s = str_141b58020;
+    const char* s = str_Empty_19;
     if (rawStr)
         s = rawStr;
 

@@ -4,6 +4,7 @@
 #include "types/Struct_14134dc00.h"
 #include <intrin.h>
 #include <stddef.h>
+#include "global_names.h"
 
 namespace {
 // Struct_141414380_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -28,7 +29,7 @@ extern "C" char DAT_141b112a0[];
 extern "C" char DAT_141b11448[];
 extern "C" char DAT_141b114d0[];
 extern "C" char DAT_141b0f5e0[];
-extern "C" char DAT_141af2028[];
+extern "C" char str_141af2028[];
 
 extern "C" void* bnet_Request_ctor_d39a0(void* self, int id, void* arg, int q, unsigned char a, unsigned char b);  // 1413d39a0
 extern "C" void JsonWriter_ctor_ffec0(void* self);  // 1412ffec0
@@ -40,7 +41,7 @@ extern "C" void AddSessionTokenHeader(void* self, void* pair, int flag);  // 141
 extern "C" void sub_1413d45f0(void* self, void* name);
 
 extern "C" char* sub_141414380(Struct_14134dc00* self, void** a2, void** a3) {
-    bnet_Request_ctor_d39a0(self, 0x10, DAT_141b112a0, 0, 0, 1);
+    bnet_Request_ctor_d39a0(self, 0x10, str_getLoginToken, 0, 0, 1);
     self->unk00 = DAT_141b11448;
     JsonWriter_ctor_ffec0(&self->unk21FB8);
     self->unk23028 = a3[0];
@@ -50,7 +51,7 @@ extern "C" char* sub_141414380(Struct_14134dc00* self, void** a2, void** a3) {
     self->unk23038 = 0;
     bnet_Request_AddAgentHeader_14630(self);
     const wchar_t* v10 = L"application/json";
-    bnet_Request_AddHeader_49740((char*)self, DAT_141af2028, (void**)&v10);
+    bnet_Request_AddHeader_49740((char*)self, wstr_Accept, (void**)&v10);
     self->unk00 = DAT_141b114d0;
     bnet_Request_AddStandardHeaders(self);
     sub_1413d4070();
@@ -65,7 +66,7 @@ extern "C" char* sub_141414380(Struct_14134dc00* self, void** a2, void** a3) {
     copy[0] = a2[0];
     copy[1] = sessionBlock;
     AddSessionTokenHeader(self, copy, 0);
-    sub_1413d45f0(self, DAT_141b0f5e0);
+    sub_1413d45f0(self, str_response);
     Struct_141414380_v7* releasedBlock = (Struct_141414380_v7*)a2[1];
     if (releasedBlock) {
         if (_InterlockedExchangeAdd((volatile long*)&releasedBlock->unk08, -1) == 1) {

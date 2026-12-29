@@ -2,6 +2,7 @@
 // sub_141119190: deduplicate sorted vertex array within squared distance threshold
 #include <intrin.h>
 #include <stdint.h>
+#include "global_names.h"
 
 namespace {
 struct ArrData {
@@ -10,8 +11,8 @@ struct ArrData {
     int capAndFlags;
 };
 
-extern "C" void** off_1420BCE08;
-extern "C" float dword_141B5BDD0;
+extern "C" void** DAT_1420bce08;
+extern "C" float DAT_141b5bdd0;
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
 
 }  // namespace
@@ -22,7 +23,7 @@ extern "C" void sub_141119190(float a1, ArrData* a2, int* a3) {
     volatile float distTmp;
 
     if (rem >= 0) {
-        float eps = dword_141B5BDD0;
+        float eps = kFloat_0p01_copy3;
         __m128* prevPtr = readPtr - 1;
         do {
             __m128* base = a2->data;
@@ -83,7 +84,7 @@ extern "C" void sub_141119190(float a1, ArrData* a2, int* a3) {
         int req = newCount;
         if (newCount < dbl)
             req = dbl;
-        hkArrayUtil_reserve(&off_1420BCE08, a2, req, 0x10);
+        hkArrayUtil_reserve(&hkContainerHeapAllocator_s_alloc, a2, req, 0x10);
     }
     a2->size = newCount;
 }

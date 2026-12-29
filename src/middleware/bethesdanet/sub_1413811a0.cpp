@@ -47,7 +47,7 @@ namespace {
 struct Q {};
 }  // namespace
 
-extern "C" char str_141905a90[];
+extern "C" char DAT_141905a90[];
 extern "C" void* vtbl_141aed4d8[];
 extern "C" char str_141aed5d8[];
 extern "C" char str_141aed5e8[];
@@ -120,8 +120,8 @@ extern "C" void* sub_1413811a0(
     bnet_Request_AddHeader_49740((char*)a1, wstr_Accept, &acceptVal);
 
     a1->unk00 = vtbl_141afd108;
-    sub_1413d4330((long long)a1, str_141aed5e8);
-    sub_1413d4330((long long)a1, str_141aed6d4);
+    sub_1413d4330((long long)a1, str_persistentUuid);
+    sub_1413d4330((long long)a1, str_buid);
     bnet_Request_AddStandardHeaders(a1);
     bnet_Request_AddHeader_d4050(a1, str_ApplicationJson);
 
@@ -134,13 +134,13 @@ extern "C" void* sub_1413811a0(
         if (p->unk4C0 == 0) {
             p->unk4C0 = 0;
             p->unk4C8 = 0;
-            unsigned long long len = bnet_StringLength(str_141afd1d8);
-            FixedString_Append_8baf0((char*)&p->unk4B8, str_141afd1d8, len);
+            unsigned long long len = bnet_StringLength(str_TelemetryEventEventTypeInvalid);
+            FixedString_Append_8baf0((char*)&p->unk4B8, str_TelemetryEventEventTypeInvalid, len);
         }
         a1->unk23038 = 0x1000000000001ULL;
     } else {
         JsonWriter_BeginObject(writer);
-        JsonWriter_BeginArray_Named(writer, str_141afd190);
+        JsonWriter_BeginArray_Named(writer, str_events);
         JsonWriter_BeginObject_AsMember(writer);
 
         int v18 = a7;
@@ -152,26 +152,26 @@ extern "C" void* sub_1413811a0(
         WriteMetadata_f5900((Q*)writer, a2, a5, a6, a8, a9, v18);
 
         if (a3) {
-            JsonWriter_BeginObject_Named(writer, str_141905a90);
+            JsonWriter_BeginObject_Named(writer, str_data_copy2);
             if (*a3) {
-                JsonWriter_WriteTextMember(writer, str_141afd200, a3);
+                JsonWriter_WriteTextMember(writer, str_eventReason, a3);
             }
             int platId = sub_1412f6190(v18);
-            bnet_Telemetry_WideToJsonText(writer, str_141aed6c8, platId);
+            bnet_Telemetry_WideToJsonText(writer, str_platformId, platId);
 
             Struct_1413811a0_ctx* ctx = (Struct_1413811a0_ctx*)*(char**)(bnet_GetGlobalContext() + 0x1a70);
             void* sessId = ctx->unkD9D0;
             if (ctx->unkD9E0 == sessId) {
                 sessId = &ctx->unkD9F0;
             }
-            JsonWriter_WriteTextMember(writer, str_141aed5d8, sessId);
+            JsonWriter_WriteTextMember(writer, str_sessionId, sessId);
 
             if (a4 && *a4) {
                 sub_141300540(writer, a4);
             }
             JsonWriter_EndObject((Q*)writer);
         } else {
-            JsonWriter_WriteKeyAndText(writer, str_141905a90, a4 ? (void*)a4 : (void*)str_141afd210);
+            JsonWriter_WriteKeyAndText(writer, str_data_copy2, a4 ? (void*)a4 : (void*)str_141afd210);
         }
 
         JsonWriter_EndObject((Q*)writer);

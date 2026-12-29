@@ -86,7 +86,7 @@ extern "C" unsigned long long* sub_140bf9810(LPCRITICAL_SECTION cs, hkJobQueue__
     Struct_140bf9810_Value* Value = (Struct_140bf9810_Value*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140bf9810_v8* queueData = (Struct_140bf9810_v8*)Value->unk08;
     if ((unsigned long long)queueData < Value->unk18) {
-        queueData->unk00 = DAT_141a0a048;
+        queueData->unk00 = str_TtfinishJob;
         unsigned long long t = __rdtsc();
         queueData->unk08 = t;
         Value->unk08 = (unsigned long long)&queueData->unk10;

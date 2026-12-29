@@ -8,6 +8,6 @@ extern "C" char str_1419eb358[];
 extern "C" char DAT_1432624f0[];
 
 extern "C" void sub_140b46bf0(hkpTransformShape* self, hkStatisticsCollector* collector) {
-    collector->addReferencedObject(str_1419eb358, self->childShape.childShape, 0);
+    collector->addReferencedObject(str_ChildShape, self->childShape.childShape, 0);
     self->hkReferencedObject::calcContentStatistics(collector, hkpShapeClass);
 }

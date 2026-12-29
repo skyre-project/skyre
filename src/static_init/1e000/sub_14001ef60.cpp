@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: ConcreteObjectFormFactory_BGSKeyword_Init  // src: GUESS (confidence: medium) (installs ConcreteObjectFormFactory_BGSKeyword vtable into DAT_14209a240, then atexit dtor)
 // Static-initializer thunk (vtable form): constructs a global in place via sub_1401e2de0(tag, &global), installs its vtable,
 // then queues its dtor via atexit.  try/catch(...){throw;} reproduces the retail -2 EH frame + NOP.
@@ -9,7 +10,7 @@ extern "C" const char DAT_141855c50[];
 extern "C" void* DAT_14209a240;
 
 extern "C" void sub_14001ef60() {
-  try { IFormFactory_RegisterFormFactory(0x4, &DAT_14209a240); } catch (...) { throw; }
-  DAT_14209a240 = (void*)DAT_141855c50;
+  try { IFormFactory_RegisterFormFactory(0x4, &g_ConcreteFormFactory_BGSKeyword_4); } catch (...) { throw; }
+  g_ConcreteFormFactory_BGSKeyword_4 = (void*)ConcreteObjectFormFactory_BGSKeyword_4_70_4_vftable;
   crt_atexit(KeywordFormFactory_dtor);
 }

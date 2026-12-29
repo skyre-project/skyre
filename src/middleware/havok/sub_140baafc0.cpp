@@ -26,7 +26,7 @@ struct Obj_sub_140baafc0 {
 extern "C" void* sub_140baafc0(Obj_sub_140baafc0* a1, char a2) {
     hkMapBase_clearAndDeallocate_a66b0((unsigned long long*)((Struct_140baafc0_a1*)a1)->unk08, (Alloc140aa66b0*)hkContainerHeapAllocator_s_alloc);
     hkMapBase_dtor();
-    a1->__vftable = DAT_1419fb4a0;
+    a1->__vftable = hkpSaveContactPointsUtil_EntitySelector_vftable;
     if ((a2 & 1) != 0)
         ((void (*)(void*, unsigned int))operator_delete_sized)(a1, 0x18);
     return a1;

@@ -12,7 +12,7 @@ extern "C" char DAT_141820b98[];
 extern "C" char DAT_1420bce08[];
 
 extern "C" void** sub_140ba68b0(hkpSerializedAgentNnEntry* self) {
-    *(void**)self = DAT_1419fa800;
+    *(void**)self = hkpSerializedAgentNnEntry_vftable;
     hkpEntity* bodyA = self->bodyA;
     if (bodyA)
         hkReferencedObject_RemoveReference((RefObj*)bodyA);

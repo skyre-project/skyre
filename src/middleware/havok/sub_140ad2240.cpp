@@ -19,7 +19,7 @@ extern "C" char DAT_1420bce08[];
 
 extern "C" void** sub_140ad2240(hkbFootIkDriver* a1) {
     int i = 0;
-    (*(void**)a1) = DAT_1419c0f18;
+    (*(void**)a1) = hkbFootIkDriver_vftable;
     if (a1->unk18 > 0) {
         long long off = 0;
         do {

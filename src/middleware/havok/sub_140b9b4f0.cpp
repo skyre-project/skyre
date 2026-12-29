@@ -2,6 +2,7 @@
 // sub_140b9b4f0: finishes a hkpConstrainedSystemFilter read from a file: the vtables of its five filter interfaces and of its
 // constraint listener.
 #include "havok_finish_object.h"
+#include "global_names.h"
 
 extern "C" char DAT_1419fa490[];
 extern "C" char DAT_1419fa4b8[];
@@ -11,7 +12,7 @@ extern "C" char DAT_1419fa510[];
 extern "C" char DAT_1419fa528[];  // its hkpConstraintListener part
 
 namespace {
-const havok::FilterVtbls kVtbls = {DAT_1419fa490, DAT_1419fa4b8, DAT_1419fa4d0, DAT_1419fa4f8, DAT_1419fa510};
+const havok::FilterVtbls kVtbls = {hkpConstrainedSystemFilter_vftable, hkpConstrainedSystemFilter_vftable_10, hkpConstrainedSystemFilter_vftable_18, hkpConstrainedSystemFilter_vftable_20, hkpConstrainedSystemFilter_vftable_28};
 
 // src: SHAPE (where the filter keeps its hkpConstraintListener part)
 struct Struct_140b9b4f0_filter {
@@ -25,5 +26,5 @@ extern "C" void sub_140b9b4f0(hkpCollisionFilter* filter /* src: GUESS (high) */
     if (!filter)
         return;
     havok::SetFilterVtbls(filter, kVtbls);
-    ((Struct_140b9b4f0_filter*)filter)->listenerVtbl = DAT_1419fa528;
+    ((Struct_140b9b4f0_filter*)filter)->listenerVtbl = hkpConstrainedSystemFilter_vftable_48;
 }

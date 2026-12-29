@@ -16,6 +16,6 @@ extern "C" void** sub_140adefc0(hkbPoweredRagdollControlsModifier* a1) {
     hkStringPtr_ctor_a77c0((char*)&a1->name);
     a1->userData |= 1ULL;
     a1->id = 0xFFFF;
-    *(void**)a1 = DAT_1419e17e8;
-    return (void**)DAT_1419e17e8;
+    *(void**)a1 = hkbPoweredRagdollControlsModifier_vftable;
+    return (void**)hkbPoweredRagdollControlsModifier_vftable;
 }

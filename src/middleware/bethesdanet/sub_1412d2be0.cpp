@@ -48,7 +48,7 @@ extern "C" long long* sub_1412d2be0(long long* a1, long long* out /* src: GUESS 
     long long unk08;
 
     Struct_1412d2be0_obj* obj = (Struct_1412d2be0_obj*)g_bnet_ModDetails_dtor_pItem(0x4D0);
-    obj->unk00 = DAT_141ae17e8;
+    obj->unk00 = bnet_detail_CallbackImpl_1_bnet_UniquePtr_bnet_Mods_MultipartUploadSession_bnet_HttpResponseInfo_vftable;
     void* callable = (void*)a1[1];
     if (callable) {
         movedPair = (long long*)(*(void* (**)(void*, void*, void*, unsigned, int))(*(char**)callable + 0x10))(callable, &s.c, &obj->unk18, 0x60, 0);
@@ -84,7 +84,7 @@ extern "C" long long* sub_1412d2be0(long long* a1, long long* out /* src: GUESS 
     obj->unk4C8 = 0;
     obj->unk78 = a1[0xF];
     obj->unk4C0 = a1[0x98];
-    obj->unk00 = DAT_141ae1808;
+    obj->unk00 = bnet_Callback_bnet_UniquePtr_bnet_Mods_MultipartUploadSession_bnet_HttpResponseInfo_vftable;
     *out = (long long)obj;
     out[1] = (long long)(void*)bnet_DeleteObject_d05c0;
     return out;

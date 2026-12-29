@@ -257,9 +257,9 @@ __forceinline void ReportBadDimension() {
     alignas(16) Struct_1410fc260_errStream stream;
     char text[0x200];
     hkErrStream_ctor(&stream, text, 0x200);
-    hkOstream_write_char_const(hkOstream_write_int(hkOstream_write_char_const(&stream, DAT_141a97800), 3), DAT_141a97828);
+    hkOstream_write_char_const(hkOstream_write_int(hkOstream_write_char_const(&stream, str_InvalidDimensionForThisOperation), 3), str_required);
     if (((int (*)(void*, int, int, const char*, const char*, int))hkSingleton_hkError_s_instance->vtbl[3])(
-            hkSingleton_hkError_s_instance, 3, 0x79F9D888, text, DAT_141a97700, 0x177))
+            hkSingleton_hkError_s_instance, 3, 0x79F9D888, text, str_PP4OtherDevRelClientsBethesdaTESV20102, 0x177))
         __debugbreak();
     hkOstream_dtor_aeed0(&stream);
 }

@@ -2,6 +2,7 @@
 // sub_1410e78e0: calls sub_1410e7460 and appends 0xFFFFFFFF entries to array at +0xC0
 #include "types/Struct_1410e7460.h"
 #include <stdint.h>
+#include "global_names.h"
 
 namespace {
 // Struct_1410e78e0_a0: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -28,7 +29,7 @@ struct ArrData {
 };
 }  // namespace
 
-extern "C" void* off_1420BCE08;
+extern "C" void* DAT_1420bce08;
 extern "C" bool sub_1410e7460(float* a1, Struct_1410e7460* a2, void* a3);
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
 
@@ -45,7 +46,7 @@ extern "C" bool sub_1410e78e0(Struct_1410e78e0_a1* a1, Struct_1410e7460* a2, Opa
             int newCap = cap * 2;
             if (newSize < newCap)
                 newSize = newCap;
-            hkArrayUtil_reserve((void***)&off_1420BCE08, arr, newSize, 4);
+            hkArrayUtil_reserve((void***)&hkContainerHeapAllocator_s_alloc, arr, newSize, 4);
         }
         arr->size += addCount;
         for (int i = oldSize; i < arr->size; ++i) {

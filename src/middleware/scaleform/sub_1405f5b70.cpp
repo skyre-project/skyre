@@ -32,7 +32,7 @@ extern "C" unsigned long long sub_1405f5b70(Struct_1405f5b70_a1* self /* src: GU
     if (p[0x11f]) {
         long long idx = g_pBSPlatform_BSBethesdaPlatform + a3->unk08;
         void* v[9];
-        v[0] = DAT_141900110;
+        v[0] = std_Func_impl_no_alloc_void_cdecl_BSPlatform_BNetResult_unsigned_int64_BSTArray_BSPlatform_BSUserContentCollec;
         v[1] = (void*)BNETRequester_OnRequestDone_WithSharedData;
         v[7] = v;
         long long r = (*(long long (**)(long long, void**))a3)(idx, v);

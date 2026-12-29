@@ -15,7 +15,7 @@ extern "C" void* sub_140c1eed0(hkpBroadPhase* p) {
     hkp3AxisSweep* const self_ = (hkp3AxisSweep*)p;
     hkpBroadPhase* self = p;
     void* cs = self_->criticalSection;
-    *(void**)self = DAT_141a10078;
+    *(void**)self = hkpBroadPhase_vftable;
     if (cs) {
         DeleteCriticalSection((LPCRITICAL_SECTION)cs);
         hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);

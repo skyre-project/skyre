@@ -3,6 +3,7 @@
 // sub_1409554d0: cloned from sub_140904150 (same instruction shape; address references re-pointed by shapeclone.py)
 // sub_1409554d0: construct record at a1 from (a2 handle ptr, a3 source), call helpers, returns a1.
 #include "types/Struct_1405759c0.h"
+#include "global_names.h"
 
 namespace {
 // Struct_1409554d0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -64,6 +65,6 @@ extern "C" char* sub_1409554d0(Struct_1409554d0_a1* object /* src: GUESS (low) *
     loc.c = 0;
     GFxValue_assign(&object->unk08, a3);
     bool flag = (a3->unk08 & 0x8F) == 8;
-    GFxValue_ObjectInterface_GetMember((void**)a3->unk00, (VObj*)a3->unk10, DAT_14196f628, (char*)&object->unk20, flag);
+    GFxValue_ObjectInterface_GetMember((void**)a3->unk00, (VObj*)a3->unk10, str_entryList, (char*)&object->unk20, flag);
     return (char*)object;
 }

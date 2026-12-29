@@ -14,7 +14,7 @@ extern "C" char DAT_1419e6bb8[];
 
 extern "C" hkpMoppBvTreeShape* sub_140b41320(hkpMoppBvTreeShape* self, char* shape, hkpMoppCode* a3) {
     hkMoppBvTreeShapeBase_ctor(self, 0xa, a3);
-    *(void**)self = DAT_1419e9dc0;
+    *(void**)self = hkpMoppBvTreeShape_vftable;
     *(void**)&self->child = hkpSingleShapeContainer_vftable;
     *(char**)&self->child.childShape = shape;
     hkReferencedObject_AddReference(shape);

@@ -3,13 +3,14 @@
 // then queues its dtor via atexit.  try/catch(...){throw;} reproduces the retail -2 EH frame + NOP.
 // VA 0x14001c510, 58 bytes.
 #include "static_init_scope_crt.h"
+#include "global_names.h"
 extern "C" void IFormFactory_RegisterFormFactory(unsigned char tag, void* obj);  // 1401e2de0: factory base ctor
 extern "C" void RegisterBGSImpactDataSetFactory();  // 141749d50
 extern "C" const char DAT_1418315f0[];
 extern "C" void* DAT_14207e250;
 
 extern "C" void sub_14001c510() {
-  try { IFormFactory_RegisterFormFactory(0x65, &DAT_14207e250); } catch (...) { throw; }
-  DAT_14207e250 = (void*)DAT_1418315f0;
+  try { IFormFactory_RegisterFormFactory(0x65, &g_ConcreteFormFactory_BGSImpactDataSet_101); } catch (...) { throw; }
+  g_ConcreteFormFactory_BGSImpactDataSet_101 = (void*)ConcreteObjectFormFactory_BGSImpactDataSet_101_45_6_vftable;
   crt_atexit(RegisterBGSImpactDataSetFactory);
 }

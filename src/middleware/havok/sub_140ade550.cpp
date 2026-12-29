@@ -14,11 +14,11 @@ extern "C" void** sub_140ade550(hkbEventsFromRangeModifier* a1) {
         *(void**)a1 = hkbNode_vftable;
         hkStringPtr_ctor_a77c0((char*)&a1->name);
         a1->id = 0xFFFF;
-        *(void**)a1 = DAT_1419e01d0;
+        *(void**)a1 = hkbEventsFromRangeModifier_vftable;
         a1->wasActiveInPreviousFrame.data = 0;
         a1->wasActiveInPreviousFrame.size = 0;
         a1->wasActiveInPreviousFrame.capacityAndFlags = 0x80000000u;
-        return (void**)DAT_1419e01d0;
+        return (void**)hkbEventsFromRangeModifier_vftable;
     }
     return 0;
 }

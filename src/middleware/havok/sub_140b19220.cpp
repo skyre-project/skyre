@@ -15,7 +15,7 @@ extern "C" void* sub_140b19220(hkbTransformVectorModifier* self, hkbTransformVec
     hkbNode_ctor((void**)self, (char*)that);
     *(void**)self = hkbModifier_vftable;
     self->enable = (char)that->enable;
-    *(void**)self = DAT_1419e2050;
+    *(void**)self = hkbTransformVectorModifier_vftable;
     hkString_memCpy((char*)&self->rotation, (char*)&that->rotation, (char*)(size_t)0x44);
     (*(__m128i*)&self->vectorOut.x) = _mm_setzero_si128();
     return self;

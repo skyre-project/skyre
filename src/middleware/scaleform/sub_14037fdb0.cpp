@@ -61,7 +61,7 @@ extern "C" bool sub_14037fdb0(SCRIPT_PARAMETER* a1, SCRIPT_FUNCTION__ScriptData*
     FormattedPath manifestPath;
     char* dir = g_pszMods;
     BSWin32GameDataSystemUtility* base = (BSWin32GameDataSystemUtility*)BSGameDataSystemUtility_QInstance();
-    BSString_Format_c9390((char*)&manifestPath, DAT_141843298, (char*)&base->modsStagingDirectory, dir, nameBuf);
+    BSString_Format_c9390((char*)&manifestPath, str_manifest, (char*)&base->modsStagingDirectory, dir, nameBuf);
 
     char* defStr = &str_Empty_19;
     char* openPath = manifestPath.ptr ? manifestPath.ptr : defStr;
@@ -77,7 +77,7 @@ extern "C" bool sub_14037fdb0(SCRIPT_PARAMETER* a1, SCRIPT_FUNCTION__ScriptData*
         ModManager_DeleteModFiles(defStr);
     } else {
         FormattedPath espPath;
-        BSString_Format_c9390((char*)&espPath, DAT_1418432bc, nameBuf);
+        BSString_Format_c9390((char*)&espPath, str_esp, nameBuf);
         if (espPath.ptr)
             defStr = espPath.ptr;
         DeleteMod(defStr);

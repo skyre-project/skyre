@@ -7,7 +7,7 @@ extern "C" InterfaceStrings* DAT_1421a05c8;
 extern "C" void BSFixedString_ctor_b0f90(void* str, const char* s);
 extern "C" const char DAT_1418aa388[];
 extern "C" const char DAT_14196f450[];
-extern "C" const char DAT_14196f4b0[];
+extern "C" const char str_14196f4b0[];
 extern "C" const char DAT_141970d20[];
 extern "C" const char DAT_141971ad8[];
 extern "C" const char DAT_141975218[];
@@ -165,7 +165,7 @@ InterfaceStrings* InterfaceStrings::Construct_141177a90() {
     BSFixedString_ctor_b0f90(&this->dmfoStr, str_DMFOStr);
     BSFixedString_ctor_b0f90(&this->showJournal, str_ShowJournal_copy2);
     BSFixedString_ctor_b0f90(&this->journalSettingsSaved, str_JournalSetttingsSaved);
-    BSFixedString_ctor_b0f90(&this->closeMenu, DAT_14196f4b0);
+    BSFixedString_ctor_b0f90(&this->closeMenu, str_CloseMenu);
     BSFixedString_ctor_b0f90(&this->closingAllMenus, str_ClosingAllMenus);
     BSFixedString_ctor_b0f90(&this->refreshMenu, str_RefreshMenu);
     BSFixedString_ctor_b0f90(&this->cancelLoading, str_CancelLoading);

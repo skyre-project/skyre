@@ -26,5 +26,5 @@ extern "C" void sub_14008ed50(void)
     if (idx != 0xffffffff) BGSStoryEventMember_ctor((char*)((Struct_14008ed50_DAT_1432041e8_el*)DAT_1432041e8)[(unsigned long long)idx].unk00, 0, "Actor", str_R1);
     { AllocFunctor f(&DAT_1432041e8); idx = BSTArrayBase_AddUninitialized(DAT_1432041f8, &f, DAT_1432041f0, 0x18); }
     if (idx != 0xffffffff) BGSStoryEventMember_ctor((char*)((Struct_14008ed50_DAT_1432041e8_el*)DAT_1432041e8)[(unsigned long long)idx].unk00, 1, "Voice Power", str_F1);
-    BGSNewVoicePowerEvent_uiIndex = BGSStoryEventManager_RegisterEvent(BGSStoryEventManager_func(), "New Voice Power", DAT_1418e6528, &DAT_1432041e8, 0);
+    BGSNewVoicePowerEvent_uiIndex = BGSStoryEventManager_RegisterEvent(BGSStoryEventManager_func(), "New Voice Power", str_NVPE, &DAT_1432041e8, 0);
 }

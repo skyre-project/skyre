@@ -29,7 +29,7 @@ extern "C" long long sub_140c016d0(char* a1, Opaque_140c016d0_a2* a2) {
         v |= 4;
         hkMapBase_insert_a6a60(a2, hkContainerHeapAllocator_s_alloc, (unsigned long long)a1, v);
         char* p = (char*)hkClass_getName(a1);
-        int rr = hkString_strCmp(p, DAT_1419e4460);
+        int rr = hkString_strCmp(p, str_hkpConstraintInstance);
         result = rr;
         if (rr == 0) {
             char* v6 = hkClass_getDeclaredMember(a1, (char*)(long long)(rr + 2));

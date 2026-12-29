@@ -13,6 +13,6 @@ extern "C" hkbEventDrivenModifierInternalState* sub_140b09d00(void) {
     hkMemoryAllocator* heap = tls->heap;
     hkbEventDrivenModifierInternalState* result = (hkbEventDrivenModifierInternalState*)(char*)heap->blockAlloc(0x18);
     *(unsigned int*)&result->memSizeAndFlags = 0x1ffff;
-    *(char**)result = DAT_1419e0140;
+    *(char**)result = hkbEventDrivenModifierInternalState_vftable;
     return result;
 }

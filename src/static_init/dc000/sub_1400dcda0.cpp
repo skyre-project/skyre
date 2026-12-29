@@ -16,8 +16,8 @@ extern "C" long long DAT_143266c18;
 
 extern "C" void* sub_1400dcda0() {
     Opaque_1400dcda0_r* r = (Opaque_1400dcda0_r*)(BSEventOnFalseToTrueModifier_getVtable());
-    BSEventOnFalseToTrueModifierTypeInfo = (void*)DAT_141a012d0;
-    DAT_143266bf8 = (void*)DAT_141a01588;
+    BSEventOnFalseToTrueModifierTypeInfo = (void*)str_BSEventOnFalseToTrueModifier;
+    DAT_143266bf8 = (void*)str_BSEventOnFalseToTrueModifier_2;
     DAT_143266c00 = (void*)sub_140bafeb0;
     DAT_143266c08 = (void*)sub_140bafec0;
     DAT_143266c18 = 0xA0;

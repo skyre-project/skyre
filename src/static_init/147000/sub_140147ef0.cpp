@@ -19,9 +19,9 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 // SettingCollectionMap<Setting> ctor with optional sized free (flag bit 0)
 extern "C" void** sub_140147ef0(Struct_140147ef0_a1* a1, char a2) {
   try {
-    ((void**)a1)[0] = (void*)DAT_1417e06b8;
+    ((void**)a1)[0] = (void*)SettingCollectionMap_Setting_vftable;
     BSTHashMap_Clear_49b10((char*)&a1->unk118);
-    *(void**)&a1->unk118 = (void*)DAT_1417e0638;
+    *(void**)&a1->unk118 = (void*)BSTCaseInsensitiveStringMap_Setting_ptr64_vftable;
     NiTStringTemplateMap_dtor_49460((char*)&a1->unk118);
     ((void**)a1)[0] = (void*)SettingCollection_Setting_vftable;
     if ((a2 & 1) != 0)

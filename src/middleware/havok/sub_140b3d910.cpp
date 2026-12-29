@@ -10,16 +10,16 @@
 extern "C" char DAT_141826e68[], DAT_1419e9cd8[], DAT_1419e9d48[], DAT_1419e9dc0[], DAT_1419e6bb8[];
 
 extern "C" hkpMoppBvTreeShape* sub_140b3d910(hkpMoppBvTreeShape* self, int f) {
-    *(char**)self = DAT_141826e68;
+    *(char**)self = hkpShape_vftable;
     if (f) self->type = 0;
-    *(char**)self = DAT_1419e9cd8;
+    *(char**)self = hkpBvTreeShape_vftable;
     if (f) {
         self->type = 8;
         ((char*)self)[0x20] = 2;
     }
-    *(char**)self = DAT_1419e9d48;
+    *(char**)self = hkMoppBvTreeShapeBase_vftable;
     if (f) ((char*)self)[0x20] = 0;
-    *(char**)self = DAT_1419e9dc0;
+    *(char**)self = hkpMoppBvTreeShape_vftable;
     *(char**)&self->child = hkpSingleShapeContainer_vftable;
     if (f == 1) {
         self->type = 0xa;

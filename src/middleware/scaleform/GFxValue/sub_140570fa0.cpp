@@ -3,6 +3,7 @@
 // sub_140570fa0: resolves imageIndex through a ref-counted lookup and conditionally calls sub_140cf6890.
 #include <intrin.h>
 #include <windows.h>
+#include "global_names.h"
 
 namespace {
 // Struct_140570fa0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -63,7 +64,7 @@ extern "C" __int64 sub_140570fa0(Struct_140570fa0_a1* menu /* src: GUESS (medium
     f.v12 = 0;
     f.v13 = 3;
     f.v14 = imageIndex;
-    GFxValue_ObjectInterface_SetMember((void**)movieObject->unk00, movieObject->unk10, DAT_1418eeec8, &f.v12,
+    GFxValue_ObjectInterface_SetMember((void**)movieObject->unk00, movieObject->unk10, str_imageIndex, &f.v12,
                                        ((unsigned char)(movieObject->unk08) & 0x8f) == 8);
     __int64 result = f.v13 >> 6;
     if (f.v13 & 0x40) {

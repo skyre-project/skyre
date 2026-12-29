@@ -1,6 +1,7 @@
 // name: bnet::Callback::MoveToHeap_1412ce600  // src: EXE (RTTI: vtable slot 4 of bnet::Callback<bnet::UniquePtr<>,bnet::HttpResponseInfo>)
 // sub_1412ce600: clone bnet CallbackImpl (ListCategoriesResponse) into new heap object, return {obj, invoker}
 #include <stddef.h>
+#include "global_names.h"
 
 namespace {
 // Struct_1412ce600_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -45,7 +46,7 @@ struct Held {
 
 extern "C" void** sub_1412ce600(Struct_1412ce600_src* src, void** out) {
     Struct_1412ce600_obj* obj = (Struct_1412ce600_obj*)imp_alloc_143356368(0x4d0);
-    obj->unk00 = DAT_141ae0ce8;
+    obj->unk00 = bnet_detail_CallbackImpl_1_bnet_UniquePtr_bnet_Mods_ListCategoriesResponse_bnet_HttpResponseInfo_vftable;
     void** dst = (void**)&obj->unk08;
     dst[0] = 0;
     dst[1] = 0;
@@ -70,7 +71,7 @@ extern "C" void** sub_1412ce600(Struct_1412ce600_src* src, void** out) {
     }
     bnet_CallbackParams_ctor_cd910(&obj->unk78, &src->unk78);
     ((char*)obj)[0x4c8] = ((char*)src)[0x4c8];
-    obj->unk00 = DAT_141ae0d08;
+    obj->unk00 = bnet_Callback_bnet_UniquePtr_bnet_Mods_ListCategoriesResponse_bnet_HttpResponseInfo_vftable;
     out[0] = obj;
     out[1] = (void*)bnet_DeleteObject_cd390;
     return out;

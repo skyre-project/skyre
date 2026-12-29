@@ -62,7 +62,7 @@ extern "C" void sub_140b6c290(hkpWorld* self) {
             Struct_140b6c290_tls* tls = (Struct_140b6c290_tls*)TlsGetValue(hkMonitorStream_m_instance);
             Struct_140b6c290_cur* cur = (Struct_140b6c290_cur*)tls->unk08;
             if ((uint64_t)cur < tls->unk18) {
-                cur->unk00 = DAT_1419f57d8;
+                cur->unk00 = str_TtworldDelCb;
                 cur->unk08 = __rdtsc();
                 tls->unk08 = (uint64_t)&cur->unk10;
             }

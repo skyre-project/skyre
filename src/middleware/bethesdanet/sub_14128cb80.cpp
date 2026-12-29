@@ -5,6 +5,7 @@
 #include "bnet_b_fixed_string.h"
 #include "bnet_library_options.h"
 #include "bs_bnet_operation.h"
+#include "global_names.h"
 
 namespace {
 
@@ -65,7 +66,7 @@ struct IgnoreAnswer : bnet::TextCallback<500> {
         bnet::ClearParams(&params);
         params.userData = nullptr;
         hasAnswer = false;
-        vtbl = DAT_141addbf8;
+        vtbl = bnet_Callback_bnet_Telemetry_EventResponse_bnet_HttpResponseInfo_vftable;
     }
     __forceinline ~IgnoreAnswer() {
         ((bnet::Vector<char>*)&params.answer)->FreeBlock();

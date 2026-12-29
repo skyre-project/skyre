@@ -98,7 +98,7 @@ extern "C" unsigned char sub_140a82200(char* parser /* src: GUESS (high) (the re
     if (length < 0) {
         alignas(16) Struct_140a82200_string message;
         InitString(&message);
-        std_string_assign_0d1b0(&message, DAT_1419b5c88, 0x1C);
+        std_string_assign_0d1b0(&message, str_UnableToParseTokenLength, 0x1C);
         unsigned char result = Json_Reader_addError(parser, &message, token, 0);
         FreeString(&message);
         return result;
@@ -130,9 +130,9 @@ extern "C" unsigned char sub_140a82200(char* parser /* src: GUESS (high) (the re
         alignas(16) Struct_140a82200_string message;
         Struct_140a82200_string* text = (Struct_140a82200_string*)std_plus(&message, DAT_1419b5cbc, &tokenText);
         if (text->cap - text->size < 0x12) {
-            text = (Struct_140a82200_string*)std_string_Reallocate_grow_by_append(text, 0x12, 0, DAT_1419b5ca8, 0x12);
+            text = (Struct_140a82200_string*)std_string_Reallocate_grow_by_append(text, 0x12, 0, str_isNotANumber, 0x12);
         } else {
-            AppendInPlace(text, DAT_1419b5ca8, 0x12);
+            AppendInPlace(text, str_isNotANumber, 0x12);
         }
 
         // Hand the finished message over and leave the source string empty.

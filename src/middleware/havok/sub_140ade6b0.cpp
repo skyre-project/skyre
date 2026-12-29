@@ -14,8 +14,8 @@ extern "C" void** sub_140ade6b0(hkbFootIkControlsModifier* a1) {
         *(void**)a1 = hkbNode_vftable;
         hkStringPtr_ctor_a77c0((char*)&a1->name);
         a1->id = 0xFFFF;
-        *(void**)a1 = DAT_1419e03e8;
-        return (void**)DAT_1419e03e8;
+        *(void**)a1 = hkbFootIkControlsModifier_vftable;
+        return (void**)hkbFootIkControlsModifier_vftable;
     }
     return 0;
 }

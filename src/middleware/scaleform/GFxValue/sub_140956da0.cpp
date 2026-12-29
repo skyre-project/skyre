@@ -6,6 +6,7 @@
 #include <string.h>
 #include <stdint.h>
 #include <stddef.h>
+#include "global_names.h"
 
 namespace {
 // Struct_140956da0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -23,7 +24,7 @@ struct VObj;
 
 extern "C" bool GFxValue_ObjectInterface_GetMember(void** ctx, VObj* obj, void* x, char* var, bool flag);  // 140cf5a40
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, char* t, int* p);  // 140cf6890
-extern "C" char DAT_1418eecd4[];
+extern "C" char str_1418eecd4[];
 
 namespace {
 struct Local {
@@ -49,7 +50,7 @@ extern "C" void* sub_140956da0(Struct_140956da0_a1* self /* src: GUESS (medium) 
     Cleanup c{&L};
     GFxValue_ObjectInterface_GetMember((void**)self->unk20,
                                        (VObj*)self->unk30,
-                                       DAT_1418eecd4,
+                                       str_text,
                                        (char*)&L.v3,
                                        (self->unk28 & 0x8f) == 8);
     if ((L.v4 & 0x8f) == 4) {

@@ -1,6 +1,7 @@
 // name: hkpConvexListShape::hkpConvexListShape  // src: HAVOK_SDK (similar code, object vote 0.796, 1 matched callees agree; the same declaration in the 2010.2.0-r1 x86 libraries; declared hkpConvexListShape::hkpConvexListShape(hkpConvexShape const * const *,int))
 // sub_140b450e0: hkpConvexListShape constructor (sets vtables, fields, calls base ctor and init helper, returns this)
 #include "types/hkpConvexListShape.h"
+#include "global_names.h"
 
 namespace {
 // Struct_140b450e0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -19,10 +20,10 @@ extern "C" void hkpConvexListShape_setUseCachedAabb(void* self, bool flag);  // 
 extern "C" void* sub_140b450e0(hkpConvexListShape* self, char** shapeArray, int numShapes) {
     hkpConvexListShape* p = self;
     *(unsigned int*)&p->memSizeAndFlags = 0x1ffff;
-    (*(void**)p) = DAT_1419ea250;
+    (*(void**)p) = hkpConvexListShape_vftable;
     *(void**)&p->userData = 0;
     *(unsigned int*)&p->radius = 0;
-    ((Struct_140b450e0_p*)p)->unk28 = DAT_1419ea2e8;
+    ((Struct_140b450e0_p*)p)->unk28 = hkpConvexListShape_vftable_28;
     p->type = 0x17;
     p->childShapes.data = 0;
     p->childShapes.size = 0;

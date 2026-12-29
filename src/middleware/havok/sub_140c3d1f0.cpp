@@ -22,7 +22,7 @@ extern "C" char DAT_1420bce08[];
 extern "C" void hkNativePackfileUtils_unload(void*, int);  // 140c3cda0
 
 extern "C" void** sub_140c3d1f0(Struct_140c3d1f0_a1* self) {
-    self->unk00 = DAT_141a12088;
+    self->unk00 = hkNativeResource_vftable;
     if (self->unk20) {
         hkNativePackfileUtils_unload(self->unk10, self->unk18);
         self->unk20 = 0;

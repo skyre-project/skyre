@@ -19,7 +19,7 @@ extern "C" void TESLeveledList_RemoveAllScriptAddedLeveledObjects(void* p);  // 
 extern "C" unsigned int DAT_14369a278;
 extern "C" void* DAT_1431dfb70;
 extern "C" char DAT_14183f1d8[];
-extern "C" char DAT_14183f1b8[];
+extern "C" char str_14183f1b8[];
 
 extern "C" char sub_14036c460(SCRIPT_PARAMETER* apParameters /* name src: FO4_PDB */, SCRIPT_FUNCTION__ScriptData* apCompiledParams /* name src: FO4_PDB */, TESObjectREFR* extra1 /* src: GUESS (low) */, TESObjectREFR* apContainer /* name src: FO4_PDB */, Script* apScript /* name src: FO4_PDB */, ScriptLocals* apScriptLocals /* name src: FO4_PDB */, double* afReturnValue /* name src: FO4_PDB */, int* auiOffset /* name src: FO4_PDB */) {
     TESForm* /* src: FO4_PDB */ plevlistform /* name src: FO4_PDB */ = 0;  // name was: found (GUESS medium)
@@ -38,7 +38,7 @@ extern "C" char sub_14036c460(SCRIPT_PARAMETER* apParameters /* name src: FO4_PD
             } else if (((char*)((char**)__readgsqword(0x58))[g_tls_index])[0x600]) {
                 ConsoleLog* logSink = (ConsoleLog*)g_pConsoleLog;  // src: GUESS (medium)
                 const char* descr = plevlistform->GetFormEditorID();  // src: GUESS (medium)
-                logSink->PrintLine(DAT_14183f1b8, descr);
+                logSink->PrintLine(str_FormSIsNotALeveledList, descr);
             }
         }
         return 1;

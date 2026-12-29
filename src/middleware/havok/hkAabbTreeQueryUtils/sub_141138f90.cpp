@@ -20,14 +20,14 @@ extern "C" void operator_delete_sized();  // 1415a743c
 // hkAabbTreeQueryUtils AllHitsCollector dtor: frees array, resets vptr, optional sized delete
 extern "C" void* sub_141138f90(Struct_141138f90_p* self, char flags) {
     Struct_141138f90_p* p = self;
-    p->unk00 = DAT_141a98d10;
+    p->unk00 = hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb16_unsigned_short_AllHitsCollector_vftable;
     int unk14 = p->unk14;
     p->unk10 = 0;
     if (unk14 >= 0)
         ((void (*)(hkMemoryAllocator*, void*, unsigned))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, p->unk08, 8 * (unk14 & 0x3fffffff));
     p->unk08 = 0;
     p->unk14 = 0x80000000;
-    p->unk00 = DAT_141a98640;
+    p->unk00 = hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb16_unsigned_short_Collector_vftable;
     if ((flags & 1) != 0)
         ((void (*)(void*, unsigned))operator_delete_sized)(p, 0x418);
     return self;

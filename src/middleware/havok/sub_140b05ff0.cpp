@@ -16,7 +16,7 @@ extern "C" char* sub_140b05ff0(hkbCharacterControllerModifier* a1, hkbCharacterC
     hkbNode_ctor((void**)a1, (char*)mod);
     (*(char**)a1) = hkbModifier_vftable;
     ((char*)a1)[0x48] = mod->enable;
-    (*(char**)a1) = DAT_1419deec8;
+    (*(char**)a1) = hkbCharacterControllerModifier_vftable;
     (*(__m128*)(unsigned char*)&a1->controlData) = *(__m128*)kVec4_Zero_copy2;
     *(int*)&a1->controlData.verticalGain = 0x3F800000;
     *(long long*)&a1->controlData.horizontalCatchUpGain = 0x3F800000LL;

@@ -14,6 +14,6 @@ extern "C" long long hkClass_ctor(void*, const char*, void*, unsigned int, unsig
                                    unsigned int, int);
 
 extern "C" long long sub_1400dd010(void) {
-    return hkClass_ctor((void*)DAT_1432672e0, (const char*)str_141a00de8, (void*)hkbModifierClass, 0x80,
+    return hkClass_ctor((void*)DAT_1432672e0, (const char*)str_BSIStateManagerModifier_2, (void*)hkbModifierClass, 0x80,
                          0ULL, 0, 0ULL, 0, (void*)DAT_1419feac0, 3, (void*)DAT_1419fce50, 0ULL, 0, 1);
 }

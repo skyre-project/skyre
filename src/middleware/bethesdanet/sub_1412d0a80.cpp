@@ -20,7 +20,7 @@ extern "C" void** sub_1412d0a80(void** a1, void* unusedArg /* src: GUESS (low) *
     if (room >= 0x10) {
         a1[0] = out;
         a1[1] = reinterpret_cast<void*>(DestroyObject_d3aa0);
-        *out = DAT_141ae1890;
+        *out = bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_bnet_std_void_t_bn_24;
         return a1;
     }
     if (!bnet_Logger_IsMuted(g_BSPlatform_BNet_FillContentInfo_index, 0)) {
@@ -31,7 +31,7 @@ extern "C" void** sub_1412d0a80(void** a1, void* unusedArg /* src: GUESS (low) *
     }
     copy = g_bnet_ModDetails_dtor_pItem(0x10);
     a1[0] = copy;
-    *(void**)copy = DAT_141ae1890;
+    *(void**)copy = bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_bnet_std_void_t_bn_24;
     a1[1] = reinterpret_cast<void*>(bnet_DeleteObject_d0700);
     return a1;
 }

@@ -24,7 +24,7 @@ extern "C" hkbComputeRotationFromAxisAngleModifier* sub_140b06ba0(hkbComputeRota
     a->id = 0xFFFF;
     a->cloneState = 0;
     a->enable = 1;
-    *(void**)a = DAT_1419df3c8;
+    *(void**)a = hkbComputeRotationFromAxisAngleModifier_vftable;
     (*(__m128*)&a->rotationOut.x) = *(__m128*)kVec4_0_0_0_1_copy3;
     (*(__m128*)&a->axis.x) = *(__m128*)kVec4_1_0_0_0;
     *(unsigned int*)&a->angleDegrees = 0;

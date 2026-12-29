@@ -72,7 +72,7 @@ extern "C" void** sub_14133ad80(Struct_14133ad80_src* src, void** out) {
     }
     bnet_CallbackParams_ctor_34ba0(&obj->unk78, &src->unk78);
     ((char*)obj)[0x4c8] = ((char*)src)[0x4c8];
-    obj->unk00 = DAT_141aef698;
+    obj->unk00 = bnet_Callback_bnet_UniquePtr_bnet_Mods_ListBundlesResponse_bnet_HttpResponseInfo_vftable;
     out[0] = obj;
     out[1] = (void*)bnet_DeleteObject_31db0;
     return out;

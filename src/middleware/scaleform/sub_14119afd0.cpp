@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14119afd0: object state machine dispatch (validate/flush/tail-call to sub_1411ae490)
 #include <windows.h>
+#include "global_names.h"
 
 namespace {
 // Struct_14119afd0_b: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -31,7 +32,7 @@ struct Struct_14119afd0_b {
 };
 static_assert(sizeof(Struct_14119afd0_b) == 0x418, "Struct_14119afd0_b layout");
 }
-extern "C" char DAT_141ab8968[];
+extern "C" char str_141ab8968[];
 extern "C" void png_error(char* obj, const char* s);  // 1411a14b0
 extern "C" void png_write_start_row(char* obj);  // 1411af780
 extern "C" void png_write_finish_row(char* obj);  // 1411ae490
@@ -50,7 +51,7 @@ extern "C" void sub_14119afd0(Struct_14119afd0_b* b, void* a2) {
         return;
     if ((int)b->unk1F0 == 0 && b->unk254 == 0) {
         if (!(b->unk14C & 0x400))
-            png_error((char*)b, DAT_141ab8968);
+            png_error((char*)b, str_pngWriteInfoWasNeverCalledBeforePngWrite);
         png_write_start_row((char*)b);
     }
     if (((char*)b)[0x253] && (*(char*)&b->unk154 & 2)) {

@@ -2,13 +2,14 @@
 // sub_140c3aac0 -- Havok class finish-loading constructor: vptr 0x141826e68 (type 0 with f) -> 0x141a11f18, type 0x13,
 // becoming 6 with the finish flag. Returns this.
 #include "types/hkpConvexVerticesShape.h"
+#include "global_names.h"
 extern "C" char DAT_141826e68[], DAT_141a11f18[];
 
 extern "C" hkpConvexVerticesShape* sub_140c3aac0(hkpConvexVerticesShape* self, int f) {
-    *(char**)self = DAT_141826e68;
+    *(char**)self = hkpShape_vftable;
     if (f) self->type = 0;
     self->type = 0x13;
-    *(char**)self = DAT_141a11f18;
+    *(char**)self = hkpConvexVerticesShape_vftable;
     if (f) self->type = 6;
     return self;
 }

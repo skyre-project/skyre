@@ -35,7 +35,7 @@ extern "C" void* bnet_DeleteObject_7f100(void* p);  // 14127f100
 
 extern "C" void** sub_1412836a0(void** a1, void** out /* src: GUESS (medium) */) {
     Struct_1412836a0_v4* newCallback = (Struct_1412836a0_v4*)g_bnet_ModDetails_dtor_pItem(0x4d0);
-    newCallback->unk00 = DAT_141ad1698;
+    newCallback->unk00 = bnet_detail_CallbackImpl_1_bnet_UniquePtr_bnet_TitleStorage_DownloadData_bnet_HttpResponseInfo_vftable;
     void* callable = a1[1];
     void* b1[2];
     void* b2[2];
@@ -74,7 +74,7 @@ extern "C" void** sub_1412836a0(void** a1, void** out /* src: GUESS (medium) */)
     newCallback->unk4C8 = 0;
     *(void**)&newCallback->unk78 = a1[0xF];
     *(void**)&newCallback->unk4C0 = a1[0x98];
-    newCallback->unk00 = DAT_141ad16b8;
+    newCallback->unk00 = bnet_Callback_bnet_UniquePtr_bnet_TitleStorage_DownloadData_bnet_HttpResponseInfo_vftable;
     *out = newCallback;
     out[1] = (void*)bnet_DeleteObject_7f100;
     return out;

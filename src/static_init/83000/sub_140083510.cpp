@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: `dynamic initializer for 'kProcedureForceGreetParamTypes''  // src: LE_MAP (??__EkProcedureForceGreetParamTypes@@YAXXZ, matched by unique string "TargetTriggerLocation")
 // sub_140083510: compiler-generated static-initializer (package-data definition table), VA 0x140083510, 195 bytes.
 // Fills definition-table slots; the type-check singletons are thread-safe function-local statics of
@@ -34,9 +35,9 @@ extern "C" void sub_140083510()
 {
     DAT_1420b1678 = GetTypeCheck<BGSPackageDataTopic, BGSPackageDataTopic>();
     DAT_1420b1680 = true;
-    DAT_1420b1688 = (void*)str_1418cc658;
+    DAT_1420b1688 = (void*)str_NpcWaitLocation;
     DAT_1420b1690 = sub_1404732d0();
-    DAT_1420b16a0 = (void*)str_1418cc668;
+    DAT_1420b16a0 = (void*)str_TargetTriggerLocation;
     DAT_1420b1698 = true;
     DAT_1420b16a8 = sub_1404732d0();
     DAT_1420b16b0 = true;

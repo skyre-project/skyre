@@ -2,6 +2,7 @@
 // sub_141487cb0: builds the /fulfillment/update_first_party_entitlements request (token auth, JSON Accept header) on self, copies a4 pair into self+0x23028, appends token from a3, returns self.
 #include "types/Struct_14134dc00.h"
 #include <windows.h>
+#include "global_names.h"
 
 namespace {
 // Struct_141487cb0_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -20,10 +21,10 @@ struct Q;
 
 extern "C" char DAT_141af2038[];
 extern "C" char DAT_141b214f8[];
-extern "C" char DAT_141af2398[];
+extern "C" char str_141af2398[];
 extern "C" char DAT_141afaa60[];
-extern "C" char DAT_141b0d650[];
-extern "C" char DAT_141af2028[];
+extern "C" char str_141b0d650[];
+extern "C" char str_141af2028[];
 
 extern "C" void JsonWriter_ctor_ffec0(void* self);  // 1412ffec0
 extern "C" void JsonWriter_WriteTextMember(void* self, void* a, void* b);  // 14128ab20

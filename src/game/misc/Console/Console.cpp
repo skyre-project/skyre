@@ -154,7 +154,7 @@ struct ConsoleLog;
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" float ConsoleLog_PrintLine(ConsoleLog* self, void* b, ...);  // 14090f1b0
 extern "C" char DAT_141970a80[];
-extern "C" char str_141970d20[];
+extern "C" char DAT_141970d20[];
 extern "C" char str_141970d28[];
 extern "C" BSScaleformManager* DAT_14369b060;
 extern "C" void* DAT_1431dfb70;
@@ -645,7 +645,7 @@ Console* Console::Construct() {
     (*(unsigned short*)&self->minimized) = 0x100;
     ((char*)self)[0x4E] = 0;
     TagScope tag;  // src: GUESS (medium) TLS-tagged scope for registration
-    BSScaleformManager_pInstance->LoadMovie((IMenu*)self, (void**)&self->uiMovie, str_141970d20, 0, 0.0f);
+    BSScaleformManager_pInstance->LoadMovie((IMenu*)self, (void**)&self->uiMovie, str_Console, 0, 0.0f);
     ((char*)self)[0x18] = 0xC;
     this->menuFlags = 0x807;
     this->inputContext = 2;

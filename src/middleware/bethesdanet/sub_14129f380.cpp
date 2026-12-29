@@ -218,7 +218,7 @@ extern "C" Handle* sub_14129f380(Struct_14129f380_service* self /* src: GUESS (h
             request->unk80 = 0;
         }
         BSPlatform_BSAsyncRequestMap_Add(requestId, request);
-        BSPlatform_BSAsyncRequestMap_SetRequestName(requestId, DAT_141ad6210);
+        BSPlatform_BSAsyncRequestMap_SetRequestName(requestId, str_bnetModsPurchase);
     }
     sub_141274f40(result, requestId);
     std_shared_ptr_dtor_84e80(pending.unk10);

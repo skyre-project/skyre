@@ -80,7 +80,7 @@ static_assert(sizeof(Struct_140c81610_tv) == 0x20, "Struct_140c81610_tv layout")
 }
 
 extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long);
-extern "C" unsigned long dword_14325a8e0;
+extern "C" unsigned long DAT_14325a8e0;
 extern "C" char DAT_141a1a358[];
 extern "C" char DAT_1419c09c0[];
 extern "C" char DAT_141b5be28[];
@@ -88,10 +88,10 @@ extern "C" char DAT_14325a850[];
 
 extern "C" void* sub_140c81610(void* self, void** bodyA, void** bodyB, hkpCollisionInput* input, void** pointDetails) {
     (void)self;
-    Struct_140c81610_tv* tv = (Struct_140c81610_tv*)TlsGetValue(dword_14325a8e0);
+    Struct_140c81610_tv* tv = (Struct_140c81610_tv*)TlsGetValue(hkMonitorStream_m_instance);
     if (tv->unk08 < tv->unk18) {
         Struct_140c81610_c* c = (Struct_140c81610_c*)tv->unk08;
-        *(char**)c = DAT_141a1a358;
+        *(char**)c = str_TtSphereSphere;
         c->unk08 = __rdtsc();
         tv->unk08 = (unsigned long long)((Struct_140c81610_c_2*)c)->unk10;
     }
@@ -128,7 +128,7 @@ extern "C" void* sub_140c81610(void* self, void** bodyA, void** bodyB, hkpCollis
         char* obj = (char*)*pointDetails;
         (*(void (**)(void*, void*))(obj + 8))(pointDetails, out);
     }
-    unsigned long long result = (unsigned long long)TlsGetValue(dword_14325a8e0);
+    unsigned long long result = (unsigned long long)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140c81610_rv* rv = (Struct_140c81610_rv*)result;
     if (rv->unk08 < rv->unk18) {
         Struct_140c81610_c* c = (Struct_140c81610_c*)rv->unk08;

@@ -17,8 +17,8 @@ extern "C" long long DAT_1432729e8;
 extern "C" void* sub_1400e3620() {
     Opaque_1400e3620_r* r = (Opaque_1400e3620_r*)(GetGlobal_499a0());
     DAT_1432729e0 = r;
-    hkxVertexSelectionChannelTypeInfo = (void*)DAT_141a159b0;
-    DAT_1432729c8 = (void*)DAT_141a159d0;
+    hkxVertexSelectionChannelTypeInfo = (void*)str_hkxVertexSelectionChannel;
+    DAT_1432729c8 = (void*)str_hkxVertexSelectionChannel_2;
     DAT_1432729d0 = (void*)hkxVertexSelectionChannel_dtor_47680;
     DAT_1432729d8 = (void*)sub_140c476a0;
     DAT_1432729e8 = 0x20;

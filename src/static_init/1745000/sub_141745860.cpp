@@ -17,7 +17,7 @@ struct FactoryScope {
 #include "static_form_factory.h"
 
 extern "C" void sub_141745860() {
-    StaticFormFactory<0x57>* factory = (StaticFormFactory<0x57>*)&DAT_14207a818;
+    StaticFormFactory<0x57>* factory = (StaticFormFactory<0x57>*)&g_ConcreteFormFactory_BGSExplosion_87;
     factory->vtbl = ConcreteFormFactory_BGSExplosion_87_vftable;
     factory->~StaticFormFactory();
 }

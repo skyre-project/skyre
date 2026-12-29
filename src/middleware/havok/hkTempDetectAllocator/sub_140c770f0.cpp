@@ -4,6 +4,7 @@
 #include <windows.h>
 #include <stdint.h>
 #include "types/hkMemoryAllocator.h"
+#include "global_names.h"
 
 namespace {
 // Struct_140c770f0_base: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -129,7 +130,7 @@ extern "C" __int64 sub_140c770f0(hkTempDetectAllocator* a1) {
 
                         char buffer[128];
                         int avg = stat.totalSize / (unsigned long long)(long long)stat.hitCount;
-                        hkString_snprintf(buffer, 0x80, str_141a19690, stat.hitCount, stat.minSize, stat.maxSize, avg);
+                        hkString_snprintf(buffer, 0x80, str_HitTimesMinMaxAvg, stat.hitCount, stat.minSize, stat.maxSize, avg);
                         (((void (*)(char*, long long))a1->outputFunc))(buffer, (long long)a1->outputFuncArg);
 
                         int uniqueAlloc = (int)allocCount - common;

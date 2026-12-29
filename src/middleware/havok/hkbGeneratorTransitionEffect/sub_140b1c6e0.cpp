@@ -45,7 +45,7 @@ extern "C" char* sub_140b1c6e0(Struct_140b1c6e0_a1* a1) {
     hkbTransitionEffect_ctor_00150((char*)a1);
     sb.capFlags = 0x80000080;
     sb.size = 1;
-    a1->unk00 = DAT_1419e2fa0;
+    a1->unk00 = hkbGeneratorTransitionEffect_vftable;
     a1->unk50 = 0;
     a1->unk58 = 0;
     a1->unk60 = 1;
@@ -57,10 +57,10 @@ extern "C" char* sub_140b1c6e0(Struct_140b1c6e0_a1* a1) {
     a1->unk8C = 0;
     sb.data = sb.inl;
     sb.inl[0] = 0;
-    hkStringBuf_printf((char*)&sb, DAT_1419e4ea0);
+    hkStringBuf_printf((char*)&sb, str_TransitionEffectGeneratorsAreNot);
     {
         char* obj = hkSingleton_hkError_s_instance;
-        ((hkError*)obj)->message(1, 0, sb.data, DAT_1419e4f30, 0x58);
+        ((hkError*)obj)->message(1, 0, sb.data, str_TransitionEffectGenerator, 0x58);
     }
     sb.size = 0;
     if (sb.capFlags >= 0) {

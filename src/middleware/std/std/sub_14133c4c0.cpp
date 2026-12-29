@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: std::_Func_impl_no_alloc::_Move_14133c4c0  // src: EXE (RTTI: vtable slot 1 of std::_Func_impl_no_alloc<<>,void,BSPlatform::BNetResult,u64,BSTArray<> const &>)
 // sub_14133c4c0: init Func_impl_no_alloc lambda wrapper at a2 from a1+8 (vtable + copy of +0x40 field); returns a2
 
@@ -42,7 +43,7 @@ extern "C" void std_function_ctor_34f70(void* dst, void* src);  // 141334f70
 extern "C" void** sub_14133c4c0(Struct_14133c4c0_a1* self /* src: GUESS (medium) */, Struct_14133c4c0_a2* a2) {
     Struct_14133c4c0_v2* unk08 = (Struct_14133c4c0_v2*)&a2->unk08;
     Struct_14133c4c0_v4* v4 = (Struct_14133c4c0_v4*)&self->unk08;
-    *(void**)a2 = DAT_141aefb70;
+    *(void**)a2 = std_Func_impl_no_alloc_lambda_9a7616d9a37f73ea5291ed72e5e157d5_void_BSPlatform_BNetResult_unsigned_int64_BSTAr;
     std_function_ctor_34f70(unk08, v4);
     unk08->unk40 = v4->unk40;
     return (void**)a2;

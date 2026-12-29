@@ -12,6 +12,6 @@ int atexit(void (*)());
 }
 extern "C" void sub_140090280()
 {
-    try { BSFixedString_ctor_b0f90(g_strbLegCastResults, str_1418e9ae8); } catch (...) { throw; }
+    try { BSFixedString_ctor_b0f90(g_strbLegCastResults, str_bLegCastResults); } catch (...) { throw; }
     atexit(dtor_141790210);
 }

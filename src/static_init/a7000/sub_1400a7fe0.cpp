@@ -9,7 +9,7 @@ extern "C" char DAT_14324ea28[];
 
 extern "C" unsigned long long sub_1400a7fe0() {
     unsigned long long r8 = 0, r9 = 0, rax = 0, rcx = 0, rdx = 0;
-    rax = (unsigned long long)DAT_1420b8040;
+    rax = (unsigned long long)g_ProcessListMovementInterface;
     rcx = (unsigned long long)IMovementFormIDManager_dtor;
     *(unsigned long long*)g_pProcessListMovementInterface = rax;
     return crt_atexit(rcx, rdx, r8, r9);

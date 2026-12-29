@@ -38,7 +38,7 @@ static_assert(sizeof(Struct_140b495b0_input) == 0x30, "Struct_140b495b0_input la
 }
 
 extern "C" uint32_t DAT_14325a8e0;
-extern "C" char str_1419c09c0[];
+extern "C" char DAT_1419c09c0[];
 
 namespace {
 
@@ -120,7 +120,7 @@ extern "C" void sub_140b495b0(Struct_140b495b0_self* self, Struct_140b495b0_inpu
     MonitorStream* streamEnd = (MonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
     MonitorEntry* curEnd = streamEnd->current;
     if (curEnd < streamEnd->timerEnd) {
-        curEnd->tag = str_1419c09c0;
+        curEnd->tag = str_Et;
         curEnd->time = __rdtsc();
         streamEnd->current = curEnd + 1;
     }

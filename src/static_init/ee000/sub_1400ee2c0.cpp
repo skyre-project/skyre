@@ -19,8 +19,8 @@ extern "C" long long DAT_143338ea8;
 extern "C" void* sub_1400ee2c0() {
     Opaque_1400ee2c0_result* result = (Opaque_1400ee2c0_result*)(GetGlobal_d2420());
     DAT_143338ea0 = result;
-    hkbCameraShakeEventPayloadTypeInfo = (void*)str_141a95740;
-    DAT_143338e88 = (void*)str_141a95760;
+    hkbCameraShakeEventPayloadTypeInfo = (void*)str_hkbCameraShakeEventPayload;
+    DAT_143338e88 = (void*)str_hkbCameraShakeEventPayload_2;
     DAT_143338e90 = (void*)hkbCameraShakeEventPayload_dtor_d0b50;
     DAT_143338e98 = (void*)sub_1410d0b70;
     DAT_143338ea8 = 0x18;

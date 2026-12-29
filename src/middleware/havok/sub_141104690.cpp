@@ -33,8 +33,8 @@ extern "C" char DAT_1420bce08[];
 
 // hkbBehaviorClient-style dtor: reset vptrs, release two pointer arrays via allocator vtable
 extern "C" void** sub_141104690(Struct_141104690_a1* a1) {
-    a1->unk00 = DAT_141a97e60;
-    a1->unk10 = DAT_141a97e80;
+    a1->unk00 = hkbBehaviorClient_vftable;
+    a1->unk10 = hkbBehaviorClient_vftable_10;
     hkCachedHashMap_dtor_b55b0((char*)&a1->unk60);
     hkCachedHashMap_dtor_b55b0((char*)&a1->unk48);
     RefObj* p = (RefObj*)a1->unk40;
@@ -63,7 +63,7 @@ extern "C" void** sub_141104690(Struct_141104690_a1* a1) {
         ((void (*)(hkMemoryAllocator*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, a1->unk20, 8 * (cap2 & 0x3fffffff));
     a1->unk20 = 0;
     a1->unk2C = 0x80000000;
-    a1->unk10 = DAT_141a97e28;
+    a1->unk10 = hkRemoteObjectClientSideListener_vftable;
     a1->unk00 = hkBaseObject_vftable;
     return (void**)hkBaseObject_vftable;
 }

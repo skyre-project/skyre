@@ -122,9 +122,9 @@ extern "C" void sub_141392f40(Struct_141392f40_user* user /* src: GUESS (high) *
                               void* data /* src: GUESS (low) */, Struct_141392f40_callback* callback /* src: GUESS (high) */) {
     if (!bnet_Logger_IsMuted(g_bnet_WebSocketJob_CheckReceiveFrame_index, 0)) {
         if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel(g_bnet_WebSocketJob_CheckReceiveFrame_index) <= 0)
-            bnet_Log_BDK_Network_f8170(0, DAT_141b009c8, bnet_Session_GetText_Locked_08740(user->name), (unsigned int)systemId, (unsigned int)messageId);
+            bnet_Log_BDK_Network_f8170(0, str_NotificationUserRegisteredToSystemId, bnet_Session_GetText_Locked_08740(user->name), (unsigned int)systemId, (unsigned int)messageId);
         if (bnet_Logger_GoesToReport(0, g_bnet_WebSocketJob_CheckReceiveFrame_index))
-            bnet_ReportLog_bdk_network_f81e0(0, DAT_141b009c8, bnet_Session_GetText_Locked_08740(user->name), (unsigned int)systemId, (unsigned int)messageId);
+            bnet_ReportLog_bdk_network_f81e0(0, str_NotificationUserRegisteredToSystemId, bnet_Session_GetText_Locked_08740(user->name), (unsigned int)systemId, (unsigned int)messageId);
     }
 
     void* lock = user->lock;

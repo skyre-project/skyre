@@ -115,7 +115,7 @@ inline float hsum3(__m128 v) {
 }
 
 extern "C" void sub_140c81ff0(Struct_140c81ff0_a1* a1, Struct_140c81ff0_a2* a2, Struct_140c81ff0_a3* a3, char** a4) {
-    timerMark(DAT_141a1a458);
+    timerMark(str_TtSphereCapsule);
     __m128* rows = (__m128*)a2->unk10;
     __m128* cap = (__m128*)a2->unk00;
     Struct_140c81ff0_sphData* sphData = (Struct_140c81ff0_sphData*)a1->unk00;

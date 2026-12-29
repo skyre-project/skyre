@@ -74,7 +74,7 @@ extern "C" unsigned long long* sub_140c043b0(hkpSimpleWorldRayCaster* self, hkpB
     Struct_140c043b0_Value* Value = (Struct_140c043b0_Value*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140c043b0_v10* unk08 = (Struct_140c043b0_v10*)Value->unk08;
     if ((unsigned long long)unk08 < Value->unk18) {
-        unk08->unk00 = DAT_141a0fe68;
+        unk08->unk00 = str_TtRayCastSimpl;
         unsigned int t = __rdtsc();
         unk08->unk08 = t;
         Value->unk08 = (unsigned long long)&unk08->unk10;

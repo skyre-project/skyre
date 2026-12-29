@@ -11,7 +11,7 @@ extern "C" long long hkClass_ctor(void* a, const char* name, void* b, int size,
                                    int s13, int s14);
 
 extern "C" long long sub_1400e1b30() {
-    return hkClass_ctor((void*)DAT_143271de0, (const char*)DAT_141a15340,
+    return hkClass_ctor((void*)DAT_143271de0, (const char*)str_hkxAttributeHolder,
                          (void*)hkReferencedObjectClass, 0x20,
                          0, 0, 0, 0,
                          (void*)DAT_141a13808, 1, 0, 0,

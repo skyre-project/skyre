@@ -14,6 +14,6 @@ extern "C" hkbComputeRotationToTargetModifierInternalState* sub_140b06f60() {
     hkMemoryAllocator* o = tls->heap;
     hkbComputeRotationToTargetModifierInternalState* r = (hkbComputeRotationToTargetModifierInternalState*)o->blockAlloc(0x20);
     *(unsigned int*)&r->memSizeAndFlags = 0x1ffff;
-    *(void**)r = DAT_1419df6a0;
+    *(void**)r = hkbComputeRotationToTargetModifierInternalState_vftable;
     return r;
 }

@@ -1,6 +1,7 @@
 // name: GASSharedObjectProto::Flush  // src: GUESS (confidence: medium) (the native flush method of the SharedObject prototype; it calls GASSharedObject::Flush with a visitor built by the holder)
 // sub_140dcb440: checks that the this object is a SharedObject, then flushes the shared object behind it using a visitor made from the holder's interface. Returns the result of the release, or 0 or the stored value when there is nothing to flush.
 #include <cstddef>
+#include "global_names.h"
 
 extern "C" bool GASFnCall_CheckThisPtr(void* self, int id);  // 140d0c840
 extern "C" long long GASFnCall_ThisPtrError(void* self, const char* name, unsigned long long flags, void* extra);  // 140d0dd80
@@ -50,7 +51,7 @@ __forceinline void* QueryInterface(void* iface, unsigned int id) {
 
 extern "C" long long sub_140dcb440(Struct_140dcb440_call* self /* src: GUESS (high) */) {
     if (!GASFnCall_CheckThisPtr(self, 0x2C))
-        return GASFnCall_ThisPtrError(self, &DAT_141a2d658, 0, nullptr);
+        return GASFnCall_ThisPtrError(self, &str_SharedObject, 0, nullptr);
 
     unsigned char* core = self->unk10;
     Struct_140dcb440_shared* shared =

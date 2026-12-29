@@ -3,6 +3,7 @@
 // Not a vtable: entry 47 of the GFx tag loader table off_1420cd890 (data); reached only when a movie contains tag 1004
 // (old gfxexport output; Skyrim's menus are not expected to).
 #include "types/GFxLoadProcess.h"
+#include "global_names.h"
 
 struct GFxTagInfo;
 
@@ -20,5 +21,5 @@ extern "C" __int64 GFxLogBase_GFxLoadProcess_LogWarning(const void* log, const c
 
 extern "C" void sub_140e0e200(GFxLoadProcess* process, const GFxTagInfo* tagInfo) {
     (void)tagInfo;
-    GFxLogBase_GFxLoadProcess_LogWarning(reinterpret_cast<LoadProcessLog*>(process)->logBase, DAT_141a3d570);
+    GFxLogBase_GFxLoadProcess_LogWarning(reinterpret_cast<LoadProcessLog*>(process)->logBase, str_DeprecatedTag1004DefineGradientMapLoader);
 }

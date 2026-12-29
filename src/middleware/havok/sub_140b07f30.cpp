@@ -26,7 +26,7 @@ extern "C" hkbEvaluateExpressionModifier* sub_140b07f30(hkbEvaluateExpressionMod
     a1->id = 0xFFFF;
     a1->cloneState = 0;
     a1->enable = 1;
-    *(void**)a1 = DAT_1419dfc78;
+    *(void**)a1 = hkbEvaluateExpressionModifier_vftable;
     a1->expressions = 0;
     a1->compiledExpressionSet = 0;
     a1->internalExpressionsData.data = 0;
@@ -37,7 +37,7 @@ extern "C" hkbEvaluateExpressionModifier* sub_140b07f30(hkbEvaluateExpressionMod
     hkMemoryAllocator* obj = tls->heap;
     hkbExpressionDataArray* v3 = (hkbExpressionDataArray*)obj->blockAlloc(0x20);
     *(unsigned int*)&v3->memSizeAndFlags = 0x1FFFF;
-    *(void**)v3 = DAT_1419dfc58;
+    *(void**)v3 = hkbExpressionDataArray_vftable;
     v3->expressionsData.data = 0;
     v3->expressionsData.size = 0;
     v3->expressionsData.capacityAndFlags = 0x80000000;

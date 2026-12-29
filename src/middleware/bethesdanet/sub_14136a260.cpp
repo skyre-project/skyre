@@ -35,8 +35,8 @@ extern "C" void sub_14136a260(char* object /* src: GUESS (low) */) {
     hdrTmp.d = 0;
     hdrTmp.e = 0;
     hdrTmp.b = 0;
-    unsigned long long n = wcslen16(DAT_141af2148);
-    FixedStringW_48_Append((long long*)&hdrTmp, (const unsigned short*)DAT_141af2148, n);
+    unsigned long long n = wcslen16(wstr_XBNETAgent);
+    FixedStringW_48_Append((long long*)&hdrTmp, (const unsigned short*)wstr_XBNETAgent, n);
     bnet_Request_AddHeader_49860(object, &hdrTmp, rbx);
     if (hdrTmp.a) {
         if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr) {

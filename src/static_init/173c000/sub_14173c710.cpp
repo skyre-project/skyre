@@ -2,6 +2,7 @@
 // sub_14173c710: EffectSettingCollection-style static teardown (vtbl store, list dtor walk, list free, tail call).
 #include "polymorphic_object.h"
 #include <intrin.h>
+#include "global_names.h"
 
 namespace {
 // Struct_14173c710_a0: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
@@ -18,7 +19,7 @@ extern "C" void* BSSimpleList_dtor_4c550(void*);  // 14014c550
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
 extern "C" void* sub_14173c710() {
-    DAT_142076648 = DAT_1417e1850;
+    g_EffectSettingCollection = EffectSettingCollection_vftable;
     void** v0 = (void**)DAT_142076650;
     do {
         if (!*v0)

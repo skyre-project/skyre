@@ -27,7 +27,7 @@ extern "C" void* sub_140c82560(void* a1, void* a2, void* a3, void* a4) {
     Struct_140c82560_result* result = (Struct_140c82560_result*)obj->blockAlloc(0x20);
     result->unk08 = 0x1ffff;
     result->unk10 = a4;
-    result->unk00 = DAT_141a1a370;
+    result->unk00 = hkpSphereCapsuleAgent_vftable;
     result->unk18 = 0xffff;
     return result;
 }

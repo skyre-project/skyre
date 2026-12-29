@@ -22,5 +22,5 @@ extern "C" void** sub_140ae5f90() {
     obj.c = (int)0x80000000;
     obj.d = 0;
     hkStringPtr_ctor_a77c0(v1);
-    return (void**)DAT_1419df3c8;
+    return (void**)hkbComputeRotationFromAxisAngleModifier_vftable;
 }

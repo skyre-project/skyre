@@ -286,7 +286,7 @@ extern "C" char DAT_1420b3364[];
 extern "C" char DAT_1431fd220[];
 extern "C" char DAT_1431fd2e8[];
 extern "C" char DAT_1431fd328[];
-extern "C" char off_1418e2510[];
+extern "C" char DAT_1418e2510[];
 extern "C" long long DAT_1431fd0e8;
 extern "C" long long DAT_1431fd0f0;
 extern "C" long long DAT_1431fd1cc;
@@ -1105,7 +1105,7 @@ void TES::InitGlobalTable() {
             --remaining;
         } while (remaining);
         g_TES_InitGlobalTable_qword_9 = 0;
-        g_BSResource_EntryDB_BGSBtrDB_DBTraits = (long long)off_1418e2510;
+        g_BSResource_EntryDB_BGSBtrDB_DBTraits = (long long)BSResource_EntryDB_BGSBtrDB_DBTraits_vftable;
         BSResource_EntryDB_BGSBtrDB_DB_pInstance = (long long)&g_BSResource_EntryDB_BGSBtrDB_DBTraits;
     }
     // store the saved record value into table slot 0x46 before publishing

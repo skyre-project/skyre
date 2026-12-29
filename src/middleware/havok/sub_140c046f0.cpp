@@ -70,7 +70,7 @@ extern "C" __int64* sub_140c046f0(hkpSimpleWorldRayCaster* self, __int64* a2, __
     Struct_140c046f0_Value* Value = (Struct_140c046f0_Value*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140c046f0_v11* unk08 = (Struct_140c046f0_v11*)Value->unk08;
     if ((unsigned __int64)unk08 < (unsigned __int64)Value->unk18) {
-        unk08->unk00 = DAT_141a0fe78;
+        unk08->unk00 = str_TtRayCstCchSim;
         unsigned __int64 timeStamp = __rdtsc();
         unk08->unk08 = timeStamp;
         Value->unk08 = (__int64)&unk08->unk10;

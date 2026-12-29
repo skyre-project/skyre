@@ -3,6 +3,7 @@
 // sub_140d86d30: LoadVars state setter; fills record flags at [a1+8] and releases a refcounted buffer.
 #include "types/GASValue.h"
 #include "types/GASFnCall.h"
+#include "global_names.h"
 
 namespace {
 // Struct_140d86d30_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -41,7 +42,7 @@ extern "C" void sub_140d86d30(GASFnCall* fnCall) {
         return;
     }
     if (!GASFnCall_CheckThisPtr((void**)fnCall, 0x1b)) {
-        GASFnCall_ThisPtrError((char*)fnCall, DAT_141a2d580, 0, 0);
+        GASFnCall_ThisPtrError((char*)fnCall, str_LoadVars, 0, 0);
         return;
     }
     long long thisPtr = (long long)fnCall->ThisPtr;

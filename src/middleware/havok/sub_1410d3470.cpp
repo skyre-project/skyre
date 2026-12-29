@@ -31,6 +31,6 @@ extern "C" void* sub_1410d3470(Opaque_1410d3470_a1* a1, Opaque_1410d3470_a2* bod
     Struct_1410d3470_v9* result = (Struct_1410d3470_v9*)mgr->blockAlloc(0x28u);
     result->unk08 = 0x28;
     hkpHeightFieldAgent_ctor(result, bodyB, a1, input, contactMgr);
-    result->unk00 = DAT_141a96050;
+    result->unk00 = hkpSymmetricAgent_hkpHeightFieldAgent_vftable;
     return result;
 }

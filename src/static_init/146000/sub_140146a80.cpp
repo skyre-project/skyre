@@ -35,7 +35,7 @@ extern "C" void* sub_140146a80() {
     Struct_140146a80_v1* v1 = (Struct_140146a80_v1*)r;
     if (r) {
       TESBoundObject_ctor(r);
-      v1->unk00 = (void*)DAT_1417dfd20;
+      v1->unk00 = (void*)BGSDualCastData_vftable;
       v1->unk30 = 0;
       v1->unk38 = 0;
       v1->unk40 = 0;

@@ -3,6 +3,7 @@
 // Builds a CollideShapeTriangle record, queries a2 via vfunc+0x18, forwards to sub_14113bf30, returns the result byte.
 #include <windows.h>
 #include <stddef.h>
+#include "global_names.h"
 
 namespace {
 // Struct_1411471f0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -35,7 +36,7 @@ extern "C" unsigned char sub_1411471f0(Struct_1411471f0_a1* self /* src: GUESS (
     TriPack pk;
     pk.q = a2;
     pk.f = margin;
-    pk.vt = DAT_141a98fc0;
+    pk.vt = hkgpMesh_CollideShapeTriangle_vftable;
     pk.p = self->unk40;
     pk.flag = a5;
     pk.res = 0;

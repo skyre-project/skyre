@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: GASBitmapData::SetMember  // src: SCALEFORM_SDK (slot 3 of GASBitmapData's vtable 141a322b8 in the GFx 3.3.94 library)
 // sub_140dad110: if the member name is exactly "width" or "height", reports the member as handled and returns true; otherwise forwards the same call to GASObject::SetMember.
 
@@ -27,9 +28,9 @@ extern "C" char sub_140dad110(char* object /* src: GUESS (high) */, char* enviro
                               char* value /* src: GUESS (high) */, char* extra /* src: GUESS (high) */) {
     // The member name is the first qword of the object that nameValue points to.
     const char* name = *reinterpret_cast<const char* const*>(*nameValue);
-    if (NameIs(name, DAT_1418448e8))
+    if (NameIs(name, str_width))
         return 1;
-    if (NameIs(name, DAT_141844928))
+    if (NameIs(name, str_height))
         return 1;
     return GASObject_SetMember(object, environment, nameValue, value, extra);
 }

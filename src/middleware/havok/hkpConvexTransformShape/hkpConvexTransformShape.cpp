@@ -77,7 +77,7 @@ extern "C" char DAT_1419e9ed8[];
 extern "C" void hkTransform_setMul(void*, void*, void*);  // 140aa43a0
 extern "C" void hkVector4_setRotatedDir(void*, void*, void*);  // 140aa7180
 extern "C" unsigned long DAT_14325a8e0;
-extern "C" char str_1419eb1e0[];
+extern "C" char DAT_1419eb1e0[];
 extern "C" char DAT_1419c09c0[];
 extern "C" char DAT_143262090[];
 extern "C" char str_1419e6c5c[];
@@ -155,7 +155,7 @@ __int64 hkpConvexTransformShape::calcSizeForSpu_140b3e490(void* a2, int a3) {
 void* hkpConvexTransformShape::Construct_140b41880(hkpConvexShape* convexShape, void* a3, int flag) {
     SKD_FN(140b41880);
     hkpConvexTransformShapeBase_ctor((char*)this, 0xC, convexShape->radius, (char*)convexShape, flag);
-    *(void**)this = DAT_1419e9ed8;
+    *(void**)this = hkpConvexTransformShape_vftable;
     Struct_140b41880_self* self = (Struct_140b41880_self*)this;
     Struct_140b41880_src* src = (Struct_140b41880_src*)a3;
     (*(__m128*)&self->unk40) = *(__m128*)(src);
@@ -266,7 +266,7 @@ void hkpConvexTransformShape::calcContentStatistics_140b42120(void* a2) {
     SKD_FN(140b42120);
     (*(void (**)(void*, const char*, void*, int))(*(char**)a2 + 0x18))(
         a2,
-        str_1419e6c5c,
+        str_Child,
         this->childShape.childShape,
         0);
     return this->hkReferencedObject::calcContentStatistics(a2, hkpConvexShapeClass);

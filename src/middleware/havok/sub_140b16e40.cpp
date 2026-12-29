@@ -25,7 +25,7 @@ extern "C" char* sub_140b16e40(hkbRigidBodyRagdollControlsModifier* a1) {
     a1->id = 0xFFFF;
     *(unsigned char*)&a1->cloneState = 0;
     *(unsigned char*)&a1->enable = 1;
-    (*(void**)a1) = DAT_1419e1948;
+    (*(void**)a1) = hkbRigidBodyRagdollControlsModifier_vftable;
     *(unsigned long long*)&a1->controlData = 0x3E2E147B;
     *(unsigned int*)&a1->controlData.keyFrameHierarchyControlData.accelerationGain = 0x3F800000;
     *(unsigned int*)&a1->controlData.keyFrameHierarchyControlData.velocityGain = 0x3F19999A;

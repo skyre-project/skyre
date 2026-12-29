@@ -45,7 +45,7 @@ extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(unsigned long 
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(unsigned long long* pp);  // 140cddfd0
 extern "C" void* DAT_1431e0960;
 extern "C" BSStr DAT_1431e0968;
-extern "C" char str_141b58020[];
+extern "C" char DAT_141b58020[];
 namespace {
 struct ScrapBuf {
     unsigned long long ptr;
@@ -208,7 +208,7 @@ const char* TESQuestStageItem::GetLogEntry(void** ownerForm /* src: GUESS (mediu
         }
     }
     const char* res = LogEntryS.data;  // src: GUESS (medium)
-    return res ? res : str_141b58020;
+    return res ? res : str_Empty_19;
 }
 
 // sub_1403e1f60  name: TESQuestStageItem::Resolve  // src: LE_MAP (?Resolve@TESQuestStageItem@@QAEX_N@Z, LE matcher callgraph_seq candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)

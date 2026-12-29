@@ -3,6 +3,7 @@
 // sub_140db28a0: if a1 passes the String tag check, retarget a1's slot to the object from sub_140d0ac90 with refcount handling; else tail-call sub_140d0dd80.
 #include "types/GASValue.h"
 #include "types/GASFnCall.h"
+#include "global_names.h"
 
 namespace {
 // Struct_140db28a0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -60,6 +61,6 @@ extern "C" long long sub_140db28a0(GASFnCall* fnCall) {
         return (long long)result;
     } else {
         typedef long long (*tail_fn)(char*, char*, long long, long long);
-        return ((tail_fn)GASFnCall_ThisPtrError)((char*)fnCall, DAT_14183dd78, 0, 0);
+        return ((tail_fn)GASFnCall_ThisPtrError)((char*)fnCall, str_String, 0, 0);
     }
 }

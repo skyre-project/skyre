@@ -20,7 +20,7 @@ extern "C" char DAT_1420bce08[];
 
 extern "C" void* sub_140b345a0(hkpCollisionDispatcher* self) {
     hkpCollisionDispatcher* collisionDispatcher = self;
-    *(void**)collisionDispatcher = DAT_1419e6840;
+    *(void**)collisionDispatcher = hkpCollisionDispatcher_vftable;
     hkpCollisionDispatcher_disableDebugging(self);
     void** cursor = (void**)&collisionDispatcher->contactMgrFactory[0];
     int remaining = 8;

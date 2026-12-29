@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: hkXmlTagfileReader_GetTypeFromName  // src: GUESS (confidence: high) (the index of a type name in the table that ends with "vec4", or -1; _parseClassDefinition calls it)
 extern "C" char DAT_141a18ec0[];
 extern "C" char DAT_141a18f18[];
@@ -12,6 +13,6 @@ extern "C" int sub_140c6e550(Opaque_140c6e550_a1* a1) {
             return count;
         ++count;
         ++v;
-    } while (v < (void**)DAT_141a18f18);
+    } while (v < (void**)str_vec4);
     return -1;
 }

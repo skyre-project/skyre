@@ -10,8 +10,8 @@ extern "C" void* sub_140b9b1d0(hkpMotorAction* p) {
     if (p) {
         *(void**)p = hkpAction_vftable_2;
         hkStringPtr_ctor_a77c0((char*)&p->name);
-        *(void**)p = DAT_1419fa0b8;
-        return DAT_1419fa0b8;
+        *(void**)p = hkpMotorAction_vftable;
+        return hkpMotorAction_vftable;
     }
     return 0;
 }

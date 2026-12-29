@@ -10,7 +10,7 @@ extern "C" char DAT_1417df350[];
 // ConcreteFormFactory<BGSDualCastData,129> teardown: swap vptr, call base cleanup, set IFormFactory vptr
 extern "C" void** sub_1401473b0(ConcreteFormFactory* self) {
     try {
-        *((void**)self) = (void*)DAT_1417dfad8;
+        *((void**)self) = (void*)ConcreteFormFactory_BGSDualCastData_129_vftable;
         IFormFactory_UnregisterFormFactory(0x81);
         *((void**)self) = (void*)IFormFactory_vftable;
     } catch (...) {

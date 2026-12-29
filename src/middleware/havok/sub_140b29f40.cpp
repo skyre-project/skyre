@@ -105,7 +105,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern "C" unsigned long DAT_14325a8e0;  // hkMonitorStream TLS slot
 extern "C" unsigned long DAT_14325a844;  // hkMemoryRouter TLS slot
 extern "C" char str_1419e5550[];  // "TtupdateActiveNodes"
-extern "C" char str_1419c09c0[];  // "Et"
+extern "C" char DAT_1419c09c0[];  // "Et"
 struct HkAlloc {
     void** vptr;
 };
@@ -190,7 +190,7 @@ static __forceinline void Timer(const char* name) {
 
 struct Opaque_140b29f40_out;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 extern "C" void sub_140b29f40(Graph* self, Ctx* ctx, Opaque_140b29f40_out* out) {
-    Timer(str_1419e5550);
+    Timer(str_TtupdateActiveNodes);
     long long n = self->active->size;
     int bytes = hkMapBase_getSizeInBytesFor(n);
     Lifo* l = (Lifo*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
@@ -287,7 +287,7 @@ extern "C" void sub_140b29f40(Graph* self, Ctx* ctx, Opaque_140b29f40_out* out) 
             } while (i < ((Struct_140b29f40_att*)(hkbWorld_getListeners(att)))->unk08);
         }
         hkbBehaviorGraph_clearAllJobs(self);
-        Timer(str_1419c09c0);
+        Timer(str_Et);
     }
     hkMapBase_clearAndDeallocate_a66b0(map, &hkContainerHeapAllocator_s_alloc);
     hkMapBase_dtor(map);

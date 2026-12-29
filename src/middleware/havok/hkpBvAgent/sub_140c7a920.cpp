@@ -129,7 +129,7 @@ extern "C" unsigned int DAT_14325a8e0;
 extern "C" char DAT_141a19cd8[];
 extern "C" char DAT_141a19ce8[];
 extern "C" char DAT_141a19cf8[];
-extern "C" char DAT_1419ba240[];
+extern "C" char str_1419ba240[];
 extern "C" char DAT_141a19bd0[];
 
 namespace {
@@ -155,8 +155,8 @@ extern "C" void** sub_140c7a920(Struct_140c7a920_a1* bodyA, void** bodyB, void**
     Struct_140c7a920_value* value = (Struct_140c7a920_value*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140c7a920_v10* unk08 = (Struct_140c7a920_v10*)value->unk08;
     if ((unsigned long long)unk08 < value->unk18) {
-        unk08->unk00 = DAT_141a19cd8;
-        unk08->unk10 = DAT_141a19ce8;
+        unk08->unk00 = str_LthkpBvAgent;
+        unk08->unk10 = str_StcheckBvShape;
         unk08->unk08 = __rdtsc();
         value->unk08 = (unsigned long long)&unk08->unk18;
     }
@@ -183,7 +183,7 @@ extern "C" void** sub_140c7a920(Struct_140c7a920_a1* bodyA, void** bodyB, void**
     unsigned char b = *(unsigned char*)(dispatcher + unk18 + 0x20LL * ((Struct_140c7a920_v24*)unk20)->unk18 + 0x2B0);
     Fn5 f = *(Fn5*)&((Struct_140c7a920_dispatcher_el*)dispatcher)[(b + 0x45)].unk00[0];
     Coll c;
-    c.vt = DAT_141a19bd0;
+    c.vt = hkpSimpleClosestContactCollector_vftable;
     c.done = 0;
     c.hit = 0x7F7FFFEE;
     c.f3c = 0x7F7FFFEE;  // retail +0xe2 mov dword [rsp+0x8c] (collector +0x3C)
@@ -192,7 +192,7 @@ extern "C" void** sub_140c7a920(Struct_140c7a920_a1* bodyA, void** bodyB, void**
         Struct_140c7a920_v17* monitorStream = (Struct_140c7a920_v17*)TlsGetValue(hkMonitorStream_m_instance);
         Struct_140c7a920_v18* timerCommand = (Struct_140c7a920_v18*)monitorStream->unk08;
         if ((unsigned long long)timerCommand < monitorStream->unk18) {
-            timerCommand->unk00 = DAT_141a19cf8;
+            timerCommand->unk00 = str_Stchild;
             timerCommand->unk08 = __rdtsc();
             monitorStream->unk08 = (unsigned long long)&timerCommand->unk10;
         }
@@ -207,7 +207,7 @@ extern "C" void** sub_140c7a920(Struct_140c7a920_a1* bodyA, void** bodyB, void**
     Struct_140c7a920_result* v22 = result;
     Struct_140c7a920_v23* object = (Struct_140c7a920_v23*)result->unk08;
     if ((unsigned long long)object < result->unk18) {
-        object->unk00 = DAT_1419ba240;
+        object->unk00 = str_lt;
         result = (Struct_140c7a920_result*)__rdtsc();
         object->unk08 = (unsigned int)(unsigned long long)result;
         v22->unk08 = (unsigned long long)&object->unk10;

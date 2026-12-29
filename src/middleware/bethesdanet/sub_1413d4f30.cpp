@@ -22,8 +22,8 @@ extern "C" void sub_1413d4f30(long long* object /* src: GUESS (low) */, long lon
         FixedString_Append_fb060(object, (void*)a2, stringLength);
     } else if (!bnet_Logger_IsMuted(g_BSPlatform_BNet_FillContentInfo_index, a2 + 3)) {
         if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(unsigned long long)g_BSPlatform_BNet_FillContentInfo_index) <= 3)
-            bnet_Logger_Log_bnet_BdkMemoryLogT((void*)(unsigned)(a2 + 3), DAT_141acd380, (const char*)DAT_141acd328);
+            bnet_Logger_Log_bnet_BdkMemoryLogT((void*)(unsigned)(a2 + 3), str_FixedStringWarningAddBNETFIXEDSTRING, (const char*)str_AppendingFixedStringWithNullptr);
         if (bnet_Logger_GoesToReport(3, g_BSPlatform_BNet_FillContentInfo_index))
-            bnet_ReportLog_bdk_memory((void*)3, DAT_141acd380, (const char*)DAT_141acd328);
+            bnet_ReportLog_bdk_memory((void*)3, str_FixedStringWarningAddBNETFIXEDSTRING, (const char*)str_AppendingFixedStringWithNullptr);
     }
 }

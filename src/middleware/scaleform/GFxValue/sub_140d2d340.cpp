@@ -144,7 +144,7 @@ extern "C" long long sub_140d2d340(Struct_140d2d340_a1* actionBuffer /* src: GUE
             DisasmLogCtx s;
             s.p = GFxStream_GetPLog(unk3E8);
             s.n = 0x33;
-            result = GFxDisasm_Log(&s.p, (long long)DAT_141a29650);
+            result = GFxDisasm_Log(&s.p, (long long)str_disasmIsDisabled);
             currentPosition = opcodePosition;
         } while (ch);
     }

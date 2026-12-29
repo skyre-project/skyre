@@ -111,7 +111,7 @@ extern "C" unsigned int DAT_14325a8e0;
 extern "C" char DAT_1419e4008[];
 extern "C" char DAT_1419e4028[];
 extern "C" char DAT_1419e4038[];
-extern "C" char DAT_1419ba240[];
+extern "C" char str_1419ba240[];
 extern "C" void* hkbSceneModifierUtils_applySceneModifiers(void* a1, void* a2, unsigned a3, float a4);  // 140aff070
 extern "C" void hkbBehaviorGraph_generate(void* a1, void* a2, void* a3, int a4, float a5, unsigned char a6);  // 140acd1d0
 
@@ -120,8 +120,8 @@ extern "C" void* sub_140afe680(Struct_140afe680_a1* sceneCharacters, Opaque_140a
     Struct_140afe680_value* value = (Struct_140afe680_value*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140afe680_v7* unk08 = (Struct_140afe680_v7*)value->unk08;
     if ((unsigned long long)unk08 < value->unk18) {
-        unk08->unk00 = DAT_1419e4008;
-        unk08->unk10 = DAT_1419e4028;
+        unk08->unk00 = str_LtgenerateWithSceneModifiers;
+        unk08->unk10 = str_Stgenerate;
         unk08->unk08 = __rdtsc();
         value->unk08 = (unsigned long long)&unk08->unk18;
     }
@@ -159,7 +159,7 @@ extern "C" void* sub_140afe680(Struct_140afe680_a1* sceneCharacters, Opaque_140a
     Struct_140afe680_v19* monitorStream = (Struct_140afe680_v19*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140afe680_v20* timerCommand = (Struct_140afe680_v20*)monitorStream->unk08;
     if ((unsigned long long)timerCommand < monitorStream->unk18) {
-        timerCommand->unk00 = DAT_1419e4008;
+        timerCommand->unk00 = str_LtgenerateWithSceneModifiers;
         timerCommand->unk08 = __rdtsc();
         monitorStream->unk08 = (unsigned long long)&timerCommand->unk10;
     }
@@ -168,7 +168,7 @@ extern "C" void* sub_140afe680(Struct_140afe680_a1* sceneCharacters, Opaque_140a
     Struct_140afe680_v23* endStream = (Struct_140afe680_v23*)result;
     Struct_140afe680_v24* endCommand = (Struct_140afe680_v24*)endStream->unk08;
     if ((unsigned long long)endCommand < endStream->unk18) {
-        endCommand->unk00 = DAT_1419ba240;
+        endCommand->unk00 = str_lt;
         result = (void*)__rdtsc();
         endCommand->unk08 = (unsigned)(unsigned long long)result;
         endStream->unk08 = (unsigned long long)&endCommand->unk10;

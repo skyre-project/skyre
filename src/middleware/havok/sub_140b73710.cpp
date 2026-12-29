@@ -7,7 +7,7 @@ extern "C" char DAT_1419f3000[];
 extern "C" char DAT_141820b98[];
 
 extern "C" void** sub_140b73710(void** a1) {
-    a1[0] = DAT_1419f3000;
+    a1[0] = hkpPointToPathConstraintData_vftable;
     void* v2 = a1[6];
     if (v2)
         hkReferencedObject_RemoveReference((RefObj*)v2);

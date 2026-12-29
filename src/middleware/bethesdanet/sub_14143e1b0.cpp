@@ -2,6 +2,7 @@
 // sub_14143e1b0: sets "catalog_external_id" field on object from a string-like arg; returns object.
 #include <windows.h>
 #include <stdint.h>
+#include "global_names.h"
 
 namespace {
 // Struct_14143e1b0_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -23,12 +24,12 @@ extern "C" void bnet_Url_AppendParameter(void* a, void* unused, void* c);  // 14
 extern "C" __int64* sub_14143e1b0(void* unusedArg /* src: GUESS (low) */, __int64* urlOut /* src: GUESS (medium) */, Struct_14143e1b0_a3* externalId /* src: GUESS (medium) */) {
     volatile int st = 0;
     try {
-        ((char* (*)(__int64*, char*))(void*)bnet_Url_ctor)(urlOut, DAT_141b17478);
+        ((char* (*)(__int64*, char*))(void*)bnet_Url_ctor)(urlOut, str_catalogCategoryPaths);
         st = 1;
         char* unk00 = externalId->unk00;
         if (externalId->unk10 == (long long)externalId->unk00)
             unk00 = (char*)&externalId->unk20;
-        bnet_Url_AppendParameter(urlOut, DAT_141afa870, unk00);
+        bnet_Url_AppendParameter(urlOut, str_catalogExternalId, unk00);
     } catch (...) {
         throw;
     }

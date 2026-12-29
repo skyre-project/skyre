@@ -2,13 +2,14 @@
 // Copies an animation that stores every frame.
 #include "havok_array_copy.h"
 #include "types/hkaInterleavedUncompressedAnimation.h"
+#include "global_names.h"
 
 extern "C" const char DAT_141a0b998[];  // vtable of hkaInterleavedUncompressedAnimation
 extern "C" hkaAnimation* hkaAnimation_ctor(hkaAnimation* self, const hkaAnimation* that);  // 140c49ca0: the base class's copy constructor
 
 extern "C" hkaInterleavedUncompressedAnimation* sub_140c49f80(hkaInterleavedUncompressedAnimation* self, const hkaInterleavedUncompressedAnimation* that) {
     hkaAnimation_ctor(self, that);
-    havok::SetVtbl(self, DAT_141a0b998);
+    havok::SetVtbl(self, hkaInterleavedUncompressedAnimation_vftable);
     havok::InitArray(self->transforms);
     havok::InitArray(self->floats);
     havok::AssignArray(self->transforms, that->transforms);

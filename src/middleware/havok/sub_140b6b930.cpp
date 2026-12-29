@@ -63,7 +63,7 @@ extern "C" void sub_140b6b930(hkpWorld* self, hkpSimulationIsland* body) {
     ++self->criticalOperationsLockCount;
     for (long long i = self->islandActivationListeners.size - 1; i >= 0; --i) {
         if (((void**)self->islandActivationListeners.data)[i] != nullptr) {
-            tt_mark(DAT_1419f57e8);
+            tt_mark(str_TtislActCb);
             void* obj = ((void**)self->islandActivationListeners.data)[i];
             ((void (*)(void*, void*))((void**)*(void**)obj)[1])(obj, body);
             tt_mark(str_Et);
@@ -92,7 +92,7 @@ extern "C" void sub_140b6b930(hkpWorld* self, hkpSimulationIsland* body) {
         if (!sub) continue;
         for (long long k = (long long)(sub->unk08) - 1; k >= 0; --k) {
             if (((void**)sub->unk00)[k] != nullptr) {
-                tt_mark(DAT_1419f57f8);
+                tt_mark(str_TtentActCb);
                 void* obj = ((void**)sub->unk00)[k];
                 void* arg = ((void**)body->entities.unk00)[(long long)c];
                 ((void (*)(void*, void*))((void**)*(void**)obj)[2])(obj, arg);

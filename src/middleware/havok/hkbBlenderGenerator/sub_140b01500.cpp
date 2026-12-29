@@ -40,7 +40,7 @@ extern "C" void* sub_140b01500(hkbBlenderGenerator* a1, hkbBlenderGenerator* ble
     long long v5;
     hkbNode_ctor((void**)a1, (char*)blender);
     i = 0;
-    *(void**)self = DAT_1419de110;
+    *(void**)self = hkbBlenderGenerator_vftable;
     self->referencePoseWeightThreshold = src->referencePoseWeightThreshold;
     self->blendParameter = src->blendParameter;
     self->minCyclicBlendParameter = src->minCyclicBlendParameter;

@@ -18,7 +18,7 @@ extern "C" unsigned int DAT_14325a844;
 extern "C" void* sub_140c7f9f0(hkpBvTreeStreamAgent* a1, char a2) {
     hkpBvTreeStreamAgent* self = a1;
     int v4 = self->agentTrack.sectors.capacityAndFlags;
-    *(void**)self = DAT_141a19ea8;
+    *(void**)self = hkpBvTreeStreamAgent_vftable;
     self->agentTrack.sectors.size = 0;
     if (v4 >= 0) {
         unsigned int n = ((unsigned int)v4 & 0x3fffffffu) << 3;

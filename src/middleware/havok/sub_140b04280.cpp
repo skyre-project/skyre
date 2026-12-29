@@ -14,7 +14,7 @@ extern "C" void** hkbBlenderGenerator_dtor_01690(hkbBlenderGenerator*);  // 140b
 
 extern "C" void** sub_140b04280(hkbPoseMatchingGenerator* self) {
     HavokPoseMatchEntry* v4 = (HavokPoseMatchEntry*)self->poseMatchingUtility;
-    *(void**)self = DAT_1419de8b0;
+    *(void**)self = hkbPoseMatchingGenerator_vftable;
     if (v4) {
         int v6 = v4->flags;
         v4->poseIndex = 0;

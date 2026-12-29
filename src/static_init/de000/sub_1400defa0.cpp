@@ -11,7 +11,7 @@ extern "C" char off_141a0aca0[];
 extern "C" char str_141a0c108[];
 
 extern "C" long long sub_1400defa0(void) {
-    return hkClass_ctor(DAT_143270340, str_141a0c108, hkReferencedObjectClass, 0xD0,
+    return hkClass_ctor(DAT_143270340, str_hkaFootstepAnalysisInfo, hkReferencedObjectClass, 0xD0,
                          0, 0, 0, 0,
                          off_141a0aca0, 0xE, 0, 0, 0, 1);
 }

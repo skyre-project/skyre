@@ -2,6 +2,7 @@
 // Asks Bethesda.net whether the account is linked; onResult, which is passed by value, gets the answer. Returns the operation's number,
 // or ~0 if the user is not signed in or nothing was started.
 #include "bs_async_request_start.h"
+#include "global_names.h"
 
 struct Platform {
     char unk00[10];                     // 00
@@ -35,7 +36,7 @@ static __forceinline int LinkTypeOf(int kind) {
 }
 
 static __forceinline void Construct(Callback* self) {
-    *(const void**)self->callableBuffer = DAT_141ad8a40;
+    *(const void**)self->callableBuffer = bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_bool_bnet_HttpResp_2;
     self->callable.object = self->callableBuffer;
     self->callable.deleter = DestroyObject_b1160;
     self->params.operationId = bnet::kNoOperation;
@@ -43,7 +44,7 @@ static __forceinline void Construct(Callback* self) {
     bnet::ClearResponse(&self->params.response);
     self->params.userData = nullptr;
     self->hasAnswer = false;
-    self->vtbl = DAT_141ad7fb0;
+    self->vtbl = bnet_Callback_bool_bnet_HttpResponseInfo_vftable;
 }
 
 static __forceinline unsigned long long Start(AccountManager* self, int kind, msvc::Function* onResult) {

@@ -72,7 +72,7 @@ extern "C" char vtbl_1417e1408[];
 extern "C" char vtbl_1417e16e8[];
 extern "C" char vtbl_1418eec40[];
 extern "C" char vtbl_141900778[];
-extern "C" char str_141b58020[];
+extern "C" char DAT_141b58020[];
 extern "C" const char* DAT_1420abc78;
 extern "C" const char* DAT_1420ae810;
 extern "C" void* DAT_1421a36f8;
@@ -111,11 +111,11 @@ extern "C" void sub_1406006b0(Struct_1406006b0_a1* a1) {
                 item.s1.data = 0;
                 item.s1.size_cap = 0;
                 const char* p1 = *(const char**)cur;
-                BSString_Set_0d710(&item.s1, p1 ? p1 : str_141b58020, 0);
+                BSString_Set_0d710(&item.s1, p1 ? p1 : str_Empty_19, 0);
                 item.s2.data = 0;
                 item.s2.size_cap = 0;
                 const char* p2 = cur->unk10;
-                BSString_Set_0d710(&item.s2, p2 ? p2 : str_141b58020, 0);
+                BSString_Set_0d710(&item.s2, p2 ? p2 : str_Empty_19, 0);
                 if (!InstalledContent_ProcessModChange(g_pInstalledContent, &item, false))
                     v1 = true;
                 ++cur;

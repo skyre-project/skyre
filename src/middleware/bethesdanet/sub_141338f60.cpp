@@ -44,7 +44,7 @@ struct Pair {
 
 extern "C" long long* sub_141338f60(long long* a1, long long* a2) {
     Struct_141338f60_obj* obj = (Struct_141338f60_obj*)g_bnet_ModDetails_dtor_pItem(0x4D0);
-    obj->unk00 = DAT_141aef858;
+    obj->unk00 = bnet_detail_CallbackImpl_1_bnet_UniquePtr_bnet_Mods_Bundle_bnet_HttpResponseInfo_vftable;
     Pair p1;
     Pair p2;
     long long* movedPair;

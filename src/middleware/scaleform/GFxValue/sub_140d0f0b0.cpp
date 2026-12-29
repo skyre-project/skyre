@@ -6,6 +6,7 @@
 #include "types/Struct_140d57e90.h"
 #include "types/Struct_140d0f0b0.h"
 #include "types/GASFnCall.h"
+#include "global_names.h"
 
 namespace {
 // Struct_140d0f0b0_v15: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -119,7 +120,7 @@ extern "C" void sub_140d0f0b0(GASFnCall* self /* src: GUESS (medium) */) {
                 char* classArgument = GASFnCall_Arg((char*)self, 1);
                 long long classText;
                 GASValue_ToStringImpl(classArgument, &classText, (long long)reloadedEnvironment, -1, 0);
-                GASEnvironment_LogScriptError((char*)self->Env, DAT_141a28370, *(const char**)className, *(const char**)classText);
+                GASEnvironment_LogScriptError((char*)self->Env, str_ErrorSecondParameterOfObject, *(const char**)className, *(const char**)classText);
                 Struct_140d0f0b0_v15* v15 = (Struct_140d0f0b0_v15*)classText;
                 if (--v15->unk10 == 0) GASStringNode_ReleaseNode((Obj*)v15);
             }
@@ -127,6 +128,6 @@ extern "C" void sub_140d0f0b0(GASFnCall* self /* src: GUESS (medium) */) {
         Struct_140d0f0b0_v24* nameNode = (Struct_140d0f0b0_v24*)className;
         if (--nameNode->unk10 == 0) GASStringNode_ReleaseNode((Obj*)nameNode);
     } else {
-        GASEnvironment_LogScriptError((char*)environment, DAT_141a28338, nArgs);
+        GASEnvironment_LogScriptError((char*)environment, str_ErrorTooFewParametersForObject, nArgs);
     }
 }

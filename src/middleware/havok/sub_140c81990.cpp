@@ -75,7 +75,7 @@ extern "C" void* sub_140c81990(hkpCdBody* a1, hkpCdBody* a2, hkpCollisionInput* 
     Struct_140c81990_v* v = (Struct_140c81990_v*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140c81990_cur* cur = (Struct_140c81990_cur*)v->unk08;
     if ((char*)cur < (char*)v->unk18) {
-        cur->unk00 = DAT_141a1a358;
+        cur->unk00 = str_TtSphereSphere;
         unsigned long long t = __rdtsc();
         cur->unk08 = t;
         v->unk08 = (unsigned long long)&cur->unk10;

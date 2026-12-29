@@ -4,6 +4,7 @@
 #include <string.h>
 #include <intrin.h>
 #include "skd_ints.h"
+#include "global_names.h"
 struct BSPlatform__BSBNETFile__download;
 struct BSPlatform__BSBNETFile__marketplaceDownload;
 
@@ -56,7 +57,7 @@ extern "C" void* sub_141296550(BSPlatform__BSBNETFile__marketplaceDownload* a1, 
 
 extern "C" char vtbl_141ad3d28[];
 extern "C" char vtbl_141ad3dd0[];
-extern "C" char str_141b58020[];
+extern "C" char DAT_141b58020[];
 
 namespace {
 struct BaseDownload {
@@ -182,7 +183,7 @@ extern "C" void sub_1412925d0(Struct_1412925d0_a1* source /* src: GUESS (low) */
     bnet_DownloadInfo_dtor(&dl.f_b0);
     sub_141296550((BSPlatform__BSBNETFile__marketplaceDownload*)&dl, request, 0, statusText);
 
-    const char* def = str_141b58020;
+    const char* def = str_Empty_19;
     {
         RecTempGuard rg(&tmp, &dl.status_40);
         result->code = rg.slot->rec.code;

@@ -684,7 +684,7 @@ struct MemoryManager;
 extern "C" extern int DAT_14207a958;
 extern "C" extern int DAT_14369ac98;
 extern "C" extern MemoryManager DAT_14369a810;
-extern "C" extern char str_1418100a8[];  // "Arrow%d"
+extern "C" extern char DAT_1418100a8[];  // "Arrow%d"
 extern "C" extern char DAT_141b58020[];  // ""
 extern "C" void** AIProcess_GetBothHands(void*);  // 1407206a0
 extern "C" int sub_14068ab20(void*, void*);
@@ -1398,7 +1398,7 @@ void Actor::AdjustArrowsInQuiver(char** root3D /* src: GUESS (medium) */, NiNode
     if (n) n->flags &= ~1u;
     for (int i = 1; i < iMaxArrowsInQuiver; ++i) {  // src: GUESS (high) loop index
         Str name;  // src: GUESS (medium) arrow node name
-        FormatString_27190(&name, str_1418100a8, i);
+        FormatString_27190(&name, str_ArrowD, i);
         NiAVObject* node;  // src: GUESS (medium) arrow node
         {
             FixedStrD tmp;  // src: GUESS (low) temporary fixed string

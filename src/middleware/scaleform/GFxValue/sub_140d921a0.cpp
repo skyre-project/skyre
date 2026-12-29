@@ -5,6 +5,7 @@
 #include "types/GFxResourceBinding.h"
 #include "types/GFxEditTextCharacter.h"
 #include <windows.h>
+#include "global_names.h"
 
 namespace {
 // Struct_140d921a0_unk110: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -53,7 +54,7 @@ extern "C" GFxFontResource* sub_140d921a0(GFxEditTextCharacter* self) {
             if (v5) {
                 RefCountImpl_AddRef(v5);
                 GFxLogBase_LogError_FromSubobject(v5 + 0x18,
-                                                  DAT_141a30200,
+                                                  str_ErrorFontIdIsReferringToNonFontResource,
                                                   ((Struct_140d921a0_unk110*)self->unk110)->unk30,
                                                   *(uint16_t*)self->Id,
                                                   (((Struct_140d921a0_unk110*)self->unk110)->unk60 & ~3ULL) + 0xc);
@@ -66,7 +67,7 @@ extern "C" GFxFontResource* sub_140d921a0(GFxEditTextCharacter* self) {
         if (v5) {
             RefCountImpl_AddRef(v5);
             GFxLogBase_LogError_FromSubobject(v5 + 0x18,
-                                              DAT_141a301a0,
+                                              str_ErrorResourceForFontIdIsNotFoundInText,
                                               ((Struct_140d921a0_unk110*)self->unk110)->unk30,
                                               *(uint16_t*)self->Id,
                                               (((Struct_140d921a0_unk110*)self->unk110)->unk60 & ~3ULL) + 0xc);

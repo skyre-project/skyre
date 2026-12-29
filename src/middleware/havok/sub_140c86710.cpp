@@ -53,7 +53,7 @@ extern "C" void hkVector4_setTransformedInversePos(__m128* out, const void* tran
 
 extern "C" unsigned DAT_14325a8e0;  // hkMonitorStream TLS index
 extern "C" char str_141a1a7f0[];  // "TtSphereBox"
-extern "C" char str_1419c09c0[];  // "Et"
+extern "C" char DAT_1419c09c0[];  // "Et"
 extern "C" const __m128 DAT_1417f3db0;  // abs mask
 extern "C" const __m128 DAT_1419e6b60;  // sign mask
 extern "C" const __m128 DAT_141864da0;  // negate mask
@@ -102,7 +102,7 @@ typedef void (*RemoveFn)(void*, unsigned, void*);
 }  // namespace
 
 extern "C" void sub_140c86710(hkpSphereBoxAgent* agent, CdBody* a, CdBody* b, hkpProcessCollisionInput* input, hkpProcessCollisionOutput* output) {
-    Timer(str_141a1a7f0);
+    Timer(str_TtSphereBox);
 
     __m128* ta = a->transform;
     ContactPoint* cp = (ContactPoint*)output->firstFreeContactPoint;
@@ -192,5 +192,5 @@ extern "C" void sub_140c86710(hkpSphereBoxAgent* agent, CdBody* a, CdBody* b, hk
         }
     }
 done:
-    Timer(str_1419c09c0);
+    Timer(str_Et);
 }

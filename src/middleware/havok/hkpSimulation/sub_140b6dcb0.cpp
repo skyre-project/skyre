@@ -80,7 +80,7 @@ extern "C" long long sub_140b6dcb0(hkpSimulation* self) {
         if ((int)self->previousStepResult == 2) {
             self->currentPsiTime = self->physicsDeltaTime + self->currentPsiTime;
             if (self->world->worldPostCollideListeners.size != 0) {
-                TtRec(DAT_1419f5898);
+                TtRec(str_TtPostCollideCB);
                 hkpWorldCallbackUtil_firePostCollideCallback((char*)self->world, info);
                 TtRec(str_Et);
             }

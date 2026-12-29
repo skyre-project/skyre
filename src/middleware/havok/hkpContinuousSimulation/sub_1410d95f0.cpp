@@ -3,6 +3,7 @@
 #include "types/hkpRigidBody.h"
 #include <stdint.h>
 #include <intrin.h>
+#include "global_names.h"
 
 namespace {
 // Struct_1410d95f0_base: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -57,7 +58,7 @@ struct Arr16 {
     unsigned int capAndFlags;
 };
 
-extern "C" void* off_1420BCE08[];
+extern "C" void* DAT_1420bce08[];
 extern "C" long long hkpLinkedCollidable_getCollisionEntriesSorted(char* self, Arr16* a2);  // 140c03870
 extern "C" void hkSweptTransformUtil_lerp2(__m128* a1, float a2, __m128* a3);  // 140c023c0
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
@@ -91,7 +92,7 @@ extern "C" void sub_1410d95f0(hkpRigidBody* a1, int a2, float a3, char** a4, Arr
                         }
                     }
                     if (a5->size == (int)(a5->capAndFlags & 0x3FFFFFFFu)) {
-                        hkArrayUtil_reserveMore((void***)off_1420BCE08, a5, 8);
+                        hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, a5, 8);
                     }
                     *((void**)a5->data + a5->size++) = *(void**)(base + offset);
                     count = localArr.size;
@@ -107,8 +108,8 @@ extern "C" void sub_1410d95f0(hkpRigidBody* a1, int a2, float a3, char** a4, Arr
         // retail: mov rax,[0x1420bce08] (the allocator's vtable); call [rax+0x20] with rcx = &allocator. Was
         // *(char**)off[0] + 0x20 (the first slot's code bytes taken as the table): crashed on coc 11-10 once the
         // broadphase shift produced real pairs and this array grew.
-        (*(void (**)(void*, void*, uint64_t))((char*)off_1420BCE08[0] + 0x20))(
-            off_1420BCE08,
+        (*(void (**)(void*, void*, uint64_t))((char*)hkContainerHeapAllocator_s_alloc[0] + 0x20))(
+            hkContainerHeapAllocator_s_alloc,
             localArr.data,
             (localArr.capAndFlags & 0x3FFFFFFFu) << 4);
     }

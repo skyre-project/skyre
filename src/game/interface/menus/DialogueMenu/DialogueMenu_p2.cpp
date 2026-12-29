@@ -33,7 +33,7 @@ extern "C" char* DAT_143230778;
 extern "C" UIMessageQueue* DAT_1421a05c0;
 extern "C" InterfaceStrings* DAT_1421a05c8;
 extern "C" char DAT_141b58020[];
-extern "C" char str_141974a08[];
+extern "C" char DAT_141974a08[];
 extern "C" IUIMessageData* HUDData_CreateHUDData_8da10(int a, int b, void* c, void* d);  // 14098da10
 extern "C" void SendHUDMessage_PopHUDMode(char* a);  // 1409350a0
 namespace {
@@ -450,7 +450,7 @@ void DialogueMenu::CloseMenu() {
         InterfaceStrings* src = g_pInterfaceStrings;  // src: GUESS (low) (base for +0xa0 message source)
         IUIMessageData* data = HUDData_CreateHUDData_8da10(9, 0, str_Empty_19, nullptr);  // src: GUESS (low) (message payload)
         msgQueue->AddMessage(&*(uint64_t*)&src->hudMenu.data, 0, data);
-        SendHUDMessage_PopHUDMode(str_141974a08);
+        SendHUDMessage_PopHUDMode(str_DialogueMode);
     }
 }
 

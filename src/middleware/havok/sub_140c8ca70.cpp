@@ -65,7 +65,7 @@ extern "C" void* sub_140c8ca70(void* bodyA, void* bodyB, Struct_140c8ca70_a3* in
             Struct_140c8ca70_o* o = (Struct_140c8ca70_o*)((hkMemoryAllocator*)mm)->blockAlloc(0x90);
             o->unk08 = 0x90;
             hkpGskfAgent_ctor(o, bodyA, bodyB, mgr);
-            allocName = DAT_141a19958;
+            allocName = hkpPredGskfAgent_vftable;
             goto LABEL_11;
         }
         Struct_140c8ca70_tls* tls = (Struct_140c8ca70_tls*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
@@ -81,7 +81,7 @@ extern "C" void* sub_140c8ca70(void* bodyA, void* bodyB, Struct_140c8ca70_a3* in
     streamAgent->memSizeAndFlags = 0x68;
     shapeCollectionAgent = streamAgent;
     streamAgent->ctor((void**)bodyB, (char*)bodyA, (char**)input, (char*)heldManager);
-    allocName = DAT_141a1a088;
+    allocName = hkpSymmetricAgent_hkpShapeCollectionAgent_vftable;
 LABEL_11:
     *(void**)shapeCollectionAgent = allocName;
     return shapeCollectionAgent;

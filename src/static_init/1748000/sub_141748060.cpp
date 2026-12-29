@@ -10,7 +10,7 @@ extern "C" char DAT_1417df350[];
 #include "static_form_factory.h"
 
 extern "C" void sub_141748060() {
-    StaticFormFactory<0x37>* factory = (StaticFormFactory<0x37>*)&DAT_14207b7b0;
+    StaticFormFactory<0x37>* factory = (StaticFormFactory<0x37>*)&g_ConcreteFormFactory_TESClimate_55;
     factory->vtbl = ConcreteFormFactory_TESClimate_55_vftable;
     factory->~StaticFormFactory();
 }

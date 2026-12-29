@@ -58,7 +58,7 @@ extern "C" int DAT_14369ac98;
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-extern "C" char unk_14369a810[];
+extern "C" char DAT_14369a810[];
 
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void* crt_memcpy(void* dst, const void* src, unsigned long long n);  // 1415a97ec
@@ -87,8 +87,8 @@ extern "C" unsigned char sub_1402aa120(long long reserved /* src: GUESS (low) */
         unsigned int payloadSize = (((Struct_1402aa120_src_3*)src)->unk28);  // src: GUESS (medium)
         unsigned int allocSize = payloadSize + 0x10;  // src: GUESS (medium)
         if (MemoryManager_Instance_uiinitFence != 2)
-            ((MemoryManager*)unk_14369a810)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        Struct_1402aa120_block* block = (Struct_1402aa120_block*)MemoryManager_Allocate_size_align_aligned((MemoryManager*)unk_14369a810, allocSize, 0, false);  // src: GUESS (medium)
+            ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
+        Struct_1402aa120_block* block = (Struct_1402aa120_block*)MemoryManager_Allocate_size_align_aligned((MemoryManager*)MemoryManager_Instance_cbuffer, allocSize, 0, false);  // src: GUESS (medium)
         outBlock->unk00 = block;
         *outSize = allocSize;
         if (block) {

@@ -24,7 +24,7 @@ extern "C" void* DAT_143275ae0;
 extern "C" void sub_140e0b0c0(GFxSwfLoadContext* self /* src: GUESS (high) */) {
     unsigned int charId = (unsigned int)(unsigned short)GFxLoadProcess_ReadU16((char*)self);  // src: GUESS (medium)
     unsigned int pos = self->unk9C - self->unk98 + self->unk94;  // src: GUESS (low)
-    GFxLogBase_LogParse_2b8b0(&self->unk20, DAT_141a3cf18, charId, pos);
+    GFxLogBase_LogParse_2b8b0(&self->unk20, str_GFxDefineBitsJpeg2LoaderCharidPos0x, charId, pos);
 
     Struct_140e0b0c0* owner = self->unk18;  // src: GUESS (low)
     void* result = 0;  // src: GUESS (medium)
@@ -44,7 +44,7 @@ extern "C" void sub_140e0b0c0(GFxSwfLoadContext* self /* src: GUESS (high) */) {
         // loader vtable +0x20 performs the actual JPEG load into targetData
         result = (*(void* (**)(void*, void*, void*))(*(char**)loader + 0x20))(loader, targetData, dataSource);
     } else {
-        GFxLogBase_GFxLoadProcess_LogError(&self->unk20, DAT_141a3cf50);
+        GFxLogBase_GFxLoadProcess_LogError(&self->unk20, str_ErrorJpegSystemIsNotInstalledCanTLoad);
     }
     unsigned int key = charId;  // src: GUESS (low)
     GFxLoadProcess_AddImageResource(self, &key, result);

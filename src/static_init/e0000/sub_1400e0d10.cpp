@@ -16,8 +16,8 @@ extern "C" void* DAT_143271598;
 
 extern "C" void* sub_1400e0d10() {
     Opaque_1400e0d10_r* r = (Opaque_1400e0d10_r*)(hkpMeshShape_getVtable());
-    hkpMeshShapeTypeInfo = (void*)str_141a10ed0;
-    DAT_143271578 = (void*)str_141a10ee0;
+    hkpMeshShapeTypeInfo = (void*)str_hkpMeshShape;
+    DAT_143271578 = (void*)str_hkpMeshShape_2;
     DAT_143271580 = (void*)hkpMeshShape_hkpMeshShape_IfNotNull;
     DAT_143271588 = (void*)sub_140c2cbb0;
     DAT_143271598 = (void*)0x80;

@@ -1833,7 +1833,7 @@ static_assert(sizeof(Struct_140787d30_arr) == 0x20, "Struct_140787d30_arr layout
 extern "C" void ProcessLists_GetActorsWithinRangeOfPoint(ProcessLists*, void*, float, void*, unsigned char);  // 14078a860
 // Opaque_140787e10_out: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140787e10_out;
-extern "C" float dword_1417ED6A8;
+extern "C" float DAT_1417ed6a8;
 extern "C" long long FindNearestRefCandidate(ProcessLists* a1, float* a2, float a3, char* a4, char a5);  // 14078b1f0
 // 14078b1f0
 namespace {
@@ -3779,7 +3779,7 @@ long long ProcessLists::GetClosestActorWithinRangeOfPoint(float* origin /* src: 
     SKD_FN(140787e10);
     Opaque_140787e10_out* out /* src: GUESS (medium) */ = (Opaque_140787e10_out*)out__p;
     QueryCtx ctx;
-    float maxDist = dword_1417ED6A8; // src: GUESS (medium) global default distance
+    float maxDist = kFloat_Max; // src: GUESS (medium) global default distance
     ctx.out = out;
     ctx.maxDist = maxDist;
     return FindNearestRefCandidate(this, origin, radius, (char*)&ctx, flags);

@@ -27,7 +27,7 @@ extern "C" char GFxValue_ObjectInterface_GetElement(void* a1, void* a2, int a3, 
 extern "C" unsigned char GFxValue_ObjectInterface_Invoke(void* self, void* slot2, long long extra, const char* name, void* recs, unsigned int count, char resolve);  // 140cf6160
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, void* t, void* p);  // 140cf6890
 extern "C" bool GFxValue_ObjectInterface_SetMember(void* self, void* slot2, const void* key, void* arg, char resolve);  // 140cf8350
-extern "C" char str_141b58020[];
+extern "C" char DAT_141b58020[];
 extern "C" char* DAT_1432049c0;
 extern "C" void** DAT_1432111b0;
 extern "C" uint32_t DAT_1432111b8;
@@ -102,7 +102,7 @@ struct BSString : BSStr {
     __forceinline BSString(const char* s) {
         data = nullptr;
         size = 0;
-        BSString_Set_0d710(this, s ? s : str_141b58020, 0);
+        BSString_Set_0d710(this, s ? s : str_Empty_19, 0);
     }
     __forceinline ~BSString() {
         char* p = data;
@@ -173,7 +173,7 @@ void ModManager__DeleteAllModsConfirmCallback::Invoke(char confirmed /* src: GUE
         BSString str(cur->p0->str);
         GFxValue val;
         char* s = str.data;
-        ContentMenu_GetMovieMember(g_ContentMenu, s ? s : str_141b58020, &val);
+        ContentMenu_GetMovieMember(g_ContentMenu, s ? s : str_Empty_19, &val);
 
         uint32_t t = val.type;
         uint32_t masked = t & 0x8F;

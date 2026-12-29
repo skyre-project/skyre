@@ -1,5 +1,6 @@
 // name: hkbServerDebugDisplay_SendSetGlobalWordVariable  // src: GUESS (confidence: medium) (builds an hkbSetWordVariableCommand with a word value, marked as global, and sends it)
 #include <windows.h>
+#include "global_names.h"
 
 namespace {
 // Struct_141104a00_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -26,7 +27,7 @@ struct SetWordCmd {
 // hkbSetWordVariableCommand builder: stack command, forwarded to sub_141123fe0(this+0x10, &cmd)
 extern "C" void sub_141104a00(Struct_141104a00_a1* display /* src: GUESS (medium) */, int variableId /* src: GUESS (medium) */, int* valuePtr /* src: GUESS (medium) */, char variableType /* src: GUESS (medium) */) {
     SetWordCmd cmd;
-    cmd.vt = (void**)DAT_141a958f0;
+    cmd.vt = (void**)hkbSetWordVariableCommand_vftable;
     cmd.a = variableId;
     cmd.b = *valuePtr;
     cmd.f1 = 0x1FFFF;

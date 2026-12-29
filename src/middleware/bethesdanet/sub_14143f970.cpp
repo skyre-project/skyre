@@ -37,8 +37,8 @@ extern "C" void* sub_14143f970(char* object /* src: GUESS (low) */) {
     agent.c = 0;
     agent.d = 0;
     agent.e = 0;
-    unsigned long long n = wcslen16(DAT_141af2148);
-    FixedStringW_48_Append((long long*)&agent, (const unsigned short*)DAT_141af2148, n);
+    unsigned long long n = wcslen16(wstr_XBNETAgent);
+    FixedStringW_48_Append((long long*)&agent, (const unsigned short*)wstr_XBNETAgent, n);
     bnet_Request_AddHeader_49860(object, &agent, (void*)agentText);
     void* result = g_bnet_ModDetails_dtor_ptr;
     if (agent.a) {

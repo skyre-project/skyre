@@ -34,7 +34,7 @@ extern "C" char DAT_14326db28[];
 extern "C" char DAT_14326fb28[];
 extern "C" char DAT_14326fb30[];
 extern "C" char DAT_1420c5a58[];
-extern "C" char off_141a05ff0[];
+extern "C" char DAT_141a05ff0[];
 
 extern "C" void* BSResource_GetLocationRoot(void* self, char v);  // 140ece4c0
 extern "C" BSResource__IEntryDB* IEntryDB_ctor(void* self);  // 140ecd450: IEntryDB::IEntryDB
@@ -84,7 +84,7 @@ extern "C" long long sub_140bc4f40(void) {
             --remaining;
         } while (remaining);
         *(long long*)g_InitializeGlobalTables_ptr_8 = 0;
-        *(void**)g_BSResource_EntryDB_BShkbHkxDB_DBTraits = off_141a05ff0;
+        *(void**)g_BSResource_EntryDB_BShkbHkxDB_DBTraits = BSResource_EntryDB_BShkbHkxDB_DBTraits_vftable;
         BSResource_EntryDB_BShkbHkxDB_pInstance = initTable;
     }
     tables->unk230 = ctx;

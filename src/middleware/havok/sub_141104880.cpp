@@ -1,6 +1,7 @@
 // name: hkbServerDebugDisplay_SendSimulationControl_ByFlag  // src: GUESS (confidence: low) (builds an hkbSimulationControlCommand with command 4 or 5 by the flag and sends it)
 // sub_141104880: builds an hkbSimulationControlCommand on the stack and forwards it to sub_141123fe0 at this+0x10.
 #include <windows.h>
+#include "global_names.h"
 
 namespace {
 // Struct_141104880_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -22,7 +23,7 @@ struct Cmd {
 extern "C" void sub_141104880(Struct_141104880_a1* display /* src: GUESS (medium) */, char paused /* src: GUESS (medium) */) {
     Cmd c;
     c.f = 0x1ffff;
-    c.vt = DAT_141a95890;
+    c.vt = hkbSimulationControlCommand_vftable;
     c.k = (paused == 0) + 4;
     CallFunctionPointer_At8((char*)&display->unk10, (char*)&c);
 }

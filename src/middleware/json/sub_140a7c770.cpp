@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: Json::Exception::~Exception  // src: GUESS (confidence: high) (Json::Exception dtor body (string free, then std::exception destroy, tail-jump))
 // sub_140a7c770: Json::Exception dtor body (string free, then std::exception destroy, tail-jump)
 
@@ -20,7 +21,7 @@ extern "C" char DAT_1419b60e0[];
 extern "C" char DAT_1419b5980[];
 
 extern "C" void sub_140a7c770(Struct_140a7c770_p* p) {
-    p->unk00 = DAT_1419b60e0;
+    p->unk00 = Json_Exception_vftable;
     unsigned long long cap = p->unk30;
     if (cap >= 0x10) {
         char* v3 = p->unk18;
@@ -35,6 +36,6 @@ extern "C" void sub_140a7c770(Struct_140a7c770_p* p) {
     p->unk28 = 0;
     p->unk30 = 0xF;
     ((char*)p)[0x18] = 0;
-    p->unk00 = DAT_1419b5980;
+    p->unk00 = std_exception_vftable;
     crt_std_exception_destroy(&p->unk08);
 }

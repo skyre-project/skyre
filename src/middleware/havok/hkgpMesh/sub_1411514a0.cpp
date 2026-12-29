@@ -15,7 +15,7 @@ struct Obj_sub_1411514a0 {
 };
 }
 extern "C" void* sub_1411514a0(Obj_sub_1411514a0* a1, char a2) {
-    a1->__vftable = DAT_141a98488;
+    a1->__vftable = hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_int_Collector_vftable;
     if (a2 & 1) {
         if (!(a2 & 4)) {
             hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);

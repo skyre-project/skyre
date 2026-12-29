@@ -59,7 +59,7 @@ extern "C" long long sub_140b02660(Struct_140b02660_a1* self, int generatorIndex
         boneWeightArray->cachedBindables.size = 0;
         boneWeightArray->cachedBindables.capacityAndFlags = 0x80000000u;
         boneWeightArray->areBindablesCached = 0;
-        *(void**)boneWeightArray = DAT_1419dd950;
+        *(void**)boneWeightArray = hkbBoneWeightArray_vftable;
         boneWeightArray->boneWeights.data = 0;
         boneWeightArray->boneWeights.size = 0;
         boneWeightArray->boneWeights.capacityAndFlags = 0x80000000u;

@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: std::_Func_impl_no_alloc::_Move_140a6c9e0  // src: EXE (RTTI: vtable slot 1 of std::_Func_impl_no_alloc<<>,void,BSPlatform::BNetResult,u64,BSPlatform::BSContentId>)
 // Construct _Func_impl_no_alloc lambda wrapper: vtable, captured qword, embedded sub-object; returns self.
 
@@ -15,7 +16,7 @@ extern "C" Rec* BSPlatform_ContentId_ContentId_Copy(Rec* dst, const Rec* src);  
 extern "C" char DAT_1419b36d8[];
 
 extern "C" void** sub_140a6c9e0(Struct_140a6c9e0_a1* a1, void** a2) {
-    *a2 = DAT_1419b36d8;
+    *a2 = std_Func_impl_no_alloc_lambda_e0fe5a86a1e5b944659f1772d2145b3f_void_BSPlatform_BNetResult_unsigned_int64_BSPla;
     a2[1] = a1->unk08;
     BSPlatform_ContentId_ContentId_Copy((Rec*)(a2 + 2), (const Rec*)&a1->unk10);
     return a2;

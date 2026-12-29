@@ -4,6 +4,7 @@
 #include "types/GFxSprite.h"
 #include "types/GFxMovieRoot.h"
 #include <windows.h>
+#include "global_names.h"
 
 namespace {
 // Struct_140cf5c00_v17: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -27,7 +28,7 @@ struct VObj;
 struct Obj;
 
 extern "C" char DAT_141a23718[];
-extern "C" char DAT_1418eecd4[];
+extern "C" char str_1418eecd4[];
 
 extern "C" void* GFxCharacterHandle_ResolveCharacter(void* a, void* b);  // 140d37030
 extern "C" bool GFxValue_ObjectInterface_GetMember(void** ctx, VObj* obj, void* x, char* var, bool flag);  // 140cf5a40
@@ -40,9 +41,9 @@ extern "C" char sub_140cf5c00(void** self, void* pdata /* src: GUESS (medium) */
     if (!character)
         return 0;
     if ((*(unsigned (**)(void*))(*(char**)character + 0x160))(character) != 4) {
-        char* v10 = DAT_1418eecd4;
+        char* v10 = str_text;
         if (ishtml)
-            v10 = DAT_141a23718;
+            v10 = str_htmlText;
         return GFxValue_ObjectInterface_GetMember(self, (VObj*)pdata, v10, pval, true);
     }
     GFxMovieRoot* ctx = (GFxMovieRoot*)*self;

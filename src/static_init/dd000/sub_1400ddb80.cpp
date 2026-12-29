@@ -24,8 +24,8 @@ extern "C" char DAT_143266770[];
 extern "C" void* sub_1400ddb80(void) {
     void* r = BSiStateTaggingGenerator_getVtable();
     ((Struct_1400ddb80_DAT_143266770*)BSiStateTaggingGeneratorTypeInfo)->unk20 = r;
-    *(const char**)&((Struct_1400ddb80_DAT_143266770*)BSiStateTaggingGeneratorTypeInfo)->unk00 = DAT_141a02400;
-    *(const char**)&((Struct_1400ddb80_DAT_143266770*)BSiStateTaggingGeneratorTypeInfo)->unk08 = DAT_141a02838;
+    *(const char**)&((Struct_1400ddb80_DAT_143266770*)BSiStateTaggingGeneratorTypeInfo)->unk00 = str_BSiStateTaggingGenerator;
+    *(const char**)&((Struct_1400ddb80_DAT_143266770*)BSiStateTaggingGeneratorTypeInfo)->unk08 = str_BSiStateTaggingGenerator_2;
     ((Struct_1400ddb80_DAT_143266770*)BSiStateTaggingGeneratorTypeInfo)->unk10 = (void*)sub_140bafd00;
     ((Struct_1400ddb80_DAT_143266770*)BSiStateTaggingGeneratorTypeInfo)->unk18 = (void*)sub_140bafd10;
     ((Struct_1400ddb80_DAT_143266770*)BSiStateTaggingGeneratorTypeInfo)->unk28 = 0x60;

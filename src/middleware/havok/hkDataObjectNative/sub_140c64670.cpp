@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: hkDataObjectNative::hkDataObjectNative  // src: HAVOK_SDK (called from a matched function 0.787; the same name in the 2010.2.0-r1 x86 libraries (overloads); declared (2010.2 overloads: not resolved))
 // constructs hkDataObjectNative-like object: sets vtable, looks up class via owner if needed
 
@@ -34,7 +35,7 @@ extern "C" char DAT_141a18c18[];
 
 extern "C" void* sub_140c64670(Struct_140c64670_self* self, Struct_140c64670_a2* h /* name src: FO4_PDB */, Struct_140c64670_world* world /* name src: FO4_PDB */) {
     self->unk08 = (void*)0xFFFF;
-    self->unk00 = DAT_141a18c18;
+    self->unk00 = hkDataObjectNative_vftable;
     char* v = (char*)h->unk08;
     if (!v) {
         void* o = world->unk18;

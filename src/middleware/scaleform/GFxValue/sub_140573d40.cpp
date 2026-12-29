@@ -58,7 +58,7 @@ extern "C" long long sub_140573d40(Struct_14056ffd0* object /* src: GUESS (low) 
         if (((Struct_140573d40_a1*)object)->unk148)
             unk148 = (const char*)(((Struct_140573d40_a1*)object)->unk148);
         GFxMovieView_CreateString(object->unk48, &t, unk148);
-        GFxValue_ObjectInterface_SetMember((void**)object->unk68, (char*)object->unk78, DAT_1418eeca0, &t,
+        GFxValue_ObjectInterface_SetMember((void**)object->unk68, (char*)object->unk78, str_DefaultEmail, &t,
                                            (object->unk70 & 0x8f) == 8);
         ContentMenu_ShowEULA(object, 0);
         unsigned long long result = t.flags >> 6;

@@ -26,7 +26,7 @@ struct Opaque_140ba2750_a4;  // src: SHAPE (opaque placeholder: the pointer is o
 extern "C" void* sub_140ba2750(Obj_sub_140ba2750* self, Opaque_140ba2750_a2* entityA, Opaque_140ba2750_a3* entityB, Opaque_140ba2750_a4* userData) {
     hkpBinaryAction_ctor(self, entityA, entityB, userData);
     *(unsigned int*)(&self->unk50) = 0x3DCCCCCDu;
-    self->__vftable = DAT_1419f9fc0;
+    self->__vftable = hkpAngularDashpotAction_vftable;
     *(unsigned int*)(&self->unk54) = 0x3C23D70Au;
     _mm_store_ps((float*)(&self->unk40), _mm_load_ps((const float*)kVec4_0_0_0_1_copy2));
     return self;

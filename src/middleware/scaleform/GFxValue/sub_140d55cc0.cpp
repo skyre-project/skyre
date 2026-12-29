@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140d55cc0: GFx_SpriteGotoAndPlay handler; resolves frame index arg and dispatches via vtable slots 0x280/0x288/0x290.
 #include "types/GASFnCall.h"
+#include "global_names.h"
 
 namespace {
 // Struct_140d55cc0_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -63,7 +64,7 @@ extern "C" long long sub_140d55cc0(GASFnCall* fnCall) {
         Struct_140d55cc0_v4* characterHandle = (Struct_140d55cc0_v4*)result->unkD0;
         if (!characterHandle)
             characterHandle = (Struct_140d55cc0_v4*)GFxASCharacter_CreateCharacterHandle((long long*)v3);
-        return GFxLogBase_GFxCharacter_LogScriptError((char*)&v3->unk18, (long long)DAT_141a2b280, *(const char**)characterHandle->unk18);
+        return GFxLogBase_GFxCharacter_LogScriptError((char*)&v3->unk18, (long long)str_ErrorGFxSpriteGotoAndPlayNeedsOneArg, *(const char**)characterHandle->unk18);
     }
     char* v5 = GASFnCall_Arg((char*)fnCall, 0);
     long long environment = (long long)fnCall->Env;

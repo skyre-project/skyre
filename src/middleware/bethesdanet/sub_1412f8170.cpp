@@ -13,6 +13,6 @@ extern "C" void sub_1412f8170(void* ctx, const char* fmt, ...) {
     if (DAT_1420d501a) {
         va_list ap;
         va_start(ap, fmt);
-        bnet_Logger_Write(ctx, g_bnet_WebSocketJob_CheckReceiveFrame_index, str_141ae63c8, fmt, ap);
+        bnet_Logger_Write(ctx, g_bnet_WebSocketJob_CheckReceiveFrame_index, str_BDKNetwork, fmt, ap);
     }
 }

@@ -18,7 +18,7 @@ extern "C" void* TESLeveledList_GetFormAsLeveledList(void* form);  // 1401e9fc0
 extern "C" void TESLeveledList_AddScriptAddedLeveledObject(TESLeveledList* leveledList, TESForm* listForm, unsigned short level, unsigned short count, TESForm* formToAdd);  // 1401ea230
 extern "C" float ConsoleLog_PrintLine(void* a, void* b, ...);  // 14090f1b0
 
-extern "C" char str_14183f130[];
+extern "C" char DAT_14183f130[];
 extern "C" char str_14183f188[];
 extern "C" char str_14183f1b8[];
 extern "C" void* DAT_142078218[];
@@ -42,7 +42,7 @@ extern "C" bool sub_14036c260(SCRIPT_PARAMETER* apParameters /* name src: FO4_PD
             if (((bool (*)(void*, unsigned int))(*(TESLeveledList_vtbl**)(leveledList))->GetCanContainFormsOfType)(leveledList, formToAdd[0x1a])) {
                 TESLeveledList_AddScriptAddedLeveledObject(leveledList, plevlistform, level, count, (TESForm*)formToAdd);
                 if (console_tls600) {
-                    ConsoleLog_PrintLine(g_pConsoleLog, str_14183f130);
+                    ConsoleLog_PrintLine(g_pConsoleLog, str_FormAdded);
                 }
             } else if (console_tls600) {
                 ConsoleLog* console = (ConsoleLog*)g_pConsoleLog;  // src: GUESS (high) console output target

@@ -12,7 +12,7 @@ extern "C" hkbBlenderGeneratorInternalState* sub_140b02ec0(void) {
     hkMemoryRouter* ctx = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* mgr = ctx->heap;
     hkbBlenderGeneratorInternalState* r = (hkbBlenderGeneratorInternalState*)mgr->blockAlloc(0x40);
-    *(void**)r = DAT_1419de2c0;
+    *(void**)r = hkbBlenderGeneratorInternalState_vftable;
     *(unsigned int*)&r->memSizeAndFlags = 0x1FFFF;
     r->childrenInternalStates.data = 0;
     r->childrenInternalStates.size = 0;

@@ -70,7 +70,7 @@ extern "C" void* DAT_143258198;
 extern "C" void* DAT_1432581a0;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
-extern "C" char str_141b58020[];
+extern "C" char DAT_141b58020[];
 namespace {
 
 struct GFxVal {
@@ -217,7 +217,7 @@ after_lookup:
         foundVal1 = cardEntry;
     }
 
-    const char* emptyStr = str_141b58020;
+    const char* emptyStr = str_Empty_19;
     BSString_Set_0d710((BSStr*)&this->effectDescription, emptyStr, 0);
 
     const char* secondStr;
@@ -286,13 +286,13 @@ after_lookup:
             if (existingLength + newLength + 1 < this->effectDescription.capacity) {
                 BSString_Append_497e0(&foundVal1->effectDesc.data, " ");
                 const char* s = *(const char**)&this->effectDescription;
-                emptyStr = str_141b58020;
+                emptyStr = str_Empty_19;
                 BSString_Append_497e0(&foundVal1->effectDesc.data, s ? s : emptyStr);
                 srcPtr = foundVal1->effectDesc.data;
                 dstStr = (BSStr*)&this->effectDescription;
                 goto do_set_effects;
             }
-            emptyStr = str_141b58020;
+            emptyStr = str_Empty_19;
         }
         srcPtr = *(const char**)&this->effectDescription;
         dstStr = (BSStr*)&foundVal1->effectDesc.data;

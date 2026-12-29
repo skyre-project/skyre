@@ -65,7 +65,7 @@ extern "C" __int64 sub_140ba1c90(hkpPhysicsData* a1, hkpWorld* a2, bool a3) {
         hkpPhysicsSystemWithContacts* v10 = (hkpPhysicsSystemWithContacts*)((hkMemoryAllocator*)tls->unk58)->blockAlloc(0x78);
         v10->memSizeAndFlags = 0x78;
         hkpPhysicsSystem_ctor(v10);
-        *(void**)v10 = DAT_1419fa790;
+        *(void**)v10 = hkpPhysicsSystemWithContacts_vftable;
         v10->contacts.data = 0;
         v10->contacts.size = 0;
         v10->contacts.capacityAndFlags = 0x80000000;

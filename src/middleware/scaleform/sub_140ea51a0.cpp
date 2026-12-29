@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: std::map<std::wstring>::_Insert_node_140ea51a0  // src: GUESS (confidence: medium) (puts a new node into the red-black tree and balances it)
 // sub_140ea51a0: red-black tree node insert (MSVC std::_Tree::_Insert_node shape): allocate a node for the value,
 // Opaque_140ea51a0_val: an object the code only passes on; src: SHAPE (class not known)
@@ -56,7 +57,7 @@ __forceinline void RotR(TTree* t, TNode* w) {
 
 extern "C" TNode** sub_140ea51a0(TTree* tree, TNode** out, bool addLeft, TNode* where, Opaque_140ea51a0_val* val) {
     if (tree->size >= 0x3FFFFFFFFFFFFFEull)
-        std_Xlength_error_a6ca9(DAT_141a41308);
+        std_Xlength_error_a6ca9(str_mapSetTTooLong);
 
     TNode* nn = MakeTreeNode(tree, val);
     ++tree->size;

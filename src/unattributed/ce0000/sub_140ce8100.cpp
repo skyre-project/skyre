@@ -24,7 +24,7 @@ extern "C" void* BSString_Append_497e0(void*, const char*);  // 1401497e0
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" __declspec(dllimport) __declspec(noreturn) void __cdecl _invalid_parameter_noinfo_noreturn(void);
 extern "C" __m128i DAT_141b5c0d0;
-extern "C" char str_1417f5da0[];
+extern "C" char DAT_1417f5da0[];
 extern "C" char DAT_141b58020[];
 namespace {
 struct TmpStr {
@@ -64,7 +64,7 @@ extern "C" void* sub_140ce8100(Struct_140ce8100_rec* rec /* src: GUESS (medium) 
         if (tmp.cap >= 16) text = *(const char**)tmp.buf;
         BSString_Set_0d710(out, text, 0);
     }
-    BSString_Append_497e0(out, str_1417f5da0);
+    BSString_Append_497e0(out, str_Dot);
     const char* name = rec->unk08;  // src: GUESS (high)
     if (!name) name = str_Empty_19;
     return BSString_Append_497e0(out, name);

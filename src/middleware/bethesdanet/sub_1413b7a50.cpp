@@ -30,8 +30,8 @@ static_assert(sizeof(Struct_1413b7a50_v5) == 0x28, "Struct_1413b7a50_v5 layout")
 
 extern "C" char DAT_141b05b18[];
 extern "C" char DAT_141b05cc0[];
-extern "C" char DAT_141af2028[];
-extern "C" char DAT_141b0d650[];
+extern "C" char str_141af2028[];
+extern "C" char str_141b0d650[];
 extern "C" char DAT_141b05d48[];
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
@@ -53,7 +53,7 @@ extern "C" void* sub_1413b7a50(void* a1, void* a2, void** a3) {
     volatile int flag = 0;
     char* volatile keep = self;
     Struct_1413b7a50_v5* url;
-    url = (Struct_1413b7a50_v5*)bnet_Url_ctor((char*)urlStorage, DAT_141b05b18);
+    url = (Struct_1413b7a50_v5*)bnet_Url_ctor((char*)urlStorage, str_accountsCheckDisplay);
     flag = 1;
     bnet_Url_AppendPath((char*)urlStorage, (const char*)a2);
     void* arg = url->unk00;
@@ -69,8 +69,8 @@ extern "C" void* sub_1413b7a50(void* a1, void* a2, void** a3) {
     a3[1] = 0;
     ((Struct_1413b7a50_self*)self)->unk23038 = 0;
     CALL(bnet_Request_AddAgentHeader_b7d10(self));
-    v8[0] = DAT_141b0d650;
-    CALL(bnet_Request_AddHeader_49740(self, (void*)DAT_141af2028, (void**)v8));
+    v8[0] = wstr_ApplicationJson;
+    CALL(bnet_Request_AddHeader_49740(self, (void*)wstr_Accept, (void**)v8));
     if (urlStorage[0]) {
         if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
             reinterpret_cast<void (*)(void*)>(g_bnet_ModDetails_dtor_ptr)(urlStorage[0]);

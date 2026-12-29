@@ -4,6 +4,7 @@
 #include "types/Struct_14134dc00.h"
 #include <windows.h>
 #include <intrin.h>
+#include "global_names.h"
 
 namespace {
 // Struct_141371210_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -44,9 +45,9 @@ struct SP {
 extern "C" char DAT_141afa0d0[];
 extern "C" char DAT_141afa158[];
 extern "C" char DAT_141af9f18[];
-extern "C" char DAT_141af2028[];
-extern "C" char DAT_141af2398[];
-extern "C" char DAT_141b0d650[];
+extern "C" char str_141af2028[];
+extern "C" char str_141af2398[];
+extern "C" char str_141b0d650[];
 extern "C" char DAT_141afa1e0[];
 extern "C" char DAT_141afa1f8[];
 extern "C" char DAT_141afa208[];
@@ -67,7 +68,7 @@ extern "C" void FixedString_Append_8baf0(char* self, const void* src, unsigned l
 extern "C" void JsonWriter_WriteTextMember(void* self, void* a, void* b);  // 14128ab20
 
 extern "C" void* sub_141371210(Struct_14134dc00* result, SP* object /* src: GUESS (low) */, long long* a3, SP* a4) {
-    bnet_Request_ctor_d39a0(result, 10, DAT_141af9f18, 1, 0, 0);
+    bnet_Request_ctor_d39a0(result, 10, str_ugcmodsV1PartnerVerifiedCreator, 1, 0, 0);
     result->unk00 = DAT_141afa0d0;
     JsonWriter_ctor_ffec0(&result->unk21FB8);
     result->unk23028 = a4->p;
@@ -76,8 +77,8 @@ extern "C" void* sub_141371210(Struct_14134dc00* result, SP* object /* src: GUES
     a4->c = 0;
     result->unk23038 = 0;
     bnet_Request_AddAgentHeader_71570((char*)result);
-    void* v15 = DAT_141b0d650;
-    bnet_Request_AddHeader_49740((char*)result, DAT_141af2028, &v15);
+    void* v15 = wstr_ApplicationJson;
+    bnet_Request_AddHeader_49740((char*)result, wstr_Accept, &v15);
     result->unk00 = DAT_141afa158;
     bnet_Request_AddStandardHeaders(result);
     SP tmp = {0, 0};
@@ -88,20 +89,20 @@ extern "C" void* sub_141371210(Struct_14134dc00* result, SP* object /* src: GUES
     tmp.p = object->p;
     tmp.c = c;
     bnet_Request_AddSessionToken((Client*)result, tmp, 0);
-    bnet_Request_AddHeader_d4050(result, DAT_141af2398);
+    bnet_Request_AddHeader_d4050(result, str_ApplicationJson);
     if (bnet_IsNullOrEmpty((char*)*a3)) {
         *(long long*)&result->unk23038 = 0x1000000000001LL;
         Struct_141371210_rbx* rbx = (Struct_141371210_rbx*)result->unk23028;
         if (rbx->unk2B0 == 0) {
             *(void**)&rbx->unk2B0 = 0;
             ((char*)rbx)[0x2b8] = 0;
-            unsigned long long n = bnet_StringLength(DAT_141afa1e0);
-            FixedString_Append_8baf0((char*)&rbx->unk2A8, DAT_141afa1e0, n);
+            unsigned long long n = bnet_StringLength(str_InvalidProductGroup);
+            FixedString_Append_8baf0((char*)&rbx->unk2A8, str_InvalidProductGroup, n);
         }
     } else {
         JsonWriter_BeginObject((char*)&result->unk21FB8);
-        JsonWriter_BeginObject_Named((char*)&result->unk21FB8, DAT_141afa1f8);
-        JsonWriter_WriteTextMember(&result->unk21FB8, DAT_141afa208, (void*)*a3);
+        JsonWriter_BeginObject_Named((char*)&result->unk21FB8, str_application);
+        JsonWriter_WriteTextMember(&result->unk21FB8, str_productGroup, (void*)*a3);
         JsonWriter_EndObject((Q*)&result->unk21FB8);
         JsonWriter_EndObject((Q*)&result->unk21FB8);
     }

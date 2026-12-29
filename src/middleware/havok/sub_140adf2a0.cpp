@@ -18,8 +18,8 @@ extern "C" void** sub_140adf2a0(hkbTimerModifier* a1) {
         *(void***)a1 = (void**)hkbNode_vftable;
         hkStringPtr_ctor_a77c0((char*)&a1->name);
         a1->id = 0xFFFF;
-        *(void***)a1 = (void**)DAT_1419e1ef0;
-        return (void**)DAT_1419e1ef0;
+        *(void***)a1 = (void**)hkbTimerModifier_vftable;
+        return (void**)hkbTimerModifier_vftable;
     }
     return 0;
 }

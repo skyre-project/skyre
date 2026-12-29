@@ -3,6 +3,7 @@
 // then atexit(dtor).  Same /Ot TLS-address-in-reg form as family B.  VA 0x14001a870, 109 bytes.  Build: -EHs -Ot.
 #include "types/ScriptEventSourceHolder.h"
 #include "static_init_scope_crt.h"
+#include "global_names.h"
 
 namespace {
 // Struct_14001a870_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -20,7 +21,7 @@ extern "C" void sub_14001a870() {
   {
     Struct_14001a870_owner* owner = (Struct_14001a870_owner*)ScriptEventSourceHolder::GetSingleton();   // fetched before the tag scope opens
     TagScope g(0x6a);
-    sub_1402d57d0((char*)&owner->unk268, DAT_14207bb38);
+    sub_1402d57d0((char*)&owner->unk268, g_DecalApplier);
   }
   crt_atexit(InitDecalApplierEventSink);
 }

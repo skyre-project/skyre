@@ -104,7 +104,7 @@ extern "C" void* sub_140b81280(Struct_140b81280_a1* self) {
     Struct_140b81280_value* value = (Struct_140b81280_value*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140b81280_v3* unk08 = (Struct_140b81280_v3*)value->unk08;
     if ((char*)unk08 < (char*)value->unk18) {
-        unk08->unk00 = DAT_1419f6418;
+        unk08->unk00 = str_TtEndOfStepCbs;
         unsigned long long t = __rdtsc();
         unk08->unk08 = t;
         value->unk08 = &unk08->unk10;

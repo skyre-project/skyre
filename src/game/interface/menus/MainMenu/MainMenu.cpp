@@ -249,7 +249,7 @@ extern "C" char str_14197b9a8[];
 extern "C" char str_14197b9b8[];
 extern "C" char str_14197b9d0[];
 extern "C" char str_14197b9e8[];
-extern "C" char str_1419769f0[];
+extern "C" char DAT_1419769f0[];
 namespace {
 struct GString {
     void* ptr;
@@ -1044,7 +1044,7 @@ void MainMenu::Accept(FxDelegateHandler__CallbackProcessor* a2__p) {
     a2->Process(GString(str_OnPS5DataTransfer), (void*)EmptyFunction_59f00);
     a2->Process(GString(str_OnOunceDataTransfer), (void*)EmptyFunction_59f20);
     a2->Process(GString(str_FirstTimeOunceDataTransferCheck), (void*)EmptyFunction_59f30);
-    a2->Process(GString(str_1419769f0), (void*)EmptyFunction_59f80);
+    a2->Process(GString(str_myLog), (void*)EmptyFunction_59f80);
 }
 
 // sub_140959f90  name: MainMenu::ProcessMessage  // src: COMMONLIB (vtable slot 0x4: UI_MESSAGE_RESULTS ProcessMessage(UIMessage& a_message) override)

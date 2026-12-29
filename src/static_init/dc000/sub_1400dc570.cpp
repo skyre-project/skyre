@@ -18,8 +18,8 @@ extern "C" char DAT_141a00eb8[];
 extern "C" void* sub_1400dc570() {
     Opaque_1400dc570_r* r = (Opaque_1400dc570_r*)(getVtableBGSGamebryoSequenceGenerator());
     DAT_143266810 = r;
-    BGSGamebryoSequenceGeneratorTypeInfo = (void*)DAT_141a00e18;
-    DAT_1432667f8 = (void*)DAT_141a00eb8;
+    BGSGamebryoSequenceGeneratorTypeInfo = (void*)str_BGSGamebryoSequenceGenerator;
+    DAT_1432667f8 = (void*)str_BGSGamebryoSequenceGenerator_2;
     DAT_143266800 = (void*)BGSGamebryoSequenceGenerator_BGSGamebryoSequenceGenerator_IfNotNull;
     DAT_143266808 = (void*)sub_140bafd40;
     DAT_143266818 = 0x70;

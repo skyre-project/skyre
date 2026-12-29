@@ -24,7 +24,7 @@ extern "C" char DAT_1419bfb90[];
 struct Opaque_140ab7840_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 extern "C" hkOArchive* sub_140ab7840(hkOArchive* self, Opaque_140ab7840_a2* a2, bool a3) {
     *(unsigned int*)&self->memSizeAndFlags = 0x1ffff;
-    *(char**)self = DAT_1419bfb90;
+    *(char**)self = hkOArchive_vftable;
     self->byteSwap = a3;
     hkMemoryRouter* value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = value->heap;

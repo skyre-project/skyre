@@ -43,7 +43,7 @@ extern "C" unsigned long long sub_1405f5c40(Struct_1405f5c40_a1* self /* src: GU
         BNETRequester_QueueRequestResponse((long long)self, a2, 0, 0x30);
         return 0xFFFFFFFFFFFFFFFFULL;
     }
-    f.v10[0] = (unsigned long long)DAT_141900148;
+    f.v10[0] = (unsigned long long)std_Func_impl_no_alloc_void_cdecl_BSPlatform_BNetResult_unsigned_int64_BSPlatform_BSUserContentCollection_cons;
     f.v10[1] = (unsigned long long)(char*)BNETRequester_OnRequestDone_fa8a0;
     f.v10[7] = (unsigned long long)f.v10;
     void* contentId = BSPlatform_ContentId_ContentId_FromPath(f.v11, a3);

@@ -92,7 +92,7 @@ extern "C" void sub_140c85210(void** a1, void** a2, Struct_140c85210_a3* a3, hkp
     Struct_140c85210_tls* tls = (Struct_140c85210_tls*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140c85210_cur* cur = (Struct_140c85210_cur*)tls->unk08;
     if ((uint64_t)cur < tls->unk18) {
-        cur->unk00 = DAT_141a1a6f0;
+        cur->unk00 = str_TtCapsTriangle;
         uint64_t tsc = __rdtsc();
         cur->unk08 = tsc;
         tls->unk08 = (uint64_t)&cur->unk10;

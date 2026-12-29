@@ -48,7 +48,7 @@ extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int el
 
 extern "C" char* sub_1410d4140(Struct_1410d4140_a1* self, hkpWorld* world) {
     hkpSimulation_ctor((char*)self, (char*)world);
-    self->unk00 = DAT_141a96198;
+    self->unk00 = hkpContinuousSimulation_vftable;
     self->unk40 = 0;
     self->unk48 = 0;
     self->unk4C = 0x80000000;

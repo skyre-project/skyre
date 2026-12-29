@@ -30,7 +30,7 @@ extern "C" char DAT_141ae16d8[];
 extern "C" void* sub_1412d1140(void** a1) {
     try {
         Struct_1412a0270* result = (Struct_1412a0270*)g_bnet_ModDetails_dtor_pItem(0x4d0);
-        result->unk00 = DAT_141ae16b8;
+        result->unk00 = bnet_detail_CallbackImpl_1_std_shared_ptr_bnet_ChunkUploadedResult_bnet_HttpResponseInfo_vftable;
         void* movedCallable[2];
         void* copiedCallable[2];
         void** movedPair;
@@ -71,7 +71,7 @@ extern "C" void* sub_1412d1140(void** a1) {
         result->unk4C8 = 0;
         *(void**)&result->unk78 = a1[0xF];
         *(void**)&result->unk4C0 = a1[0x98];
-        result->unk00 = DAT_141ae16d8;
+        result->unk00 = bnet_Callback_std_shared_ptr_bnet_ChunkUploadedResult_bnet_HttpResponseInfo_vftable;
         return result;
     } catch (...) {
         throw;

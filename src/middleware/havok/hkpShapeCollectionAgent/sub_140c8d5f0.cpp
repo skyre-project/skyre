@@ -50,7 +50,7 @@ extern "C" void* sub_140c8d5f0(hkpShapeCollectionAgent* a1, hkpCdBody* a2, hkpCd
     TlsBuf* v = (TlsBuf*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140c8d5f0_p* p = (Struct_140c8d5f0_p*)v->cur;
     if ((char*)p < v->end) {
-        p->unk00 = DAT_141a1af50;
+        p->unk00 = str_TtShapeCollection;
         unsigned long long t = __rdtsc();
         p->unk08 = t;
         v->cur = (char*)&p->unk10;

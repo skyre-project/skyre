@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: UI_Text_UninitializedCopy  // src: GUESS (confidence: medium) (loops over a source range copy-constructing 0xE8-byte UI_Text objects into dst, like std::uninitiali)
 
 namespace {
@@ -37,7 +38,7 @@ extern "C" char* sub_14013e010(char* first, char* last, Struct_14013e010_dst* ds
     char* i = first;
     for (; i != last; i += 0xE8) {
         UI_element_ctor_2ddc0((char*)dst, i);
-        *(void**)dst = DAT_141b59f80;
+        *(void**)dst = UI_Text_vftable;
         dst->unk68 = 0;
         dst->unk70 = 0xF;
         dst->unk58 = 0;

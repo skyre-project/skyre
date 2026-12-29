@@ -1,6 +1,7 @@
 // name: ItemList::GetSelectedItem  // src: GUESS (confidence: medium) (reads selectedIndex from the movie and returns that item, or null)
 // sub_140905290: reads a "selectedIndex" variable via sub_140cf5a40 and returns the matching entry of a1+0x38 (0 on failure).
 #include "types/ItemList.h"
+#include "global_names.h"
 
 namespace {
 // Struct_140905290_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -44,7 +45,7 @@ extern "C" __int64 sub_140905290(ItemList* a1) {
     v.v = 0;
     v.f = 0;
     bool flag = (((int)a1->root.type) & 0x8f) == 8;
-    GFxValue_ObjectInterface_GetMember((void**)a1->root.objectInterface, (VObj*)a1->root.value, DAT_14196f650, (char*)&v, flag);
+    GFxValue_ObjectInterface_GetMember((void**)a1->root.objectInterface, (VObj*)a1->root.value, str_selectedIndex, (char*)&v, flag);
     if ((v.f & 0x8f) != 3 || v.d < 0.0 || v.d >= (double)a1->items.size)
         return 0;
     __int64 r = ((__int64*)a1->items.data)[(unsigned int)(__int64)v.d];

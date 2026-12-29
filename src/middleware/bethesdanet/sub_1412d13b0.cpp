@@ -9,8 +9,8 @@ extern "C" char DAT_141ae19d0[];
 
 extern "C" void** sub_1412d13b0(uint64_t* a1) {
     void** result = (void**)g_bnet_ModDetails_dtor_pItem(0x10);
-    *result = DAT_141ae19a8;
+    *result = bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_bnet_UniquePtr_bne_49;
     result[1] = (void*)*a1;
-    *result = DAT_141ae19d0;
+    *result = bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_bnet_UniquePtr_bne_50;
     return result;
 }

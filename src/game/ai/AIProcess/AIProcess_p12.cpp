@@ -628,7 +628,7 @@ struct Rec {
 typedef unsigned long long u64;
 }
 extern "C" float DAT_1417f4248;
-extern "C" char str_141b58020[];
+extern "C" char DAT_141b58020[];
 extern "C" float DAT_14209fef0;
 extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;
@@ -2493,7 +2493,7 @@ void AIProcess::Revert(Struct_1406fc830* loadData /* src: GUESS (medium) */) {
             this->high->muzzleFlash = nullptr;
         }
 
-        BSFixedString_write((u64*)&this->high->voiceSubtitle.data, str_141b58020);
+        BSFixedString_write((u64*)&this->high->voiceSubtitle.data, str_Empty_19);
         sub_14071dc90(&this->high->avoidAreas);
 
         *(uint32_t*)&this->high->headTrackTarget = 0;

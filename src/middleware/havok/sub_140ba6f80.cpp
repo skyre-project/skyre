@@ -22,14 +22,14 @@ extern "C" char* sub_140ba6f80(hkpBallGun* self, unsigned int a2) {
     unsigned int unk48 = a2;
     hkpFirstPersonGun_ctor_a6a70(self, a2);
     *(unsigned int*)&self->bulletRadius = 0x3E4CCCCD;
-    (*(void**)self) = DAT_1419fb268;
+    (*(void**)self) = hkpBallGun_vftable;
     (*(__m128*)(unsigned char*)&self->bulletOffsetFromCenter) = _mm_setzero_ps();
     *(unsigned int*)&self->bulletVelocity = 0x42200000;
     *(unsigned int*)&self->bulletMass = 0x42480000;
     *(unsigned int*)&self->damageMultiplier = 0x42480000;
     *(unsigned int*)&self->maxBulletsInWorld = unk48;
     self->type = 1;
-    hkStringPtr_ctor_a77f0((unsigned char*)&self->name, DAT_1419fb2b0);
+    hkStringPtr_ctor_a77f0((unsigned char*)&self->name, str_BallGun);
     hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     char* unk60 = (char*)Value->heap->blockAlloc(0x18);
     if (unk60)

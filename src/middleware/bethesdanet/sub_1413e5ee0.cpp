@@ -14,7 +14,7 @@ static_assert(sizeof(Struct_1413e5ee0_a1) == 0xFC8, "Struct_1413e5ee0_a1 layout"
 }
 extern "C" void FixedString_Append_e5ca0(void* self, const char* s, unsigned long long);  // 1413e5ca0
 extern "C" void FixedString_Append_e5bf0(void* self, const char* s);  // 1413e5bf0
-extern "C" char DAT_141b58894[];
+extern "C" char str_141b58894[];
 extern "C" char DAT_141a2ede0[];
 
 extern "C" char sub_1413e5ee0(Struct_1413e5ee0_a1* self /* src: GUESS (medium) */, const char* a2) {
@@ -28,7 +28,7 @@ extern "C" char sub_1413e5ee0(Struct_1413e5ee0_a1* self /* src: GUESS (medium) *
         ((char*)self)[0xfc0] = 1;
         if (z)
             goto L8;
-        unkFC1 = DAT_141b58894;
+        unkFC1 = str_Char3F_2;
     }
     FixedString_Append_e5ca0(self, unkFC1, 1);
 L8:

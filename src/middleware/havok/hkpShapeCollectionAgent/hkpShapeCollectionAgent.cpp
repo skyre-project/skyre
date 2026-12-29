@@ -88,7 +88,7 @@ char* hkpShapeCollectionAgent::ctor(void** a2, char* a3, char** a4, char* a5) {
     Struct_140c8e460_arr* arr = (Struct_140c8e460_arr*)&this->agents;
     *(char**)&this->contactMgr = a5;
     *(unsigned int*)&this->memSizeAndFlags = 0x1FFFF;
-    *(void**)this = DAT_141a1aee0;
+    *(void**)this = hkpShapeCollectionAgent_vftable;
     this->agents.size = 0;
     *(char**)&this->agents = (char*)((Struct_140c8e460_this*)this)->unk28;
     this->agents.capacityAndFlags = 0x80000004;

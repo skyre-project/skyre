@@ -8,5 +8,5 @@ extern "C" char DAT_141a15200[];
 extern "C" char DAT_1420c7a80[];
 
 extern "C" long long sub_1400e1980() {
-    return hkClass_ctor(DAT_143271cc0, DAT_141a15200, hkReferencedObjectClass, 0x28, 0, 0, 0, 0, DAT_1420c7a80, 2, 0, 0, 0, 1);
+    return hkClass_ctor(DAT_143271cc0, str_hkxAnimatedVector, hkReferencedObjectClass, 0x28, 0, 0, 0, 0, DAT_1420c7a80, 2, 0, 0, 0, 1);
 }

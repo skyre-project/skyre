@@ -26,5 +26,5 @@ extern "C" void sub_14008e520(void)
     if (idx != 0xffffffff) BGSStoryEventMember_ctor((char*)((Struct_14008e520_DAT_143204138_el*)DAT_143204138)[(unsigned long long)idx].unk00, 2, "Location", str_L1);
     { AllocFunctor f(&DAT_143204138); idx = BSTArrayBase_AddUninitialized(DAT_143204148, &f, DAT_143204140, 0x18); }
     if (idx != 0xffffffff) BGSStoryEventMember_ctor((char*)((Struct_14008e520_DAT_143204138_el*)DAT_143204138)[(unsigned long long)idx].unk00, 0, "Actor ", str_R1);
-    BGSFavorEvent_uiIndex = BGSStoryEventManager_RegisterEvent(BGSStoryEventManager_func(), "Player Activate Actor", DAT_1418e646c, &DAT_143204138, 1);
+    BGSFavorEvent_uiIndex = BGSStoryEventManager_RegisterEvent(BGSStoryEventManager_func(), "Player Activate Actor", str_AFAV, &DAT_143204138, 1);
 }

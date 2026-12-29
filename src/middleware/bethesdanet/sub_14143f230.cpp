@@ -69,20 +69,20 @@ struct StrBuf {
 extern "C" void* sub_14143f230(void* unusedArg /* src: GUESS (low) */, void* urlOut /* src: GUESS (medium) */, Struct_14143f230_a3* a3) {
     (void)unusedArg;
     int flag = 0;
-    bnet_Url_ctor(urlOut, DAT_141b17a38, 0, 0, flag);
+    bnet_Url_ctor(urlOut, str_catalogCategoryChildren, 0, 0, flag);
     flag = 1;
     if (a3->unk70) {
         char* unk10 = a3->unk10;
         if (a3->unk20 == unk10)
             unk10 = (char*)&a3->unk30;
-        bnet_Url_AppendParameter(urlOut, DAT_141b179c0, unk10);
+        bnet_Url_AppendParameter(urlOut, str_categoryAlias, unk10);
     } else if (a3->unk08) {
         StrBuf g;
         Struct_14143f230_r* r = (Struct_14143f230_r*)FixedString_FixedString_Format_9deb0(&g, "%llu", a3->unk00);
         char* unk20 = *(char**)r;
         if (r->unk10 == *(unsigned long long*)r)
             unk20 = (char*)((Struct_14143f230_r_2*)r)->unk20;
-        bnet_Url_AppendParameter(urlOut, DAT_141b179b0, unk20);
+        bnet_Url_AppendParameter(urlOut, str_categoryId, unk20);
     }
     if (a3->unk7C) {
         StrBuf g;
@@ -90,7 +90,7 @@ extern "C" void* sub_14143f230(void* unusedArg /* src: GUESS (low) */, void* url
         char* unk20 = *(char**)r;
         if (r->unk10 == *(unsigned long long*)r)
             unk20 = (char*)((Struct_14143f230_r_2*)r)->unk20;
-        bnet_Url_AppendParameter(urlOut, DAT_141b17b80, unk20);
+        bnet_Url_AppendParameter(urlOut, str_depth, unk20);
     }
     return urlOut;
 }

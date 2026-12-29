@@ -15,11 +15,11 @@ extern "C" void** sub_140adfb30(hkbBlendingTransitionEffect* a1) {
         *(void**)a1 = hkbNode_vftable;
         hkStringPtr_ctor_a77c0((char*)&a1->name);
         a1->id = 0xFFFF;
-        *(void**)a1 = DAT_1419e2d88;
+        *(void**)a1 = hkbBlendingTransitionEffect_vftable;
         a1->characterPoseAtBeginningOfTransition.data = 0;
         a1->characterPoseAtBeginningOfTransition.size = 0;
         a1->characterPoseAtBeginningOfTransition.capacityAndFlags = 0x80000000;
-        return (void**)DAT_1419e2d88;
+        return (void**)hkbBlendingTransitionEffect_vftable;
     }
     return 0;
 }

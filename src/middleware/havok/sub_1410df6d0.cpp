@@ -67,7 +67,7 @@ extern "C" unsigned __int64 sub_1410df6d0(Opaque_1410df6d0_a1* a1, hkpWorld* a2,
     Struct_1410df6d0_value* value = (Struct_1410df6d0_value*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_1410df6d0_cur* cur = (Struct_1410df6d0_cur*)value->unk08;
     if ((char*)cur < (char*)value->unk18) {
-        cur->unk00 = DAT_141a96be8;
+        cur->unk00 = str_TtcharacterCallback;
         unsigned __int64 t = __rdtsc();
         cur->unk08 = t;
         value->unk08 = &cur->unk10;

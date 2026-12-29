@@ -19,7 +19,7 @@ extern "C" void hkTrackerScanSnapshot_clear(hkTrackerScanSnapshot* self);  // 14
 extern "C" void hkFreeList_freeAllMemory(void* self);  // 140abba70
 
 extern "C" void** sub_140ab9340(hkTrackerScanSnapshot* self) {
-    *(void**)self = DAT_1419bfd80;
+    *(void**)self = hkTrackerScanSnapshot_vftable;
     hkTrackerScanSnapshot_clear(self);
     int capacityAndFlags = self->typeText.capacityAndFlags;
     self->typeText.size = 0;

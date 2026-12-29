@@ -71,7 +71,7 @@ extern "C" void BSSaveDataSystemUtility_Entry_dtor(void* rec);  // 14062c140
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* arr);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* arr);  // 140ce0f30
 extern "C" void nullsub_391(void* p);
-extern "C" const char* off_1420ae4b0[];
+extern "C" const char* DAT_1420ae4b0[];
 extern "C" char DAT_141b58020[];
 
 // For every record the save manager reports for `ctx`, resolves the owning object and, unless filtered, registers
@@ -118,7 +118,7 @@ extern "C" void sub_14062a9c0(Opaque_14062a9c0_ctx* ctx /* src: GUESS (low) */, 
                 bool differs = false;  // src: GUESS (medium)
                 if (BSFixedString_length(&fs)) {
                     Opaque_14062a9c0_def* def;  // src: GUESS (medium) default name storage
-                    Struct_14062a9c0_defName* defName = (Struct_14062a9c0_defName*)BSFixedString_ctor_b0f90(&def, off_1420ae4b0[0]);  // src: GUESS (medium)
+                    Struct_14062a9c0_defName* defName = (Struct_14062a9c0_defName*)BSFixedString_ctor_b0f90(&def, sDefaultPlayerName[0]);  // src: GUESS (medium)
                     pendingFlags |= 1;
                     if (fs != defName->unk00) differs = true;
                 }

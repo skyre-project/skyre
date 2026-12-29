@@ -83,7 +83,7 @@ extern "C" bool* sub_140c96900(long long a1, bool* out /* src: GUESS (medium) */
     Struct_140c96900_Value* Value = (Struct_140c96900_Value*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140c96900_v10* unk08 = (Struct_140c96900_v10*)Value->unk08;
     if ((unsigned long long)unk08 < Value->unk18) {
-        unk08->unk00 = DAT_141a1b1e0;
+        unk08->unk00 = str_TtGJKRayCast;
         unsigned long long t = __rdtsc();
         unk08->unk08 = t;
         Value->unk08 = (unsigned long long)&unk08->unk10;

@@ -2,11 +2,12 @@
 // LoadOrderEntry_CC scalar deleting destructor: set vptr, base dtor, optional free(this, 0xe0).
 #include "types/LoadOrderEntry.h"
 #include "types/LoadOrderEntry_CC.h"
+#include "global_names.h"
 extern "C" char DAT_141b5b908[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 
 extern "C" void* sub_1401444d0(LoadOrderEntry_CC* self, char a2) {
-    *(void**)self = DAT_141b5b908;
+    *(void**)self = LoadOrderEntry_CC_vftable;
     self->Destruct_141600d50();
     if ((a2 & 1) != 0)
         operator_delete_sized((void*)self, 0xe0u);

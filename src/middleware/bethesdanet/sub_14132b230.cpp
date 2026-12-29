@@ -1,6 +1,7 @@
 // name: BSTArray_DestroyElements_AndForEach_14132b230  // src: GUESS (confidence: low) (empties the array of the answer, then calls the platform with a function that fills it; 5 when the platform is off)
 // Teardown of holder array, gated dispatch of a no-alloc functor via vfunc[1], returns out-result (5 on gate fail).
 #include <windows.h>
+#include "global_names.h"
 
 namespace {
 // Struct_14132b230_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -54,7 +55,7 @@ extern "C" unsigned sub_14132b230(Struct_14132b230_self* self, Struct_14132b230_
     alignas(8) unsigned char f_ff[0x40];  // frame_fix: retail frame object v11 (f), class 25
     typedef Functor f_ff_t;
     f_ff_t& f = *reinterpret_cast<f_ff_t*>(f_ff + 0x0);
-    f.vt = DAT_141aefa90;
+    f.vt = std_Func_impl_no_alloc_lambda_341b1c9d0e86cae838e573fdd1bf7c90_void_BSPlatform_BNetResult_unsigned_int64_BSTAr;
     f.holder = holder;
     f.out = &v14;
     *(void**)((char*)&f + 0x38) = &f;  // frame_fix: std::function _Impl -> its own storage

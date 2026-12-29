@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <string.h>
 #include <stdint.h>
+#include "global_names.h"
 
 namespace {
 // Struct_14010bbf0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -65,8 +66,8 @@ extern "C" __int64 sub_14010bbf0(void* timeInfo /* src: GUESS (medium) */, __int
     if (!p) {
         sub_10000000000000144();
     }
-    _mm_storeu_si128((__m128i*)p, _mm_loadu_si128((__m128i*)DAT_141b54590));
-    p->unk10 = *(double*)DAT_141b545a0;
+    _mm_storeu_si128((__m128i*)p, _mm_loadu_si128((__m128i*)wstr_AMAmPMPm));
+    p->unk10 = *(double*)wstr_MPm;
     unsigned short w = *(unsigned short*)DAT_141b545a8;
     p->unk18 = w;
     self->unk20 = p;

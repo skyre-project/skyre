@@ -86,7 +86,7 @@ extern "C" void* sub_140ca0b40(Struct_140ca0b40_a1* self, int numShapeKeys) {
     Struct_140ca0b40_value* value = (Struct_140ca0b40_value*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140ca0b40_cur* cur = (Struct_140ca0b40_cur*)value->unk08;
     if ((char*)cur < (char*)value->unk18) {
-        cur->unk00 = DAT_141a1b240;
+        cur->unk00 = str_TtReadShapeKeys;
         cur->unk08 = __rdtsc();
         value->unk08 = &cur->unk10;
     }

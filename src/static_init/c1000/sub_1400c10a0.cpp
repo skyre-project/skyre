@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: AutoRegisterCreator<HUDData>::AutoRegisterCreator  // src: GUESS (confidence: medium) (static initializer builds "HUDData" key, registers creator in factory manager table, atexit dtor)
 // sub_1400c10a0 (SkyrimSE.exe 1.7.104.0, 130 bytes): compiler-generated static-initializer thunk,
 // AutoRegisterCreator<HUDData, BSTCreateFactoryManager<BSFixedString,IUIMessageData,16>>.
@@ -13,7 +14,7 @@ void* MessageDataFactoryManager_GetSingleton();                                 
 void  BSTScatterTable_Insert_8e860(void* table, void* key, void** creator, void* out) throw(...);   // table register
 int   atexit(void (*)());
 void  dtor_1417abb70();
-extern const char str_141984530[];
+extern const char DAT_141984530[];
 extern const char vtbl_1419844f8[];                                // factory vftable (installed during register)
 extern const char vtbl_141984518[];                                // final creator vftable
 extern const void* DAT_143258ad0;                                   // creator object (vftable slot)
@@ -24,7 +25,7 @@ extern "C" void sub_1400c10a0() {
         char key[16];
         void* creator;
         char out[8];
-        void* id = BSFixedString_ctor_b0f90(key, str_141984530);
+        void* id = BSFixedString_ctor_b0f90(key, str_HUDData);
         DAT_143258ad0 = vtbl_1419844f8;
         creator = &DAT_143258ad0;
         try { BSTScatterTable_Insert_8e860((char*)MessageDataFactoryManager_GetSingleton() + 8, id, &creator, out); } catch (...) { throw; }

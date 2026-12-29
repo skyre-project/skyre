@@ -130,7 +130,7 @@ extern "C" void sub_140b4e8e0(
     Struct_140b4e8e0_tls* tls = (Struct_140b4e8e0_tls*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140b4e8e0_cur* cur = (Struct_140b4e8e0_cur*)tls->unk08;
     if ((uint64_t)cur < tls->unk18) {
-        cur->unk00 = str_1419ebd70;
+        cur->unk00 = str_TthkpAabbPhantomLinearCast;
         cur->unk08 = __rdtsc();
         tls->unk08 = (uint64_t)&cur->unk10;
     }

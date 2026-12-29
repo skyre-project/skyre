@@ -10,7 +10,7 @@ extern "C" char DAT_141820b98[];
 extern "C" char DAT_1420bce08[];
 
 extern "C" void** sub_140c3ab10(hkpConvexVerticesShape* self) {
-    *(char**)self = DAT_141a11f18;
+    *(char**)self = hkpConvexVerticesShape_vftable;
     hkpConvexVerticesConnectivity* connectivity = self->connectivity;
     if (connectivity)
         hkReferencedObject_RemoveReference((RefObj*)connectivity);

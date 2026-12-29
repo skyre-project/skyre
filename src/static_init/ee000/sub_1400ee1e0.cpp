@@ -17,8 +17,8 @@ extern "C" long long DAT_143339688;
 extern "C" void* sub_1400ee1e0() {
     Opaque_1400ee1e0_r* r = (Opaque_1400ee1e0_r*)(GetGlobal_d2410());
     DAT_143339680 = r;
-    hkbBehaviorInfoTypeInfo = DAT_141a95db8;
-    DAT_143339668 = DAT_141a95dc8;
+    hkbBehaviorInfoTypeInfo = str_hkbBehaviorInfo;
+    DAT_143339668 = str_hkbBehaviorInfo_2;
     DAT_143339670 = (void*)hkbBehaviorInfo_dtor_d1040;
     DAT_143339678 = (void*)sub_1410d1060;
     DAT_143339688 = 0x30;

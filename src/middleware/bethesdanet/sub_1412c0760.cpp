@@ -3,6 +3,7 @@
 // sub_1412c0760: clones callback into sub_1412c0f10 and registers two lambda callbacks per listener into a2's array.
 #include <stdint.h>
 #include <intrin.h>
+#include "global_names.h"
 
 namespace {
 // Struct_1412c0760_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -96,7 +97,7 @@ extern "C" uint64_t* sub_1412c0760(Struct_1412c0760_a1* self /* src: GUESS (medi
         v24.impl = (*(void* (**)(void*, FuncStorage*))(*(uint64_t*)c))(c, &v24);
     }
 
-    BSPlatform_BNet_ContentQuery_Make(object, (long long)&v24, 1, 0, str_141ade740);
+    BSPlatform_BNet_ContentQuery_Make(object, (long long)&v24, 1, 0, str_Subscribed);
 
     unsigned index = 0;
     if (self->unk18) {

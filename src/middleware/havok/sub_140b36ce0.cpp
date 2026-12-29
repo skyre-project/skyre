@@ -70,7 +70,7 @@ extern "C" void* sub_140b36ce0(hkpBvShape* a1, void* a2, hkpCdBody* a3, hkpRayHi
     Struct_140b36ce0_v* v = (Struct_140b36ce0_v*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140b36ce0_cur* cur = (Struct_140b36ce0_cur*)v->unk08;
     if ((unsigned long long)cur < v->unk18) {
-        cur->unk00 = DAT_1419e6c50;
+        cur->unk00 = str_TtrcBvShape;
         cur->unk08 = __rdtsc();
         v->unk08 = (unsigned long long)&cur->unk10;
     }

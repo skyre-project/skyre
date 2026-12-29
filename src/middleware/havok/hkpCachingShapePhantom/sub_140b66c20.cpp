@@ -4,6 +4,7 @@
 #include <windows.h>
 #include <intrin.h>
 #include "types/hkpWorld.h"
+#include "global_names.h"
 
 namespace {
 // Struct_140b66c20_data: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -39,8 +40,8 @@ extern "C" __declspec(safebuffers) void** sub_140b66c20(hkpCachingShapePhantom* 
     slf_v6_t1& v7 = *reinterpret_cast<slf_v6_t1*>(slf_v6 + 0x0 + 0x8);
     static_assert(sizeof(slf_v6_t1) <= 0x4, "splitlocal_fix: v7 overruns its retail slot");
     v7 = 0x1ffff;
-    v6 = (void*)DAT_1419f5600;
-    void** result = (void**)DAT_1419f5600;
+    v6 = (void*)hkpConstraintOwner_vftable;
+    void** result = (void**)hkpConstraintOwner_vftable;
     if (A->collisionDetails.size > 0) {
         char* off = 0;
         do {

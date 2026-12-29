@@ -11,7 +11,7 @@ extern "C" long long hkClass_ctor(void* rcx, void* rdx, void* r8, int r9d,
                                    int a13, int a14);
 
 extern "C" long long sub_1400e2e90() {
-    return hkClass_ctor(DAT_1432720b0, DAT_141a15448, hkReferencedObjectClass, 0x30,
+    return hkClass_ctor(DAT_1432720b0, str_hkxSparselyAnimatedString, hkReferencedObjectClass, 0x30,
                          (void*)0, 0, (void*)0, 0,
                          DAT_141a14380, 2, (void*)0, (void*)0,
                          0, 2);

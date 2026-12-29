@@ -18,8 +18,8 @@ extern "C" void* sub_1400df0e0(void) {
     Opaque_1400df0e0_result* result;
     result = (Opaque_1400df0e0_result*)(hkaFootstepAnalysisInfo_getVtable());
     DAT_1432703b0 = result;
-    hkaFootstepAnalysisInfoTypeInfo = (void*)str_141a0c108;
-    DAT_143270398 = (void*)str_141a0c120;
+    hkaFootstepAnalysisInfoTypeInfo = (void*)str_hkaFootstepAnalysisInfo;
+    DAT_143270398 = (void*)str_hkaFootstepAnalysisInfo_2;
     DAT_1432703a0 = (void*)hkaFootstepAnalysisInfo_hkaFootstepAnalysisInfo_IfNotNull;
     DAT_1432703a8 = (void*)sub_140bfaf60;
     DAT_1432703b8 = 0xD0;

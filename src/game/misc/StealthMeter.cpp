@@ -37,7 +37,7 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 struct HUDData;
 extern "C" char str_141976e6c[];
 extern "C" char str_141976e78[];
-extern "C" char str_141976e88[];
+extern "C" char DAT_141976e88[];
 
 // sub_14093a680  name: StealthMeter::RegisterHUDComponent  // src: COMMONLIB (vtable slot 0x3: void RegisterHUDComponent(FxDelegateArgs& a_params) override)
 // sub_14093a680: if a2->+0x30 > 9, initialise five a1 sub-slots from a2->+0x28 block (tail call to sub_1405759c0)
@@ -172,7 +172,7 @@ char StealthMeter::ShowStealthMeter(int frameStamp /* src: GUESS (low) */, bool 
                     ret = ((long long (*)(HUDData* message /* src: GUESS (low) */, char show /* src: GUESS (low) */))HUDData_GenerateHUDMessage)((HUDData*)str_StealthMode, true);  // src: GUESS (low)
                     base->currentPercent = frameStamp;
                 } else {
-                    ((unsigned char (*)(void*, void*, const void*, unsigned char))GFxValue_ObjectInterface_GotoAndPlay_f5e50)(hudMovie, hudMenu, str_141976e88, 0);
+                    ((unsigned char (*)(void*, void*, const void*, unsigned char))GFxValue_ObjectInterface_GotoAndPlay_f5e50)(hudMovie, hudMenu, str_FadeOut, 0);
                     ret = ((long long (*)(HUDData* message /* src: GUESS (low) */, char show /* src: GUESS (low) */))HUDData_GenerateHUDMessage)((HUDData*)str_StealthMode, false);  // src: GUESS (low)
                 }
             }

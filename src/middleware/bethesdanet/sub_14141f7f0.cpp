@@ -71,7 +71,7 @@ extern "C" void sub_14141f7f0(Struct_14141f7f0_lambda* self /* src: GUESS (high)
     } else {
         const unsigned char version = bytes.data[0];  // src: GUESS (high)
         if (version != kFrameVersion) {
-            bnet::Log(g_bnet_WebSocketJob_CheckReceiveFrame_index, bnet_Log_BDK_Network_f8170, bnet_ReportLog_bdk_network_f81e0, kWarning, DAT_141b12dd8, (unsigned int)version);
+            bnet::Log(g_bnet_WebSocketJob_CheckReceiveFrame_index, bnet_Log_BDK_Network_f8170, bnet_ReportLog_bdk_network_f81e0, kWarning, str_NotificationWebSocketReceivedInvalid, (unsigned int)version);
             parsed.hasData = false;
         } else {
             Struct_14141f7f0_bytes rest = {bytes.data + 1, bytes.size - 1};  // src: GUESS (high)
@@ -92,7 +92,7 @@ extern "C" void sub_14141f7f0(Struct_14141f7f0_lambda* self /* src: GUESS (high)
         message.last = nullptr;
         message.end = nullptr;
         bnet::ClearString(&message);
-        FixedString_512_Append(&message, DAT_141b12e88, bnet_StringLength(DAT_141b12e88));
+        FixedString_512_Append(&message, str_InvalidFrame, bnet_StringLength(str_InvalidFrame));
         SetMessage_20260(operation, &message);
         if (message.first)
             bnet::Free(message.first);

@@ -74,30 +74,30 @@ bool CheckHand(Struct_140b11830_modifier* self, int index, void* bindings, void*
     char shoulderName[32];
     char elbowName[32];
     char wristName[32];
-    hkString_sprintf_a5880(shoulderName, DAT_1419e4918, index);
-    hkString_sprintf_a5880(elbowName, DAT_1419e4930, index);
-    hkString_sprintf_a5880(wristName, DAT_1419e4948, index);
+    hkString_sprintf_a5880(shoulderName, str_handsShoulderIndex, index);
+    hkString_sprintf_a5880(elbowName, str_handsElbowIndex, index);
+    hkString_sprintf_a5880(wristName, str_handsWristIndex, index);
 
     Struct_140b11830_hand* hand = self->hands + index;
     const bool shoulderOk = BoneIsSet(hand->shoulderIndex, bindings, shoulderName);
     const bool elbowOk = BoneIsSet(hand->elbowIndex, bindings, elbowName);
     const bool wristOk = BoneIsSet(hand->wristIndex, bindings, wristName);
     if (!shoulderOk || !elbowOk || !wristOk)
-        return Fail(error, DAT_1419e47f8);
+        return Fail(error, str_YouMustSpecifyAllThreeBoneIndices);
 
     if (hand->shoulderIndex >= 0 && hand->elbowIndex >= 0 && hand->wristIndex >= 0) {
         if (hand->shoulderIndex == hand->elbowIndex || hand->shoulderIndex == hand->wristIndex ||
             hand->elbowIndex == hand->wristIndex)
-            return Fail(error, DAT_1419e3d08);
+            return Fail(error, str_YouMustSpecifyUniqueBoneIndicesForThe);
     }
 
     bool elbowNormalized;
     if (!*hkVector4_isNormalized3(&hand->elbowAxis, &elbowNormalized, tolerance))
-        return Fail(error, DAT_1419e4960);
+        return Fail(error, str_ElbowAxisMustBeNormalized);
 
     bool backHandNormalized;
     if (!*hkVector4_isNormalized3(&hand->backHandNormal, &backHandNormalized, tolerance))
-        return Fail(error, DAT_1419e4980);
+        return Fail(error, str_BackHandNormalMustBeNormalized);
 
     return true;
 }
@@ -108,7 +108,7 @@ extern "C" bool sub_140b11830(Struct_140b11830_modifier* self /* src: GUESS (hig
                               void* error /* src: GUESS (high) (the error string the reason is written into) */) {
     const int handCount = self->handCount;
     if (handCount > 4)
-        return Fail(error, DAT_1419e48e8);
+        return Fail(error, str_YouHaveExceededTheMaximumNumberOfHands);
     if (handCount <= 0)
         return true;
 

@@ -24,7 +24,7 @@ struct Struct_141487fa0_a3 {
 static_assert(sizeof(Struct_141487fa0_a3) == 0x38, "Struct_141487fa0_a3 layout");
 }
 struct Q;
-extern "C" char str_141afaa60[];
+extern "C" char DAT_141afaa60[];
 extern "C" char str_141af2398[];
 extern "C" void sub_1413d4330(long long param_1, void* param_2);
 extern "C" void bnet_Request_AddStandardHeaders(void* req);  // 1413d4000
@@ -36,7 +36,7 @@ extern "C" void JsonWriter_WriteTextMember(void* self, void* a, void* b);  // 14
 extern "C" void JsonWriter_EndObject(Q* self);  // 1413010b0
 
 extern "C" void sub_141487fa0(Struct_141487fa0_self* self, char* a2, Struct_141487fa0_a3* object /* src: GUESS (low) */) {
-    sub_1413d4330((long long)self, str_141afaa60);
+    sub_1413d4330((long long)self, str_token);
     bnet_Request_AddStandardHeaders(self);
     ((void (*)(void*))sub_1413d4070)(self);
     bnet_Request_AddHeader_d4890(self, a2);
@@ -45,6 +45,6 @@ extern "C" void sub_141487fa0(Struct_141487fa0_self* self, char* a2, Struct_1414
     if (object->unk20 == unk10)
         unk10 = (char*)&object->unk30;
     JsonWriter_BeginObject((char*)&self->unk21FB8);
-    JsonWriter_WriteTextMember(&self->unk21FB8, str_141afaa60, unk10);
+    JsonWriter_WriteTextMember(&self->unk21FB8, str_token, unk10);
     JsonWriter_EndObject((Q*)&self->unk21FB8);
 }

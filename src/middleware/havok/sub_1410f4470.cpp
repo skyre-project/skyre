@@ -41,11 +41,11 @@ extern "C" char* sub_1410f4470(Struct_1410f4470_a1* self) {
         void* errorStream[4];
         char buffer[520];
         hkErrStream_ctor(errorStream, buffer, 0x200);
-        char* messageStream = (char*)hkOstream_write_char_const((char*)errorStream, DAT_141a97790);
+        char* messageStream = (char*)hkOstream_write_char_const((char*)errorStream, str_NoMassPropertiesAvailable);
         char* numberStream = hkOstream_write_unsigned_int(messageStream, unk10->unk1C0);
-        hkOstream_write_char_const(numberStream, DAT_141a977b0);
+        hkOstream_write_char_const(numberStream, str_hkgpConvexHullBuildMassPropertiesNeedTo);
         void* obj = hkSingleton_hkError_s_instance;
-        int r = ((hkError*)obj)->message(3, 0x79f9d887u, buffer, DAT_141a97700, 0x16f);
+        int r = ((hkError*)obj)->message(3, 0x79f9d887u, buffer, str_PP4OtherDevRelClientsBethesdaTESV20102, 0x16f);
         if (r) {
             __debugbreak();
         }

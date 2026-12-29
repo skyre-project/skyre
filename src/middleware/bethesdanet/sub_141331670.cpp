@@ -92,7 +92,7 @@ extern "C" long long* sub_141331670(long long* a1, long long* a2) {
     newCallback->unk4C8 = 0;
     newCallback->unk78 = a2[0xF];
     newCallback->unk4C0 = a2[0x98];
-    newCallback->unk00 = DAT_141aef698;
+    newCallback->unk00 = bnet_Callback_bnet_UniquePtr_bnet_Mods_ListBundlesResponse_bnet_HttpResponseInfo_vftable;
     *a1 = (long long)newCallback;
     a1[1] = (long long)(void*)bnet_DeleteObject_31db0;
     return a1;

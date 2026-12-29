@@ -49,12 +49,12 @@ extern "C" long long* sub_141332ca0(long long* self, long long* a2, Struct_14133
     if (a4 < 0x20) {
         if (!bnet_Logger_IsMuted(g_BSPlatform_BNet_FillContentInfo_index, 0)) {
             if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(unsigned long long)g_BSPlatform_BNet_FillContentInfo_index) <= 0)
-                bnet_Logger_Log_bnet_BdkMemoryLogT(nullptr, DAT_141acd8d0, 0x20u);
+                bnet_Logger_Log_bnet_BdkMemoryLogT(nullptr, str_bnetStdFunctionalAllocation, 0x20u);
             if (bnet_Logger_GoesToReport(0, g_BSPlatform_BNet_FillContentInfo_index))
-                bnet_ReportLog_bdk_memory(nullptr, DAT_141acd8d0, 0x20u);
+                bnet_ReportLog_bdk_memory(nullptr, str_bnetStdFunctionalAllocation, 0x20u);
         }
         curObject = (Struct_141332ca0_v4*)g_bnet_ModDetails_dtor_pItem(0x20);
-        curObject->unk00 = DAT_141aefe98;
+        curObject->unk00 = bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_bnet_UniquePtr_bne_65;
         curObject->unk08 = *a2;
         curObject->unk10 = 0;
         curObject->unk18 = 0;
@@ -63,10 +63,10 @@ extern "C" long long* sub_141332ca0(long long* self, long long* a2, Struct_14133
         if (boundCallable)
             v8 = boundCallable;
         BSString_Set_0d710((BSStr*)&curObject->unk10, v8, 0);
-        curObject->unk00 = DAT_141aefec0;
+        curObject->unk00 = bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_bnet_UniquePtr_bne_66;
         deleter = (void*)bnet_DeleteObject_32070;
     } else {
-        object->unk00 = DAT_141aefe98;
+        object->unk00 = bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_bnet_UniquePtr_bne_65;
         object->unk08 = *a2;
         object->unk10 = 0;
         object->unk18 = 0;
@@ -75,7 +75,7 @@ extern "C" long long* sub_141332ca0(long long* self, long long* a2, Struct_14133
         if (boundCallable)
             v8 = boundCallable;
         BSString_Set_0d710((BSStr*)&object->unk10, v8, 0);
-        curObject->unk00 = DAT_141aefec0;
+        curObject->unk00 = bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_bnet_UniquePtr_bne_66;
         deleter = (void*)DestroyObject_3b7d0;
     }
     self[1] = (long long)deleter;

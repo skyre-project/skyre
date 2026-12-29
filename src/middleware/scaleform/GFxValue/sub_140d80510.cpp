@@ -3,8 +3,9 @@
 #include "types/GMemoryHeap.h"
 #include "types/GFxMovieDataDef__LoadTaskData.h"
 #include <windows.h>
+#include "global_names.h"
 
-extern "C" char str_141a2e158[];
+extern "C" char DAT_141a2e158[];
 
 namespace {
 struct QueryOpts {
@@ -32,7 +33,7 @@ extern "C" GMemoryHeap* sub_140d80510(GFxMovieDataDef__LoadTaskData* self) {
         o.d = 0xFFFFFFFFFFFFFFFFull;
         o.e = 0;
         o.f = 7;
-        void* v6 = v3->vtbl->CreateHeap(v3, str_141a2e158, &o);
+        void* v6 = v3->vtbl->CreateHeap(v3, str_Images, &o);
         GMemoryHeap* v5 = (GMemoryHeap*)self->pImageHeap;
         if (v5)
             v5->vtbl->Release(v5);

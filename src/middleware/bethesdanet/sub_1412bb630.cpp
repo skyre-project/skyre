@@ -55,7 +55,7 @@ struct Tmp {
 
 extern "C" void* sub_1412bb630(unsigned long long* a1) {
     Struct_1412bb630_self* self = (Struct_1412bb630_self*)g_bnet_ModDetails_dtor_pItem(0x4C8);
-    self->unk00 = DAT_141add9a8;
+    self->unk00 = bnet_detail_CallbackImpl_1_bnet_Mods_VerifiedCreatorCheckResponse_bnet_HttpResponseInfo_vftable;
     {
         Tmp t;
         unsigned long long* copiedOwner;
@@ -89,6 +89,6 @@ extern "C" void* sub_1412bb630(unsigned long long* a1) {
     self->unk4C0 = 0;
     self->unk78 = a1[0xF];
     self->unk4B8 = a1[0x97];
-    self->unk00 = DAT_141add9c8;
+    self->unk00 = bnet_Callback_bnet_Mods_VerifiedCreatorCheckResponse_bnet_HttpResponseInfo_vftable;
     return self;
 }

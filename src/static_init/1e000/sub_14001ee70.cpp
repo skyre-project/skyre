@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: ConcreteObjectFormFactory_BGSEquipSlot_Init  // src: GUESS (confidence: medium) (vtable DAT_141854d68 names ConcreteObjectFormFactory_BGSEquipSlot; installed into DAT_14209a210 then atexit-re)
 // Static-initializer thunk (vtable form): constructs a global in place via sub_1401e2de0(tag, &global), installs its vtable,
 // then queues its dtor via atexit.  try/catch(...){throw;} reproduces the retail -2 EH frame + NOP.
@@ -9,7 +10,7 @@ extern "C" const char DAT_141854d68[];
 extern "C" void* DAT_14209a210;
 
 extern "C" void sub_14001ee70() {
-  try { IFormFactory_RegisterFormFactory(0x78, &DAT_14209a210); } catch (...) { throw; }
-  DAT_14209a210 = (void*)DAT_141854d68;
+  try { IFormFactory_RegisterFormFactory(0x78, &g_ConcreteFormFactory_BGSEquipSlot_120); } catch (...) { throw; }
+  g_ConcreteFormFactory_BGSEquipSlot_120 = (void*)ConcreteObjectFormFactory_BGSEquipSlot_120_81_5_vftable;
   crt_atexit(ConcreteFormFactory_AtExitDestructor);
 }

@@ -2,6 +2,7 @@
 // sub_140aaf1d0: format into a 10040-byte stack buffer, forward to sub_140aaf830 via *(a1+0x10), return a1
 #include <windows.h>
 #include <stdint.h>
+#include "global_names.h"
 
 namespace {
 // Struct_140aaf1d0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -18,7 +19,7 @@ extern "C" char str_1419bf19c[];
 
 extern "C" __int64 sub_140aaf1d0(Struct_140aaf1d0_a1* self /* src: GUESS (medium) */, __int64 number /* src: GUESS (medium) */) {
     char Buffer[10040];
-    hkString_snprintf(Buffer, 10024, str_1419bf19c, number);
+    hkString_snprintf(Buffer, 10024, str_64i, number);
     hkOstream_write_hkStringBuf_const((void**)self->unk10, Buffer);
     return (__int64)self;
 }

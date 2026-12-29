@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: `dynamic initializer for 'hkbVariableBindingSetBindingClass''  // src: LE_MAP (??__EhkbVariableBindingSetBindingClass@@YAXXZ, matched by unique string "hkbVariableBindingSetBinding")
 // sub_1400d4400 (SkyrimSE.exe 1.7.104.0): compiler-generated static-initializer thunk.
 // Registers a Havok behavior-graph class descriptor: calls the hkClass
@@ -16,5 +17,5 @@ void hkClass_ctor(void*, const char*, void*, unsigned, void*, int, void*, int, v
 
 extern "C" void sub_1400d4400()
 {
-    hkClass_ctor(DAT_143260910, str_1419e32d8, 0, 40, 0, 0, DAT_1419ca080, 2, DAT_1420be4d0, 11, DAT_1419caad0, 0, 0, 1);
+    hkClass_ctor(DAT_143260910, str_hkbVariableBindingSetBinding, 0, 40, 0, 0, DAT_1419ca080, 2, DAT_1420be4d0, 11, DAT_1419caad0, 0, 0, 1);
 }

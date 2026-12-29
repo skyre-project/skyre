@@ -40,7 +40,7 @@ extern "C" void sub_1417b7640(void);
 extern "C" int sub_1400f4ee0() {
     try {
         void* name = MovementPlannerAgentNavmeshBounds_GetName();
-        DAT_143351130 = (void*)DAT_141ac8d10;
+        DAT_143351130 = (void*)AutoRegisterFactory_BSTDerivedCreator_MovementPlannerAgentNavmeshBounds_MovementAgent_BSTCreateFactoryManager;
         int tls = *(int*)(*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x2a08);
         if (MovementControllerAI_LoadSet_guard_2 > tls) {
             crt_Init_thread_header(&MovementControllerAI_LoadSet_guard_2);
@@ -56,7 +56,7 @@ extern "C" int sub_1400f4ee0() {
         }
         void* v4 = (void*)&DAT_143351130;
         BSTScatterTable_InsertOrAssign_a3560((long long)MovementControllerAI_LoadSet_static_data_4, (long long*)name, (long long*)&v4);
-        DAT_143351130 = (void*)DAT_141ac8d50;
+        DAT_143351130 = (void*)AutoRegisterMovementAgentCreator_MovementPlannerAgentNavmeshBounds_vftable;
         sub_141220170((char)0xF, name);
         return crt_atexit(sub_1417b7640);
     } catch (...) {

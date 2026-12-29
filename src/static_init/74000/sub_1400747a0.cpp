@@ -1,10 +1,11 @@
 // name: Setting_sMenuDisplayNoSaves_Init  // src: EXE (the SettingT<GameSettingCollection> at 1420ac2d0 is the setting "sMenuDisplayNoSaves")
 #include "types/SettingInit.h"
+#include "global_names.h"
 extern "C" char DAT_1420ac2d0[];
 extern "C" void dtor_141781c20();
 extern "C" int crt_atexit(void (*)());
 
 extern "C" void sub_1400747a0() throw(...) {
-    AddSetting<GameSettings>(DAT_1420ac2d0);
+    AddSetting<GameSettings>(sMenuDisplayNoSaves_Setting);
     crt_atexit(dtor_141781c20);
 }

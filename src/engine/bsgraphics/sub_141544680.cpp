@@ -2,6 +2,7 @@
 #include <intrin.h>
 // sub_141544680: conditional state-update helper; returns a2 when disabled, else a3 after calls.
 #include <xmmintrin.h>
+#include "global_names.h"
 
 namespace {
 // Struct_141544680_rectWords: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -37,8 +38,8 @@ extern "C" unsigned int* BSGraphics_RenderTargetManager_SetCurrentRenderTarget(v
 extern "C" long long BSImagespaceShader_Render_65090(void* a1, void* a2);  // 141565090
 extern "C" __declspec(dllimport) int* _errno(void);
 extern "C" __declspec(dllimport) void _invalid_parameter_noinfo(void);
-extern "C" float flt_143331F40;
-extern "C" unsigned dword_143335600;
+extern "C" float DAT_143331f40;
+extern "C" unsigned DAT_143335600;
 
 extern "C" unsigned sub_141544680(Struct_141544680_state* state /* src: GUESS (medium) */, unsigned disabledResult /* src: GUESS (medium) */, unsigned enabledResult /* src: GUESS (medium) */) {
     __m128 rect;  // src: GUESS (low) 16-byte value copied from state+0x14
@@ -56,12 +57,12 @@ extern "C" unsigned sub_141544680(Struct_141544680_state* state /* src: GUESS (m
         _invalid_parameter_noinfo();
     }
     sub_14158c3a0(state->unk00, &rect);
-    BSGraphics_Renderer_SetClearColor(&flt_143331F40, state->unk24, state->unk28,
+    BSGraphics_Renderer_SetClearColor(&BSGraphics_gRenderer, state->unk24, state->unk28,
                                       state->unk2C, state->unk30);
-    BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&dword_143335600, enabledResult, 0, 1);  // src: GUESS (low)
+    BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, enabledResult, 0, 1);  // src: GUESS (low)
     BSImagespaceShader_Render_65090(state->unk00, 0);
-    BSGraphics_Renderer_RestorePreviousClearColor(&flt_143331F40);
+    BSGraphics_Renderer_RestorePreviousClearColor(&BSGraphics_gRenderer);
     // BSGraphics::Renderer::SetRenderTarget
-    BSGraphics_Renderer_SetRenderTarget(&dword_143335600, 0, -1, 3, 1);
+    BSGraphics_Renderer_SetRenderTarget(&BSGraphics_gRenderTargetManager, 0, -1, 3, 1);
     return enabledResult;  // src: GUESS (low)
 }

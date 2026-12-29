@@ -66,7 +66,7 @@ extern "C" void* vtbl_1419568f0[];
 extern "C" void* vtbl_1419f6a78[];
 extern "C" float DAT_141b5be28;
 extern "C" void** DAT_1420bce08;
-extern "C" char str_1420c4758[];
+extern "C" char DAT_1420c4758[];
 
 namespace {
 
@@ -250,6 +250,6 @@ extern "C" hkpMouseSpringAction* sub_140b99a40(
         }
     }
 
-    hkStringPtr_ctor_a77f0((unsigned long long*)&springAction->name, (unsigned long long)str_1420c4758, 0);
+    hkStringPtr_ctor_a77f0((unsigned long long*)&springAction->name, (unsigned long long)hkpMouseSpringAction_s_name, 0);
     return springAction;
 }

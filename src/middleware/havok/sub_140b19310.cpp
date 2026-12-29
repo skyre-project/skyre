@@ -14,6 +14,6 @@ extern "C" hkbTransformVectorModifierInternalState* sub_140b19310() {
     hkMemoryAllocator* mgr = tls->heap;
     hkbTransformVectorModifierInternalState* obj = (hkbTransformVectorModifierInternalState*)mgr->blockAlloc(0x20);
     *(unsigned int*)&obj->memSizeAndFlags = 0x1FFFF;
-    *(void**)obj = DAT_1419e2160;
+    *(void**)obj = hkbTransformVectorModifierInternalState_vftable;
     return obj;
 }

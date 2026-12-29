@@ -18,9 +18,9 @@ extern "C" void* sub_14014d8a0() {
     EnchantmentItem* p = (EnchantmentItem*)MemoryManager_Allocate_size_align_aligned((char*)&MemoryManager_Instance_cbuffer, 0xC0, 0, 0);
     if (p) {
         MagicItem_ctor(p);
-        (*(void**)p) = DAT_1417e1aa0;
-        *(void**)&static_cast<TESFullName&>(*p) = DAT_1417e1e30;
-        *(void**)&static_cast<BGSKeywordForm&>(*p) = DAT_1417e1e68;
+        (*(void**)p) = EnchantmentItem_vftable;
+        *(void**)&static_cast<TESFullName&>(*p) = EnchantmentItem_vftable_30;
+        *(void**)&static_cast<BGSKeywordForm&>(*p) = EnchantmentItem_vftable_40;
         p->data.costOverride = -1;
         p->formType = 0x15;
         p->data.costOverride = -1;

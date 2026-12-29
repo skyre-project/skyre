@@ -78,7 +78,7 @@ extern "C" long long sub_1412ba6e0(long long* a1, Struct_1412ba6e0_a2* object /*
         Frame f;
         Ret13 guard = {f.v13};
         f.v29 = *a1;
-        f.v17[0] = DAT_141addef8;
+        f.v17[0] = bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_bnet_Telemetry_Eve;
         f.v15 = (void***)f.v17;
         f.v16 = DestroyObject_bd5c0;
         f.v17[12] = (void*)-1LL;
@@ -95,7 +95,7 @@ extern "C" long long sub_1412ba6e0(long long* a1, Struct_1412ba6e0_a2* object /*
         f.v26 = 0;
         f.v27 = 0;
         f.v28 = 0;
-        f.v14 = (void**)DAT_141addbf8;
+        f.v14 = (void**)bnet_Callback_bnet_Telemetry_EventResponse_bnet_HttpResponseInfo_vftable;
         void** cb = sub_1412b71c0();
         bnet_Telemetry_SendMenuNavEvent(f.out, *cb, &f.v29, &f.v14, 0xFFFFFFFFFFFFFFFEULL);
         if (f.v18[0]) {

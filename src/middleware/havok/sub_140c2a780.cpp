@@ -16,7 +16,7 @@ __forceinline void mmFree(void* p, unsigned int n) {
 
 extern "C" void** sub_140c2a780(hkpStorageExtendedMeshShape__ShapeSubpartStorage* shapeSubpartStorage) {
     int capacityAndFlags, storageFlags, v4;
-    *(void**)shapeSubpartStorage = DAT_141a10458;
+    *(void**)shapeSubpartStorage = hkpStorageExtendedMeshShape_ShapeSubpartStorage_vftable;
     capacityAndFlags = shapeSubpartStorage->materialIndices16.capacityAndFlags;
     shapeSubpartStorage->materialIndices16.size = 0;
     if (capacityAndFlags >= 0)

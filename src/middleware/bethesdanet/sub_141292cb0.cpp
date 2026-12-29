@@ -31,7 +31,7 @@ extern "C" unsigned char sub_141292cb0(__int64 a1) {
         BSPlatform_BSBNETFile_marketplaceDownload_ctor(&f);
         sub_141294f80((void***)&f, a1);
         bool bl = f.v10 != 0;
-        f.vt = (void**)DAT_141ad3dd0;
+        f.vt = (void**)BSPlatform_BSBNETFile_marketplaceDownload_vftable;
         FreeBlockAndNull(f.v12);
         FreeBlockAndNull((void**)&f.v11);
         FreeBlockAndNull((void**)&f.v9);

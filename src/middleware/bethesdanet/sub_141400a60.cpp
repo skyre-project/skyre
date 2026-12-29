@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: bnet::Mods::ConvertMediaItem  // src: GUESS (confidence: high) (ConvertMediaItem: zero out-slot, validate a1+0x30, parse media fields into a2 via chained callees)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // ConvertMediaItem: zero out-slot, validate a1+0x30, parse media fields into a2 via chained callees.
@@ -48,11 +49,11 @@ extern "C" char sub_141400a60(Struct_141400a60_a1* self /* src: GUESS (medium) *
     *out = 0;
     if (self->unk30 == 0)
         return r;
-    idContext[0] = (unsigned long long)DAT_141b0fae0;
-    sizeContext[0] = (unsigned long long)DAT_141b0fae0;
-    urlContext[0] = (unsigned long long)DAT_141b0fae0;
-    v8[0] = (unsigned long long)DAT_141b0fae0;
-    typeContext[0] = (unsigned long long)DAT_141b0fae0;
+    idContext[0] = (unsigned long long)str_ConvertMediaItem;
+    sizeContext[0] = (unsigned long long)str_ConvertMediaItem;
+    urlContext[0] = (unsigned long long)str_ConvertMediaItem;
+    v8[0] = (unsigned long long)str_ConvertMediaItem;
+    typeContext[0] = (unsigned long long)str_ConvertMediaItem;
     idContext[1] = (unsigned long long)self;
     idContext[2] = (unsigned long long)out;
     idContext[3] = (unsigned long long)a4;

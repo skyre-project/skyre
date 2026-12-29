@@ -22,7 +22,7 @@ extern "C" void TESQuest_GetQuestLog(void* rcx, TESQuest* rdx, bool r8, bool r9,
 extern "C" void* sub_140383770(void* rcx);
 extern "C" void* crt_memset(void* rcx, int rdx, unsigned long long r8);  // 1415a97f8
 extern "C" void* DAT_1431dfb70;
-extern "C" char DAT_141841458[];
+extern "C" char str_141841458[];
 extern "C" char DAT_1417f74c0[];
 
 namespace {
@@ -52,7 +52,7 @@ extern "C" char sub_140376e90(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCR
             memset(logName, 0, 0x104u);
             const char* entryName = entry->GetLogEntry((void**)owner);  // src: GUESS (high) (GetLogEntry name)
             strncpy_s(logName, 0x104u, entryName, 0x103u);
-            ConsoleLog_PrintLine((ConsoleLog*)g_pConsoleLog, DAT_141841458);
+            ConsoleLog_PrintLine((ConsoleLog*)g_pConsoleLog, str_Punctuation);
             ConsoleLog* log = (ConsoleLog*)g_pConsoleLog;  // src: GUESS (medium) (log sink)
             const char* desc = (const char*)(*(long long (**)(long long))(*(long long*)((long long)entry->owner + 0x28) + 0x28))((long long)entry->owner + 0x28);  // src: GUESS (low) (description text)
             log->PrintLine("%s", desc);

@@ -42,7 +42,7 @@ extern "C" unsigned int DAT_14369a278;
 extern "C" int sub_1400f11d0(void) {
   try {
     void* agentType = MovementAgentPathFollowerStandard::GetAgentType_1411cd050();
-    DAT_143350958 = DAT_141abd390;
+    DAT_143350958 = AutoRegisterFactory_BSTDerivedCreator_MovementAgentPathFollowerStandard_MovementAgent_BSTCreateFactoryManager;
     unsigned int tlsIdx = g_tls_index;
     ModuleTlsBlock* blk = (ModuleTlsBlock*)((void**)__readgsqword(0x58))[tlsIdx];
     if (MovementControllerAI_LoadSet_guard_2 > blk->initThreadEpoch) {
@@ -60,7 +60,7 @@ extern "C" int sub_1400f11d0(void) {
     void** factory = &DAT_143350958;
     char inserted;
     sub_1407a3560_4(MovementControllerAI_LoadSet_static_data_4, agentType, &factory, &inserted);
-    DAT_143350958 = DAT_141abd3d0;
+    DAT_143350958 = AutoRegisterMovementAgentCreator_MovementAgentPathFollowerStandard_vftable;
     sub_141220170(0xd, agentType);
   } catch (...) {
     throw;

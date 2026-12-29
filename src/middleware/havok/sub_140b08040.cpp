@@ -22,7 +22,7 @@ extern "C" hkbEvaluateExpressionModifier* sub_140b08040(hkbEvaluateExpressionMod
     hkbNode_ctor((void**)self, (char*)evaluateExpressionMod);
     *(void* volatile*)self = hkbModifier_vftable;
     self->enable = (char)evaluateExpressionMod->enable;
-    *(void**)self = DAT_1419dfc78;
+    *(void**)self = hkbEvaluateExpressionModifier_vftable;
     self->expressions = 0;
     char* compiledExpressionSet = (char*)evaluateExpressionMod->compiledExpressionSet;
     if (compiledExpressionSet)

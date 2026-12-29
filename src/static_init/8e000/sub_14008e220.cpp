@@ -28,5 +28,5 @@ extern "C" void sub_14008e220(void)
     if (idx != 0xffffffff) BGSStoryEventMember_ctor((char*)((Struct_14008e220_DAT_143204200_el*)DAT_143204200)[(unsigned long long)idx].unk00, 0, "Dead Actor", str_R2);
     { AllocFunctor f(&DAT_143204200); idx = BSTArrayBase_AddUninitialized(DAT_143204210, &f, DAT_143204208, 0x18); }
     if (idx != 0xffffffff) BGSStoryEventMember_ctor((char*)((Struct_14008e220_DAT_143204200_el*)DAT_143204200)[(unsigned long long)idx].unk00, 2, "Location", str_L1);
-    BGSDiscoverDeadBodyEvent_uiIndex = BGSStoryEventManager_RegisterEvent(BGSStoryEventManager_func(), "Dead Body", DAT_1418e6540, &DAT_143204200, 0);
+    BGSDiscoverDeadBodyEvent_uiIndex = BGSStoryEventManager_RegisterEvent(BGSStoryEventManager_func(), "Dead Body", str_DEAD, &DAT_143204200, 0);
 }

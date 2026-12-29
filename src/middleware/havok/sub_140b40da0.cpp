@@ -1,6 +1,7 @@
 // name: hkpRemoveTerminalsMoppModifier::hkpRemoveTerminalsMoppModifier_140b40da0  // src: EXE (constructor, RTTI: sets the vtable of hkpRemoveTerminalsMoppModifier and the reference count)
 // sub_140b40da0: hkpRemoveTerminalsMoppModifier ctor; sets vtables, calls sub_140b8e3b0 on the sub-object at +0x10, returns this.
 #include "types/hkpRemoveTerminalsMoppModifier.h"
+#include "global_names.h"
 
 namespace {
 // Struct_140b40da0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -18,8 +19,8 @@ struct Opaque_140b40da0_a2;  // src: SHAPE (opaque placeholder: the pointer is o
 struct Opaque_140b40da0_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 extern "C" hkpRemoveTerminalsMoppModifier* sub_140b40da0(hkpRemoveTerminalsMoppModifier* self, Opaque_140b40da0_a2* moppCode, Opaque_140b40da0_a3* a3, void* keysToRemove) {
     *(unsigned int*)&self->memSizeAndFlags = 0x1ffff;
-    *(void**)self = DAT_1419e9c58;
-    ((Struct_140b40da0_self*)self)->unk10 = DAT_1419e9c78;
+    *(void**)self = hkpRemoveTerminalsMoppModifier_vftable;
+    ((Struct_140b40da0_self*)self)->unk10 = hkpRemoveTerminalsMoppModifier_vftable_10;
     self->removeInfo.data = 0;
     self->removeInfo.size = 0;
     self->removeInfo.capacityAndFlags = 0x80000000u;

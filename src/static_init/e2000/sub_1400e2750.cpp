@@ -16,8 +16,8 @@ extern "C" long long DAT_143272be8;
 extern "C" long long sub_1400e2750() {
     long long result = hkxMesh_getVtable();
     DAT_143272be0 = result;
-    hkxMeshTypeInfo = (void*)DAT_141a15b20;
-    DAT_143272bc8 = (void*)DAT_141a15b28;
+    hkxMeshTypeInfo = (void*)str_hkxMesh;
+    DAT_143272bc8 = (void*)str_hkxMesh_2;
     DAT_143272bd0 = (void*)sub_140c47800;
     DAT_143272bd8 = (void*)sub_140c47810;
     DAT_143272be8 = 0x30;

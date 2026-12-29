@@ -2,6 +2,7 @@
 // Writes a PNG tIME chunk after validating the date/time fields; returns the last call's result or the raw hour-byte path.
 #include "skd_ints.h"
 #include "types/Struct_141196a30.h"
+#include "global_names.h"
 
 namespace {
 // Struct_1411afa40_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -41,16 +42,16 @@ extern "C" void png_reset_crc(Struct_141196a30* self);  // 141197330
 extern "C" long long sub_1411afa40(Struct_141196a30* a1, Struct_1411afa40_a2* modTime /* src: GUESS (medium) */) {
     unsigned char unk02 = modTime->unk02;
     if ((unsigned char)(unk02 - 1) > 0xB)
-        return png_warning_a16f0((char*)a1, DAT_141abb138);
+        return png_warning_a16f0((char*)a1, str_InvalidTimeSpecifiedForTIMEChunk);
     unsigned char unk03 = modTime->unk03;
     if ((unsigned char)(unk03 - 1) > 0x1E)
-        return png_warning_a16f0((char*)a1, DAT_141abb138);
+        return png_warning_a16f0((char*)a1, str_InvalidTimeSpecifiedForTIMEChunk);
     unsigned char unk04 = modTime->unk04;
     if (unk04 > 0x17)
-        return png_warning_a16f0((char*)a1, DAT_141abb138);
+        return png_warning_a16f0((char*)a1, str_InvalidTimeSpecifiedForTIMEChunk);
     unsigned char unk06 = modTime->unk06;
     if (unk06 > 0x3C)
-        return png_warning_a16f0((char*)a1, DAT_141abb138);
+        return png_warning_a16f0((char*)a1, str_InvalidTimeSpecifiedForTIMEChunk);
     unsigned short w = modTime->unk00;
     unsigned char b[12];
     Struct_1411afa40_v9* v9 = (Struct_1411afa40_v9*)(b + 4);
@@ -65,9 +66,9 @@ extern "C" long long sub_1411afa40(Struct_141196a30* a1, Struct_1411afa40_a2* mo
     if (a1) {
         *(unsigned int*)b = 0x7000000;
         png_write_data_a1850((char*)a1, b, 4);
-        png_write_data_a1850((char*)a1, DAT_141ab826c, 4);
+        png_write_data_a1850((char*)a1, str_tIME, 4);
         png_reset_crc(a1);
-        ((void (*)(char*, const void*, unsigned int))png_calculate_crc)((char*)a1, DAT_141ab826c, 4);
+        ((void (*)(char*, const void*, unsigned int))png_calculate_crc)((char*)a1, str_tIME, 4);
         ((void (*)(char*, const void*, unsigned int))png_calculate_crc)((char*)a1, v9, 7);
         png_write_data_a1850((char*)a1, v9, 7);
         unsigned int e = a1->unk238;

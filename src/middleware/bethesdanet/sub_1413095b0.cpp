@@ -23,25 +23,25 @@ extern "C" void bnet_Log_BDK_Internal(void* a, const char* fmt, ...);  // 1412d7
 extern "C" void bnet_ReportLog_bdk_internal(void* a, const char* fmt, ...);  // 1412d7cb0
 
 extern "C" int sub_1413095b0(char* String1) {
-    if (!bnet_StrICmp(String1, DAT_141ae846c))
+    if (!bnet_StrICmp(String1, str_steam))
         return 2;
-    if (!bnet_StrICmp(String1, DAT_141ae8478))
+    if (!bnet_StrICmp(String1, str_xboxlive))
         return 0;
-    if (!bnet_StrICmp(String1, DAT_141ae8488))
+    if (!bnet_StrICmp(String1, str_playstationnetwork))
         return 1;
-    if (!bnet_StrICmp(String1, DAT_141ae84a0))
+    if (!bnet_StrICmp(String1, str_nintendoSwitch))
         return 3;
-    if (!bnet_StrICmp(String1, DAT_141ae84b0))
+    if (!bnet_StrICmp(String1, str_microsoftStore))
         return 4;
-    if (!bnet_StrICmp(String1, DAT_141ae84c0))
+    if (!bnet_StrICmp(String1, str_epic))
         return 5;
-    if (!bnet_StrICmp(String1, DAT_141ae84c8))
+    if (!bnet_StrICmp(String1, str_gog))
         return 6;
-    if (!bnet_StrICmp(String1, DAT_141ae84cc))
+    if (!bnet_StrICmp(String1, str_ps4))
         return 1;
-    if (!bnet_StrICmp(String1, DAT_141ae84d0))
+    if (!bnet_StrICmp(String1, str_xb1))
         return 0;
-    if (bnet_StrICmp(String1, DAT_141ae84d8) && !bnet_Logger_IsMuted(g_bnet_ResultFromCoreError_int, 3)) {
+    if (bnet_StrICmp(String1, str_bethesda) && !bnet_Logger_IsMuted(g_bnet_ResultFromCoreError_int, 3)) {
         if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(unsigned long long)(unsigned)g_bnet_ResultFromCoreError_int) <= 3)
             bnet_Log_BDK_Internal((void*)3, "AuthSchemeStringToEnum: Unknown AuthScheme: %s", String1);
         if (bnet_Logger_GoesToReport(3, g_bnet_ResultFromCoreError_int))

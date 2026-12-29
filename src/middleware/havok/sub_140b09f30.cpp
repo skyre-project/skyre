@@ -19,7 +19,7 @@ extern "C" hkbEventsFromRangeModifier* sub_140b09f30(hkbEventsFromRangeModifier*
     a1->id = 0xFFFF;
     a1->cloneState = 0;
     a1->enable = 1;
-    *(void**)a1 = DAT_1419e01d0;
+    *(void**)a1 = hkbEventsFromRangeModifier_vftable;
     *(unsigned long long*)&a1->inputValue = 0;
     a1->eventRanges = 0;
     a1->wasActiveInPreviousFrame.data = 0;

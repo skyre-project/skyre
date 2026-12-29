@@ -55,14 +55,14 @@ extern "C" void** sub_140ba5b10(hkpDisableEntityCollisionFilter* self) {
     void** unk10;
     int capacityAndFlags;
 
-    *(void**)self = DAT_1419fa5a8;
+    *(void**)self = hkpDisableEntityCollisionFilter_vftable;
     unk48 = (void**)((Struct_140ba5b10_a1*)self)->unk48;
-    ((Struct_140ba5b10_a1*)self)->unk10 = DAT_1419fa5d0;
+    ((Struct_140ba5b10_a1*)self)->unk10 = hkpDisableEntityCollisionFilter_vftable_10;
     index = 0;
-    ((Struct_140ba5b10_a1*)self)->unk18 = DAT_1419fa5e8;
-    ((Struct_140ba5b10_a1*)self)->unk20 = DAT_1419fa610;
-    ((Struct_140ba5b10_a1*)self)->unk28 = DAT_1419fa628;
-    *unk48 = DAT_1419fa640;
+    ((Struct_140ba5b10_a1*)self)->unk18 = hkpDisableEntityCollisionFilter_vftable_18;
+    ((Struct_140ba5b10_a1*)self)->unk20 = hkpDisableEntityCollisionFilter_vftable_20;
+    ((Struct_140ba5b10_a1*)self)->unk28 = hkpDisableEntityCollisionFilter_vftable_28;
+    *unk48 = hkpDisableEntityCollisionFilter_vftable_48;
     if (self->disabledEntities.size > 0) {
         offset = 0;
         do {

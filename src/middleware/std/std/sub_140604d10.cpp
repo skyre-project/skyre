@@ -1,5 +1,6 @@
 // name: std::_Func_impl_no_alloc::_Func_impl_no_alloc_140604d10  // src: GUESS (confidence: medium) (sets the vtable 141904bb0 and copies the captured content id and callback)
 #include <windows.h>
+#include "global_names.h"
 
 namespace {
 // Struct_140604d10_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -53,7 +54,7 @@ struct Rec;
 extern "C" Rec* BSPlatform_ContentId_ContentId_Copy(Rec* dst, const Rec* src);  // 140584b00
 extern "C" char DAT_141904bb0[];
 extern "C" void* sub_140604d10(Struct_140604d10_self* self, Struct_140604d10_src* src) {
-    self->unk00 = DAT_141904bb0;
+    self->unk00 = std_Func_impl_no_alloc_lambda_ff9fd72b76d084838a2f7283e5859cbe_void_BSPlatform_BNetResult_unsigned_int64_BSPla;
     Struct_140604d10_dst* dst = (Struct_140604d10_dst*)&self->unk08;
     BSPlatform_ContentId_ContentId_Copy((Rec*)dst, (Rec*)src);
     dst->unk28 = src->unk28;

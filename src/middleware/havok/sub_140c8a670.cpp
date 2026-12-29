@@ -110,7 +110,7 @@ extern "C" hkpTransformAgent* sub_140c8a670(__m128** bodyA, __int64* bodyB, Stru
     hkpTransformAgent* transformAgent = (hkpTransformAgent*)(__int64)tlsobj->blockAlloc(0x20);
     *(unsigned int*)&transformAgent->memSizeAndFlags = 0x1ffff;
     *(long long*)&transformAgent->contactMgr = mgr;
-    *(void**)transformAgent = DAT_141a1aa40;
+    *(void**)transformAgent = hkpTransformAgent_vftable;
 
     __m128* transform = bodyA[2];
     Struct_140c8a670_v13* childShape = (Struct_140c8a670_v13*)((unsigned long long*)(*bodyA))[5];

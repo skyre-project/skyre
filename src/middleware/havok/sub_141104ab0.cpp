@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 #include <intrin.h>
 #include <stdint.h>
+#include "global_names.h"
 
 extern "C" char DAT_141a958f0[];
 extern "C" void CallFunctionPointer_At8(char* a, char* b);  // 141123fe0
@@ -24,7 +25,7 @@ extern "C" void sub_141104ab0(__int64 display /* src: GUESS (medium) */, int var
     Cmd c;
     __m128i quadValue = *a3;
     c.a2 = variableId;
-    c.vt = (void**)DAT_141a958f0;
+    c.vt = (void**)hkbSetWordVariableCommand_vftable;
     c.body = quadValue;
     c.flags = 0x1FFFF;
     c.z = 0;

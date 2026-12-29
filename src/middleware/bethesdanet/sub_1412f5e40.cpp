@@ -87,7 +87,7 @@ extern "C" void* sub_1412f5e40(void* a1, long long a2, void* a3, Struct_1412f5e4
     bnet_detail_CallbackImpl_1_EventResponse_HttpResponseInfo_ctor(functorTmp, a6);
 
     void** cb = (void**)g_bnet_ModDetails_dtor_pItem(0x6d8);
-    cb[0] = DAT_141addbd8;
+    cb[0] = bnet_detail_CallbackImpl_1_bnet_Telemetry_EventResponse_bnet_HttpResponseInfo_vftable;
     bnet_EventCallback_EventCallback_Move(functorCopy, functorTmp);
     if (!bnet_Logger_IsMuted(g_BSPlatform_BNet_FillContentInfo_index, 0)) {
         if (bnet_Logger_IsStarted() && bnet_Logger_GetCategoryLevel(g_BSPlatform_BNet_FillContentInfo_index) < 1)
@@ -117,7 +117,7 @@ extern "C" void* sub_1412f5e40(void* a1, long long a2, void* a3, Struct_1412f5e4
     *(char*)&cb[0x99] = 0;
     cb[0xd9] = 0;
     *(char*)&cb[0xda] = 0;
-    cb[0] = DAT_141addbf8;
+    cb[0] = bnet_Callback_bnet_Telemetry_EventResponse_bnet_HttpResponseInfo_vftable;
     void* cbObj[2] = {cb, (void*)bnet_DeleteObject_8ae50};
     bnet_Callback_dtor_8b440(functorTmp);
 

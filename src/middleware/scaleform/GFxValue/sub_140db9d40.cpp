@@ -72,6 +72,6 @@ extern "C" int sub_140db9d40(Struct_140db9d40* object /* src: GUESS (low) */) {
             return 0;
         }
     }
-    GASFnCall_ThisPtrError((char*)object, DAT_141a2d528, 0, 0);
+    GASFnCall_ThisPtrError((char*)object, str_Date, 0, 0);
     return 0;
 }

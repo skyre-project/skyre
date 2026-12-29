@@ -10,7 +10,7 @@ extern "C" unsigned long DAT_14325a844;
 extern "C" void crt_global_delete();  // 141177a80
 
 extern "C" void* sub_140b7cf70(hkpPhantomOverlapListener* a1, char a2) {
-    *(char**)a1 = DAT_1419f5f20;
+    *(char**)a1 = hkpPhantomOverlapListener_vftable;
     if ((a2 & 1) != 0) {
         if ((a2 & 4) == 0) {
             hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);

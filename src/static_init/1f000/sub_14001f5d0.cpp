@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: FixedString_SceneActionResults_Init  // src: EXE (constructs the BSFixedString at 1431e0320 from "SceneActionResults")
 // Static-initializer thunk (init(&g,desc) form): sub_140eb0f90(&global, descriptor), then queues the dtor via atexit.
 // try/catch(...){throw;} reproduces the retail -2 EH frame + NOP.
@@ -9,6 +10,6 @@ extern "C" void* DAT_1431e0320;
 extern "C" const char DAT_141859908[];
 
 extern "C" void sub_14001f5d0() {
-  try { BSFixedString_ctor_b0f90(&DAT_1431e0320, DAT_141859908); } catch (...) { throw; }
+  try { BSFixedString_ctor_b0f90(&DAT_1431e0320, str_SceneActionResults); } catch (...) { throw; }
   crt_atexit(BSFixedString_Release_On_4b730);
 }

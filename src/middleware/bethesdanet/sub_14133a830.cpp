@@ -1,6 +1,7 @@
 // name: bnet_std::Functional::CopyableCallable::Call_14133a830  // src: EXE (RTTI: vtable slot 1 of bnet_std::detail::FunctionImpl<>::CopyableCallable<> and 1 more)
 // sub_14133a830: dispatch record from a1->+8 chain through sub_141281040/sub_14133d630, then invoke optional callback at +0x10 and clear +0x8.
 #include <windows.h>
+#include "global_names.h"
 
 namespace {
 // Struct_14133a830_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -58,7 +59,7 @@ extern "C" void* sub_14133a830(Struct_14133a830_a1* a1, void* a2) {
     Struct_14133a830_rcx* rcx = (Struct_14133a830_rcx*)a1->unk08;
     Struct_14133a830_rdx* rdx = (Struct_14133a830_rdx*)rcx->unk08;
     unsigned char b = rdx->unk0B;
-    BSPlatform_OnUserContentListed_Filtered(b, 0, v3->unk00, v3->unk08, v3->unk18, &v3->unk20, DAT_141af02f8);
+    BSPlatform_OnUserContentListed_Filtered(b, 0, v3->unk00, v3->unk08, v3->unk18, &v3->unk20, str_GetSubscribedContentListAsync);
     void* result = v3->unk10;
     if (result)
         result = ((void* (*)(void*))result)(v3->unk08);

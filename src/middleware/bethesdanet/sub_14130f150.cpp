@@ -2,6 +2,7 @@
 // Reconstructed sub_14130f150
 #include <stdint.h>
 #include <intrin.h>
+#include "global_names.h"
 
 namespace {
 // Struct_14130f150_dst: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -43,7 +44,7 @@ extern "C" void bnet_UserRegistry_NotifyAll(void** a1);  // 141304e40
 extern "C" void DestroyObject_0f0f0(void*** a);  // 14130f0f0
 
 extern "C" char off_141AE9278[];
-extern "C" float flt_141B5BE28;
+extern "C" float DAT_141b5be28;
 
 namespace {
 struct FunctorHolder {
@@ -114,7 +115,7 @@ extern "C" void sub_14130f150(Struct_14130f150_a1* a1) {
             FixedString_Append_8baf0((char*)&dst->unk2A8, tmp.buf2, tmp.len2);
             c = count;
         } else {
-            a1->unk164 = flt_141B5BE28 / (float)c;
+            a1->unk164 = kFloat_1_copy10 / (float)c;
         }
         _InterlockedExchange((volatile long*)&a1->unk168, c);
     }

@@ -9,7 +9,7 @@ struct BSSystemFileStorage;
 
 extern "C" int DAT_14219e548;  // the guard of the empty name
 extern "C" const char* DAT_14219e540;  // an empty BSFixedString
-extern "C" const char str_141b58020[];  // ""
+extern "C" const char DAT_141b58020[];  // ""
 extern "C" void AtExitDestroy_BSFixedStringCS_Static();  // 14173dc40: destroys the empty name at exit
 extern "C" unsigned char BSSystemFileStorage_IsGood(BSSystemFileStorage* file);  // 140ec3320: BSSystemFileStorage::IsGood
 extern "C" void* MemoryManager_AutoScrapBuffer_ctor(char** buffer, unsigned long long size, unsigned int alignment);  // 140cddf40: MemoryManager::AutoScrapBuffer::AutoScrapBuffer
@@ -49,7 +49,7 @@ struct ScrapBuffer {
 
 __forceinline const char** EmptyString() {
     InitStaticOnce(&PathFollowerStatePlayIdle_LoadGame_guard, [] {
-        BSFixedString_ctor_b0f90(&PathFollowerStatePlayIdle_LoadGame_static_BSFixedString, str_141b58020);
+        BSFixedString_ctor_b0f90(&PathFollowerStatePlayIdle_LoadGame_static_BSFixedString, str_Empty_19);
         crt_atexit(AtExitDestroy_BSFixedStringCS_Static);
     });
     return &PathFollowerStatePlayIdle_LoadGame_static_BSFixedString;

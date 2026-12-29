@@ -10,7 +10,7 @@ extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int el
 
 extern "C" hkParserBuffer* sub_140cc07f0(hkParserBuffer* a1, hkStreamReader* reader /* name src: FO4_PDB */) {
     *(unsigned int*)&a1->memSizeAndFlags = 0x1ffff;
-    *(void**)a1 = DAT_141a1ed48;
+    *(void**)a1 = hkParserBuffer_vftable;
     a1->buffer.data = 0;
     a1->buffer.size = 0;
     a1->buffer.capacityAndFlags = 0x80000000u;

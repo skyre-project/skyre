@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: bnet::Telemetry::EventOperation::EventOperation  // src: GUESS (confidence: medium) (constructs the object at a1 (vtables, embedded sub-objects, 0x38-byte heap block, virtual init on a3), returns a1)
 // sub_14130c810: constructs the object at a1 (vtables, embedded sub-objects, 0x38-byte heap block, virtual init on a3), returns a1.
 
@@ -66,7 +67,7 @@ extern "C" char DAT_141ae87c8[];
 extern "C" char DAT_141ae90f0[];
 extern "C" char DAT_141ae9140[];
 extern "C" char DAT_141ae9150[];
-extern "C" void* (*qword_143356368)(unsigned int);
+extern "C" void* (*DAT_143356368)(unsigned int);
 extern "C" void bnet_TaskList_ctor(void*);  // 141382570
 extern "C" void bnet_AsyncOperation_ctor(void*);  // 1413744b0
 extern "C" void sub_14130f150(void*);
@@ -89,7 +90,7 @@ extern "C" void* sub_14130c810(void* object /* src: GUESS (low) */, void* eventP
     bnet_AsyncOperation_ctor(rdi);
     rdi->unk00 = DAT_141ae8920;
     rdi->unk10 = 0;
-    Struct_14130c810_v* v = (Struct_14130c810_v*)qword_143356368(0x38);
+    Struct_14130c810_v* v = (Struct_14130c810_v*)g_bnet_ModDetails_dtor_pItem(0x38);
     v->unk08 = 1;
     v->unk00 = DAT_141ae87c8;
     bnet_CriticalSection_ctor(&v->unk10);

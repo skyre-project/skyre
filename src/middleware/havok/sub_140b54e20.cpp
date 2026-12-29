@@ -183,7 +183,7 @@ extern "C" void sub_140b54e20(hkpWorld* self, long long* ents, int n, int mode) 
         hkpWorld_queueOperation(self, &cmd);
         return;
     }
-    Zone2(str_1419f5118, str_1419e53b8);
+    Zone2(str_LtAddEntities, str_Stinit);
     self->criticalOperationsLockCount += 1;
     HkArr<3, 8> handles(n);
     HkArr<5, 0x20> aabbs(n);
@@ -272,13 +272,13 @@ extern "C" void sub_140b54e20(hkpWorld* self, long long* ents, int n, int mode) 
         }
     }
     LocalArr16 scrap((unsigned)self->broadPhaseQuerySize);
-    Zone(str_1419f5128);
+    Zone(str_StBroadphase);
     hkpBroadPhase* bp = self->broadPhase;
     bp->addObjectBatch(&handles, &aabbs, &scrap);
-    Zone(str_1419f5138);
+    Zone(str_StCreateAgents);
     Struct_140b54e20_x* x = (Struct_140b54e20_x*)self->collisionFilter;
     hkpTypedBroadPhaseDispatcher_addPairs(self->broadPhaseDispatcher, scrap.data, scrap.size, x ? (char*)&x->unk10 : 0);
-    Zone(str_1419f5148);
+    Zone(str_StAddedCb);
     long long* q = ents;
     long long k = n;
     do {

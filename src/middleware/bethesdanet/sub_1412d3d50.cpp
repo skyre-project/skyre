@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1412d3d50: builds a bnet callback over an inline lambda storage, calls sub_1412e7120, releases holder and callable, returns a1.
 #include <windows.h>
+#include "global_names.h"
 
 namespace {
 struct Holder {
@@ -48,11 +49,11 @@ extern "C" char DAT_141ae1808[];
 extern "C" __int64 sub_1412d3d50(__int64 out /* src: GUESS (low) */, long long a2, long long a3, __int64 a4) {
     Frame f;
     f.v12[1] = (void*)a4;
-    f.v12[0] = DAT_141ae19d0;
+    f.v12[0] = bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_bnet_UniquePtr_bne_50;
     f.impl = f.v12;
     f.mgr = (void (*)(void*))DestroyObject_d3a70;
     f.v12[12] = (void*)0xFFFFFFFFFFFFFFFFULL;
-    f.vt = DAT_141ae1808;
+    f.vt = bnet_Callback_bnet_UniquePtr_bnet_Mods_MultipartUploadSession_bnet_HttpResponseInfo_vftable;
     f.h.p = 0;
     f.h.del = 0;
     f.v14 = 0;

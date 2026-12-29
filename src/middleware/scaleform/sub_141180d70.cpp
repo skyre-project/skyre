@@ -72,7 +72,7 @@ extern "C" __int64 sub_141180d70(GFxDrawTextManager* self /* src: GUESS (medium)
         char* created = (char*)result;  // src: GUESS (low)
         if (!result)
             return result;
-        GFxLogBase_GFxLog_LogWarning(created + 0x18, DAT_141a9ccc8);
+        GFxLogBase_GFxLog_LogWarning(created + 0x18, str_NestedGFxDrawTextManagerBeginDisplayCall);
         return RefCountImpl_Release(created);
     }
     float matrix[6];  // src: GUESS (low)
@@ -101,7 +101,7 @@ extern "C" __int64 sub_141180d70(GFxDrawTextManager* self /* src: GUESS (medium)
     __int64 result = (*(__int64 (**)(void*, int))(*(char**)iface + 0x18))(iface, 4);  // src: GUESS (low)
     char* created = (char*)result;  // src: GUESS (low)
     if (result) {
-        GFxLogBase_GFxLog_LogWarning(created + 0x18, DAT_141a9cd10);
+        GFxLogBase_GFxLog_LogWarning(created + 0x18, str_GFxDrawTextManagerRendererIsNotSet);
         return RefCountImpl_Release(created);
     }
     return result;

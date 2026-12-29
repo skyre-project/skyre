@@ -7,5 +7,5 @@ extern "C" char DAT_141a11830[];
 extern "C" long long hkClass_ctor(void*, const char*, void*, int, long long, int, long long, int, void*, int, long long, long long, int, int);  // 140ab1660
 
 extern "C" long long sub_1400e14f0(void) {
-    return hkClass_ctor(hkpPoweredChainDataConstraintInfoClass, DAT_141a11b18, 0, 0x60, 0, 0, 0, 0, DAT_141a11830, 6, 0, 0, 0, 0);
+    return hkClass_ctor(hkpPoweredChainDataConstraintInfoClass, str_hkpPoweredChainDataConstraintInfo, 0, 0x60, 0, 0, 0, 0, DAT_141a11830, 6, 0, 0, 0, 0);
 }

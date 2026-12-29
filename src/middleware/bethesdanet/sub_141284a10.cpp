@@ -34,7 +34,7 @@ struct Holder {
 
 extern "C" void** sub_141284a10(Struct_14127e770* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */) {
     Struct_1412847d0* newCallback = (Struct_1412847d0*)g_bnet_ModDetails_dtor_pItem(0x4D0);
-    newCallback->unk00 = DAT_141ad1548;
+    newCallback->unk00 = bnet_detail_CallbackImpl_1_std_shared_ptr_bnet_FileChunk_bnet_HttpResponseInfo_vftable;
     newCallback->unk08 = 0;
     newCallback->unk10 = 0;
     void** unk08 = (void**)&self->unk08;
@@ -60,7 +60,7 @@ extern "C" void** sub_141284a10(Struct_14127e770* self /* src: GUESS (medium) */
     }
     bnet_CallbackParams_ctor_81140(&newCallback->unk78, &self->unk78);
     newCallback->unk4C8 = self->unk4C8;
-    newCallback->unk00 = DAT_141ad1568;
+    newCallback->unk00 = bnet_Callback_std_shared_ptr_bnet_FileChunk_bnet_HttpResponseInfo_vftable;
     *out = newCallback;
     out[1] = (void*)bnet_DeleteObject_7f200;
     return out;

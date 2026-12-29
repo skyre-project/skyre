@@ -4,6 +4,7 @@
 // one without a system is an error notification (message 10000) or an unknown one, and is reported as a "Notification" error.
 #include "bnet_b_callback_copy.h"
 #include "bnet_b_fixed_string.h"
+#include "global_names.h"
 
 namespace {
 // Struct_141397b40_answer: the answer of the notification stream (as in sub_141398960, where both numbers start as 0xFFFF); src: SHAPE
@@ -48,7 +49,7 @@ extern "C" void sub_141397b40(Opaque_141397b40_owner* self /* src: GUESS (high) 
         return;
     if (result->error) {
         Text text;  // src: GUESS (high)
-        const char* formatted = FixedString_FixedString_Format_9c0a0(&text, DAT_141b00868, BNetErrorCodeToString(result->error), result->message.Get())->Get();  // src: GUESS (high)
+        const char* formatted = FixedString_FixedString_Format_9c0a0(&text, str_WebSocketReceivedInvalidFrameErrorStatus, BNetErrorCodeToString(result->error), result->message.Get())->Get();  // src: GUESS (high)
         bnet_UserData_ReportError(self, result->error, formatted);
         return;
     }
@@ -65,10 +66,10 @@ extern "C" void sub_141397b40(Opaque_141397b40_owner* self /* src: GUESS (high) 
     const char* data = result->answer.payload.Get();  // src: GUESS (high)
     Text text;  // src: GUESS (high)
     if (result->answer.messageId == kNotificationError) {
-        const char* formatted = FixedString_FixedString_Format_9c0a0(&text, DAT_141b008b0, (int)result->answer.payload.length, data, result->message.Get())->Get();  // src: GUESS (high)
-        bnet_NotificationUser_NotifyError(self, DAT_14199e2c8, kNotificationError, result->error, formatted);
+        const char* formatted = FixedString_FixedString_Format_9c0a0(&text, str_WebSocketReceivedNotificationError, (int)result->answer.payload.length, data, result->message.Get())->Get();  // src: GUESS (high)
+        bnet_NotificationUser_NotifyError(self, str_Notification, kNotificationError, result->error, formatted);
     } else {
-        const char* formatted = FixedString_FixedString_Format_9c0a0(&text, DAT_141b00900, data, result->message.Get())->Get();  // src: GUESS (high)
-        bnet_NotificationUser_NotifyError(self, DAT_14199e2c8, result->answer.messageId, result->error, formatted);
+        const char* formatted = FixedString_FixedString_Format_9c0a0(&text, str_WebSocketReceivedUnknownNotification, data, result->message.Get())->Get();  // src: GUESS (high)
+        bnet_NotificationUser_NotifyError(self, str_Notification, result->answer.messageId, result->error, formatted);
     }
 }

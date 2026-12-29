@@ -34,11 +34,11 @@ extern "C" void sub_140b9d140(hkpCharacterProxy* a1, hkStepInfo* a2, clib::hkVec
     PointCollector hitsB;
 
     hitsA.cap = 0x80000008u;
-    hitsA.vt = DAT_141867190;
+    hitsA.vt = hkpAllCdPointCollector_vftable;
     hitsA.data = buf1;
     hitsA.size = 0;
     hitsA.maxDist = bitsToFloat(0x7F7FFFEEu);
-    hitsB.vt = DAT_141867190;
+    hitsB.vt = hkpAllCdPointCollector_vftable;
     hitsB.cap = 0x80000008u;
     hitsB.size = 0;
     hitsB.data = buf0;
@@ -46,16 +46,16 @@ extern "C" void sub_140b9d140(hkpCharacterProxy* a1, hkStepInfo* a2, clib::hkVec
 
     hkpCharacterProxy_integrateImplementation(a1, a2, a3, 0, &hitsA, &hitsB);
 
-    hitsB.vt = DAT_141867190;
+    hitsB.vt = hkpAllCdPointCollector_vftable;
     hitsB.size = 0;
     if (hitsB.cap >= 0) {
         ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(hitsB.data, (hitsB.cap & 0x3fffffff) << 6);
     }
 
-    hitsB.vt = DAT_141867170;
+    hitsB.vt = hkpCdPointCollector_vftable;
     hitsB.data = nullptr;
     hitsB.cap = 0x80000000u;
-    hitsA.vt = DAT_141867190;
+    hitsA.vt = hkpAllCdPointCollector_vftable;
     hitsA.size = 0;
     if (hitsA.cap >= 0) {
         ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(hitsA.data, (hitsA.cap & 0x3fffffff) << 6);

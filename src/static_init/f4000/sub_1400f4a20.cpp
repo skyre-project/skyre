@@ -50,7 +50,7 @@ extern "C" int sub_1400f4a20()
 {
     try {
         void* throughVariableName = GetAnglePassThroughVariableName();
-        DAT_1433510d0 = (void*)DAT_141ac85a0;
+        DAT_1433510d0 = (void*)AutoRegisterFactory_BSTDerivedCreator_MovementHandlerAgentAnglePassThrough_MovementAgent_BSTCreateFactoryManag;
         unsigned int idx = g_tls_index;
         char* base = (char*)__readgsqword(0x58);
         Struct_1400f4a20_tls* tls = (Struct_1400f4a20_tls*)*(char**)(base + (unsigned long long)idx * 8);
@@ -69,7 +69,7 @@ extern "C" int sub_1400f4a20()
         long long* v4 = (long long*)&DAT_1433510d0;
         char v3;
         ((unsigned long long (*)(char*, void*, long long**, char*))BSTScatterTable_InsertOrAssign_a3560)(MovementControllerAI_LoadSet_static_data_4, throughVariableName, &v4, &v3);
-        DAT_1433510d0 = (void*)DAT_141ac85e0;
+        DAT_1433510d0 = (void*)AutoRegisterMovementAgentCreator_MovementHandlerAgentAnglePassThrough_vftable;
         sub_141220170(4, throughVariableName);
         return crt_atexit(sub_1417b7570);
     } catch (...) {

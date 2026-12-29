@@ -7,7 +7,7 @@ extern "C" char DAT_1419bfe80[];
 extern "C" char DAT_141820b98[];
 
 extern "C" void** sub_140abaad0(hkBsdSocket* a1) {
-    *(void**)a1 = DAT_1419bfe80;
+    *(void**)a1 = hkBsdSocket_vftable;
     hkBsdSocket_close(a1);
     *(void**)&a1->writer = hkBaseObject_vftable;
     *(void**)&a1->reader = hkBaseObject_vftable;

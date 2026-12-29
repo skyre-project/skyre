@@ -20,7 +20,7 @@ struct Rec {
 extern "C" void* sub_140c8d3d0(hkpCdBody* bodyA, hkpCdBody* bodyB, hkpCollisionInput* input, hkpCdPointCollector* collector) {
     Rec r;
     r.x = collector;
-    r.vt = DAT_141a19ad8;
+    r.vt = hkpSymmetricAgentFlipCollector_vftable;
     r.f = kFloat_3p40282e38;
     return hkpConvexListAgent_staticGetClosestPoints(bodyB, bodyA, input, &r);
 }

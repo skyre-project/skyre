@@ -45,7 +45,7 @@ extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 extern "C" void AtExitDestroy_BSFixedStringCS_Static(void);  // 14173dc40
 
 extern "C" __declspec(thread) int boot_tls2a08;
-extern "C" const char str_141b58020[];
+extern "C" const char DAT_141b58020[];
 extern "C" void* DAT_14219e540;
 extern "C" int DAT_14219e548;
 extern "C" char* DAT_1431e09f8;
@@ -56,7 +56,7 @@ struct StaticStrInit {
     __forceinline StaticStrInit() {
         crt_Init_thread_header(&PathFollowerStatePlayIdle_LoadGame_guard);
         if (PathFollowerStatePlayIdle_LoadGame_guard == -1) {
-            BSFixedString_ctor_b0f90(&PathFollowerStatePlayIdle_LoadGame_static_BSFixedString, str_141b58020);
+            BSFixedString_ctor_b0f90(&PathFollowerStatePlayIdle_LoadGame_static_BSFixedString, str_Empty_19);
             crt_atexit(AtExitDestroy_BSFixedStringCS_Static);
             crt_Init_thread_footer(&PathFollowerStatePlayIdle_LoadGame_guard);
         }

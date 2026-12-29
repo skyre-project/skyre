@@ -46,7 +46,7 @@ extern "C" char* sub_140ad17c0(Struct_140ad17c0_a1* a1, int flag /* name src: FO
     a1->unk00 = hkbNode_vftable;
     hkStringPtr_ctor_a77c0((char*)&a1->unk38);
     a1->unk40 = 0xFFFF;
-    a1->unk00 = DAT_1419c09f0;
+    a1->unk00 = hkbBehaviorGraph_vftable;
     a1->unk50 = 0;
     a1->unk58 = 0;
     a1->unk5C = 0x80000000;

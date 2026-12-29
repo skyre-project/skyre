@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // ConvertContentVersion: reads content_id/load_order and note_id.server/client into the record at a2.
 #include <windows.h>
+#include "global_names.h"
 
 namespace {
 // Struct_1413ff420_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -14,7 +15,7 @@ struct Struct_1413ff420_a2 {
 static_assert(sizeof(Struct_1413ff420_a2) == 0xA0, "Struct_1413ff420_a2 layout");
 }
 extern "C" char DAT_141b0f9e8[];
-extern "C" char DAT_141aed5f8[];
+extern "C" char str_141aed5f8[];
 extern "C" char DAT_141af2d38[];
 extern "C" char DAT_141b0fa00[];
 extern "C" char DAT_141b0fa10[];
@@ -41,23 +42,23 @@ extern "C" void sub_1413ff420(void* object /* src: GUESS (low) */, Struct_1413ff
     static_assert(sizeof(slf_v6_t3) <= 0x8, "splitlocal_fix: v9 overruns its retail slot");
     errorSlot = a3;
     requestSlot = a4;
-    v6 = DAT_141b0f9e8;
+    v6 = str_ConvertContentVersion;
     curObject = object;
     void* v10[5];
-    v10[0] = DAT_141b0f9e8;
+    v10[0] = str_ConvertContentVersion;
     v10[1] = object;
     v10[2] = a3;
     v10[3] = a4;
-    if (bnet_Json_ReadString_Required((unsigned long long*)&v6, (unsigned long long)DAT_141aed5f8,
+    if (bnet_Json_ReadString_Required((unsigned long long*)&v6, (unsigned long long)str_ContentId,
                                       (unsigned long long)&a2->unk98, 0, 0) &&
-        ReadJsonUInt64(v10, DAT_141af2d38, &a2->unk90, 0, 0)) {
+        ReadJsonUInt64(v10, str_loadOrder, &a2->unk90, 0, 0)) {
         v6 = nullptr;
         curObject = 0;
-        if (!((unsigned (*)(void*, void*, unsigned long long*))bnet_JsonNode_ReadStringView)(object, DAT_141b0fa00, (unsigned long long*)&v6))
+        if (!((unsigned (*)(void*, void*, unsigned long long*))bnet_JsonNode_ReadStringView)(object, str_noteIdServer, (unsigned long long*)&v6))
             UnescapeJsonText_bf730(&v6, a2);
         v6 = nullptr;
         curObject = 0;
-        if (!((unsigned (*)(void*, void*, unsigned long long*))bnet_JsonNode_ReadStringView)(object, DAT_141b0fa10, (unsigned long long*)&v6))
+        if (!((unsigned (*)(void*, void*, unsigned long long*))bnet_JsonNode_ReadStringView)(object, str_noteIdClient, (unsigned long long*)&v6))
             UnescapeJsonText_bf730(&v6, &a2->unk48);
     }
 }

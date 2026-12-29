@@ -31,9 +31,9 @@ extern "C" unsigned long long ActorEquipManager_ToggleEquipShout(char* a1, char*
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" char* DAT_143230778;
 extern "C" char* DAT_1431a42f8;
-extern "C" long long off_1420ABC78;
-extern "C" long long off_1420AF008;
-extern "C" const char* off_1420AF020;
+extern "C" long long DAT_1420abc78;
+extern "C" long long DAT_1420af008;
+extern "C" const char* DAT_1420af020;
 
 namespace {
 struct TagScope {
@@ -95,9 +95,9 @@ extern "C" void sub_140954550(Struct_140954550_menu* menu /* src: GUESS (low) */
             // disabled entry: only form type 0x77 gets a message
             if (form->formType == 0x77) {
                 if (sub_1406d9250(g_pPlayer)) {
-                    SendHUDMessage_ShowHUDMessage(off_1420AF020, nullptr, true);
+                    SendHUDMessage_ShowHUDMessage(sFailShouting, nullptr, true);
                 } else {
-                    MessageBoxMenu_Create_625f0(off_1420AF008, 0, 0, 0x19, 4, off_1420ABC78, 0LL);
+                    MessageBoxMenu_Create_625f0(sFailSpendSoul, 0, 0, 0x19, 4, sOk, 0LL);
                 }
             }
         } else {

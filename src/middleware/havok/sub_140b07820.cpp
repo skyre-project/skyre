@@ -19,7 +19,7 @@ extern "C" hkbDetectCloseToGroundModifier* sub_140b07820(hkbDetectCloseToGroundM
     a1->id = 0xFFFF;
     a1->cloneState = 0;
     *(unsigned char*)&a1->enable = 1;
-    *(void**)a1 = DAT_1419dfac8;
+    *(void**)a1 = hkbDetectCloseToGroundModifier_vftable;
     a1->closeToGroundEvent.id = 0xFFFFFFFF;
     a1->closeToGroundEvent.payload = nullptr;
     *(unsigned int*)&a1->closeToGroundHeight = 0x3F000000;

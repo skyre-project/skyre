@@ -61,12 +61,12 @@ extern "C" void* sub_14139d300(void** a1, void** a2, unsigned long long a3, unsi
     optSet = a4[1];
     if (optSet)
         optVal = *a4;
-    long long* path = bnet_Url_ctor(req, DAT_141b00d58);
+    long long* path = bnet_Url_ctor(req, str_walletBalance);
     state = 1;
     StrBuf tmp = {0, 0, 0, 0, 0};
     long long* idStr;
     EH(idStr = FixedString_FixedString_Format_9deb0(&tmp, DAT_141af4438, a3));
-    EH(bnet_Url_AppendParameter(req, DAT_141b010e0, cstr(idStr)));
+    EH(bnet_Url_AppendParameter(req, str_currencyId, cstr(idStr)));
     if (tmp.ptr) {
         if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
             g_bnet_ModDetails_dtor_ptr(tmp.ptr);
@@ -78,7 +78,7 @@ extern "C" void* sub_14139d300(void** a1, void** a2, unsigned long long a3, unsi
         const char* s = str_false;
         if (optVal)
             s = str_true;
-        EH(bnet_Url_AppendParameter(req, DAT_141b010d0, s));
+        EH(bnet_Url_AppendParameter(req, str_globalWallet, s));
     }
     optSet = 0;
     EH(bnet_Wallet_BalanceRequest_Base_ctor(a1, 0x13, cstr(path), 0, a5, 0, 0));

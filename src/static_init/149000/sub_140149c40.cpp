@@ -11,7 +11,7 @@ extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...)
 
 extern "C" void* sub_140149c40(ConcreteFormFactory* self, unsigned int a2) {
     Opaque_140149c40_v* v = (Opaque_140149c40_v*)((void*)self);
-    *(void**)self = (void*)DAT_1417e1080;
+    *(void**)self = (void*)ConcreteFormFactory_EffectSetting_18_vftable;
     ConcreteFactoryUnregister<0x12>();
     *(void**)v = (Opaque_140149c40_v*)((void*)IFormFactory_vftable);
     if (a2 & 1)

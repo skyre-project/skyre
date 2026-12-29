@@ -3,6 +3,7 @@
 // sub_140e0bac0: trace "PlaceObject3" and bump-allocate a PlaceObject3 record, then forward to sub_140e0e8c0.
 #include "types/GFxSwfLoadContext.h"
 #include "types/Struct_140d7fde0.h"
+#include "global_names.h"
 
 namespace {
 // Struct_140e0bac0_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -25,7 +26,7 @@ extern "C" unsigned int sub_140d51b30(char* a);
 extern "C" long long BSScaleform_AppendArrayElement(void*, void*);  // 140e0e8c0
 
 extern "C" long long sub_140e0bac0(GFxSwfLoadContext* swfLoadContext) {
-    GFxLogBase_LogParse_2b8b0(&swfLoadContext->unk20, str_141a3d120);
+    GFxLogBase_LogParse_2b8b0(&swfLoadContext->unk20, str_PlaceObject3);
     char* pin = (char*)swfLoadContext->unk3E8;
     if (!pin)
         pin = (char*)swfLoadContext->unk48;

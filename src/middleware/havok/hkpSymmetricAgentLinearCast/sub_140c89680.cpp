@@ -20,7 +20,7 @@ struct Opaque_140c89680_a1;  // src: SHAPE (opaque placeholder: the pointer is o
 struct Opaque_140c89680_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 extern "C" void* sub_140c89680(Opaque_140c89680_a1* self, hkpCdBody* bodyA, Opaque_140c89680_a3* bodyB, hkpCollisionInput* input, void* collector) {
     FlipArg obj;
-    obj.vt = (void**)DAT_141a19ad8;
+    obj.vt = (void**)hkpSymmetricAgentFlipCollector_vftable;
     obj.p = collector;
     obj.f = kFloat_3p40282e38;
     return hkpMultiRayConvexAgent_getClosestPoints(self, bodyB, bodyA, input, &obj);

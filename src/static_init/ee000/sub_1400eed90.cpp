@@ -5,7 +5,7 @@ struct Opaque_1400eed90_result;
 extern "C" void* hkbSetNodePropertyCommand_getVtable(void);  // 1410d2560
 extern "C" char* hkbSetNodePropertyCommand_finishLoadedObject(char* a1, unsigned a2);  // 1410d0e80
 extern "C" void sub_1410d0ed0(char* a);
-extern "C" char str_141a95c70[];
+extern "C" char DAT_141a95c70[];
 extern "C" char str_141a95c90[];
 extern "C" void* DAT_1433393b0;
 extern "C" void* DAT_143339390;
@@ -17,8 +17,8 @@ extern "C" long long DAT_1433393b8;
 extern "C" void* sub_1400eed90(void) {
     Opaque_1400eed90_result* result = (Opaque_1400eed90_result*)(hkbSetNodePropertyCommand_getVtable());
     DAT_1433393b0 = result;
-    hkbSetNodePropertyCommandTypeInfo = (void*)str_141a95c70;
-    DAT_143339398 = (void*)str_141a95c90;
+    hkbSetNodePropertyCommandTypeInfo = (void*)str_hkbSetNodePropertyCommand;
+    DAT_143339398 = (void*)str_hkbSetNodePropertyCommand_2;
     DAT_1433393a0 = (void*)hkbSetNodePropertyCommand_finishLoadedObject;
     DAT_1433393a8 = (void*)sub_1410d0ed0;
     DAT_1433393b8 = 0x30;

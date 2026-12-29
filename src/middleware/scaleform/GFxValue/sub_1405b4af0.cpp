@@ -80,7 +80,7 @@ extern "C" long long sub_1405b4af0(char a1) {
         n = 0;
     for (unsigned i = 0; i < n; ++i) {
         GFxValue_ObjectInterface_GetElement(g_ModManager_DeleteAllModsConfirmCallback_Run_data, g_ModManager_DeleteAllModsConfirmCallback_Run_ptr, i, &v14);
-        GFxValue_ObjectInterface_GetMember(v14.a, (long long)v14.p, DAT_1418eee68, &v11, (v14.f & 0x8f) == 8);
+        GFxValue_ObjectInterface_GetMember(v14.a, (long long)v14.p, str_filename, &v11, (v14.f & 0x8f) == 8);
         const char* name;
         if ((v11.f >> 6) & 1)
             name = *v11.p;

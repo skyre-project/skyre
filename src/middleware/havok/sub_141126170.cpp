@@ -89,7 +89,7 @@ extern "C" int sub_141126170(Opaque_141126170_a1* a1, Struct_141126170_a2* a2) {
     Struct_141126170_tls* tls = (Struct_141126170_tls*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_141126170_cur* cur = (Struct_141126170_cur*)tls->unk08;
     if ((unsigned long long)cur < tls->unk18) {
-        cur->unk00 = DAT_141a987c8;
+        cur->unk00 = str_TtCpuAabbTreeAabb;
         cur->unk08 = __rdtsc();
         tls->unk08 = (unsigned long long)&cur->unk10;
     }

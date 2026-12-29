@@ -16,7 +16,7 @@ extern "C" int BSString_Format_c9390(char* self0, const char* fmt, ...);  // 140
 extern "C" bool Script_ParseParameters(char* params, char* data, unsigned* off, TESObjectREFR* a4, long long a5, Script* script, char* ctx, ...);  // 140344ca0
 extern "C" int ReturnZero_b32d0(...);  // 1405b32d0
 
-extern "C" const char* off_1420B4760;
+extern "C" const char* DAT_1420b4760;
 extern "C" char DAT_141b58020[];
 extern "C" char DAT_14369a810[];
 extern "C" int DAT_14369ac98;
@@ -54,12 +54,12 @@ extern "C" bool sub_14037fa50(SCRIPT_PARAMETER* params, SCRIPT_FUNCTION__ScriptD
         return false;
 
     BSString dirStr;
-    const char* subDir1 = off_1420B4760;
+    const char* subDir1 = g_pszMods;
     BSWin32GameDataSystemUtility* base1 = (BSWin32GameDataSystemUtility*)BSGameDataSystemUtility_QInstance();
     FormatString_27190(&dirStr, "%s%s/", (char*)&base1->modsStagingDirectory, subDir1);
 
     FixedBuf manifestBuf;
-    const char* subDir2 = off_1420B4760;
+    const char* subDir2 = g_pszMods;
     BSWin32GameDataSystemUtility* base2 = (BSWin32GameDataSystemUtility*)BSGameDataSystemUtility_QInstance();
     BSString_Format_c9390(manifestBuf.buf, "%s%s/%s.manifest", (char*)&base2->modsStagingDirectory, subDir2, nameBuf);
 

@@ -9,7 +9,7 @@ struct SkyrimVM;
 extern "C" void* SkyrimVM_GetProfiler(SkyrimVM*);  // 1409e21c0
 extern "C" void SkyrimScript_Profiler_RegisterObjectForProfile(Struct_1409c33f0*, void*);  // 1409c3b60
 extern "C" SkyrimVM* DAT_1421a36e0;
-extern "C" char str_141992e30[];
+extern "C" char DAT_141992e30[];
 
 extern "C" void sub_140a13d90(BSScript__Internal__VirtualMachine* self /* src: GUESS (medium) */, unsigned int category /* src: GUESS (low) */, BGSBaseAlias* request /* src: GUESS (low) */) {
     Struct_1409c33f0* profiler = (Struct_1409c33f0*)SkyrimVM_GetProfiler(GameVM_pInstance);  // src: GUESS (medium)
@@ -22,6 +22,6 @@ extern "C" void sub_140a13d90(BSScript__Internal__VirtualMachine* self /* src: G
     } else {
         // profiling disabled: log the message
         ((void (*)(void*, const char*, unsigned int, int))(*(const BSScript__Internal__VirtualMachine_vtbl**)self)->PostErrorToLogger_2)(  // class: GUESS (confidence: medium) (read, not recorded)
-            self, str_141992e30, category, 1);
+            self, str_ScriptProfilingIsDisabledProfilingRequest, category, 1);
     }
 }

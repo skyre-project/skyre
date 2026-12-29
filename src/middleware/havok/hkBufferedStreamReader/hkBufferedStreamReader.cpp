@@ -4,6 +4,7 @@
 #include "types/BShkbHkxDB__StreamAdaptor.h"
 #include "types/hkStreamReader.h"
 #include <stdint.h>
+#include "global_names.h"
 extern "C" void hkBufferedStreamReader_Buffer_ctor(char* obj, unsigned int n);  // 140aac620
 extern "C" char DAT_1419bee80[];
 extern "C" void hkBufferedStreamReader_prepareBufferForRefill(void* p);  // 140aac6b0
@@ -25,7 +26,7 @@ static_assert(sizeof(Struct_140aac5c0_a1) == 0x38, "Struct_140aac5c0_a1 layout")
 char* hkBufferedStreamReader::ctor(BShkbHkxDB__StreamAdaptor* s /* name src: FO4_PDB */, unsigned int bufSize /* name src: FO4_PDB */) {
     SKD_FN(140aac330);
     this->stream = s;
-    *(void**)this = DAT_1419bee80;
+    *(void**)this = hkBufferedStreamReader_vftable;
     *(int*)&this->memSizeAndFlags = 0x1ffff;
     hkBufferedStreamReader_Buffer_ctor((char*)&this->buf, bufSize);
     this->stream->AddReference();

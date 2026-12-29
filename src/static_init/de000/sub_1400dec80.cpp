@@ -24,8 +24,8 @@ extern "C" char str_141a0bdc8[];
 extern "C" void* sub_1400dec80() {
     void* result = GetGlobal_fbb70();
     ((Struct_1400dec80_DAT_14326fe90*)hkaAnimationPreviewColorContainerTypeInfo)->unk20 = result;
-    ((Struct_1400dec80_DAT_14326fe90*)hkaAnimationPreviewColorContainerTypeInfo)->unk00 = str_141a0bda0;
-    ((Struct_1400dec80_DAT_14326fe90*)hkaAnimationPreviewColorContainerTypeInfo)->unk08 = str_141a0bdc8;
+    ((Struct_1400dec80_DAT_14326fe90*)hkaAnimationPreviewColorContainerTypeInfo)->unk00 = str_hkaAnimationPreviewColorContainer;
+    ((Struct_1400dec80_DAT_14326fe90*)hkaAnimationPreviewColorContainerTypeInfo)->unk08 = str_hkaAnimationPreviewColorContainer_2;
     ((Struct_1400dec80_DAT_14326fe90*)hkaAnimationPreviewColorContainerTypeInfo)->unk10 = (void*)hkaAnimationPreviewColorContainer_dtor_facd0;
     ((Struct_1400dec80_DAT_14326fe90*)hkaAnimationPreviewColorContainerTypeInfo)->unk18 = (void*)sub_140bfacf0;
     ((Struct_1400dec80_DAT_14326fe90*)hkaAnimationPreviewColorContainerTypeInfo)->unk28 = 0x20;

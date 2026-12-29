@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Shared-ptr temp -> sub_140575bd0 -> numeric Value -> sub_140cf8350 ("imageIndex") -> optional sub_140cf6890.
 #include <intrin.h>
+#include "global_names.h"
 
 namespace {
 // Struct_SpTmp_a0: the fields this code uses; src: SHAPE (3 accesses, class not known)
@@ -80,7 +81,7 @@ extern "C" long long sub_1405709d0(Struct_1405709d0_a1* menu /* src: GUESS (medi
     val.a = 0;
     val.type = 3;
     val.d = (double)(long long)imageIndex;
-    GFxValue_ObjectInterface_SetMember((void**)movieObject->unk00, movieObject->unk10, DAT_1418eeec8, &val,
+    GFxValue_ObjectInterface_SetMember((void**)movieObject->unk00, movieObject->unk10, str_imageIndex, &val,
                                        (movieObject->unk08 & 0x8F) == 8);
     unsigned int ty = val.type;
     long long result = ty >> 6;

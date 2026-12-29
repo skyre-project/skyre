@@ -2,6 +2,7 @@
 // Constructor: builds a resolve-request object (vtable, 3 token refs, 2 string fields) and releases three shared refs.
 #include <windows.h>
 #include <intrin.h>
+#include "global_names.h"
 
 namespace {
 // Struct_141437660_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -46,7 +47,7 @@ __forceinline void release_ref(void* blk) {
 
 extern "C" char* sub_141437660(Struct_141437660_a1* self, unsigned long long* a2, unsigned long long* a3,
                                unsigned long long* a4, unsigned long long a5) {
-    SessionTokenRequest_ctor((char*)self, DAT_141b16b18, true, (void*)a5, 0x10);
+    SessionTokenRequest_ctor((char*)self, str_gameAccountExternalLinkResolve, true, (void*)a5, 0x10);
     self->unk00 = DAT_141b16b68;
     unsigned long long r9 = sub_141305380(*a3);
     sub_1413d70e0((char*)self, r9);
@@ -56,9 +57,9 @@ extern "C" char* sub_141437660(Struct_141437660_a1* self, unsigned long long* a2
     sub_1413d70c0((char*)self, r11);
     JsonWriter_BeginObject((char*)&self->unk21FB8);
     const char* s1 = bnet_User_GetText_Locked_05590(*a3);
-    JsonWriter_WriteTextMember(&self->unk21FB8, DAT_141b16af8, (void*)s1);
+    JsonWriter_WriteTextMember(&self->unk21FB8, str_selectedToken, (void*)s1);
     const char* s2 = bnet_User_GetText_Locked_05590(*a4);
-    JsonWriter_WriteTextMember(&self->unk21FB8, DAT_141b16b08, (void*)s2);
+    JsonWriter_WriteTextMember(&self->unk21FB8, str_rejectedToken, (void*)s2);
     JsonWriter_EndObject((Q*)&self->unk21FB8);
     release_ref(((void**)a2)[1]);
     release_ref(((void**)a3)[1]);

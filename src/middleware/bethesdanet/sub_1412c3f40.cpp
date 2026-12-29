@@ -72,10 +72,10 @@ extern "C" long long sub_1412c3f40(Struct_1412c3f40_a1* self /* src: GUESS (medi
         void (*volatile function)(void*);
         void** globalContext;
         bnet_Mods_BaseUpdatePreferenceInfo_ctor(preferenceInfo);
-        preferenceInfo[0] = (unsigned long long)DAT_141adfc10;
+        preferenceInfo[0] = (unsigned long long)bnet_Mods_UpdateContentPreferenceInfo_vftable;
         preferenceInfo[4] = (unsigned long long)BSPlatform_ContentId_GetText(object);
         preferenceInfo[3] = 1;
-        ((Struct_1412c3f40_obj*)obj)->unk00 = DAT_141ae00c0;
+        ((Struct_1412c3f40_obj*)obj)->unk00 = bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_bnet_std_void_t_bn_11;
         curObj = (unsigned long long*)obj;
         function = (void (*)(void*))DestroyObject_cbbb0;
         ((Struct_1412c3f40_obj*)obj)->unk60 = -1;
@@ -87,7 +87,7 @@ extern "C" long long sub_1412c3f40(Struct_1412c3f40_a1* self /* src: GUESS (medi
         obj[0x2A0] = 0;
         ((Struct_1412c3f40_obj*)obj)->unk4A0 = 0;
         obj[0x4A8] = 0;
-        callbackPtr = (void**)DAT_141ad4928;
+        callbackPtr = (void**)bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_vftable;
         globalContext = (void**)((void* (*)())sub_1412b71c0)();
         bnet_Mods_StartUpdateContentPreference(out, (unsigned long long)*globalContext, preferenceInfo, &callbackPtr);
         if (function)

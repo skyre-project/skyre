@@ -60,7 +60,7 @@ extern "C" unsigned __int64 sub_140b82400(hkpConstraintInstance* self) {
             Struct_140b82400_Value* Value = (Struct_140b82400_Value*)TlsGetValue(hkMonitorStream_m_instance);
             Struct_140b82400_v5* unk08 = (Struct_140b82400_v5*)Value->unk08;
             if ((unsigned __int64)unk08 < Value->unk18) {
-                unk08->unk00 = DAT_1419f6448;
+                unk08->unk00 = str_TtconDeletedCb;
                 unsigned __int64 timeStamp = __rdtsc();
                 unk08->unk08 = timeStamp;
                 Value->unk08 = (unsigned long long)&unk08->unk10;

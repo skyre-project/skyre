@@ -28,7 +28,7 @@ extern "C" hkpArrayAction* sub_140ca1800(hkpArrayAction* a1, Struct_140ca1800_a2
     a1->island = 0;
     *(char**)&a1->userData = a3;
     hkStringPtr_ctor_a76c0((char*)&a1->name);
-    *(void**)a1 = DAT_141a1b258;
+    *(void**)a1 = hkpArrayAction_vftable;
     a1->entities.data = 0;
     a1->entities.size = 0;
     a1->entities.capacityAndFlags = 0x80000000;

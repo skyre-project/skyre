@@ -22,7 +22,7 @@ extern "C" void crt_global_delete();  // 141177a80
 
 extern "C" void* sub_1411315c0(void* a1, char a2) {
     Struct_1411315c0_self* self = (Struct_1411315c0_self*)a1;
-    self->unk00 = DAT_141a98cb8;
+    self->unk00 = hkAabbTree_hkAabbTreeData_hkAabbTreeAabb16_unsigned_short_vftable;
     hkAabbTree_hkAabbTreeData_hkAabbTreeAabb16_unsigned_short_clear(self);
     hkAabbTreeNodeManager_dtor_310b0(&self->unk20);
     if (a2 & 1) {

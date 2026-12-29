@@ -3,6 +3,7 @@
 #include "havok_object.h"
 #include "types/hkbEventRangeData.h"
 #include "types/hkbEventRangeDataArray.h"
+#include "global_names.h"
 
 extern "C" char DAT_1419e01b0[];  // the vtable of hkbEventRangeDataArray
 
@@ -25,7 +26,7 @@ __forceinline void Assign(hkbEventRangeData& range, const hkbEventRangeData& sou
 }  // namespace
 
 extern "C" hkbEventRangeDataArray* sub_140b09d60(hkbEventRangeDataArray* self, const hkbEventRangeDataArray* source) {
-    havok::InitObject(self, DAT_1419e01b0);
+    havok::InitObject(self, hkbEventRangeDataArray_vftable);
     auto& ranges = self->eventData;
     ranges.data = nullptr;
     ranges.size = 0;

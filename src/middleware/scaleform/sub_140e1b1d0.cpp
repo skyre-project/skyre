@@ -49,12 +49,12 @@ extern "C" void*** sub_140e1b1d0(Struct_140e1b1d0_a1* self, unsigned int glyphIn
     unsigned long long idx = (unsigned int)g_tls_index;
     Struct_140e1b1d0_tp* tp = (Struct_140e1b1d0_tp*)*(char**)((char*)__readgsqword(0x58) + idx * 8);
     if (DAT_143276818 <= tp->unk2A08)
-        return (void***)DAT_1420ce5c8;
+        return (void***)g_GRefCountImplCore;
     crt_Init_thread_header(&DAT_143276818);
     if (DAT_143276818 != -1)
-        return (void***)DAT_1420ce5c8;
-    *(void**)DAT_1420ce5c8 = DAT_141a3cca8;
+        return (void***)g_GRefCountImplCore;
+    *(void**)g_GRefCountImplCore = DAT_141a3cca8;
     crt_atexit(GRefCountImplCore_Init);
     crt_Init_thread_footer(&DAT_143276818);
-    return (void***)DAT_1420ce5c8;
+    return (void***)g_GRefCountImplCore;
 }

@@ -7,5 +7,5 @@ extern "C" char DAT_141a153a8[];
 extern "C" char DAT_141a13b40[];
 
 extern "C" long long sub_1400e1e10() {
-    return hkClass_ctor(hkxEnumItemClass, (const char*)DAT_141a153a8, 0, 0x10, 0, 0, 0, 0, DAT_141a13b40, 2, 0, 0, 0, 0);
+    return hkClass_ctor(hkxEnumItemClass, (const char*)str_hkxEnumItem, 0, 0x10, 0, 0, 0, 0, DAT_141a13b40, 2, 0, 0, 0, 0);
 }

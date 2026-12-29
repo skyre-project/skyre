@@ -14,6 +14,6 @@ extern "C" hkbDetectCloseToGroundModifierInternalState* sub_140b07d00() {
     hkMemoryAllocator* obj = value->heap;
     hkbDetectCloseToGroundModifierInternalState* result = (hkbDetectCloseToGroundModifierInternalState*)obj->blockAlloc(0x18);
     *(unsigned int*)&result->memSizeAndFlags = 0x1FFFF;
-    *(char**)result = DAT_1419dfbd8;
+    *(char**)result = hkbDetectCloseToGroundModifierInternalState_vftable;
     return result;
 }

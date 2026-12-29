@@ -9,5 +9,5 @@ extern "C" char DAT_1419fc3c4[];
 extern "C" char DAT_1419fe708[];
 
 extern "C" long long sub_1400dce00() {
-    return hkClass_ctor(DAT_143266c20, str_141a01b50, hkbModifierClass, 0x58, 0LL, 0, (void*)0, 0, DAT_1419fe708, 1, DAT_1419fc3c4, 0LL, 0, 0);
+    return hkClass_ctor(DAT_143266c20, str_BSGetTimeStepModifier, hkbModifierClass, 0x58, 0LL, 0, (void*)0, 0, DAT_1419fe708, 1, DAT_1419fc3c4, 0LL, 0, 0);
 }

@@ -11,7 +11,7 @@ extern "C" char DAT_1420bce08[];
 extern "C" void** sub_140af9a30(hkbAnimationBindingSet* p) {
     hkbAnimationBindingSet* const self_ = p;
     hkbAnimationBindingSet* a1 = p;
-    *(char**)a1 = DAT_1419c0f98;
+    *(char**)a1 = hkbAnimationBindingSet_vftable;
     hkbAnimationBindingSet_clear(a1);
     int v2 = self_->bindings.capacityAndFlags;
     self_->bindings.size = 0;

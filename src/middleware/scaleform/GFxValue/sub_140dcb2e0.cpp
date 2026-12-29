@@ -2,6 +2,7 @@
 // sub_140dcb2e0: when the this value is a SharedObject, it creates a data object for it, hands that to the shared object, and flushes the shared object through a visitor. Otherwise it reports the bad this value.
 
 #include <cstdint>
+#include "global_names.h"
 
 namespace {
 // Struct_140dcb2e0_loader: the part of the loader the native reads; src: SHAPE (class not known)
@@ -81,7 +82,7 @@ __forceinline void* CreateById(void* manager, unsigned long long id) {
 
 extern "C" char sub_140dcb2e0(Struct_140dcb2e0_call* self /* src: GUESS (high) */) {
     if (!GASFnCall_CheckThisPtr(self, 0x2C))
-        return GASFnCall_ThisPtrError(self, &DAT_141a2d658, 0, nullptr);
+        return GASFnCall_ThisPtrError(self, &str_SharedObject, 0, nullptr);
 
     // Unless a later call changes it, the result is the low byte of the this value.
     unsigned char result = LowByte(self->thisObject);

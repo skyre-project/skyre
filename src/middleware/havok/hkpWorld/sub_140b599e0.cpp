@@ -74,7 +74,7 @@ extern "C" void* sub_140b599e0(hkpWorld* a1, hkpWorldRayCastInput* a2, hkpRayHit
     Struct_140b599e0_v* v = (Struct_140b599e0_v*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140b599e0_cur* cur = (Struct_140b599e0_cur*)v->unk08;
     if ((unsigned long long)cur < v->unk18) {
-        cur->unk00 = DAT_1419f5458;
+        cur->unk00 = str_TtworldCastRayCollector;
         unsigned long long t = __rdtsc();
         cur->unk08 = t;
         v->unk08 = (unsigned long long)&cur->unk10;
@@ -85,7 +85,7 @@ extern "C" void* sub_140b599e0(hkpWorld* a1, hkpWorldRayCastInput* a2, hkpRayHit
         (*(void (**)(void*, void*, void*, void*))(*(char**)o + 0x30))(o, a2, self_->collisionFilter, a3);
     } else {
         RayCasterLocal c;
-        c.vt = (void**)DAT_1419f4f28;
+        c.vt = (void**)hkpWorldRayCaster_vftable;
         c.f50 = 0;
         c.f58 = 0;
         hkpWorldRayCaster_castRay(&c, self_->broadPhase, a2, self_->collisionFilter, 0, a3);

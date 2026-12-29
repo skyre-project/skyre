@@ -28,7 +28,7 @@ extern "C" unsigned long long hkMapBase_insert_a6a60(Map* m, void* p2, unsigned 
 extern "C" void* sub_140c58b20(hkPackfileWriter* a1, Options* options /* name src: FO4_PDB */ /* src: FO4_PDB */) {
     hkPackfileWriter* s = a1;
     *(unsigned int*)&s->memSizeAndFlags = 0x1ffff;
-    *(void**)s = DAT_141a16f70;
+    *(void**)s = hkPackfileWriter_vftable;
     s->pendingWrites.data = 0;
     s->pendingWrites.size = 0;
     s->pendingWrites.capacityAndFlags = 0x80000000u;

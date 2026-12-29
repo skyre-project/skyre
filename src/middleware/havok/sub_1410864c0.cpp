@@ -20,8 +20,8 @@ extern "C" char DAT_141820b98[];
 
 extern "C" void** sub_1410864c0(Struct_1410864c0_a* self) {
     Struct_1410864c0_a* a = self;
-    a->unk00 = DAT_141a84020;
-    a->unk20 = DAT_141a84098;
+    a->unk00 = hkPackedNiTriStripsShape_vftable;
+    a->unk20 = hkPackedNiTriStripsShape_vftable_20;
     volatile long* v = (volatile long*)a->unk98;
     if (v) {
         a->unk98 = 0;

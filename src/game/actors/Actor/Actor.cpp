@@ -4077,7 +4077,7 @@ extern "C" void ExtraDataList_SetTrespassPackageExtra(char* a, void* b);  // 140
 extern "C" unsigned long long Trespass_NotifyOfTrespass(char* self);  // 1407c2de0
 extern "C" unsigned long long ExtraDataList_RemoveTrespassPackage(char* self);  // 14016ea60
 extern "C" unsigned DAT_1420A0778;
-extern "C" unsigned DAT_1420B3AC8;
+extern "C" unsigned DAT_1420b3ac8;
 extern "C" TESObjectWEAP* Actor_GetCurrentWeapon(Actor* self, unsigned long long flags);  // 1406ca140
 extern "C" void AIProcess_SetMiddleHigh_WeaponBone(char* a, char* b);  // 140721350
 extern "C" NiNode* AIProcess_GetWeaponBone_21400(AIProcess* self, long long* p);  // 140721400
@@ -10395,7 +10395,7 @@ unsigned long long Actor::UpdateCellPresence() {
                     unsigned long long nodeId = (unsigned long long)parentCell->GetLocation();  // src: GUESS (low)
                     BGSTrespassEvent_ctor((unsigned long long*)callBuf, 0, this, nodeId, 0);
                     BGSStoryEventManager* story = (BGSStoryEventManager*)BGSStoryEventManager_func();  // src: GUESS (medium) (BGSStoryEventManager)
-                    story->AddEvent_Impl(DAT_1420B3AC8, callBuf);
+                    story->AddEvent_Impl(BGSTrespassEvent_uiIndex, callBuf);
                     AIProcess_SetEndAlarm((char*)this->currentProcess, 0);
                     if (!wasFlagged)
                         result = Trespass_NotifyOfTrespass((char*)this);

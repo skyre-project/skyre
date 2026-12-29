@@ -3,6 +3,7 @@
 #include "havok_array_copy.h"
 #include "types/hkxAttributeGroup.h"
 #include "types/hkxAttributeHolder.h"
+#include "global_names.h"
 
 extern "C" const char DAT_141a15328[];  // vtable of hkxAttributeHolder
 extern "C" void hkStringPtr_ctor_a76c0(clib::hkStringPtr* self);  // 140aa76c0: hkStringPtr::hkStringPtr
@@ -16,7 +17,7 @@ static __forceinline void ConstructCopy(hkxAttributeGroup* self, const hkxAttrib
 }
 
 extern "C" hkxAttributeHolder* sub_140ca1e30(hkxAttributeHolder* self, const hkxAttributeHolder* other) {
-    havok::InitObject(self, DAT_141a15328);
+    havok::InitObject(self, hkxAttributeHolder_vftable);
     havok::InitArray(self->attributeGroups);
     havok::AssignOwners(self->attributeGroups, other->attributeGroups, hkxAttributeGroup_dtor, hkxAttributeGroup_assign, ConstructCopy);
     return self;

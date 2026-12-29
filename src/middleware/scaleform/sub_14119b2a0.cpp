@@ -1,6 +1,7 @@
 // name: png_write_rows  // src: GUESS (confidence: medium) (calls the row function for a number of rows)
 // sub_14119b2a0: libpng png_write_rows / row processing loop
 #include <stdint.h>
+#include "global_names.h"
 
 namespace {
 // Struct_14119b2a0_png_ptr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -63,7 +64,7 @@ extern "C" void sub_14119b2a0(Struct_14119b2a0_png_ptr* png_ptr, void** row, uns
         void* rp = *row;
         if (png_ptr->unk1F0 == 0 && png_ptr->unk254 == 0) {
             if ((png_ptr->unk14C & 0x400) == 0)
-                png_error((char*)png_ptr, str_141ab8968);
+                png_error((char*)png_ptr, str_pngWriteInfoWasNeverCalledBeforePngWrite);
             png_write_start_row((char*)png_ptr);
         }
 

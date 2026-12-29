@@ -10,6 +10,6 @@ extern "C" void* DAT_1431e0578;
 extern "C" const char DAT_14185d424[];
 
 extern "C" void sub_14001fb70() {
-  try { BSFixedString_ctor_b0f90(&GenderSubTag, DAT_14185d424); } catch (...) { throw; }
+  try { BSFixedString_ctor_b0f90(&GenderSubTag, str_Gender); } catch (...) { throw; }
   crt_atexit(BSFixedString_Release_On_4ba50);
 }

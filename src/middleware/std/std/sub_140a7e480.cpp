@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: std::exception::~exception  // src: EXE (RTTI std::exception; scalar deleting destructor slot 0 of vtbl_1419b5980)
 // std::exception scalar deleting destructor: reset vptr, __std_exception_destroy(this+8), delete(this, 0x18) if flag bit0.
 
@@ -13,7 +14,7 @@ extern "C" char DAT_1419b5980[];
 extern "C" void crt_std_exception_destroy(void*);  // 1415a9816
 extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" void* sub_140a7e480(Struct_140a7e480_a1* a1, char a2) {
-    a1->unk00 = DAT_1419b5980;
+    a1->unk00 = std_exception_vftable;
     crt_std_exception_destroy(&a1->unk08);
     if (a2 & 1)
         ((void (*)(void*, unsigned))operator_delete_sized)(a1, 0x18);

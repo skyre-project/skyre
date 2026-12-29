@@ -10,7 +10,7 @@ extern "C" char DAT_1417df350[];
 #include "call_noexcept.h"
 
 extern "C" void* sub_140146b30(ConcreteFormFactory* self, unsigned int flags) {
-  *(char**)self = DAT_1417dfad8;
+  *(char**)self = ConcreteFormFactory_BGSDualCastData_129_vftable;
   CallNoexcept(IFormFactory_UnregisterFormFactory, 0x81);
   *(char**)self = IFormFactory_vftable;
   if (flags & 1)

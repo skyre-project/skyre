@@ -32,7 +32,7 @@ int  atexit(void (*)());
 void dtor_14178dcd0();
 void dtor_14178dce0();
 void BSTHashMap_u32_u64_insert_or_assign_e05d0(void* table, void* id, void** creator, void* out);
-extern const char str_1418dd180[];
+extern const char DAT_1418dd180[];
 extern const char vtbl_1418dcfc8[];
 extern const char vtbl_1418dcfe8[];
 extern const char DAT_1420b32ac[];
@@ -44,7 +44,7 @@ extern int DAT_1431ed2f8;
 
 extern "C" void sub_140088700()
 {
-    if (PathingCell_GetClassType_icrc == 0) BSCRC32_GenerateCRC_e2240(&PathingCell_GetClassType_icrc, str_1418dd180, 0);
+    if (PathingCell_GetClassType_icrc == 0) BSCRC32_GenerateCRC_e2240(&PathingCell_GetClassType_icrc, str_PathingCell, 0);
     {
         char out[8];
         int id = PathingCell_GetClassType_icrc;

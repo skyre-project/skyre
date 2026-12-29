@@ -2,6 +2,7 @@
 #include <windows.h>
 #include <intrin.h>
 #include <stdint.h>
+#include "global_names.h"
 
 namespace {
 // Struct_140b73660_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -43,7 +44,7 @@ extern "C" char* hkpBridgeConstraintAtom_init(char* a, char* b);  // 140b70360
 
 extern "C" char* sub_140b73660(Struct_140b73660_a1* a1) {
     a1->unk08 = 0x1FFFF;
-    a1->unk00 = DAT_1419f3000;
+    a1->unk00 = hkpPointToPathConstraintData_vftable;
     a1->unk10 = 0;
     a1->unk18 = 1;
     a1->unk30 = 0;

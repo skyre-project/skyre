@@ -255,9 +255,9 @@ char* hkpCompressedMeshShape::ctor(int a2, float value /* src: GUESS (low) */) {
     SKD_FN(1410e55b0);
     hkpShapeCollection_ctor((char*)this, (char*)(intptr_t)0x10, (char*)(intptr_t)6);
     this->bitsPerWIndex = a2 + 1;
-    *(char**)this = DAT_141a97020;
+    *(char**)this = hkpCompressedMeshShape_vftable;
     this->radius = value;
-    ((Struct_1410e55b0_this*)this)->unk20 = DAT_141a97090;
+    ((Struct_1410e55b0_this*)this)->unk20 = hkpCompressedMeshShape_vftable_20;
     this->bitsPerIndex = a2;
     this->wIndexMask = (1 << (a2 + 1)) - 1;
     this->indexMask = (1 << a2) - 1;

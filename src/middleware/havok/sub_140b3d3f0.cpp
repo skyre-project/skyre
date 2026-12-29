@@ -4,12 +4,13 @@
 // je ret; lea/mov vptr; test edx; je; mov [rcx+18],0; lea rax,0x1419e6e00; mov dword [rcx+18],4; mov [rcx],rax; ret.
 // Reached from the packfile finish pass (sub_140c01350) when loading the real-world save pawelos4.
 #include "types/hkpBoxShape.h"
+#include "global_names.h"
 extern "C" char DAT_141826e68[], DAT_1419e6e00[];
 
 extern "C" void sub_140b3d3f0(hkpBoxShape* self, int finishing) {
     if (!self) return;
-    *(char**)self = DAT_141826e68;
+    *(char**)self = hkpShape_vftable;
     if (finishing) self->type = 0;
     self->type = 4;
-    *(char**)self = DAT_1419e6e00;
+    *(char**)self = hkpBoxShape_vftable;
 }

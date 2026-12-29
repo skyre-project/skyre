@@ -54,7 +54,7 @@ extern "C" void* sub_140c7a280(void* a1, void* a2, Struct_140c7a280_a3* a3, void
     hkpBoxBoxAgent* self = (hkpBoxBoxAgent*)obj->blockAlloc(0x60);
     *(unsigned int*)&self->memSizeAndFlags = 0x1FFFF;
     *(void**)&self->contactMgr = a4;
-    *(void**)self = DAT_141a19a50;
+    *(void**)self = hkpBoxBoxAgent_vftable;
     fk01_ctor(((Struct_140c7a280_self*)self)->unk20);
     return self;
 }

@@ -17,8 +17,8 @@ extern "C" long long DAT_143266da8;
 extern "C" void* sub_1400dd220(void) {
     Opaque_1400dd220_r* r = (Opaque_1400dd220_r*)(BSIsActiveModifier_getVtable());
     DAT_143266da0 = r;
-    BSIsActiveModifierTypeInfo = (void*)str_141a00298;
-    DAT_143266d88 = (void*)str_141a00518;
+    BSIsActiveModifierTypeInfo = (void*)str_BSIsActiveModifier;
+    DAT_143266d88 = (void*)str_BSIsActiveModifier_2;
     DAT_143266d90 = (void*)sub_140baff40;
     DAT_143266d98 = (void*)sub_140baff50;
     DAT_143266da8 = 0x60;

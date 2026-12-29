@@ -1,6 +1,7 @@
 // name: hkDataClassDict::hkDataClassDict  // src: HAVOK_SDK (between matched neighbours of the same object 0.891, 1 matched callees agree; the same declaration in the 2010.2.0-r1 x86 libraries; declared hkDataClassDict::hkDataClassDict(hkDataWorldDict *,char const *,int))
 #include "types/hkDataClassDict.h"
 #include "types/hkDataWorldDict.h"
+#include "global_names.h"
 
 extern "C" char DAT_141a17618[];
 extern "C" void hkDataWorldDict_ObjectTracker_internClassNameHandle(void* a, void* b, void* c);  // 140c61840
@@ -10,7 +11,7 @@ extern "C" void* sub_140c5d7c0(hkDataClassDict* self, hkDataWorldDict* dataWorld
     hkDataClassDict* p = self;
     *(long long*)&p->memSize = 0xFFFF;
     p->world = dataWorldDict;
-    (*(void**)p) = DAT_141a17618;
+    (*(void**)p) = hkDataClassDict_vftable;
     hkDataWorldDict_ObjectTracker_internClassNameHandle(dataWorldDict->tracker, &p->unk18, a3);
     p->version = a4;
     p->parent = 0;

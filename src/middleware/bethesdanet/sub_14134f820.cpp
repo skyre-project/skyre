@@ -4,6 +4,7 @@
 #include "types/Struct_14134dc00.h"
 #include <windows.h>
 #include <intrin.h>
+#include "global_names.h"
 
 namespace {
 // Struct_14134f820_c: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -45,10 +46,10 @@ struct SP {
 
 extern "C" char DAT_141af2df0[];
 extern "C" char DAT_141af30b0[];
-extern "C" char DAT_141af2028[];
+extern "C" char str_141af2028[];
 extern "C" char DAT_141af3138[];
-extern "C" char DAT_141b0d650[];
-extern "C" char DAT_141af2398[];
+extern "C" char str_141b0d650[];
+extern "C" char str_141af2398[];
 
 extern "C" void* bnet_Request_ctor_d39a0(void* self, int id, void* arg, int q, unsigned char a, unsigned char b);  // 1413d39a0
 extern "C" void JsonWriter_ctor_ffec0(char* self);  // 1412ffec0
@@ -63,7 +64,7 @@ extern "C" void bnet_Request_AddHeader_d4050(void* a, void* b);  // 1413d4050
 extern "C" void bnet_Mods_CreateContentRequest_WriteContent(void* self, void* a);  // 1413504e0
 
 extern "C" void* sub_14134f820(Struct_14134dc00* self, void** a2, void* contentInfo /* src: GUESS (medium) */, void** a4) {
-    bnet_Request_ctor_d39a0(self, 10, DAT_141af2df0, 1, 0, 0);
+    bnet_Request_ctor_d39a0(self, 10, str_ugcmodsV2Content_2, 1, 0, 0);
     self->unk00 = DAT_141af30b0;
     JsonWriter_ctor_ffec0((char*)&(*(unsigned char*)&self->unk21FB8));
     self->unk23028 = a4[0];
@@ -72,8 +73,8 @@ extern "C" void* sub_14134f820(Struct_14134dc00* self, void** a2, void* contentI
     a4[1] = 0;
     self->unk23038 = 0;
     bnet_Request_AddAgentHeader_4ffd0((char*)self);
-    void* v15 = DAT_141b0d650;
-    bnet_Request_AddHeader_49740((char*)self, DAT_141af2028, &v15);
+    void* v15 = wstr_ApplicationJson;
+    bnet_Request_AddHeader_49740((char*)self, wstr_Accept, &v15);
     self->unk00 = DAT_141af3138;
     bnet_Request_AddStandardHeaders(self);
 
@@ -98,7 +99,7 @@ extern "C" void* sub_14134f820(Struct_14134dc00* self, void** a2, void* contentI
     userSession.obj = a2[0];
     userSession.ctrl = d;
     sub_1413d3f00(self, &userSession);
-    bnet_Request_AddHeader_d4050(self, DAT_141af2398);
+    bnet_Request_AddHeader_d4050(self, str_ApplicationJson);
     bnet_Mods_CreateContentRequest_WriteContent(self, contentInfo);
 
     volatile long* controlBlock = (volatile long*)a2[1];

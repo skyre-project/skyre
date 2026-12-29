@@ -6,7 +6,7 @@ extern "C" long long hkClass_ctor(void* desc, const char* name, void* parent, un
                                    void* a11, void* a12, unsigned a13, unsigned a14);
 extern "C" char DAT_143338ce0[];
 extern "C" char DAT_143261aa0[];
-extern "C" char DAT_141a93ee0[];
+extern "C" char str_141a93ee0[];
 extern "C" char DAT_141a93c20[];
 extern "C" char DAT_141a936e0[];
 extern "C" char DAT_1420d2650[];

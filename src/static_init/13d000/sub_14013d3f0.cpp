@@ -2,6 +2,7 @@
 // Loop-constructs UI_Text records (stride 0xE8) from [src,end) into dst, returning the last call result.
 #include <windows.h>
 #include <stdint.h>
+#include "global_names.h"
 
 namespace {
 // Struct_14013d3f0_dst_2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -37,7 +38,7 @@ extern "C" __int64 sub_14013d3f0(char* a1, char* src, char* end, Struct_14013d3f
     __int64 result = 0;
     for (char* i = src; i != end; i += 0xE8) {
         UI_element_ctor_2ddc0((char*)dst, i);
-        *(char**)dst = DAT_141b59f80;
+        *(char**)dst = UI_Text_vftable;
         dst->unk68 = 0;
         dst->unk70 = 0xf;
         ((char*)dst)[0x58] = 0;

@@ -308,7 +308,7 @@ typedef unsigned long long u64;
 extern "C" __m128i DAT_141b5c0d0;
 extern "C" __m128 DAT_141b5c670;
 extern "C" uint64_t DAT_14369acd8;
-extern "C" char str_141b58678[];
+extern "C" char DAT_141b58678[];
 extern "C" char str_141b586a8[];
 extern "C" char str_141b586c8[];
 extern "C" char str_141b586e8[];
@@ -1381,7 +1381,7 @@ void UI_detailsPage::ShowCreationsRequestError(int errorCode /* src: GUESS (medi
         break;
     case -11:
         length = 0x29;
-        message = str_141b58678;
+        message = str_CreationsRequestFailModCannotBeDownloaded;
         break;
     case -10:
         length = 0x21;

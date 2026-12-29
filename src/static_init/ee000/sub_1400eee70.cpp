@@ -17,8 +17,8 @@ extern "C" long long DAT_143339238;
 extern "C" void* sub_1400eee70() {
     Opaque_1400eee70_result* result = (Opaque_1400eee70_result*)(GetGlobal_d25a0());
     DAT_143339230 = result;
-    hkbSetWordVariableCommandTypeInfo = str_141a95bb0;
-    DAT_143339218 = str_141a95bd0;
+    hkbSetWordVariableCommandTypeInfo = str_hkbSetWordVariableCommand;
+    DAT_143339218 = str_hkbSetWordVariableCommand_2;
     DAT_143339220 = (void*)hkbSetWordVariableCommand_dtor_d0df0;
     DAT_143339228 = (void*)sub_1410d0e10;
     DAT_143339238 = 0x40;

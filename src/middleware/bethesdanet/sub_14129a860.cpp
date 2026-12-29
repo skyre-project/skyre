@@ -57,7 +57,7 @@ extern "C" long long* sub_14129a860(long long* a1, long long* out /* src: GUESS 
     Slot s1;
     Slot s2;
     Struct_14129a860_obj* obj = (Struct_14129a860_obj*)g_bnet_ModDetails_dtor_pItem(0x4c8);
-    obj->unk00 = DAT_141ad4908;
+    obj->unk00 = bnet_detail_CallbackImpl_1_bnet_std_void_t_bnet_HttpResponseInfo_vftable;
     Struct_14129a860_v6* movedPair;
     unsigned char cleanupFlags;
     char* unk00;
@@ -94,7 +94,7 @@ extern "C" long long* sub_14129a860(long long* a1, long long* out /* src: GUESS 
     obj->unk4C0 = 0;
     obj->unk78 = a1[0xF];
     obj->unk4B8 = a1[0x97];
-    obj->unk00 = DAT_141ad4928;
+    obj->unk00 = bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_vftable;
     out[0] = (long long)obj;
     out[1] = (long long)bnet_DeleteObject_99090;
     return out;

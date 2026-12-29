@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: hkConstraintCinfo::~hkConstraintCinfo_141080cb0  // src: EXE (destructor, RTTI: sets the vtable of hkConstraintCinfo)
 // sub_141080cb0: hkConstraintCinfo ctor stub - set vftable, call sub_141091250(this, 0)
 extern "C" char DAT_141864f48[];
@@ -10,7 +11,7 @@ struct Obj_sub_141080cb0 {
 }
 extern "C" void sub_141080cb0(Obj_sub_141080cb0* a1) {
     try {
-        a1->__vftable = DAT_141864f48;
+        a1->__vftable = hkConstraintCinfo_vftable;
         hkConstraintCinfo_SetData((char*)a1, 0);
     } catch (...) {
         throw;

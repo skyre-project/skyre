@@ -81,7 +81,7 @@ extern "C" unsigned long long sub_1412a60a0(char* a1, char* a2) {
         using slf_v20_t1 = bool;
         slf_v20_t1& v21 = *reinterpret_cast<slf_v20_t1*>(slf_v20 + 0x8 + 0x90);
         static_assert(sizeof(slf_v20_t1) <= 0x1, "splitlocal_fix: v21 overruns its retail slot");
-        v20[0] = DAT_141ad8bd0;
+        v20[0] = bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_bnet_std_void_t_bn_3;
         v20[1] = a1;
         v20[0xC] = (void*)0xFFFFFFFFFFFFFFFFull;
         v20[0xE] = nullptr;
@@ -96,7 +96,7 @@ extern "C" unsigned long long sub_1412a60a0(char* a1, char* a2) {
         CbObj cb;
         cb.obj = v20;
         cb.fn = DestroyObject_b1150;
-        cb.vptr = DAT_141ad4928;
+        cb.vptr = bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_vftable;
 
         Blk blk;
         sub_1412e9170(blk.buf, DAT_1433516e0, out.v11, &cb);

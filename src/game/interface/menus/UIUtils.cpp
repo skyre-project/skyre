@@ -86,8 +86,8 @@ struct Opaque_140992020_ref;
 extern "C" bool BSInputManager_QUsingGamepad(void* self);  // 140cf97b0
 extern "C" bool ControlMap_GetButtonNameFromUserEvent(char* self, char* a, int mode, char* const* b);  // 140cefd90
 extern "C" long long BSFixedString_length(void* self);  // 140eb1380
-extern "C" char* DAT_143204B30;
-extern "C" char* DAT_1431A5690;
+extern "C" char* DAT_143204b30;
+extern "C" char* DAT_1431a5690;
 
 // sub_140992200  name: UIUtils::ShowCraftingMenu  // src: LE_MAP (?ShowCraftingMenu@UIUtils@@YAXPAVTESObjectREFR@@@Z, matched within its source file (tools: small pool), confidence: medium: score 10.6, gap 6.6)
 // static
@@ -172,13 +172,13 @@ void UIUtils::PlayMenuSound_140992170(BGSSoundDescriptorForm* self /* src: GUESS
 bool UIUtils::GetButtonFromUserEvent(void* ref__p, char* const* args /* src: GUESS (low) */) {
     SKD_FN(140992020);
     Opaque_140992020_ref* ref /* src: GUESS (low) */ = (Opaque_140992020_ref*)ref__p;
-    if (BSInputManager_QUsingGamepad(DAT_143204B30)) {
+    if (BSInputManager_QUsingGamepad(g_Main_ctor_ptr)) {
         // gamepad active: mode 2 only
-        ControlMap_GetButtonNameFromUserEvent(DAT_1431A5690, (char*)ref, 2, args);
+        ControlMap_GetButtonNameFromUserEvent(ControlMap_pInstance, (char*)ref, 2, args);
         return (unsigned)BSFixedString_length((void*)args) != 0;
     }
     // mode 0 first; on failure fall back to mode 1
-    if (!ControlMap_GetButtonNameFromUserEvent(DAT_1431A5690, (char*)ref, 0, args))
-        ControlMap_GetButtonNameFromUserEvent(DAT_1431A5690, (char*)ref, 1, args);
+    if (!ControlMap_GetButtonNameFromUserEvent(ControlMap_pInstance, (char*)ref, 0, args))
+        ControlMap_GetButtonNameFromUserEvent(ControlMap_pInstance, (char*)ref, 1, args);
     return (unsigned)BSFixedString_length((void*)args) != 0;
 }

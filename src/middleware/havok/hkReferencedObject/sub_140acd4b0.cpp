@@ -75,7 +75,7 @@ static_assert(sizeof(Struct_140acd4b0_piVar1) == 0x18, "Struct_140acd4b0_piVar1 
 extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long index);
 extern "C" unsigned long DAT_14325a8e0;
 extern "C" char str_1419c0af0[];  // zone-begin name
-extern "C" char str_1419c09c0[];  // zone-end name
+extern "C" char DAT_1419c09c0[];  // zone-end name
 extern "C" int hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(long long base, long long idx, unsigned long long mask);  // 140aa6960
 extern "C" void hkbBehaviorGraph_handleEventInternal(long long param_1, long long* param_2, int* param_3);  // 140acfc70
 
@@ -84,7 +84,7 @@ extern "C" void sub_140acd4b0(long long behaviorGraph /* src: GUESS (medium) */,
     void** pp = &((Struct_140acd4b0_tls_2*)tls)->unk08;
     Struct_140acd4b0_puVar3* timerCommand = (Struct_140acd4b0_puVar3*)*pp;
     if ((unsigned long long*)timerCommand < (unsigned long long*)tls->unk18) {
-        *(unsigned long long*)timerCommand = (unsigned long long)str_1419c0af0;
+        *(unsigned long long*)timerCommand = (unsigned long long)str_TtHandleEvents;
         timerCommand->unk08 = __rdtsc();
         *pp = (unsigned long long*)timerCommand + 2;
     }
@@ -130,7 +130,7 @@ extern "C" void sub_140acd4b0(long long behaviorGraph /* src: GUESS (medium) */,
     pp = &((Struct_140acd4b0_tls_2*)tls)->unk08;
     timerCommand = (Struct_140acd4b0_puVar3*)*pp;
     if ((unsigned long long*)timerCommand < (unsigned long long*)tls->unk18) {
-        *(unsigned long long*)timerCommand = (unsigned long long)str_1419c09c0;
+        *(unsigned long long*)timerCommand = (unsigned long long)str_Et;
         timerCommand->unk08 = __rdtsc();
         *pp = (unsigned long long*)timerCommand + 2;
     }

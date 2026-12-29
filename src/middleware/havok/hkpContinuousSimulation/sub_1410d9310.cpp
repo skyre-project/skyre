@@ -4,6 +4,7 @@
 #include "types/hkpProcessCollisionInput.h"
 #include "types/Struct_140b89660.h"
 #include <stdint.h>
+#include "global_names.h"
 
 namespace {
 // Struct_1410d9310_unk40_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -93,7 +94,7 @@ struct ArrData {
     unsigned int capAndFlags;
 };
 
-extern "C" void* off_1420BCE08[];
+extern "C" void* DAT_1420bce08[];
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
 extern "C" int hkSolveGetToiViolatingConstraintVelocity(uint64_t a1, uint64_t a2, uint64_t a3, int a4, void* a5);  // 141106e90
 extern "C" int sub_1410d8a10(float a1, void* a2, void* a3, int a4, void* a5);
@@ -120,7 +121,7 @@ extern "C" char* sub_1410d9310(char* a1, Struct_140b89660* a2, Struct_1410d9310_
                     }
                     res = 0;
                     if (a5->size == (int)(a5->capAndFlags & 0x3FFFFFFFu)) {
-                        hkArrayUtil_reserveMore((void***)off_1420BCE08, a5, 0x18);
+                        hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, a5, 0x18);
                     }
                     int64_t curIdx = a5->size;
                     uint64_t* data = (uint64_t*)a5->data;

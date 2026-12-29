@@ -65,7 +65,7 @@ extern "C" long long sub_140923670(Struct_140923670_self* a1, Struct_140923670_c
         v.ptr = 0;
         v.flags = 3;
         v.d = self->unk0C;
-        GFxValue_ObjectInterface_SetMember((void**)ctx->unk00, (char*)ctx->unk10, DAT_14196f618, &v,
+        GFxValue_ObjectInterface_SetMember((void**)ctx->unk00, (char*)ctx->unk10, str_filterFlag, &v,
                                            (ctx->unk08 & 0x8F) == 8);
     }
     {
@@ -82,7 +82,7 @@ extern "C" long long sub_140923670(Struct_140923670_self* a1, Struct_140923670_c
         v.flags = 3;
         int t = self->unk10 != 0;
         v.d = t;
-        GFxValue_ObjectInterface_SetMember((void**)ctx->unk00, (char*)ctx->unk10, DAT_14196f668, &v,
+        GFxValue_ObjectInterface_SetMember((void**)ctx->unk00, (char*)ctx->unk10, str_equipState, &v,
                                            (ctx->unk08 & 0x8F) == 8);
     }
     return (*(long long (**)(void*, void*))(self->unk00)->unk20)(a1, a2);

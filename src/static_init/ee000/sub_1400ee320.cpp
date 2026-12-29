@@ -8,5 +8,5 @@ extern "C" char DAT_141a93f50[];
 extern "C" char str_141a95cb0[];
 
 extern "C" long long sub_1400ee320(void) {
-    return hkClass_ctor(g_hkClass_4, str_141a95cb0, hkReferencedObjectClass, 0x80, 0, 0, 0, 0, DAT_141a93f50, 7, 0, 0, 0, 0);
+    return hkClass_ctor(g_hkClass_4, str_hkbCharacterAddedInfo, hkReferencedObjectClass, 0x80, 0, 0, 0, 0, DAT_141a93f50, 7, 0, 0, 0, 0);
 }

@@ -17,8 +17,8 @@ extern "C" long long DAT_143272348;
 extern "C" void* sub_1400e2a20() {
     Opaque_1400e2a20_result* result = (Opaque_1400e2a20_result*)(hkxNode_getVtable());
     DAT_143272340 = result;
-    hkxNodeTypeInfo = (void*)str_141a15578;
-    DAT_143272328 = (void*)str_141a15580;
+    hkxNodeTypeInfo = (void*)str_hkxNode;
+    DAT_143272328 = (void*)str_hkxNode_2;
     DAT_143272330 = (void*)hkxNode_finishLoadedObject;
     DAT_143272338 = (void*)sub_140c47290;
     DAT_143272348 = 0x70;

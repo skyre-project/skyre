@@ -5,6 +5,7 @@
 #include "types/hkPackfileSectionHeader.h"
 #include <stdint.h>
 #include <intrin.h>
+#include "global_names.h"
 
 namespace {
 // Struct_140c3d490_data_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -61,7 +62,7 @@ struct ArrData {
     int capAndFlags;
 };
 
-extern "C" void* off_1420BCE08;
+extern "C" void* DAT_1420bce08;
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
 
 }  // namespace
@@ -100,7 +101,7 @@ extern "C" long long sub_140c3d490(int* a1, Struct_140c3d490_a2* object /* src: 
                         finishedObject.ptr = unk28;
                         finishedObject.offset = object->unk14 + (int)objectOffset;
                         if (a6->size == (a6->capAndFlags & 0x3FFFFFFF))
-                            hkArrayUtil_reserveMore((void***)&off_1420BCE08, a6, 0x10);
+                            hkArrayUtil_reserveMore((void***)&hkContainerHeapAllocator_s_alloc, a6, 0x10);
                         char* dst = (char*)&((Struct_140c3d490_data_el*)a6->data)[a6->size];
                         if (dst)
                             _mm_storeu_ps((float*)dst, _mm_loadu_ps((const float*)&finishedObject));

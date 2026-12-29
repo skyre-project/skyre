@@ -5,8 +5,8 @@
 extern "C" void ConsoleLog_PrintLine(void* a, void* b, ...);  // 14090f1b0
 extern "C" ImageSpaceManager* DAT_1433d40a0;  // class: ImageSpaceManager (te: EVID1: alloc 0x220 + ctor 0x1414ed370 stored here; COMMONLIB ImageSpaceManager::GetSingleton, sizeof 0x220)
 extern "C" void* DAT_1431dfb70;
-extern "C" char str_14184089c[];
-extern "C" char str_141840898[];
+extern "C" char DAT_14184089c[];
+extern "C" char DAT_141840898[];
 extern "C" char str_141843038[];
 
 extern "C" char sub_14037d6d0() {
@@ -14,7 +14,7 @@ extern "C" char sub_14037d6d0() {
     // Flip the flag, then log the new state.
     *(char*)(((char*)ImageSpaceManager_pInstance->BSImagespaceShaderISBlur) + 0x30) =
         *(char*)(((char*)ImageSpaceManager_pInstance->BSImagespaceShaderISBlur) + 0x30) == 0;
-    stateText = *(char*)(((char*)ImageSpaceManager_pInstance->BSImagespaceShaderISBlur) + 0x30) ? str_141840898 : str_14184089c;
+    stateText = *(char*)(((char*)ImageSpaceManager_pInstance->BSImagespaceShaderISBlur) + 0x30) ? str_ON : str_OFF;
     ConsoleLog_PrintLine(g_pConsoleLog, str_IBLensFlaresIsNowS, stateText);
     return 1;
 }

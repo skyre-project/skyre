@@ -15,7 +15,7 @@ extern "C" char DAT_1419ff5c0[];
 extern "C" char DAT_1419ff4f0[];
 
 extern "C" void* sub_1400dcac0() {
-    return hkClass_ctor(DAT_143266a20, (const char*)DAT_141a02b50, hkbModifierClass, 0x80,
+    return hkClass_ctor(DAT_143266a20, (const char*)str_BSDistTriggerModifier, hkbModifierClass, 0x80,
                          0, 0, 0, 0,
                          DAT_1419ff4f0, 4,
                          DAT_1419ff5c0, 0,

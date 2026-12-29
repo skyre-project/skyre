@@ -19,6 +19,6 @@ extern "C" void** sub_1417acdd0() {
   } catch (...) {
     throw;
   }
-  DAT_1420bc728 = (void*)BSTEventSink_InputEvent_Ptr_vftable;
+  g_JournalInputMapping_RemapHandler = (void*)BSTEventSink_InputEvent_Ptr_vftable;
   return (void**)BSTEventSink_InputEvent_Ptr_vftable;
 }

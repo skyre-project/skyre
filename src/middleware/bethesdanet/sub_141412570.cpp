@@ -32,8 +32,8 @@ extern "C" long long FixedVector_T968_1_emplace_back(long long* a1);  // 1414104
 extern "C" __int64 std_vector_Reallocate_11f30(__int64* a1, __int64 a2);  // 141411f30
 extern "C" __declspec(noreturn) void std_vector_Xlen_121e0();
 extern "C" unsigned int DAT_1420d5024;
-extern "C" char DAT_141acf9a0[];
-extern "C" char DAT_141acf9f0[];
+extern "C" char str_141acf9a0[];
+extern "C" char str_141acf9f0[];
 
 namespace {
 const long long kElem = 0x968;
@@ -65,9 +65,9 @@ extern "C" long long sub_141412570(Struct_141412570_a1* a1) {
 
     if (!bnet_Logger_IsMuted(g_BSPlatform_BNet_FillContentInfo_index, 3)) {
         if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel(g_BSPlatform_BNet_FillContentInfo_index) <= 3)
-            bnet_Logger_Log_bnet_BdkMemoryLogT(3, DAT_141acf9f0, (const char*)DAT_141acf9a0);
+            bnet_Logger_Log_bnet_BdkMemoryLogT(3, str_FixedVectorWarningSAddBNETFIXEDVECTORASSERTS, (const char*)str_FixedVectorSizeExceededOriginalCapacity);
         if (bnet_Logger_GoesToReport(3, g_BSPlatform_BNet_FillContentInfo_index))
-            bnet_ReportLog_bdk_memory(3, DAT_141acf9f0, (const char*)DAT_141acf9a0);
+            bnet_ReportLog_bdk_memory(3, str_FixedVectorWarningSAddBNETFIXEDVECTORASSERTS, (const char*)str_FixedVectorSizeExceededOriginalCapacity);
     }
     if (n > (unsigned long long)((((long long*)a1)[2] - ((long long*)a1)[0]) / kElem)) {
         if (n > 0x1b37484ad806cdULL)

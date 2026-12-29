@@ -48,7 +48,7 @@ struct Tmp {
 
 extern "C" long long* sub_141331110(long long* a1, unsigned long long* a2) {
     Struct_141331110_v4* newCallback = (Struct_141331110_v4*)g_bnet_ModDetails_dtor_pItem(0x4d0);
-    newCallback->unk00 = DAT_141aef858;
+    newCallback->unk00 = bnet_detail_CallbackImpl_1_bnet_UniquePtr_bnet_Mods_Bundle_bnet_HttpResponseInfo_vftable;
     unsigned long long callable = a2[1];
     Tmp t10;
     Tmp t12;

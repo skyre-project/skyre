@@ -14,8 +14,8 @@ extern "C" char* sub_140ade920(hkbGetWorldFromModelModifier* a1) {
         *(char**)a1 = hkbNode_vftable;
         hkStringPtr_ctor_a77c0((char*)&a1->name);
         a1->id = 0xFFFF;
-        *(char**)a1 = DAT_1419e0990;
-        return DAT_1419e0990;
+        *(char**)a1 = hkbGetWorldFromModelModifier_vftable;
+        return hkbGetWorldFromModelModifier_vftable;
     }
     return 0;
 }

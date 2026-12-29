@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: `dynamic initializer for 'kProcedureWaitParamTypes''  // src: LE_MAP (??__EkProcedureWaitParamTypes@@YAXXZ, matched by unique string "StopMovement")
 // sub_1400854b0: compiler-generated static-initializer (package-data definition table), VA 0x1400854b0, 248 bytes.
 // Fills definition-table slots; the type-check singletons are thread-safe function-local statics of
@@ -32,7 +33,7 @@ extern "C" void sub_1400854b0()
 {
     DAT_1420b2228 = GetTypeCheck<BGSPackageDataFloat, BGSPackageDataFloat>();
     DAT_1420b2230 = true;
-    DAT_1420b2238 = (void*)str_1418d2650;
+    DAT_1420b2238 = (void*)str_StopMovement;
     DAT_1420b2240 = GetTypeCheck<BGSPackageDataBool, BGSPackageDataBool>();
     DAT_1420b2248 = true;
 }

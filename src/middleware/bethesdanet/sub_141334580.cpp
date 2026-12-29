@@ -16,7 +16,7 @@ extern "C" void** sub_141334580(void** a1) {
         ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
     v2 = (void**)MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x50, 0, 0);
     try {
-        v2[0] = DAT_141aefba8;
+        v2[0] = std_Func_impl_no_alloc_lambda_272eb9f99de14b04e8a95a64d1179f9a_void_BSPlatform_BNetResult_unsigned_int64_BSTAr;
         v2[1] = a1[0];
         std_function_ctor_34f70(v2 + 2, a1 + 1);
     } catch (...) {

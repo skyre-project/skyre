@@ -15,5 +15,5 @@ extern "C" void sub_1400b4710()
 {
     if (!UI_pInstance)
         UI_pInstance = UIManager_ctor(DAT_143204b40);
-    UI_Register(UI_pInstance, str_1419700f8, sub_14090d400);
+    UI_Register(UI_pInstance, str_Console_2, sub_14090d400);
 }

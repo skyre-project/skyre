@@ -8,7 +8,7 @@ extern "C" char DAT_1420bce08[];
 extern "C" __int64 hkpPhantom_dtor_6f4f0(void* p);  // 140b6f4f0
 
 extern "C" __int64 sub_140b4e440(hkpAabbPhantom* self) {
-    *(void**)self = DAT_1419ebce8;
+    *(void**)self = hkpAabbPhantom_vftable;
     int v2 = self->overlappingCollidables.capacityAndFlags;
     self->overlappingCollidables.size = 0;
     if (v2 >= 0) {

@@ -12,7 +12,7 @@ extern "C" char DAT_1419fefa0[];
 extern "C" long long sub_1400ddb10(void) {
     return hkClass_ctor(
         (void*)DAT_143266720,
-        (const void*)DAT_141a02400,
+        (const void*)str_BSiStateTaggingGenerator,
         (void*)hkbGeneratorClass,
         0x60u,
         (void*)0,

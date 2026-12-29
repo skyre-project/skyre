@@ -17,7 +17,7 @@ extern "C" hkpMultiSphereTriangleAgent* sub_140c88160(void* a1, void** a2, void*
     v7->memSizeAndFlags = 0xFFFF;
     v7->referenceCount = 1;
     *(void**)&v7->contactMgr = a4;
-    *(void**)v7 = DAT_141a1a808;
+    *(void**)v7 = hkpMultiSphereTriangleAgent_vftable;
     *(long long*)&v7->contactPointId[0] = -1;
     *(long long*)&v7->contactPointId[4] = -1;
     hkpCollideTriangleUtil_setupClosestPointTriangleCache((char*)*a2 + 0x30, &v7->closestPointTriangleCache);

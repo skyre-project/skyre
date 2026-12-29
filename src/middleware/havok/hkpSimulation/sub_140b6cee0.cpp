@@ -40,7 +40,7 @@ __forceinline void Rec(unsigned long long* t, const void* name) {
 
 extern "C" unsigned int sub_140b6cee0(hkpSimulation* self) {
     unsigned long long* v = Tls();
-    Rec(v, DAT_1419f5888);
+    Rec(v, str_TtPhysics);
     unsigned int unk38;
     if (self->previousStepResult) {
         unk38 = hkpSimulation_reCollideAfterStepFailure(self);
@@ -59,7 +59,7 @@ extern "C" unsigned int sub_140b6cee0(hkpSimulation* self) {
             ((float*)self)[0xA] = ((float*)self)[0xB] + ((float*)self)[0xA];
             hkpWorld_checkConstraintsViolated((void*)self->world);
             if (*(int*)&((hkpWorld*)(void*)self->world)->worldPostCollideListeners.size) {
-                Rec(Tls(), DAT_1419f5898);
+                Rec(Tls(), str_TtPostCollideCB);
                 hkpWorldCallbackUtil_firePostCollideCallback((void*)self->world, s);
                 Rec(Tls(), str_Et);
             }

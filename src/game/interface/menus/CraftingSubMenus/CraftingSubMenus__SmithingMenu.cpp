@@ -130,13 +130,13 @@ extern "C" void SendUIMessage_On_16ac0();  // 140916ac0
 extern "C" void SendUIMessage_On_16af0();  // 140916af0
 extern "C" void MenuConfirm_SetTrue();  // 140905d10
 extern "C" void MenuConfirm_SetFalse();  // 140905d20
-extern "C" char DAT_141973bd8[];
-extern "C" char DAT_141973be8[];
-extern "C" char DAT_141973bf8[];
-extern "C" char DAT_141973c08[];
-extern "C" char DAT_14196f4b0[];
-extern "C" char DAT_14196f4e8[];
-extern "C" char DAT_14196f500[];
+extern "C" char str_141973bd8[];
+extern "C" char str_141973be8[];
+extern "C" char str_141973bf8[];
+extern "C" char str_141973c08[];
+extern "C" char str_14196f4b0[];
+extern "C" char str_14196f4e8[];
+extern "C" char str_14196f500[];
 namespace {
 __forceinline void rel(void* h /* src: GUESS (medium) */) {
     // low 2 bits of the handle are tag bits; the refcount sits at +8 of the untagged pointer
@@ -636,37 +636,37 @@ __int64 CraftingSubMenus__SmithingMenu::RegisterUICallbacks(void* obj /* src: GU
     __int64 lastResult;  // src: GUESS (medium)
     {
         Ref handle;  // src: GUESS (medium)
-        GString_ctor_fc860(&handle.p, DAT_141973bd8);
+        GString_ctor_fc860(&handle.p, str_SetSelectedItem);
         ((FxDelegateHandler__CallbackProcessor*)obj)->Process(&handle.p, (void*)CraftingSubMenus_SmithingMenu_SetSelectedItem);
     }
     {
         Ref handle;  // src: GUESS (medium)
-        GString_ctor_fc860(&handle.p, DAT_141973be8);
+        GString_ctor_fc860(&handle.p, str_ChooseItem);
         ((FxDelegateHandler__CallbackProcessor*)obj)->Process(&handle.p, (void*)CraftingSubMenus_SmithingMenu_ChooseItem);
     }
     {
         Ref handle;  // src: GUESS (medium)
-        GString_ctor_fc860(&handle.p, DAT_141973bf8);
+        GString_ctor_fc860(&handle.p, str_ShowItem3D);
         ((FxDelegateHandler__CallbackProcessor*)obj)->Process(&handle.p, (void*)CraftingSubMenu_Update3DInventoryItem);
     }
     {
         Ref handle;  // src: GUESS (medium)
-        GString_ctor_fc860(&handle.p, DAT_14196f4b0);
+        GString_ctor_fc860(&handle.p, str_CloseMenu);
         ((FxDelegateHandler__CallbackProcessor*)obj)->Process(&handle.p, (void*)SendUIMessage_On_16ac0);
     }
     {
         Ref handle;  // src: GUESS (medium)
-        GString_ctor_fc860(&handle.p, DAT_141973c08);
+        GString_ctor_fc860(&handle.p, str_CraftButtonPress);
         ((FxDelegateHandler__CallbackProcessor*)obj)->Process(&handle.p, (void*)SendUIMessage_On_16af0);
     }
     {
         Ref handle;  // src: GUESS (medium)
-        GString_ctor_fc860(&handle.p, DAT_14196f4e8);
+        GString_ctor_fc860(&handle.p, str_StartMouseRotation);
         ((FxDelegateHandler__CallbackProcessor*)obj)->Process(&handle.p, (void*)MenuConfirm_SetTrue);
     }
     {
         Ref handle;  // src: GUESS (medium)
-        GString_ctor_fc860(&handle.p, DAT_14196f500);
+        GString_ctor_fc860(&handle.p, str_StopMouseRotation);
         lastResult = ((long long (*)(void*, void**, void*))(*(const FxDelegateHandler__CallbackProcessor_vtbl**)obj)->Process)(obj, &handle.p, (void*)MenuConfirm_SetFalse);
     }
     return lastResult;  // src: GUESS (low)

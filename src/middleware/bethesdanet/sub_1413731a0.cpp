@@ -5,6 +5,7 @@
 #include <windows.h>
 #include <intrin.h>
 #include <stdint.h>
+#include "global_names.h"
 
 namespace {
 // Struct_1413731a0_c: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -24,9 +25,9 @@ extern "C" char DAT_141afa448[];
 extern "C" char DAT_141afa730[];
 extern "C" char DAT_141afa7b8[];
 extern "C" char DAT_141afa850[];
-extern "C" char DAT_141af2028[];
-extern "C" char DAT_141af2398[];
-extern "C" char DAT_141b0d650[];
+extern "C" char str_141af2028[];
+extern "C" char str_141af2398[];
+extern "C" char str_141b0d650[];
 
 extern "C" void* bnet_Request_ctor_d39a0(void* self, int id, void* arg, int q, unsigned char a, unsigned char b);  // 1413d39a0
 extern "C" void JsonWriter_ctor_ffec0(void* self);  // 1412ffec0
@@ -47,7 +48,7 @@ extern "C" void JsonWriter_EndObject(void* self);  // 1413010b0
 extern "C" void sub_1413d4070();
 
 extern "C" void* sub_1413731a0(Struct_14134dc00* self, void** a2, void* a3, void* a4, void* a5) {
-    bnet_Request_ctor_d39a0(self, 10, DAT_141afa448, 1, 0, 0);
+    bnet_Request_ctor_d39a0(self, 10, str_ugcmodsV2Purchase, 1, 0, 0);
     self->unk00 = DAT_141afa730;
     JsonWriter_ctor_ffec0(&self->unk21FB8);
     void** src = (void**)a5;
@@ -57,8 +58,8 @@ extern "C" void* sub_1413731a0(Struct_14134dc00* self, void** a2, void* a3, void
     src[1] = 0;
     self->unk23038 = 0;
     bnet_Request_AddAgentHeader_73540(self);
-    a5 = DAT_141b0d650;
-    bnet_Request_AddHeader_49740((char*)self, DAT_141af2028, &a5);
+    a5 = wstr_ApplicationJson;
+    bnet_Request_AddHeader_49740((char*)self, wstr_Accept, &a5);
     self->unk00 = DAT_141afa7b8;
     bnet_Request_AddStandardHeaders(self);
     Struct_1413731a0_c* c = (Struct_1413731a0_c*)a2[1];
@@ -74,10 +75,10 @@ extern "C" void* sub_1413731a0(Struct_14134dc00* self, void** a2, void* a3, void
         _InterlockedIncrement((volatile long*)&c->unk08);
     SP s38 = {a2[0], a2[1]};
     sub_1413d3f00(self, s38);
-    bnet_Request_AddHeader_d4050(self, DAT_141af2398);
+    bnet_Request_AddHeader_d4050(self, str_ApplicationJson);
     JsonWriter_BeginObject((char*)&self->unk21FB8);
     JsonWriter_WritePriceId_738d0(&self->unk21FB8, a3);
-    JsonWriter_WriteTextMember(&self->unk21FB8, DAT_141afa850, a4);
+    JsonWriter_WriteTextMember(&self->unk21FB8, str_annotation, a4);
     void* librarySettings = bnet_GetLibrarySettings();
     sub_1412fe180((char*)librarySettings);
     JsonWriter_EndObject(&self->unk21FB8);

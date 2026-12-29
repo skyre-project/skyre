@@ -15,8 +15,8 @@ extern "C" void** sub_140bfba70(void) {
     void* v1[4];
     char v2[0x200];
     hkErrStream_ctor(v1, v2, 0x200);
-    ((void* (*)(void*, const char*))hkOstream_write_char_const)(v1, DAT_141a0b950);
-    if (((hkError*)hkSingleton_hkError_s_instance)->message(3, 0x54e32124, v2, DAT_141a0b900, 0x25))
+    ((void* (*)(void*, const char*))hkOstream_write_char_const)(v1, str_getDataChunksNotImplementedForThisTypeOf);
+    if (((hkError*)hkSingleton_hkError_s_instance)->message(3, 0x54e32124, v2, str_CProjectsTESVHavokSourceAnimation, 0x25))
         __debugbreak();
     return ((void** (*)(void**))hkOstream_dtor_aeed0)(v1);
 }

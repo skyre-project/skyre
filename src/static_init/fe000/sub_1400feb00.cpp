@@ -9,7 +9,7 @@ extern "C" char DAT_141b26e90[];
 
 extern "C" int sub_1400feb00(void) {
     try {
-        BSFixedString_ctor_b0f90((char**)g_strString_2, (const char*)DAT_141b26e90);
+        BSFixedString_ctor_b0f90((char**)g_strString_2, (const char*)str_String_2);
     } catch (...) {
         throw;
     }

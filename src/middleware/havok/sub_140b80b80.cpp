@@ -54,15 +54,15 @@ extern "C" void hkpDefaultWorldMaintenanceMgr_resetWorldTime(char* a1, void* a2,
 extern "C" DWORD DAT_14325a8e0;
 extern "C" char DAT_1419f6380[];
 extern "C" char DAT_1419f6398[];
-extern "C" char DAT_1419ba240[];
+extern "C" char str_1419ba240[];
 
 struct Opaque_140b80b80_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 extern "C" void* sub_140b80b80(hkpDefaultWorldMaintenanceMgr* self, Opaque_140b80b80_a2* world, float* stepInfo) {
     Struct_140b80b80_value* value = (Struct_140b80b80_value*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140b80b80_v7* unk08 = (Struct_140b80b80_v7*)value->unk08;
     if ((char*)unk08 < (char*)value->unk18) {
-        unk08->unk00 = DAT_1419f6380;
-        unk08->unk10 = DAT_1419f6398;
+        unk08->unk00 = str_LtMaintenance;
+        unk08->unk10 = str_StResetTime;
         unsigned long long t = __rdtsc();
         unk08->unk08 = t;
         value->unk08 = &unk08->unk18;
@@ -73,7 +73,7 @@ extern "C" void* sub_140b80b80(hkpDefaultWorldMaintenanceMgr* self, Opaque_140b8
     Struct_140b80b80_result* monitorStream = result;
     Struct_140b80b80_v11* monitorEntry = (Struct_140b80b80_v11*)result->unk08;
     if ((char*)monitorEntry < (char*)result->unk18) {
-        monitorEntry->unk00 = DAT_1419ba240;
+        monitorEntry->unk00 = str_lt;
         result = (Struct_140b80b80_result*)__rdtsc();
         monitorEntry->unk08 = (unsigned)(unsigned long long)result;
         monitorStream->unk08 = &monitorEntry->unk10;

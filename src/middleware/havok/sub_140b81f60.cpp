@@ -92,7 +92,7 @@ extern "C" void* sub_140b81f60(hkpCollisionCallbackUtil* self /* src: LE_MAP */,
     Struct_140b81f60_Value* Value = (Struct_140b81f60_Value*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140b81f60_cur* cur = (Struct_140b81f60_cur*)Value->unk08;
     if ((unsigned long long)cur < Value->unk18) {
-        cur->unk00 = DAT_1419f6428;
+        cur->unk00 = str_TtCollLtUtil;
         unsigned long long t = __rdtsc();
         shapeKey = (t >> 32) << 32;
         cur->unk08 = t;

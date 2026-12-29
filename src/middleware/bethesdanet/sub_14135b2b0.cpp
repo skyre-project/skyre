@@ -48,15 +48,15 @@ extern "C" char* sub_14135b2b0(char* self, Struct_14135b2b0_a2* object /* src: G
     const char* v7;
     long long unk20;
 
-    url = (Struct_14135b2b0_v6*)((char* (*)(char*, const char*))bnet_Url_ctor)((char*)urlStorage, DAT_141af52f0);
+    url = (Struct_14135b2b0_v6*)((char* (*)(char*, const char*))bnet_Url_ctor)((char*)urlStorage, str_ugcmodsV2Content_4);
     st = 1;
     bnet_Url_AppendPath((char*)urlStorage, object->unk00);
-    bnet_Url_AppendPath((char*)urlStorage, DAT_141af5308);
+    bnet_Url_AppendPath((char*)urlStorage, str_releaseNotes);
     if (object->unk09) {
         v7 = str_false;
         if (object->unk08)
             v7 = str_true;
-        bnet_Url_AppendParameter(urlStorage, DAT_141af40f8, (void*)v7);
+        bnet_Url_AppendParameter(urlStorage, str_draft, (void*)v7);
     }
     unk20 = *(long long*)url;
     if (((long long*)url)[2] == *(long long*)url)

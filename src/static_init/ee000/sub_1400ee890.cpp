@@ -17,8 +17,8 @@ extern "C" long long DAT_143339788;
 extern "C" void* sub_1400ee890() {
     Opaque_1400ee890_r* r = (Opaque_1400ee890_r*)(hkbEventRaisedInfo_getVtable());
     DAT_143339780 = r;
-    hkbEventRaisedInfoTypeInfo = (void*)str_141a95e10;
-    DAT_143339768 = (void*)str_141a95e28;
+    hkbEventRaisedInfoTypeInfo = (void*)str_hkbEventRaisedInfo;
+    DAT_143339768 = (void*)str_hkbEventRaisedInfo_2;
     DAT_143339770 = (void*)hkbEventRaisedInfo_dtor_d10a0;
     DAT_143339778 = (void*)sub_1410d10c0;
     DAT_143339788 = 0x30;

@@ -13,7 +13,7 @@ extern "C" hkbEvaluateExpressionModifier* sub_140adfe60(hkbEvaluateExpressionMod
     *(char**)a1 = hkbNode_vftable;
     hkStringPtr_ctor_a77c0((char*)&a1->name);
     a1->id = 0xFFFF;
-    *(char**)a1 = DAT_1419dfc78;
+    *(char**)a1 = hkbEvaluateExpressionModifier_vftable;
     a1->internalExpressionsData.data = 0;
     a1->internalExpressionsData.size = 0;
     a1->internalExpressionsData.capacityAndFlags = 0x80000000u;

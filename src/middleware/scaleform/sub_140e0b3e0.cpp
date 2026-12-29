@@ -100,7 +100,7 @@ extern "C" void sub_140e0b3e0(Struct_140e05a40* self /* src: GUESS (medium) */, 
     void* v9;
 
     packedRect = (unsigned short)GFxLoadProcess_ReadU16((char*)self);
-    GFxLogBase_LogParse_2b8b0(((Struct_140e0b3e0_self*)self)->unk20, DAT_141a3d060, (int)packedRect);
+    GFxLogBase_LogParse_2b8b0(((Struct_140e0b3e0_self*)self)->unk20, str_ShapeLoaderId, (int)packedRect);
 
     record = (Struct_140e0b3e0_record*)(*(void* (**)(void*, unsigned int, unsigned int))(*(char**)(((Struct_140e0b3e0_unk38*)self->unk38)->unk38) + 0x50))(
         ((Struct_140e0b3e0_unk38*)self->unk38)->unk38, 0x98, 0);
@@ -130,7 +130,7 @@ extern "C" void sub_140e0b3e0(Struct_140e05a40* self /* src: GUESS (medium) */, 
         GRefCountImplCore_dtor_f3100(dispatchArgs);
     }
 
-    GFxLogBase_LogParse_2b8b0(((Struct_140e0b3e0_self*)self)->unk20, DAT_141a3d078);
+    GFxLogBase_LogParse_2b8b0(((Struct_140e0b3e0_self*)self)->unk20, str_boundRect);
     if (!(((Struct_140e0b3e0_self*)self)->unk390)) {
         rectCopy = packedRect;
         GFxMovieDataDef_LoadTaskData_AddResource(self->unk38, &rectCopy, record);

@@ -119,7 +119,7 @@ static __forceinline void* NewDocumentsRequest(SessionLogin* self, bnet::OwnedPo
 
 static __forceinline void RequestDocuments(SessionLogin* self) {
     bnet::TemporaryPointer callback;
-    callback.object = bnet::NewCallback<DocumentsCallback>(DAT_141ad8118, {DAT_141b15dc0, bnet_DestroyObject_34930}, self);
+    callback.object = bnet::NewCallback<DocumentsCallback>(bnet_Callback_bnet_UniquePtr_bnet_impl_FixedVector_bnet_Legal_Document_5_1_1_bnet_impl_StdAllocator_bnet_Legal, {DAT_141b15dc0, bnet_DestroyObject_34930}, self);
     callback.deleter = bnet_DeleteObject_a8ea0;
     bnet::AddRequest(NewDocumentsRequest(self, &callback), bnet_DeleteObject_a41f0,
                      [self](bnet::OwnedPointer* step) { self->steps.vtbl->AddStep(&self->steps, step); });

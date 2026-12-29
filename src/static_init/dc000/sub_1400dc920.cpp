@@ -11,7 +11,7 @@ extern "C" char DAT_1419fcb00[];
 extern "C" long long sub_1400dc920(void) {
     return hkClass_ctor(
         (void*)DAT_143266920,
-        (const char*)DAT_141a00dc8,
+        (const char*)str_BSDecomposeVectorModifier,
         (void*)hkbModifierClass,
         0x70,
         (void*)0,

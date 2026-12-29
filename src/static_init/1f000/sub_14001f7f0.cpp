@@ -10,6 +10,6 @@ extern "C" void* DAT_1431e0418;
 extern "C" const char DAT_14185a290[];
 
 extern "C" void sub_14001f7f0() {
-  try { BSFixedString_ctor_b0f90(&g_strEnumAware, DAT_14185a290); } catch (...) { throw; }
+  try { BSFixedString_ctor_b0f90(&g_strEnumAware, str_enumAware); } catch (...) { throw; }
   crt_atexit(BSFixedString_Release_On_4b830);
 }

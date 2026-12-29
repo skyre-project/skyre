@@ -17,7 +17,7 @@ static_assert(sizeof(Struct_140a1f690_scriptObj) == 0x24, "Struct_140a1f690_scri
 struct SkyrimVM;
 
 extern "C" SkyrimVM* DAT_1421a36e0;
-extern "C" char str_141992e30[];
+extern "C" char DAT_141992e30[];
 extern "C" char str_14199d930[];
 extern "C" char str_14199d968[];
 
@@ -43,7 +43,7 @@ extern "C" void sub_140a1f690(BSScript__Internal__VirtualMachine* self /* src: G
     (void)reserved;
     Struct_1409c33f0* profiler = (Struct_1409c33f0*)SkyrimVM_GetProfiler(GameVM_pInstance);  // src: GUESS (medium)
     if (!profiler) {
-        self->PostErrorToLogger_2(str_141992e30, msgId, 1);
+        self->PostErrorToLogger_2(str_ScriptProfilingIsDisabledProfilingRequest, msgId, 1);
         return;
     }
     {

@@ -69,15 +69,15 @@ struct RegTarget {
 
 extern "C" void sub_1409908a0(UISaveLoadManager* self, RegTarget* a2) {
     (void)((void*)self);
-    a2->Reg(GFxStrTemp(str_141985240), (void*)UISaveLoadManager_SetEntryListCallback);
-    a2->Reg(GFxStrTemp(str_141985258), (void*)sub_140990e00);
-    a2->Reg(GFxStrTemp(str_14198526c), (void*)sub_140990f40);
-    a2->Reg(GFxStrTemp(str_141985274), (void*)sub_140990f40);
-    a2->Reg(GFxStrTemp(str_141846dd8), (void*)sub_140990f30);
-    a2->Reg(GFxStrTemp(str_141846e08), (void*)sub_140990f20);
-    a2->Reg(GFxStrTemp(str_141985280), (void*)UISaveLoadManager_SaveGameCallback);
-    a2->Reg(GFxStrTemp(str_141985298), (void*)sub_140990e90);
-    a2->Reg(GFxStrTemp(str_1419852a8), (void*)sub_140990e10);
-    a2->Reg(GFxStrTemp(str_1419852b8), (void*)sub_140990e20);
-    a2->Reg(GFxStrTemp(str_1419852c8), (void*)UISaveLoadManager_SaveListChanged);
+    a2->Reg(GFxStrTemp(str_PopulateCharacterList), (void*)UISaveLoadManager_SetEntryListCallback);
+    a2->Reg(GFxStrTemp(str_CharacterSelected), (void*)sub_140990e00);
+    a2->Reg(GFxStrTemp(str_SAVE), (void*)sub_140990f40);
+    a2->Reg(GFxStrTemp(str_LOAD), (void*)sub_140990f40);
+    a2->Reg(GFxStrTemp(str_SaveGame), (void*)sub_140990f30);
+    a2->Reg(GFxStrTemp(str_LoadGame), (void*)sub_140990f20);
+    a2->Reg(GFxStrTemp(str_PrepSaveGameScreenshot), (void*)UISaveLoadManager_SaveGameCallback);
+    a2->Reg(GFxStrTemp(str_IsOKtoLoad), (void*)sub_140990e90);
+    a2->Reg(GFxStrTemp(str_DeleteSave), (void*)sub_140990e10);
+    a2->Reg(GFxStrTemp(str_ORBISDeleteSave), (void*)sub_140990e20);
+    a2->Reg(GFxStrTemp(str_ForceStopSaveListLoading), (void*)UISaveLoadManager_SaveListChanged);
 }

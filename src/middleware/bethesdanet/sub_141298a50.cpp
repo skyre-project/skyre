@@ -43,7 +43,7 @@ extern "C" long long* sub_141298a50(long long* a1, long long* a2) {
     long long* v6;
     long long v8;
     Struct_141298a50_rbx* rbx = (Struct_141298a50_rbx*)g_bnet_ModDetails_dtor_pItem(0x4C8);
-    rbx->unk00 = DAT_141ad4908;
+    rbx->unk00 = bnet_detail_CallbackImpl_1_bnet_std_void_t_bnet_HttpResponseInfo_vftable;
     if (a2[1]) {
         void* r = (*(void* (**)(void*, void*, void*, unsigned, int))(*(char**)a2[1] + 0x10))(
             (void*)a2[1], &t12, &rbx->unk18, 0x60, 0);
@@ -78,7 +78,7 @@ extern "C" long long* sub_141298a50(long long* a1, long long* a2) {
     rbx->unk4C0 = 0;
     rbx->unk78 = a2[0xF];
     rbx->unk4B8 = a2[0x97];
-    rbx->unk00 = DAT_141ad4928;
+    rbx->unk00 = bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_vftable;
     a1[0] = (long long)rbx;
     a1[1] = (long long)bnet_DeleteObject_99090;
     return a1;

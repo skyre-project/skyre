@@ -19,7 +19,7 @@ extern "C" const char DAT_141b04100[];  // "Possible causes:" text for code 0x19
 extern "C" const char DAT_141b58020[];  // default (empty) text; src: GUESS (confidence: high)
 
 extern "C" const char* sub_1413bdba0(void* self /* src: GUESS (high) */, int code /* src: GUESS (high) */) {
-    const char* result = (code == 0x191) ? DAT_141b04100 : str_Empty_19;
+    const char* result = (code == 0x191) ? str_PossibleCausesInvalidOrMissingXClientAPI_2 : str_Empty_19;
     if (*result)
         return result;
 

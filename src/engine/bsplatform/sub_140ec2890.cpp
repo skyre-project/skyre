@@ -54,7 +54,7 @@ extern "C" bool BSResource_NormalizePath(const char*, void*, char);  // 140ec128
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" char DAT_141b58020[];  // ""
-extern "C" char DAT_1417f6b9c[];  // "%s%s"
+extern "C" char str_1417f6b9c[];  // "%s%s"
 
 namespace {
 // BSFixedString-like handle: released with sub_140eb1100.
@@ -142,7 +142,7 @@ extern "C" unsigned sub_140ec2890(BSStorage* stream /* src: GUESS (high) */, Str
             BSResource_NormalizePath(out.ptr ? out.ptr : str_Empty_19, &out, 0);
             if (out.ptr) _strlwr_s(out.ptr, (unsigned short)out.len + 1);
             BSScrapArray_Push_c2770(reportSink, out.ptr ? out.ptr : str_Empty_19);
-            BSString_Format_c9390(&out, DAT_1417f6b9c, outRoot->unk00, out.ptr ? out.ptr : str_Empty_19);
+            BSString_Format_c9390(&out, str_SS_copy2, outRoot->unk00, out.ptr ? out.ptr : str_Empty_19);
             result = 4;
             if (ValidatePathPrefixes(out.ptr ? out.ptr : str_Empty_19)) {
                 OutFile f;

@@ -15,7 +15,7 @@ extern "C" hkbClipGenerator* sub_140aeb630(hkbClipGenerator* self, int f) {
     *(char**)self = hkbNode_vftable;
     hkStringPtr_ctor_a77c0(&self->name, f);
     self->id = 0xffff;
-    *(char**)self = DAT_1419e3418;
+    *(char**)self = hkbClipGenerator_vftable;
     hkStringPtr_ctor_a77c0(&self->animationName, f);
     self->animDatas.data = 0;
     self->animDatas.size = 0;

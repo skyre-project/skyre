@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: bnet::Session::GameAccountGameCodeAuthRequest::GameAccountGameCodeAuthRequest  // src: FO4_PDB (bnet::Session::GameAccountGameCodeAuthRequest::GameAccountGameCodeAuthRequest, obj ?, string sim 0.84)
 // sub_141437f00: constructs the game-code-login object at a1, initialises its code sub-object at +0x21fb8, returns a1.
 
@@ -13,7 +14,7 @@ static_assert(sizeof(Struct_141437f00_a1) == 0x21FC0, "Struct_141437f00_a1 layou
 struct Q;
 extern "C" char DAT_141b16e58[];
 extern "C" char DAT_141b16ea0[];
-extern "C" char DAT_141b0cb74[];
+extern "C" char str_141b0cb74[];
 extern "C" void SessionTokenRequest_ctor(void* self, const char* s, int z, void* p, unsigned int n);  // 14145a330
 extern "C" void sub_1413d4330(long long param_1, void* param_2);
 extern "C" void JsonWriter_BeginObject(char* self);  // 141301070
@@ -22,12 +23,12 @@ extern "C" void JsonWriter_EndObject(Q* self);  // 1413010b0
 
 extern "C" void* sub_141437f00(Struct_141437f00_a1* self, void* a2, void* a3) {
     try {
-        SessionTokenRequest_ctor(self, DAT_141b16e58, 0, a3, 0x10);
+        SessionTokenRequest_ctor(self, str_gameAccountGameCodeLogin, 0, a3, 0x10);
         self->unk00 = DAT_141b16ea0;
-        sub_1413d4330((long long)self, DAT_141b0cb74);
+        sub_1413d4330((long long)self, str_code);
         char* m = (char*)&self->unk21FB8;
         JsonWriter_BeginObject(m);
-        JsonWriter_WriteTextMember(m, DAT_141b0cb74, a2);
+        JsonWriter_WriteTextMember(m, str_code, a2);
         JsonWriter_EndObject((Q*)m);
     } catch (...) {
         throw;

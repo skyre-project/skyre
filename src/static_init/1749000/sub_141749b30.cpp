@@ -9,7 +9,7 @@ extern "C" void* DAT_14207bef0;
 #include "static_form_factory.h"
 
 extern "C" void sub_141749b30() {
-    StaticFormFactory<0x84>* factory = (StaticFormFactory<0x84>*)&DAT_14207bef0;
+    StaticFormFactory<0x84>* factory = (StaticFormFactory<0x84>*)&g_ConcreteFormFactory_BGSCollisionLayer_132;
     factory->vtbl = ConcreteFormFactory_BGSCollisionLayer_132_vftable;
     factory->~StaticFormFactory();
 }

@@ -8,7 +8,7 @@ extern "C" void IFormFactory_UnregisterFormFactory(unsigned char idx);  // 1401e
 // ConcreteFormFactory<IngredientItem,30> ctor: set vtable, base init(30), set IFormFactory vtable.
 extern "C" void** sub_14014fad0(ConcreteFormFactory* self) {
     try {
-        *((void**)self) = DAT_1417e1f20;
+        *((void**)self) = ConcreteFormFactory_IngredientItem_30_vftable;
         IFormFactory_UnregisterFormFactory(0x1E);
         *((void**)self) = IFormFactory_vftable;
     } catch (...) {

@@ -9,5 +9,5 @@ extern "C" void** sub_140b9c7b0() {
     char* c;
     char* d;
     hkStringPtr_ctor_a77c0(v1, 0, c, d, hkpAction_vftable_2);
-    return (void**)DAT_1419f9fc0;
+    return (void**)hkpAngularDashpotAction_vftable;
 }

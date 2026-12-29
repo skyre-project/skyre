@@ -224,7 +224,7 @@ extern "C" uint8_t* sub_140c2f410(float* a1, uint8_t* a2, Struct_140c2f410_a3* a
     Struct_140c2f410_tls* tls = (Struct_140c2f410_tls*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140c2f410_cur* cur = (Struct_140c2f410_cur*)tls->unk08;
     if ((uint64_t)cur < tls->unk18) {
-        cur->unk00 = str_141a11bb8;
+        cur->unk00 = str_TtPredGskf3;
         uint64_t tsc = __rdtsc();
         cur->unk08 = tsc;
         tls->unk08 = (uint64_t)&cur->unk10;

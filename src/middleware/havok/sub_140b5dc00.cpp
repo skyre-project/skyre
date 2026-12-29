@@ -5,6 +5,7 @@
 // +0xa0 = -15, member ctor at +0xb0 (sub_140aa77c0); with f: relative-offset byte +0x40 = -0x20. Returns this.
 #include "types/hkpLinkedCollidable.h"
 #include "types/hkpWorldObject.h"
+#include "global_names.h"
 
 namespace {
 // Struct_140b5dc00_b: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -34,7 +35,7 @@ extern "C" char DAT_1419eb418[];
 extern "C" void* hkStringPtr_ctor_a77c0(void* member, int finishFlag);  // 140aa77c0
 
 extern "C" hkpWorldObject* sub_140b5dc00(hkpWorldObject* self, int f) {
-    *(char**)self = DAT_1419eb418;
+    *(char**)self = hkpWorldObject_vftable;
     hkpLinkedCollidable* b = &self->collidable;
     if (f) {
         (*(unsigned int*)&b->boundingVolumeData.numChildShapeAabbs) = 0;

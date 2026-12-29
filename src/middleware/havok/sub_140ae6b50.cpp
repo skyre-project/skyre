@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140ae6b50: builds four 8-byte helper objects and one 24-byte object, returns the hkbProjectStringData vtable address.
 #include <windows.h>
+#include "global_names.h"
 
 extern "C" char DAT_1419dd5e8[];
 
@@ -17,7 +18,7 @@ struct Triple {
 }
 
 extern "C" void** sub_140ae6b50() {
-    void* vt = DAT_1419dd5e8;
+    void* vt = hkbProjectStringData_vftable;
     void* v1;
     void* secondMember;
     void* thirdMember;

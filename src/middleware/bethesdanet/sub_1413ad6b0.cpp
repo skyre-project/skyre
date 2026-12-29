@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: bnet::Account::AccountLinkingRequest::WriteBody  // src: GUESS (confidence: medium) (offsets a1 by 0x21fb8, runs init/config calls on that subobject, then tail-calls JsonWriter::EndObject)
 // sub_1413ad6b0: offsets a1 by 0x21fb8, runs init/config calls on that subobject, then tail-calls sub_1413010b0.
 
@@ -15,13 +16,13 @@ extern "C" void JsonWriter_BeginObject_Named(void* self, const char* s);  // 141
 extern "C" void JsonWriter_WriteTextMember(void* self, void* a, void* b);  // 14128ab20
 extern "C" void JsonWriter_EndObject(Q* self);  // 1413010b0
 extern "C" char str_141b03b68[];
-extern "C" char str_141afaa60[];
+extern "C" char DAT_141afaa60[];
 
 extern "C" void sub_1413ad6b0(Struct_1413ad6b0_a1* self /* src: GUESS (medium) */, void* a2) {
     char* unk21FB8 = (char*)&self->unk21FB8;
     JsonWriter_BeginObject(unk21FB8);
-    JsonWriter_BeginObject_Named(unk21FB8, str_141b03b68);
-    JsonWriter_WriteTextMember(unk21FB8, str_141afaa60, a2);
+    JsonWriter_BeginObject_Named(unk21FB8, str_payload);
+    JsonWriter_WriteTextMember(unk21FB8, str_token, a2);
     JsonWriter_EndObject((Q*)unk21FB8);
     JsonWriter_EndObject((Q*)unk21FB8);
 }

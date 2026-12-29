@@ -14,7 +14,7 @@ extern "C" char DAT_141820b98[];
 extern "C" char DAT_1420bce08[];
 
 extern "C" void** sub_140c52950(hkaFootstepAnalysisInfoContainer* self) {
-    *(void***)self = (void**)DAT_141a0c0f0;
+    *(void***)self = (void**)hkaFootstepAnalysisInfoContainer_vftable;
     void** arr = (void**)self->previewInfo.data;
     long long i = self->previewInfo.size - 1;
     for (; i >= 0; arr[i--] = 0) {

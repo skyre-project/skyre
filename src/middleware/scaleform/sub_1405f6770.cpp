@@ -13,7 +13,7 @@ static __forceinline const char* TextOf(const char* const* string) { return *str
 extern "C" long long sub_1405f6770(bethesda::Requester* self, unsigned requestId, const char* const* name) {
     if (!bethesda::IsLoggedIn())
         return bethesda::RefuseRequest(self, requestId, TextOf(name));
-    bethesda::Callback callback(DAT_1418efac8, sub_1405f9ea0);
+    bethesda::Callback callback(std_Func_impl_no_alloc_void_cdecl_BSPlatform_BNetResult_unsigned_int64_void_BSPlatform_BNetResult_unsigned_int, sub_1405f9ea0);
     const long long operation = BSPlatform_BSBethesdaPlatform_Account_QuickCreate(g_pBSPlatform_BSBethesdaPlatform, name, &callback);
     return bethesda::TrackRequest(self, requestId, TextOf(name), operation);
 }

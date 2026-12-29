@@ -37,7 +37,7 @@ extern "C" long long* sub_1412a29e0(long long* a1, long long* a2) {
     Pair* v6;
     long long v8;
     long long* obj = (long long*)g_bnet_ModDetails_dtor_pItem(0x4D0);
-    obj[0] = (long long)DAT_141ad61c8;
+    obj[0] = (long long)bnet_detail_CallbackImpl_1_bnet_UniquePtr_bnet_Wallet_PurchaseResult_bnet_HttpResponseInfo_vftable;
     Struct_1412a29e0_o* o = (Struct_1412a29e0_o*)obj;
     if (a1[1]) {
         Pair* r = (Pair*)(*(void* (**)(void*, void*, void*, unsigned int, int, unsigned long long))(*(char**)a1[1] + 0x10))((void*)a1[1], &s2, &o->unk18, 0x60, 0, 0xFFFFFFFFFFFFFFFEull);
@@ -75,7 +75,7 @@ extern "C" long long* sub_1412a29e0(long long* a1, long long* a2) {
     o->unk4C8 = 0;
     ql[0xF] = a1[0xF];
     ql[0x98] = a1[0x98];
-    obj[0] = (long long)DAT_141ad61e8;
+    obj[0] = (long long)bnet_Callback_bnet_UniquePtr_bnet_Wallet_PurchaseResult_bnet_HttpResponseInfo_vftable;
     a2[0] = (long long)obj;
     a2[1] = (long long)bnet_DeleteObject_a0600;
     return a2;

@@ -14,8 +14,8 @@ struct FactoryVtblGuard {
 
 extern "C" void** sub_141749510() {
     FactoryVtblGuard g;
-    DAT_14207bb98 = TESObjectREFRFactory_vftable;
+    g_TESObjectREFRFactory = TESObjectREFRFactory_vftable;
     IFormFactory_UnregisterFormFactory(0x3d);
-    DAT_14207bb98 = IFormFactory_vftable;
+    g_TESObjectREFRFactory = IFormFactory_vftable;
     return (void**)IFormFactory_vftable;
 }

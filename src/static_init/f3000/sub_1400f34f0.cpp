@@ -27,13 +27,13 @@ extern "C" void* DAT_14324f730;
 extern "C" int sub_1400f34f0() {
     try {
         void* key = GetActorAvoiderSingleton();
-        DAT_143350b30 = (void*)DAT_141ac5a60;
+        DAT_143350b30 = (void*)AutoRegisterFactory_BSTDerivedCreator_MovementAgentActorAvoider_MovementAgent_BSTCreateFactoryManager_BSFixedS;
         if (MovementControllerAI_LoadSet_guard_2 > *(int*)(*((char**)__readgsqword(0x58) + g_tls_index) + 0x2a08)) goto init;
     back:
         void* ref = &DAT_143350b30;
         char flag;
         BSTScatterTable_InsertOrAssign_a3560(MovementControllerAI_LoadSet_static_data_4, key, &ref, &flag);
-        DAT_143350b30 = (void*)DAT_141ac5aa0;
+        DAT_143350b30 = (void*)AutoRegisterMovementAgentCreator_MovementAgentActorAvoider_vftable;
         sub_141220170(0xb, key);
         goto done;
     init:

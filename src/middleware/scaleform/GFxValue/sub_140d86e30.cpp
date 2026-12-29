@@ -3,6 +3,7 @@
 #include "types/GASLoadVarsProto.h"
 #include <windows.h>
 #include <stdint.h>
+#include "global_names.h"
 
 namespace {
 // Struct_140d86e30_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -22,9 +23,9 @@ typedef long long (*FnTail)(char*, char*);
 typedef char* (*FnRetPtr)(char*);
 extern "C" long long sub_140d86e30(GASLoadVarsProto* a1) {
     if (!GASFnCall_CheckThisPtr((void**)a1, 0x1b))
-        return ((FnTail)GASFnCall_ThisPtrError)((char*)a1, DAT_141a2d580);
+        return ((FnTail)GASFnCall_ThisPtrError)((char*)a1, str_LoadVars);
     Struct_140d86e30_result* result = (Struct_140d86e30_result*)((FnRetPtr)sub_140d0cfd0)((char*)a1);
     if (result)
-        return ((FnTail)GFxLogBase_GFxLog_LogScriptError)((char*)&result->unk18, DAT_141a2ed78);
+        return ((FnTail)GFxLogBase_GFxLog_LogScriptError)((char*)&result->unk18, str_LoadVarsSendIsNotImplemented);
     return (long long)result;
 }

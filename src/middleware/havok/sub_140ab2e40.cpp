@@ -7,7 +7,7 @@ extern "C" char DAT_141820b98[];
 extern "C" void hkDbgHelp_unload(void* p);  // 140ab3580
 
 extern "C" void* sub_140ab2e40(hkStackTracer* self) {
-    *(void**)self = DAT_1419bf608;
+    *(void**)self = hkStackTracer_vftable;
     hkDbgHelp_unload(self->impl);
     *(void**)self = hkBaseObject_vftable;
     return hkBaseObject_vftable;

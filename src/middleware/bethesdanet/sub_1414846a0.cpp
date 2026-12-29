@@ -178,9 +178,9 @@ extern "C" void sub_1414846a0(Struct_1414846a0_socket* self /* src: GUESS (high)
 
     if (!bnet_Logger_IsMuted(g_bnet_WebSocketJob_CheckReceiveFrame_index, 1)) {
         if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel(g_bnet_WebSocketJob_CheckReceiveFrame_index) <= 1)
-            bnet_Log_BDK_Network_f8170(1, DAT_141b20df8);
+            bnet_Log_BDK_Network_f8170(1, str_SecureSocketStartingHandshake);
         if (bnet_Logger_GoesToReport(1, g_bnet_WebSocketJob_CheckReceiveFrame_index))
-            bnet_ReportLog_bdk_network_f81e0(1, DAT_141b20df8);
+            bnet_ReportLog_bdk_network_f81e0(1, str_SecureSocketStartingHandshake);
     }
 
     Struct_1414846a0_schannelCred cred;
@@ -192,7 +192,7 @@ extern "C" void sub_1414846a0(Struct_1414846a0_socket* self /* src: GUESS (high)
         ReportError(self, bnet_ErrorFromSecurityStatus(0x80090304));
         return;
     }
-    long status = acquire(nullptr, DAT_141b209d8, 2, nullptr, &cred, nullptr, nullptr, self->credential, nullptr);
+    long status = acquire(nullptr, str_MicrosoftUnifiedSecurityProtocolProvider, 2, nullptr, &cred, nullptr, nullptr, self->credential, nullptr);
     if (status) {
         ReportError(self, bnet_ErrorFromSecurityStatus(status));
         return;

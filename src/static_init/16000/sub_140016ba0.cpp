@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: ConcreteObjectFormFactory_TESEffectShader_Init  // src: GUESS (confidence: high) (callee sub_141745f70 names ConcreteFormFactory<TESEffectShader,85>; global vtable label matches; atexit regist)
 // Static-initializer thunk (vtable form): constructs a global in place via sub_1401e2de0(tag, &global), installs its vtable,
 // then queues its dtor via atexit.  try/catch(...){throw;} reproduces the retail -2 EH frame + NOP.
@@ -9,7 +10,7 @@ extern "C" const char DAT_141810830[];
 extern "C" void* DAT_14207abf8;
 
 extern "C" void sub_140016ba0() {
-  try { IFormFactory_RegisterFormFactory(0x55, &DAT_14207abf8); } catch (...) { throw; }
-  DAT_14207abf8 = (void*)DAT_141810830;
+  try { IFormFactory_RegisterFormFactory(0x55, &g_ConcreteFormFactory_TESEffectShader_85); } catch (...) { throw; }
+  g_ConcreteFormFactory_TESEffectShader_85 = (void*)ConcreteObjectFormFactory_TESEffectShader_85_31_6_vftable;
   crt_atexit(RegisterFormFactory_TESEffectShader);
 }

@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: KeywordFormFactory::~KeywordFormFactory  // src: GUESS (confidence: medium) (atexit teardown restores vtables and unregisters form type 4 KYWD from the factory table)
 // sub_14174b120 -- atexit destructor of a static ConcreteFormFactory (DAT_14209a240, registered by the static
 // initialiser sub_14001ef60): restore the derived factory vtable, unregister form type 4 from the factory
@@ -12,12 +13,12 @@ void IFormFactory_UnregisterFormFactory(unsigned char formType);
 
 namespace {
 struct FactoryVptr {
-  ~FactoryVptr() { DAT_14209a240 = vtbl_1417df350; }
+  ~FactoryVptr() { g_ConcreteFormFactory_BGSKeyword_4 = vtbl_1417df350; }
 };
 }
 
 extern "C" void sub_14174b120(void) {
-  DAT_14209a240 = vtbl_141855c10;
+  g_ConcreteFormFactory_BGSKeyword_4 = vtbl_141855c10;
   FactoryVptr base;
   IFormFactory_UnregisterFormFactory(4);
 }

@@ -79,7 +79,7 @@ extern "C" unsigned int DAT_14325a8e0;
 extern "C" char DAT_141a19bd0[];
 extern "C" char str_141a1aec0[];
 extern "C" char str_141a1aea0[];
-extern "C" char str_141a19cf8[];
+extern "C" char DAT_141a19cf8[];
 extern "C" char str_1419ba240[];  // "lt" (was misnamed str_141a1ba240, a zero stub, until 2026-11-12)
 extern "C" __declspec(dllimport) void* TlsGetValue(unsigned long);
 
@@ -102,15 +102,15 @@ extern "C" void* sub_140c8c2d0(hkpCdBody* bodyA, hkpCdBody* bodyB, hkpLinearCast
     Struct_140c8c2d0_value* value = (Struct_140c8c2d0_value*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140c8c2d0_v10* unk08 = (Struct_140c8c2d0_v10*)value->unk08;
     if ((unsigned long long)unk08 < value->unk18) {
-        unk08->unk00 = str_141a1aec0;
-        unk08->unk10 = str_141a1aea0;
+        unk08->unk00 = str_LtCvsListAgent;
+        unk08->unk10 = str_StcheckHull;
         unsigned long long t = __rdtsc();
         unk08->unk08 = t;
         value->unk08 = (unsigned long long)&unk08->unk18;
     }
     Coll c;
     c.flag = 0;
-    c.vt = DAT_141a19bd0;
+    c.vt = hkpSimpleClosestContactCollector_vftable;
     c.f3c = 0x7F7FFFEEu;
     c.f8 = 0x7F7FFFEEu;
     hkpIterativeLinearCastAgent_staticLinearCast(bodyA, bodyB, input, &c, &c);
@@ -118,7 +118,7 @@ extern "C" void* sub_140c8c2d0(hkpCdBody* bodyA, hkpCdBody* bodyB, hkpLinearCast
         Struct_140c8c2d0_v12* firstStream = (Struct_140c8c2d0_v12*)TlsGetValue(hkMonitorStream_m_instance);
         Struct_140c8c2d0_v13* firstEntry = (Struct_140c8c2d0_v13*)firstStream->unk08;
         if ((unsigned long long)firstEntry < firstStream->unk18) {
-            firstEntry->unk00 = str_141a19cf8;
+            firstEntry->unk00 = str_Stchild;
             unsigned long long t = __rdtsc();
             firstEntry->unk08 = t;
             firstStream->unk08 = (unsigned long long)&firstEntry->unk10;

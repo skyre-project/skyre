@@ -30,7 +30,7 @@ extern "C" void* sub_1412ab4b0(void** a1) {
     Struct_1412ab4b0_obj* obj = (Struct_1412ab4b0_obj*)MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x50, 0, false);
     void* v6 = obj;
     try {
-        obj->unk00 = DAT_141ad84a0;
+        obj->unk00 = std_Func_impl_no_alloc_lambda_1459e3345bd16f8390f2a6d7e256b9ad_void_BSPlatform_BNetResult_unsigned_int64_vftab;
         obj->unk08 = a1[0];
         obj->unk48 = 0;
         void** callable = (void**)a1[8];

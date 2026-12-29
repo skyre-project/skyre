@@ -95,7 +95,7 @@ static_assert(sizeof(Struct_140c8df00_v19) == 0x20, "Struct_140c8df00_v19 layout
 }
 
 extern "C" unsigned long DAT_14325a8e0;
-extern "C" char str_141a1af50[];
+extern "C" char DAT_141a1af50[];
 extern "C" char desc_1419c09c0[];
 
 namespace {
@@ -113,7 +113,7 @@ extern "C" void* sub_140c8df00(hkpCdBody* a1, hkpCdBody* a2, hkpCollisionInput* 
     Struct_140c8df00_Value* Value = (Struct_140c8df00_Value*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140c8df00_v10* v10 = (Struct_140c8df00_v10*)Value->unk08;
     if ((unsigned long long)v10 < Value->unk18) {
-        v10->unk00 = str_141a1af50;
+        v10->unk00 = str_TtShapeCollection;
         unsigned long long t = __rdtsc();
         v10->unk08 = t;
         Value->unk08 = (unsigned long long)&v10->unk10;

@@ -26,7 +26,7 @@ extern "C" hkbRigidBodyRagdollControlsModifier* sub_140b16f10(hkbRigidBodyRagdol
     hkbNode_ctor((void**)self, (char*)mod);
     *(void**)self = hkbModifier_vftable;
     self->enable = (char)mod->enable;
-    *(void**)self = DAT_1419e1948;
+    *(void**)self = hkbRigidBodyRagdollControlsModifier_vftable;
     _mm_storeu_si128((__m128i*)&self->controlData, _mm_load_si128((const __m128i*)&mod->controlData));
     _mm_storeu_si128((__m128i*)(&self->controlData.keyFrameHierarchyControlData.positionGain), _mm_load_si128((const __m128i*)(&mod->controlData.keyFrameHierarchyControlData.positionGain)));
     _mm_storeu_si128((__m128i*)(&self->controlData.keyFrameHierarchyControlData.snapMaxLinearVelocity), _mm_load_si128((const __m128i*)(&mod->controlData.keyFrameHierarchyControlData.snapMaxLinearVelocity)));

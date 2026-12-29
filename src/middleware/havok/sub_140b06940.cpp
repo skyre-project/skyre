@@ -23,7 +23,7 @@ extern "C" hkbComputeDirectionModifier* sub_140b06940(hkbComputeDirectionModifie
     a1->id = 0xFFFF;
     a1->cloneState = 0;
     a1->enable = 1;
-    *(void**)a1 = DAT_1419df238;
+    *(void**)a1 = hkbComputeDirectionModifier_vftable;
     (*(__m128*)&a1->pointIn.x) = *(__m128*)kVec4_Zero_copy2;
     (*(__m128*)&a1->pointOut.x) = *(__m128*)kVec4_Zero_copy2;
     *(unsigned long long*)&a1->groundAngleOut = 0;

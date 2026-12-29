@@ -14,19 +14,19 @@ extern "C" void FixedString_resize_68070(unsigned long long* p, unsigned long lo
 extern "C" void FixedString_WarnUnless_71dd0(void* a1, bool a2, const char* a3);  // 141271dd0
 extern "C" int crt_memcpy_s_74d70(void* a1, size_t a2, const void* a3, size_t a4);  // 141274d70
 
-extern "C" char str_141acd328[];
-extern "C" char str_141acd380[];
+extern "C" char DAT_141acd328[];
+extern "C" char DAT_141acd380[];
 extern "C" char str_141acd350[];
-extern "C" char str_141acfa70[];
+extern "C" char DAT_141acfa70[];
 extern "C" int DAT_1420d5024;
 
 #define FS_WARN(msg) \
     do { \
         if (!bnet_Logger_IsMuted(g_BSPlatform_BNet_FillContentInfo_index, 3)) { \
             if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(size_t)(unsigned int)g_BSPlatform_BNet_FillContentInfo_index) <= 3) \
-                bnet_Logger_Log_bnet_BdkMemoryLogT((void*)3, str_141acd380, (msg)); \
+                bnet_Logger_Log_bnet_BdkMemoryLogT((void*)3, str_FixedStringWarningAddBNETFIXEDSTRING, (msg)); \
             if (bnet_Logger_GoesToReport(3, g_BSPlatform_BNet_FillContentInfo_index)) \
-                bnet_ReportLog_bdk_memory((void*)3, str_141acd380, (msg)); \
+                bnet_ReportLog_bdk_memory((void*)3, str_FixedStringWarningAddBNETFIXEDSTRING, (msg)); \
         } \
     } while (0)
 
@@ -48,7 +48,7 @@ extern "C" void sub_141270740(Buf* self, const char* s, unsigned long long n) {
             unsigned long long end = cur + n;
             unsigned long long heapcap = self->p2 - self->p0;
             if (heapcap == 0 && end <= 0x27) {
-                FixedString_WarnUnless_71dd0(self, end <= 0x27, str_141acd350);
+                FixedString_WarnUnless_71dd0(self, end <= 0x27, str_SourceIsBiggerThanAvailableSpaceOnBuffer);
                 unsigned long long d = self->p2 - self->p0;
                 unsigned long long cap = d ? d - 1 : 0x27;
                 unsigned long long room = cap - self->len;
@@ -60,7 +60,7 @@ extern "C" void sub_141270740(Buf* self, const char* s, unsigned long long n) {
             } else {
                 FixedString_resize_68070((unsigned long long*)self, end + 1);
                 if (heapcap == 0) {
-                    FS_WARN(str_141acfa70);
+                    FS_WARN(str_FixedStringSizeExceededOriginalCapacity);
                     crt_memcpy_s_74d70(self->p0, self->p2 - self->p0, self->inl, cur);
                     self->inl[0] = 0;
                 }
@@ -70,6 +70,6 @@ extern "C" void sub_141270740(Buf* self, const char* s, unsigned long long n) {
             }
         }
     } else {
-        if (n) FS_WARN(str_141acd328);
+        if (n) FS_WARN(str_AppendingFixedStringWithNullptr);
     }
 }

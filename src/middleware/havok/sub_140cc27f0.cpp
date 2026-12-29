@@ -89,7 +89,7 @@ static_assert(sizeof(Struct_140cc27f0_v10) == 0x28, "Struct_140cc27f0_v10 layout
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern "C" unsigned int DAT_14325a8e0;
-extern "C" char DAT_141a199c8[];
+extern "C" char str_141a199c8[];
 extern "C" char DAT_1419c09c0[];
 extern "C" void hkTransform_setMulInverseMul_a4460(__m128* out, const __m128* A, const __m128* B);  // 140aa4460
 extern "C" void hkpGskCache_initTriangle(void* out, void* a, void* b, void* c);  // 140c95900
@@ -123,7 +123,7 @@ extern "C" unsigned long long* sub_140cc27f0(hkpCdBody* bodyA /* src: GUESS (med
     Struct_140cc27f0_Value* Value = (Struct_140cc27f0_Value*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140cc27f0_v8* unk08 = (Struct_140cc27f0_v8*)Value->unk08;
     if ((unsigned long long)unk08 < Value->unk18) {
-        unk08->unk00 = DAT_141a199c8;
+        unk08->unk00 = str_TtGsk;
         unk08->unk08 = __rdtsc();
         Value->unk08 = (unsigned long long)&unk08->unk10;
     }

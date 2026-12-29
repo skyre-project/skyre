@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140da1c30: validate matrix object, scale its 3x2 float block by two sampled factors, then apply transform.
 #include "types/GASFnCall.h"
+#include "global_names.h"
 
 namespace {
 // Struct_140da1c30_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -27,7 +28,7 @@ extern "C" char DAT_141a2d4d4[];
 
 extern "C" long long sub_140da1c30(GASFnCall* fnCall) {
     if (!GASFnCall_CheckThisPtr(fnCall, 0xF)) {
-        GASFnCall_ThisPtrError((char*)fnCall, DAT_141a2d4d4, 0, 0);
+        GASFnCall_ThisPtrError((char*)fnCall, str_Matrix, 0, 0);
         return 0;
     }
     long long result = (long long)fnCall->ThisPtr;

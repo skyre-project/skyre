@@ -10,6 +10,6 @@ extern "C" void* DAT_1431e0220;
 extern "C" const char DAT_141857580[];
 
 extern "C" void sub_14001f170() {
-  try { BSFixedString_ctor_b0f90(&g_strRelationship, DAT_141857580); } catch (...) { throw; }
+  try { BSFixedString_ctor_b0f90(&g_strRelationship, str_Relationship); } catch (...) { throw; }
   crt_atexit(BSFixedString_Release_On_4b370);
 }

@@ -1,6 +1,7 @@
 // name: GFx_DefineFontLoader  // src: SCALEFORM_SDK (same string literals 0.773, 2 matched callees agree; declared void GFx_DefineFontLoader(GFxLoadProcess *,GFxTagInfo const &))
 // sub_140e0b610: font-record dispatcher (logs font id, allocates per-tag record via vtable factory, builds it, finalizes).
 #include <windows.h>
+#include "global_names.h"
 
 namespace {
 // Struct_140e0b610_unk18: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -66,7 +67,7 @@ extern "C" void RefCountImpl_Release(void* p);  // 140cf3250
 extern "C" void sub_140e0b610(char* p /* name src: FO4_PDB */, int* tagInfo /* name src: FO4_PDB */) {
     char* const task = p;  // src: GUESS (medium)
     unsigned int key = GFxLoadProcess_ReadU16(p);  // src: GUESS (medium)
-    GFxLogBase_LogParse_2b8b0(p + 0x20, DAT_141a3d0a8, key);
+    GFxLogBase_LogParse_2b8b0(p + 0x20, str_FontId, key);
     Struct_140e0b610_owner* owner = (Struct_140e0b610_owner*)(((Struct_140e0b610_task*)task)->unk38);  // src: GUESS (medium)
     char* record = 0;  // src: GUESS (medium)
     bool hasFlag = false;  // src: GUESS (medium)

@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: BSPlatform::GetContentAndWait_14132bd70  // src: GUESS (confidence: low) (empties the array of the answer, starts the query with a function that fills it and waits for the result)
 // locals: src: GUESS (confidence: medium) (named from their use)
 
@@ -54,7 +55,7 @@ extern "C" unsigned sub_14132bd70(Struct_14132bd70_a1* self /* src: GUESS (mediu
     alignas(8) unsigned char obj_ff[0x40];  // frame_fix: retail frame object v13 (obj), class 25
     typedef LambdaObj obj_ff_t;
     obj_ff_t& obj = *reinterpret_cast<obj_ff_t*>(obj_ff + 0x0);
-    obj.vt = (void**)DAT_141aefb38;
+    obj.vt = (void**)std_Func_impl_no_alloc_lambda_3f72cc610160381ccdd158818d8dba86_void_BSPlatform_BNetResult_unsigned_int64_BSTAr;
     obj.holder = (char*)object;
     obj.out = &result;
     *(void**)((char*)&obj + 0x38) = &obj;  // frame_fix: std::function _Impl -> its own storage

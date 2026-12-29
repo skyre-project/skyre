@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: ConcreteObjectFormFactory_BGSLocationRefType_Init  // src: GUESS (confidence: medium) (installs ConcreteObjectFormFactory_BGSLocationRefType vtable into DAT_14207b760 then atexit-registers its dtor)
 // Static-initializer thunk (vtable form): constructs a global in place via sub_1401e2de0(tag, &global), installs its vtable,
 // then queues its dtor via atexit.  try/catch(...){throw;} reproduces the retail -2 EH frame + NOP.
@@ -9,7 +10,7 @@ extern "C" const char DAT_14181d320[];
 extern "C" void* DAT_14207b760;
 
 extern "C" void sub_140019810() {
-  try { IFormFactory_RegisterFormFactory(0x5, &DAT_14207b760); } catch (...) { throw; }
-  DAT_14207b760 = (void*)DAT_14181d320;
+  try { IFormFactory_RegisterFormFactory(0x5, &g_ConcreteFormFactory_BGSLocationRefType_5); } catch (...) { throw; }
+  g_ConcreteFormFactory_BGSLocationRefType_5 = (void*)ConcreteObjectFormFactory_BGSLocationRefType_5_72_7_vftable;
   crt_atexit(FormFactory_AtExitDestructor);
 }

@@ -371,7 +371,7 @@ extern "C" char BSPrecomputedNavmeshInfoPathUtils_ReversePath(void*, Struct_1403
 extern "C" char BSPrecomputedNavmeshInfoPathUtils_MergePaths_f12b0(void*, void*, Struct_14036d610*);  // 1411f12b0
 extern "C" long long BSPrecomputedNavmeshInfoPathMap_GetPrecomputedPath(long long, long long, long long);  // 1411f0b00
 extern "C" char BSPrecomputedNavmeshInfoPathUtils_MergePaths_f1580(void*, long long, void*, Struct_14036d610*);  // 1411f1580
-extern "C" long long qword_1433508F8;
+extern "C" long long DAT_1433508f8;
 namespace {
 struct Walker {
     char b[576];

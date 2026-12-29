@@ -4,6 +4,7 @@
 #include <new>
 #include <intrin.h>
 #include "skd_ints.h"
+#include "global_names.h"
 
 namespace {
 struct ArrData {
@@ -42,7 +43,7 @@ struct TargetStruct {
 };
 }
 
-extern "C" void** off_1420BCE08;
+extern "C" void** DAT_1420bce08;
 extern "C" void hkArrayUtil_reserve(void* alloc, void* d, int count, int elemSize);  // 140aa36f0
 extern "C" long long hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* a2, unsigned int a3);  // 140aa3c80
 extern "C" void* hkpCompressedMeshShape_Chunk_assign(void* a1, const void* a2);  // 1410ab8a0
@@ -52,8 +53,8 @@ __forceinline Str::~Str() {
     len = 0;
     int c = cap;
     if (c >= 0) {
-        (*(void(__fastcall**)(void***, void*, unsigned int))((char*)*off_1420BCE08 + 0x20))(
-            &off_1420BCE08, ptr, 2 * (c & 0x3FFFFFFFu));
+        (*(void(__fastcall**)(void***, void*, unsigned int))((char*)*hkContainerHeapAllocator_s_alloc + 0x20))(
+            &hkContainerHeapAllocator_s_alloc, ptr, 2 * (c & 0x3FFFFFFFu));
     }
     ptr = 0;
     cap = 0x80000000;
@@ -73,7 +74,7 @@ extern "C" void sub_1410aa6c0(ArrData* array /* src: GUESS (medium) */, const Ta
         int req = newCount;
         if (newCount < newCap)
             req = newCap;
-        hkArrayUtil_reserve(&off_1420BCE08, array, req, 0x60);
+        hkArrayUtil_reserve(&hkContainerHeapAllocator_s_alloc, array, req, 0x60);
     }
 
     int curSize = array->size;

@@ -22,23 +22,23 @@ extern "C" void** sub_14127f5b0(void** self, void** a2, void** out /* src: GUESS
     if (a4 < 0x10) {
         if (!bnet_Logger_IsMuted(g_BSPlatform_BNet_FillContentInfo_index, 0)) {
             if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(size_t)g_BSPlatform_BNet_FillContentInfo_index) <= 0)
-                bnet_Logger_Log_bnet_BdkMemoryLogT(0, DAT_141acd8d0, 0x10);
+                bnet_Logger_Log_bnet_BdkMemoryLogT(0, str_bnetStdFunctionalAllocation, 0x10);
             if (bnet_Logger_GoesToReport(0, g_BSPlatform_BNet_FillContentInfo_index))
-                bnet_ReportLog_bdk_memory(0, DAT_141acd8d0, 0x10);
+                bnet_ReportLog_bdk_memory(0, str_bnetStdFunctionalAllocation, 0x10);
         }
         void** p = (void**)((void* (*)(size_t))g_bnet_ModDetails_dtor_pItem)(0x10);
         *self = p;
-        p[0] = DAT_141ad1b20;
+        p[0] = bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_bnet_UniquePtr_bne;
         p[1] = *a2;
-        p[0] = DAT_141ad1b48;
+        p[0] = bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_bnet_UniquePtr_bne_2;
         self[1] = (void*)bnet_DeleteObject_7f2c0;
         return self;
     } else {
         *self = out;
-        out[0] = DAT_141ad1b20;
+        out[0] = bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_bnet_UniquePtr_bne;
         out[1] = *a2;
         self[1] = (void*)DestroyObject_84e40;
-        out[0] = DAT_141ad1b48;
+        out[0] = bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_bnet_UniquePtr_bne_2;
         return self;
     }
 }

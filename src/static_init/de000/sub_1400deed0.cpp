@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: RegisterType_hkaDefaultAnimatedReferenceFrame  // src: GUESS (confidence: medium) (static-init thunk passes class-name string, 0x50 size, and vtable-like table to sub_140ab1660 regist)
 // sub_1400deed0: static-init thunk registering hkaDefaultAnimatedReferenceFrame via sub_140ab1660
 extern "C" long long hkClass_ctor(void* a0, const char* a1, void* a2, unsigned a3,
@@ -10,7 +11,7 @@ extern "C" char DAT_141a0c078[];
 extern "C" char off_141a0a080[];
 
 extern "C" long long sub_1400deed0() {
-    return hkClass_ctor((void*)DAT_143270270, (const char*)DAT_141a0c078,
+    return hkClass_ctor((void*)DAT_143270270, (const char*)str_hkaDefaultAnimatedReferenceFrame,
                          (void*)DAT_1432702f0, 0x50u,
                          (void*)0, (void*)0, (void*)0, 0u,
                          (void*)off_141a0a080, 4u, (void*)0, (void*)0,

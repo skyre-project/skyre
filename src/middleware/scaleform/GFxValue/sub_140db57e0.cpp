@@ -4,6 +4,7 @@
 #include "types/GASValue.h"
 #include "types/GASFnCall.h"
 #include <stdint.h>
+#include "global_names.h"
 
 namespace {
 // Struct_140db57e0_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -28,7 +29,7 @@ extern "C" void sub_140db57e0(GASFnCall* fnCall) {
     char buffer[40];
     Struct_140db57e0_v11* unk08;
     if (!GASFnCall_CheckThisPtr(fnCall, 0xA)) {
-        return GASFnCall_ThisPtrError((char*)fnCall, DAT_141a2d498, 0, 0);
+        return GASFnCall_ThisPtrError((char*)fnCall, str_Boolean, 0, 0);
     }
     char* thisInterface = (char*)fnCall->ThisPtr;
     long long ctx = (long long)fnCall->Env;

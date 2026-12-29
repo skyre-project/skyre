@@ -43,7 +43,7 @@ extern "C" int sub_1400f3f20(void) {
   void* arbiterTable;
   try {
     __int64 movementHandlerArbiter = MovementHandlerArbiter_GetSingleton();
-    DAT_143350fc8 = (void*)DAT_141ac6910;
+    DAT_143350fc8 = (void*)AutoRegisterFactory_BSTDerivedCreator_MovementHandlerArbiter_MovementArbiter_BSTCreateFactoryManager_BSFixedSt;
     ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);
     if (MovementControllerAI_LoadSet_guard > tls->initThreadEpoch) {
       crt_Init_thread_header(&MovementControllerAI_LoadSet_guard);
@@ -59,7 +59,7 @@ extern "C" int sub_1400f3f20(void) {
     }
     arbiterTable = (void*)&DAT_143350fc8;
     BSTHashMap_Insert_d54e0(MovementControllerAI_LoadSet_static_data_3, movementHandlerArbiter, (void*)&arbiterTable, (void*)&v2);
-    DAT_143350fc8 = (void*)DAT_141ac6950;
+    DAT_143350fc8 = (void*)AutoRegisterMovementArbiterCreator_MovementHandlerArbiter_vftable;
     sub_141220970(0, movementHandlerArbiter);
   } catch (...) {
     throw;

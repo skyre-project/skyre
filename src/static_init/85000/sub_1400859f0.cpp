@@ -1,10 +1,11 @@
 // name: Setting_iXPLevelKillCreatureAverage_Init  // src: EXE (the SettingT<GameSettingCollection> at 1420b2490 is the setting "iXPLevelKillCreatureAverage")
 #include "types/SettingInit.h"
+#include "global_names.h"
 extern "C" char DAT_1420b2490[];
 extern "C" void dtor_14178bde0();
 extern "C" int crt_atexit(void (*)());
 
 extern "C" void sub_1400859f0() throw(...) {
-    AddSetting<GameSettings>(DAT_1420b2490);
+    AddSetting<GameSettings>(iXPLevelKillCreatureAverage_Setting);
     crt_atexit(dtor_14178bde0);
 }

@@ -179,7 +179,7 @@ extern "C" void sub_140c794c0(__m128* a1, hkpCdBody* a2, hkpCdBody* a3, hkpProce
     Struct_140c794c0_tls1* tls1 = (Struct_140c794c0_tls1*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140c794c0_p1* p1 = (Struct_140c794c0_p1*)tls1->unk08;
     if ((uint64_t)p1 < tls1->unk18) {
-        p1->unk00 = str_141a199c8;
+        p1->unk00 = str_TtGsk;
         p1->unk08 = __rdtsc();
         tls1->unk08 = (uint64_t)&p1->unk10;
     }

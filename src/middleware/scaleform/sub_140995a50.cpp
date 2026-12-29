@@ -9,7 +9,7 @@ extern "C" char DAT_141985c60[];
 extern "C" void ScrapHeap_Deallocate(char* heap, u64 p);  // 140cdfc60
 
 extern "C" void** sub_140995a50(BSScrapMap* self) {
-    *(void**)self = DAT_141985ca0;
+    *(void**)self = BSScrapMap_unsigned_int_unsigned_int_vftable;
     unsigned i = 0;
     for (i = 0; i < self->bucketCount; ++i) {
         u64* node = ((u64**)(self->buckets))[i];

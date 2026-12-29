@@ -8,6 +8,6 @@ extern "C" char str_141a0d3f8[];
 extern "C" long long hkClass_ctor(void* a, const char* b, void* c, unsigned d, void* e, unsigned f, void* g, unsigned h, void* i, unsigned j, void* k, void* l, unsigned m, unsigned n);  // 140ab1660
 
 extern "C" long long sub_1400dfa60(void) {
-    return hkClass_ctor((void*)DAT_143270700, (const char*)str_141a0d3f8, (void*)hkReferencedObjectClass, 0x48,
+    return hkClass_ctor((void*)DAT_143270700, (const char*)str_hkaRagdollInstance, (void*)hkReferencedObjectClass, 0x48,
                          (void*)0, 0, (void*)0, 0, (void*)DAT_141a0c2b0, 4, (void*)0, (void*)0, 0, 0);
 }

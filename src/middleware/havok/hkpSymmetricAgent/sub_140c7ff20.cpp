@@ -44,7 +44,7 @@ extern "C" void* sub_140c7ff20(long long a1, long long bodyA, long long bodyB, S
     swappedInput[7] = *(__m128*)s->unk70;
 
     Blk a;
-    a.vt = (void**)DAT_141a19af8;
+    a.vt = (void**)hkpSymmetricAgentFlipCastCollector_vftable;
     a.f = 0x7F7FFFEE;
     a.x = *(__m128*)s->unk60;
     a.y = collector;
@@ -53,7 +53,7 @@ extern "C" void* sub_140c7ff20(long long a1, long long bodyA, long long bodyB, S
         return hkpBvTreeStreamAgent_linearCast(a1, bodyB, bodyA, swappedInput, &a, 0);
     }
     Blk b;
-    b.vt = (void**)DAT_141a19af8;
+    b.vt = (void**)hkpSymmetricAgentFlipCastCollector_vftable;
     b.f = 0x7F7FFFEE;
     b.x = a.x;
     b.y = startCollector;

@@ -9,7 +9,7 @@ extern "C" void IFormFactory_UnregisterFormFactory(unsigned char idx) throw(...)
 #include "static_form_factory.h"
 
 extern "C" void sub_14178fc70() {
-    StaticFormFactory<0x71>* factory = (StaticFormFactory<0x71>*)&DAT_1420b3b70;
+    StaticFormFactory<0x71>* factory = (StaticFormFactory<0x71>*)&g_ConcreteFormFactory_BGSStoryManagerQuestNode_113;
     factory->vtbl = ConcreteFormFactory_BGSStoryManagerQuestNode_113_vftable;
     factory->~StaticFormFactory();
 }

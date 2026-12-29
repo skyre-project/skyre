@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: bnet::HttpResponse::GetErrorMessage  // src: FO4_PDB (bnet::HttpResponse::GetErrorMessage, obj ?, string sim 0.87)
 // sub_1413e07b0 -- fetch a {ptr,count} pair into *out: if self->[0x20] (cached count) is set, out = {self+0x28, cached};
 // otherwise zero a local pair, resolve two named settings via sub_1413e71d0(self+0x1dd8, name, &tmp)
@@ -36,9 +37,9 @@ extern "C" long long* sub_1413e07b0(Struct_1413e07b0_self* self, long long* out)
     tmp[0] = 0;
     tmp[1] = 0;
     bnet_JsonDocument_Parse(&self->unk648);
-    if (bnet_JsonNode_ReadStringView(&self->unk1DD8, str_141b0cb80, (void*)tmp) != 0) {
+    if (bnet_JsonNode_ReadStringView(&self->unk1DD8, str_platformMessage, (void*)tmp) != 0) {
         bnet_JsonDocument_Parse(&self->unk648);
-        if (bnet_JsonNode_ReadStringView(&self->unk1DD8, str_141ad2750, (void*)tmp) != 0) {
+        if (bnet_JsonNode_ReadStringView(&self->unk1DD8, str_message, (void*)tmp) != 0) {
             if (self->unk08 > 2) {
                 long long a = self->unk1E28;
                 long long b = self->unk1E30;

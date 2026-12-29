@@ -152,7 +152,7 @@ __forceinline __m128 splat_add(char* p, __m128 vec) {
 }
 
 extern "C" char* sub_140c2e7b0(void*** self /* src: GUESS (medium) */, char* out /* src: GUESS (medium) */, Struct_140c2e7b0_a3* manifold, void* unusedArg /* src: GUESS (low) */, void* a5) {
-    trace(DAT_141a11b98);
+    trace(str_TtBoxBox3);
 
     Struct_140c2e7b0_A* A = (Struct_140c2e7b0_A*)self;
     Struct_140c2e7b0_v11* unk00 = A->unk00;

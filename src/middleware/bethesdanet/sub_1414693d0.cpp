@@ -16,7 +16,7 @@ extern "C" void GetScheme_dc180(void* a1, const void* a2);  // 1413dc180
 extern "C" unsigned long long DAT_1420d6380;
 extern "C" unsigned long long DAT_143356368;
 extern "C" void (*DAT_143356370)(void*);
-extern "C" char str_1418024a0[];
+extern "C" char DAT_1418024a0[];
 
 namespace {
 
@@ -159,8 +159,8 @@ extern "C" void* sub_1414693d0(
         unsigned long long sp2Len = bnet_StringLength(" ");
         FixedString_Append_e00b0(reinterpret_cast<unsigned long long*>(&reqBuilder), " ", sp2Len);
         FixedString_Append_e00b0(reinterpret_cast<unsigned long long*>(&reqBuilder), "HTTP/1.1", 8);
-        unsigned long long crlfLen = bnet_StringLength(str_1418024a0);
-        FixedString_Append_e00b0(reinterpret_cast<unsigned long long*>(&reqBuilder), str_1418024a0, crlfLen);
+        unsigned long long crlfLen = bnet_StringLength(Table_bnet_WebSocket_BuildHandshakeRequest);
+        FixedString_Append_e00b0(reinterpret_cast<unsigned long long*>(&reqBuilder), Table_bnet_WebSocket_BuildHandshakeRequest, crlfLen);
 
         const char* wsKeyPtr = wsKey.sso;
         if (wsKey.begin != wsKey.data) {
@@ -209,12 +209,12 @@ extern "C" void* sub_1414693d0(
         unsigned long long sepLen = bnet_StringLength(": ");
         FixedString_Append_e00b0(reinterpret_cast<unsigned long long*>(&finalReq), ": ", sepLen);
         FixedString_Append_e00b0(reinterpret_cast<unsigned long long*>(&finalReq), vPtr, vLen);
-        unsigned long long crlfLen = bnet_StringLength(str_1418024a0);
-        FixedString_Append_e00b0(reinterpret_cast<unsigned long long*>(&finalReq), str_1418024a0, crlfLen);
+        unsigned long long crlfLen = bnet_StringLength(Table_bnet_WebSocket_BuildHandshakeRequest);
+        FixedString_Append_e00b0(reinterpret_cast<unsigned long long*>(&finalReq), Table_bnet_WebSocket_BuildHandshakeRequest, crlfLen);
     }
 
-    unsigned long long endCrlfLen = bnet_StringLength(str_1418024a0);
-    FixedString_Append_e00b0(reinterpret_cast<unsigned long long*>(&finalReq), str_1418024a0, endCrlfLen);
+    unsigned long long endCrlfLen = bnet_StringLength(Table_bnet_WebSocket_BuildHandshakeRequest);
+    FixedString_Append_e00b0(reinterpret_cast<unsigned long long*>(&finalReq), Table_bnet_WebSocket_BuildHandshakeRequest, endCrlfLen);
 
     a1[0] = 0;
     a1[1] = 0;

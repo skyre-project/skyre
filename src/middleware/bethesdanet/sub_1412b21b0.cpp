@@ -39,7 +39,7 @@ extern "C" UploadRequest* sub_1412b21b0(UploadRequest* self, UploadRequest* othe
     self->unk30 = other->unk30;
     BSFixedString_ctor_b1090(&self->unk38, &other->unk38);
     self->unk40 = other->unk40;
-    self->vtbl = DAT_141ad47d8;
+    self->vtbl = BSPlatform_BSAsyncRequest_std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_vftable;
     self->onResult.impl = nullptr;
     std_function_Reset_move_b4000(&self->onResult, &other->onResult);
     self->vtbl = BSPlatform_BSUploadRequest_vftable;

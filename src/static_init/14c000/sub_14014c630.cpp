@@ -10,7 +10,7 @@ extern "C" char DAT_1417df350[];
 
 extern "C" void** sub_14014c630(ConcreteFormFactory* self) {
     try {
-        *((void**)self) = DAT_1417e1080;
+        *((void**)self) = ConcreteFormFactory_EffectSetting_18_vftable;
         IFormFactory_UnregisterFormFactory(0x12);
         *((void**)self) = IFormFactory_vftable;
     } catch (...) {

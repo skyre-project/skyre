@@ -15,7 +15,7 @@ struct Obj_sub_141150f40 {
 };
 }
 extern "C" void* sub_141150f40(Obj_sub_141150f40* self, char flags) {
-    self->__vftable = DAT_141a98ee8;
+    self->__vftable = hkgpJobQueue_IJob_vftable;
     if ((flags & 1) != 0) {
         if ((flags & 4) == 0) {
             hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);

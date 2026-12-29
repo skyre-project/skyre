@@ -21,7 +21,7 @@ struct SysTime {
 };
 }
 extern "C" __declspec(dllimport) int __cdecl _strnicmp(const char*, const char*, unsigned long long);
-extern "C" char DAT_141b51d00[];
+extern "C" char str_141b51d00[];
 
 // sub_140623470  name: BGSSaveLoadManager::GetVersionInfo  // src: LE_MAP (?GetVersionInfo@BGSSaveLoadManager@@QAEXPADI@Z, matched by unique string "%s - %s, EXE Version: %s, Save Version %i.%i")
 // Formats user name, local time, EXE version and save version into outBuf (size outSize).
@@ -51,5 +51,5 @@ int BGSSaveLoadManager::GetVersionInfo(char* outBuf /* src: GUESS (medium) */, u
 // static
 bool BGSSaveLoadManager::IsSaveFileNameGenerated(const char* str /* src: GUESS (medium) */) {
     SKD_FN(14159ab60);
-    return str && _strnicmp(str, DAT_141b51d00, 4) == 0;
+    return str && _strnicmp(str, str_Save, 4) == 0;
 }

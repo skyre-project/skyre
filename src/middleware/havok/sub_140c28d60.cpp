@@ -5,6 +5,7 @@
 // +0x28 = src+0x40 or +0x60 (byte +0x19 == 1 ?), +0x38 = src+0x50. Returns this.
 #include "types/hkpStorageMeshShape.h"
 #include "types/hkpMeshShape.h"
+#include "global_names.h"
 
 namespace {
 // Struct_140c28d60_self: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -52,8 +53,8 @@ extern "C" hkpMeshShape* hkpMeshShape_ctor_567d0(hkpMeshShape* self, int f);  //
 
 extern "C" char* sub_140c28d60(hkpStorageMeshShape* self, int f) {
     hkpMeshShape_ctor_567d0(self, f);
-    *(char**)self = DAT_141a10378;
-    ((Struct_140c28d60_self*)self)->unk20 = DAT_141a103f0;
+    *(char**)self = hkpStorageMeshShape_vftable;
+    ((Struct_140c28d60_self*)self)->unk20 = hkpStorageMeshShape_vftable_20;
     if (f) {
         long long r = 0, s = 0;
         for (int i = 0; i < self->subparts.size; ++i, s += 8, r += 0x50) {

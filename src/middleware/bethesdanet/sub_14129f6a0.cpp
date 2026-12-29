@@ -232,7 +232,7 @@ extern "C" Opaque_14129f6a0_handle* sub_14129f6a0(Struct_14129f6a0_service* self
             asyncRequest->unk80 = nullptr;
         }
         BSPlatform_BSAsyncRequestMap_Add(handle, (unsigned long long)asyncRequest);
-        BSPlatform_BSAsyncRequestMap_SetRequestName((void*)handle, DAT_141ad62b8);
+        BSPlatform_BSAsyncRequestMap_SetRequestName((void*)handle, str_bnetWalletPurchasePreview);
     }
     sub_141274f40(result, handle);
     std_shared_ptr_dtor_84e80(operation.unk10);

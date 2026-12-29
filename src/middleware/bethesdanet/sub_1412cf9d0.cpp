@@ -51,7 +51,7 @@ struct TmpGuard {
 
 extern "C" __int64* sub_1412cf9d0(__int64* a1, Struct_1412cf9d0_a2* object /* src: GUESS (low) */) {
     Struct_1412cf9d0_v4* newCallback = (Struct_1412cf9d0_v4*)g_bnet_ModDetails_dtor_pItem(0xCE0);
-    newCallback->unk00 = DAT_141ae1758;
+    newCallback->unk00 = bnet_detail_CallbackImpl_1_bnet_impl_FixedString_2048_1_1_bnet_impl_StdAllocator_char_bnet_HttpResponseInfo_vf;
     newCallback->unk08 = 0;
     newCallback->unk10 = 0;
     __int64* unk08 = (__int64*)&object->unk08;
@@ -81,7 +81,7 @@ extern "C" __int64* sub_1412cf9d0(__int64* a1, Struct_1412cf9d0_a2* object /* sr
     }
     bnet_CallbackParams_CallbackParams_MoveText(&newCallback->unk78, &object->unk78);
     newCallback->unkCD8 = object->unkCD8;
-    newCallback->unk00 = DAT_141ae1778;
+    newCallback->unk00 = bnet_Callback_bnet_impl_FixedString_2048_1_1_bnet_impl_StdAllocator_char_bnet_HttpResponseInfo_vftable;
     *a1 = (__int64)newCallback;
     a1[1] = (__int64)(void*)bnet_DeleteObject_d0580;
     return a1;

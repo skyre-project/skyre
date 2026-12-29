@@ -461,7 +461,7 @@ extern "C" uint64_t* sub_1410d70c0(Struct_1410d70c0_a1* self, hkpWorld* world, S
     sinfo.fc = f_be00;
     sp.f20 = invA4 * DAT_141a96408;
     sinfo.f50 = DAT_141a9640c;
-    sinfo.v40 = DAT_141a96440;
+    sinfo.v40 = str_333333333333;
     sp.fc = ts.deltaTime;
     __m128 v94_vec = _mm_set_ss(sinfo.f128);
     sinfo.f110 = invA4;
@@ -481,8 +481,8 @@ extern "C" uint64_t* sub_1410d70c0(Struct_1410d70c0_a1* self, hkpWorld* world, S
     Struct_1410d70c0_tls1* tls1 = (Struct_1410d70c0_tls1*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_1410d70c0_p1* p1 = (Struct_1410d70c0_p1*)tls1->unk08;
     if ((uint64_t)p1 < tls1->unk18) {
-        p1->unk00 = str_141a963d4;
-        p1->unk10 = str_141a963e0;
+        p1->unk00 = str_LtTOI;
+        p1->unk10 = str_StSolveToi;
         p1->unk08 = __rdtsc();
         tls1->unk08 = (uint64_t)&p1->unk18;
     }
@@ -574,7 +574,7 @@ extern "C" uint64_t* sub_1410d70c0(Struct_1410d70c0_a1* self, hkpWorld* world, S
     Struct_1410d70c0_tls2* tls2 = (Struct_1410d70c0_tls2*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_1410d70c0_p2* p2 = (Struct_1410d70c0_p2*)tls2->unk08;
     if ((uint64_t)p2 < tls2->unk18) {
-        p2->unk00 = str_141a963f0;
+        p2->unk00 = str_StPendingOperations;
         p2->unk08 = __rdtsc();
         tls2->unk08 = (uint64_t)&p2->unk10;
     }
@@ -582,7 +582,7 @@ extern "C" uint64_t* sub_1410d70c0(Struct_1410d70c0_a1* self, hkpWorld* world, S
     Struct_1410d70c0_tls3* tls3 = (Struct_1410d70c0_tls3*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_1410d70c0_p3* p3 = (Struct_1410d70c0_p3*)tls3->unk08;
     if ((uint64_t)p3 < tls3->unk18) {
-        p3->unk00 = str_141a960f0;
+        p3->unk00 = str_StCollide;
         p3->unk08 = __rdtsc();
         tls3->unk08 = (uint64_t)&p3->unk10;
     }

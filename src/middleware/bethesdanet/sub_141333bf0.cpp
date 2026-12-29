@@ -82,6 +82,6 @@ extern "C" void* sub_141333bf0(void** a1) {
     result->unk4C8 = 0;
     *(void**)&result->unk78 = a1[0xF];
     *(void**)&result->unk4C0 = a1[0x98];
-    result->unk00 = DAT_141aef698;
+    result->unk00 = bnet_Callback_bnet_UniquePtr_bnet_Mods_ListBundlesResponse_bnet_HttpResponseInfo_vftable;
     return result;
 }

@@ -1,6 +1,7 @@
 // name: png_crc_finish  // src: LIBPNG (the callees / constants / strings it shares with a function of a neighbour's object 0.500, 1 matched callees agree; declared png_crc_finish)
 // sub_1411a7c10: chunked buffer drain with CRC check at the end.
 #include "types/Struct_1411a10e0.h"
+#include "global_names.h"
 extern "C" void png_read_data_a18c0(char*, unsigned long long, unsigned long long);  // 1411a18c0
 extern "C" void png_calculate_crc(char*, unsigned long long, unsigned long long);  // 141196a30
 extern "C" void png_warning_a10e0(Struct_1411a10e0*, const char*);
@@ -26,9 +27,9 @@ extern "C" int sub_1411a7c10(Struct_1411a10e0* self, unsigned int n) {
         unsigned int f = self->unk150;
         bool use1080 = b ? ((f & 0x200) != 0) : ((f & 0x400) == 0);
         if (use1080)
-            png_chunk_warning((char*)self, str_141ab98f8);
+            png_chunk_warning((char*)self, str_CRCError);
         else
-            png_warning_a10e0(self, str_141ab98f8);
+            png_warning_a10e0(self, str_CRCError);
         return 1;
     }
     return 0;

@@ -137,7 +137,7 @@ char* hkbManualSelectorGenerator::ctor(hkbManualSelectorGenerator* gen /* name s
     SKD_FN(140b032c0);
     long long index = 0;
     hkbNode_ctor((void**)this, (char*)gen);
-    *(char**)this = DAT_1419de528;
+    *(char**)this = hkbManualSelectorGenerator_vftable;
     this->generators.data = 0;
     this->generators.size = 0;
     this->generators.capacityAndFlags = 0x80000000u;
@@ -194,7 +194,7 @@ void* hkbManualSelectorGenerator::Update_03500(void* a2) {
     Struct_140b03500_Value* Value = (Struct_140b03500_Value*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140b03500_v6* unk08 = (Struct_140b03500_v6*)Value->unk08;
     if ((unsigned long long)unk08 < Value->unk18) {
-        unk08->unk00 = DAT_1419e42b8;
+        unk08->unk00 = str_TtMSGRequestUpdateActiveNodes;
         unsigned long long t = __rdtsc();
         unk08->unk08 = (unsigned int)t;
         Value->unk08 = (unsigned long long)&unk08->unk10;

@@ -129,7 +129,7 @@ extern "C" unsigned long long sub_1412bfa00(Struct_1412bfa00_a1* self /* src: GU
                     contextState = (Struct_1412bfa00_v10*)ctx[0];
                 }
                 Lambda l;
-                l.vt = DAT_141adeba8;
+                l.vt = std_Func_impl_no_alloc_lambda_558dbc05176e681898996975ea8f068c_void_BSPlatform_BNetResult_unsigned_int64_BSPla;
                 l.ctx = (long long)contextState;
                 l.block = block;
                 l.self = &l;

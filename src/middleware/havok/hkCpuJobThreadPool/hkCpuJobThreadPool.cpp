@@ -3,6 +3,7 @@
 #include "types/hkCpuJobThreadPool.h"
 #include <windows.h>
 #include <stdint.h>
+#include "global_names.h"
 
 namespace {
 // Struct_1410e5130_this_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -93,7 +94,7 @@ struct Container {
 char* hkCpuJobThreadPool::ctor(char* object /* src: GUESS (low) */) {
     SKD_FN(1410e4c90);
     *(unsigned int*)&this->memSizeAndFlags = 0x1ffff;
-    *(void**)this = DAT_141a96f98;
+    *(void**)this = hkCpuJobThreadPool_vftable;
     char* p = (char*)&this->workerThreads[0];
     unsigned n = 0xC;
     do {

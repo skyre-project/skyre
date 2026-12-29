@@ -1,11 +1,12 @@
 // name: Setting_fDistanceInteriorReactCombat_Init  // src: EXE (the SettingT<GameSettingCollection> at 1420a04b8 is the setting "fDistanceInteriorReactCombat")
 #include "types/SettingInit.h"
+#include "global_names.h"
 extern "C" char DAT_1420a04b8[];
 extern "C" void dtor_141752510();
 extern "C" int crt_atexit(void (*)());
 
 #pragma optimize("s", on)  // the original built this one for size
 extern "C" void sub_14002adc0() throw(...) {
-    AddSetting<GameSettings>(DAT_1420a04b8);
+    AddSetting<GameSettings>(fDistanceInteriorReactCombat_Setting);
     crt_atexit(dtor_141752510);
 }

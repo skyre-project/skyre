@@ -30,7 +30,7 @@ extern "C" long long* sub_1412aed70(long long* a1, long long* out /* src: GUESS 
     unsigned char cleanupFlags;
     long long saved;
     Struct_1412aed70_v4* newCallback = (Struct_1412aed70_v4*)g_bnet_ModDetails_dtor_pItem(0x4D0);
-    *(long long*)newCallback = (long long)DAT_141ad8048;
+    *(long long*)newCallback = (long long)bnet_detail_CallbackImpl_1_bnet_UniquePtr_bnet_Account_LinkingResult_bnet_HttpResponseInfo_vftable;
     long long* callable = (long long*)a1[1];
     if (callable) {
         typedef long long* (*Fn)(void*, void*, void*, unsigned int, unsigned int);
@@ -65,7 +65,7 @@ extern "C" long long* sub_1412aed70(long long* a1, long long* out /* src: GUESS 
     *(unsigned char*)&newCallback->unk4C8 = 0;
     ((long long*)newCallback)[0xF] = a1[0xF];
     ((long long*)newCallback)[0x98] = a1[0x98];
-    *(long long*)newCallback = (long long)DAT_141ad8068;
+    *(long long*)newCallback = (long long)bnet_Callback_bnet_UniquePtr_bnet_Account_LinkingResult_bnet_HttpResponseInfo_vftable;
     out[0] = (long long)newCallback;
     out[1] = (long long)bnet_DeleteObject_a9020;
     return out;

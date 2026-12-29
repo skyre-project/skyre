@@ -269,8 +269,8 @@ static_assert(sizeof(Struct_1404d6b80_table) == 0x18, "Struct_1404d6b80_table la
 
 // Opaque_1404d6b80_table: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1404d6b80_table;
-extern "C" void* qword_1431DF208;
-extern "C" void* qword_1431ECCB8;
+extern "C" void* DAT_1431df208;
+extern "C" void* DAT_1431eccb8;
 extern "C" char DAT_1418dcd70[];
 extern "C" char DAT_1418dcdd0[];
 extern "C" char DAT_1418dce20[];
@@ -748,7 +748,7 @@ extern "C" char BSPrecomputedNavmeshInfoPathUtils_ReversePath(void*, Struct_1403
 extern "C" char BSPrecomputedNavmeshInfoPathUtils_MergePaths_f12b0(void*, void*, Struct_14036d610*);  // 1411f12b0
 extern "C" long long BSPrecomputedNavmeshInfoPathMap_GetPrecomputedPath(long long, long long, long long);  // 1411f0b00
 extern "C" char BSPrecomputedNavmeshInfoPathUtils_MergePaths_f1580(void*, long long, void*, Struct_14036d610*);  // 1411f1580
-extern "C" long long qword_1433508F8;
+extern "C" long long DAT_1433508f8;
 namespace {
 struct Walker {
     char b[576];
@@ -2153,7 +2153,7 @@ bool BSPathing::BuildNavmeshInfoPathUsingPrecomputedPaths(PathingLockData* start
                 joinOk = BSPrecomputedNavmeshInfoPathUtils_MergePaths_f12b0(&fwdSnapshot, &revResult, outPath);
                 found = joinOk != 0;
             } else {
-                long long joinNode = BSPrecomputedNavmeshInfoPathMap_GetPrecomputedPath(qword_1433508F8, fwdEnd, revEnd);  // src: GUESS (medium)
+                long long joinNode = BSPrecomputedNavmeshInfoPathMap_GetPrecomputedPath(BSPrecomputedNavmeshInfoPathMap_pInstance, fwdEnd, revEnd);  // src: GUESS (medium)
                 found = joinNode != 0;
                 if (joinNode) {
                     joinOk = BSPrecomputedNavmeshInfoPathUtils_MergePaths_f1580(&fwdSnapshot, joinNode, &revResult, outPath);

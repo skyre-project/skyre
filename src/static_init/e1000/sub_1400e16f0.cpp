@@ -13,7 +13,7 @@ extern "C" char off_1420c79e0[];
 extern "C" long long sub_1400e16f0(void) {
     return (long long)hkClass_ctor(
         (void*)DAT_143271b40,
-        (const char*)str_141a15110,
+        (const char*)str_hkxAnimatedFloat,
         (void*)hkReferencedObjectClass,
         0x28,
         (void*)0,

@@ -55,7 +55,7 @@ extern "C" int sub_1400f19b0(void) {
         typeID = BSPathingSolution_GetClassType_icrc;
     }
     v3 = typeID;
-    DAT_1433509c8 = (void*)DAT_141abef90;
+    DAT_1433509c8 = (void*)AutoRegisterFactory_BSTDerivedCreator_BSPathingSolution_BSPathingSolution_BSTSmartPointerPathingFactoryManager;
 
     {
         ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);
@@ -76,6 +76,6 @@ extern "C" int sub_1400f19b0(void) {
 
     factory = (void**)&DAT_1433509c8;
     BSTScrapHashMap_Insert_dc470(ResolveFactoryObjectRef_static_data_2, &v3, &factory, &inserted, (unsigned long long)-2);
-    DAT_1433509c8 = (void*)DAT_141abefd0;
+    DAT_1433509c8 = (void*)AutoRegisterPathing_BSPathingSolution_BSTSmartPointerPathingFactoryManager_BSPathingSolution_64_vftable;
     return crt_atexit(sub_1417b6140);
 }

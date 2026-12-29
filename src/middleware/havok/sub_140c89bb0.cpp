@@ -3,6 +3,7 @@
 #include "types/hkpCollisionInput.h"
 #include "types/hkpCdBodyPairCollector.h"
 #include "types/hkpCdBody.h"
+#include "global_names.h"
 extern "C" void* hkpMultiRayConvexAgent_staticGetPenetrations(void* a, void* b, void* c, void* d);  // 140c88ae0
 extern "C" char DAT_141a19b18[];
 
@@ -18,6 +19,6 @@ extern "C" void* sub_140c89bb0(hkpCdBody* bodyA, hkpCdBody* bodyB, hkpCollisionI
     FlipArg s;
     s.p = collector;
     s.flag = 0;
-    s.vt = DAT_141a19b18;
+    s.vt = hkpSymmetricAgentFlipBodyCollector_vftable;
     return hkpMultiRayConvexAgent_staticGetPenetrations(bodyB, bodyA, input, &s);
 }

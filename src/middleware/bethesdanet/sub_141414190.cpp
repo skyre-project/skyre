@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: bnet::SessionResumeRequest::SessionResumeRequest  // src: FO4_PDB (bnet::SessionResumeRequest::SessionResumeRequest, obj ?, string sim 0.78)
 // sub_141414190: constructs token-login object at a1 (vtable store, path/token setup), returns a1
 
@@ -22,11 +23,11 @@ extern "C" void JsonWriter_EndObject(Q* self);  // 1413010b0
 
 extern "C" void* sub_141414190(Struct_141414190_a1* self, void* a2, void* a3) {
     try {
-        SessionTokenRequest_ctor(self, DAT_141b111d8, 0, a3, 0x10);
+        SessionTokenRequest_ctor(self, str_loginTokenLogin, 0, a3, 0x10);
         self->unk00 = DAT_141b11218;
-        sub_1413d4330((long long)self, DAT_141afaa60);
+        sub_1413d4330((long long)self, str_token);
         JsonWriter_BeginObject((char*)&self->unk21FB8);
-        JsonWriter_WriteTextMember(&self->unk21FB8, DAT_141afaa60, a2);
+        JsonWriter_WriteTextMember(&self->unk21FB8, str_token, a2);
         JsonWriter_EndObject((Q*)&self->unk21FB8);
     } catch (...) {
         throw;

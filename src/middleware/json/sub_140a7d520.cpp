@@ -76,8 +76,8 @@ struct OStringStream {
 extern "C" Value* sub_140a7d520(Value** a1, int a2) {
     if (a2 < 0) {
         OStringStream oss;
-        std_write_82b80((long long)&oss, str_1419b6500);
-        sub_1000000000000018a(str_1419b6040, str_1419b5b30, 0xCFDu);
+        std_write_82b80((long long)&oss, str_inJsonValueOperatorIntIndexIndexCannotBe);
+        sub_1000000000000018a(wstr_falseOssStrCStr, wstr_eSkyrim10Sdk10JsoncppSrcLibJsonJsoncpp, 0xCFDu);
         sub_10000000000000189();
     }
     return Json_Value_at_7d610(a1, a2);

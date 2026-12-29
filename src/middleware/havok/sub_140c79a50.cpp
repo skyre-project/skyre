@@ -39,7 +39,7 @@ extern "C" void* sub_140c79a50(Opaque_140c79a50_a1* bodyA, Opaque_140c79a50_a2* 
         hkpPredGskfAgent* predGskfAgent = (hkpPredGskfAgent*)((hkMemoryAllocator*)tls->unk58)->blockAlloc(0x90);
         predGskfAgent->memSizeAndFlags = 0x90;
         hkpGskfAgent_ctor(predGskfAgent, bodyA, bodyB, mgr);
-        *(void**)predGskfAgent = DAT_141a19958;
+        *(void**)predGskfAgent = hkpPredGskfAgent_vftable;
         return predGskfAgent;
     } else {
         Struct_140c79a50_tls* tls = (Struct_140c79a50_tls*)TlsGetValue(hkMemoryRouter_s_memoryRouter);

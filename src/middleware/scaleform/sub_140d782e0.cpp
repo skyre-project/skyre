@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140d782e0: bit-stream read of packed value into out[0..3], optional trace hook, appends to array at +0x40.
 #include "types/Struct_140d271d0.h"
+#include "global_names.h"
 
 namespace {
 // Struct_140d782e0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -51,7 +52,7 @@ extern "C" unsigned int sub_140d782e0(Struct_140d271d0* self, unsigned int* out 
     out[2] = v14;
     out[3] = self->unk4C + (unsigned int)self->unk54 - (unsigned int)self->unk50;
     if ((self->unk18 & 1) != 0)
-        GFxLogBase_LogParse_634c0((char*)self, DAT_141a2dad0, result, v14, tagPosition);
+        GFxLogBase_LogParse_634c0((char*)self, str_TagTypeTagLengthOffset, result, v14, tagPosition);
     unsigned int idx = self->unk48;
     ((unsigned int*)(((Struct_140d782e0_self*)self)->unk40))[(size_t)idx] = (unsigned int)v14 + self->unk4C + (unsigned int)self->unk54 - (unsigned int)self->unk50;
     ++self->unk48;

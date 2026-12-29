@@ -44,7 +44,7 @@ extern "C" void SendHUDMessage_ShowHUDMessage(const char* text, void* ctx, bool 
 extern "C" void operator_delete_sized(void* p, unsigned long long size) noexcept;  // 1415a743c
 extern "C" void* RTDynamicCast_a97da(void* p, long offset, void* from, void* to, int is_ref);  // 1415a97da
 
-extern "C" char str_14183e600[];
+extern "C" char DAT_14183e600[];
 extern "C" char DAT_141b58020[];
 extern "C" const char* DAT_1420abeb8;
 extern "C" char desc_1420de278[];

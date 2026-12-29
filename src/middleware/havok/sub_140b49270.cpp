@@ -71,7 +71,7 @@ extern "C" void* sub_140b49270(Struct_140b49270_a1* self /* src: GUESS (medium) 
     Struct_140b49270_Value* Value = (Struct_140b49270_Value*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140b49270_v9* unk08 = (Struct_140b49270_v9*)Value->unk08;
     if ((unsigned long long)unk08 < Value->unk18) {
-        *(const char**)&unk08->unk00 = str_1419eb3c0;
+        *(const char**)&unk08->unk00 = str_TthkpShapeCollectionGetAabb;
         unsigned long long t = __rdtsc();
         timeStampHigh = (t >> 32) << 32;
         unk08->unk08 = (unsigned int)t;

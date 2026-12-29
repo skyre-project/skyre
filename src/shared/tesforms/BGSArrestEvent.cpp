@@ -42,7 +42,7 @@ extern "C" char DAT_1418e5f94[];
 extern "C" char DAT_1418e63c0[];
 extern "C" char DAT_1418e63b0[];
 extern "C" char str_1418455a0[];
-extern "C" char str_14181cae8[];
+extern "C" char DAT_14181cae8[];
 extern "C" void* BGSStoryEventManager_func();
 extern "C" unsigned int BGSStoryEventManager_RegisterEvent(BGSStoryEventManager* p1, void* p2, void* p3, void* p4, unsigned char p5);
 extern "C" unsigned int* BGSStoryEventMember_ctor(void* self, unsigned int id, void* arg, void* b);
@@ -100,7 +100,7 @@ long long BGSArrestEvent::CreateMembers(s64 result /* src: GUESS (low) */, void*
     unsigned idx3 = BSTArrayBase_AddUninitialized(g_BGSArrestEvent_CreateMembers_BSTArrayBase, &allocFunctor, g_BGSArrestEvent_CreateMembers_int, 0x18);  // src: GUESS (low)
     allocFunctor.vt = BSTArrayBase_IAllocatorFunctor_vftable;
     if (idx3 != 0xFFFFFFFF)
-        BGSStoryEventMember_ctor((unsigned*)(BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_BGSArrestEvent_MemberArray + 0x18LL * idx3), 2, str_14181cae8, str_L1);
+        BGSStoryEventMember_ctor((unsigned*)(BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_BGSArrestEvent_MemberArray + 0x18LL * idx3), 2, str_Location, str_L1);
 
     allocFunctor.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     allocFunctor.arr = &BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_BGSArrestEvent_MemberArray;

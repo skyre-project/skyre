@@ -14,6 +14,6 @@ extern "C" hkbGetUpModifierInternalState* sub_140b10630(void) {
     hkMemoryAllocator* obj = v->heap;
     hkbGetUpModifierInternalState* result = (hkbGetUpModifierInternalState*)obj->blockAlloc(0x20);
     *(unsigned int*)&result->memSizeAndFlags = 0x1FFFF;
-    *(void**)result = DAT_1419e0930;
+    *(void**)result = hkbGetUpModifierInternalState_vftable;
     return result;
 }

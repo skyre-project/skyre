@@ -36,7 +36,7 @@ extern "C" long long sub_1405f4b70(Struct_1405f4b70_a1* self /* src: GUESS (medi
         return -1;
     }
     void* callbackStorage[9];
-    callbackStorage[0] = DAT_1418efa90;
+    callbackStorage[0] = std_Func_impl_no_alloc_void_cdecl_BSPlatform_BNetResult_unsigned_int64_BSTArray_BSPlatform_BSLegalDocument_BST;
     callbackStorage[1] = (void*)sub_1405fa500;
     callbackStorage[7] = callbackStorage;
     long long result = BSPlatform_BSBethesdaPlatform_Legal_ListLegalDocuments((char*)g_pBSPlatform_BSBethesdaPlatform, 1, (char*)callbackStorage);

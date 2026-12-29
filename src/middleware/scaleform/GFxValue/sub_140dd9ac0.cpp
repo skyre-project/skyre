@@ -3,6 +3,7 @@
 #include "types/GASActionBufferData.h"
 #include "types/Struct_140d271d0.h"
 #include <stdint.h>
+#include "global_names.h"
 
 namespace {
 // Struct_140dd9ac0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -48,8 +49,8 @@ extern "C" void sub_140dd9ac0(Struct_140dd9ac0_a1* self, Struct_140d271d0* objec
             unk00 = lowByte | highByte;
         }
         self->unk00 = unk00;
-        GFxLogBase_LogParse_634c0((char*)object, DAT_141a39540);
-        sub_140d2b8f0((char*)object, DAT_141a39560);
+        GFxLogBase_LogParse_634c0((char*)object, str_actionConditions);
+        sub_140d2b8f0((char*)object, str_actionsInButton);
         GASActionBufferData* actionBufferData = GASActionBufferData_CreateNew();
         GASActionBufferData_Read_2d260(actionBufferData, (char*)object, v4);
         unsigned long long unk10 = self->unk10;

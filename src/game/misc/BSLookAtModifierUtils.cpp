@@ -256,7 +256,7 @@ extern "C" float DAT_141b5be60;
 extern "C" float DAT_141b5be64;
 extern "C" __m128 DAT_141b5c730;
 extern "C" char str_1419ba240[];
-extern "C" char str_1419c09c0[];
+extern "C" char DAT_1419c09c0[];
 extern "C" char str_141a04fe0[];
 extern "C" char str_141a04ff8[];
 extern "C" char str_141a05010[];
@@ -621,7 +621,7 @@ void BSLookAtModifierUtils::modifyInternal(BSLookAtModifier* lookAtModifier /* s
     Struct_140bbeab0_tls0* tls5 = (Struct_140bbeab0_tls0*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140bbeab0_cur5* cur5 = (Struct_140bbeab0_cur5*)tls5->unk08;
     if ((uint64_t)cur5 < tls5->unk18) {
-        *(char**)cur5 = str_1419c09c0;
+        *(char**)cur5 = str_Et;
         cur5->unk08 = __rdtsc();
         tls5->unk08 = (uint64_t)cur5 + 0x10;
     }

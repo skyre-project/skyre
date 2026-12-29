@@ -28,8 +28,8 @@ extern "C" void* DAT_141af4878[];
 extern "C" void* DAT_141af4900[];
 extern "C" char DAT_141af4650[];
 extern "C" char DAT_141af4664[];
-extern "C" char DAT_141af2028[];
-extern "C" char DAT_141b0d650[];
+extern "C" char str_141af2028[];
+extern "C" char str_141b0d650[];
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
@@ -67,10 +67,10 @@ extern "C" char* sub_1413569e0(Struct_14134dc00* self, unsigned long long legacy
     Struct_1413569e0_v6* url;
     {
         V11Guard g{urlStorage};
-        url = (Struct_1413569e0_v6*)bnet_Url_ctor((char*)urlStorage, DAT_141af4650);
+        url = (Struct_1413569e0_v6*)bnet_Url_ctor((char*)urlStorage, str_ugcmodsV1Content);
         Struct_1413569e0_r* r = (Struct_1413569e0_r*)FixedString_ctor_55310(numberStorage, "%llu", legacyId);
         bnet_Url_AppendPath((char*)urlStorage, (char*)&r->unk10);
-        bnet_Url_AppendPath((char*)urlStorage, DAT_141af4664);
+        bnet_Url_AppendPath((char*)urlStorage, str_lookup);
         void* unk00 = url->unk00;
         if (url->unk10 == url->unk00)
             unk00 = &url->unk20;
@@ -83,8 +83,8 @@ extern "C" char* sub_1413569e0(Struct_14134dc00* self, unsigned long long legacy
         a3[1] = 0;
         self->unk23038 = 0;
         bnet_Request_AddAgentHeader_56d20(self);
-        v9[0] = DAT_141b0d650;
-        bnet_Request_AddHeader_49740((char*)self, DAT_141af2028, v9);
+        v9[0] = wstr_ApplicationJson;
+        bnet_Request_AddHeader_49740((char*)self, wstr_Accept, v9);
     }
     self->unk00 = DAT_141af4900;
     bnet_Request_AddStandardHeaders(self);

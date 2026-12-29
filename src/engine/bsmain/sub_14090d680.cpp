@@ -69,7 +69,7 @@ extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int s
 extern "C" bool IsWhitespace(unsigned char c);  // 140ce7660
 extern "C" bool UI_GetMenuOpen_69530(char* self, void* p2);  // 141169530
 
-extern "C" char str_141b58020[];
+extern "C" char DAT_141b58020[];
 extern "C" const char* DAT_1420ba878[];
 extern "C" const char* DAT_1420ba928;
 extern "C" char* DAT_14219e5c0;
@@ -170,11 +170,11 @@ extern "C" bool sub_14090d680(const char* Source /* src: FO4_PDB */, char* Str, 
                         Struct_14090d680_entry* entry = (Struct_14090d680_entry*)(ConsoleMacroArray + 0x30ULL * idx);  // src: GUESS (medium) macro table entry, stride 0x30
                         uint8_t flag = entry->unk29;  // src: GUESS (low) flag byte
                         const char* cmd = entry->unk10;
-                        if (!cmd) cmd = str_141b58020;
+                        if (!cmd) cmd = str_Empty_19;
                         const char* name = *(const char**)entry;
-                        if (!name) name = str_141b58020;
-                        const char* suf = flag ? " *" : str_141b58020;  // src: GUESS (low)
-                        const char* pre = flag ? "* " : str_141b58020;  // src: GUESS (low)
+                        if (!name) name = str_Empty_19;
+                        const char* suf = flag ? " *" : str_Empty_19;  // src: GUESS (low)
+                        const char* pre = flag ? "* " : str_Empty_19;  // src: GUESS (low)
                         ConsoleLog_PrintLine(g_pConsoleLog, "%s%s = %s%s", pre, name, cmd, suf);
                         ++idx;
                     } while (idx < g_anonymous_namespace_BSTArrayBase);
@@ -185,7 +185,7 @@ extern "C" bool sub_14090d680(const char* Source /* src: FO4_PDB */, char* Str, 
 
         unsigned int found = 0xFFFFFFFFu;  // src: GUESS (medium) index of existing entry, -1 if none
         unsigned int count = g_anonymous_namespace_BSTArrayBase;
-        const char* prevCmd = str_141b58020;  // src: GUESS (medium) previous command for replace message
+        const char* prevCmd = str_Empty_19;  // src: GUESS (medium) previous command for replace message
         if (count) {
             unsigned int idx = 0;
             size_t off = 0;  // src: GUESS (medium) byte offset into macro table
@@ -193,7 +193,7 @@ extern "C" bool sub_14090d680(const char* Source /* src: FO4_PDB */, char* Str, 
                 if (found != 0xFFFFFFFFu)
                     break;
                 const char* cur = *(const char**)(ConsoleMacroArray + off);  // src: GUESS (medium)
-                if (!cur) cur = str_141b58020;
+                if (!cur) cur = str_Empty_19;
                 if (!_stricmp(cur, Destination))
                     found = idx;
                 ++idx;
@@ -282,11 +282,11 @@ extern "C" bool sub_14090d680(const char* Source /* src: FO4_PDB */, char* Str, 
                         Struct_14090d680_entry* entry = (Struct_14090d680_entry*)(ConsoleHotkeyArray + 0x30ULL * idx);  // src: GUESS (medium) hotkey table entry, stride 0x30
                         uint8_t flag = entry->unk2C;  // src: GUESS (low) flag byte
                         const char* cmd = entry->unk10;
-                        if (!cmd) cmd = str_141b58020;
+                        if (!cmd) cmd = str_Empty_19;
                         const char* name = *(const char**)entry;
-                        if (!name) name = str_141b58020;
-                        const char* suf = flag ? " *" : str_141b58020;  // src: GUESS (low)
-                        const char* pre = flag ? "* " : str_141b58020;  // src: GUESS (low)
+                        if (!name) name = str_Empty_19;
+                        const char* suf = flag ? " *" : str_Empty_19;  // src: GUESS (low)
+                        const char* pre = flag ? "* " : str_Empty_19;  // src: GUESS (low)
                         ConsoleLog_PrintLine(g_pConsoleLog, "%s%s = %s%s", pre, name, cmd, suf);
                         ++idx;
                     } while (idx < g_ProcessCommand_0d680_BSTArrayBase);
@@ -301,7 +301,7 @@ extern "C" bool sub_14090d680(const char* Source /* src: FO4_PDB */, char* Str, 
             if (tmp.f24 == -1) {
                 ConsoleLog_PrintLine(g_pConsoleLog, "'%s' is not a valid hotkey", Destination);
             } else {
-                const char* defStr = str_141b58020;  // src: GUESS (medium) empty-string default
+                const char* defStr = str_Empty_19;  // src: GUESS (medium) empty-string default
                 const char* prevCmd = defStr;  // src: GUESS (medium) previous command for replace message
                 if (found != 0xFFFFFFFFu) {
                     const char* old = *(const char**)(ConsoleHotkeyArray + 0x30ULL * (int)found + 0x10);  // src: GUESS (medium)

@@ -122,7 +122,7 @@ extern "C" void* sub_140c7a700(hkpBvAgent* self, hkpCdBody* bodyA, hkpCdBody* bo
     ctx.hit = shape->unk20;
     ctx.m8 = 0xFFFFFFFFu;
     Coll c;
-    c.vt = (void**)DAT_141a19bd0;
+    c.vt = (void**)hkpSimpleClosestContactCollector_vftable;
     c.f3c = 0x7F7FFFEE;  // retail +0xb8 mov dword [rsp+0x8c] = the contact point's distance (collector +0x3C)
     c.f8 = 0x7F7FFFEE;
     c.b = 0;

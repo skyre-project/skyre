@@ -4,6 +4,7 @@
 #include "types/hkpCdBody.h"
 #include "types/hkpSymmetricAgentFlipBodyCollector.h"
 #include <windows.h>
+#include "global_names.h"
 
 namespace {
 struct Rec {
@@ -20,6 +21,6 @@ extern "C" void* sub_140c82f80(hkpCdBody* bodyA, hkpCdBody* bodyB, hkpCollisionI
     Rec o;
     o.a4 = collector;
     o.flag = 0;
-    o.vt = DAT_141a19b18;
+    o.vt = hkpSymmetricAgentFlipBodyCollector_vftable;
     return hkpSphereCapsuleAgent_staticGetPenetrations(bodyB, bodyA, (long long)input, &o);
 }

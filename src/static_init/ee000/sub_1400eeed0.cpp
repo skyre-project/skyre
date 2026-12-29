@@ -9,6 +9,6 @@ extern "C" char DAT_141a94228[];
 extern "C" char DAT_1420d2a58[];
 
 extern "C" long long sub_1400eeed0() {
-    return hkClass_ctor(DAT_143339040, DAT_141a95b00, hkReferencedObjectClass, 0x18, 0, 0,
+    return hkClass_ctor(DAT_143339040, str_hkbSimulationControlCommand, hkReferencedObjectClass, 0x18, 0, 0,
                          DAT_141a94228, 1, DAT_1420d2a58, 1, 0, 0, 0, 0);
 }

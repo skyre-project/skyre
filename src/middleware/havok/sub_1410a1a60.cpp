@@ -35,7 +35,7 @@ struct TagScope {
 extern "C" Struct_140bcb290* sub_1410a1a60(Struct_140bcb290* collection) {
     bhkMultithreadedSystem_pInstance = collection;
     void** unk08 = (void**)((Struct_1410a1a60_a1*)collection)->unk08;
-    collection->unk18 = DAT_141a8afd0;
+    collection->unk18 = str_iNumThreadsHAVOK;
     collection->unk10 = 1;
     *unk08 = SettingT_INISettingCollection_vftable;
     {

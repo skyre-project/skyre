@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: BGSPackageDataLocation_StaticInit  // src: GUESS (confidence: low) (compiler static initializer filling package-data definition slots with type-check singleton and stri)
 // sub_140084a10: compiler-generated static-initializer (package-data definition table), VA 0x140084a10, 195 bytes.
 // Fills definition-table slots; the type-check singletons are thread-safe function-local statics of
@@ -35,9 +36,9 @@ extern "C" void sub_140084a10()
 {
     DAT_1420b1d08 = GetTypeCheck<IPackageDataAIWorldLocationHandle, BGSPackageDataLocation>();
     DAT_1420b1d10 = true;
-    DAT_1420b1d18 = (void*)str_1418ca7a8;
+    DAT_1420b1d18 = (void*)str_RideHorseIfPossible;
     DAT_1420b1d20 = sub_14045ee70();
-    DAT_1420b1d30 = (void*)str_1418ca7c0;
+    DAT_1420b1d30 = (void*)str_PreferPreferredPath;
     DAT_1420b1d28 = false;
     DAT_1420b1d38 = sub_14045ee70();
     DAT_1420b1d40 = false;

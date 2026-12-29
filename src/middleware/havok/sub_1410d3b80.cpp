@@ -95,7 +95,7 @@ extern "C" void sub_1410d3b80(hkpHeightFieldAgent* a1, hkpCdBody* a2, hkpCdBody*
     Struct_1410d3b80_tlsTimer* tlsTimer = (Struct_1410d3b80_tlsTimer*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_1410d3b80_curTimer* curTimer = (Struct_1410d3b80_curTimer*)tlsTimer->unk08;
     if ((uint64_t)curTimer < tlsTimer->unk18) {
-        curTimer->unk00 = str_141a960c0;
+        curTimer->unk00 = str_TtHeightField;
         curTimer->unk08 = __rdtsc();
         tlsTimer->unk08 = (uint64_t)&curTimer->unk10;
     }

@@ -14,7 +14,7 @@ extern "C" void hkbNode_dtor_d1a70(Obj* self);  // 140ad1a70
 
 extern "C" void sub_140ae79f0(Obj* self) {
     hkbClipGenerator* a = (hkbClipGenerator*)self;
-    *(void**)a = DAT_1419e3418;
+    *(void**)a = hkbClipGenerator_vftable;
     void* v5 = a->mirroredAnimation;
     if (v5)
         hkReferencedObject_RemoveReference((RefObj*)v5);

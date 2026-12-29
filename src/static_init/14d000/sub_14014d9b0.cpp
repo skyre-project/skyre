@@ -13,7 +13,7 @@ extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...)
 
 extern "C" void* sub_14014d9b0(ConcreteFormFactory* concreteFormFactory, unsigned int flags) {
     Opaque_14014d9b0_self* self = (Opaque_14014d9b0_self*)((void*)concreteFormFactory);
-    *(void**)self = (Opaque_14014d9b0_self*)((void*)DAT_1417e1880);
+    *(void**)self = (Opaque_14014d9b0_self*)((void*)ConcreteFormFactory_EnchantmentItem_21_vftable);
     ConcreteFactoryUnregister<0x15>();
     *(void**)self = (Opaque_14014d9b0_self*)((void*)IFormFactory_vftable);
     if (flags & 1)

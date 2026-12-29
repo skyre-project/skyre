@@ -8,6 +8,6 @@ extern "C" char off_141a13d50[];
 extern "C" char str_141a150b0[];
 
 extern "C" long long sub_1400e1620(void) {
-    return hkClass_ctor(DAT_143271ac0, (const char*)str_141a150b0, hkReferencedObjectClass, 0x28,
+    return hkClass_ctor(DAT_143271ac0, (const char*)str_hkAlignSceneToNodeOptions, hkReferencedObjectClass, 0x28,
                          0, 0, 0, 0, off_141a13d50, 9, 0, 0, 0, 2);
 }

@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: BSPlatform::BSBethesdaPlatform::HandleAppConstrained  // src: EXE ('BSPlatform: BSBethesdaPlatform::HandleAppConstrained() called')
 // BSPlatform::BSBethesdaPlatform::HandleAppConstrained(bool) - sub_141257fd0
 
@@ -37,16 +38,16 @@ extern "C" unsigned long long sub_141257fd0(Struct_141257fd0_a1* a1, unsigned ch
     static_assert(sizeof(slf_buf_t1) <= 0x8, "splitlocal_fix: v10 overruns its retail slot");
     unsigned long long result;
     FnImpl* p;
-    BSPlatform_LogStub(DAT_141acd618);
+    BSPlatform_LogStub(str_BSPlatformBSBethesdaPlatform);
     sub_141291b80((char*)&a1->unk58, a2);
     if (((char*)a1)[9]) {
         result = sub_141290db0(a2);
         if (!a2) {
-            f.vt = DAT_141acd8a0;
+            f.vt = std_Func_impl_no_alloc_lambda_c50f3fc9fa3024e7b3f4780f5bd55f23_void_BSPlatform_BNetResult_unsigned_int64_vftab;
             p = &f;
             if (((char*)a1)[9] != 0 && a1->unk38) {
                 v10 = 0;
-                v10 = ((unsigned long long (*)(void*, void*))(*(void**)DAT_141acd8a0))(&f, buf);
+                v10 = ((unsigned long long (*)(void*, void*))(*(void**)std_Func_impl_no_alloc_lambda_c50f3fc9fa3024e7b3f4780f5bd55f23_void_BSPlatform_BNetResult_unsigned_int64_vftab))(&f, buf);
                 result = BSPlatform_Mods_UpdateFirstPartyEntitlements((char*)a1->unk38, buf);
             }
             if (p) {

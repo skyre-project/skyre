@@ -115,7 +115,7 @@ extern "C" char vtbl_1417e1408[];
 extern "C" char vtbl_1417e16e8[];
 extern "C" char vtbl_14199b750[];
 extern "C" char DAT_141b58020[];
-extern "C" char str_141b584c4[];
+extern "C" char DAT_141b584c4[];
 extern "C" const char* DAT_1420abc78;
 extern "C" PlayerCharacter* DAT_143230778;
 extern "C" BSStr DAT_143259c98;
@@ -200,7 +200,7 @@ extern "C" char sub_140a19850(VObj* scriptObject /* src: GUESS (low) */, unsigne
                     if (cap < 1u) {
                         Papyrus_Message_Show_static_ptr.len = 0;
                     } else {
-                        const char* spaceStr = str_141b584c4;
+                        const char* spaceStr = str_Space_4;
                         if (mem > spaceStr && mem <= spaceStr + copyLen) {
                             if (copyLen != 0) {
                                 if (cap >= (uint64_t)copyLen) {

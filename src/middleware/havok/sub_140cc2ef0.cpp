@@ -5,6 +5,7 @@
 #include "types/hkpCollidable.h"
 #include "types/hkpGskBaseAgent.h"
 #include "types/hkpShape.h"
+#include "global_names.h"
 extern "C" char DAT_141a1ee58[];  // vtable of hkpGskBaseAgent
 extern "C" void hkTransform_setMulInverseMul_a4460(__m128* result, const void* transformA, const void* transformB);  // 140aa4460: hkTransform::setMulInverseMul
 extern "C" void hkpGskCache_init(hkpGskCache* self, const hkpShape* shapeA, const hkpShape* shapeB, const __m128* aToB);  // 140c95760: init
@@ -20,7 +21,7 @@ extern "C" hkpGskBaseAgent* sub_140cc2ef0(hkpGskBaseAgent* self, const hkpCdBody
     self->memSizeAndFlags = 0xFFFF;
     self->referenceCount = 1;
     self->contactMgr = contactManager;
-    *(const void**)self = DAT_141a1ee58;
+    *(const void**)self = hkpGskBaseAgent_vftable;
 
     const hkpShape* shapeA = bodyA->shape;
     const hkpShape* shapeB = bodyB->shape;

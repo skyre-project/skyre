@@ -159,7 +159,7 @@ char* hkpConvexTranslateShape::castRayImpl_140b42370(char* a2, char* object /* s
     Struct_140b42370_tv* tv = (Struct_140b42370_tv*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140b42370_p* p = (Struct_140b42370_p*)tv->unk08;
     if ((unsigned long long)p < tv->unk18) {
-        p->unk00 = DAT_1419eb1e0;
+        p->unk00 = str_TtrcConvTransl;
         p->unk08 = __rdtsc();
         tv->unk08 = (unsigned long long)&p->unk10;
     }

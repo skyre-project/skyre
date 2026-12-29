@@ -38,7 +38,7 @@ struct Functor {
 }
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" char str_141b3ab84[];
-extern "C" char str_141b58020[];
+extern "C" char DAT_141b58020[];
 extern "C" char str_141b3a8c8[];
 
 // sub_1414fe2d0  name: BSImagespaceShaderISLightingCompositeMenu::BSImagespaceShaderISLightingCompositeMenu  // src: GUESS (confidence: high) (Constructor body on the derived type; calls base BSImagespaceShader::Ctor, sets vtables, appends sha)
@@ -150,9 +150,9 @@ void** BSImagespaceShaderISLightingCompositeMenu::GetShaderMacros_14150a7e0(void
     void* owner = (void*)this;
     (void)owner;
     macroTable[0] = str_MENU;
-    macroTable[1] = str_141b58020;
+    macroTable[1] = str_Empty_19;
     macroTable[2] = str_DIRECTIONALLIGHT;
-    macroTable[3] = str_141b58020;
+    macroTable[3] = str_Empty_19;
     macroTable[4] = 0;
     macroTable[5] = 0;
     return macroTable;

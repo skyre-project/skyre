@@ -8,5 +8,5 @@ extern "C" char DAT_141a157b0[];
 extern "C" long long hkClass_ctor(void* a, const char* b, void* c, unsigned d, void* e, int f, void* g, int h, void* i, int j, void* k, void* l, int m, int n);  // 140ab1660
 
 extern "C" long long sub_1400e2f60() {
-    return hkClass_ctor(DAT_143272670, (const char*)DAT_141a157b0, hkReferencedObjectClass, 0x28, (void*)0, 0, (void*)0, 0, DAT_141a14230, 3, (void*)0, (void*)0, 0, 1);
+    return hkClass_ctor(DAT_143272670, (const char*)str_hkxTextureFile, hkReferencedObjectClass, 0x28, (void*)0, 0, (void*)0, 0, DAT_141a14230, 3, (void*)0, (void*)0, 0, 1);
 }

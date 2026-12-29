@@ -49,7 +49,7 @@ extern "C" __declspec(dllimport) void BinkClose(void* h);
 extern "C" long long BSRefCountedObject_DecRefAndFree(void* mm, void* p);  // 14100f190
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-extern "C" char flt_143331F40[];
+extern "C" char DAT_143331f40[];
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 namespace {
@@ -90,7 +90,7 @@ void MoviePlaybackEntry::Shutdown() {
         for (unsigned idx = 0; idx < state->unk18; ++idx) {  // src: GUESS (high) loop index
             volatile int* handle = *ARRAY_ELEMENT(volatile int*, state->unk38, idx);  // src: GUESS (medium)
             if (handle)
-                BSRefCountedObject_DecRefAndFree(flt_143331F40, (void*)handle);
+                BSRefCountedObject_DecRefAndFree(BSGraphics_gRenderer, (void*)handle);
         }
         state->unk38 = 0;
         char** refArray = (char**)state->unk40;  // src: GUESS (medium) refcounted object array

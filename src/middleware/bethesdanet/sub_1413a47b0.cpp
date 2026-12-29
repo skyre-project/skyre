@@ -100,7 +100,7 @@ __forceinline Callback* MakeAnswerCallback(LegalDocumentsRequest* request) {
     bnet::ClearResponse(&callback->params.response);
     callback->params.userData = nullptr;
     callback->hasAnswer = false;
-    callback->vtbl = DAT_141ad8118;
+    callback->vtbl = bnet_Callback_bnet_UniquePtr_bnet_impl_FixedVector_bnet_Legal_Document_5_1_1_bnet_impl_StdAllocator_bnet_Legal;
     return callback;
 }
 

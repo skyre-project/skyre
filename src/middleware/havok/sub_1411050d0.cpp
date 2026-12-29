@@ -1,6 +1,7 @@
 // name: hkbServerDebugDisplay_SendCharacterControl_On  // src: GUESS (confidence: low) (builds an hkbCharacterControlCommand with command 1 for one character and sends it)
 // sub_1411050d0: builds a local command record {vftable, 0x1FFFF, a2, 1} and calls sub_141123fe0(this+0x10, &rec).
 #include <windows.h>
+#include "global_names.h"
 
 namespace {
 // Struct_1411050d0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -25,7 +26,7 @@ struct CmdRec {
 
 extern "C" void sub_1411050d0(Struct_1411050d0_a1* display /* src: GUESS (medium) */, char* a2) {
     CmdRec rec;
-    rec.vptr = DAT_141a958b0;
+    rec.vptr = hkbCharacterControlCommand_vftable;
     rec.flags = 0x1FFFF;
     rec.data = a2;
     rec.flag8 = 1;

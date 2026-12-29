@@ -14,7 +14,7 @@ extern "C" char DAT_141820b98[];
 extern "C" void** sub_140affc40(hkbEventPayloadList* a1) {
     int n = a1->payloads.size;
     int i = 0;
-    *(void***)a1 = (void**)DAT_1419dd478;
+    *(void***)a1 = (void**)hkbEventPayloadList_vftable;
     for (; i < n; ++i) {
         char* e = ((char**)a1->payloads.data)[(size_t)i];
         if (e)

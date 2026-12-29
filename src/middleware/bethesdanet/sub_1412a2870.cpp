@@ -60,7 +60,7 @@ struct Cleanup {
 }
 extern "C" void** sub_1412a2870(Struct_1412a2870_a1* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */) {
     Struct_1412a0270* newCallback = (Struct_1412a0270*)g_bnet_ModDetails_dtor_pItem(0x4d0);
-    newCallback->unk00 = DAT_141ad6270;
+    newCallback->unk00 = bnet_detail_CallbackImpl_1_bnet_UniquePtr_bnet_Wallet_PurchasePreviewResult_bnet_HttpResponseInfo_vftable;
     void* unk08 = self->unk08;
     Cb t1;
     Cb t2;
@@ -97,7 +97,7 @@ extern "C" void** sub_1412a2870(Struct_1412a2870_a1* self /* src: GUESS (medium)
     newCallback->unk4C8 = 0;
     *(void**)&newCallback->unk78 = self->unk78;
     *(void**)&newCallback->unk4C0 = self->unk4C0;
-    newCallback->unk00 = DAT_141ad6290;
+    newCallback->unk00 = bnet_Callback_bnet_UniquePtr_bnet_Wallet_PurchasePreviewResult_bnet_HttpResponseInfo_vftable;
     out[0] = newCallback;
     out[1] = (void*)bnet_DeleteObject_a05c0;
     return out;

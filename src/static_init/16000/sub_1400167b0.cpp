@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: InitStaticFactoryObject_Tag32  // src: GUESS (confidence: low) (constructs global via base ctor with tag 0x32, sets vtable, registers dtor with atexit)
 // Static-initializer thunk (vtable form): constructs a global in place via sub_1401e2de0(tag, &global), installs its vtable,
 // then queues its dtor via atexit.  try/catch(...){throw;} reproduces the retail -2 EH frame + NOP.
@@ -9,7 +10,7 @@ extern "C" const char DAT_14180e558[];
 extern "C" void* DAT_14207a8a8;
 
 extern "C" void sub_1400167b0() {
-  try { IFormFactory_RegisterFormFactory(0x32, &DAT_14207a8a8); } catch (...) { throw; }
-  DAT_14207a8a8 = (void*)DAT_14180e558;
+  try { IFormFactory_RegisterFormFactory(0x32, &g_ConcreteFormFactory_BGSProjectile_50); } catch (...) { throw; }
+  g_ConcreteFormFactory_BGSProjectile_50 = (void*)ConcreteObjectFormFactory_BGSProjectile_50_32_6_vftable;
   crt_atexit(sub_141745c50);
 }

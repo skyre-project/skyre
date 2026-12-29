@@ -21,7 +21,7 @@ struct FlipRec {
 
 extern "C" void* sub_140c888a0(hkpCdBody* bodyA, hkpCdBody* bodyB, hkpCollisionInput* input, s64 collector) {
     FlipRec rec;
-    rec.vt = DAT_141a19ad8;
+    rec.vt = hkpSymmetricAgentFlipCollector_vftable;
     rec.f = kFloat_3p40282e38;
     rec.a4 = collector;
     return hkpMultiSphereTriangleAgent_staticGetClosestPoints(bodyB, bodyA, (long long)input, &rec);

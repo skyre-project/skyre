@@ -7,5 +7,5 @@ extern "C" char str_141a152f0[];
 extern "C" char DAT_141a12fc0[];
 
 extern "C" __int64 sub_1400e1ad0(void) {
-    return hkClass_ctor(hkxAttributeGroupClass, (const char*)str_141a152f0, 0, 0x18, (void*)0, 0, (void*)0, 0, (void*)DAT_141a12fc0, 2, (void*)0, (void*)0, 0, 0);
+    return hkClass_ctor(hkxAttributeGroupClass, (const char*)str_hkxAttributeGroup, 0, 0x18, (void*)0, 0, (void*)0, 0, (void*)DAT_141a12fc0, 2, (void*)0, (void*)0, 0, 0);
 }

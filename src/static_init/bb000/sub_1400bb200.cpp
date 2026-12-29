@@ -11,6 +11,6 @@ extern "C" char DAT_143258198[];
 extern "C" const char str_141978360[];
 
 extern "C" void sub_1400bb200() {
-  try { BSFixedString_ctor_b0f90(g_strFontFaceEverywhereMediumFontSize20Color_2, str_141978360); } catch (...) { throw; }
+  try { BSFixedString_ctor_b0f90(g_strFontFaceEverywhereMediumFontSize20Color_2, str_fontFaceEverywhereMediumFontSize20Color); } catch (...) { throw; }
   crt_atexit(dtor_1417a81b0);
 }

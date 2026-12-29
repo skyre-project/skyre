@@ -156,7 +156,7 @@ extern "C" long long sub_140d86010(GVClass_141a2e370* self, GASEnvironment* envi
     firstArgBottomIndex = (((long long)environment->Stack - (long long)environment->Stack_pPageStart) >> 5) + 0x20 * environment->Stack_Pages_Size - 0x20;
     constStringNode = (Struct_140d86010_v26*)GASStringManager_CreateConstStringNode(
         (char*)environment->StringContext_pContext->StringManager,
-        DAT_141a2d918, 0xE, 0);
+        str_onLoadProgress, 0xE, 0);
     pthis = (char*)&self->objectInterfaceVtable;
     ++constStringNode->unk10;
     if (!self)

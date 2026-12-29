@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: AutoRegisterCreator_StaticInit  // src: GUESS (confidence: medium) (registers creator into factory manager table, sets vftable, then atexit-registers dtor)
 // sub_140081e20: compiler-generated static-initializer thunk (AutoRegisterCreator<> for a package-data type).
 // Registers the creator object DAT_1420b0f20 (address passed by reference) under the key object
@@ -18,9 +19,9 @@ extern "C" void sub_140081e20()
 {
     {
         char out;                                                  // 1-byte out slot: lands below 'creator' like retail
-        void* creator = &DAT_1420b0f20;
+        void* creator = &g_AutoRegisterFactory_BSTDerivedCreator_BGSPackageDataTargetSelector_IPackageData_BSTCreateFactoryManager_BSFi;
         try { BSTScatterTable_Insert_502c0(BSTSingletonImplicit_QInstance_50ac0() + 8, DAT_1431e91b8, &creator, &out); } catch (...) { throw; }
-        DAT_1420b0f20 = (void*)vtbl_1418c50f8;
+        g_AutoRegisterFactory_BSTDerivedCreator_BGSPackageDataTargetSelector_IPackageData_BSTCreateFactoryManager_BSFi = (void*)vtbl_1418c50f8;
     }                                                              // locals scoped so atexit stays a tail call
     crt_atexit(dtor_14178b040);
 }

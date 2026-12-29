@@ -11,7 +11,7 @@ extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...)
 
 extern "C" void* sub_14014da40(ConcreteObjectFormFactory* concreteObjectFormFactory, unsigned int flags) {
   void** self = (void**)concreteObjectFormFactory;
-  *self = (void*)DAT_1417e1880;
+  *self = (void*)ConcreteFormFactory_EnchantmentItem_21_vftable;
   CallNoexcept(IFormFactory_UnregisterFormFactory, 0x15);
   *self = (void*)IFormFactory_vftable;
   if (flags & 1)

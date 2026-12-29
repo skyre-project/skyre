@@ -13,7 +13,7 @@ extern "C" BNetResult sub_141296f30(Service* self) {
     BNetResult result = BNetResult::kPending;
     if (!BSPlatform_BSBethesdaPlatform_IsAvailable(g_pBSPlatform_BSBethesdaPlatform))
         return BNetResult::kNotSignedIn;
-    StoreResultFunction onResult(DAT_141ad49a0, &result);
+    StoreResultFunction onResult(std_Func_impl_no_alloc_lambda_04bc9a1c79420d36ffe38d26cfb5a23d_void_BSPlatform_BNetResult_unsigned_int64_vftab, &result);
     BSPlatform_BSAsyncRequestMap_Wait(bnet_Mods_SubmitReleaseNote(self, &onResult));
     return result;
 }

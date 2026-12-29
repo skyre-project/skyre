@@ -23,7 +23,7 @@ extern "C" void sub_1413d4bc0(void* object /* src: GUESS (low) */, void* a2) {
     if (bnet_Logger_IsMuted(g_BSPlatform_BNet_FillContentInfo_index, 3))
         return;
     if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(unsigned long long)(unsigned int)g_BSPlatform_BNet_FillContentInfo_index) <= 3)
-        bnet_Logger_Log_bnet_BdkMemoryLogT((void*)3, DAT_141acd380, (const char*)DAT_141acd328);
+        bnet_Logger_Log_bnet_BdkMemoryLogT((void*)3, str_FixedStringWarningAddBNETFIXEDSTRING, (const char*)str_AppendingFixedStringWithNullptr);
     if (bnet_Logger_GoesToReport(3, g_BSPlatform_BNet_FillContentInfo_index))
-        bnet_ReportLog_bdk_memory((void*)3, DAT_141acd380, (const char*)DAT_141acd328);
+        bnet_ReportLog_bdk_memory((void*)3, str_FixedStringWarningAddBNETFIXEDSTRING, (const char*)str_AppendingFixedStringWithNullptr);
 }

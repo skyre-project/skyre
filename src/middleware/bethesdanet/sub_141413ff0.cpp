@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: bnet::SessionRefreshRequest::SessionRefreshRequest  // src: FO4_PDB (bnet::SessionRefreshRequest::SessionRefreshRequest, obj ?, string sim 0.82)
 // sub_141413ff0: constructs a session-token object at this (vtable store, string init, member ctor/init at +0x21fb8), returns this.
 
@@ -21,11 +22,11 @@ extern "C" void JsonWriter_EndObject(Q* self);  // 1413010b0
 extern "C" void sub_1413d4330(long long param_1, void* param_2);
 
 extern "C" void* sub_141413ff0(Struct_141413ff0_self* self, void* a2, long long a3) {
-    SessionTokenRequest_ctor(self, DAT_141b11110, 0, a3, 0x10);
+    SessionTokenRequest_ctor(self, str_refreshSession, 0, a3, 0x10);
     self->unk00 = DAT_141b11150;
-    sub_1413d4330((long long)self, DAT_141b06fb0);
+    sub_1413d4330((long long)self, str_sessionToken);
     JsonWriter_BeginObject((char*)&self->unk21FB8);
-    JsonWriter_WriteTextMember(&self->unk21FB8, DAT_141b06fb0, a2);
+    JsonWriter_WriteTextMember(&self->unk21FB8, str_sessionToken, a2);
     JsonWriter_EndObject((Q*)&self->unk21FB8);
     return self;
 }

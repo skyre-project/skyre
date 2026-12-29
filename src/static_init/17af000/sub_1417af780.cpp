@@ -10,9 +10,9 @@ extern "C" void* DAT_1420bcc80;
 
 extern "C" void sub_1417af780() {
   try {
-    DAT_1420bcc80 = (void*)SkyrimScript_SkyrimScript_ForceAddRemoveRagdollFunctor_16_vftable;
+    g_SkyrimScript_ConcreteDelayFunctorFactory_SkyrimScript_ForceAddRemoveRagdollFunctor_16 = (void*)SkyrimScript_SkyrimScript_ForceAddRemoveRagdollFunctor_16_vftable;
     SkyrimScript_DelayFunctorFactory_UnregisterFactory(0x10);
-    SkyrimScript_DelayFunctorFactory_dtor((void**)&DAT_1420bcc80);
+    SkyrimScript_DelayFunctorFactory_dtor((void**)&g_SkyrimScript_ConcreteDelayFunctorFactory_SkyrimScript_ForceAddRemoveRagdollFunctor_16);
   } catch (...) {
     throw;
   }

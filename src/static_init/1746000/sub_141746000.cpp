@@ -11,10 +11,10 @@ extern "C" void* DAT_14207ac70;
 
 extern "C" void** sub_141746000() {
     try {
-        DAT_14207ac70 = (void*)ConcreteFormFactory_TESFurniture_40_vftable;
+        g_ConcreteFormFactory_TESFurniture_40 = (void*)ConcreteFormFactory_TESFurniture_40_vftable;
         IFormFactory_UnregisterFormFactory((unsigned char)0x28);
         Opaque_141746000_v* v = (Opaque_141746000_v*)((void*)IFormFactory_vftable);
-        DAT_14207ac70 = v;
+        g_ConcreteFormFactory_TESFurniture_40 = v;
         return (void**)v;
     } catch (...) {
         throw;

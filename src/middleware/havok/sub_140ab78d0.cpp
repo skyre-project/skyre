@@ -8,7 +8,7 @@ extern "C" char DAT_1419bfb90[];
 extern "C" char DAT_141820b98[];
 
 extern "C" void** sub_140ab78d0(hkOArchive* a1) {
-    *(void**)a1 = DAT_1419bfb90;
+    *(void**)a1 = hkOArchive_vftable;
     hkReferencedObject_RemoveReference((RefObj*)a1->writer);
     *(void**)a1 = hkBaseObject_vftable;
     return (void**)hkBaseObject_vftable;

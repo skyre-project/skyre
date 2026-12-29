@@ -226,7 +226,7 @@ struct SmartPtrPair {
 
 extern "C" char vtbl_1417e1408[];
 extern "C" char vtbl_1417e16e8[];
-extern "C" char str_141b58020[];
+extern "C" char DAT_141b58020[];
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 
@@ -395,12 +395,12 @@ extern "C" char sub_141268e00(char* target /* src: GUESS (low) */, Struct_141268
             argTmp.b = unkD0->b;
             argTmp.s1.data = nullptr;
             *(uint32_t*)&argTmp.s1.len = 0;
-            const char* firstText = unkD0->s1.data ? unkD0->s1.data : str_141b58020;
+            const char* firstText = unkD0->s1.data ? unkD0->s1.data : str_Empty_19;
             BSString_Set_0d710(&argTmp.s1, firstText, 0);
 
             argTmp.s2.data = nullptr;
             *(uint32_t*)&argTmp.s2.len = 0;
-            const char* secondText = unkD0->s2.data ? unkD0->s2.data : str_141b58020;
+            const char* secondText = unkD0->s2.data ? unkD0->s2.data : str_Empty_19;
             BSString_Set_0d710(&argTmp.s2, secondText, 0);
 
             void* argsBase = unk7D0 + 4;
@@ -421,12 +421,12 @@ extern "C" char sub_141268e00(char* target /* src: GUESS (low) */, Struct_141268
                 dst->b = builtPath.b;
                 dst->s1.data = nullptr;
                 *(uint32_t*)&dst->s1.len = 0;
-                const char* builtFirstText = builtPath.s1.data ? builtPath.s1.data : str_141b58020;
+                const char* builtFirstText = builtPath.s1.data ? builtPath.s1.data : str_Empty_19;
                 BSString_Set_0d710(&dst->s1, builtFirstText, 0);
 
                 dst->s2.data = nullptr;
                 *(uint32_t*)&dst->s2.len = 0;
-                const char* builtSecondText = builtPath.s2.data ? builtPath.s2.data : str_141b58020;
+                const char* builtSecondText = builtPath.s2.data ? builtPath.s2.data : str_Empty_19;
                 BSString_Set_0d710(&dst->s2, builtSecondText, 0);
                 unkD0 = (TempPath*)&info->unkD0;
             }
@@ -467,8 +467,8 @@ extern "C" char sub_141268e00(char* target /* src: GUESS (low) */, Struct_141268
                 info->unk105 = ret_val;
                 if (unk1410[3] != 0) {
                     *(uint16_t*)&info->unk258 = 0;
-                    BSString_Set_0d710((BSStr*)&info->unk260, str_141b58020, 0);
-                    BSString_Set_0d710((BSStr*)&info->unk270, str_141b58020, 0);
+                    BSString_Set_0d710((BSStr*)&info->unk260, str_Empty_19, 0);
+                    BSString_Set_0d710((BSStr*)&info->unk270, str_Empty_19, 0);
                     info->unk280 = 0;
                     info->unk288 = 0;
                     info->unk290 = 0;

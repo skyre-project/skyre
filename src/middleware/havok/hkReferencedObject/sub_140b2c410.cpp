@@ -21,7 +21,7 @@ static_assert(sizeof(Struct_140b2c410_v10) == 0x78, "Struct_140b2c410_v10 layout
 
 extern "C" char DAT_1420bce00[];
 extern "C" char DAT_1420bce08[];
-extern "C" char unk_14325CF30[];
+extern "C" char DAT_14325cf30[];
 
 struct Tab140ab5b10;
 
@@ -69,7 +69,7 @@ extern "C" void sub_140b2c410(hkbCharacterStringData* a1, long long a2) {
     arr.data = 0;
     arr.size = 0;
     arr.cap = 0x80000000u;
-    sub_140aefb90(unk_14325CF30, a2, 0, 2, &arr);
+    sub_140aefb90(hkbClipGeneratorClass, a2, 0, 2, &arr);
     long long cnt = arr.size;
     for (long long j = 0; j < cnt; ++j) {
         Struct_140b2c410_v10* v10 = (Struct_140b2c410_v10*)arr.data[j];

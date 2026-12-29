@@ -28,7 +28,7 @@ extern "C" void* DAT_143351088;
 extern "C" int sub_1400f46f0() {
     try {
         unsigned long long rbx = AngleController_GetSingleton();
-        DAT_143351088 = (void*)DAT_141ac80b0;
+        DAT_143351088 = (void*)AutoRegisterFactory_BSTDerivedCreator_MovementHandlerAgentAngleController_MovementAgent_BSTCreateFactoryManage;
         unsigned long off = 0x2a08;
         if (MovementControllerAI_LoadSet_guard_2 > *(int*)(*(char**)((char*)__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + off)) {
             crt_Init_thread_header(&MovementControllerAI_LoadSet_guard_2);
@@ -44,7 +44,7 @@ extern "C" int sub_1400f46f0() {
         }
         long long* v4 = (long long*)&DAT_143351088;
         BSTScatterTable_InsertOrAssign_a3560((long long)MovementControllerAI_LoadSet_static_data_4, (long long*)rbx, (long long*)&v4);
-        DAT_143351088 = (void*)DAT_141ac80f0;
+        DAT_143351088 = (void*)AutoRegisterMovementAgentCreator_MovementHandlerAgentAngleController_vftable;
         sub_141220170(2, (void*)rbx);
         return crt_atexit(sub_1417b7510);
     } catch (...) {

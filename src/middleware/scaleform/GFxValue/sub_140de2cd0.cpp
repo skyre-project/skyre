@@ -6,6 +6,7 @@
 #include "types/GASObject.h"
 #include "types/GASFnCall.h"
 #include "types/Struct_140cf42d0.h"
+#include "global_names.h"
 
 namespace {
 // Struct_140de2cd0_v4: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -43,7 +44,7 @@ extern "C" char DAT_141a2d620[];
 
 extern "C" void sub_140de2cd0(GASFnCall* fnCall) {
     if (!GASFnCall_CheckThisPtr((void**)fnCall, 0x29)) {
-        GASFnCall_ThisPtrError((char*)fnCall, DAT_141a2d620, 0, 0);
+        GASFnCall_ThisPtrError((char*)fnCall, str_BevelFilter, 0, 0);
         return;
     }
     char* thisObject = (char*)(*(int64_t*)&fnCall->ThisPtr);

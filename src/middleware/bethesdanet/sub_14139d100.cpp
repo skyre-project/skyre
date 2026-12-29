@@ -64,13 +64,13 @@ extern "C" void* sub_14139d100(void* self, void** a2, void* a3, unsigned char* a
     if (hasFlag)
         urlStorage = a4[0];
     v17.p = &urlStorage;
-    Struct_14139d100_v9* url = (Struct_14139d100_v9*)bnet_Url_ctor((char*)v23, DAT_141b00d58);
-    bnet_Url_AppendParameter(v23, DAT_141b010f0, a3);
+    Struct_14139d100_v9* url = (Struct_14139d100_v9*)bnet_Url_ctor((char*)v23, str_walletBalance);
+    bnet_Url_AppendParameter(v23, str_currencyExternalId, a3);
     if (hasFlag) {
         const char* v10 = str_false;
         if (urlStorage)
             v10 = str_true;
-        bnet_Url_AppendParameter(v23, DAT_141b010d0, (void*)v10);
+        bnet_Url_AppendParameter(v23, str_globalWallet, (void*)v10);
     }
     hasFlag = 0;
     char* unk20 = (char*)((void**)url)[0];

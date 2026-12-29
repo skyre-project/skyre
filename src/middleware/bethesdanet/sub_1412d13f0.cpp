@@ -7,8 +7,8 @@ extern "C" char DAT_141ae1980[];
 
 extern "C" void** sub_1412d13f0(void** a1) {
     void** result = (void**)g_bnet_ModDetails_dtor_pItem(0x10);
-    *result = DAT_141ae1958;
+    *result = bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_bnet_impl_FixedStr;
     result[1] = *a1;
-    *result = DAT_141ae1980;
+    *result = bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_bnet_impl_FixedStr_2;
     return result;
 }

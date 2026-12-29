@@ -32,7 +32,7 @@ struct LabelW : Heap {
 extern "C" void* sub_1401450b0(UI_listEntry__OnSale* self, Opaque_1401450b0_p2* p2) {
     float rect[4] = { 0.0f, 0.0f, 1.0f, 1.0f };
     self->Construct(p2, 0, rect);
-    FLD<void*>((void*)self, 0x00) = DAT_141b5bb10;
+    FLD<void*>((void*)self, 0x00) = UI_listEntry_OnSale_vftable;
     FLD<char>((void*)self, 0x78) = 1;
     FLD<void*>((void*)self, 0x70) = 0;
     FLD<PanelW*>((void*)self, 0x58) = new PanelW((void*)self);

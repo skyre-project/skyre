@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include <intrin.h>
 #include <new>
+#include "global_names.h"
 
 namespace {
 struct ArrData {
@@ -24,8 +25,8 @@ struct Elem16 {
 };
 }
 
-extern "C" float dword_141B5BDC4;
-extern "C" void** off_1420BCE08[];
+extern "C" float DAT_141b5bdc4;
+extern "C" void** DAT_1420bce08[];
 
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
 extern "C" __m128* hkArray_append_ebf20(char* a1, void*** a2, long long a3, int a4);  // 1410ebf20
@@ -33,10 +34,10 @@ extern "C" __int64 hkGeometryUtils_weldVertices_NoMaps(void* a1, float a2);  // 
 
 extern "C" unsigned int sub_1410ea560(hkpCompressedMeshShapeBuilder* a1, hkpCompressedMeshShape* a2) {
     typedef __int64 (*fn_14110d420_t)(void*, float);
-    ((fn_14110d420_t)(void*)&hkGeometryUtils_weldVertices_NoMaps)(&a1->unk18, dword_141B5BDC4);
+    ((fn_14110d420_t)(void*)&hkGeometryUtils_weldVertices_NoMaps)(&a1->unk18, kFloat_0p001);
 
     int baseVert = a2->bigVertices.size;
-    hkArray_append_ebf20((char*)&a2->bigVertices, off_1420BCE08, a1->unk18, a1->unk20);
+    hkArray_append_ebf20((char*)&a2->bigVertices, hkContainerHeapAllocator_s_alloc, a1->unk18, a1->unk20);
 
     unsigned int ret = a2->bigTriangles.size;
     ArrData* arr = (ArrData*)&a2->bigTriangles;
@@ -48,7 +49,7 @@ extern "C" unsigned int sub_1410ea560(hkpCompressedMeshShapeBuilder* a1, hkpComp
         int doubleCap = cap * 2;
         if (needed < doubleCap)
             needed = doubleCap;
-        hkArrayUtil_reserve(off_1420BCE08, arr, needed, 0x10);
+        hkArrayUtil_reserve(hkContainerHeapAllocator_s_alloc, arr, needed, 0x10);
     }
 
     intptr_t cnt = addCount;

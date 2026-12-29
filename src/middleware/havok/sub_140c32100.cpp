@@ -275,7 +275,7 @@ extern "C" __int64 sub_140c32100(Struct_140c32100_a1* a1, void* a2, void* a3, vo
     void* savedA3 = a3;
     void* savedA2 = a2;
 
-    timerBeginTwo(str_141a11ca0, str_StInit);
+    timerBeginTwo(str_LtCollColl3, str_StInit);
 
     uint8_t* world = (uint8_t*)a1->unk18;
     Struct_140c32100* collA = (Struct_140c32100*)a1->unk00;
@@ -346,7 +346,7 @@ extern "C" __int64 sub_140c32100(Struct_140c32100_a1* a1, void* a2, void* a3, vo
         firstColl = a1->unk00;
         secondShape = a3;
     } else {
-        timerSplit(str_141a11cb0);
+        timerSplit(str_StqueryTree);
         int qCount;
         void* queryShape;
         if (dirFlag) {
@@ -376,7 +376,7 @@ extern "C" __int64 sub_140c32100(Struct_140c32100_a1* a1, void* a2, void* a3, vo
             lifo->cur = next;
         }
 
-        timerSplit(str_141a11cc0);
+        timerSplit(str_StConvertHitlist);
 
         int64_t useCcd = *(int32_t*)&((Struct_140c32100_x70*)(*(uint8_t**)&((Struct_140c32100_unk18*)a1->unk18)->unk70))->unk10;
         if ((int32_t)useCcd != 0) {
@@ -485,7 +485,7 @@ extern "C" __int64 sub_140c32100(Struct_140c32100_a1* a1, void* a2, void* a3, vo
             }
         }
 
-        timerSplit(str_141a11cd8);
+        timerSplit(str_StSortHitList);
 
         if (count1 > 1) {
             hkAlgorithm_quickSortRecursive_hkpKeyedAabb(list1, 0, count1 - 1, (uint8_t)(uintptr_t)a4);
@@ -536,7 +536,7 @@ extern "C" __int64 sub_140c32100(Struct_140c32100_a1* a1, void* a2, void* a3, vo
         *(uint32_t*)&((Struct_140c32100_list2_el*)list2)[i].unk00 = 0xFFFFFFFF;
     }
 
-    timerSplit(str_141a11ce8);
+    timerSplit(str_St1Axis);
 
     numSkipped = 0;
     int numHits;
@@ -563,8 +563,8 @@ extern "C" __int64 sub_140c32100(Struct_140c32100_a1* a1, void* a2, void* a3, vo
         lifo1->stack.cur = list1;
     }
 
-    timerSplit(str_141a11cf8);
-    timerMetric(str_141a11d08, numHits);
+    timerSplit(str_StSortHits);
+    timerMetric(str_MiNumHits, numHits);
 
     if (numHits > 1) {
         hkAlgorithm_quickSortRecursive_33a70(a4, 0, numHits - 1, (uint8_t)(uintptr_t)a4);

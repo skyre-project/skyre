@@ -3,6 +3,7 @@
 #include "types/hkpCollisionDispatcher.h"
 #include "types/hkpAgentEntry.h"
 #include "types/hkpCollisionInput.h"
+#include "global_names.h"
 
 namespace {
 // Struct_140c311a0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -18,7 +19,7 @@ extern "C" void hkpAgentMachineUtil_calc1nStatistics(void*, void*, void*);  // 1
 
 struct Opaque_140c311a0_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 extern "C" long long sub_140c311a0(hkpAgentEntry* agentEntry /* src: LE_MAP */, Struct_140c311a0_a2* agentData /* src: GUESS (medium) */, Opaque_140c311a0_a3* a3, hkpCollisionInput* collisionInput) {
-    (*(void (**)(void*, const char*))&collisionInput->dispatcher->contactMgrFactory[0][3])(collisionInput, DAT_141a11bf8);
+    (*(void (**)(void*, const char*))&collisionInput->dispatcher->contactMgrFactory[0][3])(collisionInput, str_hkListAgent3);
     hkpAgentMachineUtil_calc1nStatistics(&agentData->unk08, a3, collisionInput);
     return (*(long long (**)(void*))&collisionInput->dispatcher->contactMgrFactory[0][4])(collisionInput);
 }

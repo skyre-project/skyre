@@ -2,6 +2,7 @@
 // sub_140c1ee70: hkpBroadPhase-style ctor; sets vtable/fields, calls sub_140aa9690 on +0x18, returns this.
 #include "types/hkMultiThreadCheck.h"
 #include "types/hkpBroadPhase.h"
+#include "global_names.h"
 
 namespace {
 // Struct_140c1ee70_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -18,7 +19,7 @@ extern "C" char DAT_141a10078[];
 
 extern "C" hkpBroadPhase* sub_140c1ee70(hkpBroadPhase* self, short type, short size, int caps) {
     *(int*)&self->memSizeAndFlags = 0x1ffff;
-    *(void**)self = DAT_141a10078;
+    *(void**)self = hkpBroadPhase_vftable;
     self->type = type;
     self->size = size;
     self->caps = caps;

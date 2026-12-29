@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: BSPlatform::SendBinaryTelemetry  // src: GUESS (confidence: low) (Fetches a result via vtable slot +0x30 into a local buffer, wraps it in an inline no-alloc std::function impl)
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char DAT_141ad3ed0[];
@@ -19,7 +20,7 @@ extern "C" __int64 sub_141293250(__int64* a1) {
     versionPair[0] = 0;
     versionPair[1] = 0;
     (*(void (**)(void*, void*))(requestVtable + 0x30))(a1, versionPair);
-    callbackStorage[0] = DAT_141ad3ed0;
+    callbackStorage[0] = std_Func_impl_no_alloc_lambda_bc3a6cb4cbd59fecd9f9e552232bc2e4_void_BSPlatform_BNetResult_unsigned_int64_vftab;
     callbackStorage[7] = callbackStorage;
     return BSPlatform_Mods_Telemetry_SendBinaryDownloadEndEvent(versionPair, callbackStorage);
 }

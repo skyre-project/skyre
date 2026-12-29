@@ -91,7 +91,7 @@ extern "C" void sub_140db1ad0(Struct_140db1ad0_a1* fnCall /* src: GUESS (medium)
     long long v14[7];
     long long v15;
     if (!GASFnCall_CheckThisPtr((void**)fnCall, 8)) {
-        GASFnCall_ThisPtrError((char*)fnCall, DAT_14183dd78, 0, 0);
+        GASFnCall_ThisPtrError((char*)fnCall, str_String, 0, 0);
         return;
     }
     Struct_140db1ad0_v3* unk10 = fnCall->unk10;

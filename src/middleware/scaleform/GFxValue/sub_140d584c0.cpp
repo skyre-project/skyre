@@ -3,6 +3,7 @@
 // sub_140d584c0: dispatch on object's string-tag (GET/POST) and call sub_140d41da0 with the result.
 #include "types/GASFnCall.h"
 #include <windows.h>
+#include "global_names.h"
 
 namespace {
 // Struct_140d584c0_v22_2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -76,7 +77,7 @@ extern "C" void sub_140d584c0(GASFnCall* object /* src: GUESS (low) */) {
                 bool ok = true;
                 while (1) {
                     char ch = unk00[index++];
-                    if (ch != DAT_141a2b3ac[index - 1]) {
+                    if (ch != str_get[index - 1]) {
                         ok = false;
                         break;
                     }
@@ -88,11 +89,11 @@ extern "C" void sub_140d584c0(GASFnCall* object /* src: GUESS (low) */) {
                 long long innerIndex = 0;
                 while (1) {
                     char ch = unk00[innerIndex++];
-                    ok = (ch == DAT_141a2b3b0[innerIndex - 1]);
-                    if (ch != DAT_141a2b3b0[innerIndex - 1])
+                    ok = (ch == str_post[innerIndex - 1]);
+                    if (ch != str_post[innerIndex - 1])
                         break;
                     if (innerIndex == 5) {
-                        ok = (ch == DAT_141a2b3b0[4]);
+                        ok = (ch == str_post[4]);
                         break;
                     }
                 }

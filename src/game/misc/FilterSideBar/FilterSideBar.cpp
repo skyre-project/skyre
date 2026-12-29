@@ -185,7 +185,7 @@ extern "C" char DAT_141b5b698[];
 extern "C" char DAT_141b58e68[];
 extern "C" char DAT_141b59d50[];
 extern "C" char DAT_141b544a0[];
-extern "C" char byte_1420daa87;
+extern "C" char DAT_1420daa87;
 extern "C" void ui_GoBack();  // 1415e59a0
 extern "C" char DAT_141b5b6d0[];
 extern "C" char DAT_141b5c180[];
@@ -694,7 +694,7 @@ long long FilterSideBar::InitSideBar() {
         thirdVfn98(thirdObj, 1);
 
     selectId = 0x1D;
-    if (byte_1420daa87)
+    if (g_UIPageManager_SetPageState_flag)
         selectId = 0x24;
 
     f.vt = (void**)std_FilterSideBar_Ptr_void_vftable;
@@ -704,7 +704,7 @@ long long FilterSideBar::InitSideBar() {
     UIMenu_AddButtonRow((char*)this->unk58, selectText, selectId, &f, nullptr, nullptr, 1);
 
     backId = 0x14;
-    if (byte_1420daa87)
+    if (g_UIPageManager_SetPageState_flag)
         backId = 0x25;
 
     f.vt = (void**)std_Ptr_Ref_void_vftable;

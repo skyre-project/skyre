@@ -22,7 +22,7 @@ extern "C" char* sub_140b06fc0(hkbDampingModifier* a) {
     a->id = 0xFFFF;
     *(unsigned char*)&a->cloneState = 0;
     *(unsigned char*)&a->enable = 1;
-    (*(void**)a) = DAT_1419df728;
+    (*(void**)a) = hkbDampingModifier_vftable;
     *(unsigned int*)&a->kP = 0x3E4CCCCD;
     *(unsigned int*)&a->kI = 0x3C75C28F;
     *(unsigned int*)&a->kD = 0xBDCCCCCD;

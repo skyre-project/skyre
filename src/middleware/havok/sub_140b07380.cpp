@@ -13,7 +13,7 @@ extern "C" hkbModifierWrapper* sub_140b07380(hkbModifierWrapper* self, hkbEventD
     hkbNode_ctor((void**)self, (char*)mod);
     *(void**)self = hkbModifier_vftable;
     *(unsigned char*)&self->enable = mod->enable;
-    *(void**)self = DAT_1419df890;
+    *(void**)self = hkbModifierWrapper_vftable;
     modifier = (char*)mod->modifier;
     if (modifier)
         hkReferencedObject_AddReference(modifier);

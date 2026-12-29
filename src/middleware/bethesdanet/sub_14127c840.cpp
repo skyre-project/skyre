@@ -77,7 +77,7 @@ extern "C" unsigned long long sub_14127c840(void* unusedArg /* src: GUESS (low) 
             char* contentId = (char*)BSPlatform_ContentId_ContentId_Copy((Rec*)v22, (const Rec*)object);
             unsigned long long legacyId = BSPlatform_ContentId_ToNumber_AndRelease(contentId);
 
-            RB(-0x68) = (unsigned long long)DAT_141ad1cd8;
+            RB(-0x68) = (unsigned long long)bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_bnet_UniquePtr_bne_7;
             RB(-0x78) = (unsigned long long)(rbp - 0x68);
             RB(-0x70) = (unsigned long long)DestroyObject_84e60;
             RB(-0x08) = 0xFFFFFFFFFFFFFFFFULL;
@@ -91,7 +91,7 @@ extern "C" unsigned long long sub_14127c840(void* unusedArg /* src: GUESS (low) 
             rbp[0x240] = 0;
             RB(0x440) = 0;
             rbp[0x448] = 0;
-            RB(-0x80) = (unsigned long long)DAT_141ad19c0;
+            RB(-0x80) = (unsigned long long)bnet_Callback_bnet_UniquePtr_bnet_Mods_GetContentIdFromLegacyIdResponse_bnet_HttpResponseInfo_vftable;
 
             bnet_Mods_StartLookupContentRequest(v17, legacyId, (void***)(rbp - 0x80));
             if (RB(0x8))
@@ -108,7 +108,7 @@ extern "C" unsigned long long sub_14127c840(void* unusedArg /* src: GUESS (low) 
                 v10 = (unsigned long long*)p;
                 if (p) {
                     BSAsyncRequestBase_ctor((void**)p, v17);
-                    p->unk00 = (unsigned long long)DAT_141ad1940;
+                    p->unk00 = (unsigned long long)BSPlatform_BSAsyncRequest_std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_BSPlatform_BSContentId;
                     unsigned long long* rdi = &p->unk48;
                     p->unk80 = 0;
                     void* obj = a3->unk38;

@@ -76,7 +76,7 @@ extern "C" unsigned long long sub_1412a5760(char* a1, Struct_1412a5760_v2* objec
 
     if (*(char**)a1 && (*(char**)a1)[0xa] && sub_1412904a0(DAT_1433516e0)) {
         *(char**)((char*)rbp - 0x40) = a1;
-        *(void**)((char*)rbp - 0x48) = DAT_141ad8ae0;
+        *(void**)((char*)rbp - 0x48) = bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_bnet_UniquePtr_bne_35;
         *(void**)((char*)rbp - 0x58) = (char*)rbp - 0x48;
         *(void**)((char*)rbp - 0x50) = (void*)DestroyObject_b11d0;
         rbp->unk18 = -1;
@@ -90,7 +90,7 @@ extern "C" unsigned long long sub_1412a5760(char* a1, Struct_1412a5760_v2* objec
         rbp->unk260 = 0;
         rbp->unk460 = 0;
         rbp->unk468 = 0;
-        *(void**)((char*)rbp - 0x60) = DAT_141ad8118;
+        *(void**)((char*)rbp - 0x60) = bnet_Callback_bnet_UniquePtr_bnet_impl_FixedVector_bnet_Legal_Document_5_1_1_bnet_impl_StdAllocator_bnet_Legal;
 
         bnet_Legal_MakeFormatName(destination, 1);
         sub_141319f60(o, DAT_1433516e0, destination, true, (char*)rbp - 0x60);
@@ -118,7 +118,7 @@ extern "C" unsigned long long sub_1412a5760(char* a1, Struct_1412a5760_v2* objec
             else
                 asyncRequest = 0;
             BSPlatform_BSAsyncRequestMap_Add(result, asyncRequest);
-            BSPlatform_BSAsyncRequestMap_SetRequestName((void*)result, DAT_141ad8180, 0, 0);
+            BSPlatform_BSAsyncRequestMap_SetRequestName((void*)result, str_bnetLegalListUnacceptedLegalDocuments, 0, 0);
         }
         std_shared_ptr_dtor_84e80((void**)&o[2]);
     }

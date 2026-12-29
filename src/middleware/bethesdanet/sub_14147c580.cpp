@@ -95,7 +95,7 @@ extern "C" Response* sub_14147c580(Response* self /* src: GUESS (high) */, Span*
             text->data = nullptr;
             text->size = 0;
             InitString(&self->version);
-            FixedString_39_Append(&self->version, DAT_141b1f790, bnet_StringLength(DAT_141b1f790));
+            FixedString_39_Append(&self->version, str_versionParseFailure, bnet_StringLength(str_versionParseFailure));
         } else {
             size_t length = space - start;
             text->data = start + (length + 1);
@@ -137,7 +137,7 @@ extern "C" Response* sub_14147c580(Response* self /* src: GUESS (high) */, Span*
             text->data = nullptr;
             text->size = 0;
             InitString(&self->reason);
-            FixedString_39_Append(&self->reason, DAT_141b1f7a8, bnet_StringLength(DAT_141b1f7a8));
+            FixedString_39_Append(&self->reason, str_statusParseFailure, bnet_StringLength(str_statusParseFailure));
         } else {
             size_t length = cr - start;
             text->data = start + (length + 2);

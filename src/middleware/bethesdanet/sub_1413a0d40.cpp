@@ -4,6 +4,7 @@
 #include "types/Struct_14134dc00.h"
 #include <windows.h>
 #include <intrin.h>
+#include "global_names.h"
 
 namespace {
 // Struct_1413a0d40_c: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -16,10 +17,10 @@ static_assert(sizeof(Struct_1413a0d40_c) == 0xC, "Struct_1413a0d40_c layout");
 
 extern "C" char DAT_141b017b0[];
 extern "C" char DAT_141afa730[];
-extern "C" char DAT_141af2028[];
-extern "C" char DAT_141b0d650[];
+extern "C" char str_141af2028[];
+extern "C" char str_141b0d650[];
 extern "C" char DAT_141b018b0[];
-extern "C" char DAT_141af2398[];
+extern "C" char str_141af2398[];
 extern "C" char DAT_141afa850[];
 
 extern "C" void* bnet_Request_ctor_d39a0(void* self, int id, void* arg, int q, unsigned char a, unsigned char b);  // 1413d39a0
@@ -38,7 +39,7 @@ extern "C" void JsonWriter_WriteTextMember(void* self, void* a, void* b);  // 14
 extern "C" void JsonWriter_EndObject(char* self);  // 1413010b0
 
 extern "C" char* sub_1413a0d40(Struct_14134dc00* self, void** a2, void* a3, void* a4, void** a5) {
-    bnet_Request_ctor_d39a0(self, 0x13, DAT_141b017b0, 1, 0, 0);
+    bnet_Request_ctor_d39a0(self, 0x13, str_mtxPurchase, 1, 0, 0);
     self->unk00 = DAT_141afa730;
     JsonWriter_ctor_ffec0((char*)&self->unk21FB8);
     void** p = a5;
@@ -48,8 +49,8 @@ extern "C" char* sub_1413a0d40(Struct_14134dc00* self, void** a2, void* a3, void
     p[1] = 0;
     self->unk23038 = 0;
     bnet_Request_AddAgentHeader_73540((char*)self);
-    void* accept = DAT_141b0d650;
-    bnet_Request_AddHeader_49740((char*)self, DAT_141af2028, &accept);
+    void* accept = wstr_ApplicationJson;
+    bnet_Request_AddHeader_49740((char*)self, wstr_Accept, &accept);
     self->unk00 = DAT_141b018b0;
     bnet_Request_AddStandardHeaders(self);
 
@@ -78,10 +79,10 @@ extern "C" char* sub_1413a0d40(Struct_14134dc00* self, void** a2, void* a3, void
     userSession[0] = a2[0];
     userSession[1] = c;
     sub_1413d3f00(self, userSession);
-    bnet_Request_AddHeader_d4050(self, DAT_141af2398);
+    bnet_Request_AddHeader_d4050(self, str_ApplicationJson);
     JsonWriter_BeginObject((char*)&self->unk21FB8);
     JsonWriter_WritePriceId_a1220((char*)&self->unk21FB8, a3);
-    JsonWriter_WriteTextMember(&self->unk21FB8, DAT_141afa850, a4);
+    JsonWriter_WriteTextMember(&self->unk21FB8, str_annotation, a4);
     JsonWriter_EndObject((char*)&self->unk21FB8);
 
     volatile long* controlBlock = (volatile long*)a2[1];

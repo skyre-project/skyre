@@ -84,7 +84,7 @@ extern "C" int sub_141126030(Opaque_141126030_lpCriticalSection* lpCriticalSecti
     Struct_141126030_v* v = (Struct_141126030_v*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_141126030_c* c = (Struct_141126030_c*)v->unk08;
     if ((unsigned long long)c < v->unk18) {
-        c->unk00 = DAT_141a987b8;
+        c->unk00 = str_TtCpuKdTreeAabb;
         c->unk08 = __rdtsc();
         v->unk08 = (unsigned long long)&c->unk10;
     }

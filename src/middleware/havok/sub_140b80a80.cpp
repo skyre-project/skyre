@@ -82,14 +82,14 @@ extern "C" unsigned int DAT_14325a8e0;
 extern "C" char DAT_1419f6380[];
 extern "C" char DAT_1419f6390[];
 extern "C" char DAT_1419f6398[];
-extern "C" char DAT_1419ba240[];
+extern "C" char str_1419ba240[];
 
 extern "C" void sub_140b80a80(hkpDefaultWorldMaintenanceMgr* self, ahkpWorld* world, float* stepInfo) {
     Struct_140b80a80_Value* Value = (Struct_140b80a80_Value*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140b80a80_v7* unk08 = (Struct_140b80a80_v7*)Value->unk08;
     if ((unsigned long long)unk08 < Value->unk18) {
-        unk08->unk00 = DAT_1419f6380;
-        unk08->unk10 = DAT_1419f6390;
+        unk08->unk00 = str_LtMaintenance;
+        unk08->unk10 = str_StSplit;
         unsigned long long timeStamp = __rdtsc();
         unk08->unk08 = timeStamp;
         Value->unk08 = (unsigned long long)&unk08->unk18;
@@ -99,7 +99,7 @@ extern "C" void sub_140b80a80(hkpDefaultWorldMaintenanceMgr* self, ahkpWorld* wo
         Struct_140b80a80_v9* monitorStream = (Struct_140b80a80_v9*)TlsGetValue(hkMonitorStream_m_instance);
         Struct_140b80a80_v10* monitorEntry = (Struct_140b80a80_v10*)monitorStream->unk08;
         if ((unsigned long long)monitorEntry < monitorStream->unk18) {
-            monitorEntry->unk00 = DAT_1419f6398;
+            monitorEntry->unk00 = str_StResetTime;
             unsigned long long endTimeStamp = __rdtsc();
             monitorEntry->unk08 = endTimeStamp;
             monitorStream->unk08 = (unsigned long long)&monitorEntry->unk10;
@@ -109,7 +109,7 @@ extern "C" void sub_140b80a80(hkpDefaultWorldMaintenanceMgr* self, ahkpWorld* wo
     Struct_140b80a80_result* result = (Struct_140b80a80_result*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140b80a80_v14* lastEntry = (Struct_140b80a80_v14*)result->unk08;
     if ((unsigned long long)lastEntry < result->unk18) {
-        lastEntry->unk00 = DAT_1419ba240;
+        lastEntry->unk00 = str_lt;
         unsigned long long t = __rdtsc();
         lastEntry->unk08 = t;
         result->unk08 = (unsigned long long)&lastEntry->unk10;

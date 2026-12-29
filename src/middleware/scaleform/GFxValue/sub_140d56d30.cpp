@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140d56d30: depth check on movie clip; calls sub_140d36ac0 if depth >= 0x4000, else logs removeMovieClip() failure.
 #include <windows.h>
+#include "global_names.h"
 
 namespace {
 // Struct_140d56d30_sprite: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -61,7 +62,7 @@ extern "C" void sub_140d56d30(char* a1) {
             }
             char* p = (char*)characterHandle->unk10;
             const char* s = *(const char**)p;
-            GFxLogBase_GFxCharacter_LogScriptWarning(&sprite->unk18, DAT_141a2b378, s);
+            GFxLogBase_GFxCharacter_LogScriptWarning(&sprite->unk18, str_removeMovieClipFailedDepthMustBe0, s);
         }
     }
 }

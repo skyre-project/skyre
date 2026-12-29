@@ -677,7 +677,7 @@ extern "C" long long sub_1406efce0(char* a, int* b);
 extern "C" int DAT_14219e55c;
 extern "C" void* DAT_143250798;
 extern "C" void* crt_memset(void*, int, unsigned long long);  // 1415a97f8
-extern "C" char str_1417eaaa0[];
+extern "C" char DAT_1417eaaa0[];
 // Opaque_1401e37d0_atk: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1401e37d0_atk;
 namespace {
@@ -1797,7 +1797,7 @@ const char* TESForm::GetFormTypeName(unsigned char index /* src: GUESS (medium) 
         void* entry = ((void**)pFormFactoriesA)[index];  // src: GUESS (medium)
         if (entry) return (*(const char* (**)(void*))(*(char**)entry + 0x10))(entry);
     }
-    return str_1417eaaa0;
+    return str_UNKNOWN;
 }
 
 // sub_1401e37d0  name: TESForm::LoadData  // src: LE_MAP (?LoadData@TESForm@@QAEXPAVTESFile@@PAXG@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)

@@ -33,8 +33,8 @@ extern "C" void* sub_14134e500(char* a1) {
     v5.v6 = 0;
     v5.v7 = 0;
     v5.v8 = 0;
-    uint64_t n = wcslen16(DAT_141af2148);
-    FixedStringW_48_Append((int64_t*)&v5, DAT_141af2148, n);
+    uint64_t n = wcslen16(wstr_XBNETAgent);
+    FixedStringW_48_Append((int64_t*)&v5, wstr_XBNETAgent, n);
     bnet_Request_AddHeader_49860(a1, &v5, v2);
     void* result = g_bnet_ModDetails_dtor_ptr;
     if (v5.lo) {

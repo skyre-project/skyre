@@ -16,7 +16,7 @@ extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" void hkMemoryRouter_alignedFree(void* a, void* b);  // 140aa39e0
 
 extern "C" void** sub_140aac9a0(hkBufferedStreamWriter* self) {
-    *(void**)self = DAT_1419beef0;
+    *(void**)self = hkBufferedStreamWriter_vftable;
     hkBufferedStreamWriter_flush(self);
     hkStreamWriter* v2 = self->stream;
     if (v2)

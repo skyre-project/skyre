@@ -32,7 +32,7 @@ int  atexit(void (*)());
 void dtor_14178dd10();
 void dtor_14178dd20();
 void BSTScatterTable_Insert_e2a80(void* table, void* id, void** creator, void* out);
-extern const char str_1418dd850[];
+extern const char DAT_1418dd850[];
 extern const char vtbl_1418dd638[];
 extern const char vtbl_1418dd658[];
 extern const char DAT_1420b32b4[];
@@ -46,7 +46,7 @@ extern "C" void sub_140088930()
 {
     {
     unsigned k8[2];
-    BSCRC32_GenerateCRC_e2240(k8, str_1418dd850, 0);
+    BSCRC32_GenerateCRC_e2240(k8, str_PathingLockData, 0);
     int id = (int)k8[0];
     DAT_1431edf70 = vtbl_1418dd638;
     if (ResolveIdKeyedRef_guard > _Init_thread_epoch) {

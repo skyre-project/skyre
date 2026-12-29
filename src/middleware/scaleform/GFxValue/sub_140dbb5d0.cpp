@@ -3,6 +3,7 @@
 // sub_140dbb5d0: if id 0x23 check passes, store (double)(*(int*)(obj->f10+0x54 or 0x74) - 0x76C) at +8 and tag byte 3; else forward to sub_140d0dd80(a1,"Date").
 #include "types/GASValue.h"
 #include "types/GASFnCall.h"
+#include "global_names.h"
 
 namespace {
 // Struct_140dbb5d0_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -29,6 +30,6 @@ extern "C" void sub_140dbb5d0(GASFnCall* fnCall) {
         *(double*)&resultValue->unk08 = year;
         resultValue->T = 3;
     } else {
-        GASFnCall_ThisPtrError((char*)fnCall, DAT_141a2d528, 0, 0);
+        GASFnCall_ThisPtrError((char*)fnCall, str_Date, 0, 0);
     }
 }

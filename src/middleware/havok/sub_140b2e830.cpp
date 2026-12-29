@@ -20,7 +20,7 @@ extern "C" hkDefaultBuiltinTypeRegistry* sub_140b2e830(void) {
     hkMemoryAllocator* alloc = value->heap;
     hkDefaultBuiltinTypeRegistry* v1 = (hkDefaultBuiltinTypeRegistry*)(char*)alloc->blockAlloc(0x10);
     *(unsigned int*)&v1->memSizeAndFlags = 0x1ffff;
-    *(void**)v1 = DAT_1419e57a0;
+    *(void**)v1 = hkDefaultBuiltinTypeRegistry_vftable;
     hkDefaultBuiltinTypeRegistry_init(v1);
     return v1;
 }

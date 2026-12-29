@@ -2,6 +2,7 @@
 // Client ctor: init base/members, set Accept header, register JSON field names, take shared body ref.
 #include "types/Struct_14134dc00.h"
 #include <intrin.h>
+#include "global_names.h"
 
 struct Client;
 struct SP {
@@ -21,7 +22,7 @@ extern "C" char DAT_141b04048[];
 extern "C" char DAT_141b04058[];
 extern "C" char DAT_141b04068[];
 extern "C" char DAT_141b04080[];
-extern "C" wchar_t DAT_141af2028[];
+extern "C" wchar_t str_141af2028[];
 extern "C" void* DAT_1420d6090;
 
 extern "C" void sub_1413d39a0_decl_guard();
@@ -60,18 +61,18 @@ extern "C" char* sub_1413addd0(Struct_14134dc00* self, void** a2, void** a3) {
     self->unk23038 = 0;
     bnet_Request_AddAgentHeader_ae2a0(self);
     const wchar_t* v11 = L"application/json";
-    bnet_Request_AddHeader_49740((char*)self, DAT_141af2028, (void**)&v11);
+    bnet_Request_AddHeader_49740((char*)self, wstr_Accept, (void**)&v11);
     self->unk00 = DAT_141b03f70;
-    sub_1413d45f0(self, DAT_141b03ff8);
-    sub_1413d45f0(self, DAT_141b04008);
-    sub_1413d45f0(self, DAT_141b04018);
-    sub_1413d45f0(self, DAT_1418eece4);
-    sub_1413d45f0(self, DAT_141b04028);
-    sub_1413d45f0(self, DAT_141b04038);
-    sub_1413d45f0(self, DAT_141b04048);
-    sub_1413d45f0(self, DAT_141b04058);
-    sub_1413d45f0(self, DAT_141b04068);
-    sub_1413d45f0(self, DAT_141b04080);
+    sub_1413d45f0(self, str_firstName);
+    sub_1413d45f0(self, str_lastName);
+    sub_1413d45f0(self, str_loginUsername);
+    sub_1413d45f0(self, str_id);
+    sub_1413d45f0(self, str_mergeTarget);
+    sub_1413d45f0(self, str_username);
+    sub_1413d45f0(self, str_emailAddress);
+    sub_1413d45f0(self, str_serviceEmail);
+    sub_1413d45f0(self, str_externalAccountId);
+    sub_1413d45f0(self, str_externalSecondaryId);
     bnet_Request_AddStandardHeaders(self);
     SP sp = {0, 0};
     volatile long* c = (volatile long*)a2[1];

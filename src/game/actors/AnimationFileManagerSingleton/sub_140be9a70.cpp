@@ -2,8 +2,9 @@
 // sub_140be9a70: constructs a 0x68-byte object with an embedded sub-object and array
 #include <stdint.h>
 #include <new>
+#include "global_names.h"
 
-extern "C" char off_1420c5d20[];
+extern "C" char DAT_1420c5d20[];
 extern "C" long long* BSTArray_T_ctor(void* self, void* src);  // 140bea660: BSTArray copy ctor
 extern "C" long long BSTArray_CtorWithCapacity(void* self, unsigned int n);  // 140bead90: BSTArray_CtorWithCapacity
 extern "C" void AnimationFileManagerSingleton_dtor_eaea0(void*);  // 140beaea0: AnimationFileManagerSingleton dtor
@@ -43,7 +44,7 @@ struct TargetObj {
         : f00(0), sub08(src) {
         BSTArray_CtorWithCapacity(sub20, *(unsigned*)(src + 0x18));
         f38 = value;
-        f40 = off_1420c5d20;
+        f40 = g_EmptyCallbackFunctor;
         f48 = auxA;
         f50 = auxB;
         f58 = auxC;

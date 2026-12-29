@@ -1,11 +1,12 @@
 // name: Setting_fInventoryMenuLight2Z_Interface_Init  // src: EXE (the SettingT<INISettingCollection> at 1420bbbb8 is the setting "fInventoryMenuLight2Z:Interface")
 #include "types/SettingInit.h"
+#include "global_names.h"
 extern "C" char DAT_1420bbbb8[];
 extern "C" void dtor_1417aa970();
 extern "C" int atexit(void (*)());
 
 #pragma optimize("s", on)  // the original built this one for size
 extern "C" void sub_1400bf2e0() throw(...) {
-    AddSetting<IniSettings>(DAT_1420bbbb8);
+    AddSetting<IniSettings>(fInventoryMenuLight2Z_Interface_Setting);
     atexit(dtor_1417aa970);
 }

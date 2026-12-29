@@ -6,7 +6,7 @@ extern "C" char DAT_1419f2d88[];
 extern "C" char DAT_141820b98[];
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" void* sub_140b64520(void** a1) {
-    *a1 = DAT_1419f2d88;
+    *a1 = hkpLimitedHingeConstraintData_vftable;
     void* v2 = a1[0x1A];
     if (v2)
         hkReferencedObject_RemoveReference((RefObj*)v2);

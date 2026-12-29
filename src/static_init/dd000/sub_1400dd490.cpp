@@ -11,7 +11,7 @@ extern "C" char DAT_1419fc948[];
 extern "C" char str_141a009e8[];
 
 extern "C" long long sub_1400dd490(void) {
-    return hkClass_ctor(DAT_143266f00, str_141a009e8, hkbModifierClass, 0x70,
+    return hkClass_ctor(DAT_143266f00, str_BSModifyOnceModifier, hkbModifierClass, 0x70,
                          (void*)0, 0, (void*)0, 0, DAT_1419fc730, 2,
                          DAT_1419fc948, (void*)0, 0, 1);
 }

@@ -42,13 +42,13 @@ extern "C" int sub_140cc6720(hkxAttributeGroup* self, Opaque_140cc6720_a2* name,
     }
     if (warnIfNotFound) {
         hkErrStream_ctor((void**)errorStream, assertBuf, 0x200);
-        void* t = hkOstream_write_char_const(errorStream, DAT_141a1efa0);
+        void* t = hkOstream_write_char_const(errorStream, str_BoolAttribute);
         t = hkOstream_write_char_const((char*)t, name);
-        t = hkOstream_write_char_const((char*)t, DAT_141a1efb0);
+        t = hkOstream_write_char_const((char*)t, str_notFoundIn);
         t = hkOstream_write_hkStringPtr_const((char*)t, (unsigned long long*)self);
-        hkOstream_write_char_const((char*)t, DAT_141a1efc0);
+        hkOstream_write_char_const((char*)t, str_attributeGroup);
         void* obj = hkSingleton_hkError_s_instance;
-        ((hkError*)obj)->message(1, 0xABBAAB81u, assertBuf, DAT_141a1efd8, 0x32);
+        ((hkError*)obj)->message(1, 0xABBAAB81u, assertBuf, str_AttributesHkxAttributeGroupCpp, 0x32);
         hkOstream_dtor_aeed0((void**)errorStream);
     }
     return 1;

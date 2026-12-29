@@ -3,6 +3,7 @@
 #include "types/Struct_1412bdab0.h"
 #include <windows.h>
 #include <intrin.h>
+#include "global_names.h"
 
 namespace {
 // Struct_1412bed50_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -43,7 +44,7 @@ extern "C" unsigned sub_1412bed50(void** a1, void* a2, Struct_1412bed50_a3* a3) 
         char pad[0x28];
         void** self;
     } lam;
-    lam.vt = DAT_141adeb70;
+    lam.vt = std_Func_impl_no_alloc_lambda_04f36db2968287a0c0d9e7d195a436aa_void_BSPlatform_BNetResult_unsigned_int64_BSTAr;
     lam.a3 = a3;
     lam.self = (void**)&lam;
     struct Out {

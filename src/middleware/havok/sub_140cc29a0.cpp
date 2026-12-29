@@ -60,7 +60,7 @@ extern "C" void* sub_140cc29a0(hkpGskBaseAgent* self, void** bodyA, void** bodyB
     Struct_140cc29a0_Value* Value = (Struct_140cc29a0_Value*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140cc29a0_v10* unk08 = (Struct_140cc29a0_v10*)Value->unk08;
     if ((unsigned long long)unk08 < Value->unk18) {
-        unk08->unk00 = str_141a199c8;
+        unk08->unk00 = str_TtGsk;
         unsigned long long timeStamp = __rdtsc();
         unk08->unk08 = timeStamp;
         Value->unk08 = (unsigned long long)&unk08->unk10;

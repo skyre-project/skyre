@@ -16,8 +16,8 @@ struct Struct_140cfe010_buffer {
 static_assert(sizeof(Struct_140cfe010_buffer) == 0x10, "Struct_140cfe010_buffer layout");
 }
 extern "C" char* DAT_143275ae0;
-extern "C" long dword_1420CCE08;
-extern "C" char unk_1420CCE00[];
+extern "C" long DAT_1420cce08;
+extern "C" char DAT_1420cce00[];
 
 extern "C" __int64 sub_140cfe010(Struct_140cfe3d0* handle /* src: GUESS (medium) */, GString__InitStruct* writer /* src: GUESS (low) */, __int64 size /* src: GUESS (medium) */) {
     __int64 raw_value = handle->unk00;  // src: GUESS (high)
@@ -45,8 +45,8 @@ extern "C" __int64 sub_140cfe010(Struct_140cfe3d0* handle /* src: GUESS (medium)
         buffer->unk00 = size;
     } else {
         // empty string uses the shared static buffer, bump its refcount
-        _InterlockedExchangeAdd(&dword_1420CCE08, 1);
-        buffer = (Struct_140cfe010_buffer*)unk_1420CCE00;
+        _InterlockedExchangeAdd(&g_GString_data, 1);
+        buffer = (Struct_140cfe010_buffer*)Scaleform_String_NullData;
     }
     (*(void (**)(char*, char*, __int64))(*(char**)writer + 8))((char*)writer, (char*)&buffer->unk0C, size);
     handle->unk00 = (__int64)buffer | (*(int*)handle & 3);

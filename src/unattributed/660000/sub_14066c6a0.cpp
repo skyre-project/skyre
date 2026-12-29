@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "types/TESObjectCELL.h"
+#include "global_names.h"
 
 namespace {
 // Struct_14066c6a0_vtbl: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -35,7 +36,7 @@ struct Struct_14066c6a0_childInfo {
 static_assert(sizeof(Struct_14066c6a0_childInfo) == 0x138, "Struct_14066c6a0_childInfo layout");
 }
 
-extern "C" char byte_1420D663C;
+extern "C" char DAT_1420d663c;
 extern "C" void sub_14066c180(void* a1);
 extern "C" float sub_14066cbc0(char** a1, char** a2);
 extern "C" void BSJobs_JobList_AddJob(void*, void*, void*, int);
@@ -122,7 +123,7 @@ extern "C" uint64_t sub_14066c6a0(Table* table /* src: GUESS (medium) */, char**
                             Struct_14066c6a0_childInfo* childInfo = (Struct_14066c6a0_childInfo*)(char*)((NiObject*)child)->AsFadeNode();  // src: GUESS (medium); class: RECORDED (receiver seen in the original game)
                             if (!childInfo ||
                                 ((childInfo->unkF4 >> 15) & 1) == 0 &&
-                                    byte_1420D663C != 0 &&
+                                    BSFadeNode_bFadeEnabled != 0 &&
                                     childInfo->unk130 <= 0.0f &&
                                     (childInfo->unk109 & 4) != 0) {
                                 if (!childInfo || (childInfo->unk109 & 4) != 0) {

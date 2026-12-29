@@ -5,6 +5,7 @@
 // Returns 1 on allocation failure, else 0.
 #include "types/PngReadContext.h"
 #include "field_vcall_array_lock_bit_helpers.h"
+#include "global_names.h"
 
 namespace {
 // Struct_1411a3940_in: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -112,7 +113,7 @@ extern "C" int sub_1411a3940(PngReadContext* png, Struct_1411a3940_info* info, S
                     dst->unk18 = tlen;
                     info->unk34 += 1;
                 } else {
-                    png_warning_a16f0(png, str_141ab9348);
+                    png_warning_a16f0(png, str_iTXtChunkNotSupported);
                 }
             }
             ++i;

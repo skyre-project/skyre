@@ -17,8 +17,8 @@ extern "C" void** sub_140ade030(hkbDampingModifier* a1) {
         hkStringPtr_ctor_a77c0((char*)&a1->name);
         a1->userData |= 1;
         a1->id = 0xFFFF;
-        *(void**)a1 = DAT_1419df728;
-        return (void**)DAT_1419df728;
+        *(void**)a1 = hkbDampingModifier_vftable;
+        return (void**)hkbDampingModifier_vftable;
     }
     return result;
 }

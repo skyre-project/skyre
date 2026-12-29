@@ -18,8 +18,8 @@ extern "C" void* sub_1400e36f0() {
     Opaque_1400e36f0_result* result;
     result = (Opaque_1400e36f0_result*)(GetGlobal_499b0());
     DAT_143272a60 = result;
-    hkxVertexVectorDataChannelTypeInfo = (void*)str_141a15a10;
-    DAT_143272a48 = (void*)str_141a15a30;
+    hkxVertexVectorDataChannelTypeInfo = (void*)str_hkxVertexVectorDataChannel;
+    DAT_143272a48 = (void*)str_hkxVertexVectorDataChannel_2;
     DAT_143272a50 = (void*)hkxVertexVectorDataChannel_dtor_476c0;
     DAT_143272a58 = (void*)sub_140c476e0;
     DAT_143272a68 = 0x20;

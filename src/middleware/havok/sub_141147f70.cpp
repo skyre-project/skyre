@@ -2,6 +2,7 @@
 // Reconstructed sub_141147f70
 #include <intrin.h>
 #include <stdint.h>
+#include "global_names.h"
 
 namespace {
 // Struct_141147f70_off_1420BCE08: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -24,10 +25,10 @@ extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int el
 extern "C" float hkgpMesh_squaredDistanceToPoint(void* a1, void* a2, __m128* a3, bool* a4);  // 141143300
 
 extern "C" __m128 xmmword_1419BA670;
-extern "C" float dword_141B5BE14;
-extern "C" float flt_141B5BE28;
+extern "C" float DAT_141b5be14;
+extern "C" float DAT_141b5be28;
 extern "C" __m128 xmmword_141B5C730;
-extern "C" void** off_1420BCE08;
+extern "C" void** DAT_1420bce08;
 
 struct Opaque_141147f70_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 extern "C" float sub_141147f70(Opaque_141147f70_a1* a1, float a2, __m128* a3, int a4) {
@@ -43,7 +44,7 @@ extern "C" float sub_141147f70(Opaque_141147f70_a1* a1, float a2, __m128* a3, in
 
     if (a4 > 32) {
         int newCap = a4 < 64 ? 64 : a4;
-        hkArrayUtil_reserve(&off_1420BCE08, &arr, newCap, 16);
+        hkArrayUtil_reserve(&hkContainerHeapAllocator_s_alloc, &arr, newCap, 16);
         count = arr.size;
     }
 
@@ -51,7 +52,7 @@ extern "C" float sub_141147f70(Opaque_141147f70_a1* a1, float a2, __m128* a3, in
     __m128 target = _mm_set_ss(a2);
 
     if (a4 > 0) {
-        float half = dword_141B5BE14;
+        float half = kFloat_0p5_copy3;
         do {
             float d2 = hkgpMesh_squaredDistanceToPoint(a1, a3, &dir, &neg);
             __m128 d = _mm_sqrt_ss(_mm_set_ss(d2));
@@ -82,7 +83,7 @@ extern "C" float sub_141147f70(Opaque_141147f70_a1* a1, float a2, __m128* a3, in
         } while (n);
     }
 
-    __m128 inv = _mm_div_ss(_mm_set_ss(flt_141B5BE28), _mm_cvtsi32_ss(_mm_setzero_ps(), count));
+    __m128 inv = _mm_div_ss(_mm_set_ss(kFloat_1_copy10), _mm_cvtsi32_ss(_mm_setzero_ps(), count));
     __m128 inv4 = _mm_shuffle_ps(inv, inv, 0);
     *a3 = _mm_mul_ps(inv4, *a3);
 
@@ -96,8 +97,8 @@ extern "C" float sub_141147f70(Opaque_141147f70_a1* a1, float a2, __m128* a3, in
     arr.size = 0;
     if (static_cast<int32_t>(cap) >= 0) {
         typedef void (*FreeFn)(void***, void*, uint32_t);
-        FreeFn fn = *(FreeFn*)&((Struct_141147f70_off_1420BCE08*)off_1420BCE08)->unk20[0];
-        fn(&off_1420BCE08, arr.data, (cap & 0x3FFFFFFFu) << 4);
+        FreeFn fn = *(FreeFn*)&((Struct_141147f70_off_1420BCE08*)hkContainerHeapAllocator_s_alloc)->unk20[0];
+        fn(&hkContainerHeapAllocator_s_alloc, arr.data, (cap & 0x3FFFFFFFu) << 4);
     }
 
     return _mm_cvtss_f32(finalD);

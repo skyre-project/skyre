@@ -63,11 +63,11 @@ extern "C" long long sub_140600210(unsigned int a1) {
     f3_ff_t& f3 = *reinterpret_cast<f3_ff_t*>(f3_ff + 0x0);
     if (g_pBSPlatform_BSBethesdaPlatform[0xA] == 0) {
         BSPlatform_BSBethesdaPlatform_Initialize(g_pBSPlatform_BSBethesdaPlatform, a1);
-        f1.vt = DAT_141900790;
+        f1.vt = std_Func_impl_no_alloc_void_cdecl_BSTArray_BSPlatform_BSContentId_BSTArrayHeapAllocator_const_ptr64_void_BSTAr;
         f1.fn = (void*)InstalledContent_ReportChanges;
         ((Struct_140600210_f1*)(&f1))->unk38 = &f1;
         BSPlatform_BSBethesdaPlatform_RegisterContentListCallback(g_pBSPlatform_BSBethesdaPlatform, &f1);
-        f2.vt = DAT_1419007c8;
+        f2.vt = std_Func_impl_no_alloc_void_cdecl_BSPlatform_BNetUGCServicesStatus_void_BSPlatform_BNetUGCServicesStatus_vftab;
         f2.fn = (void*)sub_140600a20;
         ((Struct_140600210_f2*)(&f2))->unk38 = &f2;
         BSPlatform_BSBethesdaPlatform_RegisterUGCServicesStatusCallback(g_pBSPlatform_BSBethesdaPlatform, &f2);
@@ -77,7 +77,7 @@ extern "C" long long sub_140600210(unsigned int a1) {
             MainMenu_SendMenuProperties_On_5b110();
         }
     }
-    f3.vt = DAT_1418fff88;
+    f3.vt = std_Func_impl_no_alloc_void_cdecl_BSPlatform_BNetResult_unsigned_int64_char_const_ptr64_void_BSPlatform_BNetRe;
     f3.fn = (void*)sub_140600970;
     ((Struct_140600210_f3*)(&f3))->unk38 = &f3;
     return BSPlatform_BSBethesdaPlatform_RequestMessageOfTheDay(g_pBSPlatform_BSBethesdaPlatform, &f3);

@@ -12,7 +12,7 @@ extern "C" void* hkDataWorldDict_ObjectTracker_ctor(void* p, void* q);  // 140c5
 
 extern "C" hkDataWorldDict* sub_140c5b870(hkDataWorldDict* self) {
     *(unsigned int*)&self->memSizeAndFlags = 0x1FFFF;
-    *(void**)self = DAT_141a172e0;
+    *(void**)self = hkDataWorldDict_vftable;
     *(void**)&self->allocator = *(void**)((char*)TlsGetValue(hkMemoryRouter_s_memoryRouter) + 0x58);
     hkMemoryRouter* v = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = v->heap;

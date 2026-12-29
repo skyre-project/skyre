@@ -23,7 +23,7 @@ extern "C" char DAT_1418eed70[];
 
 extern "C" long long sub_1405738d0(Struct_1405738d0_a1* object /* src: GUESS (low) */) {
     ContentMenu_ShowSpinner(object, str_WaitingForData);
-    long long result = GFxValue_ObjectInterface_Invoke((void**)object->unk50, (char*)object->unk60, 0, DAT_1418eed70, 0, 0,
+    long long result = GFxValue_ObjectInterface_Invoke((void**)object->unk50, (char*)object->unk60, 0, str_OnLoginSuccess, 0, 0,
                                                        (unsigned char)(object->unk58 & 0x8f) == 8);
     char* unk40 = (char*)object->unk40;
     if (unk40) {

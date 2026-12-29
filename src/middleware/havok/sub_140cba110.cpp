@@ -8,7 +8,7 @@ extern "C" char DAT_141820b98[];
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 
 extern "C" void** sub_140cba110(hkPlatformObjectWriter* self) {
-    *(void**)self = DAT_141a1b8f8;
+    *(void**)self = hkPlatformObjectWriter_vftable;
     hkReferencedObject_RemoveReference((RefObj*)self->copier);
     hkPlatformObjectWriter__Cache* cache = self->cache;
     if (cache)

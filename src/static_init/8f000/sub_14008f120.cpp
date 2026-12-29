@@ -29,5 +29,5 @@ extern "C" void sub_14008f120()
 {
     TagScope s(0x59);
     BGSRemoveFromPlayerEvent_CreateMembers();
-    BGSRemoveFromPlayerEvent_uiIndex = BGSStoryEventManager_RegisterEvent(BGSStoryEventManager_func(), str_1418e64b0, DAT_1418e64a8, BSTArray_BGSRemoveFromPlayerEvent_MemberArray, false);
+    BGSRemoveFromPlayerEvent_uiIndex = BGSStoryEventManager_RegisterEvent(BGSStoryEventManager_func(), str_PlayerRemoveItem, str_REMP, BSTArray_BGSRemoveFromPlayerEvent_MemberArray, false);
 }

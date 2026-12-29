@@ -15,7 +15,7 @@ extern "C" void** sub_140adda00(hkbNode* a1) {
         *(char**)a1 = hkbNode_vftable;
         hkStringPtr_ctor_a77c0((char*)&a1->name);
         a1->id = 0xFFFF;
-        char* vt = DAT_1419de798;
+        char* vt = hkbModifierGenerator_vftable;
         *(char**)a1 = vt;
         return (void**)vt;
     }

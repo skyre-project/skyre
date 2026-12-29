@@ -14,7 +14,7 @@ extern "C" char DAT_1417df350[];
 extern "C" void* sub_140149cd0(ConcreteObjectFormFactory* self, unsigned int flags) {
     Opaque_140149cd0_v3* result;
     result = (Opaque_140149cd0_v3*)((void*)self);
-    *(void**)self = DAT_1417e1080;
+    *(void**)self = ConcreteFormFactory_EffectSetting_18_vftable;
     CallNoexcept(IFormFactory_UnregisterFormFactory, 0x12);
     *(void**)result = (Opaque_140149cd0_v3*)(IFormFactory_vftable);
     if ((flags & 1) != 0)

@@ -11,7 +11,7 @@ extern "C" char DAT_141973d48[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, void* t, void* p);  // 140cf6890
 extern "C" bool GFxValue_ObjectInterface_SetMember(void* self, void* slot2, const void* key, void* arg, char resolve);  // 140cf8350
-extern "C" char DAT_1418eecd4[];
+extern "C" char str_1418eecd4[];
 extern "C" long long Inventory3DManager_LoadInventoryItem_3de00(void* param_1, TESForm* param_2, char*);  // 14093de00
 extern "C" Inventory3DManager* DAT_1432309f8;
 
@@ -40,7 +40,7 @@ __int64 CraftingSubMenus__EnchantConstructMenu__EnchantmentEntry::InitDisplayDat
         slot.data = 0;
         slot.flags = 4;
         slot.extra = (void*)valueHandle;
-        GFxValue_ObjectInterface_SetMember(ctx->unk00, ctx->unk10, DAT_1418eecd4, &slot.data,
+        GFxValue_ObjectInterface_SetMember(ctx->unk00, ctx->unk10, str_text, &slot.data,
                                            (ctx->unk08 & 0x8F) == 8);
         unsigned int releasedFlag = slot.flags >> 6;  // src: GUESS (medium)
         // Release only when the lookup set bit 6 (the GFxValue owns a reference).

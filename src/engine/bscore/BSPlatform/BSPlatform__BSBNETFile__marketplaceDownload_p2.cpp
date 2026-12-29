@@ -21,7 +21,7 @@ extern "C" void sub_141292e50(BSPlatform__BSBNETFile__download* a1, bool a2, voi
 extern "C" int crt_memcpy_s_96c70(void* a1, unsigned long long a2, const void* a3, unsigned long long a4);
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
-extern "C" const char str_141b58020[];
+extern "C" const char DAT_141b58020[];
 namespace {
 
 __forceinline void* MMAlloc(unsigned long long size) {
@@ -45,7 +45,7 @@ struct BSString {
     uint32_t pad;
 
     __forceinline void SetEmpty() {
-        const char* src = str_141b58020;
+        const char* src = str_Empty_19;
         uint32_t copyLen = 0;
         char* oldData = data;
         uint16_t curCap = cap;

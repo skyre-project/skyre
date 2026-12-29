@@ -72,7 +72,7 @@ extern "C" unsigned long long* sub_140b87570(hkpConstraintInstance* instance, hk
     Struct_140b87570_Value* Value = (Struct_140b87570_Value*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140b87570_v5* unk08 = (Struct_140b87570_v5*)Value->unk08;
     if ((unsigned long long)unk08 < Value->unk18) {
-        unk08->unk00 = DAT_1419f64e8;
+        unk08->unk00 = str_TtEnblConstr;
         unsigned long long timeStamp = __rdtsc();
         unk08->unk08 = timeStamp;
         Value->unk08 = (unsigned long long)&unk08->unk10;

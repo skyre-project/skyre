@@ -113,7 +113,7 @@ extern "C" void sub_140b57710(hkpWorld* self, hkpPhantom* p2, int p3) {
     cmd.flag = p3;
     if (self->criticalOperationsLockCount == 0) {
         self->criticalOperationsLockCount = 1;
-        mark2(str_1419f5078, str_Stbroadphase);
+        mark2(str_LtUpdateFilterOnPhantom, str_Stbroadphase);
         unsigned n = self->broadPhaseQuerySize;
         Scrap23 a;
         a.data = 0;
@@ -135,7 +135,7 @@ extern "C" void sub_140b57710(hkpWorld* self, hkpPhantom* p2, int p3) {
         a.data = a.alloc;
         long long* w = (long long*)self->broadPhase;
         ((VF3)((long long*)*w)[0x13])(w, &p2->collidable.broadPhaseHandle.id, &a);
-        mark1(str_1419f50a0);
+        mark1(str_StUpdateOverlaps);
         int cnt = a.size;
         unsigned long long off = 0;
         int i = 0;
@@ -151,7 +151,7 @@ extern "C" void sub_140b57710(hkpWorld* self, hkpPhantom* p2, int p3) {
             } while (i < cnt);
         }
         if (p3 != 0) {
-            mark1(str_1419f50b8);
+            mark1(str_StcollectionFilter);
             ((VF1)((long long*)*(long long*)p2)[0xd])(p2);
         }
         self->criticalOperationsLockCount -= 1;

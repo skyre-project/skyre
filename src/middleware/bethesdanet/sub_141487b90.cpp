@@ -2,12 +2,13 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Constructs a request object: sets vtables, moves a3's payload into self+0x23028, sets Accept header and content type, returns self.
 #include "types/Struct_14134dc00.h"
+#include "global_names.h"
 struct Q;
 extern "C" char DAT_141af2038[];
-extern "C" char DAT_141af2028[];
-extern "C" char DAT_141af2398[];
+extern "C" char str_141af2028[];
+extern "C" char str_141af2398[];
 extern "C" char DAT_141b21428[];
-extern "C" char DAT_141b0d650[];
+extern "C" char str_141b0d650[];
 extern "C" char DAT_141b214f8[];
 extern "C" void sub_1413d39a0_decl_unused();
 extern "C" void* bnet_Request_ctor_d39a0(void* self, int id, void* arg, int q, unsigned char a, unsigned char b);  // 1413d39a0
@@ -34,13 +35,13 @@ extern "C" void* sub_141487b90(Struct_14134dc00* self, void* a2, void** a3) {
     a3[1] = 0;
     self->unk23038 = 0;
     bnet_Request_AddAgentHeader_4a520(self);
-    v8 = DAT_141b0d650;
-    bnet_Request_AddHeader_49740((char*)self, DAT_141af2028, &v8);
+    v8 = wstr_ApplicationJson;
+    bnet_Request_AddHeader_49740((char*)self, wstr_Accept, &v8);
     self->unk00 = DAT_141b214f8;
     bnet_Request_AddStandardHeaders(self);
     sub_1413d4070();
     bnet_Request_AddHeader_d4890(self, a2);
-    bnet_Request_AddHeader_d4050(self, DAT_141af2398);
+    bnet_Request_AddHeader_d4050(self, str_ApplicationJson);
     void* platformName = bnet_GetPlatformName(1);
     bnet_Request_AddHeader_d41b0(self, platformName);
     JsonWriter_BeginObject((char*)&self->unk21FB8);

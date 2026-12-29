@@ -32,8 +32,8 @@ extern "C" void sub_1400c2f80() {
         f.arr = g_FavoriteSpellHandler_StaticInit_data;
         try { BSTArrayBase_SetAllocSize(g_Journal_StatsTab_LoadGame_BSTArrayBase_2, &f, g_Setting_iFavoriteItemQueueSize_Interface_Init_c2f80_int, DAT_1420bc688, 8); } catch (...) { throw; }
         f.vptr = vtbl_1417e1408;
-        DAT_1420bc6b8 = vtbl_141988100;
-        sub_1407ad3d0(&DAT_1420bc6b8);
+        g_FavoriteItemHandler_MagicItem_SpellAttack_Event = vtbl_141988100;
+        sub_1407ad3d0(&g_FavoriteItemHandler_MagicItem_SpellAttack_Event);
     }
     atexit(dtor_1417acc30);
 }

@@ -78,7 +78,7 @@ extern "C" char* sub_141111890(hkgpIndexedMesh* a1) {
     a1->unk28 = 0;
     a1->unk30 = 0;
     a1->unk38 = 0;
-    (*(void**)a1) = DAT_141a98290;
+    (*(void**)a1) = hkgpIndexedMesh_vftable;
     Struct_141111890_p* p = (Struct_141111890_p*)&a1->unk40;
     p->unk00 = 0;
     p->unk08 = 0;

@@ -2,6 +2,7 @@
 // Layout: types/hkTempDetectAllocator.h
 #include "types/hkTempDetectAllocator.h"
 #include <windows.h>
+#include "global_names.h"
 extern "C" char DAT_141a194f8[];
 extern "C" char DAT_1432731e0[];
 extern "C" char DAT_1432737e0[];
@@ -35,7 +36,7 @@ extern "C" long long hkMapBase_remove_ByKey_78ab0(void* self, long long a2);  //
 // sub_140c76fc0: hkTempDetectAllocator constructor (vtable, critical section, embedded buffers, field init)
 void* hkTempDetectAllocator::ctor() {
     SKD_FN(140c76fc0);
-    *(void**)this = DAT_141a194f8;
+    *(void**)this = hkTempDetectAllocator_vftable;
     hkCriticalSection_ctor(&this->lock, 0);
     this->child = 0;
     this->callTree.nodes.data = 0;

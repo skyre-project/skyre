@@ -57,12 +57,12 @@ extern "C" void* sub_141318400(void* a1, void* a2) {
     } else if (!bnet_Logger_IsMuted(g_BSPlatform_BNet_FillContentInfo_index, (unsigned int)(uintptr_t)a2 + 3)) {
         if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)(unsigned int)g_BSPlatform_BNet_FillContentInfo_index) <= 3)
             bnet_Logger_Log_bnet_BdkMemoryLogT((void*)(uintptr_t)((unsigned int)(uintptr_t)a2 + 3),
-                                               DAT_141acd380,
-                                               DAT_141acd328);
+                                               str_FixedStringWarningAddBNETFIXEDSTRING,
+                                               str_AppendingFixedStringWithNullptr);
         if (bnet_Logger_GoesToReport(3, g_BSPlatform_BNet_FillContentInfo_index))
             bnet_ReportLog_bdk_memory((void*)3,
-                                      DAT_141acd380,
-                                      DAT_141acd328);
+                                      str_FixedStringWarningAddBNETFIXEDSTRING,
+                                      str_AppendingFixedStringWithNullptr);
     }
     self->unk120 = 0;
     self->unk122 = 0;

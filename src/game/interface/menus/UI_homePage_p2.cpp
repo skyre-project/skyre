@@ -87,7 +87,7 @@ extern "C" int DAT_14369ac98;
 extern "C" void* DAT_14369aea8;
 extern "C" float DAT_1420db890[4];
 extern "C" float DAT_1420db8b0[4];
-extern "C" char str_141b58020[];
+extern "C" char DAT_141b58020[];
 extern "C" void* vtbl_141b59880[];
 extern "C" void* vtbl_141b59cc8[];
 extern "C" void* vtbl_141b5a570[];
@@ -285,7 +285,7 @@ void UI_homePage::Initialize(MenuPageHost* owner /* src: GUESS (low) */) {
     {
         UI_Button3* btn = new UI_Button3(((char*)this));
         this->unkB0 = btn;
-        UI_Button3_SetText((char*)btn, str_141b58020);
+        UI_Button3_SetText((char*)btn, str_Empty_19);
         UI_image3* img = new UI_image3(nullptr);
         Struct_1415ff4e0_tex* tex = (Struct_1415ff4e0_tex*)FindTex(0x1c);
         ((Struct_1415ff4e0_img*)img)->unkB0 = (char*)tex;
@@ -314,7 +314,7 @@ void UI_homePage::Initialize(MenuPageHost* owner /* src: GUESS (low) */) {
     {
         UI_Button3* btn = new UI_Button3(((char*)this));
         this->unkC0 = btn;
-        UI_Button3_SetText((char*)btn, str_141b58020);
+        UI_Button3_SetText((char*)btn, str_Empty_19);
         UI_image3* img = new UI_image3(nullptr);
         Struct_1415ff4e0_tex* tex = (Struct_1415ff4e0_tex*)FindTex(0x1c);
         ((Struct_1415ff4e0_img*)img)->unkB0 = (char*)tex;

@@ -90,7 +90,7 @@ extern "C" void sub_1402cd350(char a1, char* player /* src: GUESS (medium) */, f
         char* v5 = ((Struct_1402cd350_ret*)(getv(player)))->unkD8;
         if (!v5) return;
         hkpWorldCinfo_ctor_d0920((Cinfo*)&pk, (const Cinfo*)(player + 0xc5e0));
-        pk.vt = DAT_141824020;
+        pk.vt = bhkWorldCinfo_vftable;
         *(unsigned*)&worldExtents[0] = 0x40400000u;
         *(unsigned*)&worldExtents[1] = 0x40400000u;
         worldExtents[2] = kFloat_4;

@@ -8,7 +8,7 @@ extern "C" char DAT_141a126d8[];
 extern "C" long long hkpArrayAction_dtor_a1b20(void*);  // 140ca1b20
 
 extern "C" long long sub_140c41450(hkpEaseConstraintsAction* self) {
-    *(void**)self = DAT_141a126d8;
+    *(void**)self = hkpEaseConstraintsAction_vftable;
     int capacityAndFlags = self->originalLimits.capacityAndFlags;
     self->originalLimits.size = 0;
     if (capacityAndFlags >= 0)

@@ -275,18 +275,18 @@ extern "C" void sub_1409492e0(void* a1, Struct_1409492e0_a2* a2, BSString* a3) {
                             float fl = (float)(int)d;
                             if (d - fl < 0.0f)
                                 fl = fl - 1.0f;
-                            unitStr = (fl == 1.0f) ? *(const char**)&((Struct_1409492e0_DAT_1420aefb8*)DAT_1420aefb8)->unk08 : *(const char**)&((Struct_1409492e0_DAT_1420aefb8*)DAT_1420aef70)->unk08;
+                            unitStr = (fl == 1.0f) ? *(const char**)&((Struct_1409492e0_DAT_1420aefb8*)sEffectsListDisplayHour_Setting)->unk08 : *(const char**)&((Struct_1409492e0_DAT_1420aefb8*)sEffectsListDisplayHours_Setting)->unk08;
                         } else if (d >= 60.0f) {
                             d = d * 0.016666668f;
                             float fl = (float)(int)d;
                             if (d - fl < 0.0f)
                                 fl = fl - 1.0f;
-                            unitStr = (fl == 1.0f) ? *(const char**)&((Struct_1409492e0_DAT_1420aefb8*)DAT_1420aefa0)->unk08 : *(const char**)&((Struct_1409492e0_DAT_1420aefb8*)DAT_1420aef58)->unk08;
+                            unitStr = (fl == 1.0f) ? *(const char**)&((Struct_1409492e0_DAT_1420aefb8*)sEffectsListDisplayMin_Setting)->unk08 : *(const char**)&((Struct_1409492e0_DAT_1420aefb8*)sEffectsListDisplayMins_Setting)->unk08;
                         } else {
                             float fl = (float)(int)d;
                             if (d - fl < 0.0f)
                                 fl = fl - 1.0f;
-                            unitStr = (fl == 1.0f) ? *(const char**)&((Struct_1409492e0_DAT_1420aefb8*)DAT_1420aef88)->unk08 : *(const char**)&((Struct_1409492e0_DAT_1420aefb8*)DAT_1420ad4d0)->unk08;
+                            unitStr = (fl == 1.0f) ? *(const char**)&((Struct_1409492e0_DAT_1420aefb8*)sEffectsListDisplaySec_Setting)->unk08 : *(const char**)&((Struct_1409492e0_DAT_1420aefb8*)sEffectsListDisplaySecs_Setting)->unk08;
                         }
                         crt_sprintf_s_18990(source, 0x800, " %s%.0f%s %s", g_strFontFaceEverywhereMediumFontSize20Color, (double)d, g_strFont, unitStr);
                         strcat_s(destination, 0x800, source);

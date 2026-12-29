@@ -1,5 +1,6 @@
 // name: `anonymous namespace'::Context::writeReals  // src: FO4_PDB (`anonymous namespace'::Context::writeReals, grow rv6 G1)
 #include <stdint.h>
+#include "global_names.h"
 
 namespace {
 struct StrBuf {
@@ -10,7 +11,7 @@ struct StrBuf {
 };
 }
 
-extern "C" void*** off_1420BCE00;
+extern "C" void*** DAT_1420bce00;
 
 extern "C" void hkStringBuf_printf(char* s, const char* fmt, ...);  // 140aadd40
 extern "C" void* hkStringBuf_append(char* a1, const void* a2, int a3);  // 140aae3a0
@@ -56,8 +57,8 @@ extern "C" void sub_140c72790(const char* a1, Opaque_140c72790_a2* a2, const flo
                 int cap2 = s2.capAndFlags;
                 s2.size = 0;
                 if (cap2 >= 0) {
-                    (*(void (**)(void*, void*, int))(*(char**)&off_1420BCE00 + 0x20))(
-                        &off_1420BCE00, s2.data, cap2 & 0x3FFFFFFF);
+                    (*(void (**)(void*, void*, int))(*(char**)&hkContainerTempAllocator_s_alloc + 0x20))(
+                        &hkContainerTempAllocator_s_alloc, s2.data, cap2 & 0x3FFFFFFF);
                 }
             }
         } else {
@@ -68,8 +69,8 @@ extern "C" void sub_140c72790(const char* a1, Opaque_140c72790_a2* a2, const flo
         int cap1 = s1.capAndFlags;
         s1.size = 0;
         if (cap1 >= 0) {
-            (*(void (**)(void*, void*, int))(*(char**)&off_1420BCE00 + 0x20))(
-                &off_1420BCE00, s1.data, cap1 & 0x3FFFFFFF);
+            (*(void (**)(void*, void*, int))(*(char**)&hkContainerTempAllocator_s_alloc + 0x20))(
+                &hkContainerTempAllocator_s_alloc, s1.data, cap1 & 0x3FFFFFFF);
         }
     }
 }

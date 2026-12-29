@@ -39,7 +39,7 @@ extern "C" char DAT_141b58020[];  // default empty string
 extern "C" char DAT_1418eed98[];  // "HideSpinner"
 extern "C" char DAT_1418eede8[];  // "ShowLoginScreen_AfterFailure"
 extern "C" char DAT_1418eedf8[];  // "$CreateAcct_BNET_CANNOT_CONNECT"
-extern "C" char DAT_1418eee18[];  // "$CONTINUE"
+extern "C" char str_1418eee18[];  // "$CONTINUE"
 extern "C" char DAT_1418eec40[];  // MessageBoxData::vftable
 extern "C" char DAT_1418efa28[];  // LoginMenu::errorCallback::vftable
 extern "C" char DAT_1417e16e8[];  // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>::vftable
@@ -113,16 +113,16 @@ extern "C" void sub_14057bcb0(unsigned a1) {
         if (s.p)
             msg = s.p;
         GfxVal v = {0, 4, msg};
-        GFxValue_ObjectInterface_Invoke(g_LoginMenu_ResetGlobals_pGFxValue, g_pVObj, 0, DAT_1418eede8, &v, 1, (g_LoginMenu_ResetGlobals_int & 0x8F) == 8);
+        GFxValue_ObjectInterface_Invoke(g_LoginMenu_ResetGlobals_pGFxValue, g_pVObj, 0, str_HideSpinner, &v, 1, (g_LoginMenu_ResetGlobals_int & 0x8F) == 8);
         if (v.type & 0x40)
             GFxValue_ObjectInterface_ObjectRelease(v.data, &v, v.str);
     } else {
-        GFxValue_ObjectInterface_Invoke(g_LoginMenu_ResetGlobals_pGFxValue, g_pVObj, 0, DAT_1418eed98, 0, 0, (g_LoginMenu_ResetGlobals_int & 0x8F) == 8);
+        GFxValue_ObjectInterface_Invoke(g_LoginMenu_ResetGlobals_pGFxValue, g_pVObj, 0, str_ShowLoginScreenAfterFailure, 0, 0, (g_LoginMenu_ResetGlobals_int & 0x8F) == 8);
         sub_14060f790();
         MessageBoxData* box = (MessageBoxData*)MMAlloc(0x50);
         if (box) {
             box->unk08 = 0;
-            *(void**)box = DAT_1418eec40;
+            *(void**)box = MessageBoxData_vftable;
             box->bodyText.data = nullptr;
             *(unsigned int*)&box->bodyText.size = 0;
             BSTArrayHeapAllocator_ctor(&box->buttonText);
@@ -157,7 +157,7 @@ extern "C" void sub_14057bcb0(unsigned a1) {
             if (!cap) {
                 box->bodyText.size = 0;
             } else {
-                CopyLit(buf, cap, DAT_1418eedf8, v10);
+                CopyLit(buf, cap, str_CreateAcctBNETCANNOTCONNECT, v10);
                 *(char*)(box->bodyText.data + v10) = 0;
                 unsigned short l = 0xFFFF;
                 if (v10 <= 0xFFFF)
@@ -194,7 +194,7 @@ extern "C" void sub_14057bcb0(unsigned a1) {
                 if (!(unsigned)capb) {
                     elem->unk08 = 0;
                 } else {
-                    CopyLit(tbuf, capb, DAT_1418eee18, v27);
+                    CopyLit(tbuf, capb, str_CONTINUE, v27);
                     *(char*)(v27 + (char*)elem->unk00) = 0;
                     if (v27 <= 0xFFFF)
                         v18 = v27;
@@ -206,7 +206,7 @@ extern "C" void sub_14057bcb0(unsigned a1) {
         LoginMenu__errorCallback* cb = (LoginMenu__errorCallback*)MMAlloc(0x18);
         if (cb) {
             cb->_refCount = 0;
-            *(void**)cb = DAT_1418efa28;
+            *(void**)cb = LoginMenu_errorCallback_vftable;
             cb->unk10 = code;
         }
         Struct_14057bcb0_old* old = (Struct_14057bcb0_old*)*(char**)&box->callback;

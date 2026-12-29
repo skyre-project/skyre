@@ -4,6 +4,7 @@
 #include <windows.h>
 #include "types/GFxMorphCharacterDef.h"
 #include "types/Struct_140d7fde0.h"
+#include "global_names.h"
 
 extern "C" GFxMorphCharacterDef* GFxMorphCharacterDef_ctor(void*);  // 140e78050
 extern "C" void GFxMovieDataDef_LoadTaskData_AddResource(void*, unsigned int*, void*);  // 140d7da90
@@ -15,7 +16,7 @@ extern "C" char DAT_141a3d088[];
 
 extern "C" void sub_140e0b560(GFxSwfLoadContext* p /* name src: FO4_PDB */, char* tagInfo /* name src: FO4_PDB */) {
     unsigned int id = (unsigned short)GFxLoadProcess_ReadU16((char*)p);  // src: GUESS (medium) log id
-    GFxLogBase_LogParse_2b8b0(&(p->unk20), DAT_141a3d088, id);
+    GFxLogBase_LogParse_2b8b0(&(p->unk20), str_ShapeMorphLoaderId, id);
     char* obj = *(char**)&p->inputStream->unk38;  // src: GUESS (low) factory object
     void* r = (*(void* (**)(void*, unsigned int, int))(*(char**)obj + 0x50))(obj, 0x178, 0);  // src: GUESS (low) factory allocation result
     GFxMorphCharacterDef* loader;  // src: GUESS (medium) constructed loader object

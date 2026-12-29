@@ -10,6 +10,6 @@ extern "C" void* DAT_1431e0580;
 extern "C" const char DAT_14184258c[];
 
 extern "C" void sub_14001fd40() {
-  try { BSFixedString_ctor_b0f90(&RaceSubTag, DAT_14184258c); } catch (...) { throw; }
+  try { BSFixedString_ctor_b0f90(&RaceSubTag, str_Race); } catch (...) { throw; }
   crt_atexit(BSFixedString_Release_On_4bad0);
 }

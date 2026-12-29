@@ -31,7 +31,7 @@ extern "C" void hkQueue_hkpRigidBody_releaseMemory(char* obj);  // 140ba7570
 
 extern "C" void** sub_140ba70a0(hkpBallGun* self, __int64 flags, __int64 a3, __int64 a4) {
     unsigned char v16;
-    *(void**)self = DAT_1419fb268;
+    *(void**)self = hkpBallGun_vftable;
     while (((Struct_140ba70a0_addedBodies*)self->addedBodies)->unk14) {
         Struct_140ba70a0* addedBodies = (Struct_140ba70a0*)self->addedBodies;
         __int64 unk0C = addedBodies->unk0C;

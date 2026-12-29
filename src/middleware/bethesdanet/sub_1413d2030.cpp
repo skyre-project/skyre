@@ -22,7 +22,7 @@ extern "C" void* sub_1413d2030(void* self, void* a2, char* a3) {
         void* r8 = str_false;
         if (a3[0x358])
             r8 = str_true;
-        bnet_Url_AppendParameter(self, DAT_14184c658, r8);
+        bnet_Url_AppendParameter(self, str_download, r8);
     }
     return self;
 }

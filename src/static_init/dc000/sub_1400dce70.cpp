@@ -17,8 +17,8 @@ extern "C" long long DAT_143266c98;
 extern "C" void* sub_1400dce70() {
     Opaque_1400dce70_r* r = (Opaque_1400dce70_r*)(BSGetTimeStepModifier_getVtable());
     DAT_143266c90 = r;
-    BSGetTimeStepModifierTypeInfo = (void*)str_141a01b50;
-    DAT_143266c78 = (void*)str_141a01c68;
+    BSGetTimeStepModifierTypeInfo = (void*)str_BSGetTimeStepModifier;
+    DAT_143266c78 = (void*)str_BSGetTimeStepModifier_2;
     DAT_143266c80 = (void*)&sub_140bafee0;
     DAT_143266c88 = (void*)&sub_140bafef0;
     DAT_143266c98 = 0x58;

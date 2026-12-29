@@ -12,7 +12,7 @@ extern "C" void* sub_140b999c0(hkpMouseSpringAction* self, Opaque_140b999c0_a2* 
     hkpMouseSpringAction* p = self;
     hkpUnaryAction_ctor(self, a2, 0);
     *(unsigned int*)&p->springDamping = 0x3f000000u;
-    *(void**)p = DAT_1419f6a78;
+    *(void**)p = hkpMouseSpringAction_vftable;
     *(unsigned int*)&p->springElasticity = 0x3e99999au;
     *(unsigned int*)&p->maxRelativeForce = 0x437a0000u;
     *(unsigned int*)&p->objectDamping = 0x3f733333u;

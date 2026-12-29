@@ -717,7 +717,7 @@ extern "C" char* sub_140b531c0(Struct_140b531c0_a1* a1, const Cinfo* a2, unsigne
     a1->unk39C = one - ((v38 * kFloat_0p3) * v48) * (a1->unk3E0 * c8);
     a1->unk394 = v48;
     a1->unk398 = one / ((v38 * kFloat_0p02) * v9_f);
-    a1->unk3A0 = (a1->unk3E0 * c8) * DAT_1419f5588;
+    a1->unk3A0 = (a1->unk3E0 * c8) * str_UUU_2;
     a1->unk3A4 = v42;
     a1->unk3A8 = v45;
     a1->unk3AC = (uint16_t)(u5.i >> 16);

@@ -11,7 +11,7 @@ extern "C" long long sub_140600300() {
     long long result;
     void* v1[9];
     if (!DAT_143211b40) {
-        v1[0] = DAT_1418fff88;
+        v1[0] = std_Func_impl_no_alloc_void_cdecl_BSPlatform_BNetResult_unsigned_int64_char_const_ptr64_void_BSPlatform_BNetRe;
         v1[1] = (void*)&sub_140600970;
         v1[7] = v1;
         return BSPlatform_BSBethesdaPlatform_RequestMessageOfTheDay(g_pBSPlatform_BSBethesdaPlatform, v1);

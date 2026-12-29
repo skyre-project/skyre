@@ -17,7 +17,7 @@ extern "C" const char DAT_141b04100[];  // src: GUESS (confidence: medium) (text
 extern "C" const char DAT_141b58020[];  // src: GUESS (confidence: medium) (default error text)
 
 extern "C" const char* sub_1413be490(void* owner /* src: GUESS (high) */, int status /* src: GUESS (high) */) {
-    const char* text = (status == 0x191) ? DAT_141b04100 : str_Empty_19;
+    const char* text = (status == 0x191) ? str_PossibleCausesInvalidOrMissingXClientAPI_2 : str_Empty_19;
     if (*text)
         return text;
 

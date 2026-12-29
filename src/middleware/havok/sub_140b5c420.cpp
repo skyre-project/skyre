@@ -3,6 +3,7 @@
 // header 0x1ffff, vptr 0x1419f4f58, empty arrays at +0x40/+0x50/+0x60 and +0x1a8..+0x278 (17 x 0x10), +0x78 = 0,
 // u16 +0x11c = 0x8000, +0x114 = -15. Returns this.
 #include "types/hkpWorld.h"
+#include "global_names.h"
 
 namespace {
 // Struct_empty_array_a0: the fields this code uses; src: SHAPE (2 accesses, class not known)
@@ -23,7 +24,7 @@ static __forceinline void empty_array(char* a) {
 extern "C" char* sub_140b5c420(hkpWorld* self, int f) {
     (void)f;
     *(unsigned int*)&self->memSizeAndFlags = 0x1ffff;
-    *(char**)self = DAT_1419f4f58;
+    *(char**)self = hkpWorld_vftable;
     empty_array((char*)&self->activeSimulationIslands);
     empty_array((char*)&self->inactiveSimulationIslands);
     empty_array((char*)&self->dirtySimulationIslands);

@@ -15,14 +15,14 @@ extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_dtor();  // 140ce0f30
 
 extern "C" void** sub_1417accb0() {
-    DAT_1420bc698 = (void*)FavoriteWeaponHandler_vftable;
-    sub_14073e450((void*)&DAT_1420bc698);
+    g_FavoriteItemHandler_TESObjectWEAP_WeaponAttack_Event = (void*)FavoriteWeaponHandler_vftable;
+    sub_14073e450((void*)&g_FavoriteItemHandler_TESObjectWEAP_WeaponAttack_Event);
     if (g_FavoriteWeaponHandler_StaticInit_data) {
         BSTArrayHeapAllocator_Deallocate((void**)&g_FavoriteWeaponHandler_StaticInit_data);
         g_Journal_StatsTab_LoadGame_BSTArrayBase = 0;
     }
     BSTArrayBase_dtor_e0ca0();
     BSTArrayHeapAllocator_dtor();
-    DAT_1420bc698 = (void*)BSTEventSink_WeaponAttack_Event_vftable;
+    g_FavoriteItemHandler_TESObjectWEAP_WeaponAttack_Event = (void*)BSTEventSink_WeaponAttack_Event_vftable;
     return (void**)BSTEventSink_WeaponAttack_Event_vftable;
 }

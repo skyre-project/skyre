@@ -31,7 +31,7 @@ __forceinline void relArr(char* a, int d) {
 }
 
 extern "C" void** sub_140c28e20(hkpStorageMeshShape__SubpartStorage* a1) {
-    *(void**)a1 = DAT_141a10358;
+    *(void**)a1 = hkpStorageMeshShape_SubpartStorage_vftable;
     relArr<2>((char*)a1, 0x60);
     relArr<4>((char*)a1, 0x50);
     relArr<1>((char*)a1, 0x40);

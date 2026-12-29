@@ -2,6 +2,7 @@
 #include "types/GASValue.h"
 #include "types/GASFnCall.h"
 #include <stdint.h>
+#include "global_names.h"
 
 namespace {
 // Struct_140d6c0e0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -19,7 +20,7 @@ extern "C" char DAT_141a2caa4[];
 
 extern "C" void sub_140d6c0e0(GASFnCall* a1) {
     if (!GASFnCall_CheckThisPtr(a1, 7)) {
-        GASFnCall_ThisPtrError((char*)a1, DAT_141a2caa4, 0, 0);
+        GASFnCall_ThisPtrError((char*)a1, str_Array, 0, 0);
         return;
     }
     Struct_140d6c0e0_p* p = (Struct_140d6c0e0_p*)a1->ThisPtr;

@@ -5,6 +5,7 @@
 #include "types/GVClass_141a2c118.h"
 #include "types/Struct_140d5f1e0.h"
 #include "types/GFxSprite.h"
+#include "global_names.h"
 
 namespace {
 // Struct_140d5f1e0_unk258: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -100,7 +101,7 @@ extern "C" void sub_140d5f1e0(GFxSprite* self, GFxASCharacter__FillTabableParams
         if (proto) {
             unk258 = (char*)&self->ASEnvironment_StringContext_pContext;
             buffer[0] = 0;
-            constStringNode = (Struct_140d5f1e0_v17*)GASStringManager_CreateConstStringNode(((Struct_140d5f1e0_unk258*)self->ASEnvironment_StringContext_pContext)->unk4F8, DAT_141a29800, 0xb, 0);
+            constStringNode = (Struct_140d5f1e0_v17*)GASStringManager_CreateConstStringNode(((Struct_140d5f1e0_unk258*)self->ASEnvironment_StringContext_pContext)->unk4F8, str_tabChildren, 0xb, 0);
             ++constStringNode->unk10;
             memberFound = (*(bool (**)(char*, char*, unsigned long long**, char*))((Struct_140d5f1e0_unk20*)proto->unk20)->unk58)(
                 (char*)&proto->unk20, unk258, (unsigned long long**)&constStringNode, buffer);

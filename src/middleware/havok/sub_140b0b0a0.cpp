@@ -119,7 +119,7 @@ extern "C" void* sub_140b0b0a0(hkbFootIkModifier* a1, void** context /* name src
     Struct_140b0b0a0_tb* tb = (Struct_140b0b0a0_tb*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140b0b0a0_cur* cur = (Struct_140b0b0a0_cur*)tb->unk08;
     if ((char*)cur < (char*)tb->unk18) {
-        cur->unk00 = (void*)DAT_1419e4740;
+        cur->unk00 = (void*)str_TthkbFootIkModifierUpdate;
         unsigned long long t = __rdtsc();
         cur->unk08 = (unsigned int)t;
         tb->unk08 = (char*)&cur->unk10;

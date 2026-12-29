@@ -48,7 +48,7 @@ struct Rel {
 
 extern "C" __int64* sub_14127e770(__int64* a1, __int64 a2) {
     Struct_14127e770_v4* newCallback = (Struct_14127e770_v4*)g_bnet_ModDetails_dtor_pItem(0x4D0);
-    newCallback->unk00 = DAT_141ad18a8;
+    newCallback->unk00 = bnet_detail_CallbackImpl_1_bnet_UniquePtr_bnet_Mods_ListContentResponse_bnet_HttpResponseInfo_vftable;
     newCallback->unk08 = 0;
     newCallback->unk10 = 0;
     __int64* sourceFunction = (__int64*)(a2 + 8);
@@ -75,7 +75,7 @@ extern "C" __int64* sub_14127e770(__int64* a1, __int64 a2) {
     }
     bnet_CallbackParams_ctor_81040(&newCallback->unk78, (void*)(a2 + 0x78));
     *(char*)&newCallback->unk4C8 = ((Struct_14127e770_a2*)a2)->unk4C8;
-    newCallback->unk00 = DAT_141ad18c8;
+    newCallback->unk00 = bnet_Callback_bnet_UniquePtr_bnet_Mods_ListContentResponse_bnet_HttpResponseInfo_vftable;
     *(void**)a1 = newCallback;
     a1[1] = (__int64)bnet_DeleteObject_7f180;
     return a1;

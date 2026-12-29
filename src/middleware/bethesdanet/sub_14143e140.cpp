@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: bnet::Catalog::Url_CategoryPathByAlias  // src: GUESS (confidence: high) (calls bnet::Url::Url(a2), then bnet::Url::AppendParameter(a2, "category_alias", <alias or a3>); returns a2)
 // sub_14143e140: calls sub_1413e5980(a2), then sub_1413e5fe0(a2, "category_alias", <alias or a3>); returns a2.
 
@@ -24,7 +25,7 @@ extern "C" long long* sub_14143e140(long long unusedArg /* src: GUESS (low) */, 
         char* v = a3->unk00;
         if (a3->unk10 == v)
             v = (char*)&a3->unk20;
-        bnet_Url_AppendParameter(urlOut, DAT_141b179c0, v);
+        bnet_Url_AppendParameter(urlOut, str_categoryAlias, v);
         return urlOut;
     } catch (...) {
         throw;

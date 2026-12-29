@@ -43,7 +43,7 @@ static __forceinline void Replace(Singleton*& instance, Singleton* newInstance) 
 static __forceinline Singleton* NewNativeFileSystem() {
     constexpr unsigned short kSizeUnknown = 0xFFFF;
     auto* fileSystem = (Singleton*)havok::ThreadRouter()->heap->blockAlloc(sizeof(Singleton));
-    fileSystem->vtbl = DAT_141866d28;
+    fileSystem->vtbl = hkNativeFileSystem_vftable;
     fileSystem->memSizeAndFlags = kSizeUnknown;
     fileSystem->referenceCount = 1;
     fileSystem->unk0C = 0;

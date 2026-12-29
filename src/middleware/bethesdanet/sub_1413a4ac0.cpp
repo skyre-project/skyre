@@ -99,7 +99,7 @@ struct ReqObj : Base0 {
         *(char*)(o + 0x2C0) = 0;
         *(long long*)(o + 0x4C0) = 0;
         *(char*)(o + 0x4C8) = 0;
-        *(void**)o = DAT_141ad8118;
+        *(void**)o = bnet_Callback_bnet_UniquePtr_bnet_impl_FixedVector_bnet_Legal_Document_5_1_1_bnet_impl_StdAllocator_bnet_Legal;
 
         UniquePtr v17(o, bnet_DeleteObject_a8ea0);
         void* p = g_bnet_ModDetails_dtor_pItem(0x23040);

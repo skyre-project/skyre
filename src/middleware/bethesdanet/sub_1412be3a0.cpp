@@ -3,6 +3,7 @@
 #include <intrin.h>
 // Tears down a2's element array, dispatches via sub_1412c0760 and releases the result's shared control block.
 #include <windows.h>
+#include "global_names.h"
 
 namespace {
 // Struct_1412be3a0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -57,7 +58,7 @@ extern "C" unsigned sub_1412be3a0(void* a1, Struct_1412be3a0_a2* a2) {
     if (!a1p || !a1p[0xa])
         return 2;
     void* f[9];
-    f[0] = DAT_141adea58;
+    f[0] = std_Func_impl_no_alloc_lambda_2fb3c22ae0ee0fad541140d4c38cbdaa_void_BSPlatform_BNetResult_unsigned_int64_BSTAr;
     f[1] = a2;
     f[7] = f;
     CtlRes res;

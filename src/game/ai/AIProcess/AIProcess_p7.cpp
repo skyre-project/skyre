@@ -1070,8 +1070,8 @@ extern "C" char Actor_CanRotate(Actor*);  // 140687940
 extern "C" void Actor_RequestRotate_a5bf0(Actor*, void*, float);  // 1406a5bf0
 extern "C" char Actor_IsPathing(long long);  // 1406a6980
 extern "C" void BGSScene_SetSceneActive(BGSScene*, int);  // 1403a8060
-extern "C" unsigned dword_143230774;
-extern "C" long long qword_1431DF408;
+extern "C" unsigned DAT_143230774;
+extern "C" long long DAT_1431df408;
 namespace {
 struct Ref {
     long long p;
@@ -2292,8 +2292,8 @@ void AIProcess::ProcessDialogue_MiddleHigh(Actor* actor /* src: GUESS (medium) *
     Ref trackedRef;  // src: GUESS (medium) - handle stored at this+0x114
     ((void (*)(void*, void*))BSPointerHandleManagerInterface_GetSmartPointer)((void*)((long long)this + 0x114), &trackedRef.p);
 
-    if (this->target == dword_143230774) {
-        if (!((Struct_140732460_qword_1431DF408*)qword_1431DF408)->unkB1) {
+    if (this->target == hPlayer) {
+        if (!((Struct_140732460_qword_1431DF408*)MenuTopicManager_pInstance)->unkB1) {
             ((long long (*)(long long))(*(const Actor_vtbl**)(actor))->EndDialogue)((long long)actor);
             ((long long (*)(long long, bool, bool, int))(*(const Actor_vtbl**)(actor))->SetDialogueWithPlayer)((long long)actor, true, true, 0);
         } else if (Actor_CanRotate(actor)) {

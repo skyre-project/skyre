@@ -134,7 +134,7 @@ extern "C" unsigned int sub_141125490(Opaque_141125490_lpCriticalSection* lpCrit
     Struct_141125490_tls* tls = (Struct_141125490_tls*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_141125490_ptr* ptr = (Struct_141125490_ptr*)tls->unk08;
     if ((unsigned __int64)ptr < tls->unk18) {
-        ptr->unk00 = str_141a986d0;
+        ptr->unk00 = str_TtCollQueryMoppAabbQuery;
         ptr->unk08 = __rdtsc();
         tls->unk08 = (unsigned long long)&ptr->unk10;
     }

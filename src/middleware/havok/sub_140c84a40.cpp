@@ -25,7 +25,7 @@ extern "C" hkpCapsuleCapsuleAgent* sub_140c84a40(void* a1, void* a2, void* a3, h
     hkpCapsuleCapsuleAgent* r = (hkpCapsuleCapsuleAgent*)obj->blockAlloc(0x20);
     *(unsigned int*)&r->memSizeAndFlags = 0x1FFFF;
     r->contactMgr = a4;
-    *(void**)r = DAT_141a1a570;
+    *(void**)r = hkpCapsuleCapsuleAgent_vftable;
     *(unsigned int*)&r->contactPointId = 0xFFFFFFFFu;
     ((Struct_140c84a40_r*)r)->unk1C = 0xFFFF;
     return r;

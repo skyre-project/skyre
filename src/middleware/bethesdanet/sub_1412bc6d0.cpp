@@ -45,7 +45,7 @@ extern "C" void* bnet_DeleteObject_baca0(void* p);  // 1412baca0
 
 extern "C" long long* sub_1412bc6d0(long long* a1, long long* out /* src: GUESS (medium) */) {
     Struct_1412bc6d0_obj* obj = (Struct_1412bc6d0_obj*)g_bnet_ModDetails_dtor_pItem(0x4C8);
-    obj->unk00 = DAT_141add9a8;
+    obj->unk00 = bnet_detail_CallbackImpl_1_bnet_Mods_VerifiedCreatorCheckResponse_bnet_HttpResponseInfo_vftable;
     long long* movedPair;
     unsigned char cleanupFlags;
     long long unk08;
@@ -85,7 +85,7 @@ extern "C" long long* sub_1412bc6d0(long long* a1, long long* out /* src: GUESS 
     _ReadWriteBarrier();
     obj->unk78 = a1[0xF];
     obj->unk4B8 = a1[0x97];
-    obj->unk00 = DAT_141add9c8;
+    obj->unk00 = bnet_Callback_bnet_Mods_VerifiedCreatorCheckResponse_bnet_HttpResponseInfo_vftable;
     *(char**)out = (char*)obj;
     ((void**)out)[1] = (void*)&bnet_DeleteObject_baca0;
     return out;

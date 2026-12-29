@@ -33,7 +33,7 @@ extern "C" long long sub_1405f4680(Struct_1405f4680_a1* self /* src: GUESS (medi
     if (r[0x11f]) {
         void* callbackStorage[9];
         long long platformObject = g_pBSPlatform_BSBethesdaPlatform + object->unk08;
-        callbackStorage[0] = DAT_1418efa58;
+        callbackStorage[0] = std_Func_impl_no_alloc_void_cdecl_BSPlatform_BNetResult_unsigned_int64_int_void_BSPlatform_BNetResult_unsigned;
         callbackStorage[1] = (void*)sub_1405f9f20;
         callbackStorage[7] = callbackStorage;
         long long result = ((long long (*)(long long, void*))(object->unk00))(platformObject, callbackStorage);

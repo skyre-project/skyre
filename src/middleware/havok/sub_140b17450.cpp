@@ -24,8 +24,8 @@ extern "C" hkbSenseHandleModifier* sub_140b17450(hkbSenseHandleModifier* a1) {
     *(short*)&a1->id = -1;
     ((char*)a1)[0x42] = 0;
     ((char*)a1)[0x48] = 1;
-    *(void**)a1 = DAT_1419e1c30;
-    *(void**)&a1->handle = DAT_1419dd4b8;
+    *(void**)a1 = hkbSenseHandleModifier_vftable;
+    *(void**)&a1->handle = hkbHandle_vftable;
     *(int*)&a1->handle.memSizeAndFlags = 0x1FFFF;
     _mm_store_si128((__m128i*)&a1->sensorLocalOffset, _mm_setzero_si128());
     a1->ranges.data = nullptr;

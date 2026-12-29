@@ -53,7 +53,7 @@ extern "C" long long* sub_14128ac00(long long* a1, long long* a2) {
     Fn t1;
     Fn t2;
     Struct_14128ac00_b* b = (Struct_14128ac00_b*)g_bnet_ModDetails_dtor_pItem(0x6D8);
-    b->unk00 = DAT_141addbd8;
+    b->unk00 = bnet_detail_CallbackImpl_1_bnet_Telemetry_EventResponse_bnet_HttpResponseInfo_vftable;
     long long* movedPair;
     long long unk08;
     unsigned char cleanupFlags;
@@ -94,7 +94,7 @@ extern "C" long long* sub_14128ac00(long long* a1, long long* a2) {
     b->unk6D0 = 0;
     b->unk78 = a2[0xF];
     b->unk6C8 = a2[0xD9];
-    b->unk00 = DAT_141addbf8;
+    b->unk00 = bnet_Callback_bnet_Telemetry_EventResponse_bnet_HttpResponseInfo_vftable;
     *a1 = (long long)b;
     a1[1] = (long long)bnet_DeleteObject_8ae50;
     return a1;

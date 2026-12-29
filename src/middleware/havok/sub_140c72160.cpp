@@ -61,8 +61,8 @@ extern "C" void** sub_140c72160(Struct_140c71e60* self /* src: GUESS (medium) */
     int i, j;
 
     hkOstream_ctor_aeca0(v18, streamWriter);
-    hkOstream_printf(v18, DAT_141a19168);
-    hkOstream_printf(v18, DAT_141a19190, 1);
+    hkOstream_printf(v18, str_xmlVersion10EncodingAscii);
+    hkOstream_printf(v18, str_hktagfileVersion, 1);
     PadText(self);
     for (i = 0; i < self->unk58; ++i)
         Context_writeClass(self, (void**)self->unk50 + i, v18);
@@ -76,9 +76,9 @@ extern "C" void** sub_140c72160(Struct_140c71e60* self /* src: GUESS (medium) */
         void** objectClass = hkDataObject_getClass(&currentObject, buffer);
         char* rdi = ((char* (*)(void**))hkDataClass_getName)(objectClass);
         hkDataClass_dtor(buffer);
-        hkOstream_printf(v18, DAT_141a19130, self->unk00, esi, rdi);
+        hkOstream_printf(v18, str_objectIdType, self->unk00, esi, rdi);
         Context_writeObjectMembers((char*)self, &currentObject, v18);
-        hkOstream_printf(v18, DAT_141a19158, self->unk00);
+        hkOstream_printf(v18, str_object, self->unk00);
         hkRefPtr_Release(&currentObject);
     }
     *(char*)((long long)self->unk00 + (long long)(self->unk08 - self->unk10)) = 0;
@@ -92,6 +92,6 @@ extern "C" void** sub_140c72160(Struct_140c71e60* self /* src: GUESS (medium) */
         hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)self, v13, 1);
     }
     self->unk08 = unk08;
-    hkOstream_printf(v18, DAT_141a191b0);
+    hkOstream_printf(v18, str_hktagfile);
     return ((void** (*)(void**))hkOstream_dtor_aeed0)(v18);
 }

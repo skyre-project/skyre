@@ -18,7 +18,7 @@ extern "C" void* sub_1400dcf40() {
     Opaque_1400dcf40_r* r = (Opaque_1400dcf40_r*)(GetGlobal_b0340());
     DAT_1432672d0 = r;
     BSIStateManagerModifierBSIStateManagerStateListenerTypeInfo = (void*)str_141a007a8;
-    DAT_1432672b8 = (void*)str_141a00b60;
+    DAT_1432672b8 = (void*)str_BSIStateManagerModifier;
     DAT_1432672c0 = (void*)&BSIStateManagerModifier_BSIStateManagerStateListener_dtor_b0150;
     DAT_1432672c8 = (void*)&sub_140bb0170;
     DAT_1432672d8 = 0x18;

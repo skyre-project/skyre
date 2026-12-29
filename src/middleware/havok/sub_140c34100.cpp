@@ -91,8 +91,8 @@ extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int el
 extern "C" uint32_t DAT_14325a8e0;
 extern "C" char DAT_141a11db8[];
 extern "C" char DAT_1419c09c0[];
-extern "C" float flt_1417E2820;
-extern "C" void** off_1420BCE08;
+extern "C" float DAT_1417e2820;
+extern "C" void** DAT_1420bce08;
 
 namespace {
 struct alignas(16) StackNode {
@@ -148,7 +148,7 @@ extern "C" int32_t* sub_140c34100(Struct_140c34100_a1* a1, int32_t* a2, KeyStrea
     Struct_140c34100_tls* tls = (Struct_140c34100_tls*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140c34100_cur* cur = (Struct_140c34100_cur*)tls->unk08;
     if ((uint64_t)cur < tls->unk18) {
-        cur->unk00 = DAT_141a11db8;
+        cur->unk00 = str_TtColl3;
         uint64_t tsc = __rdtsc();
         cur->unk08 = tsc;
         tls->unk08 = (uint64_t)&cur->unk10;
@@ -182,7 +182,7 @@ extern "C" int32_t* sub_140c34100(Struct_140c34100_a1* a1, int32_t* a2, KeyStrea
     node.f2a = 0xFF;
 
     sub_140b3b520(node.f30);
-    node.f68 = flt_1417E2820;
+    node.f68 = kFloat_Neg1;
     node.f29 = (uintptr_t)&node - (uintptr_t)&node.f24;
     node.f21 = 8;
     node.f22 = 0;
@@ -209,7 +209,7 @@ extern "C" int32_t* sub_140c34100(Struct_140c34100_a1* a1, int32_t* a2, KeyStrea
     int cap = collector.arr.capAndFlags;
     if (cap >= 0) {
         int num = (cap & 0x3FFFFFFF) * 2;
-        hkArrayUtil_reserve(&off_1420BCE08, &collector.arr, num > 0 ? num : 0, 0x20);
+        hkArrayUtil_reserve(&hkContainerHeapAllocator_s_alloc, &collector.arr, num > 0 ? num : 0, 0x20);
     }
     collector.arr.size = 0;
     collector.vftable[0](&collector, 0);

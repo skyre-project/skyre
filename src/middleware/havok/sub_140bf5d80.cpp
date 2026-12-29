@@ -4,6 +4,7 @@
 #include <windows.h>
 #include <intrin.h>
 #include "types/hkaAnimationControl.h"
+#include "global_names.h"
 
 namespace {
 // Struct_140bf5d80_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -35,7 +36,7 @@ extern "C" char DAT_141a09e38[];
 
 extern "C" char* sub_140bf5d80(hkaDefaultAnimationControl* self, Struct_140bf5d80_a2* other) {
     hkaAnimationControl_ctor((char*)self, (char*)other->unk38);
-    (*(void**)self) = DAT_141a09e38;
+    (*(void**)self) = hkaDefaultAnimationControl_vftable;
     *(unsigned long long*)&self->defaultListeners.data = 0;
     *(unsigned int*)&self->defaultListeners.size = 0;
     *(unsigned int*)&self->defaultListeners.capacityAndFlags = 0x80000000;

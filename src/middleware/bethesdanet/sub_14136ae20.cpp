@@ -4,6 +4,7 @@
 #include "types/Struct_14134dc00.h"
 #include <windows.h>
 #include <intrin.h>
+#include "global_names.h"
 
 namespace {
 // Struct_14136ae20_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -50,16 +51,16 @@ extern "C" void bnet_InitiateUploadRequest_WriteBody(void* self, void* a, void* 
 extern "C" char DAT_141af8960[];
 extern "C" char DAT_141af8b88[];
 extern "C" char DAT_141af8c10[];
-extern "C" char DAT_141b0d650[];
-extern "C" char DAT_141af2028[];
-extern "C" char DAT_141af2398[];
+extern "C" char str_141b0d650[];
+extern "C" char str_141af2028[];
+extern "C" char str_141af2398[];
 
 extern "C" char* sub_14136ae20(Struct_14134dc00* self, void** a2, void* a3, void* a4, void* a5) {
     void* copy[2];
     Struct_14136ae20_v10* sessionBlock;
     Struct_14136ae20_v11* releasedBlock;
 
-    bnet_Request_ctor_d39a0(self, 10, DAT_141af8960, 1, 0, 0);
+    bnet_Request_ctor_d39a0(self, 10, str_ugcmodsV2UploadInitiate, 1, 0, 0);
     self->unk00 = DAT_141af8b88;
     JsonWriter_ctor_ffec0(&(*(unsigned char*)&self->unk21FB8));
 
@@ -73,8 +74,8 @@ extern "C" char* sub_14136ae20(Struct_14134dc00* self, void** a2, void* a3, void
     self->unk23038 = 0;
 
     bnet_Request_AddAgentHeader_6b0f0(self);
-    a5 = DAT_141b0d650;
-    bnet_Request_AddHeader_49740((char*)self, DAT_141af2028, &a5);
+    a5 = wstr_ApplicationJson;
+    bnet_Request_AddHeader_49740((char*)self, wstr_Accept, &a5);
     self->unk00 = DAT_141af8c10;
     bnet_Request_AddStandardHeaders(self);
 
@@ -88,7 +89,7 @@ extern "C" char* sub_14136ae20(Struct_14134dc00* self, void** a2, void* a3, void
     copy[0] = a2[0];
     copy[1] = sessionBlock;
     bnet_Request_AddSessionToken(self, copy, 0);
-    bnet_Request_AddHeader_d4050(self, DAT_141af2398);
+    bnet_Request_AddHeader_d4050(self, str_ApplicationJson);
     bnet_InitiateUploadRequest_WriteBody(self, a3, a4);
 
     releasedBlock = (Struct_14136ae20_v11*)a2[1];

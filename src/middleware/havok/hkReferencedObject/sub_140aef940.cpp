@@ -121,7 +121,7 @@ struct Opaque_140aef940_p7;  // src: SHAPE (opaque placeholder: the pointer is o
 struct Opaque_140aef940_p5;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 extern "C" void sub_140aef940(hkbStateMachine* p1, hkbBehaviorGraph* p2, void* p3, Struct_140aef940_p4* p4, Opaque_140aef940_p5* p5, long long* p6, Opaque_140aef940_p7* p7,
                               long long p8, Struct_140aef940_p9* p9) {
-    tt_mark(DAT_1419e37b8);
+    tt_mark(str_TtcollectActiveNodesLeafFirst);
     Struct_140aef940_lVar9* lVar9 = p9->unk18;
     if (lVar9 == 0) lVar9 = (p9->unk00)->unk80;
     unsigned long long saved18 = lVar9->unk18;

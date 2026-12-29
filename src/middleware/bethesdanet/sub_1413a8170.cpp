@@ -101,7 +101,7 @@ __forceinline DocumentCallback* MakeDocumentCallback(AcceptRequest* request, uns
     bnet::ClearResponse(&callback->params.response);
     callback->params.userData = nullptr;
     callback->hasAnswer = false;
-    callback->vtbl = DAT_141ad7fb0;
+    callback->vtbl = bnet_Callback_bool_bnet_HttpResponseInfo_vftable;
     return callback;
 }
 

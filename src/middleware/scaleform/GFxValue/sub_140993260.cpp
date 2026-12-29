@@ -1,6 +1,7 @@
 // name: LocalMapMenu::OnMovieAdvance  // src: LE_MAP (?OnMovieAdvance@LocalMapMenu@@QAEXXZ, matched by unique string "GetCreatingMarkers")
 // sub_140993260: guarded GetCreatingMarkers/CreateMarkers probe with conditional cleanup.
 #include "types/TESCamera.h"
+#include "global_names.h"
 
 namespace {
 // Struct_140993260_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -44,10 +45,10 @@ extern "C" long long sub_140993260(Struct_140993260_a1* a1) {
                 s.a = 0;
                 s.b = 0;
                 GFxValue_ObjectInterface_Invoke((void**)a1->unk303D0, a1->unk303E0, (long long)&s,
-                                                str_141985d30, 0, 0, v2 == 8);
+                                                str_GetCreatingMarkers, 0, 0, v2 == 8);
                 if ((s.b & 0x8F) == 2 && (char)s.c != 0) {
                     GFxValue_ObjectInterface_Invoke((void**)a1->unk303D0, a1->unk303E0, 0,
-                                                    str_141985d48, 0, 0,
+                                                    str_CreateMarkers, 0, 0,
                                                     (a1->unk303D8 & 0x8F) == 8);
                 } else {
                     LocalMapMenu_RefreshLocalMarkers((char*)a1);

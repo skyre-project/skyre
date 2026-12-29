@@ -18,8 +18,8 @@ extern "C" uintptr_t DAT_143271d38;
 extern "C" void* sub_1400e1a00() {
     Opaque_1400e1a00_result* result = (Opaque_1400e1a00_result*)(GetGlobal_49600());
     DAT_143271d30 = (uintptr_t)result;
-    hkxAnimatedVectorTypeInfo = (uintptr_t)DAT_141a15200;
-    DAT_143271d18 = (uintptr_t)DAT_141a15218;
+    hkxAnimatedVectorTypeInfo = (uintptr_t)str_hkxAnimatedVector;
+    DAT_143271d18 = (uintptr_t)str_hkxAnimatedVector_2;
     DAT_143271d20 = (uintptr_t)hkxAnimatedVector_dtor_46e90;
     DAT_143271d28 = (uintptr_t)sub_140c46eb0;
     DAT_143271d38 = 0x28;

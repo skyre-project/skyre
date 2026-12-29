@@ -56,7 +56,7 @@ extern "C" unsigned long long sub_1410e52b0(Struct_1410e52b0_a1* threadData /* s
     SetThreadIdealProcessor(cur, threadData->unk1C);
     hkMemoryRouter_ctor(v10);
     char* obj = (char*)hkMemorySystem_getInstance();
-    (*(void (**)(void*, void*, const char*, int))(*(char**)obj + 0x18))(obj, v10, DAT_141a97000, 3);
+    (*(void (**)(void*, void*, const char*, int))(*(char**)obj + 0x18))(obj, v10, str_hkCpuJobThreadPool, 3);
     hkBaseSystem_initThread(v10);
     if (unk00->unk14 > 0) {
         char* val = (char*)TlsGetValue(hkMonitorStream_m_instance);

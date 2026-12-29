@@ -7,7 +7,7 @@ extern "C" char DAT_141820b98[];
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 
 extern "C" void** sub_140b79ae0(void** self) {
-    *self = DAT_1419f5d58;
+    *self = hkpMalleableConstraintData_vftable;
     hkReferencedObject_RemoveReference((RefObj*)self[3]);
     *self = hkBaseObject_vftable;
     return (void**)hkBaseObject_vftable;

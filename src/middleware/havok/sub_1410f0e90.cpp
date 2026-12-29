@@ -13,7 +13,7 @@ extern "C" Struct_1410f34f0* hkgpConvexHullImpl_ctor(void* p);  // 1410f9ab0
 extern "C" void* sub_1410f0e90(hkgpConvexHull* a1) {
     hkgpConvexHull* p = a1;
     *(unsigned int*)&p->memSizeAndFlags = 0x1ffff;
-    *(char**)p = DAT_141a97658;
+    *(char**)p = hkgpConvexHull_vftable;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tls->heap;
     void* v = obj->blockAlloc(0x1d0);

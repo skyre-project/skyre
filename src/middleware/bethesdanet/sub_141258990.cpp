@@ -6,8 +6,8 @@ extern "C" void* DAT_143356368;
 
 extern "C" void* sub_141258990(void** a1) {
     void** result = (void**)((void* (*)(unsigned int))g_bnet_ModDetails_dtor_pItem)(0x10);
-    *result = DAT_141acd660;
+    *result = bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_LogParams_const_ptr64_CallableBas;
     result[1] = *a1;
-    *result = DAT_141acd688;
+    *result = bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_LogParams_const_ptr64_CopyableCal;
     return result;
 }

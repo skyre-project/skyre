@@ -1,6 +1,7 @@
 // name: bnet::Logger::Log<bnet::BdkAssertLogT>  // src: FO4_PDB (bnet::Logger::Log<bnet::BdkAssertLogT>, obj ?, string sim 0.93)
 // sub_14128e770: if (byte_1420D5019) sub_14128c3f0(a1, dword_1420D501C, "BDK Assert", a2, va); variadic assert-log forwarder
 #include <stdarg.h>
+#include "global_names.h"
 
 extern "C" void bnet_Logger_Write(__int64 a1, unsigned int lvl, char* tag, char* msg, char* va);  // 14128c3f0
 extern "C" char DAT_1420d5019;
@@ -11,5 +12,5 @@ extern "C" void sub_14128e770(__int64 a1, char* a2, ...) {
     va_list va;
     va_start(va, a2);
     if (DAT_1420d5019)
-        bnet_Logger_Write(a1, DAT_1420d501c, str_141ad2858, a2, va);
+        bnet_Logger_Write(a1, DAT_1420d501c, str_BDKAssert, a2, va);
 }

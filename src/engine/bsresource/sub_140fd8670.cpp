@@ -7,7 +7,7 @@ void BSResource_ID_ctor(void*, void*) throw(...);
 extern char str_1417f7018[];
 extern char str_141a6b038[];
 extern char str_141a6b040[];
-extern char str_141b58020[];
+extern char DAT_141b58020[];
 }
 namespace {
 // The three hashes that stand for the path of a resource.
@@ -17,7 +17,7 @@ struct ResourcePathID {
 };
 struct ResourcePathTable {
     ResourcePathID ids[4];
-    ResourcePathTable() : ids{ str_Dds, str_Ddx, str_Btx, str_141b58020 } {}
+    ResourcePathTable() : ids{ str_Dds, str_Ddx, str_Btx, str_Empty_19 } {}
     ~ResourcePathTable() {}  // the original registers an empty function to run at exit
 };
 }

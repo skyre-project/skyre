@@ -17,8 +17,8 @@ extern "C" void** sub_140adeb70(hkbModifierList* a1) {
         hkStringPtr_ctor_a77c0((char*)&a1->name);
         a1->userData |= 1ULL;
         a1->id = 0xFFFF;
-        *(void**)a1 = DAT_1419e0e00;
-        return (void**)DAT_1419e0e00;
+        *(void**)a1 = hkbModifierList_vftable;
+        return (void**)hkbModifierList_vftable;
     }
     return 0;
 }

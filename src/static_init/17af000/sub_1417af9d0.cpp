@@ -8,9 +8,9 @@ extern "C" void SkyrimScript_DelayFunctorFactory_dtor(void** a);  // 1409b28f0
 
 extern "C" void sub_1417af9d0() {
   try {
-    DAT_1420bcca8 = (void*)SkyrimScript_ConcreteDelayFunctorFactory_SkyrimScript_SetScaleFunctor_11_vftable;
+    g_SkyrimScript_ConcreteDelayFunctorFactory_SkyrimScript_SetScaleFunctor_11 = (void*)SkyrimScript_ConcreteDelayFunctorFactory_SkyrimScript_SetScaleFunctor_11_vftable;
     SkyrimScript_DelayFunctorFactory_UnregisterFactory(0xB);
-    SkyrimScript_DelayFunctorFactory_dtor((void**)&DAT_1420bcca8);
+    SkyrimScript_DelayFunctorFactory_dtor((void**)&g_SkyrimScript_ConcreteDelayFunctorFactory_SkyrimScript_SetScaleFunctor_11);
   } catch (...) {
     throw;
   }

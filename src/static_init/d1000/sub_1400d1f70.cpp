@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: RegisterHkClassDescriptor  // src: GUESS (confidence: low) (static-init thunk that makes one call to sub_140ab1660 with a class-name string, parent, and size)
 // sub_1400d1f70 (SkyrimSE.exe 1.7.104.0): compiler-generated static-initializer thunk.
 // Registers a Havok behavior-graph class descriptor: calls the hkClass
@@ -15,5 +16,5 @@ void hkClass_ctor(void*, const char*, void*, unsigned, void*, int, void*, int, v
 
 extern "C" void sub_1400d1f70()
 {
-    hkClass_ctor(DAT_14325ca40, str_1419ddf10, DAT_14325c940, 32, 0, 0, 0, 0, DAT_1419c9d60, 1, 0, 0, 0, 0);
+    hkClass_ctor(DAT_14325ca40, str_hkbNamedIntEventPayload, DAT_14325c940, 32, 0, 0, 0, 0, DAT_1419c9d60, 1, 0, 0, 0, 0);
 }

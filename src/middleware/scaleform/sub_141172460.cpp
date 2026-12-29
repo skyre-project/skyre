@@ -13,7 +13,7 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 // GFxState scalar deleting dtor (vtables, base dtor, optional free / global vcall)
 extern "C" void** sub_141172460(_A0x3b91968a__DejaGFxLogger* self, char a2) {
     try {
-        ((void**)self)[3] = DAT_141a9aa38;
+        ((void**)self)[3] = GFxLogBase_GFxLog_vftable;
         *((void**)self) = GFxState_vftable;
         GRefCountImplCore_dtor_f3100((void**)self);
         if ((a2 & 1) != 0) {

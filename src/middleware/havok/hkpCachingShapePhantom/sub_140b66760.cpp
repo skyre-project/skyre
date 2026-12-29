@@ -19,9 +19,9 @@ extern "C" long long sub_140b66760(hkpCachingShapePhantom* self, hkStatisticsCol
     if (capacityAndFlags >= 0 || (char)statisticsCollector->includeUnmanagedArrayMemory) {
         unsigned allocatedSize = hkStatisticsCollector_getAllocatedSize(self->collisionDetails.data,
                                                                         ((unsigned)capacityAndFlags & 0x3fffffffu) << 4);
-        statisticsCollector->addChunk(3, DAT_1419f5638, self->collisionDetails.data, (unsigned)self->collisionDetails.size << 4, allocatedSize);
+        statisticsCollector->addChunk(3, str_AgentPtr, self->collisionDetails.data, (unsigned)self->collisionDetails.size << 4, allocatedSize);
     }
-    statisticsCollector->pushDir(DAT_1419f5644);
+    statisticsCollector->pushDir(str_agents);
     int i = 0;
     if (self->collisionDetails.size > 0) {
         long long off = 0;

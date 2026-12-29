@@ -35,8 +35,8 @@ extern "C" bool bnet_Logger_GoesToReport(int cat, unsigned int level);  // 14128
 
 extern "C" unsigned int DAT_1420d5024;
 extern "C" char str_141acd350[];
-extern "C" char str_141acd380[];
-extern "C" char str_141acd328[];
+extern "C" char DAT_141acd380[];
+extern "C" char DAT_141acd328[];
 
 #define EHC(x) try { x; } catch (...) { throw; }
 
@@ -47,7 +47,7 @@ extern "C" char* sub_1412811d0(char* self, Struct_1412811d0_other* other) {
     char* src = (char*)&other->unk10;
     if (src) {
         if (n) {
-            EHC(FixedString_WarnUnless_83470(self, 1, str_141acd350));
+            EHC(FixedString_WarnUnless_83470(self, 1, str_SourceIsBiggerThanAvailableSpaceOnBuffer));
             u64 avail = 0x1ff - ((Struct_1412811d0_self*)self)->unk08;
             if (avail <= n) n = avail;
             EHC(crt_memcpy_s_85e00(self + 0x10 + *(u64*)&((Struct_1412811d0_self*)self)->unk08, n, src, n));
@@ -63,11 +63,11 @@ extern "C" char* sub_1412811d0(char* self, Struct_1412811d0_other* other) {
             if (b) {
                 int lvl;
                 EHC(lvl = (int)bnet_Logger_GetCategoryLevel((char*)(u64)g_BSPlatform_BNet_FillContentInfo_index));
-                if (lvl <= 3) EHC(bnet_Logger_Log_bnet_BdkMemoryLogT((void*)3, str_141acd380, str_141acd328));
+                if (lvl <= 3) EHC(bnet_Logger_Log_bnet_BdkMemoryLogT((void*)3, str_FixedStringWarningAddBNETFIXEDSTRING, str_AppendingFixedStringWithNullptr));
             }
             bool c;
             EHC(c = bnet_Logger_GoesToReport(3, g_BSPlatform_BNet_FillContentInfo_index));
-            if (c) EHC(bnet_ReportLog_bdk_memory((void*)3, str_141acd380, str_141acd328));
+            if (c) EHC(bnet_ReportLog_bdk_memory((void*)3, str_FixedStringWarningAddBNETFIXEDSTRING, str_AppendingFixedStringWithNullptr));
         }
     }
     other->unk08 = 0;

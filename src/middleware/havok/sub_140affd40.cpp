@@ -10,7 +10,7 @@ extern "C" char DAT_141820b98[];
 extern "C" void* DAT_1420bce08;
 
 extern "C" void** sub_140affd40(hkbCharacterSetup* self) {
-    *(void**)self = DAT_1419e4148;
+    *(void**)self = hkbCharacterSetup_vftable;
     {
         void* v = self->characterPropertyIdMap;
         if (v) hkReferencedObject_RemoveReference((RefObj*)v);

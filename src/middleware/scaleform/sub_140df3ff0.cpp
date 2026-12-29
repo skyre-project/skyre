@@ -9,7 +9,7 @@ extern "C" char DAT_141a9aa38[];
 extern "C" char DAT_141a9a998[];
 
 extern "C" void** sub_140df3ff0(void** a1, char a2) {
-    a1[3] = DAT_141a9aa38;
+    a1[3] = GFxLogBase_GFxLog_vftable;
     *a1 = GFxState_vftable;
     GRefCountImplCore_dtor_f3100(a1);
     if (a2 & 1) {

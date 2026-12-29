@@ -51,7 +51,7 @@ extern "C" __declspec(noreturn) void sub_140a8f520(Struct_140a8f520_a1* a1) {
             *(int*)((char*)obj + vbo - 4) = vbo - 0x88;
         }
         ((void (*)(void*))(*(void**)import_0_basic_streambuf_DU_char_traits_D_std_std_IEAA_XZ))(&obj->unk08);
-        obj->unk08 = DAT_141840168;
+        obj->unk08 = std_basic_stringbuf_char_std_char_traits_char_std_allocator_char_vftable;
         obj->unk70 = 0;
         obj->unk78 = 4;
         unsigned long long n = a1->unk10;

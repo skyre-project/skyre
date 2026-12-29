@@ -76,7 +76,7 @@ extern "C" unsigned long long sub_1405f5350(Struct_1405f5350_self* self, unsigne
         BSPlatform_ContentId_IsSet_AndRelease((int*)&r);
         void* fv[9];
         r.p = fv;
-        fv[0] = DAT_1418efac8;
+        fv[0] = std_Func_impl_no_alloc_void_cdecl_BSPlatform_BNetResult_unsigned_int64_void_BSPlatform_BNetResult_unsigned_int;
         fv[1] = (void*)sub_1405f9ea0;
         fv[7] = fv;
         void* b = BSPlatform_ContentId_ContentId_FromPath(&r, p3);

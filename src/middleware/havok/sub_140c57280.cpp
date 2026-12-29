@@ -30,8 +30,8 @@ extern "C" char DAT_1419e6b78[];
 extern "C" char DAT_141820b98[];
 
 extern "C" void** sub_140c57280(hkpExtendedMeshShape* self) {
-    *(void**)self = DAT_141a16e90;
-    ((Struct_140c57280_a1*)self)->unk20 = DAT_141a16f10;
+    *(void**)self = hkpExtendedMeshShape_vftable;
+    ((Struct_140c57280_a1*)self)->unk20 = hkpExtendedMeshShape_vftable_20;
     int capacityAndFlags = self->weldingInfo.capacityAndFlags;
     self->weldingInfo.size = 0;
     if (capacityAndFlags >= 0)

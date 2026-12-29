@@ -4,8 +4,9 @@
 #include "types/GFxFontData.h"
 #include "types/Struct_140d271d0.h"
 #include <stdint.h>
+#include "global_names.h"
 
-extern "C" char DAT_141a3e410[];
+extern "C" char str_141a3e410[];
 
 extern "C" void GFxLogBase_LogParse_634c0(void*, void*, ...);  // 140d634c0
 extern "C" void GFxStream_PopulateBuffer1(char* a);  // 140d78530
@@ -29,7 +30,7 @@ extern "C" uint16_t* sub_140e1d800(GFxFontData* self, Struct_140d271d0* object /
 
     GFxLogBase_LogParse_634c0(
         object,
-        DAT_141a3e410,
+        str_readingCodeTableAtOffset,
         (unsigned int)(object->unk54 - object->unk50 + (int)object->unk4C));
     unk38 = (unsigned long long)self->Glyphs_Size;
     result = (uint16_t*)(unsigned long long)((unsigned int)self->Flags >> 0xE);

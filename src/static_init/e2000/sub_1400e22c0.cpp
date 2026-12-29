@@ -17,8 +17,8 @@ extern "C" long long DAT_143272568;
 extern "C" void* sub_1400e22c0() {
     Opaque_1400e22c0_r* r = (Opaque_1400e22c0_r*)(hkxMaterialEffect_getVtable());
     DAT_143272560 = r;
-    hkxMaterialEffectTypeInfo = (void*)str_141a156b0;
-    DAT_143272548 = (void*)str_141a156c8;
+    hkxMaterialEffectTypeInfo = (void*)str_hkxMaterialEffect;
+    DAT_143272548 = (void*)str_hkxMaterialEffect_2;
     DAT_143272550 = (void*)hkxMaterialEffect_dtor_473b0;
     DAT_143272558 = (void*)sub_140c473d0;
     DAT_143272568 = 0x30;

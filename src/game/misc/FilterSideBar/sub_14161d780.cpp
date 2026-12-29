@@ -30,7 +30,7 @@ static_assert(sizeof(Struct_14161d780_argBytes) == 0x10, "Struct_14161d780_argBy
 }
 
 extern "C" void sub_1415c1cc0(unsigned int code, const void* a2, void* a3, void* a4);
-extern "C" char str_141b58fa0[];
+extern "C" char DAT_141b58fa0[];
 extern "C" char DAT_141b59b80[];
 
 extern "C" unsigned long long sub_14161d780(FilterSideBar* self /* src: GUESS (high) */, Struct_14161d780_argBytes* args /* src: GUESS (medium) */) {
@@ -48,7 +48,7 @@ extern "C" unsigned long long sub_14161d780(FilterSideBar* self /* src: GUESS (h
             self->unk9C = index;
             Opaque_14161d780_arg3* arg3;  // src: GUESS (low)
             Opaque_14161d780_arg4* arg4;  // src: GUESS (low)
-            sub_1415c1cc0(3, str_141b58fa0, arg3, arg4);
+            sub_1415c1cc0(3, str_UIMenuFocus_copy2, arg3, arg4);
             char* notifyA = (char*)self->unkD8;  // src: GUESS (medium)
             // first child: true when focus is not on the last entry
             unsigned char flag = (unsigned long long)(long long)self->unk9C <  // src: GUESS (low)

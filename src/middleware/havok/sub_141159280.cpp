@@ -69,7 +69,7 @@ extern "C" unsigned int sub_141159280(long long a1, char* a2, unsigned long long
     v26arr.data = 0;
     v26arr.size = 0;
     v26arr.cap = 0x80000000u;
-    w.vt = (void**)DAT_1419bf118;
+    w.vt = (void**)hkArrayStreamWriter_vftable;
     w.flags = 0x1ffff;
     w.arr = &v26arr;
     w.f1 = 0;
@@ -115,7 +115,7 @@ extern "C" unsigned int sub_141159280(long long a1, char* a2, unsigned long long
     v21 = crt_writeData((void*)a1, objectId, a5, (long long)v26arr.data, v26arr.size, &vs[0], flag);
     hkRelocationInfo_dtor((char*)&vs[0]);
 
-    w.vt = (void**)DAT_1419bf118;
+    w.vt = (void**)hkArrayStreamWriter_vftable;
     if (!w.f2) {
         ArrData* arr = w.arr;
         if (arr) {

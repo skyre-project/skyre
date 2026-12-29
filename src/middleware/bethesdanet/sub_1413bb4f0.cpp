@@ -3,16 +3,17 @@
 #include "types/Struct_14134dc00.h"
 #include <windows.h>
 #include <stddef.h>
+#include "global_names.h"
 
 struct Q;
 
 extern "C" char DAT_141b06918[];
 extern "C" char DAT_141af2038[];
-extern "C" char DAT_141af2028[];
-extern "C" char DAT_141b0d650[];
+extern "C" char str_141af2028[];
+extern "C" char str_141b0d650[];
 extern "C" char DAT_141b06a60[];
 extern "C" char DAT_141b04048[];
-extern "C" char DAT_141af2398[];
+extern "C" char str_141af2398[];
 
 extern "C" void JsonWriter_ctor_ffec0(void* self);  // 1412ffec0
 extern "C" void JsonWriter_WriteTextMember(void* self, void* a, void* b);  // 14128ab20
@@ -34,7 +35,7 @@ struct EhGuard {
 
 extern "C" void* sub_1413bb4f0(Struct_14134dc00* self, void* a2, void** a3) {
     EhGuard g{(char*)self};
-    bnet_Request_ctor_d39a0(self, 1, DAT_141b06918, 1, 0, 1);
+    bnet_Request_ctor_d39a0(self, 1, str_accountsRecoverUsername, 1, 0, 1);
     self->unk00 = DAT_141af2038;
     JsonWriter_ctor_ffec0(&self->unk21FB8);
     self->unk23028 = a3[0];
@@ -44,13 +45,13 @@ extern "C" void* sub_1413bb4f0(Struct_14134dc00* self, void* a2, void** a3) {
     self->unk23038 = 0;
     bnet_Request_AddAgentHeader_4a520(self);
     const wchar_t* v8 = L"application/json";
-    bnet_Request_AddHeader_49740((char*)self, DAT_141af2028, (void**)&v8);
+    bnet_Request_AddHeader_49740((char*)self, wstr_Accept, (void**)&v8);
     self->unk00 = DAT_141b06a60;
-    sub_1413d4330((long long)self, DAT_141b04048);
+    sub_1413d4330((long long)self, str_emailAddress);
     bnet_Request_AddStandardHeaders(self);
-    bnet_Request_AddHeader_d4050(self, DAT_141af2398);
+    bnet_Request_AddHeader_d4050(self, str_ApplicationJson);
     JsonWriter_BeginObject((char*)&self->unk21FB8);
-    JsonWriter_WriteTextMember(&self->unk21FB8, DAT_141b04048, a2);
+    JsonWriter_WriteTextMember(&self->unk21FB8, str_emailAddress, a2);
     JsonWriter_EndObject((Q*)&self->unk21FB8);
     return self;
 }

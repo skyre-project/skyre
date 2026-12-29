@@ -11,10 +11,10 @@ extern "C" void* SettingT_INISettingCollection_InitCollection(void);  // 14019d7
 
 extern "C" void sub_1417b7b50(void) {
     try {
-        DAT_1420d4c70 = (void*)SettingT_INISettingCollection_vftable;
+        fDefaultTangentSmoothingFactor_Pathfinding_Setting = (void*)SettingT_INISettingCollection_vftable;
         INISettingCollection* v0 = (INISettingCollection*)SettingT_INISettingCollection_InitCollection();
-        v0->RemoveSetting((void*)&DAT_1420d4c70);
-        ((Setting*)&DAT_1420d4c70)->Destroy();
+        v0->RemoveSetting((void*)&fDefaultTangentSmoothingFactor_Pathfinding_Setting);
+        ((Setting*)&fDefaultTangentSmoothingFactor_Pathfinding_Setting)->Destroy();
     } catch (...) {
         throw;
     }

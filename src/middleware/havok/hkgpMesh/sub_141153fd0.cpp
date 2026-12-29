@@ -15,8 +15,8 @@ extern "C" long long sub_141153fd0() {
     void* v1[4];
     char v2[0x200];
     hkErrStream_ctor(v1, v2, 0x200);
-    hkOstream_write_char_const((char*)v1, DAT_141a99010);
-    if (((hkError*)hkSingleton_hkError_s_instance)->message(3, 0xcfa7dfccu, v2, DAT_141a99020, 0x114)) {
+    hkOstream_write_char_const((char*)v1, str_NotImplemented);
+    if (((hkError*)hkSingleton_hkError_s_instance)->message(3, 0xcfa7dfccu, v2, str_PP4OtherDevRelClientsBethesdaTESV20102_2, 0x114)) {
         __debugbreak();
     }
     hkOstream_dtor_aeed0(v1);

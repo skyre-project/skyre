@@ -34,7 +34,7 @@ extern "C" unsigned long long sub_1405f54f0(Struct_1405f54f0_a1* self /* src: GU
     unsigned char* v4 = t ? t : (unsigned char*)str_Empty_19;
     if (*(char*)&((Struct_140573d00_ret*)(BSWin32SystemUtility_func()))->unk11F) {
         void* callbackStorage[8];
-        callbackStorage[0] = DAT_1418efac8;
+        callbackStorage[0] = std_Func_impl_no_alloc_void_cdecl_BSPlatform_BNetResult_unsigned_int64_void_BSPlatform_BNetResult_unsigned_int;
         callbackStorage[1] = (void*)sub_1405f9ea0;
         callbackStorage[7] = callbackStorage;
         long long result = BSPlatform_BSBethesdaPlatform_Mods_Purchase(g_pBSPlatform_BSBethesdaPlatform, a3, (void*)a4, callbackStorage);

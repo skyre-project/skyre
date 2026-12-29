@@ -11,7 +11,7 @@ extern "C" char DAT_141a98538[];
 extern "C" unsigned int DAT_14325a844;
 
 extern "C" void* sub_141124400(hkProcess* a1, char a2) {
-    *(void**)a1 = DAT_141a98538;
+    *(void**)a1 = hkProcess_vftable;
     if (a2 & 1) {
         if ((a2 & 4) == 0) {
             hkMemoryRouter* v = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);

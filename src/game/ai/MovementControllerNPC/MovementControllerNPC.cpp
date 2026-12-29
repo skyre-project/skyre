@@ -437,7 +437,7 @@ struct IAllocatorFunctor;
 }
 extern "C" void* vtbl_1417e1408[];
 extern "C" void* vtbl_1417efb40[];
-extern "C" char str_141b58020[];
+extern "C" char DAT_141b58020[];
 extern "C" float DAT_1420d4748;
 extern "C" void* DAT_14219e540;
 extern "C" int DAT_14219e548;
@@ -1284,7 +1284,7 @@ unsigned int MovementControllerNPC::SelectIdle(unsigned int* selector /* src: GU
                         if (PathFollowerStatePlayIdle_LoadGame_guard > boot_tls2a08) {
                             crt_Init_thread_header(&PathFollowerStatePlayIdle_LoadGame_guard);
                             if (PathFollowerStatePlayIdle_LoadGame_guard == -1) {
-                                BSFixedString_ctor_b0f90((char**)&PathFollowerStatePlayIdle_LoadGame_static_BSFixedString, str_141b58020);
+                                BSFixedString_ctor_b0f90((char**)&PathFollowerStatePlayIdle_LoadGame_static_BSFixedString, str_Empty_19);
                                 crt_atexit(AtExitDestroy_BSFixedStringCS_Static);
                                 crt_Init_thread_footer(&PathFollowerStatePlayIdle_LoadGame_guard);
                             }

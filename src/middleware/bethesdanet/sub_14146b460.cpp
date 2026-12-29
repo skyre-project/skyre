@@ -47,7 +47,7 @@ extern "C" void bnet_JobQueueSet_Push_dd9e0(void** queue, bnet::OwnedPointer* ca
 
 namespace {
 __forceinline void LogTerminated(bnet::LogFunction* log, const Struct_14146b460_socket* self, const bnet::MessageResult* result) {
-    log(1, DAT_141b1d710, BNetErrorCodeToString(result->error), result->message.Get(), self->jobOperationId);
+    log(1, str_WebSocketSocketTerminatedErrorFailure, BNetErrorCodeToString(result->error), result->message.Get(), self->jobOperationId);
 }
 
 // Holds a lock, when there is one, for its lifetime.

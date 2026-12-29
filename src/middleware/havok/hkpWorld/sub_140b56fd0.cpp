@@ -112,7 +112,7 @@ extern "C" void hkpWorld_executePendingBodyOperations(void* self);  // 140b5c400
 extern "C" void* vt_1420bce08;
 extern "C" unsigned DAT_14325a8e0;
 extern "C" char str_1419f50d0[], str_1419e53b8[], str_1419f5090[], str_1419f50e8[], str_1419f50f8[],
-    str_1419f5108[], str_lt[];
+    str_StaddAgts[], str_lt[];
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned idx);
 
 namespace {
@@ -180,7 +180,7 @@ extern "C" void sub_140b56fd0(hkpWorld* self, hkpEntity* obj, int p3, int p4) {
         hkpWorld_queueOperation(self, &e);
         return;
     }
-    Prof3(str_1419f50d0, str_1419e53b8);
+    Prof3(str_LtUpdateFilterOnEntity, str_Stinit);
     self->criticalOperationsLockCount++;
     if ((char)obj->motion.type == 5) hkpLinkedCollidable_sortEntries(&obj->collidable);
     Arr A;
@@ -191,7 +191,7 @@ extern "C" void sub_140b56fd0(hkpWorld* self, hkpEntity* obj, int p3, int p4) {
             char* w = ((char*)self->broadPhase);
             ((void (*)(void*, void*, void*))VT_(w, 0x98))(w, &obj->collidable.broadPhaseHandle.id, &A);
         }
-        Prof2(str_1419f50e8);
+        Prof2(str_Stphantom);
         int i = 0;
         if (0 < (int)A.size) {
             long long off = 0;
@@ -231,7 +231,7 @@ extern "C" void sub_140b56fd0(hkpWorld* self, hkpEntity* obj, int p3, int p4) {
         sub_140c03d90(&B, &A);
         Release(B);
     }
-    Prof2(str_1419f50f8);
+    Prof2(str_StcheckAgts);
     signed char c2 = obj->collidable.broadPhaseHandle.objectQualityType;
     L2* L = (L2*)hkpLinkedCollidable_GetCollisionEntriesAddress_03980(&obj->collidable);
     int idx = 0;
@@ -273,7 +273,7 @@ extern "C" void sub_140b56fd0(hkpWorld* self, hkpEntity* obj, int p3, int p4) {
         } while (idx < (int)L->size);
     }
     if (0 < (int)A.size) {
-        Prof2(str_1419f5108);
+        Prof2(str_StaddAgts);
         char* t = ((char*)self->collisionFilter);
         hkpTypedBroadPhaseDispatcher_addPairs(self->broadPhaseDispatcher, A.data, A.size, t ? (char*)&((Struct_hkpWorld_collisionFilter*)t)->unk10[0] : 0);
     }

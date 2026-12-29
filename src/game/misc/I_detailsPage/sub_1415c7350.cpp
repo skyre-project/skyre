@@ -2,6 +2,7 @@
 // Reconstructs sub_1415c7350: triggers focused item action and plays UIMenuOK sound.
 #include "types/UIButtonControl.h"
 #include <stdint.h>
+#include "global_names.h"
 struct UIButtonControl;
 // Opaque_1415c1cc0_extraArg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1415c1cc0_extraArg;
@@ -25,7 +26,7 @@ struct Struct_1415c7350_self {
 static_assert(sizeof(Struct_1415c7350_self) == 0x198, "Struct_1415c7350_self layout");
 }
 
-extern "C" char str_141b58f90[];
+extern "C" char DAT_141b58f90[];
 
 extern "C" unsigned long long UI_Button3_Activate(UIButtonControl* a1);  // 1415f1da0
 extern "C" void ImageScroller_SetCompact(void* a1, bool a2);  // 1415c4820
@@ -52,5 +53,5 @@ extern "C" void sub_1415c7350(Struct_1415c7350_self* self /* src: GUESS (high) *
             self->unk88 = 2;
         }
     }
-    sub_1415c1cc0(3u, str_141b58f90, nullptr, nullptr);
+    sub_1415c1cc0(3u, str_UIMenuOK, nullptr, nullptr);
 }

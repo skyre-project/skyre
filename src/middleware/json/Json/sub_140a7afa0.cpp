@@ -3,6 +3,7 @@
 #include "types/Json__BuiltStyledStreamWriter.h"
 #include <windows.h>
 #include <stdint.h>
+#include "global_names.h"
 
 extern "C" char DAT_1419b68f0[];
 extern "C" uint64_t* std_string_ctor_0cbc0(uint64_t* self, uint64_t* other);  // 14010cbc0
@@ -10,7 +11,7 @@ extern "C" uint64_t* std_string_ctor_0cbc0(uint64_t* self, uint64_t* other);  //
 extern "C" char* sub_140a7afa0(Json__BuiltStyledStreamWriter* a1, uint64_t* indentation /* name src: FO4_PDB */, int cs /* name src: FO4_PDB */, uint64_t* colonSymbol /* name src: FO4_PDB */, uint64_t* nullSymbol /* name src: FO4_PDB */, uint64_t* endingLineFeedSymbol /* name src: FO4_PDB */) {
     Json__BuiltStyledStreamWriter* const self_ = a1;
     self_->sout = nullptr;
-    *(void**)a1 = DAT_1419b68f0;
+    *(void**)a1 = Json_BuiltStyledStreamWriter_vftable;
     a1->unk10 = 0;
     a1->unk18 = 0;
     a1->unk20 = 0;

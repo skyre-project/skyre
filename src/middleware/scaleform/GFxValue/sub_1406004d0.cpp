@@ -16,7 +16,7 @@ extern "C" long long sub_1406004d0() {
         if (!(unsigned)BSFixedString_length((char* const*)&DAT_143211b48))
             sub_1412566f0((char*)a, &DAT_143211b48);
         void* v1[9];
-        v1[0] = DAT_141900800;
+        v1[0] = std_Func_impl_no_alloc_lambda_43772032f348a7d25a53934cb89c2c42_void_BSPlatform_BNetResult_unsigned_int64_char;
         v1[7] = v1;
         return BSPlatform_BSBethesdaPlatform_Mods_GetCuratedList(g_pBSPlatform_BSBethesdaPlatform, DAT_143211b48, v1);
     }

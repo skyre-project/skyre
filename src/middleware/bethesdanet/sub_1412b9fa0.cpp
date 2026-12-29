@@ -71,12 +71,12 @@ extern "C" long long sub_1412b9fa0(void** a1, Struct_1412b9fa0_a2* object /* src
             rec[0] = 0;
             ((Struct_1412b9fa0_F*)F)->unk50 = 0;
             rec[1] = a1[0];
-            rec[2] = DAT_141adda78;
+            rec[2] = str_STANDARD;
             rec[3] = a1[1];
             rec[4] = a1[2];
             rec[5] = (void*)1;
             ((Struct_1412b9fa0_F*)F)->unk50 = sub_1412e28b0();
-            *(void**)((char*)B - 0x60) = DAT_141adddb8;
+            *(void**)((char*)B - 0x60) = bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_bnet_std_void_t_bn_7;
             *(void**)((char*)B - 0x70) = (char*)B - 0x60;
             *(void**)((char*)B - 0x68) = (void*)&DestroyObject_bd570;
             B->unk00 = -1;
@@ -88,7 +88,7 @@ extern "C" long long sub_1412b9fa0(void** a1, Struct_1412b9fa0_a2* object /* src
             ((char*)B)[0x240] = 0;
             B->unk440 = 0;
             ((char*)B)[0x448] = 0;
-            *(void**)((char*)B - 0x78) = DAT_141ad4928;
+            *(void**)((char*)B - 0x78) = bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_vftable;
             void** globalContext = ((void** (*)())sub_1412b71c0)();
             Ugc_SendDownloadStartEvent(F + 0x60, *globalContext, rec, (char*)B - 0x78);
             void* fn = *(void**)((char*)B - 0x68);
@@ -107,7 +107,7 @@ extern "C" long long sub_1412b9fa0(void** a1, Struct_1412b9fa0_a2* object /* src
                 else
                     asyncRequest = nullptr;
                 BSPlatform_BSAsyncRequestMap_Add(ret, (unsigned long long)asyncRequest);
-                BSPlatform_BSAsyncRequestMap_SetRequestName((void*)ret, DAT_141addab8, 0, 0);
+                BSPlatform_BSAsyncRequestMap_SetRequestName((void*)ret, str_bnetModsTelemetry, 0, 0);
             }
             std_shared_ptr_dtor_84e80((void**)(F + 0x70));
         }

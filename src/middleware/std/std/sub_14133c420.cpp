@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: std::_Func_impl_no_alloc::_Move_14133c420  // src: EXE (RTTI: vtable slot 1 of std::_Func_impl_no_alloc<<>,void,BSPlatform::BNetResult,u64,BSTArray<> const &>)
 
 namespace {
@@ -23,7 +24,7 @@ extern "C" char DAT_141aefba8[];
 extern "C" void std_function_ctor_34f70(void* dst, void* src);  // 141334f70
 
 extern "C" void* sub_14133c420(Struct_14133c420_a1* a1, Struct_14133c420_a2* a2) {
-    a2->unk00 = DAT_141aefba8;
+    a2->unk00 = std_Func_impl_no_alloc_lambda_272eb9f99de14b04e8a95a64d1179f9a_void_BSPlatform_BNetResult_unsigned_int64_BSTAr;
     a2->unk08 = a1->unk08;
     std_function_ctor_34f70(&a2->unk10, &a1->unk10);
     return a2;

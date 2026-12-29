@@ -7,7 +7,7 @@ extern "C" char DAT_141820b98[];
 extern "C" void hkStdioStreamWriter_close(hkStdioStreamWriter* self);  // 140aad180
 
 extern "C" void* sub_140aad1c0(hkStdioStreamWriter* self) {
-    *(void**)self = DAT_1419bf040;
+    *(void**)self = hkStdioStreamWriter_vftable;
     hkStdioStreamWriter_close(self);
     *(void**)self = hkBaseObject_vftable;
     return hkBaseObject_vftable;

@@ -44,7 +44,7 @@ static __forceinline void heap_free(void* p, unsigned int n) {
 extern "C" void* sub_140c07d00(hkReferencedObject* a1) {
     hkp3AxisSweep* const self_ = (hkp3AxisSweep*)a1;
     hkp3AxisSweep* self = (hkp3AxisSweep*)a1;
-    *(void**)self = DAT_141a0ff38;
+    *(void**)self = hkp3AxisSweep_vftable;
     int count = self_->numMarkers;
     int i = 0;
     if (count > 0) {

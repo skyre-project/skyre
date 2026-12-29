@@ -17,8 +17,8 @@ extern "C" void* sub_1400dc8c0() {
     // BSCyclicBlendTransitionGenerator type-info record init
     Opaque_1400dc8c0_r* r = (Opaque_1400dc8c0_r*)(BSCyclicBlendTransitionGenerator_getVtable());
     DAT_143266690 = r;
-    BSCyclicBlendTransitionGeneratorTypeInfo = DAT_141a02af8;
-    DAT_143266678 = DAT_141a02c38;
+    BSCyclicBlendTransitionGeneratorTypeInfo = str_BSCyclicBlendTransitionGenerator;
+    DAT_143266678 = str_BSCyclicBlendTransitionGenerator_2;
     DAT_143266680 = (void*)sub_140bafca0;
     DAT_143266688 = (void*)sub_140bafcb0;
     DAT_143266698 = 0xB0;

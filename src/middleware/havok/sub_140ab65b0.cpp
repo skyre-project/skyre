@@ -13,7 +13,7 @@ extern "C" unsigned int DAT_14325a844;
 extern "C" long long hkMemoryTrack_dtor(void* a1);  // 140ab6050
 
 extern "C" void sub_140ab65b0(hkMemoryTrackStreamReader* s) {
-    *(void**)s = DAT_1419bfb10;
+    *(void**)s = hkMemoryTrackStreamReader_vftable;
     if (s->memType == 1) {
         hkMemoryTrack* v3 = s->track;
         if (v3) {

@@ -17,8 +17,8 @@ extern "C" long long DAT_1433392b8;
 extern "C" void* sub_1400eecc0() {
     Opaque_1400eecc0_r* r = (Opaque_1400eecc0_r*)(GetGlobal_d2550());
     DAT_1433392b0 = r;
-    hkbSetLocalTimeOfClipGeneratorCommandTypeInfo = (void*)str_141a95bf0;
-    DAT_143339298 = (void*)str_141a95c18;
+    hkbSetLocalTimeOfClipGeneratorCommandTypeInfo = (void*)str_hkbSetLocalTimeOfClipGeneratorCommand;
+    DAT_143339298 = (void*)str_hkbSetLocalTimeOfClipGeneratorCommand_2;
     DAT_1433392a0 = (void*)hkbSetLocalTimeOfClipGeneratorCommand_dtor_d0e20;
     DAT_1433392a8 = (void*)sub_1410d0e40;
     DAT_1433392b8 = 0x20;

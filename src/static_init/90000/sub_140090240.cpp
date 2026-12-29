@@ -12,6 +12,6 @@ int atexit(void (*)());
 }
 extern "C" void sub_140090240()
 {
-    try { BSFixedString_ctor_b0f90(g_strbIsSynced, str_141804388); } catch (...) { throw; }
+    try { BSFixedString_ctor_b0f90(g_strbIsSynced, str_bIsSynced); } catch (...) { throw; }
     atexit(dtor_141790200);
 }

@@ -8,9 +8,9 @@ extern "C" void* DAT_14207ae28;
 // Swaps the global form-factory vtable around a call to sub_1401e2e40(0x1f); returns the IFormFactory vtable.
 extern "C" void** sub_141746640() {
   try {
-    DAT_14207ae28 = ConcreteFormFactory_TESObjectLIGH_31_vftable;
+    g_ConcreteFormFactory_TESObjectLIGH_31 = ConcreteFormFactory_TESObjectLIGH_31_vftable;
     IFormFactory_UnregisterFormFactory(0x1f);
-    DAT_14207ae28 = IFormFactory_vftable;
+    g_ConcreteFormFactory_TESObjectLIGH_31 = IFormFactory_vftable;
     return (void**)IFormFactory_vftable;
   } catch (...) {
     throw;

@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include <intrin.h>
 #include "skd_ints.h"
+#include "global_names.h"
 
 namespace {
 // Struct_140ba91a0_item_unk00: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_140ba91a0_item::unk00; class not known)
@@ -97,7 +98,7 @@ struct Struct_140ba91a0_owner {
 static_assert(sizeof(Struct_140ba91a0_owner) == 0x1B0, "Struct_140ba91a0_owner layout");
 }
 
-extern "C" float dword_141829400;
+extern "C" float DAT_141829400;
 
 namespace {
 struct StackCtx {
@@ -125,7 +126,7 @@ extern "C" void sub_140ba91a0(hkpCharacterProxy* self /* src: GUESS (medium) */,
     Struct_140ba91a0_owner* owner = (Struct_140ba91a0_owner*)self->shapePhantom;  // src: GUESS (medium)
     StackCtx ctx;  // src: GUESS (medium)
     ctx.f0c = 0;
-    ctx.f70 = dword_141829400;
+    ctx.f70 = kFloat_1p192093em7;
 
     Struct_140ba91a0_cfg* cfg = (Struct_140ba91a0_cfg*)owner->unk10->unkC8;  // src: GUESS (low)
     ctx.f00 = cfg->unk00;

@@ -117,7 +117,7 @@ extern "C" const char DAT_141b08100[];  // "JSON response error in ExternalServi
 extern "C" const char DAT_141b08158[];  // "account_id"
 extern "C" const char DAT_141b08168[];  // "\"account_id\" not found in \"accounts\""
 extern "C" const char DAT_141b08190[];  // "JSON response error in ExternalServiceRetrieveAccountRequest: \"accounts.account_id\" not found"
-extern "C" const char DAT_141b080b0[];  // "external_id"
+extern "C" const char str_141b080b0[];  // "external_id"
 extern "C" const char DAT_141b081f0[];  // "\"external_id\" not found in \"accounts\""
 extern "C" const char DAT_141b08220[];  // "JSON response error in ExternalServiceRetrieveAccountRequest: \"accounts.external_id\" not found"
 
@@ -178,8 +178,8 @@ extern "C" Struct_1413c2940_out* sub_1413c2940(Struct_1413c2940_request* self /*
     values.unk08 = nullptr;
     values.unk10 = nullptr;
     values.unk18 = 0;
-    if (ReadJsonArray_bfe30(bnet_HttpResponse_GetJson(response), DAT_141b080c0, &values)) {
-        ReportJsonError(self, out, DAT_141b080d0, DAT_141b08100);
+    if (ReadJsonArray_bfe30(bnet_HttpResponse_GetJson(response), str_accounts, &values)) {
+        ReportJsonError(self, out, str_accountsNotFoundInResponse, str_JSONResponseErrorIn_3);
         FreeValues(values);
         return out;
     }
@@ -194,16 +194,16 @@ extern "C" Struct_1413c2940_out* sub_1413c2940(Struct_1413c2940_request* self /*
     for (size_t i = 0; i < values.unk18; ++i) {
         void* json = ValueAt(values, i);
         Struct_1413c2940_text accountId = {0, 0};
-        int status = bnet_JsonNode_ReadStringView(json, DAT_141b08158, &accountId);
+        int status = bnet_JsonNode_ReadStringView(json, str_accountId, &accountId);
         if (status != 0 && status != 0x22) {
-            ReportJsonError(self, out, DAT_141b08168, DAT_141b08190);
+            ReportJsonError(self, out, str_accountIdNotFoundInAccounts, str_JSONResponseErrorIn_4);
             Delete_FixedVector_bfd80(list);
             FreeValues(values);
             return out;
         }
         Struct_1413c2940_text externalId = {0, 0};
-        if (bnet_JsonNode_ReadStringView(json, DAT_141b080b0, &externalId)) {
-            ReportJsonError(self, out, DAT_141b081f0, DAT_141b08220);
+        if (bnet_JsonNode_ReadStringView(json, str_externalId, &externalId)) {
+            ReportJsonError(self, out, str_externalIdNotFoundInAccounts, str_JSONResponseErrorIn_5);
             Delete_FixedVector_bfd80(list);
             FreeValues(values);
             return out;

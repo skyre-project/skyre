@@ -46,7 +46,7 @@ extern "C" void* sub_141334610(Struct_141334610_a1* a1) {
     Struct_141334610_rdi* rdi = (Struct_141334610_rdi*)p;
     char* result;
     try {
-        rdi->unk00 = DAT_141aefb70;
+        rdi->unk00 = std_Func_impl_no_alloc_lambda_9a7616d9a37f73ea5291ed72e5e157d5_void_BSPlatform_BNetResult_unsigned_int64_BSTAr;
         Struct_141334610_rbx* rbx = (Struct_141334610_rbx*)&rdi->unk08;
         rbx->unk38 = 0;
         char* obj = a1->unk38;

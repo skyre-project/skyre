@@ -19,7 +19,7 @@ extern "C" hkbModifierList* sub_140b13400(hkbModifierList* self, hkbModifierList
     hkbNode_ctor((void**)self, (char*)modList);
     *(void* volatile*)self = hkbModifier_vftable;
     self->enable = (unsigned char)modList->enable;
-    *(void**)self = DAT_1419e0e00;
+    *(void**)self = hkbModifierList_vftable;
     self->modifiers.data = 0;
     self->modifiers.size = 0;
     self->modifiers.capacityAndFlags = 0x80000000u;

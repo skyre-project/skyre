@@ -32,7 +32,7 @@ extern "C" char DAT_141b5a538[];
 extern "C" char DAT_141b58e68[];
 extern "C" char DAT_141b59d50[];
 extern "C" char DAT_141b544a0[];
-extern "C" char byte_1420DAA87;
+extern "C" char DAT_1420daa87;
 extern "C" void sub_1415fb8b0(SideBar* self);
 extern "C" void ui_GoBack();  // 1415e59a0
 
@@ -85,7 +85,7 @@ extern "C" long long sub_1415fc130(SideBar* self /* src: GUESS (high) */) {
 
     // select the "Select" id variant when byte_1420DAA87 is set
     textId1 = 0x1D;
-    if (byte_1420DAA87)
+    if (g_UIPageManager_SetPageState_flag)
         textId1 = 0x24;
 
     f.vt = (void**)std_SideBar_Ptr_void_vftable;
@@ -96,7 +96,7 @@ extern "C" long long sub_1415fc130(SideBar* self /* src: GUESS (high) */) {
 
     // "Back" entry, same variant selection
     textId2 = 0x14;
-    if (byte_1420DAA87)
+    if (g_UIPageManager_SetPageState_flag)
         textId2 = 0x25;
 
     f.vt = (void**)std_Ptr_Ref_void_vftable;

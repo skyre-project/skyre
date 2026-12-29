@@ -14,8 +14,8 @@ extern "C" uintptr_t DAT_143338d30[];
 extern "C" void* sub_1400edcf0() {
     Opaque_1400edcf0_r* r = (Opaque_1400edcf0_r*)(hkpCompressedMeshShape_getVtable());
     hkpCompressedMeshShapeTypeInfo[4] = (uintptr_t)r;
-    hkpCompressedMeshShapeTypeInfo[0] = (uintptr_t)str_141a93ee0;
-    hkpCompressedMeshShapeTypeInfo[1] = (uintptr_t)str_141a93ef8;
+    hkpCompressedMeshShapeTypeInfo[0] = (uintptr_t)str_hkpCompressedMeshShape;
+    hkpCompressedMeshShapeTypeInfo[1] = (uintptr_t)str_hkpCompressedMeshShape_2;
     hkpCompressedMeshShapeTypeInfo[2] = (uintptr_t)hkpCompressedMeshShape_hkpCompressedMeshShape_IfNotNull;
     hkpCompressedMeshShapeTypeInfo[3] = (uintptr_t)sub_1410d08e0;
     hkpCompressedMeshShapeTypeInfo[5] = 0x130;

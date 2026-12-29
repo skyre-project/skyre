@@ -76,7 +76,7 @@ extern "C" long long bnet_Mods_ListAuthoredContent(void* sp);  // 14133c8a0
 extern "C" long long sub_14133d920(char* a1);
 
 extern "C" void* vtbl_141aefa30[];
-extern "C" char str_141b58020[];
+extern "C" char DAT_141b58020[];
 extern "C" int DAT_1420d5024;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
@@ -235,7 +235,7 @@ extern "C" long long sub_14132eea0(BSPlatform__BSUserContentSearcherAgent* agent
         Struct_14132eea0_inner* inner = (Struct_14132eea0_inner*)agent->bethesdaPlatform;
         const char* defStr = (const char*)inner->unkE8;
         if (!defStr)
-            defStr = str_141b58020;
+            defStr = str_Empty_19;
 
         if (!ctx.hasOpt) {
             if (bnet_ReportAssert(

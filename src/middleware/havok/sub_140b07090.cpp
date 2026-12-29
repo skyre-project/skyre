@@ -13,7 +13,7 @@ extern "C" char* sub_140b07090(hkbDampingModifier* a1, hkbDampingModifier* that 
     hkbNode_ctor((void**)a1, (char*)that);
     (*(void**)a1) = hkbModifier_vftable;
     a1->enable = that->enable;
-    (*(void**)a1) = DAT_1419df728;
+    (*(void**)a1) = hkbDampingModifier_vftable;
     (*(__m128*)&a1->vecErrorSum) = *(__m128*)kVec4_Zero_copy2;
     (*(__m128*)&a1->vecPreviousError) = *(__m128*)kVec4_Zero_copy2;
     a1->userData |= 1ULL;

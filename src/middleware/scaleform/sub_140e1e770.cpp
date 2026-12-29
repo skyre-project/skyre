@@ -90,23 +90,23 @@ extern "C" unsigned short* sub_140e1e770(GFxFontData* self, Struct_140d271d0* ob
 
     if (GFxStream_IsVerboseParse((char*)object)) {
         ((void (*)(char*, char*))GFxLogBase_LogParse_634c0)((char*)object,
-                                                            (tagType != 0xD) ? DAT_141a3e3b0 : DAT_141a3e398);
+                                                            (tagType != 0xD) ? str_readingDefineFontInfo2 : str_readingDefineFontInfo);
         char* p = (char*)self->Name;
-        char* r8a = p ? p : DAT_1418c5708;
-        ((void (*)(char*, char*, char*))GFxLogBase_LogParse_634c0)((char*)object, DAT_141a3e3d0, r8a);
+        char* r8a = p ? p : str_none;
+        ((void (*)(char*, char*, char*))GFxLogBase_LogParse_634c0)((char*)object, str_Name, r8a);
         unsigned int f = self->Flags;
         char* r8b;
         if ((f & 0x300) == 0x200)
-            r8b = DAT_141a3e258;
+            r8b = str_ShiftJIS;
         else if ((f & 0x300) == 0x100)
-            r8b = DAT_141a3e264;
+            r8b = str_ANSI;
         else
-            r8b = DAT_141a3e250;
+            r8b = str_Unicode;
         int r9 = f & 1;
         int s5 = (f >> 1) & 1;
-        ((void (*)(char*, char*, char*, int, int))GFxLogBase_LogParse_634c0)((char*)object, DAT_141a3e3e0, r8b, r9, s5);
+        ((void (*)(char*, char*, char*, int, int))GFxLogBase_LogParse_634c0)((char*)object, str_CodePageItalicBold, r8b, r9, s5);
         if (tagType == 0x3E)
-            ((void (*)(char*, char*, unsigned char))GFxLogBase_LogParse_634c0)((char*)object, DAT_141a3e2b0, c2);
+            ((void (*)(char*, char*, unsigned char))GFxLogBase_LogParse_634c0)((char*)object, str_LangCode, c2);
     }
     return GFxFontData_ReadCodeTable(self, object);
 }

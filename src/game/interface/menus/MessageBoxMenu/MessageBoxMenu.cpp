@@ -86,7 +86,7 @@ extern "C" void** GString_ctor_fc860(void** out, const char* str);  // 140cfc860
 extern "C" void MessageBoxMenu_buttonPress(void);  // 140962f50
 extern "C" void PlayMenuAcceptSound(void);  // 140991e00
 extern "C" char DAT_14197c7e8[];
-extern "C" char DAT_14184ce08[];
+extern "C" char str_14184ce08[];
 extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" char* DAT_14219e5c0;
 extern "C" InterfaceStrings* DAT_1421a05c8;  // class: InterfaceStrings (src: COMMONLIB InterfaceStrings::Singleton; layout checked against the original constructor)
@@ -263,7 +263,7 @@ long long MessageBoxMenu::Accept_140962e80(FxDelegateHandler__CallbackProcessor*
       ((GMemoryHeap*)mgr)->vtbl->Free((GMemoryHeap*)mgr, strPtr);
     }
     void* methodNameHandle2;  // src: GUESS (medium)
-    GString_ctor_fc860(&methodNameHandle2, DAT_14184ce08);
+    GString_ctor_fc860(&methodNameHandle2, str_PlaySound);
     long long result = ((long long (*)(void*, void*, void*))(*(FxDelegateHandler__CallbackProcessor_vtbl**)(processor))->Process)(processor, &methodNameHandle2, (void*)PlayMenuAcceptSound);
     char* strPtr2 = (char*)((uintptr_t)methodNameHandle2 & ~(uintptr_t)3);  // src: GUESS (low)
     if (_InterlockedExchangeAdd((volatile long*)&((Struct_140962e80_strPtr2*)strPtr2)->unk08[0], -1) == 1) {

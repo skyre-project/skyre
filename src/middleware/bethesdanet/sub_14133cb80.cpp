@@ -3,6 +3,7 @@
 // parameters, whose answer goes to a lambda that keeps a share of the search. Takes the share by value. Returns the number of
 // the operation.
 #include "bs_content_search.h"
+#include "global_names.h"
 
 namespace {
 // Struct_14133cb80_params: the parameters of the search in the client library (as in sub_14132c360); src: SHAPE
@@ -25,7 +26,7 @@ extern "C" bnet::AsyncOperationProxy* sub_1412e6530(bnet::AsyncOperationProxy* r
                                                     bnet::Callback<bnet::OwnedPointer>* callback);  // bnet::Mods::SearchPlayerBundles
 
 extern "C" unsigned long long sub_14133cb80(content_search::Shared<Struct_14133cb80_paged>* search /* src: GUESS (high) */) {
-    static constexpr content_search::PageRequest<Struct_14133cb80_paged> kRequest = {DAT_141aefe70, DestroyObject_3b790, vtbl_141aef698, sub_1412e6530,
+    static constexpr content_search::PageRequest<Struct_14133cb80_paged> kRequest = {bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_bnet_UniquePtr_bne_64, DestroyObject_3b790, vtbl_141aef698, sub_1412e6530,
                                                                                      "bnet::Mods::SearchPlayerBundles"};
     return content_search::RequestPage(kRequest, search);
 }

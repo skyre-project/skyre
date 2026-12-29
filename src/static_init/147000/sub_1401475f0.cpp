@@ -7,6 +7,7 @@
 #include "types/GameSettingCollection.h"
 #include "types/SettingT.h"
 #include "mem_tag_aligned_stl_free.h"
+#include "global_names.h"
 
 extern "C" void sub_140fc22c0(const char* fmt, ...);       // logger (printf-style)
 extern "C" const char str_1417e02b0[];                     // "DEFAULT: Setting key '%s' already used in map...."
@@ -37,7 +38,7 @@ extern "C" void sub_1401475f0(GameSettingCollection* self, SettingT* setting) {
             unsigned h = ((unsigned int (*)(Map *, const char *))(*(NiTMapBase_vtbl**)m)->KeyToHashIndex)(m, key);  // class: GUESS (confidence: medium) (read, not recorded)
             for (Node* n = m->buckets[h]; n; n = n->next) {
                 if (((bool (*)(Map *, const char *, const char *))(*(NiTMapBase_vtbl**)m)->IsKeysEqual)(m, key, n->key)) {  // class: GUESS (confidence: medium) (read, not recorded)
-                    sub_140fc22c0(str_1417e02b0, setting->name);
+                    sub_140fc22c0(str_DEFAULTSettingKeyAlreadyUsedInMapSetting, setting->name);
                     return;
                 }
             }

@@ -59,11 +59,11 @@ extern "C" long long sub_1405b55b0() {
         f.v11 = 0;
         f.v12 = 0;
         GFxValue_ObjectInterface_GetElement((void**)g_ModManager_DeleteAllModsConfirmCallback_Run_data, g_ModManager_DeleteAllModsConfirmCallback_Run_ptr, i, &f.v5);
-        GFxValue_ObjectInterface_GetMember((void**)f.v5, (VObj*)f.v7, DAT_1418eeea0, (char*)&f.v11, (f.v6 & 0x8F) == 8);
+        GFxValue_ObjectInterface_GetMember((void**)f.v5, (VObj*)f.v7, str_dataObj, (char*)&f.v11, (f.v6 & 0x8F) == 8);
         if (((unsigned)f.v12 & 0x8Fu) - 6 > 2) {
             f.v8 = 0;
             f.v9 = 0;
-            GFxValue_ObjectInterface_GetMember((void**)f.v5, (VObj*)f.v7, DAT_1418eee68, (char*)&f.v8, (f.v6 & 0x8F) == 8);
+            GFxValue_ObjectInterface_GetMember((void**)f.v5, (VObj*)f.v7, str_filename, (char*)&f.v8, (f.v6 & 0x8F) == 8);
             if ((f.v9 & 0x40) != 0)
                 v2 = *f.v10;
             else
@@ -76,7 +76,7 @@ extern "C" long long sub_1405b55b0() {
         } else {
             ModManager_UninstallFromFileList((char*)&f.v11, 1);
             GFxValue_ObjectInterface_Invoke((void**)g_ModManagerMenu_Call_pGFxVal, (char*)g_ModManagerMenu_Call_ptr, 0,
-                                            DAT_1418eef00, (char*)&f.v11, 1,
+                                            str_onDataObjectChange, (char*)&f.v11, 1,
                                             (g_ModManagerMenu_Call_int_2 & 0x8F) == 8);
         }
         if ((f.v12 & 0x40) != 0)

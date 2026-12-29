@@ -3,6 +3,7 @@
 // fetch a singleton registry via sub_14019d780 and call its vtable slot 1 with a descriptor,
 // then register the global's atexit destructor.
 #include <stdlib.h>
+#include "global_names.h"
 
 extern "C" __declspec(thread) unsigned m49d_tlsAllocTag;
 
@@ -22,7 +23,7 @@ extern "C" void sub_1400c6de0(void) throw(...) {
   {
     TagScope scope(0x66);
     void** reg = SettingT_INISettingCollection_InitCollection();
-    ((RegFn)(*(void***)reg)[1])(reg, DAT_1420bcbc0);
+    ((RegFn)(*(void***)reg)[1])(reg, bEnableTrace_Papyrus_Setting);
   }
   atexit(dtor_1417aeca0);
 }

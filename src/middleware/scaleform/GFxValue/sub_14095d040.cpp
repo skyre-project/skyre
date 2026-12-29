@@ -129,7 +129,7 @@ extern "C" void sub_14095d040() {
             if ((uint16_t)cap < 1u) {
                 dlg->unk18 = 0;
             } else {
-                const char* msg = str_14197b690;
+                const char* msg = str_ThanksForBuyingSkyrimAnniversaryEdition;
                 if (curBuf > msg && curBuf <= msg + copyLen) {
                     crt_memmove_s_0c1d0(curBuf, (uint16_t)cap, msg, copyLen);
                 } else if (curBuf != msg) {
@@ -150,7 +150,7 @@ extern "C" void sub_14095d040() {
             }
         }
 
-        BSTArray_AppendStringSlot((long long*)(g_MainMenu_dtor_57fd0_ptr + 0x20), str_14197b6d8);
+        BSTArray_AppendStringSlot((long long*)(g_MainMenu_dtor_57fd0_ptr + 0x20), str_DOWNLOAD);
         ((Struct_14095d040_DAT_143258210*)g_MainMenu_dtor_57fd0_ptr)->unk38 = 0x19;
 
         PurchasedDLCDialogCallback* cb = new PurchasedDLCDialogCallback();

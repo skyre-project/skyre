@@ -2,6 +2,7 @@
 // sub_1412f51b0: move constructor for bnet::Callback<bnet::Telemetry::EventResponse, bnet::HttpResponseInfo>
 #include <windows.h>
 #include <new>
+#include "global_names.h"
 
 namespace {
 // Struct_1412f51b0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -86,11 +87,11 @@ struct FuncStorage {
 
 extern "C" long long sub_1412f51b0(long long a1, Struct_1412f51b0_src* src) {
     Struct_1412f51b0_self* self = (Struct_1412f51b0_self*)a1;
-    self->unk00 = DAT_141addbd8;
+    self->unk00 = bnet_detail_CallbackImpl_1_bnet_Telemetry_EventResponse_bnet_HttpResponseInfo_vftable;
     FuncStorage* fs = new ((char*)&self->unk08) FuncStorage((*(FuncStorage*)&src->unk08));
     (void)fs;
     bnet_CallbackParams_CallbackParams_Copy((char*)&self->unk78, (char*)&src->unk78);
     self->unk6D0 = src->unk6D0;
-    self->unk00 = DAT_141addbf8;
+    self->unk00 = bnet_Callback_bnet_Telemetry_EventResponse_bnet_HttpResponseInfo_vftable;
     return a1;
 }

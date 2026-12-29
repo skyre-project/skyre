@@ -21,7 +21,7 @@ extern "C" long long sub_1405f6550(bethesda::Requester* self, unsigned requestId
                                    const void* second) {
     if (!bethesda::IsLoggedIn())
         return bethesda::RefuseRequest(self, requestId, name);
-    bethesda::Callback callback(DAT_1418fff88, sub_1405fa040);
+    bethesda::Callback callback(std_Func_impl_no_alloc_void_cdecl_BSPlatform_BNetResult_unsigned_int64_char_const_ptr64_void_BSPlatform_BNetRe, sub_1405fa040);
     const long long operation = bethesda::TrackRequest(self, requestId, name, BSPlatform_BSBethesdaPlatform_StartUpload_FromText(g_pBSPlatform_BSBethesdaPlatform, first, second, &callback));
     if (operation != bethesda::kNoOperation) {
         auto* current = (CurrentRequest*)self;

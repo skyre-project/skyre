@@ -17,8 +17,8 @@ extern "C" void** sub_140adfc00(hkbGeneratorTransitionEffect* p) {
         *(void**)p = hkbNode_vftable;
         hkStringPtr_ctor_a77c0((char*)&p->name);
         p->id = 0xFFFF;
-        *(void**)p = DAT_1419e2fa0;
-        return (void**)DAT_1419e2fa0;
+        *(void**)p = hkbGeneratorTransitionEffect_vftable;
+        return (void**)hkbGeneratorTransitionEffect_vftable;
     }
     return 0;
 }

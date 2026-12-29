@@ -42,7 +42,7 @@ struct CbPair {
 
 extern "C" long long* sub_1412a7b70(long long* a1, long long* a2) {
     Struct_1412a7b70_v4* newCallback = (Struct_1412a7b70_v4*)g_bnet_ModDetails_dtor_pItem(0x4D0);
-    newCallback->unk00 = DAT_141ad82f0;
+    newCallback->unk00 = bnet_detail_CallbackImpl_1_bnet_UniquePtr_std_vector_bnet_Entitlements_Item_bnet_impl_StdAllocator_bnet_Entitl;
     CbPair cbPair = {0, 0};
     CbPair copiedPair = {0, 0};
     unsigned char cleanupFlags = 0;
@@ -84,7 +84,7 @@ extern "C" long long* sub_1412a7b70(long long* a1, long long* a2) {
     newCallback->unk4C8 = 0;
     newCallback->unk78 = a2[0xF];
     newCallback->unk4C0 = a2[0x98];
-    newCallback->unk00 = DAT_141ad8310;
+    newCallback->unk00 = bnet_Callback_bnet_UniquePtr_std_vector_bnet_Entitlements_Item_bnet_impl_StdAllocator_bnet_Entitlements_Item_b;
     *a1 = (long long)newCallback;
     a1[1] = (long long)bnet_DeleteObject_a8f20;
     return a1;

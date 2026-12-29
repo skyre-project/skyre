@@ -2,6 +2,7 @@
 // sub_140956c10: looks up selectedIndex via sub_140cf5a40, returns element a1->[0x38][(int)idx] if in range, else 0; releases the temp Value.
 #include "types/MagicItemList.h"
 #include <windows.h>
+#include "global_names.h"
 
 namespace {
 // Struct_140956c10_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -45,7 +46,7 @@ extern "C" long long sub_140956c10(MagicItemList* a1) {
     if (a1->isUpdatePending)
         return 0;
     Val v;
-    GFxValue_ObjectInterface_GetMember((void**)a1->root.objectInterface, (VObj*)a1->root.value, DAT_14196f650,
+    GFxValue_ObjectInterface_GetMember((void**)a1->root.objectInterface, (VObj*)a1->root.value, str_selectedIndex,
                                        (char*)&v.obj, (((int)a1->root.type) & 0x8f) == 8);
     if ((v.type & 0x8f) != 3 || v.num < 0.0 || v.num >= (double)a1->items.size)
         return 0;

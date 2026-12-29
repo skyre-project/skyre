@@ -139,7 +139,7 @@ extern "C" void FreeBlockAndNull_Member08(char* a);
 extern "C" void BSPlatform_ContentId_dtor(char* self);
 extern "C" void* sub_14125dfb0(char* self, unsigned long long* out, unsigned int idx);
 extern "C" void* sub_14125e360(char* a1, void** a2);
-extern "C" char str_141b58020[];
+extern "C" char DAT_141b58020[];
 extern "C" char DAT_14369a810[];
 extern "C" int DAT_14369ac98;
 extern "C" void* vtbl_1417e16e8;
@@ -158,7 +158,7 @@ struct BSStrGuard {
     __forceinline BSStrGuard(const char* src) {
         s.data = nullptr;
         *(uint32_t*)&s.len = 0;
-        BSString_Set_0d710(&s, src ? src : str_141b58020, 0);
+        BSString_Set_0d710(&s, src ? src : str_Empty_19, 0);
     }
     __forceinline ~BSStrGuard() {
         FreeStrData(s.data);
@@ -176,11 +176,11 @@ struct TempBlock {
         s1.data = nullptr;
         *(uint32_t*)&s1.len = 0;
         const char* p1 = *(const char* const*)(a2 + 0xD8);
-        BSString_Set_0d710(&s1, p1 ? p1 : str_141b58020, 0);
+        BSString_Set_0d710(&s1, p1 ? p1 : str_Empty_19, 0);
         s2.data = nullptr;
         *(uint32_t*)&s2.len = 0;
         const char* p2 = *(const char* const*)(a2 + 0xE8);
-        BSString_Set_0d710(&s2, p2 ? p2 : str_141b58020, 0);
+        BSString_Set_0d710(&s2, p2 ? p2 : str_Empty_19, 0);
     }
     __forceinline ~TempBlock() {
         BSPlatform_ContentId_dtor((char*)this);
@@ -235,17 +235,17 @@ void MarketplaceContent::CopyEntryFields(MarketplaceContentRecord* source /* src
     {
         const char* s = (const char*)source->unk260;
         BSStrGuard tmp(s);
-        BSString_Set_0d710((BSStr*)&this->unk30, tmp.s.data ? tmp.s.data : str_141b58020, 0);
+        BSString_Set_0d710((BSStr*)&this->unk30, tmp.s.data ? tmp.s.data : str_Empty_19, 0);
     }
     {
         const char* s = (const char*)source->unk270;
         BSStrGuard tmp(s);
-        BSString_Set_0d710((BSStr*)&this->unk40, tmp.s.data ? tmp.s.data : str_141b58020, 0);
+        BSString_Set_0d710((BSStr*)&this->unk40, tmp.s.data ? tmp.s.data : str_Empty_19, 0);
     }
     {
         RecGuard rg((const Rec*)((Struct_1405898c0_a2_2*)source)->unk98);
         this->unk50 = rg.r.v0;
-        BSString_Set_0d710((BSStr*)&this->unk58, rg.r.str ? rg.r.str : str_141b58020, 0);
+        BSString_Set_0d710((BSStr*)&this->unk58, rg.r.str ? rg.r.str : str_Empty_19, 0);
     }
 
     this->unk68 = source->unk290;
@@ -280,10 +280,10 @@ void MarketplaceContent::CopyEntryFields(MarketplaceContentRecord* source /* src
         if (cap < 1) {
             this->unk80 = 0;
         } else {
-            if (curData > str_141b58020 && curData <= str_141b58020 + copyLen) {
-                crt_memmove_s_0c1d0(curData, cap, str_141b58020, copyLen);
-            } else if (curData != str_141b58020) {
-                crt_memcpy_s_0c240(curData, cap, str_141b58020, copyLen);
+            if (curData > str_Empty_19 && curData <= str_Empty_19 + copyLen) {
+                crt_memmove_s_0c1d0(curData, cap, str_Empty_19, copyLen);
+            } else if (curData != str_Empty_19) {
+                crt_memcpy_s_0c240(curData, cap, str_Empty_19, copyLen);
             }
             (((char*)this->unk78))[copyLen] = 0;
             uint16_t newLen = 0xFFFF;
@@ -301,7 +301,7 @@ void MarketplaceContent::CopyEntryFields(MarketplaceContentRecord* source /* src
     sub_14125e360((char*)source, &resultPair.ptr);
     if (resultPair.ptr) {
         const char* s = ((Struct_1405898c0_ptr*)resultPair.ptr)->unk98;
-        BSString_Set_0d710((BSStr*)&this->unk78, s ? s : str_141b58020, 0);
+        BSString_Set_0d710((BSStr*)&this->unk78, s ? s : str_Empty_19, 0);
     }
 
     this->unk8B = source->unk298 ? source->unk105 : source->unk104;
@@ -309,7 +309,7 @@ void MarketplaceContent::CopyEntryFields(MarketplaceContentRecord* source /* src
     this->unk89 = source->unk10C;
 
     const char* textField = (const char*)source->unk88;
-    BSString_Set_0d710((BSStr*)&this->unk98, textField ? textField : str_141b58020, 0);
+    BSString_Set_0d710((BSStr*)&this->unk98, textField ? textField : str_Empty_19, 0);
 
     {
         RefObj* firstHolder = (RefObj*)source->unk198;

@@ -26,7 +26,7 @@ extern "C" void bnet_Log_BDK_Internal(int level, const char* fmt, ...);  // 1412
 extern "C" void bnet_ReportLog_bdk_internal(int level, const char* fmt, ...);  // 1412d7cb0
 
 extern "C" unsigned DAT_1420d5040;
-extern "C" char DAT_141acd350[];
+extern "C" char str_141acd350[];
 extern "C" char DAT_141b01720[];
 extern "C" char DAT_141b01760[];
 extern "C" char DAT_141b0fdc8[];
@@ -71,7 +71,7 @@ extern "C" char sub_1413ede40(char** a1, char* a2, Struct_1413ede40_a3* a3, char
                 out = c;
             }
             char ch = out;
-            FixedString_WarnUnless_5a2a0(a3, true, DAT_141acd350);
+            FixedString_WarnUnless_5a2a0(a3, true, str_SourceIsBiggerThanAvailableSpaceOnBuffer);
             long long len = a3->unk08;
             unsigned long long n = 0xFF - len;
             if (n > 1) n = 1;
@@ -84,31 +84,31 @@ extern "C" char sub_1413ede40(char** a1, char* a2, Struct_1413ede40_a3* a3, char
     }
     if (rc == 0x22) {
         if (!a5) {
-            FixedText512_Format(a1[3], DAT_141b01720, *a1, a2);
+            FixedText512_Format(a1[3], str_wasNullInJSON, *a1, a2);
             goto err33;
         }
     } else if (!a4) {
         const char* name = *a1;
         char* log = a1[3];
         if (rc == 0x21) {
-            FixedText512_Format(log, DAT_141b01760, name, a2);
+            FixedText512_Format(log, str_notFoundInJSON, name, a2);
             *(long long*)a1[2] = 0x1000000010001LL;
             if (!bnet_Logger_IsMuted(g_bnet_ResultFromCoreError_int, 1)) {
                 if (bnet_Logger_IsStarted() && bnet_Logger_GetCategoryLevel(g_bnet_ResultFromCoreError_int) <= 1)
-                    bnet_Log_BDK_Internal(1, DAT_141b01780, *a1, a2);
+                    bnet_Log_BDK_Internal(1, str_JSONResponseErrorInNotFound, *a1, a2);
                 if (bnet_Logger_GoesToReport(1, g_bnet_ResultFromCoreError_int))
-                    bnet_ReportLog_bdk_internal(1, DAT_141b01780, *a1, a2);
+                    bnet_ReportLog_bdk_internal(1, str_JSONResponseErrorInNotFound, *a1, a2);
             }
             return 0;
         }
-        FixedText512_Format(log, DAT_141b0fdc8, name, a2);
+        FixedText512_Format(log, str_wasInvalidInJSON, name, a2);
     err33:
         *(long long*)a1[2] = 0x1000000010002LL;
         if (!bnet_Logger_IsMuted(g_bnet_ResultFromCoreError_int, 1)) {
             if (bnet_Logger_IsStarted() && bnet_Logger_GetCategoryLevel(g_bnet_ResultFromCoreError_int) <= 1)
-                bnet_Log_BDK_Internal(1, DAT_141b01740, a1[3] + 0x10);
+                bnet_Log_BDK_Internal(1, str_JSONResponseErrorIn, a1[3] + 0x10);
             if (bnet_Logger_GoesToReport(1, g_bnet_ResultFromCoreError_int))
-                bnet_ReportLog_bdk_internal(1, DAT_141b01740, a1[3] + 0x10);
+                bnet_ReportLog_bdk_internal(1, str_JSONResponseErrorIn, a1[3] + 0x10);
         }
     }
     return 0;

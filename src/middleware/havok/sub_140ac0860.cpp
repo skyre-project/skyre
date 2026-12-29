@@ -4,6 +4,7 @@
 #include "types/hkStackTracer.h"
 #include "types/hkOstream.h"
 #include "types/Struct_140aaf000.h"
+#include "global_names.h"
 
 namespace {
 // Struct_140ac0860_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -30,7 +31,7 @@ extern "C" void* sub_140ac0860(hkStackTracer* tracer, hkTrackerScanSnapshot* sca
             return hkScanReportUtil_dumpCallStack((char*)tracer, (char*)scanSnapshot, v, (char*)stream);
         return result;
     }
-    void* ostream = hkOstream_write_char_const((char*)stream, DAT_1419c0488);
+    void* ostream = hkOstream_write_char_const((char*)stream, str_Allocation);
     Struct_140aaf000* addressStream = hkOstream_write_void_const(ostream, ptr);
-    return hkOstream_write_char_const((char*)addressStream, DAT_1419c0498);
+    return hkOstream_write_char_const((char*)addressStream, str_notFound);
 }

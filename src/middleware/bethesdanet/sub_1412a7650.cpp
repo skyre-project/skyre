@@ -51,7 +51,7 @@ extern "C" long long* sub_1412a7650(long long* a1, unsigned long long* a2) {
     Guard g;
     unsigned char flags = 0;
     char* obj = (char*)g_bnet_ModDetails_dtor_pItem(0x4D0);
-    *(char**)obj = DAT_141ad80f8;
+    *(char**)obj = bnet_detail_CallbackImpl_1_bnet_UniquePtr_bnet_impl_FixedVector_bnet_Legal_Document_5_1_1_bnet_impl_StdAllocat;
     Struct_1412a7650_self* self = (Struct_1412a7650_self*)obj;
     long long* src;
     if (a2[1]) {
@@ -85,7 +85,7 @@ extern "C" long long* sub_1412a7650(long long* a1, unsigned long long* a2) {
     self->unk4C8 = 0;
     self->unk78 = a2[0xF];
     self->unk4C0 = a2[0x98];
-    *(char**)obj = DAT_141ad8118;
+    *(char**)obj = bnet_Callback_bnet_UniquePtr_bnet_impl_FixedVector_bnet_Legal_Document_5_1_1_bnet_impl_StdAllocator_bnet_Legal;
     *a1 = (long long)obj;
     a1[1] = (long long)bnet_DeleteObject_a8ea0;
     return a1;

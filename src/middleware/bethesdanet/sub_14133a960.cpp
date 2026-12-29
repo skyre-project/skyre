@@ -52,7 +52,7 @@ extern "C" __declspec(safebuffers) void* sub_14133a960(Struct_14133a960_self* se
     }
     char* str;
     if (len == 0) {
-        str = DAT_141af0280;
+        str = str_SearchContentAsync;
     } else {
         char* p = (char*)self->unk10;
         str = p ? p : str_Empty_19;

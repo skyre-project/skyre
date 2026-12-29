@@ -10,6 +10,7 @@
 #include "types/hkbHandIkDriver.h"
 #include "types/hkbHandIkDriverInfo.h"
 #include "types/hkbHandIkDriverInfoHand.h"
+#include "global_names.h"
 
 using namespace havok;
 using namespace havok::handik;
@@ -21,7 +22,7 @@ extern "C" bool hkbHandleUtils_getHandleOnSkeleton(const hkbContext* context, co
 namespace {
 __forceinline void ConstructHandle(HandleRaw* handle) {
     handle->memSizeAndRefCount = kNewReferencedObject;
-    SetVtbl(handle, DAT_1419dd4b8);
+    SetVtbl(handle, hkbHandle_vftable);
 }
 __forceinline void ClearHandle(HandleRaw& handle) {
     handle.frame = nullptr;

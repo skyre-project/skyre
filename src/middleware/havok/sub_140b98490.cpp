@@ -8,7 +8,7 @@ extern "C" char DAT_141820b98[];
 
 // hkpCharacterStateManager dtor: reset vptr, release 11 held slots, rebase to hkBaseObject vptr
 extern "C" void** sub_140b98490(void** self) {
-    self[0] = DAT_1419f6990;
+    self[0] = hkpCharacterStateManager_vftable;
     void** cursor = self + 2;
     unsigned long long remaining = 0xB;
     do {

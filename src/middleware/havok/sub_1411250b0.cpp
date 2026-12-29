@@ -188,7 +188,7 @@ extern "C" unsigned int sub_1411250b0(Opaque_1411250b0_lpCriticalSection* lpCrit
     Struct_1411250b0_tls* tls = (Struct_1411250b0_tls*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_1411250b0_cur* cur = (Struct_1411250b0_cur*)tls->unk08;
     if ((uint64_t)cur < tls->unk18) {
-        cur->unk00 = str_141a986a8;
+        cur->unk00 = str_TtCollQueryWorldGetClosestPoints;
         uint64_t tsc = __rdtsc();
         cur->unk08 = tsc;
         tls->unk08 = (uint64_t)&cur->unk10;

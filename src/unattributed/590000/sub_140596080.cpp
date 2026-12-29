@@ -41,7 +41,7 @@ extern "C" void MarketplaceContent_dtor_bdb80(MarketplaceContent* self) noexcept
 
 extern "C" char vtbl_1417e1408[];
 extern "C" char vtbl_1417e16e8[];
-extern "C" char str_141b58020[];
+extern "C" char DAT_141b58020[];
 extern "C" void* DAT_1421a36f8;
 
 namespace {
@@ -183,7 +183,7 @@ extern "C" void sub_140596080(Struct_140596080_ctx* ctx /* src: GUESS (low) */, 
         u64 itemIdx = 0;  // src: GUESS (medium)
         do {
             SrcItem srcItem(itemBegin + itemIdx * 0x170);  // src: GUESS (medium)
-            const char* path = str_141b58020;
+            const char* path = str_Empty_19;
             if (srcItem.path) {
                 path = srcItem.path;
             }

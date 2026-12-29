@@ -14,7 +14,7 @@ extern "C" char DAT_1420bce08[];
 extern "C" void** sub_140ba6510(hkpPhysicsSystemWithContacts* self) {
     long long size = self->contacts.size;
     long long index = 0;
-    *(void**)self = DAT_1419fa790;
+    *(void**)self = hkpPhysicsSystemWithContacts_vftable;
     for (; index < size; ++index)
         hkReferencedObject_RemoveReference((RefObj*)((void**)self->contacts.data)[index]);
     int capacityAndFlags = self->contacts.capacityAndFlags;

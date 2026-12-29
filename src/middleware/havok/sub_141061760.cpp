@@ -12,7 +12,7 @@ extern "C" char DAT_1420bce08[];
 
 extern "C" void** sub_141061760(hkpAllRayHitCollector* self) {
     try {
-        (*(void**)self) = DAT_141a7ebb8;
+        (*(void**)self) = hkpAllRayHitCollector_vftable;
         self->hits.size = 0;
         int v = self->hits.capacityAndFlags;
         if (v >= 0) {

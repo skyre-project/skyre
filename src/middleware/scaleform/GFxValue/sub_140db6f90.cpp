@@ -89,7 +89,7 @@ extern "C" int sub_140db6f90(Struct_140db6f90_self* fnCall /* src: GUESS (medium
         RefCountImpl_Release(testStream);
         if (testStream->unk18) {
             GString_ctor_fc9d0(v8);
-            (*(void (**)(void*, const char*, void*))(testStream->unk00)->unk08)(testStream, DAT_141a34180, v8);
+            (*(void (**)(void*, const char*, void*))(testStream->unk00)->unk08)(testStream, str_random, v8);
             randomText = strtoul_a98f4((const char*)((v8[0] & 0xFFFFFFFFFFFFFFFCull) + 0xC), 0, 10);
             if (_InterlockedExchangeAdd((volatile long*)&((Struct_140db6f90_xFFFFFFFFFFFFFFFCull*)(v8[0] & 0xFFFFFFFFFFFFFFFCull))->unk08[0], -1) == 1)
                 GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)(v8[0] & 0xFFFFFFFFFFFFFFFCull));
@@ -97,7 +97,7 @@ extern "C" int sub_140db6f90(Struct_140db6f90_self* fnCall /* src: GUESS (medium
             randomText = RandomCMWCNext();
             BSMemStream_ctor(v9, randomText);
             GLongFormatter_Convert(v9);
-            (*(void (**)(void*, const char*, void*))(testStream->unk00)->unk10)(testStream, DAT_141a34180, (void*)v9[5]);
+            (*(void (**)(void*, const char*, void*))(testStream->unk00)->unk10)(testStream, str_random, (void*)v9[5]);
             v9[3] = (unsigned long long)DAT_141a279a8;
             sub_140d70770((void**)v9);
         }

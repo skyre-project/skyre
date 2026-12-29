@@ -82,7 +82,7 @@ extern "C" void* sub_140d06990(Struct_140d06990_self_2* self, bool a2) {
         args.r[3] = -1;
         args.r[4] = 0;
         args.r[5] = 7;
-        void* img = GMemory_pGlobalHeap->vtbl->CreateHeap(GMemory_pGlobalHeap, DAT_141a27a38, &args);
+        void* img = GMemory_pGlobalHeap->vtbl->CreateHeap(GMemory_pGlobalHeap, str_ResourceLibImages, &args);
         void* old = v4->unk48;
         if (old)
             (*(void (**)(void*))(*(char**)old + 0x40))(old);

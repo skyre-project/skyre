@@ -15,7 +15,7 @@ extern "C" void hkStringPtr_dtor(void* obj);  // 140aa77d0
 
 extern "C" void** sub_140b033d0(hkbManualSelectorGenerator* self) {
     int index = 0;
-    *(void**)self = DAT_1419de528;
+    *(void**)self = hkbManualSelectorGenerator_vftable;
     if (self->generators.size > 0) {
         unsigned long long off = 0;
         do {

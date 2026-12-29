@@ -10,5 +10,5 @@ extern "C" void** sub_140b9c950() {
     int r8, r9;
     void* s = hkpAction_vftable_2;
     ((char* (*)(char*, int, int, int, void*))hkStringPtr_ctor_a77c0)(v1, 0, r8, r9, s);
-    return (void**)DAT_1419f6a78;
+    return (void**)hkpMouseSpringAction_vftable;
 }

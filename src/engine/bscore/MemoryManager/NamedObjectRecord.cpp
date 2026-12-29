@@ -113,7 +113,7 @@ struct Struct_1415beec0_self {
 };
 static_assert(sizeof(Struct_1415beec0_self) == 0xF8, "Struct_1415beec0_self layout");
 }
-extern "C" char str_141b58020[];
+extern "C" char DAT_141b58020[];
 extern "C" char DAT_1417e16e8[];
 extern "C" char DAT_1417e1408[];
 extern "C" long long* std_string_assign_0d1b0(void* dst, const void* src, unsigned long long len);  // 14010d1b0
@@ -159,14 +159,14 @@ NamedObjectRecord* NamedObjectRecord::operator=(NamedObjectRecord* rhs /* src: G
         std_string_assign_0d1b0(&this->unk40, src, rhsBase->unk50);  // src: GUESS (low)
     }
     {
-        const char* s = str_141b58020;
+        const char* s = str_Empty_19;
         if (rhsBase->name)
             s = (const char*)rhsBase->name;
         BSString_Set_0d710(&this->name, s, 0);  // src: GUESS (low)
     }
     this->handle = rhsBase->handle;
     {
-        const char* s = str_141b58020;
+        const char* s = str_Empty_19;
         if (rhsBase->unk78)
             s = (const char*)rhsBase->unk78;
         BSString_Set_0d710(&this->unk78, s, 0);  // src: GUESS (low)
@@ -245,14 +245,14 @@ NamedObjectRecord* NamedObjectRecord::operator=(NamedObjectRecord* rhs /* src: G
             Struct_1415beec0_e* e = &((Struct_1415beec0_e*)this->unkE0)[slot];  // src: GUESS (low)
             e->unk00 = 0;
             e->unk08 = 0;
-            const char* s = str_141b58020;
+            const char* s = str_Empty_19;
             if (*(const char**)srcIt)
                 s = *(const char**)srcIt;
             BSString_Set_0d710(e, s, 0);
             e->unk10 = srcIt->unk10;
             e->unk18 = 0;
             e->unk20 = 0;
-            const char* secondName = str_141b58020;
+            const char* secondName = str_Empty_19;
             if (srcIt->unk18)
                 secondName = srcIt->unk18;
             BSString_Set_0d710(&e->unk18, secondName, 0);

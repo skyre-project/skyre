@@ -106,7 +106,7 @@ extern "C" void sub_140c79df0(__m128** a1, __m128** a2, Struct_140c79df0_a3* a3,
     Struct_140c79df0_tls* tls = (Struct_140c79df0_tls*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140c79df0_cur* cur = (Struct_140c79df0_cur*)tls->unk08;
     if ((uint64_t)cur < tls->unk18) {
-        cur->unk00 = str_141a19ac0;
+        cur->unk00 = str_TtBoxBox;
         uint64_t tsc = __rdtsc();
         cur->unk08 = tsc;
         tls->unk08 = (uint64_t)&cur->unk10;

@@ -11,7 +11,7 @@ struct MemoryManager;
 
 extern "C" UIMessageQueue* DAT_1421a05c0;
 extern "C" InterfaceStrings* DAT_1421a05c8;  // class: InterfaceStrings (src: COMMONLIB InterfaceStrings::Singleton; layout checked against the original constructor)
-extern "C" void* off_1420abc78;
+extern "C" void* DAT_1420abc78;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" char DAT_1418f03d0[];
@@ -105,7 +105,7 @@ extern "C" void sub_140580090(int eventId /* src: GUESS (medium) */) {
         }
     }
 
-    BSTArray_AppendStringSlot((*(long long(*)[3])(&box->buttonText.data)), off_1420abc78);
+    BSTArray_AppendStringSlot((*(long long(*)[3])(&box->buttonText.data)), sOk);
     box->warningType = 0x19;
     box->menuDepth = 0xA;
     MessageBoxMenu_QueueMessage(box);

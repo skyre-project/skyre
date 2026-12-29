@@ -4,6 +4,7 @@
 #include "types/GASFnCall.h"
 #include "types/Struct_140dbb650.h"
 #include <windows.h>
+#include "global_names.h"
 
 namespace {
 // Struct_140dbbce0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -27,7 +28,7 @@ extern "C" char DAT_141a2d528[];
 
 extern "C" long long sub_140dbbce0(GASFnCall* self /* src: GUESS (medium) */) {
     if (!GASFnCall_CheckThisPtr(self, 0x23)) {
-        GASFnCall_ThisPtrError((char*)self, DAT_141a2d528, 0, 0);
+        GASFnCall_ThisPtrError((char*)self, str_Date, 0, 0);
         return 0;
     }
     long long result = (long long)self->ThisPtr;

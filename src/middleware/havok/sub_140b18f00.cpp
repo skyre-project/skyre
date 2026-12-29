@@ -18,7 +18,7 @@ extern "C" hkbTimerModifier* sub_140b18f00(hkbTimerModifier* self, hkbTimerModif
     hkbNode_ctor((void**)self, (char*)that);
     *(void**)self = hkbModifier_vftable;
     *(unsigned char*)&self->enable = that->enable;
-    *(void**)self = DAT_1419e1ef0;
+    *(void**)self = hkbTimerModifier_vftable;
     self->alarmTimeSeconds = that->alarmTimeSeconds;
     self->alarmEvent.id = (unsigned int)that->alarmEvent.id;
     self->alarmEvent.payload = nullptr;

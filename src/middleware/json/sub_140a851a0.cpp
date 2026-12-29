@@ -2,6 +2,7 @@
 // All errors of the last text that was read, for people: where, what, and where to look for more.
 #include "jsoncpp_reader.h"
 #include "msvc_string_append.h"
+#include "global_names.h"
 
 extern "C" msvc::String* Json_Reader_getLocationLineAndColumn_85bb0(const Json::Reader* self, msvc::String* result, const char* location);  // 140a85bb0: getLocationLineAndColumn
 extern "C" msvc::String* std_string_append_14530(msvc::String* self, const char* text, size_t count);  // 140114530: std::string::append
@@ -48,7 +49,7 @@ extern "C" msvc::String* sub_140a851a0(const Json::Reader* self, msvc::String* r
             text.Tidy();
         }
         if (error->extra)
-            AddLocation(self, result, error->extra, DAT_1419b5e50, 4, " for detail.\n");
+            AddLocation(self, result, error->extra, str_See, 4, " for detail.\n");
     }
     return result;
 }

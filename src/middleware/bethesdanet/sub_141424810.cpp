@@ -38,8 +38,8 @@ extern "C" void sub_141424810(char* a1) {
     f.v7 = 0;
     f.v8 = 0;
 
-    uint64_t n = wcslen16(DAT_141af2148);
-    FixedStringW_48_Append(f.v5, (const uint16_t*)DAT_141af2148, n);
+    uint64_t n = wcslen16(wstr_XBNETAgent);
+    FixedStringW_48_Append(f.v5, (const uint16_t*)wstr_XBNETAgent, n);
     bnet_Request_AddHeader_49860(a1, f.v5, rbx);
 
     FnRelease fp = (FnRelease)g_bnet_ModDetails_dtor_ptr;

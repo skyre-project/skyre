@@ -3,6 +3,7 @@
 // 0x1419eade8/+0x20 0x1419eae58 (type 7, +0x29 = 3), final 0x1419eb078/+0x20 0x1419eb0e8 (type 9, +0x29 = 0); the
 // type/byte stores happen only with the finish flag. Returns this.
 #include "types/hkpListShape.h"
+#include "global_names.h"
 
 namespace {
 // Struct_140b40090_self: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -15,16 +16,16 @@ static_assert(sizeof(Struct_140b40090_self) == 0x28, "Struct_140b40090_self layo
 extern "C" char DAT_141826e68[], DAT_1419eade8[], DAT_1419eae58[], DAT_1419eb078[], DAT_1419eb0e8[];
 
 extern "C" hkpListShape* sub_140b40090(hkpListShape* self, int f) {
-    *(char**)self = DAT_141826e68;
+    *(char**)self = hkpShape_vftable;
     if (f) self->type = 0;
-    *(char**)self = DAT_1419eade8;
-    ((Struct_140b40090_self*)self)->unk20 = DAT_1419eae58;
+    *(char**)self = hkpShapeCollection_vftable;
+    ((Struct_140b40090_self*)self)->unk20 = hkpShapeCollection_vftable_20;
     if (f) {
         self->type = 7;
         self->collectionType = 3;
     }
-    *(char**)self = DAT_1419eb078;
-    ((Struct_140b40090_self*)self)->unk20 = DAT_1419eb0e8;
+    *(char**)self = hkpListShape_vftable;
+    ((Struct_140b40090_self*)self)->unk20 = hkpListShape_vftable_20;
     if (f) {
         self->type = 9;
         self->collectionType = 0;

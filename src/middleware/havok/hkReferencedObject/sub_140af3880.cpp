@@ -35,7 +35,7 @@ extern "C" hkbStateMachine__StateInfo* sub_140af3880(hkbStateMachine__StateInfo*
     a1->cachedBindables.size = 0;
     a1->cachedBindables.capacityAndFlags = 0x80000000;
     *(char*)&a1->areBindablesCached = 0;
-    *(void**)a1 = DAT_1419e2968;
+    *(void**)a1 = hkbStateMachine_StateInfo_vftable;
     a1->listeners.data = 0;
     a1->listeners.size = 0;
     a1->listeners.capacityAndFlags = 0x80000000;

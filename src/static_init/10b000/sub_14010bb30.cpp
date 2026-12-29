@@ -5,6 +5,7 @@
 #include <string.h>
 #include <stdint.h>
 #include <stddef.h>
+#include "global_names.h"
 
 namespace {
 // Struct_14010bb30_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -60,8 +61,8 @@ extern "C" __int64 sub_14010bb30(Struct_14010bb30_a1* object /* src: GUESS (low)
     if (!p) {
         sub_10000000000000144();
     }
-    *(__m128i*)p = *(__m128i*)DAT_141b54590;
-    p->unk10 = *(unsigned long long*)DAT_141b545a0;
+    *(__m128i*)p = *(__m128i*)wstr_AMAmPMPm;
+    p->unk10 = *(unsigned long long*)wstr_MPm;
     p->unk18 = *(unsigned short*)DAT_141b545a8;
     object->unk20 = p;
     return 0;

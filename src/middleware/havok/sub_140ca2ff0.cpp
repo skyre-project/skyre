@@ -25,7 +25,7 @@ __forceinline void arrFree(void* p, unsigned n) {
 }
 
 extern "C" void** sub_140ca2ff0(hkxMaterial* a1) {
-    *(void**)a1 = DAT_141a155e0;
+    *(void**)a1 = hkxMaterial_vftable;
     int v5 = a1->properties.capacityAndFlags;
     a1->properties.size = 0;
     if (v5 >= 0)

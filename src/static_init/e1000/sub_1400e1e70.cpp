@@ -19,8 +19,8 @@ extern "C" long long DAT_143271fa8;
 extern "C" void* sub_1400e1e70() {
     Opaque_1400e1e70_r* r = (Opaque_1400e1e70_r*)(GetGlobal_49640());
     DAT_143271fa0 = r;
-    hkxEnumTypeInfo = (void*)str_141a153c8;
-    DAT_143271f88 = (void*)str_141a153d0;
+    hkxEnumTypeInfo = (void*)str_hkxEnum;
+    DAT_143271f88 = (void*)str_hkxEnum_2;
     DAT_143271f90 = (void*)hkxEnum_dtor_47040;
     DAT_143271f98 = (void*)sub_140c47060;
     DAT_143271fa8 = 0x20;

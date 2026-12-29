@@ -12,7 +12,7 @@ extern "C" hkbClipGeneratorInternalState* sub_140b1d490() {
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* mm = tls->heap;
     hkbClipGeneratorInternalState* r = (hkbClipGeneratorInternalState*)mm->blockAlloc(0x70);
-    *(char**)r = DAT_1419de470;
+    *(char**)r = hkbClipGeneratorInternalState_vftable;
     *(unsigned int*)&r->memSizeAndFlags = 0x1ffff;
     r->echos.data = 0;
     r->echos.size = 0;

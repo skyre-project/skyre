@@ -55,7 +55,7 @@ extern "C" unsigned int sub_140db7d50(Struct_140db7d50_a1* proot) {
     if (p->unk18 != 0) {
         void* v6[2];
         GString_ctor_fc9d0(v6);
-        (*(void (**)(void*, const char*, void*))(p->unk00)->unk08)(p, DAT_141a34180, v6);
+        (*(void (**)(void*, const char*, void*))(p->unk00)->unk08)(p, str_random, v6);
         unsigned int result = strtoul((const char*)(((uintptr_t)v6[0] & 0xFFFFFFFFFFFFFFFCull) + 0xC), nullptr, 10);
         unsigned int randomValue = result;
         if (_InterlockedExchangeAdd((volatile long*)(((uintptr_t)v6[0] & 0xFFFFFFFFFFFFFFFCull) + 8), -1) == 1) {
@@ -68,7 +68,7 @@ extern "C" unsigned int sub_140db7d50(Struct_140db7d50_a1* proot) {
         void* v7[12];
         BSMemStream_ctor(v7, seedText);
         GLongFormatter_Convert(v7);
-        (*(void (**)(void*, const char*, void*))(p->unk00)->unk10)(p, DAT_141a34180, v7[5]);
+        (*(void (**)(void*, const char*, void*))(p->unk00)->unk10)(p, str_random, v7[5]);
         v7[3] = DAT_141a279a8;
         sub_140d70770(v7);
         return seedText;

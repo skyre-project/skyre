@@ -47,7 +47,7 @@ __forceinline void prof_tag(void* tag) {
 
 extern "C" unsigned int sub_140b6cdb0(hkpSimulation* a1, float a2) {
     hkpSimulation* self = a1;
-    prof_tag(DAT_1419f5888);
+    prof_tag(str_TtPhysics);
     float old = self->currentPsiTime;
     self->physicsDeltaTime = a2;
     __declspec(align(16)) float v[4];

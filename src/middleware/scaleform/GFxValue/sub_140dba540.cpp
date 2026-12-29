@@ -3,6 +3,7 @@
 // sub_140dba540: if sub_140d0c840(self,0x23) then latch (int)(*(rax+0x6c)-0x76c) into self->d8 and set state 3, else tail-call sub_140d0dd80(self,"Date").
 #include "types/GASValue.h"
 #include "types/GASFnCall.h"
+#include "global_names.h"
 
 namespace {
 // Struct_140dba540_rax: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -39,6 +40,6 @@ extern "C" void sub_140dba540(GASFnCall* self /* src: GUESS (medium) */) {
         *(double*)&rbx->unk08 = year;
         rbx->T = 3;
     } else {
-        GASFnCall_ThisPtrError((char*)self, DAT_141a2d528, 0, 0);
+        GASFnCall_ThisPtrError((char*)self, str_Date, 0, 0);
     }
 }

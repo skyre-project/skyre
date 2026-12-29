@@ -555,7 +555,7 @@ extern "C" int BSCRC32_GenerateCRC_e2240(unsigned* out, const char* s, int mode)
 extern "C" float Actor_GetNormalizedAcceleration(void* p);  // 1406861a0
 extern "C" float Actor_GetNormalizedDeceleration(void* p);  // 1406861e0
 extern "C" int DAT_1431ec808;
-extern "C" char DAT_1418cc570[];
+extern "C" char str_1418cc570[];
 namespace {
 struct RelGuard {
     char* p;
@@ -1133,7 +1133,7 @@ void CombatPath::SetAccelerationDecelerationMult(float accelScale /* src: GUESS 
         if (params) {
             typeId = MovementParameters_GetClassType_icrc;
             if (!typeId) {
-                BSCRC32_GenerateCRC_e2240((unsigned*)&MovementParameters_GetClassType_icrc, DAT_1418cc570, 0);
+                BSCRC32_GenerateCRC_e2240((unsigned*)&MovementParameters_GetClassType_icrc, str_MovementParameters, 0);
                 typeId = MovementParameters_GetClassType_icrc;
             }
             // Only update when the object type matches the cached id.

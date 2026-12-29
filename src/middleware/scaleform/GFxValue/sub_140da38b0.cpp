@@ -3,6 +3,7 @@
 // "a","b","c","d","tx","ty" on the ActionScript object a1+0x20 of movie a2, through its virtual SetMember
 // (+0x50). Each member name is interned through the movie's string manager (+0x4f8).
 #include "types/GASMatrixObject.h"
+#include "global_names.h"
 
 namespace {
 // Struct_SetNum_movie: the fields this code uses; src: SHAPE (1 accesses, class not known)
@@ -64,6 +65,6 @@ extern "C" void sub_140da38b0(GASMatrixObject* self, char* environment, float* a
     SetNum(obj, environment, DAT_141a2b3d4, 1, a3[3]);
     SetNum(obj, environment, DAT_141a31208, 1, a3[1]);
     SetNum(obj, environment, DAT_141a2b3cc, 1, a3[4]);
-    SetNum(obj, environment, DAT_1418498dc, 2, a3[2]);
-    SetNum(obj, environment, DAT_141a3120c, 2, a3[5]);
+    SetNum(obj, environment, str_tx, 2, a3[2]);
+    SetNum(obj, environment, str_ty, 2, a3[5]);
 }

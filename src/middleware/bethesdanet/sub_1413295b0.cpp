@@ -130,8 +130,8 @@ extern "C" void* bnet_Network_StartRequest(void* self, void* out, Struct_1413295
 extern "C" void* bnet_UgcModsStatsRequest_ctor(void* mem, Struct_1413295b0_shared* sp, Struct_1413295b0_pair* pair, Struct_1413295b0_holder* h);  // 1413d7540
 
 extern "C" const char DAT_141aed080[];  // "bundle_view"
-extern "C" const char DAT_141aed5f8[];  // first field name
-extern "C" const char DAT_141aed630[];  // second field name
+extern "C" const char str_141aed5f8[];  // first field name
+extern "C" const char str_141aed630[];  // second field name
 extern "C" void* (*DAT_143356368)(unsigned long long size);  // allocator
 extern "C" void (*DAT_143356370)(void* p);  // free
 
@@ -209,14 +209,14 @@ extern "C" void* sub_1413295b0(void* out /* src: GUESS (high) */, void* ctx /* s
     bnet_Telemetry_WriteCommonFields(&source, &json);
 
     const char* firstValue = req->unk8;
-    WriteStringField(json, DAT_141aed5f8, firstValue, escapedFirst);
+    WriteStringField(json, str_ContentId, firstValue, escapedFirst);
 
     const char* secondValue = bnet_TextOrEmpty(req->unk10);
-    WriteStringField(json, DAT_141aed630, secondValue, escapedSecond);
+    WriteStringField(json, str_AuthorBuid, secondValue, escapedSecond);
 
     JsonWriter_EndObject(&json);
 
-    pair.name = DAT_141aed080;
+    pair.name = str_bundleView;
     pair.body = json.end != json.begin ? json.begin : json.inlineData;
 
     void* memory = g_bnet_ModDetails_dtor_pItem(0x23040);

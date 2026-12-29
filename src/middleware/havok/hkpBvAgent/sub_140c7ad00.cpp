@@ -154,7 +154,7 @@ extern "C" char DAT_141a19cd8[];
 extern "C" char DAT_141a19ce8[];
 extern "C" char DAT_141a19cf8[];
 extern "C" char DAT_141a19bb0[];
-extern "C" char DAT_1419ba240[];
+extern "C" char str_1419ba240[];
 
 namespace {
 struct Ctx {
@@ -173,8 +173,8 @@ extern "C" void* sub_140c7ad00(hkpCdBody* a1, void** a2, void** a3, hkpCdPointCo
     Struct_140c7ad00_v* v = (Struct_140c7ad00_v*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140c7ad00_cur* cur = (Struct_140c7ad00_cur*)v->unk08;
     if ((unsigned long long)cur < v->unk18) {
-        cur->unk00 = DAT_141a19cd8;
-        cur->unk10 = DAT_141a19ce8;
+        cur->unk00 = str_LthkpBvAgent;
+        cur->unk10 = str_StcheckBvShape;
         cur->unk08 = __rdtsc();
         v->unk08 = (unsigned long long)&cur->unk18;
     }
@@ -191,7 +191,7 @@ extern "C" void* sub_140c7ad00(hkpCdBody* a1, void** a2, void** a3, hkpCdPointCo
     void (*fn)(void*, void*, void*, void*) =
         *(void (**)(void*, void*, void*, void*))((char*)&((Struct_140c7ad00_v11_el*)((Struct_140c7ad00_v11_h*)v11)->unkAB8)[b]);
     Out out;
-    out.vt = (void**)DAT_141a19bb0;
+    out.vt = (void**)hkpFlagCdBodyPairCollector_vftable;
     out.flag = 0;
     fn(&ctx, a2, a3, &out);
     void* result = TlsGetValue(hkMonitorStream_m_instance);
@@ -199,7 +199,7 @@ extern "C" void* sub_140c7ad00(hkpCdBody* a1, void** a2, void** a3, hkpCdPointCo
         Struct_140c7ad00_t2* t2 = (Struct_140c7ad00_t2*)TlsGetValue(hkMonitorStream_m_instance);
         Struct_140c7ad00_c2* c2 = (Struct_140c7ad00_c2*)t2->unk08;
         if ((unsigned long long)c2 < t2->unk18) {
-            c2->unk00 = DAT_141a19cf8;
+            c2->unk00 = str_Stchild;
             c2->unk08 = __rdtsc();
             t2->unk08 = (unsigned long long)&c2->unk10;
         }
@@ -215,7 +215,7 @@ extern "C" void* sub_140c7ad00(hkpCdBody* a1, void** a2, void** a3, hkpCdPointCo
     result = t3;
     Struct_140c7ad00_c3* c3 = (Struct_140c7ad00_c3*)t3->unk08;
     if ((unsigned long long)c3 < t3->unk18) {
-        c3->unk00 = DAT_1419ba240;
+        c3->unk00 = str_lt;
         unsigned long long tsc = __rdtsc();
         result = (void*)tsc;
         c3->unk08 = tsc;

@@ -3,6 +3,7 @@
 // sub_140dbc380: if sub_140d0c840(self,0x23), convert *(int64*)(self->+0x10 +0x48 or 0x68) to double into obj+8 and set obj tag=3; else call sub_140d0dd80(self,"Date").
 #include "types/GASValue.h"
 #include "types/GASFnCall.h"
+#include "global_names.h"
 extern "C" bool GASFnCall_CheckThisPtr(GASFnCall* self, int id);  // 140d0c840
 extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
 extern "C" void GASFnCall_ThisPtrError(char* a, char* b, unsigned long long, void*);  // 140d0dd80
@@ -20,7 +21,7 @@ extern "C" char sub_140dbc380(GASFnCall* fnCall) {
         *(double*)&resultValue->unk08 = milliseconds;
         resultValue->T = 3;
     } else {
-        GASFnCall_ThisPtrError((char*)fnCall, DAT_141a2d528, 0, 0);
+        GASFnCall_ThisPtrError((char*)fnCall, str_Date, 0, 0);
         return 0;
     }
     return (char)thisPtr;

@@ -11,7 +11,7 @@ extern "C" char DAT_141820b98[];
 extern "C" char DAT_1420bce08[];
 
 extern "C" void* sub_140cc08a0(hkParserBuffer* self) {
-    *(void**)self = DAT_141a1ed48;
+    *(void**)self = hkParserBuffer_vftable;
     hkReferencedObject_RemoveReference((RefObj*)self->reader);
     unsigned capacityAndFlags = self->buffer.capacityAndFlags;
     self->buffer.size = 0;

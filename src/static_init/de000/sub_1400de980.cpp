@@ -7,6 +7,6 @@ extern "C" char str_141a0c0c8[];
 extern "C" char DAT_14325acd0[];
 
 extern "C" long long sub_1400de980() {
-    return hkClass_ctor((void*)DAT_1432702f0, (const char*)str_141a0c0c8, (void*)hkReferencedObjectClass, 0x10,
+    return hkClass_ctor((void*)DAT_1432702f0, (const char*)str_hkaAnimatedReferenceFrame, (void*)hkReferencedObjectClass, 0x10,
                          (void*)0, 0, (void*)0, 0, (void*)0, 0, (void*)0, (void*)0, 0, 0);
 }

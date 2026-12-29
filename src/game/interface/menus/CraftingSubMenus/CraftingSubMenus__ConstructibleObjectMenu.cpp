@@ -189,13 +189,13 @@ extern "C" void SendUIMessage_On_16ac0();  // 140916ac0
 extern "C" void SendUIMessage_On_16af0();  // 140916af0
 extern "C" void MenuConfirm_SetTrue();  // 140905d10
 extern "C" void MenuConfirm_SetFalse();  // 140905d20
-extern "C" char DAT_141973bd8[];
-extern "C" char DAT_141973be8[];
-extern "C" char DAT_141973bf8[];
-extern "C" char DAT_141973c08[];
-extern "C" char DAT_14196f4b0[];
-extern "C" char DAT_14196f4e8[];
-extern "C" char DAT_14196f500[];
+extern "C" char str_141973bd8[];
+extern "C" char str_141973be8[];
+extern "C" char str_141973bf8[];
+extern "C" char str_141973c08[];
+extern "C" char str_14196f4b0[];
+extern "C" char str_14196f4e8[];
+extern "C" char str_14196f500[];
 namespace {
 // Releases one reference on a tagged handle; frees through the global allocator at zero.
 __forceinline void rel(void* h /* src: GUESS (medium) */) {
@@ -494,37 +494,37 @@ __int64 CraftingSubMenus__ConstructibleObjectMenu::RegisterCallbacks(void* regis
     __int64 result /* src: GUESS (low) */;
     {
         Ref key /* src: GUESS (medium) */;
-        GString_ctor_fc860(&key.p, DAT_141973bd8);
+        GString_ctor_fc860(&key.p, str_SetSelectedItem);
         ((FxDelegateHandler__CallbackProcessor*)registry)->Process(&key.p, (void*)CraftingSubMenus_ConstructibleObjectMenu_SetSelectedItem);
     }
     {
         Ref key /* src: GUESS (medium) */;
-        GString_ctor_fc860(&key.p, DAT_141973be8);
+        GString_ctor_fc860(&key.p, str_ChooseItem);
         ((FxDelegateHandler__CallbackProcessor*)registry)->Process(&key.p, (void*)CraftingSubMenus_ConstructibleObjectMenu_ChooseItem);
     }
     {
         Ref key /* src: GUESS (medium) */;
-        GString_ctor_fc860(&key.p, DAT_141973bf8);
+        GString_ctor_fc860(&key.p, str_ShowItem3D);
         ((FxDelegateHandler__CallbackProcessor*)registry)->Process(&key.p, (void*)CraftingSubMenu_SetItemPreview3D);
     }
     {
         Ref key /* src: GUESS (medium) */;
-        GString_ctor_fc860(&key.p, DAT_14196f4b0);
+        GString_ctor_fc860(&key.p, str_CloseMenu);
         ((FxDelegateHandler__CallbackProcessor*)registry)->Process(&key.p, (void*)SendUIMessage_On_16ac0);
     }
     {
         Ref key /* src: GUESS (medium) */;
-        GString_ctor_fc860(&key.p, DAT_141973c08);
+        GString_ctor_fc860(&key.p, str_CraftButtonPress);
         ((FxDelegateHandler__CallbackProcessor*)registry)->Process(&key.p, (void*)SendUIMessage_On_16af0);
     }
     {
         Ref key /* src: GUESS (medium) */;
-        GString_ctor_fc860(&key.p, DAT_14196f4e8);
+        GString_ctor_fc860(&key.p, str_StartMouseRotation);
         ((FxDelegateHandler__CallbackProcessor*)registry)->Process(&key.p, (void*)MenuConfirm_SetTrue);
     }
     {
         Ref key /* src: GUESS (medium) */;
-        GString_ctor_fc860(&key.p, DAT_14196f500);
+        GString_ctor_fc860(&key.p, str_StopMouseRotation);
         result = ((long long (*)(void*, void**, void*))(*(const FxDelegateHandler__CallbackProcessor_vtbl**)registry)->Process)(registry, &key.p, (void*)MenuConfirm_SetFalse);
     }
     return result;

@@ -29,7 +29,7 @@ extern "C" char DAT_141820b98[];
 extern "C" char DAT_1420bce08[];
 
 extern "C" void** sub_140b0ad40(hkbFootIkModifier* self, __int64 flags, __int64 unusedArg /* src: GUESS (low) */, __int64 a4) {
-    *(void**)self = DAT_1419e0558;
+    *(void**)self = hkbFootIkModifier_vftable;
     int index = 0;
     if (self->internalLegData.size > 0) {
         __int64 offset = 0;

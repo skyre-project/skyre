@@ -109,7 +109,7 @@ extern "C" void* sub_140c8a820(void** bodyA, __m128** bodyB, Struct_140c8a820_a3
     Struct_140c8a820_v9* memory = (Struct_140c8a820_v9*)mm->blockAlloc(0x20);
     memory->unk08 = 0x1FFFF;
     memory->unk10 = mgr;
-    memory->unk00 = DAT_141a1aa40;
+    memory->unk00 = hkpTransformAgent_vftable;
 
     __m128* transform = bodyB[2];
     Struct_140c8a820_p10* p10 = (Struct_140c8a820_p10*)transform;
@@ -153,6 +153,6 @@ extern "C" void* sub_140c8a820(void** bodyA, __m128** bodyB, Struct_140c8a820_a3
     unsigned char idx = *(unsigned char*)(unk6B0 + shapeA->unk18 + 0x20LL * unk28->unk18);
     void* result = (*(void* (**)(void*, void*, void*, void*))((char*)unk00 + 0x28 * idx + 0xAB0))(&ctx, bodyA, input, mgr);
     memory->unk18 = result;
-    memory->unk00 = DAT_141a1ab30;
+    memory->unk00 = hkpSymmetricAgent_hkpTransformAgent_vftable;
     return memory;
 }

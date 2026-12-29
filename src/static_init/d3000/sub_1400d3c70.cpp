@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: `dynamic initializer for 'hkbStateMachineTransitionInfoClass''  // src: LE_MAP (??__EhkbStateMachineTransitionInfoClass@@YAXXZ, matched by unique string "hkbStateMachineTransitionInfo")
 // sub_1400d3c70 (SkyrimSE.exe 1.7.104.0): compiler-generated static-initializer thunk.
 // Registers a Havok behavior-graph class descriptor: calls the hkClass
@@ -15,5 +16,5 @@ void hkClass_ctor(void*, const char*, void*, unsigned, void*, int, void*, int, v
 
 extern "C" void sub_1400d3c70()
 {
-    hkClass_ctor(DAT_143260020, str_1419e29c8, 0, 72, 0, 0, DAT_1419c2380, 2, DAT_1420c1c80, 10, 0, 0, 0, 1);
+    hkClass_ctor(DAT_143260020, str_hkbStateMachineTransitionInfo, 0, 72, 0, 0, DAT_1419c2380, 2, DAT_1420c1c80, 10, 0, 0, 0, 1);
 }

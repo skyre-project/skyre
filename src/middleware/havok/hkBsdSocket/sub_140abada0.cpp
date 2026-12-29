@@ -63,12 +63,12 @@ extern "C" int sub_140abada0(hkBsdSocket* a1, unsigned int a2) {
         gethostname_ac778(v16, 0x100);
         hkStringBuf_assign((char*)&sb, v16);
         hkErrStream_ctor(v11, v17, 0x200);
-        void* v7 = hkOstream_write_char_const((char*)v11, DAT_1419bff30);
+        void* v7 = hkOstream_write_char_const((char*)v11, str_ListeningOnHost);
         Struct_140aaf000* v8 = hkOstream_isOk((char*)v7, &sb);
-        void* v9 = hkOstream_write_char_const((char*)v8, DAT_1419bff48);
+        void* v9 = hkOstream_write_char_const((char*)v8, str_port);
         hkOstream_write_int((char*)v9, a2);
         void* obj = hkSingleton_hkError_s_instance;
-        ((hkError*)obj)->message(0, -1, v17, DAT_1419bff08, 0x198);
+        ((hkError*)obj)->message(0, -1, v17, str_SystemIoSocketBsdHkBsdSocketCpp, 0x198);
         hkOstream_dtor_aeed0(v11);
         sb.size = 0;
         if (sb.capFlags >= 0)

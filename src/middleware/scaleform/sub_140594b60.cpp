@@ -137,7 +137,7 @@ extern "C" void sub_140594b60(Opaque_140594b60_producer* self /* src: GUESS (hig
     BSTArrayBase_ctor(request.unk58);
     request.unk10 = 10;
 
-    SetString(&request.studio, DAT_1418f1f08, 0x13);
+    SetString(&request.studio, str_BethesdaGameStudios, 0x13);
 
     if (itemCount)
         request.unk08 = (unsigned int)(itemCount + 5);

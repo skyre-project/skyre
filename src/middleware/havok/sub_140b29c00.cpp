@@ -108,7 +108,7 @@ __forceinline void prof_rec(ProfTls* t, const void* tag) {
 
 extern "C" void* sub_140b29c00(hkbBlendingTransitionEffect* self /* src: GUESS (medium) */, float timeOffset /* src: GUESS (medium) */, const void* a3, Struct_140b29c00_a4* outputPair /* src: GUESS (medium) */, __int64* a5) {
     ProfTls* tv = (ProfTls*)TlsGetValue(hkMonitorStream_m_instance);
-    prof_rec(tv, DAT_1419e5518);
+    prof_rec(tv, str_TthkbBlendingTransitionEffectUtils);
     if ((long long)self->fromGenerator == (long long)self->toGenerator) {
         if (a5 != (long long*)outputPair->unk00)
             ((void (*)(void*, void*))&CopyRecordDataPlanes_Thunk)(outputPair->unk00, a5);

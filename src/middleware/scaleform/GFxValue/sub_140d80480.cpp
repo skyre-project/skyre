@@ -5,6 +5,7 @@
 #include "types/Struct_140d7bd60.h"
 #include "types/GFxMovieDefImpl.h"
 #include "types/GFxMovieDataDef.h"
+#include "global_names.h"
 
 extern "C" char DAT_141a2e158[];
 extern "C" void* sub_140d80480(GFxMovieDefImpl* self) {
@@ -21,7 +22,7 @@ extern "C" void* sub_140d80480(GFxMovieDefImpl* self) {
         ctx[6] = 7;
         ctx[7] = 0;
         void* newHeap = (*(void* (**)(void*, const char*, void*, void*, int))(*(char**)unk38 + 0x20))(
-            unk38, DAT_141a2e158, ctx, nullptr, 4);
+            unk38, str_Images, ctx, nullptr, 4);
         void* unk40 = imageHeapData->unk40;
         if (unk40)
             (*(void (**)(void*))(*(char**)unk40 + 0x40))(unk40);

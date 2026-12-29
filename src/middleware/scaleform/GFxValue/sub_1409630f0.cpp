@@ -30,7 +30,7 @@ extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long siz
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
 
 extern "C" void* vtbl_14196f548[];
-extern "C" char str_141b58020[];
+extern "C" char DAT_141b58020[];
 extern "C" char* DAT_1432583f8;
 
 namespace {
@@ -76,7 +76,7 @@ extern "C" char sub_1409630f0(Struct_1409630f0_a1* a1, const char* a2) {
     resp.index = 1;
 
     BSString_Set_0d710(reinterpret_cast<BSStr*>((char*)&a1->unk10), a2, 0);
-    const char* str = str_141b58020;
+    const char* str = str_Empty_19;
     if (a1->unk10)
         str = (const char*)a1->unk10;
 

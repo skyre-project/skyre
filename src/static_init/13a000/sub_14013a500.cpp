@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: std::basic_stringstream::~basic_stringstream  // src: GUESS (confidence: medium) (resets vtable and vbase offsets, calls streambuf dtor at a1-0x80, then tail-calls a base dtor via vt)
 // sub_14013a500: vbase-offset fixup for basic_stringstream, then tail-jump to ~iostream via pointer
 
@@ -16,7 +17,7 @@ extern "C" char DAT_1417c8670[];
 extern "C" void* sub_14013a500(char* a1) {
     Struct_14013a500_p* p = (Struct_14013a500_p*)*(char**)(a1 - 0x98);
     long long d = p->unk04;
-    *(void**)(a1 + d - 0x98) = DAT_1418406d8;
+    *(void**)(a1 + d - 0x98) = std_basic_stringstream_char_std_char_traits_char_std_allocator_char_vftable_98;
     p = (Struct_14013a500_p*)*(char**)(a1 - 0x98);
     d = p->unk04;
     *(int*)(a1 + d - 0x9c) = (int)(d - 0x98);

@@ -202,7 +202,7 @@ extern "C" void* TESObjectREFR_GetDisplayFullName(TESObjectREFR* ref /* src: GUE
 extern "C" char DAT_1420aed80[];
 extern "C" char DAT_1420ad268[];
 extern "C" char DAT_1420aed50[];
-extern "C" char str_14180ed34[];
+extern "C" char DAT_14180ed34[];
 struct Obj;
 extern "C" void OBJ_BOOK_SetFlag(unsigned char* p, unsigned int bit, bool set);  // 140280ea0
 extern "C" void BGSEntryPoint_HandleEntryPoint(int id_, Obj* obj, ...);  // 14038cff0
@@ -215,7 +215,7 @@ extern "C" char* DAT_143230778;
 extern "C" const char* DAT_1420af4e8;
 extern "C" const char* DAT_1420af500;
 extern "C" char DAT_141817258[];
-extern "C" char DAT_141817260[];
+extern "C" char str_141817260[];
 extern "C" char DAT_141817268[];
 extern "C" char DAT_141b58020[];
 extern "C" long long TESValueForm_SaveGame(void* a, void* b);  // 1401f3660
@@ -576,7 +576,7 @@ char TESObjectBOOK::GetActivateText(TESObjectREFR* activator, void* dst /* src: 
         label = *(const char* const*)sRead;
     }
     displayName = (ActivateTextBuffer*)TESObjectREFR_GetDisplayFullName(activator, 0, 0, 0);
-    FormatString_27190(dst, str_14180ed34, (void*)label, (void*)displayName);
+    FormatString_27190(dst, str_SS_copy10, (void*)label, (void*)displayName);
     return 1;
 }
 
@@ -646,7 +646,7 @@ LABEL_12:
             } else {
                 textB = sAlreadyKnown;
                 lblB = (long long)spellSub->GetFullName();
-                FormatString_27190(&fmtOut, DAT_141817260, (void*)textB, (void*)lblB);
+                FormatString_27190(&fmtOut, str_SS_copy4, (void*)textB, (void*)lblB);
             }
             msgText = (char*)fmtOut.s;
         }

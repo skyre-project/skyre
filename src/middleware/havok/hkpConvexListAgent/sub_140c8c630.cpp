@@ -99,7 +99,7 @@ extern "C" void* sub_140c8c630(hkpCdBody* a1, hkpCdBody* a2, hkpCollisionInput* 
     }
     FlagCollector g;
     g.done = 0;
-    g.vt = DAT_141a19bb0;
+    g.vt = hkpFlagCdBodyPairCollector_vftable;
     hkpGskBaseAgent_staticGetPenetrations(a1, a2, a3, &g);
     if (g.done) {
         Struct_140c8c630_v2* v2 = (Struct_140c8c630_v2*)TlsGetValue(hkMonitorStream_m_instance);

@@ -15,7 +15,7 @@ __forceinline void hkFree(void* p, unsigned sz) {
 }
 
 extern "C" void** sub_140ab4b40(hkTrackerSerializableScanSnapshot* self) {
-    *(void***)self = (void**)DAT_1419bfad0;
+    *(void***)self = (void**)hkTrackerSerializableScanSnapshot_vftable;
 
     int capacityAndFlags = self->traceParents.capacityAndFlags;
     self->traceParents.size = 0;

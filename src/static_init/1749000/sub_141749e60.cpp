@@ -10,9 +10,9 @@ extern "C" char DAT_1417df350[];
 
 extern "C" void** sub_141749e60() {
     try {
-        DAT_14207e2d0 = ConcreteFormFactory_BGSMenuIcon_8_vftable;
+        g_ConcreteFormFactory_BGSMenuIcon_8 = ConcreteFormFactory_BGSMenuIcon_8_vftable;
         IFormFactory_UnregisterFormFactory(8);
-        DAT_14207e2d0 = IFormFactory_vftable;
+        g_ConcreteFormFactory_BGSMenuIcon_8 = IFormFactory_vftable;
         return (void**)IFormFactory_vftable;
     } catch (...) {
         throw;

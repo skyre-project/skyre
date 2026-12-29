@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: BSAsyncRequest<std::function<...>>::BSAsyncRequest  // src: EXE (RTTI ?$BSAsyncRequest@V?$function@$$A6AXW4BNetResult@BSPlatform@@_KAEBVBSUserContent@2@@Z@std@@@BSPlatform; stores vtbl_141aef7e0 as its own vptr)
 // BSAsyncRequest<std::function<...>> ctor: base init, vptr, move-take of a3+0x38 into this+0x80.
 
@@ -35,7 +36,7 @@ extern "C" void** sub_141334a00(Struct_141334a00_self* self, void* a2, Struct_14
     void* rcx;
     Struct_141334a00_rdi* rdi;
     BSAsyncRequestBase_ctor((void**)self, a2);
-    *(void**)self = DAT_141aef7e0;
+    *(void**)self = BSPlatform_BSAsyncRequest_std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_BSPlatform_BSUserConten;
     rdi = (Struct_141334a00_rdi*)&self->unk48;
     rdi->unk38 = 0;
     rcx = a3->unk38;

@@ -162,7 +162,7 @@ extern "C" void sub_140df6220(Struct_140df6220_a1* a1, Struct_140d271d0* a2, uns
     const char* s2 = ((GString__DataDesc*)(str2 & ~3ULL))->Data;
     GFxLogBase_LogParse_634c0(
         a2,
-        str_141a3beb0,
+        str_ExportInfoTagTypeToolVerImgfmtPrefix,
         a3,
         (unsigned int)(ver >> 8),
         (unsigned int)(uint8_t)ver,

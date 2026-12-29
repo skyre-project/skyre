@@ -47,7 +47,7 @@ extern "C" unsigned sub_14127b4f0(Struct_14127b4f0_a1* a1, void* a2) {
         alignas(8) unsigned char f_ff[0x40];  // frame_fix: retail frame object v8 (f), class 25
         typedef Lam f_ff_t;
         f_ff_t& f = *reinterpret_cast<f_ff_t*>(f_ff + 0x0);
-        f.vt = DAT_141ad1ac0;
+        f.vt = std_Func_impl_no_alloc_lambda_567f4c186cbdc9c14654bbf3a65bc3f4_void_BSPlatform_BNetResult_unsigned_int64_char;
         f.out = &v11;
         f.a2 = a2;
         *(void**)((char*)&f + 0x38) = &f;  // frame_fix: std::function _Impl -> its own storage

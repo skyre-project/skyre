@@ -28,7 +28,7 @@ extern "C" hkpMultiRayConvexAgent* sub_140c89310(hkpMultiRayConvexAgent* self, v
     int i = 0;
     *(void**)&self->contactMgr = mgr;
     *(int*)&self->memSizeAndFlags = 0x1FFFF;
-    *(void**)self = DAT_141a1a928;
+    *(void**)self = hkpMultiRayConvexAgent_vftable;
     self->contactInfo.size = 0;
     *(char**)&self->contactInfo = (char*)((Struct_140c89310_a1*)self)->unk28;
     self->contactInfo.capacityAndFlags = 0x80000004;

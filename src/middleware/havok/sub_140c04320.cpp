@@ -21,7 +21,7 @@ extern "C" char DAT_1419f4ed8[];
 extern "C" char DAT_141820b98[];
 
 extern "C" hkpNullBroadPhaseListener* sub_140c04320(hkpNullBroadPhaseListener* a1, char a2) {
-    ((Struct_140c04320_a1*)a1)->unk10 = DAT_1419f4ed8;
+    ((Struct_140c04320_a1*)a1)->unk10 = hkpBroadPhaseListener_vftable;
     *(void**)a1 = hkBaseObject_vftable;
     if ((a2 & 1) == 0)
         return a1;

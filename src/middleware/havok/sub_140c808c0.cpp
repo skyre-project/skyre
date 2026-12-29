@@ -71,7 +71,7 @@ extern "C" void* sub_140c808c0(void* a1, void* a2, void* a3, Opaque_140c808c0_a4
         Struct_140c808c0_v* v = (Struct_140c808c0_v*)(*(void* (**)(void*, unsigned int))(*(char**)obj + 8))(obj, 0x50);
         v->unk08 = 0x50;
         void* r = hkpMoppAgent_ctor(v, a4);
-        *(void**)v = DAT_141a1a1f0;
+        *(void**)v = hkpSymmetricAgent_hkpMoppAgent_vftable;
         return v;
     } else {
         Struct_140c808c0_tv* tv = (Struct_140c808c0_tv*)TlsGetValue(ecx);

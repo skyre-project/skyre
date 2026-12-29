@@ -31,7 +31,7 @@ extern "C" char DAT_1418e5f80[];
 extern "C" char DAT_1418e5f84[];
 extern "C" char DAT_1418e5f94[];
 extern "C" char DAT_1418e5fa8[];
-extern "C" char DAT_1418457a8[];
+extern "C" char str_1418457a8[];
 extern "C" char DAT_14181cae8[];
 extern "C" char DAT_14184593c[];
 extern "C" char DAT_141845944[];
@@ -88,7 +88,7 @@ long long BGSScriptEvent::CreateMembers() {
         index = BSTArrayBase_AddUninitialized(g_BGSScriptEvent_CreateMembers_BSTArrayBase, &allocFn, g_BGSScriptEvent_CreateMembers_int, 0x18);
         allocFn.vt = BSTArrayBase_IAllocatorFunctor_vftable;
         if (index != 0xFFFFFFFFu)
-            BGSStoryEventMember_ctor(((Struct_140532500_DAT_1432040f0_el*)BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_BGSScriptEvent_MemberArray)[index].unk00, 4, DAT_1418457a8, str_K1);
+            BGSStoryEventMember_ctor(((Struct_140532500_DAT_1432040f0_el*)BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_BGSScriptEvent_MemberArray)[index].unk00, 4, str_Keyword, str_K1);
 
         allocFn.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         allocFn.p = &BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_BGSScriptEvent_MemberArray;

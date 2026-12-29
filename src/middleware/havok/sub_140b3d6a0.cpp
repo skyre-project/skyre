@@ -1,6 +1,7 @@
 // name: hkpConvexListShape_finishLoadedObject  // src: HAVOK_SDK (the class name; hkTypeInfo record, its finish function)
 // sub_140b3d6a0: finishes a hkpConvexListShape read from a file: vtable and shape type, and the vtable of its hkpShapeContainer part.
 #include "havok_finish_object.h"
+#include "global_names.h"
 
 extern "C" char DAT_1419ea250[];  // vtable of hkpConvexListShape
 extern "C" char DAT_1419ea2e8[];  // vtable of hkpConvexListShape, its hkpShapeContainer part
@@ -18,6 +19,6 @@ static_assert(sizeof(Struct_140b3d6a0_shape) == 0x30, "Struct_140b3d6a0_shape la
 extern "C" void sub_140b3d6a0(hkpShape* shape /* src: GUESS (high) */, int finishing /* src: HAVOK_SDK (hkFinishLoadedObjectFlag) */) {
     if (!shape)
         return;
-    havok::FinishShape(shape, finishing, kConvexListShapeType, DAT_1419ea250);
-    ((Struct_140b3d6a0_shape*)shape)->containerVtbl = DAT_1419ea2e8;
+    havok::FinishShape(shape, finishing, kConvexListShapeType, hkpConvexListShape_vftable);
+    ((Struct_140b3d6a0_shape*)shape)->containerVtbl = hkpConvexListShape_vftable_28;
 }

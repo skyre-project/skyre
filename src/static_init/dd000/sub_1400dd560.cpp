@@ -12,7 +12,7 @@ extern "C" char DAT_1419fe860[];
 extern "C" char off_1419ff7f0[];
 
 extern "C" long long sub_1400dd560() {
-    return hkClass_ctor(DAT_1432666a0, DAT_141a01b30, hkbGeneratorClass, 0xB0,
+    return hkClass_ctor(DAT_1432666a0, str_BSOffsetAnimationGenerator, hkbGeneratorClass, 0xB0,
                          0, 0, 0, 0,
                          off_1419ff7f0, 0xB, DAT_1419fe860, 0,
                          0, 1);

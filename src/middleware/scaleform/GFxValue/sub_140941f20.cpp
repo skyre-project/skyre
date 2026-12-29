@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: BestInClassEquipment_MarkItems  // src: GUESS (confidence: medium) (writes bestInClass for the best item of each of the 4 single and 32 armour slots)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140941f20: visits 4 singular and 32 array child objects with "bestInClass" visitor, then optional flush.
@@ -31,7 +32,7 @@ extern "C" char DAT_141977bf0[];
 
 namespace {
 __forceinline void visitBestInClass(char* o, void* arg) {
-    GFxValue_ObjectInterface_SetMember(((Struct_visitBestInClass_a0*)o)->unk18, ((Struct_visitBestInClass_a0*)o)->unk28, DAT_141977bf0, arg,
+    GFxValue_ObjectInterface_SetMember(((Struct_visitBestInClass_a0*)o)->unk18, ((Struct_visitBestInClass_a0*)o)->unk28, str_bestInClass, arg,
                                        ((unsigned char)*(unsigned*)&((Struct_visitBestInClass_a0*)o)->unk20 & 0x8f) == 8);
 }
 }

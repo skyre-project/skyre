@@ -174,7 +174,7 @@ extern "C" void sub_1410d6d90(Struct_1410d6d90_a1* a1, hkpWorld* a2, Struct_1410
     Struct_1410d6d90_tls* tls = (Struct_1410d6d90_tls*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_1410d6d90_cur* cur = (Struct_1410d6d90_cur*)tls->unk08;
     if ((uint64_t)cur < tls->unk18) {
-        cur->unk00 = str_141a963c8;
+        cur->unk00 = str_TtSimpleTOI;
         uint64_t tsc = __rdtsc();
         cur->unk08 = tsc;
         tls->unk08 = (uint64_t)&cur->unk10;

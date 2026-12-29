@@ -3,6 +3,7 @@
 #include "types/JsonValueNode.h"
 #include <stddef.h>
 #include <stdint.h>
+#include "global_names.h"
 
 namespace {
 // Struct_140a7bad0_other: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -108,7 +109,7 @@ extern "C" JsonValueNode* sub_140a7bad0(JsonValueNode* a1, Struct_140a7bad0_othe
         break;
     }
     default:
-        _wassert(str_1419b6178, str_1419b5b30, 0xB02u);
+        _wassert(wstr_false, wstr_eSkyrim10Sdk10JsoncppSrcLibJsonJsoncpp, 0xB02u);
         break;
     }
 

@@ -7,7 +7,7 @@
 extern "C" unsigned int DAT_1420d5024;
 extern "C" char DAT_141aefc18[];
 extern "C" char DAT_141aefc40[];
-extern "C" char str_141acd8d0[];
+extern "C" char DAT_141acd8d0[];
 extern "C" void* (*DAT_143356368)(unsigned __int64);
 extern "C" void bnet_Logger_Log_bnet_BdkMemoryLogT(void* a, const char* fmt, ...);  // 1412586a0
 extern "C" void bnet_ReportLog_bdk_memory(void* a, const char* fmt, ...);  // 1412586e0
@@ -22,7 +22,7 @@ extern "C" void** sub_1413329f0(void** self, void** a2, void** out /* src: GUESS
     void** copy;
     if (a4 >= 0x18) {
         *self = out;
-        out[0] = DAT_141aefc18;
+        out[0] = bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_bnet_UniquePtr_bne_51;
         out[1] = 0;
         out[2] = 0;
         out[1] = a2[0];
@@ -30,25 +30,25 @@ extern "C" void** sub_1413329f0(void** self, void** a2, void** out /* src: GUESS
         self[1] = (void*)&DestroyObject_3b7a0;
         a2[0] = 0;
         a2[1] = 0;
-        out[0] = DAT_141aefc40;
+        out[0] = bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_bnet_UniquePtr_bne_52;
         return self;
     }
     if (!bnet_Logger_IsMuted(g_BSPlatform_BNet_FillContentInfo_index, 0)) {
         if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(unsigned long long)g_BSPlatform_BNet_FillContentInfo_index) <= 0)
-            bnet_Logger_Log_bnet_BdkMemoryLogT(nullptr, str_141acd8d0, 0x18u);
+            bnet_Logger_Log_bnet_BdkMemoryLogT(nullptr, str_bnetStdFunctionalAllocation, 0x18u);
         if (bnet_Logger_GoesToReport(nullptr, g_BSPlatform_BNet_FillContentInfo_index))
-            bnet_ReportLog_bdk_memory(nullptr, str_141acd8d0, 0x18u);
+            bnet_ReportLog_bdk_memory(nullptr, str_bnetStdFunctionalAllocation, 0x18u);
     }
     copy = (void**)g_bnet_ModDetails_dtor_pItem(0x18);
     *self = copy;
-    copy[0] = DAT_141aefc18;
+    copy[0] = bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_bnet_UniquePtr_bne_51;
     copy[1] = 0;
     copy[2] = 0;
     copy[1] = a2[0];
     copy[2] = a2[1];
     a2[0] = 0;
     a2[1] = 0;
-    copy[0] = DAT_141aefc40;
+    copy[0] = bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_bnet_UniquePtr_bne_52;
     self[1] = (void*)&bnet_DeleteObject_31fb0;
     return self;
 }

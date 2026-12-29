@@ -83,7 +83,7 @@ extern "C" unsigned long long sub_140ace8e0(hkbBehaviorGraph* a1) {
         hkMemoryAllocator* al = tls->heap;
         hkbBehaviorGraph__GlobalTransitionData* b = (hkbBehaviorGraph__GlobalTransitionData*)al->blockAlloc(0x60);
         *(int*)&b->memSizeAndFlags = 0x1FFFF;
-        *(void**)b = DAT_1419c09d0;
+        *(void**)b = hkbBehaviorGraph_GlobalTransitionData_vftable;
         ((Struct_140ace8e0_b*)b)->unk10 = 0;
         ((Struct_140ace8e0_b*)b)->unk18 = 0;
         ((Struct_140ace8e0_b*)b)->unk1C = 0x80000000;

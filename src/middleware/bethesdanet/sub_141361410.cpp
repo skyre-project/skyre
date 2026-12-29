@@ -34,8 +34,8 @@ extern "C" void* sub_141361410(void* a1) {
     v5.d = 0;
     v5.e = 0;
     v5.b = 0;
-    unsigned long long n = wcslen16((const unsigned short*)DAT_141af2148);
-    FixedStringW_48_Append((long long*)&v5, (const unsigned short*)DAT_141af2148, n);
+    unsigned long long n = wcslen16((const unsigned short*)wstr_XBNETAgent);
+    FixedStringW_48_Append((long long*)&v5, (const unsigned short*)wstr_XBNETAgent, n);
     bnet_Request_AddHeader_49860((char*)a1, &v5, rbx);
     void* result = g_bnet_ModDetails_dtor_ptr;
     if (v5.a) {

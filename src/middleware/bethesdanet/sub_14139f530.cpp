@@ -61,7 +61,7 @@ extern "C" void* sub_14139f530(void* a1v, Handle* a2, long long* a3, unsigned ch
   long long ids_begin = a3[0];
   long long ids_count = a3[1];
   UrlBuf url;
-  long long* path = bnet_Url_Url_WithFlags(&url, DAT_141b01158, 0x26);
+  long long* path = bnet_Url_Url_WithFlags(&url, str_walletUserWallets, 0x26);
   state = 1;
   long long* it = (long long*)ids_begin;
   long long* end = it + ids_count;
@@ -76,7 +76,7 @@ extern "C" void* sub_14139f530(void* a1v, Handle* a2, long long* a3, unsigned ch
       long long* s = FixedString_FixedString_Format_9deb0(&num, DAT_141af4438, *(unsigned long long*)it);
       const char* text = (const char*)s[0];
       if (s[2] == s[0]) text = (const char*)(s + 4);
-      CALL(bnet_Url_AppendParameter(&url, DAT_141b010e0, text));
+      CALL(bnet_Url_AppendParameter(&url, str_currencyId, text));
       if (num.p) {
         if (g_bnet_ModDetails_dtor_pItem) {
           if (g_bnet_ModDetails_dtor_ptr) g_bnet_ModDetails_dtor_ptr(num.p);
@@ -91,7 +91,7 @@ extern "C" void* sub_14139f530(void* a1v, Handle* a2, long long* a3, unsigned ch
   if (opt.has) {
     const char* b = str_false;
     if (opt.val) b = str_true;
-    CALL(bnet_Url_AppendParameter(&url, DAT_141b010d0, b));
+    CALL(bnet_Url_AppendParameter(&url, str_globalWallet, b));
   }
   opt.has = 0;
   const char* ptext = (const char*)path[0];

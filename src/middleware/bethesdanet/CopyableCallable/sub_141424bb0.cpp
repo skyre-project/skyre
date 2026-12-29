@@ -26,7 +26,7 @@ extern "C" char DAT_141b58020[];
 extern "C" void* bnet_Request_GetDefaultErrorMessage();  // 1413d67b0
 
 extern "C" void* sub_141424bb0(Struct_141424bb0_self* self, int code) {
-    char* msg = code == 0x190 ? DAT_141b13a68 : str_Empty_19;
+    char* msg = code == 0x190 ? str_PossibleCausesMissingRequestParameters : str_Empty_19;
     if (*msg) return msg;
     Struct_141424bb0_o* o = (Struct_141424bb0_o*)self->unk23028;
     if (!o) return bnet_Request_GetDefaultErrorMessage();

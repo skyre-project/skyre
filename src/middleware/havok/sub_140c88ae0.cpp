@@ -115,7 +115,7 @@ extern "C" void sub_140c88ae0(hkpCdBody* bodyA, hkpCdBody* bodyB, hkpCollisionIn
     Struct_140c88ae0_mon* mon = (Struct_140c88ae0_mon*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140c88ae0_cur* cur = (Struct_140c88ae0_cur*)mon->unk08;
     if ((uint64_t)cur < mon->unk18) {
-        cur->unk00 = DAT_141a1aa20;
+        cur->unk00 = str_TtmultiRayCnvxGetPen;
         cur->unk08 = __rdtsc();
         mon->unk08 = (uint64_t)&cur->unk10;
     }

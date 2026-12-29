@@ -13,7 +13,7 @@ extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...)
 #include "call_noexcept.h"
 
 extern "C" void* sub_140145720(ConcreteObjectFormFactory* self, unsigned int flags) {
-    *(void**)self = DAT_1417df2c8;
+    *(void**)self = ConcreteFormFactory_AlchemyItem_46_vftable;
     CallNoexcept(IFormFactory_UnregisterFormFactory, (unsigned char)0x2e);
     *(void**)self = IFormFactory_vftable;
     if (flags & 1)

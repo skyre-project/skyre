@@ -4,6 +4,7 @@
 #include "types/Struct_1412bdab0.h"
 #include <intrin.h>
 #include <windows.h>
+#include "global_names.h"
 
 namespace {
 // Struct_1412bdcf0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -53,7 +54,7 @@ extern "C" unsigned sub_1412bdcf0(void** a1, Struct_1412bdcf0_a2* object /* src:
     if (!*a1 || !*((char*)*a1 + 0xa))
         return 2;
     void* fn[9];
-    fn[0] = DAT_141ade908;
+    fn[0] = std_Func_impl_no_alloc_lambda_85b754086fa1198379c27d253847d508_void_BSPlatform_BNetResult_unsigned_int64_BSTAr;
     fn[1] = object;
     fn[7] = fn;
     struct {

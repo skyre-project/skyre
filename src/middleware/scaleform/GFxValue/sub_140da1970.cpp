@@ -1,6 +1,7 @@
 // name: GASMatrixProto::Identity  // src: SCALEFORM_SDK (between matched neighbours of the same object 0.904, 2 matched callees agree; declared void GASMatrixProto::Identity(GASFnCall const &))
 // Matrix.identity() of ActionScript: turns the matrix into the one that changes nothing.
 #include "gfx_fn_call.h"
+#include "global_names.h"
 
 namespace {
 constexpr unsigned kObjectMatrix = 0xF;
@@ -17,7 +18,7 @@ extern "C" void GASMatrixObject_SetMatrix(void* matrixObject, void* environment,
 
 extern "C" void sub_140da1970(const gfx::FunctionCall* call) {
     if (!GASFnCall_CheckThisPtr(call, kObjectMatrix)) {
-        GASFnCall_ThisPtrError(call, DAT_141a2d4d4, nullptr, nullptr);
+        GASFnCall_ThisPtrError(call, str_Matrix, nullptr, nullptr);
         return;
     }
     void* matrixObject = gfx::ObjectOfInterface(call->thisObject);

@@ -5,6 +5,7 @@
 #include "types/BSScaleformImageLoader.h"
 #include <intrin.h>
 #include "skd_ints.h"
+#include "global_names.h"
 
 namespace {
 // Struct_141173510_qword_14369B060: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -20,8 +21,8 @@ extern "C" unsigned long long sub_1410108d0(void*, void*);
 extern "C" long RefCountImpl_AddRef(void*);  // 140cf31e0
 extern "C" void RefCountImpl_Release(void*);  // 140cf3250
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
-extern "C" char unk_143331F40[];
-extern "C" long long qword_14369B060;
+extern "C" char DAT_143331f40[];
+extern "C" long long DAT_14369b060;
 namespace {
 struct ObjLock {
     long long p;
@@ -41,12 +42,12 @@ struct ObjLock {
 // as a smart pointer in *a2.
 long long* BSScaleformImageLoader::RegisterImageRecord(long long* outPtr /* src: GUESS (medium) */, long long recordArg /* src: GUESS (low) */, int flagA /* src: GUESS (low) */, int flagB /* src: GUESS (low) */) {
     SKD_FN(141173510);
-    long long* holder = (long long*)BSGraphics_Renderer_CreateTextureFromBuffer(unk_143331F40, flagA, flagB, (void*)recordArg, 0, 0x1C, 0);  // src: GUESS (medium)
-    s64* singleton = (s64*)((Struct_141173510_qword_14369B060*)qword_14369B060)->unk10;  // src: GUESS (medium)
+    long long* holder = (long long*)BSGraphics_Renderer_CreateTextureFromBuffer(BSGraphics_gRenderer, flagA, flagB, (void*)recordArg, 0, 0x1C, 0);  // src: GUESS (medium)
+    s64* singleton = (s64*)((Struct_141173510_qword_14369B060*)BSScaleformManager_pInstance)->unk10;  // src: GUESS (medium)
     long long singletonSub = *(long long*)(*singleton + 0x18);  // src: GUESS (medium)
     ObjLock lock(singletonSub);  // src: GUESS (medium)
     long long* manager = (long long*)(*(long long (**)(long long))(*(long long*)singletonSub + 0x10))(singletonSub);  // src: GUESS (medium)
-    long long node = sub_1410108d0(unk_143331F40, holder);  // src: GUESS (medium)
+    long long node = sub_1410108d0(BSGraphics_gRenderer, holder);  // src: GUESS (medium)
     (*(void (**)(long long*, long long, int))(*manager + 0x60))(manager, node, 0);
     (*(void (**)(long long))(*(long long*)node + 0x10))(node);
     if (holder) {

@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: StaticInit_InstallGlobalFactoryNode  // src: GUESS (confidence: low) (constructs global via sub_1401e2de0, sets vtable, registers atexit dtor; static-init thunk)
 // sub_14008f460 (SkyrimSE.exe 1.7.104.0, 58 bytes): static-initializer thunk (vtable form).
 // Constructs a global factory node in place via sub_1401e2de0(id 0x72, &global), installs its
@@ -11,7 +12,7 @@ int atexit(void (*)());
 }
 extern "C" void sub_14008f460()
 {
-    try { IFormFactory_RegisterFormFactory(0x72, &DAT_1420b3b58); } catch (...) { throw; }
-    DAT_1420b3b58 = vtbl_1418e7c08;
+    try { IFormFactory_RegisterFormFactory(0x72, &g_ConcreteFormFactory_BGSStoryManagerEventNode_114); } catch (...) { throw; }
+    g_ConcreteFormFactory_BGSStoryManagerEventNode_114 = vtbl_1418e7c08;
     atexit(dtor_14178fc30);
 }

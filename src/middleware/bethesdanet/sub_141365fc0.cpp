@@ -42,9 +42,9 @@ extern "C" char DAT_141af7a40[];
 extern "C" char DAT_141af7a58[];
 extern "C" char DAT_141af7b68[];
 extern "C" char DAT_141af7ae0[];
-extern "C" char DAT_141af2028[];
-extern "C" char DAT_141af2398[];
-extern "C" char DAT_141b0d650[];
+extern "C" char str_141af2028[];
+extern "C" char str_141af2398[];
+extern "C" char str_141b0d650[];
 extern "C" void* DAT_143356368;
 extern "C" void* DAT_143356370;
 
@@ -56,13 +56,13 @@ extern "C" void* sub_141365fc0(Struct_14134b2f0* rbx, unsigned long long* a2, __
     volatile long* rc;
     Struct_141365fc0_v12* controlBlock;
 
-    Struct_141365fc0_v8* url = (Struct_141365fc0_v8*)bnet_Url_ctor((char*)urlStorage, DAT_141af7a40);
+    Struct_141365fc0_v8* url = (Struct_141365fc0_v8*)bnet_Url_ctor((char*)urlStorage, str_ugcmodsV2Content_7);
     bnet_Url_AppendPath((char*)urlStorage, (const char*)_mm_cvtsi128_si64(v7));
-    bnet_Url_AppendPath((char*)urlStorage, DAT_141af7a58);
+    bnet_Url_AppendPath((char*)urlStorage, str_resetDraft);
     const char* v9 = "true";
     if (!(unsigned char)_mm_cvtsi128_si32(_mm_srli_si128(v7, 8)))
         v9 = "false";
-    bnet_Url_AppendParameter(urlStorage, DAT_141af7b68, (void*)v9);
+    bnet_Url_AppendParameter(urlStorage, str_keepBinaries, (void*)v9);
 
     void* arg;
     if (((unsigned long long*)url)[2] == url->unk00)
@@ -80,8 +80,8 @@ extern "C" void* sub_141365fc0(Struct_14134b2f0* rbx, unsigned long long* a2, __
     rbx->unk23038 = 0;
     bnet_Request_AddAgentHeader_4ffd0((char*)rbx);
 
-    v14 = (wchar_t*)DAT_141b0d650;
-    bnet_Request_AddHeader_49740((char*)rbx, DAT_141af2028, (void**)&v14);
+    v14 = (wchar_t*)wstr_ApplicationJson;
+    bnet_Request_AddHeader_49740((char*)rbx, wstr_Accept, (void**)&v14);
 
     if (urlStorage[0]) {
         if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
@@ -103,7 +103,7 @@ extern "C" void* sub_141365fc0(Struct_14134b2f0* rbx, unsigned long long* a2, __
     copy[0] = a2[0];
     copy[1] = sessionBlock;
     bnet_Request_AddSessionToken(rbx, copy, 0);
-    bnet_Request_AddHeader_d4050(rbx, DAT_141af2398);
+    bnet_Request_AddHeader_d4050(rbx, str_ApplicationJson);
 
     controlBlock = (Struct_141365fc0_v12*)a2[1];
     if (controlBlock) {

@@ -20,8 +20,8 @@ extern "C" void* DAT_143220820;
 extern "C" void* DAT_1432207d8;
 extern "C" char DAT_141b58020[];
 extern "C" char DAT_1418f2720[];
-extern "C" char unk_14369A810[];
-extern "C" volatile int dword_14369AC98;
+extern "C" char DAT_14369a810[];
+extern "C" volatile int DAT_14369ac98;
 
 extern "C" int sub_140649320(void* rcx, const char** rdx, int* r8, unsigned* r9);
 extern "C" int snprintf_9b5e0(char* Buffer, unsigned long long BufferCount, char* Format, ...);  // 14059b5e0
@@ -60,8 +60,8 @@ extern "C" void sub_140605a40(Struct_140605a40_self* self /* src: GUESS (medium)
     }
     toFree = statusName;
     if (toFree) {
-        if (dword_14369AC98 != 2)
-            ((MemoryManager*)unk_14369A810)->OneTimeInit(&dword_14369AC98);
-        ((MemoryManager*)unk_14369A810)->Deallocate((void*)toFree, false);
+        if (MemoryManager_Instance_uiinitFence != 2)
+            ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
+        ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate((void*)toFree, false);
     }
 }

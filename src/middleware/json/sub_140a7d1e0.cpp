@@ -3,6 +3,7 @@
 // sub_140a7d1e0: jsoncpp Value equality (type-tagged compare; default asserts)
 #include <windows.h>
 #include <string.h>
+#include "global_names.h"
 
 namespace {
 // Struct_140a7d1e0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -45,8 +46,8 @@ static_assert(sizeof(Struct_140a7d1e0_q) == 0x10, "Struct_140a7d1e0_q layout");
 extern "C" char std_equal(void*, void*, void*, unsigned char);  // 140a79b30
 extern "C" int crt_memcmp(const void*, const void*, unsigned int);  // 1415a9804
 extern "C" __declspec(dllimport) void _wassert(const wchar_t*, const wchar_t*, unsigned int);
-extern "C" char DAT_1419b5b30[];
-extern "C" char DAT_1419b6178[];
+extern "C" char str_1419b5b30[];
+extern "C" char str_1419b6178[];
 
 extern "C" char sub_140a7d1e0(Struct_140a7d1e0_a1* self /* src: GUESS (medium) */, Struct_140a7d1e0_a2* object /* src: GUESS (low) */) {
     unsigned char t = *(unsigned char*)&self->unk08;
@@ -99,7 +100,7 @@ extern "C" char sub_140a7d1e0(Struct_140a7d1e0_a1* self /* src: GUESS (medium) *
         return std_equal(*(void**)pp, pp, *(void**)q->unk00, *(unsigned char*)&self) != 0;
     }
     default:
-        _wassert((const wchar_t*)DAT_1419b6178, (const wchar_t*)DAT_1419b5b30, 0xBA2u);
+        _wassert((const wchar_t*)wstr_false, (const wchar_t*)wstr_eSkyrim10Sdk10JsoncppSrcLibJsonJsoncpp, 0xBA2u);
         return 0;
     }
 }

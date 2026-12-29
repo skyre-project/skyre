@@ -3,6 +3,7 @@
 // +0x20 0x1419eae58 (type 7, +0x29 = 3) -> 0x141a97020 / +0x20 0x141a97090; with f: type 0x10, +0x29 = 6 and, when
 // +0x110 is set, +0xf8 = +0x108 and u16 +0x100 = 0x10. Returns this.
 #include "types/hkpCompressedMeshShape.h"
+#include "global_names.h"
 
 namespace {
 // Struct_1410e6e20_self: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -15,16 +16,16 @@ static_assert(sizeof(Struct_1410e6e20_self) == 0x28, "Struct_1410e6e20_self layo
 extern "C" char DAT_141826e68[], DAT_1419eade8[], DAT_1419eae58[], DAT_141a97020[], DAT_141a97090[];
 
 extern "C" hkpCompressedMeshShape* sub_1410e6e20(hkpCompressedMeshShape* self, int f) {
-    *(char**)self = DAT_141826e68;
+    *(char**)self = hkpShape_vftable;
     if (f) self->type = 0;
-    *(char**)self = DAT_1419eade8;
-    ((Struct_1410e6e20_self*)self)->unk20 = DAT_1419eae58;
+    *(char**)self = hkpShapeCollection_vftable;
+    ((Struct_1410e6e20_self*)self)->unk20 = hkpShapeCollection_vftable_20;
     if (f) {
         self->type = 7;
         ((char*)self)[0x29] = 3;
     }
-    *(char**)self = DAT_141a97020;
-    ((Struct_1410e6e20_self*)self)->unk20 = DAT_141a97090;
+    *(char**)self = hkpCompressedMeshShape_vftable;
+    ((Struct_1410e6e20_self*)self)->unk20 = hkpCompressedMeshShape_vftable_20;
     if (f) {
         self->type = 0x10;
         ((char*)self)[0x29] = 6;

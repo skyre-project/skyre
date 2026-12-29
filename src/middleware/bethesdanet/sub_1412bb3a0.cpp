@@ -2,6 +2,7 @@
 // Creates a callable for a lambda: in the caller's buffer if there is room, else on the heap. The captured function moves into it.
 #include "bnet_callable.h"
 #include "std_function_ops.h"
+#include "global_names.h"
 
 struct Callable {
     const void* vtbl;                   // 00
@@ -16,8 +17,8 @@ extern "C" stdfn::Function* std_function_function_Move(stdfn::Function* self, st
 
 extern "C" bnet::OwnedPointer* sub_1412bb3a0(bnet::OwnedPointer* self, stdfn::Function* lambda, Callable* buffer, size_t room) {
     return bnet::ConstructFunctional(self, buffer, room, bnet_DeleteObject_bae60, DestroyObject_bd5a0, [lambda](Callable* callable) {
-        callable->vtbl = DAT_141addc50;
+        callable->vtbl = bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_bnet_Mods_Verified;
         std_function_function_Move(&callable->captured, lambda);
-        callable->vtbl = DAT_141addc78;
+        callable->vtbl = bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_bnet_Mods_Verified_2;
     });
 }

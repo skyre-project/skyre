@@ -10,6 +10,6 @@ extern "C" long long BSPlatform_BSBethesdaPlatform_Entitlements_List(BethesdaPla
 extern "C" long long sub_1405f4a90(bethesda::Requester* self, unsigned requestId, const char* name) {
     if (!bethesda::IsLoggedIn())
         return bethesda::RefuseRequest(self, requestId, name);
-    bethesda::Callback callback(DAT_141900068, sub_1405fa470);
+    bethesda::Callback callback(std_Func_impl_no_alloc_void_cdecl_BSPlatform_BNetResult_unsigned_int64_BSTArray_BSPlatform_BSEntitlement_BSTAr, sub_1405fa470);
     return bethesda::TrackRequest(self, requestId, name, BSPlatform_BSBethesdaPlatform_Entitlements_List(g_pBSPlatform_BSBethesdaPlatform, &callback));
 }

@@ -11,7 +11,7 @@ extern "C" unsigned int DAT_14325a844;
 extern "C" void crt_global_delete();  // 141177a80
 
 extern "C" void* sub_140b5cc70(hkpSimpleWorldRayCaster* self, char flags) {
-    *(void**)self = DAT_1419f4ef8;
+    *(void**)self = hkpBroadPhaseCastCollector_vftable;
     if ((flags & 1) != 0) {
         if ((flags & 4) == 0) {
             hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);

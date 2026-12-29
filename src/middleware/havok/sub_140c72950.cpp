@@ -28,7 +28,7 @@ extern "C" void hkCachedHashMap_ctor_b5560(void* map, unsigned char unused);  //
 
 extern "C" hkVersionPatchManager* sub_140c72950(hkVersionPatchManager* self) {
     *(unsigned int*)&self->memSizeAndFlags = 0x1ffff;
-    *(char**)self = DAT_141a19228;
+    *(char**)self = hkVersionPatchManager_vftable;
     self->patchInfos.data = 0;
     self->patchInfos.size = 0;
     self->patchInfos.capacityAndFlags = 0x80000000;

@@ -188,7 +188,7 @@ extern "C" hkDataClassImpl* sub_140c5bd50(hkDataWorldDict* self, hkClass* klass 
                 if (memberDefault) {
                     unsigned long long memberAccessor[2];
                     unsigned long long v42;
-                    hkClassMemberAccessor_ctor_b0160((long long)memberAccessor, (unsigned long long*)memberDefault, (long long)DAT_1419be4a8);
+                    hkClassMemberAccessor_ctor_b0160((long long)memberAccessor, (unsigned long long*)memberDefault, (long long)str_typeName);
                     unsigned long long key = *(unsigned long long*)hkClassMemberAccessor_asCstring((char*)memberAccessor, 0);
                     void** internClassNameHandle = hkDataWorldDict_ObjectTracker_internClassNameHandle((char*)self->tracker, &v42, key);
                     if (*internClassNameHandle)
@@ -204,7 +204,7 @@ extern "C" hkDataClassImpl* sub_140c5bd50(hkDataWorldDict* self, hkClass* klass 
                     if (enumDefault) {
                         unsigned long long enumAccessor[8];
                         unsigned long long v43;
-                        hkClassMemberAccessor_ctor_b0160((long long)enumAccessor, (unsigned long long*)enumDefault, (long long)DAT_1419be4a8);
+                        hkClassMemberAccessor_ctor_b0160((long long)enumAccessor, (unsigned long long*)enumDefault, (long long)str_typeName);
                         unsigned long long key = *(unsigned long long*)hkClassMemberAccessor_asCstring((char*)enumAccessor, 0);
                         void** internClassNameHandle = hkDataWorldDict_ObjectTracker_internClassNameHandle((char*)self->tracker, &v43, key);
                         if (*internClassNameHandle)

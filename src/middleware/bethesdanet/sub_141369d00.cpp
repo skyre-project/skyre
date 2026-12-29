@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: bnet::Mods::SearchCuratedListsRequest::Base::Base  // src: GUESS (confidence: medium) (constructor: sets up the base request, sets the vtable 141af87f8 and stores the arguments; class named after the one behind it, SearchCuratedListsRequest)
 // sub_141369d00: init request-like object at self, move *a5 pair in, set Accept: application/json header.
 
@@ -14,7 +15,7 @@ struct Struct_141369d00_self {
 static_assert(sizeof(Struct_141369d00_self) == 0x23040, "Struct_141369d00_self layout");
 }
 extern "C" char DAT_141af87f8[];
-extern "C" char DAT_141af2028[];
+extern "C" char str_141af2028[];
 extern "C" void JsonWriter_ctor_ffec0(void* self);  // 1412ffec0
 extern "C" void bnet_Request_AddAgentHeader_6a260(void* self);  // 14136a260
 extern "C" void bnet_Request_AddHeader_49740(char* self, void* /*unused*/, void** src);  // 141349740
@@ -31,6 +32,6 @@ extern "C" void* sub_141369d00(Struct_141369d00_self* self, int a2, void* a3, in
     self->unk23038 = 0;
     bnet_Request_AddAgentHeader_6a260(self);
     a5 = L"application/json";
-    bnet_Request_AddHeader_49740((char*)self, DAT_141af2028, &a5);
+    bnet_Request_AddHeader_49740((char*)self, wstr_Accept, &a5);
     return self;
 }

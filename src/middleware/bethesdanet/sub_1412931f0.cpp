@@ -3,6 +3,7 @@
 // sub_1412931f0: virtual slot+0x30 out-param fill, build no-alloc std::function functor on stack, call sub_1412b9fa0.
 #include <windows.h>
 #include <intrin.h>
+#include "global_names.h"
 
 extern "C" long long BSPlatform_Mods_Telemetry_SendBinaryDownloadBeginEvent(void* a, void* b);  // 1412b9fa0
 extern "C" char DAT_141ad3e98[];
@@ -21,7 +22,7 @@ extern "C" long long sub_1412931f0(long long* a1) {
     versionName = 0;
     _mm_storeu_si128((__m128i*)versionPair, _mm_setzero_si128());
     (*(void (**)(void*, void*))(requestVtable + 0x30))(a1, versionPair);
-    v5[0] = DAT_141ad3e98;
+    v5[0] = std_Func_impl_no_alloc_lambda_6173dd9659d92d6f597568663888ac12_void_BSPlatform_BNetResult_unsigned_int64_vftab;
     v5[7] = v5;
     return BSPlatform_Mods_Telemetry_SendBinaryDownloadBeginEvent(versionPair, v5);
 }

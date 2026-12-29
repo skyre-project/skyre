@@ -1,6 +1,7 @@
 // name: hkbBehaviorClient::setLocalTimeOfClipGenerator  // src: FO4_PDB (hkbBehaviorClient::setLocalTimeOfClipGenerator, vtref sim 0.75)
 // Builds a stack command record (vtbl, flags=0x1FFFF, ptr, float, short) and calls sub_141123fe0(a1+0x10, &cmd).
 #include <stdint.h>
+#include "global_names.h"
 
 namespace {
 // Struct_141104d50_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -27,7 +28,7 @@ struct ClipTimeCmd {
 extern "C" void sub_141104d50(Struct_141104d50_a1* self, char* a2, short a3, float value /* src: GUESS (low) */) {
     ClipTimeCmd c;
     c.target = a2;
-    c.vt = (void**)DAT_141a95910;
+    c.vt = (void**)hkbSetLocalTimeOfClipGeneratorCommand_vftable;
     c.flags = 0x1ffff;
     c.t = value;
     c.id = a3;

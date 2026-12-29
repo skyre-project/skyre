@@ -22,8 +22,8 @@ extern "C" char DAT_1419e6b78[];
 extern "C" char DAT_141820b98[];
 
 extern "C" void** sub_140b4a430(hkpTriSampledHeightFieldCollection* self) {
-    *(void**)self = DAT_1419eaf10;
-    ((Struct_140b4a430_self*)self)->unk20 = DAT_1419eaf80;
+    *(void**)self = hkpTriSampledHeightFieldCollection_vftable;
+    ((Struct_140b4a430_self*)self)->unk20 = hkpTriSampledHeightFieldCollection_vftable_20;
     hkReferencedObject_RemoveReference((RefObj*)self->heightfield);
     int v = self->weldingInfo.capacityAndFlags;
     self->weldingInfo.size = 0;

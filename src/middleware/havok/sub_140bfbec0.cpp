@@ -14,7 +14,7 @@ extern "C" void hkCachedHashMap_dtor_b55b0(char* a);  // 140ab55b0
 
 extern "C" void* sub_140bfbec0(hkaMirroredSkeleton* self) {
     int16_t* bonePairMap = self->bonePairMap;
-    *(void**)self = DAT_141a0d430;
+    *(void**)self = hkaMirroredSkeleton_vftable;
     hkMemoryRouter* value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryRouter_alignedFree(value->heap, bonePairMap);
     clib::hkQuaternionf* boneInvariants = self->boneInvariants;

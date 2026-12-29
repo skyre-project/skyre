@@ -37,7 +37,7 @@ char* BGSVisitProceduresCheckGuardWarnTarget::Construct_140496580(char* b) {
     SKD_FN(140496580);
     char* a = (char*)this;
     *(char**)(a + 0x8) = b;
-    *(char**)(a) = DAT_1418d2e98;
+    *(char**)(a) = BGSVisitProceduresCheckGuardWarnTarget_vftable;
     *(unsigned char*)(a + 0x10) = 0x0u;
     return a;
 }

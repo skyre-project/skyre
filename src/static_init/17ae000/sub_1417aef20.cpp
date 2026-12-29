@@ -14,9 +14,9 @@ extern "C" void* DAT_1420bcc08;
 
 extern "C" void sub_1417aef20() {
     try {
-        DAT_1420bcc08 = (void*)SkyrimScript_ConcreteDelayFunctorFactory_SkyrimScript_ScrollCastFunctor_23_vftable;
+        g_SkyrimScript_ConcreteDelayFunctorFactory_SkyrimScript_ScrollCastFunctor_23 = (void*)SkyrimScript_ConcreteDelayFunctorFactory_SkyrimScript_ScrollCastFunctor_23_vftable;
         SkyrimScript_DelayFunctorFactory_UnregisterFactory(0x17);
-        SkyrimScript_DelayFunctorFactory_dtor((void**)&DAT_1420bcc08);
+        SkyrimScript_DelayFunctorFactory_dtor((void**)&g_SkyrimScript_ConcreteDelayFunctorFactory_SkyrimScript_ScrollCastFunctor_23);
     } catch (...) {
         throw;
     }

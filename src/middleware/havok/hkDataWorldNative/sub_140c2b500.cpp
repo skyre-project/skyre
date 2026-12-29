@@ -34,7 +34,7 @@ extern "C" unsigned int sub_140c2b500(Opaque_140c2b500_a1* object /* name src: F
     Lister L;
     hkDataWorldNative_ctor(v16, (options & 2) != 0);
     hkDataWorldNative_setContents(v16, object, klass);
-    L.vt = (void**)DAT_141a10758;
+    L.vt = (void**)ForwardingPackfileListerer_vftable;
     L.flags = 0x1FFFF;
     L.a4 = userListener;
     L.buf = v16;

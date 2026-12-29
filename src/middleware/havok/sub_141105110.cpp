@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: hkbServerDebugDisplay_SendCharacterControl_Off  // src: GUESS (confidence: low) (builds an hkbCharacterControlCommand with command 0 for one character and sends it)
 // sub_141105110: init hkbCharacterControlCommand record on stack and forward to sub_141123fe0(this+0x10, &rec)
 
@@ -23,7 +24,7 @@ struct CmdRec {
 
 extern "C" void sub_141105110(Struct_141105110_a1* display /* src: GUESS (medium) */, char* a2) {
     CmdRec r;
-    r.vt = (void**)DAT_141a958b0;
+    r.vt = (void**)hkbCharacterControlCommand_vftable;
     r.data = a2;
     r.flags = 0x1FFFF;
     r.flag = 0;

@@ -10,7 +10,7 @@ extern "C" char str_141a95d10[];
 extern "C" void* sub_1400ee680(void) {
     return hkClass_ctor(
         (void*)g_hkClass_6,
-        (const char*)str_141a95d10,
+        (const char*)str_hkbCharacterSteppedInfo,
         (void*)hkReferencedObjectClass,
         0x70,
         (void*)0,

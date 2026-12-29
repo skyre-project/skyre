@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: bnet::Mods::CompleteUploadRequest::WriteBody  // src: GUESS (confidence: medium) (set "upload_id" field on object at a1+0x21fb8 from request record a2, then finalize)
 // sub_14134c750: set "upload_id" field on object at a1+0x21fb8 from request record a2, then finalize.
 
@@ -21,6 +22,6 @@ extern "C" void sub_14134c750(Struct_14134c750_a1* self /* src: GUESS (medium) *
     void* r8 = (void*)uploadId[0];
     if (uploadId[2] == uploadId[0])
         r8 = uploadId + 4;
-    JsonWriter_WriteTextMember(rdi, DAT_141af2648, r8);
+    JsonWriter_WriteTextMember(rdi, str_uploadId, r8);
     JsonWriter_EndObject((Q*)rdi);
 }

@@ -17,8 +17,8 @@ extern "C" long long DAT_143266918;
 extern "C" void* sub_1400dc7e0() {
     Opaque_1400dc7e0_result* result = (Opaque_1400dc7e0_result*)(BSComputeAddBoneAnimModifier_getVtable());
     DAT_143266910 = result;
-    BSComputeAddBoneAnimModifierTypeInfo = (void*)str_141a004a8;
-    DAT_1432668f8 = (void*)str_141a00670;
+    BSComputeAddBoneAnimModifierTypeInfo = (void*)str_BSComputeAddBoneAnimModifier;
+    DAT_1432668f8 = (void*)str_BSComputeAddBoneAnimModifier_2;
     DAT_143266900 = (void*)ConstructObject_IfNotNull;
     DAT_143266908 = (void*)sub_140bafda0;
     DAT_143266918 = 0xA0;

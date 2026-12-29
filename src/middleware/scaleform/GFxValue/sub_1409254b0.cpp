@@ -92,7 +92,7 @@ extern "C" void sub_1409254b0(Struct_1409254b0* a1, unsigned int a2) {
                     BSTArrayBase_MoveItems(&sel->size, (char*)base, found, found + 1, moveCount, 4);
                     --sel->size;
                 }
-                UIUtils_PlayMenuSound_920a0(str_141973eb8);
+                UIUtils_PlayMenuSound_920a0(str_UISelectOff);
                 goto after_toggle;
             }
         }
@@ -101,7 +101,7 @@ extern "C" void sub_1409254b0(Struct_1409254b0* a1, unsigned int a2) {
             BSTSmallArray_PushBack_Dword(sel, &a2);
             ItemSlot* slots = (ItemSlot*)a1->unk100;
             slots[a2].selected = 1;
-            UIUtils_PlayMenuSound_920a0(str_141973cd0);
+            UIUtils_PlayMenuSound_920a0(str_UISelectOn);
         }
 
     after_toggle:

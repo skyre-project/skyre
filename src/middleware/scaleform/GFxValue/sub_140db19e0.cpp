@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: GASStringProto::StringCharCodeAt  // src: GUESS (confidence: medium) (ActionScript charCodeAt: the code of the character at an index, or not a number)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140db19e0: validate Val-indexed numeric source; on success forward double, else store tag-3 fallback value
@@ -48,7 +49,7 @@ extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
 
 extern "C" void sub_140db19e0(Struct_140db19e0_a1* object /* src: GUESS (low) */) {
     if (!GASFnCall_CheckThisPtr((void**)object, 8)) {
-        GASFnCall_ThisPtrError((char*)object, DAT_14183dd78, 0, 0);
+        GASFnCall_ThisPtrError((char*)object, str_String, 0, 0);
         return;
     }
     Struct_140db19e0_v2* unk10 = (Struct_140db19e0_v2*)object->unk10;

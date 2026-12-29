@@ -8,9 +8,9 @@ extern "C" char DAT_1417df350[];
 // Static-init thunk: swap form-factory vtable global around registration of TESAmmo (idx 0x2A).
 extern "C" void** sub_141745e00() {
     try {
-        DAT_14207a968 = (void*)ConcreteFormFactory_TESAmmo_42_vftable;
+        g_ConcreteFormFactory_TESAmmo_42 = (void*)ConcreteFormFactory_TESAmmo_42_vftable;
         IFormFactory_UnregisterFormFactory(0x2A);
-        DAT_14207a968 = (void*)IFormFactory_vftable;
+        g_ConcreteFormFactory_TESAmmo_42 = (void*)IFormFactory_vftable;
         return (void**)IFormFactory_vftable;
     } catch (...) {
         throw;

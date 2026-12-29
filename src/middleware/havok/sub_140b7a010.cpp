@@ -16,10 +16,10 @@ extern "C" hkpSpringDamperConstraintMotor* sub_140b7a010(hkpSpringDamperConstrai
     hkMemoryAllocator* alloc = value->heap;
     hkpSpringDamperConstraintMotor* r = (hkpSpringDamperConstraintMotor*)alloc->blockAlloc(0x28);
     *(unsigned int*)&r->memSizeAndFlags = 0x1FFFF;
-    *(void* volatile*)r = DAT_1419f3e28;
-    *(void* volatile*)r = DAT_1419f3e50;
+    *(void* volatile*)r = hkpConstraintMotor_vftable;
+    *(void* volatile*)r = hkpLimitedForceConstraintMotor_vftable;
     char c = a1->type;
-    *(void* volatile*)r = DAT_1419f3f78;
+    *(void* volatile*)r = hkpSpringDamperConstraintMotor_vftable;
     r->type = c;
     r->minForce = a1->minForce;
     unsigned int v = *(unsigned int*)&a1->maxForce;

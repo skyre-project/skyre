@@ -525,7 +525,7 @@ extern "C" char DAT_1420de278[];
 extern "C" char desc_1420db9f8[];
 extern "C" char desc_1420dbb20[];
 extern "C" char desc_1420de278[];
-extern "C" char str_141b58020[];
+extern "C" char DAT_141b58020[];
 extern "C" const char* TESNPC_GetModel(void*);  // 1403be2a0
 namespace {
 // Struct_1401eb7e0_slot: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -819,13 +819,13 @@ long long TESModel::GetModelLength(TESForm* self) {
 const char* TESModel::GetModel(TESForm* self_1401eb3f0) {
     SKD_FN(1401eb3f0);
     TESObjectACTI* self = (TESObjectACTI*)self_1401eb3f0;
-    if (!self) return str_141b58020;
+    if (!self) return str_Empty_19;
     char* model = (char*)RTDynamicCast_a97da(self, 0, desc_1420db9f8, desc_1420dbb20, 0);  // src: GUESS (medium) (RTTI cast result)
     if (!model) {
         TESObjectREFR* typeInfo = (TESObjectREFR*)RTDynamicCast_a97da(self, 0, desc_1420db9f8, desc_1420de278, 0);  // src: GUESS (low) (RTTI cast result for ref)
         model = TESBipedModelForm_GetWorldTESModel_df810(self, typeInfo);
         if (!model) {
-            if (self->formType != 0x2b) return str_141b58020;
+            if (self->formType != 0x2b) return str_Empty_19;
             return TESNPC_GetModel(self);
         }
     }

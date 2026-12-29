@@ -22,7 +22,7 @@ struct FlipRec {
 extern "C" void* sub_140c87600(hkpCdBody* bodyA, hkpCdBody* bodyB, hkpCollisionInput* input, hkpCdPointCollector* collector) {
     FlipRec rec;
     rec.p = collector;
-    rec.vt = DAT_141a19ad8;
+    rec.vt = hkpSymmetricAgentFlipCollector_vftable;
     rec.f = kFloat_3p40282e38;
     return sub_140c86da0(bodyB, bodyA, input, &rec);
 }

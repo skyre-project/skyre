@@ -2,6 +2,7 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140dad8d0: builds a Point from child elements (vec pair) and updates it via daf2a0/daf960 helpers.
 #include "types/GASFnCall.h"
+#include "global_names.h"
 
 namespace {
 // Struct_140dad8d0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -43,7 +44,7 @@ extern "C" void sub_140dad8d0(GASFnCall* fnCall) {
     double deltaX;
 
     if (!GASFnCall_CheckThisPtr((void**)fnCall, 0x10)) {
-        GASFnCall_ThisPtrError((char*)fnCall, DAT_141a2d4dc, 0, 0);
+        GASFnCall_ThisPtrError((char*)fnCall, str_Point, 0, 0);
         return;
     }
     thisPtr = (char*)fnCall->ThisPtr;

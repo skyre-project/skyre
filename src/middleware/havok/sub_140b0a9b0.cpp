@@ -22,7 +22,7 @@ extern "C" char* sub_140b0a9b0(hkbFootIkModifier* a1) {
     a1->id = 0xFFFF;
     *(unsigned char*)&a1->cloneState = 0;
     *(unsigned char*)&a1->enable = 1;
-    (*(void**)a1) = DAT_1419e0558;
+    (*(void**)a1) = hkbFootIkModifier_vftable;
     *(unsigned int*)&a1->gains.onOffGain = 0x3E4CCCCD;
     *(unsigned int*)&a1->gains.groundAscendingGain = 0x3F800000;
     *(unsigned int*)&a1->gains.groundDescendingGain = 0x3F800000;

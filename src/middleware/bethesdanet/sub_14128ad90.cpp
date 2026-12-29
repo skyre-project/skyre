@@ -13,7 +13,7 @@ extern "C" void* sub_14128ad90(void** a1, void* a2) {
     void** memory = (void**)g_bnet_ModDetails_dtor_pItem(0x6d8);
     bnet_detail_CallbackImpl_ctor(memory, a2);
     *a1 = memory;
-    *memory = DAT_141addbf8;
+    *memory = bnet_Callback_bnet_Telemetry_EventResponse_bnet_HttpResponseInfo_vftable;
     a1[1] = (void*)bnet_DeleteObject_8ae50;
     return a1;
 }

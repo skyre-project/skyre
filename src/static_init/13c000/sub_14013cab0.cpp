@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: ConstructUITextRange  // src: GUESS (confidence: medium) (loops over 0xE8-byte records, constructs each with TextStyle::TextStyle at +0x98, copies from source)
 // sub_14013cab0: loop constructing 0xE8-byte UI_Text records from [a2,a3) into a4 (EH-framed).
 
@@ -50,7 +51,7 @@ extern "C" __int64 sub_14013cab0(__int64 allocator /* src: GUESS (medium) */, ch
     (void)allocator;
     for (char* i = begin; i != a3; i += 0xE8) {
         UI_element_ctor_2ddc0((char*)out, i);
-        *(void**)out = DAT_141b59f80;
+        *(void**)out = UI_Text_vftable;
         out->unk68 = 0;
         out->unk70 = 0xF;
         out->unk58 = 0;

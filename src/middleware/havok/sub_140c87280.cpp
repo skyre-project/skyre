@@ -27,7 +27,7 @@ extern "C" void* sub_140c87280(void* a1, void* a2, void* a3, void* a4) {
     Struct_140c87280_r* r = (Struct_140c87280_r*)pool->blockAlloc(0x20);
     r->unk08 = 0x1FFFF;
     r->unk10 = a4;
-    r->unk00 = DAT_141a1a708;
+    r->unk00 = hkpSphereBoxAgent_vftable;
     r->unk18 = 0xFFFF;
     return r;
 }

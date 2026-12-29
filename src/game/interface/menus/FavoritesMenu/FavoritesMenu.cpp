@@ -235,8 +235,8 @@ extern "C" void FavoritesMenu_FadeDone();  // 14092cc30
 extern "C" void PlayMenuAcceptSound();  // 140991e00
 extern "C" void FavoritesMenu_ItemSelect();  // 14092ccd0
 extern "C" char DAT_141974a38[];
-extern "C" char DAT_14184ce08[];
-extern "C" char DAT_14196f4c0[];
+extern "C" char str_14184ce08[];
+extern "C" char str_14196f4c0[];
 namespace {
 struct Ref {
     unsigned long long ptr;  // src: GUESS (medium) tagged pointer to a refcounted string
@@ -588,11 +588,11 @@ long long FavoritesMenu::Accept_14092cb20(FxDelegateHandler__CallbackProcessor* 
         processor->Process(&first.ptr, (void*)FavoritesMenu_FadeDone);
     }
     {
-        Ref second(DAT_14184ce08);  // src: GUESS (low)
+        Ref second(str_PlaySound);  // src: GUESS (low)
         processor->Process(&second.ptr, (void*)PlayMenuAcceptSound);
     }
     unsigned long long last;  // src: GUESS (medium) string handle kept alive for the final call
-    GString_ctor_fc860(&last, DAT_14196f4c0);
+    GString_ctor_fc860(&last, str_ItemSelect);
     // Final callback is FavoritesMenu::OnSelectionChanged (sub_14092ccd0).
     ret = ((long long (*)(void*, unsigned long long*, void (*)()))(*(const FxDelegateHandler__CallbackProcessor_vtbl**)processor)->Process)(processor, &last, FavoritesMenu_ItemSelect);
     if (_InterlockedExchangeAdd((volatile long*)&((Struct_14092cb20_xFFFFFFFFFFFFFFFCull*)(last & 0xFFFFFFFFFFFFFFFCull))->unk08[0], -1) == 1)

@@ -43,7 +43,7 @@ extern "C" unsigned int sub_1405b40a0(Struct_140571400* movieObject /* src: GUES
     ModManager__DeleteMod_ConfirmCallback* modConfirmCallback = (ModManager__DeleteMod_ConfirmCallback*)MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x28, 0, false);
     if (modConfirmCallback) {
         modConfirmCallback->_refCount = 0;
-        *(void**)modConfirmCallback = DAT_1418f4980;
+        *(void**)modConfirmCallback = ModManager_DeleteMod_ConfirmCallback_vftable;
         void** unk10 = &modConfirmCallback->deleteModObjectInterface;
         *unk10 = 0;
         modConfirmCallback->deleteModType = (int)movieObject->unk08;

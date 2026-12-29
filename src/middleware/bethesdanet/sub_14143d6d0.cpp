@@ -83,11 +83,11 @@ struct StrBuf {
 extern "C" void* sub_14143d6d0(void** self, uint64_t catalogId /* src: GUESS (medium) */, const wchar_t* contentType /* src: GUESS (medium) */) {
     {
         StrBuf buf;
-        StrView* strView = (StrView*)buf.init(DAT_141b17478);
+        StrView* strView = (StrView*)buf.init(str_catalogCategoryPaths);
         {
             SmallStr tmp;
             StrView* numberText = (StrView*)FixedString_FixedString_Format_9deb0(&tmp, DAT_141af4438, catalogId);
-            bnet_Url_AppendParameter(&buf, DAT_141afa860, numberText->c_str());
+            bnet_Url_AppendParameter(&buf, str_catalogId, numberText->c_str());
         }
         bnet_Catalog_ListCategoryPathRequest_Base_ctor((char*)self, 0x13u, strView->c_str(), 0, contentType, 0, 0);
     }

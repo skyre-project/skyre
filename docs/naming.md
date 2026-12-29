@@ -120,6 +120,10 @@ files it cannot convert.
 
 Then run the check: a rename must leave the compiled code identical.
 
+Data that says what it is has a fixed pattern: `<name>_Setting` (the Setting object; its value alone has the setting's
+name), `<Class>_vftable` (with `_<offset>` for the part of the class at that offset), `str_<Words>` and `wstr_<Words>`
+(texts), `g_str<Text>` (a BSFixedString made from that text), `g_<Class>` (the only object of a class).
+
 ## SHAPE types
 
 Where the code uses an object whose class is not known yet, the code gets a placeholder type that records only what

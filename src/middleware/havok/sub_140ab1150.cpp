@@ -37,13 +37,13 @@ extern "C" long long sub_140ab1150(char* name /* name src: FO4_PDB */) {
     unsigned result;
     char* cursor;
 
-    if (!matchPrefix(name, DAT_1419bf4d0, 5u)) return 0x18;
-    if (!matchPrefix(name, DAT_1419bf4d8, 6u)) return 0x1F;
-    if (!matchPrefix(name, DAT_1419bf4e0, 8u)) return 0x16;
-    if (!matchPrefix(name, DAT_1419bf4f0, 0xBu)) return 0x22;
-    if (!matchPrefix(name, DAT_1419bf500, 0xEu)) return 0x1A;
-    if (!matchPrefix(name, DAT_1419bf3d4, 5u)) return 0x1D;
-    if (!matchPrefix(name, DAT_1419bf3f8, 0xBu)) return 0x21;
+    if (!matchPrefix(name, str_enum, 5u)) return 0x18;
+    if (!matchPrefix(name, str_flags, 6u)) return 0x1F;
+    if (!matchPrefix(name, str_hkArray, 8u)) return 0x16;
+    if (!matchPrefix(name, str_hkRelArray, 0xBu)) return 0x22;
+    if (!matchPrefix(name, str_hkSimpleArray, 0xEu)) return 0x1A;
+    if (!matchPrefix(name, str_char, 5u)) return 0x1D;
+    if (!matchPrefix(name, str_hkStringPtr, 0xBu)) return 0x21;
 
     {
         char* star = ((char* (*)(char*, int))crt_strrchr_a5c00)(name, 0x2A);

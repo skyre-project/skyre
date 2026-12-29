@@ -154,18 +154,18 @@ extern "C" Struct_141414750_result* sub_141414750(Struct_141414750_self* self /*
     Struct_141414750_text text;
     text.begin = nullptr;
     text.end = nullptr;
-    if (bnet_JsonNode_ReadStringView(bnet_HttpResponse_GetJson(response), DAT_141af2d60, &text)) {
+    if (bnet_JsonNode_ReadStringView(bnet_HttpResponse_GetJson(response), str_platformResponse, &text)) {
         Struct_141414750_request* request = self->request;
         if (request->errorLength == 0) {
             request->errorLength = 0;
             request->errorBuffer[0] = 0;
-            FixedString_Append_8baf0(request->unk2E8, DAT_141af2d78, bnet_StringLength(DAT_141af2d78));
+            FixedString_Append_8baf0(request->unk2E8, str_platformResponseNotFoundInJson, bnet_StringLength(str_platformResponseNotFoundInJson));
         }
         if (!bnet_Logger_IsMuted(g_bnet_ResultFromCoreError_int, 1)) {
             if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel(g_bnet_ResultFromCoreError_int) <= 1)
-                bnet_Log_BDK_Internal(1, DAT_141b11560);
+                bnet_Log_BDK_Internal(1, str_JSONResponseErrorIn_6);
             if (bnet_Logger_GoesToReport(1, g_bnet_ResultFromCoreError_int))
-                bnet_ReportLog_bdk_internal(1, DAT_141b11560);
+                bnet_ReportLog_bdk_internal(1, str_JSONResponseErrorIn_6);
         }
         self->request->resultCode = kResultMissingResponse;
         return HandOver(self, out);

@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: bnet::Account::DeviceAuthStatusRequest::WriteBody  // src: GUESS (confidence: medium) (resolves a2's token pointer (or inline buffer at +0x30) and calls bnet::Url::AppendQuery_14128ab20 on this+0x21fb8, then tail-calls JsonWriter::EndObject)
 // sub_1413b9b80: resolves a2's token pointer (or inline buffer at +0x30) and calls sub_14128ab20 on this+0x21fb8, then tail-calls sub_1413010b0.
 
@@ -34,6 +35,6 @@ extern "C" void sub_1413b9b80(Struct_1413b9b80_a1* self /* src: GUESS (medium) *
     char* r8 = object->unk10;
     if (object->unk20 == r8)
         r8 = (char*)&object->unk30;
-    JsonWriter_WriteTextMember(unk21FB8, DAT_141afaa60, r8);
+    JsonWriter_WriteTextMember(unk21FB8, str_token, r8);
     return JsonWriter_EndObject((Q*)unk21FB8);
 }

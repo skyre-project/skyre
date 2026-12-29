@@ -71,11 +71,11 @@ extern "C" long long sub_1412c41d0(Struct_1412c41d0_a1* self /* src: GUESS (medi
     Struct_1412c41d0_bp* bp = (Struct_1412c41d0_bp*)(fr + 0x80);
     if (BSPlatform_BSBethesdaPlatform_IsAvailable(self->unk08)) {
         bnet_Mods_BaseUpdatePreferenceInfo_ctor(preferenceInfo);
-        preferenceInfo[0] = DAT_141adfc10;
+        preferenceInfo[0] = bnet_Mods_UpdateContentPreferenceInfo_vftable;
         preferenceInfo[2] = nullptr;
         preferenceInfo[2] = BSPlatform_ContentId_GetText(object);
         preferenceInfo[3] = (void*)2;
-        *(void**)((unsigned char*)bp - 0x70) = DAT_141ae0200;
+        *(void**)((unsigned char*)bp - 0x70) = bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_bnet_std_void_t_bn_15;
         *(void***)((unsigned char*)bp - 0x80) = (void**)((unsigned char*)bp - 0x70);
         *(void (**)(void***))((unsigned char*)bp - 0x78) = DestroyObject_cbb10;
         *(unsigned long long*)((unsigned char*)bp - 0x10) = 0xFFFFFFFFFFFFFFFFull;
@@ -87,7 +87,7 @@ extern "C" long long sub_1412c41d0(Struct_1412c41d0_a1* self /* src: GUESS (medi
         bp->unk230 = 0;
         bp->unk430 = 0;
         bp->unk438 = 0;
-        callbackPtr = (void**)DAT_141ad4928;
+        callbackPtr = (void**)bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_vftable;
         void** globalContext = (void**)((void* (*)())sub_1412b71c0)();
         bnet_Mods_StartUpdateContentPreference(res, *globalContext, preferenceInfo, &callbackPtr);
         void (*function)(void***) = *(void (**)(void***))((unsigned char*)bp - 0x78);
@@ -104,7 +104,7 @@ extern "C" long long sub_1412c41d0(Struct_1412c41d0_a1* self /* src: GUESS (medi
             if (unk470)
                 asyncRequest = BSPlatform_BSAsyncRequest_ctor_99a70((void**)unk470, res, (void**)a3);
             BSPlatform_BSAsyncRequestMap_Add(result, (unsigned long long)asyncRequest);
-            ((void (*)(void*, const char*))BSPlatform_BSAsyncRequestMap_SetRequestName)((void*)result, DAT_141adfc28);
+            ((void (*)(void*, const char*))BSPlatform_BSAsyncRequestMap_SetRequestName)((void*)result, str_bnetModsUpdateContentPreference);
         }
         std_shared_ptr_dtor_84e80(callbackHolder);
     }

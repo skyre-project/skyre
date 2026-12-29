@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: RegisterhkpSetupStabilizationAtomType  // src: GUESS (confidence: medium) (static-init thunk passing fixed type-descriptor globals and flags to sub_140ab1660, per the comment)
 // sub_1400e0830: forwards a 14-arg hkpSetupStabilizationAtom registration to sub_140ab1660 and returns its result.
 extern "C" long long hkClass_ctor(void* a1, void* a2, void* a3, unsigned a4, void* a5, void* a6, void* a7, unsigned a8, void* a9, unsigned a10, void* a11, void* a12, unsigned a13, unsigned a14);  // 140ab1660
@@ -10,7 +11,7 @@ extern "C" char DAT_141a0d9d8[];
 extern "C" long long sub_1400e0830() {
     return hkClass_ctor(
         (void*)DAT_143271150,
-        (void*)DAT_141a0f4e8,
+        (void*)str_hkpSetupStabilizationAtom,
         (void*)DAT_143270c50,
         0x10,
         (void*)0,

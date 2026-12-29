@@ -3,6 +3,7 @@
 // Builds the /game-account/external-link URL with scheme/token/language params.
 #include <intrin.h>
 #include <stddef.h>
+#include "global_names.h"
 
 namespace {
 // Struct_141437c80_o: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -95,7 +96,7 @@ extern "C" char DAT_141a398c0[];
 
 extern "C" void* sub_141437c80(void* object /* src: GUESS (low) */, long long* a2, long long* a3, Struct_141437c80_a4* a4, Struct_141437c80_a5* provider /* src: GUESS (medium) */, void* a6) {
     Struct_141437c80_self* self = (Struct_141437c80_self*)object;
-    SessionTokenRequest_ctor(object, DAT_141b16d88, true, a6, 0x10);
+    SessionTokenRequest_ctor(object, str_gameAccountExternalLink, true, a6, 0x10);
     self->unk00 = DAT_141b16dd0;
     unsigned long long t = sub_141305380(a2[0]);
     sub_1413d70e0((char*)self, t);
@@ -113,14 +114,14 @@ extern "C" void* sub_141437c80(void* object /* src: GUESS (low) */, long long* a
     bnet_Request_AddSessionToken((Client*)object, v19, false);
     JsonWriter_BeginObject((char*)&self->unk21FB8);
     void* platformName = GetPlatformName_18980(a4->unk08);
-    JsonWriter_WriteTextMember(&self->unk21FB8, DAT_141b16250, platformName);
+    JsonWriter_WriteTextMember(&self->unk21FB8, str_scheme, platformName);
     void* unk10 = a4->unk10;
     if (a4->unk20 == unk10)
         unk10 = &a4->unk30;
-    JsonWriter_WriteTextMember(&self->unk21FB8, DAT_141afaa60, unk10);
+    JsonWriter_WriteTextMember(&self->unk21FB8, str_token, unk10);
     if (*((char*)provider->unk04)) {
         unsigned long long languageName = bnet_GetLanguageTag_Thunk(*(unsigned int*)provider);
-        JsonWriter_WriteTextMember(&self->unk21FB8, DAT_141a398c0, (void*)languageName);
+        JsonWriter_WriteTextMember(&self->unk21FB8, str_language, (void*)languageName);
     }
     JsonWriter_EndObject((Q*)&self->unk21FB8);
     Struct_141437c80_o* o = (Struct_141437c80_o*)a2[1];

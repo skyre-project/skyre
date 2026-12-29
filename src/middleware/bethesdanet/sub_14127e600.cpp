@@ -43,7 +43,7 @@ extern "C" long long* sub_14127e600(long long* a1, long long* a2) {
     unsigned char cleanupFlags;
     long long unk08;
     Struct_14127e600_v4* newCallback = (Struct_14127e600_v4*)g_bnet_ModDetails_dtor_pItem(0x4d0);
-    newCallback->unk00 = DAT_141ad18a8;
+    newCallback->unk00 = bnet_detail_CallbackImpl_1_bnet_UniquePtr_bnet_Mods_ListContentResponse_bnet_HttpResponseInfo_vftable;
     long long callable = a2[1];
     if (callable) {
         movedPair = (long long*)(*(void* (**)(void*, void*, void*, unsigned int, int))(*(char**)callable + 0x10))((void*)callable, saved, &newCallback->unk18, 0x60, 0);
@@ -79,7 +79,7 @@ extern "C" long long* sub_14127e600(long long* a1, long long* a2) {
     newCallback->unk4C8 = 0;
     newCallback->unk78 = a2[0xF];
     newCallback->unk4C0 = a2[0x98];
-    newCallback->unk00 = DAT_141ad18c8;
+    newCallback->unk00 = bnet_Callback_bnet_UniquePtr_bnet_Mods_ListContentResponse_bnet_HttpResponseInfo_vftable;
     *a1 = (long long)newCallback;
     a1[1] = (long long)bnet_DeleteObject_7f180;
     return a1;

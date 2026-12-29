@@ -12,11 +12,11 @@ extern "C" unsigned CombatMagicCasterBoundItem_GetObjectType_50870() throw(...);
 extern "C" int DAT_1432544b0;
 extern "C" int DAT_1432544ac;
 extern "C" unsigned int DAT_14369a278;
-extern "C" char str_14194fc50[];
+extern "C" char DAT_14194fc50[];
 
 extern "C" unsigned sub_14084ecb0() throw(...) {
     // src: GUESS (low)
     // src: GUESS (low)
-    static unsigned id = CombatInventoryItemScroll_GetClassType() ^ BSCRC32_Hash(str_14194fc50) ^ CombatMagicCasterBoundItem_GetObjectType_50870();
+    static unsigned id = CombatInventoryItemScroll_GetClassType() ^ BSCRC32_Hash(str_CombatInventoryItemMagicT) ^ CombatMagicCasterBoundItem_GetObjectType_50870();
     return id;
 }

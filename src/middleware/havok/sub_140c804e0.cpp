@@ -32,7 +32,7 @@ extern "C" void* sub_140c804e0(Opaque_140c804e0_a1* bodyA /* src: GUESS (medium)
     t[7] = m[7];
 
     Collector c1;
-    c1.vt = DAT_141a19af8;
+    c1.vt = hkpSymmetricAgentFlipCastCollector_vftable;
     c1.f = 0x7f7fffee;
     c1.v = m[6];
     c1.p = collector;
@@ -40,7 +40,7 @@ extern "C" void* sub_140c804e0(Opaque_140c804e0_a1* bodyA /* src: GUESS (medium)
         return hkpMoppAgent_staticLinearCast(bodyB, bodyA, t, &c1, 0);
     }
     Collector c2;
-    c2.vt = DAT_141a19af8;
+    c2.vt = hkpSymmetricAgentFlipCastCollector_vftable;
     c2.f = 0x7f7fffee;
     c2.v = m[6];
     c2.p = startCollector;

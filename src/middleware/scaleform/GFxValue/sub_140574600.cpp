@@ -23,7 +23,7 @@ extern "C" void sub_140574600(char* a1, unsigned int** eventData /* src: GUESS (
             ContentMenu_ShowEULA(a1, 0);
         } else if (a1[0xfb]) {
             void* callbackStorage[9];
-            callbackStorage[0] = DAT_1418eef38;
+            callbackStorage[0] = std_Func_impl_no_alloc_void_cdecl_void_ptr64_BSPlatform_BNetResult_void_void_ptr64_BSPlatform_BNetResult_vftab;
             callbackStorage[1] = (void*)ContentMenu_OnLoginStateAnswer;
             callbackStorage[7] = callbackStorage;
             BNetLogin_Start(callbackStorage, a1);

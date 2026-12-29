@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: bnet::Telemetry::WriteMetadata  // src: GUESS (confidence: high) (builds the metadata JSON block (eventType, gameEnvironment, gameVersion, timestamp, bdkVersion) on a1)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1412f56d0: builds the metadata JSON block (eventType, gameEnvironment, gameVersion, timestamp, bdkVersion) on a1.
@@ -40,13 +41,13 @@ extern "C" void sub_1412f56d0(Q* object /* src: GUESS (low) */, void* a2) {
     unsigned long long milliseconds;
     unsigned long long ticks = crt_Xtime_get_ticks();
     bnet_ToMilliseconds(ticks, &milliseconds);
-    JsonWriter_BeginObject_Named(object, DAT_141ae5340);
-    JsonWriter_WriteTextMember(object, DAT_141ae5350, a2);
+    JsonWriter_BeginObject_Named(object, str_metadata);
+    JsonWriter_WriteTextMember(object, str_eventType, a2);
     Struct_1412f56d0_p* p = (Struct_1412f56d0_p*)bnet_GetGlobalContext();
     unsigned long long environmentName = bnet_Telemetry_GetEnvironmentName(p->unk1A70->unkD9C0);
-    JsonWriter_WriteTextMember(object, DAT_141ae5360, (void*)environmentName);
-    JsonWriter_WriteTextMember(object, DAT_141ae5370, DAT_141ae93f8);
-    sub_1412f4df0(object, DAT_141ae5380, milliseconds);
-    JsonWriter_WriteTextMember(object, DAT_141ae5390, DAT_141ae93f8);
+    JsonWriter_WriteTextMember(object, str_gameEnvironment, (void*)environmentName);
+    JsonWriter_WriteTextMember(object, str_gameVersion, DAT_141ae93f8);
+    sub_1412f4df0(object, str_timestamp, milliseconds);
+    JsonWriter_WriteTextMember(object, str_bdkVersion, DAT_141ae93f8);
     JsonWriter_EndObject(object);
 }

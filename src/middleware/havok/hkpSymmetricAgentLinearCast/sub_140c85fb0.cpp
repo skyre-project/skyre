@@ -18,7 +18,7 @@ struct Opaque_140c85fb0_a1;  // src: SHAPE (opaque placeholder: the pointer is o
 struct Opaque_140c85fb0_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 extern "C" void* sub_140c85fb0(Opaque_140c85fb0_a1* self, hkpCdBody* bodyA, Opaque_140c85fb0_a3* bodyB, float* input, void* collector) {
     FlipBlk b;
-    b.vt = (void**)DAT_141a19ad8;
+    b.vt = (void**)hkpSymmetricAgentFlipCollector_vftable;
     b.p = collector;
     b.f = kFloat_3p40282e38;
     return hkpCapsuleTriangleAgent_getClosestPoints(self, bodyB, bodyA, input, &b);

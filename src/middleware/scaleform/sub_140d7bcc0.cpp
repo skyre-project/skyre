@@ -1,6 +1,7 @@
 // name: GHashSetBase<GHashNode<GFxResourceId,GStringLH,GFixedSizeHash<GFxResourceId> >,GHashNode<GFxResourceId,GStringLH,GFixedSizeHash<GFxResourceId> >::NodeHashF,GHashNode<GFxResourceId,GStringLH,GFixedSizeHash<GFxResourceId> >::NodeAltHashF,GAllocatorLH<GFxResourceId,2>,GHashsetCachedNodeEntry<GHashNode<GFxResourceId,GStringLH,GFixedSizeHash<GFxResourceId> >,GHashNode<GFxResourceId,GStringLH,GFixedSizeHash<GFxResourceId> >::NodeHashF> >::~GHashSetBase<GHashNode<GFxResourceId,GStringLH,GFixedSizeHash<GFxResourceId> >,GHashNode<GFxResourceId,GStringLH,GFixedSizeHash<GFxResourceId> >::NodeHashF,GHashNode<GFxResourceId,GStringLH,GFixedSizeHash<GFxResourceId> >::NodeAltHashF,GAllocatorLH<GFxResourceId,2>,GHashsetCachedNodeEntry<GHashNode<GFxResourceId,GStringLH,GFixedSizeHash<GFxResourceId> >,GHashNode<GFxResourceId,GStringLH,GFixedSizeHash<GFxResourceId> >::NodeHashF> >  // src: GUESS (confidence: medium) (the closest library function by code (stage callgraph, score 0.782))
 #include "types/Struct_140d83840.h"
 #include <intrin.h>
+#include "global_names.h"
 
 namespace {
 // Struct_140d7bcc0_base: the fields this code uses; src: SHAPE (3 accesses, class not known)
@@ -30,7 +31,7 @@ static_assert(sizeof(Struct_140d7bcc0_result) == 0x10, "Struct_140d7bcc0_result 
 }
 
 // Releases refcounted entries (0x20-byte stride, state -2 = empty), frees the array via global vtable +0x60, zeroes *a1.
-extern "C" void* DAT_143275AE0;
+extern "C" void* DAT_143275ae0;
 
 extern "C" long long sub_140d7bcc0(Struct_140d83840* a1) {
     Struct_140d7bcc0_result* result = (Struct_140d7bcc0_result*)a1->unk00;
@@ -42,7 +43,7 @@ extern "C" long long sub_140d7bcc0(Struct_140d83840* a1) {
             if (((Struct_140d7bcc0_base*)((char*)base + off))->unk10 != -2) {
                 long long p = ((Struct_140d7bcc0_base*)((char*)base + off))->unk28 & ~3LL;
                 if (_InterlockedExchangeAdd((volatile long*)&((Struct_140d7bcc0_140d7bcc0*)p)->unk08[0], -1) == 1) {
-                    void* g = DAT_143275AE0;
+                    void* g = GMemory_pGlobalHeap;
                     (*(void (**)(void*, void*))(*(char**)g + 0x60))(g, (void*)p);
                 }
                 ((Struct_140d7bcc0_base*)((char*)base + off))->unk10 = -2;
@@ -50,7 +51,7 @@ extern "C" long long sub_140d7bcc0(Struct_140d83840* a1) {
             off += 0x20;
             --n;
         } while (n);
-        void* g = DAT_143275AE0;
+        void* g = GMemory_pGlobalHeap;
         result = (Struct_140d7bcc0_result*)(*(long long (**)(void*, long long))(*(char**)g + 0x60))(g, (long long)a1->unk00);
         a1->unk00 = 0;
     }

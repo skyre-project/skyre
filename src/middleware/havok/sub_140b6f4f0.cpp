@@ -12,7 +12,7 @@ extern "C" void* hkpWorldObject_dtor_4c240(void*);  // 140b4c240
 extern "C" void** sub_140b6f4f0(hkpPhantom* a1) {
     hkpPhantom* const self_ = a1;
     hkpPhantom* self = a1;
-    *(void**)self = DAT_1419ebc68;
+    *(void**)self = hkpPhantom_vftable;
     hkpPhantom_firePhantomDeleted(self);
     int v4 = self_->phantomListeners.capacityAndFlags;
     self_->phantomListeners.size = 0;

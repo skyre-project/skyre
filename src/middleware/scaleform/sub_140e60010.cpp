@@ -74,7 +74,7 @@ extern "C" long long sub_140e60010(GFxAmpMemItem* self, GStringBuffer* report, u
         *(unsigned int*)&v15[0] = 1;
         v15[1] = report;
         GMsgFormat_ctor(formatStorage, v15);
-        GMsgFormat_Parse(formatStorage, DAT_141a3fb00);
+        GMsgFormat_Parse(formatStorage, str_0Sep);
         sub_140e57020(formatStorage, &self->Value);
         GMsgFormat_FinishFormatD(formatStorage);
         GMsgFormat_dtor(formatStorage);

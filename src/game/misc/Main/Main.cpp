@@ -706,7 +706,7 @@ extern "C" float DAT_1420cff64;
 extern "C" float DAT_14332fe30;
 extern "C" float DAT_14332fe34;
 extern "C" float DAT_14332fe38;
-extern "C" unsigned char DAT_1433d3d12;
+extern "C" unsigned char byte_1433d3d12;
 extern "C" unsigned char DAT_1420d6b7c;
 extern "C" char* DAT_1431a5000;
 extern "C" void NiCullingProcess_SetFrustum(char* self, void* src);  // 140f04850
@@ -1778,7 +1778,7 @@ __int64 Main::DrawWorldStandard(unsigned int target, unsigned char isMainMenuOpe
     sub_1406e4a90(false);
     if (!drawsFirstPerson)
         BSThreadStagesManager_SetThreadStage(kWaitUnk7);
-    if (DAT_1433d3d12 && g_BSGraphics_SetWireframeMode_flag)
+    if (g_BSGraphics_State_Reset_flag_3 && g_BSGraphics_SetWireframeMode_flag)
         DrawAmbientOcclusion(camera, target);
     return sub_14153a5b0();
 }

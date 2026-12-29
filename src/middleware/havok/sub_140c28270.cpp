@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: hkpProcessFlyingColors  // src: LE_MAP (_hkpProcessFlyingColors, matched by call graph: the one unmatched callee of a matched caller)
 // sub_140c28270: validate the embedded Havok product key code string
 //   "0x<hex>-0x<hex>:<yyyy-mm-dd>.<product>.<licensee>"
@@ -25,7 +26,7 @@ extern "C" int sub_140c28270(bool* ok) {
     *ok = false;
     unsigned first = 0xFFFFFFFFu;
     unsigned second = 0xFFFFFFFFu;
-    const char* p = DAT_141a7b9a0 + 2;
+    const char* p = str_HavokPhysicsCode + 2;
     int d = HexVal(*p);
     ++p;
     while (d >= 0) {
@@ -42,7 +43,7 @@ extern "C" int sub_140c28270(bool* ok) {
     }
 
     bool negative = (int)first < 0;
-    const char* q = DAT_141a7b9a0;
+    const char* q = str_HavokPhysicsCode;
     while (*q && *q != '.')
         ++q;
     ++q;

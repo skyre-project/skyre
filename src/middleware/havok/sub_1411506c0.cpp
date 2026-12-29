@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include <new>
+#include "global_names.h"
 
 namespace {
 // Struct_1411506c0_node: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -49,7 +50,7 @@ struct Table {
 };
 }
 
-extern "C" void* off_1420bce08[];
+extern "C" void* DAT_1420bce08[];
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
 extern "C" Struct_1411506c0* hkGeometryProcessing_PoolAllocator_allocateNewPool_522e0(void** a1);  // 1411522e0
 extern "C" void sub_141152f70(void* a1);
@@ -98,7 +99,7 @@ extern "C" void sub_1411506c0(void** a1, const EdgeRef* a2, const ArrData* a3) {
         ++tbl->count;
         ArrData* insBucket = &tbl->buckets[(uint32_t)hash % tbl->numBuckets];
         if (insBucket->size == (int32_t)(insBucket->cap & 0x3FFFFFFF))
-            hkArrayUtil_reserveMore((void***)off_1420bce08, insBucket, 0x20);
+            hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, insBucket, 0x20);
 
         Entry* slot = &((Entry*)insBucket->data)[insBucket->size];
         if (slot) {
@@ -149,7 +150,7 @@ extern "C" void sub_1411506c0(void** a1, const EdgeRef* a2, const ArrData* a3) {
             append_item:
                 void* srcBase = a3->data;
                 if ((int32_t)lSize == (int32_t)(list->cap & 0x3FFFFFFF))
-                    hkArrayUtil_reserveMore((void***)off_1420bce08, list, 8);
+                    hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, list, 8);
                 ((void**)list->data)[list->size++] = *(void**)((char*)srcBase + offset);
             }
             ++i;

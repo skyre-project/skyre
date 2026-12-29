@@ -2,6 +2,7 @@
 // sub_140df5c00: GFx SWF/GFX header reader (GFxLoader).
 #include "types/GFxParseControl.h"
 #include "types/Struct_140d271d0.h"
+#include "global_names.h"
 
 namespace {
 // Struct_140df5c00_ret: the fields this code uses; src: SHAPE (2 accesses, class not known)
@@ -89,7 +90,7 @@ extern "C" bool sub_140df5c00(Struct_140d271d0* a1, char* a2, Struct_140df5c00_a
     unsigned firstByte = (unsigned char)sig;
     if (magic != 0x535746 && magic != 0x535743 && magic != 0x584647 && magic != 0x584643) {
         if (a3)
-            GFxLogBase_LogError_FromSubobject((char*)&a3->unk18, DAT_141a3bf20);
+            GFxLogBase_LogError_FromSubobject((char*)&a3->unk18, str_ErrorGFxLoaderReadFailedFileDoesNotStart);
         return false;
     }
     if ((sig & 0xFF0000) == 0x580000)
@@ -101,7 +102,7 @@ extern "C" bool sub_140df5c00(Struct_140d271d0* a1, char* a2, Struct_140df5c00_a
     if (a3 && a5 && (*(unsigned char*)&a5->ParseFlags & 1)) {
         doLog = a6;
         if (a6)
-            GFxLog_LogMessageByType(a3, 0x30, DAT_141a3bf68, version, fileLen);
+            GFxLog_LogMessageByType(a3, 0x30, str_SWFFileVersionFileLength, version, fileLen);
     } else {
         doLog = false;
     }
@@ -110,13 +111,13 @@ extern "C" bool sub_140df5c00(Struct_140d271d0* a1, char* a2, Struct_140df5c00_a
     if (firstByte == 0x43) {
         if (!a4) {
             if (a3)
-                GFxLogBase_LogError_FromSubobject((char*)&a3->unk18, DAT_141a3bfa0);
+                GFxLogBase_LogError_FromSubobject((char*)&a3->unk18, str_ErrorGFxLoaderUnableToReadCompressedSWF);
             if (stream)
                 RefCountImpl_Release((RefObj*)stream);
             return false;
         }
         if (doLog)
-            GFxLog_LogMessageByType(a3, 0x30, DAT_141a3bff8);
+            GFxLog_LogMessageByType(a3, 0x30, str_SWFFileIsCompressed);
         char* zstream = (char*)((VFn)(*(void***)a4)[1])(a4, stream);
         RefCountImpl_Release((RefObj*)stream);
         stream = zstream;
@@ -137,14 +138,14 @@ extern "C" bool sub_140df5c00(Struct_140d271d0* a1, char* a2, Struct_140df5c00_a
             if ((((Struct_140df5c00_ret*)(GetExporterInfo(exp)))->unk18 & 0xFF00u) < 0x300 ||
                 (((Struct_140df5c00_ret*)(GetExporterInfo(exp)))->unk18 & 0xFF00u) > 0x400) {
                 if (a3)
-                    GFxLogBase_LogError_FromSubobject((char*)&a3->unk18, DAT_141a3c070);
+                    GFxLogBase_LogError_FromSubobject((char*)&a3->unk18, str_ErrorGFxLoaderReadFailedNoExporterInfo);
                 ok = false;
             } else {
                 GFxStream_CloseTag((char*)a1);
             }
         } else {
             if (a3)
-                GFxLogBase_LogError_FromSubobject((char*)&a3->unk18, DAT_141a3c020);
+                GFxLogBase_LogError_FromSubobject((char*)&a3->unk18, str_ErrorGFxLoaderReadFailedIncompatibleGFX);
             ok = false;
         }
     }

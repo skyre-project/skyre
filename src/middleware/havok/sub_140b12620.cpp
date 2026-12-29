@@ -25,10 +25,10 @@ extern "C" void sub_140b12620(hkbHandIkModifier* self, hkStatisticsCollector* co
     int capacityAndFlags = self->internalHandData.capacityAndFlags;
     if (capacityAndFlags >= 0 || collector->includeUnmanagedArrayMemory) {
         unsigned allocatedSize = hkStatisticsCollector_getAllocatedSize(self->internalHandData.data, (unsigned)capacityAndFlags << 7);
-        collector->addChunk(3, DAT_1419e49a8, self->internalHandData.data, (unsigned)self->internalHandData.size << 7, allocatedSize);
+        collector->addChunk(3, str_InternalHandsData, self->internalHandData.data, (unsigned)self->internalHandData.size << 7, allocatedSize);
     }
     for (int i = 0; i < self->internalHandData.size; ++i)
-        hkStatisticsCollector_addNormalChunk(collector, DAT_1419e49c0,
+        hkStatisticsCollector_addNormalChunk(collector, str_InternalHandData,
                                              (char*)&((Struct_hkbHandIkModifier_internalHandData_data_el*)self->internalHandData.data)[(long long)i], 0x80, 0);
     self->hkReferencedObject::calcContentStatistics(collector, hkbModifierClass);
 }

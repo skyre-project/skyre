@@ -4,6 +4,7 @@
 #include "types/GASValue.h"
 #include "types/GASFnCall.h"
 #include <windows.h>
+#include "global_names.h"
 
 namespace {
 // Struct_140dbf670_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -48,6 +49,6 @@ extern "C" void sub_140dbf670(GASFnCall* fnCall) {
         s.b = mouseIndex;
         (*(void (**)(char*, char*, EventArgs*))(*(char**)unk150 + 8))(unk150, (char*)movieRoot, &s);
     } else {
-        GASEnvironment_LogScriptWarning((char*)fnCall->Env, DAT_141a36010);
+        GASEnvironment_LogScriptWarning((char*)fnCall->Env, str_WarningNoUserEventHandlerInterfaceIs);
     }
 }

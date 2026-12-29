@@ -46,20 +46,20 @@ extern "C" void MessageBoxMenu_QueueMessage(void* obj);  // 140962a90
 extern "C" void MemoryManager_OneTimeInit(char* mm, volatile int* once);  // 140cde810
 extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, int align, int aligned);  // 140cde250
 extern "C" void MemoryManager_Deallocate_de6a0(char* mm, void* p, bool aligned);  // 140cde6a0
-extern "C" char unk_14369a810[];
+extern "C" char DAT_14369a810[];
 extern "C" int DAT_14369ac98;
 extern "C" char vtbl_1418f0488[];
 
 namespace {
 __forceinline void mmFree(void* p) {
     if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_OneTimeInit(unk_14369a810, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate_de6a0(unk_14369a810, p, false);
+        MemoryManager_OneTimeInit(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    MemoryManager_Deallocate_de6a0(MemoryManager_Instance_cbuffer, p, false);
 }
 __forceinline void* mmAlloc(unsigned long long n) {
     if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_OneTimeInit(unk_14369a810, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate_size_align_aligned(unk_14369a810, n, 0, 0);
+        MemoryManager_OneTimeInit(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    return MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, n, 0, 0);
 }
 
 // Heap text buffer; the owned block is released on scope exit.

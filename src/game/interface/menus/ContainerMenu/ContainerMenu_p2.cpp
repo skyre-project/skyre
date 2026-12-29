@@ -144,7 +144,7 @@ struct Struct_14090ff70_v41 {
 static_assert(sizeof(Struct_14090ff70_v41) == 0x58, "Struct_14090ff70_v41 layout");
 }
 extern "C" char DAT_141971a90[];
-extern "C" char str_14196f478[];
+extern "C" char DAT_14196f478[];
 extern "C" char* DAT_143230018;
 extern "C" char* DAT_143230778;
 extern "C" int DAT_1432560b8;
@@ -864,7 +864,7 @@ void ContainerMenu::Destruct() {
     TESObjectREFR* ref;  // src: GUESS (medium) (the container reference: handle lookup result, passed to StealAlarm)
     *(char**)this = ContainerMenu_vftable;
     UIBlurManager_DecrementBlurCount(g_pUIBlurManager);
-    SendHUDMessage_PopHUDMode(str_14196f478);
+    SendHUDMessage_PopHUDMode(str_InventoryMode);
     TESObjectREFR* found = 0;  // src: GUESS (medium)
     BSPointerHandleManagerInterface_GetSmartPointer(&ContainerMenu_hContainerRef, (char**)&found);
     ref = found;

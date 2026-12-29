@@ -6,6 +6,7 @@
 #include "bnet_b_fixed_string.h"
 #include "bnet_b_message_callback.h"
 #include "bnet_small_vector_ends.h"
+#include "global_names.h"
 
 namespace {
 using Message = bnet::FixedString<512>;
@@ -102,7 +103,7 @@ extern "C" void sub_14146ad30(Struct_14146ad30_job* self /* src: GUESS (high) */
     self->progress = kProgress;
     if (self->finished) {
         bnet::LocalFixedString<512> message;  // src: GUESS (high)
-        FixedString_512_Append(&message, DAT_141b1cfb0, bnet_StringLength(DAT_141b1cfb0));
+        FixedString_512_Append(&message, str_InitJobWasAbortedInOnHandshakeSent, bnet_StringLength(str_InitJobWasAbortedInOnHandshakeSent));
         sub_14146a160(self, kHandshakeFailed, &message);
         return;
     }

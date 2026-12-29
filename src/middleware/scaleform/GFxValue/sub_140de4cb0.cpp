@@ -5,6 +5,7 @@
 #include "types/GASObject.h"
 #include "types/GASFnCall.h"
 #include "types/Struct_140cf42d0.h"
+#include "global_names.h"
 
 namespace {
 // Struct_140de4cb0_v4: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -61,6 +62,6 @@ extern "C" void sub_140de4cb0(GASFnCall* self) {
             }
         }
     } else {
-        ((void (*)(char*, char*, void*, void*))GASFnCall_ThisPtrError)((char*)self, DAT_141a2d630, nullptr, nullptr);
+        ((void (*)(char*, char*, void*, void*))GASFnCall_ThisPtrError)((char*)self, str_ColorMatrixFilter, nullptr, nullptr);
     }
 }

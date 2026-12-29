@@ -12,7 +12,7 @@ struct ArrData {
 };
 }
 
-extern "C" char str_1419bb300[];
+extern "C" char DAT_1419bb300[];
 extern "C" char str_141a18f4c[];
 extern "C" char str_141a190d8[];
 extern "C" char str_141a190e0[];
@@ -49,12 +49,12 @@ extern "C" void sub_140c72500(ArrData* a1, char* a2, Opaque_140c72500_a3* a3) {
             hkDataObject_getMemberValue((void**)a2, (long long)v10, idx);
             if (hkXmlTagfileWriter_IsMemberWritten(v10)) {
                 if ((int)hkDataObject_Value_getType(v10) >= 0x20 || (int)hkDataObject_Value_getType(v10) >= 0x10) {
-                    const char* kind = (int)hkDataObject_Value_getType(v10) >= 0x20 ? str_141a18f4c : str_1419bb300;
+                    const char* kind = (int)hkDataObject_Value_getType(v10) >= 0x20 ? str_tuple : str_array;
                     hkDataObject_Value_asArray((char*)v10, (char*)&v11);
                     const char* indentStr = a1->data;
                     int count = hkDataArray_getSize((char*)&v11);
                     const char* name = sub_140c5aea0(a2, idx);
-                    hkOstream_printf(a3, str_141a190e0, indentStr, kind, name, count);
+                    hkOstream_printf(a3, str_nameSize, indentStr, kind, name, count);
                     Context_writeValue(a1, v10, a3);
                     hkOstream_printf(a3, str_141a190d8, kind);
                     hkDataArray_dtor((char*)&v11);
@@ -63,11 +63,11 @@ extern "C" void sub_140c72500(ArrData* a1, char* a2, Opaque_140c72500_a3* a3) {
                     if (hkDataObject_Value_getType(v10) == 0xA && !hkDataObject_Value_asString((char*)v10)) {
                         const char* indentStr = a1->data;
                         const char* name = sub_140c5aea0(a2, idx);
-                        hkOstream_printf(a3, str_141a19100, indentStr, name);
+                        hkOstream_printf(a3, str_nullName, indentStr, name);
                     } else {
                         const char* indentStr = a1->data;
                         const char* name = sub_140c5aea0(a2, idx);
-                        hkOstream_printf(a3, str_141a19118, indentStr, kind, name);
+                        hkOstream_printf(a3, str_name_3, indentStr, kind, name);
                         Context_writeValue(a1, v10, a3);
                         hkOstream_printf(a3, str_141a190d8, kind);
                     }

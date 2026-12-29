@@ -15,7 +15,7 @@ extern "C" void* sub_140c883a0(long long a1, hkpCdBody* a2, Opaque_140c883a0_a3*
         float f;
         long long x;
     } b;
-    b.vt = DAT_141a19ad8;
+    b.vt = hkpSymmetricAgentFlipCollector_vftable;
     b.x = a5;
     b.f = kFloat_3p40282e38;
     return hkpMultiSphereTriangleAgent_getClosestPoints(a1, a3, a2, a4, &b);

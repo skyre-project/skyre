@@ -27,13 +27,13 @@ extern "C" void* DAT_14324f400;
 extern "C" int sub_1400f1870() {
     try {
         void* key = MovementPathManagerArbiter_GetStaticName();
-        DAT_143350998 = (void*)DAT_141abe560;
+        DAT_143350998 = (void*)AutoRegisterFactory_BSTDerivedCreator_MovementPathManagerArbiter_MovementArbiter_BSTCreateFactoryManager_BSFix;
         if (MovementControllerAI_LoadSet_guard > *(int*)(*((char**)__readgsqword(0x58) + g_tls_index) + 0x2a08)) goto init;
     back:
         void* ref = &DAT_143350998;
         char flag;
         BSTHashMap_Insert_d54e0(MovementControllerAI_LoadSet_static_data_3, key, &ref, &flag);
-        DAT_143350998 = (void*)DAT_141abe5a0;
+        DAT_143350998 = (void*)AutoRegisterMovementArbiterCreator_MovementPathManagerArbiter_vftable;
         sub_141220970(0x1, key);
         goto done;
     init:

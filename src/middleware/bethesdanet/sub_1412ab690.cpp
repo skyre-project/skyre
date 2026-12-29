@@ -1,3 +1,4 @@
+#include "global_names.h"
 // name: BSPlatform::BSAsyncRequest::BSAsyncRequest_1412ab690  // src: GUESS (confidence: high) (sets up the base, sets the vtable and takes the function over)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1412ab690: BSAsyncRequest<std::function<...>> ctor taking ownership of a3's functor slot (+0x38).
@@ -37,7 +38,7 @@ extern "C" void** sub_1412ab690(void** object /* src: GUESS (low) */, void* a2, 
     Struct_1412ab690_self* self = (Struct_1412ab690_self*)object;
     try {
         BSAsyncRequestBase_ctor(object, a2);
-        self->unk00 = DAT_141ad81b8;
+        self->unk00 = BSPlatform_BSAsyncRequest_std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_int_vftable;
         Struct_1412ab690_d* d = (Struct_1412ab690_d*)&self->unk48;
         d->unk38 = 0;
         char* unk38 = a3->unk38;

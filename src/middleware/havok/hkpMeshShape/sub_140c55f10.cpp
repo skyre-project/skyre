@@ -10,8 +10,8 @@ extern "C" char DAT_141829440[];
 extern "C" hkpMeshShape* sub_140c55f10(hkpMeshShape* a1, float a2, int a3) {
     hkpMeshShape* p = a1;
     hkpShapeCollection_ctor((char*)a1, (char*)0x18, (char*)5);
-    *(void**)p = DAT_141a16dc8;
-    *(void**)&static_cast<hkpShapeContainer&>(*p) = DAT_141a16e40;
+    *(void**)p = hkpMeshShape_vftable;
+    *(void**)&static_cast<hkpShapeContainer&>(*p) = hkpMeshShape_vftable_20;
     p->subparts.data = 0;
     p->subparts.size = 0;
     p->subparts.capacityAndFlags = 0x80000000;

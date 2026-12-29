@@ -30,7 +30,7 @@ extern "C" bool BSPlatform_ContentId_IsEmpty(void* self);  // 14125b030
 extern "C" __declspec(noreturn) void std_Xbad_function_call();
 extern "C" char vtbl_1417e1408[];
 extern "C" char vtbl_1417e16e8[];
-extern "C" char str_141b58020[];
+extern "C" char DAT_141b58020[];
 extern "C" char* DAT_1431e0138;  // the shop
 extern "C" CRITICAL_SECTION DAT_143211b70;  // for the list of those who wait
 extern "C" char* DAT_143211b98;  // that list: a BSTArray of functions; the next two are parts of it
@@ -59,7 +59,7 @@ struct BSStr {  // BSString
         data = nullptr;
         size = capacity = 0;
     }
-    __forceinline void Set(const BSStr& other) { BSString_Set_0d710(this, other.data ? other.data : str_141b58020, 0); }
+    __forceinline void Set(const BSStr& other) { BSString_Set_0d710(this, other.data ? other.data : str_Empty_19, 0); }
 };
 
 struct Download {  // the shop's name for it

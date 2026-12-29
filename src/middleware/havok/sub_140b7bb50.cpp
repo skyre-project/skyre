@@ -9,7 +9,7 @@ extern "C" char DAT_141820b98[];
 extern "C" char DAT_1420bce08[];
 
 extern "C" void* sub_140b7bb50(hkpSimulationIsland* self) {
-    *(void**)self = DAT_1419f5e38;
+    *(void**)self = hkpSimulationIsland_vftable;
     int unk14 = self->narrowphaseAgentTrack.unk14;
     self->narrowphaseAgentTrack.unk10 = 0;
     if (unk14 >= 0)

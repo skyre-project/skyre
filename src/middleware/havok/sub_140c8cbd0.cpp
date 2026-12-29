@@ -61,7 +61,7 @@ extern "C" void* sub_140c8cbd0(void* bodyA, void* bodyB, Struct_140c8cbd0_a3* in
             Struct_140c8cbd0_v16* result = (Struct_140c8cbd0_v16*)((hkMemoryAllocator*)mm)->blockAlloc(0xA0);
             result->unk08 = 0xA0;
             hkpConvexListAgent_ctor(result, (long long*)bodyB, (long long*)bodyA, (long long*)input, mgr);
-            result->unk00 = DAT_141a1ae20;
+            result->unk00 = hkpSymmetricAgent_hkpConvexListAgent_vftable;
             return result;
         }
         int typeMinusOne = streamType - 1;
@@ -79,7 +79,7 @@ extern "C" void* sub_140c8cbd0(void* bodyA, void* bodyB, Struct_140c8cbd0_a3* in
         hkpPredGskfAgent* predGskfAgent = (hkpPredGskfAgent*)((hkMemoryAllocator*)mm)->blockAlloc(0x90);
         predGskfAgent->memSizeAndFlags = 0x90;
         hkpGskfAgent_ctor(predGskfAgent, bodyA, bodyB, mgr);
-        *(void**)predGskfAgent = DAT_141a19958;
+        *(void**)predGskfAgent = hkpPredGskfAgent_vftable;
         return predGskfAgent;
     } else {
         Struct_140c8cbd0_tls* tls = (Struct_140c8cbd0_tls*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
