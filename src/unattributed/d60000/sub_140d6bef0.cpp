@@ -19,10 +19,10 @@ struct Opaque_140d6bef0_a2;
 struct Opaque_140d6bef0_target;
 extern "C" char GASPrototypeBase_DoesImplement(char* a1, void* a2, void* a3);  // 140d12430
 
-extern "C" char sub_140d6bef0(Struct_140d6bef0_self* self, Opaque_140d6bef0_a2* a2 /* src: GUESS (low) */, Opaque_140d6bef0_target* target /* src: GUESS (medium) */) {
+extern "C" char sub_140d6bef0(Struct_140d6bef0_self* self, Opaque_140d6bef0_a2* context /* src: GUESS (low) */, Opaque_140d6bef0_target* target /* src: GUESS (medium) */) {
     // Identity hit: the object is the target itself.
     if ((char*)self == (char*)target)
         return 1;
     // Otherwise delegate to the sub-list embedded at offset 0x98.
-    return GASPrototypeBase_DoesImplement((char*)&self->unk98, a2, target);
+    return GASPrototypeBase_DoesImplement((char*)&self->unk98, context, target);
 }

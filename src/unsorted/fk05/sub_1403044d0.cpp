@@ -66,34 +66,34 @@ struct NiMatrix3 {
 };
 }  // namespace
 
-extern "C" void sub_1403044d0(NiAVObject* a1, TESObjectREFR* a2, NiAVObject* a3) {
-    if (!a1 || !a3) {
+extern "C" void sub_1403044d0(NiAVObject* worldNode /* src: GUESS (medium) */, TESObjectREFR* reference /* src: GUESS (medium) */, NiAVObject* localNode /* src: GUESS (medium) */) {
+    if (!worldNode || !localNode) {
         return;
     }
 
-    (*(void (**)(float*, char*, bool))(*(uint64_t*)a1 + 0x1A8))((float*)a1, (char*)a3, true);
+    (*(void (**)(float*, char*, bool))(*(uint64_t*)worldNode + 0x1A8))((float*)worldNode, (char*)localNode, true);
 
     NiMatrix3 refMat;
-    a2->GetOrientation((Struct_1402da3d0*)&refMat);
+    reference->GetOrientation((Struct_1402da3d0*)&refMat);
 
-    const NiMatrix3* worldMat = (const NiMatrix3*)&a1->world;
+    const NiMatrix3* worldMat = (const NiMatrix3*)&worldNode->world;
     NiMatrix3 invMat = worldMat->Inverse();
 
     refMat = invMat * refMat;
-    *(NiMatrix3*)&a3->local.rotate = refMat;  // src: GUESS (confidence: low) (read off the code: member NiMatrix3 (the existing file-local view, written through the header membe)
+    *(NiMatrix3*)&localNode->local.rotate = refMat;  // src: GUESS (confidence: low) (read off the code: member NiMatrix3 (the existing file-local view, written through the header membe)
 
-    float invScale = 1.0f / a1->world.scale;
-    float refScale = a2->GetScale();
-    a3->local.scale = fabsf(refScale * invScale);
+    float invScale = 1.0f / worldNode->world.scale;
+    float refScale = reference->GetScale();
+    localNode->local.scale = fabsf(refScale * invScale);
 
-    const float* refPos = (const float*)a2 + 0x15;
-    float dx = (refPos[0] - a1->world.translate.x) * invScale;
-    float dy = (refPos[1] - a1->world.translate.y) * invScale;
-    float dz = (refPos[2] - a1->world.translate.z) * invScale;
+    const float* refPos = (const float*)reference + 0x15;
+    float dx = (refPos[0] - worldNode->world.translate.x) * invScale;
+    float dy = (refPos[1] - worldNode->world.translate.y) * invScale;
+    float dz = (refPos[2] - worldNode->world.translate.z) * invScale;
 
-    a3->local.translate.x = invMat.m[0][0] * dx + invMat.m[0][1] * dy + invMat.m[0][2] * dz;
-    a3->local.translate.y = invMat.m[1][0] * dx + invMat.m[1][1] * dy + invMat.m[1][2] * dz;
-    a3->local.translate.z = invMat.m[2][0] * dx + invMat.m[2][1] * dy + invMat.m[2][2] * dz;
+    localNode->local.translate.x = invMat.m[0][0] * dx + invMat.m[0][1] * dy + invMat.m[0][2] * dz;
+    localNode->local.translate.y = invMat.m[1][0] * dx + invMat.m[1][1] * dy + invMat.m[1][2] * dz;
+    localNode->local.translate.z = invMat.m[2][0] * dx + invMat.m[2][1] * dy + invMat.m[2][2] * dz;
 
-    bhkWorld::SetMotion(a3, 4, 1, 0, 1);
+    bhkWorld::SetMotion(localNode, 4, 1, 0, 1);
 }

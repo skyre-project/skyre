@@ -27,6 +27,7 @@ struct Struct_140f1d490_self {
 static_assert(sizeof(Struct_140f1d490_self) == 0x2A0, "Struct_140f1d490_self layout");
 }
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int sub_140f1d490(Struct_140f1d490_self* self /* src: GUESS (medium) */, Opaque_140f1d490_ctx* ctx /* src: GUESS (low) */, int scale /* src: GUESS (medium) */, int* values /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */) {
     int evenSum = 0;  // src: GUESS (low)
     Struct_140f1d490_obj* obj = (Struct_140f1d490_obj*)self->unk298;  // src: GUESS (low)
@@ -36,19 +37,19 @@ extern "C" int sub_140f1d490(Struct_140f1d490_self* self /* src: GUESS (medium) 
         // Vector loop: two accumulators, 8 ints per iteration
         __m128i acc0 = _mm_setzero_si128();  // src: GUESS (low)
         __m128i acc1 = _mm_setzero_si128();  // src: GUESS (low)
-        __m128i v15;
+        __m128i lastVector;
         do {
-            __m128i v13 = _mm_loadu_si128((const __m128i*)(values + idx));
-            unsigned int v14 = idx + 4;
+            __m128i loadedVector = _mm_loadu_si128((const __m128i*)(values + idx));
+            unsigned int highIndex = idx + 4;
             idx += 8;
-            acc0 = _mm_add_epi32(v13, acc0);
-            v15 = _mm_add_epi32(_mm_loadu_si128((const __m128i*)(values + v14)), acc1);
-            acc1 = v15;
+            acc0 = _mm_add_epi32(loadedVector, acc0);
+            lastVector = _mm_add_epi32(_mm_loadu_si128((const __m128i*)(values + highIndex)), acc1);
+            acc1 = lastVector;
         } while (idx < (count & 0xFFFFFFF8u));
         // Horizontal reduction of the vector accumulators
-        __m128i v16 = _mm_add_epi32(v15, acc0);
-        __m128i v17 = _mm_add_epi32(v16, _mm_srli_si128(v16, 8));
-        vecSum = _mm_cvtsi128_si32(_mm_add_epi32(v17, _mm_srli_si128(v17, 4)));
+        __m128i combinedSum = _mm_add_epi32(lastVector, acc0);
+        __m128i reducedVector = _mm_add_epi32(combinedSum, _mm_srli_si128(combinedSum, 8));
+        vecSum = _mm_cvtsi128_si32(_mm_add_epi32(reducedVector, _mm_srli_si128(reducedVector, 4)));
     }
     int oddSum = 0;  // src: GUESS (low)
     if (idx < count) {

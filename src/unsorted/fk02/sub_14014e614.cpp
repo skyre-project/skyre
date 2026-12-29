@@ -5,6 +5,6 @@
 
 extern "C" void* EnchantmentItem_dtor(EnchantmentItem* a1, char a2);  // 14014e6d0
 
-extern "C" void* sub_14014e614(TESFullName* a1, char a2) {
-    return EnchantmentItem_dtor(SKD_DERIVED(EnchantmentItem, a1), a2);
+extern "C" void* sub_14014e614(TESFullName* nameBase /* src: GUESS (medium) */, char freeMemory /* src: GUESS (medium) */) {
+    return EnchantmentItem_dtor(SKD_DERIVED(EnchantmentItem, nameBase), freeMemory);
 }

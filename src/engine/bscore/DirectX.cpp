@@ -2499,55 +2499,56 @@ bool DirectX::_ExpandScanline(void* pDestination__p, size_t outSize, int outForm
 }
 
 // sub_14102c9d0  name: DirectX::_LoadScanline  // src: FO4_PDB (?_LoadScanline@DirectX@@YA_NPEAT__m128@@_KPEBX1W4DXGI_FORMAT@@@Z, matched within its source file (tools: small pool), confidence: medium: score 25.9, gap 8.3)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14102c9d0: unpacks a scanline of DXGI format pixels into __m128 (float4) vectors
 // static
-bool DirectX::_LoadScanline(void* a1__p, size_t a2, const void* a3, size_t a4, int a5) {
+bool DirectX::_LoadScanline(void* a1__p, size_t destCount /* src: GUESS (medium) */, const void* source /* src: GUESS (medium) */, size_t sourceBytes /* src: GUESS (medium) */, int format /* src: GUESS (medium) */) {
     SKD_FN(14102c9d0);
-    __m128* a1 = (__m128*)a1__p;
-    if (!a1)
+    __m128* dest = (__m128*)a1__p;
+    if (!dest)
         return false;
 
-    size_t maxBytes = a2 << 4;
-    __m128* out = a1;
-    __m128* outEnd = (__m128*)((char*)a1 + maxBytes);
-    const uint8_t* src = (const uint8_t*)a3;
+    size_t maxBytes = destCount << 4;
+    __m128* out = dest;
+    __m128* outEnd = (__m128*)((char*)dest + maxBytes);
+    const uint8_t* src = (const uint8_t*)source;
 
-    switch (a5) {
+    switch (format) {
     case 2: {
-        size_t copyBytes = (a4 > maxBytes) ? maxBytes : a4;
-        ((int (*)(void* a1, size_t a2, const void* a3, size_t a4))crt_memcpy_s_31520)(a1, maxBytes, a3, copyBytes);
+        size_t copyBytes = (sourceBytes > maxBytes) ? maxBytes : sourceBytes;
+        ((int (*)(void* dest, size_t destCount, const void* source, size_t sourceBytes))crt_memcpy_s_31520)(dest, maxBytes, source, copyBytes);
         return true;
     }
     case 3: {
-        if (a4 < 0x10)
+        if (sourceBytes < 0x10)
             return false;
-        for (size_t i = 0; i < a4; i += 0x10) {
+        for (size_t i = 0; i < sourceBytes; i += 0x10) {
             if (out >= outEnd)
                 break;
-            __m128 v0 = _mm_castsi128_ps(_mm_loadu_si128((const __m128i*)(src + i)));
-            __m128 v2 = _mm_and_ps(v0, kMask_AllS_copy2);
-            __m128 v1 = _mm_xor_ps(v2, v0);
-            v2 = _mm_and_ps(_mm_castsi128_ps(_mm_srai_epi32(_mm_castps_si128(v2), 31)), kVec4_2p147484e9_copy2);
-            *out++ = _mm_add_ps(v2, _mm_cvtepi32_ps(_mm_castps_si128(v1)));
+            __m128 bits = _mm_castsi128_ps(_mm_loadu_si128((const __m128i*)(src + i)));
+            __m128 signMask = _mm_and_ps(bits, kMask_AllS_copy2);
+            __m128 magnitude = _mm_xor_ps(signMask, bits);
+            signMask = _mm_and_ps(_mm_castsi128_ps(_mm_srai_epi32(_mm_castps_si128(signMask), 31)), kVec4_2p147484e9_copy2);
+            *out++ = _mm_add_ps(signMask, _mm_cvtepi32_ps(_mm_castps_si128(magnitude)));
         }
         return true;
     }
     case 4: {
-        if (a4 < 0x10)
+        if (sourceBytes < 0x10)
             return false;
-        for (size_t i = 0; i < a4; i += 0x10) {
+        for (size_t i = 0; i < sourceBytes; i += 0x10) {
             if (out >= outEnd)
                 break;
-            __m128i v0 = _mm_loadu_si128((const __m128i*)(src + i));
-            *out++ = _mm_cvtepi32_ps(v0);
+            __m128i bits = _mm_loadu_si128((const __m128i*)(src + i));
+            *out++ = _mm_cvtepi32_ps(bits);
         }
         return true;
     }
     case 6: {
-        if (a4 < 0xC)
+        if (sourceBytes < 0xC)
             return false;
         const float* p = (const float*)src;
-        for (size_t i = 0; i < a4; i += 0xC) {
+        for (size_t i = 0; i < sourceBytes; i += 0xC) {
             const float* cur = p;
             p += 3;
             if (out >= outEnd)
@@ -2561,68 +2562,68 @@ bool DirectX::_LoadScanline(void* a1__p, size_t a2, const void* a3, size_t a4, i
         return true;
     }
     case 7: {
-        if (a4 < 0xC)
+        if (sourceBytes < 0xC)
             return false;
         const float* p = (const float*)src;
-        for (size_t i = 0; i < a4; i += 0xC) {
+        for (size_t i = 0; i < sourceBytes; i += 0xC) {
             __m128 lo = _mm_castpd_ps(_mm_load_sd((const double*)p));
             __m128 hi = _mm_load_ss(p + 2);
             p += 3;
-            __m128 v2 = _mm_movelh_ps(lo, hi);
-            __m128 v3 = _mm_and_ps(v2, kMask_AllS_copy2);
-            __m128 v0 = _mm_xor_ps(v3, v2);
-            v3 = _mm_castsi128_ps(_mm_srai_epi32(_mm_castps_si128(v3), 31));
+            __m128 signMask = _mm_movelh_ps(lo, hi);
+            __m128 lane = _mm_and_ps(signMask, kMask_AllS_copy2);
+            __m128 bits = _mm_xor_ps(lane, signMask);
+            lane = _mm_castsi128_ps(_mm_srai_epi32(_mm_castps_si128(lane), 31));
             if (out >= outEnd)
                 break;
-            v3 = _mm_and_ps(v3, kVec4_2p147484e9_copy2);
+            lane = _mm_and_ps(lane, kVec4_2p147484e9_copy2);
             __m128 mask = kMask_FFF0_copy3;
-            v3 = _mm_add_ps(v3, _mm_cvtepi32_ps(_mm_castps_si128(v0)));
-            *out++ = _mm_or_ps(_mm_and_ps(v3, mask), _mm_andnot_ps(mask, kVec4_0_0_0_1_copy4));
+            lane = _mm_add_ps(lane, _mm_cvtepi32_ps(_mm_castps_si128(bits)));
+            *out++ = _mm_or_ps(_mm_and_ps(lane, mask), _mm_andnot_ps(mask, kVec4_0_0_0_1_copy4));
         }
         return true;
     }
     case 8: {
-        if (a4 < 0xC)
+        if (sourceBytes < 0xC)
             return false;
         const float* p = (const float*)src;
-        for (size_t i = 0; i < a4; i += 0xC) {
+        for (size_t i = 0; i < sourceBytes; i += 0xC) {
             __m128 lo = _mm_castpd_ps(_mm_load_sd((const double*)p));
             __m128 hi = _mm_load_ss(p + 2);
             p += 3;
-            __m128 v2 = _mm_movelh_ps(lo, hi);
+            __m128 signMask = _mm_movelh_ps(lo, hi);
             if (out >= outEnd)
                 break;
             __m128 mask = kMask_FFF0_copy3;
-            __m128 v1 = _mm_cvtepi32_ps(_mm_castps_si128(v2));
-            *out++ = _mm_or_ps(_mm_and_ps(v1, mask), _mm_andnot_ps(mask, kVec4_0_0_0_1_copy4));
+            __m128 magnitude = _mm_cvtepi32_ps(_mm_castps_si128(signMask));
+            *out++ = _mm_or_ps(_mm_and_ps(magnitude, mask), _mm_andnot_ps(mask, kVec4_0_0_0_1_copy4));
         }
         return true;
     }
     case 0xA: {
-        if (a4 < 8)
+        if (sourceBytes < 8)
             return false;
         const uint16_t* p = (const uint16_t*)src;
-        for (size_t i = 0; i < a4; i += 8, p += 4) {
+        for (size_t i = 0; i < sourceBytes; i += 8, p += 4) {
             if (out >= outEnd)
                 break;
-            __m128 x0 = _mm_set_ss(HalfToFloat(p[0]));
-            __m128 x1 = _mm_set_ss(HalfToFloat(p[1]));
-            __m128 x2 = _mm_set_ss(HalfToFloat(p[2]));
-            __m128 x3 = _mm_set_ss(HalfToFloat(p[3]));
-            __m128 r = _mm_shuffle_ps(x0, x0, 0xE1);
-            r = _mm_move_ss(r, x1);
+            __m128 firstHalf = _mm_set_ss(HalfToFloat(p[0]));
+            __m128 secondHalf = _mm_set_ss(HalfToFloat(p[1]));
+            __m128 thirdHalf = _mm_set_ss(HalfToFloat(p[2]));
+            __m128 fourthHalf = _mm_set_ss(HalfToFloat(p[3]));
+            __m128 r = _mm_shuffle_ps(firstHalf, firstHalf, 0xE1);
+            r = _mm_move_ss(r, secondHalf);
             r = _mm_shuffle_ps(r, r, 0xC6);
-            r = _mm_move_ss(r, x2);
+            r = _mm_move_ss(r, thirdHalf);
             r = _mm_shuffle_ps(r, r, 0x27);
-            r = _mm_move_ss(r, x3);
+            r = _mm_move_ss(r, fourthHalf);
             *out++ = _mm_shuffle_ps(r, r, 0x39);
         }
         return true;
     }
     case 0xB: {
-        if (a4 < 8)
+        if (sourceBytes < 8)
             return false;
-        for (size_t i = 0; i < a4; i += 8) {
+        for (size_t i = 0; i < sourceBytes; i += 8) {
             if (out >= outEnd)
                 break;
             __m128d d = _mm_load_sd((const double*)(src + i));
@@ -2634,9 +2635,9 @@ bool DirectX::_LoadScanline(void* a1__p, size_t a2, const void* a3, size_t a4, i
         return true;
     }
     case 0xC: {
-        if (a4 < 8)
+        if (sourceBytes < 8)
             return false;
-        for (size_t i = 0; i < a4; i += 8) {
+        for (size_t i = 0; i < sourceBytes; i += 8) {
             if (out >= outEnd)
                 break;
             __m128d d = _mm_load_sd((const double*)(src + i));
@@ -2648,9 +2649,9 @@ bool DirectX::_LoadScanline(void* a1__p, size_t a2, const void* a3, size_t a4, i
         return true;
     }
     case 0xD: {
-        if (a4 < 8)
+        if (sourceBytes < 8)
             return false;
-        for (size_t i = 0; i < a4; i += 8) {
+        for (size_t i = 0; i < sourceBytes; i += 8) {
             if (out >= outEnd)
                 break;
             __m128d d = _mm_load_sd((const double*)(src + i));
@@ -2662,9 +2663,9 @@ bool DirectX::_LoadScanline(void* a1__p, size_t a2, const void* a3, size_t a4, i
         return true;
     }
     case 0xE: {
-        if (a4 < 8)
+        if (sourceBytes < 8)
             return false;
-        for (size_t i = 0; i < a4; i += 8) {
+        for (size_t i = 0; i < sourceBytes; i += 8) {
             if (out >= outEnd)
                 break;
             __m128d d = _mm_load_sd((const double*)(src + i));
@@ -2676,10 +2677,10 @@ bool DirectX::_LoadScanline(void* a1__p, size_t a2, const void* a3, size_t a4, i
         return true;
     }
     case 0x10: {
-        if (a4 < 8)
+        if (sourceBytes < 8)
             return false;
         const double* p = (const double*)src;
-        for (size_t i = 0; i < a4; i += 8) {
+        for (size_t i = 0; i < sourceBytes; i += 8) {
             const double* cur = p++;
             if (out >= outEnd)
                 break;
@@ -2690,42 +2691,42 @@ bool DirectX::_LoadScanline(void* a1__p, size_t a2, const void* a3, size_t a4, i
         return true;
     }
     case 0x11: {
-        if (a4 < 8)
+        if (sourceBytes < 8)
             return false;
         const double* p = (const double*)src;
-        for (size_t i = 0; i < a4; i += 8) {
-            __m128 v2 = _mm_castpd_ps(_mm_load_sd(p++));
-            __m128 v3 = _mm_and_ps(v2, kMask_AllS_copy2);
-            __m128 v0 = _mm_xor_ps(v3, v2);
-            v3 = _mm_castsi128_ps(_mm_srai_epi32(_mm_castps_si128(v3), 31));
+        for (size_t i = 0; i < sourceBytes; i += 8) {
+            __m128 signMask = _mm_castpd_ps(_mm_load_sd(p++));
+            __m128 lane = _mm_and_ps(signMask, kMask_AllS_copy2);
+            __m128 bits = _mm_xor_ps(lane, signMask);
+            lane = _mm_castsi128_ps(_mm_srai_epi32(_mm_castps_si128(lane), 31));
             if (out >= outEnd)
                 break;
-            v3 = _mm_and_ps(v3, kVec4_2p147484e9_copy2);
+            lane = _mm_and_ps(lane, kVec4_2p147484e9_copy2);
             __m128 mask = kMask_FF00_copy2;
-            v3 = _mm_add_ps(v3, _mm_cvtepi32_ps(_mm_castps_si128(v0)));
-            *out++ = _mm_or_ps(_mm_and_ps(v3, mask), _mm_andnot_ps(mask, kVec4_0_0_0_1_copy4));
+            lane = _mm_add_ps(lane, _mm_cvtepi32_ps(_mm_castps_si128(bits)));
+            *out++ = _mm_or_ps(_mm_and_ps(lane, mask), _mm_andnot_ps(mask, kVec4_0_0_0_1_copy4));
         }
         return true;
     }
     case 0x12: {
-        if (a4 < 8)
+        if (sourceBytes < 8)
             return false;
         const double* p = (const double*)src;
-        for (size_t i = 0; i < a4; i += 8) {
-            __m128 v2 = _mm_castpd_ps(_mm_load_sd(p++));
+        for (size_t i = 0; i < sourceBytes; i += 8) {
+            __m128 signMask = _mm_castpd_ps(_mm_load_sd(p++));
             if (out >= outEnd)
                 break;
             __m128 mask = kMask_FF00_copy2;
-            __m128 v1 = _mm_cvtepi32_ps(_mm_castps_si128(v2));
-            *out++ = _mm_or_ps(_mm_and_ps(v1, mask), _mm_andnot_ps(mask, kVec4_0_0_0_1_copy4));
+            __m128 magnitude = _mm_cvtepi32_ps(_mm_castps_si128(signMask));
+            *out++ = _mm_or_ps(_mm_and_ps(magnitude, mask), _mm_andnot_ps(mask, kVec4_0_0_0_1_copy4));
         }
         return true;
     }
     case 0x14: {
-        if (a4 < 8)
+        if (sourceBytes < 8)
             return false;
         __m128 one = _mm_load_ss(&kFloat_1_copy10);
-        for (size_t i = 0; i < a4; i += 8) {
+        for (size_t i = 0; i < sourceBytes; i += 8) {
             if (out >= outEnd)
                 break;
             uint8_t b = src[i + 4];
@@ -2737,9 +2738,9 @@ bool DirectX::_LoadScanline(void* a1__p, size_t a2, const void* a3, size_t a4, i
     }
     case 0x18:
     case 0x59: {
-        if (a4 < 4)
+        if (sourceBytes < 4)
             return false;
-        for (size_t i = 0; i < a4; i += 4) {
+        for (size_t i = 0; i < sourceBytes; i += 4) {
             if (out >= outEnd)
                 break;
             __m128 v = _mm_load_ss((const float*)(src + i));
@@ -2749,9 +2750,9 @@ bool DirectX::_LoadScanline(void* a1__p, size_t a2, const void* a3, size_t a4, i
         return true;
     }
     case 0x19: {
-        if (a4 < 4)
+        if (sourceBytes < 4)
             return false;
-        for (size_t i = 0; i < a4; i += 4) {
+        for (size_t i = 0; i < sourceBytes; i += 4) {
             if (out >= outEnd)
                 break;
             __m128 v = _mm_load_ss((const float*)(src + i));
@@ -2761,10 +2762,10 @@ bool DirectX::_LoadScanline(void* a1__p, size_t a2, const void* a3, size_t a4, i
         return true;
     }
     case 0x1A: {
-        if (a4 < 4)
+        if (sourceBytes < 4)
             return false;
         unsigned int* p = (unsigned int*)src;
-        for (size_t i = 0; i < a4; i += 4) {
+        for (size_t i = 0; i < sourceBytes; i += 4) {
             unsigned int* cur = p++;
             if (out >= outEnd)
                 break;
@@ -2776,9 +2777,9 @@ bool DirectX::_LoadScanline(void* a1__p, size_t a2, const void* a3, size_t a4, i
     }
     case 0x1C:
     case 0x1D: {
-        if (a4 < 4)
+        if (sourceBytes < 4)
             return false;
-        for (size_t i = 0; i < a4; i += 4) {
+        for (size_t i = 0; i < sourceBytes; i += 4) {
             if (out >= outEnd)
                 break;
             __m128 v = _mm_load_ss((const float*)(src + i));
@@ -2788,9 +2789,9 @@ bool DirectX::_LoadScanline(void* a1__p, size_t a2, const void* a3, size_t a4, i
         return true;
     }
     case 0x1E: {
-        if (a4 < 4)
+        if (sourceBytes < 4)
             return false;
-        for (size_t i = 0; i < a4; i += 4) {
+        for (size_t i = 0; i < sourceBytes; i += 4) {
             if (out >= outEnd)
                 break;
             __m128 v = _mm_load_ss((const float*)(src + i));
@@ -2800,9 +2801,9 @@ bool DirectX::_LoadScanline(void* a1__p, size_t a2, const void* a3, size_t a4, i
         return true;
     }
     case 0x1F: {
-        if (a4 < 4)
+        if (sourceBytes < 4)
             return false;
-        for (size_t i = 0; i < a4; i += 4) {
+        for (size_t i = 0; i < sourceBytes; i += 4) {
             if (out >= outEnd)
                 break;
             __m128 v = _mm_load_ss((const float*)(src + i));
@@ -2813,9 +2814,9 @@ bool DirectX::_LoadScanline(void* a1__p, size_t a2, const void* a3, size_t a4, i
         return true;
     }
     case 0x20: {
-        if (a4 < 4)
+        if (sourceBytes < 4)
             return false;
-        for (size_t i = 0; i < a4; i += 4) {
+        for (size_t i = 0; i < sourceBytes; i += 4) {
             if (out >= outEnd)
                 break;
             __m128 v = _mm_load_ss((const float*)(src + i));
@@ -2825,11 +2826,11 @@ bool DirectX::_LoadScanline(void* a1__p, size_t a2, const void* a3, size_t a4, i
         return true;
     }
     case 0x22: {
-        if (a4 < 4)
+        if (sourceBytes < 4)
             return false;
         const uint16_t* p = (const uint16_t*)src;
         alignas(16) float tmp[4] = {0.0f, 0.0f, 0.0f, 0.0f};
-        for (size_t i = 0; i < a4; i += 4) {
+        for (size_t i = 0; i < sourceBytes; i += 4) {
             tmp[0] = HalfToFloat(p[0]);
             tmp[1] = HalfToFloat(p[1]);
             p += 2;
@@ -2842,10 +2843,10 @@ bool DirectX::_LoadScanline(void* a1__p, size_t a2, const void* a3, size_t a4, i
         return true;
     }
     case 0x23: {
-        if (a4 < 4)
+        if (sourceBytes < 4)
             return false;
         const float* p = (const float*)src;
-        for (size_t i = 0; i < a4; i += 4) {
+        for (size_t i = 0; i < sourceBytes; i += 4) {
             __m128 v = _mm_load_ss(p++);
             v = _mm_xor_ps(_mm_and_ps(_mm_shuffle_ps(v, v, 0), kInt4_ffff_ffff0000_0_0), kMask_0S00);
             if (out >= outEnd)
@@ -2857,10 +2858,10 @@ bool DirectX::_LoadScanline(void* a1__p, size_t a2, const void* a3, size_t a4, i
         return true;
     }
     case 0x24: {
-        if (a4 < 4)
+        if (sourceBytes < 4)
             return false;
         const float* p = (const float*)src;
-        for (size_t i = 0; i < a4; i += 4) {
+        for (size_t i = 0; i < sourceBytes; i += 4) {
             __m128 v = _mm_load_ss(p++);
             v = _mm_xor_ps(_mm_and_ps(_mm_shuffle_ps(v, v, 0), kInt4_ffff_ffff0000_0_0), kMask_0S00);
             if (out >= outEnd)
@@ -2872,10 +2873,10 @@ bool DirectX::_LoadScanline(void* a1__p, size_t a2, const void* a3, size_t a4, i
         return true;
     }
     case 0x25: {
-        if (a4 < 4)
+        if (sourceBytes < 4)
             return false;
         const float* p = (const float*)src;
-        for (size_t i = 0; i < a4; i += 4) {
+        for (size_t i = 0; i < sourceBytes; i += 4) {
             __m128 v = _mm_load_ss(p++);
             v = _mm_xor_ps(_mm_and_ps(_mm_shuffle_ps(v, v, 0), kInt4_ffff_ffff0000_0_0), kInt4_8000_0_0_0);
             if (out >= outEnd)
@@ -2887,10 +2888,10 @@ bool DirectX::_LoadScanline(void* a1__p, size_t a2, const void* a3, size_t a4, i
         return true;
     }
     case 0x26: {
-        if (a4 < 4)
+        if (sourceBytes < 4)
             return false;
         const float* p = (const float*)src;
-        for (size_t i = 0; i < a4; i += 4) {
+        for (size_t i = 0; i < sourceBytes; i += 4) {
             __m128 v = _mm_load_ss(p++);
             v = _mm_xor_ps(_mm_and_ps(_mm_shuffle_ps(v, v, 0), kInt4_ffff_ffff0000_0_0), kInt4_8000_0_0_0);
             if (out >= outEnd)
@@ -2903,10 +2904,10 @@ bool DirectX::_LoadScanline(void* a1__p, size_t a2, const void* a3, size_t a4, i
     }
     case 0x28:
     case 0x29: {
-        if (a4 < 4)
+        if (sourceBytes < 4)
             return false;
         const float* p = (const float*)src;
-        for (size_t i = 0; i < a4; i += 4) {
+        for (size_t i = 0; i < sourceBytes; i += 4) {
             __m128 v = _mm_load_ss(p++);
             if (out >= outEnd)
                 break;
@@ -2916,46 +2917,46 @@ bool DirectX::_LoadScanline(void* a1__p, size_t a2, const void* a3, size_t a4, i
         return true;
     }
     case 0x2A: {
-        if (a4 < 4)
+        if (sourceBytes < 4)
             return false;
         __m128 scale = _mm_castsi128_ps(_mm_load_si128(&kVec4_1));
         const float* p = (const float*)src;
-        for (size_t i = 0; i < a4; i += 4) {
-            __m128 v3 = _mm_load_ss(p++);
-            __m128 v2 = _mm_and_ps(v3, kMask_AllS_copy2);
-            v3 = _mm_xor_ps(v3, v2);
-            v2 = _mm_castsi128_ps(_mm_srai_epi32(_mm_castps_si128(v2), 31));
+        for (size_t i = 0; i < sourceBytes; i += 4) {
+            __m128 lane = _mm_load_ss(p++);
+            __m128 signMask = _mm_and_ps(lane, kMask_AllS_copy2);
+            lane = _mm_xor_ps(lane, signMask);
+            signMask = _mm_castsi128_ps(_mm_srai_epi32(_mm_castps_si128(signMask), 31));
             if (out >= outEnd)
                 break;
-            v2 = _mm_and_ps(v2, kVec4_2p147484e9_copy2);
+            signMask = _mm_and_ps(signMask, kVec4_2p147484e9_copy2);
             __m128 mask = kMask_F000_copy3;
-            v2 = _mm_mul_ps(_mm_add_ps(v2, _mm_cvtepi32_ps(_mm_castps_si128(v3))), scale);
-            *out++ = _mm_or_ps(_mm_and_ps(v2, mask), _mm_andnot_ps(mask, kVec4_0_0_0_1_copy4));
+            signMask = _mm_mul_ps(_mm_add_ps(signMask, _mm_cvtepi32_ps(_mm_castps_si128(lane))), scale);
+            *out++ = _mm_or_ps(_mm_and_ps(signMask, mask), _mm_andnot_ps(mask, kVec4_0_0_0_1_copy4));
         }
         return true;
     }
     case 0x2B: {
-        if (a4 < 4)
+        if (sourceBytes < 4)
             return false;
         __m128 scale = _mm_castsi128_ps(_mm_load_si128(&kVec4_1));
         const float* p = (const float*)src;
-        for (size_t i = 0; i < a4; i += 4) {
-            __m128 v1 = _mm_load_ss(p++);
+        for (size_t i = 0; i < sourceBytes; i += 4) {
+            __m128 magnitude = _mm_load_ss(p++);
             if (out >= outEnd)
                 break;
             __m128 mask = kMask_F000_copy3;
-            v1 = _mm_mul_ps(_mm_cvtepi32_ps(_mm_castps_si128(v1)), scale);
-            *out++ = _mm_or_ps(_mm_and_ps(v1, mask), _mm_andnot_ps(mask, kVec4_0_0_0_1_copy4));
+            magnitude = _mm_mul_ps(_mm_cvtepi32_ps(_mm_castps_si128(magnitude)), scale);
+            *out++ = _mm_or_ps(_mm_and_ps(magnitude, mask), _mm_andnot_ps(mask, kVec4_0_0_0_1_copy4));
         }
         return true;
     }
     case 0x2D: {
-        if (a4 < 4)
+        if (sourceBytes < 4)
             return false;
         __m128 one = _mm_load_ss(&kFloat_1_copy10);
         float scale = kFloat_5p960465em8;
         const uint32_t* p = (const uint32_t*)src;
-        for (size_t i = 0; i < a4; i += 4) {
+        for (size_t i = 0; i < sourceBytes; i += 4) {
             uint32_t val = *p++;
             if (out >= outEnd)
                 break;
@@ -2968,10 +2969,10 @@ bool DirectX::_LoadScanline(void* a1__p, size_t a2, const void* a3, size_t a4, i
         return true;
     }
     case 0x31: {
-        if (a4 < 2)
+        if (sourceBytes < 2)
             return false;
         const uint16_t* p = (const uint16_t*)src;
-        for (size_t i = 0; i < a4; i += 2) {
+        for (size_t i = 0; i < sourceBytes; i += 2) {
             __m128 v = _mm_load_ss((const float*)p++);
             v = _mm_xor_ps(_mm_and_ps(_mm_shuffle_ps(v, v, 0), kInt4_ff_ff00_0_0_copy3), kMask_000S);
             if (out >= outEnd)
@@ -2983,10 +2984,10 @@ bool DirectX::_LoadScanline(void* a1__p, size_t a2, const void* a3, size_t a4, i
         return true;
     }
     case 0x32: {
-        if (a4 < 2)
+        if (sourceBytes < 2)
             return false;
         const uint16_t* p = (const uint16_t*)src;
-        for (size_t i = 0; i < a4; i += 2) {
+        for (size_t i = 0; i < sourceBytes; i += 2) {
             __m128 v = _mm_load_ss((const float*)p++);
             v = _mm_xor_ps(_mm_and_ps(_mm_shuffle_ps(v, v, 0), kInt4_ff_ff00_0_0_copy4), kMask_000S);
             if (out >= outEnd)
@@ -2998,10 +2999,10 @@ bool DirectX::_LoadScanline(void* a1__p, size_t a2, const void* a3, size_t a4, i
         return true;
     }
     case 0x33: {
-        if (a4 < 2)
+        if (sourceBytes < 2)
             return false;
         const uint16_t* p = (const uint16_t*)src;
-        for (size_t i = 0; i < a4; i += 2) {
+        for (size_t i = 0; i < sourceBytes; i += 2) {
             __m128 v = _mm_load_ss((const float*)p++);
             v = _mm_xor_ps(_mm_and_ps(_mm_shuffle_ps(v, v, 0), kInt4_ff_ff00_0_0), kInt4_80_8000_800000_0);
             if (out >= outEnd)
@@ -3013,10 +3014,10 @@ bool DirectX::_LoadScanline(void* a1__p, size_t a2, const void* a3, size_t a4, i
         return true;
     }
     case 0x34: {
-        if (a4 < 2)
+        if (sourceBytes < 2)
             return false;
         const uint16_t* p = (const uint16_t*)src;
-        for (size_t i = 0; i < a4; i += 2) {
+        for (size_t i = 0; i < sourceBytes; i += 2) {
             __m128 v = _mm_load_ss((const float*)p++);
             v = _mm_xor_ps(_mm_and_ps(_mm_shuffle_ps(v, v, 0), kInt4_ff_ff00_0_0_copy2), kInt4_80_8000_800000_0);
             if (out >= outEnd)
@@ -3028,10 +3029,10 @@ bool DirectX::_LoadScanline(void* a1__p, size_t a2, const void* a3, size_t a4, i
         return true;
     }
     case 0x36: {
-        if (a4 < 2)
+        if (sourceBytes < 2)
             return false;
         const uint16_t* p = (const uint16_t*)src;
-        for (size_t i = 0; i < a4; i += 2) {
+        for (size_t i = 0; i < sourceBytes; i += 2) {
             if (out >= outEnd)
                 break;
             __m128 v = _mm_set_ss(HalfToFloat(*p++));
@@ -3041,10 +3042,10 @@ bool DirectX::_LoadScanline(void* a1__p, size_t a2, const void* a3, size_t a4, i
     }
     case 0x37:
     case 0x38: {
-        if (a4 < 2)
+        if (sourceBytes < 2)
             return false;
         __m128 scale = _mm_load_ss(&kFloat_1p525902em5);
-        for (size_t i = 0; i < a4; i += 2) {
+        for (size_t i = 0; i < sourceBytes; i += 2) {
             if (out >= outEnd)
                 break;
             uint16_t w = *(const uint16_t*)(src + i);
@@ -3054,9 +3055,9 @@ bool DirectX::_LoadScanline(void* a1__p, size_t a2, const void* a3, size_t a4, i
         return true;
     }
     case 0x39: {
-        if (a4 < 2)
+        if (sourceBytes < 2)
             return false;
-        for (size_t i = 0; i < a4; i += 2) {
+        for (size_t i = 0; i < sourceBytes; i += 2) {
             if (out >= outEnd)
                 break;
             uint16_t w = *(const uint16_t*)(src + i);
@@ -3066,10 +3067,10 @@ bool DirectX::_LoadScanline(void* a1__p, size_t a2, const void* a3, size_t a4, i
         return true;
     }
     case 0x3A: {
-        if (a4 < 2)
+        if (sourceBytes < 2)
             return false;
         __m128 scale = _mm_load_ss(&kFloat_3p051851em5);
-        for (size_t i = 0; i < a4; i += 2) {
+        for (size_t i = 0; i < sourceBytes; i += 2) {
             if (out >= outEnd)
                 break;
             int16_t w = *(const int16_t*)(src + i);
@@ -3079,9 +3080,9 @@ bool DirectX::_LoadScanline(void* a1__p, size_t a2, const void* a3, size_t a4, i
         return true;
     }
     case 0x3B: {
-        if (a4 < 2)
+        if (sourceBytes < 2)
             return false;
-        for (size_t i = 0; i < a4; i += 2) {
+        for (size_t i = 0; i < sourceBytes; i += 2) {
             if (out >= outEnd)
                 break;
             int16_t w = *(const int16_t*)(src + i);
@@ -3091,10 +3092,10 @@ bool DirectX::_LoadScanline(void* a1__p, size_t a2, const void* a3, size_t a4, i
         return true;
     }
     case 0x3D: {
-        if (a4 < 1)
+        if (sourceBytes < 1)
             return false;
         __m128 scale = _mm_load_ss(&kFloat_0p003921569);
-        for (size_t i = 0; i < a4; ++i) {
+        for (size_t i = 0; i < sourceBytes; ++i) {
             if (out >= outEnd)
                 break;
             uint8_t b = src[i];
@@ -3104,9 +3105,9 @@ bool DirectX::_LoadScanline(void* a1__p, size_t a2, const void* a3, size_t a4, i
         return true;
     }
     case 0x3E: {
-        if (a4 < 1)
+        if (sourceBytes < 1)
             return false;
-        for (size_t i = 0; i < a4; ++i) {
+        for (size_t i = 0; i < sourceBytes; ++i) {
             if (out >= outEnd)
                 break;
             uint8_t b = src[i];
@@ -3116,10 +3117,10 @@ bool DirectX::_LoadScanline(void* a1__p, size_t a2, const void* a3, size_t a4, i
         return true;
     }
     case 0x3F: {
-        if (a4 < 1)
+        if (sourceBytes < 1)
             return false;
         __m128 scale = _mm_load_ss(&kFloat_0p007874016);
-        for (size_t i = 0; i < a4; ++i) {
+        for (size_t i = 0; i < sourceBytes; ++i) {
             if (out >= outEnd)
                 break;
             int8_t b = src[i];
@@ -3129,9 +3130,9 @@ bool DirectX::_LoadScanline(void* a1__p, size_t a2, const void* a3, size_t a4, i
         return true;
     }
     case 0x40: {
-        if (a4 < 1)
+        if (sourceBytes < 1)
             return false;
-        for (size_t i = 0; i < a4; ++i) {
+        for (size_t i = 0; i < sourceBytes; ++i) {
             if (out >= outEnd)
                 break;
             int8_t b = src[i];
@@ -3141,10 +3142,10 @@ bool DirectX::_LoadScanline(void* a1__p, size_t a2, const void* a3, size_t a4, i
         return true;
     }
     case 0x41: {
-        if (a4 < 1)
+        if (sourceBytes < 1)
             return false;
         __m128 scale = _mm_load_ss(&kFloat_0p003921569);
-        for (size_t i = 0; i < a4; ++i) {
+        for (size_t i = 0; i < sourceBytes; ++i) {
             if (out >= outEnd)
                 break;
             uint8_t b = src[i];
@@ -3154,11 +3155,11 @@ bool DirectX::_LoadScanline(void* a1__p, size_t a2, const void* a3, size_t a4, i
         return true;
     }
     case 0x42: {
-        if (a4 < 1)
+        if (sourceBytes < 1)
             return false;
         __m128 one = _mm_load_ss(&kFloat_1_copy10);
         const uint8_t* p = src;
-        size_t rem = a4;
+        size_t rem = sourceBytes;
         do {
             for (size_t bit = 0; bit < 8; ++bit) {
                 if (out >= outEnd)
@@ -3171,12 +3172,12 @@ bool DirectX::_LoadScanline(void* a1__p, size_t a2, const void* a3, size_t a4, i
         return true;
     }
     case 0x43: {
-        if (a4 < 4)
+        if (sourceBytes < 4)
             return false;
         alignas(16) float tmp[4];
         tmp[3] = kFloat_1_copy10;
         const uint32_t* p = (const uint32_t*)src;
-        for (size_t i = 0; i < a4; i += 4) {
+        for (size_t i = 0; i < sourceBytes; i += 4) {
             uint32_t v = *p++;
             uint32_t expBits = ((v >> 4) & 0xF800000) + 0x33800000;
             float scale = *(float*)&expBits;
@@ -3192,10 +3193,10 @@ bool DirectX::_LoadScanline(void* a1__p, size_t a2, const void* a3, size_t a4, i
         return true;
     }
     case 0x44: {
-        if (a4 < 4)
+        if (sourceBytes < 4)
             return false;
         const float* p = (const float*)src;
-        for (size_t i = 0; i < a4; i += 4) {
+        for (size_t i = 0; i < sourceBytes; i += 4) {
             __m128 v = _mm_load_ss(p++);
             v = _mm_xor_ps(_mm_and_ps(_mm_shuffle_ps(v, v, 0), kInt4_ff_ff00_ff0000_ff000000_copy3), kMask_000S);
             __m128 f = _mm_mul_ps(_mm_add_ps(_mm_cvtepi32_ps(_mm_castps_si128(v)), kVec4_0_0_0_2p147484e9), kInt4_3b808081_37808081_33808081_2f808081);
@@ -3211,30 +3212,30 @@ bool DirectX::_LoadScanline(void* a1__p, size_t a2, const void* a3, size_t a4, i
         return true;
     }
     case 0x45: {
-        if (a4 < 4)
+        if (sourceBytes < 4)
             return false;
         const float* p = (const float*)src;
-        for (size_t i = 0; i < a4; i += 4) {
+        for (size_t i = 0; i < sourceBytes; i += 4) {
             __m128 v = _mm_load_ss(p++);
             v = _mm_xor_ps(_mm_and_ps(_mm_shuffle_ps(v, v, 0), kInt4_ff_ff00_ff0000_ff000000_copy3), kMask_000S);
             __m128 f = _mm_mul_ps(_mm_add_ps(_mm_cvtepi32_ps(_mm_castps_si128(v)), kVec4_0_0_0_2p147484e9), kInt4_3b808081_37808081_33808081_2f808081);
             if (out >= outEnd)
                 break;
             __m128 mask = kMask_FFF0_copy3;
-            __m128 f1 = _mm_shuffle_ps(f, f, 0xB1);
-            *out++ = _mm_or_ps(_mm_and_ps(f1, mask), _mm_andnot_ps(mask, kVec4_0_0_0_1_copy4));
+            __m128 swapped = _mm_shuffle_ps(f, f, 0xB1);
+            *out++ = _mm_or_ps(_mm_and_ps(swapped, mask), _mm_andnot_ps(mask, kVec4_0_0_0_1_copy4));
             if (out >= outEnd)
                 break;
-            __m128 f2 = _mm_shuffle_ps(f, f, 0x39);
-            *out++ = _mm_or_ps(_mm_and_ps(f2, mask), _mm_andnot_ps(mask, kVec4_0_0_0_1_copy4));
+            __m128 rotated = _mm_shuffle_ps(f, f, 0x39);
+            *out++ = _mm_or_ps(_mm_and_ps(rotated, mask), _mm_andnot_ps(mask, kVec4_0_0_0_1_copy4));
         }
         return true;
     }
     case 0x55: {
-        if (a4 < 2)
+        if (sourceBytes < 2)
             return false;
         const uint16_t* p = (const uint16_t*)src;
-        for (size_t i = 0; i < a4; i += 2) {
+        for (size_t i = 0; i < sourceBytes; i += 2) {
             __m128 v = _mm_load_ss((const float*)p++);
             v = _mm_and_ps(_mm_shuffle_ps(v, v, 0), kInt4_1f_7e0_f800_0);
             __m128 f = _mm_mul_ps(_mm_mul_ps(_mm_cvtepi32_ps(_mm_castps_si128(v)), kVec4_1_0p03125_0p0004882812_0), g_DirectX_LoadScanline_vector);
@@ -3247,10 +3248,10 @@ bool DirectX::_LoadScanline(void* a1__p, size_t a2, const void* a3, size_t a4, i
         return true;
     }
     case 0x56: {
-        if (a4 < 2)
+        if (sourceBytes < 2)
             return false;
         const uint16_t* p = (const uint16_t*)src;
-        for (size_t i = 0; i < a4; i += 2) {
+        for (size_t i = 0; i < sourceBytes; i += 2) {
             __m128 v = _mm_load_ss((const float*)p++);
             v = _mm_and_ps(_mm_shuffle_ps(v, v, 0), kInt4_1f_3e0_7c00_8000);
             __m128 f = _mm_mul_ps(_mm_mul_ps(_mm_cvtepi32_ps(_mm_castps_si128(v)), kVec4_1_0p03125_0p0009765625_3p051758em5), g_DirectX_LoadScanline_vector_2);
@@ -3262,10 +3263,10 @@ bool DirectX::_LoadScanline(void* a1__p, size_t a2, const void* a3, size_t a4, i
     }
     case 0x57:
     case 0x5B: {
-        if (a4 < 4)
+        if (sourceBytes < 4)
             return false;
         const float* p = (const float*)src;
-        for (size_t i = 0; i < a4; i += 4) {
+        for (size_t i = 0; i < sourceBytes; i += 4) {
             __m128 v = _mm_load_ss(p++);
             v = _mm_xor_ps(_mm_and_ps(_mm_shuffle_ps(v, v, 0), kInt4_ff_ff00_ff0000_ff000000_copy3), kMask_000S);
             __m128 f = _mm_mul_ps(_mm_add_ps(_mm_cvtepi32_ps(_mm_castps_si128(v)), kVec4_0_0_0_2p147484e9), kInt4_3b808081_37808081_33808081_2f808081);
@@ -3277,10 +3278,10 @@ bool DirectX::_LoadScanline(void* a1__p, size_t a2, const void* a3, size_t a4, i
     }
     case 0x58:
     case 0x5D: {
-        if (a4 < 4)
+        if (sourceBytes < 4)
             return false;
         const float* p = (const float*)src;
-        for (size_t i = 0; i < a4; i += 4) {
+        for (size_t i = 0; i < sourceBytes; i += 4) {
             __m128 v = _mm_load_ss(p++);
             v = _mm_xor_ps(_mm_and_ps(_mm_shuffle_ps(v, v, 0), kInt4_ff_ff00_ff0000_ff000000_copy3), kMask_000S);
             __m128 f = _mm_mul_ps(_mm_add_ps(_mm_cvtepi32_ps(_mm_castps_si128(v)), kVec4_0_0_0_2p147484e9), kInt4_3b808081_37808081_33808081_2f808081);

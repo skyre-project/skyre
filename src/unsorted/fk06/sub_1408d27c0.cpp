@@ -282,58 +282,59 @@ struct VertPair {
 };
 }  // namespace
 
-extern "C" char sub_1408d27c0(CombatNavmeshSearchT* a1, Struct_1408d27c0_a2_2* a2, Struct_1408d27c0_a3* a3) {
-    Struct_1408d27c0_v5* v5 = (Struct_1408d27c0_v5*)a2->unk08;
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" char sub_1408d27c0(CombatNavmeshSearchT* search /* src: GUESS (low) */, Struct_1408d27c0_a2_2* startNode /* src: GUESS (low) */, Struct_1408d27c0_a3* outQueue /* src: GUESS (low) */) {
+    Struct_1408d27c0_v5* curInfo = (Struct_1408d27c0_v5*)startNode->unk08;
     ScrapArrayGuard scrap;
 
-    Struct_1408d27c0_v6* v6 = (Struct_1408d27c0_v6*)(((Struct_1408d27c0_a2_3*)a2)->unk48);
-    uint32_t v7;
-    char* v8;
-    if (v6) {
-        v7 = v6->unk10;
-        v8 = (char*)v6->unk08;
+    Struct_1408d27c0_v6* prevNode = (Struct_1408d27c0_v6*)(((Struct_1408d27c0_a2_3*)startNode)->unk48);
+    uint32_t prevTriIndex;
+    char* prevMeshPtr;
+    if (prevNode) {
+        prevTriIndex = prevNode->unk10;
+        prevMeshPtr = (char*)prevNode->unk08;
     } else {
-        v8 = nullptr;
-        v7 = 0xFFFF;
+        prevMeshPtr = nullptr;
+        prevTriIndex = 0xFFFF;
     }
 
-    uint32_t saved_v7 = v7;
-    char* saved_v8 = v8;
+    uint32_t saved_v7 = prevTriIndex;
+    char* saved_v8 = prevMeshPtr;
 
     float third = kFloat_0p333333;
     float max_flt = kFloat_Max;
 
     for (uint32_t i = 0; i < 3; ++i) {
         EdgeRef edgeRef;
-        edgeRef.mesh = *(void**)v5;
-        edgeRef.tri = v5->unk08;
+        edgeRef.mesh = *(void**)curInfo;
+        edgeRef.tri = curInfo->unk08;
         edgeRef.edge = i;
 
         NeighborInfo nbr;
         if (BSNavmesh_GetMatchingEdge_e0100((char*)&edgeRef, (char*)&nbr)) {
-            Struct_1408d27c0_v10* v10 = (Struct_1408d27c0_v10*)nbr.mesh;
-            uint16_t v11 = nbr.tri;
-            if (v8 != (char*)v10 || (uint16_t)v7 != v11) {
-                uint16_t* triPtr = (uint16_t*)&((Struct_1408d27c0_unk28_el*)v10->unk28)[v11];
-                float* verts = (float*)v10->unk10;
-                size_t i0 = 3ULL * triPtr[0];
-                size_t i1 = 3ULL * triPtr[1];
-                size_t i2 = 3ULL * triPtr[2];
+            Struct_1408d27c0_v10* adjMesh = (Struct_1408d27c0_v10*)nbr.mesh;
+            uint16_t adjTri = nbr.tri;
+            if (prevMeshPtr != (char*)adjMesh || (uint16_t)prevTriIndex != adjTri) {
+                uint16_t* triPtr = (uint16_t*)&((Struct_1408d27c0_unk28_el*)adjMesh->unk28)[adjTri];
+                float* verts = (float*)adjMesh->unk10;
+                size_t firstOffset = 3ULL * triPtr[0];
+                size_t secondOffset = 3ULL * triPtr[1];
+                size_t thirdOffset = 3ULL * triPtr[2];
 
-                float cx = (verts[i0] + verts[i1] + verts[i2]) * third;
-                float cy = (verts[i1 + 1] + verts[i0 + 1] + verts[i2 + 1]) * third;
-                float cz = (verts[i1 + 2] + verts[i0 + 2] + verts[i2 + 2]) * third;
+                float cx = (verts[firstOffset] + verts[secondOffset] + verts[thirdOffset]) * third;
+                float cy = (verts[secondOffset + 1] + verts[firstOffset + 1] + verts[thirdOffset + 1]) * third;
+                float cz = (verts[secondOffset + 2] + verts[firstOffset + 2] + verts[thirdOffset + 2]) * third;
 
-                float* p168 = ((float*)a1->request);
+                float* p168 = ((float*)search->request);
                 float rad1 = p168[0x42];
-                float dx1 = cx - p168[4];
-                float dy1 = cy - p168[5];
-                float dz1 = cz - p168[6];
-                if (rad1 >= max_flt || (dx1 * dx1 + dy1 * dy1 + dz1 * dz1) <= (rad1 * rad1)) {
-                    CombatNavmeshSearchFilter* v22 = (CombatNavmeshSearchFilter*)(*(char**)&a1->blockedEdges);
+                float centerDeltaX = cx - p168[4];
+                float centerDeltaY = cy - p168[5];
+                float centerDeltaZ = cz - p168[6];
+                if (rad1 >= max_flt || (centerDeltaX * centerDeltaX + centerDeltaY * centerDeltaY + centerDeltaZ * centerDeltaZ) <= (rad1 * rad1)) {
+                    CombatNavmeshSearchFilter* blockedList = (CombatNavmeshSearchFilter*)(*(char**)&search->blockedEdges);
                     bool found = false;
-                    if (v22) {
-                        uint32_t count = v22->count;
+                    if (blockedList) {
+                        uint32_t count = blockedList->count;
                         if (count) {
                             uint32_t idx = 0xFFFFFFFF;
                             uint32_t cur = 0;
@@ -341,7 +342,7 @@ extern "C" char sub_1408d27c0(CombatNavmeshSearchT* a1, Struct_1408d27c0_a2_2* a
                             uint16_t targetTri = edgeRef.tri;
                             Opaque_1408d27c0_targetMesh* targetMesh = (Opaque_1408d27c0_targetMesh*)edgeRef.mesh;
                             while (idx == 0xFFFFFFFF) {
-                                char* arrBase = (char*)v22->data;
+                                char* arrBase = (char*)blockedList->data;
                                 Struct_1408d27c0_elem* elem = &((Struct_1408d27c0_elem*)arrBase)[cur];
                                 bool match = (elem->unk00 == targetMesh &&
                                               elem->unk08 == targetTri &&
@@ -361,7 +362,7 @@ extern "C" char sub_1408d27c0(CombatNavmeshSearchT* a1, Struct_1408d27c0_a2_2* a
                         }
                     }
                     if (!found) {
-                        if (CombatPathingSearchPolicyStandard_CanCrossEdge((char*)&((Struct_1408d27c0_a1*)a1)->unk1F0, (char*)&edgeRef, (char*)&nbr)) {
+                        if (CombatPathingSearchPolicyStandard_CanCrossEdge((char*)&((Struct_1408d27c0_a1*)search)->unk1F0, (char*)&edgeRef, (char*)&nbr)) {
                             VertPair vp = {{0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}};
                             BSNavmesh_GetEdgeVertices_df7f0(nbr.mesh, nbr.tri, nbr.extra, &vp.v1, &vp.v2);
 
@@ -372,9 +373,9 @@ extern "C" char sub_1408d27c0(CombatNavmeshSearchT* a1, Struct_1408d27c0_a2_2* a
                             float lenSq = ex * ex + ey * ey + ez * ez;
                             float denom = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(lenSq), _mm_set_ss(kFloat_0p0001)));
 
-                            float px = v5->unk10 - vp.v1.x;
-                            float py = v5->unk14 - vp.v1.y;
-                            float pz = v5->unk18 - vp.v1.z;
+                            float px = curInfo->unk10 - vp.v1.x;
+                            float py = curInfo->unk14 - vp.v1.y;
+                            float pz = curInfo->unk18 - vp.v1.z;
 
                             float dot = px * ex + ey * py + ez * pz;
                             float t = dot / denom;
@@ -390,7 +391,7 @@ extern "C" char sub_1408d27c0(CombatNavmeshSearchT* a1, Struct_1408d27c0_a2_2* a
                             float fy = (cy - qy) * blend + qy;
                             float fz = (cz - qz) * blend + qz;
 
-                            float* p168_2 = ((float*)a1->request);
+                            float* p168_2 = ((float*)search->request);
                             float rad2 = ((NiAVObject*)p168_2)->world.scale;
                             max_flt = kFloat_Max;
                             if (rad2 == max_flt || rad2 <= 0.0f ||
@@ -403,8 +404,8 @@ extern "C" char sub_1408d27c0(CombatNavmeshSearchT* a1, Struct_1408d27c0_a2_2* a
                                 edgeCopy.edge = edgeRef.edge;
 
                                 PortalPoint pt;
-                                pt.mesh = (char*)v10;
-                                pt.tri = v11;
+                                pt.mesh = (char*)adjMesh;
+                                pt.tri = adjTri;
                                 pt.x = fx;
                                 pt.y = fy;
                                 pt.z = fz;
@@ -416,14 +417,14 @@ extern "C" char sub_1408d27c0(CombatNavmeshSearchT* a1, Struct_1408d27c0_a2_2* a
                 }
             }
         }
-        v8 = saved_v8;
-        v7 = saved_v7;
+        prevMeshPtr = saved_v8;
+        prevTriIndex = saved_v7;
     }
 
     uint32_t idx = 0;
     if (scrap.arr.size > 0) {
-        void** p1F0 = &((Struct_1408d27c0_a1*)a1)->unk1F0;
-        float* curNode = (float*)a2;
+        void** p1F0 = &((Struct_1408d27c0_a1*)search)->unk1F0;
+        float* curNode = (float*)startNode;
         do {
             Struct_1408d27c0_item* item = &((Struct_1408d27c0_item*)scrap.arr.data)[idx];
             float cost = CombatPathingSearchPolicyStandard_CalculateCost(p1F0, (char*)(curNode + 2), (char*)item);
@@ -437,14 +438,14 @@ extern "C" char sub_1408d27c0(CombatNavmeshSearchT* a1, Struct_1408d27c0_a2_2* a
                 unsigned hashVal;
                 BSCRC32_CRC_8Bytes(&hashVal, key);
 
-                char* table = ((char*)a1->nodeMapEntries);
+                char* table = ((char*)search->nodeMapEntries);
                 Struct_1408d27c0_node* node = nullptr;
                 int state = 0;
                 if (table) {
-                    uint32_t mask = a1->nodeMapCapacity - 1;
+                    uint32_t mask = search->nodeMapCapacity - 1;
                     Struct_1408d27c0_entry* entry = &((Struct_1408d27c0_entry*)table)[(hashVal & mask)];
                     if (entry->unk10 != 0) {
-                        uint64_t* sentinel = ((uint64_t*)a1->nodeMapSentinel);
+                        uint64_t* sentinel = ((uint64_t*)search->nodeMapSentinel);
                         do {
                             if (entry->unk00 == key) {
                                 node = (Struct_1408d27c0_node*)entry->unk08;
@@ -471,7 +472,7 @@ extern "C" char sub_1408d27c0(CombatNavmeshSearchT* a1, Struct_1408d27c0_a2_2* a
                     }
                 }
 
-                node = (Struct_1408d27c0_node*)PagePool_Allocate((char*)&a1->nodeHeap);
+                node = (Struct_1408d27c0_node*)PagePool_Allocate((char*)&search->nodeHeap);
                 *(uint32_t*)&node->unk04 = 0;
                 node->unk18 = 0;
                 *(uint32_t*)&node->unk20 = 0;
@@ -483,7 +484,7 @@ extern "C" char sub_1408d27c0(CombatNavmeshSearchT* a1, Struct_1408d27c0_a2_2* a
                     node->unk40 = key;
                     node->unk00 = totalCost;
                     typedef bool (*InsertFn)(long long, long long*, long long*, void*);
-                    ((InsertFn)BSTScatterTable_InsertOrAssign_e8cf0)((long long)((Struct_1408d27c0_a1*)a1)->unk48, &keyLocal, (long long*)&nodeLocal, &saved_v7);
+                    ((InsertFn)BSTScatterTable_InsertOrAssign_e8cf0)((long long)((Struct_1408d27c0_a1*)search)->unk48, &keyLocal, (long long*)&nodeLocal, &saved_v7);
                 }
                 state = 0;
 
@@ -500,8 +501,8 @@ extern "C" char sub_1408d27c0(CombatNavmeshSearchT* a1, Struct_1408d27c0_a2_2* a
                     ((Struct_1408d27c0_node_2*)node)->unk1C = *(uint32_t*)&item->unk14;
                     node->unk20 = item->unk18;
                     {
-                        SmallAllocFunctor fn(((unsigned int*)a3));
-                        allocIdx = BSTArrayBase_AddUninitialized((unsigned int*)a3 + 8, &fn.base, *(unsigned int*)a3 & 0x7FFFFFFFU, 8);
+                        SmallAllocFunctor fn(((unsigned int*)outQueue));
+                        allocIdx = BSTArrayBase_AddUninitialized((unsigned int*)outQueue + 8, &fn.base, *(unsigned int*)outQueue & 0x7FFFFFFFU, 8);
                     }
                 } else {
                     node->unk08 = (uint64_t)item->unk00;
@@ -514,7 +515,7 @@ extern "C" char sub_1408d27c0(CombatNavmeshSearchT* a1, Struct_1408d27c0_a2_2* a
                     node->unk20 = iz;
 
                     float hCost = 0.0f;
-                    float* goal = (float*)((Struct_1408d27c0_a1*)a1)->unk1E8;
+                    float* goal = (float*)((Struct_1408d27c0_a1*)search)->unk1E8;
                     float gdx = ix - goal[0xE];
                     float gdy = iy - goal[0xF];
                     float gdz = iz - goal[0x10];
@@ -533,23 +534,23 @@ extern "C" char sub_1408d27c0(CombatNavmeshSearchT* a1, Struct_1408d27c0_a2_2* a
                     node->unk30 = item->unk28;
                     node->unk38 = item->unk30;
                     {
-                        SmallAllocFunctor fn(((unsigned int*)a3));
-                        allocIdx = BSTArrayBase_AddUninitialized((unsigned int*)a3 + 8, &fn.base, *(unsigned int*)a3 & 0x7FFFFFFFU, 8);
+                        SmallAllocFunctor fn(((unsigned int*)outQueue));
+                        allocIdx = BSTArrayBase_AddUninitialized((unsigned int*)outQueue + 8, &fn.base, *(unsigned int*)outQueue & 0x7FFFFFFFU, 8);
                     }
                 }
 
                 if (allocIdx != 0xFFFFFFFF) {
-                    char* basePtr = (char*)&a3->unk08;
-                    if ((int32_t)*(unsigned int*)a3 >= 0) {
-                        basePtr = a3->unk08;
+                    char* basePtr = (char*)&outQueue->unk08;
+                    if ((int32_t)*(unsigned int*)outQueue >= 0) {
+                        basePtr = outQueue->unk08;
                     }
                     ((char**)basePtr)[allocIdx] = (char*)node;
                 }
             }
         next_iter:
-            curNode = (float*)a2;
+            curNode = (float*)startNode;
             ++idx;
-            p1F0 = &((Struct_1408d27c0_a1*)a1)->unk1F0;
+            p1F0 = &((Struct_1408d27c0_a1*)search)->unk1F0;
         } while (idx < scrap.arr.size);
     }
 

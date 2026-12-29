@@ -69,10 +69,10 @@ __forceinline bool CallWithTemp(char* target, SmartPtr val) {
 
 }  // namespace
 
-extern "C" bool sub_1408f1450(s64* a1, CombatPathT* a2) {
-    unsigned handle = a2->actor;
+extern "C" bool sub_1408f1450(s64* request /* src: GUESS (low) */, CombatPathT* pathInput /* src: GUESS (low) */) {
+    unsigned handle = pathInput->actor;
     ActorRef actor(&handle);
-    SmartPtr ptr(*(RefObj**)(*a1 + 0x118));
-    BSPathingRequest_CopyTo((BSPathingRequest*)*a1, (BSPathingRequest*)ptr.p);
+    SmartPtr ptr(*(RefObj**)(*request + 0x118));
+    BSPathingRequest_CopyTo((BSPathingRequest*)*request, (BSPathingRequest*)ptr.p);
     return actor.p && CallWithTemp(actor.p, ptr);
 }

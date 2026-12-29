@@ -50,23 +50,24 @@ struct Compressor {
 
 }  // namespace
 
-extern "C" void sub_14159b530(Struct_14159b530_a1* a1) {
-    unsigned int startOffset = a1->unkBC4;
-    unsigned int (*getSize)(void*) = *(unsigned int (**)(void*))(a1->unk00 + 0x50);
-    unsigned int uncompSize = getSize(a1) - startOffset;
-    a1->unkBC0 = uncompSize;
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void sub_14159b530(Struct_14159b530_a1* archive /* src: GUESS (low) */) {
+    unsigned int startOffset = archive->unkBC4;
+    unsigned int (*getSize)(void*) = *(unsigned int (**)(void*))(archive->unk00 + 0x50);
+    unsigned int uncompSize = getSize(archive) - startOffset;
+    archive->unkBC0 = uncompSize;
 
-    Compressor lz4;
-    lz4.vftable = vtbl_141b51f20;
+    Compressor lzCodec;
+    lzCodec.vftable = vtbl_141b51f20;
     Compressor zlib;
     zlib.vftable = vtbl_141b51f48;
 
     Compressor* comp;
-    unsigned short mode = a1->unkBC8;
+    unsigned short mode = archive->unkBC8;
     if (mode == 1) {
         comp = &zlib;
     } else if (mode == 2) {
-        comp = &lz4;
+        comp = &lzCodec;
     } else {
         return;
     }
@@ -78,11 +79,11 @@ extern "C" void sub_14159b530(Struct_14159b530_a1* a1) {
     ScrapBuffer buf(maxCompSize, 8);
 
     u64 rawBufPtr = buf.ptr;
-    unsigned long long offset = a1->unkBC4;
+    unsigned long long offset = archive->unkBC4;
     void** vtbl = comp->vftable;
-    unsigned int srcSize = a1->unkBC0;
-    char* (*getData)(void*) = *(char* (**)(void*))(a1->unk00 + 0xa0);
-    char* srcData = getData(a1);
+    unsigned int srcSize = archive->unkBC0;
+    char* (*getData)(void*) = *(char* (**)(void*))(archive->unk00 + 0xa0);
+    char* srcData = getData(archive);
 
     unsigned long long (*compressFn)(void*, const char*, unsigned int, unsigned long long, unsigned long long) =
         (unsigned long long (*)(void*, const char*, unsigned int, unsigned long long, unsigned long long))vtbl[2];
@@ -90,23 +91,23 @@ extern "C" void sub_14159b530(Struct_14159b530_a1* a1) {
 
     if (compSize) {
         void (*seekFn)(void*, unsigned int, unsigned int) =
-            *(void (**)(void*, unsigned int, unsigned int))(a1->unk00 + 0x30);
-        seekFn(a1, a1->unkBC4, kInt32_0);
+            *(void (**)(void*, unsigned int, unsigned int))(archive->unk00 + 0x30);
+        seekFn(archive, archive->unkBC4, kInt32_0);
 
         typedef int (*WriteFn)(void*, const void*, unsigned int, int*, int);
 
         int count = 1;
-        a1->unk08 += (((WriteFn)a1->unk18))(a1, &a1->unkBC0, 4, &count, 1);
+        archive->unk08 += (((WriteFn)archive->unk18))(archive, &archive->unkBC0, 4, &count, 1);
 
         unsigned int compSize32 = compSize;
         count = 1;
-        a1->unk08 += (((WriteFn)a1->unk18))(a1, &compSize32, 4, &count, 1);
+        archive->unk08 += (((WriteFn)archive->unk18))(archive, &compSize32, 4, &count, 1);
 
         count = 1;
-        a1->unk08 += (((WriteFn)a1->unk18))(a1, (const void*)buf.ptr, compSize32, &count, 1);
+        archive->unk08 += (((WriteFn)archive->unk18))(archive, (const void*)buf.ptr, compSize32, &count, 1);
 
         void (*setEndFn)(void*, unsigned long long) =
-            *(void (**)(void*, unsigned long long))(a1->unk00 + 0x98);
-        setEndFn(a1, (unsigned long long)a1->unkBC4 + 8 + compSize);
+            *(void (**)(void*, unsigned long long))(archive->unk00 + 0x98);
+        setEndFn(archive, (unsigned long long)archive->unkBC4 + 8 + compSize);
     }
 }

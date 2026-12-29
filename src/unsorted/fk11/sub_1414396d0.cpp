@@ -28,35 +28,35 @@ struct FixedString256 {
 };
 }  // namespace
 
-extern "C" size_t sub_1414396d0(const char* a1, size_t a2, FixedString256* a3, Opaque_1414396d0_a4* a4) {
-    const char* end = a1 + a2;
-    for (const char* p = a1; p != end; ++p) {
+extern "C" size_t sub_1414396d0(const char* text /* src: GUESS (medium) */, size_t length /* src: GUESS (medium) */, FixedString256* dest /* src: GUESS (medium) */, Opaque_1414396d0_a4* context /* src: GUESS (medium) */) {
+    const char* end = text + length;
+    for (const char* p = text; p != end; ++p) {
         if (*p == '\\' && (size_t)(end - p) >= 6 && p[1] == 'u') {
             const char* hex = p + 2;
-            uint16_t cp = bnet_ParseHex4(hex, (void*)a2, a3, a4);
+            uint16_t cp = bnet_ParseHex4(hex, (void*)length, dest, context);
             if (cp < 0x80u) {
                 char buf[2];
                 buf[0] = cp;
                 buf[1] = 0;
-                a3->append(buf, 1);
+                dest->append(buf, 1);
             } else if (cp < 0x800u) {
                 char buf[3];
                 buf[0] = (cp >> 6) | 0xC0;
                 buf[1] = (cp & 0x3F) | 0x80;
                 buf[2] = 0;
-                a3->append(buf, 2);
+                dest->append(buf, 2);
             } else if ((uint16_t)(cp - 0xD800u) > 0x7FFu) {
                 char buf[4];
                 buf[0] = (cp >> 12) | 0xE0;
                 buf[1] = ((cp >> 6) & 0x3F) | 0x80;
                 buf[2] = (cp & 0x3F) | 0x80;
                 buf[3] = 0;
-                a3->append(buf, 3);
+                dest->append(buf, 3);
             }
             p = hex + 3;
         } else {
-            a3->append(p, 1);
+            dest->append(p, 1);
         }
     }
-    return a2;
+    return length;
 }

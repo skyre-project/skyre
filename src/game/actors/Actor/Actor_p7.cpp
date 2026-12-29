@@ -5113,6 +5113,7 @@ bool Actor::HasFactionThatCaresAboutCrime(TESForm* other /* src: GUESS (low) */)
 }
 
 // sub_14069e1e0  name: Actor::CreateBlood  // src: FO4_PDB (order: between 14069df00 and 14069f990; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 5131, here 4844)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14069e1e0: Actor hit impact -- impact decal on the hit body parts, impact sound/effect, and a raycast
 // blood splatter decal on the ground behind the hit point. Reconstructed from the retail asm (alloc tag 0x68).
 void Actor::CreateBlood(long long a2, Struct_14069e1e0* hitData /* src: GUESS (medium) */) {
@@ -5189,8 +5190,8 @@ void Actor::CreateBlood(long long a2, Struct_14069e1e0* hitData /* src: GUESS (m
     // floor((u32 random) * 2^-30) -> sub-texture index 0..3
     int subtexIdx;
     {
-        unsigned r0 = BSRandom_UnsignedInt((unsigned*)GetSharedRandomGenerator(), 0xFFFFFFFF);
-        __m128 f = _mm_mul_ss(_mm_cvtsi64_ss(_mm_setzero_ps(), r0), _mm_set_ss(kFloat_9p313226em10));
+        unsigned randomBits = BSRandom_UnsignedInt((unsigned*)GetSharedRandomGenerator(), 0xFFFFFFFF);
+        __m128 f = _mm_mul_ss(_mm_cvtsi64_ss(_mm_setzero_ps(), randomBits), _mm_set_ss(kFloat_9p313226em10));
         int i = _mm_cvttss_si32(f);
         if (i != (int)0x80000000) {
             if (_mm_ucomineq_ss(_mm_cvtepi32_ps(_mm_cvtsi32_si128(i)), f)) {
@@ -5260,15 +5261,15 @@ void Actor::CreateBlood(long long a2, Struct_14069e1e0* hitData /* src: GUESS (m
         __m128 sc = ((__m128(*)(float x, float unused1, float unused2))sincosf_a8050)(ang, ang, 0.0f);
         float s = _mm_cvtss_f32(sc);
         float c = _mm_cvtss_f32(_mm_shuffle_ps(sc, sc, 1));
-        M3 rz3;
-        rz3.m[0] = c;
-        rz3.m[1] = s;
-        rz3.m[2] = 0.0f;
-        rz3.m[3] = NegF(s);
-        rz3.m[4] = c;
-        memcpy(&rz3.m[5], kVec4_0_0_0_1, 16);
+        M3 zRotation;
+        zRotation.m[0] = c;
+        zRotation.m[1] = s;
+        zRotation.m[2] = 0.0f;
+        zRotation.m[3] = NegF(s);
+        zRotation.m[4] = c;
+        memcpy(&zRotation.m[5], kVec4_0_0_0_1, 16);
         M3 tmp;
-        float* r = NiMatrix3_times(rot.m, tmp.m, rz3.m);
+        float* r = NiMatrix3_times(rot.m, tmp.m, zRotation.m);
         memcpy(rot.m, r, sizeof(rot.m));
     }
 

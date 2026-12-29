@@ -4,6 +4,6 @@
 #include "types/FlameProjectile.h"
 #include "skd_derived.h"
 
-extern "C" Projectile* sub_1407eb504(IAnimationGraphManagerHolder* a1, char a2) {
-    return (Projectile*)SKD_DERIVED(FlameProjectile, a1)->DeletingDtor(a2);
+extern "C" Projectile* sub_1407eb504(IAnimationGraphManagerHolder* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (Projectile*)SKD_DERIVED(FlameProjectile, subobject)->DeletingDtor(deleteFlags);
 }

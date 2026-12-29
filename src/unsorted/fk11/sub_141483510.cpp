@@ -100,23 +100,24 @@ struct SecBufferDescFrame {
 };
 }  // namespace
 
-extern "C" __int64 sub_141483510(Struct_141483510_a1* a1) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" __int64 sub_141483510(Struct_141483510_a1* session /* src: GUESS (low) */) {
     SecBufferDescFrame frame;
-    Struct_141483510_v1* v1 = (Struct_141483510_v1*)a1->unk58;
-    int64_t v2 = 0;
+    Struct_141483510_v1* inputBuf = (Struct_141483510_v1*)session->unk58;
+    int64_t consumed = 0;
 
     frame.ulVersion = 0;
     frame.cBuffers = 4;
     frame.pBuffers = frame.bufs;
 
-    char* base = (char*)v1->unk00;
-    if (v1->unk00 == v1->unk08)
-        base = (char*)((uint64_t*)v1 + 4);
+    char* base = (char*)inputBuf->unk00;
+    if (inputBuf->unk00 == inputBuf->unk08)
+        base = (char*)((uint64_t*)inputBuf + 4);
 
-    Opaque_141483510_pv* pv = (Opaque_141483510_pv*)(base + v1->unk1020);
-    frame.bufs[0].cbBuffer = v1->unk1028;
+    Opaque_141483510_pv* pv = (Opaque_141483510_pv*)(base + inputBuf->unk1020);
+    frame.bufs[0].cbBuffer = inputBuf->unk1028;
 
-    Struct_141483510_fnTable* fnTable = (Struct_141483510_fnTable*)a1->unk48;
+    Struct_141483510_fnTable* fnTable = (Struct_141483510_fnTable*)session->unk48;
     frame.bufs[0].pvBuffer = pv;
     frame.bufs[0].BufferType = 1;
     frame.bufs[1].cbBuffer = 0;
@@ -137,40 +138,40 @@ extern "C" __int64 sub_141483510(Struct_141483510_a1* a1) {
         goto err_out;
     }
 
-    status = fn(a1->unk50, &frame.ulVersion, 0, nullptr);
+    status = fn(session->unk50, &frame.ulVersion, 0, nullptr);
     if (status == (int)0x80090318) {
-        Struct_141483510_v1* v9 = (Struct_141483510_v1*)a1->unk58;
-        long long v10 = v9->unk00;
-        long long v11 = v9->unk08;
-        char* start = (char*)v10;
-        if (v10 == v11)
-            start = (char*)((long long*)v9 + 4);
-        long long v13 = v9->unk18;
-        long long v14 = v10 + v13;
-        Struct_141483510_v15* v15 = (Struct_141483510_v15*)((char*)v9 + v13);
-        char* end = (char*)v14;
-        if (v10 == v11)
-            end = (char*)&v15->unk20;
+        Struct_141483510_v1* retryBuf = (Struct_141483510_v1*)session->unk58;
+        long long headPtr = retryBuf->unk00;
+        long long tailPtr = retryBuf->unk08;
+        char* start = (char*)headPtr;
+        if (headPtr == tailPtr)
+            start = (char*)((long long*)retryBuf + 4);
+        long long tailOffset = retryBuf->unk18;
+        long long extentEnd = headPtr + tailOffset;
+        Struct_141483510_v15* tailNode = (Struct_141483510_v15*)((char*)retryBuf + tailOffset);
+        char* end = (char*)extentEnd;
+        if (headPtr == tailPtr)
+            end = (char*)&tailNode->unk20;
         if (start != end) {
-            char* e2 = (char*)v14;
-            char* s2 = (char*)v10;
-            if (v10 == v11) {
-                e2 = (char*)&v15->unk20;
-                s2 = (char*)((long long*)v9 + 4);
+            char* endAlt = (char*)extentEnd;
+            char* startAlt = (char*)headPtr;
+            if (headPtr == tailPtr) {
+                endAlt = (char*)&tailNode->unk20;
+                startAlt = (char*)((long long*)retryBuf + 4);
             }
-            v2 = e2 - s2;
+            consumed = endAlt - startAlt;
         }
-        uint64_t off = v9->unk1020;
-        uint64_t len = v9->unk1028;
-        if ((uint64_t)v2 - off == len)
-            FixedVector_resize_6e500((long long*)v9, len + 0x1000 + off, v14, v11);
-        return sub_141486c70(a1);
+        uint64_t off = retryBuf->unk1020;
+        uint64_t len = retryBuf->unk1028;
+        if ((uint64_t)consumed - off == len)
+            FixedVector_resize_6e500((long long*)retryBuf, len + 0x1000 + off, extentEnd, tailPtr);
+        return sub_141486c70(session);
     }
 
     if (status < 0) {
     err_out:
         __int64 msg = bnet_ErrorFromSecurityStatus(status);
-        return bnet_SecureSocket_ReportError_Decrypt(a1, msg, "Decrypt Message");
+        return bnet_SecureSocket_ReportError_Decrypt(session, msg, "Decrypt Message");
     }
 
     if (status == 0x90317) {
@@ -180,7 +181,7 @@ extern "C" __int64 sub_141483510(Struct_141483510_a1* a1) {
             if (bnet_Logger_GoesToReport(1, g_bnet_ResultFromCoreError_int))
                 bnet_ReportLog_bdk_internal((void*)1, "Context expired error in secure socket: %08X", 0x90317);
         }
-        a1->unk68->unkD0 = 0x8000BAD0F00D0001ULL;
+        session->unk68->unkD0 = 0x8000BAD0F00D0001ULL;
     } else if (status == 0x90321) {
         if (!bnet_Logger_IsMuted(g_bnet_ResultFromCoreError_int, 1)) {
             if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)(unsigned int)g_bnet_ResultFromCoreError_int) <= 1)
@@ -188,13 +189,13 @@ extern "C" __int64 sub_141483510(Struct_141483510_a1* a1) {
             if (bnet_Logger_GoesToReport(1, g_bnet_ResultFromCoreError_int))
                 bnet_ReportLog_bdk_internal((void*)1, "The context data must be renegotiated with the peer in secure socket: %08X", 0x90321);
         }
-        a1->unk68->unkD0 = 0x8000BAD0F00D0002ULL;
+        session->unk68->unkD0 = 0x8000BAD0F00D0002ULL;
     }
 
-    Struct_141483510_dst* dst = (Struct_141483510_dst*)a1->unk68;
+    Struct_141483510_dst* dst = (Struct_141483510_dst*)session->unk68;
     *(SecBufferDescFrame*)dst->unk80 = frame;
     ((char*)dst)[0x300] = 1;
-    if (_InterlockedExchange8((char*)&a1->unk11, 1) == 0)
-        return (*(__int64(__fastcall**)(char*))(a1->unk00 + 0x20))((char*)a1);
+    if (_InterlockedExchange8((char*)&session->unk11, 1) == 0)
+        return (*(__int64(__fastcall**)(char*))(session->unk00 + 0x20))((char*)session);
     return (__int64)dst;
 }

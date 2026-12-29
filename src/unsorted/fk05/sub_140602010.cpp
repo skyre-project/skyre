@@ -63,33 +63,33 @@ struct Item {
 
 }  // namespace
 
-extern "C" unsigned sub_140602010(Container* a1, NiNode* a2, float a3, const float* a4, const float* a5) {
+extern "C" unsigned sub_140602010(Container* container /* src: GUESS (low) */, NiNode* node /* src: GUESS (low) */, float a3, const float* position /* src: GUESS (low) */, const float* offset /* src: GUESS (low) */) {
     uint32_t not_found = 0xFFFFFFFF;
-    if (a2) {
+    if (node) {
         uint32_t idx = not_found;
         uint32_t i = 0;
-        if (a1->size > 0) {
+        if (container->size > 0) {
             do {
                 if (idx != not_found)
                     break;
                 idx = i;
-                if (a1->data[i].key != a2)
+                if (container->data[i].key != node)
                     idx = not_found;
                 ++i;
-            } while (i < a1->size);
+            } while (i < container->size);
         }
         if (idx == not_found)
             return not_found;
 
         alignas(8) char buf[sizeof(Item)];
-        Item* item = new (buf) Item(a3, a4, a5);
-        unsigned res = sub_1406036b0(a1->data[idx].arr, item);
+        Item* item = new (buf) Item(a3, position, offset);
+        unsigned res = sub_1406036b0(container->data[idx].arr, item);
         item->Item::~Item();
         return res;
     } else {
         alignas(8) char buf[sizeof(Item)];
-        Item* item = new (buf) Item(a3, a4, a5);
-        unsigned res = sub_1406036b0(a1->defaultArr, item);
+        Item* item = new (buf) Item(a3, position, offset);
+        unsigned res = sub_1406036b0(container->defaultArr, item);
         item->Item::~Item();
         return res;
     }

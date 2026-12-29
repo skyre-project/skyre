@@ -3,6 +3,6 @@
 #include "types/Actor.h"
 #include "skd_derived.h"
 
-extern "C" Actor* sub_1406bbce4(BSHandleRefObject* a1, char a2) {
-    return (Actor*)SKD_DERIVED(Actor, a1)->DeletingDtor(a2);
+extern "C" Actor* sub_1406bbce4(BSHandleRefObject* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (Actor*)SKD_DERIVED(Actor, subobject)->DeletingDtor(deleteFlags);
 }

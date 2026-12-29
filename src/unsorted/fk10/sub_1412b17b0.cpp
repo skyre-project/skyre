@@ -16,10 +16,10 @@ static_assert(sizeof(Struct_1412b17b0_a1) == 0x18, "Struct_1412b17b0_a1 layout")
 
 extern "C" bool sub_1412a72f0(const void* a1, void* a2);
 
-extern "C" void sub_1412b17b0(Struct_1412b17b0_a1* object /* src: GUESS (low) */, int* a2, void* unusedArg /* src: GUESS (low) */, Opaque_1412b17b0_a4* a4) {
+extern "C" void sub_1412b17b0(Struct_1412b17b0_a1* object /* src: GUESS (low) */, int* status /* src: GUESS (low) */, void* unusedArg /* src: GUESS (low) */, Opaque_1412b17b0_a4* target /* src: GUESS (low) */) {
     (void)unusedArg;
-    int v = *a2;
+    int v = *status;
     *(int*)object->unk08 = v;
     if (!v)
-        sub_1412a72f0(a4, object->unk10);
+        sub_1412a72f0(target, object->unk10);
 }

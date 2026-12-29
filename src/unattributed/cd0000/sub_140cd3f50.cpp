@@ -32,6 +32,7 @@ struct ScatterTable {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140cd3f50(ScatterTable* self) {
     uint32_t oldSize = self->size;  // src: GUESS (medium)
     Entry* oldTable = self->table;  // src: GUESS (medium)
@@ -64,12 +65,12 @@ extern "C" void sub_140cd3f50(ScatterTable* self) {
         for (; oldSize; ++cur) {
             --oldSize;
             if (cur->next) {
-                unsigned h1;  // src: GUESS (low)
-                BSCRC32_CRC_8Bytes(&h1, cur->key);
+                unsigned entryHash;  // src: GUESS (low)
+                BSCRC32_CRC_8Bytes(&entryHash, cur->key);
                 Entry* tbl = self->table;  // src: GUESS (medium)
                 if (tbl) {
                     uint32_t mask = self->size - 1;  // src: GUESS (medium)
-                    Entry* bucket = &tbl[h1 & mask];  // src: GUESS (medium)
+                    Entry* bucket = &tbl[entryHash & mask];  // src: GUESS (medium)
                     if (bucket->next) {
                         uint32_t freeCnt = self->freeCount;  // src: GUESS (medium)
                         Entry* freeEntry = nullptr;  // src: GUESS (medium)
@@ -84,9 +85,9 @@ extern "C" void sub_140cd3f50(ScatterTable* self) {
                             } while (!freeEntry);
                             self->freeCount = freeCnt - 1;
                         }
-                        unsigned h2;  // src: GUESS (low)
-                        BSCRC32_CRC_8Bytes(&h2, bucket->key);
-                        Entry* natural = &tbl[h2 & (self->size - 1)];  // src: GUESS (medium)
+                        unsigned occupantHash;  // src: GUESS (low)
+                        BSCRC32_CRC_8Bytes(&occupantHash, bucket->key);
+                        Entry* natural = &tbl[occupantHash & (self->size - 1)];  // src: GUESS (medium)
                         if (bucket == natural) {
                             memcpy_s(freeEntry, sizeof(Entry), cur, sizeof(Entry));
                             freeEntry->next = bucket->next;

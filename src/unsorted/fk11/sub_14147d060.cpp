@@ -127,9 +127,10 @@ struct OpWrap {
 };
 }  // namespace
 
-extern "C" void sub_14147d060(Struct_14147d060_a1* a1, Struct_14147d060_a2* object /* src: GUESS (low) */) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void sub_14147d060(Struct_14147d060_a1* owner /* src: GUESS (low) */, Struct_14147d060_a2* object /* src: GUESS (low) */) {
     MsgGuard guard{(uint64_t*)object};
-    Struct_14147d060_v3* unk00 = (Struct_14147d060_v3*)a1->unk00;
+    Struct_14147d060_v3* unk00 = (Struct_14147d060_v3*)owner->unk00;
     if (object->unk10) {
         (*(void (**)(char*))(unk00->unk00 + 0x28))((char*)unk00);
         Struct_14147d060_v4* lastError = (Struct_14147d060_v4*)&unk00->unk240->unk90;
@@ -145,30 +146,30 @@ extern "C" void sub_14147d060(Struct_14147d060_a1* a1, Struct_14147d060_a2* obje
         uint64_t unk170 = unk00->unk170;
         if (unk00->unk180 == unk170)
             unk170 = (uint64_t)(&unk00->unk190);
-        Holder h1;
-        Holder h2;
+        Holder firstHolder;
+        Holder secondHolder;
         uint64_t selfPtr = (uint64_t)unk00;
-        h1.ptr = (void*)unk170;
-        h2.ptr = nullptr;
+        firstHolder.ptr = (void*)unk170;
+        secondHolder.ptr = nullptr;
         Struct_14147d060_v7* receiveOperation = (Struct_14147d060_v7*)bnet_ReceiveOperation_New(
             unk00->unk148,
             unk00->unk150,
             unk00->unk158,
             unk00->unk160,
-            &h1,
-            &h2,
+            &firstHolder,
+            &secondHolder,
             &selfPtr);
-        h2.ptr = receiveOperation;
-        h2.deleter = &bnet_DeleteObject_7e150;
+        secondHolder.ptr = receiveOperation;
+        secondHolder.deleter = &bnet_DeleteObject_7e150;
         {
             Op* op = receiveOperation ? (Op*)&receiveOperation->unk40 : nullptr;
             OpWrap wrap(op);
             bnet_MoveListNode_Locked(&unk00->unk218, &wrap);
         }
-        h1.ptr = receiveOperation;
-        h1.deleter = &bnet_DeleteObject_7e150;
-        h2.ptr = nullptr;
-        h2.deleter = nullptr;
-        sub_141382d60(&unk00->unk18, &h1);
+        firstHolder.ptr = receiveOperation;
+        firstHolder.deleter = &bnet_DeleteObject_7e150;
+        secondHolder.ptr = nullptr;
+        secondHolder.deleter = nullptr;
+        sub_141382d60(&unk00->unk18, &firstHolder);
     }
 }

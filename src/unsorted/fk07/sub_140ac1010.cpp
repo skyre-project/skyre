@@ -18,13 +18,14 @@ static_assert(sizeof(Struct_140ac1010_a1) == 0x18, "Struct_140ac1010_a1 layout")
 
 extern "C" int* hkTrackerTypeTreeCache_newNamedNode_be2d0(char* a1, int a2, char* a3, bool a4);  // 140abe2d0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int* sub_140ac1010(Struct_140ac1010_a1* typeInfo /* src: GUESS (medium) */, Opaque_140ac1010_a2* typeCache /* src: GUESS (medium) */) {
     uint8_t unk13 = typeInfo->unk13;
-    int v4 = 0;
+    int typeFlags = 0;
     if (unk13 == 0) {
-        v4 = 0x10;
+        typeFlags = 0x10;
     } else if (unk13 == 1 || unk13 == 2) {
-        v4 = 0x12;
+        typeFlags = 0x12;
     }
-    return hkTrackerTypeTreeCache_newNamedNode_be2d0((char*)typeCache, v4, (char*)typeInfo->unk00, true);
+    return hkTrackerTypeTreeCache_newNamedNode_be2d0((char*)typeCache, typeFlags, (char*)typeInfo->unk00, true);
 }

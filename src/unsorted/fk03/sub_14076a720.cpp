@@ -10,8 +10,8 @@ struct Elem16 {
 };
 }
 
-extern "C" Elem16* sub_14076a720(Elem16** a1, uint32_t start /* src: GUESS (medium) */, uint32_t numElements /* src: GUESS (medium) */) {
-    Elem16* result = *a1 + start;
+extern "C" Elem16* sub_14076a720(Elem16** table /* src: GUESS (low) */, uint32_t start /* src: GUESS (medium) */, uint32_t numElements /* src: GUESS (medium) */) {
+    Elem16* result = *table + start;
     if (numElements) {
         size_t count = numElements;
         do {

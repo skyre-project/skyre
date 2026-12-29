@@ -47,6 +47,7 @@ __forceinline float CrossDiff(const Vertex& p0, const Vertex& p1, const Vertex& 
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_140e92a30(TessState* self, uint32_t idx) {
     Vertex** vPages = self->vertexPages;
     uint32_t cleanIdx = idx & 0xBFFFFFFFu;
@@ -57,11 +58,11 @@ extern "C" bool sub_140e92a30(TessState* self, uint32_t idx) {
         uint64_t sz = self->chainA.size;
         if (sz < 2)
             return true;
-        uint32_t i0 = GetChainIdx(self->chainA, sz - 2);
-        const Vertex& p0 = GetVertex(vPages, i0);
-        uint32_t i1 = GetChainIdx(self->chainA, sz - 1);
-        const Vertex& p1 = GetVertex(vPages, i1);
-        float cross = CrossDiff(p0, p1, v);
+        uint32_t prevIndex = GetChainIdx(self->chainA, sz - 2);
+        const Vertex& prevVertex = GetVertex(vPages, prevIndex);
+        uint32_t lastIndex = GetChainIdx(self->chainA, sz - 1);
+        const Vertex& lastVertex = GetVertex(vPages, lastIndex);
+        float cross = CrossDiff(prevVertex, lastVertex, v);
         if (cross == 0.0f)
             return true;
         int d = self->dirA;
@@ -75,11 +76,11 @@ extern "C" bool sub_140e92a30(TessState* self, uint32_t idx) {
         uint64_t sz = self->chainB.size;
         if (sz < 2)
             return true;
-        uint32_t i0 = GetChainIdx(self->chainB, sz - 2);
-        const Vertex& p0 = GetVertex(vPages, i0);
-        uint32_t i1 = GetChainIdx(self->chainB, sz - 1);
-        const Vertex& p1 = GetVertex(vPages, i1);
-        float cross = CrossDiff(p0, p1, v);
+        uint32_t prevIndex = GetChainIdx(self->chainB, sz - 2);
+        const Vertex& prevVertex = GetVertex(vPages, prevIndex);
+        uint32_t lastIndex = GetChainIdx(self->chainB, sz - 1);
+        const Vertex& lastVertex = GetVertex(vPages, lastIndex);
+        float cross = CrossDiff(prevVertex, lastVertex, v);
         if (cross == 0.0f)
             return true;
         int d = self->dirB;
@@ -112,37 +113,37 @@ extern "C" bool sub_140e92a30(TessState* self, uint32_t idx) {
     if (mode == 2) {
         if (flag) {
             uint64_t sz = self->chainB.size;
-            uint32_t i0 = GetChainIdx(self->chainB, sz - 2);
-            const Vertex& p0 = GetVertex(vPages, i0);
-            uint32_t i1 = GetChainIdx(self->chainB, sz - 1);
-            const Vertex& p1 = GetVertex(vPages, i1);
-            return CrossDiff(p0, p1, v) <= 0.0f;
+            uint32_t prevIndex = GetChainIdx(self->chainB, sz - 2);
+            const Vertex& prevVertex = GetVertex(vPages, prevIndex);
+            uint32_t lastIndex = GetChainIdx(self->chainB, sz - 1);
+            const Vertex& lastVertex = GetVertex(vPages, lastIndex);
+            return CrossDiff(prevVertex, lastVertex, v) <= 0.0f;
         } else {
             uint64_t sz = self->chainA.size;
-            uint32_t i0 = GetChainIdx(self->chainA, sz - 2);
-            const Vertex& p0 = GetVertex(vPages, i0);
-            uint32_t i1 = GetChainIdx(self->chainA, sz - 1);
-            const Vertex& p1 = GetVertex(vPages, i1);
-            return CrossDiff(p0, p1, v) >= 0.0f;
+            uint32_t prevIndex = GetChainIdx(self->chainA, sz - 2);
+            const Vertex& prevVertex = GetVertex(vPages, prevIndex);
+            uint32_t lastIndex = GetChainIdx(self->chainA, sz - 1);
+            const Vertex& lastVertex = GetVertex(vPages, lastIndex);
+            return CrossDiff(prevVertex, lastVertex, v) >= 0.0f;
         }
     } else if (mode == 3) {
         uint64_t sz = self->chainB.size;
-        uint32_t i0 = GetChainIdx(self->chainB, sz - 2);
-        const Vertex& p0 = GetVertex(vPages, i0);
-        uint32_t i1 = GetChainIdx(self->chainB, sz - 1);
-        const Vertex& p1 = GetVertex(vPages, i1);
+        uint32_t prevIndex = GetChainIdx(self->chainB, sz - 2);
+        const Vertex& prevVertex = GetVertex(vPages, prevIndex);
+        uint32_t lastIndex = GetChainIdx(self->chainB, sz - 1);
+        const Vertex& lastVertex = GetVertex(vPages, lastIndex);
         if (!flag)
             return true;
-        return CrossDiff(p0, p1, v) <= 0.0f;
+        return CrossDiff(prevVertex, lastVertex, v) <= 0.0f;
     } else if (mode == 4) {
         uint64_t sz = self->chainA.size;
-        uint32_t i0 = GetChainIdx(self->chainA, sz - 2);
-        const Vertex& p0 = GetVertex(vPages, i0);
-        uint32_t i1 = GetChainIdx(self->chainA, sz - 1);
-        const Vertex& p1 = GetVertex(vPages, i1);
+        uint32_t prevIndex = GetChainIdx(self->chainA, sz - 2);
+        const Vertex& prevVertex = GetVertex(vPages, prevIndex);
+        uint32_t lastIndex = GetChainIdx(self->chainA, sz - 1);
+        const Vertex& lastVertex = GetVertex(vPages, lastIndex);
         if (flag)
             return true;
-        return CrossDiff(p0, p1, v) >= 0.0f;
+        return CrossDiff(prevVertex, lastVertex, v) >= 0.0f;
     }
 
     return true;

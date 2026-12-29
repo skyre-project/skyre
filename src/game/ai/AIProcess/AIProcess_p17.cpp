@@ -3191,6 +3191,7 @@ void AIProcess::ProcessFleeNonCombat_High(Actor* actor) {
 }
 
 // sub_140710480  name: AIProcess::ProcessUseWeapon_High  // src: LE_MAP (?ProcessUseWeapon_High@AIProcess@@AAE_NPAVActor@@@Z, matched within its source file (tools: small pool), confidence: medium: score 21.6, gap 5.0)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // self = AIProcess, a2 = the Actor. Resolves the package (sub_1406e9a80) target into a NiPointer, writes the
 // package's object kind to middle-high+0x300, equips the requested weapon/object (sub_1406dc310 / sub_1406dcb00),
 // counts volleys at high+0x448/+0x44a/+0x44c, checks line of fire against nearby actors and finally picks an attack
@@ -3386,10 +3387,10 @@ bool AIProcess::ProcessUseWeapon_High(Actor* actor /* src: GUESS (medium) (a2 in
                 unsigned hiCnt = pd->unk22;  // src: GUESS (medium) (volley max)
                 unsigned loCnt = pd->unk20;  // src: GUESS (medium) (volley min)
                 int n = BSRandom_UnsignedInt(GetSharedRandomGenerator(), hiCnt - loCnt) + loCnt;  // src: GUESS (low) (rolled volley size)
-                Struct_140710480_hi2* hi2 = (Struct_140710480_hi2*)self_->high;  // src: GUESS (low) (high-process data)
+                Struct_140710480_hi2* highState = (Struct_140710480_hi2*)self_->high;  // src: GUESS (low) (high-process data)
                 if (!(n > 0))
-                    n = hi2->unk44A;
-                hi2->unk44A = n;
+                    n = highState->unk44A;
+                highState->unk44A = n;
             }
         }
         hi = (char*)self_->high;

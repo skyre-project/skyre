@@ -329,6 +329,7 @@ extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char
 extern "C" __declspec(dllimport) int strcat_s(char* dst, unsigned long long cap, const char* src);
 
 // sub_14154ddd0  name: BSWaterShader::SetupGeometry  // src: LE_MAP (by vtable slot, confidence: high: slot 0x6 of BSShader; 2 of 2 other sourced functions in this slot have the name)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14154ddd0 -- BSWaterShader::SetupGeometry: fill the water VS/PS constant buffers (view/proj matrices,
 // reflection matrix, water plane, light list, viewport), bind them, then update the cached render state
 // (pixel-shader technique, textures, sampler modes) in the shader-state block at 0x1420cfc00.
@@ -358,8 +359,8 @@ void BSWaterShader::SetupGeometry(char* passArg) {
         psBuf->unk08 = mp.pData;
     }
 
-    Mat m130, mm10, mb0, mf0;
-    NiTransform_ToCameraRelativeMatrix(m130.m, xf);
+    Mat cameraMatrix, mm10, mb0, mf0;
+    NiTransform_ToCameraRelativeMatrix(cameraMatrix.m, xf);
     {
         float* dst = (float*)vsBuf->unk08 + (unsigned long long)((BSShaderProgramData*)(*(char**)BSGraphics_pDefaultContext))->unk50;
         NiTransform_ToCameraRelativeMatrix(mm10.m, xf);
@@ -372,27 +373,27 @@ void BSWaterShader::SetupGeometry(char* passArg) {
         D3DXMatrixTranspose_a9c78(dst, mb0.m);
     }
     {
-        float s0 = ((clib::NiPoint3*)g_BSGraphics_UpdateCameraState_float)->x;
-        float s1 = ((clib::NiPoint3*)g_BSGraphics_UpdateCameraState_float)->y;
-        float s2 = ((clib::NiPoint3*)g_BSGraphics_UpdateCameraState_float)->z;
+        float savedX = ((clib::NiPoint3*)g_BSGraphics_UpdateCameraState_float)->x;
+        float savedY = ((clib::NiPoint3*)g_BSGraphics_UpdateCameraState_float)->y;
+        float savedZ = ((clib::NiPoint3*)g_BSGraphics_UpdateCameraState_float)->z;
         ((clib::NiPoint3*)g_BSGraphics_UpdateCameraState_float)->x = ((clib::NiPoint3*)g_BSGraphics_State_UpdateCameraState_float)->x;
         ((clib::NiPoint3*)g_BSGraphics_UpdateCameraState_float)->y = ((clib::NiPoint3*)g_BSGraphics_State_UpdateCameraState_float)->y;
         ((clib::NiPoint3*)g_BSGraphics_UpdateCameraState_float)->z = ((clib::NiPoint3*)g_BSGraphics_State_UpdateCameraState_float)->z;
         float* dst = (float*)vsBuf->unk08 + (unsigned long long)((BSShaderProgramData*)(*(char**)BSGraphics_pDefaultContext))->unk52;
         NiTransform_ToCameraRelativeMatrix(mf0.m, xf);
         D3DXMatrixTranspose_a9c78(dst, mf0.m);
-        ((clib::NiPoint3*)g_BSGraphics_UpdateCameraState_float)->x = s0;
-        ((clib::NiPoint3*)g_BSGraphics_UpdateCameraState_float)->y = s1;
-        ((clib::NiPoint3*)g_BSGraphics_UpdateCameraState_float)->z = s2;
+        ((clib::NiPoint3*)g_BSGraphics_UpdateCameraState_float)->x = savedX;
+        ((clib::NiPoint3*)g_BSGraphics_UpdateCameraState_float)->y = savedY;
+        ((clib::NiPoint3*)g_BSGraphics_UpdateCameraState_float)->z = savedZ;
     }
 
     unsigned nLights = (lights < 8) ? lights : 0;  // r12d, rbp+0x1f8
     if (!nLights) {
         float* dst = (float*)psHolder->perGeometryData + (unsigned long long)((BSPixelShaderState*)(*(char**)g_BSGraphics_SetPixelShader_pBSPixelShaderState))->unk40;
-        Mat m30, m70, bias;
-        NiTransform_ToCameraRelativeMatrix(m30.m, xf);
+        Mat viewMatrix, m70, bias;
+        NiTransform_ToCameraRelativeMatrix(viewMatrix.m, xf);
         const void* proj = *(char*)g_ToggleWaterJittering_Execute_flag ? (const void*)g_BSGraphics_UpdatePerFrameConstants_vector_4 : (const void*)g_BSWaterShader_SetupGeometry_vector;
-        D3DXMatrixMultiplyTranspose(m70.m, m30.m, proj);
+        D3DXMatrixMultiplyTranspose(m70.m, viewMatrix.m, proj);
         static const float kBias[16] = {0.5f, 0.0f, 0.0f, 0.5f, 0.0f, 0.5f, 0.0f, 0.5f,
                                         0.0f, 0.0f, 0.5f, 0.5f, 0.0f, 0.0f, 0.0f, 1.0f};
         memcpy(bias.m, kBias, sizeof(kBias));
@@ -428,10 +429,10 @@ void BSWaterShader::SetupGeometry(char* passArg) {
         d[iPlane + 1] = ny;
         d[iPlane + 2] = nz;
         d[iPlane + 3] = dd;
-        float u0 = ((Struct_14154ddd0_DAT_1420cfff0*)g_BSGraphics_UpdatePerFrameConstants_float)->unk00;
-        float u1 = *(float*)(((g_BSGraphics_UpdatePerFrameConstants_vector_3 + 0x4)) + 0);
-        d[iUv] = u0;
-        d[iUv + 1] = u1;
+        float uvOffsetX = ((Struct_14154ddd0_DAT_1420cfff0*)g_BSGraphics_UpdatePerFrameConstants_float)->unk00;
+        float uvOffsetY = *(float*)(((g_BSGraphics_UpdatePerFrameConstants_vector_3 + 0x4)) + 0);
+        d[iUv] = uvOffsetX;
+        d[iUv + 1] = uvOffsetY;
     }
 
     if (nLights) {

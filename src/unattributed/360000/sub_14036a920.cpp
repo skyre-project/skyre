@@ -12,7 +12,7 @@ extern "C" float crt_cosf(float);  // 1415a98e8
 extern "C" float acosf_a98fa(float);  // 1415a98fa
 
 // Parses a script parameter, then writes sin(deg) or asin(clamped)*deg to *outAngle.
-extern "C" char sub_14036a920(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* arg3 /* src: GUESS (low) */, TESObjectREFR* arg4 /* src: GUESS (low) */, Script* script /* src: GUESS (medium) */, ScriptLocals* ctx /* src: GUESS (medium) */, double* outAngle /* src: GUESS (medium) */, unsigned* offset /* src: GUESS (medium) */) {
+extern "C" char sub_14036a920(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* reference /* src: GUESS (low) */, TESObjectREFR* secondRef /* src: GUESS (low) */, Script* script /* src: GUESS (medium) */, ScriptLocals* ctx /* src: GUESS (medium) */, double* outAngle /* src: GUESS (medium) */, unsigned* offset /* src: GUESS (medium) */) {
     char parsed;  // src: GUESS (high)
     float rawValue;  // src: GUESS (medium)
     unsigned clampBits;  // src: GUESS (medium)
@@ -21,7 +21,7 @@ extern "C" char sub_14036a920(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, 
     int isArcSine;  // src: GUESS (medium)
     isArcSine = 0;
     rawValue = 0.0f;
-    parsed = Script_ParseParameters((char*)self, (char*)data, offset, arg3, (long long)arg4, script, (long long)ctx, &rawValue, &isArcSine);  // src: GUESS (low)
+    parsed = Script_ParseParameters((char*)self, (char*)data, offset, reference, (long long)secondRef, script, (long long)ctx, &rawValue, &isArcSine);  // src: GUESS (low)
     if (parsed) {
         value = rawValue;
         if (isArcSine) {

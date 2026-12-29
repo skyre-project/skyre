@@ -21,10 +21,10 @@ struct Span {
 };
 }
 
-extern "C" void sub_1414497c0(const Span* a1, Opaque_1414497c0_a2* a2, Opaque_1414497c0_a3* a3, Opaque_1414497c0_a4* a4) {
-    const char* cur = a1->data;
+extern "C" void sub_1414497c0(const Span* span /* src: GUESS (low) */, Opaque_1414497c0_a2* sink /* src: GUESS (low) */, Opaque_1414497c0_a3* a3, Opaque_1414497c0_a4* context /* src: GUESS (low) */) {
+    const char* cur = span->data;
     bool escaped = false;
-    const char* end = cur + a1->size;
+    const char* end = cur + span->size;
     if (cur == end)
         return;
 
@@ -37,19 +37,19 @@ extern "C" void sub_1414497c0(const Span* a1, Opaque_1414497c0_a2* a2, Opaque_14
                 const char* pEnd = lookahead;
                 for (; p != pEnd; ++p) {
                     if (*p == '\\' && (uint64_t)(pEnd - p) >= 6 && p[1] == 'u') {
-                        unsigned short cp = bnet_ParseHex4(p + 2, 0, 0, a4);
+                        unsigned short cp = bnet_ParseHex4(p + 2, 0, 0, context);
                         if (cp < 0x80u) {
                             char buf1[2];
                             buf1[0] = cp;
                             buf1[1] = 0;
-                            FixedString_Append_702c0(a2, buf1, 1);
+                            FixedString_Append_702c0(sink, buf1, 1);
                             p += 5;
                         } else if (cp < 0x800u) {
                             char buf2[3];
                             buf2[2] = 0;
                             buf2[1] = (cp & 0x3F) | 0x80;
                             buf2[0] = (cp >> 6) | 0xC0;
-                            FixedString_Append_702c0(a2, buf2, 2);
+                            FixedString_Append_702c0(sink, buf2, 2);
                             p += 5;
                         } else {
                             if ((unsigned short)(cp + 0x2800) > 0x7FFu) {
@@ -58,12 +58,12 @@ extern "C" void sub_1414497c0(const Span* a1, Opaque_1414497c0_a2* a2, Opaque_14
                                 buf3[0] = (cp >> 12) | 0xE0;
                                 buf3[2] = (cp & 0x3F) | 0x80;
                                 buf3[1] = ((cp >> 6) & 0x3F) | 0x80;
-                                FixedString_Append_702c0(a2, buf3, 3);
+                                FixedString_Append_702c0(sink, buf3, 3);
                             }
                             p += 5;
                         }
                     } else {
-                        FixedString_Append_702c0(a2, p, 1);
+                        FixedString_Append_702c0(sink, p, 1);
                     }
                 }
                 cur += 4;
@@ -104,7 +104,7 @@ extern "C" void sub_1414497c0(const Span* a1, Opaque_1414497c0_a2* a2, Opaque_14
         }
         {
             char tmp = outChar;
-            FixedString_Append_702c0(a2, &tmp, 1);
+            FixedString_Append_702c0(sink, &tmp, 1);
         }
     next_char:
         if (++cur == end)

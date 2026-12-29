@@ -39,9 +39,9 @@ struct SharedPtr {
 
 }  // namespace
 
-extern "C" void sub_14130acb0(void* unusedArg /* src: GUESS (low) */, SharedPtr* a2) {
+extern "C" void sub_14130acb0(void* unusedArg /* src: GUESS (low) */, SharedPtr* source /* src: GUESS (low) */) {
     (void)unusedArg;
-    SharedPtr moved(*a2);
+    SharedPtr moved(*source);
     SharedPtr inner;
     bnet_User_GetSession_Locked_05930(moved.ptr, &inner);
     if (inner.ptr) {

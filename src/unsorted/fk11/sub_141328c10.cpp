@@ -157,21 +157,22 @@ struct TaskHolder {
 };
 }  // namespace
 
-extern "C" char* sub_141328c10(char* object /* src: GUESS (low) */, unsigned long long a2, Struct_141328c10_a3* download /* src: GUESS (medium) */, void* a4) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" char* sub_141328c10(char* object /* src: GUESS (low) */, unsigned long long userId /* src: GUESS (low) */, Struct_141328c10_a3* download /* src: GUESS (medium) */, void* source /* src: GUESS (low) */) {
     Holder h;
-    (*(void (**)(void*, Holder*))(*(uint64_t*)a4 + 0x18))(a4, &h);
-    h.ptr->unk4B8 = a2;
+    (*(void (**)(void*, Holder*))(*(uint64_t*)source + 0x18))(source, &h);
+    h.ptr->unk4B8 = userId;
 
     Out user;
-    bnet_UserRegistry_Find(&user, a2);
+    bnet_UserRegistry_Find(&user, userId);
 
-    SP v36 = {nullptr, nullptr};
+    SP userShared = {nullptr, nullptr};
     if (user.ctrl)
         _InterlockedIncrement(&user.ctrl->uses);
-    v36.ptr = user.ptr;
-    v36.ctrl = user.ctrl;
+    userShared.ptr = user.ptr;
+    userShared.ctrl = user.ctrl;
 
-    if (!std_shared_ptr_ReleaseAndTest(&v36)) {
+    if (!std_shared_ptr_ReleaseAndTest(&userShared)) {
         bnet_MakeErrorResult_0003000000000000_db5d0(object, &h);
         return object;
     }
@@ -207,11 +208,11 @@ extern "C" char* sub_141328c10(char* object /* src: GUESS (low) */, unsigned lon
     }
 
     {
-        const char* v11 = bnet_TextOrEmpty((char*)download->unk10);
+        const char* contentTypeText = bnet_TextOrEmpty((char*)download->unk10);
         JsonWriter_BeginMember((char*)&buffer);
         JsonWriter_WriteKey(&buffer, str_ContentType);
         EscBuf escBuf;
-        uint64_t* r = (uint64_t*)JsonText_FromString(&escBuf, v11);
+        uint64_t* r = (uint64_t*)JsonText_FromString(&escBuf, contentTypeText);
         const char* s = (const char*)r[0];
         if ((const char*)r[2] == s)
             s = (const char*)(r + 4);
@@ -220,16 +221,16 @@ extern "C" char* sub_141328c10(char* object /* src: GUESS (low) */, unsigned lon
 
     Opaque_141328c10_v14* unk18 = (Opaque_141328c10_v14*)download->unk18;
     if (unk18 && !bnet_IsNullOrEmpty((char*)unk18)) {
-        Opaque_141328c10_v15* v15 = (Opaque_141328c10_v15*)bnet_TextOrEmpty((char*)download->unk18);
-        JsonWriter_WriteTextMember(&buffer, str_ContentVersionId, v15);
+        Opaque_141328c10_v15* versionText = (Opaque_141328c10_v15*)bnet_TextOrEmpty((char*)download->unk18);
+        JsonWriter_WriteTextMember(&buffer, str_ContentVersionId, versionText);
     }
 
     {
-        const char* v16 = bnet_TextOrEmpty((char*)download->unk20);
+        const char* authorText = bnet_TextOrEmpty((char*)download->unk20);
         JsonWriter_BeginMember((char*)&buffer);
         JsonWriter_WriteKey(&buffer, str_AuthorBuid);
         EscBuf escBuf;
-        uint64_t* r = (uint64_t*)JsonText_FromString(&escBuf, v16);
+        uint64_t* r = (uint64_t*)JsonText_FromString(&escBuf, authorText);
         const char* s = (const char*)r[0];
         if ((const char*)r[2] == s)
             s = (const char*)(r + 4);
@@ -262,12 +263,12 @@ extern "C" char* sub_141328c10(char* object /* src: GUESS (low) */, unsigned lon
 
     JsonWriter_EndObject((Q*)&buffer);
 
-    void* v37[2];
-    v37[0] = str_DownloadStart;
+    void* eventPair[2];
+    eventPair[0] = str_DownloadStart;
     char* inline_buf = buffer.inline_buf;
     if (buffer.cur != buffer.data)
         inline_buf = buffer.data;
-    v37[1] = inline_buf;
+    eventPair[1] = inline_buf;
 
     Opaque_141328c10_v26* request = (Opaque_141328c10_v26*)((void* (*)(size_t))g_bnet_ModDetails_dtor_pItem)(0x23040);
     SP userHolder = {nullptr, nullptr};
@@ -277,11 +278,11 @@ extern "C" char* sub_141328c10(char* object /* src: GUESS (low) */, unsigned lon
     userHolder.ctrl = user.ctrl;
 
     TaskHolder taskHolder;
-    taskHolder.ptr = bnet_UgcModsStatsRequest_ctor(request, &userHolder, v37, &h);
+    taskHolder.ptr = bnet_UgcModsStatsRequest_ctor(request, &userHolder, eventPair, &h);
     taskHolder.del = bnet_DeleteObject_27d30;
 
-    Struct_141328c10_v27* v27 = (Struct_141328c10_v27*)bnet_GetGlobalContext();
-    bnet_Network_StartRequest((char*)v27->unk1A70, object, &taskHolder);
+    Struct_141328c10_v27* contextRef = (Struct_141328c10_v27*)bnet_GetGlobalContext();
+    bnet_Network_StartRequest((char*)contextRef->unk1A70, object, &taskHolder);
 
     return object;
 }

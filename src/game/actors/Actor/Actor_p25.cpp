@@ -2303,6 +2303,7 @@ void Actor::Resurrect_140678560(bool resetInventory /* src: GUESS (high) */) {
 }
 
 // sub_14067c380  name: Actor::UpdateMovement_Primary  // src: LE_MAP (?UpdateMovement_Primary@Actor@@QAEXM@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14067c380 -- (self, float dt): per-frame movement-delta application for a moving actor.  Builds two
 // 3-vectors A (translation delta) and B (rotation/extra delta) from one of three sources:
 //   * the actor is in a scripted/synchronised state (sub_140687c20, flag 0x10 at +0xcc, or (+0xc8 & 0xe000000) ==
@@ -2319,15 +2320,15 @@ void Actor::Resurrect_140678560(bool resetInventory /* src: GUESS (high) */) {
 void Actor::UpdateMovement_Primary(float dt) {
     SKD_FN(14067c380);
     float A[3], B[3], C[4], D[4], E[3], F[3], G[3], P[3], Q[9], R3[3], M[16], rot[3];
-    float f48, sk, bl, bh;
-    unsigned char b140, b150, b158;
+    float graphSpeed, sk, bl, bh;
+    unsigned char isSynced, b150, tweenReady;
     Struct_14067c380_animGraphRef* animGraphRef;  // [rbp-0x48]: counted ref (+8) filled by the animation graph vfunc +0x10  // src: GUESS (medium)
     Struct_14067c380_riderRec* riderRec;  // [rsp+0x40]  // src: GUESS (medium)
     Struct_14067c380_mountedBy* mountedBy;  // [rbp-0x78]  // src: GUESS (medium)
     Struct_14067c380_rsi* rsi;
     Struct_14067c380_rbx* rbx;
     __m128 sc;
-    float l0, l1, xs, tmp, xmm6, xmm7, xmm8, xmm9, xmm11, xmm12;
+    float sinAngle, cosAngle, xs, tmp, xmm6, xmm7, xmm8, xmm9, xmm11, xmm12;
     unsigned fl;
     IAnimationGraphManagerHolder* animGraph = &static_cast<IAnimationGraphManagerHolder&>(*this);  // src: GUESS (medium) (this+0x38 is the animation graph holder)
     AIProcess* processRec;  // src: GUESS (medium) (AIProcess record of this)
@@ -2362,12 +2363,12 @@ L149:
         if (r) r->unk218 |= 0x1000;
     }
     sc = sincosf_a8050(this->data.angle.z);
-    l0 = _mm_cvtss_f32(sc);
-    l1 = _mm_cvtss_f32(_mm_shuffle_ps(sc, sc, 1));
+    sinAngle = _mm_cvtss_f32(sc);
+    cosAngle = _mm_cvtss_f32(_mm_shuffle_ps(sc, sc, 1));
     {
         float ax = A[0], ay = A[1], az = A[2];
-        float nx = ((-l0) * ay) + (ax * l1);
-        float ny = (ax * l0) + (ay * l1);
+        float nx = ((-sinAngle) * ay) + (ax * cosAngle);
+        float ny = (ax * sinAngle) + (ay * cosAngle);
         A[0] = nx;
         A[1] = ny;
         A[2] = az;
@@ -2379,17 +2380,17 @@ L1c5:
     if ((this->actorState1.lifeState & 0x3c000) == 0xc000) goto La25;
 L1e7:
     animGraphRef = 0;
-    b140 = 0;
-    ((void (*)(void*, void*, unsigned char*))vf(animGraph, SlotOf(IAnimationGraphManagerHolder, GetGraphVariableImpl3)))(animGraph, &((FixedStrings * (*)()) FixedStrings_GetSingleton)()->bIsSynced, &b140);
-    if (b140) goto L476;
+    isSynced = 0;
+    ((void (*)(void*, void*, unsigned char*))vf(animGraph, SlotOf(IAnimationGraphManagerHolder, GetGraphVariableImpl3)))(animGraph, &((FixedStrings * (*)()) FixedStrings_GetSingleton)()->bIsSynced, &isSynced);
+    if (isSynced) goto L476;
     if (((unsigned char (*)(void*, char**))vf(animGraph, SlotOf(IAnimationGraphManagerHolder, GetAnimationGraphManagerImpl)))(animGraph, (char**)&animGraphRef)) {
         b150 = 0;
         ((void (*)(void*, void*, unsigned char*))vf(animGraph, SlotOf(IAnimationGraphManagerHolder, GetGraphVariableImpl3)))(animGraph, &((FixedStrings * (*)()) FixedStrings_GetSingleton)()->bSpeedSynced, &b150);
         if (b150) {
-            f48 = 0.0f;
-            ((void (*)(void*, void*, float*))vf(animGraph, SlotOf(IAnimationGraphManagerHolder, GetGraphVariableImpl1)))(animGraph, &((FixedStrings * (*)()) FixedStrings_GetSingleton)()->speed, &f48);
-            f48 = f48 * this->GetScale();
-            AIProcess_SetMiddleHigh_CurrentMovementSpeed(this->currentProcess, f48);
+            graphSpeed = 0.0f;
+            ((void (*)(void*, void*, float*))vf(animGraph, SlotOf(IAnimationGraphManagerHolder, GetGraphVariableImpl1)))(animGraph, &((FixedStrings * (*)()) FixedStrings_GetSingleton)()->speed, &graphSpeed);
+            graphSpeed = graphSpeed * this->GetScale();
+            AIProcess_SetMiddleHigh_CurrentMovementSpeed(this->currentProcess, graphSpeed);
         }
         unsigned saved = core1_tlsAllocTag;
         core1_tlsAllocTag = 0x50;
@@ -2488,26 +2489,26 @@ L637:
     if (((int (*)(char*))vf(riderRec, SlotOf(BSPathingRequest, GetType)))((char*)riderRec) == PathingRequestFlyHover_GetClassType()) goto L744;  // class: GUESS (confidence: medium) (read, not recorded)
     if (((int (*)(char*))vf(riderRec, SlotOf(BSPathingRequest, GetType)))((char*)riderRec) != PathingRequestFlyAction_GetClassType()) goto L7e8;  // class: GUESS (confidence: medium) (read, not recorded)
 L744: {
-    Struct_14067c380_r14* r14 = (Struct_14067c380_r14*)riderRec;
+    Struct_14067c380_r14* pathRecord = (Struct_14067c380_r14*)riderRec;
     char* g = (char*)this->movementController;
     if (!g) goto L7e8;
     rbx = (Struct_14067c380_rbx*)((char* (*)(char*, void*))vf(g, SlotOf(IMovementControllerRegisterInterface, GetInterface_3)))(g, IMovementQueryPathFollowing_TypeString);  // class: GUESS (confidence: medium) (read, not recorded)
     if (!rbx) goto L7e8;
     if (!((unsigned char (*)(char*))vf(rbx, SlotOf(IMovementQueryPathFollowing, IsPathing)))((char*)rbx)) goto L7e8;  // class: RECORDED (receiver seen in the original game)
-    int v70 = 0;
-    ((void (*)(char*, int*))(*(const IMovementQueryPathFollowing_vtbl**)rbx)->GetDistanceToCurrentGoal)((char*)rbx, &v70);  // class: RECORDED (receiver seen in the original game)
-    animGraph->SetGraphVariable(&((FixedStrings * (*)()) FixedStrings_GetSingleton)()->distToGoal, *(float*)&v70);
+    int goalDistance = 0;
+    ((void (*)(char*, int*))(*(const IMovementQueryPathFollowing_vtbl**)rbx)->GetDistanceToCurrentGoal)((char*)rbx, &goalDistance);  // class: RECORDED (receiver seen in the original game)
+    animGraph->SetGraphVariable(&((FixedStrings * (*)()) FixedStrings_GetSingleton)()->distToGoal, *(float*)&goalDistance);
     animGraph->SetGraphVariableBool(&((FixedStrings * (*)()) FixedStrings_GetSingleton)()->hasTweenSpeed, 1);
-    xmm6 = r14->unk110;
+    xmm6 = pathRecord->unk110;
     animGraph->SetGraphVariable(&((FixedStrings * (*)()) FixedStrings_GetSingleton)()->tweenSpeed, xmm6);
 }
     goto L800;
 L7e8:
     IAnimationGraphManagerHolder_SetGraphVariableBool(animGraph, &((FixedStrings * (*)()) FixedStrings_GetSingleton)()->hasTweenSpeed, 0);
 L800:
-    b158 = 0;
-    ((void (*)(void*, void*, unsigned char*))vf(animGraph, SlotOf(IAnimationGraphManagerHolder, GetGraphVariableImpl3)))(animGraph, &((FixedStrings * (*)()) FixedStrings_GetSingleton)()->bTweenUpdate, &b158);
-    if (!b158) goto L9e3;
+    tweenReady = 0;
+    ((void (*)(void*, void*, unsigned char*))vf(animGraph, SlotOf(IAnimationGraphManagerHolder, GetGraphVariableImpl3)))(animGraph, &((FixedStrings * (*)()) FixedStrings_GetSingleton)()->bTweenUpdate, &tweenReady);
+    if (!tweenReady) goto L9e3;
     if (((int (*)(char*))vf(riderRec, SlotOf(BSPathingRequest, GetType)))((char*)riderRec) != PathingRequestFlyAction_GetClassType()) goto L9e3;  // class: GUESS (confidence: medium) (read, not recorded)
     {
         char* hnd = 0;
@@ -2536,10 +2537,10 @@ L800:
                     if (!rax) goto L959;
                 }
             }
-            char* r14 = (char*)rax->GetBodyPart(4);
-            if (!r14) goto L959;
-            if (*(long long*)r14 == 0) goto L959;
-            unsigned long long k = BSUtilities_GetObjectByName(TESObjectREFR_Get3D2((char*)rsi), r14, true);
+            char* pathRecord = (char*)rax->GetBodyPart(4);
+            if (!pathRecord) goto L959;
+            if (*(long long*)pathRecord == 0) goto L959;
+            unsigned long long k = BSUtilities_GetObjectByName(TESObjectREFR_Get3D2((char*)rsi), pathRecord, true);
             if (!k) goto L959;
             Struct_14067c380_t* t = (Struct_14067c380_t*)((char* (*)(void*))vf((void*)k, SlotOf(NiObject, AsNode)))((void*)k);  // class: GUESS (confidence: medium) (read, not recorded)
             if (!t) goto L959;
@@ -2662,9 +2663,9 @@ Lc65:
     xmm9 = this->data.location.z;
     if (!((this->formFlags >> 4) & 1)) goto Ld48;
     {
-        float s48 = this->data.angle.x;
+        float facingPitch = this->data.angle.x;
         float r = ((float (*)(char*, int))vf(this, SlotOf(Actor, GetHeading)))((char*)this, 0);
-        NiMatrix3_FromEulerAnglesZXY(M, r, s48, 0.0f);
+        NiMatrix3_FromEulerAnglesZXY(M, r, facingPitch, 0.0f);
         P[0] = (((A[0] * M[0]) + (A[1] * M[1])) + (A[2] * M[2])) + this->data.location.x;
         P[1] = (((A[0] * M[3]) + (A[1] * M[4])) + (A[2] * M[5])) + this->data.location.y;
         P[2] = (((A[0] * M[6]) + (A[1] * M[7])) + (A[2] * M[8])) + this->data.location.z;
@@ -2677,11 +2678,11 @@ Ld48: {
         vecp = A;
     } else {
         sc = sincosf_a8050(this->data.angle.x);
-        l0 = _mm_cvtss_f32(sc);
-        l1 = _mm_cvtss_f32(_mm_shuffle_ps(sc, sc, 1));
+        sinAngle = _mm_cvtss_f32(sc);
+        cosAngle = _mm_cvtss_f32(_mm_shuffle_ps(sc, sc, 1));
         R3[0] = A[0];
-        R3[1] = (A[2] * l0) + (A[1] * l1);
-        R3[2] = (A[2] * l1) - (A[1] * l0);
+        R3[1] = (A[2] * sinAngle) + (A[1] * cosAngle);
+        R3[2] = (A[2] * cosAngle) - (A[1] * sinAngle);
         vecp = R3;
     }
     ((void (*)(char*, float, float*))(*(const Actor_vtbl**)this)->Move)((char*)this, dt, vecp);  // class: GUESS (confidence: medium) (read, not recorded)
@@ -2714,10 +2715,10 @@ Ldc8:
 
 Lef8:
     sc = sincosf_a8050(this->data.angle.z);
-    l0 = _mm_cvtss_f32(sc);
-    l1 = _mm_cvtss_f32(_mm_shuffle_ps(sc, sc, 1));
-    P[0] = ((l0 * A[1]) + (A[0] * l1)) + this->data.location.x;
-    P[1] = ((A[1] * l1) - (A[0] * l0)) + this->data.location.y;
+    sinAngle = _mm_cvtss_f32(sc);
+    cosAngle = _mm_cvtss_f32(_mm_shuffle_ps(sc, sc, 1));
+    P[0] = ((sinAngle * A[1]) + (A[0] * cosAngle)) + this->data.location.x;
+    P[1] = ((A[1] * cosAngle) - (A[0] * sinAngle)) + this->data.location.y;
     P[2] = A[2] + this->data.location.z;
     TESObjectREFR_SetLocationOnReference(this, P);
 }

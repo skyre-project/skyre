@@ -76,39 +76,39 @@ __forceinline unsigned GetElem(Struct_1404df3e0* node, uint16_t idx, uint16_t co
 
 }  // namespace
 
-extern "C" bool sub_1404df3e0(Struct_1404df3e0* a1, unsigned int* a2, ScrapArray* a3) {
+extern "C" bool sub_1404df3e0(Struct_1404df3e0* navNode /* src: GUESS (low) */, unsigned int* targetId /* src: GUESS (low) */, ScrapArray* sortedEntries /* src: GUESS (low) */) {
     bool result = false;
     bool dummyFound;
-    unsigned insIdx = BinarySearch(a3, (uintptr_t)a1, &dummyFound);
+    unsigned insIdx = BinarySearch(sortedEntries, (uintptr_t)navNode, &dummyFound);
     if (insIdx != 0xFFFFFFFF) {
-        AllocFunctor func(a3);
-        if (BSTArrayBase_InsertUninitialized(&a3->size, &func.vftbl, a3->data, a3->cap, insIdx, 8)) {
-            a3->data[insIdx] = (uintptr_t)a1;
+        AllocFunctor func(sortedEntries);
+        if (BSTArrayBase_InsertUninitialized(&sortedEntries->size, &func.vftbl, sortedEntries->data, sortedEntries->cap, insIdx, 8)) {
+            sortedEntries->data[insIdx] = (uintptr_t)navNode;
         }
     }
 
     uint16_t i = 0;
-    uint16_t count = a1->unk22;
+    uint16_t count = navNode->unk22;
     for (; i < count; ++i) {
         if (result)
             return result;
-        unsigned val = GetElem((Struct_1404df3e0*)(uintptr_t)a1, i, count);
-        result = (val == *a2);
+        unsigned val = GetElem((Struct_1404df3e0*)(uintptr_t)navNode, i, count);
+        result = (val == *targetId);
     }
 
     if (!result) {
-        for (uint16_t j = 0; j < count; count = a1->unk22) {
+        for (uint16_t j = 0; j < count; count = navNode->unk22) {
             if (result)
                 break;
-            unsigned id = GetElem((Struct_1404df3e0*)(uintptr_t)a1, j, count);
+            unsigned id = GetElem((Struct_1404df3e0*)(uintptr_t)navNode, j, count);
             void* mgr = BSNavmeshInfoMap_pInstance;
             Struct_1404df3e0_child* child = (Struct_1404df3e0_child*)((unsigned long long (*)(void*, unsigned long long))(*(const BSNavmeshInfoMap_vtbl**)mgr)->GetNavmeshInfo)(mgr, id);
             if (child && (uintptr_t)child->unk28 != 0) {
                 bool found = false;
-                unsigned pos = BinarySearch(a3, (uintptr_t)child, &found);
+                unsigned pos = BinarySearch(sortedEntries, (uintptr_t)child, &found);
                 unsigned foundIdx = found ? pos : 0xFFFFFFFF;
                 if (foundIdx == 0xFFFFFFFF) {
-                    result = sub_1404df3e0((Struct_1404df3e0*)child, a2, a3);
+                    result = sub_1404df3e0((Struct_1404df3e0*)child, targetId, sortedEntries);
                 }
             }
             ++j;

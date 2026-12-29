@@ -25,20 +25,21 @@ extern "C" float DAT_1420b3420;
 extern "C" float DAT_1420b3408;
 extern "C" char str_1418408e0[];
 
-extern "C" char sub_14036ee80(SCRIPT_PARAMETER* self, SCRIPT_FUNCTION__ScriptData* scriptfunctionScriptData, TESObjectREFR* reference, TESObjectREFR* a4, Script* script, ScriptLocals* scriptLocals, double* a7, int* a8) {
-    unsigned v12 = 0;
-    unsigned l60 = 0;
-    unsigned l68 = 0;
-    unsigned l64 = 0;
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" char sub_14036ee80(SCRIPT_PARAMETER* self, SCRIPT_FUNCTION__ScriptData* scriptfunctionScriptData, TESObjectREFR* reference, TESObjectREFR* secondRef /* src: GUESS (low) */, Script* script, ScriptLocals* scriptLocals, double* a7, int* offsetOut /* src: GUESS (low) */) {
+    unsigned levelZeroDist = 0;
+    unsigned levelOneDist = 0;
+    unsigned unusedDist = 0;
+    unsigned maxDist = 0;
     char result;
-    if (!self || (result = Script_ParseParameters((char*)self, (char*)scriptfunctionScriptData, (unsigned*)a8, reference, (long long)a4, script, (long long)scriptLocals, (char*)&v12, (char*)&l60, (char*)&l68, (char*)&l64)) != 0) {
+    if (!self || (result = Script_ParseParameters((char*)self, (char*)scriptfunctionScriptData, (unsigned*)offsetOut, reference, (long long)secondRef, script, (long long)scriptLocals, (char*)&levelZeroDist, (char*)&levelOneDist, (char*)&unusedDist, (char*)&maxDist)) != 0) {
         if (TES_GetWorldSpace(g_tes)) {
             unsigned long long worldSpace = TES_GetWorldSpace(g_tes);
             BGSTerrainManager* inheritedField = TESWorldSpace_GetTerrainManager((TESWorldSpace*)worldSpace);
             if (inheritedField) {
-                fBlockLevel0Distance_TerrainManager = *(float*)&v12;
-                fBlockMaximumDistance_TerrainManager = *(float*)&l64;
-                fBlockLevel1Distance_TerrainManager = *(float*)&l60;
+                fBlockLevel0Distance_TerrainManager = *(float*)&levelZeroDist;
+                fBlockMaximumDistance_TerrainManager = *(float*)&maxDist;
+                fBlockLevel1Distance_TerrainManager = *(float*)&levelOneDist;
                 int updateMode = 1;
                 inheritedField->Update((float*)((char*)Main_spWorldRoot->camera + 0xa0), (unsigned int*)&updateMode);
                 ConsoleLog_PrintLine(g_pConsoleLog, str_ChangedLODObjectDistance);

@@ -179,31 +179,31 @@ struct TargetObj {
 
 }  // namespace
 
-extern "C" void* sub_1405ff1b0(TargetObj* a1, u64 a2, SharedPtrArg a3, FuncArg a4, const Arg5* a5) {
-    __assume(a1 != nullptr);
-    a1->f00 = a2;
-    a1->sp.ptr = nullptr;
-    a1->sp.ctrl = nullptr;
-    RefCtrl* c = a3.ctrl;
+extern "C" void* sub_1405ff1b0(TargetObj* target /* src: GUESS (low) */, u64 id /* src: GUESS (low) */, SharedPtrArg sharedPointer /* src: GUESS (low) */, FuncArg callback /* src: GUESS (low) */, const Arg5* settings /* src: GUESS (low) */) {
+    __assume(target != nullptr);
+    target->f00 = id;
+    target->sp.ptr = nullptr;
+    target->sp.ctrl = nullptr;
+    RefCtrl* c = sharedPointer.ctrl;
     if (c) {
         _InterlockedIncrement(&c->uses);
     }
-    a1->sp.ptr = a3.ptr;
-    a1->sp.ctrl = a3.ctrl;
+    target->sp.ptr = sharedPointer.ptr;
+    target->sp.ctrl = sharedPointer.ctrl;
 
-    new (&a1->fn) Member18(a4);
+    new (&target->fn) Member18(callback);
 
-    a1->f58 = 0xFFFFFFFF;
-    a1->f5c = 0;
-    a1->f5e = 0;
-    a1->f60 = 0;
-    a1->f68 = 0;
+    target->f58 = 0xFFFFFFFF;
+    target->f5c = 0;
+    target->f5e = 0;
+    target->f60 = 0;
+    target->f68 = 0;
 
-    new (&a1->m70) Member70();
+    new (&target->m70) Member70();
 
-    a1->f88 = 0;
+    target->f88 = 0;
 
-    new (&a1->m90) Member90(a5);
+    new (&target->m90) Member90(settings);
 
-    return a1;
+    return target;
 }

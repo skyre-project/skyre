@@ -3,6 +3,6 @@
 #include "types/ConeProjectile.h"
 #include "skd_derived.h"
 
-extern "C" ConeProjectile* sub_1407e3350(BSHandleRefObject* a1, char a2) {
-    return (ConeProjectile*)SKD_DERIVED(ConeProjectile, a1)->DeletingDtor(a2);
+extern "C" ConeProjectile* sub_1407e3350(BSHandleRefObject* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (ConeProjectile*)SKD_DERIVED(ConeProjectile, subobject)->DeletingDtor(deleteFlags);
 }

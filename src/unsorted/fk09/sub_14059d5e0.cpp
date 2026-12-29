@@ -71,12 +71,12 @@ struct Holder {
 };
 }  // namespace
 
-extern "C" bool sub_14059d5e0(Holder* a1) {
+extern "C" bool sub_14059d5e0(Holder* holder /* src: GUESS (low) */) {
     SourceEntry entry;
     const char* def = &str_Empty_19;
     const char* targetName = def;
-    if (a1->obj->name) {
-        targetName = a1->obj->name;
+    if (holder->obj->name) {
+        targetName = holder->obj->name;
     }
 
     unsigned int i = 0;
@@ -125,7 +125,7 @@ extern "C" bool sub_14059d5e0(Holder* a1) {
             --g_MarketplaceDataProducer_Shutdown_BSTArrayBase;
         }
 
-        TargetObj* obj = a1->obj;
+        TargetObj* obj = holder->obj;
         if (obj->state18 == 0) {
             unsigned int val = obj->val48;
             SharedPtr sp = {nullptr, nullptr};
@@ -137,7 +137,7 @@ extern "C" bool sub_14059d5e0(Holder* a1) {
             sp.ptr = obj->ptr38;
             sp.ctrl = c;
             ImageCreationThread_Queue(&sp, val, &entry);
-            ReleaseSharedControlBlock_75800(a1);
+            ReleaseSharedControlBlock_75800(holder);
             return true;
         }
     }
@@ -148,7 +148,7 @@ not_found:
         def = entry.name.data;
     }
     sub_14059e320((void*)def, &dummy, (unsigned int)(nullptr), (unsigned int)(nullptr));
-    CtrlBlock* ctrl = a1->ctrl;
+    CtrlBlock* ctrl = holder->ctrl;
     if (ctrl) {
         if (_InterlockedExchangeAdd(&ctrl->useCount, -1) == 1) {
             ctrl->vtbl[0](ctrl);

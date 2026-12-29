@@ -29,15 +29,15 @@ extern "C" float crt_logf(float a0);  // 1415a993c
 
 extern "C" void* DAT_143275ae0;
 
-extern "C" __int64 sub_140decb10(Struct_140de83d0* a1, __int64 a2, unsigned __int64 a3) {
-    __int64 heap = a2;
-    Struct_140de83d0* self = a1;
-    if (!a3)
-        return GHashSetBase_Clear_e83d0(a1);
+extern "C" __int64 sub_140decb10(Struct_140de83d0* hashSet /* src: GUESS (low) */, __int64 memoryHeap /* src: GUESS (low) */, unsigned __int64 requestedCount /* src: GUESS (low) */) {
+    __int64 heap = memoryHeap;
+    Struct_140de83d0* self = hashSet;
+    if (!requestedCount)
+        return GHashSetBase_Clear_e83d0(hashSet);
 
     unsigned __int64 cap;
-    if (a3 >= 8) {
-        float f = (float)(__int64)(a3 - 1);
+    if (requestedCount >= 8) {
+        float f = (float)(__int64)(requestedCount - 1);
         int shift = (crt_logf(f) / 0.69314718f) + 1.0f;
         cap = 1ULL << shift;
     } else {
@@ -132,8 +132,8 @@ extern "C" __int64 sub_140decb10(Struct_140de83d0* a1, __int64 a2, unsigned __in
                     void* a = GMemory_pGlobalHeap;
                     (*(void(__fastcall**)(void*, unsigned __int64))(*(char**)a + 0x60))(a, node);
                 }
-                self = a1;
-                heap = a2;
+                self = hashSet;
+                heap = memoryHeap;
                 *(unsigned __int64*)(oldTable + byteOff + 0x10) = 0xFFFFFFFFFFFFFFFEULL;
             }
             byteOff += 0x20;

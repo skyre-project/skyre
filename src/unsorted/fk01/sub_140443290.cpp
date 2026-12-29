@@ -21,7 +21,7 @@ __forceinline unsigned int GetEntryId(Table* t, unsigned int idx) {
 }
 }
 
-extern "C" unsigned int sub_140443290(unsigned int a1) {
+extern "C" unsigned int sub_140443290(unsigned int targetId /* src: GUESS (high) */) {
     Table* t = (Table*)g_ActorValueList_ctor_pTable;
     unsigned int res = 0xFFFFFFFFu;
     unsigned int i = 0;
@@ -32,7 +32,7 @@ extern "C" unsigned int sub_140443290(unsigned int a1) {
         unsigned int id = GetEntryId(t, i);
         ++i;
         res = cur;
-        if (id != a1)
+        if (id != targetId)
             res = 0xFFFFFFFFu;
     } while (i < 0xA4);
     return res;

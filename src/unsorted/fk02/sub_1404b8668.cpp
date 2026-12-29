@@ -3,6 +3,6 @@
 #include "types/BSTerrainEffect.h"
 #include "skd_derived.h"
 
-extern "C" BSTerrainEffect* sub_1404b8668(BSTEventSinkT<PositionPlayerEvent>* a1, char a2) {
-    return (BSTerrainEffect*)SKD_DERIVED(BSTerrainEffect, a1)->DeletingDtor(a2);
+extern "C" BSTerrainEffect* sub_1404b8668(BSTEventSinkT<PositionPlayerEvent>* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (BSTerrainEffect*)SKD_DERIVED(BSTerrainEffect, subobject)->DeletingDtor(deleteFlags);
 }

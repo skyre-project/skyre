@@ -22,6 +22,7 @@ extern "C" double qword_141B5BE38;
 extern "C" double qword_141976EA0;
 extern "C" double qword_141A3FEA0;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140e753f0(const Struct_140e753f0_bgr* bgr /* src: GUESS (high) */, float* h /* src: GUESS (high) */, float* s /* src: GUESS (high) */, float* i /* src: GUESS (high) */) {
     float scale = flt_141B5BF6C;  // src: GUESS (medium)
     float bf = 0.0f;  // src: GUESS (medium)
@@ -40,9 +41,9 @@ extern "C" void sub_140e753f0(const Struct_140e753f0_bgr* bgr /* src: GUESS (hig
         s_val = qword_141B5BE38;
     } else {
         // saturation = 1 - min(r,g,b) / intensity
-        double m1 = _mm_cvtsd_f64(_mm_min_sd(_mm_set_sd(r), _mm_set_sd(g)));  // src: GUESS (medium)
-        double m2 = _mm_cvtsd_f64(_mm_min_sd(_mm_set_sd(m1), _mm_set_sd(b)));  // src: GUESS (medium)
-        s_val = qword_141B5BE38 - m2 / i_val;
+        double minimumRG = _mm_cvtsd_f64(_mm_min_sd(_mm_set_sd(r), _mm_set_sd(g)));  // src: GUESS (medium)
+        double minimumRGB = _mm_cvtsd_f64(_mm_min_sd(_mm_set_sd(minimumRG), _mm_set_sd(b)));  // src: GUESS (medium)
+        s_val = qword_141B5BE38 - minimumRGB / i_val;
     }
     if (r != g || g != b) {
         double rg = r - g;  // src: GUESS (medium)

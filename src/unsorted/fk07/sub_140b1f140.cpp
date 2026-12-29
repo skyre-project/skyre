@@ -33,78 +33,78 @@ static_assert(sizeof(Struct_140b1f140_a1) == 0x60, "Struct_140b1f140_a1 layout")
 }
 
 extern "C" void sub_140b1f140(
-    Struct_140b1f140_a1* a1,
-    Struct_140aff450* a2,
-    int32_t* a3,
-    int32_t a4,
-    void* a5,
-    bool a6,
-    bool a7,
-    bool a8) {
+    Struct_140b1f140_a1* owner /* src: GUESS (low) */,
+    Struct_140aff450* property /* src: GUESS (low) */,
+    int32_t* valuePtr /* src: GUESS (low) */,
+    int32_t index /* src: GUESS (low) */,
+    void* storage /* src: GUESS (low) */,
+    bool markDirty /* src: GUESS (low) */,
+    bool clamp /* src: GUESS (low) */,
+    bool isLoad /* src: GUESS (low) */) {
     int8_t val;
 
-    switch ((uint8_t)a2->unk22) {
+    switch ((uint8_t)property->unk22) {
     case 1:
-        if (a8) {
-            *a3 = *(uint8_t*)a5 != 0;
+        if (isLoad) {
+            *valuePtr = *(uint8_t*)storage != 0;
         } else {
-            uint8_t newVal = *(uint8_t*)a3 != 0;
-            uint8_t oldVal = *(uint8_t*)a5;
-            *(uint8_t*)a5 = newVal;
-            if (a6 && (oldVal != 0) != (newVal != 0)) {
-                a1->unk5C = 1;
+            uint8_t newVal = *(uint8_t*)valuePtr != 0;
+            uint8_t oldVal = *(uint8_t*)storage;
+            *(uint8_t*)storage = newVal;
+            if (markDirty && (oldVal != 0) != (newVal != 0)) {
+                owner->unk5C = 1;
             }
         }
         return;
 
     case 3:
     case 4:
-        if (a8) {
-            val = *(int8_t*)a5;
+        if (isLoad) {
+            val = *(int8_t*)storage;
             break;
         }
-        *(int8_t*)a5 = *(int8_t*)a3;
+        *(int8_t*)storage = *(int8_t*)valuePtr;
         return;
 
     case 5:
     case 6:
-        if (a8) {
-            val = *(int16_t*)a5;
+        if (isLoad) {
+            val = *(int16_t*)storage;
             break;
         }
-        *(int16_t*)a5 = *(int8_t*)a3;
+        *(int16_t*)storage = *(int8_t*)valuePtr;
         return;
 
     case 7:
     case 8:
-        if (a8) {
-            val = *(int32_t*)a5;
+        if (isLoad) {
+            val = *(int32_t*)storage;
             break;
         }
-        *(int32_t*)a5 = *(int8_t*)a3;
+        *(int32_t*)storage = *(int8_t*)valuePtr;
         return;
 
     case 11:
-        if (a8) {
-            val = (int8_t)(int32_t)*(float*)a5;
+        if (isLoad) {
+            val = (int8_t)(int32_t)*(float*)storage;
             break;
         }
-        *(float*)a5 = *(int8_t*)a3;
+        *(float*)storage = *(int8_t*)valuePtr;
         return;
 
     default:
         return;
     }
 
-    if (a7) {
-        int64_t idx = a4;
-        int8_t maxVal = *(int8_t*)&((Struct_140b1f140_unk48_el*)a1->unk48)[idx].unk00;
-        int8_t minVal = *(int8_t*)&((Struct_140b1f140_unk40_el*)a1->unk40)[idx].unk00;
+    if (clamp) {
+        int64_t idx = index;
+        int8_t maxVal = *(int8_t*)&((Struct_140b1f140_unk48_el*)owner->unk48)[idx].unk00;
+        int8_t minVal = *(int8_t*)&((Struct_140b1f140_unk40_el*)owner->unk40)[idx].unk00;
         if (val < minVal) {
             val = minVal;
         } else if (val > maxVal) {
             val = maxVal;
         }
     }
-    *a3 = val;
+    *valuePtr = val;
 }

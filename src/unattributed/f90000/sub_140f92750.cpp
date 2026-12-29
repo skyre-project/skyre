@@ -5,10 +5,10 @@
 
 // Opaque_140f92750_out: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140f92750_out;
-extern "C" void sub_140f92750(float t /* src: GUESS (high) */, const char* k0 /* src: GUESS (medium) */, const char* k1 /* src: GUESS (medium) */, Opaque_140f92750_out* out /* src: GUESS (medium) */) {
+extern "C" void sub_140f92750(float t /* src: GUESS (high) */, const char* leftKey /* src: GUESS (medium) */, const char* rightKey /* src: GUESS (medium) */, Opaque_140f92750_out* out /* src: GUESS (medium) */) {
     if (t >= 1.0f) {
-        memcpy(out, k1 + 4, 0x10);
+        memcpy(out, rightKey + 4, 0x10);
         return;
     }
-    memcpy(out, k0 + 4, 0x10);
+    memcpy(out, leftKey + 4, 0x10);
 }

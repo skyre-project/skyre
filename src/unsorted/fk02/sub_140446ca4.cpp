@@ -3,6 +3,6 @@
 #include "types/ActorValueInfo.h"
 #include "skd_derived.h"
 
-extern "C" ActorValueInfo* sub_140446ca4(TESIcon* self, char a2) {
-    return (ActorValueInfo*)SKD_DERIVED(ActorValueInfo, self)->DeletingDtor(a2);
+extern "C" ActorValueInfo* sub_140446ca4(TESIcon* self, char deleteFlags /* src: GUESS (high) */) {
+    return (ActorValueInfo*)SKD_DERIVED(ActorValueInfo, self)->DeletingDtor(deleteFlags);
 }

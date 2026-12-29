@@ -1,8 +1,8 @@
 // name: GetPlatformName  // src: GUESS (confidence: high) (switch maps platform enum 1..11 to storefront/console name strings)
 // sub_1412f77e0: returns the platform name string for a given platform enum ID (1..11)
 
-extern "C" const char* sub_1412f77e0(int a1) {
-    switch (a1) {
+extern "C" const char* sub_1412f77e0(int platformId /* src: GUESS (medium) */) {
+    switch (platformId) {
     case 3:
         return "BNet";
     case 1:

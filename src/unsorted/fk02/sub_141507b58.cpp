@@ -3,6 +3,6 @@
 #include "types/BSImagespaceShaderWaterDisplacementTexOffset.h"
 #include "skd_derived.h"
 
-extern "C" BSImagespaceShaderWaterDisplacementTexOffset* sub_141507b58(NiBoneMatrixSetterI* a1, char a2) {
-    return (BSImagespaceShaderWaterDisplacementTexOffset*)SKD_DERIVED(BSImagespaceShaderWaterDisplacementTexOffset, a1)->DeletingDtor(a2);
+extern "C" BSImagespaceShaderWaterDisplacementTexOffset* sub_141507b58(NiBoneMatrixSetterI* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (BSImagespaceShaderWaterDisplacementTexOffset*)SKD_DERIVED(BSImagespaceShaderWaterDisplacementTexOffset, subobject)->DeletingDtor(deleteFlags);
 }

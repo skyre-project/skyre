@@ -3,6 +3,6 @@
 #include "types/BSImagespaceShaderISUnderwaterMask.h"
 #include "skd_derived.h"
 
-extern "C" BSImagespaceShaderISUnderwaterMask* sub_141507888(NiBoneMatrixSetterI* a1, char a2) {
-    return (BSImagespaceShaderISUnderwaterMask*)SKD_DERIVED(BSImagespaceShaderISUnderwaterMask, a1)->DeletingDtor(a2);
+extern "C" BSImagespaceShaderISUnderwaterMask* sub_141507888(NiBoneMatrixSetterI* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (BSImagespaceShaderISUnderwaterMask*)SKD_DERIVED(BSImagespaceShaderISUnderwaterMask, subobject)->DeletingDtor(deleteFlags);
 }

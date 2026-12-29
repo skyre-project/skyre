@@ -11,13 +11,13 @@ struct StrSpan {
 };
 }
 
-extern "C" unsigned int sub_140cc13d0(StrSpan* a1, float* a2) {
-    unsigned int len = a1->end - a1->begin;
+extern "C" unsigned int sub_140cc13d0(StrSpan* textSpan /* src: GUESS (medium) */, float* floatOut /* src: GUESS (medium) */) {
+    unsigned int len = textSpan->end - textSpan->begin;
     if (len - 1 > 0x1F)
         return 1;
-    const char* p = a1->begin;
+    const char* p = textSpan->begin;
     if (*p != 'x')
-        return hkFloatParseUtil_parseFloat((char*)a1, a2);
+        return hkFloatParseUtil_parseFloat((char*)textSpan, floatOut);
     if (len != 9)
         return 1;
 
@@ -43,6 +43,6 @@ extern "C" unsigned int sub_140cc13d0(StrSpan* a1, float* a2) {
         v |= digit;
         bits.u = v;
     }
-    *a2 = bits.f;
+    *floatOut = bits.f;
     return 0;
 }

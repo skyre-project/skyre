@@ -3,6 +3,6 @@
 #include "types/Hazard.h"
 #include "skd_derived.h"
 
-extern "C" Hazard* sub_1407ef6cc(IAnimationGraphManagerHolder* a1, char a2) {
-    return (Hazard*)SKD_DERIVED(Hazard, a1)->DeletingDtor(a2);
+extern "C" Hazard* sub_1407ef6cc(IAnimationGraphManagerHolder* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (Hazard*)SKD_DERIVED(Hazard, subobject)->DeletingDtor(deleteFlags);
 }

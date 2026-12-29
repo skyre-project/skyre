@@ -56,23 +56,24 @@ extern "C" unsigned int GFxTextLineBuffer_GetVScrollOffsetInTwips(const void* se
 extern "C" long long GFxTextDocView_GetViewRect(void* a1);  // 140e4df10
 extern "C" bool sub_140e50e80(BSTask* a1, unsigned long long a2, void* a3, void* a4, void* a5, bool a6, void* a7);
 
-extern "C" bool sub_140e511a0(BSTask* a1, uint64_t a2, float* a3, uint32_t* a4, uint32_t* a5, bool a6, uint32_t* a7) {
-    bool res = sub_140e50e80(a1, a2, a3, a4, a5, a6, a7);
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" bool sub_140e511a0(BSTask* taskHost /* src: GUESS (medium) */, uint64_t keyId /* src: GUESS (medium) */, float* rectOut /* src: GUESS (medium) */, uint32_t* offsetXOut /* src: GUESS (medium) */, uint32_t* offsetYOut /* src: GUESS (medium) */, bool isFinal /* src: GUESS (medium) */, uint32_t* flagsOut /* src: GUESS (medium) */) {
+    bool res = sub_140e50e80(taskHost, keyId, rectOut, offsetXOut, offsetYOut, isFinal, flagsOut);
     if (res) {
-        Struct_140e511a0_p* p = (Struct_140e511a0_p*)*(uintptr_t*)&a1->unk10;
+        Struct_140e511a0_p* p = (Struct_140e511a0_p*)*(uintptr_t*)&taskHost->unk10;
         uint32_t offX = p->unk84;
         uint32_t offY = GFxTextLineBuffer_GetVScrollOffsetInTwips((const Container*)&p->unk48[0]);
 
-        RectF* r = (RectF*)a3;
+        RectF* r = (RectF*)rectOut;
         r->OffsetBy(-(float)offX, -(float)offY);
 
-        const Point2* v = (const Point2*)GFxTextDocView_GetViewRect((void*)*(long long*)&a1->unk10);
+        const Point2* v = (const Point2*)GFxTextDocView_GetViewRect((void*)*(long long*)&taskHost->unk10);
 
-        Struct_140e511a0_p1* p1 = (Struct_140e511a0_p1*)*(uintptr_t*)&a1->unk10;
-        r->tl.OffsetBy(p1->unk74 - v->x, p1->unk78 - v->y);
+        Struct_140e511a0_p1* hostViewA = (Struct_140e511a0_p1*)*(uintptr_t*)&taskHost->unk10;
+        r->tl.OffsetBy(hostViewA->unk74 - v->x, hostViewA->unk78 - v->y);
 
-        Struct_140e511a0_p1* p2 = (Struct_140e511a0_p1*)*(uintptr_t*)&a1->unk10;
-        r->br.OffsetBy(p2->unk74 - v->x, p2->unk78 - v->y);
+        Struct_140e511a0_p1* hostViewB = (Struct_140e511a0_p1*)*(uintptr_t*)&taskHost->unk10;
+        r->br.OffsetBy(hostViewB->unk74 - v->x, hostViewB->unk78 - v->y);
 
         r->tl.OffsetBy(v->x, v->y);
         r->br.OffsetBy(v->x, v->y);

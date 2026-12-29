@@ -118,9 +118,9 @@ struct TokenEntry {
 
 }  // namespace
 
-extern "C" int64_t sub_141361900(Struct_141361900_a1* a1, Struct_141361900_a2* a2) {
+extern "C" int64_t sub_141361900(Struct_141361900_a1* client /* src: GUESS (medium) */, Struct_141361900_a2* reply /* src: GUESS (medium) */) {
     long long span[3];
-    Struct_141361900_r* r = (Struct_141361900_r*)bnet_HttpResponse_GetErrorMessage((char*)a2, span);
+    Struct_141361900_r* r = (Struct_141361900_r*)bnet_HttpResponse_GetErrorMessage((char*)reply, span);
 
     FixedStr512 decoded;
     decoded.len = 0;
@@ -172,11 +172,11 @@ extern "C" int64_t sub_141361900(Struct_141361900_a1* a1, Struct_141361900_a2* a
     }
 
     {
-        uint32_t v_10 = a2->unk10;
-        uint32_t v_c = a2->unk0C;
+        uint32_t v_10 = reply->unk10;
+        uint32_t v_c = reply->unk0C;
         TokenEntry entry(v_c, v_10, decoded);
 
-        Struct_141361900_dst* dst = (Struct_141361900_dst*)a1->unk23028;
+        Struct_141361900_dst* dst = (Struct_141361900_dst*)client->unk23028;
         dst->unk98 = entry.f0;
         dst->unk9C = entry.f4;
 
@@ -193,8 +193,8 @@ extern "C" int64_t sub_141361900(Struct_141361900_a1* a1, Struct_141361900_a2* a
         FixedString_Append_8baf0((char*)dst2, entry.s2.buf, entry.s2.len);
     }
 
-    Struct_141361900_vtbl* vtbl = (Struct_141361900_vtbl*)*(char**)a1;
+    Struct_141361900_vtbl* vtbl = (Struct_141361900_vtbl*)*(char**)client;
     int64_t tok = (((int64_t (*)(void*, uint32_t, uint32_t))vtbl->unk28))(
-        a1, a2->unk0C, a2->unk10);
-    return (((int64_t (*)(void*, int64_t))vtbl->unk30))(a1, tok);
+        client, reply->unk0C, reply->unk10);
+    return (((int64_t (*)(void*, int64_t))vtbl->unk30))(client, tok);
 }

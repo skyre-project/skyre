@@ -3,6 +3,6 @@
 #include "types/BSImagespaceShaderWaterSmoothHeightmap.h"
 #include "skd_derived.h"
 
-extern "C" BSImagespaceShaderWaterSmoothHeightmap* sub_141507bc4(ImageSpaceEffect* a1, char a2) {
-    return (BSImagespaceShaderWaterSmoothHeightmap*)SKD_DERIVED(BSImagespaceShaderWaterSmoothHeightmap, a1)->DeletingDtor(a2);
+extern "C" BSImagespaceShaderWaterSmoothHeightmap* sub_141507bc4(ImageSpaceEffect* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (BSImagespaceShaderWaterSmoothHeightmap*)SKD_DERIVED(BSImagespaceShaderWaterSmoothHeightmap, subobject)->DeletingDtor(deleteFlags);
 }

@@ -3,6 +3,6 @@
 #include "types/MovementPlannerAgentKeepOffset.h"
 #include "skd_derived.h"
 
-extern "C" MovementPlannerAgentKeepOffset* sub_1407a8d94(IMovementSetKeepOffsetFromActor* a1, char a2) {
-    return (MovementPlannerAgentKeepOffset*)SKD_DERIVED(MovementPlannerAgentKeepOffset, a1)->DeletingDtor(a2);
+extern "C" MovementPlannerAgentKeepOffset* sub_1407a8d94(IMovementSetKeepOffsetFromActor* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (MovementPlannerAgentKeepOffset*)SKD_DERIVED(MovementPlannerAgentKeepOffset, subobject)->DeletingDtor(deleteFlags);
 }

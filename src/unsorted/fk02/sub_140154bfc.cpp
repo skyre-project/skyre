@@ -3,6 +3,6 @@
 #include "types/ScrollItem.h"
 #include "skd_derived.h"
 
-extern "C" ScrollItem* sub_140154bfc(TESWeightForm* a1, char a2) {
-    return (ScrollItem*)SKD_DERIVED(ScrollItem, a1)->DeletingDtor(a2);
+extern "C" ScrollItem* sub_140154bfc(TESWeightForm* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (ScrollItem*)SKD_DERIVED(ScrollItem, subobject)->DeletingDtor(deleteFlags);
 }

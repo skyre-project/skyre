@@ -59,20 +59,21 @@ struct FreeGuard {
 };
 }  // namespace
 
-extern "C" void sub_1405983c0(const InputRec* a1, s64 a2) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void sub_1405983c0(const InputRec* input /* src: GUESS (low) */, s64 globalState /* src: GUESS (low) */) {
     g_MissingContent_CancelAndClear_int_2 = 0;
     g_InitializeGlobalState_int_2 = 0;
-    g_InitializeGlobalState_qword = a2;
+    g_InitializeGlobalState_qword = globalState;
     BSPlatform_ContentId_Clear(g_BSPlatform_ContentId_2);
     BSPlatform_ContentId_Clear(&g_BSPlatform_ContentId_3);
     const char* empty = str_Empty_19;
-    if (a1) {
-        g_BSPlatform_ContentId_3 = a1->a;
-        g_InitializeGlobalState_int = a1->b;
-        const char* s1 = a1->s1 ? a1->s1 : empty;
-        BSString_Set_0d710(&g_InitializeGlobalState_data_2, s1, 0);
-        const char* s2 = a1->s2 ? a1->s2 : empty;
-        BSString_Set_0d710(&g_InitializeGlobalState_data_3, s2, 0);
+    if (input) {
+        g_BSPlatform_ContentId_3 = input->a;
+        g_InitializeGlobalState_int = input->b;
+        const char* firstText = input->s1 ? input->s1 : empty;
+        BSString_Set_0d710(&g_InitializeGlobalState_data_2, firstText, 0);
+        const char* secondText = input->s2 ? input->s2 : empty;
+        BSString_Set_0d710(&g_InitializeGlobalState_data_3, secondText, 0);
     }
 
     uint32_t len = 0;

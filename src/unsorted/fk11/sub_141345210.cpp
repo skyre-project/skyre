@@ -28,32 +28,32 @@ extern "C" __declspec(noreturn) void std_vector_Xlen_85a40();
 extern "C" void* (*DAT_143356368)(size_t);
 extern "C" void (*DAT_143356370)(void*, size_t);
 
-extern "C" void sub_141345210(Struct_141345210_a1* a1, unsigned long long a2, Struct_141345210_a3* a3) {
-    long long* first = (long long*)a1->unk00;
-    long long* last = (long long*)a1->unk08;
+extern "C" void sub_141345210(Struct_141345210_a1* buffer /* src: GUESS (medium) */, unsigned long long newSize /* src: GUESS (medium) */, Struct_141345210_a3* fill /* src: GUESS (medium) */) {
+    long long* first = (long long*)buffer->unk00;
+    long long* last = (long long*)buffer->unk08;
     unsigned long long old_size = last - first;
-    unsigned long long old_cap = ((long long*)a1->unk10) - first;
+    unsigned long long old_cap = ((long long*)buffer->unk10) - first;
 
-    if (a2 > old_cap) {
-        if (a2 > 0x1FFFFFFFFFFFFFFFULL) {
+    if (newSize > old_cap) {
+        if (newSize > 0x1FFFFFFFFFFFFFFFULL) {
             std_vector_Xlen_85a40();
         }
         u64 half = old_cap >> 1;
         unsigned long long new_cap;
         if (old_cap > 0x1FFFFFFFFFFFFFFFULL - half) {
-            new_cap = a2;
+            new_cap = newSize;
         } else {
             new_cap = half + old_cap;
-            if (new_cap < a2) {
-                new_cap = a2;
+            if (new_cap < newSize) {
+                new_cap = newSize;
             }
         }
 
         long long* new_vec = (long long*)g_bnet_ModDetails_dtor_pItem(new_cap * 8);
         try {
             long long* dst = new_vec + old_size;
-            long long* val_ptr = (long long*)a3->unk08;
-            for (unsigned long long count = a2 - old_size; count != 0; --count) {
+            long long* val_ptr = (long long*)fill->unk08;
+            for (unsigned long long count = newSize - old_size; count != 0; --count) {
                 *dst++ = *val_ptr;
             }
         } catch (...) {
@@ -61,8 +61,8 @@ extern "C" void sub_141345210(Struct_141345210_a1* a1, unsigned long long a2, St
             throw;
         }
 
-        long long* src_first = (long long*)a1->unk00;
-        long long* src_last = (long long*)a1->unk08;
+        long long* src_first = (long long*)buffer->unk00;
+        long long* src_last = (long long*)buffer->unk08;
         long long* out = new_vec;
         u64 idx = 0;
         unsigned long long copy_count = ((unsigned long long)((char*)src_last - (char*)src_first) + 7) >> 3;
@@ -78,17 +78,17 @@ extern "C" void sub_141345210(Struct_141345210_a1* a1, unsigned long long a2, St
             } while (idx != copy_count);
         }
 
-        std_vector_Change_array_851d0(a1, new_vec, a2, new_cap);
+        std_vector_Change_array_851d0(buffer, new_vec, newSize, new_cap);
         return;
     }
 
-    if (a2 > old_size) {
-        long long* val_ptr = (long long*)a3->unk08;
-        for (unsigned long long count = a2 - old_size; count != 0; --count) {
+    if (newSize > old_size) {
+        long long* val_ptr = (long long*)fill->unk08;
+        for (unsigned long long count = newSize - old_size; count != 0; --count) {
             *last++ = *val_ptr;
         }
-        a1->unk08 = (long long)last;
-    } else if (a2 != old_size) {
-        a1->unk08 = (long long)(first + a2);
+        buffer->unk08 = (long long)last;
+    } else if (newSize != old_size) {
+        buffer->unk08 = (long long)(first + newSize);
     }
 }

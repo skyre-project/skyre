@@ -12,11 +12,11 @@ struct TESObjectREFR;
 extern "C" bool Script_ParseParameters(void* params, const char* data, void* off, TESObjectREFR* a4, TESObjectREFR* a5, void* script, void* ctx, void*);  // 140344ca0
 extern "C" float DAT_1420ba1f8;
 
-extern "C" char sub_140372d90(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* p3 /* src: GUESS (low) */, TESObjectREFR* p4 /* src: GUESS (low) */, Script* script /* src: GUESS (medium) */, ScriptLocals* ctx /* src: GUESS (medium) */, double* reserved /* src: GUESS (low) */, unsigned* off /* src: GUESS (medium) */) {
+extern "C" char sub_140372d90(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* reference /* src: GUESS (low) */, TESObjectREFR* secondRef /* src: GUESS (low) */, Script* script /* src: GUESS (medium) */, ScriptLocals* ctx /* src: GUESS (medium) */, double* reserved /* src: GUESS (low) */, unsigned* off /* src: GUESS (medium) */) {
     // out-slot for the parsed float; only element 0 is kept
     float outValues[6];  // src: GUESS (low)
     // forwards to Script::ParseParameters (sub_140344ca0)
-    char parsed = Script_ParseParameters(self, (char*)data, off, p3, p4, script, ctx, outValues);  // src: GUESS (medium)
+    char parsed = Script_ParseParameters(self, (char*)data, off, reference, secondRef, script, ctx, outValues);  // src: GUESS (medium)
     if (parsed) {
         fFreeCameraTranslationSpeed_Camera = outValues[0];
         return 1;

@@ -59,11 +59,11 @@ struct GuardScope {
 
 // retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and this is a
 // virtual: its callers may test eax). The value in al is unchanged.
-extern "C" unsigned int sub_140a64cc0(NativeFunction1* a1, int* a2, s64 a3, unsigned int a4, unsigned long long* a5, BSScript__StackFrame* a6) {
-    unsigned idx = BSScript_Stack_GetPageForFrame(a6->parent, a6);
+extern "C" unsigned int sub_140a64cc0(NativeFunction1* boundFunction /* src: GUESS (medium) */, int* targetVar /* src: GUESS (medium) */, s64 callContext /* src: GUESS (medium) */, unsigned int typeId /* src: GUESS (medium) */, unsigned long long* resultVar /* src: GUESS (medium) */, BSScript__StackFrame* callFrame /* src: GUESS (medium) */) {
+    unsigned idx = BSScript_Stack_GetPageForFrame(callFrame->parent, callFrame);
     bool flag;
-    if (a6->size != 0) {
-        Struct_140a64cc0_v* v = (Struct_140a64cc0_v*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)a6->parent, a6, 0, idx);
+    if (callFrame->size != 0) {
+        Struct_140a64cc0_v* v = (Struct_140a64cc0_v*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)callFrame->parent, callFrame, 0, idx);
         unsigned int t = v->unk00;
         if (t >= 0x10u) {
             bool isObj = (unsigned int)(t - 0xB) <= 4u || (t & 1u) != 0;
@@ -79,11 +79,11 @@ extern "C" unsigned int sub_140a64cc0(NativeFunction1* a1, int* a2, s64 a3, unsi
     }
 
     void (*fn)(long long, unsigned int, long long, unsigned int) =
-        *(void (**)(long long, unsigned int, long long, unsigned int))(&a1->stub);
+        *(void (**)(long long, unsigned int, long long, unsigned int))(&boundFunction->stub);
     bool res = true;
-    long long target = BSScript_TypeTraits_TESWeather_ExtractFromVariable(a2);
+    long long target = BSScript_TypeTraits_TESWeather_ExtractFromVariable(targetVar);
     if (target) {
-        fn(a3, a4, target, flag);
+        fn(callContext, typeId, target, flag);
     } else {
         res = false;
     }
@@ -103,7 +103,7 @@ extern "C" unsigned int sub_140a64cc0(NativeFunction1* a1, int* a2, s64 a3, unsi
     {
         Variant tmp;
         BSScript_Variable_Assign(&tmp.q0, &BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant);
-        BSScript_Variable_Assign(a5, &tmp.q0);
+        BSScript_Variable_Assign(resultVar, &tmp.q0);
     }
 
     return (unsigned int)(bool)(res);

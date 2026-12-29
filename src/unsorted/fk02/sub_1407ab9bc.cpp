@@ -3,6 +3,6 @@
 #include "types/MovementTweenerAgentNodeFollower.h"
 #include "skd_derived.h"
 
-extern "C" MovementTweenerAgentNodeFollower* sub_1407ab9bc(ITweenerNodeFollowerSetup* a1, char a2) {
-    return (MovementTweenerAgentNodeFollower*)SKD_DERIVED(MovementTweenerAgentNodeFollower, a1)->DeletingDtor(a2);
+extern "C" MovementTweenerAgentNodeFollower* sub_1407ab9bc(ITweenerNodeFollowerSetup* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (MovementTweenerAgentNodeFollower*)SKD_DERIVED(MovementTweenerAgentNodeFollower, subobject)->DeletingDtor(deleteFlags);
 }

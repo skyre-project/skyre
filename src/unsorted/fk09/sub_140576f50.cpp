@@ -177,33 +177,33 @@ struct Functor {
 }  // namespace
 
 extern "C" SharedBuf* sub_140576f50(
-    char* a1,
-    SharedBuf* a2,
-    const char* a3,
-    const char* a4,
-    unsigned int a5,
-    StdFunc* a6,
-    void* a7) {
-    FuncArgGuard argGuard{a6};
+    char* imageSlots /* src: GUESS (low) */,
+    SharedBuf* bufOut /* src: GUESS (low) */,
+    const char* entryKey /* src: GUESS (low) */,
+    const char* sourceName /* src: GUESS (low) */,
+    unsigned int byteCount /* src: GUESS (low) */,
+    StdFunc* funcObj /* src: GUESS (low) */,
+    void* ownerRef /* src: GUESS (low) */) {
+    FuncArgGuard argGuard{funcObj};
 
-    void* raw = MMAlloc(a5);
+    void* raw = MMAlloc(byteCount);
     RefBlock* rep = new RefBlock(raw);
 
     void* savedRaw = raw;
     RefBlock* savedRep = rep;
 
     if (raw) {
-        SpinLockGuard lk(a1 + 0x38);
-        Entry* e = new Entry(a3, a4, SharedBuf(savedRaw, rep), a5, *a6, a7);
+        SpinLockGuard lk(imageSlots + 0x38);
+        Entry* e = new Entry(entryKey, sourceName, SharedBuf(savedRaw, rep), byteCount, *funcObj, ownerRef);
         {
-            char* arr = a1 + 0x40;
+            char* arr = imageSlots + 0x40;
             Functor fn(arr);
             unsigned idx = BSTArrayBase_AddUninitialized(arr + 0x10, &fn.base, *(unsigned*)(arr + 0x8), 8);
             (*(Entry***)arr)[idx] = e;
         }
     }
 
-    a2->ptr = savedRaw;
-    a2->rep = savedRep;
-    return a2;
+    bufOut->ptr = savedRaw;
+    bufOut->rep = savedRep;
+    return bufOut;
 }

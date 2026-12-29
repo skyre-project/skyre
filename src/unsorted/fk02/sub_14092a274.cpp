@@ -3,6 +3,6 @@
 #include "types/CursorMenu.h"
 #include "skd_derived.h"
 
-extern "C" CursorMenu* sub_14092a274(MenuEventHandler* a1, char a2) {
-    return (CursorMenu*)SKD_DERIVED(CursorMenu, a1)->DeletingDtor(a2);
+extern "C" CursorMenu* sub_14092a274(MenuEventHandler* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (CursorMenu*)SKD_DERIVED(CursorMenu, subobject)->DeletingDtor(deleteFlags);
 }

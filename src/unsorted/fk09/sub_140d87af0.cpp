@@ -84,19 +84,20 @@ extern "C" long long* GASValue_ToStringImpl(char* v, long long* out, long long c
 extern "C" unsigned char GASLoadVarsProto_LoadVariables(char* a1, void* a2, unsigned long long* a3);  // 140d87f70
 extern "C" char GASAsBroadcaster_BroadcastMessage(void* a1, void* a2, void* a3, int a4, int a5);  // 140db8f50
 
-extern "C" void sub_140d87af0(GASFnCall* a1) {
-    if (!GASFnCall_CheckThisPtr(a1, 0x1B)) {
-        GASFnCall_ThisPtrError((char*)a1, "LoadVars", 0, 0);
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140d87af0(GASFnCall* call /* src: GUESS (medium) */) {
+    if (!GASFnCall_CheckThisPtr(call, 0x1B)) {
+        GASFnCall_ThisPtrError((char*)call, "LoadVars", 0, 0);
         return;
     }
 
-    char* p10 = (char*)(*(int64_t*)&a1->ThisPtr);
-    long long ctx = (long long)(*(void**)&a1->Env);
-    Struct_140d87af0_baseObj* baseObj = (Struct_140d87af0_baseObj*)(p10 ? (p10 - 0x20) : nullptr);
+    char* receiver = (char*)(*(int64_t*)&call->ThisPtr);
+    long long ctx = (long long)(*(void**)&call->Env);
+    Struct_140d87af0_baseObj* baseObj = (Struct_140d87af0_baseObj*)(receiver ? (receiver - 0x20) : nullptr);
 
     Struct_140d87af0_str1* str1 = 0;
-    char* arg0 = GASFnCall_Arg((char*)a1, 0);
-    GASValue_ToStringImpl(arg0, (long long*)&str1, ctx, -1, 0);
+    char* firstSlot = GASFnCall_Arg((char*)call, 0);
+    GASValue_ToStringImpl(firstSlot, (long long*)&str1, ctx, -1, 0);
 
     Opaque_140d87af0_buf1* buf1 = nullptr;
     GString_ctor_fc860((void**)&buf1, (const char*)str1->unk00);
@@ -104,18 +105,18 @@ extern "C" void sub_140d87af0(GASFnCall* a1) {
     if ((str1->unk10)-- == 1)
         GASStringNode_ReleaseNode(reinterpret_cast<Obj*>(str1));
 
-    long long ctx2 = (long long)(*(void**)&a1->Env);
+    long long ctx2 = (long long)(*(void**)&call->Env);
     Struct_140d87af0_str1* str2 = 0;
-    char* arg0_2 = GASFnCall_Arg((char*)a1, 0);
+    char* arg0_2 = GASFnCall_Arg((char*)call, 0);
     GASValue_ToStringImpl(arg0_2, (long long*)&str2, ctx2, -1, 0);
 
     unsigned long long buf2 = 0;
     GString_ctor_fc860(reinterpret_cast<void**>(&buf2), (const char*)str2->unk00);
 
     char* target = baseObj ? (char*)&baseObj->unk20 : nullptr;
-    unsigned char ok = GASLoadVarsProto_LoadVariables((char*)(*(void**)&a1->Env), target, &buf2);
+    unsigned char ok = GASLoadVarsProto_LoadVariables((char*)(*(void**)&call->Env), target, &buf2);
 
-    Struct_140d5f5e0* env = (Struct_140d5f5e0*)(*(void**)&a1->Env);
+    Struct_140d5f5e0* env = (Struct_140d5f5e0*)(*(void**)&call->Env);
     GASPagedStack_GASValue_32* stack = (GASPagedStack_GASValue_32*)((Struct_140d87af0_env*)env)->unk10;
     stack->pCurrent += 0x20;
     if (static_cast<unsigned long long>((long long)stack->pCurrent) >= static_cast<unsigned long long>((long long)stack->pPageEnd))
@@ -140,18 +141,18 @@ extern "C" void sub_140d87af0(GASFnCall* a1) {
     if (static_cast<unsigned long long>((long long)stack->pCurrent) < static_cast<unsigned long long>((long long)stack->pPageStart))
         GASPagedStack_GASValue_32_PopPage(stack);
 
-    uintptr_t p2 = static_cast<uintptr_t>(buf2) & ~uintptr_t(3);
-    if (_InterlockedExchangeAdd(reinterpret_cast<volatile long*>(p2 + 8), -1) == 1) {
+    uintptr_t secondBufferBase = static_cast<uintptr_t>(buf2) & ~uintptr_t(3);
+    if (_InterlockedExchangeAdd(reinterpret_cast<volatile long*>(secondBufferBase + 8), -1) == 1) {
         void* heap = GMemory_pGlobalHeap;
-        (*reinterpret_cast<void (**)(void*, uintptr_t)>(*reinterpret_cast<char**>(heap) + 0x60))(heap, p2);
+        (*reinterpret_cast<void (**)(void*, uintptr_t)>(*reinterpret_cast<char**>(heap) + 0x60))(heap, secondBufferBase);
     }
 
     if ((str2->unk10)-- == 1)
         GASStringNode_ReleaseNode(reinterpret_cast<Obj*>(str2));
 
-    uintptr_t p1 = reinterpret_cast<uintptr_t>(buf1) & ~uintptr_t(3);
-    if (_InterlockedExchangeAdd(reinterpret_cast<volatile long*>(p1 + 8), -1) == 1) {
+    uintptr_t firstBufferBase = reinterpret_cast<uintptr_t>(buf1) & ~uintptr_t(3);
+    if (_InterlockedExchangeAdd(reinterpret_cast<volatile long*>(firstBufferBase + 8), -1) == 1) {
         void* heap = GMemory_pGlobalHeap;
-        (*reinterpret_cast<void (**)(void*, uintptr_t)>(*reinterpret_cast<char**>(heap) + 0x60))(heap, p1);
+        (*reinterpret_cast<void (**)(void*, uintptr_t)>(*reinterpret_cast<char**>(heap) + 0x60))(heap, firstBufferBase);
     }
 }

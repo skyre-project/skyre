@@ -3,6 +3,6 @@
 
 extern "C" void* GFxMovieDataDef_delete(void* p, char a2);  // 140d7d130
 
-extern "C" void* sub_140d7cc20(void* self /* src: GUESS (high) */, char a2 /* src: GUESS (high) */) {
-    return GFxMovieDataDef_delete((char*)self - 0x20, a2);
+extern "C" void* sub_140d7cc20(void* self /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return GFxMovieDataDef_delete((char*)self - 0x20, deleteFlags);
 }

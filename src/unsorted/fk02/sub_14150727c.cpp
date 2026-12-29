@@ -3,6 +3,6 @@
 #include "types/BSImagespaceShaderCopyScaleBias.h"
 #include "skd_derived.h"
 
-extern "C" BSImagespaceShaderCopyScaleBias* sub_14150727c(ImageSpaceEffect* a1, char a2) {
-    return (BSImagespaceShaderCopyScaleBias*)SKD_DERIVED(BSImagespaceShaderCopyScaleBias, a1)->DeletingDtor(a2);
+extern "C" BSImagespaceShaderCopyScaleBias* sub_14150727c(ImageSpaceEffect* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (BSImagespaceShaderCopyScaleBias*)SKD_DERIVED(BSImagespaceShaderCopyScaleBias, subobject)->DeletingDtor(deleteFlags);
 }

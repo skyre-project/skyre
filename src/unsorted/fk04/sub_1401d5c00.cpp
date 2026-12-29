@@ -22,15 +22,16 @@ struct Holder {
 };
 }
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_1401d5c00(Holder* self) {
     InnerData* d = self->data;
     if (d && d->obj) {
         _InterlockedDecrement(&d->useCount);
         if (self->data->useCount <= 0) {
-            InnerData* d2 = self->data;
-            RefObject* obj = d2->obj;
+            InnerData* inner = self->data;
+            RefObject* obj = inner->obj;
             if (obj) {
-                d2->obj = nullptr;
+                inner->obj = nullptr;
                 if (_InterlockedExchangeAdd(&obj->refCount, -1) == 1) {
                     ((PolymorphicObject*)obj)->DeletingDtor(1);
                 }

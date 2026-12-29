@@ -88,8 +88,9 @@ struct PtrGuard {
 
 }  // namespace
 
-extern "C" void sub_141421a10(Struct_141421a10_a1* object /* src: GUESS (low) */, MsgHolder a2) {
-    Struct_141421a10_msg* msg = (Struct_141421a10_msg*)a2.p;
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void sub_141421a10(Struct_141421a10_a1* object /* src: GUESS (low) */, MsgHolder message /* src: GUESS (low) */) {
+    Struct_141421a10_msg* msg = (Struct_141421a10_msg*)message.p;
     long long unk800 = msg->unk800;
     if (unk800) {
         long long unk808 = msg->unk808;
@@ -128,12 +129,12 @@ extern "C" void sub_141421a10(Struct_141421a10_a1* object /* src: GUESS (low) */
         session->unkAA8 = 1;
 
         {
-            PtrGuard v13;
-            v13.ptr = ptrGuard.ptr;
-            v13.del = ptrGuard.del;
+            PtrGuard ownedPtr;
+            ownedPtr.ptr = ptrGuard.ptr;
+            ownedPtr.del = ptrGuard.del;
             ptrGuard.ptr = nullptr;
             ptrGuard.del = nullptr;
-            bnet_JobQueueSet_Push_dd9e0((char*)(object->unk00) + 0x2080, &v13);
+            bnet_JobQueueSet_Push_dd9e0((char*)(object->unk00) + 0x2080, &ownedPtr);
         }
 
         sub_1414224b0(object->unk00);

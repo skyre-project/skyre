@@ -3,6 +3,6 @@
 #include "types/TESRace.h"
 #include "skd_derived.h"
 
-extern "C" TESRace* sub_1403eb760(BGSAttackDataForm* a1, char a2) {
-    return (TESRace*)SKD_DERIVED(TESRace, a1)->DeletingDtor(a2);
+extern "C" TESRace* sub_1403eb760(BGSAttackDataForm* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (TESRace*)SKD_DERIVED(TESRace, subobject)->DeletingDtor(deleteFlags);
 }

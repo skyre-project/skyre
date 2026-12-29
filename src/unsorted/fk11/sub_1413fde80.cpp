@@ -126,83 +126,84 @@ struct TempStrGuard {
 };
 }  // namespace
 
-extern "C" void sub_1413fde80(const char* a1, char* a2, const char** a3, const char* a4) {
-    ParseContext c19 = {"ConvertCollectionBase", a1, a3, a4};
-    ParseContext c16 = {"ConvertCollectionBase", a1, a3, a4};
-    ParseContext c21 = {"ConvertCollectionBase", a1, a3, a4};
-    ParseContext c18 = {"ConvertCollectionBase", a1, a3, a4};
-    ParseContext c20 = {"ConvertCollectionBase", a1, a3, a4};
-    ParseContext c17 = {"ConvertCollectionBase", a1, a3, a4};
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void sub_1413fde80(const char* jsonObject /* src: GUESS (low) */, char* record /* src: GUESS (low) */, const char** errorOut /* src: GUESS (low) */, const char* scratch /* src: GUESS (low) */) {
+    ParseContext ctxLists = {"ConvertCollectionBase", jsonObject, errorOut, scratch};
+    ParseContext ctxFlags = {"ConvertCollectionBase", jsonObject, errorOut, scratch};
+    ParseContext ctxEnum = {"ConvertCollectionBase", jsonObject, errorOut, scratch};
+    ParseContext ctxTimes = {"ConvertCollectionBase", jsonObject, errorOut, scratch};
+    ParseContext ctxImage = {"ConvertCollectionBase", jsonObject, errorOut, scratch};
+    ParseContext ctxStrings = {"ConvertCollectionBase", jsonObject, errorOut, scratch};
 
-    *a3 = nullptr;
+    *errorOut = nullptr;
 
-    if (!bnet_Json_ReadString_Required((char**)&c17, "collection_id", a2, false, false))
+    if (!bnet_Json_ReadString_Required((char**)&ctxStrings, "collection_id", record, false, false))
         return;
-    if (!ReadJsonString_eeae0((void**)&c17, "title", a2 + 0x158, 0, 0))
+    if (!ReadJsonString_eeae0((void**)&ctxStrings, "title", record + 0x158, 0, 0))
         return;
-    if (!ReadJsonString_edc60((void**)&c17, "description", a2 + 0x1B8, 0, 0))
+    if (!ReadJsonString_edc60((void**)&ctxStrings, "description", record + 0x1B8, 0, 0))
         return;
-    if (!bnet_Json_ReadString((char**)&c17, "product", a2 + 0x48, 0, 0))
+    if (!bnet_Json_ReadString((char**)&ctxStrings, "product", record + 0x48, 0, 0))
         return;
-    if (!ReadJsonString_edc60((void**)&c17, "overview", a2 + 0x2D8, 0, 0))
+    if (!ReadJsonString_edc60((void**)&ctxStrings, "overview", record + 0x2D8, 0, 0))
         return;
 
     {
         CustomDataGuard cd;
-        if (!bnet_JsonNode_ReadFixedString((void*)a1, "custom_data", (unsigned long long*)&cd.b)) {
+        if (!bnet_JsonNode_ReadFixedString((void*)jsonObject, "custom_data", (unsigned long long*)&cd.b)) {
             char* s = cd.b.sso;
             if (cd.b.cap_end != cd.b.data)
                 s = cd.b.data;
-            FixedString_assign_fbe90(a2 + 0x3F8, s);
+            FixedString_assign_fbe90(record + 0x3F8, s);
         }
     }
 
     LangBufGuard lang;
     JsonSub sub = {nullptr, 0};
-    if (!bnet_JsonNode_ReadStringView((void*)a1, "language", (unsigned long long*)&sub)) {
+    if (!bnet_JsonNode_ReadStringView((void*)jsonObject, "language", (unsigned long long*)&sub)) {
         UnescapeJsonText_efa30(&sub.p, (long long)&lang.b, 0, 0);
         char* s = lang.b.sso;
         if (lang.b.cap_end != lang.b.data)
             s = lang.b.data;
-        ((Struct_1413fde80_a2*)a2)->unk518 = bnet_ParseLanguage(s);
+        ((Struct_1413fde80_a2*)record)->unk518 = bnet_ParseLanguage(s);
     }
 
-    if (!ReadJsonBool((void**)&c16, "deleted", a2 + 0x51C, 0, 0))
+    if (!ReadJsonBool((void**)&ctxFlags, "deleted", record + 0x51C, 0, 0))
         return;
-    if (!ReadJsonBool((void**)&c16, "moderated", a2 + 0x51D, 0, 0))
+    if (!ReadJsonBool((void**)&ctxFlags, "moderated", record + 0x51D, 0, 0))
         return;
-    if (!ReadJsonBool((void**)&c16, "subscribed", a2 + 0x51E, 0, 0))
+    if (!ReadJsonBool((void**)&ctxFlags, "subscribed", record + 0x51E, 0, 0))
         return;
-    if (!ReadJsonBool((void**)&c16, "bookmarked", a2 + 0x51F, 0, 0))
+    if (!ReadJsonBool((void**)&ctxFlags, "bookmarked", record + 0x51F, 0, 0))
         return;
-    if (!ReadJsonBool((void**)&c16, "beta", a2 + 0x520, 0, 0))
+    if (!ReadJsonBool((void**)&ctxFlags, "beta", record + 0x520, 0, 0))
         return;
-    if (!ReadJsonBool((void**)&c16, "maintenance", a2 + 0x521, 0, 0))
+    if (!ReadJsonBool((void**)&ctxFlags, "maintenance", record + 0x521, 0, 0))
         return;
-    if (!ReadJsonBool((void**)&c16, "published", a2 + 0x522, 0, 0))
+    if (!ReadJsonBool((void**)&ctxFlags, "published", record + 0x522, 0, 0))
         return;
-    if (!ReadJsonBool((void**)&c16, "is_author", a2 + 0x523, 0, 0))
+    if (!ReadJsonBool((void**)&ctxFlags, "is_author", record + 0x523, 0, 0))
         return;
-    if (!ReadJsonBool((void**)&c16, "editable", a2 + 0x524, 0, 0))
+    if (!ReadJsonBool((void**)&ctxFlags, "editable", record + 0x524, 0, 0))
         return;
 
-    ReadJsonBool((void**)&c16, "author_verified", a2 + 0x525, 1, 0);
-    ReadJsonBool((void**)&c16, "author_official", a2 + 0x526, 1, 0);
+    ReadJsonBool((void**)&ctxFlags, "author_verified", record + 0x525, 1, 0);
+    ReadJsonBool((void**)&ctxFlags, "author_official", record + 0x526, 1, 0);
 
-    if (!bnet_Json_ReadString_Required((char**)&c17, "author_buid", a2 + 0x528, false, false))
+    if (!bnet_Json_ReadString_Required((char**)&ctxStrings, "author_buid", record + 0x528, false, false))
         return;
-    if (!ReadJsonString_ee900((const char**)&c17, "author_displayname", a2 + 0x570, false, false))
+    if (!ReadJsonString_ee900((const char**)&ctxStrings, "author_displayname", record + 0x570, false, false))
         return;
-    if (!bnet_Json_ReadString_Required((char**)&c17, "updated_buid", a2 + 0x5D0, false, false))
+    if (!bnet_Json_ReadString_Required((char**)&ctxStrings, "updated_buid", record + 0x5D0, false, false))
         return;
 
     {
         TempStrGuard ts;
         sub.p = nullptr;
         sub.n = 0;
-        if (!bnet_JsonNode_ReadStringView((void*)a1, "published_buid", (unsigned long long*)&sub)) {
+        if (!bnet_JsonNode_ReadStringView((void*)jsonObject, "published_buid", (unsigned long long*)&sub)) {
             UnescapeJsonText_bf730((char*)&sub, (Buf*)&ts, 0, 0);
-            std_optional_assign_e7bc0(a2 + 0x618, (char*)&ts);
+            std_optional_assign_e7bc0(record + 0x618, (char*)&ts);
         }
     }
 
@@ -210,79 +211,79 @@ extern "C" void sub_1413fde80(const char* a1, char* a2, const char** a3, const c
         TempStrGuard ts;
         sub.p = nullptr;
         sub.n = 0;
-        if (!bnet_JsonNode_ReadStringView((void*)a1, "deleted_buid", (unsigned long long*)&sub)) {
+        if (!bnet_JsonNode_ReadStringView((void*)jsonObject, "deleted_buid", (unsigned long long*)&sub)) {
             UnescapeJsonText_bf730((char*)&sub, (Buf*)&ts, 0, 0);
-            std_optional_assign_e7bc0(a2 + 0x668, (char*)&ts);
+            std_optional_assign_e7bc0(record + 0x668, (char*)&ts);
         }
     }
 
-    if (!ReadJsonTime((void**)&c18, "ctime", (unsigned long long*)(a2 + 0x6B8), 0, 0))
+    if (!ReadJsonTime((void**)&ctxTimes, "ctime", (unsigned long long*)(record + 0x6B8), 0, 0))
         return;
-    if (!ReadJsonTime((void**)&c18, "utime", (unsigned long long*)(a2 + 0x6C0), 0, 0))
+    if (!ReadJsonTime((void**)&ctxTimes, "utime", (unsigned long long*)(record + 0x6C0), 0, 0))
         return;
 
     unsigned long long tval = 0;
-    if (ReadJsonTime((void**)&c18, "ptime", &tval, 1, 1)) {
-        bool was_zero = ((Struct_1413fde80_a2*)a2)->unk6D0 == 0;
-        ((Struct_1413fde80_a2*)a2)->unk6C8 = tval;
+    if (ReadJsonTime((void**)&ctxTimes, "ptime", &tval, 1, 1)) {
+        bool was_zero = ((Struct_1413fde80_a2*)record)->unk6D0 == 0;
+        ((Struct_1413fde80_a2*)record)->unk6C8 = tval;
         if (was_zero)
-            ((Struct_1413fde80_a2*)a2)->unk6D0 = 1;
+            ((Struct_1413fde80_a2*)record)->unk6D0 = 1;
     }
 
     tval = 0;
-    if (ReadJsonTime((void**)&c18, "dtime", &tval, 1, 1)) {
-        bool was_zero = ((Struct_1413fde80_a2*)a2)->unk6E0 == 0;
-        ((Struct_1413fde80_a2*)a2)->unk6D8 = tval;
+    if (ReadJsonTime((void**)&ctxTimes, "dtime", &tval, 1, 1)) {
+        bool was_zero = ((Struct_1413fde80_a2*)record)->unk6E0 == 0;
+        ((Struct_1413fde80_a2*)record)->unk6D8 = tval;
         if (was_zero)
-            ((Struct_1413fde80_a2*)a2)->unk6E0 = 1;
+            ((Struct_1413fde80_a2*)record)->unk6E0 = 1;
     }
 
     bnet_Json_ReadArray_e82a0(
-        &c19,
+        &ctxLists,
         "categories",
         (void (*)(void*, unsigned long long, uint64_t*, char*))ConvertCategory_fdc60,
-        (TargetVec*)(a2 + 0x6E8),
+        (TargetVec*)(record + 0x6E8),
         true,
         false);
 
     if (!ReadJsonList_e9450(
-            (char**)&c19,
+            (char**)&ctxLists,
             "hardware_platforms",
             (void (*)(unsigned long long, long long, void*, void*))ConvertHardwarePlatforms,
-            (long long*)(a2 + 0x888),
+            (long long*)(record + 0x888),
             0,
             0))
         return;
 
     if (!ReadJsonObject_ec770(
-            (const char**)&c20,
+            (const char**)&ctxImage,
             "preview_image",
             (void (*)(int*, long long, const char*, const char*))bnet_Mods_ConvertMediaItem,
-            (long long)(a2 + 0x8F0),
+            (long long)(record + 0x8F0),
             0,
             0))
         return;
 
     bnet_Json_ReadArray_eb270(
-        (char**)&c19,
+        (char**)&ctxLists,
         "content_versions",
         (void (*)(void*, char*, char*, char*))bnet_Mods_ConvertContentVersion,
-        (char**)(a2 + 0xE98),
+        (char**)(record + 0xE98),
         false,
         false);
 
     bnet_Json_ReadArray_eb270(
-        (char**)&c19,
+        (char**)&ctxLists,
         "draft_content_versions",
         (void (*)(void*, char*, char*, char*))bnet_Mods_ConvertContentVersion,
-        (char**)(a2 + 0xEB0),
+        (char**)(record + 0xEB0),
         false,
         false);
 
     bnet_Json_ConvertEnum(
-        (char*)&c21,
+        (char*)&ctxEnum,
         "moderation_state",
         (char* (*)(const char**, char*))ModerationStateFromText,
-        (long long*)(a2 + 0xEC8),
+        (long long*)(record + 0xEC8),
         0);
 }

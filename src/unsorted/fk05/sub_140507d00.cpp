@@ -199,8 +199,8 @@ struct AllocObj {
 
 }  // namespace
 
-extern "C" unsigned int sub_140507d00(Struct_140507d00_a1_2* a1, const char* a2, Struct_140507d00_a3* a3, void** a4, void** a5) {
-    volatile long* statePtr = &a3->unk0C;
+extern "C" unsigned int sub_140507d00(Struct_140507d00_a1_2* context /* src: GUESS (low) */, const char* resourcePath /* src: GUESS (low) */, Struct_140507d00_a3* cacheSlot /* src: GUESS (low) */, void** entryOut /* src: GUESS (low) */, void** streamSlots /* src: GUESS (low) */) {
+    volatile long* statePtr = &cacheSlot->unk0C;
     long state = *statePtr;
     unsigned int retVal = 0;
     Ptr streamPtr;
@@ -227,7 +227,7 @@ extern "C" unsigned int sub_140507d00(Struct_140507d00_a1_2* a1, const char* a2,
             }
         }
 
-        RefObj* oldObj = (RefObj*)a3->unk20;
+        RefObj* oldObj = (RefObj*)cacheSlot->unk20;
         RefObj* curObj = streamPtr.p;
         if (curObj != oldObj) {
             if (curObj) {
@@ -238,7 +238,7 @@ extern "C" unsigned int sub_140507d00(Struct_140507d00_a1_2* a1, const char* a2,
                     v = _InterlockedCompareExchange(&curObj->refCount, v + 0x1000, v);
                 } while (v != prev);
             }
-            a3->unk20 = curObj;
+            cacheSlot->unk20 = curObj;
             if (oldObj) {
                 long v = oldObj->refCount;
                 long prev;
@@ -255,7 +255,7 @@ extern "C" unsigned int sub_140507d00(Struct_140507d00_a1_2* a1, const char* a2,
         }
 
         if (!streamPtr.p) {
-            BSResource_ResolveEntryRef(a1, (char*)a3, (void*)a2, (Loader*)(((Struct_140507d00_a1_3*)a1)->unk160), &streamPtr);
+            BSResource_ResolveEntryRef(context, (char*)cacheSlot, (void*)resourcePath, (Loader*)(((Struct_140507d00_a1_3*)context)->unk160), &streamPtr);
             if (!streamPtr.p) {
                 retVal = 1;
                 goto LABEL_DONE;
@@ -269,10 +269,10 @@ extern "C" unsigned int sub_140507d00(Struct_140507d00_a1_2* a1, const char* a2,
         if (prev == expected) {
             {
                 FixedStr pathStr;
-                BSResourceCacheSlot* subNode = (BSResourceCacheSlot*)a3->unk10;
+                BSResourceCacheSlot* subNode = (BSResourceCacheSlot*)cacheSlot->unk10;
                 if (subNode) {
-                    a3->unk10 = nullptr;
-                    Struct_140507d00_poolBase* poolBase = (Struct_140507d00_poolBase*)a1->unk168;
+                    cacheSlot->unk10 = nullptr;
+                    Struct_140507d00_poolBase* poolBase = (Struct_140507d00_poolBase*)context->unk168;
                     if ((uintptr_t)subNode >= (uintptr_t)poolBase && (uintptr_t)subNode < (uintptr_t)&poolBase->unk5000) {
                         BSFixedString_Release((char**)&subNode->name);
                         ReleasePooledNodeRef((char*)subNode->node);
@@ -294,13 +294,13 @@ extern "C" unsigned int sub_140507d00(Struct_140507d00_a1_2* a1, const char* a2,
                     }
                 }
 
-                const char* path = a2;
+                const char* path = resourcePath;
                 if (!path) {
                     unsigned char ok = (*(unsigned char (**)(RefObj*, char**))(*(char**)streamPtr.p + 0x50))(streamPtr.p, &pathStr.s);
                     if (ok) {
                         path = pathStr.s;
                     }
-                    a2 = path;
+                    resourcePath = path;
                 }
 
                 {
@@ -308,12 +308,12 @@ extern "C" unsigned int sub_140507d00(Struct_140507d00_a1_2* a1, const char* a2,
                     Temp46 tmp46(&streamPtr, 1, 0);
                     BSStreamObj bsStream;
 
-                    BSResource_WaitForStreamReady((char**)(a5 + 2), 1);
-                    BSResource_WaitForStreamReady((char**)(a5 + 3), 1);
+                    BSResource_WaitForStreamReady((char**)(streamSlots + 2), 1);
+                    BSResource_WaitForStreamReady((char**)(streamSlots + 3), 1);
 
-                    if (BSStream_Load((char*)&bsStream, a2, (void**)tmp46.buf)) {
-                        AllocObj* created = new AllocObj(*a5, (char*)&bsStream);
-                        a3->unk28 = created;
+                    if (BSStream_Load((char*)&bsStream, resourcePath, (void**)tmp46.buf)) {
+                        AllocObj* created = new AllocObj(*streamSlots, (char*)&bsStream);
+                        cacheSlot->unk28 = created;
                         *((char*)((Struct_140507d00_created*)created)->unk10) = 1;
 
                         BSShaderResourceManager* allocMgr = (BSShaderResourceManager*)IRendererResourceManager_pInstance;
@@ -335,9 +335,9 @@ extern "C" unsigned int sub_140507d00(Struct_140507d00_a1_2* a1, const char* a2,
     }
 
 LABEL_DONE:
-    char* prevEntry = (char*)*a4;
-    if ((char*)a3 != prevEntry) {
-        *a4 = a3;
+    char* prevEntry = (char*)*entryOut;
+    if ((char*)cacheSlot != prevEntry) {
+        *entryOut = cacheSlot;
         BSResource_ReleaseEntry_09980(prevEntry);
     }
     return retVal;

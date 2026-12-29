@@ -32,21 +32,22 @@ struct RefGuard {
 };
 }  // namespace
 
-extern "C" bool sub_140353590(SCRIPT_PARAMETER* scriptparameter, SCRIPT_FUNCTION__ScriptData* scriptfunctionScriptData, TESObjectREFR* reference, TESObjectREFR* a4, Script* script, ScriptLocals* scriptLocals, double* a7, unsigned* a8) {
-    u64* outResult = (u64*)a7;
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" bool sub_140353590(SCRIPT_PARAMETER* scriptparameter, SCRIPT_FUNCTION__ScriptData* scriptfunctionScriptData, TESObjectREFR* reference, TESObjectREFR* otherReference /* src: GUESS (low) */, Script* script, ScriptLocals* scriptLocals, double* result /* src: GUESS (low) */, unsigned* offset /* src: GUESS (low) */) {
+    u64* outResult = (u64*)result;
     *outResult = 0;
 
     void* name = nullptr;
-    int v16 = 1;
+    int dropCount = 1;
     int v15 = 0;
     int v14 = 0;
-    *(int*)&a7 = 0;
+    *(int*)&result = 0;
 
-    if (!Script_ParseParameters((char*)scriptparameter, (char*)scriptfunctionScriptData, a8, reference, (long long)a4, (char*)script, (char*)scriptLocals, &name, &v16, &v15, &v14, &a7))
+    if (!Script_ParseParameters((char*)scriptparameter, (char*)scriptfunctionScriptData, offset, reference, (long long)otherReference, (char*)script, (char*)scriptLocals, &name, &dropCount, &v15, &v14, &result))
         return false;
 
     unsigned h;
-    unsigned* ph = TESObjectREFR_DropItemsAroundRef(&h, reference, (TESForm*)name, v16, v15, v14, 1.0f, *(int*)&a7 != 0);
+    unsigned* ph = TESObjectREFR_DropItemsAroundRef(&h, reference, (TESForm*)name, dropCount, v15, v14, 1.0f, *(int*)&result != 0);
 
     RefGuard ref;
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(ph, &ref.p);

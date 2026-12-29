@@ -43,10 +43,11 @@ __forceinline void ConstructEntry(Entry* dst, const unsigned int* key, RefObj* c
 extern "C" void BSTScatterTable_Resize_a2ec0(Table* self);  // 1402a2ec0
 extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned long long key);  // 140ce2570
 
-extern "C" bool sub_1402a2a20(Table* self, const unsigned int* a2, RefObj* const* a3) {
-    unsigned int h1;
-    BSCRC32_CRC_4Bytes(&h1, *a2);
-    unsigned int hash = h1;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" bool sub_1402a2a20(Table* self, const unsigned int* keyPointer /* src: GUESS (medium) */, RefObj* const* valuePtr /* src: GUESS (medium) */) {
+    unsigned int entryHash;
+    BSCRC32_CRC_4Bytes(&entryHash, *keyPointer);
+    unsigned int hash = entryHash;
 
     for (;;) {
         Entry* table = self->entries;
@@ -54,16 +55,16 @@ extern "C" bool sub_1402a2a20(Table* self, const unsigned int* a2, RefObj* const
             uint32_t mask = self->capacity - 1;
             Entry* slot = &table[hash & mask];
             if (!slot->next) {
-                ConstructEntry(slot, a2, a3, self->sentinel);
+                ConstructEntry(slot, keyPointer, valuePtr, self->sentinel);
                 --self->freeCount;
                 return true;
             }
 
             Entry* cur = slot;
             do {
-                if (cur->key == *a2) {
+                if (cur->key == *keyPointer) {
                     RefObj* oldVal = cur->val;
-                    RefObj* newVal = *a3;
+                    RefObj* newVal = *valuePtr;
                     if (oldVal != newVal) {
                         if (newVal)
                             _InterlockedIncrement(&newVal->refCount);
@@ -91,11 +92,11 @@ extern "C" bool sub_1402a2a20(Table* self, const unsigned int* a2, RefObj* const
             }
 
             if (freeSlot) {
-                unsigned int h2;
-                BSCRC32_CRC_4Bytes(&h2, slot->key);
-                Entry* natural = &table[h2 & (self->capacity - 1)];
+                unsigned int occupantHash;
+                BSCRC32_CRC_4Bytes(&occupantHash, slot->key);
+                Entry* natural = &table[occupantHash & (self->capacity - 1)];
                 if (slot == natural) {
-                    ConstructEntry(freeSlot, a2, a3, slot->next);
+                    ConstructEntry(freeSlot, keyPointer, valuePtr, slot->next);
                     slot->next = freeSlot;
                 } else {
                     Entry* prev = natural;
@@ -103,7 +104,7 @@ extern "C" bool sub_1402a2a20(Table* self, const unsigned int* a2, RefObj* const
                         prev = i;
                     *freeSlot = *slot;
                     prev->next = freeSlot;
-                    ConstructEntry(slot, a2, a3, self->sentinel);
+                    ConstructEntry(slot, keyPointer, valuePtr, self->sentinel);
                 }
                 return true;
             }

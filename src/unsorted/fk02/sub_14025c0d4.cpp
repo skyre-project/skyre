@@ -3,6 +3,6 @@
 #include "types/BGSAddonNode.h"
 #include "skd_derived.h"
 
-extern "C" BGSAddonNode* sub_14025c0d4(TESModelTextureSwap* a1, char a2) {
-    return (BGSAddonNode*)SKD_DERIVED(BGSAddonNode, a1)->DeletingDtor(a2);
+extern "C" BGSAddonNode* sub_14025c0d4(TESModelTextureSwap* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (BGSAddonNode*)SKD_DERIVED(BGSAddonNode, subobject)->DeletingDtor(deleteFlags);
 }

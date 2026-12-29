@@ -3,6 +3,6 @@
 #include "types/TESActorBase.h"
 #include "skd_derived.h"
 
-extern "C" TESActorBase* sub_1403cb9e8(BGSKeywordForm* a1, char dl) {
-    return (TESActorBase*)SKD_DERIVED(TESActorBase, a1)->DeletingDtor(dl);
+extern "C" TESActorBase* sub_1403cb9e8(BGSKeywordForm* subobject /* src: GUESS (high) */, char dl) {
+    return (TESActorBase*)SKD_DERIVED(TESActorBase, subobject)->DeletingDtor(dl);
 }

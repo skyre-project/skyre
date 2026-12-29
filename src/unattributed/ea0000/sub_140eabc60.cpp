@@ -26,78 +26,79 @@ inline unsigned char flagA(Struct_140eab040* a1) { return (a1->unkB8 == 1) + 1; 
 inline unsigned char flagB(Struct_140eab040* a1) { return (a1->unkB8 != 1) + 1; }
 }  // namespace
 
-extern "C" void sub_140eabc60(Struct_140eab040* self, int a2) {
-    int v3;
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void sub_140eabc60(Struct_140eab040* self, int axis /* src: GUESS (low) */) {
+    int rangeStart;
     int top;
-    if (a2 == 1) {
-        v3 = self->unkB0;
+    if (axis == 1) {
+        rangeStart = self->unkB0;
         top = self->unkB4;
     } else {
-        v3 = self->unkB2;
+        rangeStart = self->unkB2;
         top = self->unkB6;
     }
-    unsigned long long v5 = (unsigned long long)(long long)(top - v3 + 1);
-    void* v6;
-    if (v5 <= self->unk58) {
-        v6 = self->unk48;
+    unsigned long long spanLength = (unsigned long long)(long long)(top - rangeStart + 1);
+    void* scanBuffer;
+    if (spanLength <= self->unk58) {
+        scanBuffer = self->unk48;
     } else {
         void* heap = GMemory_pGlobalHeap;
         ((GMemoryHeap*)heap)->vtbl->Free((GMemoryHeap*)heap, self->unk48);
-        self->unk58 = v5;
-        if (v5) {
+        self->unk58 = spanLength;
+        if (spanLength) {
             int flags = 2;
             heap = GMemory_pGlobalHeap;
-            v6 = ((void* (*)(void*, void*, unsigned long long, int*))(*(const GMemoryHeap_vtbl**)heap)->AllocAutoHeap_E)(heap, &self->unk48, v5, &flags);  // class: GUESS (confidence: medium) (read, not recorded)
-            self->unk48 = v6;
+            scanBuffer = ((void* (*)(void*, void*, unsigned long long, int*))(*(const GMemoryHeap_vtbl**)heap)->AllocAutoHeap_E)(heap, &self->unk48, spanLength, &flags);  // class: GUESS (confidence: medium) (read, not recorded)
+            self->unk48 = scanBuffer;
         } else {
-            v6 = 0;
+            scanBuffer = 0;
             self->unk48 = 0;
         }
     }
-    self->unk50 = v5;
-    crt_memset(v6, 0, v5);
+    self->unk50 = spanLength;
+    crt_memset(scanBuffer, 0, spanLength);
 
-    unsigned int v8 = 0;
+    unsigned int entryIndex = 0;
     if (*(unsigned int*)&self->unk08) {
         do {
-            char* page = ((char**)self->unk20)[v8 >> 4];
-            unsigned int* ent = (unsigned int*)&((Struct_140eabc60_page_el*)page)[(v8 & 0xF)];
+            char* page = ((char**)self->unk20)[entryIndex >> 4];
+            unsigned int* ent = (unsigned int*)&((Struct_140eabc60_page_el*)page)[(entryIndex & 0xF)];
             if (ent[1] > 2) {
                 *(unsigned char*)self->unk48 = 3;
-                unsigned int v11 = ent[1];
-                unsigned int v10 = 0;
-                if (v11) {
+                unsigned int pointCount = ent[1];
+                unsigned int pointIndex = 0;
+                if (pointCount) {
                     do {
-                        unsigned int v13 = ent[0];
+                        unsigned int startIndex = ent[0];
                         char** pts = (char**)self->unk40;
-                        unsigned int i0 = v13 + v10;
-                        int p0 = *ARRAY_ELEMENT(int, (pts[i0 >> 6]), (i0 & 0x3F));
-                        unsigned int i1 = v13 + (v10 + 1) % v11;
-                        int p1 = *ARRAY_ELEMENT(int, (pts[i1 >> 6]), (i1 & 0x3F));
-                        unsigned int i2 = v13 + (v10 + 2) % v11;
-                        int p2 = *ARRAY_ELEMENT(int, (pts[i2 >> 6]), (i2 & 0x3F));
-                        short v16 = p1;
-                        short v18 = p2;
-                        short v15, v19, v20, v21;
-                        if (a2 == 1) {
-                            v19 = p2;
-                            v20 = p0;
-                            v21 = p1;
-                            v15 = 0 - (unsigned short)((unsigned int)p2 >> 16);
+                        unsigned int currentIndex = startIndex + pointIndex;
+                        int currentPoint = *ARRAY_ELEMENT(int, (pts[currentIndex >> 6]), (currentIndex & 0x3F));
+                        unsigned int nextIndex = startIndex + (pointIndex + 1) % pointCount;
+                        int nextPoint = *ARRAY_ELEMENT(int, (pts[nextIndex >> 6]), (nextIndex & 0x3F));
+                        unsigned int followingIndex = startIndex + (pointIndex + 2) % pointCount;
+                        int followingPoint = *ARRAY_ELEMENT(int, (pts[followingIndex >> 6]), (followingIndex & 0x3F));
+                        short midCoord = nextPoint;
+                        short rightCoord = followingPoint;
+                        short leftCoord, v19, leftLevel, v21;
+                        if (axis == 1) {
+                            v19 = followingPoint;
+                            leftLevel = currentPoint;
+                            v21 = nextPoint;
+                            leftCoord = 0 - (unsigned short)((unsigned int)followingPoint >> 16);
                         } else {
-                            v20 = (unsigned int)p0 >> 16;
-                            v21 = (unsigned int)p1 >> 16;
-                            v19 = (unsigned int)p2 >> 16;
-                            v15 = p0;
+                            leftLevel = (unsigned int)currentPoint >> 16;
+                            v21 = (unsigned int)nextPoint >> 16;
+                            v19 = (unsigned int)followingPoint >> 16;
+                            leftCoord = currentPoint;
                         }
                         char al = 0;
                         bool skip = false;
                         bool toL20 = false;
                         bool toL27 = false;
-                        if (v20 >= v21) {
+                        if (leftLevel >= v21) {
                             if (v19 >= v21)
                                 toL20 = true;
-                            else if (v20 > v21)
+                            else if (leftLevel > v21)
                                 skip = true;
                         }
                         if (!skip && !toL20) {
@@ -109,39 +110,39 @@ extern "C" void sub_140eabc60(Struct_140eab040* self, int a2) {
                         if (!skip) {
                             bool toL26 = false;
                             if (toL20) {
-                                int v22 = (int)v21 - v3;
+                                int columnIndex = (int)v21 - rangeStart;
                                 bool second = true;
-                                if (v15 <= v16) {
-                                    if (v16 <= v18) {
-                                        *((unsigned char*)self->unk48 + (long long)v22) |= flagA(self);
+                                if (leftCoord <= midCoord) {
+                                    if (midCoord <= rightCoord) {
+                                        *((unsigned char*)self->unk48 + (long long)columnIndex) |= flagA(self);
                                         al = 1;
                                     }
-                                    if (v15 < v16) {
+                                    if (leftCoord < midCoord) {
                                         toL26 = true;
                                         second = false;
                                     }
                                 }
                                 if (second) {
-                                    if (v16 < v18) {
+                                    if (midCoord < rightCoord) {
                                         toL26 = true;
                                     } else {
-                                        *((unsigned char*)self->unk48 + (long long)v22) |= flagB(self);
+                                        *((unsigned char*)self->unk48 + (long long)columnIndex) |= flagB(self);
                                     }
                                 }
                                 if (toL26 && !al) toL27 = true;
                             }
-                            if (toL27 && v20 == v21) {
-                                s64 v23 = (int)v21 - v3;
-                                if (v15 < v16) *((unsigned char*)self->unk48 + v23) |= flagA(self);
-                                if (v15 > v16) *((unsigned char*)self->unk48 + v23) |= flagB(self);
+                            if (toL27 && leftLevel == v21) {
+                                s64 flagIndex = (int)v21 - rangeStart;
+                                if (leftCoord < midCoord) *((unsigned char*)self->unk48 + flagIndex) |= flagA(self);
+                                if (leftCoord > midCoord) *((unsigned char*)self->unk48 + flagIndex) |= flagB(self);
                             }
                         }
-                        v11 = ent[1];
-                        ++v10;
-                    } while (v10 < v11);
+                        pointCount = ent[1];
+                        ++pointIndex;
+                    } while (pointIndex < pointCount);
                 }
             }
-            ++v8;
-        } while (v8 < *(unsigned int*)&self->unk08);
+            ++entryIndex;
+        } while (entryIndex < *(unsigned int*)&self->unk08);
     }
 }

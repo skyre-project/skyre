@@ -18,20 +18,21 @@ struct SortEntry {
 };
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int sub_14082a100(SortEntry* const* a, SortEntry* const* b) {
-    const SortEntry* e1 = *a;
-    const SortEntry* e2 = *b;
-    float valueA = e1->val;
-    float valueB = e2->val;
+    const SortEntry* left = *a;
+    const SortEntry* right = *b;
+    float valueA = left->val;
+    float valueB = right->val;
     if (valueA < valueB)
         return 1;
     if (valueA > valueB)
         return -1;
 
-    const SubObj* objA = e1->objA;
-    const SubObj* reloadedObjA = e2->objA;
+    const SubObj* objA = left->objA;
+    const SubObj* reloadedObjA = right->objA;
     if (objA != reloadedObjA)
         return (objA->id < reloadedObjA->id) ? 1 : -1;
 
-    return (e1->objB->id < e2->objB->id) ? 1 : -1;
+    return (left->objB->id < right->objB->id) ? 1 : -1;
 }

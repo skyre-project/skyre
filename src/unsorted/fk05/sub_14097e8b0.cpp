@@ -82,44 +82,44 @@ struct Finder {
 
 }  // namespace
 
-extern "C" void sub_14097e8b0(StatsMenu* a1, const Struct_14097e8b0_a2* a2, unsigned int a3, Struct_140a670e0* a4) {
+extern "C" void sub_14097e8b0(StatsMenu* menu /* src: GUESS (medium) */, const Struct_14097e8b0_a2* cameraPose /* src: GUESS (medium) */, unsigned int treeIndex /* src: GUESS (medium) */, Struct_140a670e0* eventTarget /* src: GUESS (medium) */) {
     unsigned char res = 0;
     if (!g_StatsMenu_flag) {
-        int mode = a1->menuState;
+        int mode = menu->menuState;
         if (mode == 0) {
-            if (a1->selectedTree != a3) {
-                NiCamera* dst = a1->camera;
-                _mm_storeu_ps((float*)&dst->local, _mm_loadu_ps((const float*)a2));
-                _mm_storeu_ps(&dst->local.rotate.entry[1][1], _mm_loadu_ps((const float*)((const char*)a2 + 0x10)));
-                *(unsigned int*)&dst->local.rotate.entry[2][2] = a2->unk20;
-                *(unsigned int*)&a1->horizontalVelocity = 0;
+            if (menu->selectedTree != treeIndex) {
+                NiCamera* dst = menu->camera;
+                _mm_storeu_ps((float*)&dst->local, _mm_loadu_ps((const float*)cameraPose));
+                _mm_storeu_ps(&dst->local.rotate.entry[1][1], _mm_loadu_ps((const float*)((const char*)cameraPose + 0x10)));
+                *(unsigned int*)&dst->local.rotate.entry[2][2] = cameraPose->unk20;
+                *(unsigned int*)&menu->horizontalVelocity = 0;
 
-                intptr_t oldOff = (intptr_t)((int)a1->selectedTree) << 4;
-                if (*(unsigned int*)((char*)a1 + oldOff + 0xA0) != 0 ||
-                    (*(float (**)(void*))(**(char***)((char*)a1 + oldOff + 0x98) + 0x190))(*(void**)((char*)a1 + oldOff + 0x98)) > 0.0f) {
-                    *(unsigned int*)((char*)a1 + oldOff + 0xA4) = appTimer;
-                    *(unsigned int*)((char*)a1 + oldOff + 0xA0) = 2;
+                intptr_t oldOff = (intptr_t)((int)menu->selectedTree) << 4;
+                if (*(unsigned int*)((char*)menu + oldOff + 0xA0) != 0 ||
+                    (*(float (**)(void*))(**(char***)((char*)menu + oldOff + 0x98) + 0x190))(*(void**)((char*)menu + oldOff + 0x98)) > 0.0f) {
+                    *(unsigned int*)((char*)menu + oldOff + 0xA4) = appTimer;
+                    *(unsigned int*)((char*)menu + oldOff + 0xA0) = 2;
                 }
-                a1->selectedTree = a3;
-                intptr_t newOff = (intptr_t)(int)a3 * 2;
-                *(unsigned int*)((char*)a1 + newOff * 8 + 0xA4) = appTimer;
-                *(unsigned int*)((char*)a1 + newOff * 8 + 0xA0) = 1;
+                menu->selectedTree = treeIndex;
+                intptr_t newOff = (intptr_t)(int)treeIndex * 2;
+                *(unsigned int*)((char*)menu + newOff * 8 + 0xA4) = appTimer;
+                *(unsigned int*)((char*)menu + newOff * 8 + 0xA0) = 1;
                 UIUtils_PlayMenuSound_920a0("UISkillsGlow");
-                a1->hasReachedTree = 0;
-                StatsMenu_UpdateDescriptionCard(a1);
+                menu->hasReachedTree = 0;
+                StatsMenu_UpdateDescriptionCard(menu);
                 res = 1;
             }
         } else if (mode == 1) {
-            Struct_1409794f0* slot1C8 = (Struct_1409794f0*)&a1->statsNode;
+            Struct_1409794f0* slot1C8 = (Struct_1409794f0*)&menu->statsNode;
             int curVal = ((RefObj*)(slot1C8->unk00))->f48;
             unsigned int typeId = 0xB;
-            if (a3 < a1->skillTrees.size)
-                typeId = ((unsigned int*)a1->skillTrees.data)[a3];
+            if (treeIndex < menu->skillTrees.size)
+                typeId = ((unsigned int*)menu->skillTrees.data)[treeIndex];
 
             Finder finder((int)typeId, curVal);
-            unsigned int count = a1->statsNodes.size;
+            unsigned int count = menu->statsNodes.size;
             if (count != 0) {
-                RefObj** it = (RefObj**)a1->statsNodes.data;
+                RefObj** it = (RefObj**)menu->statsNodes.data;
                 RefObj** end = it + count;
                 for (; it != end; ++it) {
                     RefObj* item = *it;
@@ -148,12 +148,12 @@ extern "C" void sub_14097e8b0(StatsMenu* a1, const Struct_14097e8b0_a2* a2, unsi
                     ((PolymorphicObject*)prev)->DeletingDtor(1);
             }
 
-            a1->selectedTree = a3;
+            menu->selectedTree = treeIndex;
             float vy = 0.0f;
             float pos[3] = {0.0f, 0.0f, 0.0f};
             long long outNode = 0;
             long long scratch[20];
-            StatsMenu_GetNodeInfo(a1, &outNode, scratch, (long long**)slot1C8);
+            StatsMenu_GetNodeInfo(menu, &outNode, scratch, (long long**)slot1C8);
 
             float dx = 0.0f;
             float dz = 0.0f;
@@ -169,13 +169,13 @@ extern "C" void sub_14097e8b0(StatsMenu* a1, const Struct_14097e8b0_a2* a2, unsi
                     dz = nodePos[2];
                     pos[2] = dz;
                     float* basePos = cur->f50;
-                    dz -= (a1->starLookAt.z + basePos[0x2A]);
-                    dy -= (a1->starLookAt.y + basePos[0x29]);
-                    dx -= (a1->starLookAt.x + basePos[0x28]);
+                    dz -= (menu->starLookAt.z + basePos[0x2A]);
+                    dy -= (menu->starLookAt.y + basePos[0x29]);
+                    dx -= (menu->starLookAt.x + basePos[0x28]);
                 }
             }
 
-            StatsMenu_UpdateDescriptionCard(a1);
+            StatsMenu_UpdateDescriptionCard(menu);
 
             float len1 = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dx * dx + dy * dy + dz * dz)));
             if (len1 > 0.000001f) {
@@ -189,10 +189,10 @@ extern "C" void sub_14097e8b0(StatsMenu* a1, const Struct_14097e8b0_a2* a2, unsi
                 dz = 0.0f;
             }
 
-            float ux = a1->unk1D4.x;
-            float uy = a1->unk1D4.y;
+            float ux = menu->unk1D4.x;
+            float uy = menu->unk1D4.y;
             float rz = dy * ux - dx * uy;
-            float uz = a1->unk1D4.z;
+            float uz = menu->unk1D4.z;
             float ry = dx * uz - dz * ux;
             float rx = dz * uy - dy * uz;
 
@@ -235,9 +235,9 @@ extern "C" void sub_14097e8b0(StatsMenu* a1, const Struct_14097e8b0_a2* a2, unsi
             mat[5] = ry;
             mat[8] = rz;
 
-            StatsMenu_StartCameraAnimating(a1, mat, (unsigned int*)pos, kFloat_1000);
+            StatsMenu_StartCameraAnimating(menu, mat, (unsigned int*)pos, kFloat_1000);
             res = 1;
         }
     }
-    Menu_SendUserEvent(a4, res);
+    Menu_SendUserEvent(eventTarget, res);
 }

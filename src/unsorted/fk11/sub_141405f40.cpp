@@ -17,11 +17,11 @@ struct Vec {
 };
 }  // namespace
 
-extern "C" void sub_141405f40(Vec* a1, size_t a2) {
-    if (a2 > static_cast<size_t>(a1->end - a1->first)) {
-        if (a2 > 0x2d4279a2a6e520ULL) {
+extern "C" void sub_141405f40(Vec* storage /* src: GUESS (medium) */, size_t newCap /* src: GUESS (medium) */) {
+    if (newCap > static_cast<size_t>(storage->end - storage->first)) {
+        if (newCap > 0x2d4279a2a6e520ULL) {
             std_vector_Xlen_74280();
         }
-        std_vector_Reallocate_03d80(a1, a2);
+        std_vector_Reallocate_03d80(storage, newCap);
     }
 }

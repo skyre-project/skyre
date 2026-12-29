@@ -98,9 +98,9 @@ struct PairRec {
 
 }  // namespace
 
-extern "C" __int64 sub_1413ae8e0(void** a1, Struct_1413ae8e0_a2* a2) {
+extern "C" __int64 sub_1413ae8e0(void** client /* src: GUESS (medium) */, Struct_1413ae8e0_a2* reply /* src: GUESS (medium) */) {
     long long span[2];
-    Struct_1413ae8e0_p* p = (Struct_1413ae8e0_p*)bnet_HttpResponse_GetErrorMessage(a2, span);
+    Struct_1413ae8e0_p* p = (Struct_1413ae8e0_p*)bnet_HttpResponse_GetErrorMessage(reply, span);
 
     FixedStr accum;
     const char* cur = (const char*)p->unk00;
@@ -135,8 +135,8 @@ extern "C" __int64 sub_1413ae8e0(void** a1, Struct_1413ae8e0_a2* a2) {
     }
 
     {
-        PairRec tmp(a2->unk0C, a2->unk10, accum);
-        Struct_1413ae8e0_dst* dst = (Struct_1413ae8e0_dst*)a1[0x23028 / 8];
+        PairRec tmp(reply->unk0C, reply->unk10, accum);
+        Struct_1413ae8e0_dst* dst = (Struct_1413ae8e0_dst*)client[0x23028 / 8];
         dst->unk98 = tmp.f0;
         dst->unk9C = tmp.f1;
 
@@ -151,8 +151,8 @@ extern "C" __int64 sub_1413ae8e0(void** a1, Struct_1413ae8e0_a2* a2) {
         FixedString_Append_8baf0(&dst->unk2B0, tmp.s2.buf, tmp.s2.len);
     }
 
-    Struct_1413ae8e0_vtbl* vtbl = (Struct_1413ae8e0_vtbl*)*a1;
+    Struct_1413ae8e0_vtbl* vtbl = (Struct_1413ae8e0_vtbl*)*client;
     __int64 r = (((long long (*)(void*, unsigned int, unsigned int))vtbl->unk28))(
-        a1, a2->unk0C, a2->unk10);
-    return (((long long (*)(void*, long long))vtbl->unk30))(a1, r);
+        client, reply->unk0C, reply->unk10);
+    return (((long long (*)(void*, long long))vtbl->unk30))(client, r);
 }

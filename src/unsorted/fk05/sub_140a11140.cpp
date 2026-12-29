@@ -59,34 +59,35 @@ struct Variant {
 
 // retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and this is a
 // virtual: its callers may test eax). The value in al is unchanged.
-extern "C" unsigned int sub_140a11140(NativeFunction2* a1, unsigned int* a2, s64 a3, unsigned int a4, unsigned long long* a5, BSScript__StackFrame* a6) {
-    unsigned int offset = BSScript_Stack_GetPageForFrame(a6->parent, a6);
-    unsigned int count = a6->size;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" unsigned int sub_140a11140(NativeFunction2* nativeFunction /* src: GUESS (medium) */, unsigned int* baseVar /* src: GUESS (medium) */, s64 vm /* src: GUESS (medium) */, unsigned int stackId /* src: GUESS (medium) */, unsigned long long* outVariable /* src: GUESS (medium) */, BSScript__StackFrame* frame /* src: GUESS (medium) */) {
+    unsigned int offset = BSScript_Stack_GetPageForFrame(frame->parent, frame);
+    unsigned int count = frame->size;
 
-    unsigned int arg0;
+    unsigned int firstNumber;
     if (count != 0) {
-        VarView* v0 = (VarView*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)a6->parent, a6, nullptr, offset);
-        arg0 = v0->AsUInt();
-        count = a6->size;
+        VarView* firstView = (VarView*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)frame->parent, frame, nullptr, offset);
+        firstNumber = firstView->AsUInt();
+        count = frame->size;
     } else {
-        arg0 = 0;
+        firstNumber = 0;
     }
 
-    unsigned int arg1;
+    unsigned int secondNumber;
     if (count > 1) {
-        VarView* v1 = (VarView*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)a6->parent, a6, (void*)1, offset);
-        arg1 = v1->AsUInt();
+        VarView* secondView = (VarView*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)frame->parent, frame, (void*)1, offset);
+        secondNumber = secondView->AsUInt();
     } else {
-        arg1 = 0;
+        secondNumber = 0;
     }
 
     typedef void(__fastcall * CallbackFn)(long long, unsigned int, long long, unsigned int, unsigned int);
-    CallbackFn fn = (CallbackFn)a1->stub;  // src: GUESS (confidence: low) (read off the code: member none)
+    CallbackFn fn = (CallbackFn)nativeFunction->stub;  // src: GUESS (confidence: low) (read off the code: member none)
     bool ok = true;
 
-    long long obj = BSScript_TypeTraits_Actor_ExtractFromVariable(a2);
+    long long obj = BSScript_TypeTraits_Actor_ExtractFromVariable(baseVar);
     if (obj) {
-        fn(a3, a4, obj, arg0, arg1);
+        fn(vm, stackId, obj, firstNumber, secondNumber);
     } else {
         ok = false;
     }
@@ -94,7 +95,7 @@ extern "C" unsigned int sub_140a11140(NativeFunction2* a1, unsigned int* a2, s64
     {
         unsigned long long* emptyVar = (unsigned long long*)BSScript_GetNoneVariable();
         Variant tmp(emptyVar);
-        BSScript_Variable_Assign(a5, &tmp.type);
+        BSScript_Variable_Assign(outVariable, &tmp.type);
     }
 
     return (unsigned int)(bool)(ok);

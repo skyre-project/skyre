@@ -58,6 +58,7 @@ struct Obj140E18C40 {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" uint32_t sub_140e18c40(Obj140E18C40* self, uint32_t offset) {
     PagedStream* s = self->stream;
     if (s->size < offset + 15) {
@@ -97,16 +98,16 @@ extern "C" uint32_t sub_140e18c40(Obj140E18C40* self, uint32_t offset) {
     self->field50 = self->stream->ReadS16(p);
     p += 2;
 
-    uint32_t v18 = self->stream->ReadU32(p);
+    uint32_t entryCount = self->stream->ReadU32(p);
     p += 4;
-    self->field18 = v18;
+    self->field18 = entryCount;
 
     uint32_t v1C = self->stream->ReadU32(p) + 4 + p;
     self->field1C = v1C;
 
-    uint32_t nextOff = v1C + 8 * v18;
+    uint32_t nextOff = v1C + 8 * entryCount;
     nextOff += (uint32_t)GFxPathDataDecoder_GArrayPagedLH_POD_ReadUInt30((char*)&self->stream, nextOff, &self->field20);
-    int32_t v20 = self->field20;
+    int32_t trailerCount = self->field20;
     self->field24 = nextOff;
-    return nextOff + 6 * v20 - offset;
+    return nextOff + 6 * trailerCount - offset;
 }

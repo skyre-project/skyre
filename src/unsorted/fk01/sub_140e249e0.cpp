@@ -56,7 +56,7 @@ static_assert(sizeof(Struct_140e249e0_self) == 0xD0, "Struct_140e249e0_self layo
 extern "C" char vtbl_141a3e628[];
 extern "C" char vtbl_141a3e7f0[];
 
-extern "C" void* sub_140e249e0(Struct_140e249e0_self* self, uint16_t a2) {
+extern "C" void* sub_140e249e0(Struct_140e249e0_self* self, uint16_t bitFlags /* src: GUESS (medium) */) {
     self->unk00 = vtbl_141a3e628;
     self->unk08 = 0;
     self->unk10 = 0;
@@ -71,7 +71,7 @@ extern "C" void* sub_140e249e0(Struct_140e249e0_self* self, uint16_t a2) {
     self->unk40 = 0;
     self->unk48 = 0;
     self->unk50 = 0;
-    self->unk52 = a2;
+    self->unk52 = bitFlags;
     self->unk58 = 0;
     self->unk60 = 0;
     self->unk68 = 0;

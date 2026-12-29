@@ -17,25 +17,25 @@ extern "C" bool sub_1415e4c00(char* a, char* b);
 extern "C" bool BSString_CILessThan(void* a1, void* a2);  // 1415e4c20
 extern "C" bool sub_1415e4c50(const char* a1, const char* a2);
 
-extern "C" void sub_1415e4c80(int a1, int a2, T** a3) {
-    T* first = a3[0];
-    T* last = a3[1];
+extern "C" void sub_1415e4c80(int sortKind /* src: GUESS (low) */, int order /* src: GUESS (low) */, T** range /* src: GUESS (low) */) {
+    T* first = range[0];
+    T* last = range[1];
     long long count = last - first;
-    if (!count || a2 == 2 || a1 == 4)
+    if (!count || order == 2 || sortKind == 4)
         return;
 
-    switch (a1) {
+    switch (sortKind) {
     case 1:
-        std_Sort_unchecked1(first, last, count, a2 == 1 ? &sub_1415e4be0 : &sub_1415e4c00);
+        std_Sort_unchecked1(first, last, count, order == 1 ? &sub_1415e4be0 : &sub_1415e4c00);
         break;
     case 2:
-        std_Sort_unchecked1(first, last, count, a2 == 1 ? &sub_1415e4ba0 : &sub_1415e4bc0);
+        std_Sort_unchecked1(first, last, count, order == 1 ? &sub_1415e4ba0 : &sub_1415e4bc0);
         break;
     case 3:
-        std_Sort_unchecked1(first, last, count, a2 == 1 ? &sub_1415e4b60 : &sub_1415e4b80);
+        std_Sort_unchecked1(first, last, count, order == 1 ? &sub_1415e4b60 : &sub_1415e4b80);
         break;
     default:
-        std_Sort_unchecked1(first, last, count, a2 == 1 ? (Pred)&sub_1415e4c50 : (Pred)&BSString_CILessThan);
+        std_Sort_unchecked1(first, last, count, order == 1 ? (Pred)&sub_1415e4c50 : (Pred)&BSString_CILessThan);
         break;
     }
 }

@@ -47,35 +47,35 @@ extern "C" char vtbl_1418ef390[];
 extern "C" char vtbl_141a3dfc8[];
 extern "C" char vtbl_141a3dfd0[];
 
-extern "C" void* sub_140e17e40(Struct_140e17e40_a1* a1) {
+extern "C" void* sub_140e17e40(Struct_140e17e40_a1* object /* src: GUESS (medium) */) {
     Opaque_140e17e40_baseVtbl* baseVtbl = (Opaque_140e17e40_baseVtbl*)(vtbl_1418ef390);
-    a1->unk00 = baseVtbl;
+    object->unk00 = baseVtbl;
     _ReadWriteBarrier();
-    a1->unk00 = vtbl_141a3dfd0;
-    a1->unk08 = 1;
-    a1->unk10 = 0;
-    a1->unk18 = 0;
-    a1->unk20 = 0;
+    object->unk00 = vtbl_141a3dfd0;
+    object->unk08 = 1;
+    object->unk10 = 0;
+    object->unk18 = 0;
+    object->unk20 = 0;
 
-    Struct_140e17e40_sub28* sub28 = (Struct_140e17e40_sub28*)&a1->unk28;
-    a1->unk30 = 0;
-    a1->unk38 = 0;
-    a1->unk40 = 0;
+    Struct_140e17e40_sub28* sub28 = (Struct_140e17e40_sub28*)&object->unk28;
+    object->unk30 = 0;
+    object->unk38 = 0;
+    object->unk40 = 0;
     _ReadWriteBarrier();
     sub28->unk00 = 0;
     sub28->unk08 = 0;
     sub28->unk10 = 0;
     sub28->unk18 = 0;
 
-    a1->unk48 = baseVtbl;
+    object->unk48 = baseVtbl;
     _ReadWriteBarrier();
-    a1->unk48 = vtbl_141a3dfc8;
-    a1->unk50 = 1;
-    a1->unk58 = sub28;
+    object->unk48 = vtbl_141a3dfc8;
+    object->unk50 = 1;
+    object->unk58 = sub28;
 
-    a1->unk70 = 0;
-    a1->unk78 = 0;
-    a1->unk80 = 0;
-    a1->unkA0 = 0;
-    return a1;
+    object->unk70 = 0;
+    object->unk78 = 0;
+    object->unk80 = 0;
+    object->unkA0 = 0;
+    return object;
 }

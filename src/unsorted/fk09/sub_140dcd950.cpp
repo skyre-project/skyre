@@ -33,11 +33,11 @@ __forceinline bool CompareBuiltIn(long long* env, ASStringNode* const* str, size
 }
 }  // namespace
 
-extern "C" unsigned char sub_140dcd950(long long a1, Opaque_140dcd950_a2* stringContext, GASString* name, Opaque_140dcd950_a4* value) {  // src: GUESS (confidence: low) (read off the code: a3 -> GASString)
+extern "C" unsigned char sub_140dcd950(long long subobject /* src: GUESS (medium) */, Opaque_140dcd950_a2* stringContext, GASString* name, Opaque_140dcd950_a4* value) {  // src: GUESS (confidence: low) (read off the code: a3 -> GASString)
     ASStringNode* const* str = (ASStringNode* const*)name;
     bool isFirst = CompareBuiltIn((long long*)stringContext, str, 0x290);
     if (!isFirst && !CompareBuiltIn((long long*)stringContext, str, 0x288)) {
-        return GASObject_GetMemberRaw((void*)a1, stringContext, name, value);
+        return GASObject_GetMemberRaw((void*)subobject, stringContext, name, value);
     }
-    return GASPrototypeBase_GetMemberRawConstructor((void*)(a1 + 0x58), (void*)(a1 - 0x20), stringContext, name, value, isFirst);
+    return GASPrototypeBase_GetMemberRawConstructor((void*)(subobject + 0x58), (void*)(subobject - 0x20), stringContext, name, value, isFirst);
 }

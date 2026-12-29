@@ -44,78 +44,79 @@ struct Vec3i {
 };
 }  // namespace
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" bool sub_140f2bcc0(Struct_140f2bcc0_self* self /* src: GUESS (medium) */) {
-    float d0 = self->unk144 - self->unk140;  // src: GUESS (medium)
-    float e1 = self->unk164 - self->unk158;  // src: GUESS (low)
-    float e2 = self->unk168 - self->unk15C;  // src: GUESS (low)
+    float firstInterval = self->unk144 - self->unk140;  // src: GUESS (medium)
+    float secondInterval = self->unk164 - self->unk158;  // src: GUESS (low)
+    float thirdInterval = self->unk168 - self->unk15C;  // src: GUESS (low)
     float neg_r = -self->unk128;  // src: GUESS (medium)
-    float d1 = d0 + e1;  // src: GUESS (medium)
+    float firstPlusSecond = firstInterval + secondInterval;  // src: GUESS (medium)
     float axisDot = self->unk150 - self->unk14C;  // src: GUESS (medium) sweep velocity along the axis
-    float d2 = d0 + e2;  // src: GUESS (medium)
+    float firstPlusThird = firstInterval + thirdInterval;  // src: GUESS (medium)
 
     // Cache the projected interval values back into the object.
-    self->unk170 = e1;
-    self->unk174 = e2;
-    self->unk148 = d0;
+    self->unk170 = secondInterval;
+    self->unk174 = thirdInterval;
+    self->unk148 = firstInterval;
     self->unk154 = axisDot;
 
-    Vec3f f0;  // src: GUESS (medium) contact normal, reused for both hit paths
-    f0.x = neg_r;
-    f0.y = neg_r;
-    f0.z = 0.0f;
+    Vec3f offsetVec;  // src: GUESS (medium) contact normal, reused for both hit paths
+    offsetVec.x = neg_r;
+    offsetVec.y = neg_r;
+    offsetVec.z = 0.0f;
 
-    Vec3i i0;  // src: GUESS (medium) feature indices for the contact
-    i0.x = 1;
-    i0.y = 2;
-    i0.z = 0;
+    Vec3i indexVec;  // src: GUESS (medium) feature indices for the contact
+    indexVec.x = 1;
+    indexVec.y = 2;
+    indexVec.z = 0;
 
     Vec3f s;  // src: GUESS (medium) sorted interval values
     Vec3i idx;  // src: GUESS (medium) permutation matching the sorted order
 
-    // Sort the three projected values d0, d1, d2 ascending, tracking their source indices.
-    if (d2 >= d1) {
-        if (d1 >= d0) {
-            s.x = d0;
-            s.y = d1;
-            s.z = d2;
+    // Sort the three projected values firstInterval, firstPlusSecond, firstPlusThird ascending, tracking their source indices.
+    if (firstPlusThird >= firstPlusSecond) {
+        if (firstPlusSecond >= firstInterval) {
+            s.x = firstInterval;
+            s.y = firstPlusSecond;
+            s.z = firstPlusThird;
             idx.x = 0;
             idx.y = 1;
             idx.z = 2;
         } else {
-            s.x = d1;
-            if (d2 >= d0) {
-                s.y = d0;
-                s.z = d2;
+            s.x = firstPlusSecond;
+            if (firstPlusThird >= firstInterval) {
+                s.y = firstInterval;
+                s.z = firstPlusThird;
                 idx.x = 1;
                 idx.y = 0;
                 idx.z = 2;
             } else {
-                s.y = d2;
-                s.z = d0;
+                s.y = firstPlusThird;
+                s.z = firstInterval;
                 idx.x = 1;
                 idx.y = 2;
                 idx.z = 0;
             }
         }
     } else {
-        if (d2 >= d0) {
-            s.x = d0;
-            s.y = d2;
-            s.z = d1;
+        if (firstPlusThird >= firstInterval) {
+            s.x = firstInterval;
+            s.y = firstPlusThird;
+            s.z = firstPlusSecond;
             idx.x = 0;
             idx.y = 2;
             idx.z = 1;
         } else {
-            s.x = d2;
-            if (d1 >= d0) {
-                s.y = d0;
-                s.z = d1;
+            s.x = firstPlusThird;
+            if (firstPlusSecond >= firstInterval) {
+                s.y = firstInterval;
+                s.z = firstPlusSecond;
                 idx.x = 2;
                 idx.y = 0;
                 idx.z = 1;
             } else {
-                s.y = d1;
-                s.z = d0;
+                s.y = firstPlusSecond;
+                s.z = firstInterval;
                 idx.x = 2;
                 idx.y = 1;
                 idx.z = 0;
@@ -131,8 +132,8 @@ extern "C" bool sub_140f2bcc0(Struct_140f2bcc0_self* self /* src: GUESS (medium)
         if (t > self->unk250) {
             self->unk250 = t;
             self->unk218 = 0x2000;
-            (*(Vec3f*)&self->unk21C) = f0;
-            (*(Vec3i*)&self->unk234) = i0;
+            (*(Vec3f*)&self->unk21C) = offsetVec;
+            (*(Vec3i*)&self->unk234) = indexVec;
             (*(Vec3f*)&self->unk228) = s;
             (*(Vec3i*)&self->unk240) = idx;
         }
@@ -143,8 +144,8 @@ extern "C" bool sub_140f2bcc0(Struct_140f2bcc0_self* self /* src: GUESS (medium)
         if (t > self->unk250) {
             self->unk250 = t;
             self->unk218 = 0x2000;
-            (*(Vec3f*)&self->unk21C) = f0;
-            (*(Vec3i*)&self->unk234) = i0;
+            (*(Vec3f*)&self->unk21C) = offsetVec;
+            (*(Vec3i*)&self->unk234) = indexVec;
             (*(Vec3f*)&self->unk228) = s;
             (*(Vec3i*)&self->unk240) = idx;
         }

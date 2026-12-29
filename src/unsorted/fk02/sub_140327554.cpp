@@ -3,6 +3,6 @@
 #include "types/BGSMusicTrackFormWrapper.h"
 #include "skd_derived.h"
 
-extern "C" BGSMusicTrackFormWrapper* sub_140327554(BSIMusicTrack* a1, char a2) {
-    return (BGSMusicTrackFormWrapper*)SKD_DERIVED(BGSMusicTrackFormWrapper, a1)->DeletingDtor(a2);
+extern "C" BGSMusicTrackFormWrapper* sub_140327554(BSIMusicTrack* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (BGSMusicTrackFormWrapper*)SKD_DERIVED(BGSMusicTrackFormWrapper, subobject)->DeletingDtor(deleteFlags);
 }

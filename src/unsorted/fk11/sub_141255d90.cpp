@@ -98,7 +98,7 @@ struct FuncCopy {
 
 }  // namespace
 
-extern "C" unsigned long long sub_141255d90(Struct_141255d90_a1* object /* src: GUESS (low) */, char* a2, s64 requestId /* src: GUESS (medium) */, s64 a4, FuncStorage* a5) {
+extern "C" unsigned long long sub_141255d90(Struct_141255d90_a1* object /* src: GUESS (low) */, char* label /* src: GUESS (low) */, s64 requestId /* src: GUESS (medium) */, s64 a4, FuncStorage* callback /* src: GUESS (low) */) {
     unsigned long long res = ~0ULL;
     if (object->unk09 != 0 && object->unkC8 != nullptr) {
         s64 id = 1;
@@ -109,10 +109,10 @@ extern "C" unsigned long long sub_141255d90(Struct_141255d90_a1* object /* src: 
             id = requestId;
         req.f00 = id;
         req.f08 = a4;
-        sub_141261050(&req, a2);
-        FuncCopy fc(a5);
+        sub_141261050(&req, label);
+        FuncCopy fc(callback);
         res = sub_1412bf900(object->unkC8, &req, &fc);
     }
-    a5->~FuncStorage();
+    callback->~FuncStorage();
     return res;
 }

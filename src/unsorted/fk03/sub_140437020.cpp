@@ -10,14 +10,14 @@ struct FaceGenMorphEntry;
 extern "C" void ApplyFaceGenMorphToVertices(FaceGenMorphEntry* a1, void* a2, float a3);  // 140437b80
 extern "C" void ApplyMorphDelta(void* a1, BSDynamicTriShape* a2, float a3);  // 140437520
 
-extern "C" void sub_140437020(Struct_140437020* a1, BSDynamicTriShape* dynamicTriShape, float value /* src: GUESS (low) */) {
-    if (!a1)
+extern "C" void sub_140437020(Struct_140437020* entry /* src: GUESS (medium) */, BSDynamicTriShape* dynamicTriShape, float value /* src: GUESS (low) */) {
+    if (!entry)
         return;
 
-    unsigned char t = a1->unk08;
+    unsigned char t = entry->unk08;
     if (t == 0) {
-        ApplyMorphDelta(a1, dynamicTriShape, value);
+        ApplyMorphDelta(entry, dynamicTriShape, value);
     } else if (t == 1) {
-        ApplyFaceGenMorphToVertices((FaceGenMorphEntry*)a1, dynamicTriShape, value);
+        ApplyFaceGenMorphToVertices((FaceGenMorphEntry*)entry, dynamicTriShape, value);
     }
 }

@@ -43,6 +43,7 @@ static_assert(sizeof(Struct_140f2c290_self) == 0x258, "Struct_140f2c290_self lay
 
 extern "C" float DAT_1420cf200;
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" float* sub_140f2c290(Struct_140f2c290_self* self /* src: GUESS (medium) */, const float* pointA /* src: GUESS (low) */, const float* pointB /* src: GUESS (low) */) {
     float scale = self->unk250;  // src: GUESS (low)
     const float* origin = (const float*)self->unk20;  // src: GUESS (low)
@@ -61,20 +62,20 @@ extern "C" float* sub_140f2c290(Struct_140f2c290_self* self /* src: GUESS (mediu
     float d1y = pointA[1] - p0y;  // src: GUESS (medium)
     float d1z = pointA[2] - p0z;  // src: GUESS (medium)
 
-    float u1 = ((e1z * d1y - e1y * d1z) * nx + (e1x * d1z - e1z * d1x) * ny) + (e1y * d1x - e1x * d1y) * self->unk19C;  // src: GUESS (low)
+    float firstU = ((e1z * d1y - e1y * d1z) * nx + (e1x * d1z - e1z * d1x) * ny) + (e1y * d1x - e1x * d1y) * self->unk19C;  // src: GUESS (low)
 
     float rx, ry, rz;
 
-    if (u1 >= 0.0f) {
+    if (firstU >= 0.0f) {
         float e0z = self->unk184;  // src: GUESS (low)
         float e0x = self->unk17C;  // src: GUESS (low)
         float e0y = self->unk180;  // src: GUESS (low)
-        float v1 = ((e0z * d1x - e0x * d1z) * ny + (e0y * d1z - e0z * d1y) * nx) + (e0x * d1y - e0y * d1x) * self->unk19C;  // src: GUESS (low)
-        if (v1 >= 0.0f && (v1 + u1) <= self->unk1C4) {
-            const float* v17 = (const float*)self->unk18;  // src: GUESS (low)
-            rz = scale * v17[2] + pointA[2];
-            ry = scale * v17[1] + pointA[1];
-            rx = scale * v17[0] + pointA[0];
+        float firstV = ((e0z * d1x - e0x * d1z) * ny + (e0y * d1z - e0z * d1y) * nx) + (e0x * d1y - e0y * d1x) * self->unk19C;  // src: GUESS (low)
+        if (firstV >= 0.0f && (firstV + firstU) <= self->unk1C4) {
+            const float* firstOffset = (const float*)self->unk18;  // src: GUESS (low)
+            rz = scale * firstOffset[2] + pointA[2];
+            ry = scale * firstOffset[1] + pointA[1];
+            rx = scale * firstOffset[0] + pointA[0];
             float* out = (float*)((uintptr_t)self + 0x254);  // src: GUESS (medium)
             out[0] = rx;
             out[1] = ry;
@@ -87,18 +88,18 @@ extern "C" float* sub_140f2c290(Struct_140f2c290_self* self /* src: GUESS (mediu
     float d2y = pointB[1] - p0y;  // src: GUESS (medium)
     float d2x = pointB[0] - p0x;  // src: GUESS (medium)
 
-    float u2 = ((e1z * d2y - e1y * d2z) * self->unk194 + (e1x * d2z - e1z * d2x) * self->unk198) + (e1y * d2x - e1x * d2y) * self->unk19C;  // src: GUESS (low)
+    float secondU = ((e1z * d2y - e1y * d2z) * self->unk194 + (e1x * d2z - e1z * d2x) * self->unk198) + (e1y * d2x - e1x * d2y) * self->unk19C;  // src: GUESS (low)
 
-    if (u2 >= 0.0f) {
+    if (secondU >= 0.0f) {
         float e0z = self->unk184;  // src: GUESS (low)
         float e0x = self->unk17C;  // src: GUESS (low)
         float e0y = self->unk180;  // src: GUESS (low)
-        float v2 = ((e0z * d2x - e0x * d2z) * self->unk198 + (e0y * d2z - e0z * d2y) * self->unk194) + (e0x * d2y - e0y * d2x) * self->unk19C;  // src: GUESS (low)
-        if (v2 >= 0.0f && (v2 + u2) <= self->unk1C4) {
-            const float* v26 = (const float*)self->unk18;  // src: GUESS (low)
-            rz = scale * v26[2] + pointB[2];
-            ry = scale * v26[1] + pointB[1];
-            rx = scale * v26[0] + pointB[0];
+        float secondV = ((e0z * d2x - e0x * d2z) * self->unk198 + (e0y * d2z - e0z * d2y) * self->unk194) + (e0x * d2y - e0y * d2x) * self->unk19C;  // src: GUESS (low)
+        if (secondV >= 0.0f && (secondV + secondU) <= self->unk1C4) {
+            const float* secondOffset = (const float*)self->unk18;  // src: GUESS (low)
+            rz = scale * secondOffset[2] + pointB[2];
+            ry = scale * secondOffset[1] + pointB[1];
+            rx = scale * secondOffset[0] + pointB[0];
             float* out = (float*)((uintptr_t)self + 0x254);  // src: GUESS (medium)
             out[0] = rx;
             out[1] = ry;

@@ -41,22 +41,23 @@ struct OwnerList {
 
 }  // namespace
 
-extern "C" bool sub_1411eeca0(TriOwner* self, Opaque_1411eeca0_a2* a2, Opaque_1411eeca0_a3* a3, Opaque_1411eeca0_a4* a4, OwnerList* a5) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" bool sub_1411eeca0(TriOwner* self, Opaque_1411eeca0_a2* vertexA /* src: GUESS (low) */, Opaque_1411eeca0_a3* vertexB /* src: GUESS (low) */, Opaque_1411eeca0_a4* vertexC /* src: GUESS (low) */, OwnerList* owners /* src: GUESS (low) */) {
     for (uint32_t i = 0; i < self->count; ++i) {
         Struct_1411eeca0_tri* tri = (Struct_1411eeca0_tri*)self->tris[i];
-        int m2 = (tri->unk00 == a2 || tri->unk08 == a2 || tri->unk10 == a2) ? 1 : 0;
-        int m3 = (tri->unk00 == a3 || tri->unk08 == a3 || tri->unk10 == a3) ? 1 : 0;
-        int m4 = (tri->unk00 == a4 || tri->unk08 == a4 || tri->unk10 == a4) ? 1 : 0;
-        if (m3 + m4 + m2 == 3)
+        int matchesA = (tri->unk00 == vertexA || tri->unk08 == vertexA || tri->unk10 == vertexA) ? 1 : 0;
+        int matchesB = (tri->unk00 == vertexB || tri->unk08 == vertexB || tri->unk10 == vertexB) ? 1 : 0;
+        int matchesC = (tri->unk00 == vertexC || tri->unk08 == vertexC || tri->unk10 == vertexC) ? 1 : 0;
+        if (matchesB + matchesC + matchesA == 3)
             return false;
-        if ((m2 != 1 || m4 != m2) && !EditorNavMeshBounds_CheckEdgeAgainstTriangle(self, a2, a4, tri))
+        if ((matchesA != 1 || matchesC != matchesA) && !EditorNavMeshBounds_CheckEdgeAgainstTriangle(self, vertexA, vertexC, tri))
             return false;
     }
 
-    for (uint32_t j = 0; j < a5->size; ++j) {
-        if (a5->data[j]) {
-            for (uint32_t k = 0; k < a5->data[j]->count; ++k) {
-                if (!EditorNavMeshBounds_CheckEdgeAgainstTriangle(self, a2, a4, a5->data[j]->tris[k]))
+    for (uint32_t j = 0; j < owners->size; ++j) {
+        if (owners->data[j]) {
+            for (uint32_t k = 0; k < owners->data[j]->count; ++k) {
+                if (!EditorNavMeshBounds_CheckEdgeAgainstTriangle(self, vertexA, vertexC, owners->data[j]->tris[k]))
                     return false;
             }
         }

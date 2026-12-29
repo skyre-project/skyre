@@ -5,9 +5,9 @@
 #include "types/hkaDefaultAnimationControl.h"
 #include <stdint.h>
 
-extern "C" void* sub_140bf6440(hkaDefaultAnimationControl* a1) {
-    hkaDefaultAnimationControlMapperData* p = a1->mapper;
+extern "C" void* sub_140bf6440(hkaDefaultAnimationControl* control /* src: GUESS (medium) */) {
+    hkaDefaultAnimationControlMapperData* p = control->mapper;
     if (!p)
-        return a1->binding->transformTrackToBoneIndices.data;
+        return control->binding->transformTrackToBoneIndices.data;
     return p->dstTrackToBoneIndices.data;
 }

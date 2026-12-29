@@ -37,15 +37,15 @@ struct Backout {
 };
 }  // namespace
 
-extern "C" Elem* sub_1413e38c0(Elem** a1, Elem* a2, char* a3) {
-    Elem* first = a1[0];
-    intptr_t off = a2 - first;
-    intptr_t old_size = a1[1] - first;
+extern "C" Elem* sub_1413e38c0(Elem** elements /* src: GUESS (medium) */, Elem* position /* src: GUESS (medium) */, char* entry /* src: GUESS (medium) */) {
+    Elem* first = elements[0];
+    intptr_t off = position - first;
+    intptr_t old_size = elements[1] - first;
     const size_t max_size = 0x27627627627627ULL;
     if ((size_t)old_size == max_size)
         std_vector_Xlen_e50b0();
     size_t new_size = (size_t)old_size + 1;
-    size_t old_cap = a1[2] - first;
+    size_t old_cap = elements[2] - first;
     size_t half = old_cap >> 1;
     size_t new_cap;
     if (old_cap <= max_size - half) {
@@ -62,22 +62,22 @@ extern "C" Elem* sub_1413e38c0(Elem** a1, Elem* a2, char* a3) {
 
     Backout guard{nullptr};
     __assume(constructed != nullptr);
-    new (constructed) Elem(a3);
+    new (constructed) Elem(entry);
     guard.p = constructed;
 
-    Elem* last = a1[1];
-    Elem* src_first = a1[0];
+    Elem* last = elements[1];
+    Elem* src_first = elements[0];
     Elem* dst = new_vec;
-    if (a2 != last) {
-        std_uninitialized_copy_e3a50(src_first, a2, new_vec);
+    if (position != last) {
+        std_uninitialized_copy_e3a50(src_first, position, new_vec);
         guard.p = new_vec;
         dst = next_elem;
-        last = a1[1];
-        src_first = a2;
+        last = elements[1];
+        src_first = position;
     }
     std_uninitialized_copy_e3a50(src_first, last, dst);
     guard.p = nullptr;
 
-    std_vector_Change_array_e4f00(a1, new_vec, new_size, new_cap);
-    return a1[0] + off;
+    std_vector_Change_array_e4f00(elements, new_vec, new_size, new_cap);
+    return elements[0] + off;
 }

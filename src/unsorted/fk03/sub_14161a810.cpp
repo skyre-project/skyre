@@ -12,11 +12,11 @@ struct Struct_14161a810_elem {
 static_assert(sizeof(Struct_14161a810_elem) == 0x90, "Struct_14161a810_elem layout");
 }
 
-extern "C" void* sub_14161a810(UI_ScrollingList* a1) {
-    void*** begin = (void***)a1->unkA0;
-    void*** end = (void***)a1->unkA8;
+extern "C" void* sub_14161a810(UI_ScrollingList* list /* src: GUESS (medium) */) {
+    void*** begin = (void***)list->unkA0;
+    void*** end = (void***)list->unkA8;
     if (end - begin != 0) {
-        void** elem = begin[a1->unk80];
+        void** elem = begin[list->unk80];
         Struct_14161a810_elem* table = *(Struct_14161a810_elem**)elem;  // the object's table of functions
         return ((void* (*)(void*))table->unk88)(elem);
     }

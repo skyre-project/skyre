@@ -3,6 +3,6 @@
 #include "types/BarrierProjectile.h"
 #include "skd_derived.h"
 
-extern "C" BarrierProjectile* sub_1407dfb60(BSTEventSinkT<BSAnimationGraphEvent>* a1, char a2) {
-    return (BarrierProjectile*)SKD_DERIVED(BarrierProjectile, a1)->DeletingDtor(a2);
+extern "C" BarrierProjectile* sub_1407dfb60(BSTEventSinkT<BSAnimationGraphEvent>* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (BarrierProjectile*)SKD_DERIVED(BarrierProjectile, subobject)->DeletingDtor(deleteFlags);
 }

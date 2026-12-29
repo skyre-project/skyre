@@ -130,9 +130,10 @@ struct TempEntry {
 
 }  // namespace
 
-extern "C" __int64 sub_1413c5930(Struct_1413c5930_a1* a1, Struct_1413c5930_a2* a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" __int64 sub_1413c5930(Struct_1413c5930_a1* client /* src: GUESS (medium) */, Struct_1413c5930_a2* reply /* src: GUESS (medium) */) {
     long long view[2];
-    Struct_1413c5930_v* v = (Struct_1413c5930_v*)bnet_HttpResponse_GetErrorMessage((char*)a2, view);
+    Struct_1413c5930_v* v = (Struct_1413c5930_v*)bnet_HttpResponse_GetErrorMessage((char*)reply, view);
 
     FixedStr accum;
     u64 curLen = 0;
@@ -188,27 +189,27 @@ extern "C" __int64 sub_1413c5930(Struct_1413c5930_a1* a1, Struct_1413c5930_a2* a
     }
 
     {
-        TempEntry tmp(a2->unk0C, a2->unk10, accum.buf, curLen);
+        TempEntry tmp(reply->unk0C, reply->unk10, accum.buf, curLen);
 
-        Struct_1413c5930_dst* dst = (Struct_1413c5930_dst*)a1->unk23028;
+        Struct_1413c5930_dst* dst = (Struct_1413c5930_dst*)client->unk23028;
         dst->unk98 = tmp.f0;
         dst->unk9C = tmp.f4;
 
-        Struct_1413c5930_d1* d1 = (Struct_1413c5930_d1*)((Struct_1413c5930_dst_2*)dst)->unkA0;
-        d1->unk08 = 0;
-        d1->unk10 = 0;
-        FixedString_Append_8baf0((char*)d1, tmp.s1.buf, tmp.s1.len);
+        Struct_1413c5930_d1* firstBuf = (Struct_1413c5930_d1*)((Struct_1413c5930_dst_2*)dst)->unkA0;
+        firstBuf->unk08 = 0;
+        firstBuf->unk10 = 0;
+        FixedString_Append_8baf0((char*)firstBuf, tmp.s1.buf, tmp.s1.len);
         tmp.s1.len = 0;
         tmp.s1.buf[0] = 0;
 
-        Struct_1413c5930_d2* d2 = (Struct_1413c5930_d2*)((Struct_1413c5930_dst_2*)dst)->unk2B0;
-        d2->unk08 = 0;
-        d2->unk10 = 0;
-        FixedString_Append_8baf0((char*)d2, tmp.s2.buf, tmp.s2.len);
+        Struct_1413c5930_d2* secondBuf = (Struct_1413c5930_d2*)((Struct_1413c5930_dst_2*)dst)->unk2B0;
+        secondBuf->unk08 = 0;
+        secondBuf->unk10 = 0;
+        FixedString_Append_8baf0((char*)secondBuf, tmp.s2.buf, tmp.s2.len);
     }
 
-    Struct_1413c5930_vtbl* vtbl = (Struct_1413c5930_vtbl*)*(char**)a1;
+    Struct_1413c5930_vtbl* vtbl = (Struct_1413c5930_vtbl*)*(char**)client;
     __int64 r = (((long long (*)(void*, unsigned int, unsigned int))vtbl->unk28))(
-        a1, a2->unk0C, a2->unk10);
-    return (((long long (*)(void*, long long))vtbl->unk30))(a1, r);
+        client, reply->unk0C, reply->unk10);
+    return (((long long (*)(void*, long long))vtbl->unk30))(client, r);
 }

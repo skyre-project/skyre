@@ -9,7 +9,7 @@ struct Wrapper {
 };
 }  // namespace
 
-extern "C" uint64_t sub_140c5aee0(Wrapper* a1, uint64_t a2) {
-    void* obj = a1->obj;
-    return (*(uint64_t (**)(void*, uint32_t, uint64_t))(*(char**)obj + 0xA0))(obj, a1->field_8, a2);
+extern "C" uint64_t sub_140c5aee0(Wrapper* wrapper /* src: GUESS (medium) */, uint64_t keyValue /* src: GUESS (medium) */) {
+    void* obj = wrapper->obj;
+    return (*(uint64_t (**)(void*, uint32_t, uint64_t))(*(char**)obj + 0xA0))(obj, wrapper->field_8, keyValue);
 }

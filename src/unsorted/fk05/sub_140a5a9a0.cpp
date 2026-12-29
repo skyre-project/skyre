@@ -38,13 +38,14 @@ Variant::~Variant() {
 }
 }
 
-extern "C" bool sub_140a5a9a0(NativeFunction2* a1, unsigned* a2, Opaque_140a5a9a0_a3* a3, unsigned a4, unsigned long long* a5, Struct_140a5a9a0_a6* a6) {
-    unsigned base = BSScript_Stack_GetPageForFrame(*(char**)a6, a6);
-    long long arg0 = BSScript_TypeTraits_TESForm_GetFromStackFrame((char*)a6, 0, base);
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" bool sub_140a5a9a0(NativeFunction2* nativeFunction /* src: GUESS (medium) */, unsigned* baseVar /* src: GUESS (medium) */, Opaque_140a5a9a0_a3* vm /* src: GUESS (medium) */, unsigned stackId /* src: GUESS (medium) */, unsigned long long* outVariable /* src: GUESS (medium) */, Struct_140a5a9a0_a6* frame /* src: GUESS (medium) */) {
+    unsigned base = BSScript_Stack_GetPageForFrame(*(char**)frame, frame);
+    long long actor = BSScript_TypeTraits_TESForm_GetFromStackFrame((char*)frame, 0, base);
 
-    unsigned arg1;
-    if (a6->unk38 > 1u) {
-        int* var = (int*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)*(char**)a6, a6, (void*)1, base);
+    unsigned intArgument;
+    if (frame->unk38 > 1u) {
+        int* var = (int*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)*(char**)frame, frame, (void*)1, base);
         unsigned rawType = var[0];
         if (rawType >= 0x10u) {
             bool isArray = (unsigned)(rawType - 0xBu) <= 4u || (rawType & 1u) != 0;
@@ -54,23 +55,23 @@ extern "C" bool sub_140a5a9a0(NativeFunction2* a1, unsigned* a2, Opaque_140a5a9a
             }
         }
         int val = (rawType == 3u) ? var[2] : 0;
-        arg1 = (val < 0) ? 0u : (unsigned)val;
+        intArgument = (val < 0) ? 0u : (unsigned)val;
     } else {
-        arg1 = 0u;
+        intArgument = 0u;
     }
 
     typedef bool (*Callback)(void*, unsigned, long long, long long, unsigned);
-    Callback cb = (Callback)a1->stub;  // src: GUESS (confidence: low) (read off the code: member none)
-    long long self = BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(a2);
+    Callback cb = (Callback)nativeFunction->stub;  // src: GUESS (confidence: low) (read off the code: member none)
+    long long self = BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(baseVar);
     if (!self) {
         return false;
     }
 
-    bool res = cb(a3, a4, self, arg0, arg1);
+    bool res = cb(vm, stackId, self, actor, intArgument);
     u64 tag = 0;
     *(unsigned*)&tag = 5;
 
     Variant tmp{tag, (unsigned long long)(res != 0)};
-    BSScript_Variable_Assign(a5, &tmp);
+    BSScript_Variable_Assign(outVariable, &tmp);
     return true;
 }

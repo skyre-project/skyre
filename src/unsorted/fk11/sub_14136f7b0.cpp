@@ -115,12 +115,12 @@ struct PathBuilder {
 };
 }  // namespace
 
-extern "C" void* sub_14136f7b0(Struct_14136f7b0_self* self, SP a2, const char* a3, const char* a4, Opaque_14136f7b0_a5* a5, Struct_14136f7b0_a6* a6) {
+extern "C" void* sub_14136f7b0(Struct_14136f7b0_self* self, SP session /* src: GUESS (medium) */, const char* pathSuffix /* src: GUESS (medium) */, const char* versionSuffix /* src: GUESS (medium) */, Opaque_14136f7b0_a5* notes /* src: GUESS (medium) */, Struct_14136f7b0_a6* payload /* src: GUESS (medium) */) {
     {
         PathBuilder pb(str_UgcmodsV2Content);
-        bnet_Url_AppendPath(&pb, a3);
+        bnet_Url_AppendPath(&pb, pathSuffix);
         bnet_Url_AppendPath(&pb, str_ReleaseNotes);
-        bnet_Url_AppendPath(&pb, a4);
+        bnet_Url_AppendPath(&pb, versionSuffix);
 
         void* pathPtr = pb.data;
         if ((void*)pb.cap == pathPtr) {
@@ -130,10 +130,10 @@ extern "C" void* sub_14136f7b0(Struct_14136f7b0_self* self, SP a2, const char* a
         bnet_Request_ctor_d39a0(self, 10, pathPtr, 2, 0, 0);
         *(void**)self = vtbl_141af34b8;
         JsonWriter_ctor_ffec0(((Struct_14136f7b0_self_2*)self)->unk21FB8);
-        self->unk23028 = a6->unk00;
-        self->unk23030 = a6->unk08;
-        a6->unk00 = 0;
-        a6->unk08 = 0;
+        self->unk23028 = payload->unk00;
+        self->unk23030 = payload->unk08;
+        payload->unk00 = 0;
+        payload->unk08 = 0;
         self->unk23038 = 0;
         bnet_Request_AddAgentHeader_51490(self);
 
@@ -143,8 +143,8 @@ extern "C" void* sub_14136f7b0(Struct_14136f7b0_self* self, SP a2, const char* a
 
     *(void**)self = vtbl_141af9af8;
     bnet_Request_AddStandardHeaders(self);
-    bnet_Request_AddSessionToken((Client*)self, a2, false);
+    bnet_Request_AddSessionToken((Client*)self, session, false);
     bnet_Request_AddHeader_d4050(self, str_ApplicationJson);
-    bnet_Mods_ReleaseNotesRequest_WriteBody(self, a5);
+    bnet_Mods_ReleaseNotesRequest_WriteBody(self, notes);
     return self;
 }

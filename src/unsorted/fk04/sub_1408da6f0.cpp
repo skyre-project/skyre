@@ -71,7 +71,7 @@ struct Wrapper {
 
 }  // namespace
 
-extern "C" void* sub_1408da6f0(void* a1, const Opaque_1408da6f0_a2* a2) {
-    __assume(a1 != nullptr);
-    return new (a1) Wrapper((const Wrapper*)a2);
+extern "C" void* sub_1408da6f0(void* memory /* src: GUESS (medium) */, const Opaque_1408da6f0_a2* source /* src: GUESS (medium) */) {
+    __assume(memory != nullptr);
+    return new (memory) Wrapper((const Wrapper*)source);
 }

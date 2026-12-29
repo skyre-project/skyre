@@ -12,8 +12,8 @@ struct Struct_1411016d0_a1 {
 static_assert(sizeof(Struct_1411016d0_a1) == 0x10, "Struct_1411016d0_a1 layout");
 }
 
-extern "C" void* sub_1411016d0(Struct_1411016d0_a1* a1) {
-    a1->unk00 = 0;
-    a1->unk08 = 1;
-    return a1;
+extern "C" void* sub_1411016d0(Struct_1411016d0_a1* initState /* src: GUESS (medium) */) {
+    initState->unk00 = 0;
+    initState->unk08 = 1;
+    return initState;
 }

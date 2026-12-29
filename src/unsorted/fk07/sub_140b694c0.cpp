@@ -13,15 +13,15 @@ struct Struct_140b694c0_a1 {
 static_assert(sizeof(Struct_140b694c0_a1) == 0xDC, "Struct_140b694c0_a1 layout");
 }
 
-extern "C" void sub_140b694c0(const Struct_140b694c0_a1* a1, float* a2) {  // src: GUESS (confidence: low) (read off the code: a2 -> float*)
-    float x = a1->unkD0;
-    float y = a1->unkD4;
-    float z = a1->unkD8;
+extern "C" void sub_140b694c0(const Struct_140b694c0_a1* source /* src: GUESS (low) */, float* matrixOut /* src: GUESS (low) */) {  // src: GUESS (confidence: low) (read off the code: matrixOut -> float*)
+    float x = source->unkD0;
+    float y = source->unkD4;
+    float z = source->unkD8;
     __m128 zero = _mm_setzero_ps();
-    _mm_store_ps(a2 + 0, zero);
-    _mm_store_ps(a2 + 4, zero);
-    _mm_store_ps(a2 + 8, zero);
-    a2[0] = x;
-    a2[5] = y;
-    a2[10] = z;
+    _mm_store_ps(matrixOut + 0, zero);
+    _mm_store_ps(matrixOut + 4, zero);
+    _mm_store_ps(matrixOut + 8, zero);
+    matrixOut[0] = x;
+    matrixOut[5] = y;
+    matrixOut[10] = z;
 }

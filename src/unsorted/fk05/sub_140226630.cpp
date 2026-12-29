@@ -76,6 +76,7 @@ struct Param {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" uint32_t sub_140226630(NiObject* obj, const Param* param) {
     uint32_t res = 0;
     if (!obj)
@@ -84,8 +85,8 @@ extern "C" uint32_t sub_140226630(NiObject* obj, const Param* param) {
     if (obj->AsGeometry()) {
         NiObject* prop = (NiObject*)((Struct_140226630_obj*)obj)->unk128;
         if (!prop || prop->GetRTTI() != (void*)BSLightingShaderProperty_ms_RTTI) {
-            NiObject* p2 = (NiObject*)((Struct_140226630_obj*)obj)->unk128;
-            if (!p2 || p2->GetRTTI() != (void*)BSGrassShaderProperty_ms_RTTI)
+            NiObject* grassProperty = (NiObject*)((Struct_140226630_obj*)obj)->unk128;
+            if (!grassProperty || grassProperty->GetRTTI() != (void*)BSGrassShaderProperty_ms_RTTI)
                 goto check_lighting;
         }
         {
@@ -96,8 +97,8 @@ extern "C" uint32_t sub_140226630(NiObject* obj, const Param* param) {
         }
 
     check_lighting:
-        NiObject* p3 = (NiObject*)((Struct_140226630_obj*)obj)->unk128;
-        if (p3 && p3->GetRTTI() == (void*)BSEffectShaderProperty_ms_RTTI) {
+        NiObject* effectProperty = (NiObject*)((Struct_140226630_obj*)obj)->unk128;
+        if (effectProperty && effectProperty->GetRTTI() == (void*)BSEffectShaderProperty_ms_RTTI) {
             BSShaderProperty* sp = (BSShaderProperty*)((Struct_140226630_obj*)obj)->unk128;
             if (sp) {
                 BSShaderProperty_SetMaterial(sp, ((Struct_140226630_sp*)sp)->unk78, true);

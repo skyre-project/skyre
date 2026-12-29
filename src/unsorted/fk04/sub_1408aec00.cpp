@@ -45,20 +45,20 @@ __forceinline void Release(RefObj* p) {
 // releases [r14] on the way out). Declared as an 8-byte struct by value, our compiler took rdx itself as the pointer
 // value and stored the caller's stack slot address into the array (cellfix4: aaaMarkers, sub_140685900 read 0x51 on
 // an "actor" that was &v63 of sub_1408aa950).
-extern "C" unsigned sub_1408aec00(Struct_1408aec00_a1* a1, RefObj** a2) {
+extern "C" unsigned sub_1408aec00(Struct_1408aec00_a1* container /* src: GUESS (low) */, RefObj** handle /* src: GUESS (low) */) {
     unsigned idx;
     {
-        Functor fn(((int32_t*)a1));
-        idx = BSTArrayBase_AddUninitialized((int32_t*)a1 + 0x102, &fn, *(int32_t*)a1 & 0x7FFFFFFF, 8);
+        Functor fn(((int32_t*)container));
+        idx = BSTArrayBase_AddUninitialized((int32_t*)container + 0x102, &fn, *(int32_t*)container & 0x7FFFFFFF, 8);
     }
     if (idx != 0xFFFFFFFF) {
-        RefObj* p = *a2;
+        RefObj* p = *handle;
         if (p)
             _InterlockedIncrement(&p->refCount);
-        RefObj** data = (*(int32_t*)a1 < 0) ? (RefObj**)&a1->unk08 : (RefObj**)a1->unk08;
+        RefObj** data = (*(int32_t*)container < 0) ? (RefObj**)&container->unk08 : (RefObj**)container->unk08;
         data[idx] = p;
         Release(p);  // retail +0x7c: the temporary is released after the store
     }
-    Release(*a2);  // retail +0x9c: the by-value parameter
+    Release(*handle);  // retail +0x9c: the by-value parameter
     return idx;
 }

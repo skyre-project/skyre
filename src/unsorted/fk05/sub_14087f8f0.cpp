@@ -95,28 +95,29 @@ struct ResolvedRef {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" bool sub_14087f8f0() {
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[_tls_index];
     Struct_14087f8f0_ctx* ctx = (Struct_14087f8f0_ctx*)*(char**)&tlsBase->unk6A0;
     Struct_14087f8f0_state1* state1 = (ctx->unk158)->unk20;
 
-    HandleEntry h1;
+    HandleEntry firstHandle;
     if (state1->unkC8 != 0) {
-        h1.ptr = (char*)state1->unkD0;
-        h1.handle = 0;
+        firstHandle.ptr = (char*)state1->unkD0;
+        firstHandle.handle = 0;
     } else {
-        h1.handle = state1->unk28;
-        h1.ptr = nullptr;
+        firstHandle.handle = state1->unk28;
+        firstHandle.ptr = nullptr;
     }
 
     char* ref1 = nullptr;
     char* ptr1;
-    if (h1.handle != 0) {
-        BSPointerHandleManagerInterface_GetSmartPointer_676c0(&h1.handle, &ref1);
+    if (firstHandle.handle != 0) {
+        BSPointerHandleManagerInterface_GetSmartPointer_676c0(&firstHandle.handle, &ref1);
         ptr1 = ref1;
         ctx = (Struct_14087f8f0_ctx*)*(char**)&tlsBase->unk6A0;
     } else {
-        ptr1 = h1.ptr;
+        ptr1 = firstHandle.ptr;
     }
     struct Guard {
         char*& ref;
@@ -133,22 +134,22 @@ extern "C" bool sub_14087f8f0() {
     } g1{ref1, ptr1};
 
     Struct_14087f8f0_state1* state2 = (ctx->unk158)->unk20;
-    HandleEntry h2;
+    HandleEntry secondHandle;
     if (state2->unkC8 != 0) {
-        h2.ptr = (char*)state2->unkD8;
-        h2.handle = 0;
+        secondHandle.ptr = (char*)state2->unkD8;
+        secondHandle.handle = 0;
     } else {
-        h2.handle = state2->unk2C;
-        h2.ptr = nullptr;
+        secondHandle.handle = state2->unk2C;
+        secondHandle.ptr = nullptr;
     }
 
     char* ref2 = nullptr;
     char* ptr2;
-    if (h2.handle != 0) {
-        BSPointerHandleManagerInterface_GetSmartPointer_676c0(&h2.handle, &ref2);
+    if (secondHandle.handle != 0) {
+        BSPointerHandleManagerInterface_GetSmartPointer_676c0(&secondHandle.handle, &ref2);
         ptr2 = ref2;
     } else {
-        ptr2 = h2.ptr;
+        ptr2 = secondHandle.ptr;
     }
     Guard g2{ref2, ptr2};
 
@@ -156,8 +157,8 @@ extern "C" bool sub_14087f8f0() {
     if (Actor_IsAttackState6(ptr1)) {
         result = false;
     } else if (Actor_IsAttacking_cb920((Actor*)ptr2)) {
-        char* arg5 = *(char**)Actor_GetCurrentAttackData((Actor*)ptr2);
-        if (CombatUtilities_IsTargetWithinStrikeAngle(ptr2, ptr1, (float*)&((TESObjectREFR*)ptr2)->data.location.x, (float*)&((TESObjectREFR*)ptr1)->data.location.x, arg5, fCombatBlockAttackStrikeAngleMult, nullptr, 0)) {
+        char* attackInfo = *(char**)Actor_GetCurrentAttackData((Actor*)ptr2);
+        if (CombatUtilities_IsTargetWithinStrikeAngle(ptr2, ptr1, (float*)&((TESObjectREFR*)ptr2)->data.location.x, (float*)&((TESObjectREFR*)ptr1)->data.location.x, attackInfo, fCombatBlockAttackStrikeAngleMult, nullptr, 0)) {
             result = false;
         }
     }

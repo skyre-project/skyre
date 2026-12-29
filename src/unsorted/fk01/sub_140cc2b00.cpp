@@ -114,7 +114,8 @@ struct alignas(16) GskWork {
 
 }  // namespace
 
-extern "C" uint64_t* sub_140cc2b00(Struct_140cc2b00_a1* a1, __m128** a2, clib::BSTArray<void>* a3, hkpCdPointCollector* a4) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" uint64_t* sub_140cc2b00(Struct_140cc2b00_a1* pairCtx /* src: GUESS (low) */, __m128** bodies /* src: GUESS (low) */, clib::BSTArray<void>* hitsOut /* src: GUESS (low) */, hkpCdPointCollector* pointSink /* src: GUESS (low) */) {
     Struct_140cc2b00_tls* tls = (Struct_140cc2b00_tls*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140cc2b00_cur* cur = (Struct_140cc2b00_cur*)tls->unk08;
     if ((uint64_t)cur < tls->unk18) {
@@ -132,9 +133,9 @@ extern "C" uint64_t* sub_140cc2b00(Struct_140cc2b00_a1* a1, __m128** a2, clib::B
     ContactEvent evt;
     GskWork work;
 
-    Opaque_140cc2b00_shapeA* shapeA = (Opaque_140cc2b00_shapeA*)a1->unk00;
-    __m128* shapeB = a2[0];
-    hkTransform_setMulInverseMul_a4460(bToA, (const __m128*)a1->unk10, a2[2]);
+    Opaque_140cc2b00_shapeA* shapeA = (Opaque_140cc2b00_shapeA*)pairCtx->unk00;
+    __m128* shapeB = bodies[0];
+    hkTransform_setMulInverseMul_a4460(bToA, (const __m128*)pairCtx->unk10, bodies[2]);
 
     if (shapeB[1].m128_i32[2] == 3) {
         hkpGskCache_initTriangle((char*)&cache, (long long*)shapeA, shapeB, bToA);
@@ -142,8 +143,8 @@ extern "C" uint64_t* sub_140cc2b00(Struct_140cc2b00_a1* a1, __m128** a2, clib::B
         hkpGskCache_init((char*)&cache, (__int64*)shapeA, (__int64*)shapeB, bToA);
     }
 
-    hkpConvexShape* sA = (hkpConvexShape*)a1->unk00;
-    Struct_140cc2b00_sB* sB = (Struct_140cc2b00_sB*)a2[0];
+    hkpConvexShape* sA = (hkpConvexShape*)pairCtx->unk00;
+    Struct_140cc2b00_sB* sB = (Struct_140cc2b00_sB*)bodies[0];
     uint8_t dA = cache.dimA;
     uint8_t dB = cache.dimB;
     uint8_t mD = cache.maxDim;
@@ -161,7 +162,7 @@ extern "C" uint64_t* sub_140cc2b00(Struct_140cc2b00_a1* a1, __m128** a2, clib::B
 
     if (!hkpGsk_getClosestFeature(&work.dimA, sA, sB, bToA, &sepAxis)) {
         GetClosestPoint(&work.dimA, &sepAxis, &gskOut);
-        hkVector4_setRotatedDir(worldNorm, (const __m128*)a1->unk10, &gskOut);
+        hkVector4_setRotatedDir(worldNorm, (const __m128*)pairCtx->unk10, &gskOut);
 
         __m128 distVec = _mm_set_ss(gskOut.distance);
         __m128 norm0 = worldNorm[0];
@@ -174,7 +175,7 @@ extern "C" uint64_t* sub_140cc2b00(Struct_140cc2b00_a1* a1, __m128** a2, clib::B
         float pen = _mm_cvtss_f32(distVec);
         gskOut.distance = pen;
 
-        if (pen < (*(float*)&a3->size)) {
+        if (pen < (*(float*)&hitsOut->size)) {
             __m128 negRadA = _mm_xor_ps(_mm_set_ss(sA->radius), kMask_AllS_copy3);
             __m128 negDist = _mm_xor_ps(distVec, kMask_AllS_copy3);
 
@@ -184,31 +185,31 @@ extern "C" uint64_t* sub_140cc2b00(Struct_140cc2b00_a1* a1, __m128** a2, clib::B
             __m128 ptB = _mm_add_ps(stepD, ptA);
             gskOut.point = ptA;
 
-            __m128 r0 = bToA[0];
-            __m128 r1 = bToA[1];
-            __m128 r2 = bToA[2];
-            __m128 lo = _mm_unpacklo_ps(r0, r1);
-            __m128 hi = _mm_shuffle_ps(_mm_unpackhi_ps(r0, r1), r2, 0xE4);
-            __m128 c0 = _mm_movelh_ps(lo, r2);
-            __m128 c1 = _mm_shuffle_ps(_mm_movehl_ps(c0, lo), r2, 0xD4);
+            __m128 rowA = bToA[0];
+            __m128 rowB = bToA[1];
+            __m128 rowC = bToA[2];
+            __m128 lo = _mm_unpacklo_ps(rowA, rowB);
+            __m128 hi = _mm_shuffle_ps(_mm_unpackhi_ps(rowA, rowB), rowC, 0xE4);
+            __m128 colA = _mm_movelh_ps(lo, rowC);
+            __m128 colB = _mm_shuffle_ps(_mm_movehl_ps(colA, lo), rowC, 0xD4);
             __m128 diff = _mm_sub_ps(ptB, bToA[3]);
 
             __m128 pB = _mm_add_ps(
                 _mm_add_ps(
-                    _mm_mul_ps(c1, _mm_shuffle_ps(diff, diff, 0x55)),
-                    _mm_mul_ps(_mm_shuffle_ps(diff, diff, 0), c0)),
+                    _mm_mul_ps(colB, _mm_shuffle_ps(diff, diff, 0x55)),
+                    _mm_mul_ps(_mm_shuffle_ps(diff, diff, 0), colA)),
                 _mm_mul_ps(hi, _mm_shuffle_ps(diff, diff, 0xAA)));
             localPos = pB;
 
             bool emitContact = true;
-            if (sB->unk18 == 3 && (int)a3->capacity != 0) {
+            if (sB->unk18 == 3 && (int)hitsOut->capacity != 0) {
                 if (work.featureChanged != 0) {
                     hkpGsk_exitAndExportCacheImpl(&work.dimA, (char*)&cache);
                     norm0 = worldNorm[0];
                     pB = localPos;
                 }
-                __m128* xfB = a2[2];
-                const __m128* xfA = (const __m128*)a1->unk10;
+                __m128* xfB = bodies[2];
+                const __m128* xfA = (const __m128*)pairCtx->unk10;
                 __m128 normTmp = norm0;
                 __m128 wPos = _mm_add_ps(
                     _mm_add_ps(
@@ -221,7 +222,7 @@ extern "C" uint64_t* sub_140cc2b00(Struct_140cc2b00_a1* a1, __m128** a2, clib::B
                                ->weldContactPointImpl)(  // class: GUESS (confidence: medium) (read, not recorded)
                     (__int64*)sB, cache.vertices + cache.dimA, &cache.dimB, &wPos, xfB, (__int64*)sA, xfA, &normTmp);
 
-                if ((int)a3->pad0C == 0 && res == 0) {
+                if ((int)hitsOut->pad0C == 0 && res == 0) {
                     emitContact = false;
                 } else {
                     pB = localPos;
@@ -235,7 +236,7 @@ extern "C" uint64_t* sub_140cc2b00(Struct_140cc2b00_a1* a1, __m128** a2, clib::B
             }
 
             if (emitContact) {
-                __m128* xfB = a2[2];
+                __m128* xfB = bodies[2];
                 __m128 finalNorm = norm0;
                 finalNorm.m128_f32[3] = gskOut.distance;
 
@@ -246,12 +247,12 @@ extern "C" uint64_t* sub_140cc2b00(Struct_140cc2b00_a1* a1, __m128** a2, clib::B
                     _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(pB, pB, 0xAA), xfB[2]), xfB[3]));
 
                 evt.normal = finalNorm;
-                evt.bodyA = a1;
-                evt.bodyB = a2;
+                evt.bodyA = pairCtx;
+                evt.bodyB = bodies;
                 evt.normalDup = finalNorm;
                 evt.position = finalPos;
 
-                a4->addCdPoint(&evt);
+                pointSink->addCdPoint(&evt);
             }
         }
     }

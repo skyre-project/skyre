@@ -4,6 +4,6 @@
 #include "types/Character.h"
 #include "skd_derived.h"
 
-extern "C" Actor* sub_14073aab4(IAnimationGraphManagerHolder* a1, char a2) {
-    return (Actor*)SKD_DERIVED(Character, a1)->DeletingDtor(a2);
+extern "C" Actor* sub_14073aab4(IAnimationGraphManagerHolder* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (Actor*)SKD_DERIVED(Character, subobject)->DeletingDtor(deleteFlags);
 }

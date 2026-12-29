@@ -540,7 +540,8 @@ __forceinline void* ClassOf(char* node) {
 
 }  // namespace
 
-extern "C" void sub_140c3d8c0(hkbCharacter* character /* src: GUESS (high) */, char a2, char* a3) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140c3d8c0(hkbCharacter* character /* src: GUESS (high) */, char includeTiming /* src: GUESS (medium) */, char* output /* src: GUESS (medium) */) {
     hkbBehaviorGraph* graph = character->behaviorGraph;
     if (!graph)
         return;
@@ -566,7 +567,7 @@ extern "C" void sub_140c3d8c0(hkbCharacter* character /* src: GUESS (high) */, c
                     bAlwaysSaveAllInfo_Animation[0] != 0) {
                     int ai = hkbStateMachine_getStateIndex((char*)obj, obj->unk80, 0);
                     const char* animName = NameAt((char*)obj, ai);
-                    uint32_t start = ((Struct_140c3d8c0_a3*)a3)->unk98;
+                    uint32_t start = ((Struct_140c3d8c0_a3*)output)->unk98;
                     uint32_t first = obj->unk80;
 
                     struct {
@@ -660,7 +661,7 @@ extern "C" void sub_140c3d8c0(hkbCharacter* character /* src: GUESS (high) */, c
                             --cr.count;
                             continue;
                         }
-                        Struct_140c3d8c0_arr* arr = (Struct_140c3d8c0_arr*)&((Struct_140c3d8c0_a3*)a3)->unk80[0];
+                        Struct_140c3d8c0_arr* arr = (Struct_140c3d8c0_arr*)&((Struct_140c3d8c0_a3*)output)->unk80[0];
                         unsigned idx = PushBack((char*)arr, 0x28);
                         if (idx != 0xffffffffu) {
                             TriggerRec* d = &((TriggerRec*)arr->unk08)[(u64)idx];
@@ -688,9 +689,9 @@ extern "C" void sub_140c3d8c0(hkbCharacter* character /* src: GUESS (high) */, c
                         rec.start = cr.start;
                         rec.count = cr.count;
                         BSFixedString_Release(&tmp);
-                        unsigned idx = PushBack(a3, 0x20);
+                        unsigned idx = PushBack(output, 0x20);
                         if (idx != 0xffffffffu) {
-                            ClipRec* d = (ClipRec*)(((Struct_140c3d8c0_a3*)a3)->unk08 + ((u64)idx << 5));
+                            ClipRec* d = (ClipRec*)(((Struct_140c3d8c0_a3*)output)->unk08 + ((u64)idx << 5));
                             BSFixedString_ctor_b1040((void**)&d->name, (void* const*)&rec.name);
                             BSFixedString_ctor_b1040((void**)&d->clip, (void* const*)&rec.clip);
                             d->first = rec.first;
@@ -708,7 +709,7 @@ extern "C" void sub_140c3d8c0(hkbCharacter* character /* src: GUESS (high) */, c
             }
         } else if (GetHkbClipGeneratorClass() == cls) {
             Struct_140c3d8c0_obj* obj = (Struct_140c3d8c0_obj*)hkbBehaviorGraph_getNodeClone_ce3b0((char*)graph, entry->unk50);
-            if (obj && a2) {
+            if (obj && includeTiming) {
                 PathBuf pb;
                 pb.p = nullptr;
                 *(uint32_t*)&pb.len = 0;
@@ -721,7 +722,7 @@ extern "C" void sub_140c3d8c0(hkbCharacter* character /* src: GUESS (high) */, c
                 BSFixedString_ctor_b1040((void**)&r.name, (void* const*)&tmp);
                 r.f = v;
                 BSFixedString_Release(&tmp);
-                BSScrapArray_append((char*)&((Struct_140c3d8c0_a3*)a3)->unk20[0], (char*)&r);
+                BSScrapArray_append((char*)&((Struct_140c3d8c0_a3*)output)->unk20[0], (char*)&r);
                 BSFixedString_Release(&r.name);
             }
         } else if (GetGlobal_afd50() == cls) {
@@ -731,8 +732,8 @@ extern "C" void sub_140c3d8c0(hkbCharacter* character /* src: GUESS (high) */, c
                 tail.f = obj->unk110;
                 tail.a = obj->unk6C != 0;
                 tail.b = obj->unk12A != 0;
-                __m128i m0[3], m1[3], m2[3];
-                Copy48(m0, (char*)&obj->unk80);
+                __m128i localRows[3], m1[3], m2[3];
+                Copy48(localRows, (char*)&obj->unk80);
                 Copy48(m1, (char*)((Struct_140c3d8c0_obj_2*)obj)->unkE0);
                 Copy48(m2, (char*)&obj->unkB0);
                 PathBuf pb;
@@ -744,9 +745,9 @@ extern "C" void sub_140c3d8c0(hkbCharacter* character /* src: GUESS (high) */, c
                 FsInit(&tmp, s);
                 XformRec r;
                 BSFixedString_ctor_b1040((void**)&r.name, (void* const*)&tmp);
-                _mm_storeu_si128((__m128i*)&r.m[0], m0[0]);
-                _mm_storeu_si128((__m128i*)&r.m[1], m0[1]);
-                _mm_storeu_si128((__m128i*)&r.m[2], m0[2]);
+                _mm_storeu_si128((__m128i*)&r.m[0], localRows[0]);
+                _mm_storeu_si128((__m128i*)&r.m[1], localRows[1]);
+                _mm_storeu_si128((__m128i*)&r.m[2], localRows[2]);
                 _mm_storeu_si128((__m128i*)&r.m[3], m1[0]);
                 _mm_storeu_si128((__m128i*)&r.m[4], m1[1]);
                 _mm_storeu_si128((__m128i*)&r.m[5], m1[2]);
@@ -754,7 +755,7 @@ extern "C" void sub_140c3d8c0(hkbCharacter* character /* src: GUESS (high) */, c
                 _mm_storeu_si128((__m128i*)&r.m[7], m2[1]);
                 _mm_storeu_si128((__m128i*)&r.m[8], m2[2]);
                 r.tail = *(uint64_t*)&tail;
-                Struct_140c3d8c0_arr* arr = (Struct_140c3d8c0_arr*)&((Struct_140c3d8c0_a3*)a3)->unk140[0];
+                Struct_140c3d8c0_arr* arr = (Struct_140c3d8c0_arr*)&((Struct_140c3d8c0_a3*)output)->unk140[0];
                 unsigned idx = PushBack((char*)arr, 0xa0);
                 // retail does not check for a failed grow here
                 XformRec* d = &((XformRec*)arr->unk08)[(u64)idx];
@@ -768,20 +769,20 @@ extern "C" void sub_140c3d8c0(hkbCharacter* character /* src: GUESS (high) */, c
                 hkReferencedObject* child = (hkReferencedObject*)*(char**)obj->unk50;
                 Opaque_140c3d8c0_cc* cc = (Opaque_140c3d8c0_cc*)((void* (*)(char*))(*(const hkReferencedObject_vtbl**)child)->getClassType)((char*)child);
                 if (cc == GetHkbClipGeneratorClass()) {
-                    PathBuf pb2;
-                    pb2.p = nullptr;
-                    *(uint32_t*)&pb2.len = 0;
+                    PathBuf childPath;
+                    childPath.p = nullptr;
+                    *(uint32_t*)&childPath.len = 0;
                     hkbNode* cobj = (hkbNode*)hkbBehaviorGraph_getNodeClone_ce3b0((char*)graph, *(char**)obj->unk50);
-                    BShkbUtils_BuildNodePath(entry->unk60, (uintptr_t*)&cobj->name, pb2.buf);
+                    BShkbUtils_BuildNodePath(entry->unk60, (uintptr_t*)&cobj->name, childPath.buf);
                     float v = hkbClipGenerator_getLocalLocalTime((char*)cobj);
-                    const char* s2 = PathStr(pb2);
+                    const char* childPathText = PathStr(childPath);
                     char* tmp2;
-                    FsInit(&tmp2, s2);
+                    FsInit(&tmp2, childPathText);
                     NamedVal nv;
                     BSFixedString_ctor_b1040((void**)&nv.name, (void* const*)&tmp2);
                     nv.f = v;
                     BSFixedString_Release(&tmp2);
-                    BSScrapArray_append((char*)&((Struct_140c3d8c0_a3*)a3)->unk20[0], (char*)&nv);
+                    BSScrapArray_append((char*)&((Struct_140c3d8c0_a3*)output)->unk20[0], (char*)&nv);
                     BSFixedString_Release(&nv.name);
                 }
             }
@@ -800,12 +801,12 @@ extern "C" void sub_140c3d8c0(hkbCharacter* character /* src: GUESS (high) */, c
                 BSFixedString_ctor_b1040((void**)&r.name, (void* const*)&tmp);
                 r.b = v;
                 BSFixedString_Release(&tmp);
-                sub_140c408b0((char*)&((Struct_140c3d8c0_a3*)a3)->unk60[0], &r);
+                sub_140c408b0((char*)&((Struct_140c3d8c0_a3*)output)->unk60[0], &r);
                 BSFixedString_Release(&r.name);
             }
         } else if (GetGlobal_afd20() == cls) {
             Struct_140c3d8c0_obj* obj = (Struct_140c3d8c0_obj*)hkbBehaviorGraph_getNodeClone_ce3b0((char*)graph, entry->unk50);
-            if (obj && a2) {
+            if (obj && includeTiming) {
                 PathBuf pb;
                 pb.p = nullptr;
                 *(uint32_t*)&pb.len = 0;
@@ -818,7 +819,7 @@ extern "C" void sub_140c3d8c0(hkbCharacter* character /* src: GUESS (high) */, c
                 BSFixedString_ctor_b1040((void**)&r.name, (void* const*)&tmp);
                 r.f = v;
                 BSFixedString_Release(&tmp);
-                BSScrapArray_append((char*)&((Struct_140c3d8c0_a3*)a3)->unk40[0], (char*)&r);
+                BSScrapArray_append((char*)&((Struct_140c3d8c0_a3*)output)->unk40[0], (char*)&r);
                 BSFixedString_Release(&r.name);
             }
         } else if (GetGlobal_aff60() == cls) {
@@ -835,7 +836,7 @@ extern "C" void sub_140c3d8c0(hkbCharacter* character /* src: GUESS (high) */, c
                 BSFixedString_ctor_b1040((void**)&r.name, (void* const*)&tmp);
                 r.u = obj->unk54;
                 BSFixedString_Release(&tmp);
-                BSScrapArray_append((char*)&((Struct_140c3d8c0_a3*)a3)->unkC0[0], (char*)&r);
+                BSScrapArray_append((char*)&((Struct_140c3d8c0_a3*)output)->unkC0[0], (char*)&r);
                 BSFixedString_Release(&r.name);
             }
         } else if (GetGlobal_affa0() == cls) {
@@ -885,7 +886,7 @@ extern "C" void sub_140c3d8c0(hkbCharacter* character /* src: GUESS (high) */, c
                 BSScrapArray_Record0x10_ctor((long long*)&r.a, (char*)&a);
                 BSScrapArray_Record0x10_ctor((long long*)&r.b, (char*)&b);
                 BSFixedString_Release(&tmp);
-                Struct_140c3d8c0_arr* arr = (Struct_140c3d8c0_arr*)&((Struct_140c3d8c0_a3*)a3)->unkE0[0];
+                Struct_140c3d8c0_arr* arr = (Struct_140c3d8c0_arr*)&((Struct_140c3d8c0_a3*)output)->unkE0[0];
                 unsigned idx = PushBack((char*)arr, 0x48);
                 if (idx != 0xffffffffu) {
                     ArrRec* d = &((ArrRec*)arr->unk08)[(u64)idx];
@@ -913,7 +914,7 @@ extern "C" void sub_140c3d8c0(hkbCharacter* character /* src: GUESS (high) */, c
                 BSFixedString_ctor_b1040((void**)&r.name, (void* const*)&tmp);
                 r.b = *(uint8_t*)&obj->unk90;
                 BSFixedString_Release(&tmp);
-                sub_140c408b0((char*)&((Struct_140c3d8c0_a3*)a3)->unk100[0], &r);
+                sub_140c408b0((char*)&((Struct_140c3d8c0_a3*)output)->unk100[0], &r);
                 BSFixedString_Release(&r.name);
             }
         } else if (GetGlobal_b00b0() == cls) {
@@ -925,7 +926,7 @@ extern "C" void sub_140c3d8c0(hkbCharacter* character /* src: GUESS (high) */, c
                 BSFixedString_ctor_b1040((void**)&r.name, (void* const*)&tmp);
                 r.u = *(uint32_t*)&obj->unk6C;
                 BSFixedString_Release(&tmp);
-                BSScrapArray_append((char*)&((Struct_140c3d8c0_a3*)a3)->unkA0[0], (char*)&r);
+                BSScrapArray_append((char*)&((Struct_140c3d8c0_a3*)output)->unkA0[0], (char*)&r);
                 BSFixedString_Release(&r.name);
             }
         } else if (GetGlobal_b00e0() == cls) {
@@ -954,7 +955,7 @@ extern "C" void sub_140c3d8c0(hkbCharacter* character /* src: GUESS (high) */, c
                 _mm_storeu_si128((__m128i*)&r.m[2], m[2]);
                 r.tail = *(uint64_t*)&t;
                 BSFixedString_Release(&tmp);
-                Struct_140c3d8c0_arr* arr = (Struct_140c3d8c0_arr*)&((Struct_140c3d8c0_a3*)a3)->unk120[0];
+                Struct_140c3d8c0_arr* arr = (Struct_140c3d8c0_arr*)&((Struct_140c3d8c0_a3*)output)->unk120[0];
                 unsigned idx = PushBack((char*)arr, 0x40);
                 if (idx != 0xffffffffu) {
                     RotRec* d = (RotRec*)(arr->unk08 + ((u64)idx << 6));
@@ -1001,7 +1002,7 @@ extern "C" void sub_140c3d8c0(hkbCharacter* character /* src: GUESS (high) */, c
                 _mm_storeu_ps((float*)r.v, _mm_loadu_ps((const float*)&pr));
                 *(uint32_t*)&r.w = *(uint32_t*)&pr.w;
                 BSFixedString_Release(&tmp);
-                Struct_140c3d8c0_arr* arr = (Struct_140c3d8c0_arr*)&((Struct_140c3d8c0_a3*)a3)->unk160[0];
+                Struct_140c3d8c0_arr* arr = (Struct_140c3d8c0_arr*)&((Struct_140c3d8c0_a3*)output)->unk160[0];
                 unsigned idx = PushBack((char*)arr, 0x20);
                 if (idx != 0xffffffffu) {
                     PoseRec* d = (PoseRec*)(arr->unk08 + ((u64)idx << 5));

@@ -43,7 +43,7 @@ struct DirectX {
     static SKD_METHOD void _CopyScanline(unsigned* dst /* src: GUESS (medium) */, size_t dstSize /* src: GUESS (medium) */, unsigned* src /* src: GUESS (medium) */, size_t srcCount /* src: GUESS (medium) */, int fmt /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */); // sub_14102c1c0
     static SKD_METHOD long long _SwizzleScanline(unsigned* dst /* src: GUESS (high) */, unsigned long long dstSize /* src: GUESS (high) */, unsigned* src /* src: GUESS (high) */, unsigned long long srcSize /* src: GUESS (high) */, int format /* src: GUESS (medium) */, int flags /* src: GUESS (medium) */); // sub_14102c560
     static SKD_METHOD bool _ExpandScanline(void* pDestination__p, size_t outSize, int outFormat, void* pSource__p, size_t inSize, int inFormat, uint32_t tflags); // sub_14102c820
-    static SKD_METHOD bool _LoadScanline(void* a1__p, size_t a2, const void* a3, size_t a4, int a5); // sub_14102c9d0
+    static SKD_METHOD bool _LoadScanline(void* a1__p, size_t destCount /* src: GUESS (medium) */, const void* source /* src: GUESS (medium) */, size_t sourceBytes /* src: GUESS (medium) */, int format /* src: GUESS (medium) */); // sub_14102c9d0
     static SKD_METHOD int _ConvertToR32G32B32A32(Struct_14102fc40* self /* src: GUESS (low) */, void* session__p); // sub_14102fc40
     static SKD_METHOD int _ConvertFromR32G32B32A32(void* dstDesc__p, void* srcDesc__p); // sub_14102fd70
     static SKD_METHOD int _ConvertFromR32G32B32A32_14102fe40(void* descA__p, int mode /* src: GUESS (low) */, void* ctx__p); // sub_14102fe40

@@ -15,9 +15,9 @@ struct Struct_141117ba0_a1 {
 static_assert(sizeof(Struct_141117ba0_a1) == 0x8, "Struct_141117ba0_a1 layout");
 }
 
-extern "C" void sub_141117ba0(Struct_141117ba0_a1* object /* src: GUESS (low) */, uint32_t a2) {
-    object->unk04 = (uint8_t)a2;
-    object->unk01 = (uint8_t)(a2 >> 24);
-    object->unk02 = (uint8_t)(a2 >> 16);
-    object->unk03 = (uint8_t)(a2 >> 8);
+extern "C" void sub_141117ba0(Struct_141117ba0_a1* object /* src: GUESS (low) */, uint32_t packedValue /* src: GUESS (medium) */) {
+    object->unk04 = (uint8_t)packedValue;
+    object->unk01 = (uint8_t)(packedValue >> 24);
+    object->unk02 = (uint8_t)(packedValue >> 16);
+    object->unk03 = (uint8_t)(packedValue >> 8);
 }

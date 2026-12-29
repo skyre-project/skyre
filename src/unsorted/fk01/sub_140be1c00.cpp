@@ -70,20 +70,21 @@ struct ScrapAllocFunctor {
 
 }  // namespace
 
-extern "C" bool sub_140be1c00(_A0x3d37f7d5__ClipAddingFunctor* self, u64 a2, float a3, hkbClipGenerator* a4, const float* a5) {
-    (void)a2;
-    float v6 = 0.0f;
-    hkaDefaultAnimationControl* v7 = a4->animationControl;
-    if (v7)
-        v6 = v7->localTime + a3;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" bool sub_140be1c00(_A0x3d37f7d5__ClipAddingFunctor* self, u64 unusedKey /* src: GUESS (medium) */, float timeOffset /* src: GUESS (medium) */, hkbClipGenerator* clipNode /* src: GUESS (medium) */, const float* range /* src: GUESS (medium) */) {
+    (void)unusedKey;
+    float clipLocalTime = 0.0f;
+    hkaDefaultAnimationControl* animControl = clipNode->animationControl;
+    if (animControl)
+        clipLocalTime = animControl->localTime + timeOffset;
 
-    const char* s = (const char*)((uintptr_t)a4->name._data & ~(uintptr_t)1);
-    bool flag = (a4->flags & 4) != 0;
-    float f2 = a5[1];
-    float f1 = a5[0];
-    float f0 = a4->playbackSpeed;
+    const char* s = (const char*)((uintptr_t)clipNode->name._data & ~(uintptr_t)1);
+    bool flag = (clipNode->flags & 4) != 0;
+    float rangeMax = range[1];
+    float rangeMin = range[0];
+    float playRate = clipNode->playbackSpeed;
 
-    Entry item(s, f0, f1, f2, v6, flag);
+    Entry item(s, playRate, rangeMin, rangeMax, clipLocalTime, flag);
 
     Struct_140be1c00_arr* arr = (Struct_140be1c00_arr*)self->clips;
     unsigned idx;

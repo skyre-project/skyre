@@ -31,8 +31,8 @@ struct Entry64 {
 };
 }  // namespace
 
-extern "C" void sub_14121fb70(Struct_14121fb70_a1* a1, unsigned int idx, unsigned int count) {
-    char* p = (char*)a1->unk08 + ((uint64_t)idx << 6);
+extern "C" void sub_14121fb70(Struct_14121fb70_a1* buffer /* src: GUESS (low) */, unsigned int idx, unsigned int count) {
+    char* p = (char*)buffer->unk08 + ((uint64_t)idx << 6);
     if (count) {
         char* cur = p + 0x14;
         size_t n = count;

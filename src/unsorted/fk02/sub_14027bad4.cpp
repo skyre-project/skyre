@@ -3,6 +3,6 @@
 #include "types/TESObjectANIO.h"
 #include "skd_derived.h"
 
-extern "C" TESObjectANIO* sub_14027bad4(TESModelTextureSwap* a1, char a2) {
-    return (TESObjectANIO*)SKD_DERIVED(TESObjectANIO, a1)->DeletingDtor(a2);
+extern "C" TESObjectANIO* sub_14027bad4(TESModelTextureSwap* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (TESObjectANIO*)SKD_DERIVED(TESObjectANIO, subobject)->DeletingDtor(deleteFlags);
 }

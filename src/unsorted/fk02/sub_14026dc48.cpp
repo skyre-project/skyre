@@ -3,6 +3,6 @@
 #include "types/TESFlora.h"
 #include "skd_derived.h"
 
-extern "C" TESFlora* sub_14026dc48(TESModelTextureSwap* p, char a2) {
-    return (TESFlora*)SKD_DERIVED(TESFlora, p)->DeletingDtor(a2);
+extern "C" TESFlora* sub_14026dc48(TESModelTextureSwap* p, char deleteFlags /* src: GUESS (high) */) {
+    return (TESFlora*)SKD_DERIVED(TESFlora, p)->DeletingDtor(deleteFlags);
 }

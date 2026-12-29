@@ -3,6 +3,6 @@
 #include "types/BSImagespaceShaderWorldMapNoSkyBlur.h"
 #include "skd_derived.h"
 
-extern "C" BSImagespaceShaderWorldMapNoSkyBlur* sub_141507c00(NiBoneMatrixSetterI* a1, char a2) {
-    return (BSImagespaceShaderWorldMapNoSkyBlur*)SKD_DERIVED(BSImagespaceShaderWorldMapNoSkyBlur, a1)->DeletingDtor(a2);
+extern "C" BSImagespaceShaderWorldMapNoSkyBlur* sub_141507c00(NiBoneMatrixSetterI* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (BSImagespaceShaderWorldMapNoSkyBlur*)SKD_DERIVED(BSImagespaceShaderWorldMapNoSkyBlur, subobject)->DeletingDtor(deleteFlags);
 }

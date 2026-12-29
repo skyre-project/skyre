@@ -1121,10 +1121,10 @@ static_assert(sizeof(Struct_140e4a3c0_unk10) == 0x41, "Struct_140e4a3c0_unk10 la
 // sub_140e4a3c0  name: Scaleform::Render::Text::ParagraphFormatter::Format  // src: FO4_PDB (?Format@ParagraphFormatter@Text@Render@Scaleform@@QEAAXAEBVParagraph@234@@Z, matched within its source file (tools: small pool), confidence: medium: score 10.6, gap 6.7)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140e4a3c0: Scaleform text glyph layout and line-buffer builder
-uint64_t Scaleform__Render__Text__ParagraphFormatter::Format(u64* a2) {
+uint64_t Scaleform__Render__Text__ParagraphFormatter::Format(u64* paragraph /* src: GUESS (medium) */) {
     SKD_FN(140e4a3c0);
     unsigned int layoutFlags = 0;
-    Scaleform_Render_Text_ParagraphFormatter_InitParagraph((u64*)((ScaleformTextLayoutContext*)this), a2);
+    Scaleform_Render_Text_ParagraphFormatter_InitParagraph((u64*)((ScaleformTextLayoutContext*)this), paragraph);
 
     Struct_140e4a3c0_v3* paragraphFormat = (Struct_140e4a3c0_v3*)((ScaleformTextLayoutContext*)this)->unk10;
     ((ScaleformTextLayoutContext*)this)->unkEC = 0;
@@ -1146,14 +1146,14 @@ uint64_t Scaleform__Render__Text__ParagraphFormatter::Format(u64* a2) {
             float f = Scaleform_Render_Text_ParagraphFormatter_GetActualFontSize(((ScaleformTextLayoutContext*)this));
             Scaleform_Render_Text_LineBuffer_GlyphEntry_SetFontSize(bulletGlyph, (f + f) / 3.0f);
             *(uint16_t*)&bulletGlyph->unk04 &= 0xFFFu;
-            int v9 = ((ScaleformTextLayoutContext*)this)->unk148->unk38;
+            int fontIndex = ((ScaleformTextLayoutContext*)this)->unk148->unk38;
             ((Struct_140e4a3c0_unkF8_el*)((ScaleformTextLayoutContext*)this)->unkF8)[((ScaleformTextLayoutContext*)this)->unk108].unk06 |= 0x4000u;
             ((Struct_140e4a3c0_unkF8_el*)((ScaleformTextLayoutContext*)this)->unkF8)[((ScaleformTextLayoutContext*)this)->unk108].unk06 |= 0x2000u;
             ((Struct_140e4a3c0_unk100_el*)(((ScaleformTextLayoutContext*)this)->unk100))[(((ScaleformTextLayoutContext*)this)->unk110)++].unk00 = &font->unk00;
             ++font->unk00;
             ((Struct_140e4a3c0_unkF8_el*)((ScaleformTextLayoutContext*)this)->unkF8)[((ScaleformTextLayoutContext*)this)->unk108].unk06 |= 0x4000u;
             ((Struct_140e4a3c0_unkF8_el*)((ScaleformTextLayoutContext*)this)->unkF8)[((ScaleformTextLayoutContext*)this)->unk108].unk06 |= 0x1000u;
-            *(int*)&((Struct_140e4a3c0_unk100_el*)(((ScaleformTextLayoutContext*)this)->unk100))[(((ScaleformTextLayoutContext*)this)->unk110)++].unk00 = v9;
+            *(int*)&((Struct_140e4a3c0_unk100_el*)(((ScaleformTextLayoutContext*)this)->unk100))[(((ScaleformTextLayoutContext*)this)->unk110)++].unk00 = fontIndex;
             if (((ScaleformTextLayoutContext*)this)->unkF8) {
                 uint32_t unk108 = ((ScaleformTextLayoutContext*)this)->unk108;
                 if (unk108 < ((ScaleformTextLayoutContext*)this)->unk10C)
@@ -1164,7 +1164,7 @@ uint64_t Scaleform__Render__Text__ParagraphFormatter::Format(u64* a2) {
             if (unk28)
                 ((void (*)(int* self))sub_140d4fb80)(unk28);
             ((ScaleformTextLayoutContext*)this)->unk28 = font;
-            ((ScaleformTextLayoutContext*)this)->unk40 = v9;
+            ((ScaleformTextLayoutContext*)this)->unk40 = fontIndex;
             ((void (*)(int* self))sub_140d4fb80)(&font->unk00);
         }
         ((ScaleformTextLayoutContext*)this)->unkEC = 0x2BC;
@@ -1193,12 +1193,12 @@ uint64_t Scaleform__Render__Text__ParagraphFormatter::Format(u64* a2) {
         Struct_140e4a3c0_v18* textRun = (Struct_140e4a3c0_v18*)GFxLineCursor_times((char*)&((ScaleformTextLayoutContext*)this)->unk20);
         if (((ScaleformTextLayoutContext*)this)->unk4A0 == 1) {
             if (((uint8_t)((ScaleformTextLayoutContext*)this)->unk00->unk1C6 & 8) != 0 && !imageDesc) {
-                uint16_t v19 = *(uint16_t*)&((ScaleformTextLayoutContext*)this)->unk30;
-                uint16_t v20 = textRun->unk10;
-                if (v19) {
+                uint16_t prevChar = *(uint16_t*)&((ScaleformTextLayoutContext*)this)->unk30;
+                uint16_t curChar = textRun->unk10;
+                if (prevChar) {
                     int64_t mask = 0x100002200LL;
-                    if ((v19 <= 0x20u && _bittest64(&mask, v19)) || v19 == 0x3000 || Scaleform_Render_Text_WordWrapHelper_IsAsianChar(7, v20) || Scaleform_Render_Text_WordWrapHelper_IsAsianChar(7, v19) || v19 == 0x2D) {
-                        if (!GFxWWHelper_CheckCharProperty(7, v20, 1) && !GFxWWHelper_CheckCharProperty(7, v19, 2))
+                    if ((prevChar <= 0x20u && _bittest64(&mask, prevChar)) || prevChar == 0x3000 || Scaleform_Render_Text_WordWrapHelper_IsAsianChar(7, curChar) || Scaleform_Render_Text_WordWrapHelper_IsAsianChar(7, prevChar) || prevChar == 0x2D) {
+                        if (!GFxWWHelper_CheckCharProperty(7, curChar, 1) && !GFxWWHelper_CheckCharProperty(7, prevChar, 2))
                             ScaleformTextBlock_assign((Block*)&((ScaleformTextLayoutContext*)this)->unk380, (const Block*)&((ScaleformTextLayoutContext*)this)->unk20);
                     }
                 }
@@ -1220,14 +1220,14 @@ uint64_t Scaleform__Render__Text__ParagraphFormatter::Format(u64* a2) {
             ((void (*)(void* p))GRefCountNTSImpl_Release)(imageDesc);
         imageDesc = nullptr;
 
-        long long v149 = 0;
-        unsigned long long v150 = 0;
+        long long remainingLen = 0;
+        unsigned long long runLength = 0;
         if (((ScaleformTextLayoutContext*)this)->unk00->unk30) {
-            Struct_140e4a3c0_v24* remainingData = (Struct_140e4a3c0_v24*)GParagraph_CharactersIterator_GetRemainingTextPtr(&((ScaleformTextLayoutContext*)this)->unk90, &v149);
-            imageDesc = (int*)Scaleform_Render_Text_DocView_ImageSubstitutor_FindImageDesc(*(long long**)&((Struct_140e49d30*)(((ScaleformTextLayoutContext*)this)->unk00))->unk30, (long long)remainingData, v149, &v150);
+            Struct_140e4a3c0_v24* remainingData = (Struct_140e4a3c0_v24*)GParagraph_CharactersIterator_GetRemainingTextPtr(&((ScaleformTextLayoutContext*)this)->unk90, &remainingLen);
+            imageDesc = (int*)Scaleform_Render_Text_DocView_ImageSubstitutor_FindImageDesc(*(long long**)&((Struct_140e49d30*)(((ScaleformTextLayoutContext*)this)->unk00))->unk30, (long long)remainingData, remainingLen, &runLength);
             if (imageDesc) {
                 ++imageDesc[2];
-                ((ScaleformTextLayoutContext*)this)->unk49C = v150;
+                ((ScaleformTextLayoutContext*)this)->unk49C = runLength;
             }
         }
         if (!imageDesc) {
@@ -1264,9 +1264,9 @@ uint64_t Scaleform__Render__Text__ParagraphFormatter::Format(u64* a2) {
 
         if (imageDesc) {
             *imageSlot = textRun->unk00;
-            float v75 = (float)(unsigned int)imageDesc[10];
-            double v77 = (v75 <= 0.0f) ? ((double)v75 - 0.5) : ((double)v75 + 0.5);
-            unk6E0 = v77;
+            float imageHeight = (float)(unsigned int)imageDesc[10];
+            double roundedHeight = (imageHeight <= 0.0f) ? ((double)imageHeight - 0.5) : ((double)imageHeight + 0.5);
+            unk6E0 = roundedHeight;
             float scaleFactor = ((ScaleformTextLayoutContext*)this)->scaleFactor;
             ((ScaleformTextLayoutContext*)this)->unk6E0 = unk6E0;
             ((ScaleformTextLayoutContext*)this)->unk6D8 = (float)unk6E0 + 40.0f;
@@ -1275,13 +1275,13 @@ uint64_t Scaleform__Render__Text__ParagraphFormatter::Format(u64* a2) {
             *(uint16_t*)&((ScaleformTextLayoutContext*)this)->unk6F0 = 0;
             ((ScaleformTextLayoutContext*)this)->unk6DC = unk6DC;
         } else {
-            uint16_t v29 = textRun->unk10;
-            ((ScaleformTextLayoutContext*)this)->unk6F1 = (v29 == 0xA0);
-            uint16_t v30 = textRun->unk10;
+            uint16_t charCode = textRun->unk10;
+            ((ScaleformTextLayoutContext*)this)->unk6F1 = (charCode == 0xA0);
+            uint16_t breakChar = textRun->unk10;
             bool unk6F0 = true;
-            if (v30) {
+            if (breakChar) {
                 int64_t mask = 0x100002200LL;
-                if (v29 == 0xA0 || ((v30 > 0x20u || !_bittest64(&mask, v30)) && v30 != 0x3000))
+                if (charCode == 0xA0 || ((breakChar > 0x20u || !_bittest64(&mask, breakChar)) && breakChar != 0x3000))
                     unk6F0 = false;
             }
             int* unk158 = (int*)((ScaleformTextLayoutContext*)this)->unk158;
@@ -1313,24 +1313,24 @@ uint64_t Scaleform__Render__Text__ParagraphFormatter::Format(u64* a2) {
             ((ScaleformTextLayoutContext*)this)->unk6EC = scaleFactor;
             float unk6D0 = (scaleFactor * 20.0f) * 0.0009765625f;
             ((ScaleformTextLayoutContext*)this)->unk6D0 = unk6D0;
-            Struct_140e4a3c0_v44* v44 = (Struct_140e4a3c0_v44*)((ScaleformTextLayoutContext*)this)->unk00->unk10;
-            uint16_t v45 = (v44->unk40 & 2) ? 0xD : 0xA;
-            uint16_t v46 = textRun->unk10;
-            float v63 = 0.0f;
+            Struct_140e4a3c0_v44* docInfo = (Struct_140e4a3c0_v44*)((ScaleformTextLayoutContext*)this)->unk00->unk10;
+            uint16_t newlineChar = (docInfo->unk40 & 2) ? 0xD : 0xA;
+            uint16_t runChar = textRun->unk10;
+            float advanceWidth = 0.0f;
 
-            if (v46 == v45 || !v46) {
-                void* f18 = unk30->unk18;
-                uint32_t unk6D4 = ((uint32_t(__fastcall*)(void*, uint32_t))(*(const FontFace_vtbl**)f18)->GetGlyphIndex)(f18, 0x20);  // class: GUESS (confidence: low) (placeholder: class not known)
+            if (runChar == newlineChar || !runChar) {
+                void* fontFace = unk30->unk18;
+                uint32_t unk6D4 = ((uint32_t(__fastcall*)(void*, uint32_t))(*(const FontFace_vtbl**)fontFace)->GetGlyphIndex)(fontFace, 0x20);  // class: GUESS (confidence: low) (placeholder: class not known)
                 ((ScaleformTextLayoutContext*)this)->unk6D4 = unk6D4;
                 void* f18_2 = ((ScaleformTextLayoutContext*)this)->unk6C0->unk18;
                 float adv = ((float(__fastcall*)(void*, uint32_t))(*(const FontFace_vtbl**)f18_2)->GetAdvance)(f18_2, unk6D4) * 0.5f;  // class: GUESS (confidence: low) (placeholder: class not known)
-                v63 = adv * ((ScaleformTextLayoutContext*)this)->unk6D0;
-            } else if (v46 == 9) {
+                advanceWidth = adv * ((ScaleformTextLayoutContext*)this)->unk6D0;
+            } else if (runChar == 9) {
                 ((ScaleformTextLayoutContext*)this)->unk6D4 = 0xFFFFFFFF;
-                v63 = 0.0f;
+                advanceWidth = 0.0f;
             } else {
-                void* f18 = unk30->unk18;
-                uint32_t unk6D4 = ((uint32_t(__fastcall*)(void*, uint16_t))(*(const FontFace_vtbl**)f18)->GetGlyphIndex)(f18, v46);  // class: GUESS (confidence: low) (placeholder: class not known)
+                void* fontFace = unk30->unk18;
+                uint32_t unk6D4 = ((uint32_t(__fastcall*)(void*, uint16_t))(*(const FontFace_vtbl**)fontFace)->GetGlyphIndex)(fontFace, runChar);  // class: GUESS (confidence: low) (placeholder: class not known)
                 ((ScaleformTextLayoutContext*)this)->unk6D4 = unk6D4;
                 if (unk6D4 == 0xFFFFFFFF && ((ScaleformTextLayoutContext*)this)->unkB10 && ((uint8_t)((ScaleformTextLayoutContext*)this)->unk00->unk1C8 & 0x10) == 0) {
                     struct {
@@ -1351,61 +1351,61 @@ uint64_t Scaleform__Render__Text__ParagraphFormatter::Format(u64* a2) {
                         (2u * (unk40 & 1u)) | (((unk40 & 2u) | (unk1C6 & 0x20u)) >> 1),
                         (unk42 & 0x1000) == 0,
                         &logObj.v156);
-                    void* v55 = ((ScaleformTextLayoutContext*)this)->unk00->unk20;
-                    u64 v151 = 0;
-                    unsigned long long v152 = 0;
+                    void* kerningSource = ((ScaleformTextLayoutContext*)this)->unk00->unk20;
+                    u64 stringStorage = 0;
+                    unsigned long long kerningStorage = 0;
                     unsigned long long* string = nullptr;
-                    unsigned int v56 = layoutFlags;
-                    if (v55) {
-                        v56 |= 1;
-                        string = ((unsigned long long*(__fastcall*)(void*, unsigned long long*))(*(const FontFace_vtbl**)v55)->GetKerning)(v55, &v152);  // class: GUESS (confidence: low) (placeholder: class not known)
+                    unsigned int pendingFlags = layoutFlags;
+                    if (kerningSource) {
+                        pendingFlags |= 1;
+                        string = ((unsigned long long*(__fastcall*)(void*, unsigned long long*))(*(const FontFace_vtbl**)kerningSource)->GetKerning)(kerningSource, &kerningStorage);  // class: GUESS (confidence: low) (placeholder: class not known)
                     } else {
-                        v56 |= 2;
-                        string = GString_ctor_fc9d0(&v151);
+                        pendingFlags |= 2;
+                        string = GString_ctor_fc9d0(&stringStorage);
                     }
-                    u64 v145 = 0;
-                    GString_ctor_fc640(&v145, string);
-                    if (v56 & 2) {
-                        v56 &= ~2u;
-                        uint64_t p = v151 & ~3ULL;
+                    u64 fontNameCopy = 0;
+                    GString_ctor_fc640(&fontNameCopy, string);
+                    if (pendingFlags & 2) {
+                        pendingFlags &= ~2u;
+                        uint64_t p = stringStorage & ~3ULL;
                         if (_InterlockedExchangeAdd((volatile long*)&((Struct_140e4a3c0_140e4a3c0*)p)->unk08[0], -1) == 1)
                             ((void(__fastcall*)(void*, uint64_t))(*(const GMemoryHeap_vtbl**)(*(void**)&GMemory_pGlobalHeap))->Free)((*(void**)&GMemory_pGlobalHeap), p);  // class: GUESS (confidence: medium) (read, not recorded)
                     }
-                    if (v56 & 1) {
-                        v56 &= ~1u;
-                        uint64_t p = v152 & ~3ULL;
+                    if (pendingFlags & 1) {
+                        pendingFlags &= ~1u;
+                        uint64_t p = kerningStorage & ~3ULL;
                         if (_InterlockedExchangeAdd((volatile long*)&((Struct_140e4a3c0_140e4a3c0*)p)->unk08[0], -1) == 1)
                             ((void(__fastcall*)(void*, uint64_t))(*(const GMemoryHeap_vtbl**)(*(void**)&GMemory_pGlobalHeap))->Free)((*(void**)&GMemory_pGlobalHeap), p);  // class: GUESS (confidence: medium) (read, not recorded)
                     }
-                    layoutFlags = v56;
-                    uint64_t v144 = 0;
+                    layoutFlags = pendingFlags;
+                    uint64_t fontInfoStr = 0;
                     void* f18_3 = ((ScaleformTextLayoutContext*)this)->unk6C0->unk18;
-                    ((void(__fastcall*)(void*, uint64_t*))(*(const FontFace_vtbl**)f18_3)->Slot_11)(f18_3, &v144);  // class: GUESS (confidence: low) (placeholder: class not known)
+                    ((void(__fastcall*)(void*, uint64_t*))(*(const FontFace_vtbl**)f18_3)->Slot_11)(f18_3, &fontInfoStr);  // class: GUESS (confidence: low) (placeholder: class not known)
                     void* f18_4 = ((ScaleformTextLayoutContext*)this)->unk6C0->unk18;
-                    int v59 = ((int(__fastcall*)(void*))(*(const FontFace_vtbl**)f18_4)->Slot_0E)(f18_4);  // class: GUESS (confidence: low) (placeholder: class not known)
-                    const char* v58 = logObj.v157[0] ? logObj.v157[0] : str_141b58020;
-                    uint64_t v60 = v144 & ~3ULL;
-                    uint64_t v61 = v145 & ~3ULL;
-                    Struct_140cfea00* v62 = (Struct_140cfea00*)GFxTextFormat_GetFontList((GFxTextFormatRecord*)(*imageSlot));
+                    int glyphTotal = ((int(__fastcall*)(void*))(*(const FontFace_vtbl**)f18_4)->Slot_0E)(f18_4);  // class: GUESS (confidence: low) (placeholder: class not known)
+                    const char* searchLog = logObj.v157[0] ? logObj.v157[0] : str_141b58020;
+                    uint64_t rangesText = fontInfoStr & ~3ULL;
+                    uint64_t fontNameText = fontNameCopy & ~3ULL;
+                    Struct_140cfea00* fontList = (Struct_140cfea00*)GFxTextFormat_GetFontList((GFxTextFormatRecord*)(*imageSlot));
                     uint16_t ch = textRun->unk10;
                     GFxLogBase_LogError_FromSubobject(
                         (char*)((Struct_140e4a3c0_unkB10*)((ScaleformTextLayoutContext*)this)->unkB10)->unk18,
                         "Missing \"%s\" glyph '%c' (0x%x) in \"%s\".\nFont has %u glyphs, ranges %s.\nSearch log: \n%s",
-                        (const char*)((v62->unk00 & ~3ULL) + 0xC),
+                        (const char*)((fontList->unk00 & ~3ULL) + 0xC),
                         (int)(int8_t)ch,
                         (unsigned int)ch,
-                        (const char*)(v61 + 0xC),
-                        v59,
-                        (const char*)(v60 + 0xC),
-                        v58);
+                        (const char*)(fontNameText + 0xC),
+                        glyphTotal,
+                        (const char*)(rangesText + 0xC),
+                        searchLog);
                     *(uint8_t*)&((ScaleformTextLayoutContext*)this)->unk00->unk1C8 |= 0x10u;
                     {
-                        uint64_t p = v144 & ~3ULL;
+                        uint64_t p = fontInfoStr & ~3ULL;
                         if (_InterlockedExchangeAdd((volatile long*)&((Struct_140e4a3c0_140e4a3c0*)p)->unk08[0], -1) == 1)
                             ((void(__fastcall*)(void*, uint64_t))(*(const GMemoryHeap_vtbl**)(*(void**)&GMemory_pGlobalHeap))->Free)((*(void**)&GMemory_pGlobalHeap), p);  // class: GUESS (confidence: medium) (read, not recorded)
                     }
                     {
-                        uint64_t p = v145 & ~3ULL;
+                        uint64_t p = fontNameCopy & ~3ULL;
                         if (_InterlockedExchangeAdd((volatile long*)&((Struct_140e4a3c0_140e4a3c0*)p)->unk08[0], -1) == 1)
                             ((void(__fastcall*)(void*, uint64_t))(*(const GMemoryHeap_vtbl**)(*(void**)&GMemory_pGlobalHeap))->Free)((*(void**)&GMemory_pGlobalHeap), p);  // class: GUESS (confidence: medium) (read, not recorded)
                     }
@@ -1419,30 +1419,30 @@ uint64_t Scaleform__Render__Text__ParagraphFormatter::Format(u64* a2) {
                 // space, the branch above); a normal glyph's advance goes straight to the font scale at +0x6d0
                 // (asm 0x140e4ad53 -> JMP 0x140e4ad97). The extra 0.5 halved every advance: squashed menu text.)
                 float adv = ((float(__fastcall*)(void*, uint32_t))(*(const FontFace_vtbl**)f18_5)->GetAdvance)(f18_5, unk6D4);  // class: GUESS (confidence: low) (placeholder: class not known)
-                v63 = adv * ((ScaleformTextLayoutContext*)this)->unk6D0;
+                advanceWidth = adv * ((ScaleformTextLayoutContext*)this)->unk6D0;
             }
 
-            ((ScaleformTextLayoutContext*)this)->unk6D8 = v63;
+            ((ScaleformTextLayoutContext*)this)->unk6D8 = advanceWidth;
             float reloadedScaleFactor = 0.0f;
             if (((ScaleformTextLayoutContext*)this)->unk20) {
-                float v66 = 0.0f;
+                float kerningAdvance = 0.0f;
                 if (((ScaleformTextLayoutContext*)this)->unk124) {
                     void* f18_k = ((Struct_140e4a3c0_unk30_b*)(((Struct_140e4a3c0_unk28*)((ScaleformTextLayoutContext*)this)->unk28)->unk30))->unk18;
-                    v66 = ((float(__fastcall*)(void*, uint32_t, uint16_t))(*(const FontFace_vtbl**)f18_k)->GetKerning)(  // class: GUESS (confidence: low) (placeholder: class not known)
+                    kerningAdvance = ((float(__fastcall*)(void*, uint32_t, uint16_t))(*(const FontFace_vtbl**)f18_k)->GetKerning)(  // class: GUESS (confidence: low) (placeholder: class not known)
                               f18_k, ((ScaleformTextLayoutContext*)this)->unk30, textRun->unk10) *
                           ((ScaleformTextLayoutContext*)this)->unk6D0;
                 }
-                reloadedScaleFactor = v66 + ((ScaleformTextLayoutContext*)this)->scaleFactor;
+                reloadedScaleFactor = kerningAdvance + ((ScaleformTextLayoutContext*)this)->scaleFactor;
             } else {
                 reloadedScaleFactor = ((ScaleformTextLayoutContext*)this)->scaleFactor;
             }
             double unk6DC = (reloadedScaleFactor <= 0.0f) ? ((double)reloadedScaleFactor - 0.5) : ((double)reloadedScaleFactor + 0.5);
             ((ScaleformTextLayoutContext*)this)->unk6DC = unk6DC;
-            float v71 = ((ScaleformTextLayoutContext*)this)->unk6D8;
-            double v73 = (v71 <= 0.0f) ? ((double)v71 - 0.5) : ((double)v71 + 0.5);
-            int iv73 = v73;
-            ((ScaleformTextLayoutContext*)this)->unk6E0 = iv73;
-            unk6E0 = (((ScaleformTextLayoutContext*)this)->unk6F0 == 0) ? iv73 : 0;
+            float slotWidth = ((ScaleformTextLayoutContext*)this)->unk6D8;
+            double roundedWidth = (slotWidth <= 0.0f) ? ((double)slotWidth - 0.5) : ((double)slotWidth + 0.5);
+            int intWidth = roundedWidth;
+            ((ScaleformTextLayoutContext*)this)->unk6E0 = intWidth;
+            unk6E0 = (((ScaleformTextLayoutContext*)this)->unk6F0 == 0) ? intWidth : 0;
         }
 
         ((ScaleformTextLayoutContext*)this)->unk6E4 = unk6E0;
@@ -1451,28 +1451,28 @@ uint64_t Scaleform__Render__Text__ParagraphFormatter::Format(u64* a2) {
             goto LABEL_192;
 
         if ((*unk20)) {
-            Struct_140e4a3c0_v81* v81 = (Struct_140e4a3c0_v81*)(*unk20);
+            Struct_140e4a3c0_v81* glyphEntry = (Struct_140e4a3c0_v81*)(*unk20);
             int unk6DC = ((ScaleformTextLayoutContext*)this)->unk6DC;
-            uint16_t unk06 = v81->unk06;
+            uint16_t unk06 = glyphEntry->unk06;
             if (unk6DC < 0) {
-                v81->unk02 = -unk6DC;
-                v81->unk06 = unk06 | 0x40u;
+                glyphEntry->unk02 = -unk6DC;
+                glyphEntry->unk06 = unk06 | 0x40u;
             } else {
-                v81->unk02 = unk6DC;
-                v81->unk06 = unk06 & 0xFFBFu;
+                glyphEntry->unk02 = unk6DC;
+                glyphEntry->unk06 = unk06 & 0xFFBFu;
             }
         }
 
-        uint16_t* v87 = (uint16_t*)&((Struct_140e4a3c0_unkF8_el*)((ScaleformTextLayoutContext*)this)->unkF8)[((ScaleformTextLayoutContext*)this)->unk108];
-        ((Struct_140e4a3c0_v87*)v87)->unk04 = 0;
-        v87[0] = *(uint16_t*)&((ScaleformTextLayoutContext*)this)->unk6D4;
+        uint16_t* glyphSlot = (uint16_t*)&((Struct_140e4a3c0_unkF8_el*)((ScaleformTextLayoutContext*)this)->unkF8)[((ScaleformTextLayoutContext*)this)->unk108];
+        ((Struct_140e4a3c0_v87*)glyphSlot)->unk04 = 0;
+        glyphSlot[0] = *(uint16_t*)&((ScaleformTextLayoutContext*)this)->unk6D4;
 
         Struct_140e4a3c0_v88* unk48 = (Struct_140e4a3c0_v88*)((ScaleformTextLayoutContext*)this)->unk48;
         if (unk48 && GetWideStringLength_40870(&unk48->unk28)) {
-            Struct_140e4a3c0_v89* v89 = (Struct_140e4a3c0_v89*)GFxTextParagraph_CharactersIterator_times((unsigned long long*)&((ScaleformTextLayoutContext*)this)->unk90);
-            Struct_140e4a3c0_v90* v90 = (Struct_140e4a3c0_v90*)((ScaleformTextLayoutContext*)this)->unk48;
-            if (v89->unk08 + ((Struct_140e4a3c0_unk70*)((ScaleformTextLayoutContext*)this)->unk70)->unk38 >= v90->unk60 && ((ScaleformTextLayoutContext*)this)->unk60 < GetWideStringLength_40870(&v90->unk28)) {
-                v87[3] |= 4u;
+            Struct_140e4a3c0_v89* charIter = (Struct_140e4a3c0_v89*)GFxTextParagraph_CharactersIterator_times((unsigned long long*)&((ScaleformTextLayoutContext*)this)->unk90);
+            Struct_140e4a3c0_v90* paragraphRef = (Struct_140e4a3c0_v90*)((ScaleformTextLayoutContext*)this)->unk48;
+            if (charIter->unk08 + ((Struct_140e4a3c0_unk70*)((ScaleformTextLayoutContext*)this)->unk70)->unk38 >= paragraphRef->unk60 && ((ScaleformTextLayoutContext*)this)->unk60 < GetWideStringLength_40870(&paragraphRef->unk28)) {
+                glyphSlot[3] |= 4u;
             }
         }
 
@@ -1480,35 +1480,35 @@ uint64_t Scaleform__Render__Text__ParagraphFormatter::Format(u64* a2) {
             ((Struct_140e4a3c0_unkF8_el*)((ScaleformTextLayoutContext*)this)->unkF8)[((ScaleformTextLayoutContext*)this)->unk108].unk06 |= 0x4000u;
             ((Struct_140e4a3c0_unkF8_el*)((ScaleformTextLayoutContext*)this)->unkF8)[((ScaleformTextLayoutContext*)this)->unk108].unk06 |= 0x800u;
             ((Struct_140e4a3c0_unk100_el*)(((ScaleformTextLayoutContext*)this)->unk100))[(((ScaleformTextLayoutContext*)this)->unk110)++].unk00 = imageDesc;
-            u64 v142 = 0;
+            u64 zeroOffset = 0;
             ++imageDesc[2];
-            v87[2] = (v87[2] & 0xFFFu) | (*(uint16_t*)&((ScaleformTextLayoutContext*)this)->unk49C << 12);
+            glyphSlot[2] = (glyphSlot[2] & 0xFFFu) | (*(uint16_t*)&((ScaleformTextLayoutContext*)this)->unk49C << 12);
             ((ScaleformTextLayoutContext*)this)->unk124 = 0;
-            float v147[4] = {0};
-            GMatrix2D_Transform(imageDesc + 12, v147, &v142);
-            Struct_140e4a3c0_v92_2* v92 = (Struct_140e4a3c0_v92_2*)*imageSlot;
-            float v93 = -v147[1];
+            float imagePoint[4] = {0};
+            GMatrix2D_Transform(imageDesc + 12, imagePoint, &zeroOffset);
+            Struct_140e4a3c0_v92_2* formatRecord = (Struct_140e4a3c0_v92_2*)*imageSlot;
+            float imageAscent = -imagePoint[1];
             float cur84 = ((ScaleformTextLayoutContext*)this)->unk84;
-            ((ScaleformTextLayoutContext*)this)->unk84 = (cur84 > v93) ? cur84 : v93;
-            int v94 = imageDesc[11];
+            ((ScaleformTextLayoutContext*)this)->unk84 = (cur84 > imageAscent) ? cur84 : imageAscent;
+            int imageDescent = imageDesc[11];
             float cur88 = ((ScaleformTextLayoutContext*)this)->unk88;
             ((ScaleformTextLayoutContext*)this)->unk11C = 0;
             ((ScaleformTextLayoutContext*)this)->unk7C = ((ScaleformTextLayoutContext*)this)->unk6E8 + ((ScaleformTextLayoutContext*)this)->unk6E4;
-            float diff = (float)(unsigned int)v94 - v93;
+            float diff = (float)(unsigned int)imageDescent - imageAscent;
             ((ScaleformTextLayoutContext*)this)->unk88 = (cur88 > diff) ? cur88 : diff;
-            bool v96 = (v92->unk42 & 0x100) != 0 && GString_GetLength(&((Struct_140e4a3c0_v92_3*)v92)->unk18);
-            v87[3] = v96 ? (v87[3] | 0x80u) : (v87[3] & 0xFF7Fu);
+            bool hasUnderline = (formatRecord->unk42 & 0x100) != 0 && GString_GetLength(&((Struct_140e4a3c0_v92_3*)formatRecord)->unk18);
+            glyphSlot[3] = hasUnderline ? (glyphSlot[3] | 0x80u) : (glyphSlot[3] & 0xFF7Fu);
         } else {
             float unk6EC = ((ScaleformTextLayoutContext*)this)->unk6EC;
             int unk40 = *(int*)&((GFxTextFormatRecord*)(*imageSlot))->unk38;
-            int v102 = 0;
-            if (unk6EC < 256.0f && ((v102 = unk6EC * 16.0f), (v102 & 0xF) != 0)) {
-                v87[3] |= 0x10u;
+            int snapWidth = 0;
+            if (unk6EC < 256.0f && ((snapWidth = unk6EC * 16.0f), (snapWidth & 0xF) != 0)) {
+                glyphSlot[3] |= 0x10u;
             } else {
-                v87[3] &= ~0x10u;
-                v102 = unk6EC;
+                glyphSlot[3] &= ~0x10u;
+                snapWidth = unk6EC;
             }
-            v87[2] ^= (v87[2] ^ (uint16_t)v102) & 0xFFFu;
+            glyphSlot[2] ^= (glyphSlot[2] ^ (uint16_t)snapWidth) & 0xFFFu;
             int* unk6C8 = (int*)((ScaleformTextLayoutContext*)this)->unk6C8;
             if (unk6C8 != (int*)((ScaleformTextLayoutContext*)this)->unk28) {
                 ((Struct_140e4a3c0_unkF8_el*)((ScaleformTextLayoutContext*)this)->unkF8)[((ScaleformTextLayoutContext*)this)->unk108].unk06 |= 0x4000u;
@@ -1521,20 +1521,20 @@ uint64_t Scaleform__Render__Text__ParagraphFormatter::Format(u64* a2) {
                 ((Struct_140e4a3c0_unkF8_el*)((ScaleformTextLayoutContext*)this)->unkF8)[((ScaleformTextLayoutContext*)this)->unk108].unk06 |= 0x1000u;
                 *(int*)&((Struct_140e4a3c0_unk100_el*)(((ScaleformTextLayoutContext*)this)->unk100))[(((ScaleformTextLayoutContext*)this)->unk110)++].unk00 = unk40;
             }
-            uint16_t v104 = textRun->unk10;
-            uint16_t v105 = (((Struct_140e4a3c0_unk10*)((ScaleformTextLayoutContext*)this)->unk00->unk10)->unk40 & 2) ? 0xD : 0xA;
-            if (v104 != v105 && v104) {
+            uint16_t lineChar = textRun->unk10;
+            uint16_t newlineCode = (((Struct_140e4a3c0_unk10*)((ScaleformTextLayoutContext*)this)->unk00->unk10)->unk40 & 2) ? 0xD : 0xA;
+            if (lineChar != newlineCode && lineChar) {
                 if (((ScaleformTextLayoutContext*)this)->unk6F0 || ((ScaleformTextLayoutContext*)this)->unk6F1) {
-                    v87[3] |= 2u;
+                    glyphSlot[3] |= 2u;
                     int unk6D4 = ((ScaleformTextLayoutContext*)this)->unk6D4;
                     if (unk6D4 >= 0) {
-                        float v148[4] = {0, 0, 0, 0};
+                        float glyphRect[4] = {0, 0, 0, 0};
                         void* f18_b = ((ScaleformTextLayoutContext*)this)->unk6C0->unk18;
-                        ((void(__fastcall*)(void*, int, float*))(*(const FontFace_vtbl**)f18_b)->GetGlyphBounds)(f18_b, unk6D4, v148);  // class: GUESS (confidence: low) (placeholder: class not known)
-                        if (v148[0] >= v148[2] || v148[1] >= v148[3])
-                            v87[3] |= 0x200u;
+                        ((void(__fastcall*)(void*, int, float*))(*(const FontFace_vtbl**)f18_b)->GetGlyphBounds)(f18_b, unk6D4, glyphRect);  // class: GUESS (confidence: low) (placeholder: class not known)
+                        if (glyphRect[0] >= glyphRect[2] || glyphRect[1] >= glyphRect[3])
+                            glyphSlot[3] |= 0x200u;
                     } else {
-                        v87[3] |= 0x200u;
+                        glyphSlot[3] |= 0x200u;
                     }
                     ++((ScaleformTextLayoutContext*)this)->unk118;
                     if (((ScaleformTextLayoutContext*)this)->unk6F0) {
@@ -1547,25 +1547,25 @@ uint64_t Scaleform__Render__Text__ParagraphFormatter::Format(u64* a2) {
                     ((ScaleformTextLayoutContext*)this)->unk11C = 0;
                     ((ScaleformTextLayoutContext*)this)->unk7C = ((ScaleformTextLayoutContext*)this)->unk6E8 + ((ScaleformTextLayoutContext*)this)->unk6E4;
                 }
-                v87[2] = (v87[2] & 0xFFFu) | 0x1000u;
+                glyphSlot[2] = (glyphSlot[2] & 0xFFFu) | 0x1000u;
                 Scaleform_Render_Text_GFxLineCursor_TrackFontParams(unk20, ((ScaleformTextLayoutContext*)this)->unk6C0, ((ScaleformTextLayoutContext*)this)->unk6D0);
             } else {
-                uint16_t v109 = v87[2] & 0xFFFu;
-                if (v104)
-                    v109 |= 0x1000u;
-                v87[3] |= 0x300u;
-                v87[2] = v109;
+                uint16_t packedBits = glyphSlot[2] & 0xFFFu;
+                if (lineChar)
+                    packedBits |= 0x1000u;
+                glyphSlot[3] |= 0x300u;
+                glyphSlot[2] = packedBits;
                 ((ScaleformTextLayoutContext*)this)->unk6E0 = 0;
                 ((ScaleformTextLayoutContext*)this)->unk125 = 1;
                 if (!textRun->unk08)
                     Scaleform_Render_Text_GFxLineCursor_TrackFontParams(unk20, ((ScaleformTextLayoutContext*)this)->unk6C0, ((ScaleformTextLayoutContext*)this)->unk6D0);
             }
-            v87[3] = (((GFxTextFormatRecord*)(*imageSlot))->unk40 & 4) ? (v87[3] | 0x400u) : (v87[3] & 0xFBFFu);
-            bool v113 = (((GFxTextFormatRecord*)(*imageSlot))->unk42 & 0x100) != 0 && GString_GetLength((unsigned long long*)&((GFxTextFormatRecord*)(*imageSlot))->unk18);
-            v87[3] = v113 ? (v87[3] | 0x80u) : (v87[3] & 0xFF7Fu);
-            int* v117 = (int*)((ScaleformTextLayoutContext*)this)->unk6C8;
-            if (v117)
-                ++*v117;
+            glyphSlot[3] = (((GFxTextFormatRecord*)(*imageSlot))->unk40 & 4) ? (glyphSlot[3] | 0x400u) : (glyphSlot[3] & 0xFBFFu);
+            bool hasStyleFlag = (((GFxTextFormatRecord*)(*imageSlot))->unk42 & 0x100) != 0 && GString_GetLength((unsigned long long*)&((GFxTextFormatRecord*)(*imageSlot))->unk18);
+            glyphSlot[3] = hasStyleFlag ? (glyphSlot[3] | 0x80u) : (glyphSlot[3] & 0xFF7Fu);
+            int* prevFormat = (int*)((ScaleformTextLayoutContext*)this)->unk6C8;
+            if (prevFormat)
+                ++*prevFormat;
             int* unk28 = (int*)((ScaleformTextLayoutContext*)this)->unk28;
             if (unk28)
                 ((void (*)(int* self))sub_140d4fb80)(unk28);
@@ -1577,30 +1577,30 @@ uint64_t Scaleform__Render__Text__ParagraphFormatter::Format(u64* a2) {
         if (textRun->unk10 == 9) {
             uint32_t unk498 = ((ScaleformTextLayoutContext*)this)->unk498;
             if (unk498 >= ((ScaleformTextLayoutContext*)this)->unk494) {
-                double v124 = floor(((((ScaleformTextLayoutContext*)this)->unk6EC + ((ScaleformTextLayoutContext*)this)->unk6EC) + 8.0f) * 0.125f);
+                double tabUnits = floor(((((ScaleformTextLayoutContext*)this)->unk6EC + ((ScaleformTextLayoutContext*)this)->unk6EC) + 8.0f) * 0.125f);
                 float unk6E8 = ((ScaleformTextLayoutContext*)this)->unk6E8;
-                float v126 = v124 * 8.0 * 20.0;
-                float v127 = floor((unk6E8 + v126) / v126) * (double)v126;
-                ((ScaleformTextLayoutContext*)this)->unk6D8 = v127 - unk6E8;
+                float tabStep = tabUnits * 8.0 * 20.0;
+                float nextTab = floor((unk6E8 + tabStep) / tabStep) * (double)tabStep;
+                ((ScaleformTextLayoutContext*)this)->unk6D8 = nextTab - unk6E8;
             } else {
-                int v121 = widthTable[unk498];
+                int tabWidth = widthTable[unk498];
                 ((ScaleformTextLayoutContext*)this)->unk498 = unk498 + 1;
                 int unk6E8 = ((ScaleformTextLayoutContext*)this)->unk6E8;
-                if (20 * v121 > unk6E8)
-                    ((ScaleformTextLayoutContext*)this)->unk6D8 = 20 * v121 - unk6E8;
+                if (20 * tabWidth > unk6E8)
+                    ((ScaleformTextLayoutContext*)this)->unk6D8 = 20 * tabWidth - unk6E8;
             }
         }
 
-        Struct_140e4a3c0_v128* v128 = (Struct_140e4a3c0_v128*)(*imageSlot);
+        Struct_140e4a3c0_v128* styleRecord = (Struct_140e4a3c0_v128*)(*imageSlot);
         float unk6D8 = ((ScaleformTextLayoutContext*)this)->unk6D8;
-        ((ScaleformTextLayoutContext*)this)->unk80 += v87[2] >> 12;
-        *unk20 = v87;
+        ((ScaleformTextLayoutContext*)this)->unk80 += glyphSlot[2] >> 12;
+        *unk20 = glyphSlot;
         ((ScaleformTextLayoutContext*)this)->unk30 = textRun->unk10;
         ((ScaleformTextLayoutContext*)this)->unk78 = ((ScaleformTextLayoutContext*)this)->unk6E8;
         ((ScaleformTextLayoutContext*)this)->unk34 = ((ScaleformTextLayoutContext*)this)->unk6D4;
         ((ScaleformTextLayoutContext*)this)->scaleFactor = unk6D8;
-        if ((v128->unk42 & 2) != 0)
-            ((ScaleformTextLayoutContext*)this)->scaleFactor = (((float)(int16_t)v128->unk3C / 20.0f) * 20.0f) + unk6D8;
+        if ((styleRecord->unk42 & 2) != 0)
+            ((ScaleformTextLayoutContext*)this)->scaleFactor = (((float)(int16_t)styleRecord->unk3C / 20.0f) * 20.0f) + unk6D8;
         ((ScaleformTextLayoutContext*)this)->unk3C = ((ScaleformTextLayoutContext*)this)->unk6E0;
         if (((ScaleformTextLayoutContext*)this)->unkF8) {
             uint32_t unk108 = ((ScaleformTextLayoutContext*)this)->unk108;
@@ -1609,29 +1609,29 @@ uint64_t Scaleform__Render__Text__ParagraphFormatter::Format(u64* a2) {
         }
 
     LABEL_192:
-        Struct_140e4a3c0_v131* v131 = (Struct_140e4a3c0_v131*)((ScaleformTextLayoutContext*)this)->unk48;
+        Struct_140e4a3c0_v131* contentRef = (Struct_140e4a3c0_v131*)((ScaleformTextLayoutContext*)this)->unk48;
         uint64_t unk49C = ((ScaleformTextLayoutContext*)this)->unk49C;
-        if (v131 && GetWideStringLength_40870(&v131->unk28)) {
-            Struct_140e4a3c0_v133* v133 = (Struct_140e4a3c0_v133*)((ScaleformTextLayoutContext*)this)->unk48;
-            uint64_t v134 = ((ScaleformTextLayoutContext*)this)->unkC8 + ((Struct_140e4a3c0_unk70*)((ScaleformTextLayoutContext*)this)->unk70)->unk38;
-            uint64_t unk60 = v133->unk60;
-            if (v134 <= unk60) {
-                u64 v136 = unk49C;
-                if (v134 + unk49C >= unk60) {
-                    u64 v137 = unk60 - v134;
-                    if (v137 < unk49C)
-                        unk49C = v137;
-                    uint64_t wideStringLength = GetWideStringLength_40870(&v133->unk28);
-                    uint64_t v139 = v136 + ((ScaleformTextLayoutContext*)this)->unk60 - unk49C;
-                    if (v139 <= wideStringLength) {
-                        ((ScaleformTextLayoutContext*)this)->unk128 += v136 - unk49C;
+        if (contentRef && GetWideStringLength_40870(&contentRef->unk28)) {
+            Struct_140e4a3c0_v133* contentPtr = (Struct_140e4a3c0_v133*)((ScaleformTextLayoutContext*)this)->unk48;
+            uint64_t contentStart = ((ScaleformTextLayoutContext*)this)->unkC8 + ((Struct_140e4a3c0_unk70*)((ScaleformTextLayoutContext*)this)->unk70)->unk38;
+            uint64_t unk60 = contentPtr->unk60;
+            if (contentStart <= unk60) {
+                u64 runCopy = unk49C;
+                if (contentStart + unk49C >= unk60) {
+                    u64 overshoot = unk60 - contentStart;
+                    if (overshoot < unk49C)
+                        unk49C = overshoot;
+                    uint64_t wideStringLength = GetWideStringLength_40870(&contentPtr->unk28);
+                    uint64_t endPos = runCopy + ((ScaleformTextLayoutContext*)this)->unk60 - unk49C;
+                    if (endPos <= wideStringLength) {
+                        ((ScaleformTextLayoutContext*)this)->unk128 += runCopy - unk49C;
                     } else {
-                        unk49C = v136 + ((ScaleformTextLayoutContext*)this)->unk60 - GetWideStringLength_40870(((Struct_140e4a3c0_unk48*)((ScaleformTextLayoutContext*)this)->unk48)->unk28);
-                        uint64_t v140 = GetWideStringLength_40870(((Struct_140e4a3c0_unk48*)((ScaleformTextLayoutContext*)this)->unk48)->unk28);
-                        ((ScaleformTextLayoutContext*)this)->unk128 += v140;
-                        v139 = v140;
+                        unk49C = runCopy + ((ScaleformTextLayoutContext*)this)->unk60 - GetWideStringLength_40870(((Struct_140e4a3c0_unk48*)((ScaleformTextLayoutContext*)this)->unk48)->unk28);
+                        uint64_t totalLength = GetWideStringLength_40870(((Struct_140e4a3c0_unk48*)((ScaleformTextLayoutContext*)this)->unk48)->unk28);
+                        ((ScaleformTextLayoutContext*)this)->unk128 += totalLength;
+                        endPos = totalLength;
                     }
-                    ((ScaleformTextLayoutContext*)this)->unk60 = v139;
+                    ((ScaleformTextLayoutContext*)this)->unk60 = endPos;
                 }
             }
         }

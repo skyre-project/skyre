@@ -15,8 +15,8 @@ struct Node {
 };
 }  // namespace
 
-extern "C" void sub_1406eb970(AIProcess* a1) {
-    Node* head = reinterpret_cast<Node*>((char*)&a1->objects);
+extern "C" void sub_1406eb970(AIProcess* owner /* src: GUESS (low) */) {
+    Node* head = reinterpret_cast<Node*>((char*)&owner->objects);
     if (!head)
         return;
 

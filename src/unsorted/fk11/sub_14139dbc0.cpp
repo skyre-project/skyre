@@ -126,9 +126,10 @@ struct GuardRec {
 
 }  // namespace
 
-extern "C" __int64 sub_14139dbc0(Struct_14139dbc0_a1* a1, Struct_14139dbc0_a2* a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" __int64 sub_14139dbc0(Struct_14139dbc0_a1* client /* src: GUESS (medium) */, Struct_14139dbc0_a2* reply /* src: GUESS (medium) */) {
     long long span[2];
-    Struct_14139dbc0_pSpan* pSpan = (Struct_14139dbc0_pSpan*)bnet_HttpResponse_GetErrorMessage((char*)a2, span);
+    Struct_14139dbc0_pSpan* pSpan = (Struct_14139dbc0_pSpan*)bnet_HttpResponse_GetErrorMessage((char*)reply, span);
 
     FixedStr accum;
     accum.len = 0;
@@ -182,29 +183,29 @@ extern "C" __int64 sub_14139dbc0(Struct_14139dbc0_a1* a1, Struct_14139dbc0_a2* a
     }
 
     {
-        int v_10 = a2->unk10;
-        int v_c = a2->unk0C;
+        int v_10 = reply->unk10;
+        int v_c = reply->unk0C;
         GuardRec tmp(v_c, v_10, accum.buf, curLen);
 
-        Struct_14139dbc0_dst* dst = (Struct_14139dbc0_dst*)a1->unk23028;
+        Struct_14139dbc0_dst* dst = (Struct_14139dbc0_dst*)client->unk23028;
         dst->unk98 = tmp.rec.f0;
         dst->unk9C = tmp.rec.f4;
 
-        Struct_14139dbc0_d1* d1 = (Struct_14139dbc0_d1*)((Struct_14139dbc0_dst_2*)dst)->unkA0;
-        d1->unk08 = 0;
-        ((char*)d1)[0x10] = 0;
-        FixedString_Append_8baf0((char*)d1, tmp.rec.s1.buf, tmp.rec.s1.len);
+        Struct_14139dbc0_d1* firstBuf = (Struct_14139dbc0_d1*)((Struct_14139dbc0_dst_2*)dst)->unkA0;
+        firstBuf->unk08 = 0;
+        ((char*)firstBuf)[0x10] = 0;
+        FixedString_Append_8baf0((char*)firstBuf, tmp.rec.s1.buf, tmp.rec.s1.len);
         tmp.rec.s1.len = 0;
         tmp.rec.s1.buf[0] = 0;
 
-        Struct_14139dbc0_d2* d2 = (Struct_14139dbc0_d2*)((Struct_14139dbc0_dst_2*)dst)->unk2B0;
-        d2->unk08 = 0;
-        ((char*)d2)[0x10] = 0;
-        FixedString_Append_8baf0((char*)d2, tmp.rec.s2.buf, tmp.rec.s2.len);
+        Struct_14139dbc0_d2* secondBuf = (Struct_14139dbc0_d2*)((Struct_14139dbc0_dst_2*)dst)->unk2B0;
+        secondBuf->unk08 = 0;
+        ((char*)secondBuf)[0x10] = 0;
+        FixedString_Append_8baf0((char*)secondBuf, tmp.rec.s2.buf, tmp.rec.s2.len);
     }
 
-    Struct_14139dbc0_vtbl* vtbl = (Struct_14139dbc0_vtbl*)*(void***)a1;
+    Struct_14139dbc0_vtbl* vtbl = (Struct_14139dbc0_vtbl*)*(void***)client;
     __int64 r = ((__int64(__fastcall*)(void*, unsigned int, unsigned int))vtbl->unk28)(
-        a1, a2->unk0C, a2->unk10);
-    return ((__int64(__fastcall*)(void*, __int64))vtbl->unk30)(a1, r);
+        client, reply->unk0C, reply->unk10);
+    return ((__int64(__fastcall*)(void*, __int64))vtbl->unk30)(client, r);
 }

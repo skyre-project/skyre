@@ -20,13 +20,13 @@ extern "C" void BSTHashMap_ULong64_Erase(void*, void*);  // 1409c39a0
 extern "C" SkyrimVM* DAT_1421a36e0;
 extern "C" char DAT_1431dfb70[];
 
-extern "C" char sub_14037b6a0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* a3 /* src: GUESS (low) */, TESObjectREFR* a4 /* src: GUESS (low) */, Script* a5 /* src: GUESS (low) */, ScriptLocals* a6 /* src: GUESS (low) */, double* reserved /* src: GUESS (low) */, unsigned* off /* src: GUESS (medium) */) {
+extern "C" char sub_14037b6a0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* reference /* src: GUESS (low) */, TESObjectREFR* secondRef /* src: GUESS (low) */, Script* scriptObj /* src: GUESS (low) */, ScriptLocals* locals /* src: GUESS (low) */, double* reserved /* src: GUESS (low) */, unsigned* off /* src: GUESS (medium) */) {
     char fixedStr[8];  // src: GUESS (medium) BSFixedString out-param
     char paramBuf[512];  // src: GUESS (medium) 512-byte parse buffer
     char parsed;  // src: GUESS (high) parse success flag
     Struct_1409c33f0* sink;  // src: GUESS (medium) profiling sink object
     memset(paramBuf, 0, 0x200);
-    parsed = Script_ParseParameters(self, (char*)data, off, a3, a4, a5, a6, paramBuf);  // src: GUESS (low)
+    parsed = Script_ParseParameters(self, (char*)data, off, reference, secondRef, scriptObj, locals, paramBuf);  // src: GUESS (low)
     if (parsed) {
         sink = (Struct_1409c33f0*)SkyrimVM_GetProfiler(GameVM_pInstance);
         if (sink) {

@@ -3,6 +3,6 @@
 #include "types/TESObjectCONT.h"
 #include "skd_derived.h"
 
-extern "C" TESObjectCONT* sub_140282324(TESContainer* a1, char a2) {
-    return (TESObjectCONT*)SKD_DERIVED(TESObjectCONT, a1)->DeletingDtor_140282370(a2);
+extern "C" TESObjectCONT* sub_140282324(TESContainer* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (TESObjectCONT*)SKD_DERIVED(TESObjectCONT, subobject)->DeletingDtor_140282370(deleteFlags);
 }

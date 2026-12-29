@@ -56,36 +56,36 @@ struct Struct_1410e60e0_a1 {
 static_assert(sizeof(Struct_1410e60e0_a1) == 0x108, "Struct_1410e60e0_a1 layout");
 }
 
-extern "C" char* sub_1410e60e0(const Struct_1410e60e0_a1* a1, unsigned int a2) {
-    char* base = (char* const)a1->unkF8;
+extern "C" char* sub_1410e60e0(const Struct_1410e60e0_a1* table /* src: GUESS (low) */, unsigned int lookupKey /* src: GUESS (low) */) {
+    char* base = (char* const)table->unkF8;
     if (base) {
-        int shift = a1->unk34;
-        int low = a2 & (const int)a1->unk3C;
-        unsigned int high = a2 >> shift;
+        int shift = table->unk34;
+        int low = lookupKey & (const int)table->unk3C;
+        unsigned int high = lookupKey >> shift;
         int idx;
         if (!high) {
-            idx = ((Struct_1410e60e0_unk98_el*)a1->unk98)[low].unk08;
-            return base + idx * (int)(const uint16_t)a1->unk100;
+            idx = ((Struct_1410e60e0_unk98_el*)table->unk98)[low].unk08;
+            return base + idx * (int)(const uint16_t)table->unk100;
         }
         if (high != (1u << (32 - shift)) - 1) {
-            const char* arr = (const char* const)a1->unkA8;
+            const char* arr = (const char* const)table->unkA8;
             const Struct_1410e60e0_elem* elem = (Struct_1410e60e0_elem*)&((Struct_1410e60e0_arr_el*)arr)[(int)(high - 1)];
             uint16_t redirect = elem->unk54;
             if (redirect != 0xFFFF)
                 elem = (Struct_1410e60e0_elem*)&((Struct_1410e60e0_arr_el*)arr)[redirect];
             idx = elem->unk50;
-            switch ((const uint8_t)a1->unk45) {
+            switch ((const uint8_t)table->unk45) {
             case 1:
-                return base + idx * (int)(const uint16_t)a1->unk100;
+                return base + idx * (int)(const uint16_t)table->unk100;
             case 2:
-                idx = *(const uint8_t*)((const char* const)a1->unk68 + (idx + low));
-                return base + idx * (int)(const uint16_t)a1->unk100;
+                idx = *(const uint8_t*)((const char* const)table->unk68 + (idx + low));
+                return base + idx * (int)(const uint16_t)table->unk100;
             case 3:
-                idx = ((const uint16_t*)a1->unk58)[(idx + low)];
-                return base + idx * (int)(const uint16_t)a1->unk100;
+                idx = ((const uint16_t*)table->unk58)[(idx + low)];
+                return base + idx * (int)(const uint16_t)table->unk100;
             case 4:
-                idx = ((const int*)a1->unk48)[(idx + low)];
-                return base + idx * (int)(const uint16_t)a1->unk100;
+                idx = ((const int*)table->unk48)[(idx + low)];
+                return base + idx * (int)(const uint16_t)table->unk100;
             }
         }
     }

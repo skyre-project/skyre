@@ -1363,14 +1363,15 @@ struct RefObj_140755000 {
 }
 
 // sub_1407508a0  name: PlayerCharacter::Revert  // src: COMMONLIB (vtable slot 0x12: void Revert(BGSLoadFormBuffer* a_buf) override)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1407508a0: PlayerCharacter load/reset state
 void PlayerCharacter::Revert(BGSLoadFormBuffer* buf__p /* src: GUESS (medium) */) {
     SKD_FN(1407508a0);
     BGSLoadFormBuffer* buf = buf__p;
     this->Character::Revert(buf);
-    Opaque_1407508a0_v51* v51 = nullptr;
-    NiAVObject* v4 = this->Get3D1(0);
-    SetCollisionOwnerRecursive(v4, &v51);
+    Opaque_1407508a0_v51* collisionOwner = nullptr;
+    NiAVObject* modelRoot = this->Get3D1(0);
+    SetCollisionOwnerRecursive(modelRoot, &collisionOwner);
 
     if ((buf->oldChangeFlags >> 4) & 1) {
         this->SetScale(kFloat_1_copy10);
@@ -1391,11 +1392,11 @@ void PlayerCharacter::Revert(BGSLoadFormBuffer* buf__p /* src: GUESS (medium) */
     PlayerCharacter_Show1stPerson((char*)this, 1);
 
     *(uint8_t*)&this->playerFlags.attemptedYieldInCurrentCombat &= 0xfd;
-    uint8_t v6 = *(uint8_t*)&this->playerFlags.aiControlledFromPos;
+    uint8_t aiControlFlags = *(uint8_t*)&this->playerFlags.aiControlledFromPos;
     if ((*(uint8_t*)&buf->flags >> 2) & 1) {
-        v6 &= 0xbf;
+        aiControlFlags &= 0xbf;
     }
-    *(uint8_t*)&this->playerFlags.aiControlledFromPos = v6 & 0x7f;
+    *(uint8_t*)&this->playerFlags.aiControlledFromPos = aiControlFlags & 0x7f;
     *(uint8_t*)&this->playerFlags.escaping &= 0xef;
     this->byCharGenFlag = 0;
     *(uint64_t*)&this->numberofStealWarnings = 0;
@@ -1517,78 +1518,78 @@ void PlayerCharacter::Revert(BGSLoadFormBuffer* buf__p /* src: GUESS (medium) */
     }
     this->unusedNote = nullptr;
 
-    Struct_1407508a0_v19* v19 = nullptr;
-    char* v20 = nullptr;
-    char* v21 = (char*)this->questTargets.entries;
-    if (v21) {
-        v20 = v21 + 0x18ULL * this->questTargets.capacity;
-        bool v22 = false;
-        v19 = (Struct_1407508a0_v19*)v21;
+    Struct_1407508a0_v19* targetEntry = nullptr;
+    char* targetsEnd = nullptr;
+    char* targetsBegin = (char*)this->questTargets.entries;
+    if (targetsBegin) {
+        targetsEnd = targetsBegin + 0x18ULL * this->questTargets.capacity;
+        bool hasTarget = false;
+        targetEntry = (Struct_1407508a0_v19*)targetsBegin;
         do {
-            if ((char*)v19 >= v20)
+            if ((char*)targetEntry >= targetsEnd)
                 break;
-            if (v19->unk10)
-                v22 = true;
+            if (targetEntry->unk10)
+                hasTarget = true;
             else
-                ++v19;
-        } while (!v22);
+                ++targetEntry;
+        } while (!hasTarget);
     }
 
     char* loadedRef = nullptr;  // src: GUESS (low)
-    Struct_1407508a0_v23* v23 = (Struct_1407508a0_v23*)loadedRef;
-    Struct_1407508a0_v24* v24;
+    Struct_1407508a0_v23* targetArray = (Struct_1407508a0_v23*)loadedRef;
+    Struct_1407508a0_v24* targetBase;
     while (true) {
-        v24 = ((Struct_1407508a0_v24*)this->questTargets.entries);
-        char* v25;
-        if (v24) {
-            v25 = (char*)v24 + 0x18ULL * this->questTargets.capacity;
+        targetBase = ((Struct_1407508a0_v24*)this->questTargets.entries);
+        char* targetsLimit;
+        if (targetBase) {
+            targetsLimit = (char*)targetBase + 0x18ULL * this->questTargets.capacity;
         } else {
-            v25 = nullptr;
-            v24 = nullptr;
+            targetsLimit = nullptr;
+            targetBase = nullptr;
         }
-        if ((char*)v19 == v25)
+        if ((char*)targetEntry == targetsLimit)
             break;
-        if (v19)
-            v23 = v19->unk08;
-        if (v23) {
-            char* v26;
-            if (v23->unk00) {
-                BSTArrayHeapAllocator_Deallocate(v23);
-                v26 = (char*)&v23->unk10;
-                *(uint32_t*)v26 = 0;
+        if (targetEntry)
+            targetArray = targetEntry->unk08;
+        if (targetArray) {
+            char* arrayHeader;
+            if (targetArray->unk00) {
+                BSTArrayHeapAllocator_Deallocate(targetArray);
+                arrayHeader = (char*)&targetArray->unk10;
+                *(uint32_t*)arrayHeader = 0;
             } else {
-                v26 = (char*)&v23->unk10;
+                arrayHeader = (char*)&targetArray->unk10;
             }
-            BSTArrayBase_dtor_e0ca0(v26);
-            BSTArrayHeapAllocator_dtor(v23);
-            operator_delete_sized(v23, 0x18);
+            BSTArrayBase_dtor_e0ca0(arrayHeader);
+            BSTArrayHeapAllocator_dtor(targetArray);
+            operator_delete_sized(targetArray, 0x18);
         }
         do {
-            ++v19;
-        } while ((char*)v19 < v20 && !v19->unk10);
+            ++targetEntry;
+        } while ((char*)targetEntry < targetsEnd && !targetEntry->unk10);
     }
 
-    uint32_t v27;
-    if (v24) {
-        v27 = this->questTargets.capacity;
-        if (v27) {
-            char* v28 = (char*)&v24->unk10;
+    uint32_t freeSlots;
+    if (targetBase) {
+        freeSlots = this->questTargets.capacity;
+        if (freeSlots) {
+            char* cursor = (char*)&targetBase->unk10;
             do {
-                --v27;
-                if (*(uint64_t*)v28) {
-                    EmptyFunction_6b150(v28 - 0x10, v28 - 0x8);
-                    *(uint64_t*)v28 = 0;
+                --freeSlots;
+                if (*(uint64_t*)cursor) {
+                    EmptyFunction_6b150(cursor - 0x10, cursor - 0x8);
+                    *(uint64_t*)cursor = 0;
                 }
-                v28 += 0x18;
-            } while (v27);
-            v27 = this->questTargets.capacity;
+                cursor += 0x18;
+            } while (freeSlots);
+            freeSlots = this->questTargets.capacity;
         }
     } else {
         this->questTargets.capacity = 0;
-        v27 = 0;
+        freeSlots = 0;
     }
-    this->questTargets.free = v27;
-    this->questTargets.good = v27;
+    this->questTargets.free = freeSlots;
+    this->questTargets.good = freeSlots;
 
     sub_14078e930((char*)this->skills, (char*)buf);
 
@@ -1608,10 +1609,10 @@ void PlayerCharacter::Revert(BGSLoadFormBuffer* buf__p /* src: GUESS (medium) */
 
     uint32_t formKey = this->playerMapMarker;  // src: GUESS (low)
     uint32_t formIdx = formKey & 0xfffff;  // src: GUESS (low)
-    uint32_t* v29 = &BSPointerHandleManager_5_HandleEntries[4 * formIdx];
-    if ((*v29 & 0x4000000) != 0 &&
-        (*v29 & 0x3f00000) == (formKey & 0x3f00000) &&
-        (*(uint32_t*)(*((uint64_t*)v29 + 1) + 8) >> 11) == formIdx) {
+    uint32_t* handleEntry = &BSPointerHandleManager_5_HandleEntries[4 * formIdx];
+    if ((*handleEntry & 0x4000000) != 0 &&
+        (*handleEntry & 0x3f00000) == (formKey & 0x3f00000) &&
+        (*(uint32_t*)(*((uint64_t*)handleEntry + 1) + 8) >> 11) == formIdx) {
         BSPointerHandleManagerInterface_Destroy(&this->playerMapMarker);
     }
     this->playerMapMarker = BSUntypedPointerHandle_16_10_hNull;
@@ -1627,86 +1628,86 @@ void PlayerCharacter::Revert(BGSLoadFormBuffer* buf__p /* src: GUESS (medium) */
     sub_140cefbc0(ControlMap_pInstance);
     PlayerCamera_Revert(PlayerCamera_pInstance, (char*)buf);
 
-    Struct_1407508a0_v30* v30 = ((Struct_1407508a0_v30*)this->crimeGoldMap.entries);
-    uint32_t v31;
-    if (v30) {
-        v31 = this->crimeGoldMap.capacity;
-        if (v31) {
+    Struct_1407508a0_v30* crimeEntry = ((Struct_1407508a0_v30*)this->crimeGoldMap.entries);
+    uint32_t crimeFreeCount;
+    if (crimeEntry) {
+        crimeFreeCount = this->crimeGoldMap.capacity;
+        if (crimeFreeCount) {
             do {
-                --v31;
-                if (v30->unk18) {
-                    EmptyFunction_6b160(v30, ((Struct_1407508a0_v30_2*)v30)->unk08);
-                    v30->unk18 = 0;
+                --crimeFreeCount;
+                if (crimeEntry->unk18) {
+                    EmptyFunction_6b160(crimeEntry, ((Struct_1407508a0_v30_2*)crimeEntry)->unk08);
+                    crimeEntry->unk18 = 0;
                 }
-                ++v30;
-            } while (v31);
-            v31 = this->crimeGoldMap.capacity;
+                ++crimeEntry;
+            } while (crimeFreeCount);
+            crimeFreeCount = this->crimeGoldMap.capacity;
         }
     } else {
         this->crimeGoldMap.capacity = 0;
-        v31 = 0;
+        crimeFreeCount = 0;
     }
-    this->crimeGoldMap.free = v31;
-    this->crimeGoldMap.good = v31;
+    this->crimeGoldMap.free = crimeFreeCount;
+    this->crimeGoldMap.good = crimeFreeCount;
 
-    Struct_1407508a0_v32* v32 = (Struct_1407508a0_v32*)this->currentSayOnceInfosMap.entries;
-    uint32_t v33;
-    if (v32) {
-        v33 = this->currentSayOnceInfosMap.capacity;
-        if (v33) {
+    Struct_1407508a0_v32* sayOnceEntry = (Struct_1407508a0_v32*)this->currentSayOnceInfosMap.entries;
+    uint32_t sayOnceFreeCount;
+    if (sayOnceEntry) {
+        sayOnceFreeCount = this->currentSayOnceInfosMap.capacity;
+        if (sayOnceFreeCount) {
             do {
-                --v33;
-                if (v32->unk10) {
-                    EmptyFunction_6b140(v32, ((Struct_1407508a0_v32_2*)v32)->unk04);
-                    v32->unk10 = 0;
+                --sayOnceFreeCount;
+                if (sayOnceEntry->unk10) {
+                    EmptyFunction_6b140(sayOnceEntry, ((Struct_1407508a0_v32_2*)sayOnceEntry)->unk04);
+                    sayOnceEntry->unk10 = 0;
                 }
-                ++v32;
-            } while (v33);
-            v33 = this->currentSayOnceInfosMap.capacity;
+                ++sayOnceEntry;
+            } while (sayOnceFreeCount);
+            sayOnceFreeCount = this->currentSayOnceInfosMap.capacity;
         }
     } else {
         this->currentSayOnceInfosMap.capacity = 0;
-        v33 = 0;
+        sayOnceFreeCount = 0;
     }
-    this->currentSayOnceInfosMap.free = v33;
-    this->currentSayOnceInfosMap.good = v33;
+    this->currentSayOnceInfosMap.free = sayOnceFreeCount;
+    this->currentSayOnceInfosMap.good = sayOnceFreeCount;
 
     loadedRef = nullptr;
     BSPointerHandleManagerInterface_GetSmartPointer_676c0(&this->assumedIdentity, &loadedRef);
-    Struct_1407508a0_v35* v35 = (Struct_1407508a0_v35*)loadedRef;
-    if (v35) {
-        NiRefObject* v36 = (NiRefObject*)&v35->unk20;
-        if (((_InterlockedExchangeAdd((volatile long*)&v36->_refCount, -1) - 1) & 0x3ff) == 0) {
-            v36->DeleteThis();
+    Struct_1407508a0_v35* identityObject = (Struct_1407508a0_v35*)loadedRef;
+    if (identityObject) {
+        NiRefObject* identityRef = (NiRefObject*)&identityObject->unk20;
+        if (((_InterlockedExchangeAdd((volatile long*)&identityRef->_refCount, -1) - 1) & 0x3ff) == 0) {
+            identityRef->DeleteThis();
         }
-        v35 = (Struct_1407508a0_v35*)loadedRef;
+        identityObject = (Struct_1407508a0_v35*)loadedRef;
     }
-    if (v35) {
+    if (identityObject) {
         this->assumedIdentity = BSUntypedPointerHandle_16_10_hNull;
         Actor_ClearCachedFactionFightReaction_9cf00(this, 1);
     }
 
-    Struct_1407508a0_v32* v37 = ((Struct_1407508a0_v32*)this->stolenItemValueMap.entries);
-    uint32_t v38;
-    if (v37) {
-        v38 = this->stolenItemValueMap.capacity;
-        if (v38) {
+    Struct_1407508a0_v32* stolenEntry = ((Struct_1407508a0_v32*)this->stolenItemValueMap.entries);
+    uint32_t stolenFreeCount;
+    if (stolenEntry) {
+        stolenFreeCount = this->stolenItemValueMap.capacity;
+        if (stolenFreeCount) {
             do {
-                --v38;
-                if (v37->unk10) {
-                    EmptyFunction_6b180(v37, ((Struct_1407508a0_v30_2*)v37)->unk08);
-                    v37->unk10 = 0;
+                --stolenFreeCount;
+                if (stolenEntry->unk10) {
+                    EmptyFunction_6b180(stolenEntry, ((Struct_1407508a0_v30_2*)stolenEntry)->unk08);
+                    stolenEntry->unk10 = 0;
                 }
-                ++v37;
-            } while (v38);
-            v38 = this->stolenItemValueMap.capacity;
+                ++stolenEntry;
+            } while (stolenFreeCount);
+            stolenFreeCount = this->stolenItemValueMap.capacity;
         }
     } else {
         this->stolenItemValueMap.capacity = 0;
-        v38 = 0;
+        stolenFreeCount = 0;
     }
-    this->stolenItemValueMap.free = v38;
-    this->stolenItemValueMap.good = v38;
+    this->stolenItemValueMap.free = stolenFreeCount;
+    this->stolenItemValueMap.good = stolenFreeCount;
 
     if (this->addedPerks.data) {
         BSTArrayHeapAllocator_Deallocate(&this->addedPerks);
@@ -1724,23 +1725,23 @@ void PlayerCharacter::Revert(BGSLoadFormBuffer* buf__p /* src: GUESS (medium) */
     *(uint8_t*)&this->playerFlags.attemptedYieldInCurrentCombat &= 0xbf;
     this->resistArrestCrime = nullptr;
 
-    void* v39 = &this->bowDrawTimers.data;
+    void* bowTimerBuffer = &this->bowDrawTimers.data;
     if ((int32_t)this->bowDrawTimers.capacity >= 0) {
-        v39 = this->bowDrawTimers.data;
+        bowTimerBuffer = this->bowDrawTimers.data;
     }
-    if (v39) {
+    if (bowTimerBuffer) {
         BSTSmallArrayHeapAllocatorCore_Deallocate(&this->bowDrawTimers);
         this->bowDrawTimers.size = 0;
     }
 
     Struct_1407508a0_container* container = (Struct_1407508a0_container*)&this->tintMasks;  // src: GUESS (low)
-    uint32_t v41 = container->unk10;
-    if (v41) {
-        void** v42 = (void**)container->unk00;
-        void** v43 = v42 + v41;
-        while (v42 != v43) {
-            operator_delete_sized(*v42, 0x18);
-            ++v42;
+    uint32_t tintCount = container->unk10;
+    if (tintCount) {
+        void** tintItem = (void**)container->unk00;
+        void** tintEnd = tintItem + tintCount;
+        while (tintItem != tintEnd) {
+            operator_delete_sized(*tintItem, 0x18);
+            ++tintItem;
         }
     }
     if (container->unk00) {
@@ -1751,27 +1752,27 @@ void PlayerCharacter::Revert(BGSLoadFormBuffer* buf__p /* src: GUESS (medium) */
     this->jailSentence = 0;
     this->currentPrisonFaction = nullptr;
 
-    Struct_1407508a0_v32* v44 = ((Struct_1407508a0_v32*)this->factionOwnerFriendsMap.entries);
-    uint32_t v45;
-    if (v44) {
-        v45 = this->factionOwnerFriendsMap.capacity;
-        if (v45) {
+    Struct_1407508a0_v32* factionEntry = ((Struct_1407508a0_v32*)this->factionOwnerFriendsMap.entries);
+    uint32_t factionFreeCount;
+    if (factionEntry) {
+        factionFreeCount = this->factionOwnerFriendsMap.capacity;
+        if (factionFreeCount) {
             do {
-                --v45;
-                if (v44->unk10) {
-                    EmptyFunction_6b170(v44, ((Struct_1407508a0_v30_2*)v44)->unk08);
-                    v44->unk10 = 0;
+                --factionFreeCount;
+                if (factionEntry->unk10) {
+                    EmptyFunction_6b170(factionEntry, ((Struct_1407508a0_v30_2*)factionEntry)->unk08);
+                    factionEntry->unk10 = 0;
                 }
-                ++v44;
-            } while (v45);
-            v45 = this->factionOwnerFriendsMap.capacity;
+                ++factionEntry;
+            } while (factionFreeCount);
+            factionFreeCount = this->factionOwnerFriendsMap.capacity;
         }
     } else {
         this->factionOwnerFriendsMap.capacity = 0;
-        v45 = 0;
+        factionFreeCount = 0;
     }
-    this->factionOwnerFriendsMap.free = v45;
-    this->factionOwnerFriendsMap.good = v45;
+    this->factionOwnerFriendsMap.free = factionFreeCount;
+    this->factionOwnerFriendsMap.good = factionFreeCount;
 
     *(uint8_t*)&this->playerFlags.escaping &= 0xbf;
     *(uint8_t*)&this->playerFlags.goToJailQueued = (*(uint8_t*)&this->playerFlags.goToJailQueued & 0xc5) | 4;
@@ -1797,9 +1798,9 @@ void PlayerCharacter::Revert(BGSLoadFormBuffer* buf__p /* src: GUESS (medium) */
 
     sub_140778cb0((char*)this);
 
-    Struct_14075d0a0* v48 = this->preTransformationData;
-    if (v48) {
-        operator_delete_sized(v48, 0x40);
+    Struct_14075d0a0* transformData = this->preTransformationData;
+    if (transformData) {
+        operator_delete_sized(transformData, 0x40);
         this->preTransformationData = nullptr;
     }
 
@@ -2876,40 +2877,41 @@ void PlayerCharacter::BuildPathToTarget(Actor* obj /* src: GUESS (medium) */, vo
 }
 
 // sub_14074e600  name: PlayerCharacter::LoadGame  // src: COMMONLIB (vtable slot 0xf: void LoadGame(BGSLoadFormBuffer* a_buf) override)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // PlayerCharacter::LoadGame (sub_14074e600)
-unsigned int PlayerCharacter::LoadGame_14074e600(BGSLoadGameBuffer* a2) {
+unsigned int PlayerCharacter::LoadGame_14074e600(BGSLoadGameBuffer* loadBuffer /* src: GUESS (medium) */) {
     SKD_FN(14074e600);
     PlayerCharacter* const self_ = this;
-    BGSLoadGameBuffer* stream = a2;
+    BGSLoadGameBuffer* stream = loadBuffer;
     unsigned char bTmp;
 
-    Character_LoadGame((__int64)this, (__int64)a2);
+    Character_LoadGame((__int64)this, (__int64)loadBuffer);
 
-    a2->LoadDataEndian(&bTmp, 1);
+    loadBuffer->LoadDataEndian(&bTmp, 1);
     ((void (*)(PlayerCharacter* self, unsigned char b))PlayerCharacter_Show1stPerson)(this, bTmp == 0);
 
-    a2->LoadDataEndian(&this->sleepSeconds, 4);
+    loadBuffer->LoadDataEndian(&this->sleepSeconds, 4);
     this->sleepSeconds = 0;
 
-    a2->LoadDataEndian(&bTmp, 1);
+    loadBuffer->LoadDataEndian(&bTmp, 1);
     *(uint8_t*)&this->playerFlags.greetingPlayer &= ~8u;
     *(uint8_t*)&this->playerFlags.greetingPlayer |= (bTmp & 1) << 3;
 
-    a2->LoadDataEndian(&bTmp, 1);
+    loadBuffer->LoadDataEndian(&bTmp, 1);
     *(uint8_t*)&this->playerFlags.greetingPlayer ^= (*(uint8_t*)&this->playerFlags.greetingPlayer ^ (bTmp << 6)) & 0x40;
 
-    a2->LoadDataEndian(&this->greetTimer, 4);
-    a2->LoadDataEndian(&this->hoursToSleep, 4);
-    a2->LoadDataEndian(&this->murder, 1);
-    a2->LoadDataEndian(&this->amountStolenSold, 4);
+    loadBuffer->LoadDataEndian(&this->greetTimer, 4);
+    loadBuffer->LoadDataEndian(&this->hoursToSleep, 4);
+    loadBuffer->LoadDataEndian(&this->murder, 1);
+    loadBuffer->LoadDataEndian(&this->amountStolenSold, 4);
 
-    a2->LoadDataEndian(&bTmp, 1);
+    loadBuffer->LoadDataEndian(&bTmp, 1);
     *(uint8_t*)&this->playerFlags.greetingPlayer = (*(uint8_t*)&this->playerFlags.greetingPlayer & 0x7F) | (bTmp << 7);
 
-    a2->LoadDataEndian(&bTmp, 1);
+    loadBuffer->LoadDataEndian(&bTmp, 1);
     *(uint8_t*)&this->playerFlags.greetingPlayer ^= (*(uint8_t*)&this->playerFlags.greetingPlayer ^ (bTmp << 5)) & 0x20;
 
-    a2->LoadDataEndian(&bTmp, 1);
+    loadBuffer->LoadDataEndian(&bTmp, 1);
     *(uint8_t*)&this->playerFlags.aiControlledFromPos &= ~0x40u;
     *(uint8_t*)&this->playerFlags.aiControlledFromPos |= (bTmp & 1) << 6;
 
@@ -2918,77 +2920,77 @@ unsigned int PlayerCharacter::LoadGame_14074e600(BGSLoadGameBuffer* a2) {
         AIProcess_Set3DUpdateFlag((char*)self_->currentProcess, (char*)8);
     }
 
-    a2->LoadDataEndian(&bTmp, 1);
+    loadBuffer->LoadDataEndian(&bTmp, 1);
     *(uint8_t*)&this->playerFlags.aiControlledFromPos = (*(uint8_t*)&this->playerFlags.aiControlledFromPos & 0x7F) | (bTmp << 7);
 
     Vec3_14074e600 pos;
     *(uint64_t*)&pos.x = 0;
     *(uint32_t*)&pos.z = 0;
 
-    a2->LoadDataEndian(&this->sitHeadingDelta, 4);
-    a2->LoadDataEndian(&pos, 12);
-    a2->LoadDataEndian(&this->eyeHeight, 4);
-    a2->LoadDataEndian(&this->skillTrainingsThisLevel, 4);
+    loadBuffer->LoadDataEndian(&this->sitHeadingDelta, 4);
+    loadBuffer->LoadDataEndian(&pos, 12);
+    loadBuffer->LoadDataEndian(&this->eyeHeight, 4);
+    loadBuffer->LoadDataEndian(&this->skillTrainingsThisLevel, 4);
 
-    a2->LoadDataEndian(&bTmp, 1);
+    loadBuffer->LoadDataEndian(&bTmp, 1);
     *(uint8_t*)&this->playerFlags.greetingPlayer &= ~4u;
 
-    if (GetSaveVersion(a2) >= 0xC) {
-        a2->LoadDataEndian(&this->byCharGenFlag, 1);
+    if (GetSaveVersion(loadBuffer) >= 0xC) {
+        loadBuffer->LoadDataEndian(&this->byCharGenFlag, 1);
     } else {
-        a2->LoadDataEndian(&bTmp, 1);
+        loadBuffer->LoadDataEndian(&bTmp, 1);
         if (bTmp)
             this->byCharGenFlag |= 7u;
         else
             this->byCharGenFlag &= ~7u;
     }
 
-    PlayerCharacter_LoadTimerRecords(&this->bowDrawTimers, a2);
+    PlayerCharacter_LoadTimerRecords(&this->bowDrawTimers, loadBuffer);
 
     uint32_t playingTime = 0;  // src: GUESS (confidence: medium)
-    a2->LoadDataEndian(&playingTime, 4);
+    loadBuffer->LoadDataEndian(&playingTime, 4);
     self_->totalPlayingTime = playingTime;
 
-    a2->LoadDataEndian(&bTmp, 1);
+    loadBuffer->LoadDataEndian(&bTmp, 1);
     *(uint8_t*)&this->playerFlags.aiControlledFromPos ^= (*(uint8_t*)&this->playerFlags.aiControlledFromPos ^ (bTmp << 5)) & 0x20;
 
-    a2->LoadDataEndian(&this->grabType, 4);
-    a2->LoadDataEndian(&this->grabObjectWeight, 4);
-    a2->LoadDataEndian(&this->grabDistance, 4);
+    loadBuffer->LoadDataEndian(&this->grabType, 4);
+    loadBuffer->LoadDataEndian(&this->grabObjectWeight, 4);
+    loadBuffer->LoadDataEndian(&this->grabDistance, 4);
 
-    a2->LoadDataEndian(&bTmp, 1);
+    loadBuffer->LoadDataEndian(&bTmp, 1);
     *(uint8_t*)&this->playerFlags.escaping &= ~8u;
     *(uint8_t*)&this->playerFlags.escaping |= (bTmp & 1) << 3;
 
-    a2->LoadDataEndian(&bTmp, 1);
+    loadBuffer->LoadDataEndian(&bTmp, 1);
     *(uint8_t*)&this->playerFlags.greetingPlayer ^= (*(uint8_t*)&this->playerFlags.greetingPlayer ^ (bTmp << 4)) & 0x10;
 
-    a2->LoadDataEndian(&this->characterSeed, 4);
-    a2->LoadDataEndian(&this->combatTimer, 4);
-    a2->LoadDataEndian(&this->yieldTimer, 4);
-    a2->LoadDataEndian(&this->numberofStealWarnings, 4);
-    a2->LoadDataEndian(&this->stealWarningTimer, 4);
-    a2->LoadDataEndian(&this->numberofPickpocketWarnings, 4);
-    a2->LoadDataEndian(&this->pickPocketWarningTimer, 4);
+    loadBuffer->LoadDataEndian(&this->characterSeed, 4);
+    loadBuffer->LoadDataEndian(&this->combatTimer, 4);
+    loadBuffer->LoadDataEndian(&this->yieldTimer, 4);
+    loadBuffer->LoadDataEndian(&this->numberofStealWarnings, 4);
+    loadBuffer->LoadDataEndian(&this->stealWarningTimer, 4);
+    loadBuffer->LoadDataEndian(&this->numberofPickpocketWarnings, 4);
+    loadBuffer->LoadDataEndian(&this->pickPocketWarningTimer, 4);
 
-    AITimeStamp_LoadGame((float*)&this->warnToLeaveTimeStamp, a2);
+    AITimeStamp_LoadGame((float*)&this->warnToLeaveTimeStamp, loadBuffer);
 
-    a2->LoadDataEndian(&bTmp, 1);
+    loadBuffer->LoadDataEndian(&bTmp, 1);
     *(uint8_t*)&this->playerFlags.greetingPlayer ^= (*(uint8_t*)&this->playerFlags.greetingPlayer ^ (bTmp << 1)) & 2;
 
-    a2->LoadDataEndian(&bTmp, 1);
+    loadBuffer->LoadDataEndian(&bTmp, 1);
     *(uint8_t*)&this->playerFlags.escaping ^= (*(uint8_t*)&this->playerFlags.escaping ^ (bTmp << 4)) & 0x10;
 
-    a2->LoadDataEndian(&this->vampireFeedDetection, 4);
-    a2->LoadDataEndian(&this->openCloseActivateTimer, 4);
+    loadBuffer->LoadDataEndian(&this->vampireFeedDetection, 4);
+    loadBuffer->LoadDataEndian(&this->openCloseActivateTimer, 4);
 
     for (int k = 0; k < 7; ++k) {
-        a2->LoadDataEndian((char*)&this->crimeCounts[0] + k * 4, 4);
+        loadBuffer->LoadDataEndian((char*)&this->crimeCounts[0] + k * 4, 4);
     }
 
-    PlayerCharacter_LoadSkillData(self_->skills, a2);
-    a2->LoadDataEndian(&this->cachedVelocity, 12);
-    AITimeStamp_LoadGame((float*)&this->cachedVelocityTimeStamp, a2);
+    PlayerCharacter_LoadSkillData(self_->skills, loadBuffer);
+    loadBuffer->LoadDataEndian(&this->cachedVelocity, 12);
+    AITimeStamp_LoadGame((float*)&this->cachedVelocityTimeStamp, loadBuffer);
 
     {
         unsigned want = stream->ReadVarCount();
@@ -3026,21 +3028,21 @@ unsigned int PlayerCharacter::LoadGame_14074e600(BGSLoadGameBuffer* a2) {
     skip_resize_520:
         for (unsigned j = 0; j < want; ++j) {
             float* elem = (float*)((char*)arr->data + j * 0x10);
-            a2->LoadDataEndian(elem, 12);
-            AITimeStamp_LoadGame(elem + 3, a2);
+            loadBuffer->LoadDataEndian(elem, 12);
+            AITimeStamp_LoadGame(elem + 3, loadBuffer);
         }
     }
 
     {
         int id = 0;
-        a2->ReadTag3(&id);
+        loadBuffer->ReadTag3(&id);
         void* f = TESForm_GetFormByNumericID(id);
         *(void**)&this->defaultClass = RTDynamicCast_a97da(f, 0, desc_1420db9f8, desc_1420e9f50, 0);
     }
 
     {
         int id = 0;
-        a2->ReadTag3(&id);
+        loadBuffer->ReadTag3(&id);
         TESForm* form = TESForm_GetFormByNumericID(id);
         if (form) {
             RefGuard_14074e600 guard;
@@ -3075,12 +3077,12 @@ unsigned int PlayerCharacter::LoadGame_14074e600(BGSLoadGameBuffer* a2) {
     }
 
     PlayerRegionState_LoadGame((*(char**)&PlayerRegionState_pInstance), stream);
-    a2->ReadTag3((int*)&this->closestConversation);
-    a2->ReadTag3((int*)&this->aiConversationRunning);
+    loadBuffer->ReadTag3((int*)&this->closestConversation);
+    loadBuffer->ReadTag3((int*)&this->aiConversationRunning);
 
     {
         int id = 0;
-        a2->ReadTag3(&id);
+        loadBuffer->ReadTag3(&id);
         void* f = TESForm_GetFormByNumericID(id);
         Struct_14074e600_r* r = (Struct_14074e600_r*)RTDynamicCast_a97da(f, 0, desc_1420db9f8, desc_1420de278, 0);
         uint32_t h;
@@ -3096,7 +3098,7 @@ unsigned int PlayerCharacter::LoadGame_14074e600(BGSLoadGameBuffer* a2) {
 
     {
         int id = 0;
-        a2->ReadTag3(&id);
+        loadBuffer->ReadTag3(&id);
         void* f = TESForm_GetFormByNumericID(id);
         Struct_14074e600_r* r = (Struct_14074e600_r*)RTDynamicCast_a97da(f, 0, desc_1420db9f8, desc_1420df628, 0);
         uint32_t h;
@@ -3114,12 +3116,12 @@ unsigned int PlayerCharacter::LoadGame_14074e600(BGSLoadGameBuffer* a2) {
         int prevIdx = 0xF;
         for (unsigned count = stream->ReadVarCount(); count; --count) {
             uint32_t idx;
-            a2->LoadDataEndian(&idx, 4);
+            loadBuffer->LoadDataEndian(&idx, 4);
             if (idx <= 0xE) {
                 uint32_t* slot = (uint32_t*)((Struct_14074e600_a1_el*)this)[((int64_t)(int32_t)idx + 0xA9)].unk00;
-                a2->LoadDataEndian(slot, 4);
+                loadBuffer->LoadDataEndian(slot, 4);
                 int id = 0;
-                a2->ReadTag3(&id);
+                loadBuffer->ReadTag3(&id);
                 void* f = TESForm_GetFormByNumericID(id);
                 Struct_14074e600_r* r = (Struct_14074e600_r*)RTDynamicCast_a97da(f, 0, desc_1420db9f8, desc_1420de278, 0);
                 unsigned h;
@@ -3147,30 +3149,30 @@ unsigned int PlayerCharacter::LoadGame_14074e600(BGSLoadGameBuffer* a2) {
             uint16_t wVal = 0;
             uint8_t bVal = 0;
             int id = 0;
-            a2->ReadTag3(&id);
+            loadBuffer->ReadTag3(&id);
             void* f = TESForm_GetFormByNumericID(id);
             TESQuest* quest = (TESQuest*)RTDynamicCast_a97da(f, 0, desc_1420db9f8, desc_1420de418, 0);
-            a2->LoadDataEndian(&wVal, 2);
-            a2->LoadDataEndian(&bVal, 1);
+            loadBuffer->LoadDataEndian(&wVal, 2);
+            loadBuffer->LoadDataEndian(&bVal, 1);
             if (quest) {
-                Struct_1403546c0* v49 = (Struct_1403546c0*)sub_1403d1b00(quest, wVal);
-                if (v49) {
-                    BGSQuestObjective* v50 = sub_1403e1610(v49, bVal);
-                    if (v50) {
+                Struct_1403546c0* questStage = (Struct_1403546c0*)sub_1403d1b00(quest, wVal);
+                if (questStage) {
+                    BGSQuestObjective* questObjective = sub_1403e1610(questStage, bVal);
+                    if (questObjective) {
                         Struct_14074e600_newNode* node = (Struct_14074e600_newNode*)&this->questLog;
                         for (Struct_14074e600_next* next = (Struct_14074e600_next*)node->unk08; next; next = next->unk08)
                             node = (Struct_14074e600_newNode*)next;
                         if (node->unk00) {
                             Struct_14074e600_newNode* newNode = (Struct_14074e600_newNode*)MMAlloc(0x10);
                             if (newNode) {
-                                newNode->unk00 = v50;
+                                newNode->unk00 = questObjective;
                                 newNode->unk08 = nullptr;
                                 node->unk08 = newNode;
                             } else {
                                 node->unk08 = nullptr;
                             }
                         } else {
-                            node->unk00 = v50;
+                            node->unk00 = questObjective;
                         }
                     }
                 }
@@ -3248,24 +3250,24 @@ unsigned int PlayerCharacter::LoadGame_14074e600(BGSLoadGameBuffer* a2) {
     }
 
     {
-        unsigned v186 = 0;
-        a2->LoadDataEndian(&v186, 4);
-        if (v186)
-            *(void**)&this->combatGroup = FindEntryByKey_541f0(pCombatManager, v186);
+        unsigned combatGroupId = 0;
+        loadBuffer->LoadDataEndian(&combatGroupId, 4);
+        if (combatGroupId)
+            *(void**)&this->combatGroup = FindEntryByKey_541f0(pCombatManager, combatGroupId);
     }
 
     {
-        float f1 = 0.0f, f2 = 0.0f;
-        a2->LoadDataEndian(&f1, 4);
-        a2->LoadDataEndian(&f2, 4);
-        sub_140558c50(f1, f2);
+        float firstGlobal = 0.0f, f2 = 0.0f;
+        loadBuffer->LoadDataEndian(&firstGlobal, 4);
+        loadBuffer->LoadDataEndian(&f2, 4);
+        sub_140558c50(firstGlobal, f2);
     }
 
     {
-        uint32_t u1 = 0, u2 = 0;
-        a2->LoadDataEndian(&u1, 4);
-        a2->LoadDataEndian(&u2, 4);
-        sub_140cefba0((*(char**)&ControlMap_pInstance), (char*)(uintptr_t)u1, (char*)(uintptr_t)u2);
+        uint32_t controlFirst = 0, u2 = 0;
+        loadBuffer->LoadDataEndian(&controlFirst, 4);
+        loadBuffer->LoadDataEndian(&u2, 4);
+        sub_140cefba0((*(char**)&ControlMap_pInstance), (char*)(uintptr_t)controlFirst, (char*)(uintptr_t)u2);
     }
 
     PlayerCamera_LoadGame((*(char**)&PlayerCamera_pInstance), stream);
@@ -3273,19 +3275,19 @@ unsigned int PlayerCharacter::LoadGame_14074e600(BGSLoadGameBuffer* a2) {
     for (unsigned count = stream->ReadVarCount(); count; --count) {
         unsigned vals[4] = {0, 0, 0, 0};
         int id = 0;
-        a2->ReadTag3(&id);
+        loadBuffer->ReadTag3(&id);
         void* f = TESForm_GetFormByNumericID(id);
         unsigned long long fac = (unsigned long long)RTDynamicCast_a97da(f, 0, desc_1420db9f8, desc_1420de380, 0);
-        a2->LoadDataEndian(&vals[0], 4);
-        a2->LoadDataEndian(&vals[1], 4);
-        a2->LoadDataEndian(&vals[2], 4);
-        a2->LoadDataEndian(&vals[3], 4);
+        loadBuffer->LoadDataEndian(&vals[0], 4);
+        loadBuffer->LoadDataEndian(&vals[1], 4);
+        loadBuffer->LoadDataEndian(&vals[2], 4);
+        loadBuffer->LoadDataEndian(&vals[3], 4);
         BSScatterTable_Insert_664b0((char*)SCATTER_BODY(&this->crimeGoldMap), &fac, vals);
     }
 
     {
         int id = 0;
-        a2->ReadTag3(&id);
+        loadBuffer->ReadTag3(&id);
         void* f = TESForm_GetFormByNumericID(id);
         Struct_14074e600_r* r = (Struct_14074e600_r*)RTDynamicCast_a97da(f, 0, desc_1420db9f8, desc_1420df628, 0);
         uint32_t h;
@@ -3299,26 +3301,26 @@ unsigned int PlayerCharacter::LoadGame_14074e600(BGSLoadGameBuffer* a2) {
         this->actorDoingPlayerCommand = h;
     }
 
-    a2->LoadDataEndian(&this->advanceSkill, 4);
-    a2->LoadDataEndian(&this->advanceAction, 4);
+    loadBuffer->LoadDataEndian(&this->advanceSkill, 4);
+    loadBuffer->LoadDataEndian(&this->advanceAction, 4);
 
     {
         int id = 0;
-        a2->ReadTag3(&id);
+        loadBuffer->ReadTag3(&id);
         *(void**)&((TESBoundObject**)&self_->actorsToDisplayOnTheHUDArray.size)[1] = TESForm_GetFormByNumericID(id);
     }
 
-    a2->LoadDataEndian(&this->telekinesisDistance, 4);
+    loadBuffer->LoadDataEndian(&this->telekinesisDistance, 4);
 
     for (unsigned count = stream->ReadVarCount(); count; --count) {
         unsigned int vals[2] = {0, 0};
         int id = 0;
-        a2->ReadTag3(&id);
+        loadBuffer->ReadTag3(&id);
         void* f = TESForm_GetFormByNumericID(id);
         unsigned long long fac = (unsigned long long)RTDynamicCast_a97da(f, 0, desc_1420db9f8, desc_1420de380, 0);
-        a2->LoadDataEndian(&vals[0], 4);
-        a2->LoadDataEndian(&vals[1], 4);
-        ((char (*)(char* a1, unsigned long long* a2, unsigned int* a3))BSTScatterTable_Insert_66860)((char*)SCATTER_BODY(&this->stolenItemValueMap), &fac, vals);
+        loadBuffer->LoadDataEndian(&vals[0], 4);
+        loadBuffer->LoadDataEndian(&vals[1], 4);
+        ((char (*)(char* a1, unsigned long long* loadBuffer, unsigned int* a3))BSTScatterTable_Insert_66860)((char*)SCATTER_BODY(&this->stolenItemValueMap), &fac, vals);
     }
 
     {
@@ -3340,10 +3342,10 @@ unsigned int PlayerCharacter::LoadGame_14074e600(BGSLoadGameBuffer* a2) {
             }
             base[j] = item;
             int id = 0;
-            a2->ReadTag3(&id);
+            loadBuffer->ReadTag3(&id);
             void* f = TESForm_GetFormByNumericID(id);
             item->unk00 = RTDynamicCast_a97da(f, 0, desc_1420db9f8, desc_1420dc168, 0);
-            a2->LoadDataEndian((char*)base[j] + 8, 1);
+            loadBuffer->LoadDataEndian((char*)base[j] + 8, 1);
         }
     }
 
@@ -3358,7 +3360,7 @@ unsigned int PlayerCharacter::LoadGame_14074e600(BGSLoadGameBuffer* a2) {
         for (unsigned j = 0; j < want; ++j) {
             void** base = (void**)arr->data;
             int id = 0;
-            a2->ReadTag3(&id);
+            loadBuffer->ReadTag3(&id);
             void* f = TESForm_GetFormByNumericID(id);
             base[j] = RTDynamicCast_a97da(f, 0, desc_1420db9f8, desc_1420dc168, 0);
         }
@@ -3399,40 +3401,40 @@ unsigned int PlayerCharacter::LoadGame_14074e600(BGSLoadGameBuffer* a2) {
         for (unsigned j = 0; j < want; ++j) {
             Elem10_4F0* base = (Elem10_4F0*)arr->data;
             int id = 0;
-            a2->ReadTag3(&id);
+            loadBuffer->ReadTag3(&id);
             void* f = TESForm_GetFormByNumericID(id);
             base[j].a = RTDynamicCast_a97da(f, 0, desc_1420db9f8, desc_1420dc168, 0);
-            a2->LoadDataEndian(&base[j].b, 4);
+            loadBuffer->LoadDataEndian(&base[j].b, 4);
         }
     }
 
-    a2->LoadDataEndian(&bTmp, 1);
+    loadBuffer->LoadDataEndian(&bTmp, 1);
     *(uint8_t*)&this->playerFlags.attemptedYieldInCurrentCombat &= ~0x40u;
     *(uint8_t*)&this->playerFlags.attemptedYieldInCurrentCombat |= (bTmp & 1) << 6;
 
     {
-        int8_t v231 = 0;
-        uint16_t v172 = 0;
-        a2->LoadDataEndian(&v231, 1);
-        if ((uint8_t)v231 != 0xFF) {
-            a2->LoadDataEndian(&v172, 2);
-            *(void**)&this->resistArrestCrime = ProcessLists_GetCrimeByIndex((*(ProcessLists_14074e600**)&ProcessLists_pInstance), v231, v172);
+        int8_t crimeIndex = 0;
+        uint16_t crimeSequence = 0;
+        loadBuffer->LoadDataEndian(&crimeIndex, 1);
+        if ((uint8_t)crimeIndex != 0xFF) {
+            loadBuffer->LoadDataEndian(&crimeSequence, 2);
+            *(void**)&this->resistArrestCrime = ProcessLists_GetCrimeByIndex((*(ProcessLists_14074e600**)&ProcessLists_pInstance), crimeIndex, crimeSequence);
         }
     }
 
     {
         int id = 0;
-        a2->ReadTag3(&id);
+        loadBuffer->ReadTag3(&id);
         void* f = TESForm_GetFormByNumericID(id);
         *(void**)&this->cachedWorldSpace = RTDynamicCast_a97da(f, 0, desc_1420db9f8, desc_1420de138, 0);
     }
 
-    a2->LoadDataEndian(&this->exteriorPosition, 12);
-    a2->LoadDataEndian(&this->commandTimer, 4);
+    loadBuffer->LoadDataEndian(&this->exteriorPosition, 12);
+    loadBuffer->LoadDataEndian(&this->commandTimer, 4);
 
     {
         int id = 0;
-        a2->ReadTag3(&id);
+        loadBuffer->ReadTag3(&id);
         void* f = TESForm_GetFormByNumericID(id);
         Struct_14074e600_r* r = (Struct_14074e600_r*)RTDynamicCast_a97da(f, 0, desc_1420db9f8, desc_1420df628, 0);
         uint32_t h;
@@ -3448,7 +3450,7 @@ unsigned int PlayerCharacter::LoadGame_14074e600(BGSLoadGameBuffer* a2) {
 
     {
         int id = 0;
-        a2->ReadTag3(&id);
+        loadBuffer->ReadTag3(&id);
         void* f = TESForm_GetFormByNumericID(id);
         Struct_14074e600_r* r = (Struct_14074e600_r*)RTDynamicCast_a97da(f, 0, desc_1420db9f8, desc_1420de278, 0);
         uint32_t h;
@@ -3464,7 +3466,7 @@ unsigned int PlayerCharacter::LoadGame_14074e600(BGSLoadGameBuffer* a2) {
 
     {
         int id = 0;
-        a2->ReadTag3(&id);
+        loadBuffer->ReadTag3(&id);
         void* f = TESForm_GetFormByNumericID(id);
         Struct_14074e600_r* r = (Struct_14074e600_r*)RTDynamicCast_a97da(f, 0, desc_1420db9f8, desc_1420df628, 0);
         uint32_t h;
@@ -3478,12 +3480,12 @@ unsigned int PlayerCharacter::LoadGame_14074e600(BGSLoadGameBuffer* a2) {
         this->lightTarget = h;
     }
 
-    BGSFaceGen_LoadTintData(&this->tintMasks, a2, this);
-    a2->LoadDataEndian(&this->jailSentence, 4);
+    BGSFaceGen_LoadTintData(&this->tintMasks, loadBuffer, this);
+    loadBuffer->LoadDataEndian(&this->jailSentence, 4);
 
     {
         int id = 0;
-        a2->ReadTag3(&id);
+        loadBuffer->ReadTag3(&id);
         void* f = TESForm_GetFormByNumericID(id);
         *(void**)&self_->currentPrisonFaction = RTDynamicCast_a97da(f, 0, desc_1420db9f8, desc_1420de380, 0);
     }
@@ -3491,38 +3493,38 @@ unsigned int PlayerCharacter::LoadGame_14074e600(BGSLoadGameBuffer* a2) {
     for (unsigned count = stream->ReadVarCount(); count; --count) {
         uint16_t words[4] = {0, 0, 0, 0};
         int id = 0;
-        a2->ReadTag3(&id);
+        loadBuffer->ReadTag3(&id);
         void* f = TESForm_GetFormByNumericID(id);
         void* fac = RTDynamicCast_a97da(f, 0, desc_1420db9f8, desc_1420de380, 0);
         for (int k = 0; k < 4; ++k) {
-            a2->LoadDataEndian(&words[k], 2);
+            loadBuffer->LoadDataEndian(&words[k], 2);
         }
         char dummy;
         BSTScatterTable_u64_u16_4_insert((char*)SCATTER_BODY(&this->factionOwnerFriendsMap), &fac, words, &dummy);
     }
 
     {
-        unsigned char b1, b2, b3;
-        a2->LoadDataEndian(&b1, 1);
-        *(uint8_t*)&this->playerFlags.escaping ^= (*(uint8_t*)&this->playerFlags.escaping ^ (b1 << 6)) & 0x40;
+        unsigned char isEscaping, b2, b3;
+        loadBuffer->LoadDataEndian(&isEscaping, 1);
+        *(uint8_t*)&this->playerFlags.escaping ^= (*(uint8_t*)&this->playerFlags.escaping ^ (isEscaping << 6)) & 0x40;
 
-        a2->LoadDataEndian(&b2, 1);
+        loadBuffer->LoadDataEndian(&b2, 1);
         *(uint8_t*)&this->playerFlags.goToJailQueued &= ~4u;
         *(uint8_t*)&this->playerFlags.goToJailQueued |= (b2 & 1) << 2;
 
-        a2->LoadDataEndian(&b3, 1);
+        loadBuffer->LoadDataEndian(&b3, 1);
         *(uint8_t*)&this->playerFlags.attemptedYieldInCurrentCombat ^= (*(uint8_t*)&this->playerFlags.attemptedYieldInCurrentCombat ^ (b3 << 1)) & 2;
     }
 
-    if (GetSaveVersion(a2) >= 7) {
+    if (GetSaveVersion(loadBuffer) >= 7) {
         unsigned char b4, b5, b6;
-        a2->LoadDataEndian(&b4, 1);
+        loadBuffer->LoadDataEndian(&b4, 1);
         *(uint8_t*)&this->playerFlags.aiControlledFromPos ^= (*(uint8_t*)&this->playerFlags.aiControlledFromPos ^ (b4 << 1)) & 2;
 
-        a2->LoadDataEndian(&b5, 1);
+        loadBuffer->LoadDataEndian(&b5, 1);
         *(uint8_t*)&this->playerFlags.aiControlledFromPos ^= (*(uint8_t*)&this->playerFlags.aiControlledFromPos ^ (b5 << 2)) & 4;
 
-        a2->LoadDataEndian(&b6, 1);
+        loadBuffer->LoadDataEndian(&b6, 1);
         *(uint8_t*)&this->playerFlags.aiControlledFromPos ^= (*(uint8_t*)&this->playerFlags.aiControlledFromPos ^ (b6 << 3)) & 8;
     }
 
@@ -3530,54 +3532,54 @@ unsigned int PlayerCharacter::LoadGame_14074e600(BGSLoadGameBuffer* a2) {
 
     for (int k = 0; k < 2; ++k) {
         int id = 0;
-        a2->ReadTag3(&id);
+        loadBuffer->ReadTag3(&id);
         void* f = TESForm_GetFormByNumericID(id);
         *(void**)((char*)&this->lastOneHandItems[0] + k * 8) = RTDynamicCast_a97da(f, 0, desc_1420db9f8, desc_1420dba80, 0);
     }
 
-    a2->LoadDataEndian(&this->perkCount, 1);
+    loadBuffer->LoadDataEndian(&this->perkCount, 1);
 
     for (unsigned count = stream->ReadVarCount(); count; --count) {
         long long val = 0;
         unsigned key;
-        a2->ReadTag3((int*)&key);
-        a2->LoadDataEndian(&val, 4);
-        a2->LoadDataEndian((char*)&val + 4, 4);
+        loadBuffer->ReadTag3((int*)&key);
+        loadBuffer->LoadDataEndian(&val, 4);
+        loadBuffer->LoadDataEndian((char*)&val + 4, 4);
         HashMap_InsertOrAssign_66180((char*)SCATTER_BODY(&this->currentSayOnceInfosMap), &key, &val);
     }
 
-    if (GetSaveVersion(a2) >= 0xE) {
-        a2->LoadDataEndian(&this->powerAttackTimer, 4);
+    if (GetSaveVersion(loadBuffer) >= 0xE) {
+        loadBuffer->LoadDataEndian(&this->powerAttackTimer, 4);
     }
 
-    if (GetSaveVersion(a2) >= 0x12) {
+    if (GetSaveVersion(loadBuffer) >= 0x12) {
         unsigned char b7, b8, b9;
-        a2->LoadDataEndian(&b7, 1);
+        loadBuffer->LoadDataEndian(&b7, 1);
         *(uint8_t*)&this->playerFlags.goToJailQueued ^= (*(uint8_t*)&this->playerFlags.goToJailQueued ^ (b7 << 3)) & 8;
 
-        a2->LoadDataEndian(&b8, 1);
+        loadBuffer->LoadDataEndian(&b8, 1);
         *(uint8_t*)&this->playerFlags.goToJailQueued ^= (*(uint8_t*)&this->playerFlags.goToJailQueued ^ (b8 << 4)) & 0x10;
 
-        a2->LoadDataEndian(&b9, 1);
+        loadBuffer->LoadDataEndian(&b9, 1);
         *(uint8_t*)&this->playerFlags.goToJailQueued ^= (*(uint8_t*)&this->playerFlags.goToJailQueued ^ (b9 << 5)) & 0x20;
     }
 
-    if (GetSaveVersion(a2) >= 0x3B) {
-        a2->LoadDataEndian(&this->sunGazeTimer, 4);
+    if (GetSaveVersion(loadBuffer) >= 0x3B) {
+        loadBuffer->LoadDataEndian(&this->sunGazeTimer, 4);
         int id = 0;
-        a2->ReadTag3(&id);
+        loadBuffer->ReadTag3(&id);
         void* f = TESForm_GetFormByNumericID(id);
         *(void**)&this->sunGazeImageSpaceModifier = RTDynamicCast_a97da(f, 0, desc_1420db9f8, desc_1420dc138, 0);
 
         unsigned char b10;
-        a2->LoadDataEndian(&b10, 1);
+        loadBuffer->LoadDataEndian(&b10, 1);
         *(uint8_t*)&this->playerFlags.dragonRideTargetLocked &= ~2u;
         *(uint8_t*)&this->playerFlags.dragonRideTargetLocked |= (b10 & 1) << 1;
     }
 
-    if (GetSaveVersion(a2) >= 0x3D) {
+    if (GetSaveVersion(loadBuffer) >= 0x3D) {
         unsigned char hasBe0 = 0;
-        a2->LoadDataEndian(&hasBe0, 1);
+        loadBuffer->LoadDataEndian(&hasBe0, 1);
         if (hasBe0) {
             if (!this->preTransformationData) {
                 uint64_t* mem = (uint64_t*)MMAlloc(0x40);
@@ -3598,61 +3600,61 @@ unsigned int PlayerCharacter::LoadGame_14074e600(BGSLoadGameBuffer* a2) {
             for (int k = 0; k < 4; ++k) {
                 void** pBe0 = (void**)this->preTransformationData;
                 int id = 0;
-                a2->ReadTag3(&id);
+                loadBuffer->ReadTag3(&id);
                 void* f = TESForm_GetFormByNumericID(id);
                 pBe0[k] = RTDynamicCast_a97da(f, 0, desc_1420db9f8, desc_1420dba60, 0);
             }
             {
                 void** pBe0 = (void**)this->preTransformationData;
                 int id = 0;
-                a2->ReadTag3(&id);
+                loadBuffer->ReadTag3(&id);
                 pBe0[5] = TESForm_GetFormByNumericID(id);
             }
-            if (GetSaveVersion(a2) >= 0x3F) {
+            if (GetSaveVersion(loadBuffer) >= 0x3F) {
                 for (int k = 0; k < 2; ++k) {
                     void** pBe0 = (void**)this->preTransformationData;
                     int id = 0;
-                    a2->ReadTag3(&id);
+                    loadBuffer->ReadTag3(&id);
                     void* f = TESForm_GetFormByNumericID(id);
                     pBe0[6 + k] = RTDynamicCast_a97da(f, 0, desc_1420db9f8, desc_1420dba80, 0);
                 }
             }
-            if (GetSaveVersion(a2) >= 0x40) {
+            if (GetSaveVersion(loadBuffer) >= 0x40) {
                 void** pBe0 = (void**)this->preTransformationData;
                 int id = 0;
-                a2->ReadTag3(&id);
+                loadBuffer->ReadTag3(&id);
                 void* f = TESForm_GetFormByNumericID(id);
                 pBe0[4] = RTDynamicCast_a97da(f, 0, desc_1420db9f8, desc_1420e0550, 0);
             }
         }
     }
 
-    if (GetSaveVersion(a2) >= 0x48) {
-        a2->LoadDataEndian(&(*(uint32_t*)&g_PlayerCharacter_LoadGame_data), 4);
-    } else if (GetSaveVersion(a2) >= 0x44) {
-        unsigned char b11;
-        a2->LoadDataEndian(&b11, 1);
-        (*(uint32_t*)&g_PlayerCharacter_LoadGame_data) = (b11 != 0);
+    if (GetSaveVersion(loadBuffer) >= 0x48) {
+        loadBuffer->LoadDataEndian(&(*(uint32_t*)&g_PlayerCharacter_LoadGame_data), 4);
+    } else if (GetSaveVersion(loadBuffer) >= 0x44) {
+        unsigned char legacyLoadFlag;
+        loadBuffer->LoadDataEndian(&legacyLoadFlag, 1);
+        (*(uint32_t*)&g_PlayerCharacter_LoadGame_data) = (legacyLoadFlag != 0);
     }
 
-    if (GetSaveVersion(a2) >= 0x46) {
-        unsigned char b12;
-        a2->LoadDataEndian(&b12, 1);
-        g_PlayerCharacter_LoadGame_flag_2 = b12;
+    if (GetSaveVersion(loadBuffer) >= 0x46) {
+        unsigned char loadFlagSecond;
+        loadBuffer->LoadDataEndian(&loadFlagSecond, 1);
+        g_PlayerCharacter_LoadGame_flag_2 = loadFlagSecond;
     }
 
-    if (GetSaveVersion(a2) >= 0x47) {
-        unsigned char b13, b14;
-        a2->LoadDataEndian(&b13, 1);
-        g_PlayerCharacter_LoadGame_flag = b13;
-        a2->LoadDataEndian(&b14, 1);
+    if (GetSaveVersion(loadBuffer) >= 0x47) {
+        unsigned char loadFlagFirst, b14;
+        loadBuffer->LoadDataEndian(&loadFlagFirst, 1);
+        g_PlayerCharacter_LoadGame_flag = loadFlagFirst;
+        loadBuffer->LoadDataEndian(&b14, 1);
         g_PlayerCharacter_LoadGame_flag_3 = b14;
-        a2->LoadDataEndian(&(*(uint32_t*)&g_PlayerCharacter_ActivatePickRef_float), 4);
+        loadBuffer->LoadDataEndian(&(*(uint32_t*)&g_PlayerCharacter_ActivatePickRef_float), 4);
     }
 
-    if (GetSaveVersion(a2) >= 0x4D) {
+    if (GetSaveVersion(loadBuffer) >= 0x4D) {
         unsigned char b15;
-        a2->LoadDataEndian(&b15, 1);
+        loadBuffer->LoadDataEndian(&b15, 1);
         *(uint8_t*)&this->playerFlags.dragonRideTargetLocked ^= (*(uint8_t*)&this->playerFlags.dragonRideTargetLocked ^ (b15 << 3)) & 8;
     }
 

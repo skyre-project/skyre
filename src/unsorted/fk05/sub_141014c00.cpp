@@ -44,6 +44,7 @@ __forceinline void CopyEntry(Entry* dst, const Entry* src) {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_141014c00(ScatterTable* self) {
     unsigned int oldSize = self->size;
     Entry* oldTable = self->table;
@@ -73,12 +74,12 @@ extern "C" void sub_141014c00(ScatterTable* self) {
         for (Entry* cur = oldTable; oldSize; ++cur) {
             --oldSize;
             if (cur->next) {
-                unsigned int h1;
-                BSCRC32_CRC_8Bytes(&h1, cur->key);
+                unsigned int keyHash;
+                BSCRC32_CRC_8Bytes(&keyHash, cur->key);
                 Entry* tbl = self->table;
                 if (tbl) {
                     unsigned int mask = self->size - 1;
-                    Entry* slot = &tbl[h1 & mask];
+                    Entry* slot = &tbl[keyHash & mask];
                     if (slot->next) {
                         unsigned int freeRem = self->freeCount;
                         Entry* freeSlot = nullptr;
@@ -94,9 +95,9 @@ extern "C" void sub_141014c00(ScatterTable* self) {
                             } while (!freeSlot);
                             self->freeCount = freeRem - 1;
                         }
-                        unsigned int h2;
-                        BSCRC32_CRC_8Bytes(&h2, slot->key);
-                        Entry* head = &tbl[h2 & (self->size - 1)];
+                        unsigned int occupantHash;
+                        BSCRC32_CRC_8Bytes(&occupantHash, slot->key);
+                        Entry* head = &tbl[occupantHash & (self->size - 1)];
                         if (slot == head) {
                             CopyEntry(freeSlot, cur);
                             freeSlot->next = slot->next;

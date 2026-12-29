@@ -28,11 +28,12 @@ __forceinline bool IsEqual(Key x, Key y) {
 }
 }  // namespace
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" int64_t sub_140b71120(Table* self, const Key* key) {
     int32_t mask = self->mask;
     if (mask > 0) {
-        Key k0 = *key;
-        uint32_t idx = (uint32_t)(((k0.a << 28) + k0.b) >> 4) * 0x9E3779B1u;
+        Key keyCopy = *key;
+        uint32_t idx = (uint32_t)(((keyCopy.a << 28) + keyCopy.b) >> 4) * 0x9E3779B1u;
         Entry* entries = self->entries;
         for (;;) {
             idx &= (uint32_t)mask;

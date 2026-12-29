@@ -32,6 +32,7 @@ struct Struct_140de9b70_out {
 };
 static_assert(sizeof(Struct_140de9b70_out) == 0x10, "Struct_140de9b70_out layout");
 }
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" long long* sub_140de9b70(s64* table /* src: GUESS (medium) */, Struct_140de9b70_out* out /* src: GUESS (medium) */, unsigned char* key /* src: GUESS (medium) */) {
     Struct_140de9b70_entries* entries;  // src: GUESS (medium) table base loaded from *table
     s64* ret_table;  // src: GUESS (medium) table to report, cleared on miss
@@ -41,28 +42,28 @@ extern "C" long long* sub_140de9b70(s64* table /* src: GUESS (medium) */, Struct
     s64 ret_index;  // src: GUESS (medium) index to report
     bool is_missing;  // src: GUESS (high) index is negative
     long long* result;  // src: GUESS (high) return value, same as out
-    unsigned long long kb0;  // src: GUESS (low) key byte 0
-    unsigned long long kb1;  // src: GUESS (low) key byte 1
-    unsigned long long kb2;  // src: GUESS (low) key byte 2
-    unsigned long long kb3;  // src: GUESS (low) key byte 3
-    unsigned long long kb4;  // src: GUESS (low) key byte 4
-    unsigned long long kb5;  // src: GUESS (low) key byte 5
-    unsigned long long kb6;  // src: GUESS (low) key byte 6
-    unsigned long long kb7;  // src: GUESS (low) key byte 7
+    unsigned long long keyFirst;  // src: GUESS (low) key byte 0
+    unsigned long long keySecond;  // src: GUESS (low) key byte 1
+    unsigned long long keyThird;  // src: GUESS (low) key byte 2
+    unsigned long long keyFourth;  // src: GUESS (low) key byte 3
+    unsigned long long keyFifth;  // src: GUESS (low) key byte 4
+    unsigned long long keySixth;  // src: GUESS (low) key byte 5
+    unsigned long long keySeventh;  // src: GUESS (low) key byte 6
+    unsigned long long keyEighth;  // src: GUESS (low) key byte 7
 
     entries = (Struct_140de9b70_entries*)(*table);
     ret_table = table;
     if (entries) {
-        kb0 = key[0];
-        kb1 = key[1];
-        kb2 = key[2];
-        kb3 = key[3];
-        kb4 = key[4];
-        kb5 = key[5];
-        kb6 = key[6];
-        kb7 = key[7];
+        keyFirst = key[0];
+        keySecond = key[1];
+        keyThird = key[2];
+        keyFourth = key[3];
+        keyFifth = key[4];
+        keySixth = key[5];
+        keySeventh = key[6];
+        keyEighth = key[7];
         // mix the 8 key bytes, then mask with the table's bucket mask
-        bucket_hash = (kb0 + 0x5D02F409D62AEE81ULL * kb6 + 0xD7C3E496A311B1BFULL * kb7 + 0x9B302C28162C613FULL * kb5 + 0xFC5D1543EC5F01ULL * kb4 + 0x1003FULL * (kb1 + 0x1003FULL * (kb2 + 0x1003FULL * kb3)) - 0x514D9AFBC3E934FBULL) & entries->unk08;
+        bucket_hash = (keyFirst + 0x5D02F409D62AEE81ULL * keySeventh + 0xD7C3E496A311B1BFULL * keyEighth + 0x9B302C28162C613FULL * keySixth + 0xFC5D1543EC5F01ULL * keyFifth + 0x1003FULL * (keySecond + 0x1003FULL * (keyThird + 0x1003FULL * keyFourth)) - 0x514D9AFBC3E934FBULL) & entries->unk08;
         index = bucket_hash;
         entry = (Struct_140de9b70_entry*)((char*)&entries->unk10 + 0x20 * bucket_hash);
         if (entry->unk00 != 0xFFFFFFFFFFFFFFFEULL && entry->unk08 == bucket_hash) {

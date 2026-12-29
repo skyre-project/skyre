@@ -3,6 +3,6 @@
 #include "types/BGSImpactData.h"
 #include "skd_derived.h"
 
-extern "C" BGSImpactData* sub_14031df34(TESModel* a1, char a2) {
-    return (BGSImpactData*)SKD_DERIVED(BGSImpactData, a1)->DeletingDtor(a2);
+extern "C" BGSImpactData* sub_14031df34(TESModel* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (BGSImpactData*)SKD_DERIVED(BGSImpactData, subobject)->DeletingDtor(deleteFlags);
 }

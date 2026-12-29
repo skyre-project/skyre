@@ -3,6 +3,6 @@
 #include "types/Journal_SystemTab.h"
 #include "skd_derived.h"
 
-extern "C" Journal_SystemTab* sub_1409a7f2c(BSTEventSinkT<BSSaveDataEvent>* a1, char a2) {
-    return (Journal_SystemTab*)(SKD_DERIVED(Journal_SystemTab, a1)->DeletingDtor(a2));
+extern "C" Journal_SystemTab* sub_1409a7f2c(BSTEventSinkT<BSSaveDataEvent>* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (Journal_SystemTab*)(SKD_DERIVED(Journal_SystemTab, subobject)->DeletingDtor(deleteFlags));
 }

@@ -3,6 +3,6 @@
 #include "types/BGSTextureSet.h"
 #include "skd_derived.h"
 
-extern "C" BGSTextureSet* sub_14032dde4(BSTextureSet* a1, unsigned int a2) {
-    return (BGSTextureSet*)SKD_DERIVED(BGSTextureSet, a1)->DeletingDtor(a2);
+extern "C" BGSTextureSet* sub_14032dde4(BSTextureSet* subobject /* src: GUESS (high) */, unsigned int deleteFlags /* src: GUESS (high) */) {
+    return (BGSTextureSet*)SKD_DERIVED(BGSTextureSet, subobject)->DeletingDtor(deleteFlags);
 }

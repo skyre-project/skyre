@@ -11,8 +11,8 @@ struct RefObject {
 };
 }
 
-extern "C" void sub_140fcb740(Struct_140152b50* object /* src: GUESS (low) */, RefObject** a2) {
-    RefObject* next = *a2;
+extern "C" void sub_140fcb740(Struct_140152b50* object /* src: GUESS (low) */, RefObject** newRef /* src: GUESS (high) */) {
+    RefObject* next = *newRef;
     RefObject* prev = (RefObject*)object->unk28;
     if (prev != next) {
         if (next)

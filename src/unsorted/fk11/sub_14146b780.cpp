@@ -120,18 +120,18 @@ struct Val128 {
 
 }  // namespace
 
-extern "C" void** sub_14146b780(long long* a1, void** a2, const __m128* a3, Opaque_14146b780_a4* a4, void* a5) {
-    LockedSocket sock(a1);
+extern "C" void** sub_14146b780(long long* socket /* src: GUESS (low) */, void** result /* src: GUESS (low) */, const __m128* payload /* src: GUESS (low) */, Opaque_14146b780_a4* queue /* src: GUESS (low) */, void* owner /* src: GUESS (low) */) {
+    LockedSocket sock(socket);
     if (sock.ptr) {
         Val128 tmp;
-        tmp.v = _mm_loadu_ps((const float*)a3);
+        tmp.v = _mm_loadu_ps((const float*)payload);
         (*(void (**)(long long, void**, Val128*, char**, void*))(*(long long*)sock.ptr + 8))(
-            sock.ptr, a2, &tmp, (char**)a4, a5);
+            sock.ptr, result, &tmp, (char**)queue, owner);
     } else {
         void* code = (void*)0x2000000000013ULL;
         ErrBuf err(code);
         UniquePtr up;
-        (*(void (**)(void*, UniquePtr*))(*(long long*)a5 + 0x18))(a5, &up);
+        (*(void (**)(void*, UniquePtr*))(*(long long*)owner + 0x18))(owner, &up);
         ((Struct_14146b780_ptr*)up.ptr)->unk78 = err.proxy.p1;
         ((Struct_14146b780_ptr*)up.ptr)->unk108 = code;
         {
@@ -140,9 +140,9 @@ extern "C" void** sub_14146b780(long long* a1, void** a2, const __m128* a3, Opaq
         }
         {
             MovePtr mp(up);
-            bnet_JobQueueSet_Push_dd9e0(a4, &mp.ptr);
+            bnet_JobQueueSet_Push_dd9e0(queue, &mp.ptr);
         }
-        bnet_AsyncOperationProxy_ctor_b3440(a2, &err.proxy.p0);
+        bnet_AsyncOperationProxy_ctor_b3440(result, &err.proxy.p0);
     }
-    return a2;
+    return result;
 }

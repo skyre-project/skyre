@@ -31,15 +31,15 @@ struct Elem1938 {
 };
 }  // namespace
 
-extern "C" Elem1938* sub_141450530(Elem1938** a1, Elem1938* a2) {
-    Elem1938* first = a1[0];
-    intptr_t off = a2 - first;
-    intptr_t old_size = a1[1] - first;
+extern "C" Elem1938* sub_141450530(Elem1938** list /* src: GUESS (medium) */, Elem1938* position /* src: GUESS (medium) */) {
+    Elem1938* first = list[0];
+    intptr_t off = position - first;
+    intptr_t old_size = list[1] - first;
     if (old_size == 0xA26B38C87C5A1LL)
         std_vector_Xlen_56440();
 
     size_t new_size = (size_t)old_size + 1;
-    size_t old_cap = a1[2] - first;
+    size_t old_cap = list[2] - first;
     size_t half = old_cap >> 1;
     size_t new_cap;
     if (old_cap <= 0xA26B38C87C5A1ULL - half) {
@@ -63,21 +63,21 @@ extern "C" Elem1938* sub_141450530(Elem1938** a1, Elem1938* a2) {
         ((Struct_141450530_constructed_first*)constructed_first)->unk15B0 = 0;
 
         char uninit_byte;
-        Elem1938* last = a1[1];
-        Elem1938* beg = a1[0];
-        if (a2 == last) {
-            std_Uninitialized_move_52180((char*)beg, (char*)last, (char*)new_vec, a1, 0, uninit_byte);
+        Elem1938* last = list[1];
+        Elem1938* beg = list[0];
+        if (position == last) {
+            std_Uninitialized_move_52180((char*)beg, (char*)last, (char*)new_vec, list, 0, uninit_byte);
         } else {
-            std_Uninitialized_move_52180((char*)beg, (char*)a2, (char*)new_vec, a1, 0, uninit_byte);
+            std_Uninitialized_move_52180((char*)beg, (char*)position, (char*)new_vec, list, 0, uninit_byte);
             constructed_first = new_vec;
-            std_Uninitialized_move_52180((char*)a2, (char*)a1[1], (char*)constructed_last, a1, 0, uninit_byte);
+            std_Uninitialized_move_52180((char*)position, (char*)list[1], (char*)constructed_last, list, 0, uninit_byte);
         }
     } catch (...) {
-        std_Destroy_range_0x1938(a1, constructed_first, constructed_last);
-        sub_141456740(a1, new_vec);
+        std_Destroy_range_0x1938(list, constructed_first, constructed_last);
+        sub_141456740(list, new_vec);
         throw;
     }
 
-    std_vector_Change_array_55540(a1, new_vec, new_size, new_cap);
-    return a1[0] + off;
+    std_vector_Change_array_55540(list, new_vec, new_size, new_cap);
+    return list[0] + off;
 }

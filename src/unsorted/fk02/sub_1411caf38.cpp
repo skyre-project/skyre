@@ -4,6 +4,6 @@
 #include <stdint.h>
 #include "skd_derived.h"
 
-extern "C" MovementAgentActorState* sub_1411caf38(IMovementQueryState* a1, char a2) {
-    return (MovementAgentActorState*)SKD_DERIVED(MovementAgentActorState, a1)->DeletingDtor(a2);
+extern "C" MovementAgentActorState* sub_1411caf38(IMovementQueryState* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (MovementAgentActorState*)SKD_DERIVED(MovementAgentActorState, subobject)->DeletingDtor(deleteFlags);
 }

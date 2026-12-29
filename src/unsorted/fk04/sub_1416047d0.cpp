@@ -46,19 +46,20 @@ struct Flag8 {
 };
 }  // namespace
 
-extern "C" unsigned long long sub_1416047d0(Struct_1416047d0_a1_2* a1) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" unsigned long long sub_1416047d0(Struct_1416047d0_a1_2* menu /* src: GUESS (low) */) {
     unsigned long long buf[3];
     Flag8 f;
     f.b = 1;
     sub_1415c1cc0(0x1Bu, *(void**)&f, 0, 0);
-    Opaque_1416047d0_p* p = (Opaque_1416047d0_p*)std_vector_ctor_1cc90(buf, &a1->unk68);
+    Opaque_1416047d0_p* p = (Opaque_1416047d0_p*)std_vector_ctor_1cc90(buf, &menu->unk68);
     DispatchUIEventForItems(0, p, *(void**)&f);
 
-    const void** v4 = (const void**)(((Struct_1416047d0_a1_3*)a1)->unk60);
-    const char* begin = (const char*)v4[0];
-    const char* end = (const char*)v4[1];
+    const void** items = (const void**)(((Struct_1416047d0_a1_3*)menu)->unk60);
+    const char* begin = (const char*)items[0];
+    const char* end = (const char*)items[1];
     unsigned long long count = (end - begin) >> 2;
     if (count > 1)
-        return sub_1415ee420(v4, *(const int*)(begin + count * 4 - 8), 0, 1);
-    return sub_1415ee420(v4, 0, 0, 1);
+        return sub_1415ee420(items, *(const int*)(begin + count * 4 - 8), 0, 1);
+    return sub_1415ee420(items, 0, 0, 1);
 }

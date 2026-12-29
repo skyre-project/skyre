@@ -82,6 +82,7 @@ __forceinline void GASValue::SetInt(int v) {
 }
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140db1c30(GASFnCall* fn) {
     if (!GASFnCall_CheckThisPtr(fn, 8)) {
         GASFnCall_ThisPtrError(fn, "String", 0, 0);
@@ -95,8 +96,8 @@ extern "C" void sub_140db1c30(GASFnCall* fn) {
     }
 
     Struct_140db1c30_searchNode* searchNode;
-    char* arg0 = GASFnCall_Arg(fn, 0);
-    GASValue_ToStringImpl(arg0, &searchNode, (GASEnvironment*)fn->env, -1, 0);
+    char* needleArg = GASFnCall_Arg(fn, 0);
+    GASValue_ToStringImpl(needleArg, &searchNode, (GASEnvironment*)fn->env, -1, 0);
     if ((int)GASString_GetLength((GASString*)&searchNode) == 0) {
         fn->result->SetNumber(0.0);
         Obj* node = (Obj*)searchNode;
@@ -111,30 +112,30 @@ extern "C" void sub_140db1c30(GASFnCall* fn) {
     int start = 0;
     char* str = **(char***)thisStrObj;
     if (fn->nargs > 1) {
-        Val* arg1 = (Val*)GASFnCall_Arg(fn, 1);
-        start = GASValue_ToNumber(arg1, (GASEnvironment*)fn->env);
+        Val* startArg = (Val*)GASFnCall_Arg(fn, 1);
+        start = GASValue_ToNumber(startArg, (GASEnvironment*)fn->env);
     }
 
     uint32_t first = Scaleform_UTF8Util_DecodeNextChar_Advance0(&searchStr);
     for (uint32_t c = Scaleform_UTF8Util_DecodeNextChar_Advance0(&str); c != 0;
          c = Scaleform_UTF8Util_DecodeNextChar_Advance0(&str), ++i) {
         if (i >= start && c == first) {
-            char* s1 = str;
-            char* s2 = searchStr;
-            uint32_t c1 = Scaleform_UTF8Util_DecodeNextChar_Advance0(&s1);
-            uint32_t c2 = Scaleform_UTF8Util_DecodeNextChar_Advance0(&s2);
-            while (c1 != 0 && c2 != 0 && c1 == c2) {
-                c1 = Scaleform_UTF8Util_DecodeNextChar_Advance0(&s1);
-                c2 = Scaleform_UTF8Util_DecodeNextChar_Advance0(&s2);
+            char* haystackCursor = str;
+            char* needleCursor = searchStr;
+            uint32_t haystackChar = Scaleform_UTF8Util_DecodeNextChar_Advance0(&haystackCursor);
+            uint32_t needleChar = Scaleform_UTF8Util_DecodeNextChar_Advance0(&needleCursor);
+            while (haystackChar != 0 && needleChar != 0 && haystackChar == needleChar) {
+                haystackChar = Scaleform_UTF8Util_DecodeNextChar_Advance0(&haystackCursor);
+                needleChar = Scaleform_UTF8Util_DecodeNextChar_Advance0(&needleCursor);
             }
-            if (c2 == 0) {
+            if (needleChar == 0) {
                 fn->result->SetInt(i);
                 Obj* node = (Obj*)searchNode;
                 if (--node->refCount == 0)
                     GASStringNode_ReleaseNode(node);
                 return;
             }
-            if (c1 == 0) {
+            if (haystackChar == 0) {
                 fn->result->SetInt(-1);
                 Obj* node = (Obj*)searchNode;
                 if (--node->refCount == 0)

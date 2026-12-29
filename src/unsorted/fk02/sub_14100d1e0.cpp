@@ -17,6 +17,6 @@ struct Opaque_14100d1e0_a1;
 // Opaque_14100d1e0_a2: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14100d1e0_a2;
 
-extern "C" void sub_14100d1e0(Opaque_14100d1e0_a1* a1, Opaque_14100d1e0_a2* a2) {
-    _InterlockedIncrement((volatile long*)((Struct_14100d1e0_a2*)a2)->unk18);
+extern "C" void sub_14100d1e0(Opaque_14100d1e0_a1* a1, Opaque_14100d1e0_a2* object /* src: GUESS (low) */) {
+    _InterlockedIncrement((volatile long*)((Struct_14100d1e0_a2*)object)->unk18);
 }

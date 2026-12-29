@@ -3,6 +3,6 @@
 #include "types/BGSTalkingActivator.h"
 #include "skd_derived.h"
 
-extern "C" BGSTalkingActivator* sub_1402675a4(TESFullName* a1, char a2) {
-    return (BGSTalkingActivator*)SKD_DERIVED(BGSTalkingActivator, a1)->DeletingDtor(a2);
+extern "C" BGSTalkingActivator* sub_1402675a4(TESFullName* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (BGSTalkingActivator*)SKD_DERIVED(BGSTalkingActivator, subobject)->DeletingDtor(deleteFlags);
 }

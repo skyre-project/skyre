@@ -3,6 +3,6 @@
 #include "types/BSImagespaceShaderRefraction.h"
 #include "skd_derived.h"
 
-extern "C" BSImagespaceShaderRefraction* sub_141507abc(ImageSpaceEffect* a1, char a2) {
-    return (BSImagespaceShaderRefraction*)SKD_DERIVED(BSImagespaceShaderRefraction, a1)->DeletingDtor(a2);
+extern "C" BSImagespaceShaderRefraction* sub_141507abc(ImageSpaceEffect* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (BSImagespaceShaderRefraction*)SKD_DERIVED(BSImagespaceShaderRefraction, subobject)->DeletingDtor(deleteFlags);
 }

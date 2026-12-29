@@ -41,12 +41,12 @@ __forceinline bool MatchEntry(Ctx* ctx, u64** pStr, size_t off) {
 }
 }
 
-extern "C" unsigned char sub_140dd0230(long long a1, GASStringContext* stringContext, Opaque_140dd0230_a3* name, Opaque_140dd0230_a4* value) {  // src: GUESS (confidence: low) (read off the code: a2 -> GASStringContext)
+extern "C" unsigned char sub_140dd0230(long long subobject /* src: GUESS (medium) */, GASStringContext* stringContext, Opaque_140dd0230_a3* name, Opaque_140dd0230_a4* value) {  // src: GUESS (confidence: low) (read off the code: a2 -> GASStringContext)
     Ctx* ctx = (Ctx*)stringContext;
     u64** pStr = (u64**)name;
     bool isFirst = MatchEntry(ctx, pStr, 0x290);
     if (isFirst || MatchEntry(ctx, pStr, 0x288)) {
-        return GASPrototypeBase_GetMemberRawConstructor((void*)(a1 + 0x70), (void*)(a1 - 0x20), stringContext, name, value, isFirst);
+        return GASPrototypeBase_GetMemberRawConstructor((void*)(subobject + 0x70), (void*)(subobject - 0x20), stringContext, name, value, isFirst);
     }
-    return GASObject_GetMemberRaw((void*)a1, stringContext, name, value);
+    return GASObject_GetMemberRaw((void*)subobject, stringContext, name, value);
 }

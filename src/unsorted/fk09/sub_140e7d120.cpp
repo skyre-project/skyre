@@ -44,14 +44,14 @@ struct Opaque_140e7d120_a2;
 extern "C" char vtbl_1418ef390[];
 extern "C" char vtbl_141a405e8[];
 
-extern "C" void* sub_140e7d120(void* self, Opaque_140e7d120_a2* a2) {
+extern "C" void* sub_140e7d120(void* self, Opaque_140e7d120_a2* owner /* src: GUESS (low) */) {
     Struct_140e7d120_p* p = (Struct_140e7d120_p*)self;
     p->unk00 = vtbl_1418ef390;
     p->unk08 = 1;
     _ReadWriteBarrier();
     p->unk00 = vtbl_141a405e8;
-    p->unk10 = a2;
-    p->unk18 = a2;
+    p->unk10 = owner;
+    p->unk18 = owner;
     p->unk20 = 0;
     p->unk28 = 0;
     p->unk30 = 0;

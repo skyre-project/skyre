@@ -342,6 +342,7 @@ __forceinline void assign_ref(char** slot, char* nv) {
 }
 
 // sub_14157f080  name: BSShadowDirectionalLight::UpdateCamerasI  // src: LE_MAP (?UpdateCamerasI@BSShadowDirectionalLight@@MAE_NPBVNiCamera@@@Z, matched within its source file (tools: small pool), confidence: high: second source: both programs; CommonLib: BSShadowDirectionalLight::UpdateCamera)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14157f080 -- BSShadowDirectionalLight: per-frame cascade (split) camera setup.
 // Orients the light camera (self+0x578) from the (optionally smoothed) light direction, projects the main
 // camera's frustum corners into it to build the light's culling plane set, then for each of the
@@ -362,17 +363,17 @@ bool BSShadowDirectionalLight::UpdateCamera(NiCamera* viewCamera) {
     unsigned& cnt2 = FR(unsigned, RB(-0x78));
     float* vp = &FR(float, RB(-0x70));  // cascade viewport {l, r, t, b}
     unsigned& cnt1 = FR(unsigned, RB(-0x54));
-    float* o3 = &FR(float, RB(-0x50));  // projection outputs (light camera pass)
+    float* projOut = &FR(float, RB(-0x50));  // projection outputs (light camera pass)
     Vec3* corners = &FR(Vec3, RB(-0x40));  // 8 frustum corners (relative to the eye)
     u64* upd2 = &FR(unsigned long long, RB(0x20));
     Vec3& center = FR(Vec3, RB(0x28));
     float* vpFull = &FR(float, RB(0x50));
     float* rot = &FR(float, RB(0x60));  // light rotation rows (9 floats, rbp+0x60..0x83)
-    Vec3& pt2 = FR(Vec3, RB(0x90));
+    Vec3& cascadePoint = FR(Vec3, RB(0x90));
     Vec3& negA = FR(Vec3, RB(0xa0));
     u64* upd1 = &FR(unsigned long long, RB(0x100));
     Vec3& farPt = FR(Vec3, RB(0x128));
-    Vec3& pt1 = FR(Vec3, RB(0x138));
+    Vec3& cornerPoint = FR(Vec3, RB(0x138));
     Vec3& pos = FR(Vec3, RB(0x148));
     float* split = &FR(float, RB(0x158));
     Vec3& nearPt = FR(Vec3, RB(0x168));
@@ -466,39 +467,39 @@ bool BSShadowDirectionalLight::UpdateCamera(NiCamera* viewCamera) {
     float cz = Dy * G[0] - Dx * G[1];
     float cy = Dx * G[2] - Dz * G[0];
     float cx = Dz * G[1] - Dy * G[2];
-    float r1, r2, r3;
+    float rightX, r2, r3;
     {
         float l = r_sqrt((cx * cx + cy * cy) + cz * cz);
         if (l > 1e-6f) {
             float inv = 1.0f / l;
             r3 = inv * cz;
             r2 = inv * cy;
-            r1 = inv * cx;
+            rightX = inv * cx;
         } else {
-            r1 = 0.0f;
+            rightX = 0.0f;
             r2 = 0.0f;
             r3 = 0.0f;
         }
     }
-    float Rz = -r3, Ry = -r2, Rx = -r1;
-    float e4 = Dx * Ry - Dy * Rx;
-    float e9 = Dz * Rx - Dx * Rz;
-    float e6 = Dy * Rz - Dz * Ry;
-    float q0, q1, q2;
+    float Rz = -r3, Ry = -r2, Rx = -rightX;
+    float crossZ = Dx * Ry - Dy * Rx;
+    float crossY = Dz * Rx - Dx * Rz;
+    float crossX = Dy * Rz - Dz * Ry;
+    float upX, q1, q2;
     {
-        float l = r_sqrt((e6 * e6 + e9 * e9) + e4 * e4);
+        float l = r_sqrt((crossX * crossX + crossY * crossY) + crossZ * crossZ);
         if (l > 1e-6f) {
             float inv = 1.0f / l;
-            q1 = inv * e4;
-            q2 = inv * e9;
-            q0 = inv * e6;
+            q1 = inv * crossZ;
+            q2 = inv * crossY;
+            upX = inv * crossX;
         } else {
-            q0 = 0.0f;
+            upX = 0.0f;
             q1 = 0.0f;
             q2 = 0.0f;
         }
     }
-    float Uz = -q1, Uy = -q2, Ux = -q0;
+    float Uz = -q1, Uy = -q2, Ux = -upX;
 
     memset(proj, 0, 0x60);
 
@@ -582,18 +583,18 @@ bool BSShadowDirectionalLight::UpdateCamera(NiCamera* viewCamera) {
         float maxZ = -3.402823466e+38f;
         int* p = (int*)pts1;
         for (unsigned i = 0; i < 8; ++i) {
-            pt1.x = pos.x + corners[i].x;
-            pt1.y = pos.y + corners[i].y;
-            pt1.z = pos.z + corners[i].z;
-            o3[0] = ((const float*)NiPoint3_ZERO)[0];
-            o3[1] = ((const float*)NiPoint3_ZERO)[1];
-            o3[2] = ((const float*)NiPoint3_ZERO)[2];
-            this->fullFrustumCamera->WorldPtToScreenPtNoClip(&pt1.x, &o3[0], &o3[1], &o3[2], 1e-5f);
-            p[0] = r_ceil(o3[0]);
-            p[1] = r_ceil(o3[1]);
-            if (o3[2] > maxZ) {
+            cornerPoint.x = pos.x + corners[i].x;
+            cornerPoint.y = pos.y + corners[i].y;
+            cornerPoint.z = pos.z + corners[i].z;
+            projOut[0] = ((const float*)NiPoint3_ZERO)[0];
+            projOut[1] = ((const float*)NiPoint3_ZERO)[1];
+            projOut[2] = ((const float*)NiPoint3_ZERO)[2];
+            this->fullFrustumCamera->WorldPtToScreenPtNoClip(&cornerPoint.x, &projOut[0], &projOut[1], &projOut[2], 1e-5f);
+            p[0] = r_ceil(projOut[0]);
+            p[1] = r_ceil(projOut[1]);
+            if (projOut[2] > maxZ) {
                 idx = i;
-                maxZ = o3[2];
+                maxZ = projOut[2];
             }
             p += 2;
         }
@@ -629,12 +630,12 @@ bool BSShadowDirectionalLight::UpdateCamera(NiCamera* viewCamera) {
         split[0] = a / g;
         if (n > 1) {
             float inv = 1.0f / (float)(n - 1);
-            float s0 = split[0];
+            float baseSplit = split[0];
             for (unsigned k = 1;;) {
-                split[k] = ((1.0f - s0) * (float)k) * inv + s0;
+                split[k] = ((1.0f - baseSplit) * (float)k) * inv + baseSplit;
                 ++k;
                 if (k >= n) break;
-                s0 = split[0];
+                baseSplit = split[0];
             }
         }
     }
@@ -678,9 +679,9 @@ bool BSShadowDirectionalLight::UpdateCamera(NiCamera* viewCamera) {
             }
             char* ents = (char*)this->shadowMapDataList.data;
             const float* W = (const float*)(((Struct_14157f080_ents*)((char*)ents + eo))->unk40 + 0x7c);
-            float w02 = W[2], w12 = W[5], w22 = W[8], w01 = W[1], w11 = W[4], w21 = W[7];
-            float w00 = W[0], w10 = W[3], w20 = W[6];
-            dir.x = w00;
+            float axisZx = W[2], w12 = W[5], w22 = W[8], w01 = W[1], w11 = W[4], w21 = W[7];
+            float axisXx = W[0], w10 = W[3], w20 = W[6];
+            dir.x = axisXx;
             dir.y = w10;
             dir.z = w20;
 
@@ -726,32 +727,32 @@ bool BSShadowDirectionalLight::UpdateCamera(NiCamera* viewCamera) {
             }
 
             // snap the cascade centre to its texel grid
-            float sc0 = ((Struct_14157f080_data*)((char*)this->shadowMapDataList.data + eo))->unkCC;
+            float texelScale = ((Struct_14157f080_data*)((char*)this->shadowMapDataList.data + eo))->unkCC;
             float px = ((Struct_14157f080_viewCamera*)viewCamera)->unkA0, py = ((Struct_14157f080_viewCamera*)viewCamera)->unkA4;
-            float a, b, c3;
-            if (sc0 >= 1.0f) {
-                float k = (float)(unsigned)sc0;
+            float a, b, snapZ;
+            if (texelScale >= 1.0f) {
+                float k = (float)(unsigned)texelScale;
                 float ik = 1.0f / k;
-                c3 = r_floor(((w12 * py + w02 * px) + w22 * *(float*)((char*)viewCamera + offsetof(NiCamera, world.translate.z))) * ik) * k;
+                snapZ = r_floor(((w12 * py + axisZx * px) + w22 * *(float*)((char*)viewCamera + offsetof(NiCamera, world.translate.z))) * ik) * k;
                 b = r_floor(((w11 * ((Struct_14157f080_viewCamera*)viewCamera)->unkA4 + w01 * px) + w21 * ((Struct_14157f080_viewCamera*)viewCamera)->unkA8) * ik) * k;
-                a = r_floor(((w10 * ((Struct_14157f080_viewCamera*)viewCamera)->unkA4 + w00 * px) + w20 * ((Struct_14157f080_viewCamera*)viewCamera)->unkA8) * ik) * k;
+                a = r_floor(((w10 * ((Struct_14157f080_viewCamera*)viewCamera)->unkA4 + axisXx * px) + w20 * ((Struct_14157f080_viewCamera*)viewCamera)->unkA8) * ik) * k;
             } else {
-                float k = (float)(unsigned)(1.0f / sc0);
-                float f3 = r_floor(((w12 * py + w02 * px) + w22 * *(float*)((char*)viewCamera + offsetof(NiCamera, world.translate.z))) * k);
+                float k = (float)(unsigned)(1.0f / texelScale);
+                float floorZ = r_floor(((w12 * py + axisZx * px) + w22 * *(float*)((char*)viewCamera + offsetof(NiCamera, world.translate.z))) * k);
                 float ik = 1.0f / k;
-                c3 = ik * f3;
+                snapZ = ik * floorZ;
                 b = ik * r_floor(((w11 * ((Struct_14157f080_viewCamera*)viewCamera)->unkA4 + w01 * px) + w21 * ((Struct_14157f080_viewCamera*)viewCamera)->unkA8) * k);
-                a = ik * r_floor(((w10 * ((Struct_14157f080_viewCamera*)viewCamera)->unkA4 + w00 * px) + w20 * ((Struct_14157f080_viewCamera*)viewCamera)->unkA8) * k);
+                a = ik * r_floor(((w10 * ((Struct_14157f080_viewCamera*)viewCamera)->unkA4 + axisXx * px) + w20 * ((Struct_14157f080_viewCamera*)viewCamera)->unkA8) * k);
             }
-            float cZ = (w22 * c3 + w21 * b) + w20 * a;
-            float cY = (w12 * c3 + w11 * b) + w10 * a;
-            float cX = (w01 * b + w02 * c3) + w00 * a;
+            float cZ = (w22 * snapZ + w21 * b) + w20 * a;
+            float cY = (w12 * snapZ + w11 * b) + w10 * a;
+            float cX = (w01 * b + axisZx * snapZ) + axisXx * a;
             center.x = cX;
             center.y = cY;
             center.z = cZ;
             {
                 Struct_14157f080_c* c = (Struct_14157f080_c*)((Struct_14157f080_data*)((char*)this->shadowMapDataList.data + eo))->unk40;
-                c->unk6C = cX - w00 * 15000.0f;
+                c->unk6C = cX - axisXx * 15000.0f;
                 c->unk70 = cY - w10 * 15000.0f;
                 c->unk74 = cZ - w20 * 15000.0f;
                 c = (Struct_14157f080_c*)((Struct_14157f080_data*)((char*)this->shadowMapDataList.data + eo))->unk40;
@@ -774,10 +775,10 @@ bool BSShadowDirectionalLight::UpdateCamera(NiCamera* viewCamera) {
                 int* p = (int*)pts2;
                 for (unsigned j = 0; j < 8; ++j) {
                     float* o = proj + j * 3;
-                    pt2.x = cX + corners[j].x;
-                    pt2.y = cY + corners[j].y;
-                    pt2.z = cZ + corners[j].z;
-                    ((NiCamera*)((Struct_14157f080_data*)((char*)this->shadowMapDataList.data + eo))->unk40)->WorldPtToScreenPtNoClip(&pt2.x, &o[0], &o[1], &o[2], 1e-5f);
+                    cascadePoint.x = cX + corners[j].x;
+                    cascadePoint.y = cY + corners[j].y;
+                    cascadePoint.z = cZ + corners[j].z;
+                    ((NiCamera*)((Struct_14157f080_data*)((char*)this->shadowMapDataList.data + eo))->unk40)->WorldPtToScreenPtNoClip(&cascadePoint.x, &o[0], &o[1], &o[2], 1e-5f);
                     p[0] = r_ceil(o[0]);
                     p[1] = r_ceil(o[1]);
                     float x = o[0], y = o[1], z = o[2];
@@ -827,9 +828,9 @@ bool BSShadowDirectionalLight::UpdateCamera(NiCamera* viewCamera) {
                 bool snapped = false;
                 int dxi = r_floor(maxX - minX);
                 int dyi = r_floor(maxY - minY);
-                unsigned short w16 = ((unsigned short)dxi > (unsigned short)dyi) ? (unsigned short)dxi
+                unsigned short largestExtent = ((unsigned short)dxi > (unsigned short)dyi) ? (unsigned short)dxi
                                                                                  : (unsigned short)dyi;
-                float w = (float)(int)w16;
+                float w = (float)(int)largestExtent;
                 float* sc = (float*)&((Struct_14157f080_data*)((char*)this->shadowMapDataList.data + eo))->unkCC;
                 if (w > resF * *sc) {
                     float q = w * invRes;
@@ -860,8 +861,8 @@ bool BSShadowDirectionalLight::UpdateCamera(NiCamera* viewCamera) {
                 float mul = snapped ? kk : ik;
                 e->unkD4 = (unsigned short)(int)r_ceil((float)(int)(unsigned short)ex * mul);
                 unsigned short hh = (unsigned short)(int)r_ceil((float)(int)(unsigned short)ey * mul);
-                Struct_14157f080_e2* e2 = (Struct_14157f080_e2*)((char*)this->shadowMapDataList.data + eo);
-                e2->unkD8 = (unsigned)hh + e2->unkDC;
+                Struct_14157f080_e2* entryView = (Struct_14157f080_e2*)((char*)this->shadowMapDataList.data + eo);
+                entryView->unkD8 = (unsigned)hh + entryView->unkDC;
             }
 
             NiFrustum_ctor_f89f0(frust3, minX, maxX, maxY, minY, nearZ, farZ, true);

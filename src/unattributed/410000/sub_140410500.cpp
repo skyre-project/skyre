@@ -28,7 +28,7 @@ namespace {
 __forceinline char* getp() { return (char*)Sky::GetInstance(); }
 }
 
-extern "C" void sub_140410500(NiAVObject* self, float elapsed /* src: GUESS (low) */, float a3 /* src: GUESS (low) */, float a4 /* src: GUESS (low) */) {
+extern "C" void sub_140410500(NiAVObject* self, float elapsed /* src: GUESS (low) */, float particleStepA /* src: GUESS (low) */, float particleStepB /* src: GUESS (low) */) {
     if (self) {
         unsigned oldFlags = self->flags;  // src: GUESS (medium)
         if (elapsed > 0.0f) {
@@ -40,7 +40,7 @@ extern "C" void sub_140410500(NiAVObject* self, float elapsed /* src: GUESS (low
                 thresholdA = fPrecipWindMult * ((Struct_140410500_ret*)(getp()))->unk18C;
                 thresholdB = ((Struct_140410500_ret*)(getp()))->unk190;
             }
-            BGSShaderParticleGeometryData_UpdateShaderGeometry((BSGeometry*)self, Main_spWorldRoot->camera, a3, a4, elapsed, thresholdA, thresholdB);
+            BGSShaderParticleGeometryData_UpdateShaderGeometry((BSGeometry*)self, Main_spWorldRoot->camera, particleStepA, particleStepB, elapsed, thresholdA, thresholdB);
         } else {
             // non-positive step: set bit 0
             self->flags = oldFlags | 1u;

@@ -58,9 +58,9 @@ struct HkObj {
 
 }  // namespace
 
-extern "C" __int64 sub_14108f760(hkLimitedHingeConstraintCinfo* a1) {
+extern "C" __int64 sub_14108f760(hkLimitedHingeConstraintCinfo* hingeInfo /* src: GUESS (medium) */) {
     TagScope scope(0x32);
-    void** slot = &((Struct_14108f760_a1*)a1)->unk08;
+    void** slot = &((Struct_14108f760_a1*)hingeInfo)->unk08;
     if (!*slot) {
         *slot = new HkObj();
     }

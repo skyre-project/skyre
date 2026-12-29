@@ -95,9 +95,9 @@ struct LockGuard {
 
 }  // namespace
 
-extern "C" void sub_141433750(Struct_141433750_a1* a1, Cmd* a2) {
-    Cmd local(*a2);
-    Struct_141433750_target* target = (Struct_141433750_target*)a1->unk08;
+extern "C" void sub_141433750(Struct_141433750_a1* owner /* src: GUESS (medium) */, Cmd* command /* src: GUESS (medium) */) {
+    Cmd local(*command);
+    Struct_141433750_target* target = (Struct_141433750_target*)owner->unk08;
     LockGuard guard((char*)&target->unk150);
     sub_1414250e0(target->unk188, 4, local.f18, local.sub.buf);
     target->unk148 = target->unk14C + target->unk148;

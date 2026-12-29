@@ -129,12 +129,13 @@ struct TempBuf {
 };
 }  // namespace
 
-extern "C" void* sub_14136cc40(Struct_14136cc40_a1_2* self, Struct_14136cc40_a2* object /* src: GUESS (low) */, const char* a3, Opaque_14136cc40_a4* a4, Struct_14136cc40_a2* a5) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_14136cc40(Struct_14136cc40_a1_2* self, Struct_14136cc40_a2* object /* src: GUESS (low) */, const char* pathSuffix /* src: GUESS (medium) */, Opaque_14136cc40_a4* metadata /* src: GUESS (medium) */, Struct_14136cc40_a2* body /* src: GUESS (medium) */) {
     int flag = 0;
     {
         TempBuf url("/ugcmods/v2/collection/", &flag);
         Struct_14136cc40_v8* urlText = (Struct_14136cc40_v8*)&url;
-        bnet_Url_AppendPath((char*)&url, a3);
+        bnet_Url_AppendPath((char*)&url, pathSuffix);
 
         void* unk00 = urlText->unk00;
         if (urlText->unk10 == unk00) {
@@ -145,10 +146,10 @@ extern "C" void* sub_14136cc40(Struct_14136cc40_a1_2* self, Struct_14136cc40_a2*
         *(void**)self = vtbl_141af2bd8;
         JsonWriter_ctor_ffec0((char*)self->unk21FB8);
 
-        (((Struct_14136cc40_a1_3*)self)->unk23028) = a5->unk00;
-        (((Struct_14136cc40_a1_3*)self)->unk23030) = a5->unk08;
-        a5->unk00 = nullptr;
-        a5->unk08 = nullptr;
+        (((Struct_14136cc40_a1_3*)self)->unk23028) = body->unk00;
+        (((Struct_14136cc40_a1_3*)self)->unk23030) = body->unk08;
+        body->unk00 = nullptr;
+        body->unk08 = nullptr;
         (((Struct_14136cc40_a1_3*)self)->unk23038) = nullptr;
 
         bnet_Request_AddAgentHeader_4e500((char*)self);
@@ -171,14 +172,14 @@ extern "C" void* sub_14136cc40(Struct_14136cc40_a1_2* self, Struct_14136cc40_a2*
 
     bnet_Request_AddSessionToken(self, sp, false);
     bnet_Request_AddHeader_d4050(self, "application/json");
-    ContentMetadata_WriteManifest(self, a4);
+    ContentMetadata_WriteManifest(self, metadata);
 
-    Struct_14136cc40_v11* v11 = (Struct_14136cc40_v11*)object->unk08;
-    if (v11) {
-        if (_InterlockedExchangeAdd((volatile long*)&v11->unk08, -1) == 1) {
-            (**(void (***)(void*))v11)(v11);  // FIX vcall0: retail `mov rax,[p]; call [rax]` = vtable slot 0, was calling the vtable pointer
-            if (_InterlockedExchangeAdd((volatile long*)&v11->unk0C, -1) == 1) {
-                (*(void (**)(void*))(*(char**)v11 + 8))(v11);
+    Struct_14136cc40_v11* control = (Struct_14136cc40_v11*)object->unk08;
+    if (control) {
+        if (_InterlockedExchangeAdd((volatile long*)&control->unk08, -1) == 1) {
+            (**(void (***)(void*))control)(control);  // FIX vcall0: retail `mov rax,[p]; call [rax]` = vtable slot 0, was calling the vtable pointer
+            if (_InterlockedExchangeAdd((volatile long*)&control->unk0C, -1) == 1) {
+                (*(void (**)(void*))(*(char**)control + 8))(control);
             }
         }
     }

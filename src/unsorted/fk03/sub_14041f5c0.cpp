@@ -4,6 +4,6 @@
 
 extern "C" float DAT_1420a71f0;
 
-extern "C" float sub_14041f5c0(float a1) {
-    return fCombatDistance * a1;
+extern "C" float sub_14041f5c0(float distance /* src: GUESS (medium) */) {
+    return fCombatDistance * distance;
 }

@@ -524,6 +524,7 @@ __forceinline void release_ref(Struct_14040b1e0_release_ref_obj* obj) {
 }
 
 // sub_140409fd0  name: ViewCaster::UpdatePickRef  // src: FO4_PDB (?UpdatePickRef@ViewCaster@@QEAAXPEAVbhkWorld@@AEBVNiPoint3@@1I@Z, matched within its source file (tools: small pool), confidence: high: second source: the LE pair found the same way)
+// locals: src: GUESS (confidence: medium) (named from their use)
 void ViewCaster::UpdatePickRef(bhkWorld* world, float* origin, float* dir) {
     SKD_FN(140409fd0);
     CrosshairPickData* self = (CrosshairPickData*)this;
@@ -763,11 +764,11 @@ void ViewCaster::UpdatePickRef(bhkWorld* world, float* origin, float* dir) {
                 __m128 toHit = _mm_sub_ps(hitPos, oV);
                 __m128 ray = _mm_sub_ps(endV, oV);
                 {
-                    __m128 l2 = Dot3(ray, ray);
-                    __m128 r = _mm_rsqrt_ss(l2);
+                    __m128 lengthSquared = Dot3(ray, ray);
+                    __m128 r = _mm_rsqrt_ss(lengthSquared);
                     __m128 nr = _mm_mul_ss(_mm_mul_ss(_mm_set_ss(0.5f), r),
-                                           _mm_sub_ss(_mm_set_ss(3.0f), _mm_mul_ss(_mm_mul_ss(l2, r), r)));
-                    __m128 inv = _mm_andnot_ps(_mm_cmpeq_ss(l2, _mm_setzero_ps()), nr);
+                                           _mm_sub_ss(_mm_set_ss(3.0f), _mm_mul_ss(_mm_mul_ss(lengthSquared, r), r)));
+                    __m128 inv = _mm_andnot_ps(_mm_cmpeq_ss(lengthSquared, _mm_setzero_ps()), nr);
                     ray = _mm_mul_ps(ray, _mm_shuffle_ps(inv, inv, 0));
                 }
                 __m128 proj = Dot3(ray, toHit);
@@ -812,12 +813,12 @@ void ViewCaster::UpdatePickRef(bhkWorld* world, float* origin, float* dir) {
                 rc.data = rc.storage;
                 rc.capAndFlags = 0x80000008;
                 for (int e = 0; e < 8; ++e) {
-                    Struct_140409fd0_o2* o2 = (Struct_140409fd0_o2*)&((Struct_140409fd0_storage_el*)rc.storage)[e];
-                    o2->unk10 = 1.0f;
-                    (*(long long*)&o2->unk14) = -1;
-                    o2->unk40 = 0;
-                    o2->unk20 = -1;
-                    o2->unk50 = 0;
+                    Struct_140409fd0_o2* hitRecord = (Struct_140409fd0_o2*)&((Struct_140409fd0_storage_el*)rc.storage)[e];
+                    hitRecord->unk10 = 1.0f;
+                    (*(long long*)&hitRecord->unk14) = -1;
+                    hitRecord->unk40 = 0;
+                    hitRecord->unk20 = -1;
+                    hitRecord->unk50 = 0;
                 }
                 rc.size = 0;
                 rc.earlyOut = 1.0f;
@@ -830,20 +831,20 @@ void ViewCaster::UpdatePickRef(bhkWorld* world, float* origin, float* dir) {
                         losPerp = perpK;
                         losOwner = body ? body->unk18 : 0;
                     } else {
-                        TESObjectREFR* n2 = (TESObjectREFR*)TESHavokUtilities_FindCollidableObject(((Struct_140409fd0_data*)rc.data)->unk50);
-                        if (n2) {
-                            char* r2 = TESObjectREFR_FindReferenceFor3D((char*)n2);
-                            if (r2) {
-                                IncRef(r2);
-                                if (r2 == cur) {
+                        TESObjectREFR* hitObject = (TESObjectREFR*)TESHavokUtilities_FindCollidableObject(((Struct_140409fd0_data*)rc.data)->unk50);
+                        if (hitObject) {
+                            char* hitReference = TESObjectREFR_FindReferenceFor3D((char*)hitObject);
+                            if (hitReference) {
+                                IncRef(hitReference);
+                                if (hitReference == cur) {
                                     losRef = cur;
                                     losDist = Length3(toHit) * kInv;
                                     losPerp = perpK;
                                     losOwner = body ? body->unk18 : 0;
                                 }
                             }
-                            if (r2)
-                                DecRef(r2);
+                            if (hitReference)
+                                DecRef(hitReference);
                         }
                     }
                 }
@@ -914,9 +915,9 @@ void ViewCaster::UpdatePickRef(bhkWorld* world, float* origin, float* dir) {
             }
         }
         if (!haveHandle) {
-            unsigned h2;
-            CreateRefHandle(&h2, (long long)best);
-            handle = h2;
+            unsigned fallbackHandle;
+            CreateRefHandle(&fallbackHandle, (long long)best);
+            handle = fallbackHandle;
         }
         self->target = handle;
         if (MagicUtilities_IsValidTelekinesisRef(best))

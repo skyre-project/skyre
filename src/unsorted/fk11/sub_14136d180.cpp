@@ -159,8 +159,9 @@ struct TempStr {
 };
 }
 
-extern "C" void sub_14136d180(Struct_14136d180_a1* a1, Struct_14136d180_a2* object /* src: GUESS (low) */) {
-    char* unk21FB8 = (char*)&a1->unk21FB8;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_14136d180(Struct_14136d180_a1* writer /* src: GUESS (medium) */, Struct_14136d180_a2* object /* src: GUESS (low) */) {
+    char* unk21FB8 = (char*)&writer->unk21FB8;
     JsonWriter_BeginObject(unk21FB8);
 
     if (object->unk178) {
@@ -222,23 +223,23 @@ extern "C" void sub_14136d180(Struct_14136d180_a1* a1, Struct_14136d180_a2* obje
         if ((char*)unk720 == (char*)object->unk728)
             unk720 = (Struct_14136d180_v10*)&object->unk740;
         while (true) {
-            char* v11 = (char*)object->unk720;
-            uint64_t v12 = 0x30ULL * object->unk738;
-            char* v13 = (v11 == (char*)object->unk728) ? ((char*)&object->unk740 + v12) : (v11 + v12);
-            if ((char*)unk720 == v13)
+            char* versionBase = (char*)object->unk720;
+            uint64_t entriesBytes = 0x30ULL * object->unk738;
+            char* versionEnd = (versionBase == (char*)object->unk728) ? ((char*)&object->unk740 + entriesBytes) : (versionBase + entriesBytes);
+            if ((char*)unk720 == versionEnd)
                 break;
 
             JsonWriter_BeginObject_AsMember(unk21FB8);
 
-            const char* v14 = unk720->unk28;
+            const char* contentIdText = unk720->unk28;
             JsonWriter_BeginMember(unk21FB8);
             JsonWriter_WriteKey(unk21FB8, "content_id");
-            FixedString_Append_8b8d0((Buf*)unk21FB8, TempStr(v14).c_str());
+            FixedString_Append_8b8d0((Buf*)unk21FB8, TempStr(contentIdText).c_str());
 
-            uint64_t v17 = unk720->unk20;
+            uint64_t loadOrder = unk720->unk20;
             JsonWriter_BeginMember(unk21FB8);
             JsonWriter_WriteKey(unk21FB8, "load_order");
-            FixedString_Append_8b8d0((Buf*)unk21FB8, TempStr(v17, 0).c_str());
+            FixedString_Append_8b8d0((Buf*)unk21FB8, TempStr(loadOrder, 0).c_str());
 
             JsonWriter_BeginObject_Named(unk21FB8, "note_id");
 

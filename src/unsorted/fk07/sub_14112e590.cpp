@@ -28,9 +28,9 @@ extern "C" long long hkpMoppCodeGenerator_addCommand24(void* p, char a2, int a3)
 extern "C" long long hkpMoppCodeGenerator_addCommand32(void* a1, char a2, int a3);  // 14112ebf0
 extern "C" long long hkpMoppCodeGenerator_addCommand8(void* self, char a2, char a3);  // 14112ecf0
 
-extern "C" void sub_14112e590(Struct_14112e590_a1* a1, int a2) {
-    Struct_14112e590_v2* unk20 = a1->unk20;
-    int offset = unk20->unk14 - a2;
+extern "C" void sub_14112e590(Struct_14112e590_a1* writerState /* src: GUESS (low) */, int targetOffset /* src: GUESS (low) */) {
+    Struct_14112e590_v2* unk20 = writerState->unk20;
+    int offset = unk20->unk14 - targetOffset;
     if (offset > 0) {
         if (offset < 0xFF) {
             hkpMoppCodeGenerator_addCommand8(unk20, 5, offset);

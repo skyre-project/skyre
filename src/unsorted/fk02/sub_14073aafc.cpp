@@ -4,6 +4,6 @@
 #include "types/Character.h"
 #include "skd_derived.h"
 
-extern "C" Actor* sub_14073aafc(IPostAnimationChannelUpdateFunctor* a1, char a2) {
-    return (Actor*)SKD_DERIVED(Character, a1)->DeletingDtor(a2);
+extern "C" Actor* sub_14073aafc(IPostAnimationChannelUpdateFunctor* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (Actor*)SKD_DERIVED(Character, subobject)->DeletingDtor(deleteFlags);
 }

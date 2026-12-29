@@ -30,20 +30,20 @@ extern "C" void* hkMemoryRouter_easyAlloc(void* alloc, int n);  // 140aa3a10
 extern "C" int ReadPackedInt(void* a1);  // 140c68470
 extern "C" void hkIArchive_readRaw(char* a);  // 140cc06e0
 
-extern "C" char* sub_140c6a500(Struct_140c6a500_a1* a1) {
-    int64_t len = (int32_t)ReadPackedInt(a1);
+extern "C" char* sub_140c6a500(Struct_140c6a500_a1* reader /* src: GUESS (medium) */) {
+    int64_t len = (int32_t)ReadPackedInt(reader);
     if (len > 0) {
         void*** tls = (void***)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         char* buf = (char*)hkMemoryRouter_easyAlloc(tls[0xB], len + 1);
-        ((void (*)(char*, void*, uint32_t))(uintptr_t)hkIArchive_readRaw)((char*)&a1->unk08, buf, len);
+        ((void (*)(char*, void*, uint32_t))(uintptr_t)hkIArchive_readRaw)((char*)&reader->unk08, buf, len);
         buf[len] = 0;
-        ArrData* arr = (ArrData*)&a1->unk48;
+        ArrData* arr = (ArrData*)&reader->unk48;
         if (arr->size == (int32_t)(arr->cap & 0x3FFFFFFF)) {
             hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, arr, 8);
         }
         arr->data[arr->size++] = buf;
         return buf;
     }
-    ArrData* arr = (ArrData*)&a1->unk48;
+    ArrData* arr = (ArrData*)&reader->unk48;
     return *(char**)((char*)arr->data - (len << 3));
 }

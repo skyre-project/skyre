@@ -255,7 +255,8 @@ struct OutEntry {
 
 }  // namespace
 
-extern "C" bool sub_140be4d00(Struct_140be3ac0* context, hkbStateMachine* stateMachine, int a3, int eventID /* src: GUESS (medium) */, clib::BSScrapArray<void>* object /* src: GUESS (low) */) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" bool sub_140be4d00(Struct_140be3ac0* context, hkbStateMachine* stateMachine, int startState /* src: GUESS (low) */, int eventID /* src: GUESS (medium) */, clib::BSScrapArray<void>* object /* src: GUESS (low) */) {
     bool result = false;
     hkbBehaviorGraph* unk58 = (hkbBehaviorGraph*)((Struct_140be4d00_unk00*)context->unk00)->unk58;
     if (!unk58) {
@@ -264,26 +265,26 @@ extern "C" bool sub_140be4d00(Struct_140be3ac0* context, hkbStateMachine* stateM
 
     HkLocalArray arr;
 
-    if (a3 < 0) {
+    if (startState < 0) {
         if (!*(uint8_t*)&stateMachine->isActive) {
             hkbBindable_copyVariablesToMembers(stateMachine, context, false);
         }
         int64_t size = stateMachine->activeTransitions.size;
         if ((int32_t)size > 0) {
             char* base = (char*)stateMachine->activeTransitions.data;
-            a3 = ((Struct_140be4d00_el*)base)[size - 1].unk20;
+            startState = ((Struct_140be4d00_el*)base)[size - 1].unk20;
         } else {
-            a3 = stateMachine->currentStateID;
+            startState = stateMachine->currentStateID;
         }
     }
 
-    if ((int32_t)hkbStateMachine_getStateIndex(stateMachine, a3, 0) >= 0) {
+    if ((int32_t)hkbStateMachine_getStateIndex(stateMachine, startState, 0) >= 0) {
         Opaque_140be4d00_v14* unk00 = (Opaque_140be4d00_v14*)unk58->eventIDMap.unk00;
         Struct_140be4d00_v15* eventMap = (Struct_140be4d00_v15*)((Struct_140be3ac0_unk08*)context->unk08)->unkB8;
         if (eventMap && eventID >= 0) {
             eventID = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault((const HashTable*)&eventMap->unk20, (int64_t)(eventID + 1), ~0ULL);
         }
-        hkbStateMachine_findBestTransitions(stateMachine, (char*)unk58, eventID, a3, 0, 0, 1, unk00, (long long*)context, (Out16*)&arr);
+        hkbStateMachine_findBestTransitions(stateMachine, (char*)unk58, eventID, startState, 0, 0, 1, unk00, (long long*)context, (Out16*)&arr);
     }
 
     int index = 0;
@@ -292,51 +293,51 @@ extern "C" bool sub_140be4d00(Struct_140be3ac0* context, hkbStateMachine* stateM
         do {
             Struct_140be4d00_v18* transitionInfo = (Struct_140be4d00_v18*)(arr.m_data + offset);
             int16_t unk00 = transitionInfo->unk00;
-            Struct_140be4d00_v22* v22;
+            Struct_140be4d00_v22* transitionData;
             if (unk00 == -1) {
                 int16_t unk04 = transitionInfo->unk04;
                 hkbStateMachine* curStateMachine;
                 if (unk04 == -1) {
                     curStateMachine = stateMachine;
                 } else {
-                    Struct_140be4d00_b0* b0 = (Struct_140be4d00_b0*)unk58->globalTransitionData.unk00;
-                    curStateMachine = (hkbStateMachine*)hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault((const HashTable*)&b0->unk50, (int64_t)unk04, 0);
+                    Struct_140be4d00_b0* globalTable = (Struct_140be4d00_b0*)unk58->globalTransitionData.unk00;
+                    curStateMachine = (hkbStateMachine*)hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault((const HashTable*)&globalTable->unk50, (int64_t)unk04, 0);
                 }
                 int64_t idx = (int16_t)transitionInfo->unk02;
                 hkbStateMachine__TransitionInfoArray* wildcardTransitions = curStateMachine->wildcardTransitions;
-                v22 = (Struct_140be4d00_v22*)((Struct_140be4d00_data_el*)wildcardTransitions->transitions.data)[idx].unk00;
+                transitionData = (Struct_140be4d00_v22*)((Struct_140be4d00_data_el*)wildcardTransitions->transitions.data)[idx].unk00;
             } else {
                 char* arr90 = (char*)stateMachine->states.data;
                 Struct_140be4d00_elem* elem = (Struct_140be4d00_elem*)((char**)arr90)[(int64_t)unk00];
-                Struct_140be4d00_p50* p50 = elem->unk50;
+                Struct_140be4d00_p50* stateTransitions = elem->unk50;
                 int64_t idx = (int16_t)transitionInfo->unk02;
-                v22 = (Struct_140be4d00_v22*)(p50->unk10)[idx].unk00;
+                transitionData = (Struct_140be4d00_v22*)(stateTransitions->unk10)[idx].unk00;
             }
 
-            if (v22) {
+            if (transitionData) {
                 hkbStateMachine* machine = stateMachine;  // src: GUESS (confidence: low) (read off the code: v23 -> hkbStateMachine)
                 uint64_t extra = 0;
-                int unk34 = v22->unk34;
-                if ((v22->unk42 & 0x2000) != 0) {
+                int unk34 = transitionData->unk34;
+                if ((transitionData->unk42 & 0x2000) != 0) {
                     int stateIndex = hkbStateMachine_getStateIndex(stateMachine, unk34, 0x2000);
-                    hkbStateMachine* v25 = nullptr;
+                    hkbStateMachine* nestedMachine = nullptr;
                     if (hkbBehaviorGraph_getGlobalTransitionData((char*)unk58)) {
-                        Struct_140be4d00_v48* v48 = (Struct_140be4d00_v48*)hkbBehaviorGraph_getGlobalTransitionData((char*)unk58);
-                        hkbStateMachine* v26 = (stateMachine->cloneState == 2) ? (hkbStateMachine*)hkbBehaviorGraph_getNodeClone_ce660((char*)unk58, (char*)stateMachine) : stateMachine;  // src: GUESS (confidence: low) (read off the code: v26 -> hkbStateMachine)
-                        int v27 = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault((const HashTable*)((Struct_140be4d00_v48_2*)v48)->unk30, (uint64_t)v26, ~0ULL);
-                        char* unk10 = v48->unk10;
-                        Struct_140be4d00_v29* v29 = (Struct_140be4d00_v29*)*(uint64_t***)&((Struct_140be4d00_unk10_el*)unk10)[(int64_t)v27].unk20;
-                        if (v29) {
-                            int64_t v30 = ((int32_t*)v29->unk00)[(int64_t)stateIndex];
-                            if ((int32_t)v30 != -1) {
-                                v25 = (hkbStateMachine*)((Struct_140be4d00_unk10_el*)unk10)[v30].unk00;
-                                extra = *(uint64_t*)&((Struct_140be4d00_unk10_el*)unk10)[v30].unk08;
+                        Struct_140be4d00_v48* globalInfo = (Struct_140be4d00_v48*)hkbBehaviorGraph_getGlobalTransitionData((char*)unk58);
+                        hkbStateMachine* cloneMachine = (stateMachine->cloneState == 2) ? (hkbStateMachine*)hkbBehaviorGraph_getNodeClone_ce660((char*)unk58, (char*)stateMachine) : stateMachine;  // src: GUESS (confidence: low) (read off the code: cloneMachine -> hkbStateMachine)
+                        int cloneIndex = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault((const HashTable*)((Struct_140be4d00_v48_2*)globalInfo)->unk30, (uint64_t)cloneMachine, ~0ULL);
+                        char* unk10 = globalInfo->unk10;
+                        Struct_140be4d00_v29* indexTable = (Struct_140be4d00_v29*)*(uint64_t***)&((Struct_140be4d00_unk10_el*)unk10)[(int64_t)cloneIndex].unk20;
+                        if (indexTable) {
+                            int64_t mappedIndex = ((int32_t*)indexTable->unk00)[(int64_t)stateIndex];
+                            if ((int32_t)mappedIndex != -1) {
+                                nestedMachine = (hkbStateMachine*)((Struct_140be4d00_unk10_el*)unk10)[mappedIndex].unk00;
+                                extra = *(uint64_t*)&((Struct_140be4d00_unk10_el*)unk10)[mappedIndex].unk08;
                             }
                         }
                     }
-                    if (v25) {
-                        machine = v25;
-                        unk34 = v22->unk3C;
+                    if (nestedMachine) {
+                        machine = nestedMachine;
+                        unk34 = transitionData->unk3C;
                     }
                 }
                 if (machine && (int32_t)hkbStateMachine_getStateIndex(machine, unk34, 0) >= 0) {

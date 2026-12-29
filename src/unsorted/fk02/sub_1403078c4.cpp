@@ -3,6 +3,6 @@
 #include "types/TESWaterForm.h"
 #include "skd_derived.h"
 
-extern "C" TESWaterForm* sub_1403078c4(TESFullName* a1, char a2) {
-    return (TESWaterForm*)SKD_DERIVED(TESWaterForm, a1)->DeletingDtor(a2);
+extern "C" TESWaterForm* sub_1403078c4(TESFullName* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (TESWaterForm*)SKD_DERIVED(TESWaterForm, subobject)->DeletingDtor(deleteFlags);
 }

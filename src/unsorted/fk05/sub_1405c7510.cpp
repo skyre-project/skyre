@@ -103,14 +103,14 @@ __forceinline void* DynamicCast(const void* targetRtti, void* obj) {
 
 }  // namespace
 
-extern "C" unsigned int sub_1405c7510(Struct_1405c7510_a1* a1, TraverseContext* a2) {
+extern "C" unsigned int sub_1405c7510(Struct_1405c7510_a1* object /* src: GUESS (medium) */, TraverseContext* traversal /* src: GUESS (medium) */) {
     unsigned int res = 0;
-    if (!a1) {
+    if (!object) {
         return 0;
     }
 
-    bool isTarget = (a1 == a2->target0 || a1 == a2->target1);
-    Opaque_1405c7510_prop* prop = (Opaque_1405c7510_prop*)a1->unk40;
+    bool isTarget = (object == traversal->target0 || object == traversal->target1);
+    Opaque_1405c7510_prop* prop = (Opaque_1405c7510_prop*)object->unk40;
     if (prop) {
         Struct_1405c7510_castProp* castProp = (Struct_1405c7510_castProp*)DynamicCast(fBS2HkScaleSC, prop);
         if (castProp) {
@@ -118,7 +118,7 @@ extern "C" unsigned int sub_1405c7510(Struct_1405c7510_a1* a1, TraverseContext* 
             Struct_1405c7510_castSub* castSub = (Struct_1405c7510_castSub*)DynamicCast(bhkRigidBody_ms_RTTI, subProp);
             if (castSub) {
                 uint16_t val;
-                if (a2->flag10) {
+                if (traversal->flag10) {
                     val = 0x3F80;
                 } else {
                     val = isTarget ? 0x4000 : 0;
@@ -129,7 +129,7 @@ extern "C" unsigned int sub_1405c7510(Struct_1405c7510_a1* a1, TraverseContext* 
         }
     }
 
-    Struct_1405c7510_node* node = (Struct_1405c7510_node*)(*(void* (**)(void*))(a1->unk00)->unk18)(a1);
+    Struct_1405c7510_node* node = (Struct_1405c7510_node*)(*(void* (**)(void*))(object->unk00)->unk18)(object);
     if (!node) {
         return 0;
     }
@@ -140,7 +140,7 @@ extern "C" unsigned int sub_1405c7510(Struct_1405c7510_a1* a1, TraverseContext* 
             break;
         }
         void** children = (void**)node->unk118;
-        res = sub_1405c7510((Struct_1405c7510_a1*)(children[i]), a2);
+        res = sub_1405c7510((Struct_1405c7510_a1*)(children[i]), traversal);
     }
     return res;
 }

@@ -107,9 +107,9 @@ struct AllocObj {
 
 }  // namespace
 
-extern "C" BSEventNotifyControl sub_14063d520(Struct_14063d520_a1* a1, Struct_14063d520_a2* a2) {
+extern "C" BSEventNotifyControl sub_14063d520(Struct_14063d520_a1* resourceIndex /* src: GUESS (low) */, Struct_14063d520_a2* request /* src: GUESS (low) */) {
     FileID id;
-    long long stripped = BSResource_SkipPrefix_cdfc0((const char*)a2->unk00, "data\\");
+    long long stripped = BSResource_SkipPrefix_cdfc0((const char*)request->unk00, "data\\");
     BSResource_ID_ctor(&id, (const void*)stripped);
 
     unsigned int hash = 0;
@@ -119,12 +119,12 @@ extern "C" BSEventNotifyControl sub_14063d520(Struct_14063d520_a1* a1, Struct_14
     uint32_t idExt = id.ext;
     uint32_t idFile = id.file;
 
-    ScatterEntry* table1 = (ScatterEntry*)a1->unkA0;
+    ScatterEntry* table1 = (ScatterEntry*)resourceIndex->unkA0;
     if (table1) {
-        uint32_t mask1 = a1->unk84 - 1;
+        uint32_t mask1 = resourceIndex->unk84 - 1;
         ScatterEntry* e = &table1[hash & mask1];
         if (e->next != nullptr) {
-            ScatterEntry* sentinel1 = (ScatterEntry*)a1->unk90;
+            ScatterEntry* sentinel1 = (ScatterEntry*)resourceIndex->unk90;
             uint64_t keyLo = ((uint64_t)idExt << 32) | idFile;
             do {
                 if (e->dir == idDir) {
@@ -137,12 +137,12 @@ extern "C" BSEventNotifyControl sub_14063d520(Struct_14063d520_a1* a1, Struct_14
         }
     }
 
-    ScatterEntry* table2 = (ScatterEntry*)a1->unk70;
+    ScatterEntry* table2 = (ScatterEntry*)resourceIndex->unk70;
     if (table2) {
-        uint32_t mask2 = a1->unk54 - 1;
+        uint32_t mask2 = resourceIndex->unk54 - 1;
         ScatterEntry* e = &table2[idFile & mask2];
         if (e->next != nullptr) {
-            ScatterEntry* sentinel2 = (ScatterEntry*)a1->unk60;
+            ScatterEntry* sentinel2 = (ScatterEntry*)resourceIndex->unk60;
             uint64_t keyLo = ((uint64_t)idExt << 32) | idFile;
             do {
                 if (e->dir == idDir) {
@@ -151,23 +151,23 @@ extern "C" BSEventNotifyControl sub_14063d520(Struct_14063d520_a1* a1, Struct_14
                         uint32_t index = e->val;
                         char dest[0x104];
                         char* writePtr;
-                        if (_strnicmp((char*)a2->unk00, "data\\", 5) != 0) {
+                        if (_strnicmp((char*)request->unk00, "data\\", 5) != 0) {
                             strcpy_s(dest, 0x104, "DATA");
                             dest[4] = BSResource_QPathSeparator();
                             writePtr = &dest[5];
                         } else {
                             writePtr = dest;
                         }
-                        AppResourceCaching_Manager_UpcasePath((char*)a1 - 8, writePtr, a2->unk00);
+                        AppResourceCaching_Manager_UpcasePath((char*)resourceIndex - 8, writePtr, request->unk00);
 
                         StreamGuard stream;
-                        BSResource_CacheArchiveOp_Create(a2->unk08, &stream.p, dest);
+                        BSResource_CacheArchiveOp_Create(request->unk08, &stream.p, dest);
 
-                        if (a1->unk108 == nullptr) {
+                        if (resourceIndex->unk108 == nullptr) {
                             AllocObj* obj = new AllocObj();
-                            BSTSmartPointer_assign_3cb50(&a1->unk108, obj);
+                            BSTSmartPointer_assign_3cb50(&resourceIndex->unk108, obj);
                         }
-                        BSResource_CacheDrive_Task_AddOp((char*)a1->unk108, &stream.p, index, 0);
+                        BSResource_CacheDrive_Task_AddOp((char*)resourceIndex->unk108, &stream.p, index, 0);
                         break;
                     }
                 }
@@ -177,6 +177,6 @@ extern "C" BSEventNotifyControl sub_14063d520(Struct_14063d520_a1* a1, Struct_14
     }
 
     Opaque_14063d520_dummy* dummy = nullptr;
-    BSTScatterTable_Insert_3c320(&a1->unk80, &id, &id, &dummy);
+    BSTScatterTable_Insert_3c320(&resourceIndex->unk80, &id, &id, &dummy);
     return BSEventNotifyControl::kContinue;
 }

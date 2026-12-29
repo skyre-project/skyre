@@ -23,6 +23,7 @@ extern "C" void** DAT_1420bce08;
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
 extern "C" void hkVector4_setTransformedPos_a7390(__m128* a1, __m128* a2, __m128* a3);  // 140aa7390
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_1410e6910(QuantizedVertices* src, float scale, __m128* xf, ArrData* dst) {
     int numVerts = src->count / 3;
     int cap = dst->capAndFlags & 0x3FFFFFFF;
@@ -44,9 +45,9 @@ extern "C" void sub_1410e6910(QuantizedVertices* src, float scale, __m128* xf, A
             __m128 y = _mm_cvtepi32_ps(_mm_cvtsi32_si128(p[i + 1]));
             __m128 z = _mm_cvtepi32_ps(_mm_cvtsi32_si128(p[i + 2]));
             __m128 zero = _mm_setzero_ps();
-            __m128 y0 = _mm_unpacklo_ps(y, zero);
+            __m128 yPadded = _mm_unpacklo_ps(y, zero);
             __m128 xz = _mm_unpacklo_ps(x, z);
-            __m128 xyz0 = _mm_unpacklo_ps(xz, y0);
+            __m128 xyz0 = _mm_unpacklo_ps(xz, yPadded);
             __m128 pt = _mm_add_ps(_mm_mul_ps(xyz0, vScale), src->offset);
             hkVector4_setTransformedPos_a7390(&pt, xf, &pt);
             int idx = i / 3;

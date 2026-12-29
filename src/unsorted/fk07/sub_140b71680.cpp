@@ -5,10 +5,10 @@ struct Opaque_140b71680_a2;
 
 extern "C" long long hkpPairCollisionFilter_ResizePairTable(void* a1, void* a2, int a3);  // 140b716a0
 
-extern "C" long long sub_140b71680(Opaque_140b71680_a1* filter /* src: GUESS (medium) */, Opaque_140b71680_a2* a2, int numElements /* src: GUESS (medium) */) {
+extern "C" long long sub_140b71680(Opaque_140b71680_a1* filter /* src: GUESS (medium) */, Opaque_140b71680_a2* pairStorage /* src: GUESS (low) */, int numElements /* src: GUESS (medium) */) {
     int target = 2 * numElements;
     int cap = 8;
     while (cap < target)
         cap += cap;
-    return hkpPairCollisionFilter_ResizePairTable(filter, a2, cap);
+    return hkpPairCollisionFilter_ResizePairTable(filter, pairStorage, cap);
 }

@@ -9,13 +9,13 @@ struct Opaque_140e48890_a2;
 
 extern "C" unsigned long long* GFxHashTable_Resize(GFxHashTableRef* a1, void* a2, unsigned long long a3);  // 140e503e0
 
-extern "C" unsigned long long sub_140e48890(GFxHashTableRef* a1, Opaque_140e48890_a2* a2) {  // src: GUESS (confidence: low) (read off the code: a1 -> GFxHashTableRef)
-    Struct_140e503e0* p = a1->buckets;
+extern "C" unsigned long long sub_140e48890(GFxHashTableRef* table /* src: GUESS (low) */, Opaque_140e48890_a2* a2) {  // src: GUESS (confidence: low) (read off the code: table -> GFxHashTableRef)
+    Struct_140e503e0* p = table->buckets;
     if (!p)
-        return (unsigned long long)GFxHashTable_Resize(a1, a2, 8);
+        return (unsigned long long)GFxHashTable_Resize(table, a2, 8);
     unsigned long long cap = p->unk08;
     unsigned long long count = p->unk00;
     if (count * 5 <= cap * 4 + 4)
         return count;
-    return (unsigned long long)GFxHashTable_Resize(a1, a2, cap * 2 + 2);
+    return (unsigned long long)GFxHashTable_Resize(table, a2, cap * 2 + 2);
 }

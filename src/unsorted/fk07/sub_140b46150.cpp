@@ -19,6 +19,7 @@ struct HitOutput {
 };
 }  // namespace
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" int sub_140b46150(
     const __m128* planes,
     Opaque_140b46150_unused* unused,
@@ -48,10 +49,10 @@ extern "C" int sub_140b46150(
 
         __m128 plane = planes[key];
         __m128 oneMinusT = _mm_sub_ps(kVec4_1_copy2, t);
-        __m128 d0 = _mm_sub_ps(endpoints[0], plane);
-        __m128 d1 = _mm_sub_ps(endpoints[1], plane);
+        __m128 deltaStart = _mm_sub_ps(endpoints[0], plane);
+        __m128 deltaEnd = _mm_sub_ps(endpoints[1], plane);
 
-        __m128 interp = _mm_add_ps(_mm_mul_ps(d0, oneMinusT), _mm_mul_ps(d1, t));
+        __m128 interp = _mm_add_ps(_mm_mul_ps(deltaStart, oneMinusT), _mm_mul_ps(deltaEnd, t));
         out->normal = interp;
 
         float invW = kFloat_1_copy10 / *(const float*)((const char*)&planes[key] + 0xC);

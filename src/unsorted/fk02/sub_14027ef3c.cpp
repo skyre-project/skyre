@@ -3,6 +3,6 @@
 #include "types/TESObjectARMO.h"
 #include "skd_derived.h"
 
-extern "C" TESObjectARMO* sub_14027ef3c(TESValueForm* a1, char a2) {
-    return (TESObjectARMO*)SKD_DERIVED(TESObjectARMO, a1)->DeletingDtor(a2);
+extern "C" TESObjectARMO* sub_14027ef3c(TESValueForm* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (TESObjectARMO*)SKD_DERIVED(TESObjectARMO, subobject)->DeletingDtor(deleteFlags);
 }

@@ -10,6 +10,6 @@ struct Struct_140e1b290_a1 {
 };
 static_assert(sizeof(Struct_140e1b290_a1) == 0x18, "Struct_140e1b290_a1 layout");
 }
-extern "C" float sub_140e1b290(Struct_140e1b290_a1* a1) {
-    return 1536.0f / (float)a1->unk10;
+extern "C" float sub_140e1b290(Struct_140e1b290_a1* object /* src: GUESS (low) */) {
+    return 1536.0f / (float)object->unk10;
 }

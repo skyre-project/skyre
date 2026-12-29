@@ -54,26 +54,27 @@ __forceinline unsigned int GetUnmangledType(const int* v) {
 
 // retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and this is a
 // virtual: its callers may test eax). The value in al is unchanged.
-extern "C" unsigned int sub_140a36af0(NativeFunction1* a1, unsigned* a2, Opaque_140a36af0_a3* a3, unsigned int a4, unsigned long long* a5, BSScript__StackFrame* a6) {
-    unsigned int pageHint = BSScript_Stack_GetPageForFrame(a6->parent, a6);
-    unsigned int arg0 = 0;
-    if (a6->size > 0) {
-        int* var = (int*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)a6->parent, a6, 0, pageHint);
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" unsigned int sub_140a36af0(NativeFunction1* nativeFunction /* src: GUESS (low) */, unsigned* baseVar /* src: GUESS (low) */, Opaque_140a36af0_a3* vm /* src: GUESS (low) */, unsigned int stackId /* src: GUESS (low) */, unsigned long long* outVariable /* src: GUESS (low) */, BSScript__StackFrame* frame /* src: GUESS (low) */) {
+    unsigned int pageHint = BSScript_Stack_GetPageForFrame(frame->parent, frame);
+    unsigned int factionObject = 0;
+    if (frame->size > 0) {
+        int* var = (int*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)frame->parent, frame, 0, pageHint);
         int val;
         if (GetUnmangledType(var) == 3) {
             val = var[2];
         } else {
             val = 0;
         }
-        arg0 = (val >= 0) ? (unsigned int)val : 0;
+        factionObject = (val >= 0) ? (unsigned int)val : 0;
     }
 
     typedef void(__fastcall * CallbackFn)(void*, unsigned int, long long, unsigned int);
-    CallbackFn fn = (CallbackFn)a1->stub;  // src: GUESS (confidence: low) (read off the code: member none)
+    CallbackFn fn = (CallbackFn)nativeFunction->stub;  // src: GUESS (confidence: low) (read off the code: member none)
     bool result = true;
-    long long obj = BSScript_TypeTraits_TESFaction_ExtractFromVariable(a2);
+    long long obj = BSScript_TypeTraits_TESFaction_ExtractFromVariable(baseVar);
     if (obj) {
-        fn(a3, a4, obj, arg0);
+        fn(vm, stackId, obj, factionObject);
     } else {
         result = false;
     }
@@ -82,7 +83,7 @@ extern "C" unsigned int sub_140a36af0(NativeFunction1* a1, unsigned* a2, Opaque_
     {
         Variable tmp;
         BSScript_Variable_Assign(&tmp, defVar);
-        BSScript_Variable_Assign(a5, &tmp);
+        BSScript_Variable_Assign(outVariable, &tmp);
     }
     return (unsigned int)(bool)(result);
 }

@@ -3,6 +3,6 @@
 #include "types/BGSBodyPartData.h"
 #include "skd_derived.h"
 
-extern "C" BGSBodyPartData* sub_14038c3d4(TESModel* self, char a2) {
-    return (BGSBodyPartData*)SKD_DERIVED(BGSBodyPartData, self)->DeletingDtor(a2);
+extern "C" BGSBodyPartData* sub_14038c3d4(TESModel* self, char deleteFlags /* src: GUESS (high) */) {
+    return (BGSBodyPartData*)SKD_DERIVED(BGSBodyPartData, self)->DeletingDtor(deleteFlags);
 }

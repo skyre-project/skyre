@@ -30,34 +30,35 @@ __forceinline void SetAlpha(__m128& dst, float a) {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_141034120(__m128* outPixels, const Struct_141034120_block* block) {
     DirectX_DecodeBC1(outPixels, (const uint8_t*)block + 8);
 
-    uint8_t a0 = block->unk00;
-    uint8_t a1 = block->unk01;
-    float f0 = a0;
-    float f1 = a1;
+    uint8_t endpointAByte = block->unk00;
+    uint8_t endpointBByte = block->unk01;
+    float endpointA = endpointAByte;
+    float endpointB = endpointBByte;
 
     float alpha[8];
-    float s0 = f0 * 0.0039215689f;
-    float s1 = f1 * 0.015686275f;
-    alpha[0] = s0;
-    alpha[1] = f1 * 0.0039215689f;
+    float scaledA = endpointA * 0.0039215689f;
+    float scaledB = endpointB * 0.015686275f;
+    alpha[0] = scaledA;
+    alpha[1] = endpointB * 0.0039215689f;
 
-    if (a0 > a1) {
-        alpha[2] = (f1 * 0.00056022417f) + (f0 * 0.0033613448f);
-        alpha[5] = ((f0 * 0.011764707f) + s1) * 0.14285715f;
-        alpha[3] = (f1 * 0.0011204483f) + (f0 * 0.0028011207f);
-        alpha[4] = (f0 * 0.0022408967f) + (f1 * 0.0016806724f);
-        alpha[6] = (s0 * 0.2857143f) + (f1 * 0.0028011207f);
-        alpha[7] = (f0 * 0.00056022417f) + (f1 * 0.0033613448f);
+    if (endpointAByte > endpointBByte) {
+        alpha[2] = (endpointB * 0.00056022417f) + (endpointA * 0.0033613448f);
+        alpha[5] = ((endpointA * 0.011764707f) + scaledB) * 0.14285715f;
+        alpha[3] = (endpointB * 0.0011204483f) + (endpointA * 0.0028011207f);
+        alpha[4] = (endpointA * 0.0022408967f) + (endpointB * 0.0016806724f);
+        alpha[6] = (scaledA * 0.2857143f) + (endpointB * 0.0028011207f);
+        alpha[7] = (endpointA * 0.00056022417f) + (endpointB * 0.0033613448f);
     } else {
-        alpha[2] = (f1 * 0.00078431377f) + (f0 * 0.0031372551f);
+        alpha[2] = (endpointB * 0.00078431377f) + (endpointA * 0.0031372551f);
         alpha[6] = 0.0f;
-        alpha[3] = (f0 * 0.0023529413f) + (f1 * 0.0015686275f);
+        alpha[3] = (endpointA * 0.0023529413f) + (endpointB * 0.0015686275f);
         alpha[7] = 1.0f;
-        alpha[4] = (s0 * 0.40000001f) + (f1 * 0.0023529413f);
-        alpha[5] = (f0 * 0.00078431377f) + (s1 * 0.2f);
+        alpha[4] = (scaledA * 0.40000001f) + (endpointB * 0.0023529413f);
+        alpha[5] = (endpointA * 0.00078431377f) + (scaledB * 0.2f);
     }
 
     uint32_t bits0 = ((uint32_t)(const uint8_t)block->unk04 << 16) | ((uint32_t)(const uint8_t)block->unk03 << 8) | (uint32_t)(const uint8_t)block->unk02;

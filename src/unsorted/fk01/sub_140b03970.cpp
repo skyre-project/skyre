@@ -13,9 +13,9 @@ struct Struct_140b03970_a1 {
 static_assert(sizeof(Struct_140b03970_a1) == 0x59, "Struct_140b03970_a1 layout");
 }
 
-extern "C" signed char sub_140b03970(Struct_140b03970_a1* a1) {
-    signed char maxVal = a1->unk50 - 1;
-    signed char val = a1->unk58;
+extern "C" signed char sub_140b03970(Struct_140b03970_a1* trackState /* src: GUESS (medium) */) {
+    signed char maxVal = trackState->unk50 - 1;
+    signed char val = trackState->unk58;
     if (val < 0)
         return 0;
     if (val > maxVal)

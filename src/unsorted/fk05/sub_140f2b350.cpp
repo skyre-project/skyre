@@ -49,27 +49,28 @@ struct Int3 {
 };
 }
 
-extern "C" bool sub_140f2b350(Struct_140f2b350_a1* a1) {
-    float d1 = a1->unk1E0 - a1->unk1DC;
-    float p0_1 = a1->unk200 - a1->unk1F4;
-    float p0_2 = a1->unk204 - a1->unk1F8;
-    float v = a1->unk1EC - a1->unk1E8;
-    float d0 = d1 - a1->unk1C4;
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" bool sub_140f2b350(Struct_140f2b350_a1* tracker /* src: GUESS (low) */) {
+    float endDelta = tracker->unk1E0 - tracker->unk1DC;
+    float p0_1 = tracker->unk200 - tracker->unk1F4;
+    float p0_2 = tracker->unk204 - tracker->unk1F8;
+    float v = tracker->unk1EC - tracker->unk1E8;
+    float startDelta = endDelta - tracker->unk1C4;
 
     Float3 val1;
-    val1.x = d0;
-    val1.y = d0;
-    val1.z = d1;
+    val1.x = startDelta;
+    val1.y = startDelta;
+    val1.z = endDelta;
 
     Int3 idx1;
     idx1.x = 1;
     idx1.y = 2;
     idx1.z = 0;
 
-    a1->unk20C = p0_1;
-    a1->unk210 = p0_2;
-    a1->unk1E4 = d1;
-    a1->unk1F0 = v;
+    tracker->unk20C = p0_1;
+    tracker->unk210 = p0_2;
+    tracker->unk1E4 = endDelta;
+    tracker->unk1F0 = v;
 
     Float3 val0;
     Int3 idx0;
@@ -136,33 +137,33 @@ extern "C" bool sub_140f2b350(Struct_140f2b350_a1* a1) {
         }
     }
 
-    if (d0 > max0) {
-        if (v * a1->unk24C + d0 > max0) {
+    if (startDelta > max0) {
+        if (v * tracker->unk24C + startDelta > max0) {
             return false;
         }
-        float t = (max0 - d0) / v;
-        if (t <= a1->unk250) {
+        float t = (max0 - startDelta) / v;
+        if (t <= tracker->unk250) {
             return true;
         }
-        a1->unk250 = t;
+        tracker->unk250 = t;
     } else {
-        if (d1 >= min0) {
+        if (endDelta >= min0) {
             return true;
         }
-        if (v * a1->unk24C + d1 < min0) {
+        if (v * tracker->unk24C + endDelta < min0) {
             return false;
         }
-        float t = (min0 - d1) / v;
-        if (t <= a1->unk250) {
+        float t = (min0 - endDelta) / v;
+        if (t <= tracker->unk250) {
             return true;
         }
-        a1->unk250 = t;
+        tracker->unk250 = t;
     }
 
-    a1->unk218 = 0x10000;
-    (*(Float3*)&a1->unk21C) = val0;
-    (*(Int3*)&a1->unk234) = idx0;
-    (*(Float3*)&a1->unk228) = val1;
-    (*(Int3*)&a1->unk240) = idx1;
+    tracker->unk218 = 0x10000;
+    (*(Float3*)&tracker->unk21C) = val0;
+    (*(Int3*)&tracker->unk234) = idx0;
+    (*(Float3*)&tracker->unk228) = val1;
+    (*(Int3*)&tracker->unk240) = idx1;
     return true;
 }

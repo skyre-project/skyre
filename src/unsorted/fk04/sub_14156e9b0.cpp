@@ -25,29 +25,29 @@ struct StrObj {
 };
 }  // namespace
 
-extern "C" void sub_14156e9b0(StrObj* a1, unsigned int a2, bool a3) {
-    uint64_t newLen = (unsigned int)(a1->len() + a2);
-    if (newLen + 1 > a1->cap()) {
+extern "C" void sub_14156e9b0(StrObj* string /* src: GUESS (medium) */, unsigned int appendLength /* src: GUESS (medium) */, bool isForced /* src: GUESS (medium) */) {
+    uint64_t newLen = (unsigned int)(string->len() + appendLength);
+    if (newLen + 1 > string->cap()) {
         char* newBuf = (char*)NiString_Allocate(newLen);
-        unsigned int oldLen = a1->len();
-        memcpy(newBuf, a1->data, oldLen);
+        unsigned int oldLen = string->len();
+        memcpy(newBuf, string->data, oldLen);
         newBuf[oldLen] = 0;
-        char* old = a1->data;
+        char* old = string->data;
         if (old) {
             _InterlockedDecrement64((volatile long long*)(old - 0x10));
             if (*(volatile long long*)(old - 0x10) == 0) {
-                char* p = a1->data;
+                char* p = string->data;
                 if (p)
                     crt_NiFree(p - 0x18);
             }
         }
-        a1->data = newBuf;
+        string->data = newBuf;
         if (newBuf) {
             *(uint64_t*)(newBuf - 0x8) = strlen(newBuf);
         }
-    } else if (a1->isShared() || a3) {
-        char* old = a1->data;
-        a1->data = (char*)NiString_AllocateAndCopyHandle(old);
+    } else if (string->isShared() || isForced) {
+        char* old = string->data;
+        string->data = (char*)NiString_AllocateAndCopyHandle(old);
         if (old) {
             _InterlockedDecrement64((volatile long long*)(old - 0x10));
             if (*(volatile long long*)(old - 0x10) == 0) {

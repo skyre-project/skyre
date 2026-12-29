@@ -5,8 +5,8 @@
 #include "global_names.h"  // global names
 extern "C" char DAT_14331c458[];
 
-extern "C" void* sub_140702fb0(AIProcess* a1) {
-    HighProcessData* p = a1->high;
+extern "C" void* sub_140702fb0(AIProcess* owner /* src: GUESS (low) */) {
+    HighProcessData* p = owner->high;
     if (p)
         return &p->pathingCurrentMovementSpeed;
     return NiPoint3_ZERO;

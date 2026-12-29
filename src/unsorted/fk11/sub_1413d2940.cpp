@@ -3,8 +3,8 @@
 #include <stdint.h>
 #include "skd_ints.h"
 
-extern "C" const char* sub_1413d2940(s64 a1) {
-    switch (a1) {
+extern "C" const char* sub_1413d2940(s64 roleCode /* src: GUESS (high) */) {
+    switch (roleCode) {
     case 1:
         return "client";
     case 2:

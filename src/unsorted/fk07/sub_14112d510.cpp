@@ -12,11 +12,11 @@ struct Struct_14112d510_a2 {
 };
 static_assert(sizeof(Struct_14112d510_a2) == 0x40, "Struct_14112d510_a2 layout");
 }
-extern "C" void sub_14112d510(Opaque_14112d510_a1* a1, Struct_14112d510_a2* a2) {
+extern "C" void sub_14112d510(Opaque_14112d510_a1* a1, Struct_14112d510_a2* chainNode /* src: GUESS (low) */) {
     (void)a1;
-    for (; a2; a2 = (Struct_14112d510_a2*)a2->unk00) {
-        if (a2->unk3D != 0)
+    for (; chainNode; chainNode = (Struct_14112d510_a2*)chainNode->unk00) {
+        if (chainNode->unk3D != 0)
             break;
-        a2->unk3D = 1;
+        chainNode->unk3D = 1;
     }
 }

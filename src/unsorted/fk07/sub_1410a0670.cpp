@@ -11,10 +11,10 @@ struct Less {
 
 extern "C" void QuickSortRecordsByFloatKey(void* data, int lo, int hi, Less cmp);  // 14107f530
 
-extern "C" void sub_1410a0670(Struct_14104be80* a1) {
-    int count = (int)a1->unk18;
+extern "C" void sub_1410a0670(Struct_14104be80* recordList /* src: GUESS (medium) */) {
+    int count = (int)recordList->unk18;
     if (count > 1) {
         Less cmp;
-        QuickSortRecordsByFloatKey(a1->unk10, 0, count - 1, cmp);
+        QuickSortRecordsByFloatKey(recordList->unk10, 0, count - 1, cmp);
     }
 }

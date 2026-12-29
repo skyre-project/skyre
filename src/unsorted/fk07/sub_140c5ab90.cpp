@@ -11,7 +11,7 @@ struct Struct_140c5ab90_a1 {
 static_assert(sizeof(Struct_140c5ab90_a1) == 0x10, "Struct_140c5ab90_a1 layout");
 }
 
-extern "C" uint64_t sub_140c5ab90(Struct_140c5ab90_a1* a1, uint64_t a2) {
-    void* obj = a1->unk00;
-    return (*(uint64_t (**)(void*, void*, uint64_t))(*(char**)obj + 0xb8))(obj, a1->unk08, a2);
+extern "C" uint64_t sub_140c5ab90(Struct_140c5ab90_a1* wrapper /* src: GUESS (medium) */, uint64_t keyValue /* src: GUESS (medium) */) {
+    void* obj = wrapper->unk00;
+    return (*(uint64_t (**)(void*, void*, uint64_t))(*(char**)obj + 0xb8))(obj, wrapper->unk08, keyValue);
 }

@@ -24,8 +24,8 @@ struct Struct_140bf6320_p {
 static_assert(sizeof(Struct_140bf6320_p) == 0x18, "Struct_140bf6320_p layout");
 }
 
-extern "C" void* sub_140bf6320(Struct_140bf6320_a1* a1) {
-    Struct_140bf6320_p* p = a1->unkB8;
+extern "C" void* sub_140bf6320(Struct_140bf6320_a1* ownerState /* src: GUESS (low) */) {
+    Struct_140bf6320_p* p = ownerState->unkB8;
     if (p)
         return p->unk10;
     return 0;

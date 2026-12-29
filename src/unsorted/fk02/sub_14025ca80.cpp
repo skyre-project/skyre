@@ -3,6 +3,6 @@
 #include "types/BGSApparatus.h"
 #include "skd_derived.h"
 
-extern "C" BGSApparatus* sub_14025ca80(BGSPickupPutdownSounds* self, char a2) {
-    return (BGSApparatus*)SKD_DERIVED(BGSApparatus, self)->DeletingDtor(a2);
+extern "C" BGSApparatus* sub_14025ca80(BGSPickupPutdownSounds* self, char deleteFlags /* src: GUESS (high) */) {
+    return (BGSApparatus*)SKD_DERIVED(BGSApparatus, self)->DeletingDtor(deleteFlags);
 }

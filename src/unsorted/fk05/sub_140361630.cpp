@@ -60,13 +60,13 @@ extern "C" unsigned char DAT_1421a3788;
 extern "C" void* DAT_1431dfb70;
 extern "C" char* DAT_143230778;
 
-extern "C" bool sub_140361630(SCRIPT_PARAMETER* a1, SCRIPT_FUNCTION__ScriptData* a2, char* a3) {
+extern "C" bool sub_140361630(SCRIPT_PARAMETER* a1, SCRIPT_FUNCTION__ScriptData* a2, char* reference /* src: GUESS (medium) */) {
     (void)a1;
     (void)((void*)a2);
-    char* ref = a3;
-    if (!a3) {
+    char* ref = reference;
+    if (!reference) {
         ref = g_pPlayer;
-        a3 = ref;
+        reference = ref;
         if (!ref)
             return true;
     }
@@ -236,7 +236,7 @@ got_ref_name:
                             outfitBuf);
                     }
                 }
-                ref = a3;
+                ref = reference;
             }
             InventoryEntryData_dtor(entry);
             operator_delete_sized((__int64)entry, 0x18);

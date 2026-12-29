@@ -23,8 +23,8 @@ struct __declspec(align(16)) DataBlock {
 };
 }  // namespace
 
-extern "C" void sub_141117630(Struct_141117630_a1* a1, const DataBlock* object /* src: GUESS (low) */) {
-    DataBlock* dst = (DataBlock*)&a1->unk40;
+extern "C" void sub_141117630(Struct_141117630_a1* target /* src: GUESS (medium) */, const DataBlock* object /* src: GUESS (low) */) {
+    DataBlock* dst = (DataBlock*)&target->unk40;
     dst->f00 = object->f00;
     dst->f04 = object->f04;
     dst->f08 = object->f08;

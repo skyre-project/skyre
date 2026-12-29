@@ -3,6 +3,6 @@
 #include "types/BGSMaterialObject.h"
 #include "skd_derived.h"
 
-extern "C" BGSMaterialObject* sub_140321c28(TESModel* a1, unsigned int a2) {
-    return (BGSMaterialObject*)SKD_DERIVED(BGSMaterialObject, a1)->DeletingDtor(a2);
+extern "C" BGSMaterialObject* sub_140321c28(TESModel* subobject /* src: GUESS (high) */, unsigned int deleteFlags /* src: GUESS (high) */) {
+    return (BGSMaterialObject*)SKD_DERIVED(BGSMaterialObject, subobject)->DeletingDtor(deleteFlags);
 }

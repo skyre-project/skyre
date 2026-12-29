@@ -15,12 +15,12 @@ struct HeapFunctor {
 };
 }
 
-extern "C" unsigned sub_1403eb990(clib::BSTArray<void>* a1) {
+extern "C" unsigned sub_1403eb990(clib::BSTArray<void>* arrayObj /* src: GUESS (medium) */) {
     try {
         HeapFunctor f;
         f.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        f.owner = (char*)a1;
-        return BSTArrayBase_AddUninitialized(&a1->size, &f, a1->capacity, 2);
+        f.owner = (char*)arrayObj;
+        return BSTArrayBase_AddUninitialized(&arrayObj->size, &f, arrayObj->capacity, 2);
     } catch (...) {
         throw;
     }

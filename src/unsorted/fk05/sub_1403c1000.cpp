@@ -68,15 +68,16 @@ extern "C" unsigned char DAT_1432563f9;
 
 // retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and this is a
 // virtual: its callers may test eax). The value in al is unchanged.
-extern "C" unsigned int sub_1403c1000(TESNPC* self, TESObjectREFR* a2, BSStr* a3) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" unsigned int sub_1403c1000(TESNPC* self, TESObjectREFR* reference /* src: GUESS (medium) */, BSStr* outString /* src: GUESS (medium) */) {
     (void)((void*)self);
     bool res = false;
-    if (!a2)
+    if (!reference)
         return (unsigned int)(bool)(res);
 
     Actor* actor = nullptr;
-    if (a2->formType == 0x3E)
-        actor = (Actor*)a2;
+    if (reference->formType == 0x3E)
+        actor = (Actor*)reference;
 
     if (actor) {
         actor->IsInCombat();
@@ -89,13 +90,13 @@ extern "C" unsigned int sub_1403c1000(TESNPC* self, TESObjectREFR* a2, BSStr* a3
             const char* def = sLanguage_General;
             FixedStrings* ini = FixedStrings_GetSingleton();
             if (BSFixedString_EqualsNoCase(&ini->english, def)) {
-                long long n1 = ((TESObjectREFR*)actor)->GetDisplayFullName();
-                long long n2 = pCmdr->GetDisplayFullName();
-                FormatString_27190(a3, "%s's %s", n2, n1);
+                long long actorName = ((TESObjectREFR*)actor)->GetDisplayFullName();
+                long long commanderName = pCmdr->GetDisplayFullName();
+                FormatString_27190(outString, "%s's %s", commanderName, actorName);
             } else {
-                long long n1 = pCmdr->GetDisplayFullName();
-                long long n2 = ((TESObjectREFR*)actor)->GetDisplayFullName();
-                FormatString_27190(a3, "%s - %s", n2, n1);
+                long long actorName = pCmdr->GetDisplayFullName();
+                long long commanderName = ((TESObjectREFR*)actor)->GetDisplayFullName();
+                FormatString_27190(outString, "%s - %s", commanderName, actorName);
             }
             res = true;
         }
@@ -111,7 +112,7 @@ extern "C" unsigned int sub_1403c1000(TESNPC* self, TESObjectREFR* a2, BSStr* a3
          BaseExtraList_GetFirstValidDroppedItem((BaseExtraList*)&actor->extraList, &ref30),
          actor->IsDead(true))) {
         is_openable = true;
-        if (a2->GetInventoryItemCount(0, 0) == 0 && !ref38.p && !ref30.p) {
+        if (reference->GetInventoryItemCount(0, 0) == 0 && !ref38.p && !ref30.p) {
             is_empty = is_openable;
             goto check_mount;
         }
@@ -128,8 +129,8 @@ check_mount:
     if (!res) {
         res = true;
         if ((*(unsigned char*)&MenuTopicManager_pInstance->menuOpen) != 0 && DialogueMenu_bMenuFadingOut == 0) {
-            const char* name = (const char*)a2->GetDisplayFullName();
-            BSString_Set_0d710(a3, name, 0);
+            const char* name = (const char*)reference->GetDisplayFullName();
+            BSString_Set_0d710(outString, name, 0);
         } else {
             const char* label;
             if (is_mount) {
@@ -137,11 +138,11 @@ check_mount:
                 goto format_two;
             }
             if (is_empty) {
-                const char* s4 = sEmpty;
-                const char* s3 = g_pInterfaceStrings->diamondMarker.data;
-                const char* s1 = sSearch;
-                long long s2 = a2->GetDisplayFullName();
-                FormatString_27190(a3, "%s\n%s\n%s%s", s1, s2, s3, s4);
+                const char* emptyText = sEmpty;
+                const char* markerText = g_pInterfaceStrings->diamondMarker.data;
+                const char* searchText = sSearch;
+                long long displayName = reference->GetDisplayFullName();
+                FormatString_27190(outString, "%s\n%s\n%s%s", searchText, displayName, markerText, emptyText);
                 goto done;
             }
             if (is_openable) {
@@ -176,8 +177,8 @@ check_mount:
             goto done;
 
         format_two:
-            long long name = a2->GetDisplayFullName();
-            FormatString_27190(a3, "%s\n%s", label, name);
+            long long name = reference->GetDisplayFullName();
+            FormatString_27190(outString, "%s\n%s", label, name);
         }
     }
 done:

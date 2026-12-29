@@ -4,6 +4,6 @@
 struct BGSQueuedGrassModelHandles;
 extern "C" long long BGSQueuedGrassModelHandles_delete_0b2b0(BGSQueuedGrassModelHandles* a1, char a2);  // 14020b2b0
 
-extern "C" BGSQueuedGrassModelHandles* sub_14020b270(long long a1, char a2) {
-    return (BGSQueuedGrassModelHandles*)BGSQueuedGrassModelHandles_delete_0b2b0((BGSQueuedGrassModelHandles*)(a1 - 0x38), a2);
+extern "C" BGSQueuedGrassModelHandles* sub_14020b270(long long subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (BGSQueuedGrassModelHandles*)BGSQueuedGrassModelHandles_delete_0b2b0((BGSQueuedGrassModelHandles*)(subobject - 0x38), deleteFlags);
 }

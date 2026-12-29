@@ -107,9 +107,9 @@ struct TokenData {
 
 }  // namespace
 
-extern "C" __int64 sub_14135dca0(Struct_14135dca0_a1* a1, Struct_14135dca0_a2* a2) {
+extern "C" __int64 sub_14135dca0(Struct_14135dca0_a1* client /* src: GUESS (medium) */, Struct_14135dca0_a2* reply /* src: GUESS (medium) */) {
     long long span[2];
-    Struct_14135dca0_s* s = (Struct_14135dca0_s*)bnet_HttpResponse_GetErrorMessage(a2, span);
+    Struct_14135dca0_s* s = (Struct_14135dca0_s*)bnet_HttpResponse_GetErrorMessage(reply, span);
 
     FixedStr512 parsed;
     const char* p = (const char*)s->unk00;
@@ -145,9 +145,9 @@ extern "C" __int64 sub_14135dca0(Struct_14135dca0_a1* a1, Struct_14135dca0_a2* a
         }
     }
 
-    TokenData td(a2->unk0C, a2->unk10, parsed);
+    TokenData td(reply->unk0C, reply->unk10, parsed);
 
-    Struct_14135dca0_dst* dst = (Struct_14135dca0_dst*)a1->unk23028;
+    Struct_14135dca0_dst* dst = (Struct_14135dca0_dst*)client->unk23028;
     dst->unk98 = td.f0;
     dst->unk9C = td.f4;
 
@@ -161,8 +161,8 @@ extern "C" __int64 sub_14135dca0(Struct_14135dca0_a1* a1, Struct_14135dca0_a2* a
     dst->unk2C0 = 0;
     FixedString_Append_8baf0(&dst->unk2B0, td.s2.buf, td.s2.len);
 
-    Struct_14135dca0_vtbl* vtbl = (Struct_14135dca0_vtbl*)*(void***)a1;
+    Struct_14135dca0_vtbl* vtbl = (Struct_14135dca0_vtbl*)*(void***)client;
     __int64 r = ((__int64 (*)(void*, unsigned int, unsigned int))vtbl->unk28)(
-        a1, a2->unk0C, a2->unk10);
-    return ((__int64 (*)(void*, __int64))vtbl->unk30)(a1, r);
+        client, reply->unk0C, reply->unk10);
+    return ((__int64 (*)(void*, __int64))vtbl->unk30)(client, r);
 }

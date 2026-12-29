@@ -96,9 +96,9 @@ struct ErrorRecord {
 
 }  // namespace
 
-extern "C" __int64 sub_1413d1c50(Struct_1413d1c50_a1* a1, Struct_1413d1c50_a2* a2) {
+extern "C" __int64 sub_1413d1c50(Struct_1413d1c50_a1* client /* src: GUESS (medium) */, Struct_1413d1c50_a2* reply /* src: GUESS (medium) */) {
     long long span[3];
-    Struct_1413d1c50_pSpan* pSpan = (Struct_1413d1c50_pSpan*)bnet_HttpResponse_GetErrorMessage(a2, span);
+    Struct_1413d1c50_pSpan* pSpan = (Struct_1413d1c50_pSpan*)bnet_HttpResponse_GetErrorMessage(reply, span);
 
     FixedStr512 accum;
     u64 curLen = 0;
@@ -146,9 +146,9 @@ extern "C" __int64 sub_1413d1c50(Struct_1413d1c50_a1* a1, Struct_1413d1c50_a2* a
         } while (++p != end);
     }
 
-    ErrorRecord rec(a2->unk0C, a2->unk10, accum.buf, curLen);
+    ErrorRecord rec(reply->unk0C, reply->unk10, accum.buf, curLen);
 
-    Struct_1413d1c50_dst* dst = (Struct_1413d1c50_dst*)a1->unk23028;
+    Struct_1413d1c50_dst* dst = (Struct_1413d1c50_dst*)client->unk23028;
     dst->unk880 = rec.f0;
     dst->unk884 = rec.f4;
 
@@ -162,8 +162,8 @@ extern "C" __int64 sub_1413d1c50(Struct_1413d1c50_a1* a1, Struct_1413d1c50_a2* a
     dst->unkAA8 = 0;
     FixedString_Append_8baf0(&dst->unkA98, rec.s2.buf, rec.s2.len);
 
-    Struct_1413d1c50_vtbl* vtbl = (Struct_1413d1c50_vtbl*)*(char**)a1;
+    Struct_1413d1c50_vtbl* vtbl = (Struct_1413d1c50_vtbl*)*(char**)client;
     __int64 r = (((long long (*)(void*, unsigned int, unsigned int))vtbl->unk28))(
-        a1, a2->unk0C, a2->unk10);
-    return (((long long (*)(void*, long long))vtbl->unk30))(a1, r);
+        client, reply->unk0C, reply->unk10);
+    return (((long long (*)(void*, long long))vtbl->unk30))(client, r);
 }

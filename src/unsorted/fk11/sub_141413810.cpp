@@ -1,33 +1,33 @@
-// name: SHA1::TransformBlock  // src: GUESS (confidence: medium) (80-round SHA-1 compression with K constants; updates a1[2..6] state words)
-// sub_141413810: SHA-1 64-byte block transform on state at a1[2..6]
+// name: SHA1::TransformBlock  // src: GUESS (confidence: medium) (80-round SHA-1 compression with K constants; updates hashState[2..6] state words)
+// sub_141413810: SHA-1 64-byte block transform on state at hashState[2..6]
 #include <stdint.h>
 #include <intrin.h>
 
-extern "C" uint64_t sub_141413810(uint32_t* a1, const uint8_t* a2) {
+extern "C" uint64_t sub_141413810(uint32_t* hashState /* src: GUESS (medium) */, const uint8_t* chunk /* src: GUESS (medium) */) {
     uint32_t W[80];
 
-    W[0] = ((uint32_t)a2[0] << 24) | ((uint32_t)a2[1] << 16) | ((uint32_t)a2[2] << 8) | a2[3];
-    W[1] = ((uint32_t)a2[4] << 24) | ((uint32_t)a2[5] << 16) | ((uint32_t)a2[6] << 8) | a2[7];
-    W[2] = ((uint32_t)a2[8] << 24) | ((uint32_t)a2[9] << 16) | ((uint32_t)a2[10] << 8) | a2[11];
-    W[3] = ((uint32_t)a2[12] << 24) | ((uint32_t)a2[13] << 16) | ((uint32_t)a2[14] << 8) | a2[15];
-    W[4] = ((uint32_t)a2[16] << 24) | ((uint32_t)a2[17] << 16) | ((uint32_t)a2[18] << 8) | a2[19];
-    W[5] = ((uint32_t)a2[20] << 24) | ((uint32_t)a2[21] << 16) | ((uint32_t)a2[22] << 8) | a2[23];
-    W[6] = ((uint32_t)a2[24] << 24) | ((uint32_t)a2[25] << 16) | ((uint32_t)a2[26] << 8) | a2[27];
-    W[7] = ((uint32_t)a2[28] << 24) | ((uint32_t)a2[29] << 16) | ((uint32_t)a2[30] << 8) | a2[31];
-    W[8] = ((uint32_t)a2[32] << 24) | ((uint32_t)a2[33] << 16) | ((uint32_t)a2[34] << 8) | a2[35];
-    W[9] = ((uint32_t)a2[36] << 24) | ((uint32_t)a2[37] << 16) | ((uint32_t)a2[38] << 8) | a2[39];
-    W[10] = ((uint32_t)a2[40] << 24) | ((uint32_t)a2[41] << 16) | ((uint32_t)a2[42] << 8) | a2[43];
-    W[11] = ((uint32_t)a2[44] << 24) | ((uint32_t)a2[45] << 16) | ((uint32_t)a2[46] << 8) | a2[47];
-    W[12] = ((uint32_t)a2[48] << 24) | ((uint32_t)a2[49] << 16) | ((uint32_t)a2[50] << 8) | a2[51];
-    W[13] = ((uint32_t)a2[52] << 24) | ((uint32_t)a2[53] << 16) | ((uint32_t)a2[54] << 8) | a2[55];
-    W[14] = ((uint32_t)a2[56] << 24) | ((uint32_t)a2[57] << 16) | ((uint32_t)a2[58] << 8) | a2[59];
-    W[15] = ((uint32_t)a2[60] << 24) | ((uint32_t)a2[61] << 16) | ((uint32_t)a2[62] << 8) | a2[63];
+    W[0] = ((uint32_t)chunk[0] << 24) | ((uint32_t)chunk[1] << 16) | ((uint32_t)chunk[2] << 8) | chunk[3];
+    W[1] = ((uint32_t)chunk[4] << 24) | ((uint32_t)chunk[5] << 16) | ((uint32_t)chunk[6] << 8) | chunk[7];
+    W[2] = ((uint32_t)chunk[8] << 24) | ((uint32_t)chunk[9] << 16) | ((uint32_t)chunk[10] << 8) | chunk[11];
+    W[3] = ((uint32_t)chunk[12] << 24) | ((uint32_t)chunk[13] << 16) | ((uint32_t)chunk[14] << 8) | chunk[15];
+    W[4] = ((uint32_t)chunk[16] << 24) | ((uint32_t)chunk[17] << 16) | ((uint32_t)chunk[18] << 8) | chunk[19];
+    W[5] = ((uint32_t)chunk[20] << 24) | ((uint32_t)chunk[21] << 16) | ((uint32_t)chunk[22] << 8) | chunk[23];
+    W[6] = ((uint32_t)chunk[24] << 24) | ((uint32_t)chunk[25] << 16) | ((uint32_t)chunk[26] << 8) | chunk[27];
+    W[7] = ((uint32_t)chunk[28] << 24) | ((uint32_t)chunk[29] << 16) | ((uint32_t)chunk[30] << 8) | chunk[31];
+    W[8] = ((uint32_t)chunk[32] << 24) | ((uint32_t)chunk[33] << 16) | ((uint32_t)chunk[34] << 8) | chunk[35];
+    W[9] = ((uint32_t)chunk[36] << 24) | ((uint32_t)chunk[37] << 16) | ((uint32_t)chunk[38] << 8) | chunk[39];
+    W[10] = ((uint32_t)chunk[40] << 24) | ((uint32_t)chunk[41] << 16) | ((uint32_t)chunk[42] << 8) | chunk[43];
+    W[11] = ((uint32_t)chunk[44] << 24) | ((uint32_t)chunk[45] << 16) | ((uint32_t)chunk[46] << 8) | chunk[47];
+    W[12] = ((uint32_t)chunk[48] << 24) | ((uint32_t)chunk[49] << 16) | ((uint32_t)chunk[50] << 8) | chunk[51];
+    W[13] = ((uint32_t)chunk[52] << 24) | ((uint32_t)chunk[53] << 16) | ((uint32_t)chunk[54] << 8) | chunk[55];
+    W[14] = ((uint32_t)chunk[56] << 24) | ((uint32_t)chunk[57] << 16) | ((uint32_t)chunk[58] << 8) | chunk[59];
+    W[15] = ((uint32_t)chunk[60] << 24) | ((uint32_t)chunk[61] << 16) | ((uint32_t)chunk[62] << 8) | chunk[63];
 
-    uint32_t A = a1[2];
-    uint32_t B = a1[3];
-    uint32_t C = a1[4];
-    uint32_t D = a1[5];
-    uint32_t E = a1[6];
+    uint32_t A = hashState[2];
+    uint32_t B = hashState[3];
+    uint32_t C = hashState[4];
+    uint32_t D = hashState[5];
+    uint32_t E = hashState[6];
 
     for (uint32_t i = 16; i < 80; i += 8) {
         W[i + 0] = _rotl(W[i - 3] ^ W[i - 8] ^ W[i - 14] ^ W[i - 16], 1);
@@ -93,11 +93,11 @@ extern "C" uint64_t sub_141413810(uint32_t* a1, const uint8_t* a2) {
         C = _rotl(C, 30);
     }
 
-    a1[2] += A;
-    a1[3] += B;
-    a1[4] += C;
-    a1[5] += D;
-    a1[6] += E;
+    hashState[2] += A;
+    hashState[3] += B;
+    hashState[4] += C;
+    hashState[5] += D;
+    hashState[6] += E;
 
     return 0;
 }

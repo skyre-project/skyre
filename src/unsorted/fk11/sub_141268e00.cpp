@@ -259,12 +259,13 @@ struct EHGuard {
 };
 }  // namespace
 
-extern "C" char sub_141268e00(char* a1, Struct_141268e00_v2* a2) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" char sub_141268e00(char* target /* src: GUESS (low) */, Struct_141268e00_v2* source /* src: GUESS (low) */) {
     EHGuard eh_guard;
-    Struct_141268e00_v2* copy = a2;
-    Struct_141268e00_v3* info = (Struct_141268e00_v3*)a1;
+    Struct_141268e00_v2* copy = source;
+    Struct_141268e00_v3* info = (Struct_141268e00_v3*)target;
 
-    (*(void (**)(char*))(*(uint64_t*)a1 + 8))(a1);
+    (*(void (**)(char*))(*(uint64_t*)target + 8))(target);
     sub_140ce80e0((char*)&info->unk98, 0, 0, 0);
 
     char* s_1d8 = (char*)copy->unk1D8;
@@ -311,8 +312,8 @@ extern "C" char sub_141268e00(char* a1, Struct_141268e00_v2* a2) {
     FormatTime_b4880(&unk798, (char*)&info->unk78);
 
     info->unk180 = (int64_t)copy->unk798 / 10000000LL;
-    int64_t v11 = copy->unk7A8 ? (int64_t)copy->unk7A0 : 0;
-    info->unk188 = v11 / 10000000LL;
+    int64_t ticks = copy->unk7A8 ? (int64_t)copy->unk7A0 : 0;
+    info->unk188 = ticks / 10000000LL;
 
     info->unk106 = copy->unk7C9;
     info->unk107 = copy->unk7C8;
@@ -330,8 +331,8 @@ extern "C" char sub_141268e00(char* a1, Struct_141268e00_v2* a2) {
     char* unkBB0 = (char*)copy->unkBB0;
     if (unkBB0 == (char*)copy->unkBB8)
         unkBB0 = (char*)&copy->unkBD0;
-    char* v13 = unkBB0 + 0x60ULL * copy->unkBC8;
-    if (unkBB0 != v13) {
+    char* elementsEnd = unkBB0 + 0x60ULL * copy->unkBC8;
+    if (unkBB0 != elementsEnd) {
         do {
             IAllocatorFunctor fn;
             fn.vtbl = vtbl_1417e16e8;
@@ -345,16 +346,16 @@ extern "C" char sub_141268e00(char* a1, Struct_141268e00_v2* a2) {
                 BSString_Set_0d710(elem, unkBB0 + 0x10, 0);
             }
             unkBB0 += 0x60;
-        } while (unkBB0 != v13);
-        info = (Struct_141268e00_v3*)a1;
-        copy = a2;
+        } while (unkBB0 != elementsEnd);
+        info = (Struct_141268e00_v3*)target;
+        copy = source;
     }
 
     uint64_t* unkD50 = (uint64_t*)copy->unkD50;
     if (unkD50 == (uint64_t*)copy->unkD58)
         unkD50 = &copy->unkD70;
-    uint64_t* v17 = unkD50 + copy->unkD68;
-    if (unkD50 != v17) {
+    uint64_t* categoriesEnd = unkD50 + copy->unkD68;
+    if (unkD50 != categoriesEnd) {
         int** unk1C8 = (int**)&info->unk1C8;
         do {
             int categoryFlag = sub_1412b4530(*unkD50);
@@ -377,16 +378,16 @@ extern "C" char sub_141268e00(char* a1, Struct_141268e00_v2* a2) {
                 ++cur;
             }
             ++unkD50;
-        } while (unkD50 != v17);
-        info = (Struct_141268e00_v3*)a1;
-        copy = a2;
+        } while (unkD50 != categoriesEnd);
+        info = (Struct_141268e00_v3*)target;
+        copy = source;
     }
 
     uint64_t* unk7D0 = (uint64_t*)copy->unk7D0;
     if (unk7D0 == (uint64_t*)copy->unk7D8)
         unk7D0 = &copy->unk7F0;
-    uint64_t* v25 = unk7D0 + 9ULL * copy->unk7E8;
-    if (unk7D0 != v25) {
+    uint64_t* pathsEnd = unk7D0 + 9ULL * copy->unk7E8;
+    if (unk7D0 != pathsEnd) {
         TempPath* unkD0 = (TempPath*)&info->unkD0;
         do {
             TempPath argTmp;
@@ -394,20 +395,20 @@ extern "C" char sub_141268e00(char* a1, Struct_141268e00_v2* a2) {
             argTmp.b = unkD0->b;
             argTmp.s1.data = nullptr;
             *(uint32_t*)&argTmp.s1.len = 0;
-            const char* p1 = unkD0->s1.data ? unkD0->s1.data : str_141b58020;
-            BSString_Set_0d710(&argTmp.s1, p1, 0);
+            const char* firstText = unkD0->s1.data ? unkD0->s1.data : str_141b58020;
+            BSString_Set_0d710(&argTmp.s1, firstText, 0);
 
             argTmp.s2.data = nullptr;
             *(uint32_t*)&argTmp.s2.len = 0;
-            const char* p2 = unkD0->s2.data ? unkD0->s2.data : str_141b58020;
-            BSString_Set_0d710(&argTmp.s2, p2, 0);
+            const char* secondText = unkD0->s2.data ? unkD0->s2.data : str_141b58020;
+            BSString_Set_0d710(&argTmp.s2, secondText, 0);
 
-            void* v29 = unk7D0 + 4;
+            void* argsBase = unk7D0 + 4;
             if (unk7D0[2] != unk7D0[0])
-                v29 = (void*)unk7D0[0];
+                argsBase = (void*)unk7D0[0];
 
-            TempPath v77;
-            BSPlatform_ContentId_ContentId_FromOther(&v77, (int*)&argTmp, v29);
+            TempPath builtPath;
+            BSPlatform_ContentId_ContentId_FromOther(&builtPath, (int*)&argTmp, argsBase);
 
             IAllocatorFunctor fn;
             fn.vtbl = vtbl_1417e16e8;
@@ -416,28 +417,28 @@ extern "C" char sub_141268e00(char* a1, Struct_141268e00_v2* a2) {
             fn.vtbl = vtbl_1417e1408;
             if (idx != 0xFFFFFFFFu) {
                 TempPath* dst = (TempPath*)(info->unk1F8)[idx].unk00;
-                dst->a = v77.a;
-                dst->b = v77.b;
+                dst->a = builtPath.a;
+                dst->b = builtPath.b;
                 dst->s1.data = nullptr;
                 *(uint32_t*)&dst->s1.len = 0;
-                const char* d1 = v77.s1.data ? v77.s1.data : str_141b58020;
-                BSString_Set_0d710(&dst->s1, d1, 0);
+                const char* builtFirstText = builtPath.s1.data ? builtPath.s1.data : str_141b58020;
+                BSString_Set_0d710(&dst->s1, builtFirstText, 0);
 
                 dst->s2.data = nullptr;
                 *(uint32_t*)&dst->s2.len = 0;
-                const char* d2 = v77.s2.data ? v77.s2.data : str_141b58020;
-                BSString_Set_0d710(&dst->s2, d2, 0);
+                const char* builtSecondText = builtPath.s2.data ? builtPath.s2.data : str_141b58020;
+                BSString_Set_0d710(&dst->s2, builtSecondText, 0);
                 unkD0 = (TempPath*)&info->unkD0;
             }
-            BSPlatform_ContentId_dtor((char*)&v77);
+            BSPlatform_ContentId_dtor((char*)&builtPath);
             unk7D0 += 9;
-        } while (unk7D0 != v25);
-        copy = a2;
+        } while (unk7D0 != pathsEnd);
+        copy = source;
     }
 
     SmartPtrPair smartPtrPair;
-    Opaque_141268e00_v34* v34 = (Opaque_141268e00_v34*)BSTSmartPointer_assign_MakeShared((void**)&smartPtrPair, (long long)(&copy->unkDB8));
-    std_shared_ptr_assign_8eec0((void**)&info->unk190, (void**)v34);
+    Opaque_141268e00_v34* sharedNode = (Opaque_141268e00_v34*)BSTSmartPointer_assign_MakeShared((void**)&smartPtrPair, (long long)(&copy->unkDB8));
+    std_shared_ptr_assign_8eec0((void**)&info->unk190, (void**)sharedNode);
     volatile long* reference = smartPtrPair.ref;
     if (reference) {
         if (_InterlockedExchangeAdd(reference + 2, -1) == 1) {
@@ -454,14 +455,14 @@ extern "C" char sub_141268e00(char* a1, Struct_141268e00_v2* a2) {
     if (unk1410 == (uint64_t*)copy->unk1418)
         unk1410 = &copy->unk1430;
     info->unk105 = 0;
-    uint64_t* v42 = unk1410 + 0x100ULL * unk1428;
-    uint8_t ret_val = (uint8_t)(uintptr_t)v42;
-    if (unk1410 != v42) {
+    uint64_t* entriesEnd = unk1410 + 0x100ULL * unk1428;
+    uint8_t ret_val = (uint8_t)(uintptr_t)entriesEnd;
+    if (unk1410 != entriesEnd) {
         do {
-            uint32_t v43 = *((uint32_t*)unk1410 + 0x1C9);
+            uint32_t platform = *((uint32_t*)unk1410 + 0x1C9);
             unsigned int cur_plat = bnet_GetConfigNumber_90fc0();
             ret_val = cur_plat;
-            if (v43 == cur_plat) {
+            if (platform == cur_plat) {
                 ret_val = *((uint8_t*)unk1410 + 0x720);
                 info->unk105 = ret_val;
                 if (unk1410[3] != 0) {
@@ -474,57 +475,57 @@ extern "C" char sub_141268e00(char* a1, Struct_141268e00_v2* a2) {
                     info->unk298 = 0;
                     info->unk2A0 = 0;
 
-                    const char* v44 = (const char*)unk1410[0xE7];
-                    if ((const char*)unk1410[0xE9] == v44)
-                        v44 = (const char*)(unk1410 + 0xEB);
+                    const char* sourceText = (const char*)unk1410[0xE7];
+                    if ((const char*)unk1410[0xE9] == sourceText)
+                        sourceText = (const char*)(unk1410 + 0xEB);
                     uint32_t curLen = 0;
-                    if (v44) {
+                    if (sourceText) {
                         size_t len = 0xFFFFFFFFFFFFFFFFULL;
                         do {
                             ++len;
-                        } while (v44[len] != 0);
+                        } while (sourceText[len] != 0);
                         curLen = len;
                     }
-                    uint32_t v46 = curLen + 1;
+                    uint32_t bufferSize = curLen + 1;
                     char* unk260 = (char*)info->unk260;
                     uint16_t unk26A = info->unk26A;
-                    char* v49 = unk260;
-                    if (v46 > unk26A) {
+                    char* destText = unk260;
+                    if (bufferSize > unk26A) {
                         if (MemoryManager_Instance_uiinitFence != 2)
                             MemoryManager_OneTimeInit(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                        void* v50 = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, v46, 0, false);
+                        void* v50 = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, bufferSize, 0, false);
                         info->unk260 = v50;
-                        uint32_t v51 = v50 ? v46 : 0;
-                        unk26A = (v51 <= 0xFFFFu) ? (uint16_t)v51 : 0xFFFFu;
+                        uint32_t allocatedSize = v50 ? bufferSize : 0;
+                        unk26A = (allocatedSize <= 0xFFFFu) ? (uint16_t)allocatedSize : 0xFFFFu;
                         info->unk26A = unk26A;
-                        if (unk26A < v46)
-                            v46 = unk26A;
-                        v49 = (char*)info->unk260;
+                        if (unk26A < bufferSize)
+                            bufferSize = unk26A;
+                        destText = (char*)info->unk260;
                     }
-                    uint32_t v52 = (v46 > curLen) ? curLen : (v46 - 1);
-                    if (v49) {
-                        if (v44) {
+                    uint32_t copyCount = (bufferSize > curLen) ? curLen : (bufferSize - 1);
+                    if (destText) {
+                        if (sourceText) {
                             if (unk26A >= 1) {
-                                if (v49 > v44 && v49 <= v44 + v52) {
-                                    if (v52 != 0) {
-                                        if (unk26A >= (uint64_t)v52) {
-                                            crt_memmove(v49, v44, v52);
+                                if (destText > sourceText && destText <= sourceText + copyCount) {
+                                    if (copyCount != 0) {
+                                        if (unk26A >= (uint64_t)copyCount) {
+                                            crt_memmove(destText, sourceText, copyCount);
                                         } else {
                                             *_errno() = 0x22;
                                             _invalid_parameter_noinfo();
                                         }
                                     }
-                                } else if (v49 != v44) {
-                                    crt_memcpy_s_74d70(v49, unk26A, v44, v52);
+                                } else if (destText != sourceText) {
+                                    crt_memcpy_s_74d70(destText, unk26A, sourceText, copyCount);
                                 }
-                                ((char*)info->unk260)[v52] = 0;
-                                info->unk268 = (v52 <= 0xFFFFu) ? (uint16_t)v52 : 0xFFFFu;
+                                ((char*)info->unk260)[copyCount] = 0;
+                                info->unk268 = (copyCount <= 0xFFFFu) ? (uint16_t)copyCount : 0xFFFFu;
                             } else {
                                 info->unk268 = 0;
                             }
                         } else {
-                            if (v46 != 0) {
-                                *v49 = 0;
+                            if (bufferSize != 0) {
+                                *destText = 0;
                                 info->unk268 = 0;
                             } else {
                                 info->unk260 = 0;
@@ -538,57 +539,57 @@ extern "C" char sub_141268e00(char* a1, Struct_141268e00_v2* a2) {
                         }
                     }
 
-                    const char* v55 = (const char*)unk1410[0xF4];
-                    if ((const char*)unk1410[0xF6] == v55)
-                        v55 = (const char*)(unk1410 + 0xF8);
-                    uint32_t v56 = 0;
-                    if (v55) {
+                    const char* idText = (const char*)unk1410[0xF4];
+                    if ((const char*)unk1410[0xF6] == idText)
+                        idText = (const char*)(unk1410 + 0xF8);
+                    uint32_t idLen = 0;
+                    if (idText) {
                         uint64_t len = 0xFFFFFFFFFFFFFFFFULL;
                         do {
                             ++len;
-                        } while (v55[len] != 0);
-                        v56 = len;
+                        } while (idText[len] != 0);
+                        idLen = len;
                     }
-                    uint32_t v57 = v56 + 1;
+                    uint32_t idSize = idLen + 1;
                     char* unk270 = (char*)info->unk270;
                     uint16_t unk27A = info->unk27A;
-                    char* v60 = unk270;
-                    if (v57 > unk27A) {
+                    char* idDest = unk270;
+                    if (idSize > unk27A) {
                         if (MemoryManager_Instance_uiinitFence != 2)
                             MemoryManager_OneTimeInit(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                        void* v61 = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, v57, 0, false);
-                        info->unk270 = v61;
-                        uint32_t v62 = v61 ? v57 : 0;
-                        unk27A = (v62 <= 0xFFFFu) ? (uint16_t)v62 : 0xFFFFu;
+                        void* idAllocated = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, idSize, 0, false);
+                        info->unk270 = idAllocated;
+                        uint32_t idAllocatedSize = idAllocated ? idSize : 0;
+                        unk27A = (idAllocatedSize <= 0xFFFFu) ? (uint16_t)idAllocatedSize : 0xFFFFu;
                         info->unk27A = unk27A;
-                        if (unk27A < v57)
-                            v57 = unk27A;
-                        v60 = (char*)info->unk270;
+                        if (unk27A < idSize)
+                            idSize = unk27A;
+                        idDest = (char*)info->unk270;
                     }
-                    uint32_t v63 = (v57 > v56) ? v56 : (v57 - 1);
-                    if (v60) {
-                        if (v55) {
+                    uint32_t idCopyCount = (idSize > idLen) ? idLen : (idSize - 1);
+                    if (idDest) {
+                        if (idText) {
                             if (unk27A >= 1) {
-                                if (v60 > v55 && v60 <= v55 + v63) {
-                                    if (v63 != 0) {
-                                        if (unk27A >= (uint64_t)v63) {
-                                            crt_memmove(v60, v55, v63);
+                                if (idDest > idText && idDest <= idText + idCopyCount) {
+                                    if (idCopyCount != 0) {
+                                        if (unk27A >= (uint64_t)idCopyCount) {
+                                            crt_memmove(idDest, idText, idCopyCount);
                                         } else {
                                             *_errno() = 0x22;
                                             _invalid_parameter_noinfo();
                                         }
                                     }
-                                } else if (v60 != v55) {
-                                    crt_memcpy_s_74d70(v60, unk27A, v55, v63);
+                                } else if (idDest != idText) {
+                                    crt_memcpy_s_74d70(idDest, unk27A, idText, idCopyCount);
                                 }
-                                ((char*)info->unk270)[v63] = 0;
-                                info->unk278 = (v63 <= 0xFFFFu) ? (uint16_t)v63 : 0xFFFFu;
+                                ((char*)info->unk270)[idCopyCount] = 0;
+                                info->unk278 = (idCopyCount <= 0xFFFFu) ? (uint16_t)idCopyCount : 0xFFFFu;
                             } else {
                                 info->unk278 = 0;
                             }
                         } else {
-                            if (v57 != 0) {
-                                *v60 = 0;
+                            if (idSize != 0) {
+                                *idDest = 0;
                                 info->unk278 = 0;
                             } else {
                                 info->unk270 = 0;
@@ -603,21 +604,21 @@ extern "C" char sub_141268e00(char* a1, Struct_141268e00_v2* a2) {
                     }
 
                     info->unk288 = unk1410[0xF3];
-                    Struct_141268e00_v37* v37 = (Struct_141268e00_v37*)unk1410[0];
+                    Struct_141268e00_v37* entryCursor = (Struct_141268e00_v37*)unk1410[0];
                     if (unk1410[0] == unk1410[1])
-                        v37 = (Struct_141268e00_v37*)(unk1410 + 4);
-                    char* v36 = (char*)v37 + 0x380ULL * unk1410[3];
-                    if ((char*)v37 == v36) {
+                        entryCursor = (Struct_141268e00_v37*)(unk1410 + 4);
+                    char* entryEnd = (char*)entryCursor + 0x380ULL * unk1410[3];
+                    if ((char*)entryCursor == entryEnd) {
                         ret_val = info->unk258;
                     } else {
                         do {
-                            info->unk280 = v37->unk18;
-                            info->unk290 = v37->unk00;
-                            info->unk298 = v37->unk10;
-                            info->unk2A0 = v37->unk08;
+                            info->unk280 = entryCursor->unk18;
+                            info->unk290 = entryCursor->unk00;
+                            info->unk298 = entryCursor->unk10;
+                            info->unk2A0 = entryCursor->unk08;
                             info->unk258 = 1;
-                            ++v37;
-                        } while ((char*)v37 != v36);
+                            ++entryCursor;
+                        } while ((char*)entryCursor != entryEnd);
                         ret_val = 1;
                     }
                     if (ret_val)
@@ -625,7 +626,7 @@ extern "C" char sub_141268e00(char* a1, Struct_141268e00_v2* a2) {
                 }
             }
             unk1410 += 0x100;
-        } while (unk1410 != v42);
+        } while (unk1410 != entriesEnd);
     }
     return ret_val;
 }

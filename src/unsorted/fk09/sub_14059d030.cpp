@@ -106,10 +106,10 @@ struct Vec {
 };
 }
 
-extern "C" bool sub_14059d030(TaskSharedPtr a1, bool a2) {
+extern "C" bool sub_14059d030(TaskSharedPtr taskRef /* src: GUESS (low) */, bool forceFlag /* src: GUESS (low) */) {
     bool res = false;
     Vec vec;
-    TaskObj* ptr = a1.ptr;
+    TaskObj* ptr = taskRef.ptr;
     int status = ptr->status;
     if (status == 0) {
         unsigned int id = ptr->id;
@@ -118,7 +118,7 @@ extern "C" bool sub_14059d030(TaskSharedPtr a1, bool a2) {
         entry.str.data = nullptr;
         entry.str.size = 0;
         BSString_Set_0d710(&entry.str, name, 0);
-        entry.flag = a2;
+        entry.flag = forceFlag;
         entry.f14 = 900;
         entry.f18 = 507;
 

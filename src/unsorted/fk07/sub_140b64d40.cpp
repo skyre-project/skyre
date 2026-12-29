@@ -6,11 +6,11 @@
 
 extern "C" float DAT_141b5be28;
 
-extern "C" int sub_140b64d40(hkpLimitedHingeConstraintData* a1, float a2) {
-    if (a2 < 0.0f) {
-        a1->atoms.ballSocket.inertiaStabilizationFactor = 0.0f;
+extern "C" int sub_140b64d40(hkpLimitedHingeConstraintData* constraint /* src: GUESS (medium) */, float factor /* src: GUESS (medium) */) {
+    if (factor < 0.0f) {
+        constraint->atoms.ballSocket.inertiaStabilizationFactor = 0.0f;
         return 0;
     }
-    a1->atoms.ballSocket.inertiaStabilizationFactor = _mm_cvtss_f32(_mm_min_ss(_mm_set_ss(a2), _mm_set_ss(kFloat_1_copy10)));
+    constraint->atoms.ballSocket.inertiaStabilizationFactor = _mm_cvtss_f32(_mm_min_ss(_mm_set_ss(factor), _mm_set_ss(kFloat_1_copy10)));
     return 0;
 }

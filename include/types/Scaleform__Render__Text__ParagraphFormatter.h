@@ -9,7 +9,7 @@
 
 struct Scaleform__Render__Text__ParagraphFormatter {
     SKD_METHOD long long FinalizeLine();                // sub_140e49670
-    SKD_METHOD uint64_t Format(unsigned long long* a2);                // sub_140e4a3c0
+    SKD_METHOD uint64_t Format(unsigned long long* paragraph /* src: GUESS (medium) */);                // sub_140e4a3c0
     SKD_METHOD float GetActualFontSize();               // sub_140e4c750
     SKD_METHOD bool HandleCustomWordWrap();             // sub_140e4df70
 };

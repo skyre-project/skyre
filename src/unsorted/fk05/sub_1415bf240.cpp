@@ -82,22 +82,22 @@ struct DstArray {
 
 }  // namespace
 
-extern "C" unsigned sub_1415bf240(const Struct_1415bf9b0* a1, DstArray* a2) {
+extern "C" unsigned sub_1415bf240(const Struct_1415bf9b0* source /* src: GUESS (medium) */, DstArray* target /* src: GUESS (medium) */) {
     unsigned i = 0;
-    if ((const unsigned int)a1->arrayE0.size) {
+    if ((const unsigned int)source->arrayE0.size) {
         do {
-            const Entry* src = (const Entry* const)a1->arrayE0.data + i;
+            const Entry* src = (const Entry* const)source->arrayE0.data + i;
             Entry tmp(*src);
             unsigned idx;
             {
-                AllocFunctor func(a2);
-                idx = BSTArrayBase_AddUninitialized(&a2->size, &func, a2->cap, 0x28u);
+                AllocFunctor func(target);
+                idx = BSTArrayBase_AddUninitialized(&target->size, &func, target->cap, 0x28u);
             }
-            Entry* dst = a2->data + idx;
+            Entry* dst = target->data + idx;
             __assume(dst != nullptr);
             new (dst) Entry(tmp);
             ++i;
-        } while (i < (const unsigned int)a1->arrayE0.size);
+        } while (i < (const unsigned int)source->arrayE0.size);
     }
-    return a2->size;
+    return target->size;
 }

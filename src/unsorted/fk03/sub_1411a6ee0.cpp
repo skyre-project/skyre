@@ -11,12 +11,12 @@ static_assert(sizeof(Struct_1411a6ee0_a1) == 0x438, "Struct_1411a6ee0_a1 layout"
 }
 extern "C" void crt_free(void* ptr);  // 1415a9a02
 
-extern "C" void sub_1411a6ee0(Struct_1411a6ee0_a1* a1, void* a2) {
-    if (a1 && a2) {
-        void (*fn)(void*, void*) = *(void (**)(void*, void*))a1->unk430;
+extern "C" void sub_1411a6ee0(Struct_1411a6ee0_a1* allocator /* src: GUESS (medium) */, void* memory /* src: GUESS (medium) */) {
+    if (allocator && memory) {
+        void (*fn)(void*, void*) = *(void (**)(void*, void*))allocator->unk430;
         if (fn)
-            fn(a1, a2);
+            fn(allocator, memory);
         else
-            crt_free(a2);
+            crt_free(memory);
     }
 }

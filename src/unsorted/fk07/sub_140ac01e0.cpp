@@ -67,8 +67,8 @@ extern "C" void hkQueue_hkTrackerScanSnapshot_Block_const_releaseMemory(void* a1
 extern "C" long long hkQueue_hkTrackerScanSnapshot_Block_const_setCapacity(void* a1, int a2);  // 140ac1fa0
 extern "C" long long hkTrackerLayoutCalculator_getLayout(long long a1, unsigned long long a2);  // 140ac2720
 
-extern "C" void sub_140ac01e0(Struct_140ac01e0_a1* a1, uint64_t a2, const Table* a3, u64* a4, Map* a5) {
-    hkMapBase_insert_a6a60(a5, hkContainerHeapAllocator_s_alloc, a2, 0);
+extern "C" void sub_140ac01e0(Struct_140ac01e0_a1* scanState /* src: GUESS (low) */, uint64_t startKey /* src: GUESS (low) */, const Table* excludeTable /* src: GUESS (low) */, u64* keyFilter /* src: GUESS (low) */, Map* visitedMap /* src: GUESS (low) */) {
+    hkMapBase_insert_a6a60(visitedMap, hkContainerHeapAllocator_s_alloc, startKey, 0);
 
     Arr q;
     sub_140ac1e40(&q);
@@ -92,9 +92,9 @@ extern "C" void sub_140ac01e0(Struct_140ac01e0_a1* a1, uint64_t a2, const Table*
     count = count + 1;
     q.tail = tail;
     q.count = count;
-    q.data[writeIdx] = a2;
+    q.data[writeIdx] = startKey;
 
-    hkTrackerLayoutCalculator* ctx = (hkTrackerLayoutCalculator*)a1->unkE0;  // src: GUESS (confidence: low) (read off the code: ctx -> hkTrackerLayoutCalculator)
+    hkTrackerLayoutCalculator* ctx = (hkTrackerLayoutCalculator*)scanState->unkE0;  // src: GUESS (confidence: low) (read off the code: ctx -> hkTrackerLayoutCalculator)
     if (count != 0) {
         int32_t head = q.head;
         do {
@@ -113,19 +113,19 @@ extern "C" void sub_140ac01e0(Struct_140ac01e0_a1* a1, uint64_t a2, const Table*
                 int64_t baseOffset = cur->unk1C;
                 int32_t idx = cur->unk20 - 1;
                 if (idx >= 0) {
-                    uint64_t* edgePtr = (uint64_t*)((int64_t)a1->unk40 + 8 * baseOffset + 8LL * idx);
+                    uint64_t* edgePtr = (uint64_t*)((int64_t)scanState->unk40 + 8 * baseOffset + 8LL * idx);
                     do {
                         uint64_t next = *edgePtr;
                         if (next) {
-                            if ((int32_t)hkMapBase_findKey(a5, next) > a5->maxIdx) {
-                                if (!a3 || (int32_t)hkMapBase_findKey(a3, next) > a3->maxIdx) {
+                            if ((int32_t)hkMapBase_findKey(visitedMap, next) > visitedMap->maxIdx) {
+                                if (!excludeTable || (int32_t)hkMapBase_findKey(excludeTable, next) > excludeTable->maxIdx) {
                                     int32_t rem = -1;
                                     if (info && !info->unk3D)
                                         rem = idx % info->unk20;
                                     char resByte;
                                     using FilterFn = char*(__fastcall*)(void*, char*, uint64_t, uint64_t, int64_t, int64_t, int32_t);
-                                    if (!a4 || *(*(FilterFn*)((int64_t)(*a4) + 8))(a4, &resByte, (uint64_t)cur, next, (int64_t)ctx, (int64_t)info, rem)) {
-                                        hkMapBase_insert_a6a60(a5, hkContainerHeapAllocator_s_alloc, next, (uint64_t)cur);
+                                    if (!keyFilter || *(*(FilterFn*)((int64_t)(*keyFilter) + 8))(keyFilter, &resByte, (uint64_t)cur, next, (int64_t)ctx, (int64_t)info, rem)) {
+                                        hkMapBase_insert_a6a60(visitedMap, hkContainerHeapAllocator_s_alloc, next, (uint64_t)cur);
                                         if (count >= cap) {
                                             int32_t newCap = 8;
                                             if (cap)

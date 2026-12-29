@@ -3,6 +3,6 @@
 #include "types/BSImagespaceShaderISPerlinNoiseCS.h"
 #include "skd_derived.h"
 
-extern "C" BSImagespaceShaderISPerlinNoiseCS* sub_1415076b4(ImageSpaceEffect* a1, char a2) {
-    return (BSImagespaceShaderISPerlinNoiseCS*)SKD_DERIVED(BSImagespaceShaderISPerlinNoiseCS, a1)->DeletingDtor(a2);
+extern "C" BSImagespaceShaderISPerlinNoiseCS* sub_1415076b4(ImageSpaceEffect* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (BSImagespaceShaderISPerlinNoiseCS*)SKD_DERIVED(BSImagespaceShaderISPerlinNoiseCS, subobject)->DeletingDtor(deleteFlags);
 }

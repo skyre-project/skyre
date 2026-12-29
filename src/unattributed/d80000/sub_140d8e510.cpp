@@ -6,8 +6,8 @@ struct GASTextFieldObject;
 
 extern "C" GASTextFieldObject* GASTextFieldObject_delete(GASTextFieldObject* self /* src: SCALEFORM_SDK (GFx) */, char a2 /* src: SCALEFORM_SDK (GFx) */);  // 140d8e880
 
-extern "C" GASTextFieldObject* sub_140d8e510(GASTextFieldObject* subobject /* src: GUESS (high) */, char a2 /* src: GUESS (high) (passed through untouched in dl) */) {
+extern "C" GASTextFieldObject* sub_140d8e510(GASTextFieldObject* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) (passed through untouched in dl) */) {
     // The subobject sits 0x20 bytes into the full object.
     GASTextFieldObject* self = (GASTextFieldObject*)((char*)subobject - 0x20);
-    return GASTextFieldObject_delete(self, a2);
+    return GASTextFieldObject_delete(self, deleteFlags);
 }

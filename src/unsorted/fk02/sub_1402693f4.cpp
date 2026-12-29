@@ -3,6 +3,6 @@
 #include "types/TESAmmo.h"
 #include "skd_derived.h"
 
-extern "C" TESAmmo* sub_1402693f4(TESFullName* a1, int a2) {
-    return (TESAmmo*)SKD_DERIVED(TESAmmo, a1)->DeletingDtor(a2);
+extern "C" TESAmmo* sub_1402693f4(TESFullName* subobject /* src: GUESS (high) */, int deleteFlags /* src: GUESS (high) */) {
+    return (TESAmmo*)SKD_DERIVED(TESAmmo, subobject)->DeletingDtor(deleteFlags);
 }

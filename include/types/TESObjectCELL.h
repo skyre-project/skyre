@@ -271,7 +271,7 @@ struct TESObjectCELL : public TESForm, public TESFullName {
     SKD_METHOD void* GetIntSeenSection(uint8_t x /* src: GUESS (high) */, uint8_t y /* src: GUESS (high) */, bool create /* src: GUESS (medium) */); // sub_1402c8fe0
     SKD_METHOD unsigned Unlock();                       // sub_1402cbef0
     SKD_METHOD void FreeLoadedData();                   // sub_1402cc340
-    SKD_METHOD void AttachReference3D(TESObjectREFR* param_2);     // sub_1402d77d0
+    SKD_METHOD void AttachReference3D(TESObjectREFR* placedRef /* src: GUESS (medium) */);     // sub_1402d77d0
     SKD_METHOD unsigned char EnumReferencesCloseToPoint(void* userData /* src: GUESS (low) */, float radius /* src: GUESS (medium) */, void* extraData /* src: GUESS (low) */, float heightLimit /* src: GUESS (low) */, void* visitor /* src: GUESS (medium) */, void* visitorContext /* src: GUESS (low) */); // sub_1402c2e60
     SKD_METHOD void QueueValidRefHandles(Opaque_1402b9b90_queue* queue /* src: GUESS (low) */); // sub_1402b9b90
     SKD_METHOD char UpdateHandleListRef(float deltaTime /* src: GUESS (medium) */, void** holder /* src: GUESS (low) */); // sub_1402b9e10

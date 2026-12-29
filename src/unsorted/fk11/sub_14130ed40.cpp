@@ -97,8 +97,8 @@ struct FullObj : BaseObj {
 
 }  // namespace
 
-extern "C" void** sub_14130ed40(char* a1, Struct_14130ed40_a2* out /* src: GUESS (medium) */) {
-    FullObj* obj = new FullObj(a1);
+extern "C" void** sub_14130ed40(char* source /* src: GUESS (low) */, Struct_14130ed40_a2* out /* src: GUESS (medium) */) {
+    FullObj* obj = new FullObj(source);
     out->unk00 = obj;
     out->unk08 = (void*)&bnet_DeleteObject_0b720;
     return (void**)out;

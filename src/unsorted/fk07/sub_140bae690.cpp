@@ -47,6 +47,7 @@ __forceinline float minss(float a, float b) {
 }
 }
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" float sub_140bae690(ArrData* constraints, char* entity, float maxScale) {
     ArrData localArr;
     localArr.data = localArr.storage;
@@ -99,19 +100,19 @@ extern "C" float sub_140bae690(ArrData* constraints, char* entity, float maxScal
         char* motion = entity + 0x150;
         (*(void(__fastcall**)(char*, float*))(*(uintptr_t*)motion + 0x28))(motion, inertia);
 
-        float d1 = inertia[5];
-        float d2 = inertia[10];
-        float d0 = inertia[0];
-        float maxDiag = maxss(maxss(d1, d2), d0);
+        float diagY = inertia[5];
+        float diagZ = inertia[10];
+        float diagX = inertia[0];
+        float maxDiag = maxss(maxss(diagY, diagZ), diagX);
 
         if (sumChild == 0.0f) {
             result = maxDiag;
         } else {
             float scaledMax = maxDiag * maxScale;
             float clamped = maxss(minss(scaledMax, sumChild), maxChild);
-            inertia[0] = maxss(d0, clamped);
-            inertia[5] = maxss(d1, clamped);
-            inertia[10] = maxss(d2, clamped);
+            inertia[0] = maxss(diagX, clamped);
+            inertia[5] = maxss(diagY, clamped);
+            inertia[10] = maxss(diagZ, clamped);
             sub_140b4ce10(entity);
             result = maxss(minss(maxDiag + sumChild, scaledMax), clamped);
         }

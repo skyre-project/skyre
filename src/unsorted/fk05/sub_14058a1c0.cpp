@@ -186,80 +186,81 @@ __forceinline void ReleaseCtrl(RefBlock* volatile& slot) {
 }
 }
 
-extern "C" void sub_14058a1c0(MarketplaceContent* a1, MarketplaceContentRecord* a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_14058a1c0(MarketplaceContent* content /* src: GUESS (medium) */, MarketplaceContentRecord* record /* src: GUESS (medium) */) {
     const char* defStr = str_141b58020;
     {
-        Rec rec((const Rec*)((Struct_14058a1c0_a2_2*)a2)->unk98);
-        a1->unk50 = rec.val;
+        Rec rec((const Rec*)((Struct_14058a1c0_a2_2*)record)->unk98);
+        content->unk50 = rec.val;
         const char* s = defStr;
         if (rec.str)
             s = rec.str;
-        BSString_Set_0d710((BSStr*)&a1->unk58, s, 0);
+        BSString_Set_0d710((BSStr*)&content->unk58, s, 0);
     }
 
-    (a1->unk70) = a2->unk138;
-    a1->unk89 = a2->unk10C;
-    (a1->unk8F) = a2->unk112;
-    if (a2->unk298 > 0)
-        a1->unk8B = a2->unk105;
+    (content->unk70) = record->unk138;
+    content->unk89 = record->unk10C;
+    (content->unk8F) = record->unk112;
+    if (record->unk298 > 0)
+        content->unk8B = record->unk105;
     else
-        a1->unk8B = a2->unk104;
-    a1->unk8A = a2->unk104;
-    a1->unk68 = a2->unk290;
+        content->unk8B = record->unk104;
+    content->unk8A = record->unk104;
+    content->unk68 = record->unk290;
 
-    const char* s88 = (const char*)a2->unk88;
+    const char* idString = (const char*)record->unk88;
     const char* arg = defStr;
-    if (s88)
-        arg = s88;
+    if (idString)
+        arg = idString;
     if (sub_141257a00(g_pBSPlatform_BSBethesdaPlatform, arg)) {
-        const char* s88_2 = (const char*)a2->unk88;
-        const char* arg2 = defStr;
+        const char* s88_2 = (const char*)record->unk88;
+        const char* platformName = defStr;
         if (s88_2)
-            arg2 = s88_2;
-        BSString_Set_0d710((BSStr*)&a1->unk98, arg2, 0);
+            platformName = s88_2;
+        BSString_Set_0d710((BSStr*)&content->unk98, platformName, 0);
     }
 
-    void* obj1 = a1->unkA8;
+    void* obj1 = content->unkA8;
     if (!obj1 || !(**(bool (***)(void*))obj1)(obj1)) {  // FIX vcall0: retail `mov rax,[p]; call [rax]` = vtable slot 0, was calling the vtable pointer
-        RefBlock* c1 = (RefBlock*)a2->unk198;
-        if (c1) {
-            _InterlockedIncrement(&c1->uses);
-            c1 = (RefBlock*)a2->unk198;
+        RefBlock* firstBlock = (RefBlock*)record->unk198;
+        if (firstBlock) {
+            _InterlockedIncrement(&firstBlock->uses);
+            firstBlock = (RefBlock*)record->unk198;
         }
         struct {
             void* p;
             RefBlock* volatile c;
         } tmp1;
-        tmp1.p = a2->unk190;
-        tmp1.c = c1;
-        std_shared_ptr_assign_8eec0(&a1->unkA8, &tmp1.p);
+        tmp1.p = record->unk190;
+        tmp1.c = firstBlock;
+        std_shared_ptr_assign_8eec0(&content->unkA8, &tmp1.p);
         ReleaseCtrl(tmp1.c);
     }
 
-    void* obj2 = a1->unkB8;
+    void* obj2 = content->unkB8;
     if (!obj2 || !(**(bool (***)(void*))obj2)(obj2)) {  // FIX vcall0: retail `mov rax,[p]; call [rax]` = vtable slot 0, was calling the vtable pointer
-        RefBlock* c2 = (RefBlock*)a2->unk1A8;
-        if (c2) {
-            _InterlockedIncrement(&c2->uses);
-            c2 = (RefBlock*)a2->unk1A8;
+        RefBlock* secondBlock = (RefBlock*)record->unk1A8;
+        if (secondBlock) {
+            _InterlockedIncrement(&secondBlock->uses);
+            secondBlock = (RefBlock*)record->unk1A8;
         }
         struct {
             void* p;
             RefBlock* volatile c;
         } tmp2;
-        tmp2.p = a2->unk1A0;
-        tmp2.c = c2;
-        std_shared_ptr_assign_8eec0(&a1->unkB8, &tmp2.p);
+        tmp2.p = record->unk1A0;
+        tmp2.c = secondBlock;
+        std_shared_ptr_assign_8eec0(&content->unkB8, &tmp2.p);
         ReleaseCtrl(tmp2.c);
     }
 
-    if (a1->unkD8 == 0) {
-        unsigned int count = a2->unk1C0;
+    if (content->unkD8 == 0) {
+        unsigned int count = record->unk1C0;
         if (count != 0) {
-            Struct_14058a1c0_arr* arr = (Struct_14058a1c0_arr*)&a1->unkC8;
+            Struct_14058a1c0_arr* arr = (Struct_14058a1c0_arr*)&content->unkC8;
             for (unsigned int i = 0; i < count; ++i) {
                 SharedPtr sp;
-                uint64_t* src = (uint64_t*)sub_14125dfb0((char*)a2, (unsigned long long*)&sp, i);
+                uint64_t* src = (uint64_t*)sub_14125dfb0((char*)record, (unsigned long long*)&sp, i);
                 unsigned int idx;
                 {
                     IAllocatorFunctor func(((char*)arr));
@@ -277,18 +278,18 @@ extern "C" void sub_14058a1c0(MarketplaceContent* a1, MarketplaceContentRecord* 
         }
     }
 
-    if (a1->unk80 == 0) {
-        SharedPtr sp2;
-        sub_14125e360((char*)a2, &sp2.ptr);
-        if (sp2.ptr) {
-            const char* pstr = ((Struct_14058a1c0_ptr*)sp2.ptr)->unk98;
+    if (content->unk80 == 0) {
+        SharedPtr linkedObject;
+        sub_14125e360((char*)record, &linkedObject.ptr);
+        if (linkedObject.ptr) {
+            const char* pstr = ((Struct_14058a1c0_ptr*)linkedObject.ptr)->unk98;
             if (pstr)
                 defStr = pstr;
-            BSString_Set_0d710((BSStr*)&a1->unk78, defStr, 0);
+            BSString_Set_0d710((BSStr*)&content->unk78, defStr, 0);
         }
     }
 
-    a1->unk8C = 1;
-    (a1->unk8D) = a2->unkF8 != nullptr;
-    ((void (*)(char*))DownloadQueue_Update)((char*)a1);
+    content->unk8C = 1;
+    (content->unk8D) = record->unkF8 != nullptr;
+    ((void (*)(char*))DownloadQueue_Update)((char*)content);
 }

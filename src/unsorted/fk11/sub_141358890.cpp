@@ -106,9 +106,9 @@ struct Record {
 
 }  // namespace
 
-extern "C" __int64 sub_141358890(Struct_141358890_a1* a1, Struct_141358890_a2* a2) {
+extern "C" __int64 sub_141358890(Struct_141358890_a1* client /* src: GUESS (medium) */, Struct_141358890_a2* reply /* src: GUESS (medium) */) {
     long long view[2];
-    Struct_141358890_vp* vp = (Struct_141358890_vp*)bnet_HttpResponse_GetErrorMessage(a2, view);
+    Struct_141358890_vp* vp = (Struct_141358890_vp*)bnet_HttpResponse_GetErrorMessage(reply, view);
 
     Str512 str;
     const char* p = (const char*)vp->unk00;
@@ -145,9 +145,9 @@ extern "C" __int64 sub_141358890(Struct_141358890_a1* a1, Struct_141358890_a2* a
         ++p;
     }
 
-    Record tmp(a2->unk0C, a2->unk10, str);
+    Record tmp(reply->unk0C, reply->unk10, str);
 
-    Struct_141358890_dst* dst = (Struct_141358890_dst*)a1->unk23028;
+    Struct_141358890_dst* dst = (Struct_141358890_dst*)client->unk23028;
     dst->unk98 = tmp.f0;
     dst->unk9C = tmp.f4;
 
@@ -161,8 +161,8 @@ extern "C" __int64 sub_141358890(Struct_141358890_a1* a1, Struct_141358890_a2* a
     dst->unk2C0 = 0;
     FixedString_Append_8baf0(&dst->unk2B0, tmp.s2.buf, tmp.s2.len);
 
-    Struct_141358890_vtbl* vtbl = (Struct_141358890_vtbl*)*(char**)a1;
+    Struct_141358890_vtbl* vtbl = (Struct_141358890_vtbl*)*(char**)client;
     __int64 r = (((long long (*)(void*, unsigned int, unsigned int))vtbl->unk28))(
-        a1, a2->unk0C, a2->unk10);
-    return (((long long (*)(void*, long long))vtbl->unk30))(a1, r);
+        client, reply->unk0C, reply->unk10);
+    return (((long long (*)(void*, long long))vtbl->unk30))(client, r);
 }

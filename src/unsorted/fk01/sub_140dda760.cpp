@@ -198,8 +198,9 @@ extern "C" __int64* GFxMovieDefImpl_GetCharacterCreateInfo(char* a1, __int64* a2
 extern "C" __int64 GFxMovieDefImpl_GetNameOfExportedResource(__int64 a1, unsigned char* a2);  // 140d80a90
 extern "C" __int64 GFxButtonCharacter_UnloadCharacterAtIndex(GFxButtonCharacter* a1, unsigned int a2);  // 140ddbab0
 
-extern "C" Struct_140dda760* sub_140dda760(GFxButtonCharacter* a1) {
-    Struct_140dda760* result = (Struct_140dda760*)a1->unk110;
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" Struct_140dda760* sub_140dda760(GFxButtonCharacter* buttonHost /* src: GUESS (low) */) {
+    Struct_140dda760* result = (Struct_140dda760*)buttonHost->unk110;
     unsigned int idx = 0;
     if (result->unk30 == 0)
         return result;
@@ -207,8 +208,8 @@ extern "C" Struct_140dda760* sub_140dda760(GFxButtonCharacter* a1) {
     size_t i = 0;
     do {
         uint64_t base = result->unk28;
-        RefCountObj** slotArr = (RefCountObj**)a1->unk120;
-        int mode = a1->unk140;
+        RefCountObj** slotArr = (RefCountObj**)buttonHost->unk120;
+        int mode = buttonHost->unk140;
         Entry96* entry = reinterpret_cast<Entry96*>(&((Entry96*)base)[i]);
 
         if (slotArr[i] == nullptr) {
@@ -224,18 +225,18 @@ extern "C" Struct_140dda760* sub_140dda760(GFxButtonCharacter* a1) {
             }
 
             if (cond || (entry->flags5c & 1) != 0) {
-                int id1 = entry->id50;
-                __int64 v58[2];
-                GFxMovieDefImpl_GetCharacterCreateInfo((char*)a1->unkC8, v58, &id1);
-                if (v58[0] != 0) {
-                    uint64_t base2 = ((Struct_140dda760*)a1->unk110)->unk28;
+                int charIdFirst = entry->id50;
+                __int64 createPair[2];
+                GFxMovieDefImpl_GetCharacterCreateInfo((char*)buttonHost->unkC8, createPair, &charIdFirst);
+                if (createPair[0] != 0) {
+                    uint64_t base2 = ((Struct_140dda760*)buttonHost->unk110)->unk28;
                     Entry96* entry2 = reinterpret_cast<Entry96*>(&((Entry96*)base2)[i]);
-                    int id2 = entry->id50;
+                    int charIdSecond = entry->id50;
                     typedef char*(__fastcall * CreateFn)(__int64, __int64, int*, __int64);
-                    Struct_140dda760_obj* obj = (Struct_140dda760_obj*)((char* (*)(long long, long long, int*, long long))(*(const GFxCharacterDef_vtbl**)(v58[0]))->CreateCharacter)(  // class: GUESS (confidence: medium) (read, not recorded)
-                        v58[0], (__int64)a1, &id2, v58[1]);
+                    Struct_140dda760_obj* obj = (Struct_140dda760_obj*)((char* (*)(long long, long long, int*, long long))(*(const GFxCharacterDef_vtbl**)(createPair[0]))->CreateCharacter)(  // class: GUESS (confidence: medium) (read, not recorded)
+                        createPair[0], (__int64)buttonHost, &charIdSecond, createPair[1]);
 
-                    RefCountObj** slots = (RefCountObj**)a1->unk120;
+                    RefCountObj** slots = (RefCountObj**)buttonHost->unk120;
                     if (obj)
                         ++obj->unk08;
                     if (slots[i])
@@ -268,30 +269,30 @@ extern "C" Struct_140dda760* sub_140dda760(GFxButtonCharacter* a1) {
 
                     GFxSprite* target = (GFxSprite*)(((*(uint8_t*)&obj->unk96 >> 7) & 1) ? (char*)obj : nullptr);
                     if (target) {
-                        Struct_140dda760_ctx* ctx = (Struct_140dda760_ctx*)((char* (*)(long long))(*(const GFxButtonCharacter_vtbl**)a1)->GetMovieRoot)((__int64)a1);  // class: GUESS (confidence: medium) (read, not recorded)
+                        Struct_140dda760_ctx* ctx = (Struct_140dda760_ctx*)((char* (*)(long long))(*(const GFxButtonCharacter_vtbl**)buttonHost)->GetMovieRoot)((__int64)buttonHost);  // class: GUESS (confidence: medium) (read, not recorded)
                         char* sub = (char*)&target->unk98;
                         if (((unsigned int (*)(char*))(*(const GASObjectInterface_vtbl**)sub)->GASObjectInterface_02)(sub) == 2) {  // class: GUESS (confidence: medium) (read, not recorded)
-                            Opaque_140dda760_mgr* mgr = (Opaque_140dda760_mgr*)((void* (*)(long long))(*(const GFxButtonCharacter_vtbl**)a1)->GetGC)((__int64)a1);  // class: GUESS (confidence: medium) (read, not recorded)
-                            int id3 = entry->id50;
-                            Pair53 v53;
-                            _mm_storeu_si128(reinterpret_cast<__m128i*>(&v53.p0), _mm_setzero_si128());
-                            v53.flags = 0;
+                            Opaque_140dda760_mgr* mgr = (Opaque_140dda760_mgr*)((void* (*)(long long))(*(const GFxButtonCharacter_vtbl**)buttonHost)->GetGC)((__int64)buttonHost);  // class: GUESS (confidence: medium) (read, not recorded)
+                            int charIdThird = entry->id50;
+                            Pair53 fnRef;
+                            _mm_storeu_si128(reinterpret_cast<__m128i*>(&fnRef.p0), _mm_setzero_si128());
+                            fnRef.flags = 0;
 
                             __int64 tbl = ((__int64 (*)(char*))((const GFxCharacter_vtbl*)obj->unk00)->Unk_17)((char*)obj);  // class: GUESS (confidence: low) (read, not recorded)
-                            u64* found = (u64*)GFxMovieDefImpl_GetNameOfExportedResource(tbl, reinterpret_cast<unsigned char*>(&id3));
+                            u64* found = (u64*)GFxMovieDefImpl_GetNameOfExportedResource(tbl, reinterpret_cast<unsigned char*>(&charIdThird));
                             if (found) {
-                                Struct_140dda760_e0* e0 = (Struct_140dda760_e0*)((long long (*)(long long))(*(const GFxButtonCharacter_vtbl**)a1)->GetASEnvironment_1C)((__int64)a1);  // class: GUESS (confidence: medium) (read, not recorded)
+                                Struct_140dda760_e0* scriptEnv = (Struct_140dda760_e0*)((long long (*)(long long))(*(const GFxButtonCharacter_vtbl**)buttonHost)->GetASEnvironment_1C)((__int64)buttonHost);  // class: GUESS (confidence: medium) (read, not recorded)
                                 uint64_t raw = *found & ~3ULL;
                                 Struct_140dda760_str* str = (Struct_140dda760_str*)GASStringManager_CreateStringNode_0a130(
-                                    ((Struct_140dda760_unkF0*)e0->unkF0)->unk4F8,
+                                    ((Struct_140dda760_unkF0*)scriptEnv->unkF0)->unk4F8,
                                     (char*)(raw + 0xC),
                                     *reinterpret_cast<uint64_t*>(raw) & 0x7FFFFFFFFFFFFFFFULL);
                                 ++str->unk10;
 
-                                __int64 e0_2 = ((long long (*)(long long))(*(const GFxButtonCharacter_vtbl**)a1)->GetASEnvironment_1C)((__int64)a1);  // class: GUESS (confidence: medium) (read, not recorded)
-                                if (GASGlobalContext_FindRegisteredClass(mgr, (char*)(e0_2 + 0xF0), reinterpret_cast<long long>(&str), reinterpret_cast<long long*>(&v53))) {
-                                    char* arg2 = v53.p0 ? (char*)((Struct_140dda760_v53_p0*)v53.p0)->unk20 : nullptr;
-                                    GFxASCharacter_SetProtoToPrototypeOf((char*)target, arg2);
+                                __int64 e0_2 = ((long long (*)(long long))(*(const GFxButtonCharacter_vtbl**)buttonHost)->GetASEnvironment_1C)((__int64)buttonHost);  // class: GUESS (confidence: medium) (read, not recorded)
+                                if (GASGlobalContext_FindRegisteredClass(mgr, (char*)(e0_2 + 0xF0), reinterpret_cast<long long>(&str), reinterpret_cast<long long*>(&fnRef))) {
+                                    char* protoRef = fnRef.p0 ? (char*)((Struct_140dda760_v53_p0*)fnRef.p0)->unk20 : nullptr;
+                                    GFxASCharacter_SetProtoToPrototypeOf((char*)target, protoRef);
 
                                     GFxDisplayListEntry* cmd1 = (GFxDisplayListEntry*)GFxMovieRoot_ActionQueueType_InsertEntry((char*)&ctx->unk2510, 3);
                                     if (cmd1) {
@@ -326,20 +327,20 @@ extern "C" Struct_140dda760* sub_140dda760(GFxButtonCharacter* a1) {
                                         if (old2)
                                             GRefCountNTSImpl_Release(old2);
                                         cmd2->name = 0;
-                                        GASFunctionRefBase_Assign(reinterpret_cast<long long*>((char*)&cmd2->unk30), reinterpret_cast<long long*>(&v53));
+                                        GASFunctionRefBase_Assign(reinterpret_cast<long long*>((char*)&cmd2->unk30), reinterpret_cast<long long*>(&fnRef));
                                     }
                                 } else {
-                                    Val59 v59;
-                                    v59.type = 5;
-                                    v59.str = (void**)str;
-                                    Arr55 v55;
-                                    v55.data = 0;
+                                    Val59 strValue;
+                                    strValue.type = 5;
+                                    strValue.str = (void**)str;
+                                    Arr55 argList;
+                                    argList.data = 0;
                                     ++str->unk10;
-                                    v55.size = 0;
-                                    v55.cap = 0;
-                                    GArrayDataBase_GASValue_ResizeNoConstruct(reinterpret_cast<long long*>(&v55), reinterpret_cast<long long>(&v55), 1);
-                                    GASValue_ctor_0b700(reinterpret_cast<char*>(&((unsigned char(*)[0x20])v55.data)[v55.size - 1]), reinterpret_cast<char*>(&v59));
-                                    GASValue_dtor(reinterpret_cast<char*>(&v59));
+                                    argList.size = 0;
+                                    argList.cap = 0;
+                                    GArrayDataBase_GASValue_ResizeNoConstruct(reinterpret_cast<long long*>(&argList), reinterpret_cast<long long>(&argList), 1);
+                                    GASValue_ctor_0b700(reinterpret_cast<char*>(&((unsigned char(*)[0x20])argList.data)[argList.size - 1]), reinterpret_cast<char*>(&strValue));
+                                    GASValue_dtor(reinterpret_cast<char*>(&strValue));
 
                                     Struct_140dda760_cmd3* cmd3 = (Struct_140dda760_cmd3*)static_cast<char*>(GFxMovieRoot_ActionQueueType_InsertEntry((char*)&ctx->unk2510, 3));
                                     if (cmd3) {
@@ -354,9 +355,9 @@ extern "C" Struct_140dda760* sub_140dda760(GFxButtonCharacter* a1) {
                                             GRefCountNTSImpl_Release(old2);
                                         cmd3->unk18 = nullptr;
                                         *reinterpret_cast<void (**)(char*)>(cmd3->unk48) = GFx_FindClassAndInitializeClassInstance;
-                                        GArray_GASValue_assign((unsigned long long*)(cmd3->unk50), reinterpret_cast<unsigned long long*>(&v55));
+                                        GArray_GASValue_assign((unsigned long long*)(cmd3->unk50), reinterpret_cast<unsigned long long*>(&argList));
                                     }
-                                    GArray_GASValue_2_GArrayDefaultPolicy_dtor(reinterpret_cast<char*>(&v55));
+                                    GArray_GASValue_2_GArrayDefaultPolicy_dtor(reinterpret_cast<char*>(&argList));
                                 }
 
                                 Obj* o = reinterpret_cast<Obj*>(str);
@@ -364,24 +365,24 @@ extern "C" Struct_140dda760* sub_140dda760(GFxButtonCharacter* a1) {
                                     GASStringNode_ReleaseNode(o);
                             }
 
-                            uint8_t fl = v53.flags;
-                            if ((fl & 2) == 0 && v53.p0 != 0) {
-                                int rc = ((Struct_140dda760_v53_p0*)v53.p0)->unk10;
+                            uint8_t fl = fnRef.flags;
+                            if ((fl & 2) == 0 && fnRef.p0 != 0) {
+                                int rc = ((Struct_140dda760_v53_p0*)fnRef.p0)->unk10;
                                 if ((rc & 0x3FFFFFF) != 0) {
-                                    ((Struct_140dda760_v53_p0*)v53.p0)->unk10 = rc - 1;
-                                    GRefCountBaseGC_323_ReleaseInternal(reinterpret_cast<char*>(v53.p0));
-                                    fl = v53.flags;
+                                    ((Struct_140dda760_v53_p0*)fnRef.p0)->unk10 = rc - 1;
+                                    GRefCountBaseGC_323_ReleaseInternal(reinterpret_cast<char*>(fnRef.p0));
+                                    fl = fnRef.flags;
                                 }
                             }
-                            v53.p0 = 0;
-                            if ((fl & 1) == 0 && v53.p1 != 0) {
-                                int rc = ((Struct_140dda760_v53_p1*)v53.p1)->unk10;
+                            fnRef.p0 = 0;
+                            if ((fl & 1) == 0 && fnRef.p1 != 0) {
+                                int rc = ((Struct_140dda760_v53_p1*)fnRef.p1)->unk10;
                                 if ((rc & 0x3FFFFFF) != 0) {
-                                    ((Struct_140dda760_v53_p1*)v53.p1)->unk10 = rc - 1;
-                                    GRefCountBaseGC_323_ReleaseInternal(reinterpret_cast<char*>(v53.p1));
+                                    ((Struct_140dda760_v53_p1*)fnRef.p1)->unk10 = rc - 1;
+                                    GRefCountBaseGC_323_ReleaseInternal(reinterpret_cast<char*>(fnRef.p1));
                                 }
                             }
-                            v53.p1 = 0;
+                            fnRef.p1 = 0;
                         }
 
                         GFxASCharacter_AddToPlayList((char*)target, (char*)ctx);
@@ -410,11 +411,11 @@ extern "C" Struct_140dda760* sub_140dda760(GFxButtonCharacter* a1) {
             }
 
             if (cond && (entry->flags5c & 1) == 0) {
-                GFxButtonCharacter_UnloadCharacterAtIndex(a1, idx);
+                GFxButtonCharacter_UnloadCharacterAtIndex(buttonHost, idx);
             }
         }
 
-        result = (Struct_140dda760*)a1->unk110;
+        result = (Struct_140dda760*)buttonHost->unk110;
         ++idx;
         i = idx;
     } while (i < result->unk30);

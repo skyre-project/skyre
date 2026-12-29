@@ -132,17 +132,17 @@ struct Raw128 {
 
 }  // namespace
 
-extern "C" void** sub_14146d580(long long* a1, void** a2, Raw128* a3, Opaque_14146d580_a4* a4, long long a5) {
-    LockGuard guard(a1);
+extern "C" void** sub_14146d580(long long* socket /* src: GUESS (low) */, void** result /* src: GUESS (low) */, Raw128* payload /* src: GUESS (low) */, Opaque_14146d580_a4* queue /* src: GUESS (low) */, long long owner /* src: GUESS (low) */) {
+    LockGuard guard(socket);
     if (guard.ptr) {
-        Raw128 copy = *a3;
+        Raw128 copy = *payload;
         (*(void (**)(long long, void**, Raw128*, char**, long long))(*(long long*)guard.ptr + 0x10))(
-            guard.ptr, a2, &copy, (char**)a4, a5);
+            guard.ptr, result, &copy, (char**)queue, owner);
     } else {
         void* const errCode = (void*)0x2000000000013ULL;
         Proxy proxy(errCode);
         UniquePtr up;
-        (*(void (**)(long long, UniquePtr*))(*(long long*)a5 + 0x18))(a5, &up);
+        (*(void (**)(long long, UniquePtr*))(*(long long*)owner + 0x18))(owner, &up);
         ((Struct_14146d580_ptr*)up.ptr)->unk78 = proxy.f1;
         ((Struct_14146d580_ptr*)up.ptr)->unk88 = errCode;
         {
@@ -151,9 +151,9 @@ extern "C" void** sub_14146d580(long long* a1, void** a2, Raw128* a3, Opaque_141
         }
         {
             UniquePtrArg arg(up);
-            bnet_JobQueueSet_Push_dd9e0(a4, &arg.ptr);
+            bnet_JobQueueSet_Push_dd9e0(queue, &arg.ptr);
         }
-        bnet_AsyncOperationProxy_ctor_b3440(a2, &proxy.f0);
+        bnet_AsyncOperationProxy_ctor_b3440(result, &proxy.f0);
     }
-    return a2;
+    return result;
 }

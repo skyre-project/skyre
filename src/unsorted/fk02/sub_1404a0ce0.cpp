@@ -2,6 +2,6 @@
 // sub_1404a0ce0: in-place 32-bit byte-swap
 #include <intrin.h>
 
-extern "C" void sub_1404a0ce0(unsigned long* a1) {
-    *a1 = _byteswap_ulong(*a1);
+extern "C" void sub_1404a0ce0(unsigned long* target /* src: GUESS (low) */) {
+    *target = _byteswap_ulong(*target);
 }

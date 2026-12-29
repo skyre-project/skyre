@@ -139,10 +139,11 @@ struct FunctorGuard {
 };
 }
 
-extern "C" bool sub_140594070(Opaque_140594070_a1* a1, ArgHolder a2) {
-    Struct_140594070_v3* v3 = (Struct_140594070_v3*)a2.ptr;
-    int code = v3->unk18;
-    bool v4;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" bool sub_140594070(Opaque_140594070_a1* a1, ArgHolder holder /* src: GUESS (medium) */) {
+    Struct_140594070_v3* payload = (Struct_140594070_v3*)holder.ptr;
+    int code = payload->unk18;
+    bool isHandled;
     switch (code) {
     case 0:
     case 0x24:
@@ -157,20 +158,20 @@ extern "C" bool sub_140594070(Opaque_140594070_a1* a1, ArgHolder a2) {
     case 0x87:
     case 0x91:
     case 0xAC:
-        v4 = true;
+        isHandled = true;
         break;
     default:
-        v4 = false;
+        isHandled = false;
         if (code != 0)
-            return v4;
+            return isHandled;
         break;
     }
 
     if (code == 0) {
         LocalArray arr;
-        unsigned int count = v3->unk48;
+        unsigned int count = payload->unk48;
         for (unsigned int i = 0; i < count; ++i) {
-            Struct_140594070_entry* entry = (Struct_140594070_entry*)(v3->unk38)[(uint64_t)i].unk00;
+            Struct_140594070_entry* entry = (Struct_140594070_entry*)(payload->unk38)[(uint64_t)i].unk00;
             const char* str = (const char*)entry->unk38;
             const char* s = str_Empty_19;
             if (str)
@@ -186,7 +187,7 @@ extern "C" bool sub_140594070(Opaque_140594070_a1* a1, ArgHolder a2) {
                 }
             }
         }
-        BSPlatform_NotifyUserContentEvent(0x29, &arr.data, ((Struct_140594070_ptr*)a2.ptr)->unk24, true);
+        BSPlatform_NotifyUserContentEvent(0x29, &arr.data, ((Struct_140594070_ptr*)holder.ptr)->unk24, true);
     }
-    return v4;
+    return isHandled;
 }

@@ -125,20 +125,20 @@ extern "C" void* bnet_Mods_SubscribeContentRequest_ctor(void* a1, void* a2, void
 
 extern "C" void* (*DAT_143356368)(size_t);
 
-extern "C" void* sub_1412e3b10(Opaque_1412e3b10_a1* a1, unsigned long long a2, Opaque_1412e3b10_a3* a3, Struct_1412e3b10_a4* a4) {
+extern "C" void* sub_1412e3b10(Opaque_1412e3b10_a1* operation /* src: GUESS (low) */, unsigned long long userId /* src: GUESS (low) */, Opaque_1412e3b10_a3* subscription /* src: GUESS (low) */, Struct_1412e3b10_a4* source /* src: GUESS (low) */) {
     bool ok = bnet_Library_IsRunning();
-    Struct_1412e3b10_vtbl* vtbl = a4->unk00;
+    Struct_1412e3b10_vtbl* vtbl = source->unk00;
     if (!ok) {
         UniquePtr u;
-        Opaque_1412e3b10_res* res = (Opaque_1412e3b10_res*)(*(void* (**)(void**, UniquePtr*))vtbl->unk18)((void**)a4, &u);
-        bnet_MakeOperation_AndQueueCallback_dace0(a1, (Pending*)0x1000000000006ULL, (__int64)res);
+        Opaque_1412e3b10_res* res = (Opaque_1412e3b10_res*)(*(void* (**)(void**, UniquePtr*))vtbl->unk18)((void**)source, &u);
+        bnet_MakeOperation_AndQueueCallback_dace0(operation, (Pending*)0x1000000000006ULL, (__int64)res);
     } else {
         UniquePtr u;
-        (*(void (**)(void**, UniquePtr*))vtbl->unk18)((void**)a4, &u);
-        u.ptr->unk4C0 = a2;
+        (*(void (**)(void**, UniquePtr*))vtbl->unk18)((void**)source, &u);
+        u.ptr->unk4C0 = userId;
 
         SharedHold sh;
-        bnet_UserRegistry_Find(&sh.sp, a2);
+        bnet_UserRegistry_Find(&sh.sp, userId);
 
         SP sp_arg = {nullptr, nullptr};
         if (sh.sp.rep)
@@ -146,7 +146,7 @@ extern "C" void* sub_1412e3b10(Opaque_1412e3b10_a1* a1, unsigned long long a2, O
         sp_arg = sh.sp;
 
         if (!std_shared_ptr_ReleaseAndTest(&sp_arg)) {
-            bnet_MakeOperation_AndQueueCallback_dace0(a1, (Pending*)0x3000000000000ULL, (__int64)&u);
+            bnet_MakeOperation_AndQueueCallback_dace0(operation, (Pending*)0x3000000000000ULL, (__int64)&u);
         } else {
             Opaque_1412e3b10_mem* mem = (Opaque_1412e3b10_mem*)g_bnet_ModDetails_dtor_pItem(0x23040);
             SP sp_arg2 = {nullptr, nullptr};
@@ -155,14 +155,14 @@ extern "C" void* sub_1412e3b10(Opaque_1412e3b10_a1* a1, unsigned long long a2, O
             sp_arg2 = sh.sp;
 
             TaskPtr tp;
-            tp.ptr = bnet_Mods_SubscribeContentRequest_ctor(mem, &sp_arg2, a3, &u);
+            tp.ptr = bnet_Mods_SubscribeContentRequest_ctor(mem, &sp_arg2, subscription, &u);
             tp.deleter = &bnet_DeleteObject_d7480;
             tp.pad0 = nullptr;
             tp.pad1 = nullptr;
 
             Struct_1412e3b10_ctx* ctx = (Struct_1412e3b10_ctx*)bnet_GetGlobalContext();
-            bnet_Network_StartRequest(ctx->unk1A70, a1, &tp);
+            bnet_Network_StartRequest(ctx->unk1A70, operation, &tp);
         }
     }
-    return a1;
+    return operation;
 }

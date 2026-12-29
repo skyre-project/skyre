@@ -25,19 +25,20 @@ struct UIImage3 {
 };
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1415f1b00(UI_Button3* self, float x, float y) {
     UIImage3* img = (UIImage3*)self->image3;
     if (img->vftable == (void*)vtbl_141b59880) {
-        float y1 = img->y1;
-        float y2 = img->y2;
-        float x1 = img->x1;
-        float x2 = img->x2;
-        float dy = y - (y1 + y2) * 0.5f;
-        float dx = x - (x1 + x2) * 0.5f;
-        img->y1 = y1 + dy;
-        img->y2 = y2 + dy;
-        img->x1 = x1 + dx;
-        img->x2 = x2 + dx;
+        float imageTop = img->y1;
+        float imageBottom = img->y2;
+        float imageLeft = img->x1;
+        float imageRight = img->x2;
+        float dy = y - (imageTop + imageBottom) * 0.5f;
+        float dx = x - (imageLeft + imageRight) * 0.5f;
+        img->y1 = imageTop + dy;
+        img->y2 = imageBottom + dy;
+        img->x1 = imageLeft + dx;
+        img->x2 = imageRight + dx;
     } else {
         (*(void (**)(UIImage3*, float, float))(img->vftable)->unk38)(img, x, y);
     }

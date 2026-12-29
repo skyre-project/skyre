@@ -50,7 +50,7 @@ struct HandleRef {
 
 // retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and its
 // address is taken -- a callback / function-pointer table entry: the indirect caller may test eax). The value in al is unchanged.
-extern "C" unsigned int sub_14036bd10(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (low) */, TESObjectREFR* arg3 /* src: GUESS (low) */, TESObjectREFR* arg4 /* src: GUESS (low) */, Script* script /* src: GUESS (low) */, ScriptLocals* ctx /* src: GUESS (low) */, double* outRef /* src: GUESS (medium) */, unsigned* offset /* src: GUESS (medium) */) {
+extern "C" unsigned int sub_14036bd10(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (low) */, TESObjectREFR* reference /* src: GUESS (low) */, TESObjectREFR* secondRef /* src: GUESS (low) */, Script* script /* src: GUESS (low) */, ScriptLocals* ctx /* src: GUESS (low) */, double* outRef /* src: GUESS (medium) */, unsigned* offset /* src: GUESS (medium) */) {
     unsigned result = 0;  // src: GUESS (medium) -- value logged at the end
     unsigned uialiasID /* name src: FO4_PDB */ = 0;  // name was: aliasId (GUESS medium) -- key passed to CreateRefHandleByAliasID
     unsigned handle;  // src: GUESS (medium) -- out-param of CreateRefHandleByAliasID
@@ -58,7 +58,7 @@ extern "C" unsigned int sub_14036bd10(SCRIPT_PARAMETER* self /* src: GUESS (medi
     unsigned aliasValue;  // src: GUESS (low) -- unused placeholder kept for layout
     *outRef = 0;
     uialiasID = 0;
-    bool ok = Script_ParseParameters(self, (char*)data, offset, arg3, arg4, script, ctx, &uialiasID) != 0;  // src: GUESS (low)
+    bool ok = Script_ParseParameters(self, (char*)data, offset, reference, secondRef, script, ctx, &uialiasID) != 0;  // src: GUESS (low)
     aliasValue = 0;
     if (ok) {
         Struct_14036bd10_tls* tls = (Struct_14036bd10_tls*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium) -- thread-local block

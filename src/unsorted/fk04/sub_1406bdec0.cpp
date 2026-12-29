@@ -17,16 +17,17 @@ static_assert(sizeof(Struct_1406bdec0_v2) == 0x234, "Struct_1406bdec0_v2 layout"
 
 extern "C" float DAT_1419ba670[4];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" float sub_1406bdec0(bhkNiCollisionObject* niCollisionObject) {
     if (niCollisionObject) {
         bhkWorldObject* body = niCollisionObject->body;
         if (body) {
             Struct_1406bdec0_v2* referencedObject = (Struct_1406bdec0_v2*)body->referencedObject;
             const float* velocity = referencedObject ? (const float*)&referencedObject->unk230 : kVec4_Zero_copy2;
-            __m128 v4 = _mm_loadu_ps(velocity);
-            v4 = _mm_mul_ps(v4, v4);
-            __m128 sumXY = _mm_add_ss(_mm_shuffle_ps(v4, v4, 0x55), v4);
-            return _mm_cvtss_f32(_mm_add_ss(_mm_shuffle_ps(v4, v4, 0xAA), sumXY));
+            __m128 squared = _mm_loadu_ps(velocity);
+            squared = _mm_mul_ps(squared, squared);
+            __m128 sumXY = _mm_add_ss(_mm_shuffle_ps(squared, squared, 0x55), squared);
+            return _mm_cvtss_f32(_mm_add_ss(_mm_shuffle_ps(squared, squared, 0xAA), sumXY));
         }
     }
     return 0.0f;

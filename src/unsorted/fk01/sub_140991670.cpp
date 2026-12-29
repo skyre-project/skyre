@@ -119,10 +119,10 @@ struct GFxTempValue {
 
 }  // namespace
 
-extern "C" void sub_140991670(Struct_14098f170* menu /* src: GUESS (medium) */, bool a2, unsigned int processed /* src: GUESS (medium) */, unsigned int total /* src: GUESS (medium) */) {
+extern "C" void sub_140991670(Struct_14098f170* menu /* src: GUESS (medium) */, bool isFinished /* src: GUESS (medium) */, unsigned int processed /* src: GUESS (medium) */, unsigned int total /* src: GUESS (medium) */) {
     FxResponseArgs3 resp;
     {
-        GFxTempValue tmp(a2);
+        GFxTempValue tmp(isFinished);
         resp.Add(tmp.asValue());
     }
     {

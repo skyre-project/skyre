@@ -3,8 +3,8 @@
 #include <stdint.h>
 #include "skd_ints.h"
 
-extern "C" uint64_t sub_1412b4530(u64 a1) {
-    switch (a1) {
+extern "C" uint64_t sub_1412b4530(u64 typeCode /* src: GUESS (medium) */) {
+    switch (typeCode) {
     case 3:
     case 4:
         return 1;

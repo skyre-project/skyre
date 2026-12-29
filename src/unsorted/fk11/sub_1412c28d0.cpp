@@ -25,14 +25,15 @@ struct FuncImpl {
 };
 }  // namespace
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void* sub_1412c28d0(const FuncImpl* self, FuncImpl* dst) {
     dst->vptr = vtbl_141ade9b0;
     dst->p1 = nullptr;
     dst->p2 = nullptr;
     _ReadWriteBarrier();
-    Opaque_1412c28d0_p2* p2 = (Opaque_1412c28d0_p2*)self->p2;
-    if (p2)
-        _InterlockedIncrement((volatile long*)((Struct_1412c28d0_p2*)p2)->unk08);
+    Opaque_1412c28d0_p2* control = (Opaque_1412c28d0_p2*)self->p2;
+    if (control)
+        _InterlockedIncrement((volatile long*)((Struct_1412c28d0_p2*)control)->unk08);
     dst->p1 = self->p1;
     dst->p2 = self->p2;
     return dst;

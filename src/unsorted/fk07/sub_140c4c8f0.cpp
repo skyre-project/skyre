@@ -8,8 +8,8 @@ extern "C" float GetGlobal_53c80();  // 140c53c80
 extern "C" float GetGlobal_53c90();  // 140c53c90
 extern "C" float GetGlobal_53ca0();  // 140c53ca0
 
-extern "C" float sub_140c4c8f0(int a1) {
-    switch (a1) {
+extern "C" float sub_140c4c8f0(int indexKey /* src: GUESS (medium) */) {
+    switch (indexKey) {
     case 0:
         return GetGlobal_53c50();
     case 1:

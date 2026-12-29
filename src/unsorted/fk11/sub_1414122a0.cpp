@@ -16,7 +16,7 @@ struct Container {
 };
 }  // namespace
 
-extern "C" void* sub_1414122a0(Container* a1) {
-    Elem970* base = (a1->data == a1->inlineEnd) ? a1->inlineBuf : a1->data;
-    return &base[a1->size - 1];
+extern "C" void* sub_1414122a0(Container* container /* src: GUESS (medium) */) {
+    Elem970* base = (container->data == container->inlineEnd) ? container->inlineBuf : container->data;
+    return &base[container->size - 1];
 }

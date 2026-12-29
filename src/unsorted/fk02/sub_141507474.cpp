@@ -3,6 +3,6 @@
 #include "types/BSImagespaceShaderISBasicCopy.h"
 #include "skd_derived.h"
 
-extern "C" BSImagespaceShaderISBasicCopy* sub_141507474(ImageSpaceEffect* a1, char a2) {
-    return (BSImagespaceShaderISBasicCopy*)SKD_DERIVED(BSImagespaceShaderISBasicCopy, a1)->DeletingDtor(a2);
+extern "C" BSImagespaceShaderISBasicCopy* sub_141507474(ImageSpaceEffect* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (BSImagespaceShaderISBasicCopy*)SKD_DERIVED(BSImagespaceShaderISBasicCopy, subobject)->DeletingDtor(deleteFlags);
 }

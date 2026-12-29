@@ -68,12 +68,13 @@ struct ScatterTable {
 
 }  // namespace
 
-extern "C" char sub_1403dc880(ScatterTable* a1, BGSSaveGameBuffer** a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" char sub_1403dc880(ScatterTable* refTable /* src: GUESS (medium) */, BGSSaveGameBuffer** saveBuffer /* src: GUESS (medium) */) {
     TableEntry* cur = nullptr;
     TableEntry* end = nullptr;
-    TableEntry* entries = a1->entries;
+    TableEntry* entries = refTable->entries;
     if (entries) {
-        end = entries + a1->size;
+        end = entries + refTable->size;
         bool found = false;
         cur = entries;
         do {
@@ -86,7 +87,7 @@ extern "C" char sub_1403dc880(ScatterTable* a1, BGSSaveGameBuffer** a2) {
         } while (!found);
     }
 
-    TableEntry* stop = entries ? (entries + a1->size) : nullptr;
+    TableEntry* stop = entries ? (entries + refTable->size) : nullptr;
     while (cur != stop) {
         unsigned handle = cur->val;
         unsigned key = cur->key;
@@ -99,17 +100,17 @@ extern "C" char sub_1403dc880(ScatterTable* a1, BGSSaveGameBuffer** a2) {
         else
             flag = false;
 
-        SaveData(*a2, &key, 4, 4, 0);
-        SaveData(*a2, &flag, 1, 1, 0);
-        SaveFormID(*a2, ref, 0);
+        SaveData(*saveBuffer, &key, 4, 4, 0);
+        SaveData(*saveBuffer, &flag, 1, 1, 0);
+        SaveFormID(*saveBuffer, ref, 0);
         if (ref && flag) {
-            SaveFormID(*a2, ref->data.objectReference, 0);
-            BGSLocation* v9 = ExtraDataList_GetLocation(&ref->extraList);
-            SaveFormID(*a2, v9, 0);
-            BGSLocation* v10 = ExtraDataList_GetEditorLocation(&ref->extraList);
-            SaveFormID(*a2, v10, 0);
-            Opaque_1403dc880_v11* v11 = (Opaque_1403dc880_v11*)(GetExtraCell((char*)ref));
-            SaveFormID(*a2, v11, 0);
+            SaveFormID(*saveBuffer, ref->data.objectReference, 0);
+            BGSLocation* refLocation = ExtraDataList_GetLocation(&ref->extraList);
+            SaveFormID(*saveBuffer, refLocation, 0);
+            BGSLocation* editLocation = ExtraDataList_GetEditorLocation(&ref->extraList);
+            SaveFormID(*saveBuffer, editLocation, 0);
+            Opaque_1403dc880_v11* refCell = (Opaque_1403dc880_v11*)(GetExtraCell((char*)ref));
+            SaveFormID(*saveBuffer, refCell, 0);
         }
 
         do {

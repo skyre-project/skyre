@@ -40,27 +40,27 @@ struct TagScope {
 };
 }  // namespace
 
-extern "C" BSTriShape* sub_1405216d0(float a1, float a2, unsigned int a3, bool a4, bool a5) {
+extern "C" BSTriShape* sub_1405216d0(float width /* src: GUESS (medium) */, float height /* src: GUESS (medium) */, unsigned int uvTile /* src: GUESS (medium) */, bool hasNormals /* src: GUESS (medium) */, bool hasColors /* src: GUESS (medium) */) {
     TagScope scope(0x24);
 
     float verts[12];
-    verts[0] = a1 * 0.5f;
-    verts[1] = a2 * 0.5f;
+    verts[0] = width * 0.5f;
+    verts[1] = height * 0.5f;
     verts[2] = 0.0f;
-    verts[3] = a1 * -0.5f;
-    verts[4] = a2 * 0.5f;
+    verts[3] = width * -0.5f;
+    verts[4] = height * 0.5f;
     verts[5] = 0.0f;
-    verts[6] = a1 * -0.5f;
-    verts[7] = a2 * -0.5f;
+    verts[6] = width * -0.5f;
+    verts[7] = height * -0.5f;
     verts[8] = 0.0f;
-    verts[9] = a1 * 0.5f;
-    verts[10] = a2 * -0.5f;
+    verts[9] = width * 0.5f;
+    verts[10] = height * -0.5f;
     verts[11] = 0.0f;
 
     unsigned short indices[6] = {0, 1, 2, 0, 2, 3};
 
     float normals[12] = {};
-    if (a4) {
+    if (hasNormals) {
         float nx = g_CreateQuadTriShape_float;
         float ny = g_CreateQuadTriShape_float_2;
         float nz = g_CreateQuadTriShape_float_3;
@@ -79,7 +79,7 @@ extern "C" BSTriShape* sub_1405216d0(float a1, float a2, unsigned int a3, bool a
     }
 
     __m128 colors[4] = {};
-    if (a5) {
+    if (hasColors) {
         __m128 c = kVec4_1;
         colors[0] = c;
         colors[1] = c;
@@ -87,7 +87,7 @@ extern "C" BSTriShape* sub_1405216d0(float a1, float a2, unsigned int a3, bool a
         colors[3] = c;
     }
 
-    float uvScale = a3;
+    float uvScale = uvTile;
     float uvs[8];
     uvs[0] = uvScale;
     uvs[1] = 0.0f;
@@ -105,10 +105,10 @@ extern "C" BSTriShape* sub_1405216d0(float a1, float a2, unsigned int a3, bool a
         (long long)verts,
         (long long)uvs,
         0,
-        a4 ? (long long)normals : 0,
+        hasNormals ? (long long)normals : 0,
         0,
         0,
-        a5 ? (long long)colors : 0,
+        hasColors ? (long long)colors : 0,
         0,
         nullptr,
         0,

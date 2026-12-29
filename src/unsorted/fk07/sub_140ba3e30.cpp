@@ -29,13 +29,13 @@ static_assert(sizeof(Struct_140ba3e30_a2) == 0x38, "Struct_140ba3e30_a2 layout")
 
 extern "C" void hkpTriggerVolume_addEvent(hkpTriggerVolume* a1, hkReferencedObject* a2, int a3);  // 140ba4900
 
-extern "C" void sub_140ba3e30(hkpContactListener* a1, Struct_140ba3e30_a2* a2) {
-    *(char*)&a2->unk30->unk13 |= 8;
-    hkReferencedObject* v = (hkReferencedObject*)(*(void**)((char*)a2 + 8LL * (1 - a2->unk00) + 8));
-    int state = a2->unk20;
+extern "C" void sub_140ba3e30(hkpContactListener* listenerBase /* src: GUESS (low) */, Struct_140ba3e30_a2* pairEvent /* src: GUESS (low) */) {
+    *(char*)&pairEvent->unk30->unk13 |= 8;
+    hkReferencedObject* v = (hkReferencedObject*)(*(void**)((char*)pairEvent + 8LL * (1 - pairEvent->unk00) + 8));
+    int state = pairEvent->unk20;
     if (state == 0) {
-        hkpTriggerVolume_addEvent(SKD_DERIVED(hkpTriggerVolume, a1), v, 3);
+        hkpTriggerVolume_addEvent(SKD_DERIVED(hkpTriggerVolume, listenerBase), v, 3);
     } else if (state == 1) {
-        hkpTriggerVolume_addEvent(SKD_DERIVED(hkpTriggerVolume, a1), v, 2);
+        hkpTriggerVolume_addEvent(SKD_DERIVED(hkpTriggerVolume, listenerBase), v, 2);
     }
 }

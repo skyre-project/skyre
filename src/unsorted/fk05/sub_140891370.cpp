@@ -167,9 +167,9 @@ static_assert(sizeof(FullObj) == 0xa0, "FullObj layout (retail alloc 0xa0)");
 
 }  // namespace
 
-extern "C" CombatPathT* sub_140891370(Opaque_140891370_a1* a1, const char* pathRequest /* src: GUESS (medium) */, const __m128* goal /* src: GUESS (medium) */, Opaque_140891370_a4* unusedArg /* src: GUESS (low) */, unsigned int a5) {
-    FullObj* obj = new FullObj(a1, Payload(pathRequest, goal));
+extern "C" CombatPathT* sub_140891370(Opaque_140891370_a1* owner /* src: GUESS (low) */, const char* pathRequest /* src: GUESS (medium) */, const __m128* goal /* src: GUESS (medium) */, Opaque_140891370_a4* unusedArg /* src: GUESS (low) */, unsigned int speed /* src: GUESS (low) */) {
+    FullObj* obj = new FullObj(owner, Payload(pathRequest, goal));
     CombatPath_BuildRequest(obj, nullptr, nullptr, nullptr);
-    CombatPath_SetSpeed_d95e0(obj, a5);
+    CombatPath_SetSpeed_d95e0(obj, speed);
     return (CombatPathT*)obj;
 }

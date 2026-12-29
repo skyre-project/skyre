@@ -106,9 +106,9 @@ struct TempRecord {
 
 }  // namespace
 
-extern "C" long long sub_1413bcc20(Struct_1413bcc20_a1* a1, Struct_1413bcc20_a2* a2) {
+extern "C" long long sub_1413bcc20(Struct_1413bcc20_a1* client /* src: GUESS (medium) */, Struct_1413bcc20_a2* reply /* src: GUESS (medium) */) {
     long long span_buf[3];
-    Struct_1413bcc20_span* span = (Struct_1413bcc20_span*)bnet_HttpResponse_GetErrorMessage(a2, span_buf);
+    Struct_1413bcc20_span* span = (Struct_1413bcc20_span*)bnet_HttpResponse_GetErrorMessage(reply, span_buf);
 
     FixedStr accum;
     accum.len = 0;
@@ -166,9 +166,9 @@ extern "C" long long sub_1413bcc20(Struct_1413bcc20_a1* a1, Struct_1413bcc20_a2*
     }
 
     {
-        TempRecord tmp(a2->unk0C, a2->unk10, accum.buf, cur_len);
+        TempRecord tmp(reply->unk0C, reply->unk10, accum.buf, cur_len);
 
-        Struct_1413bcc20_dst* dst = (Struct_1413bcc20_dst*)a1->unk23028;
+        Struct_1413bcc20_dst* dst = (Struct_1413bcc20_dst*)client->unk23028;
         dst->unk98 = tmp.f0;
         dst->unk9C = tmp.f4;
 
@@ -183,9 +183,9 @@ extern "C" long long sub_1413bcc20(Struct_1413bcc20_a1* a1, Struct_1413bcc20_a2*
         FixedString_Append_8baf0(&dst->unk2B0, tmp.s2.s.buf, tmp.s2.s.len);
     }
 
-    Struct_1413bcc20_vtbl* vtbl = (Struct_1413bcc20_vtbl*)*(char**)a1;
+    Struct_1413bcc20_vtbl* vtbl = (Struct_1413bcc20_vtbl*)*(char**)client;
     typedef long long (*Fn28)(void*, unsigned int, unsigned int);
     typedef long long (*Fn30)(void*, long long);
-    long long r = (((Fn28)vtbl->unk28))(a1, a2->unk0C, a2->unk10);
-    return (((Fn30)vtbl->unk30))(a1, r);
+    long long r = (((Fn28)vtbl->unk28))(client, reply->unk0C, reply->unk10);
+    return (((Fn30)vtbl->unk30))(client, r);
 }

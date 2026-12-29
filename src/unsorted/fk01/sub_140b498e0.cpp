@@ -11,8 +11,8 @@ struct Struct_140b498e0_a1 {
 static_assert(sizeof(Struct_140b498e0_a1) == 0x28, "Struct_140b498e0_a1 layout");
 }
 
-extern "C" void* sub_140b498e0(Struct_140b498e0_a1* a1) {
-    if (a1)
-        return &a1->unk20;
+extern "C" void* sub_140b498e0(Struct_140b498e0_a1* holder /* src: GUESS (high) */) {
+    if (holder)
+        return &holder->unk20;
     return nullptr;
 }

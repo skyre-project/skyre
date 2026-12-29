@@ -38,30 +38,30 @@ extern "C" unsigned long long hkMapBase_unsigned_long_long_unsigned_long_long_ge
 extern "C" uint64_t sub_140c73700(char* a, __int64 aw2, __int64 aw3);
 extern "C" void* HeapArray_UidItem_insert(void* a, void* a2);  // 140c74e60
 
-extern "C" void sub_140c750a0(Arr* a1, __int64 a2, uint32_t a3, hkDataWorld* a4, hkVersionPatchManager* a5, const HashTable* a6, const HashTable* a7) {
-    uint64_t key = sub_140c73700((char*)a5, a2, a3);
+extern "C" void sub_140c750a0(Arr* uidList /* src: GUESS (low) */, __int64 className /* src: GUESS (low) */, uint32_t classVersion /* src: GUESS (low) */, hkDataWorld* worldRef /* src: GUESS (low) */, hkVersionPatchManager* patchMgr /* src: GUESS (low) */, const HashTable* indexMap /* src: GUESS (low) */, const HashTable* stateMap /* src: GUESS (low) */) {
+    uint64_t key = sub_140c73700((char*)patchMgr, className, classVersion);
 
-    hkDataClassImpl* obj = a4->findClass((const char*)a2);
+    hkDataClassImpl* obj = worldRef->findClass((const char*)className);
     int32_t idx = -1;
-    if (!obj || (uint32_t)obj->getVersion() != a3) {
-        idx = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(a6, key, -1LL);
+    if (!obj || (uint32_t)obj->getVersion() != classVersion) {
+        idx = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(indexMap, key, -1LL);
     }
 
-    uint64_t state = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(a7, key, 0);
+    uint64_t state = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(stateMap, key, 0);
     EntryPair pair;
     pair.key = state;
     if (idx == -1 || (uint32_t)state == 1) {
-        idx = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(&a5->patchIndexFromUid, key, -1LL);
+        idx = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(&patchMgr->patchIndexFromUid, key, -1LL);
         state = pair.key;
     }
 
     pair.key = key;
     pair.index = idx;
     if ((uint32_t)state != 2) {
-        int64_t n = a1->count;
+        int64_t n = uidList->count;
         bool found = false;
         if (n > 0) {
-            uint64_t* p = a1->data;
+            uint64_t* p = uidList->data;
             ptrdiff_t i = 0;
             while (key != *p) {
                 ++i;
@@ -74,12 +74,12 @@ extern "C" void sub_140c750a0(Arr* a1, __int64 a2, uint32_t a3, hkDataWorld* a4,
         }
         if (!found) {
         append:
-            HeapArray_UidItem_insert(a1, &pair);
+            HeapArray_UidItem_insert(uidList, &pair);
         }
     }
 
     if (idx >= 0) {
-        Node** nodes = (Node**)a5->patchInfos.data;
+        Node** nodes = (Node**)patchMgr->patchInfos.data;
         Node* node = nodes[idx];
         int64_t j = node->itemCount - 1;
         if (j >= 0) {
@@ -87,7 +87,7 @@ extern "C" void sub_140c750a0(Arr* a1, __int64 a2, uint32_t a3, hkDataWorld* a4,
                 NodeItem* item = &node->items[j];
                 if (item->type == 7) {
                     ChildRef* ref = item->ref;
-                    sub_140c750a0(a1, (__int64)ref->ptr, ref->len, a4, a5, a6, a7);
+                    sub_140c750a0(uidList, (__int64)ref->ptr, ref->len, worldRef, patchMgr, indexMap, stateMap);
                 }
                 --j;
             } while (j >= 0);

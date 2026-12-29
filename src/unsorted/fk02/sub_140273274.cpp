@@ -3,6 +3,6 @@
 #include "types/TESLevSpell.h"
 #include "skd_derived.h"
 
-extern "C" TESLevSpell* sub_140273274(TESLeveledList* a1, char a2) {
-    return (TESLevSpell*)SKD_DERIVED(TESLevSpell, a1)->DeletingDtor(a2);
+extern "C" TESLevSpell* sub_140273274(TESLeveledList* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (TESLevSpell*)SKD_DERIVED(TESLevSpell, subobject)->DeletingDtor(deleteFlags);
 }

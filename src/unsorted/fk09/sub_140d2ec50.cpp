@@ -89,8 +89,9 @@ __forceinline char* GetStackElem(char* env, unsigned int offset) {
 }
 }
 
-extern "C" long long sub_140d2ec50(Struct_140d2ec50_a1* a1) {
-    Struct_140d2ec50_env1* v1 = a1->unk00;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" long long sub_140d2ec50(Struct_140d2ec50_a1* context /* src: GUESS (medium) */) {
+    Struct_140d2ec50_env1* environment = context->unk00;
     ScaleGridData data;
     data.b0 = 0;
     data.b1 = 0;
@@ -101,43 +102,43 @@ extern "C" long long sub_140d2ec50(Struct_140d2ec50_a1* a1) {
     data.f4 = 0.0f;
     data.f5 = 0.0f;
 
-    char* top = (char*)v1->unk10;
-    char* arg0 = top - 0x20;
-    if ((uintptr_t)top <= (uintptr_t)v1->unk18) {
-        arg0 = (char*)v1->unk28;
+    char* top = (char*)environment->unk10;
+    char* flagSlot = top - 0x20;
+    if ((uintptr_t)top <= (uintptr_t)environment->unk18) {
+        flagSlot = (char*)environment->unk28;
     }
 
-    bool flag = GASValue_ToBool(arg0, (GASEnvironment*)v1);
-    GASEnvironment* env0 = (GASEnvironment*)a1->unk00;  // src: GUESS (confidence: low) (read off the code: env0 -> GASEnvironment)
+    bool flag = GASValue_ToBool(flagSlot, (GASEnvironment*)environment);
+    GASEnvironment* env0 = (GASEnvironment*)context->unk00;  // src: GUESS (confidence: low) (read off the code: env0 -> GASEnvironment)
     data.obj = GASEnvironment_FindTargetByValue(env0, (unsigned char*)(*(void**)&env0->Stack), nullptr, nullptr);
 
-    Struct_140d2ec50_env1* env1 = a1->unk00;
-    Opaque_140d2ec50_p1* p1 = (Opaque_140d2ec50_p1*)GetStackElem((char*)env1, 2);
-    bool hasRect = GASValue_ToBool(p1, (GASEnvironment*)env1);
+    Struct_140d2ec50_env1* env1 = context->unk00;
+    Opaque_140d2ec50_p1* rectFlagSlot = (Opaque_140d2ec50_p1*)GetStackElem((char*)env1, 2);
+    bool hasRect = GASValue_ToBool(rectFlagSlot, (GASEnvironment*)env1);
     data.b1 = hasRect;
 
     if (hasRect) {
-        GASEnvironment* env2 = (GASEnvironment*)a1->unk00;  // src: GUESS (confidence: low) (read off the code: env2 -> GASEnvironment)
-        Val* p6 = (Val*)GetStackElem((char*)env2, 6);
-        double d6 = GASValue_ToNumber(p6, env2);
+        GASEnvironment* env2 = (GASEnvironment*)context->unk00;  // src: GUESS (confidence: low) (read off the code: env2 -> GASEnvironment)
+        Val* xSlot = (Val*)GetStackElem((char*)env2, 6);
+        double xNumber = GASValue_ToNumber(xSlot, env2);
 
-        Struct_140d2ec50_env1* env3 = a1->unk00;
-        data.x = (float)d6 * 20.0f;
-        Val* p5 = (Val*)GetStackElem((char*)env3, 5);
-        double d5 = GASValue_ToNumber(p5, (GASEnvironment*)env3);
+        Struct_140d2ec50_env1* env3 = context->unk00;
+        data.x = (float)xNumber * 20.0f;
+        Val* ySlot = (Val*)GetStackElem((char*)env3, 5);
+        double yNumber = GASValue_ToNumber(ySlot, (GASEnvironment*)env3);
 
-        Struct_140d2ec50_env1* env4 = a1->unk00;
-        data.y = (float)d5 * 20.0f;
-        Val* p4 = (Val*)GetStackElem((char*)env4, 4);
-        double d4 = GASValue_ToNumber(p4, (GASEnvironment*)env4);
+        Struct_140d2ec50_env1* env4 = context->unk00;
+        data.y = (float)yNumber * 20.0f;
+        Val* widthSlot = (Val*)GetStackElem((char*)env4, 4);
+        double widthNumber = GASValue_ToNumber(widthSlot, (GASEnvironment*)env4);
 
-        Struct_140d2ec50_env1* env5 = a1->unk00;
-        data.w = (float)d4 * 20.0f;
-        Val* p3 = (Val*)GetStackElem((char*)env5, 3);
-        double d3 = GASValue_ToNumber(p3, (GASEnvironment*)env5);
+        Struct_140d2ec50_env1* env5 = context->unk00;
+        data.w = (float)widthNumber * 20.0f;
+        Val* heightSlot = (Val*)GetStackElem((char*)env5, 3);
+        double heightNumber = GASValue_ToNumber(heightSlot, (GASEnvironment*)env5);
 
-        Struct_140d2ec50_env1* env6 = a1->unk00;
-        data.h = (float)d3 * 20.0f;
+        Struct_140d2ec50_env1* env6 = context->unk00;
+        data.h = (float)heightNumber * 20.0f;
 
         int count = 4;
         do {
@@ -152,7 +153,7 @@ extern "C" long long sub_140d2ec50(Struct_140d2ec50_a1* a1) {
 
     if (data.obj) {
         GFxMovieRoot_DragState_InitCenterDelta(&data, flag);
-        void* obj = a1->unk00->unkE8;
+        void* obj = context->unk00->unkE8;
         Struct_140d2ec50_target* target = (Struct_140d2ec50_target*)(*(char* (**)(void*))(*(char**)obj + 0xA8))(obj);
         if (target) {
             target->unk24E0 = data.obj;
@@ -173,5 +174,5 @@ extern "C" long long sub_140d2ec50(Struct_140d2ec50_a1* a1) {
         }
     }
 
-    return GASPagedStack_GASValue_32_Pop3((GASPagedStack_GASValue_32*)&a1->unk00->unk10);
+    return GASPagedStack_GASValue_32_Pop3((GASPagedStack_GASValue_32*)&context->unk00->unk10);
 }

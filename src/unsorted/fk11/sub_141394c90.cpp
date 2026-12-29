@@ -48,7 +48,7 @@ struct UniquePair {
 };
 }  // namespace
 
-extern "C" void** sub_141394c90(Struct_141394c90_self* self, void** out, Opaque_141394c90_a3* a3, u64 a4) {
+extern "C" void** sub_141394c90(Struct_141394c90_self* self, void** out, Opaque_141394c90_a3* callable /* src: GUESS (low) */, u64 flags /* src: GUESS (low) */) {
     RefBlock* r = (RefBlock*)self->unk10;
     if (r) {
         _InterlockedIncrement(&r->refCount);
@@ -56,7 +56,7 @@ extern "C" void** sub_141394c90(Struct_141394c90_self* self, void** out, Opaque_
     }
     SharedPair sp(self->unk08, r);
     UniquePair up;
-    void** res = (void**)bnet_std_Functional_ctor_8c280(&up.ptr, &sp.ptr, a3, a4);
+    void** res = (void**)bnet_std_Functional_ctor_8c280(&up.ptr, &sp.ptr, callable, flags);
     out[0] = res[0];
     out[1] = res[1];
     res[0] = nullptr;

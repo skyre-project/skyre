@@ -85,21 +85,21 @@ struct MsgBoxData {
 };
 }
 
-extern "C" void sub_1405802c0(unsigned int a1, PtrVec* a2) {
+extern "C" void sub_1405802c0(unsigned int command /* src: GUESS (medium) */, PtrVec* inputs /* src: GUESS (medium) */) {
     Struct_1405802c0_ctx* ctx = (Struct_1405802c0_ctx*)g_MarketplaceMenu_ctor_ptr;
     if (!ctx) {
         g_pUIMessageQueue->AddMessage(&g_pInterfaceStrings->marketplaceMenu, 3, nullptr);
         return;
     }
 
-    switch (a1) {
+    switch (command) {
     case 0:
         return;
     case 2:
         g_pUIMessageQueue->AddMessage(&g_pInterfaceStrings->marketplaceMenu, 3, nullptr);
         return;
     case 3: {
-        const char* str = *a2->begin;
+        const char* str = *inputs->begin;
         unsigned int idx = 0;
         unsigned long long end = g_MarketplaceMenu_ctor_pBSStr;
         unsigned long long begin = g_Cleanup_GlobalPairVector_vector;
@@ -141,24 +141,24 @@ extern "C" void sub_1405802c0(unsigned int a1, PtrVec* a2) {
         return;
     }
     case 0x21:
-        MarketplaceContentCollection_ResolveLocalizedKeys(a2);
+        MarketplaceContentCollection_ResolveLocalizedKeys(inputs);
         return;
     case 0x22:
     case 0x23:
     case 0x24:
     case 0x25:
-        if (a1 == 0x22) {
+        if (command == 0x22) {
             sub_140581b00(bMusicOn_CreationsMenu, 0x11);
-        } else if (a1 == 0x23) {
-            bool b = **a2->begin != 0;
+        } else if (command == 0x23) {
+            bool b = **inputs->begin != 0;
             bMusicOn_CreationsMenu = b;
             sub_14095b0d0(b);
             sub_140581b00(bMusicOn_CreationsMenu, 0x11);
-        } else if (a1 == 0x24) {
+        } else if (command == 0x24) {
             unsigned char r = GetSetting_bCheckForMissingContentOnStartup_Gameplay();
             sub_140581b00(r, 0x12);
-        } else if (a1 == 0x25) {
-            SetSetting_bCheckForMissingContentOnStartup_Gameplay(**a2->begin != 0);
+        } else if (command == 0x25) {
+            SetSetting_bCheckForMissingContentOnStartup_Gameplay(**inputs->begin != 0);
             unsigned char r = GetSetting_bCheckForMissingContentOnStartup_Gameplay();
             sub_140581b00(r, 0x12);
         }
@@ -170,8 +170,8 @@ extern "C" void sub_1405802c0(unsigned int a1, PtrVec* a2) {
         sub_14057fe00();
         return;
     default:
-        if (!MarketplaceDataProducer_HandleCommand(ctx->unk50, a1, a2)) {
-            if (a1 == 0x16) {
+        if (!MarketplaceDataProducer_HandleCommand(ctx->unk50, command, inputs)) {
+            if (command == 0x16) {
                 if (!ControlMap_pInstance->byTextEntryCount)
                     ControlMap_SetTextEntryMode((char*)ControlMap_pInstance, true);
                 const char* msgStr = nullptr;
@@ -180,8 +180,8 @@ extern "C" void sub_1405802c0(unsigned int a1, PtrVec* a2) {
                 msg.unk18 = 0;
                 msg.unk10 = 0;
                 msg.unk24 = 0;
-                char** b = a2->begin;
-                if ((unsigned long long)((a2->end - b)) >= 1) {
+                char** b = inputs->begin;
+                if ((unsigned long long)((inputs->end - b)) >= 1) {
                     if (*b)
                         msgStr = *b;
                     msg.text = msgStr;
@@ -190,7 +190,7 @@ extern "C" void sub_1405802c0(unsigned int a1, PtrVec* a2) {
                 msg.callback = &EmptyFunction_80650;
                 unsigned long long mgr = BSInputDeviceManager_QVkeyboard(g_Main_ctor_ptr);
                 (*(void (**)(unsigned long long, MsgBoxData*))(*(unsigned long long*)mgr + 0x58))(mgr, &msg);
-            } else if (a1 == 0x17) {
+            } else if (command == 0x17) {
                 if (ControlMap_pInstance->byTextEntryCount > 0)
                     ControlMap_SetTextEntryMode((char*)ControlMap_pInstance, false);
             }

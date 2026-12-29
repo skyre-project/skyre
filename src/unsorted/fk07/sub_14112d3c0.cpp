@@ -15,10 +15,10 @@ struct Struct_14112d3c0_a2 {
 static_assert(sizeof(Struct_14112d3c0_a2) == 0x28, "Struct_14112d3c0_a2 layout");
 }
 
-extern "C" uint32_t sub_14112d3c0(Opaque_14112d3c0_a1* unusedArg /* src: GUESS (low) */, const Struct_14112d3c0_a2* a2, const int* a3) {  // src: GUESS (confidence: low) (read off the code: a3 -> const int*)
-    int usedBytes = a3[2] - 8;
+extern "C" uint32_t sub_14112d3c0(Opaque_14112d3c0_a1* unusedArg /* src: GUESS (low) */, const Struct_14112d3c0_a2* bufferInfo /* src: GUESS (low) */, const int* headerData /* src: GUESS (low) */) {  // src: GUESS (confidence: low) (read off the code: headerData -> const int*)
+    int usedBytes = headerData[2] - 8;
     int clampedUsed = 0;
-    int unk24 = a2->unk24;
+    int unk24 = bufferInfo->unk24;
     if (usedBytes > 0)
         clampedUsed = usedBytes;
     int res = unk24 - clampedUsed;

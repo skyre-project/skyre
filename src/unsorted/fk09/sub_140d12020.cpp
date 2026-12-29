@@ -28,13 +28,13 @@ static_assert(sizeof(Struct_140d12020_p) == 0x10, "Struct_140d12020_p layout");
 
 extern "C" void* GHashSetBase_setRawCapacity_14d00(void* a1, void* a2, unsigned long long a3);  // 140d14d00
 
-extern "C" void* sub_140d12020(Struct_140d12020_a1* a1, Opaque_140d12020_a2* a2) {
-    Struct_140d12020_p* p = a1->unk00;
+extern "C" void* sub_140d12020(Struct_140d12020_a1* table /* src: GUESS (medium) */, Opaque_140d12020_a2* a2) {
+    Struct_140d12020_p* p = table->unk00;
     if (!p)
-        return GHashSetBase_setRawCapacity_14d00(a1, a2, 8);
+        return GHashSetBase_setRawCapacity_14d00(table, a2, 8);
     unsigned long long cap = p->unk08;
     unsigned long long count = p->unk00;
     if (5 * count <= 4 * cap + 4)
         return (void*)count;
-    return GHashSetBase_setRawCapacity_14d00(a1, a2, 2 * cap + 2);
+    return GHashSetBase_setRawCapacity_14d00(table, a2, 2 * cap + 2);
 }

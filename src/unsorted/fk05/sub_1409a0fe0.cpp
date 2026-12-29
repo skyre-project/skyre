@@ -125,7 +125,7 @@ __forceinline bool hasBit28(unsigned int v) {
 
 }  // namespace
 
-extern "C" unsigned char sub_1409a0fe0(TESObjectCELL* self, Struct_1409a0fe0_a2* a2) {
+extern "C" unsigned char sub_1409a0fe0(TESObjectCELL* self, Struct_1409a0fe0_a2* context /* src: GUESS (medium) */) {
     SpinLockGuard guard((SpinLock*)&self->spinLock);  // src: GUESS (confidence: low) (read off the code: member none)
 
     Iter it;
@@ -163,7 +163,7 @@ extern "C" unsigned char sub_1409a0fe0(TESObjectCELL* self, Struct_1409a0fe0_a2*
                 Struct_1409a0fe0_res* res = (Struct_1409a0fe0_res*)(*(char* (**)(void*))(obj->unk00)->unk380)(obj);
                 void* mgr = res->unk30;
                 (*(void (**)(void*, char*))(*(char**)mgr + 0x1C0))(mgr, (char*)res);
-                void* ctx = a2->unk00;
+                void* ctx = context->unk00;
                 (*(void (**)(void*, char*, bool))(*(char**)ctx + 0x1A8))(ctx, (char*)res, true);
             }
         }

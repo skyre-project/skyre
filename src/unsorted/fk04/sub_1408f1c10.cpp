@@ -1,19 +1,19 @@
-// name: InterpolateTwoSegmentClamped  // src: GUESS (confidence: medium) (piecewise linear blend over three knots x0/x1/x2 with per-segment clamped t)
+// name: InterpolateTwoSegmentClamped  // src: GUESS (confidence: medium) (piecewise linear blend over three knots rangeStart/midX/rangeEnd with per-segment clamped t)
 // sub_1408f1c10: two-segment clamped linear interpolation
-extern "C" float sub_1408f1c10(float x, float x0, float x1, float x2, float y0, float y1, float y2) {
-    if (x > x1) {
-        float t = (x - x1) / (x2 - x1);
+extern "C" float sub_1408f1c10(float x, float rangeStart /* src: GUESS (medium) */, float midX /* src: GUESS (medium) */, float rangeEnd /* src: GUESS (medium) */, float startY /* src: GUESS (medium) */, float midY /* src: GUESS (medium) */, float endY /* src: GUESS (medium) */) {
+    if (x > midX) {
+        float t = (x - midX) / (rangeEnd - midX);
         if (t <= 0.0f)
             t = 0.0f;
         if (t >= 1.0f)
             t = 1.0f;
-        return t * (y2 - y1) + y1;
+        return t * (endY - midY) + midY;
     } else {
-        float t = (x - x0) / (x1 - x0);
+        float t = (x - rangeStart) / (midX - rangeStart);
         if (t <= 0.0f)
             t = 0.0f;
         if (t >= 1.0f)
             t = 1.0f;
-        return t * (y1 - y0) + y0;
+        return t * (midY - startY) + startY;
     }
 }

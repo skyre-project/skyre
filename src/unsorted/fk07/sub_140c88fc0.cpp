@@ -91,6 +91,7 @@ struct CdPoint {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_140c88fc0(const void** bodyA, const void** bodyB, Opaque_140c88fc0_input* input, void* collector) {
     Struct_140c88fc0_tls* tls = (Struct_140c88fc0_tls*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140c88fc0_cur* cur = (Struct_140c88fc0_cur*)tls->unk08;
@@ -118,7 +119,7 @@ extern "C" void sub_140c88fc0(const void** bodyA, const void** bodyB, Opaque_140
         size_t count = (uint32_t)numRays;
         float one = kFloat_1_copy10;
         do {
-            __m128 r0 = rPtr[-1];
+            __m128 rayStartRaw = rPtr[-1];
             RayHit hit;
             *(uint64_t*)&hit.shapeKeyIndex = 0;  // qword store at +0x40: key index + pad
             hit.hitFraction = 1.0f;
@@ -127,19 +128,19 @@ extern "C" void sub_140c88fc0(const void** bodyA, const void** bodyB, Opaque_140
 
             rayIn.from = _mm_add_ps(
                 _mm_add_ps(
-                    _mm_mul_ps(_mm_shuffle_ps(r0, r0, 0x55), aTb[1]),
-                    _mm_mul_ps(_mm_shuffle_ps(r0, r0, 0x00), aTb[0])),
+                    _mm_mul_ps(_mm_shuffle_ps(rayStartRaw, rayStartRaw, 0x55), aTb[1]),
+                    _mm_mul_ps(_mm_shuffle_ps(rayStartRaw, rayStartRaw, 0x00), aTb[0])),
                 _mm_add_ps(
-                    _mm_mul_ps(_mm_shuffle_ps(r0, r0, 0xAA), aTb[2]),
+                    _mm_mul_ps(_mm_shuffle_ps(rayStartRaw, rayStartRaw, 0xAA), aTb[2]),
                     aTb[3]));
 
-            __m128 r1 = rPtr[0];
+            __m128 rayEndRaw = rPtr[0];
             rayIn.to = _mm_add_ps(
                 _mm_add_ps(
-                    _mm_mul_ps(_mm_shuffle_ps(r1, r1, 0x55), aTb[1]),
-                    _mm_mul_ps(_mm_shuffle_ps(r1, r1, 0x00), aTb[0])),
+                    _mm_mul_ps(_mm_shuffle_ps(rayEndRaw, rayEndRaw, 0x55), aTb[1]),
+                    _mm_mul_ps(_mm_shuffle_ps(rayEndRaw, rayEndRaw, 0x00), aTb[0])),
                 _mm_add_ps(
-                    _mm_mul_ps(_mm_shuffle_ps(r1, r1, 0xAA), aTb[2]),
+                    _mm_mul_ps(_mm_shuffle_ps(rayEndRaw, rayEndRaw, 0xAA), aTb[2]),
                     aTb[3]));
 
             char hitBool;
@@ -158,7 +159,7 @@ extern "C" void sub_140c88fc0(const void** bodyA, const void** bodyB, Opaque_140
                     _mm_mul_ps(rayIn.to, vFrac));
 
                 __m128 n = hit.normal;
-                __m128 n0 = _mm_mul_ps(_mm_shuffle_ps(n, n, 0x00), tB[0]);
+                __m128 normalScaledA = _mm_mul_ps(_mm_shuffle_ps(n, n, 0x00), tB[0]);
 
                 __m128 worldPos = _mm_add_ps(
                     _mm_add_ps(
@@ -168,15 +169,15 @@ extern "C" void sub_140c88fc0(const void** bodyA, const void** bodyB, Opaque_140
                         _mm_mul_ps(_mm_shuffle_ps(localPos, localPos, 0xAA), tB[2]),
                         tB[3]));
 
-                __m128 n1 = _mm_mul_ps(_mm_shuffle_ps(n, n, 0x55), tB[1]);
-                __m128 n2 = _mm_mul_ps(_mm_shuffle_ps(n, n, 0xAA), tB[2]);
+                __m128 normalScaledB = _mm_mul_ps(_mm_shuffle_ps(n, n, 0x55), tB[1]);
+                __m128 normalScaledC = _mm_mul_ps(_mm_shuffle_ps(n, n, 0xAA), tB[2]);
 
                 CdPoint pt;
                 pt.position = worldPos;
                 pt.cdBodyA = bodyA;
                 pt.cdBodyB = bodyB;
 
-                __m128 worldNorm = _mm_add_ps(_mm_add_ps(n1, n0), n2);
+                __m128 worldNorm = _mm_add_ps(_mm_add_ps(normalScaledB, normalScaledA), normalScaledC);
                 worldNorm.m128_f32[3] = dist;
 
                 pt.normal = worldNorm;

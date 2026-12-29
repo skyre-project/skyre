@@ -3,6 +3,6 @@
 #include "types/BGSMenuIcon.h"
 #include "skd_derived.h"
 
-extern "C" BGSMenuIcon* sub_140323354(TESIcon* self, char a2) {
-    return (BGSMenuIcon*)SKD_DERIVED(BGSMenuIcon, self)->DeletingDtor(a2);
+extern "C" BGSMenuIcon* sub_140323354(TESIcon* self, char deleteFlags /* src: GUESS (high) */) {
+    return (BGSMenuIcon*)SKD_DERIVED(BGSMenuIcon, self)->DeletingDtor(deleteFlags);
 }

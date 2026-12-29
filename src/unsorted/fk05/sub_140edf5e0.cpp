@@ -12,73 +12,74 @@ struct Mat3 {
 };
 }  // namespace
 
-extern "C" void sub_140edf5e0(const Mat3* a1, float* a2, float* a3) {
-    Mat3 m = *a1;
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void sub_140edf5e0(const Mat3* matrix /* src: GUESS (low) */, float* diagonal /* src: GUESS (low) */, float* eigenVectors /* src: GUESS (low) */) {
+    Mat3 m = *matrix;
     float subdiag[2];
 
-    float f00 = m.m[0];
-    float f01 = m.m[1];
-    float f02 = m.m[2];
-    float f11 = m.m[4];
-    float f12 = m.m[5];
-    float f22 = m.m[8];
+    float xx = m.m[0];
+    float xy = m.m[1];
+    float xz = m.m[2];
+    float yy = m.m[4];
+    float yz = m.m[5];
+    float zz = m.m[8];
 
-    a2[0] = f00;
+    diagonal[0] = xx;
     bool reflect;
 
-    __m128 v02 = _mm_set_ss(f02);
+    __m128 xzLane = _mm_set_ss(xz);
     unsigned int absMask = 0x7FFFFFFFu;
-    float abs_f02 = _mm_cvtss_f32(_mm_and_ps(v02, _mm_set1_ps(*(float*)&absMask)));
+    float abs_f02 = _mm_cvtss_f32(_mm_and_ps(xzLane, _mm_set1_ps(*(float*)&absMask)));
 
     if (abs_f02 >= 1e-8f) {
         reflect = true;
-        float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(f01 * f01 + f02 * f02)));
+        float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(xy * xy + xz * xz)));
         subdiag[0] = len;
         float invLen = 1.0f / len;
-        f01 *= invLen;
-        f02 *= invLen;
-        float q = 2.0f * f01 * f12 + f02 * (f22 - f11);
-        a2[1] = f11 + f02 * q;
-        a2[2] = f22 - f02 * q;
-        subdiag[1] = f12 - f01 * q;
+        xy *= invLen;
+        xz *= invLen;
+        float q = 2.0f * xy * yz + xz * (zz - yy);
+        diagonal[1] = yy + xz * q;
+        diagonal[2] = zz - xz * q;
+        subdiag[1] = yz - xy * q;
 
         *(__m128*)&m.m[0] = kVec4_1_0_0_0;
-        m.m[4] = f01;
-        m.m[5] = f02;
+        m.m[4] = xy;
+        m.m[5] = xz;
         m.m[6] = 0.0f;
-        m.m[7] = f02;
-        m.m[8] = -f01;
+        m.m[7] = xz;
+        m.m[8] = -xy;
     } else {
         reflect = false;
-        a2[1] = f11;
-        a2[2] = f22;
-        subdiag[0] = f01;
-        subdiag[1] = f12;
+        diagonal[1] = yy;
+        diagonal[2] = zz;
+        subdiag[0] = xy;
+        subdiag[1] = yz;
 
         *(__m128*)&m.m[0] = kVec4_1_0_0_0;
         *(__m128*)&m.m[4] = kVec4_1_0_0_0;
         m.m[8] = 1.0f;
     }
 
-    NiMatrix3_QLAlgorithm(m.m, a2, subdiag);
+    NiMatrix3_QLAlgorithm(m.m, diagonal, subdiag);
 
-    a3[0] = m.m[0];
-    a3[1] = m.m[3];
-    a3[2] = m.m[6];
-    a3[3] = m.m[1];
-    a3[4] = m.m[4];
-    a3[5] = m.m[7];
+    eigenVectors[0] = m.m[0];
+    eigenVectors[1] = m.m[3];
+    eigenVectors[2] = m.m[6];
+    eigenVectors[3] = m.m[1];
+    eigenVectors[4] = m.m[4];
+    eigenVectors[5] = m.m[7];
 
-    float c0 = m.m[2];
-    float c1 = m.m[5];
-    float c2 = m.m[8];
+    float axisX = m.m[2];
+    float axisY = m.m[5];
+    float axisZ = m.m[8];
     if (reflect) {
-        a3[6] = -c0;
-        c1 = -c1;
-        c2 = -c2;
+        eigenVectors[6] = -axisX;
+        axisY = -axisY;
+        axisZ = -axisZ;
     } else {
-        a3[6] = c0;
+        eigenVectors[6] = axisX;
     }
-    a3[8] = c2;
-    a3[7] = c1;
+    eigenVectors[8] = axisZ;
+    eigenVectors[7] = axisY;
 }

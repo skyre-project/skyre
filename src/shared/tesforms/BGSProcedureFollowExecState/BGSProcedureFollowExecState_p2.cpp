@@ -317,6 +317,7 @@ void BGSProcedureFollowExecState::Process(Struct_14045c070* actorHolder /* src: 
 }
 
 // sub_1404703c0  name: BGSProcedureFollowExecState::ProcessHigh  // src: LE_MAP (?ProcessHigh@BGSProcedureFollowExecState@@IAEXAAVBGSProcessContext@@_N@Z, Diaphora SE-LE pick (sharded run), its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1404703c0 -- per-frame "keep near target" package step (called from sub_14046fbc0).
 //   self: procedure data {+8 target handle, +0x10/+0x18/+0x20 condition functors (vfunc +0x28),
 //         +0x28 current path request (NiPointer), +0x30 give-up timer, +0x34/+0x38 inner/outer radius,
@@ -516,10 +517,10 @@ void BGSProcedureFollowExecState::ProcessHigh(Struct_1404797c0* ctx, char forceF
                 who = (Actor*)mover;
             char* tact = *typeP == 0x3e ? (char*)tgt : 0;  // rbp-0x60
             if (tact) {
-                char* m2 = 0;  // rbp+0x98
-                if (((Actor*)tact)->GetMount(&m2))
-                    tact = m2;
-                refRelease(m2);
+                char* targetMount = 0;  // rbp+0x98
+                if (((Actor*)tact)->GetMount(&targetMount))
+                    tact = targetMount;
+                refRelease(targetMount);
             }
 
             bool fired = false;
@@ -564,13 +565,13 @@ void BGSProcedureFollowExecState::ProcessHigh(Struct_1404797c0* ctx, char forceF
 
                 char needPath = 1;  // rbp+0x288
                 float spd = 0.0f;  // xmm8
-                const float pi4 = 0.785398185f;  // xmm15 (0x141839e64)
+                const float quarterPi = 0.785398185f;  // xmm15 (0x141839e64)
                 if (this->request) {
                     if (Actor_IsWaitingOnPath((Actor*)who) || (((Actor*)who)->IsPathing() && !Actor_GetHadTimeToFindPathErrors((char*)who))) {
                         needPath = 0;
                     } else {
-                        Tmp30 t1;  // rbp+0xe8
-                        Pathing_MakePathingLocation_d7410(Pathing_pInstance, &t1, &pos.x, (char*)tgt);
+                        Tmp30 targetLocation;  // rbp+0xe8
+                        Pathing_MakePathingLocation_d7410(Pathing_pInstance, &targetLocation, &pos.x, (char*)tgt);
                         bool turned = false;
                         if (tact) {
                             char* P = (char*)this->request;
@@ -581,7 +582,7 @@ void BGSProcedureFollowExecState::ProcessHigh(Struct_1404797c0* ctx, char forceF
                                 float z = s.z;
                                 Struct_1404703c0_P2* P2 = (Struct_1404703c0_P2*)&this->request->goal;
                                 float a = BSPathingGoal_GetZAngle((char*)P2, (char*)&P2->unk10);
-                                turned = fabsf(GetShortestAngleDifference(a, z)) > pi4;
+                                turned = fabsf(GetShortestAngleDifference(a, z)) > quarterPi;
                             } else if (m) {
                                 V3 s = {0, 0, 0};  // rbp-0x18
                                 char* o = (char*)&static_cast<ActorState&>(*who);
@@ -589,25 +590,25 @@ void BGSProcedureFollowExecState::ProcessHigh(Struct_1404797c0* ctx, char forceF
                                 BSPathingGoal_ComputeTargetAngle((char*)&this->request->goal, (char*)&who->data.location, &s.x, 0.0f, &s.x);
                                 float z = s.z;
                                 float a = ((VfFi)vt((char*)who, SlotOf(Actor, GetHeading)))((char*)who, 0);
-                                turned = fabsf(GetShortestAngleDifference(z, a)) > pi4;
+                                turned = fabsf(GetShortestAngleDifference(z, a)) > quarterPi;
                             }
                         }
                         needPath = 1;
-                        if (!Actor_DidPathingFail((char*)who) && !turned && BSPathingLocation_IsCloseTo((char*)&this->request->goal.location, &t1, near7)) {
+                        if (!Actor_DidPathingFail((char*)who) && !turned && BSPathingLocation_IsCloseTo((char*)&this->request->goal.location, &targetLocation, near7)) {
                             char* P = (char*)this->request;
-                            s64* q1 = (s64*)BSPathingLocation_GetCell(&t1);
-                            s64* q2 = (s64*)BSPathingLocation_GetCell((char*)&((PathingRequest*)P)->goal.location.location.x);
-                            if (*q2 == *q1) {
+                            s64* targetCellKey = (s64*)BSPathingLocation_GetCell(&targetLocation);
+                            s64* goalCellKey = (s64*)BSPathingLocation_GetCell((char*)&((PathingRequest*)P)->goal.location.location.x);
+                            if (*goalCellKey == *targetCellKey) {
                                 needPath = 0;
                                 if (!follow && tact && ((Actor*)tact)->IsMoving()) {
-                                    Tmp30 t2;  // rbp+0x118
-                                    Pathing_MakePathingLocation_d71a0(Pathing_pInstance, &t2, (char*)who);
-                                    needPath = BSPathingLocation_IsCloseTo((char*)&this->request->goal.location, &t2, inner);
-                                    BSPathingLocation_dtor_b6ab0(&t2);
+                                    Tmp30 moverLocation;  // rbp+0x118
+                                    Pathing_MakePathingLocation_d71a0(Pathing_pInstance, &moverLocation, (char*)who);
+                                    needPath = BSPathingLocation_IsCloseTo((char*)&this->request->goal.location, &moverLocation, inner);
+                                    BSPathingLocation_dtor_b6ab0(&moverLocation);
                                 }
                             }
                         }
-                        BSPathingLocation_dtor_b6ab0(&t1);
+                        BSPathingLocation_dtor_b6ab0(&targetLocation);
                     }
                 }
 
@@ -662,10 +663,10 @@ void BGSProcedureFollowExecState::ProcessHigh(Struct_1404797c0* ctx, char forceF
                         float dTA = (fx * fx + fy * fy) + fz * fz;
                         bool ok = false;
                         if (this->request) {
-                            Tmp30 t3;  // rbp+0x148
-                            Pathing_MakePathingLocation_d7410(Pathing_pInstance, &t3, &pos.x, (char*)tgt);
-                            ok = BSPathingLocation_IsCloseTo((char*)&this->request->goal.location, &t3, inner);
-                            BSPathingLocation_dtor_b6ab0(&t3);
+                            Tmp30 anchorLocation;  // rbp+0x148
+                            Pathing_MakePathingLocation_d7410(Pathing_pInstance, &anchorLocation, &pos.x, (char*)tgt);
+                            ok = BSPathingLocation_IsCloseTo((char*)&this->request->goal.location, &anchorLocation, inner);
+                            BSPathingLocation_dtor_b6ab0(&anchorLocation);
                         }
                         if (dTA > outer2 || dTA < inner2 || !ok) {
                             if (dPA < dPT || dTA < inner2) {
@@ -688,8 +689,8 @@ void BGSProcedureFollowExecState::ProcessHigh(Struct_1404797c0* ctx, char forceF
                                     if (R)
                                         niAddRef(R);
                                     unsigned short f = ActorState_DoGetMoveMode((char*)&static_cast<ActorState&>(*actor));
-                                    unsigned short f2 = actor->ModifyMoveModeForFollow(ta, f, mid, dist);
-                                    ActorState_DoSetMoveMode((char*)&static_cast<ActorState&>(*actor), f2);
+                                    unsigned short followMoveMode = actor->ModifyMoveModeForFollow(ta, f, mid, dist);
+                                    ActorState_DoSetMoveMode((char*)&static_cast<ActorState&>(*actor), followMoveMode);
                                     char* tmp = R;  // rbp+0xa8
                                     if (R)
                                         niAddRef(R);
@@ -704,7 +705,7 @@ void BGSProcedureFollowExecState::ProcessHigh(Struct_1404797c0* ctx, char forceF
                                             ((Struct_1404703c0_R*)R)->unk48 = s.z;
                                             ((Struct_1404703c0_R*)R)->unk54 = 0x3f490fdb;
                                         } else {
-                                            BSPathingGoal_SetPointToFace((char*)&((BSPathingRequest*)R)->goal, tact + 0x54, pi4, true);
+                                            BSPathingGoal_SetPointToFace((char*)&((BSPathingRequest*)R)->goal, tact + 0x54, quarterPi, true);
                                         }
                                         e = ((Struct_1404703c0_tact*)tact)->unk14;
                                     }
@@ -751,7 +752,7 @@ void BGSProcedureFollowExecState::ProcessHigh(Struct_1404797c0* ctx, char forceF
                                     ((Struct_1404703c0_R*)R)->unk48 = s.z;
                                     ((Struct_1404703c0_R*)R)->unk54 = 0x3f490fdb;
                                 } else {
-                                    BSPathingGoal_SetPointToFace((char*)&((BSPathingRequest*)R)->goal, tact + 0x54, pi4, true);
+                                    BSPathingGoal_SetPointToFace((char*)&((BSPathingRequest*)R)->goal, tact + 0x54, quarterPi, true);
                                 }
                                 BSPathingRequest_SetActorAvoidanceParametersIgnoreOneActor(R, ((Struct_1404703c0_tact*)tact)->unk14);
                                 if (((Actor*)tact)->IsMoving())
@@ -780,27 +781,27 @@ void BGSProcedureFollowExecState::ProcessHigh(Struct_1404797c0* ctx, char forceF
                         fl = ((Actor*)who)->ModifyMoveModeForFollow((Actor*)tact, (unsigned short)fl, mid, dist);
                         ActorState_DoSetMoveMode((char*)&static_cast<ActorState&>(*who), fl);
                     }
-                    char b80 = (fl >> 7) & 1;
+                    char isRunning = (fl >> 7) & 1;
                     bool zero630 = ((VfI)vt((char*)who, SlotOf(Actor, GetActorType)))((char*)who) == 0;
                     char sel;
-                    bool do758, do770;
-                    if (b80) {
-                        do758 = true;
+                    bool useRunSpeed, do770;
+                    if (isRunning) {
+                        useRunSpeed = true;
                         sel = zero630 ? 1 : 0;
                         do770 = sel != 0;
                     } else if (!zero630) {
-                        do758 = false;
+                        useRunSpeed = false;
                         do770 = true;
                     } else {
-                        do758 = true;
+                        useRunSpeed = true;
                         do770 = true;
                     }
-                    if (do758) {
+                    if (useRunSpeed) {
                         float v = ((VfF)vt((char*)who, SlotOf(Actor, GetRunSpeed)))((char*)who);  // rbp-0x6c
                         if (tact)
                             Actor_AdjustSpeedForFollowing((char*)who, tact, &v, inner, outer, sd);
                         sub_140692620((char*)who, v);
-                        if (b80)
+                        if (isRunning)
                             spd = v;
                     }
                     if (do770) {
@@ -808,14 +809,14 @@ void BGSProcedureFollowExecState::ProcessHigh(Struct_1404797c0* ctx, char forceF
                         if (tact)
                             Actor_AdjustSpeedForFollowing((char*)who, tact, &w, inner, outer, sd);
                         sub_1406925f0((char*)who, w);
-                        if (!b80)
+                        if (!isRunning)
                             spd = w;
                     }
                     spd = IMovementState_NormalizeSpeed((char*)&static_cast<ActorState&>(*who), spd);
                     if (tact)
                         ActorState_DoGetMoveMode(tact + 0xc0);
                     char slow;
-                    if ((char*)ta == *(char**)TESObjectREFR_pPlayerRefr && b80 &&
+                    if ((char*)ta == *(char**)TESObjectREFR_pPlayerRefr && isRunning &&
                         (ActorState_DoGetMoveModeBits((char*)&static_cast<ActorState&>(*ta), 0x100) || sd > ((Struct_1404703c0_DAT_14209fe58*)Setting_fFollowStartSprintDistance)->unk08)) {
                         slow = 1;
                         spd = spd > 2.0f ? spd : 2.0f;

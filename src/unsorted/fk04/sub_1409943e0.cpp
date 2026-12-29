@@ -85,20 +85,20 @@ struct RefGuard {
 
 }  // namespace
 
-extern "C" bool sub_1409943e0(Container* a1, Struct_1409943e0_a2* a2) {
+extern "C" bool sub_1409943e0(Container* container /* src: GUESS (low) */, Struct_1409943e0_a2* focusRequest /* src: GUESS (low) */) {
     unsigned handle = 0;
     bool found = false;
-    for (Entry* it = a1->begin(); !found && it != a1->end().p; ++it) {
+    for (Entry* it = container->begin(); !found && it != container->end().p; ++it) {
         handle = ((Struct_1409943e0_it*)it)->unk08;
         RefGuard ref;
         BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&handle, &ref.p);
-        Struct_1409943e0_target* target = (Struct_1409943e0_target*)a2->unk00;
+        Struct_1409943e0_target* target = (Struct_1409943e0_target*)focusRequest->unk00;
         if (ref.p == (char*)target) {
             float pos[3];
             pos[0] = target->unk54;
             pos[1] = target->unk58;
             pos[2] = target->unk5C;
-            LocalMapCamera_FocusOnPosition((LocalMapCamera*)((Struct_1409943e0_a1*)a1)->unk302A0, pos);
+            LocalMapCamera_FocusOnPosition((LocalMapCamera*)((Struct_1409943e0_a1*)container)->unk302A0, pos);
             found = true;
         }
     }

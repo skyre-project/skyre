@@ -9,8 +9,8 @@
 struct TESObjectREFR;
 extern "C" bool Script_ParseParameters(void* params, const char* data, void* off, TESObjectREFR* a4, TESObjectREFR* a5, void* script, void* ctx, void*);  // 140344ca0
 
-extern "C" bool sub_140381fb0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* flags /* src: GUESS (low) */, TESObjectREFR* arg4 /* src: GUESS (low) */, Script* arg5 /* src: GUESS (low) */, ScriptLocals* ctx /* src: GUESS (medium) */, double* unusedArg /* src: GUESS (low) */, unsigned* offset /* src: GUESS (medium) */) {
+extern "C" bool sub_140381fb0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* flags /* src: GUESS (low) */, TESObjectREFR* secondRef /* src: GUESS (low) */, Script* scriptObj /* src: GUESS (low) */, ScriptLocals* ctx /* src: GUESS (medium) */, double* unusedArg /* src: GUESS (low) */, unsigned* offset /* src: GUESS (medium) */) {
     unsigned paramBuf[6];  // src: GUESS (medium) zeroed scratch passed as the trailing argument
     paramBuf[0] = 0;
-    return Script_ParseParameters(self, (char*)data, offset, flags, arg4, arg5, ctx, paramBuf) != 0;
+    return Script_ParseParameters(self, (char*)data, offset, flags, secondRef, scriptObj, ctx, paramBuf) != 0;
 }

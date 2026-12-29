@@ -1528,6 +1528,7 @@ void TESDataHandler::FindAndInsertFiles(const char* dir /* src: GUESS (high) */)
 }
 
 // sub_1401c3a00  name: TESDataHandler::HotLoadPlugin  // src: FO4_PDB (?HotLoadPlugin@TESDataHandler@@QEAAXPEBD@Z, matched within its source file (tools: small pool), confidence: medium: score 22.4, gap 19.8)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1401c3a00: TESDataHandler plugin hot-reload / form re-initialization
 void TESDataHandler::HotLoadPlugin(const char* pluginName /* src: GUESS (high) */) {
     SKD_FN(1401c3a00);
@@ -2052,8 +2053,8 @@ found_file:
                     }
 
                     Struct_140195980* mgr = (Struct_140195980*)ModelLoader_pInstance;
-                    int v104 = g_tes->GetCellPriority((TESObjectCELL*)cell, nullptr);
-                    ModelLoader_QueueReference((long long)mgr, (long long*)form, v104, 0);
+                    int cellPriority = g_tes->GetCellPriority((TESObjectCELL*)cell, nullptr);
+                    ModelLoader_QueueReference((long long)mgr, (long long*)form, cellPriority, 0);
                     char* baseObj = form->unk40;
                     if (baseObj && ((TESObjectLIGH*)baseObj)->formType == 0x1f) {
                         void** p3d = (void**)sub_1402e7560((char*)form);
@@ -2138,8 +2139,8 @@ found_file:
                             cell->unk44 == 7) {
                             TESObjectREFR_AttachSound((char*)form, 1);
                             Struct_140195980* mgr = (Struct_140195980*)ModelLoader_pInstance;
-                            int v114 = g_tes->GetCellPriority((TESObjectCELL*)cell, nullptr);
-                            ModelLoader_QueueReference((long long)mgr, (long long*)form, v114, 0);
+                            int queuePriority = g_tes->GetCellPriority((TESObjectCELL*)cell, nullptr);
+                            ModelLoader_QueueReference((long long)mgr, (long long*)form, queuePriority, 0);
                             if ((*(void*(__fastcall**)(char*))(*(char**)form + 0x380))((char*)form)) {
                                 char* baseObj = form->unk40;
                                 if (baseObj && ((TESObjectLIGH*)baseObj)->formType == 0x1f) {

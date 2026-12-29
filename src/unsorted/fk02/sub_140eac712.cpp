@@ -8,6 +8,6 @@ struct Opaque_140eac712_a2;
 
 extern "C" __declspec(dllimport) int __WSAFDIsSet(uintptr_t fd, void* a2);
 
-extern "C" int sub_140eac712(u64 fd, Opaque_140eac712_a2* a2) {
-    return __WSAFDIsSet(fd, a2);
+extern "C" int sub_140eac712(u64 fd, Opaque_140eac712_a2* set /* src: GUESS (medium) */) {
+    return __WSAFDIsSet(fd, set);
 }

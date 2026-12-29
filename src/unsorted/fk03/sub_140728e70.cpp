@@ -3,9 +3,9 @@
 #include "types/AIProcess.h"
 #include <stdint.h>
 
-extern "C" uint16_t sub_140728e70(const AIProcess* a1, uint32_t a2) {
-    const char* p = (const char* const)a1->middleHigh;
+extern "C" uint16_t sub_140728e70(const AIProcess* owner /* src: GUESS (low) */, uint32_t index /* src: GUESS (low) */) {
+    const char* p = (const char* const)owner->middleHigh;
     if (p)
-        return *reinterpret_cast<const uint16_t*>(p + 2ULL * a2 + 0x30A);
+        return *reinterpret_cast<const uint16_t*>(p + 2ULL * index + 0x30A);
     return 0xFFFF;
 }

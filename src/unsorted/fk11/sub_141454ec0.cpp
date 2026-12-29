@@ -49,135 +49,136 @@ extern "C" void sub_1414552a0(const char* a1, void* a2, char* a3, const char* a4
 extern "C" void* bnet_Catalog_ParseItemStatus(char* a1, const char* a2);  // 1414776f0
 extern "C" void bnet_Catalog_ConvertItem(void* a1, char* a2, void* a3, void* a4);  // 1414786a0
 
-extern "C" void sub_141454ec0(const char* a1, uintptr_t a2, char* a3, const char* a4, int a5) {
-    Ctx c0;
-    Ctx c1;
-    Ctx c2;
-    Ctx c3;
-    Ctx c4;
-    Ctx c5;
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void sub_141454ec0(const char* jsonObject /* src: GUESS (low) */, uintptr_t item /* src: GUESS (low) */, char* errorOut /* src: GUESS (low) */, const char* context /* src: GUESS (low) */, int flags /* src: GUESS (low) */) {
+    Ctx ctxMain;
+    Ctx ctxCollections;
+    Ctx ctxNumbers;
+    Ctx ctxBools;
+    Ctx ctxStrings;
+    Ctx ctxEnums;
     unsigned long long tmp;
 
-    *(uint64_t*)a3 = 0;
+    *(uint64_t*)errorOut = 0;
 
-    c4.tag = "ConvertItem";
-    c4.src = a1;
-    c4.err = a3;
-    c4.ctx = a4;
+    ctxStrings.tag = "ConvertItem";
+    ctxStrings.src = jsonObject;
+    ctxStrings.err = errorOut;
+    ctxStrings.ctx = context;
 
-    c2.tag = "ConvertItem";
-    c2.src = a1;
-    c2.err = a3;
-    c2.ctx = a4;
+    ctxNumbers.tag = "ConvertItem";
+    ctxNumbers.src = jsonObject;
+    ctxNumbers.err = errorOut;
+    ctxNumbers.ctx = context;
 
-    c3.tag = "ConvertItem";
-    c3.src = a1;
-    c3.err = a3;
-    c3.ctx = a4;
+    ctxBools.tag = "ConvertItem";
+    ctxBools.src = jsonObject;
+    ctxBools.err = errorOut;
+    ctxBools.ctx = context;
 
-    c0.tag = "ConvertItem";
-    c0.src = a1;
-    c0.err = a3;
-    c0.ctx = a4;
+    ctxMain.tag = "ConvertItem";
+    ctxMain.src = jsonObject;
+    ctxMain.err = errorOut;
+    ctxMain.ctx = context;
 
-    c1.tag = "ConvertItem";
-    c1.src = a1;
-    c1.err = a3;
-    c1.ctx = a4;
+    ctxCollections.tag = "ConvertItem";
+    ctxCollections.src = jsonObject;
+    ctxCollections.err = errorOut;
+    ctxCollections.ctx = context;
 
-    c5.tag = "ConvertItem";
-    c5.src = a1;
-    c5.err = a3;
-    c5.ctx = a4;
+    ctxEnums.tag = "ConvertItem";
+    ctxEnums.src = jsonObject;
+    ctxEnums.err = errorOut;
+    ctxEnums.ctx = context;
 
-    (void)c4;
+    (void)ctxStrings;
 
-    bnet_Catalog_ConvertPriceArrayBase(a1, (void*)a2, a3, a4);
-    if (*(uint64_t*)a3 != 0)
+    bnet_Catalog_ConvertPriceArrayBase(jsonObject, (void*)item, errorOut, context);
+    if (*(uint64_t*)errorOut != 0)
         return;
 
     tmp = 0;
-    if (!ReadJsonUInt64((void**)&c2, "catalog_item_id", &tmp, 0, 0))
+    if (!ReadJsonUInt64((void**)&ctxNumbers, "catalog_item_id", &tmp, 0, 0))
         return;
-    ((Struct_141454ec0_a2*)a2)->unk720 = tmp;
+    ((Struct_141454ec0_a2*)item)->unk720 = tmp;
 
     tmp = 0;
-    if (!ReadJsonUInt64((void**)&c2, "catalog_id", &tmp, 0, 0))
+    if (!ReadJsonUInt64((void**)&ctxNumbers, "catalog_id", &tmp, 0, 0))
         return;
-    ((Struct_141454ec0_a2*)a2)->unk728 = tmp;
+    ((Struct_141454ec0_a2*)item)->unk728 = tmp;
 
-    if (!ReadJsonEnum_4e850((char*)&c5, "status", (long long (*)(char*, char*))&bnet_Catalog_ParseItemStatus, (int*)(a2 + 0x8C0), 0))
-        return;
-
-    if (!ReadJsonString_066f0(&c0.tag, "catalog_item_external_id", (void*)(a2 + 0x730), false, false))
-        return;
-    if (!ReadJsonString_4efe0(&c0.tag, "name", (void*)(a2 + 0x8C8), 0, 0))
-        return;
-    if (!ReadJsonMember(&c0.tag, "description", (void*)(a2 + 0x930), 0, 0))
+    if (!ReadJsonEnum_4e850((char*)&ctxEnums, "status", (long long (*)(char*, char*))&bnet_Catalog_ParseItemStatus, (int*)(item + 0x8C0), 0))
         return;
 
-    c0.tag = nullptr;
-    c0.src = nullptr;
-    if (!bnet_JsonNode_ReadStringView((void*)a1, "in_game_id", (unsigned long long*)&c0.tag))
-        UnescapeJsonText_f07a0((Src*)&c0.tag, (long long*)(a2 + 0x7A0), 0, 0);
+    if (!ReadJsonString_066f0(&ctxMain.tag, "catalog_item_external_id", (void*)(item + 0x730), false, false))
+        return;
+    if (!ReadJsonString_4efe0(&ctxMain.tag, "name", (void*)(item + 0x8C8), 0, 0))
+        return;
+    if (!ReadJsonMember(&ctxMain.tag, "description", (void*)(item + 0x930), 0, 0))
+        return;
 
-    c0.tag = nullptr;
-    c0.src = nullptr;
-    if (!bnet_JsonNode_ReadStringView((void*)a1, "sku", (unsigned long long*)&c0.tag))
-        UnescapeJsonText_bf730((char*)&c0.tag, (Buf*)(a2 + 0xAE0), 0, 0);
+    ctxMain.tag = nullptr;
+    ctxMain.src = nullptr;
+    if (!bnet_JsonNode_ReadStringView((void*)jsonObject, "in_game_id", (unsigned long long*)&ctxMain.tag))
+        UnescapeJsonText_f07a0((Src*)&ctxMain.tag, (long long*)(item + 0x7A0), 0, 0);
 
-    c0.tag = nullptr;
-    c0.src = nullptr;
-    if (!bnet_JsonNode_ReadStringView((void*)a1, "image", (unsigned long long*)&c0.tag))
-        UnescapeJsonText_39170(&c0.tag, (void*)(a2 + 0xBA8), 0, 0);
+    ctxMain.tag = nullptr;
+    ctxMain.src = nullptr;
+    if (!bnet_JsonNode_ReadStringView((void*)jsonObject, "sku", (unsigned long long*)&ctxMain.tag))
+        UnescapeJsonText_bf730((char*)&ctxMain.tag, (Buf*)(item + 0xAE0), 0, 0);
 
-    c0.tag = nullptr;
-    c0.src = nullptr;
-    if (!bnet_JsonNode_ReadStringView((void*)a1, "catalog_item_type", (unsigned long long*)&c0.tag))
-        UnescapeJsonText_f07a0((Src*)&c0.tag, (long long*)(a2 + 0x860), 0, 0);
+    ctxMain.tag = nullptr;
+    ctxMain.src = nullptr;
+    if (!bnet_JsonNode_ReadStringView((void*)jsonObject, "image", (unsigned long long*)&ctxMain.tag))
+        UnescapeJsonText_39170(&ctxMain.tag, (void*)(item + 0xBA8), 0, 0);
 
-    c0.tag = nullptr;
-    c0.src = nullptr;
-    if (!bnet_JsonNode_ReadStringView((void*)a1, "owned_if_entitlement", (unsigned long long*)&c0.tag))
-        UnescapeJsonText_f07a0((Src*)&c0.tag, (long long*)(a2 + 0x800), 0, 0);
+    ctxMain.tag = nullptr;
+    ctxMain.src = nullptr;
+    if (!bnet_JsonNode_ReadStringView((void*)jsonObject, "catalog_item_type", (unsigned long long*)&ctxMain.tag))
+        UnescapeJsonText_f07a0((Src*)&ctxMain.tag, (long long*)(item + 0x860), 0, 0);
 
-    ReadJsonBool((void**)&c3, "bundle_only", (char*)(a2 + 0x1590), 1, 0);
-    ReadJsonBool((void**)&c3, "server_restricted", (char*)(a2 + 0x1591), 0, 0);
+    ctxMain.tag = nullptr;
+    ctxMain.src = nullptr;
+    if (!bnet_JsonNode_ReadStringView((void*)jsonObject, "owned_if_entitlement", (unsigned long long*)&ctxMain.tag))
+        UnescapeJsonText_f07a0((Src*)&ctxMain.tag, (long long*)(item + 0x800), 0, 0);
+
+    ReadJsonBool((void**)&ctxBools, "bundle_only", (char*)(item + 0x1590), 1, 0);
+    ReadJsonBool((void**)&ctxBools, "server_restricted", (char*)(item + 0x1591), 0, 0);
 
     bnet_Json_ReadArray_4d6c0(
-        (char**)&c1,
+        (char**)&ctxCollections,
         "categories",
         (void (*)(uint64_t, uint64_t, char*, char*))&ConvertCategory_4b270,
-        (uint64_t*)(a2 + 0xB28),
+        (uint64_t*)(item + 0xB28),
         true,
         false);
-    if (*(uint64_t*)a3 != 0)
+    if (*(uint64_t*)errorOut != 0)
         return;
 
     bnet_Json_ReadArray_4d9a0(
-        (char**)&c1,
+        (char**)&ctxCollections,
         "fulfillments",
         (void (*)(unsigned long long, __int64, char*, char*))&bnet_Catalog_ConvertItem,
-        (__int64*)(a2 + 0xC90),
+        (__int64*)(item + 0xC90),
         true,
         false);
-    if (*(uint64_t*)a3 != 0)
+    if (*(uint64_t*)errorOut != 0)
         return;
 
     bnet_Json_ReadArray_493f0(
-        (char**)&c1,
+        (char**)&ctxCollections,
         "associated_media",
         (void (*)(uint64_t, Elem910*, char*, char*))&ConvertAssociatedMedia,
-        (OutVector*)(a2 + 0xF48),
+        (OutVector*)(item + 0xF48),
         true,
         false);
-    if (*(uint64_t*)a3 != 0)
+    if (*(uint64_t*)errorOut != 0)
         return;
 
-    if (!FindJsonMemberDefault((char*)a1, "localized_data", (char*)&tmp))
-        sub_1414552a0((const char*)tmp, (void*)(a2 + 0xF60), a3, a4, a5);
+    if (!FindJsonMemberDefault((char*)jsonObject, "localized_data", (char*)&tmp))
+        sub_1414552a0((const char*)tmp, (void*)(item + 0xF60), errorOut, context, flags);
 
-    if (*(uint64_t*)a3 == 0 && !FindJsonMemberDefault((char*)a1, "velocity_limit", (char*)&tmp) && *(int*)tmp != 6) {
-        bnet_Catalog_ConvertVelocityLimitData((const char*)tmp, a2 + 0x1568, (uint64_t*)a3, (char*)a4);
+    if (*(uint64_t*)errorOut == 0 && !FindJsonMemberDefault((char*)jsonObject, "velocity_limit", (char*)&tmp) && *(int*)tmp != 6) {
+        bnet_Catalog_ConvertVelocityLimitData((const char*)tmp, item + 0x1568, (uint64_t*)errorOut, (char*)context);
     }
 }

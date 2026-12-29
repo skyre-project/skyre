@@ -21,6 +21,7 @@ extern "C" long long TessShape_ComputeBounds(Struct_140eab040* self);  // 140eab
 extern "C" void Tessellator_BuildScanlineEdgeFlags(Struct_140eab040* self, int axis);  // 140eabc60
 extern "C" long long GFxGlyphFitter_computeLerpRamp(Struct_140eab040* self, int axis, int div, int base, int a4, int a5);  // 140eab6d0
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140eab040(Struct_140eab040* self /* src: GUESS (medium) */, int hasAxis2 /* src: GUESS (low) */, int hasAxis1 /* src: GUESS (low) */, int a4, int a5) {
     Struct_140eab040* bytes = self;  // src: GUESS (low)
     int total = *((int*)self);  // src: GUESS (low) first field of the object
@@ -71,19 +72,19 @@ extern "C" long long sub_140eab040(Struct_140eab040* self /* src: GUESS (medium)
             result = *(unsigned short*)&self->unkB2;
             if (self->unkB6 > (short)result) {
                 Tessellator_BuildScanlineEdgeFlags(self, 2);
-                short lo2 = self->unkB2;  // src: GUESS (low) axis 2 lower bound
-                short hi2 = self->unkB6;  // src: GUESS (low) axis 2 upper bound
+                short lowSecond = self->unkB2;  // src: GUESS (low) axis 2 lower bound
+                short highSecond = self->unkB6;  // src: GUESS (low) axis 2 upper bound
                 result = GFxGlyphFitter_computeLerpRamp(self, 2, self->unkC0,  // src: GUESS (low) divisor for axis 2
-                                                        lo2 + (hi2 - lo2) / 3, a4, a5);
+                                                        lowSecond + (highSecond - lowSecond) / 3, a4, a5);
             }
         }
         if (hasAxis1) {
             if (self->unkB6 > self->unkB2) {
                 Tessellator_BuildScanlineEdgeFlags(self, 1);
-                short lo1 = self->unkB0;  // src: GUESS (low) axis 1 lower bound
-                short hi1 = self->unkB4;  // src: GUESS (low) axis 1 upper bound
+                short lowFirst = self->unkB0;  // src: GUESS (low) axis 1 lower bound
+                short highFirst = self->unkB4;  // src: GUESS (low) axis 1 upper bound
                 return GFxGlyphFitter_computeLerpRamp(self, 1, self->unkBC,  // src: GUESS (low) divisor for axis 1
-                                                      lo1 + (hi1 - lo1) / 3, 0, 0);
+                                                      lowFirst + (highFirst - lowFirst) / 3, 0, 0);
             }
         }
     }

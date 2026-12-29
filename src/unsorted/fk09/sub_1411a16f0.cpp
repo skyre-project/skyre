@@ -4,21 +4,21 @@
 #include "skd_ints.h"
 extern "C" int png_default_warning(PngReadContext* a1, const char* a2);  // 1411a1320
 
-extern "C" int sub_1411a16f0(PngReadContext* a1, const char* a2) {
+extern "C" int sub_1411a16f0(PngReadContext* readContext /* src: GUESS (medium) */, const char* message /* src: GUESS (medium) */) {
     int offset = 0;
-    if (a1) {
-        if (((const unsigned int)a1->flags & 0xC0000) != 0 && *a2 == '#') {
+    if (readContext) {
+        if (((const unsigned int)readContext->flags & 0xC0000) != 0 && *message == '#') {
             offset = 1;
             for (s64 i = 1; i < 15; ++i) {
-                if (a2[i] == ' ')
+                if (message[i] == ' ')
                     break;
                 ++offset;
             }
         }
-        int (*fn)(__int64, const char*) = (int (*)(long long, const char*))a1->warningHandler;
+        int (*fn)(__int64, const char*) = (int (*)(long long, const char*))readContext->warningHandler;
         if (fn)
-            return fn((__int64)a1, a2 + offset);
+            return fn((__int64)readContext, message + offset);
         return 0;
     }
-    return png_default_warning(0, a2);
+    return png_default_warning(0, message);
 }

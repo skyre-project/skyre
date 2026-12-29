@@ -45,7 +45,7 @@ struct PairObj {
 
 }  // namespace
 
-extern "C" void* sub_14146ef90(void* a1, const void* a2) throw(...) {
-    __assume(a1 != nullptr);
-    return ::new (a1) PairObj(*static_cast<const PairObj*>(a2));
+extern "C" void* sub_14146ef90(void* dest /* src: GUESS (medium) */, const void* source /* src: GUESS (medium) */) throw(...) {
+    __assume(dest != nullptr);
+    return ::new (dest) PairObj(*static_cast<const PairObj*>(source));
 }

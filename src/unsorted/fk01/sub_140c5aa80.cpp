@@ -10,7 +10,7 @@ struct Wrapper {
 };
 }
 
-extern "C" uint64_t sub_140c5aa80(Wrapper* self, uint32_t a2) {
+extern "C" uint64_t sub_140c5aa80(Wrapper* self, uint32_t channelId /* src: GUESS (high) */) {
     void* t = self->target;
-    return ((unsigned long long (*)(void*, void*, unsigned int))(*(const hkDataObjectImpl_vtbl**)t)->assign_11)(t, self->arg1, a2);
+    return ((unsigned long long (*)(void*, void*, unsigned int))(*(const hkDataObjectImpl_vtbl**)t)->assign_11)(t, self->arg1, channelId);
 }

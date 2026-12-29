@@ -82,7 +82,7 @@ static_assert(offsetof(Obj, m88) == 0x88, "m88");
 
 }  // namespace
 
-extern "C" void* sub_141478bb0(void* a1, uint64_t a2, uint64_t a3, const __m128* a4, Opaque_141478bb0_a5* a5, Opaque_141478bb0_a6* a6, Opaque_141478bb0_a7* a7) {
-    __assume(a1 != nullptr);
-    return new (a1) Obj(a2, a3, a4, (uint64_t*)a5, (void*)a6, (void**)a7);
+extern "C" void* sub_141478bb0(void* storage /* src: GUESS (low) */, uint64_t first /* src: GUESS (low) */, uint64_t second /* src: GUESS (low) */, const __m128* sink /* src: GUESS (low) */, Opaque_141478bb0_a5* owner /* src: GUESS (low) */, Opaque_141478bb0_a6* state /* src: GUESS (low) */, Opaque_141478bb0_a7* tag /* src: GUESS (low) */) {
+    __assume(storage != nullptr);
+    return new (storage) Obj(first, second, sink, (uint64_t*)owner, (void*)state, (void**)tag);
 }

@@ -90,7 +90,7 @@ struct Obj : Base1, Base2 {
 
 }  // namespace
 
-extern "C" Obj* sub_141480ca0(Obj* self, void* a2, Opaque_141480ca0_a3* a3, Opaque_141480ca0_a4* a4, Opaque_141480ca0_a5* a5, Opaque_141480ca0_a6* a6, Opaque_141480ca0_a7* a7) {
+extern "C" Obj* sub_141480ca0(Obj* self, void* handle /* src: GUESS (low) */, Opaque_141480ca0_a3* first /* src: GUESS (low) */, Opaque_141480ca0_a4* second /* src: GUESS (low) */, Opaque_141480ca0_a5* third /* src: GUESS (low) */, Opaque_141480ca0_a6* fourth /* src: GUESS (low) */, Opaque_141480ca0_a7* fifth /* src: GUESS (low) */) {
     __assume(self != nullptr);
-    return new (self) Obj(a2, (void*)a3, (void*)a4, (void*)a5, (uint64_t*)a6, (void*)a7);
+    return new (self) Obj(handle, (void*)first, (void*)second, (void*)third, (uint64_t*)fourth, (void*)fifth);
 }

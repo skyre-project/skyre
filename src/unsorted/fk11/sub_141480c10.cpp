@@ -27,14 +27,14 @@ static_assert(sizeof(Struct_141480c10_a1) == 0x50, "Struct_141480c10_a1 layout")
 extern "C" __declspec(dllimport) int* _errno(void);
 extern "C" __declspec(dllimport) void _invalid_parameter_noinfo(void);
 
-extern "C" void* sub_141480c10(Struct_141480c10_a1* object /* src: GUESS (low) */, const Opaque_141480c10_a2* a2) {
+extern "C" void* sub_141480c10(Struct_141480c10_a1* object /* src: GUESS (low) */, const Opaque_141480c10_a2* source /* src: GUESS (medium) */) {
     if (!object)
         goto invalid_param;
-    if (a2) {
-        _mm_storeu_ps((float*)&object->unk00, _mm_loadu_ps((const float*)((const char*)a2 + 0x00)));  // src: GUESS (confidence: low) (read off the code: member none)
-        _mm_storeu_ps((float*)&object->unk10, _mm_loadu_ps((const float*)((const char*)a2 + 0x10)));
-        _mm_storeu_ps((float*)&object->unk20, _mm_loadu_ps((const float*)((const char*)a2 + 0x20)));
-        _mm_storeu_ps((float*)&object->unk30, _mm_loadu_ps((const float*)((const char*)a2 + 0x30)));
+    if (source) {
+        _mm_storeu_ps((float*)&object->unk00, _mm_loadu_ps((const float*)((const char*)source + 0x00)));  // src: GUESS (confidence: low) (read off the code: member none)
+        _mm_storeu_ps((float*)&object->unk10, _mm_loadu_ps((const float*)((const char*)source + 0x10)));
+        _mm_storeu_ps((float*)&object->unk20, _mm_loadu_ps((const float*)((const char*)source + 0x20)));
+        _mm_storeu_ps((float*)&object->unk30, _mm_loadu_ps((const float*)((const char*)source + 0x30)));
     } else {
         object->unk00 = 0;
         object->unk08 = 0;

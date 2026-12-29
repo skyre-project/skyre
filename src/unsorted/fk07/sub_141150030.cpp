@@ -49,6 +49,7 @@ struct Holder {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void* sub_141150030(Holder* self, const EdgeKey* keyPtr) {
     if (!keyPtr->tri)
         return nullptr;
@@ -57,12 +58,12 @@ extern "C" void* sub_141150030(Holder* self, const EdgeKey* keyPtr) {
         return nullptr;
 
     EdgeKey key = *keyPtr;
-    Vertex* v0 = key.tri->v[key.edge];
-    Vertex* v1 = key.tri->v[(9LL >> (key.edge + key.edge)) & 3];
+    Vertex* vertexFirst = key.tri->v[key.edge];
+    Vertex* vertexSecond = key.tri->v[(9LL >> (key.edge + key.edge)) & 3];
 
-    int64_t h0 = (int64_t)((v0->x << 15) + v0->y) * 0x3442A5LL;
-    int64_t h1 = (int64_t)((v1->x << 15) + v1->y) * 0x1958E9LL;
-    uint32_t bucketIdx = (uint32_t)(h0 ^ h1) % table->bucketCount;
+    int64_t hashA = (int64_t)((vertexFirst->x << 15) + vertexFirst->y) * 0x3442A5LL;
+    int64_t hashB = (int64_t)((vertexSecond->x << 15) + vertexSecond->y) * 0x1958E9LL;
+    uint32_t bucketIdx = (uint32_t)(hashA ^ hashB) % table->bucketCount;
 
     Bucket* bucket = &table->buckets[(int)bucketIdx];
     Opaque_141150030_result* result = nullptr;
@@ -72,7 +73,7 @@ extern "C" void* sub_141150030(Holder* self, const EdgeKey* keyPtr) {
         Entry* entries = bucket->entries;
         Entry* cur = entries;
         ptrdiff_t i = 0;
-        while (cur->v0 != v0 || cur->v1 != v1) {
+        while (cur->v0 != vertexFirst || cur->v1 != vertexSecond) {
             ++idx;
             ++i;
             ++cur;

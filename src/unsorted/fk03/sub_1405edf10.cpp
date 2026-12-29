@@ -3,8 +3,8 @@
 #include "types/DialogueSpeakerRecord.h"
 #include "types/DialogueSoundQueueNode.h"
 
-extern "C" DialogueSoundQueueNode* sub_1405edf10(DialogueSpeakerRecord* a1) {
-    DialogueSoundQueueNode* p = a1->topicRecord;
+extern "C" DialogueSoundQueueNode* sub_1405edf10(DialogueSpeakerRecord* speaker /* src: GUESS (medium) */) {
+    DialogueSoundQueueNode* p = speaker->topicRecord;
     if (p)
         return p->unk00;
     return p;

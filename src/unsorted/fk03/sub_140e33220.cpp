@@ -17,11 +17,11 @@ struct Struct_140e33220_a1 {
 static_assert(sizeof(Struct_140e33220_a1) == 0x90, "Struct_140e33220_a1 layout");
 }
 
-extern "C" void* sub_140e33220(Struct_140e33220_a1* a1, uint32_t a2) {
-    size_t idx = a2;
-    if (idx >= a1->unk08)
+extern "C" void* sub_140e33220(Struct_140e33220_a1* table /* src: GUESS (low) */, uint32_t index /* src: GUESS (low) */) {
+    size_t idx = index;
+    if (idx >= table->unk08)
         return nullptr;
-    Opaque_140e33220_result* result = (Opaque_140e33220_result*)((void**)a1->unk00)[idx];
-    a1->unk88 |= 1;
+    Opaque_140e33220_result* result = (Opaque_140e33220_result*)((void**)table->unk00)[idx];
+    table->unk88 |= 1;
     return result;
 }

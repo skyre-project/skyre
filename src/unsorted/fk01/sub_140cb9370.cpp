@@ -40,6 +40,7 @@ __forceinline const char* skipPastDot(const char* p) {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int sub_140cb9370(bool* outValid) {
     uint32_t code2 = 0xFFFFFFFFu;
     *outValid = false;
@@ -54,10 +55,10 @@ extern "C" int sub_140cb9370(bool* outValid) {
     }
 
     p += 2;
-    int d2 = hexDigit(*p++);
-    while (d2 >= 0) {
-        code2 = (code2 << 4) + d2;
-        d2 = hexDigit(*p++);
+    int secondHex = hexDigit(*p++);
+    while (secondHex >= 0) {
+        code2 = (code2 << 4) + secondHex;
+        secondHex = hexDigit(*p++);
     }
 
     bool isTimeKey = ((uint32_t)code1 >> 31) & 1;

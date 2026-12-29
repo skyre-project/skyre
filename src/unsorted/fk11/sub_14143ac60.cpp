@@ -62,117 +62,118 @@ struct TimeWindowCtx {
 };
 }  // namespace
 
-extern "C" bool sub_14143ac60(void* a1, Struct_14143ac60_a2* a2, uint64_t* a3, void* a4) {
-    ParseCtx c1 = {"ConvertItem", a1, a3, a4};
-    ParseCtx c2 = {"ConvertItem", a1, a3, a4};
-    ParseCtx c3 = {"ConvertItem", a1, a3, a4};
-    ParseCtx c4 = {"ConvertItem", a1, a3, a4};
-    ParseCtx c5 = {"ConvertItem", a1, a3, a4};
-    ParseCtx c6 = {"ConvertItem", a1, a3, a4};
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" bool sub_14143ac60(void* jsonObject /* src: GUESS (low) */, Struct_14143ac60_a2* item /* src: GUESS (low) */, uint64_t* errorOut /* src: GUESS (low) */, void* extra /* src: GUESS (low) */) {
+    ParseCtx ctxStrings = {"ConvertItem", jsonObject, errorOut, extra};
+    ParseCtx ctxBools = {"ConvertItem", jsonObject, errorOut, extra};
+    ParseCtx ctxDates = {"ConvertItem", jsonObject, errorOut, extra};
+    ParseCtx ctxNumbers = {"ConvertItem", jsonObject, errorOut, extra};
+    ParseCtx ctxArrays = {"ConvertItem", jsonObject, errorOut, extra};
+    ParseCtx ctxNumericMembers = {"ConvertItem", jsonObject, errorOut, extra};
 
     if (!ReadJsonEnum_38460(
-            (const char**)&c6,
+            (const char**)&ctxNumericMembers,
             "status",
             reinterpret_cast<long long (*)(char*, char*)>(&bnet_Construct_bnet_ParseFilter),
-            reinterpret_cast<int*>((char*)&a2->unk2E0),
+            reinterpret_cast<int*>((char*)&item->unk2E0),
             false))
         return false;
 
-    c6.name = "ConvertItem";
-    c6.doc = a1;
-    c6.err = a3;
-    c6.ctx = a4;
-    if (!bnet_Json_ReadNumberMember((void**)&c6, "entitlementID", reinterpret_cast<long long*>(a2), 0, 0))
+    ctxNumericMembers.name = "ConvertItem";
+    ctxNumericMembers.doc = jsonObject;
+    ctxNumericMembers.err = errorOut;
+    ctxNumericMembers.ctx = extra;
+    if (!bnet_Json_ReadNumberMember((void**)&ctxNumericMembers, "entitlementID", reinterpret_cast<long long*>(item), 0, 0))
         return false;
 
-    c6.name = "ConvertItem";
-    c6.doc = a1;
-    c6.err = a3;
-    c6.ctx = a4;
-    if (!bnet_Json_ReadNumberMember((void**)&c6, "entitlementMappingID", reinterpret_cast<long long*>((char*)&a2->unk10), 0, 0))
+    ctxNumericMembers.name = "ConvertItem";
+    ctxNumericMembers.doc = jsonObject;
+    ctxNumericMembers.err = errorOut;
+    ctxNumericMembers.ctx = extra;
+    if (!bnet_Json_ReadNumberMember((void**)&ctxNumericMembers, "entitlementMappingID", reinterpret_cast<long long*>((char*)&item->unk10), 0, 0))
         return false;
 
     TimeWindowCtx tw;
-    tw.base = c2;
-    tw.err = a3;
-    tw.ctx = a4;
-    ConvertItemState(reinterpret_cast<char*>(&tw), reinterpret_cast<char*>(&c6), "entitlementNotYetValid", "entitlementExpired");
-    if (!reinterpret_cast<uint8_t*>(&c6)[4])
+    tw.base = ctxBools;
+    tw.err = errorOut;
+    tw.ctx = extra;
+    ConvertItemState(reinterpret_cast<char*>(&tw), reinterpret_cast<char*>(&ctxNumericMembers), "entitlementNotYetValid", "entitlementExpired");
+    if (!reinterpret_cast<uint8_t*>(&ctxNumericMembers)[4])
         return false;
-    *(uint32_t*)&a2->unk08 = *reinterpret_cast<uint32_t*>(&c6);
+    *(uint32_t*)&item->unk08 = *reinterpret_cast<uint32_t*>(&ctxNumericMembers);
 
-    ConvertItemState(reinterpret_cast<char*>(&tw), reinterpret_cast<char*>(&c6), "mappingNotYetValid", "mappingExpired");
-    if (!reinterpret_cast<uint8_t*>(&c6)[4])
+    ConvertItemState(reinterpret_cast<char*>(&tw), reinterpret_cast<char*>(&ctxNumericMembers), "mappingNotYetValid", "mappingExpired");
+    if (!reinterpret_cast<uint8_t*>(&ctxNumericMembers)[4])
         return false;
-    *(uint32_t*)&a2->unk18 = *reinterpret_cast<uint32_t*>(&c6);
+    *(uint32_t*)&item->unk18 = *reinterpret_cast<uint32_t*>(&ctxNumericMembers);
 
-    if (!ReadJsonString_389a0(reinterpret_cast<char**>(&c1), "name", &a2->unk130, 0, 0))
-        return false;
-
-    if (!ReadJsonString_38d60(reinterpret_cast<char**>(&c1), "description", &a2->unk188, 0, 0))
+    if (!ReadJsonString_389a0(reinterpret_cast<char**>(&ctxStrings), "name", &item->unk130, 0, 0))
         return false;
 
-    c6.name = nullptr;
-    c6.doc = nullptr;
-    if (bnet_JsonNode_ReadStringView(a1, "businessID", reinterpret_cast<unsigned long long*>(&c6)) == 0)
-        UnescapeJsonText_06b80(reinterpret_cast<const char* const*>(&c6), &a2->unk270, 0, 0);
-
-    c6.name = "ConvertItem";
-    c6.doc = a1;
-    c6.err = a3;
-    c6.ctx = a4;
-    if (!bnet_Json_ReadNumberMember((void**)&c6, "franchiseID", reinterpret_cast<long long*>((char*)&a2->unk2E8), 0, 0))
+    if (!ReadJsonString_38d60(reinterpret_cast<char**>(&ctxStrings), "description", &item->unk188, 0, 0))
         return false;
 
-    c6.name = "ConvertItem";
-    c6.doc = a1;
-    c6.err = a3;
-    c6.ctx = a4;
-    if (!bnet_Json_ReadNumberMember((void**)&c6, "productID", reinterpret_cast<long long*>((char*)&a2->unk2F0), 0, 0))
+    ctxNumericMembers.name = nullptr;
+    ctxNumericMembers.doc = nullptr;
+    if (bnet_JsonNode_ReadStringView(jsonObject, "businessID", reinterpret_cast<unsigned long long*>(&ctxNumericMembers)) == 0)
+        UnescapeJsonText_06b80(reinterpret_cast<const char* const*>(&ctxNumericMembers), &item->unk270, 0, 0);
+
+    ctxNumericMembers.name = "ConvertItem";
+    ctxNumericMembers.doc = jsonObject;
+    ctxNumericMembers.err = errorOut;
+    ctxNumericMembers.ctx = extra;
+    if (!bnet_Json_ReadNumberMember((void**)&ctxNumericMembers, "franchiseID", reinterpret_cast<long long*>((char*)&item->unk2E8), 0, 0))
         return false;
 
-    c6.name = "ConvertItem";
-    c6.doc = a1;
-    c6.err = a3;
-    c6.ctx = a4;
-    if (!bnet_Json_ReadNumberMember((void**)&c6, "categoryID", reinterpret_cast<long long*>((char*)&a2->unk300), 0, 0))
+    ctxNumericMembers.name = "ConvertItem";
+    ctxNumericMembers.doc = jsonObject;
+    ctxNumericMembers.err = errorOut;
+    ctxNumericMembers.ctx = extra;
+    if (!bnet_Json_ReadNumberMember((void**)&ctxNumericMembers, "productID", reinterpret_cast<long long*>((char*)&item->unk2F0), 0, 0))
         return false;
 
-    c6.name = "ConvertItem";
-    c6.doc = a1;
-    c6.err = a3;
-    c6.ctx = a4;
-    if (!bnet_Json_ReadNumberMember((void**)&c6, "publisherID", reinterpret_cast<long long*>((char*)&a2->unk2F8), 0, 0))
+    ctxNumericMembers.name = "ConvertItem";
+    ctxNumericMembers.doc = jsonObject;
+    ctxNumericMembers.err = errorOut;
+    ctxNumericMembers.ctx = extra;
+    if (!bnet_Json_ReadNumberMember((void**)&ctxNumericMembers, "categoryID", reinterpret_cast<long long*>((char*)&item->unk300), 0, 0))
         return false;
 
-    ReadJsonString_38650(reinterpret_cast<const char**>(&c1), "inGameID", (char*)&a2->unk20, 1, 1);
-
-    if (!bnet_Json_ReadString_Required(reinterpret_cast<char**>(&c1), "buid", &a2->unk368, false, false))
+    ctxNumericMembers.name = "ConvertItem";
+    ctxNumericMembers.doc = jsonObject;
+    ctxNumericMembers.err = errorOut;
+    ctxNumericMembers.ctx = extra;
+    if (!bnet_Json_ReadNumberMember((void**)&ctxNumericMembers, "publisherID", reinterpret_cast<long long*>((char*)&item->unk2F8), 0, 0))
         return false;
 
-    if (!ReadJsonString_0d8e0(reinterpret_cast<void**>(&c1), "creationDate", &a2->unk310, 0, 0))
+    ReadJsonString_38650(reinterpret_cast<const char**>(&ctxStrings), "inGameID", (char*)&item->unk20, 1, 1);
+
+    if (!bnet_Json_ReadString_Required(reinterpret_cast<char**>(&ctxStrings), "buid", &item->unk368, false, false))
         return false;
 
-    if (!ReadJsonDate(reinterpret_cast<void**>(&c3), "creationDate", reinterpret_cast<unsigned long long*>((char*)&a2->unk308), false))
+    if (!ReadJsonString_0d8e0(reinterpret_cast<void**>(&ctxStrings), "creationDate", &item->unk310, 0, 0))
         return false;
 
-    if (!ReadJsonBool(reinterpret_cast<void**>(&c2), "consumable", (char*)&a2->unk358, 0, 0))
+    if (!ReadJsonDate(reinterpret_cast<void**>(&ctxDates), "creationDate", reinterpret_cast<unsigned long long*>((char*)&item->unk308), false))
         return false;
 
-    if (!ReadJsonBool(reinterpret_cast<void**>(&c2), "stackable", (char*)&a2->unk359, 0, 0))
+    if (!ReadJsonBool(reinterpret_cast<void**>(&ctxBools), "consumable", (char*)&item->unk358, 0, 0))
         return false;
 
-    ReadJsonBool(reinterpret_cast<void**>(&c2), "consumed", (char*)&a2->unk35A, 1, 0);
-    bnet_Json_ReadNumberMember(reinterpret_cast<void**>(&c4), "quantity", reinterpret_cast<long long*>((char*)&a2->unk360), 1, 0);
-    ReadJsonString_38650(reinterpret_cast<const char**>(&c1), "annotation", (char*)&a2->unk3B0, 1, 1);
+    if (!ReadJsonBool(reinterpret_cast<void**>(&ctxBools), "stackable", (char*)&item->unk359, 0, 0))
+        return false;
+
+    ReadJsonBool(reinterpret_cast<void**>(&ctxBools), "consumed", (char*)&item->unk35A, 1, 0);
+    bnet_Json_ReadNumberMember(reinterpret_cast<void**>(&ctxNumbers), "quantity", reinterpret_cast<long long*>((char*)&item->unk360), 1, 0);
+    ReadJsonString_38650(reinterpret_cast<const char**>(&ctxStrings), "annotation", (char*)&item->unk3B0, 1, 1);
 
     bool res = bnet_Json_ReadArray_38050(
-        reinterpret_cast<const char**>(&c5),
+        reinterpret_cast<const char**>(&ctxArrays),
         "platformIDs",
         reinterpret_cast<void (*)(uint64_t, void*, const char*, const char*)>(&bnet_Entitlements_ConvertPlatformId),
-        reinterpret_cast<long long*>((char*)&a2->unk4C0),
+        reinterpret_cast<long long*>((char*)&item->unk4C0),
         true,
         false);
-    *a3 = 0;
+    *errorOut = 0;
     return res;
 }

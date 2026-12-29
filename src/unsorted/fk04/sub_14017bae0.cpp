@@ -82,6 +82,6 @@ __forceinline void ClearImpl(Table* self) noexcept {
 
 }  // namespace
 
-extern "C" void sub_14017bae0(void* a1) {
-    ClearImpl(static_cast<Table*>(a1));
+extern "C" void sub_14017bae0(void* table /* src: GUESS (medium) */) {
+    ClearImpl(static_cast<Table*>(table));
 }

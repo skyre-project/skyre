@@ -3,6 +3,6 @@
 #include "types/MovementStateTweener.h"
 #include "skd_derived.h"
 
-extern "C" MovementStateTweener* sub_141233dac(IMovementState* a1, unsigned int a2) {
-    return (MovementStateTweener*)SKD_DERIVED(MovementStateTweener, a1)->DeletingDtor(a2);
+extern "C" MovementStateTweener* sub_141233dac(IMovementState* subobject /* src: GUESS (high) */, unsigned int deleteFlags /* src: GUESS (high) */) {
+    return (MovementStateTweener*)SKD_DERIVED(MovementStateTweener, subobject)->DeletingDtor(deleteFlags);
 }

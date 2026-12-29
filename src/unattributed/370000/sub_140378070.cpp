@@ -38,6 +38,7 @@ extern "C" long long DAT_143230778;
 extern "C" long long DAT_1431df300;
 extern "C" long long DAT_1431dfb70;
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" char sub_140378070(SCRIPT_PARAMETER* apParameters /* name src: FO4_PDB */, SCRIPT_FUNCTION__ScriptData* apCompiledParams /* name src: FO4_PDB */, TESObjectREFR* apRefObject /* name src: FO4_PDB */, TESObjectREFR* apContainer /* name src: FO4_PDB */ /* src: GUESS (low) */, Script* apScript /* name src: FO4_PDB */, ScriptLocals* apScriptLocals /* name src: FO4_PDB */, double* argCount /* src: GUESS (low) */, int* auiOffset /* name src: FO4_PDB */) {
     char Destination[520];  // src: GUESS (medium) (buffer that receives the parsed race name)
     TESForm* ref;  // src: GUESS (medium) (default reference, falls back to DAT_143230778) [retyped ref -> TESForm: GUESS (confidence: low), read off the code]
@@ -59,16 +60,16 @@ extern "C" char sub_140378070(SCRIPT_PARAMETER* apParameters /* name src: FO4_PD
         if (ref->formType == 0x3e)
             actor = (Struct_140378070_actor*)ref;
         if (actor) {
-            Struct_140378070_v12* v12 = (Struct_140378070_v12*)actor->unk40;
-            long long v13;
-            if (v12)
-                currentRace = v12->unk158;
-            v13 = (long long)TESForm_GetFormByEditorID(Destination);
-            if (!v13 || ((TESForm*)v13)->formType != 0xe) {
+            Struct_140378070_v12* raceData = (Struct_140378070_v12*)actor->unk40;
+            long long raceFormId;
+            if (raceData)
+                currentRace = raceData->unk158;
+            raceFormId = (long long)TESForm_GetFormByEditorID(Destination);
+            if (!raceFormId || ((TESForm*)raceFormId)->formType != 0xe) {
                 strcat_s(Destination, 0x200, "Race");
-                v13 = (long long)TESForm_GetFormByEditorID(Destination);
+                raceFormId = (long long)TESForm_GetFormByEditorID(Destination);
             }
-            raceForm = (TESRace*)v13;
+            raceForm = (TESRace*)raceFormId;
             if (raceForm) {
                 if (((TESForm*)raceForm)->formType == 0xe) {
                     if (currentRace != (long long)raceForm) {

@@ -23,10 +23,10 @@ struct ScopedResource {
 };
 }  // namespace
 
-extern "C" unsigned int sub_141291300(ScopedResource a1) {
+extern "C" unsigned int sub_141291300(ScopedResource scope /* src: GUESS (low) */) {
     if (!sub_1412fcaf0()) {
         return 1;
     }
     Opaque_141291300_mgr* mgr = (Opaque_141291300_mgr*)bnet_GetGlobalContext();
-    return bnet_Engine_Stop((char*)mgr, (long long*)&a1);
+    return bnet_Engine_Stop((char*)mgr, (long long*)&scope);
 }

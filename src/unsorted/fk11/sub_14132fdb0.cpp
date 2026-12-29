@@ -137,25 +137,26 @@ struct Capture {
 
 }  // namespace
 
-extern "C" void sub_14132fdb0(Capture* a1, ResponseArg* a2) {
-    ((void (*)(void*, void*, void*))BSPlatform_LogOperationResult_Stripped)(a2->unk0, a2->error, a2->extra);
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void sub_14132fdb0(Capture* capture /* src: GUESS (low) */, ResponseArg* response /* src: GUESS (low) */) {
+    ((void (*)(void*, void*, void*))BSPlatform_LogOperationResult_Stripped)(response->unk0, response->error, response->extra);
 
-    if (a2->error) {
-        unsigned int err = BSPlatform_GetBNetResultFromError(a2->error);
-        Struct_14132fdb0_ctx* ctx = (Struct_14132fdb0_ctx*)a1->ptr;
-        uint64_t v21 = ctx->unk938;
-        unsigned int v27 = err;
+    if (response->error) {
+        unsigned int err = BSPlatform_GetBNetResultFromError(response->error);
+        Struct_14132fdb0_ctx* ctx = (Struct_14132fdb0_ctx*)capture->ptr;
+        uint64_t errorKey = ctx->unk938;
+        unsigned int errorCode = err;
         void* fn = ctx->unk40;
         if (!fn)
             std_Xbad_function_call();
         (*(void (**)(void*, unsigned int*, uint64_t*, char*))(*(uintptr_t*)fn + 0x10))(
-            fn, &v27, &v21, (char*)((Struct_14132fdb0_ctx_2*)ctx)->unk920);
+            fn, &errorCode, &errorKey, (char*)((Struct_14132fdb0_ctx_2*)ctx)->unk920);
     } else {
-        ResponseData* data = a2->data;
+        ResponseData* data = response->data;
         if (data) {
             RawRecord* cur = data->begin;
             if (cur != data->begin + (data->end - data->begin)) {
-                Struct_14132fdb0_arr* arr = (Struct_14132fdb0_arr*)(a1->ptr + 0x920);
+                Struct_14132fdb0_arr* arr = (Struct_14132fdb0_arr*)(capture->ptr + 0x920);
                 do {
                     TempUserContent tmp((char*)cur);
                     unsigned idx;
@@ -170,8 +171,8 @@ extern "C" void sub_14132fdb0(Capture* a1, ResponseArg* a2) {
                 } while (cur != data->begin + (data->end - data->begin));
             }
             if (data->count < data->total) {
-                ++((Struct_14132fdb0_ptr*)a1->ptr)->unk940;
-                Struct_14132fdb0_ctx* ctx = (Struct_14132fdb0_ctx*)a1->ptr;
+                ++((Struct_14132fdb0_ptr*)capture->ptr)->unk940;
+                Struct_14132fdb0_ctx* ctx = (Struct_14132fdb0_ctx*)capture->ptr;
                 Struct_14132fdb0_opt* opt = (Struct_14132fdb0_opt*)((Struct_14132fdb0_ctx_2*)ctx)->unk68;
                 if (opt->unk08) {
                     *(uint64_t*)bnet_Optional_Get_Checked(opt) = ctx->unk940;
@@ -180,31 +181,31 @@ extern "C" void sub_14132fdb0(Capture* a1, ResponseArg* a2) {
                     opt->unk08 = 1;
                 }
                 Capture copy = {nullptr, nullptr};
-                SharedOwner* owner = a1->owner;
+                SharedOwner* owner = capture->owner;
                 if (owner) {
                     _InterlockedIncrement(&owner->use_count);
-                    owner = a1->owner;
+                    owner = capture->owner;
                 }
-                copy.ptr = a1->ptr;
+                copy.ptr = capture->ptr;
                 copy.owner = owner;
                 ListAuthoredContent(&copy);
                 goto cleanup;
             }
         }
         {
-            Struct_14132fdb0_ctx* ctx = (Struct_14132fdb0_ctx*)a1->ptr;
-            uint64_t v20 = ctx->unk938;
-            unsigned int v26 = 0;
+            Struct_14132fdb0_ctx* ctx = (Struct_14132fdb0_ctx*)capture->ptr;
+            uint64_t successKey = ctx->unk938;
+            unsigned int successCode = 0;
             void* fn = ctx->unk40;
             if (!fn)
                 std_Xbad_function_call();
             (*(void (**)(void*, unsigned int*, uint64_t*, char*))(*(uintptr_t*)fn + 0x10))(
-                fn, &v26, &v20, (char*)((Struct_14132fdb0_ctx_2*)ctx)->unk920);
+                fn, &successCode, &successKey, (char*)((Struct_14132fdb0_ctx_2*)ctx)->unk920);
         }
     }
 
 cleanup:
-    if (a2->deleter)
-        a2->deleter(a2->data);
-    a2->data = nullptr;
+    if (response->deleter)
+        response->deleter(response->data);
+    response->data = nullptr;
 }

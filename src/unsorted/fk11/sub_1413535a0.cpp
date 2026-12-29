@@ -129,9 +129,9 @@ struct TempRecord {
 
 }  // namespace
 
-extern "C" __int64 sub_1413535a0(Struct_1413535a0_a1* a1, Struct_1413535a0_a2* a2) {
+extern "C" __int64 sub_1413535a0(Struct_1413535a0_a1* client /* src: GUESS (medium) */, Struct_1413535a0_a2* reply /* src: GUESS (medium) */) {
     long long slice_buf[3];
-    Struct_1413535a0_slice* slice = (Struct_1413535a0_slice*)bnet_HttpResponse_GetErrorMessage((char*)a2, slice_buf);
+    Struct_1413535a0_slice* slice = (Struct_1413535a0_slice*)bnet_HttpResponse_GetErrorMessage((char*)reply, slice_buf);
 
     FixedStr512 accum;
     size_t cur_len = 0;
@@ -201,9 +201,9 @@ extern "C" __int64 sub_1413535a0(Struct_1413535a0_a1* a1, Struct_1413535a0_a2* a
     }
 
     {
-        TempRecord rec(a2->unk0C, a2->unk10, accum.buf, cur_len);
+        TempRecord rec(reply->unk0C, reply->unk10, accum.buf, cur_len);
 
-        Struct_1413535a0_dst* dst = (Struct_1413535a0_dst*)a1->unk23028;
+        Struct_1413535a0_dst* dst = (Struct_1413535a0_dst*)client->unk23028;
         dst->unk98 = rec.f0;
         dst->unk9C = rec.f4;
 
@@ -220,10 +220,10 @@ extern "C" __int64 sub_1413535a0(Struct_1413535a0_a1* a1, Struct_1413535a0_a2* a
         FixedString_Append_8baf0((char*)dst_s2, rec.s2.buf, rec.s2.len);
     }
 
-    Struct_1413535a0_vtbl* vtbl = (Struct_1413535a0_vtbl*)*(void**)a1;
+    Struct_1413535a0_vtbl* vtbl = (Struct_1413535a0_vtbl*)*(void**)client;
     typedef __int64(__fastcall * VFunc28)(void*, unsigned int, unsigned int);
     typedef __int64(__fastcall * VFunc30)(void*, __int64);
 
-    __int64 r = (((VFunc28)vtbl->unk28))(a1, a2->unk0C, a2->unk10);
-    return (((VFunc30)vtbl->unk30))(a1, r);
+    __int64 r = (((VFunc28)vtbl->unk28))(client, reply->unk0C, reply->unk10);
+    return (((VFunc30)vtbl->unk30))(client, r);
 }

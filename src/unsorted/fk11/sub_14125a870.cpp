@@ -13,8 +13,8 @@ static_assert(sizeof(Struct_14125a870_a2) == 0xC, "Struct_14125a870_a2 layout");
 
 extern "C" char vtbl_141acd788[];
 
-extern "C" void* sub_14125a870(const char* a1, Struct_14125a870_a2* a2) {
-    *(void**)a2 = vtbl_141acd788;
-    _mm_storeu_ps(&a2->unk08, _mm_loadu_ps((const float*)(a1 + 8)));
-    return a2;
+extern "C" void* sub_14125a870(const char* source /* src: GUESS (medium) */, Struct_14125a870_a2* dest /* src: GUESS (medium) */) {
+    *(void**)dest = vtbl_141acd788;
+    _mm_storeu_ps(&dest->unk08, _mm_loadu_ps((const float*)(source + 8)));
+    return dest;
 }

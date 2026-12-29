@@ -3,6 +3,6 @@
 #include "types/MistMenu.h"
 #include "skd_derived.h"
 
-extern "C" MistMenu* sub_140966bc0(SimpleAnimationGraphManagerHolder* a1, char a2) {
-    return (MistMenu*)SKD_DERIVED(MistMenu, a1)->DeletingDtor(a2);
+extern "C" MistMenu* sub_140966bc0(SimpleAnimationGraphManagerHolder* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (MistMenu*)SKD_DERIVED(MistMenu, subobject)->DeletingDtor(deleteFlags);
 }

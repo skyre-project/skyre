@@ -143,10 +143,11 @@ __forceinline CharGenData* GetCharGen(char* race, int32_t sex) {
 
 }  // namespace
 
-extern "C" BGSTextureSet* sub_14073ead0(SelfObj* a1, BGSLoadGameBuffer* a2, TESObjectREFR* a3) {
-    if (a1->size) {
-        TintValue** cur = a1->data;
-        TintValue** end = cur + a1->size;
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" BGSTextureSet* sub_14073ead0(SelfObj* tintState /* src: GUESS (low) */, BGSLoadGameBuffer* stream /* src: GUESS (low) */, TESObjectREFR* refObject /* src: GUESS (low) */) {
+    if (tintState->size) {
+        TintValue** cur = tintState->data;
+        TintValue** end = cur + tintState->size;
         if (cur != end) {
             do {
                 operator_delete_sized(*cur, 0x18);
@@ -154,77 +155,77 @@ extern "C" BGSTextureSet* sub_14073ead0(SelfObj* a1, BGSLoadGameBuffer* a2, TESO
             } while (cur != end);
         }
     }
-    if (a1->data) {
-        BSTArrayHeapAllocator_Deallocate((void**)a1);
-        a1->size = 0;
+    if (tintState->data) {
+        BSTArrayHeapAllocator_Deallocate((void**)tintState);
+        tintState->size = 0;
     }
 
-    a1->sex = Actor_GetSex((char*)a3);
+    tintState->sex = Actor_GetSex((char*)refObject);
 
-    uint8_t ver = a2->GetVersion();
+    uint8_t ver = stream->GetVersion();
     int formId = 0;
     if (ver >= 0x1Cu) {
-        a2->ReadTag3(&formId);
-        void* f0 = TESForm_GetFormByNumericID(formId);
-        char* r0 = (char*)RTDynamicCast_a97da(f0, 0, desc_1420db9f8, desc_1420e0550, 0);
+        stream->ReadTag3(&formId);
+        void* oldRaceForm = TESForm_GetFormByNumericID(formId);
+        char* oldRace = (char*)RTDynamicCast_a97da(oldRaceForm, 0, desc_1420db9f8, desc_1420e0550, 0);
 
         formId = 0;
-        a2->ReadTag3(&formId);
-        void* f1 = TESForm_GetFormByNumericID(formId);
-        a1->race1 = (char*)RTDynamicCast_a97da(f1, 0, desc_1420db9f8, desc_1420e0550, 0);
+        stream->ReadTag3(&formId);
+        void* primaryRaceForm = TESForm_GetFormByNumericID(formId);
+        tintState->race1 = (char*)RTDynamicCast_a97da(primaryRaceForm, 0, desc_1420db9f8, desc_1420e0550, 0);
 
         formId = 0;
-        a2->ReadTag3(&formId);
-        TESForm* f2 = TESForm_GetFormByNumericID(formId);
-        char* r2 = (char*)RTDynamicCast_a97da(f2, 0, desc_1420db9f8, desc_1420e0550, 0);
-        a1->race2 = r2;
+        stream->ReadTag3(&formId);
+        TESForm* secondaryRaceForm = TESForm_GetFormByNumericID(formId);
+        char* secondaryRaceCast = (char*)RTDynamicCast_a97da(secondaryRaceForm, 0, desc_1420db9f8, desc_1420e0550, 0);
+        tintState->race2 = secondaryRaceCast;
 
-        if (!a1->race1) {
-            if (r0)
-                r2 = r0;
-            a1->race1 = r2;
+        if (!tintState->race1) {
+            if (oldRace)
+                secondaryRaceCast = oldRace;
+            tintState->race1 = secondaryRaceCast;
         }
     } else {
-        a2->ReadTag3(&formId);
-        void* f0 = TESForm_GetFormByNumericID(formId);
-        a1->race2 = (char*)RTDynamicCast_a97da(f0, 0, desc_1420db9f8, desc_1420e0550, 0);
+        stream->ReadTag3(&formId);
+        void* oldRaceForm = TESForm_GetFormByNumericID(formId);
+        tintState->race2 = (char*)RTDynamicCast_a97da(oldRaceForm, 0, desc_1420db9f8, desc_1420e0550, 0);
 
         formId = 0;
-        a2->ReadTag3(&formId);
-        void* f1 = TESForm_GetFormByNumericID(formId);
-        RTDynamicCast_a97da(f1, 0, desc_1420db9f8, desc_1420e0550, 0);
+        stream->ReadTag3(&formId);
+        void* primaryRaceForm = TESForm_GetFormByNumericID(formId);
+        RTDynamicCast_a97da(primaryRaceForm, 0, desc_1420db9f8, desc_1420e0550, 0);
 
-        a1->race1 = a1->race2;
+        tintState->race1 = tintState->race2;
     }
 
-    if (a2->GetVersion() >= 5u) {
-        BGSLoadGameBuffer_LoadDataEndian(a2, &formId, 4u, 4u);
-        a1->sex = formId;
+    if (stream->GetVersion() >= 5u) {
+        BGSLoadGameBuffer_LoadDataEndian(stream, &formId, 4u, 4u);
+        tintState->sex = formId;
     }
 
     for (uint32_t i = 0;; ++i) {
-        CharGenData* cg = GetCharGen(a1->race1, a1->sex);
+        CharGenData* cg = GetCharGen(tintState->race1, tintState->sex);
         if (!cg)
             break;
         TintTemplateList* tl = cg->tintData;
         if (!tl || i >= tl->size)
             break;
-        PushNull((TintArray*)a1);
+        PushNull((TintArray*)tintState);
     }
 
     uint32_t count = 0;
-    BGSLoadGameBuffer_LoadDataEndian(a2, &count, 4u, 4u);
+    BGSLoadGameBuffer_LoadDataEndian(stream, &count, 4u, 4u);
     uint32_t dummyFloat = 0;
     for (uint32_t j = 0; j < count; ++j) {
         uint16_t idxKey = 0;
-        BGSLoadGameBuffer_LoadDataEndian(a2, &idxKey, 2u, 2u);
-        TESRace* r1 = (TESRace*)(a1->race1);
-        if (!r1)
+        BGSLoadGameBuffer_LoadDataEndian(stream, &idxKey, 2u, 2u);
+        TESRace* loopRace = (TESRace*)(tintState->race1);
+        if (!loopRace)
             goto skip1;
-        TintTemplateEntry* entry = (TintTemplateEntry*)r1->GetTintingTemplateEntryByID(idxKey);
+        TintTemplateEntry* entry = (TintTemplateEntry*)loopRace->GetTintingTemplateEntryByID(idxKey);
         if (!entry)
             goto skip1;
-        CharGenData* cg = GetCharGen(a1->race1, a1->sex);
+        CharGenData* cg = GetCharGen(tintState->race1, tintState->sex);
         if (!cg)
             goto skip1;
         TintTemplateList* tl = cg->tintData;
@@ -246,25 +247,25 @@ extern "C" BGSTextureSet* sub_14073ead0(SelfObj* a1, BGSLoadGameBuffer* a2, TESO
         if (found != 0xFFFFFFFFu) {
             TintValue* tv = new TintValue();
             tv->templateEntry = entry->entryData;
-            BGSLoadGameBuffer_LoadDataEndian(a2, &tv->color, 4u, 4u);
-            BGSLoadGameBuffer_LoadDataEndian(a2, &tv->alpha, 4u, 4u);
+            BGSLoadGameBuffer_LoadDataEndian(stream, &tv->color, 4u, 4u);
+            BGSLoadGameBuffer_LoadDataEndian(stream, &tv->alpha, 4u, 4u);
             tv->type = entry->type;
-            a1->data[found] = tv;
+            tintState->data[found] = tv;
             continue;
         }
     skip1:
-        BGSLoadGameBuffer_LoadDataEndian(a2, &formId, 4u, 4u);
-        BGSLoadGameBuffer_LoadDataEndian(a2, &dummyFloat, 4u, 4u);
+        BGSLoadGameBuffer_LoadDataEndian(stream, &formId, 4u, 4u);
+        BGSLoadGameBuffer_LoadDataEndian(stream, &dummyFloat, 4u, 4u);
     }
 
     for (uint32_t i = 0;; ++i) {
-        CharGenData* cg = GetCharGen(a1->race1, a1->sex);
+        CharGenData* cg = GetCharGen(tintState->race1, tintState->sex);
         if (!cg)
             break;
         TintTemplateList* tl = cg->tintData;
         if (!tl || i >= tl->size)
             break;
-        if (a1->data[i])
+        if (tintState->data[i])
             continue;
         TintTemplateEntry* entry = tl->data[i];
         TintValue* tv = new TintValue();
@@ -289,34 +290,34 @@ extern "C" BGSTextureSet* sub_14073ead0(SelfObj* a1, BGSLoadGameBuffer* a2, TESO
         } else {
             tv->alpha = 0.0f;
         }
-        a1->data[i] = tv;
+        tintState->data[i] = tv;
     }
 
-    sub_14073f430((long long)a1, 0);
+    sub_14073f430((long long)tintState, 0);
 
-    BGSLoadGameBuffer_LoadDataEndian(a2, &count, 4u, 4u);
+    BGSLoadGameBuffer_LoadDataEndian(stream, &count, 4u, 4u);
     if (count) {
-        if (a1->race2) {
-            a1->altTints = new TintArray();
+        if (tintState->race2) {
+            tintState->altTints = new TintArray();
             for (uint32_t i = 0;; ++i) {
-                CharGenData* cg = GetCharGen(a1->race2, a1->sex);
+                CharGenData* cg = GetCharGen(tintState->race2, tintState->sex);
                 if (!cg)
                     break;
                 TintTemplateList* tl = cg->tintData;
                 if (!tl || i >= tl->size)
                     break;
-                PushNull(a1->altTints);
+                PushNull(tintState->altTints);
             }
             for (uint32_t j = 0; j < count; ++j) {
                 uint16_t idxKey = 0;
-                BGSLoadGameBuffer_LoadDataEndian(a2, &idxKey, 2u, 2u);
-                TESRace* r2 = (TESRace*)a1->race2;
-                if (!r2)
+                BGSLoadGameBuffer_LoadDataEndian(stream, &idxKey, 2u, 2u);
+                TESRace* secondaryRaceCast = (TESRace*)tintState->race2;
+                if (!secondaryRaceCast)
                     goto skip2;
-                TintTemplateEntry* entry = (TintTemplateEntry*)r2->GetTintingTemplateEntryByID(idxKey);
+                TintTemplateEntry* entry = (TintTemplateEntry*)secondaryRaceCast->GetTintingTemplateEntryByID(idxKey);
                 if (!entry)
                     goto skip2;
-                CharGenData* cg = GetCharGen(a1->race2, a1->sex);
+                CharGenData* cg = GetCharGen(tintState->race2, tintState->sex);
                 if (!cg)
                     goto skip2;
                 TintTemplateList* tl = cg->tintData;
@@ -338,23 +339,23 @@ extern "C" BGSTextureSet* sub_14073ead0(SelfObj* a1, BGSLoadGameBuffer* a2, TESO
                 if (found != 0xFFFFFFFFu) {
                     TintValue* tv = new TintValue();
                     tv->templateEntry = entry->entryData;
-                    BGSLoadGameBuffer_LoadDataEndian(a2, &tv->color, 4u, 4u);
-                    BGSLoadGameBuffer_LoadDataEndian(a2, &tv->alpha, 4u, 4u);
-                    a1->altTints->data[found] = tv;
+                    BGSLoadGameBuffer_LoadDataEndian(stream, &tv->color, 4u, 4u);
+                    BGSLoadGameBuffer_LoadDataEndian(stream, &tv->alpha, 4u, 4u);
+                    tintState->altTints->data[found] = tv;
                     continue;
                 }
             skip2:
-                BGSLoadGameBuffer_LoadDataEndian(a2, &formId, 4u, 4u);
-                BGSLoadGameBuffer_LoadDataEndian(a2, &dummyFloat, 4u, 4u);
+                BGSLoadGameBuffer_LoadDataEndian(stream, &formId, 4u, 4u);
+                BGSLoadGameBuffer_LoadDataEndian(stream, &dummyFloat, 4u, 4u);
             }
             for (uint32_t i = 0;; ++i) {
-                CharGenData* cg = GetCharGen(a1->race2, a1->sex);
+                CharGenData* cg = GetCharGen(tintState->race2, tintState->sex);
                 if (!cg)
                     break;
                 TintTemplateList* tl = cg->tintData;
                 if (!tl || i >= tl->size)
                     break;
-                if (a1->altTints->data[i])
+                if (tintState->altTints->data[i])
                     continue;
                 TintTemplateEntry* entry = tl->data[i];
                 TintValue* tv = new TintValue();
@@ -379,22 +380,22 @@ extern "C" BGSTextureSet* sub_14073ead0(SelfObj* a1, BGSLoadGameBuffer* a2, TESO
                 } else {
                     tv->alpha = 0.0f;
                 }
-                a1->altTints->data[i] = tv;
+                tintState->altTints->data[i] = tv;
             }
         } else {
             for (uint32_t n = 0; n < count; ++n) {
                 uint16_t idxKey = 0;
-                BGSLoadGameBuffer_LoadDataEndian(a2, &idxKey, 2u, 2u);
-                BGSLoadGameBuffer_LoadDataEndian(a2, &formId, 4u, 4u);
-                BGSLoadGameBuffer_LoadDataEndian(a2, &dummyFloat, 4u, 4u);
+                BGSLoadGameBuffer_LoadDataEndian(stream, &idxKey, 2u, 2u);
+                BGSLoadGameBuffer_LoadDataEndian(stream, &formId, 4u, 4u);
+                BGSLoadGameBuffer_LoadDataEndian(stream, &dummyFloat, 4u, 4u);
             }
         }
     }
 
     int texSetId = 0;
-    a2->ReadTag3(&texSetId);
+    stream->ReadTag3(&texSetId);
     TESForm* texForm = TESForm_GetFormByNumericID(texSetId);
     BGSTextureSet* texSet = (BGSTextureSet*)RTDynamicCast_a97da(texForm, 0, desc_1420db9f8, desc_1420e04b8, 0);  // src: GUESS (confidence: low) (read off the code: texSet -> BGSTextureSet)
-    a1->skinTextureSet = texSet;
+    tintState->skinTextureSet = texSet;
     return texSet;
 }

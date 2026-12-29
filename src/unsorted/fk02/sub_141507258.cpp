@@ -3,6 +3,6 @@
 #include "types/BSImagespaceShaderCopyDynamicFetchDisabled.h"
 #include "skd_derived.h"
 
-extern "C" BSImagespaceShaderCopyDynamicFetchDisabled* sub_141507258(NiBoneMatrixSetterI* a1, char a2) {
-    return (BSImagespaceShaderCopyDynamicFetchDisabled*)SKD_DERIVED(BSImagespaceShaderCopyDynamicFetchDisabled, a1)->DeletingDtor(a2);
+extern "C" BSImagespaceShaderCopyDynamicFetchDisabled* sub_141507258(NiBoneMatrixSetterI* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (BSImagespaceShaderCopyDynamicFetchDisabled*)SKD_DERIVED(BSImagespaceShaderCopyDynamicFetchDisabled, subobject)->DeletingDtor(deleteFlags);
 }

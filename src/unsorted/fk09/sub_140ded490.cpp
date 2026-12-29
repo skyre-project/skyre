@@ -32,14 +32,14 @@ struct Struct_140ded490_sub {
 static_assert(sizeof(Struct_140ded490_sub) == 0x8, "Struct_140ded490_sub layout");
 }
 
-extern "C" void sub_140ded490(GFxKeyboardState* keyboardState, Opaque_140ded490_a2* a2, int16_t a3, Opaque_140ded490_a4* a4, Opaque_140ded490_a5* a5, int a6) {
+extern "C" void sub_140ded490(GFxKeyboardState* keyboardState, Opaque_140ded490_a2* a2, int16_t keyCode /* src: GUESS (medium) */, Opaque_140ded490_a4* a4, Opaque_140ded490_a5* a5, int eventType /* src: GUESS (medium) */) {
     Struct_140ded490_sub* sub = (Struct_140ded490_sub*)*(void**)&keyboardState->pListener;
     if (sub) {
         typedef void (*VFunc)(void*, void*, int, void*, void*, bool);
-        if (a6 == 5) {
-            ((void (*)(void*, void*, int, void*, void*, bool))((const GFxKeyboardListener_vtbl*)(*(void***)sub))->OnKeyDown)(sub, a2, a3, a4, a5, *(bool*)&keyboardState->KeyboardIndex);  // class: GUESS (confidence: medium) (read, not recorded)
-        } else if (a6 == 6) {
-            ((void (*)(void*, void*, int, void*, void*, bool))((const GFxKeyboardListener_vtbl*)(*(void***)sub))->OnKeyUp)(sub, a2, a3, a4, a5, *(bool*)&keyboardState->KeyboardIndex);  // class: GUESS (confidence: medium) (read, not recorded)
+        if (eventType == 5) {
+            ((void (*)(void*, void*, int, void*, void*, bool))((const GFxKeyboardListener_vtbl*)(*(void***)sub))->OnKeyDown)(sub, a2, keyCode, a4, a5, *(bool*)&keyboardState->KeyboardIndex);  // class: GUESS (confidence: medium) (read, not recorded)
+        } else if (eventType == 6) {
+            ((void (*)(void*, void*, int, void*, void*, bool))((const GFxKeyboardListener_vtbl*)(*(void***)sub))->OnKeyUp)(sub, a2, keyCode, a4, a5, *(bool*)&keyboardState->KeyboardIndex);  // class: GUESS (confidence: medium) (read, not recorded)
         }
     }
 }

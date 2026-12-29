@@ -162,14 +162,15 @@ struct FullActionData : ActionBase {
 
 }  // namespace
 
-extern "C" void sub_1408b4520(CombatBehaviorTreeNode* a1) {
-    Struct_1408b4520_state* state = (Struct_1408b4520_state*)a1->children;
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void sub_1408b4520(CombatBehaviorTreeNode* node /* src: GUESS (low) */) {
+    Struct_1408b4520_state* state = (Struct_1408b4520_state*)node->children;
     if (!state)
         return;
 
     state->unk3C |= 0x100u;
 
-    state = (Struct_1408b4520_state*)a1->children;
+    state = (Struct_1408b4520_state*)node->children;
     if (fabsf(state->unk98) > 0.000099999997f)
         return;
 
@@ -199,14 +200,14 @@ extern "C" void sub_1408b4520(CombatBehaviorTreeNode* a1) {
     RefGuard guard;
     guard.p = resolved;  // only the lookup result is owned (retail +0x.. releases v6 = the lookup result); the raw +0xD0 pointer is not
 
-    Opaque_1408b4520_act* act = (Opaque_1408b4520_act*)sub_1405c1270((char*)(*(void**)a1));
+    Opaque_1408b4520_act* act = (Opaque_1408b4520_act*)sub_1405c1270((char*)(*(void**)node));
     FullActionData actionData(targetPtr, (void*)act);
 
     float outVal = 0.0f;
     if (CombatAnimation_Check((char*)&actionData)) {
-        void* arg2 = sub_1405c12a0((ActorMagicCaster*)(*(void**)a1));
-        if (sub_14080e1d0(&actionData, arg2, &outVal)) {
-            ((Struct_1408b4520_children*)a1->children)->unk98 = outVal;
+        void* caster = sub_1405c12a0((ActorMagicCaster*)(*(void**)node));
+        if (sub_14080e1d0(&actionData, caster, &outVal)) {
+            ((Struct_1408b4520_children*)node->children)->unk98 = outVal;
         }
     }
 }

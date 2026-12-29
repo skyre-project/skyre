@@ -2,8 +2,8 @@
 // sub_140153940: maps enum values 0x12..0x16 to 0..4 (default 5)
 #include <stdint.h>
 
-extern "C" uint32_t sub_140153940(int a1) {
-    switch (a1) {
+extern "C" uint32_t sub_140153940(int kind /* src: GUESS (low) */) {
+    switch (kind) {
     case 0x12:
         return 0;
     case 0x13:

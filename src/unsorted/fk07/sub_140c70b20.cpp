@@ -79,33 +79,33 @@ __forceinline NodeHandle::~NodeHandle() {
 
 }  // namespace
 
-extern "C" void sub_140c70b20(char* a1, Struct_140c70b20_a2* a2) {
-    const char* name = hkDataClass_getName((char*)a2);
-    int found = (int)(intptr_t)hkCachedHashMap_getWithDefault(a1 + 0x48, (void*)name, (void*)(intptr_t)-1);
+extern "C" void sub_140c70b20(char* writerState /* src: GUESS (low) */, Struct_140c70b20_a2* classDesc /* src: GUESS (low) */) {
+    const char* name = hkDataClass_getName((char*)classDesc);
+    int found = (int)(intptr_t)hkCachedHashMap_getWithDefault(writerState + 0x48, (void*)name, (void*)(intptr_t)-1);
     if (found == -1) {
         bool hasParent;
         {
             NodeHandle tmp;
-            char* parent = hkDataClass_getParent((char**)a2, (char*)&tmp);
+            char* parent = hkDataClass_getParent((char**)classDesc, (char*)&tmp);
             hasParent = !hkDataClass_isNull(parent);
         }
         if (hasParent) {
             NodeHandle tmp;
-            char* parent = hkDataClass_getParent((char**)a2, (char*)&tmp);
-            sub_140c70b20(a1, (Struct_140c70b20_a2*)parent);
+            char* parent = hkDataClass_getParent((char**)classDesc, (char*)&tmp);
+            sub_140c70b20(writerState, (Struct_140c70b20_a2*)parent);
         }
 
-        intptr_t idx = ((Struct_140c70b20_a1*)a1)->unk40;
-        const char* key = hkDataClass_getName((char*)a2);
-        hkCachedHashMap_insert_b5b10(a1 + 0x48, key, (void*)idx);
+        intptr_t idx = ((Struct_140c70b20_a1*)writerState)->unk40;
+        const char* key = hkDataClass_getName((char*)classDesc);
+        hkCachedHashMap_insert_b5b10(writerState + 0x48, key, (void*)idx);
 
-        ArrData* mainArr = (ArrData*)(a1 + 0x38);
+        ArrData* mainArr = (ArrData*)(writerState + 0x38);
         if (mainArr->size == (mainArr->capacityAndFlags & 0x3FFFFFFF)) {
             hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, mainArr, 8);
         }
         Struct_140c70b20_a2* slot = &mainArr->data[(intptr_t)mainArr->size];
         if (slot) {
-            slot->unk00 = a2->unk00;
+            slot->unk00 = classDesc->unk00;
         }
         mainArr->size++;
 
@@ -114,7 +114,7 @@ extern "C" void sub_140c70b20(char* a1, Struct_140c70b20_a2* a2) {
         localArr.size = 0;
         localArr.capacityAndFlags = 0x80000000u;
 
-        int newSize = sub_140c5b490((char*)a2);
+        int newSize = sub_140c5b490((char*)classDesc);
         int cap = localArr.capacityAndFlags & 0x3FFFFFFF;
         if (cap < newSize) {
             int doubleCap = cap * 2;
@@ -135,7 +135,7 @@ extern "C" void sub_140c70b20(char* a1, Struct_140c70b20_a2* a2) {
         }
         localArr.size = newSize;
 
-        hkDataClass_getAllDeclaredMemberInfo((void**)a2, (void**)&localArr);
+        hkDataClass_getAllDeclaredMemberInfo((void**)classDesc, (void**)&localArr);
 
         int n = localArr.size;
         int i = 0;
@@ -146,7 +146,7 @@ extern "C" void sub_140c70b20(char* a1, Struct_140c70b20_a2* a2) {
                 if (subNode) {
                     NodeHandle subTmp;
                     hkDataClass_ctor((char*)&subTmp, (char*)subNode);
-                    sub_140c70b20(a1, (Struct_140c70b20_a2*)(&subTmp));
+                    sub_140c70b20(writerState, (Struct_140c70b20_a2*)(&subTmp));
                     n = localArr.size;
                 }
                 ++i;

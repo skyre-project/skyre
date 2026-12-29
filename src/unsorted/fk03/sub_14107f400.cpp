@@ -21,10 +21,10 @@ struct EmptyComp {};
 
 extern "C" void QuickSortRecordsByFloatKey(void* data, int lo, int hi, EmptyComp comp);  // 14107f530
 
-extern "C" void sub_14107f400(hkpAllRayHitTempCollector* a1) {
-    int count = ((Struct_14107f400_a1*)a1)->unk18;
+extern "C" void sub_14107f400(hkpAllRayHitTempCollector* collector /* src: GUESS (low) */) {
+    int count = ((Struct_14107f400_a1*)collector)->unk18;
     if (count > 1) {
         EmptyComp comp;
-        QuickSortRecordsByFloatKey((((Struct_14107f400_a1*)a1)->unk10), 0, count - 1, comp);
+        QuickSortRecordsByFloatKey((((Struct_14107f400_a1*)collector)->unk10), 0, count - 1, comp);
     }
 }

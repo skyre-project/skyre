@@ -166,6 +166,7 @@ struct LockGuard {
 };
 }
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_141072d10(bhkRagdollController* ragdollController) {
     if (BSPrecisionTimer_GetTimer() - (int64_t)ragdollController->feedbackStartTime > (int64_t)ragdollController->feedbackDuration) {
         bhkRagdollController_SetRagdollEnabled((char*)ragdollController, false);
@@ -234,92 +235,92 @@ extern "C" void sub_141072d10(bhkRagdollController* ragdollController) {
 
                 if (copy != 0xFFFFFFFF) {
                     __m128 w1_raw = _mm_set_ss(*(float*)&ragdollController->poseBlendWeight);
-                    __m128 v38 = _mm_shuffle_ps(w1_raw, w1_raw, 0);
-                    __m128 v39 = _mm_shuffle_ps(v38, v38, 0);
-                    __m128 inv_v39 = _mm_sub_ps(kVec4_1_copy2, v39);
+                    __m128 weightSplatA = _mm_shuffle_ps(w1_raw, w1_raw, 0);
+                    __m128 weightVecA = _mm_shuffle_ps(weightSplatA, weightSplatA, 0);
+                    __m128 inv_v39 = _mm_sub_ps(kVec4_1_copy2, weightVecA);
 
-                    __m128* v40 = (__m128*)((char*)cursor + off_8_24);
-                    __m128 v41 = _mm_add_ps(_mm_mul_ps(*cursor, inv_v39), _mm_mul_ps(*v40, v39));
-                    *(__m128*)((char*)v40 + off_27_8) = v41;
+                    __m128* targetCursor = (__m128*)((char*)cursor + off_8_24);
+                    __m128 blendedVecA = _mm_add_ps(_mm_mul_ps(*cursor, inv_v39), _mm_mul_ps(*targetCursor, weightVecA));
+                    *(__m128*)((char*)targetCursor + off_27_8) = blendedVecA;
 
-                    __m128 inv_v39_b = _mm_sub_ps(kVec4_1_copy2, v39);
+                    __m128 inv_v39_b = _mm_sub_ps(kVec4_1_copy2, weightVecA);
                     *(__m128*)((char*)cursor + off_27_24 - 0x20) = _mm_add_ps(
                         _mm_mul_ps(inv_v39_b, cursor[-2]),
-                        _mm_mul_ps(v40[-2], v39));
+                        _mm_mul_ps(targetCursor[-2], weightVecA));
 
-                    __m128 v42 = _mm_sub_ps(kVec4_1_copy3, v38);
-                    __m128 v43 = _mm_shuffle_ps(v42, v42, 0);
-                    __m128 v44 = cursor[-1];
-                    __m128 v45 = v40[-1];
-                    __m128 v46 = _mm_mul_ps(v44, v45);
-                    __m128 v47 = _mm_add_ps(_mm_shuffle_ps(v46, v46, 0x4E), v46);
-                    __m128 dot1 = _mm_add_ps(_mm_shuffle_ps(v47, v47, 0xB1), v47);
+                    __m128 oneMinusWeightA = _mm_sub_ps(kVec4_1_copy3, weightSplatA);
+                    __m128 oneMinusVecA = _mm_shuffle_ps(oneMinusWeightA, oneMinusWeightA, 0);
+                    __m128 cursorTangentA = cursor[-1];
+                    __m128 targetTangentA = targetCursor[-1];
+                    __m128 tangentProductA = _mm_mul_ps(cursorTangentA, targetTangentA);
+                    __m128 tangentSumA = _mm_add_ps(_mm_shuffle_ps(tangentProductA, tangentProductA, 0x4E), tangentProductA);
+                    __m128 dot1 = _mm_add_ps(_mm_shuffle_ps(tangentSumA, tangentSumA, 0xB1), tangentSumA);
 
                     __m128 tmp1, tmp2;
-                    __m128* v49;
+                    __m128* signSourceA;
                     if (_mm_comige_ss(dot1, zero)) {
-                        tmp2 = v38;
-                        v49 = &tmp2;
+                        tmp2 = weightSplatA;
+                        signSourceA = &tmp2;
                     } else {
-                        __m128 v48 = _mm_sub_ps(kVec4_Zero, v38);
-                        tmp1 = _mm_shuffle_ps(v48, v48, 0);
-                        v49 = &tmp1;
+                        __m128 negWeightA = _mm_sub_ps(kVec4_Zero, weightSplatA);
+                        tmp1 = _mm_shuffle_ps(negWeightA, negWeightA, 0);
+                        signSourceA = &tmp1;
                     }
 
-                    __m128 v50 = _mm_add_ps(_mm_mul_ps(v45, *v49), _mm_mul_ps(v44, v43));
-                    __m128 v53 = _mm_mul_ps(v50, v50);
-                    __m128 v54 = _mm_add_ps(_mm_shuffle_ps(v53, v53, 0x4E), v53);
-                    __m128 v55 = _mm_add_ps(_mm_shuffle_ps(v54, v54, 0xB1), v54);
-                    __m128 v56 = _mm_shuffle_ps(v55, v55, 0);
+                    __m128 tangentMixA = _mm_add_ps(_mm_mul_ps(targetTangentA, *signSourceA), _mm_mul_ps(cursorTangentA, oneMinusVecA));
+                    __m128 tangentSqA = _mm_mul_ps(tangentMixA, tangentMixA);
+                    __m128 tangentSumSqA = _mm_add_ps(_mm_shuffle_ps(tangentSqA, tangentSqA, 0x4E), tangentSqA);
+                    __m128 tangentLenSqA = _mm_add_ps(_mm_shuffle_ps(tangentSumSqA, tangentSumSqA, 0xB1), tangentSumSqA);
+                    __m128 tangentLenA = _mm_shuffle_ps(tangentLenSqA, tangentLenSqA, 0);
 
-                    __m128 eq1 = _mm_cmpeq_ss(v56, zero);
-                    __m128 rsq1 = _mm_rsqrt_ss(v56);
-                    __m128 nr1 = _mm_mul_ss(_mm_mul_ss(half_ss, rsq1), _mm_sub_ss(three_ss, _mm_mul_ss(_mm_mul_ss(v56, rsq1), rsq1)));
-                    __m128 v59 = _mm_andnot_ps(eq1, nr1);
-                    *(__m128*)((char*)cursor + off_27_24 - 0x10) = _mm_mul_ps(v50, _mm_shuffle_ps(v59, v59, 0));
+                    __m128 isZeroA = _mm_cmpeq_ss(tangentLenA, zero);
+                    __m128 rsq1 = _mm_rsqrt_ss(tangentLenA);
+                    __m128 invSqrtA = _mm_mul_ss(_mm_mul_ss(half_ss, rsq1), _mm_sub_ss(three_ss, _mm_mul_ss(_mm_mul_ss(tangentLenA, rsq1), rsq1)));
+                    __m128 normScaleA = _mm_andnot_ps(isZeroA, invSqrtA);
+                    *(__m128*)((char*)cursor + off_27_24 - 0x10) = _mm_mul_ps(tangentMixA, _mm_shuffle_ps(normScaleA, normScaleA, 0));
 
                     __m128 w2_raw = _mm_set_ss(((Struct_141072d10_a1*)ragdollController)->unk33C);
-                    __m128 v60 = _mm_shuffle_ps(w2_raw, w2_raw, 0);
-                    __m128 v61 = _mm_shuffle_ps(v60, v60, 0);
-                    __m128 inv_v61 = _mm_sub_ps(kVec4_1_copy2, v61);
+                    __m128 weightSplatB = _mm_shuffle_ps(w2_raw, w2_raw, 0);
+                    __m128 weightVecB = _mm_shuffle_ps(weightSplatB, weightSplatB, 0);
+                    __m128 inv_v61 = _mm_sub_ps(kVec4_1_copy2, weightVecB);
 
-                    *cursor = _mm_add_ps(_mm_mul_ps(v41, v61), _mm_mul_ps(*cursor, inv_v61));
+                    *cursor = _mm_add_ps(_mm_mul_ps(blendedVecA, weightVecB), _mm_mul_ps(*cursor, inv_v61));
 
-                    __m128 inv_v61_b = _mm_sub_ps(kVec4_1_copy2, v61);
+                    __m128 inv_v61_b = _mm_sub_ps(kVec4_1_copy2, weightVecB);
                     cursor[-2] = _mm_add_ps(
                         _mm_mul_ps(inv_v61_b, cursor[-2]),
-                        _mm_mul_ps(*(__m128*)((char*)cursor + off_27_24 - 0x20), v61));
+                        _mm_mul_ps(*(__m128*)((char*)cursor + off_27_24 - 0x20), weightVecB));
 
-                    __m128 v62 = _mm_sub_ps(kVec4_1_copy3, v60);
-                    __m128 v63 = _mm_shuffle_ps(v62, v62, 0);
-                    __m128 v64 = cursor[-1];
-                    __m128 v65 = *(__m128*)((char*)cursor + off_27_24 - 0x10);
-                    __m128 v66 = _mm_mul_ps(v64, v65);
-                    __m128 v67 = _mm_add_ps(_mm_shuffle_ps(v66, v66, 0x4E), v66);
-                    __m128 dot2 = _mm_add_ps(_mm_shuffle_ps(v67, v67, 0xB1), v67);
+                    __m128 oneMinusWeightB = _mm_sub_ps(kVec4_1_copy3, weightSplatB);
+                    __m128 oneMinusVecB = _mm_shuffle_ps(oneMinusWeightB, oneMinusWeightB, 0);
+                    __m128 cursorTangentB = cursor[-1];
+                    __m128 targetTangentB = *(__m128*)((char*)cursor + off_27_24 - 0x10);
+                    __m128 tangentProductB = _mm_mul_ps(cursorTangentB, targetTangentB);
+                    __m128 tangentSumB = _mm_add_ps(_mm_shuffle_ps(tangentProductB, tangentProductB, 0x4E), tangentProductB);
+                    __m128 dot2 = _mm_add_ps(_mm_shuffle_ps(tangentSumB, tangentSumB, 0xB1), tangentSumB);
 
                     __m128 tmp3, tmp4;
-                    __m128* v69;
+                    __m128* signSourceB;
                     if (_mm_comige_ss(dot2, zero)) {
-                        tmp4 = v60;
-                        v69 = &tmp4;
+                        tmp4 = weightSplatB;
+                        signSourceB = &tmp4;
                     } else {
-                        __m128 v68 = _mm_sub_ps(kVec4_Zero, v60);
-                        tmp3 = _mm_shuffle_ps(v68, v68, 0);
-                        v69 = &tmp3;
+                        __m128 negWeightB = _mm_sub_ps(kVec4_Zero, weightSplatB);
+                        tmp3 = _mm_shuffle_ps(negWeightB, negWeightB, 0);
+                        signSourceB = &tmp3;
                     }
 
-                    __m128 v70 = _mm_add_ps(_mm_mul_ps(v65, *v69), _mm_mul_ps(v64, v63));
-                    __m128 v71 = _mm_mul_ps(v70, v70);
-                    __m128 v72 = _mm_add_ps(_mm_shuffle_ps(v71, v71, 0x4E), v71);
-                    __m128 v73 = _mm_add_ps(_mm_shuffle_ps(v72, v72, 0xB1), v72);
-                    __m128 v74 = _mm_shuffle_ps(v73, v73, 0);
+                    __m128 tangentMixB = _mm_add_ps(_mm_mul_ps(targetTangentB, *signSourceB), _mm_mul_ps(cursorTangentB, oneMinusVecB));
+                    __m128 tangentSqB = _mm_mul_ps(tangentMixB, tangentMixB);
+                    __m128 tangentSumSqB = _mm_add_ps(_mm_shuffle_ps(tangentSqB, tangentSqB, 0x4E), tangentSqB);
+                    __m128 tangentLenSqB = _mm_add_ps(_mm_shuffle_ps(tangentSumSqB, tangentSumSqB, 0xB1), tangentSumSqB);
+                    __m128 tangentLenB = _mm_shuffle_ps(tangentLenSqB, tangentLenSqB, 0);
 
-                    __m128 eq2 = _mm_cmpeq_ss(v74, zero);
-                    __m128 rsq2 = _mm_rsqrt_ss(v74);
-                    __m128 nr2 = _mm_mul_ss(_mm_mul_ss(half_ss, rsq2), _mm_sub_ss(three_ss, _mm_mul_ss(_mm_mul_ss(v74, rsq2), rsq2)));
-                    __m128 v75 = _mm_andnot_ps(eq2, nr2);
-                    cursor[-1] = _mm_mul_ps(v70, _mm_shuffle_ps(v75, v75, 0));
+                    __m128 isZeroB = _mm_cmpeq_ss(tangentLenB, zero);
+                    __m128 rsq2 = _mm_rsqrt_ss(tangentLenB);
+                    __m128 invSqrtB = _mm_mul_ss(_mm_mul_ss(half_ss, rsq2), _mm_sub_ss(three_ss, _mm_mul_ss(_mm_mul_ss(tangentLenB, rsq2), rsq2)));
+                    __m128 normScaleB = _mm_andnot_ps(isZeroB, invSqrtB);
+                    cursor[-1] = _mm_mul_ps(tangentMixB, _mm_shuffle_ps(normScaleB, normScaleB, 0));
                 }
             }
             ++index;
@@ -328,8 +329,8 @@ extern "C" void sub_141072d10(bhkRagdollController* ragdollController) {
     }
 
     hkaSkeletonUtils_transformLocalPoseToModelPose(numTransforms, skeleton->unk18, (__int64)buf3.p, (__int64)buf4.p);
-    int64_t v76 = *(int64_t*)hkaPose_accessSyncedPoseModelSpace((void*)ragdollController->animationPose);
-    Struct_141072d10_v31* v77 = (Struct_141072d10_v31*)hkaPose_getSyncedPoseLocalSpace((void*)ragdollController->animationPose);
-    hkaSkeletonMapper_mapPose_ecaa0(((Struct_141072d10_unk358*)ragdollController->shareData)->unk28, (int64_t)buf4.p, (int64_t)v77->unk00, (void*)v76, 2);
+    int64_t poseRaw = *(int64_t*)hkaPose_accessSyncedPoseModelSpace((void*)ragdollController->animationPose);
+    Struct_141072d10_v31* localPose = (Struct_141072d10_v31*)hkaPose_getSyncedPoseLocalSpace((void*)ragdollController->animationPose);
+    hkaSkeletonMapper_mapPose_ecaa0(((Struct_141072d10_unk358*)ragdollController->shareData)->unk28, (int64_t)buf4.p, (int64_t)localPose->unk00, (void*)poseRaw, 2);
     hkaPose_accessUnsyncedPoseModelSpace((void*)ragdollController->animationPose);
 }

@@ -10,8 +10,8 @@ extern "C" char DAT_141a755e8[];
 extern "C" char DAT_141a755f8[];
 extern "C" char DAT_141a75c78[];
 
-extern "C" void* sub_1410207e0(int a1) {
-    switch (a1) {
+extern "C" void* sub_1410207e0(int index /* src: GUESS (low) */) {
+    switch (index) {
     case 1:
         return Table_GetStaticEntryForIndex;
     case 2:

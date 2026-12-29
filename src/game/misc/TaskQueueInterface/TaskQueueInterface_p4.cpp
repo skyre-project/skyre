@@ -582,6 +582,7 @@ struct Rec {
 }
 
 // sub_140669920  name: TaskQueueInterface::TaskUnpackFunc  // src: LE_MAP (?TaskUnpackFunc@TaskQueueInterface@@SAXABUBSPackedTask@@@Z, Diaphora SE-LE pick (sharded run), its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140669920: TaskQueueInterface -- run one queued main-thread task (switch on the task type at a1+0).
 //   a1 = task record {u32 type; payload at +8, +0x10, +0x18, ...}. Runs under alloc tag 0x59 (restored at the end;
 //   the saved tag is what retail leaves in eax).
@@ -775,19 +776,19 @@ unsigned TaskQueueInterface::TaskUnpackFunc(ShaderReferenceEffect* a1) {
         BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&h, (char**)&actor);
         if (actor) {
             float f10 = a1->lifetime;
-            float f20 = a1->age;
-            if (f20 != *(float*)kFloat_1_copy10) {
+            float deathForce = a1->age;
+            if (deathForce != *(float*)kFloat_1_copy10) {
                 Vec3 v = {((*(float*)&a1->effectID)), (*(float*)&a1->controller), ((*(float*)&a1->target))};
                 char* proc = actor->unkF8;
                 if (proc) {
-                    AIProcess_SetDeathForce(proc, f20);
+                    AIProcess_SetDeathForce(proc, deathForce);
                     AIProcess_SetDeathForceDirection(actor->unkF8, &v.x);
                 }
             }
             sub_140677c70((char*)actor, 0);
-            unsigned h2 = actor->unk108;
+            unsigned otherHandle = actor->unk108;
             Opaque_140669920_ref2* ref2 = 0;
-            BSPointerHandleManagerInterface_GetSmartPointer_676c0(&h2, (char**)&ref2);
+            BSPointerHandleManagerInterface_GetSmartPointer_676c0(&otherHandle, (char**)&ref2);
             ((void (*)(char*, char*, float, unsigned char, unsigned char))(*(const Actor_vtbl**)((char*)actor))->KillImpl)(  // class: GUESS (confidence: medium) (read, not recorded)
                 (char*)actor, (char*)ref2, f10, a1->finished, (*(unsigned char*)&a1->textureRequests.data));
             if (ref2)
@@ -828,10 +829,10 @@ unsigned TaskQueueInterface::TaskUnpackFunc(ShaderReferenceEffect* a1) {
                     amt = ((float (*)(char*))VF(src, SlotOf(IAIWorldLocation, GetOrientation)))(src);  // class: GUESS (confidence: medium) (read, not recorded)
                 else
                     amt = ((float (*)(char*, int))VF(actor, SlotOf(Actor, GetHeading)))(actor, 0);  // class: GUESS (confidence: medium) (read, not recorded)
-                TESWorldSpace* p48 = (TESWorldSpace*)((void* (*)(char*))VF(src, SlotOf(IAIWorldLocation, GetWorldSpace)))(src);  // class: GUESS (confidence: medium) (read, not recorded)
-                Opaque_140669920_p40* p40 = (Opaque_140669920_p40*)((void* (*)(char*))VF(src, SlotOf(IAIWorldLocation, GetParentCell)))(src);  // class: GUESS (confidence: medium) (read, not recorded)
-                Opaque_140669920_p38* p38 = (Opaque_140669920_p38*)((char* (*)(char*))VF(src, SlotOf(IAIWorldLocation, GetLocationCoord)))(src);  // class: GUESS (confidence: medium) (read, not recorded)
-                Actor_WarpTo(actor, (char*)p38, amt, 0.0f, p40, p48, 0);
+                TESWorldSpace* worldSpace = (TESWorldSpace*)((void* (*)(char*))VF(src, SlotOf(IAIWorldLocation, GetWorldSpace)))(src);  // class: GUESS (confidence: medium) (read, not recorded)
+                Opaque_140669920_p40* placementCell = (Opaque_140669920_p40*)((void* (*)(char*))VF(src, SlotOf(IAIWorldLocation, GetParentCell)))(src);  // class: GUESS (confidence: medium) (read, not recorded)
+                Opaque_140669920_p38* locationCoord = (Opaque_140669920_p38*)((char* (*)(char*))VF(src, SlotOf(IAIWorldLocation, GetLocationCoord)))(src);  // class: GUESS (confidence: medium) (read, not recorded)
+                Actor_WarpTo(actor, (char*)locationCoord, amt, 0.0f, placementCell, worldSpace, 0);
                 HRelease(actor);
             }
         }
@@ -1107,12 +1108,12 @@ unsigned TaskQueueInterface::TaskUnpackFunc(ShaderReferenceEffect* a1) {
         break;
     }
     case 0x2a: {
-        unsigned h1 = a1->_refCount;
+        unsigned actorHandle = a1->_refCount;
         Struct_140669920_actor* actor = 0;
-        BSPointerHandleManagerInterface_GetSmartPointer_676c0(&h1, (char**)&actor);
-        unsigned h2 = *(unsigned int*)&a1->lifetime;
+        BSPointerHandleManagerInterface_GetSmartPointer_676c0(&actorHandle, (char**)&actor);
+        unsigned otherHandle = *(unsigned int*)&a1->lifetime;
         char* target = 0;
-        BSPointerHandleManagerInterface_GetSmartPointer_676c0(&h2, &target);
+        BSPointerHandleManagerInterface_GetSmartPointer_676c0(&otherHandle, &target);
         if (actor && target) {
             if (target == *(char**)TESObjectREFR_pPlayerRefr && PlayerCharacter_IsSleepingorResting((char*)g_pPlayer)) {
                 sub_140741580((char*)g_pPlayer);
@@ -1127,15 +1128,15 @@ unsigned TaskQueueInterface::TaskUnpackFunc(ShaderReferenceEffect* a1) {
             }
             if (target == *(char**)TESObjectREFR_pPlayerRefr && !Actor_IsInCombatantFaction((char*)actor) && !flag)
                 Actor_SetPlayerResistingArrest((char*)actor, 1, Actor_GetCrimeTrackingFaction((char*)actor));
-            Opaque_140669920_x160* x160 = (Opaque_140669920_x160*)actor->unk160;
-            if (!x160 || !CombatController_IsTarget((char*)x160, target)) {
+            Opaque_140669920_x160* combatController = (Opaque_140669920_x160*)actor->unk160;
+            if (!combatController || !CombatController_IsTarget((char*)combatController, target)) {
                 char* proc = actor->unkF8;
                 if (proc) {
                     AIProcess_EnterCombat(proc, (char*)actor, target, 0);
                     AIProcess_SetIsAggressor(actor->unkF8, flag);
-                    Actor* y160 = (Actor*)actor->unk160;
-                    if (y160)
-                        CombatController_SetInactive(y160, 0);
+                    Actor* combatTarget = (Actor*)actor->unk160;
+                    if (combatTarget)
+                        CombatController_SetInactive(combatTarget, 0);
                 }
             }
             if (actor->unk160 && sub_14071fe20(actor->unkF8)) {
@@ -1527,8 +1528,8 @@ unsigned TaskQueueInterface::TaskUnpackFunc(ShaderReferenceEffect* a1) {
             slot->unk10 = (char*)msg;
             slot->unk18 = 1;
             char* item = (char*)((Struct_140669920_queue_el*)queue)[((unsigned long long)queue->poolUsed + 0x1c)].unk00;
-            char* q8 = (char*)&(*(unsigned char(*)[880])(&queue->messages));
-            ((bool (*)(char*, char**))(*(const BSTMessageQueue_vtbl**)q8)->Push)(q8, &item);  // class: GUESS (confidence: medium) (read, not recorded)
+            char* messageQueue = (char*)&(*(unsigned char(*)[880])(&queue->messages));
+            ((bool (*)(char*, char**))(*(const BSTMessageQueue_vtbl**)messageQueue)->Push)(messageQueue, &item);  // class: GUESS (confidence: medium) (read, not recorded)
             ++queue->poolUsed;
         } else {
             HeapInit();
@@ -1546,8 +1547,8 @@ unsigned TaskQueueInterface::TaskUnpackFunc(ShaderReferenceEffect* a1) {
             m->unk08 = 7;
             m->unk10 = msg;
             m->unk18 = 0;
-            char* q8 = (char*)&(*(unsigned char(*)[880])(&queue->messages));
-            if (!((bool (*)(char*, char**))VF(q8, SlotOf(BSTMessageQueue, Push)))(q8, &item)) {  // class: GUESS (confidence: medium) (read, not recorded)
+            char* messageQueue = (char*)&(*(unsigned char(*)[880])(&queue->messages));
+            if (!((bool (*)(char*, char**))VF(messageQueue, SlotOf(BSTMessageQueue, Push)))(messageQueue, &item)) {  // class: GUESS (confidence: medium) (read, not recorded)
                 BSStringPool__Entry* it = (BSStringPool__Entry*)item;
                 if (it) {
                     BSFixedString_Release((char*)it);
@@ -1645,8 +1646,8 @@ unsigned TaskQueueInterface::TaskUnpackFunc(ShaderReferenceEffect* a1) {
         NiAVObject* objB = (NiAVObject*)((*(char**)&a1->effectID));
         Vec3 pivotInA = {(*(float*)&a1->controller), ((*(float*)&a1->target)), (*(float*)&a1->finished)};  // src: GUESS (confidence: low)
         Vec3 pivotInB = {(*(float*)&a1->textureRequests.data), ((*(float*)&a1->textureRequests.capacity)), ((*(float*)&a1->textureRequests.size))};  // src: GUESS (confidence: low)
-        unsigned u60 = (*(unsigned int*)&a1->addonObjects.data);
-        float f68 = *(float*)&a1->addonObjects.capacity;
+        unsigned constraintFlags = (*(unsigned int*)&a1->addonObjects.data);
+        float massScale = *(float*)&a1->addonObjects.capacity;
         unsigned char flag = *(unsigned char*)&a1->addonObjects.size;
         NiNode* nodeA = (NiNode*)(refA ? TESObjectREFR_Get3D2(refA) : 0);
         if (nodeA)
@@ -1658,11 +1659,11 @@ unsigned TaskQueueInterface::TaskUnpackFunc(ShaderReferenceEffect* a1) {
         bhkWorld* world = (bhkWorld*)(cell ? TESObjectCELL_GetbhkWorld(cell) : 0);
         if (nodeA && nodeB && objA && objB && world &&
             bhkUtilFunctions_CreateOrRemoveConstraint(id, (char*)nodeA, (char*)nodeB, (char*)objA, (char*)objB, &pivotInA.x, &pivotInB.x, (char*)world, flag)) {
-            bhkUtilFunctions_ScaleDynamicMass((char*)nodeB, f68);
+            bhkUtilFunctions_ScaleDynamicMass((char*)nodeB, massScale);
             if (flag) {
                 unsigned out;
                 unsigned* hB = refB->GetHandle(&out);
-                ExtraDataList_AddGroupConstraint((char*)&refA->extraList, id, hB, (char*)&objA->name, (char*)&objB->name, &pivotInA.x, &pivotInB.x, u60, f68);
+                ExtraDataList_AddGroupConstraint((char*)&refA->extraList, id, hB, (char*)&objA->name, (char*)&objB->name, &pivotInA.x, &pivotInB.x, constraintFlags, massScale);
             } else {
                 clib::BSReadWriteLock* lock = &refA->extraList._lock;
                 BSReadWriteLock_LockForWrite((char*)lock);
@@ -1812,16 +1813,16 @@ unsigned TaskQueueInterface::TaskUnpackFunc(ShaderReferenceEffect* a1) {
     case 0x62: {
         char* actor = (*(char**)&a1->_refCount);
         char* target = (*(char**)&a1->lifetime);
-        Effect* p3;
-        unsigned p4;
+        Effect* effect;
+        unsigned effectFlags;
         if (a1->cell) {
-            p3 = (Effect*)(*(char**)&a1->age);
-            p4 = (unsigned)(unsigned long long)p3;
+            effect = (Effect*)(*(char**)&a1->age);
+            effectFlags = (unsigned)(unsigned long long)effect;
         } else {
-            p3 = 0;
-            p4 = *(unsigned int*)&a1->age;
+            effect = 0;
+            effectFlags = *(unsigned int*)&a1->age;
         }
-        Actor_AttackedBy(actor, target, p3, p4);
+        Actor_AttackedBy(actor, target, effect, effectFlags);
         HRelease(actor);
         HRelease(target);
         break;

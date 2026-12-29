@@ -3,6 +3,6 @@
 #include "types/BSImagespaceShaderAlphaBlend.h"
 #include "skd_derived.h"
 
-extern "C" BSImagespaceShaderAlphaBlend* sub_1415070b4(ImageSpaceEffect* a1, char a2) {
-    return (BSImagespaceShaderAlphaBlend*)SKD_DERIVED(BSImagespaceShaderAlphaBlend, a1)->DeletingDtor(a2);
+extern "C" BSImagespaceShaderAlphaBlend* sub_1415070b4(ImageSpaceEffect* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (BSImagespaceShaderAlphaBlend*)SKD_DERIVED(BSImagespaceShaderAlphaBlend, subobject)->DeletingDtor(deleteFlags);
 }

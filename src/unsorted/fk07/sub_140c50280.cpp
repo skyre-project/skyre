@@ -3,27 +3,27 @@
 #include <math.h>
 #include <stdint.h>
 
-extern "C" uint8_t sub_140c50280(const float* a1, const float* minimum /* src: GUESS (medium) */, const float* maximum /* src: GUESS (medium) */, float value /* src: GUESS (low) */, const float* a5) {
+extern "C" uint8_t sub_140c50280(const float* valueVec /* src: GUESS (medium) */, const float* minimum /* src: GUESS (medium) */, const float* maximum /* src: GUESS (medium) */, float value /* src: GUESS (low) */, const float* referenceVec /* src: GUESS (medium) */) {
     uint8_t result = 0;
 
-    if (fabsf(a1[0] - minimum[0]) > value || fabsf(a1[0] - maximum[0]) > value)
+    if (fabsf(valueVec[0] - minimum[0]) > value || fabsf(valueVec[0] - maximum[0]) > value)
         result = 0x10;
-    else if (fabsf(a1[0] - a5[0]) > value)
+    else if (fabsf(valueVec[0] - referenceVec[0]) > value)
         result = 0x01;
 
-    if (fabsf(a1[1] - minimum[1]) > value || fabsf(a1[1] - maximum[1]) > value)
+    if (fabsf(valueVec[1] - minimum[1]) > value || fabsf(valueVec[1] - maximum[1]) > value)
         result |= 0x20;
-    else if (fabsf(a1[1] - a5[1]) > value)
+    else if (fabsf(valueVec[1] - referenceVec[1]) > value)
         result |= 0x02;
 
-    if (fabsf(a1[2] - minimum[2]) > value || fabsf(a1[2] - maximum[2]) > value)
+    if (fabsf(valueVec[2] - minimum[2]) > value || fabsf(valueVec[2] - maximum[2]) > value)
         result |= 0x40;
-    else if (fabsf(a1[2] - a5[2]) > value)
+    else if (fabsf(valueVec[2] - referenceVec[2]) > value)
         result |= 0x04;
 
-    if (fabsf(a1[3] - minimum[3]) > value || fabsf(a1[3] - maximum[3]) > value)
+    if (fabsf(valueVec[3] - minimum[3]) > value || fabsf(valueVec[3] - maximum[3]) > value)
         result |= 0x80;
-    else if (fabsf(a1[3] - a5[3]) > value)
+    else if (fabsf(valueVec[3] - referenceVec[3]) > value)
         result |= 0x08;
 
     return result;

@@ -38,20 +38,21 @@ extern "C" float DAT_1417fde5c;
 
 extern "C" void hkArrayUtil_reserve(void* alloc, void* d, int count, int elemSize);  // 140aa36f0
 
-extern "C" void sub_1410ac2f0(Struct_1410ac2f0_a1* a1, ArrData* a2, uint32_t a3) {
-    uint16_t numVerts = a1->unk10;
-    uint32_t curCap = a2[0].capAndFlags & 0x3FFFFFFF;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_1410ac2f0(Struct_1410ac2f0_a1* mesh /* src: GUESS (medium) */, ArrData* arrays /* src: GUESS (medium) */, uint32_t materialIndex /* src: GUESS (medium) */) {
+    uint16_t numVerts = mesh->unk10;
+    uint32_t curCap = arrays[0].capAndFlags & 0x3FFFFFFF;
     if ((int)curCap < (int)numVerts) {
         int newCap = curCap * 2;
         if ((int)numVerts > newCap)
             newCap = numVerts;
-        hkArrayUtil_reserve(&hkContainerHeapAllocator_s_alloc, &a2[0], newCap, 0x10);
+        hkArrayUtil_reserve(&hkContainerHeapAllocator_s_alloc, &arrays[0], newCap, 0x10);
     }
-    a2[0].size = numVerts;
+    arrays[0].size = numVerts;
 
-    float* srcVerts = (float*)a1->unk28;
+    float* srcVerts = (float*)mesh->unk28;
     for (uint16_t i = 0; i < numVerts; ++i) {
-        Vec4* dst = (Vec4*)a2[0].data;
+        Vec4* dst = (Vec4*)arrays[0].data;
         float scale = kFloat_0p0142875;
         dst[i].x = srcVerts[3 * i + 0] * scale;
         dst[i].y = srcVerts[3 * i + 1] * scale;
@@ -59,24 +60,24 @@ extern "C" void sub_1410ac2f0(Struct_1410ac2f0_a1* a1, ArrData* a2, uint32_t a3)
         dst[i].w = 0.0f;
     }
 
-    uint16_t numTris = a1->unk68;
-    uint32_t curTriCap = a2[1].capAndFlags & 0x3FFFFFFF;
+    uint16_t numTris = mesh->unk68;
+    uint32_t curTriCap = arrays[1].capAndFlags & 0x3FFFFFFF;
     if ((int)curTriCap < (int)numTris) {
         int newCap = curTriCap * 2;
         if ((int)numTris > newCap)
             newCap = numTris;
-        hkArrayUtil_reserve(&hkContainerHeapAllocator_s_alloc, &a2[1], newCap, 0x10);
+        hkArrayUtil_reserve(&hkContainerHeapAllocator_s_alloc, &arrays[1], newCap, 0x10);
     }
-    a2[1].size = numTris;
+    arrays[1].size = numTris;
 
     for (uint16_t j = 0; j < numTris; ++j) {
-        uint16_t i0, i1, i2;
-        (*(void (**)(void*, uint16_t, uint16_t*, uint16_t*, uint16_t*))(*(char**)a1 + 0x160))(
-            a1, j, &i0, &i1, &i2);
-        Tri4* dst = (Tri4*)a2[1].data;
-        dst[j].a = i0;
+        uint16_t firstIndex, i1, i2;
+        (*(void (**)(void*, uint16_t, uint16_t*, uint16_t*, uint16_t*))(*(char**)mesh + 0x160))(
+            mesh, j, &firstIndex, &i1, &i2);
+        Tri4* dst = (Tri4*)arrays[1].data;
+        dst[j].a = firstIndex;
         dst[j].b = i1;
         dst[j].c = i2;
-        dst[j].d = a3;
+        dst[j].d = materialIndex;
     }
 }

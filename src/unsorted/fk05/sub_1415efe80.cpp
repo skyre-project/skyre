@@ -40,7 +40,8 @@ __forceinline void CallUpdate(void* obj, float dt) {
 
 }  // namespace
 
-extern "C" void sub_1415efe80(void* a1, float a2) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void sub_1415efe80(void* a1, float deltaTime /* src: GUESS (low) */) {
     (void)a1;
     UI_Manager* mgr = (UI_Manager*)g_MemoryManager_Shutdown_bb9b0_pGlobalMgr;
     int32_t* stackBegin = (int32_t*)(*(void**)&mgr->unk00);
@@ -53,98 +54,98 @@ extern "C" void sub_1415efe80(void* a1, float a2) {
         case 2:
             switch (prev) {
             case 0:
-                CallUpdate((*(void**)&mgr->unk18), a2);
+                CallUpdate((*(void**)&mgr->unk18), deltaTime);
                 break;
             case 1:
-                CallUpdate((*(void**)&mgr->unk30), a2);
+                CallUpdate((*(void**)&mgr->unk30), deltaTime);
                 break;
             case 3:
-                CallUpdate((*(void**)&mgr->unk40), a2);
+                CallUpdate((*(void**)&mgr->unk40), deltaTime);
                 break;
             case 5:
-                CallUpdate((*(void**)&mgr->unk28), a2);
+                CallUpdate((*(void**)&mgr->unk28), deltaTime);
                 break;
             case 4:
-                CallUpdate((*(void**)&mgr->unk20), a2);
+                CallUpdate((*(void**)&mgr->unk20), deltaTime);
                 break;
             case 9:
-                CallUpdate((*(void**)&mgr->unk48), a2);
+                CallUpdate((*(void**)&mgr->unk48), deltaTime);
                 break;
             default:
                 break;
             }
-            CallUpdate((*(void**)&mgr->unk38), a2);
+            CallUpdate((*(void**)&mgr->unk38), deltaTime);
             break;
         case 6:
             switch (prev) {
             case 0:
-                CallUpdate((*(void**)&mgr->unk18), a2);
+                CallUpdate((*(void**)&mgr->unk18), deltaTime);
                 break;
             case 1:
-                CallUpdate((*(void**)&mgr->unk30), a2);
+                CallUpdate((*(void**)&mgr->unk30), deltaTime);
                 break;
             case 3:
-                CallUpdate((*(void**)&mgr->unk40), a2);
+                CallUpdate((*(void**)&mgr->unk40), deltaTime);
                 break;
             case 5:
-                CallUpdate((*(void**)&mgr->unk28), a2);
+                CallUpdate((*(void**)&mgr->unk28), deltaTime);
                 break;
             case 4:
-                CallUpdate((*(void**)&mgr->unk20), a2);
+                CallUpdate((*(void**)&mgr->unk20), deltaTime);
                 break;
             case 9:
-                CallUpdate((*(void**)&mgr->unk48), a2);
+                CallUpdate((*(void**)&mgr->unk48), deltaTime);
                 break;
             default:
                 break;
             }
-            CallUpdate((*(void**)&mgr->unk58), a2);
+            CallUpdate((*(void**)&mgr->unk58), deltaTime);
             break;
         case 7:
             switch (prev) {
             case 0:
-                CallUpdate((*(void**)&mgr->unk18), a2);
+                CallUpdate((*(void**)&mgr->unk18), deltaTime);
                 break;
             case 1:
-                CallUpdate((*(void**)&mgr->unk30), a2);
+                CallUpdate((*(void**)&mgr->unk30), deltaTime);
                 break;
             case 3:
-                CallUpdate((*(void**)&mgr->unk40), a2);
+                CallUpdate((*(void**)&mgr->unk40), deltaTime);
                 break;
             case 5:
-                CallUpdate((*(void**)&mgr->unk28), a2);
+                CallUpdate((*(void**)&mgr->unk28), deltaTime);
                 break;
             case 4:
-                CallUpdate((*(void**)&mgr->unk20), a2);
+                CallUpdate((*(void**)&mgr->unk20), deltaTime);
                 break;
             case 9:
-                CallUpdate((*(void**)&mgr->unk48), a2);
+                CallUpdate((*(void**)&mgr->unk48), deltaTime);
                 break;
             default:
                 break;
             }
-            CallUpdate((*(void**)&mgr->unk60), a2);
+            CallUpdate((*(void**)&mgr->unk60), deltaTime);
             break;
         case 8:
             if ((int32_t)prev == 3) {
-                CallUpdate((*(void**)&mgr->unk40), a2);
+                CallUpdate((*(void**)&mgr->unk40), deltaTime);
             }
-            CallUpdate((*(void**)&mgr->unk50), a2);
+            CallUpdate((*(void**)&mgr->unk50), deltaTime);
             break;
         default:
             break;
         }
     }
 
-    CallUpdate((*(void**)&mgr->unk70), a2);
-    CallUpdate((*(void**)&mgr->unk68), a2);
+    CallUpdate((*(void**)&mgr->unk70), deltaTime);
+    CallUpdate((*(void**)&mgr->unk68), deltaTime);
 
     Struct_1415efe80* timerObj = (Struct_1415efe80*)(*(char**)&mgr->unk80);
     if (timerObj) {
-        float t1 = a2 + timerObj->unk314;
-        timerObj->unk318 = a2 + timerObj->unk318;
-        timerObj->unk314 = t1;
-        if (t1 > kFloat_0p06666667) {
+        float accumulated = deltaTime + timerObj->unk314;
+        timerObj->unk318 = deltaTime + timerObj->unk318;
+        timerObj->unk314 = accumulated;
+        if (accumulated > kFloat_0p06666667) {
             uint32_t idx = ++timerObj->unk310;
             *(uint32_t*)&timerObj->unk314 = 0;
             if (idx >= g_MemoryManager_Shutdown_bb9b0_count) {
@@ -171,11 +172,11 @@ extern "C" void sub_1415efe80(void* a1, float a2) {
                     uintptr_t subCount = ((void**)item->unk40 - (void**)item->unk38);
                     for (uintptr_t j = 0; j < subCount; ++j) {
                         Opaque_1415efe80_child* child = (Opaque_1415efe80_child*)((void**)item->unk38)[j];
-                        CallUpdate(child, a2);
+                        CallUpdate(child, deltaTime);
                         subCount = ((void**)item->unk40 - (void**)item->unk38);
                     }
                 } else {
-                    fn((char*)item, a2);
+                    fn((char*)item, deltaTime);
                 }
             }
         }

@@ -57,46 +57,47 @@ __forceinline Elem* GetElem(Array* arr, u64 idx) {
 }
 }  // namespace
 
-extern "C" void sub_14140a750(Opaque_14140a750_a1* a1, Opaque_14140a750_a2* a2, Array* a3, u64* a4, Opaque_14140a750_a5* a5) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void sub_14140a750(Opaque_14140a750_a1* root /* src: GUESS (low) */, Opaque_14140a750_a2* keyName /* src: GUESS (low) */, Array* entries /* src: GUESS (low) */, u64* outCode /* src: GUESS (low) */, Opaque_14140a750_a5* errorBuf /* src: GUESS (low) */) {
     typedef int (*fn_1413e6bd0)(char*, char*, char*);
     fn_1413e6bd0 get_node = (fn_1413e6bd0)&FindJsonMemberDefault;
 
     char* node = nullptr;
-    if (get_node((char*)a1, (char*)a2, (char*)&node) == 0 && node != nullptr) {
+    if (get_node((char*)root, (char*)keyName, (char*)&node) == 0 && node != nullptr) {
         u64 i = 0;
-        if (a3->size > 0) {
+        if (entries->size > 0) {
             while (true) {
-                Elem* e1 = GetElem(a3, i);
-                char* key = e1->ptr;
-                if (e1->end == key)
-                    key = e1->inline_str;
+                Elem* elem = GetElem(entries, i);
+                char* key = elem->ptr;
+                if (elem->end == key)
+                    key = elem->inline_str;
 
                 char* subnode = nullptr;
                 if (get_node(node, key, (char*)&subnode) == 0 && subnode != nullptr) {
-                    Elem* e2 = GetElem(a3, i);
-                    bnet_CustomDataConverter_ReadValue(subnode, "", e2->field_40, a4, a5);
-                    if (*a4 != 0)
+                    Elem* fieldElem = GetElem(entries, i);
+                    bnet_CustomDataConverter_ReadValue(subnode, "", fieldElem->field_40, outCode, errorBuf);
+                    if (*outCode != 0)
                         break;
                 }
                 ++i;
-                if (i >= a3->size) {
-                    *a4 = 0;
+                if (i >= entries->size) {
+                    *outCode = 0;
                     break;
                 }
                 node = *(char* volatile*)&node;
             }
         } else {
-            *a4 = 0;
+            *outCode = 0;
         }
     } else {
-        *a4 = 0x1000000010001ULL;
-        FixedText512_Format((char*)a5, "Key \"%s\" not found in node", (char*)a2);
+        *outCode = 0x1000000010001ULL;
+        FixedText512_Format((char*)errorBuf, "Key \"%s\" not found in node", (char*)keyName);
         if (!bnet_Logger_IsMuted(g_bnet_ResultFromCoreError_int, 1)) {
             if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)(unsigned int)g_bnet_ResultFromCoreError_int) <= 1) {
-                bnet_Log_BDK_Internal((void*)1, "JSON response error in CustomDataConverter: \"%s\" not found", (char*)a2);
+                bnet_Log_BDK_Internal((void*)1, "JSON response error in CustomDataConverter: \"%s\" not found", (char*)keyName);
             }
             if (bnet_Logger_GoesToReport(1, g_bnet_ResultFromCoreError_int)) {
-                bnet_ReportLog_bdk_internal((void*)1, "JSON response error in CustomDataConverter: \"%s\" not found", (char*)a2);
+                bnet_ReportLog_bdk_internal((void*)1, "JSON response error in CustomDataConverter: \"%s\" not found", (char*)keyName);
             }
         }
     }

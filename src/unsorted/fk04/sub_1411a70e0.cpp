@@ -13,6 +13,7 @@ struct PngRowInfo {
 };
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1411a70e0(PngRowInfo* row_info, uint8_t* row) {
     uint8_t color_type = row_info->color_type;
     if ((color_type & 2) != 0) {
@@ -40,23 +41,23 @@ extern "C" void sub_1411a70e0(PngRowInfo* row_info, uint8_t* row) {
             if (color_type == 2) {
                 uint8_t* rp = row;
                 for (uint32_t i = 0; i < row_width; i++) {
-                    uint8_t s0 = rp[0];
-                    uint8_t s1 = rp[1];
+                    uint8_t firstByte = rp[0];
+                    uint8_t secondByte = rp[1];
                     rp[0] = rp[4];
                     rp[1] = rp[5];
-                    rp[4] = s0;
-                    rp[5] = s1;
+                    rp[4] = firstByte;
+                    rp[5] = secondByte;
                     rp += 6;
                 }
             } else if (color_type == 6) {
                 uint8_t* rp = row;
                 for (uint32_t i = 0; i < row_width; i++) {
-                    uint8_t s0 = rp[0];
-                    uint8_t s1 = rp[1];
+                    uint8_t firstByte = rp[0];
+                    uint8_t secondByte = rp[1];
                     rp[0] = rp[4];
                     rp[1] = rp[5];
-                    rp[4] = s0;
-                    rp[5] = s1;
+                    rp[4] = firstByte;
+                    rp[5] = secondByte;
                     rp += 8;
                 }
             }

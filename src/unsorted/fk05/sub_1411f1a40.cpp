@@ -54,61 +54,61 @@ struct ScopedFunctorWithReset {
 
 }  // namespace
 
-extern "C" bool sub_1411f1a40(SourceArray* a1, TargetArray* a2) {
-    unsigned count = a1->size;
-    if (a2->size >= count) {
+extern "C" bool sub_1411f1a40(SourceArray* source /* src: GUESS (medium) */, TargetArray* target /* src: GUESS (medium) */) {
+    unsigned count = source->size;
+    if (target->size >= count) {
         unsigned idx = 0;
-        uint64_t* begin = count ? a1->data : nullptr;
+        uint64_t* begin = count ? source->data : nullptr;
         uint64_t* end = count ? (begin + count) : nullptr;
         for (; begin != end; ++begin) {
-            a2->data[idx++] = *begin;
+            target->data[idx++] = *begin;
         }
-        unsigned newSize = a1->size;
+        unsigned newSize = source->size;
         if (newSize != 0) {
-            unsigned curSize = a2->size;
+            unsigned curSize = target->size;
             if (newSize != curSize) {
-                unsigned curCap = a2->capacity;
+                unsigned curCap = target->capacity;
                 if (newSize > curCap) {
                     bool ok = curCap
-                                  ? BSTArrayHeapAllocator_Reallocate((void**)a2, newSize, curSize, 0, 0, 8)
-                                  : BSTArrayHeapAllocator_Allocate((void**)a2, newSize, 8);
+                                  ? BSTArrayHeapAllocator_Reallocate((void**)target, newSize, curSize, 0, 0, 8)
+                                  : BSTArrayHeapAllocator_Allocate((void**)target, newSize, 8);
                     if (!ok) {
                         return true;
                     }
                 }
-                a2->size = newSize;
+                target->size = newSize;
             }
         } else {
-            a2->size = 0;
+            target->size = 0;
         }
         return true;
     }
 
-    unsigned curCap = a2->capacity;
+    unsigned curCap = target->capacity;
     if (curCap < count) {
-        ScopedFunctorNoReset func(a2);
-        if (!BSTArrayBase_SetAllocSize(&a2->size, &func.f.vftable, curCap, count, 8)) {
+        ScopedFunctorNoReset func(target);
+        if (!BSTArrayBase_SetAllocSize(&target->size, &func.f.vftable, curCap, count, 8)) {
             return false;
         }
     }
 
-    unsigned preSize = a2->size;
+    unsigned preSize = target->size;
     unsigned idx = 0;
-    unsigned total = a1->size;
+    unsigned total = source->size;
     if (total != 0) {
-        uint64_t* p = a1->data;
+        uint64_t* p = source->data;
         uint64_t* end = p + total;
         for (; p != end; ++p) {
             if (idx < preSize) {
-                a2->data[idx++] = *p;
+                target->data[idx++] = *p;
             } else {
                 unsigned slot;
                 {
-                    ScopedFunctorWithReset func(a2);
-                    slot = BSTArrayBase_AddUninitialized(&a2->size, &func.f, a2->capacity, 8);
+                    ScopedFunctorWithReset func(target);
+                    slot = BSTArrayBase_AddUninitialized(&target->size, &func.f, target->capacity, 8);
                 }
                 if (slot != 0xFFFFFFFFu) {
-                    a2->data[slot] = *p;
+                    target->data[slot] = *p;
                 }
             }
         }

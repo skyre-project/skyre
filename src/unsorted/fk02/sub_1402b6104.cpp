@@ -3,6 +3,6 @@
 #include "types/TESObjectLAND.h"
 #include "skd_derived.h"
 
-extern "C" TESObjectLAND* sub_1402b6104(TESChildCell* self, char a2) {
-    return (TESObjectLAND*)SKD_DERIVED(TESObjectLAND, self)->DeletingDtor(a2);
+extern "C" TESObjectLAND* sub_1402b6104(TESChildCell* self, char deleteFlags /* src: GUESS (high) */) {
+    return (TESObjectLAND*)SKD_DERIVED(TESObjectLAND, self)->DeletingDtor(deleteFlags);
 }

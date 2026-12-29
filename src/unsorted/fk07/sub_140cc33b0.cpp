@@ -22,11 +22,11 @@ extern "C" unsigned long long* hkpGskBaseAgent_staticGetPenetrations(hkpCdBody* 
 extern "C" void hkpGskBaseAgent_staticGetClosestPoints();  // 140cc2b00
 extern "C" void hkpIterativeLinearCastAgent_staticLinearCast();  // 140cc2120
 
-extern "C" void sub_140cc33b0(Struct_140cc33b0_p* a1) {
-    Struct_140cc33b0_p* p = a1;
+extern "C" void sub_140cc33b0(Struct_140cc33b0_p* agentTable /* src: GUESS (medium) */) {
+    Struct_140cc33b0_p* p = agentTable;
     p->unk00 = (void*)&hkpGskfAgent_createGskfAgent;
     p->unk08 = (void*)&hkpGskBaseAgent_staticGetPenetrations;
     p->unk10 = (void*)&hkpGskBaseAgent_staticGetClosestPoints;
     p->unk18 = (void*)&hkpIterativeLinearCastAgent_staticLinearCast;
-    a1->unk20 = 0;
+    agentTable->unk20 = 0;
 }

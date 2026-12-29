@@ -3,6 +3,6 @@
 #include "types/MagicItem.h"
 #include "skd_derived.h"
 
-extern "C" MagicItem* sub_14015243c(BGSKeywordForm* a1, char a2) {
-    return (MagicItem*)SKD_DERIVED(MagicItem, a1)->DeletingDtor(a2);
+extern "C" MagicItem* sub_14015243c(BGSKeywordForm* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (MagicItem*)SKD_DERIVED(MagicItem, subobject)->DeletingDtor(deleteFlags);
 }

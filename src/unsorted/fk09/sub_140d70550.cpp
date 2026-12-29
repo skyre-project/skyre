@@ -25,8 +25,8 @@ static_assert(sizeof(Struct_140d70550_a3) == 0x10, "Struct_140d70550_a3 layout")
 
 extern "C" char vtbl_141a2cfe0[];
 
-extern "C" GStrFormatter* sub_140d70550(GStrFormatter* self, Opaque_140d70550_a2* a2, const Struct_140d70550_a3* text /* src: GUESS (low) */) {
-    self->pParentFmt = a2;
+extern "C" GStrFormatter* sub_140d70550(GStrFormatter* self, Opaque_140d70550_a2* parent /* src: GUESS (medium) */, const Struct_140d70550_a3* text /* src: GUESS (low) */) {
+    self->pParentFmt = parent;
     (((Struct_140d70550_self*)self)->unk00) = vtbl_141a2cfe0;
     self->IsConverted = 0;
     *(unsigned long long*)&self->Value_pStr = text->unk00;

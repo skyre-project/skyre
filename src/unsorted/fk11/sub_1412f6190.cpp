@@ -1,7 +1,7 @@
 // name: MapIndexToTableId  // src: GUESS (confidence: low) (switch maps indices 1..8 to fixed constants, default returns 1; purpose unclear)
 // Maps an input enum/index (1..8) to its corresponding ID constant via jump table.
-extern "C" unsigned int sub_1412f6190(int a1) {
-    switch (a1) {
+extern "C" unsigned int sub_1412f6190(int index /* src: GUESS (medium) */) {
+    switch (index) {
     case 1:
         return 1;
     case 2:

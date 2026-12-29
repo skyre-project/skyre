@@ -104,9 +104,9 @@ struct EntryData {
 
 }  // namespace
 
-extern "C" __int64 sub_1413b9d00(Struct_1413b9d00_a1* a1, Struct_1413b9d00_a2* a2) {
+extern "C" __int64 sub_1413b9d00(Struct_1413b9d00_a1* client /* src: GUESS (medium) */, Struct_1413b9d00_a2* reply /* src: GUESS (medium) */) {
     long long view[3];
-    Struct_1413b9d00_pView* pView = (Struct_1413b9d00_pView*)bnet_HttpResponse_GetErrorMessage(a2, view);
+    Struct_1413b9d00_pView* pView = (Struct_1413b9d00_pView*)bnet_HttpResponse_GetErrorMessage(reply, view);
 
     FixedStr512 tmp;
     const char* cur = (const char*)pView->unk00;
@@ -143,9 +143,9 @@ extern "C" __int64 sub_1413b9d00(Struct_1413b9d00_a1* a1, Struct_1413b9d00_a2* a
         ++cur;
     }
 
-    EntryData entry(a2->unk0C, a2->unk10, tmp);
+    EntryData entry(reply->unk0C, reply->unk10, tmp);
 
-    Struct_1413b9d00_dst* dst = (Struct_1413b9d00_dst*)a1->unk23028;
+    Struct_1413b9d00_dst* dst = (Struct_1413b9d00_dst*)client->unk23028;
     dst->unk98 = entry.f0;
     dst->unk9C = entry.f4;
 
@@ -159,8 +159,8 @@ extern "C" __int64 sub_1413b9d00(Struct_1413b9d00_a1* a1, Struct_1413b9d00_a2* a
     dst->unk2C0 = 0;
     FixedString_Append_8baf0(&dst->unk2B0, entry.s2.buf, entry.s2.len);
 
-    Struct_1413b9d00_vtbl* vtbl = (Struct_1413b9d00_vtbl*)*(void***)a1;
+    Struct_1413b9d00_vtbl* vtbl = (Struct_1413b9d00_vtbl*)*(void***)client;
     __int64 r = ((__int64 (*)(void*, unsigned int, unsigned int))vtbl->unk28)(
-        a1, a2->unk0C, a2->unk10);
-    return ((__int64 (*)(void*, __int64))vtbl->unk30)(a1, r);
+        client, reply->unk0C, reply->unk10);
+    return ((__int64 (*)(void*, __int64))vtbl->unk30)(client, r);
 }

@@ -4,9 +4,9 @@
 #include "types/_nested.h"
 #include <stdint.h>
 
-extern "C" uint8_t sub_1411c70b0(BSNavmesh* a1, uint16_t a2) {
+extern "C" uint8_t sub_1411c70b0(BSNavmesh* navMesh /* src: GUESS (medium) */, uint16_t triangleIndex /* src: GUESS (medium) */) {
     uint8_t count = 0;
-    const uint16_t* p = (const uint16_t*)&((clib::BSNavmeshTriangle*)a1->triangles.data)[(size_t)a2].triangles[0];
+    const uint16_t* p = (const uint16_t*)&((clib::BSNavmeshTriangle*)navMesh->triangles.data)[(size_t)triangleIndex].triangles[0];
     for (int i = 0; i < 3; ++i, ++p) {
         if (*p != 0xFFFF)
             ++count;

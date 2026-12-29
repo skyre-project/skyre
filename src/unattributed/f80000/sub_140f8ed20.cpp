@@ -20,6 +20,7 @@ extern "C" char DAT_141b5be60[];
 extern "C" char DAT_141b5be74[];
 extern "C" char DAT_141b5be28[];
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" float sub_140f8ed20(Struct_140f8ed20_curve* curve /* src: GUESS (low) */, int pointCount /* src: GUESS (low) */) {
     float maxv = 0.0f;  // src: GUESS (medium) running maximum returned in xmm0
     u64 cnt = (unsigned)(pointCount - 1);  // src: GUESS (medium) remaining segment count
@@ -38,18 +39,18 @@ extern "C" float sub_140f8ed20(Struct_140f8ed20_curve* curve /* src: GUESS (low)
                 do {
                     float t = (float)i * *(float*)g_CalculateMaxCurvature_float;  // src: GUESS (medium) sample parameter
                     i++;
-                    float t3 = t * *(float*)kFloat_3_copy2;  // src: GUESS (low) scaled parameter
-                    float vy = (c2y * t3 + c1y) * t + p[-7];  // src: GUESS (medium) curve tangent y
-                    float vx = (c2x * t3 + c1x) * t + p[-8];  // src: GUESS (medium) curve tangent x
-                    float vz = (c2z * t3 + c1z) * t + p[-6];  // src: GUESS (medium) curve tangent z
-                    float t6 = t * *(float*)kFloat_6_copy2;  // src: GUESS (low) scaled parameter
-                    float az = c2z * t6 + c1z;  // src: GUESS (low) acceleration z
-                    float ay = c2y * t6 + c1y;  // src: GUESS (low) acceleration y
-                    float ax = c2x * t6 + c1x;  // src: GUESS (low) acceleration x
-                    float e1 = az * vy - ay * vz;  // src: GUESS (low) cross product component
-                    float e2 = ax * vz - az * vx;  // src: GUESS (low) cross product component
-                    float e3 = ay * vx - ax * vy;  // src: GUESS (low) cross product component
-                    float num = (e2 * e2 + e1 * e1) + e3 * e3;  // src: GUESS (medium) squared cross magnitude
+                    float tripledT = t * *(float*)kFloat_3_copy2;  // src: GUESS (low) scaled parameter
+                    float vy = (c2y * tripledT + c1y) * t + p[-7];  // src: GUESS (medium) curve tangent y
+                    float vx = (c2x * tripledT + c1x) * t + p[-8];  // src: GUESS (medium) curve tangent x
+                    float vz = (c2z * tripledT + c1z) * t + p[-6];  // src: GUESS (medium) curve tangent z
+                    float sixfoldT = t * *(float*)kFloat_6_copy2;  // src: GUESS (low) scaled parameter
+                    float az = c2z * sixfoldT + c1z;  // src: GUESS (low) acceleration z
+                    float ay = c2y * sixfoldT + c1y;  // src: GUESS (low) acceleration y
+                    float ax = c2x * sixfoldT + c1x;  // src: GUESS (low) acceleration x
+                    float crossX = az * vy - ay * vz;  // src: GUESS (low) cross product component
+                    float crossY = ax * vz - az * vx;  // src: GUESS (low) cross product component
+                    float crossZ = ay * vx - ax * vy;  // src: GUESS (low) cross product component
+                    float num = (crossY * crossY + crossX * crossX) + crossZ * crossZ;  // src: GUESS (medium) squared cross magnitude
                     float den = (vy * vy + vx * vx) + vz * vz;  // src: GUESS (medium) squared tangent magnitude
                     float s = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(num)));  // src: GUESS (medium) cross magnitude
                     float r = s * (*(float*)kFloat_1_copy10 / den);  // src: GUESS (medium) curvature sample

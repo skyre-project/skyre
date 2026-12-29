@@ -3,6 +3,6 @@
 #include "types/BGSArtObject.h"
 #include "skd_derived.h"
 
-extern "C" BGSArtObject* sub_14025d68c(TESModelTextureSwap* a1, char a2) {
-    return (BGSArtObject*)SKD_DERIVED(BGSArtObject, a1)->DeletingDtor(a2);
+extern "C" BGSArtObject* sub_14025d68c(TESModelTextureSwap* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (BGSArtObject*)SKD_DERIVED(BGSArtObject, subobject)->DeletingDtor(deleteFlags);
 }

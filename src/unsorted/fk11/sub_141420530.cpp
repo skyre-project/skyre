@@ -67,25 +67,25 @@ struct FrameHeader {
 
 extern "C" void* sub_141420530(
     Opaque_141420530_a1* object /* src: GUESS (low) */,
-    Opaque_141420530_a2* a2,
-    uint16_t a3,
-    uint16_t a4,
-    const PayloadView* a5,
-    long long a6,
-    long long a7) {
+    Opaque_141420530_a2* peer /* src: GUESS (low) */,
+    uint16_t firstShort /* src: GUESS (low) */,
+    uint16_t secondShort /* src: GUESS (low) */,
+    const PayloadView* payloadView /* src: GUESS (low) */,
+    long long extraA /* src: GUESS (low) */,
+    long long extraB /* src: GUESS (low) */) {
     FrameHeader hdr;
     hdr.tag = 1;
-    hdr.f1 = sub_14146e810(a3);
-    hdr.f2 = sub_14146e810(a4);
+    hdr.f1 = sub_14146e810(firstShort);
+    hdr.f2 = sub_14146e810(secondShort);
 
     FixedVecByte buf;
-    size_t payloadLen = a5->size;
+    size_t payloadLen = payloadView->size;
     bnet_FixedVector_unsigned_char_512_resize(&buf, payloadLen + 5);
 
     crt_memcpy_s_21070(buf.data(), 5, &hdr, 5);
-    crt_memcpy_s_21070(buf.data() + 5, payloadLen, a5->data, payloadLen);
+    crt_memcpy_s_21070(buf.data() + 5, payloadLen, payloadView->data, payloadLen);
 
-    bnet_WebSocket_LogSentMessage(object, a3, a4, 0xFFFFFFFFFFFFFFFFULL, a5);
+    bnet_WebSocket_LogSentMessage(object, firstShort, secondShort, 0xFFFFFFFFFFFFFFFFULL, payloadView);
 
     __m128i view;
     PayloadView pv;
@@ -93,6 +93,6 @@ extern "C" void* sub_141420530(
     pv.size = buf.size;
     view = _mm_loadu_si128((const __m128i*)&pv);
 
-    sub_1414189c0(object, a2, &view, a6, a7);
-    return a2;
+    sub_1414189c0(object, peer, &view, extraA, extraB);
+    return peer;
 }

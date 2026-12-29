@@ -121,20 +121,21 @@ struct ScrapArrayGuard {
 };
 }
 
-extern "C" void* sub_14071f500(Actor* self, bool a2, short leftValue /* src: GUESS (medium) */, short rightValue /* src: GUESS (medium) */, unsigned int* flags /* src: GUESS (low) */, IAnimationSetCallbackFunctor* animationSetCallbackFunctor, MiddleHighProcessData* middleHighProcessData) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_14071f500(Actor* self, bool useAltSet /* src: GUESS (medium) */, short leftValue /* src: GUESS (medium) */, short rightValue /* src: GUESS (medium) */, unsigned int* flags /* src: GUESS (low) */, IAnimationSetCallbackFunctor* animationSetCallbackFunctor, MiddleHighProcessData* middleHighProcessData) {
     int leftStat = leftValue;
     ScrapArrayGuard arr;
 
-    FixedStrings* g1 = FixedStrings_GetSingleton();
-    Pair p1((void* const*)(&g1->iLeftHandType), leftStat);
-    arr.push_back(p1);
+    FixedStrings* leftStrings = FixedStrings_GetSingleton();
+    Pair leftPair((void* const*)(&leftStrings->iLeftHandType), leftStat);
+    arr.push_back(leftPair);
 
     int rightStat = rightValue;
-    FixedStrings* g2 = FixedStrings_GetSingleton();
-    Pair p2((void* const*)(&g2->iRightHandType), rightStat);
-    arr.push_back(p2);
+    FixedStrings* rightStrings = FixedStrings_GetSingleton();
+    Pair rightPair((void* const*)(&rightStrings->iRightHandType), rightStat);
+    arr.push_back(rightPair);
 
-    unsigned int code = a2 ? 0x51 : 0x43;
+    unsigned int code = useAltSet ? 0x51 : 0x43;
     unsigned int mode = (((void*)self) == TESObjectREFR_pPlayerRefr) + 3;
     return BGSAnimationSystemUtils_RequestAnimationSet_d9dc0(self, &code, &arr, *flags, mode, animationSetCallbackFunctor, &middleHighProcessData->lock, false);
 }

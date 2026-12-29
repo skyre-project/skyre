@@ -2,8 +2,8 @@
 // sub_140f617d0: returns *(unsigned int*)(*(void**)((char*)this + 0x20) + 0x10) or 0 if null
 #include "types/NiFloatInterpolator.h"
 #include "types/NiFloatData.h"
-extern "C" unsigned int sub_140f617d0(NiFloatInterpolator* a1) {
-    NiFloatData* p = a1->floatData;
+extern "C" unsigned int sub_140f617d0(NiFloatInterpolator* interpolator /* src: GUESS (medium) */) {
+    NiFloatData* p = interpolator->floatData;
     if (!p)
         return 0;
     return p->numKeys;

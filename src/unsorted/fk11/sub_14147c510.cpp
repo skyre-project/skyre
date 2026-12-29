@@ -15,8 +15,8 @@ static_assert(sizeof(Struct_14147c510_a1) == 0x10, "Struct_14147c510_a1 layout")
 extern "C" char vtbl_141b1f708[];
 extern "C" volatile long long DAT_1420d6250;
 
-extern "C" void* sub_14147c510(Struct_14147c510_a1* a1) {
-    a1->unk00 = (long long)vtbl_141b1f708;
-    a1->unk08 = _InterlockedExchangeAdd64(&g_bnet_AsyncOperation_ctor_data, 1);
-    return a1;
+extern "C" void* sub_14147c510(Struct_14147c510_a1* operation /* src: GUESS (medium) */) {
+    operation->unk00 = (long long)vtbl_141b1f708;
+    operation->unk08 = _InterlockedExchangeAdd64(&g_bnet_AsyncOperation_ctor_data, 1);
+    return operation;
 }

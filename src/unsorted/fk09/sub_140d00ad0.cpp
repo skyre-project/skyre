@@ -2,53 +2,54 @@
 // locals: src: GUESS (confidence: medium) (named from their use)
 // Transforms the four corners of a 2D rectangle through a 4x4 matrix with optional perspective divide.
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 #pragma float_control(precise, on)  // Scaleform was compiled with the default float setting
-extern "C" void sub_140d00ad0(const float* a1, float* out /* src: GUESS (medium) */, const float* a3, bool a4) {
-    float x0 = a3[0];
-    float y0 = a3[1];
-    float clipX0 = (y0 * a1[4] + x0 * a1[0]) + a1[8] + a1[12];
-    float clipY0 = (y0 * a1[5] + x0 * a1[1]) + a1[9] + a1[13];
-    if (a4) {
-        float clipW0 = (y0 * a1[7] + x0 * a1[3]) + a1[11] + a1[15];
+extern "C" void sub_140d00ad0(const float* matrix /* src: GUESS (medium) */, float* out /* src: GUESS (medium) */, const float* rect /* src: GUESS (medium) */, bool hasPerspective /* src: GUESS (medium) */) {
+    float topLeftX = rect[0];
+    float topLeftY = rect[1];
+    float clipX0 = (topLeftY * matrix[4] + topLeftX * matrix[0]) + matrix[8] + matrix[12];
+    float clipY0 = (topLeftY * matrix[5] + topLeftX * matrix[1]) + matrix[9] + matrix[13];
+    if (hasPerspective) {
+        float clipW0 = (topLeftY * matrix[7] + topLeftX * matrix[3]) + matrix[11] + matrix[15];
         clipX0 /= clipW0;
         clipY0 /= clipW0;
     }
     out[0] = clipX0;
     out[1] = clipY0;
 
-    float x1 = a3[2];
-    float y1 = a3[1];
-    float clipX1 = (y1 * a1[4] + x1 * a1[0]) + a1[8] + a1[12];
-    float clipY1 = (x1 * a1[1] + y1 * a1[5]) + a1[9] + a1[13];
-    if (a4) {
-        float clipW1 = (x1 * a1[3] + y1 * a1[7]) + a1[11] + a1[15];
+    float topRightX = rect[2];
+    float topRightY = rect[1];
+    float clipX1 = (topRightY * matrix[4] + topRightX * matrix[0]) + matrix[8] + matrix[12];
+    float clipY1 = (topRightX * matrix[1] + topRightY * matrix[5]) + matrix[9] + matrix[13];
+    if (hasPerspective) {
+        float clipW1 = (topRightX * matrix[3] + topRightY * matrix[7]) + matrix[11] + matrix[15];
         clipX1 /= clipW1;
         clipY1 /= clipW1;
     }
     out[2] = clipX1;
     out[3] = clipY1;
 
-    float x2 = a3[2];
-    float y2 = a3[3];
-    float clipX2 = (y2 * a1[4] + x2 * a1[0]) + a1[8] + a1[12];
-    float clipY2 = (y2 * a1[5] + x2 * a1[1]) + a1[9] + a1[13];
-    if (a4) {
-        float clipW2 = (y2 * a1[7] + x2 * a1[3]) + a1[11] + a1[15];
+    float bottomRightX = rect[2];
+    float bottomRightY = rect[3];
+    float clipX2 = (bottomRightY * matrix[4] + bottomRightX * matrix[0]) + matrix[8] + matrix[12];
+    float clipY2 = (bottomRightY * matrix[5] + bottomRightX * matrix[1]) + matrix[9] + matrix[13];
+    if (hasPerspective) {
+        float clipW2 = (bottomRightY * matrix[7] + bottomRightX * matrix[3]) + matrix[11] + matrix[15];
         clipX2 /= clipW2;
         clipY2 /= clipW2;
     }
     out[4] = clipX2;
     out[5] = clipY2;
 
-    float x3 = a3[0];
-    float y3 = a3[3];
-    float v13 = (y3 * a1[4] + x3 * a1[0]) + a1[8] + a1[12];
-    float v14 = (y3 * a1[5] + x3 * a1[1]) + a1[9] + a1[13];
-    if (a4) {
-        float v15 = (y3 * a1[7] + x3 * a1[3]) + a1[11] + a1[15];
-        v13 /= v15;
-        v14 /= v15;
+    float bottomLeftX = rect[0];
+    float bottomLeftY = rect[3];
+    float bottomLeftClipX = (bottomLeftY * matrix[4] + bottomLeftX * matrix[0]) + matrix[8] + matrix[12];
+    float bottomLeftClipY = (bottomLeftY * matrix[5] + bottomLeftX * matrix[1]) + matrix[9] + matrix[13];
+    if (hasPerspective) {
+        float bottomLeftClipW = (bottomLeftY * matrix[7] + bottomLeftX * matrix[3]) + matrix[11] + matrix[15];
+        bottomLeftClipX /= bottomLeftClipW;
+        bottomLeftClipY /= bottomLeftClipW;
     }
-    out[7] = v14;
-    out[6] = v13;
+    out[7] = bottomLeftClipY;
+    out[6] = bottomLeftClipX;
 }

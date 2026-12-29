@@ -144,7 +144,8 @@ __forceinline Proxy::~Proxy() {
 }
 }  // namespace
 
-extern "C" void** sub_1414802f0(Struct_1414802f0_a1* captures /* src: GUESS (medium) */, void** a2, const __m128* a3, Opaque_1414802f0_a4* a4, void* a5) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void** sub_1414802f0(Struct_1414802f0_a1* captures /* src: GUESS (medium) */, void** result /* src: GUESS (low) */, const __m128* input /* src: GUESS (low) */, Opaque_1414802f0_a4* queue /* src: GUESS (low) */, void* owner /* src: GUESS (low) */) {
     int flags = 0;
     (void)flags;
     Struct_1414802f0_v9* unk00 = (Struct_1414802f0_v9*)captures->unk00;
@@ -152,41 +153,41 @@ extern "C" void** sub_1414802f0(Struct_1414802f0_a1* captures /* src: GUESS (med
         Struct_1414802f0_v10_2* context = (Struct_1414802f0_v10_2*)captures->unk00;
         volatile unsigned char dummy = context->unk1268;
         (void)dummy;
-        uint64_t v11 = context->unk1B0;
+        uint64_t savedLimit = context->unk1B0;
         Opaque_1414802f0_mem* mem = (Opaque_1414802f0_mem*)g_bnet_ModDetails_dtor_pItem(0x1B0);
-        __m128 v24 = *a3;
+        __m128 inputCopy = *input;
         Struct_1414802f0_v13* receiveTask = (Struct_1414802f0_v13*)bnet_SecureSocket_ReceiveTask_ctor(
             mem,
             (uint64_t)((Struct_1414802f0_v10_3*)context)->unk1A0,
-            v11,
+            savedLimit,
             (uint64_t)((Struct_1414802f0_v10_3*)context)->unk1C0,
             (uint64_t)((Struct_1414802f0_v10_3*)context)->unk1D8,
             (uint64_t)((Struct_1414802f0_v10_3*)context)->unk208,
-            &v24,
-            (const uint64_t*)a4,
-            a5);
-        UniquePtr u1((uint64_t)receiveTask, (void (*)(void*))bnet_DeleteObject_7e2c0);
+            &inputCopy,
+            (const uint64_t*)queue,
+            owner);
+        UniquePtr firstPtr((uint64_t)receiveTask, (void (*)(void*))bnet_DeleteObject_7e2c0);
         Op* op = receiveTask ? (Op*)&receiveTask->unk120 : nullptr;
-        bnet_AsyncOperationProxy_ctor_ed4b0(a2, op);
+        bnet_AsyncOperationProxy_ctor_ed4b0(result, op);
         flags = 2;
-        UniquePtr u2((uint64_t)receiveTask, (void (*)(void*))bnet_DeleteObject_7e2c0);
-        u1.p = 0;
-        u1.del = nullptr;
+        UniquePtr secondPtr((uint64_t)receiveTask, (void (*)(void*))bnet_DeleteObject_7e2c0);
+        firstPtr.p = 0;
+        firstPtr.del = nullptr;
         void* q = ((Struct_1414802f0_v10_3*)context)->unk18;
-        (*(void (**)(void*, UniquePtr*))(*(char**)q + 0x00))(q, &u2);
-        u2.del = nullptr;
+        (*(void (**)(void*, UniquePtr*))(*(char**)q + 0x00))(q, &secondPtr);
+        secondPtr.del = nullptr;
     } else {
         uint64_t err = 0x2000000000013ULL;
         Proxy proxy((void*)err);
         UniquePtr uniquePtr;
-        (*(void (**)(void*, UniquePtr*))(*(char**)a5 + 0x18))(a5, &uniquePtr);
+        (*(void (**)(void*, UniquePtr*))(*(char**)owner + 0x18))(owner, &uniquePtr);
         ((Struct_1414802f0_p*)uniquePtr.p)->unk78 = proxy.f8;
         ((Struct_1414802f0_p*)uniquePtr.p)->unk90 = err;
         {
-            UniquePtr v19((UniquePtr&&)uniquePtr);
-            bnet_JobQueueSet_Push_dd9e0((char**)a4, (long long*)&v19);
+            UniquePtr moved((UniquePtr&&)uniquePtr);
+            bnet_JobQueueSet_Push_dd9e0((char**)queue, (long long*)&moved);
         }
-        bnet_AsyncOperationProxy_ctor_b3440(a2, (void**)&proxy);
+        bnet_AsyncOperationProxy_ctor_b3440(result, (void**)&proxy);
     }
-    return a2;
+    return result;
 }

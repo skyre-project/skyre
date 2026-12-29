@@ -207,7 +207,8 @@ struct SharedArg {
 
 }  // namespace
 
-extern "C" void sub_1405b5a10(SharedArg a1, bool* a2) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void sub_1405b5a10(SharedArg sharedHandle /* src: GUESS (low) */, bool* doneOut /* src: GUESS (low) */) {
     GFxValRoot root;
     GFxValue_ObjectInterface_GetElement(g_ModManagerMenu_Close_data, g_ModManagerMenu_StartLibrary_ptr, 0, &root);
     unsigned int rt = root.type & 0x8F;
@@ -216,7 +217,7 @@ extern "C" void sub_1405b5a10(SharedArg a1, bool* a2) {
             GFxVal vLoaded(true);
             GFxValue_ObjectInterface_SetMember(root.p, (char*)root.vobj, "loaded", &vLoaded, rt == 8);
         }
-        Struct_1405b5a10_pObj* pObj = (Struct_1405b5a10_pObj*)a1.ptr;
+        Struct_1405b5a10_pObj* pObj = (Struct_1405b5a10_pObj*)sharedHandle.ptr;
         if (pObj->unk18 == 0) {
             Struct_1405b1bf0* pSub = (Struct_1405b1bf0*)((Struct_1405b5a10_pObj_2*)pObj)->unk38;  // src: GUESS (confidence: low) (read off the code: pSub -> Struct_1405b1bf0*)
             ModManagerMenu_FillEntry(pSub);
@@ -228,7 +229,7 @@ extern "C" void sub_1405b5a10(SharedArg a1, bool* a2) {
             bool notFound = !ContentMenu_GetMovieMember(g_ContentMenu, nameStr, (char*)&vEntry);
 
             ScopedRec rec1;
-            const char* verStr = ((Struct_1405b5a10_ptr*)a1.ptr)->unk28;
+            const char* verStr = ((Struct_1405b5a10_ptr*)sharedHandle.ptr)->unk28;
             if (!verStr) verStr = defStr;
             ParseIntStringConfigValue(rec1.r.data, verStr, nullptr, nullptr);
 
@@ -268,20 +269,20 @@ extern "C" void sub_1405b5a10(SharedArg a1, bool* a2) {
                 if (((Struct_1405b5a10_pSub*)pSub)->unk18) {
                     defStr = ((Struct_1405b5a10_pSub*)pSub)->unk18;
                 }
-                ScopedStdStr s1(defStr);
-                ScopedStdStr s2;
-                BSStringUtil_ReplaceBrTagsWithNewlines(&s1.s, &s2.s);
-                DecodeXMLEntities(&s2.s, &s1.s);
-                char* cstr = s1.s.buf;
-                if (s1.s.cap >= 0x10) {
-                    cstr = s1.s.ptr;
+                ScopedStdStr descFirst(defStr);
+                ScopedStdStr descSecond;
+                BSStringUtil_ReplaceBrTagsWithNewlines(&descFirst.s, &descSecond.s);
+                DecodeXMLEntities(&descSecond.s, &descFirst.s);
+                char* cstr = descFirst.s.buf;
+                if (descFirst.s.cap >= 0x10) {
+                    cstr = descFirst.s.ptr;
                 }
                 GFxMovieView_CreateString(g_pMovieView, &vDesc, cstr);
                 GFxValue_ObjectInterface_SetMember(vEntry.p, vEntry.str, "description", &vDesc, vEntry.isDisp());
             }
         }
     }
-    if (!sub_140591b80(((Struct_1405b5a10_ptr*)a1.ptr)->unk18)) {
-        *a2 = false;
+    if (!sub_140591b80(((Struct_1405b5a10_ptr*)sharedHandle.ptr)->unk18)) {
+        *doneOut = false;
     }
 }

@@ -24,6 +24,7 @@ __forceinline float Dot3(__m128 v, volatile float* scratch) {
 }
 }  // namespace
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" int sub_140c9a3a0(const VertexEntry* entries) {
     volatile float scratch;
     float distSq[4];
@@ -76,9 +77,9 @@ extern "C" int sub_140c9a3a0(const VertexEntry* entries) {
     for (int i = 0; i < 5; ++i) {
         if (!used[i]) {
             __m128 rel = _mm_sub_ps(entries[i].pos, basePos);
-            __m128 c1 = _mm_mul_ps(_mm_shuffle_ps(rel, rel, 0xC9), _mm_shuffle_ps(edge, edge, 0xD2));
-            __m128 c2 = _mm_mul_ps(_mm_shuffle_ps(rel, rel, 0xD2), _mm_shuffle_ps(edge, edge, 0xC9));
-            float d = Dot3(_mm_sub_ps(c1, c2), &scratch);
+            __m128 crossA = _mm_mul_ps(_mm_shuffle_ps(rel, rel, 0xC9), _mm_shuffle_ps(edge, edge, 0xD2));
+            __m128 crossB = _mm_mul_ps(_mm_shuffle_ps(rel, rel, 0xD2), _mm_shuffle_ps(edge, edge, 0xC9));
+            float d = Dot3(_mm_sub_ps(crossA, crossB), &scratch);
             if (d > maxCross) {
                 maxCross = d;
                 thirdIdx = i;
@@ -106,29 +107,29 @@ extern "C" int sub_140c9a3a0(const VertexEntry* entries) {
         const float eps = 9.9999997e-10f;
         float bestRatio = 0.030461743f;
 
-        float dw0 = entries[0].w - refW;
-        float num0 = dw0 * dw0 + eps;
+        float dwFirst = entries[0].w - refW;
+        float num0 = dwFirst * dwFirst + eps;
         if (num0 > distSq[0] * bestRatio) {
             bestFallback = 0;
             bestRatio = num0 / (distSq[0] + eps);
         }
 
-        float dw1 = entries[1].w - refW;
-        float num1 = dw1 * dw1 + eps;
+        float dwSecond = entries[1].w - refW;
+        float num1 = dwSecond * dwSecond + eps;
         if (num1 > distSq[1] * bestRatio) {
             bestFallback = 1;
             bestRatio = num1 / (distSq[1] + eps);
         }
 
-        float dw2 = entries[2].w - refW;
-        float num2 = dw2 * dw2 + eps;
+        float dwThird = entries[2].w - refW;
+        float num2 = dwThird * dwThird + eps;
         if (num2 > distSq[2] * bestRatio) {
             bestFallback = 2;
             bestRatio = num2 / (distSq[2] + eps);
         }
 
-        float dw3 = entries[3].w - refW;
-        float num3 = dw3 * dw3 + eps;
+        float dwFourth = entries[3].w - refW;
+        float num3 = dwFourth * dwFourth + eps;
         if (num3 > distSq[3] * bestRatio) {
             bestFallback = 3;
         }

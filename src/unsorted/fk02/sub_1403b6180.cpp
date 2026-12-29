@@ -8,6 +8,6 @@ struct TESFaction;
 
 extern "C" void* TESFaction_dtor_b6190(TESFaction* a1, unsigned int a2);  // 1403b6190
 
-extern "C" TESFaction* sub_1403b6180(TESReactionForm* a1, u64 a2) {
-    return (TESFaction*)TESFaction_dtor_b6190(SKD_DERIVED(TESFaction, a1), a2);
+extern "C" TESFaction* sub_1403b6180(TESReactionForm* subobject /* src: GUESS (high) */, u64 deleteFlags /* src: GUESS (high) */) {
+    return (TESFaction*)TESFaction_dtor_b6190(SKD_DERIVED(TESFaction, subobject), deleteFlags);
 }

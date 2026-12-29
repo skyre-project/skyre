@@ -126,7 +126,7 @@ extern "C" unsigned int _tls_index;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 
-extern "C" char sub_140a19850(VObj* a1, unsigned int a2, BGSScene* a3, float a4, float a5, float a6, float a7, float a8, float a9, float a10, float a11, float a12) {
+extern "C" char sub_140a19850(VObj* scriptObject /* src: GUESS (low) */, unsigned int stackId /* src: GUESS (low) */, BGSScene* sceneForm /* src: GUESS (low) */, float fmtFirst /* src: GUESS (low) */, float fmtSecond /* src: GUESS (low) */, float fmtThird /* src: GUESS (low) */, float fmtFourth /* src: GUESS (low) */, float fmtFifth /* src: GUESS (low) */, float fmtSixth /* src: GUESS (low) */, float fmtSeventh /* src: GUESS (low) */, float fmtEighth /* src: GUESS (low) */, float fmtNinth /* src: GUESS (low) */) {
     Guard ehGuard;
     BSStr msgStr;
     msgStr.data = nullptr;
@@ -136,7 +136,7 @@ extern "C" char sub_140a19850(VObj* a1, unsigned int a2, BGSScene* a3, float a4,
     descStr.data = nullptr;
     *(uint32_t*)&descStr.len = 0;
 
-    TESDescription_GetDescription((char*)&a3->phases.size, &descStr, nullptr, 0x43534544);
+    TESDescription_GetDescription((char*)&sceneForm->phases.size, &descStr, nullptr, 0x43534544);
 
     char* defStr = str_Empty_19;
     unsigned char* fmtCheck = (unsigned char*)(descStr.data ? descStr.data : defStr);
@@ -148,32 +148,32 @@ extern "C" char sub_140a19850(VObj* a1, unsigned int a2, BGSScene* a3, float a4,
         FormatString_27190(
             &msgStr,
             fmt,
-            (double)a4,
-            (double)a5,
-            (double)a6,
-            (double)a7,
-            (double)a8,
-            (double)a9,
-            (double)a10,
-            (double)a11,
-            (double)a12);
+            (double)fmtFirst,
+            (double)fmtSecond,
+            (double)fmtThird,
+            (double)fmtFourth,
+            (double)fmtFifth,
+            (double)fmtSixth,
+            (double)fmtSeventh,
+            (double)fmtEighth,
+            (double)fmtNinth);
     } else {
-        SkyrimScript_LogFormError(a3, "contains an invalid message format string and so will not have numbers inserted", a1, a2, two);
+        SkyrimScript_LogFormError(sceneForm, "contains an invalid message format string and so will not have numbers inserted", scriptObject, stackId, two);
         const char* src = descStr.data ? descStr.data : defStr;
         BSString_Set_0d710(&msgStr, src, 0);
     }
 
-    TESQuest* quest = (TESQuest*)*(char**)&a3->actors.size;
+    TESQuest* quest = (TESQuest*)*(char**)&sceneForm->actors.size;
     if (quest) {
         BGSQuestInstanceText_ParseString(&msgStr, quest, quest->currentInstanceID);
     }
 
-    if (((*(uint8_t*)&a3->actorFlags.size) & 1) != 0) {
+    if (((*(uint8_t*)&sceneForm->actorFlags.size) & 1) != 0) {
         ArrayFull btnArr;
         BSTArrayHeapAllocator_ctor((char*)&btnArr.alloc);
         BSTArrayBase_ctor((char*)&btnArr.size);
 
-        Struct_140a19850_node* node = (Struct_140a19850_node*)&a3->actorFlags;
+        Struct_140a19850_node* node = (Struct_140a19850_node*)&sceneForm->actorFlags;
         bool noButtons = true;
 
         ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[_tls_index];
@@ -309,10 +309,10 @@ extern "C" char sub_140a19850(VObj* a1, unsigned int a2, BGSScene* a3, float a4,
         if (cb) {
             cb->unk08 = 0;
             cb->unk00 = vtbl_14199b750;
-            cb->unk10 = a2;
-            cb->unk18 = a1;
-            if (a1) {
-                _InterlockedIncrement(&a1->refCount);
+            cb->unk10 = stackId;
+            cb->unk18 = scriptObject;
+            if (scriptObject) {
+                _InterlockedIncrement(&scriptObject->refCount);
             }
         } else {
             cb = nullptr;
@@ -363,7 +363,7 @@ extern "C" char sub_140a19850(VObj* a1, unsigned int a2, BGSScene* a3, float a4,
         Variant var;
         var.type = 3;
         var.val = (uint64_t)(int64_t)-1;
-        ((BSScript__IVirtualMachine*)a1)->ReturnFromLatent(a2, &var);
+        ((BSScript__IVirtualMachine*)scriptObject)->ReturnFromLatent(stackId, &var);
         BSScript_Variable_Cleanup(&var);
     }
 

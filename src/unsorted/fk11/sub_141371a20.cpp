@@ -109,9 +109,10 @@ struct PairObj : FirstPart {
 
 }  // namespace
 
-extern "C" __int64 sub_141371a20(uint64_t* a1, Struct_141371a20_a2* a2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" __int64 sub_141371a20(uint64_t* client /* src: GUESS (medium) */, Struct_141371a20_a2* reply /* src: GUESS (medium) */) {
     long long span[3];
-    Struct_141371a20_r* r = (Struct_141371a20_r*)bnet_HttpResponse_GetErrorMessage(a2, span);
+    Struct_141371a20_r* r = (Struct_141371a20_r*)bnet_HttpResponse_GetErrorMessage(reply, span);
 
     FixedStr512 accum;
     const char* p = (const char*)r->unk00;
@@ -147,8 +148,8 @@ extern "C" __int64 sub_141371a20(uint64_t* a1, Struct_141371a20_a2* a2) {
     }
 
     {
-        PairObj tmp(a2->unk0C, a2->unk10, accum.buf, accum.len);
-        Struct_141371a20_dst* dst = (Struct_141371a20_dst*)a1[0x4605];
+        PairObj tmp(reply->unk0C, reply->unk10, accum.buf, accum.len);
+        Struct_141371a20_dst* dst = (Struct_141371a20_dst*)client[0x4605];
         dst->unk90 = tmp.a;
         dst->unk94 = tmp.b;
 
@@ -163,8 +164,8 @@ extern "C" __int64 sub_141371a20(uint64_t* a1, Struct_141371a20_a2* a2) {
         FixedString_Append_8baf0(&dst->unk2A8, tmp.s2.buf, tmp.s2.len);
     }
 
-    Struct_141371a20_vtbl* vtbl = (Struct_141371a20_vtbl*)*a1;
-    __int64 v16 = (((long long (*)(uint64_t*, uint32_t, uint32_t))vtbl->unk28))(
-        a1, a2->unk0C, a2->unk10);
-    return (((long long (*)(uint64_t*, long long))vtbl->unk30))(a1, v16);
+    Struct_141371a20_vtbl* vtbl = (Struct_141371a20_vtbl*)*client;
+    __int64 dispatchResult = (((long long (*)(uint64_t*, uint32_t, uint32_t))vtbl->unk28))(
+        client, reply->unk0C, reply->unk10);
+    return (((long long (*)(uint64_t*, long long))vtbl->unk30))(client, dispatchResult);
 }

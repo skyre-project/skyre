@@ -27,10 +27,11 @@ extern "C" long long hkContainerHeapAllocator_Allocator_bufFree(void* a1, void* 
 extern "C" char* sub_140b81470(void* a, void* b, void* c);
 extern "C" void sub_140b81e40(void* a, void* b);
 
-extern "C" void sub_140b81660(ArrData* a1, ArrData* a2) {
-    int n2 = a2->size;
-    int n1 = a1->size;
-    if (n1 == 0)
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void sub_140b81660(ArrData* targetArr /* src: GUESS (low) */, ArrData* sourceArr /* src: GUESS (low) */) {
+    int sourceCount = sourceArr->size;
+    int targetCount = targetArr->size;
+    if (targetCount == 0)
         return;
 
     ArrData tmp;
@@ -38,11 +39,11 @@ extern "C" void sub_140b81660(ArrData* a1, ArrData* a2) {
     tmp.size = 0;
     tmp.capAndFlags = 0x80000000u;
 
-    int cap = n2;
+    int cap = sourceCount;
     Elem24* buf;
     int dummy;
-    if (n2 != 0) {
-        dummy = n2 * 24;
+    if (sourceCount != 0) {
+        dummy = sourceCount * 24;
         void** vtbl = (void**)hkContainerHeapAllocator_s_alloc;
         buf = (Elem24*)((void*(__fastcall*)(void*, int*))vtbl[3])(&hkContainerHeapAllocator_s_alloc, &dummy);
         cap = dummy / 24;
@@ -51,19 +52,19 @@ extern "C" void sub_140b81660(ArrData* a1, ArrData* a2) {
     }
 
     tmp.data = buf;
-    tmp.size = n2;
+    tmp.size = sourceCount;
     tmp.capAndFlags = cap ? cap : (int)0x80000000u;
 
     int outIdx = 0;
-    for (int i = 0; i < n2; ++i) {
-        Elem24* d2 = a2->data;
-        int curN1 = a1->size;
+    for (int i = 0; i < sourceCount; ++i) {
+        Elem24* sourceData = sourceArr->data;
+        int curN1 = targetArr->size;
         int found = 0;
-        Elem24* target = &d2[i];
+        Elem24* target = &sourceData[i];
         if (curN1 > 0) {
-            Elem24* d1 = a1->data;
+            Elem24* targetData = targetArr->data;
             ptrdiff_t j = 0;
-            while (!*sub_140b81470(&d1[found], &dummy, target)) {
+            while (!*sub_140b81470(&targetData[found], &dummy, target)) {
                 ++found;
                 if (++j >= curN1)
                     goto not_found;
@@ -71,10 +72,10 @@ extern "C" void sub_140b81660(ArrData* a1, ArrData* a2) {
             if (j == -1)
                 goto not_found;
             int last = curN1 - 1;
-            a1->size = last;
+            targetArr->size = last;
             if (last != found) {
-                uint64_t* dst = d1[j].w;
-                Opaque_140b81660_src* src = (Opaque_140b81660_src*)d1[last].w;
+                uint64_t* dst = targetData[j].w;
+                Opaque_140b81660_src* src = (Opaque_140b81660_src*)targetData[last].w;
                 ptrdiff_t diff = (char*)src - (char*)dst;
                 size_t cnt = 3;
                 do {
@@ -85,11 +86,11 @@ extern "C" void sub_140b81660(ArrData* a1, ArrData* a2) {
             continue;
         }
     not_found:
-        tmp.data[outIdx] = d2[i];
+        tmp.data[outIdx] = sourceData[i];
         ++outIdx;
     }
 
-    int newSize = n2 - n1 + a1->size;
+    int newSize = sourceCount - targetCount + targetArr->size;
     int curCap = tmp.capAndFlags & 0x3FFFFFFF;
     if (curCap < newSize) {
         int grow = curCap * 2;
@@ -97,7 +98,7 @@ extern "C" void sub_140b81660(ArrData* a1, ArrData* a2) {
         hkArrayUtil_reserve(&hkContainerHeapAllocator_s_alloc, &tmp, req, 24);
     }
     tmp.size = newSize;
-    sub_140b81e40(a2, &tmp);
+    sub_140b81e40(sourceArr, &tmp);
 
     int cf = tmp.capAndFlags;
     tmp.size = 0;

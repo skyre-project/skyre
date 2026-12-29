@@ -50,30 +50,30 @@ struct Vec4 {
 
 }  // namespace
 
-extern "C" int sub_141517dc0(Obj* a1, Vec4** a2) {
+extern "C" int sub_141517dc0(Obj* object /* src: GUESS (medium) */, Vec4** vector /* src: GUESS (medium) */) {
     int res = 0;
-    if (!a1)
+    if (!object)
         return 0;
 
-    Geom* geom = (*(Geom * (**)(Obj*))((Struct_141517dc0_vtbl*)a1->vtbl)->unk38)(a1);
+    Geom* geom = (*(Geom * (**)(Obj*))((Struct_141517dc0_vtbl*)object->vtbl)->unk38)(object);
     if (geom) {
         Obj* prop = geom->prop;
         if (prop) {
             typedef void* (*GetRTTIFn)(Obj*);
             if (((GetRTTIFn)prop->vtbl[2])(prop) == (void*)BSLightingShaderProperty_ms_RTTI ||
                 ((GetRTTIFn)prop->vtbl[2])(prop) == (void*)BSGrassShaderProperty_ms_RTTI) {
-                *(Vec4*)((Struct_141517dc0_prop*)prop)->unk11C = **a2;
+                *(Vec4*)((Struct_141517dc0_prop*)prop)->unk11C = **vector;
             }
         }
         return 0;
     }
 
-    Node* node = (*(Node * (**)(Obj*))((Struct_141517dc0_vtbl*)a1->vtbl)->unk18)(a1);
+    Node* node = (*(Node * (**)(Obj*))((Struct_141517dc0_vtbl*)object->vtbl)->unk18)(object);
     if (node) {
         for (uint16_t i = 0, n = node->count; i < n; ++i) {
             if (res == 1)
                 break;
-            res = sub_141517dc0(node->children[i], a2);
+            res = sub_141517dc0(node->children[i], vector);
         }
     }
     return res;

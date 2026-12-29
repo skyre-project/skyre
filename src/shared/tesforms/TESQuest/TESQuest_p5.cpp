@@ -1269,33 +1269,34 @@ struct Entry {
 };
 
 // sub_1403d5ef0  name: TESQuest::FillRefAlias  // src: GUESS (confidence: medium) (switches on alias fill type, resolves a ref handle into the out-param, uses alias conditions and que)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1403d5ef0: BGSRefAlias fill -- pick the reference handle a quest alias resolves to.
-//   a1 = TESQuest, a2 = out handle (returned), a3 = alias (+0x1c flags, +0x20 u16 fill type, +0x28.. fill data,
-//   +0x40 conditions), a4 = optional "created/forced" record (fill type 3), a5 = optional {start, budget} timer pair,
-//   a6 = out "not finished, try again" byte.
+//   a1 = TESQuest, outHandle = out handle (returned), aliasDef = alias (+0x1c flags, +0x20 u16 fill type, +0x28.. fill data,
+//   +0x40 conditions), createdRecord = optional "created/forced" record (fill type 3), timerPair = optional {start, budget} timer pair,
+//   needsRetry = out "not finished, try again" byte.
 // Fill types (switch on alias+0x20): 0 find matching ref (incremental search state in DAT_1431e07a0/DAT_1431e0850,
 //   result cache DAT_1431e0780 {data, capacity +8, size +0x10}), 1 forced ref, 2 location alias ref (create from a
 //   location ref-type list), 3 created-ref, 4 create-at (ref from quest alias map, base object), 5 external alias,
 //   6 unique actor (create when not loaded), 7 linked ref (+0x2c == 0: search the linked-ref chain, extra 0x51).
 // Temp refs are built under alloc tag 0x67: 0xa0 TESObjectREFR (sub_1402dd7d0) or 0x2b8 Character (sub_140739280).
 // Refs are BSHandleRefObject: refcount at +0x28, DeleteThis = vslot 1 of the sub-object at +0x20.
-unsigned* TESQuest::FillRefAlias(unsigned* a2, BGSRefAlias* a3, Struct_1403d7b90* a4, long long* a5, unsigned char* a6) {
+unsigned* TESQuest::FillRefAlias(unsigned* outHandle /* src: GUESS (medium) */, BGSRefAlias* aliasDef /* src: GUESS (medium) */, Struct_1403d7b90* createdRecord /* src: GUESS (medium) */, long long* timerPair /* src: GUESS (medium) */, unsigned char* needsRetry /* src: GUESS (medium) */) {
     SKD_FN(1403d5ef0);
-    *a2 = INVALID_HANDLE;
-    *a6 = 0;
-    if (!a3)
-        return a2;
-    unsigned type = a3->fillType;
+    *outHandle = INVALID_HANDLE;
+    *needsRetry = 0;
+    if (!aliasDef)
+        return outHandle;
+    unsigned type = aliasDef->fillType;
     switch (type) {
     case 1: {
-        *a2 = *(type == 1 ? (unsigned*)&a3->fillData : (unsigned*)BSUntypedPointerHandle_16_10_hNull);
-        CheckCondsRef((char*)a3, (char*)this, a2);
-        if (*a2 == INVALID_HANDLE)
-            return a2;
-        if (a3->flags & 0x200)
-            return a2;
+        *outHandle = *(type == 1 ? (unsigned*)&aliasDef->fillData : (unsigned*)BSUntypedPointerHandle_16_10_hNull);
+        CheckCondsRef((char*)aliasDef, (char*)this, outHandle);
+        if (*outHandle == INVALID_HANDLE)
+            return outHandle;
+        if (aliasDef->flags & 0x200)
+            return outHandle;
         char* ref = 0;
-        BSPointerHandleManagerInterface_GetSmartPointer(a2, &ref);
+        BSPointerHandleManagerInterface_GetSmartPointer(outHandle, &ref);
         if (ref) {
             bool bad = false;
             if (TESQuest_IsFormReserved(((TESForm*)ref)->formID)) {
@@ -1307,63 +1308,63 @@ unsigned* TESQuest::FillRefAlias(unsigned* a2, BGSRefAlias* a3, Struct_1403d7b90
                     bad = true;
             }
             if (bad)
-                *a2 = INVALID_HANDLE;
+                *outHandle = INVALID_HANDLE;
         }
         ReleaseRef(ref);
-        return a2;
+        return outHandle;
     }
     case 5: {
         if (type != 5)
-            return a2;
-        unsigned key = ((Struct_1403d5ef0_a3*)a3)->unk30;
+            return outHandle;
+        unsigned key = ((Struct_1403d5ef0_a3*)aliasDef)->unk30;
         if (key == 0xffffffff)
-            return a2;
-        TESQuest* ext = (TESQuest*)*(char**)&a3->fillData;
+            return outHandle;
+        TESQuest* ext = (TESQuest*)*(char**)&aliasDef->fillData;
         if (!ext)
-            return a2;
+            return outHandle;
         unsigned out;
-        *a2 = *ext->GetAliasedRef(&out, key);
-        CheckCondsRef((char*)a3, (char*)this, a2);
-        return a2;
+        *outHandle = *ext->GetAliasedRef(&out, key);
+        CheckCondsRef((char*)aliasDef, (char*)this, outHandle);
+        return outHandle;
     }
     case 2: {
         if (type != 2)
-            return a2;
-        if (*(unsigned*)&a3->fillData == 0xffffffff)
-            return a2;
-        if (!*(char**)&((Struct_1403d5ef0_a3*)a3)->unk30)
-            return a2;
-        char** conds = (char**)a3->conditions;
+            return outHandle;
+        if (*(unsigned*)&aliasDef->fillData == 0xffffffff)
+            return outHandle;
+        if (!*(char**)&((Struct_1403d5ef0_a3*)aliasDef)->unk30)
+            return outHandle;
+        char** conds = (char**)aliasDef->conditions;
         if (conds && *conds) {
             CondParams p;
-            if (!CheckCondsPlayer((char*)a3, (char*)this, &p))
-                return a2;
+            if (!CheckCondsPlayer((char*)aliasDef, (char*)this, &p))
+                return outHandle;
         }
-        unsigned key = a3->fillType == 2 ? *(unsigned*)&a3->fillData : 0xffffffff;
+        unsigned key = aliasDef->fillType == 2 ? *(unsigned*)&aliasDef->fillData : 0xffffffff;
         unsigned hash;
         BSCRC32_CRC_4Bytes(&hash, key);
         char* entries = (char*)this->aliasedLocMap.entries;
         if (!entries)
-            return a2;
+            return outHandle;
         Struct_1403d5ef0_e* e = (Struct_1403d5ef0_e*)&((Struct_TES_interiorCell_el_2*)entries)[(unsigned long long)(hash & (this->aliasedLocMap.capacity - 1))];
         if (!e->unk10)
-            return a2;
+            return outHandle;
         while (*(unsigned*)e != key) {
             e = (Struct_1403d5ef0_e*)e->unk10;
             if ((char*)e == (char*)this->aliasedLocMap.sentinel)
-                return a2;
+                return outHandle;
         }
         BGSLocation* loc = (BGSLocation*)e->unk08;
         if (!loc)
-            return a2;
+            return outHandle;
         HeapArray arr;
         BSTArrayHeapAllocator_ctor((char*)&arr.data);
         BSTArrayBase_ctor((char*)&arr.size);
-        char* refType = a3->fillType == 2 ? *(char**)&((Struct_1403d5ef0_a3*)a3)->unk30 : 0;
-        unsigned fl = a3->flags;
-        bool f10 = (fl >> 4) & 1;
-        bool f80 = (fl >> 7) & 1;
-        bool f200 = (fl >> 9) & 1;
+        char* refType = aliasDef->fillType == 2 ? *(char**)&((Struct_1403d5ef0_a3*)aliasDef)->unk30 : 0;
+        unsigned fl = aliasDef->flags;
+        bool allowDead = (fl >> 4) & 1;
+        bool allowDisabled = (fl >> 7) & 1;
+        bool allowReserved = (fl >> 9) & 1;
         bool f1000 = (fl >> 12) & 1;
         unsigned cnt = loc->specialRefs.size;
         if (cnt) {
@@ -1374,13 +1375,13 @@ unsigned* TESQuest::FillRefAlias(unsigned* a2, BGSRefAlias* a3, Struct_1403d7b90
                 if ((char*)src->unk00 == refType) {
                     unsigned id = src->unk08;
                     bool keep = true;
-                    if (!f200 && TESQuest_IsFormReserved(id))
+                    if (!allowReserved && TESQuest_IsFormReserved(id))
                         goto next;
-                    if (!f10) {
+                    if (!allowDead) {
                         if (BGSLocation_IsRefDead(id))
                             goto next;
                     }
-                    if (!f80)
+                    if (!allowDisabled)
                         keep = BGSLocation_IsRefDisabled(id) == 0;
                     if (!keep)
                         goto next;
@@ -1406,10 +1407,10 @@ unsigned* TESQuest::FillRefAlias(unsigned* a2, BGSRefAlias* a3, Struct_1403d7b90
         }
         unsigned n = arr.size;
         while (n) {
-            if (*a2 != INVALID_HANDLE)
+            if (*outHandle != INVALID_HANDLE)
                 break;
             unsigned idx = BSRandom_UnsignedInt(GetSharedRandomGenerator(), n);
-            if (!(a3->flags & 8) && this->HasAliasWithFormID(((Struct_1403d5ef0_data_el*)arr.data)[(unsigned long long)idx].unk08)) {
+            if (!(aliasDef->flags & 8) && this->HasAliasWithFormID(((Struct_1403d5ef0_data_el*)arr.data)[(unsigned long long)idx].unk08)) {
                 unsigned rem = arr.size - idx - 1;
                 unsigned c = rem < 1 ? rem : 1;
                 BSTArrayBase_MoveItems(&arr.size, arr.data, idx, arr.size - c, c, 0x18);
@@ -1427,11 +1428,11 @@ unsigned* TESQuest::FillRefAlias(unsigned* a2, BGSRefAlias* a3, Struct_1403d7b90
                 ((void (*)(char*, unsigned, bool))(*(const TESObjectREFR_vtbl**)r)->SetFormID)(r, *(unsigned*)&((Struct_1403d5ef0_data_el*)arr.data)[(unsigned long long)idx].unk08, true);  // class: GUESS (confidence: medium) (read, not recorded)
                 ExtraDataList_SetLocation((char*)&((TESObjectREFR*)r)->extraList, loc);
                 ((void (*)(char*, char*))(*(const TESObjectREFR_vtbl**)r)->ForceEditorLocation)(r, (char*)loc);  // class: GUESS (confidence: medium) (read, not recorded)
-                ExtraDataList_SetLocationRefType((char*)&((TESObjectREFR*)r)->extraList, sub_1403e0030(a3));
+                ExtraDataList_SetLocationRefType((char*)&((TESObjectREFR*)r)->extraList, sub_1403e0030(aliasDef));
                 unsigned h;
                 char* cell;
                 unsigned out;
-                FinishTempRef(r, (char*)loc, a2, &h, &cell, &out);
+                FinishTempRef(r, (char*)loc, outHandle, &h, &cell, &out);
                 core1_tlsAllocTag = saved;
             }
         }
@@ -1441,30 +1442,30 @@ unsigned* TESQuest::FillRefAlias(unsigned* a2, BGSRefAlias* a3, Struct_1403d7b90
         }
         BSTArrayBase_dtor_e0ca0(&arr.size);
         BSTArrayHeapAllocator_dtor(&arr.data);
-        return a2;
+        return outHandle;
     }
     case 3: {
-        if (!a4)
-            return a2;
-        unsigned k = type == 3 ? *(unsigned*)&a3->fillData : 0xffffffff;
-        if (a4->unk04 != k)
-            return a2;
-        unsigned k2 = type == 3 ? ((Struct_1403d5ef0_a3*)a3)->unk2C : 0xffffffff;
+        if (!createdRecord)
+            return outHandle;
+        unsigned k = type == 3 ? *(unsigned*)&aliasDef->fillData : 0xffffffff;
+        if (createdRecord->unk04 != k)
+            return outHandle;
+        unsigned storyKey = type == 3 ? ((Struct_1403d5ef0_a3*)aliasDef)->unk2C : 0xffffffff;
         unsigned out;
-        *a2 = *BGSStoryEvent_QRef((char*)a4, &out, k2);
-        CheckCondsRef((char*)a3, (char*)this, a2);
-        if (a3->flags & 0x200)
-            return a2;
+        *outHandle = *BGSStoryEvent_QRef((char*)createdRecord, &out, storyKey);
+        CheckCondsRef((char*)aliasDef, (char*)this, outHandle);
+        if (aliasDef->flags & 0x200)
+            return outHandle;
         char* ref = 0;
-        BSPointerHandleManagerInterface_GetSmartPointer(a2, &ref);
+        BSPointerHandleManagerInterface_GetSmartPointer(outHandle, &ref);
         if (ref && TESQuest_IsFormReserved(((Struct_1403d5ef0_ref*)ref)->unk14))
-            *a2 = INVALID_HANDLE;
+            *outHandle = INVALID_HANDLE;
         ReleaseRef(ref);
-        return a2;
+        return outHandle;
     }
     case 7: {
         unsigned handle = INVALID_HANDLE;
-        unsigned key = type == 7 ? *(unsigned*)&a3->fillData : 0xffffffff;
+        unsigned key = type == 7 ? *(unsigned*)&aliasDef->fillData : 0xffffffff;
         unsigned hash;
         BSCRC32_CRC_4Bytes(&hash, key);
         char* entries = (char*)this->refAliasMap.entries;
@@ -1486,8 +1487,8 @@ unsigned* TESQuest::FillRefAlias(unsigned* a2, BGSRefAlias* a3, Struct_1403d7b90
         BSPointerHandleManagerInterface_GetSmartPointer(&handle, &ref);
         if (ref && !(((Struct_1403d5ef0_ref*)ref)->unk10 & 0x4000)) {
             bool search = false;
-            if (a3->fillType == 7)
-                search = ((Struct_1403d5ef0_a3*)a3)->unk2C == 0;
+            if (aliasDef->fillType == 7)
+                search = ((Struct_1403d5ef0_a3*)aliasDef)->unk2C == 0;
             if (search) {
                 HeapArray arr;
                 BSTArrayHeapAllocator_ctor((char*)&arr.data);
@@ -1496,8 +1497,8 @@ unsigned* TESQuest::FillRefAlias(unsigned* a2, BGSRefAlias* a3, Struct_1403d7b90
                 ConditionCheckParams_ctor((char*)&f.p);
                 f.out = 0;
                 f.x40 = 0;
-                unsigned fl = a3->flags;
-                f.cond = (char*)a3->conditions;
+                unsigned fl = aliasDef->flags;
+                f.cond = (char*)aliasDef->conditions;
                 f.b60 = (fl >> 4) & 1;
                 f.b61 = (fl >> 7) & 1;
                 f.b62 = (fl >> 9) & 1;
@@ -1545,10 +1546,10 @@ unsigned* TESQuest::FillRefAlias(unsigned* a2, BGSRefAlias* a3, Struct_1403d7b90
                 unsigned n = arr.size;
                 while (n) {
                     unsigned idx = BSRandom_UnsignedInt(GetSharedRandomGenerator(), n);
-                    *a2 = ((unsigned*)arr.data)[(unsigned long long)idx];
+                    *outHandle = ((unsigned*)arr.data)[(unsigned long long)idx];
                     Struct_1403d5ef0_cand* cand = 0;
-                    BSPointerHandleManagerInterface_GetSmartPointer(a2, (char**)&cand);
-                    if ((a3->flags & 8) || (cand && !this->HasAliasWithFormID(cand->unk14))) {
+                    BSPointerHandleManagerInterface_GetSmartPointer(outHandle, (char**)&cand);
+                    if ((aliasDef->flags & 8) || (cand && !this->HasAliasWithFormID(cand->unk14))) {
                         n = 0;
                     } else {
                         unsigned rem = arr.size - idx - 1;
@@ -1568,19 +1569,19 @@ unsigned* TESQuest::FillRefAlias(unsigned* a2, BGSRefAlias* a3, Struct_1403d7b90
             }
         }
         ReleaseRef(ref);
-        return a2;
+        return outHandle;
     }
     case 4: {
-        if (type != 4 || !*(char**)&a3->fillData)
-            return a2;
+        if (type != 4 || !*(char**)&aliasDef->fillData)
+            return outHandle;
         bool ok = true;
-        char** conds = (char**)a3->conditions;
+        char** conds = (char**)aliasDef->conditions;
         if (conds && *conds) {
             CondParams p;
-            ok = CheckCondsPlayer((char*)a3, (char*)this, &p) != 0;
+            ok = CheckCondsPlayer((char*)aliasDef, (char*)this, &p) != 0;
         }
         unsigned handle = INVALID_HANDLE;
-        unsigned key = a3->fillType == 4 ? (((Struct_1403d5ef0_a3*)a3)->unk30 & 0x7fffffff) : 0xffffffff;
+        unsigned key = aliasDef->fillType == 4 ? (((Struct_1403d5ef0_a3*)aliasDef)->unk30 & 0x7fffffff) : 0xffffffff;
         unsigned hash;
         BSCRC32_CRC_4Bytes(&hash, key);
         char* entries = (char*)this->refAliasMap.entries;
@@ -1601,7 +1602,7 @@ unsigned* TESQuest::FillRefAlias(unsigned* a2, BGSRefAlias* a3, Struct_1403d7b90
         char* ref = 0;
         BSPointerHandleManagerInterface_GetSmartPointer(&handle, &ref);
         if (ref && ok) {
-            Struct_1403d5ef0_base* base = (Struct_1403d5ef0_base*)(a3->fillType == 4 ? *(char**)&a3->fillData : 0);
+            Struct_1403d5ef0_base* base = (Struct_1403d5ef0_base*)(aliasDef->fillType == 4 ? *(char**)&aliasDef->fillData : 0);
             unsigned char ft = base->unk1A;
             if (ft == 0x35 || ft == 0x2c) {
                 ScrapArray sa;
@@ -1635,33 +1636,33 @@ unsigned* TESQuest::FillRefAlias(unsigned* a2, BGSRefAlias* a3, Struct_1403d7b90
                 ((void (*)(char*, char*))(*(const TESObjectREFR_vtbl**)r)->SetObjectReference)(r, (char*)base);  // class: GUESS (confidence: medium) (read, not recorded)
                 ExtraDataList_SetLinkedRef(&((TESObjectREFR*)r)->extraList, (long long)ref, 0);
                 unsigned out;
-                *a2 = *TESObjectREFR_GetHandle_f60c0(r, &out);
+                *outHandle = *TESObjectREFR_GetHandle_f60c0(r, &out);
                 ReleaseRefNN(r);
                 core1_tlsAllocTag = saved;
             }
         }
         ReleaseRef(ref);
-        return a2;
+        return outHandle;
     }
     case 6: {
-        char** conds = (char**)a3->conditions;
+        char** conds = (char**)aliasDef->conditions;
         if (conds && *conds) {
             CondParams p;
-            if (!CheckCondsPlayer((char*)a3, (char*)this, &p))
-                return a2;
+            if (!CheckCondsPlayer((char*)aliasDef, (char*)this, &p))
+                return outHandle;
         }
-        TESNPC* npc = (TESNPC*)(a3->fillType == 6 ? *(char**)&a3->fillData : 0);
+        TESNPC* npc = (TESNPC*)(aliasDef->fillType == 6 ? *(char**)&aliasDef->fillData : 0);
         char* actor = (char*)npc->GetUniqueActor();
         if (actor)
             _InterlockedIncrement((volatile long*)&((Actor*)actor)->_refCount);
         if (actor) {
             if (!(((TESForm*)actor)->formFlags & 0x20)) {
-                if ((a3->flags & 0x10) || !((bool (*)(char*, bool))VFn(actor, SlotOf(Actor, IsDead)))(actor, true)) {  // class: GUESS (confidence: medium) (read, not recorded)
-                    unsigned fl = a3->flags;
+                if ((aliasDef->flags & 0x10) || !((bool (*)(char*, bool))VFn(actor, SlotOf(Actor, IsDead)))(actor, true)) {  // class: GUESS (confidence: medium) (read, not recorded)
+                    unsigned fl = aliasDef->flags;
                     if (((fl & 0x80) || !(((TESForm*)actor)->formFlags & 0x800)) &&
                         ((fl & 0x200) || !TESQuest_IsFormReserved(((TESForm*)actor)->formID))) {
                         unsigned out;
-                        *a2 = *TESObjectREFR_GetHandle_f60c0(actor, &out);
+                        *outHandle = *TESObjectREFR_GetHandle_f60c0(actor, &out);
                     }
                 }
             }
@@ -1670,10 +1671,10 @@ unsigned* TESQuest::FillRefAlias(unsigned* a2, BGSRefAlias* a3, Struct_1403d7b90
             uf.id = 0;
             uf.loc = 0;
             uf.extra = 0;
-            uf.form = a3->fillType == 6 ? *(char**)&a3->fillData : 0;
+            uf.form = aliasDef->fillType == 6 ? *(char**)&aliasDef->fillData : 0;
             UniqueCtx ctx;
             ctx.find = &uf;
-            ctx.alias = (char*)a3;
+            ctx.alias = (char*)aliasDef;
             ctx.found = 0;
             UniqueOuter outer;
             outer.ctx = &ctx;
@@ -1695,23 +1696,23 @@ unsigned* TESQuest::FillRefAlias(unsigned* a2, BGSRefAlias* a3, Struct_1403d7b90
                 unsigned h;
                 char* cell;
                 unsigned out;
-                FinishTempRef(r, uf.loc, a2, &h, &cell, &out);
+                FinishTempRef(r, uf.loc, outHandle, &h, &cell, &out);
                 core1_tlsAllocTag = saved;
             }
         }
         ReleaseRef(actor);
-        return a2;
+        return outHandle;
     }
     case 0:
         break;
     default:
-        return a2;
+        return outHandle;
     }
 
     // ---- fill type 0: find matching reference (incremental, possibly time-sliced) ----
-    char* f = a5 ? g_ConditionCheckParams : g_ConditionCheckParams_2;
-    if ((this->data.flags & 0x1000) && a3->conditions && a5 && !((Struct_1403d5ef0_f_b*)f)->unkA3) {
-        TESCondition* cond = (TESCondition*)(*(char**)&a3->conditions);
+    char* f = timerPair ? g_ConditionCheckParams : g_ConditionCheckParams_2;
+    if ((this->data.flags & 0x1000) && aliasDef->conditions && timerPair && !((Struct_1403d5ef0_f_b*)f)->unkA3) {
+        TESCondition* cond = (TESCondition*)(*(char**)&aliasDef->conditions);
         Struct_1403d5ef0_hit* hit = 0;
         unsigned cnt = *(unsigned*)g_ShutdownStaticEntryTable_BSTArrayBase;
         unsigned i = 0;
@@ -1765,8 +1766,8 @@ unsigned* TESQuest::FillRefAlias(unsigned* a2, BGSRefAlias* a3, Struct_1403d7b90
             ReleaseRef(ref);
         }
         if (!got)
-            ResetState((TESTopic*)f, (char*)a3, (char*)this);
-        ((ConditionCheckParams*)f)->unk40 = a5;
+            ResetState((TESTopic*)f, (char*)aliasDef, (char*)this);
+        ((ConditionCheckParams*)f)->unk40 = timerPair;
         if (!((Struct_1403d5ef0_f_v*)f)->unkA2) {
             TES* tes = g_tes;
             char* ctx = f;
@@ -1781,7 +1782,7 @@ unsigned* TESQuest::FillRefAlias(unsigned* a2, BGSRefAlias* a3, Struct_1403d7b90
                         TESObjectCELL_VisitReferences_db3d0(&ctx, p);
                 }
             }
-        } else if (a3->flags & 0x20) {
+        } else if (aliasDef->flags & 0x20) {
             ((Struct_1403d5ef0_f_v*)f)->unkA0 = 1;
         } else {
             unsigned rc = 1;
@@ -1817,38 +1818,38 @@ unsigned* TESQuest::FillRefAlias(unsigned* a2, BGSRefAlias* a3, Struct_1403d7b90
             }
         }
         if (got && !((Struct_1403d5ef0_f_v*)f)->unk64) {
-            ResetState((TESTopic*)f, (char*)a3, (char*)this);
+            ResetState((TESTopic*)f, (char*)aliasDef, (char*)this);
             continue;
         }
         if (((ConditionCheckParams*)f)->unk50)
             break;
         if (!((Struct_1403d5ef0_f_v*)f)->unkA2) {
             ((Struct_1403d5ef0_f_v*)f)->unkA2 = 1;
-            if (!(a3->flags & 0x20)) {
-                ResetState((TESTopic*)f, (char*)a3, (char*)this);
+            if (!(aliasDef->flags & 0x20)) {
+                ResetState((TESTopic*)f, (char*)aliasDef, (char*)this);
                 continue;
             }
         }
         ((Struct_1403d5ef0_f_v*)f)->unkA0 = 1;
     }
 
-    if (!((Struct_1403d5ef0_f_v*)f)->unkA1 && (!a5 || !(BSPrecisionTimer_GetTimer() - a5[0] > ((Struct_1403d5ef0_a4*)a5)->unk08))) {
-        if (a3->flags & 0x20) {
+    if (!((Struct_1403d5ef0_f_v*)f)->unkA1 && (!timerPair || !(BSPrecisionTimer_GetTimer() - timerPair[0] > ((Struct_1403d5ef0_a4*)timerPair)->unk08))) {
+        if (aliasDef->flags & 0x20) {
             ((Struct_1403d5ef0_f_v*)f)->unkA1 = 1;
         } else {
-            Dc300Args s = {f, (char*)a3, (char*)this, a5};
+            Dc300Args s = {f, (char*)aliasDef, (char*)this, timerPair};
             TESDataHandler_ProcessFormBucketWithTimeBudget((char*)g_pTESDataHandler, 0x68, (char**)&s);
             if (!((ConditionCheckParams*)f)->unk98)
                 ((Struct_1403d5ef0_f_v*)f)->unkA1 = 1;
         }
     }
     if (!((Struct_1403d5ef0_f_v*)f)->unkA0 || !((Struct_1403d5ef0_f_v*)f)->unkA1 || !((Struct_1403d5ef0_f_v*)f)->unkA2) {
-        *a6 = 1;
-        return a2;
+        *needsRetry = 1;
+        return outHandle;
     }
 
     if (((Struct_1403d5ef0_f_v*)f)->unkA3) {
-        char* cond = (char*)a3->conditions;
+        char* cond = (char*)aliasDef->conditions;
         if (*(volatile int*)MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)MemoryManager_Instance_uiinitFence);
         char* c = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, false);
@@ -1869,13 +1870,13 @@ unsigned* TESQuest::FillRefAlias(unsigned* a2, BGSRefAlias* a3, Struct_1403d7b90
             (*(char***)g_TESQuest_FillRefAlias_BSTArrayHeapAllocator)[idx] = c;
     }
 
-    if (a3->flags & 0x2000) {
+    if (aliasDef->flags & 0x2000) {
         float best = *(float*)kFloat_Max;
         unsigned pick = INVALID_HANDLE;
         for (unsigned i = 0; i < ((ConditionCheckParams*)f)->unk78; ++i) {
             char* ref = 0;
             BSPointerHandleManagerInterface_GetSmartPointer((unsigned int*)((ConditionCheckParams*)f)->unk68 + i, &ref);
-            if (ref && ((a3->flags & 8) || !this->HasAliasWithFormID(((Struct_1403d5ef0_ref*)ref)->unk14))) {
+            if (ref && ((aliasDef->flags & 8) || !this->HasAliasWithFormID(((Struct_1403d5ef0_ref*)ref)->unk14))) {
                 float d = TESObjectREFR_GetDistanceSqFromReference(ref, (char*)g_pPlayer, false, false);
                 if (!(d >= best)) {
                     pick = ((unsigned int*)((ConditionCheckParams*)f)->unk68)[i];
@@ -1884,31 +1885,31 @@ unsigned* TESQuest::FillRefAlias(unsigned* a2, BGSRefAlias* a3, Struct_1403d7b90
             }
             ReleaseRef(ref);
         }
-        *a2 = pick;
+        *outHandle = pick;
         sub_1403e09e0(f);
-        return a2;
+        return outHandle;
     }
 
     unsigned n = ((ConditionCheckParams*)f)->unk90 + ((ConditionCheckParams*)f)->unk78;
     while (n) {
-        if (*a2 != INVALID_HANDLE)
+        if (*outHandle != INVALID_HANDLE)
             break;
         unsigned idx = BSRandom_UnsignedInt(GetSharedRandomGenerator(), n);
         unsigned hc = ((ConditionCheckParams*)f)->unk78;
         if (idx < hc) {
-            *a2 = ((unsigned int*)((ConditionCheckParams*)f)->unk68)[idx];
+            *outHandle = ((unsigned int*)((ConditionCheckParams*)f)->unk68)[idx];
             char* ref = 0;
-            BSPointerHandleManagerInterface_GetSmartPointer(a2, &ref);
-            if (!(ref && ((a3->flags & 8) || !this->HasAliasWithFormID(((Struct_1403d5ef0_ref*)ref)->unk14)))) {
+            BSPointerHandleManagerInterface_GetSmartPointer(outHandle, &ref);
+            if (!(ref && ((aliasDef->flags & 8) || !this->HasAliasWithFormID(((Struct_1403d5ef0_ref*)ref)->unk14)))) {
                 sub_1403e0980((char*)&((Struct_1403d5ef0_f_v*)f)->unk68[0], idx, 1);
                 --n;
-                *a2 = INVALID_HANDLE;
+                *outHandle = INVALID_HANDLE;
             }
             ReleaseRef(ref);
         } else {
             unsigned j = idx - hc;
             Struct_1403d5ef0_e* e = (Struct_1403d5ef0_e*)&((TESForm*)(((ConditionCheckParams*)f)->unk80))[(unsigned long long)j];
-            if ((a3->flags & 8) || !this->HasAliasWithFormID(*(int*)e)) {
+            if ((aliasDef->flags & 8) || !this->HasAliasWithFormID(*(int*)e)) {
                 unsigned saved = core1_tlsAllocTag;
                 core1_tlsAllocTag = 0x67;
                 void* mem = MemoryManager_Allocate_0b9f0(0x2b8);
@@ -1923,7 +1924,7 @@ unsigned* TESQuest::FillRefAlias(unsigned* a2, BGSRefAlias* a3, Struct_1403d7b90
                 unsigned h;
                 char* cell;
                 unsigned out;
-                FinishTempRef(r, e->unk10, a2, &h, &cell, &out);
+                FinishTempRef(r, e->unk10, outHandle, &h, &cell, &out);
                 core1_tlsAllocTag = saved;
             } else {
                 unsigned size = ((ConditionCheckParams*)f)->unk90;
@@ -1936,7 +1937,7 @@ unsigned* TESQuest::FillRefAlias(unsigned* a2, BGSRefAlias* a3, Struct_1403d7b90
         }
     }
     sub_1403e09e0(f);
-    return a2;
+    return outHandle;
 }
 
 // sub_1403cf890  name: TESQuest::RemoveListEntry  // src: GUESS (confidence: low) (unlinks matching node from list at +0xE8, then frees the target string)

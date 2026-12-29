@@ -14,9 +14,9 @@ struct Struct_140ab18f0_cur {
 static_assert(sizeof(Struct_140ab18f0_cur) == 0x28, "Struct_140ab18f0_cur layout");
 }
 
-extern "C" uint32_t sub_140ab18f0(const Struct_140ab18f0_cur* a1) {
-    const Struct_140ab18f0_cur* cur = (Struct_140ab18f0_cur*)a1->unk08;
-    uint32_t sum = a1->unk20;
+extern "C" uint32_t sub_140ab18f0(const Struct_140ab18f0_cur* firstNode /* src: GUESS (medium) */) {
+    const Struct_140ab18f0_cur* cur = (Struct_140ab18f0_cur*)firstNode->unk08;
+    uint32_t sum = firstNode->unk20;
     for (; cur; cur = (Struct_140ab18f0_cur*)cur->unk08) {
         sum += (const uint32_t)cur->unk20;
     }

@@ -3,6 +3,6 @@
 #include "types/TESTopic.h"
 #include "skd_derived.h"
 
-extern "C" TESTopic* sub_1403f0874(TESFullName* a1, char a2) {
-    return (TESTopic*)SKD_DERIVED(TESTopic, a1)->DeletingDtor(a2);
+extern "C" TESTopic* sub_1403f0874(TESFullName* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (TESTopic*)SKD_DERIVED(TESTopic, subobject)->DeletingDtor(deleteFlags);
 }

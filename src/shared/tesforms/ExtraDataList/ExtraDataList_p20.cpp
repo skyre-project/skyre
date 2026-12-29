@@ -612,6 +612,7 @@ bool ExtraDataList::CompareListForContainer(void* b__p, char ignore21) {
 }
 
 // sub_14015b040  name: ExtraDataList::Load  // src: FO4_PDB (ExtraDataList::Load, Diaphora partial match (Same rare constant, ratio 0.905), agrees with candidate rank 1)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14015b040 -- ExtraDataList::Load sub-record parser: given the extra-data list and the file/record stream,
 // handle the CURRENT sub-record (4CC from sub_1401cdc10): each 'X???' tag is read from the stream (big-endian
 // swapped when the file's swap flag is set), decoded and applied to `list` through the type-specific setter
@@ -671,9 +672,9 @@ void ExtraDataList::Load(TESFile* file, TESForm* ctx) {
                 m[6] = 0;
                 e = (char*)m;
             }
-            void* m2 = MemoryManager_Allocate_0b9f0(0x18);
+            void* storage = MemoryManager_Allocate_0b9f0(0x18);
             void* obj = 0;
-            if (m2 != 0) obj = ExtraLock_ctor(m2, e);
+            if (storage != 0) obj = ExtraLock_ctor(storage, e);
             ExtraDataList_Add(((char*)this), obj);
         } else {
             e = ((Struct_14015b040_x*)x)->unk10;
@@ -758,10 +759,10 @@ void ExtraDataList::Load(TESFile* file, TESForm* ctx) {
                 ((Struct_14015b040_14015b040*)m)->unk14 = 0;
                 e = m;
             }
-            char* m2 = (char*)MemoryManager_Allocate_0b9f0(0x20);
-            char* o2 = 0;
-            if (m2 != 0) o2 = (char*)RagDollData_ctor(m2);
-            *(char**)&((Struct_14015b040_e*)e)->unk10 = o2;
+            char* storage = (char*)MemoryManager_Allocate_0b9f0(0x20);
+            char* ragDoll = 0;
+            if (storage != 0) ragDoll = (char*)RagDollData_ctor(storage);
+            *(char**)&((Struct_14015b040_e*)e)->unk10 = ragDoll;
             ExtraDataList_Add(((char*)this), e);
             x = e;
             obj = *(char**)&((Struct_14015b040_e*)e)->unk10;
@@ -1398,7 +1399,7 @@ void ExtraDataList::Load(TESFile* file, TESForm* ctx) {
             e = m;
         }
         unsigned flagsWord = 0;
-        unsigned v318 = 0;
+        unsigned payloadWord = 0;
         file->ReadData(&flagsWord, 4);
         if (SW((char*)file)) flagsWord = flagsWord >> 0x18 | (flagsWord & 0xff0000) >> 8 | (flagsWord & 0xff00) << 8;
         ((Struct_14015b040_e*)e)->unk20 = flagsWord >> 0x10;
@@ -1407,15 +1408,15 @@ void ExtraDataList::Load(TESFile* file, TESForm* ctx) {
         bool neg = (short)flagsWord < 0;
         if (neg) {
             file->NextChunk();
-            file->ReadData(&v318, 4);
-            if (SW((char*)file)) v318 = BSWAP(v318);
-            ((Struct_14015b040_e*)e)->unk28 = v318;
+            file->ReadData(&payloadWord, 4);
+            if (SW((char*)file)) payloadWord = BSWAP(payloadWord);
+            ((Struct_14015b040_e*)e)->unk28 = payloadWord;
         }
         if (((unsigned char)hiBits >> 6 & 1) != 0) {
             file->NextChunk();
-            file->ReadData(&v318, 4);
-            if (SW((char*)file)) v318 = BSWAP(v318);
-            ((Struct_14015b040_e*)e)->unk30 = v318;
+            file->ReadData(&payloadWord, 4);
+            if (SW((char*)file)) payloadWord = BSWAP(payloadWord);
+            ((Struct_14015b040_e*)e)->unk30 = payloadWord;
         }
         unsigned i = 0;
         if (count != 0) {
@@ -1425,9 +1426,9 @@ void ExtraDataList::Load(TESFile* file, TESForm* ctx) {
                 if (file->GetCurrentSubRecordType() == 0x524d5258) {
                     idx--;
                 } else {
-                    file->ReadData(&v318, 4);
-                    if (SW((char*)file)) v318 = BSWAP(v318);
-                    unsigned vv = v318;
+                    file->ReadData(&payloadWord, 4);
+                    if (SW((char*)file)) payloadWord = BSWAP(payloadWord);
+                    unsigned vv = payloadWord;
                     if (vv != 0) {
                         if (e[4] != 0) {
                             unsigned* n = (unsigned*)MMAlloc(0x10);

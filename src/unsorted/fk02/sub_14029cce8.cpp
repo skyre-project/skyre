@@ -3,6 +3,6 @@
 #include "types/BGSLocation.h"
 #include "skd_derived.h"
 
-extern "C" BGSLocation* sub_14029cce8(TESFullName* a1, char a2) {
-    return (BGSLocation*)SKD_DERIVED(BGSLocation, a1)->DeletingDtor(a2);
+extern "C" BGSLocation* sub_14029cce8(TESFullName* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (BGSLocation*)SKD_DERIVED(BGSLocation, subobject)->DeletingDtor(deleteFlags);
 }

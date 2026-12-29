@@ -15,16 +15,16 @@ static_assert(sizeof(Struct_14112df50_a3) == 0x48, "Struct_14112df50_a3 layout")
 
 extern "C" long long sub_14112e540(void* a1, int a2, int a3);
 
-extern "C" void sub_14112df50(Struct_14112c2d0* a1, u64* a2, Struct_14112df50_a3* a3, uint32_t* a4) {  // src: GUESS (confidence: low) (read off the code: a4 -> uint32_t*)
-    if (*a2) {
-        if (a4[17] == 0 && a3->unk44 != 0) {
-            sub_14112e540(a1, 0, a4[16]);
+extern "C" void sub_14112df50(Struct_14112c2d0* ctx /* src: GUESS (low) */, u64* dataPtr /* src: GUESS (low) */, Struct_14112df50_a3* entryInfo /* src: GUESS (low) */, uint32_t* stateWords /* src: GUESS (low) */) {  // src: GUESS (confidence: low) (read off the code: stateWords -> uint32_t*)
+    if (*dataPtr) {
+        if (stateWords[17] == 0 && entryInfo->unk44 != 0) {
+            sub_14112e540(ctx, 0, stateWords[16]);
         }
     } else {
-        if (a4[17] == 0) {
-            uint32_t v = a4[16];
+        if (stateWords[17] == 0) {
+            uint32_t v = stateWords[16];
             if (v != 0) {
-                sub_14112e540(a1, 0, v);
+                sub_14112e540(ctx, 0, v);
             }
         }
     }

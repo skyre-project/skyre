@@ -41,44 +41,45 @@ extern "C" float* NiQuaternion_Exp(void* a1, const void* a2);  // 140f0a820
 extern "C" void NiRotKey_FillDerivedVals(char* a1, unsigned a2, unsigned char a3);  // 140f6f670
 extern "C" void NiTCBRotKey_CalculateDVals(void* a1, const void* a2, const void* a3);  // 140f96930
 
-extern "C" void sub_140f964c0(Struct_140f964c0_a1* a1, unsigned int a2, unsigned char a3) {
-    if (a2 >= 2) {
-        NiRotKey_FillDerivedVals((char*)a1, a2, a3);
-        NiTCBRotKey_CalculateDVals(a1, a1, &a1->unk40);
-        unsigned int lastIdx = a2 - 1;
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void sub_140f964c0(Struct_140f964c0_a1* rotKey /* src: GUESS (low) */, unsigned int keyCount /* src: GUESS (low) */, unsigned char isLooping /* src: GUESS (low) */) {
+    if (keyCount >= 2) {
+        NiRotKey_FillDerivedVals((char*)rotKey, keyCount, isLooping);
+        NiTCBRotKey_CalculateDVals(rotKey, rotKey, &rotKey->unk40);
+        unsigned int lastIdx = keyCount - 1;
         if (lastIdx > 1) {
             size_t count = lastIdx - 1;
-            float* nextTime = &a1->unk80;
-            Struct_140f964c0_curQuat* curQuat = (Struct_140f964c0_curQuat*)&a1->unk44;
+            float* nextTime = &rotKey->unk80;
+            Struct_140f964c0_curQuat* curQuat = (Struct_140f964c0_curQuat*)&rotKey->unk44;
             do {
-                __m128 v32;
-                __m128 v33;
-                __m128 v34;
-                __m128 v35;
-                __m128 v36;
-                __m128 v37;
-                __m128 v38;
-                __m128 v39;
-                __m128 v40;
-                __m128 v41;
-                __m128 v42;
-                __m128 v43;
-                __m128 v44;
-                __m128 v45;
-                __m128 v46;
-                __m128 v47;
-                __m128 v48;
-                __m128 v49;
-                __m128 v50;
-                __m128 v51;
+                __m128 logNext;
+                __m128 logPrev;
+                __m128 weightedPrev;
+                __m128 weightedNext;
+                __m128 blendSum;
+                __m128 halfPrevBlend;
+                __m128 nextWeightedPrev;
+                __m128 nextWeightedNext;
+                __m128 nextBlendSum;
+                __m128 halfNextBlend;
+                __m128 invPrevQuat;
+                __m128 prevDiff;
+                __m128 invCurQuat;
+                __m128 nextDiff;
+                __m128 prevBlendDiff;
+                __m128 expFirst;
+                __m128 outFirst;
+                __m128 nextBlendDiff;
+                __m128 expSecond;
+                __m128 outSecond;
 
-                __m128* invPrev = NiQuaternion_UnitInverse(&v42, nextTime - 31);
-                __m128* diffPrev = NiQuaternion_multiply_f96e0(invPrev, &v43, (float*)curQuat);
-                NiQuaternion_Log(&v33, diffPrev->m128_f32);
+                __m128* invPrev = NiQuaternion_UnitInverse(&invPrevQuat, nextTime - 31);
+                __m128* diffPrev = NiQuaternion_multiply_f96e0(invPrev, &prevDiff, (float*)curQuat);
+                NiQuaternion_Log(&logPrev, diffPrev->m128_f32);
 
-                __m128* invCur = NiQuaternion_UnitInverse(&v44, curQuat);
-                __m128* diffNext = NiQuaternion_multiply_f96e0(invCur, &v45, nextTime + 1);
-                NiQuaternion_Log(&v32, diffNext->m128_f32);
+                __m128* invCur = NiQuaternion_UnitInverse(&invCurQuat, curQuat);
+                __m128* diffNext = NiQuaternion_multiply_f96e0(invCur, &nextDiff, nextTime + 1);
+                NiQuaternion_Log(&logNext, diffNext->m128_f32);
 
                 float invDt = 1.0f / (*nextTime - nextTime[-32]);
                 float dtPrev = *(float*)((char*)curQuat - 4) - nextTime[-32];
@@ -91,73 +92,73 @@ extern "C" void sub_140f964c0(Struct_140f964c0_a1* a1, unsigned int a2, unsigned
                 float opB = b + 1.0f;
 
                 float base0 = (dtPrev * invDt) * omT;
-                float s0 = (base0 * opC) * opB;
-                float s1 = (base0 * omC) * omB;
+                float prevScale = (base0 * opC) * opB;
+                float nextScale = (base0 * omC) * omB;
 
                 NiQuaternion_ctor_f8a30(
-                    (char*)&v34,
-                    v33.m128_f32[0] * s0,
-                    v33.m128_f32[1] * s0,
-                    v33.m128_f32[2] * s0,
-                    v33.m128_f32[3] * s0);
+                    (char*)&weightedPrev,
+                    logPrev.m128_f32[0] * prevScale,
+                    logPrev.m128_f32[1] * prevScale,
+                    logPrev.m128_f32[2] * prevScale,
+                    logPrev.m128_f32[3] * prevScale);
                 NiQuaternion_ctor_f8a30(
-                    (char*)&v35,
-                    v32.m128_f32[0] * s1,
-                    v32.m128_f32[1] * s1,
-                    v32.m128_f32[2] * s1,
-                    v32.m128_f32[3] * s1);
-                sub_140ef8ad0(&v35, &v36, &v34);
-                __m128* r0 = NiQuaternion_minus(&v36, &v46, &v32);
+                    (char*)&weightedNext,
+                    logNext.m128_f32[0] * nextScale,
+                    logNext.m128_f32[1] * nextScale,
+                    logNext.m128_f32[2] * nextScale,
+                    logNext.m128_f32[3] * nextScale);
+                sub_140ef8ad0(&weightedNext, &blendSum, &weightedPrev);
+                __m128* prevDelta = NiQuaternion_minus(&blendSum, &prevBlendDiff, &logNext);
                 NiQuaternion_ctor_f8a30(
-                    (char*)&v37,
-                    r0->m128_f32[0] * 0.5f,
-                    r0->m128_f32[1] * 0.5f,
-                    r0->m128_f32[2] * 0.5f,
-                    r0->m128_f32[3] * 0.5f);
-                float* exp0 = NiQuaternion_Exp(&v47, &v37);
-                __m128* out0 = NiQuaternion_multiply_f96e0((__m128*)curQuat, &v48, exp0);
+                    (char*)&halfPrevBlend,
+                    prevDelta->m128_f32[0] * 0.5f,
+                    prevDelta->m128_f32[1] * 0.5f,
+                    prevDelta->m128_f32[2] * 0.5f,
+                    prevDelta->m128_f32[3] * 0.5f);
+                float* exp0 = NiQuaternion_Exp(&expFirst, &halfPrevBlend);
+                __m128* out0 = NiQuaternion_multiply_f96e0((__m128*)curQuat, &outFirst, exp0);
 
-                float v33_2 = v33.m128_f32[2];
-                float v33_1 = v33.m128_f32[1];
-                float v33_0 = v33.m128_f32[0];
+                float v33_2 = logPrev.m128_f32[2];
+                float v33_1 = logPrev.m128_f32[1];
+                float v33_0 = logPrev.m128_f32[0];
                 *(__m128*)curQuat->unk1C = *out0;
 
                 float dtNext = *nextTime - *(float*)((char*)curQuat - 4);
-                float v33_3 = v33.m128_f32[3];
+                float v33_3 = logPrev.m128_f32[3];
                 float base1 = (dtNext * invDt) * omT;
-                float s2 = (base1 * omC) * opB;
-                float s3 = (base1 * opC) * omB;
+                float tailPrevScale = (base1 * omC) * opB;
+                float tailNextScale = (base1 * opC) * omB;
 
                 NiQuaternion_ctor_f8a30(
-                    (char*)&v38,
-                    v33_0 * s2,
-                    v33_1 * s2,
-                    v33_2 * s2,
-                    v33_3 * s2);
+                    (char*)&nextWeightedPrev,
+                    v33_0 * tailPrevScale,
+                    v33_1 * tailPrevScale,
+                    v33_2 * tailPrevScale,
+                    v33_3 * tailPrevScale);
                 NiQuaternion_ctor_f8a30(
-                    (char*)&v39,
-                    v32.m128_f32[0] * s3,
-                    v32.m128_f32[1] * s3,
-                    v32.m128_f32[2] * s3,
-                    v32.m128_f32[3] * s3);
-                sub_140ef8ad0(&v39, &v40, &v38);
-                __m128* r1 = NiQuaternion_minus(&v33, &v49, &v40);
+                    (char*)&nextWeightedNext,
+                    logNext.m128_f32[0] * tailNextScale,
+                    logNext.m128_f32[1] * tailNextScale,
+                    logNext.m128_f32[2] * tailNextScale,
+                    logNext.m128_f32[3] * tailNextScale);
+                sub_140ef8ad0(&nextWeightedNext, &nextBlendSum, &nextWeightedPrev);
+                __m128* nextDelta = NiQuaternion_minus(&logPrev, &nextBlendDiff, &nextBlendSum);
                 NiQuaternion_ctor_f8a30(
-                    (char*)&v41,
-                    r1->m128_f32[0] * 0.5f,
-                    r1->m128_f32[1] * 0.5f,
-                    r1->m128_f32[2] * 0.5f,
-                    r1->m128_f32[3] * 0.5f);
-                float* exp1 = NiQuaternion_Exp(&v50, &v41);
-                __m128* out1 = NiQuaternion_multiply_f96e0((__m128*)curQuat, &v51, exp1);
+                    (char*)&halfNextBlend,
+                    nextDelta->m128_f32[0] * 0.5f,
+                    nextDelta->m128_f32[1] * 0.5f,
+                    nextDelta->m128_f32[2] * 0.5f,
+                    nextDelta->m128_f32[3] * 0.5f);
+                float* exp1 = NiQuaternion_Exp(&expSecond, &halfNextBlend);
+                __m128* out1 = NiQuaternion_multiply_f96e0((__m128*)curQuat, &outSecond, exp1);
                 nextTime += 0x10;
                 *(__m128*)curQuat->unk2C = *out1;
                 ++curQuat;
                 --count;
             } while (count);
         }
-        Opaque_140f964c0_endPtr* endPtr = (Opaque_140f964c0_endPtr*)((char*)a1 + ((uint64_t)lastIdx << 6));
-        char* prevPtr = (char*)a1 + ((uint64_t)(a2 - 2) << 6);
+        Opaque_140f964c0_endPtr* endPtr = (Opaque_140f964c0_endPtr*)((char*)rotKey + ((uint64_t)lastIdx << 6));
+        char* prevPtr = (char*)rotKey + ((uint64_t)(keyCount - 2) << 6);
         NiTCBRotKey_CalculateDVals(endPtr, prevPtr, endPtr);
     }
 }

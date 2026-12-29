@@ -3,6 +3,6 @@
 #include "types/MapMenu.h"
 #include "skd_derived.h"
 
-extern "C" MapMenu* sub_14099f87c(IMapCameraCallbacks* a1, char a2) {
-    return (MapMenu*)SKD_DERIVED(MapMenu, a1)->DeletingDtor(a2);
+extern "C" MapMenu* sub_14099f87c(IMapCameraCallbacks* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (MapMenu*)SKD_DERIVED(MapMenu, subobject)->DeletingDtor(deleteFlags);
 }

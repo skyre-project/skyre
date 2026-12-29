@@ -3,6 +3,6 @@
 #include "types/BSImagespaceShaderRadialBlurHigh.h"
 #include "skd_derived.h"
 
-extern "C" BSImagespaceShaderRadialBlurHigh* sub_141507a20(NiBoneMatrixSetterI* a1, char a2) {
-    return (BSImagespaceShaderRadialBlurHigh*)SKD_DERIVED(BSImagespaceShaderRadialBlurHigh, a1)->DeletingDtor(a2);
+extern "C" BSImagespaceShaderRadialBlurHigh* sub_141507a20(NiBoneMatrixSetterI* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (BSImagespaceShaderRadialBlurHigh*)SKD_DERIVED(BSImagespaceShaderRadialBlurHigh, subobject)->DeletingDtor(deleteFlags);
 }

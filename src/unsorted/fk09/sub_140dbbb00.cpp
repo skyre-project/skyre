@@ -41,18 +41,18 @@ __forceinline const int* GetMonthTable(int year) {
 }
 }
 
-extern "C" void sub_140dbbb00(Struct_140d0c7f0* a1) {
-    if (!GASFnCall_CheckThisPtr((GASFnCall*)a1, 0x23)) {
-        GASFnCall_ThisPtrError(a1, "Date", 0, 0);
+extern "C" void sub_140dbbb00(Struct_140d0c7f0* call /* src: GUESS (medium) */) {
+    if (!GASFnCall_CheckThisPtr((GASFnCall*)call, 0x23)) {
+        GASFnCall_ThisPtrError(call, "Date", 0, 0);
         return;
     }
 
-    char* obj = (char*)a1->unk10;
+    char* obj = (char*)call->unk10;
     Struct_140dbb650* date = (Struct_140dbb650*)(obj ? (obj - 0x20) : nullptr);
 
-    if (((*(int*)&a1->unk38)) >= 1) {
-        Val* arg = (Val*)GASFnCall_Arg(a1, 0);
-        int newMonth = GASValue_ToNumber(arg, (GASEnvironment*)a1->unk30);
+    if (((*(int*)&call->unk38)) >= 1) {
+        Val* arg = (Val*)GASFnCall_Arg(call, 0);
+        int newMonth = GASValue_ToNumber(arg, (GASEnvironment*)call->unk30);
         int year = date->unk74;
         int curMonth = 0;
         int dayOfYear = date->unk78;

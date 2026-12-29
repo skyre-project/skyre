@@ -62,16 +62,16 @@ struct ArrayHeader {
 
 }  // namespace
 
-extern "C" unsigned sub_14127a730(ArrayHeader* a1, const Entry* a2) {
+extern "C" unsigned sub_14127a730(ArrayHeader* array /* src: GUESS (medium) */, const Entry* item /* src: GUESS (medium) */) {
     unsigned idx;
     {
         IAllocatorFunctor fn;
         fn.vtbl = vtbl_1417e16e8;
-        fn.alloc = a1;
-        idx = BSTArrayBase_AddUninitialized(&a1->size, &fn, a1->cap, 0x40u);
+        fn.alloc = array;
+        idx = BSTArrayBase_AddUninitialized(&array->size, &fn, array->cap, 0x40u);
     }
-    Entry* slot = &a1->data[idx];
+    Entry* slot = &array->data[idx];
     __assume(slot != 0);
-    new (slot) Entry(*a2);
+    new (slot) Entry(*item);
     return idx;
 }

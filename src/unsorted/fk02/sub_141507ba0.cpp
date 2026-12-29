@@ -3,6 +3,6 @@
 #include "types/BSImagespaceShaderWaterRainHeightmap.h"
 #include "skd_derived.h"
 
-extern "C" BSImagespaceShaderWaterRainHeightmap* sub_141507ba0(NiBoneMatrixSetterI* a1, char a2) {
-    return (BSImagespaceShaderWaterRainHeightmap*)SKD_DERIVED(BSImagespaceShaderWaterRainHeightmap, a1)->DeletingDtor(a2);
+extern "C" BSImagespaceShaderWaterRainHeightmap* sub_141507ba0(NiBoneMatrixSetterI* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (BSImagespaceShaderWaterRainHeightmap*)SKD_DERIVED(BSImagespaceShaderWaterRainHeightmap, subobject)->DeletingDtor(deleteFlags);
 }

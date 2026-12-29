@@ -29,24 +29,24 @@ extern "C" char* hkpCollectionCollectionAgent3_process(void* a1, void* a2, void*
 extern "C" void* hkpCollectionAgent3_process(void* a1, Opaque_140c345b0_a2* a2, Opaque_140c345b0_a3* a3, Opaque_140c345b0_a4* a4, Opaque_140c345b0_a5* a5);
 extern "C" __int64 hkBvTreeAgent3_process(char* a1, __int64 a2, char* a3, __int64 a4, __int64 a5);  // 140c34cc0
 
-extern "C" unsigned int sub_140baadb0(Opaque_140baadb0_a1* a1) {
-    if (a1 == (void*)&hkBoxBoxAgent3_process)
+extern "C" unsigned int sub_140baadb0(Opaque_140baadb0_a1* agentProc /* src: GUESS (low) */) {
+    if (agentProc == (void*)&hkBoxBoxAgent3_process)
         return 1;
-    if (a1 == (void*)&hkCapsuleTriangleAgent3_process)
+    if (agentProc == (void*)&hkCapsuleTriangleAgent3_process)
         return 2;
-    if (a1 == (void*)&hkPredGskAgent3_process)
+    if (agentProc == (void*)&hkPredGskAgent3_process)
         return 3;
-    if (a1 == (void*)&hkPredGskfAgent3_process)
+    if (agentProc == (void*)&hkPredGskfAgent3_process)
         return 4;
-    if (a1 == (void*)&hkConvexListAgent3_process)
+    if (agentProc == (void*)&hkConvexListAgent3_process)
         return 5;
-    if (a1 == (void*)&hkListAgent3_process)
+    if (agentProc == (void*)&hkListAgent3_process)
         return 6;
-    if (a1 == (void*)&hkBvTreeAgent3_process)
+    if (agentProc == (void*)&hkBvTreeAgent3_process)
         return 7;
-    if (a1 == (void*)&hkpCollectionCollectionAgent3_process)
+    if (agentProc == (void*)&hkpCollectionCollectionAgent3_process)
         return 8;
-    if (a1 == (void*)&hkpCollectionAgent3_process)
+    if (agentProc == (void*)&hkpCollectionAgent3_process)
         return 9;
     return 0;
 }

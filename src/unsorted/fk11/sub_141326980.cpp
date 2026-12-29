@@ -3,8 +3,8 @@
 #include <stdint.h>
 #include "skd_ints.h"
 
-extern "C" const char* sub_141326980(u64 a1) {
-    switch (a1) {
+extern "C" const char* sub_141326980(u64 code /* src: GUESS (high) */) {
+    switch (code) {
     case 0x0ULL: return "Success";
     case 0x1000000000000ULL: return "UnexpectedError";
     case 0x1000000000001ULL: return "InvalidArgument";

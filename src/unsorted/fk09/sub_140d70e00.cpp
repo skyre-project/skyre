@@ -70,7 +70,8 @@ struct CallArg {
 
 }  // namespace
 
-extern "C" void sub_140d70e00(Struct_140d70e00_a1* a1) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140d70e00(Struct_140d70e00_a1* queue /* src: GUESS (medium) */) {
     EntryPayload emptyPayload;
     emptyPayload.ptr = nullptr;
     emptyPayload.b0 = 1;
@@ -78,7 +79,7 @@ extern "C" void sub_140d70e00(Struct_140d70e00_a1* a1) {
 
     StackHandler handler;
     handler.vtbl = vtbl_141a2d200;
-    handler.owner = (char*)a1;
+    handler.owner = (char*)queue;
     handler.flag = 0;
     handler.payload = emptyPayload;
     handler.f28 = 0;
@@ -86,35 +87,35 @@ extern "C" void sub_140d70e00(Struct_140d70e00_a1* a1) {
     handler.f38 = 0;
     handler.f40 = 0;
 
-    void* obj = a1->unk20;
+    void* obj = queue->unk20;
     if (obj) {
         handler.ctx = (*(uint64_t (**)(void*))(*(uintptr_t*)obj + 0x18))(obj);
     }
 
-    uint64_t count = a1->unk40;
+    uint64_t count = queue->unk40;
     bool advanceHead = true;
-    uint64_t idx = a1->unk0C;
-    a1->unk18 = ~0ULL;
+    uint64_t idx = queue->unk0C;
+    queue->unk18 = ~0ULL;
 
     if (idx < count) {
         do {
             Entry* base = (idx >= 0x10)
-                              ? (Entry*)((char*)a1->unk48 - 0x180)
-                              : (Entry*)&a1->unk60;
+                              ? (Entry*)((char*)queue->unk48 - 0x180)
+                              : (Entry*)&queue->unk60;
             Entry* cur = base + idx;
 
             if (cur->state == 1) {
                 __m128i v = _mm_loadu_si128((const __m128i*)&cur->payload);
                 uint64_t hi = _mm_cvtsi128_si64(_mm_srli_si128(v, 8));
-                if ((uint8_t)(hi >> 8) == a1->unk09) {
+                if ((uint8_t)(hi >> 8) == queue->unk09) {
                     if (advanceHead) {
-                        ++a1->unk0C;
+                        ++queue->unk0C;
                     }
-                    a1->unk18 = idx;
+                    queue->unk18 = idx;
 
                     EntryPayload* srcPayload = (idx >= 0x10)
-                                                   ? (EntryPayload*)((char*)a1->unk48 - 0x178 + idx * sizeof(Entry))
-                                                   : (EntryPayload*)((char*)((Struct_140d70e00_a1_2*)a1)->unk68 + idx * sizeof(Entry));
+                                                   ? (EntryPayload*)((char*)queue->unk48 - 0x178 + idx * sizeof(Entry))
+                                                   : (EntryPayload*)((char*)((Struct_140d70e00_a1_2*)queue)->unk68 + idx * sizeof(Entry));
 
                     EntryPayload savedPayload = *srcPayload;
 
@@ -124,32 +125,32 @@ extern "C" void sub_140d70e00(Struct_140d70e00_a1* a1) {
                     newEntry.payload.b0 = 0;
 
                     Entry* dst = (idx >= 0x10)
-                                     ? (Entry*)((char*)a1->unk48 - 0x180 + idx * sizeof(Entry))
-                                     : (Entry*)((char*)&a1->unk60 + idx * sizeof(Entry));
+                                     ? (Entry*)((char*)queue->unk48 - 0x180 + idx * sizeof(Entry))
+                                     : (Entry*)((char*)&queue->unk60 + idx * sizeof(Entry));
 
-                    uint8_t b0 = savedPayload.b0;
+                    uint8_t payloadFlag = savedPayload.b0;
                     *dst = newEntry;
 
-                    if (b0) {
+                    if (payloadFlag) {
                         CallArg arg;
                         arg.ptr = savedPayload.ptr;
-                        arg.flag = b0;
+                        arg.flag = payloadFlag;
                         (*(void (**)(StackHandler*, CallArg*))(*(uintptr_t*)&handler.vtbl + 0x10))(&handler, &arg);
                     }
                     break;
                 }
                 advanceHead = false;
             } else if (advanceHead) {
-                ++a1->unk0C;
+                ++queue->unk0C;
             }
 
             ++idx;
         } while (idx < count);
     }
 
-    if ((a1->unk0A += 0xFFFF) == 0) {
-        GMsgFormat_MakeString((GMsgFormat*)a1);
+    if ((queue->unk0A += 0xFFFF) == 0) {
+        GMsgFormat_MakeString((GMsgFormat*)queue);
     } else {
-        sub_140d70e00(a1);
+        sub_140d70e00(queue);
     }
 }

@@ -212,17 +212,18 @@ struct TagScope {
 };
 }  // namespace
 
-extern "C" void sub_1403f8790(bhkCartTether* a1, Obj* a2, Obj* a3) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_1403f8790(bhkCartTether* cartLink /* src: GUESS (medium) */, Obj* mountNode /* src: GUESS (medium) */, Obj* cartNode /* src: GUESS (medium) */) {
     TagScope tagGuard(0x32);
 
-    if (!a2 || !a3)
+    if (!mountNode || !cartNode)
         return;
 
-    *(uint16_t*)&a1->flags |= 0x41u;
+    *(uint16_t*)&cartLink->flags |= 0x41u;
 
-    bhkCollisionObject* co2 = (bhkCollisionObject*)NiNode_FindCollisionObject((char*)a2);
-    if (co2) {
-        Node1402fa190* rb2 = bhkCollisionObject_func(co2);
+    bhkCollisionObject* horseCollision = (bhkCollisionObject*)NiNode_FindCollisionObject((char*)mountNode);
+    if (horseCollision) {
+        Node1402fa190* horseBody = bhkCollisionObject_func(horseCollision);
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         void** action = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);
@@ -239,7 +240,7 @@ extern "C" void sub_1403f8790(bhkCartTether* a1, Obj* a2, Obj* a3) {
             hkMemoryAllocator* hkAlloc = tlsPtr->heap;
             hkReferencedObject* hkAct = (hkReferencedObject*)hkAlloc->blockAlloc(0x38);
             hkAct->memSizeAndFlags = 0x38;
-            hkpUnaryAction_ctor((char*)hkAct, rb2->field10, nullptr);
+            hkpUnaryAction_ctor((char*)hkAct, horseBody->field10, nullptr);
             *(void**)hkAct = vtbl_1418656f8;
             ((bhkSerializable*)action)->SetReferencedObject_1410829c0(hkAct);
             hkReferencedObject_RemoveReference((RefObj*)hkAct);
@@ -247,13 +248,13 @@ extern "C" void sub_1403f8790(bhkCartTether* a1, Obj* a2, Obj* a3) {
             action = nullptr;
         }
 
-        bhkRigidBody_AddLinkedObject((char*)rb2, (char*)action);
-        Struct_1403f8790_hkBody* hkBody = (Struct_1403f8790_hkBody*)rb2->field10;
+        bhkRigidBody_AddLinkedObject((char*)horseBody, (char*)action);
+        Struct_1403f8790_hkBody* hkBody = (Struct_1403f8790_hkBody*)horseBody->field10;
         if (hkBody && hkBody->unk10) {
-            Struct_1403f8790_world* world = (Struct_1403f8790_world*)((bhkRigidBody*)rb2)->GetWorld1();
+            Struct_1403f8790_world* world = (Struct_1403f8790_world*)((bhkRigidBody*)horseBody)->GetWorld1();
             bhkWorld* worldPtr = (bhkWorld*)(world ? world->unk430 : nullptr);
             if (worldPtr)
-                sub_141059330((bhkRigidBody*)rb2, worldPtr);
+                sub_141059330((bhkRigidBody*)horseBody, worldPtr);
         }
     }
 
@@ -296,9 +297,9 @@ extern "C" void sub_1403f8790(bhkCartTether* a1, Obj* a2, Obj* a3) {
         }
     }
 
-    Obj* frontBar = (Obj*)BSUtilities_GetObjectByName(a2, &g_strFrontBar, true);
+    Obj* frontBar = (Obj*)BSUtilities_GetObjectByName(mountNode, &g_strFrontBar, true);
     bhkCollisionObject* frontBarCo = (bhkCollisionObject*)(frontBar ? (char*)NiNode_FindCollisionObject((char*)frontBar) : nullptr);
-    bhkCollisionObject* a3Co = (bhkCollisionObject*)NiNode_FindCollisionObject((char*)a3);
+    bhkCollisionObject* a3Co = (bhkCollisionObject*)NiNode_FindCollisionObject((char*)cartNode);
 
     if (frontBarCo && a3Co) {
         char* strPole = nullptr;
@@ -310,13 +311,13 @@ extern "C" void sub_1403f8790(bhkCartTether* a1, Obj* a2, Obj* a3) {
         if (poleObj && (poleNode = (char*)((NiNode*)poleObj)->AsNode()) != nullptr) {
             char* strLeft = nullptr;
             Opaque_1403f8790_pLeft* pLeft = (Opaque_1403f8790_pLeft*)BSFixedString_ctor_b0f90(&strLeft, sHarnessBoneLeft_Cart);
-            NiNode* leftBone = BSUtilities_GetObjectByName(a3, pLeft, true);
+            NiNode* leftBone = BSUtilities_GetObjectByName(cartNode, pLeft, true);
             BSFixedString_Release(&strLeft);
 
             if (leftBone) {
                 char* strRight = nullptr;
                 Opaque_1403f8790_pRight* pRight = (Opaque_1403f8790_pRight*)BSFixedString_ctor_b0f90(&strRight, sHarnessBoneRight_Cart);
-                NiNode* rightBone = BSUtilities_GetObjectByName(a3, pRight, true);
+                NiNode* rightBone = BSUtilities_GetObjectByName(cartNode, pRight, true);
                 BSFixedString_Release(&strRight);
 
                 if (rightBone) {
@@ -351,7 +352,7 @@ extern "C" void sub_1403f8790(bhkCartTether* a1, Obj* a2, Obj* a3) {
             }
         }
 
-        NiNode* targetBone = BSUtilities_GetObjectByName(a3, &bhkCartTether_Init_static_BSFixedString, true);
+        NiNode* targetBone = BSUtilities_GetObjectByName(cartNode, &bhkCartTether_Init_static_BSFixedString, true);
         if (targetBone) {
             float quat[4];
             NiQuaternion_FromRotation(quat, (const float*)&targetBone->world);
@@ -370,10 +371,10 @@ extern "C" void sub_1403f8790(bhkCartTether* a1, Obj* a2, Obj* a3) {
             q = _mm_move_ss(q, _mm_set_ss(quat[0]));
             q = _mm_shuffle_ps(q, q, 0x39);
 
-            __m128 q2 = _mm_mul_ps(q, q);
-            __m128 s1 = _mm_add_ps(_mm_shuffle_ps(q2, q2, 0x4E), q2);
-            __m128 s2 = _mm_add_ps(_mm_shuffle_ps(s1, s1, 0xB1), s1);
-            __m128 lenSq = _mm_shuffle_ps(s2, s2, 0);
+            __m128 squaredQuat = _mm_mul_ps(q, q);
+            __m128 pairSum = _mm_add_ps(_mm_shuffle_ps(squaredQuat, squaredQuat, 0x4E), squaredQuat);
+            __m128 quadSum = _mm_add_ps(_mm_shuffle_ps(pairSum, pairSum, 0xB1), pairSum);
+            __m128 lenSq = _mm_shuffle_ps(quadSum, quadSum, 0);
             __m128 zero = _mm_setzero_ps();
             __m128 cmpZero = _mm_cmpeq_ss(lenSq, zero);
             __m128 rsqrt = _mm_rsqrt_ss(lenSq);
@@ -400,14 +401,14 @@ extern "C" void sub_1403f8790(bhkCartTether* a1, Obj* a2, Obj* a3) {
             cinfo.position = pos;
             cinfo.rotation = qNorm;
 
-            Node1402fa190* rb3 = bhkCollisionObject_func(a3Co);
-            Struct_1403f8790_hk3* hk3 = (Struct_1403f8790_hk3*)rb3->field10;
-            Struct_1403f8790_hk3Coll* hk3Coll = (Struct_1403f8790_hk3Coll*)(hk3 ? (char*)&hk3->unk20 : nullptr);
+            Node1402fa190* cartBody = bhkCollisionObject_func(a3Co);
+            Struct_1403f8790_hk3* cartHavok = (Struct_1403f8790_hk3*)cartBody->field10;
+            Struct_1403f8790_hk3Coll* hk3Coll = (Struct_1403f8790_hk3Coll*)(cartHavok ? (char*)&cartHavok->unk20 : nullptr);
             uint32_t filterInfo = 0;
-            if (hk3 && hk3Coll)
+            if (cartHavok && hk3Coll)
                 filterInfo = hk3Coll->unk2C;
 
-            bhkWorld_SetCollisionGroup(a2, filterInfo >> 16, 1, 0);
+            bhkWorld_SetCollisionGroup(mountNode, filterInfo >> 16, 1, 0);
             cinfo.collisionFilterInfo = (filterInfo & 0xFFFFFF80u) | 0x21u;
             cinfo.shape = sphere->referencedObject;
 
@@ -426,10 +427,10 @@ extern "C" void sub_1403f8790(bhkCartTether* a1, Obj* a2, Obj* a3) {
                 newRb = nullptr;
             }
 
-            a1->SetBody((bhkSimpleShapePhantom*)newRb);
-            AttachWheelActions(a2);
-            ConstrainCartToHorse_f9650((char*)frontBarCo, (char*)a1);
-            a1->SetSceneGraphObject(targetBone);
+            cartLink->SetBody((bhkSimpleShapePhantom*)newRb);
+            AttachWheelActions(mountNode);
+            ConstrainCartToHorse_f9650((char*)frontBarCo, (char*)cartLink);
+            cartLink->SetSceneGraphObject(targetBone);
 
             if (bhkCartTether_Init_guard > boot_tls2a08) {
                 crt_Init_thread_header(&bhkCartTether_Init_guard);
@@ -442,10 +443,10 @@ extern "C" void sub_1403f8790(bhkCartTether* a1, Obj* a2, Obj* a3) {
 
             NiNode* carriageNode = BSUtilities_GetObjectByName(frontBar, &g_strFrontHorseCarriage01, true);
             if (carriageNode) {
-                char* oldNode = (char*)a1->node;
+                char* oldNode = (char*)cartLink->node;
                 if (oldNode != (char*)carriageNode) {
                     _InterlockedIncrement((volatile long*)&carriageNode->_refCount);
-                    a1->node = carriageNode;
+                    cartLink->node = carriageNode;
                     if (oldNode) {
                         if (_InterlockedExchangeAdd((volatile long*)(oldNode + 8), -1) == 1)
                             ((NiRefObject*)oldNode)->DeleteThis();

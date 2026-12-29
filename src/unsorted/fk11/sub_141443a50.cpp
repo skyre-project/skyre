@@ -130,25 +130,25 @@ struct ErrorBuffer {
 
 }  // namespace
 
-extern "C" void** sub_141443a50(Struct_141443a50_a1* a1, Struct_141443a50_a2* a2, Struct_141443fe0* a3) {
-    Struct_141443a50_a2* respNode = a2;
-    JSONParser_EmitStringToken(a1, a3);
+extern "C" void** sub_141443a50(Struct_141443a50_a1* handler /* src: GUESS (low) */, Struct_141443a50_a2* output /* src: GUESS (low) */, Struct_141443fe0* reply /* src: GUESS (low) */) {
+    Struct_141443a50_a2* respNode = output;
+    JSONParser_EmitStringToken(handler, reply);
     long long status = bnet_CommerceResultFromHttpStatus(
-        a3->unk0C,
-        a3->unk10,
-        a3->unk1E30);
+        reply->unk0C,
+        reply->unk10,
+        reply->unk1E30);
 
-    if (bnet_HttpResponse_HasError((char*)a3)) {
-        (*(void (**)(char*, void**, long long))(*(char**)a1 + 0x20))((char*)a1, (void**)a2, status);
+    if (bnet_HttpResponse_HasError((char*)reply)) {
+        (*(void (**)(char*, void**, long long))(*(char**)handler + 0x20))((char*)handler, (void**)output, status);
     } else {
-        Opaque_141443a50_root* root = (Opaque_141443a50_root*)bnet_HttpResponse_GetJson((char*)a3);
+        Opaque_141443a50_root* root = (Opaque_141443a50_root*)bnet_HttpResponse_GetJson((char*)reply);
         int err = ((int (*)(char*, char*, char*))FindJsonMemberDefault)(
             (char*)root,
             "platform.response",
             reinterpret_cast<char*>(&respNode));
         if (err) {
-            (*(void (**)(char*, const char*))(*(char**)a1 + 0x30))(
-                (char*)a1,
+            (*(void (**)(char*, const char*))(*(char**)handler + 0x30))(
+                (char*)handler,
                 "\"platform.response\" not found in Json");
             if (!bnet_Logger_IsMuted(g_bnet_ResultFromCoreError_int, 1)) {
                 if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)(uint32_t)g_bnet_ResultFromCoreError_int) <= 1) {
@@ -162,7 +162,7 @@ extern "C" void** sub_141443a50(Struct_141443a50_a1* a1, Struct_141443a50_a2* a2
                         "JSON response error in GetItemRequest: \"platform.response\" not found");
                 }
             }
-            (*(void (**)(char*, void**, long long))(*(char**)a1 + 0x20))((char*)a1, (void**)a2, 0x1000000010001LL);
+            (*(void (**)(char*, void**, long long))(*(char**)handler + 0x20))((char*)handler, (void**)output, 0x1000000010001LL);
         } else {
             Opaque_141443a50_mem* mem = (Opaque_141443a50_mem*)g_bnet_ModDetails_dtor_pItem(0x1598);
             crt_memset(mem, 0, 0x1598);
@@ -174,22 +174,22 @@ extern "C" void** sub_141443a50(Struct_141443a50_a1* a1, Struct_141443a50_a2* a2
             errBuf.msg[0] = 0;
 
             uint64_t parseErr = 0;
-            CatalogItem_ParseFromJson(respNode, item, &parseErr, &errBuf, a1->unk23040);
+            CatalogItem_ParseFromJson(respNode, item, &parseErr, &errBuf, handler->unk23040);
             if (parseErr) {
-                (*(void (**)(char*, char*))(*(char**)a1 + 0x30))((char*)a1, errBuf.msg);
-                (*(void (**)(char*, void**, uint64_t))(*(char**)a1 + 0x20))((char*)a1, (void**)a2, parseErr);
+                (*(void (**)(char*, char*))(*(char**)handler + 0x30))((char*)handler, errBuf.msg);
+                (*(void (**)(char*, void**, uint64_t))(*(char**)handler + 0x20))((char*)handler, (void**)output, parseErr);
             } else {
-                Struct_141443a50_target* target = (Struct_141443a50_target*)a1->unk23028;
+                Struct_141443a50_target* target = (Struct_141443a50_target*)handler->unk23028;
                 ScopedPtr* targetPtr = reinterpret_cast<ScopedPtr*>((char*)((Struct_141443a50_target_2*)target)->unk80);
                 guard.swap_and_reset(*targetPtr);
                 target->unk4C8 = 1;
-                ((Struct_141443a50_unk23028*)a1->unk23028)->unk90 = status;
-                Struct_141443a50_resultObj* resultObj = (Struct_141443a50_resultObj*)a1->unk23028;
-                a1->unk23028 = nullptr;
-                a2->unk00 = resultObj;
-                a2->unk08 = reinterpret_cast<void*>(&bnet_DeleteObject_09e30);
+                ((Struct_141443a50_unk23028*)handler->unk23028)->unk90 = status;
+                Struct_141443a50_resultObj* resultObj = (Struct_141443a50_resultObj*)handler->unk23028;
+                handler->unk23028 = nullptr;
+                output->unk00 = resultObj;
+                output->unk08 = reinterpret_cast<void*>(&bnet_DeleteObject_09e30);
             }
         }
     }
-    return (void**)a2;
+    return (void**)output;
 }

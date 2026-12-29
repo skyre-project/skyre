@@ -19,10 +19,10 @@ extern "C" uint8_t DAT_141ab95b0[];
 extern "C" uint8_t DAT_141ab96b0[];
 extern "C" uint8_t DAT_141ab97b0[];
 
-extern "C" void sub_1411a72b0(const Struct_1411a72b0_a1* a1, uint8_t* a2) {
-    uint8_t bpp = (const uint8_t)a1->unk09;
+extern "C" void sub_1411a72b0(const Struct_1411a72b0_a1* rowInfo /* src: GUESS (medium) */, uint8_t* row /* src: GUESS (medium) */) {
+    uint8_t bpp = (const uint8_t)rowInfo->unk09;
     if (bpp < 8) {
-        uint8_t* end = a2 + (const uint32_t)a1->unk04;
+        uint8_t* end = row + (const uint32_t)rowInfo->unk04;
         const uint8_t* table;
         if (bpp == 1) {
             table = Table_ApplyPalettizedBitOrderTable;
@@ -34,7 +34,7 @@ extern "C" void sub_1411a72b0(const Struct_1411a72b0_a1* a1, uint8_t* a2) {
             return;
         }
 
-        for (uint8_t* p = a2; p < end; ++p) {
+        for (uint8_t* p = row; p < end; ++p) {
             *p = table[*p];
         }
     }

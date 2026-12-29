@@ -22,15 +22,15 @@ struct Container {
 };
 }  // namespace
 
-extern "C" void sub_140b5f340(Container* a1, Elem* a2) {
-    if ((a2->flags & 3) == 0) {
-        a1->arr1[a2->idx] = a1->arr1[a1->count1 - 1];
-        a1->arr1[a2->idx]->idx = a2->idx;
+extern "C" void sub_140b5f340(Container* a1, Elem* element /* src: GUESS (medium) */) {
+    if ((element->flags & 3) == 0) {
+        a1->arr1[element->idx] = a1->arr1[a1->count1 - 1];
+        a1->arr1[element->idx]->idx = element->idx;
         --a1->count1;
     } else {
-        a1->arr0[a2->idx] = a1->arr0[a1->count0 - 1];
-        a1->arr0[a2->idx]->idx = a2->idx;
+        a1->arr0[element->idx] = a1->arr0[a1->count0 - 1];
+        a1->arr0[element->idx]->idx = element->idx;
         --a1->count0;
     }
-    sub_140b61f30(a1, a2);
+    sub_140b61f30(a1, element);
 }

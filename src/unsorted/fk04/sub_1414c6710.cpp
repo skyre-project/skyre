@@ -45,7 +45,7 @@ struct Obj {
 
 }  // namespace
 
-extern "C" void* sub_1414c6710(Opaque_1414c6710_a1* a1, void* const* a2) {
-    __assume(a1 != 0);
-    return new (a1) Obj(a2);
+extern "C" void* sub_1414c6710(Opaque_1414c6710_a1* storage /* src: GUESS (medium) */, void* const* source /* src: GUESS (medium) */) {
+    __assume(storage != 0);
+    return new (storage) Obj(source);
 }

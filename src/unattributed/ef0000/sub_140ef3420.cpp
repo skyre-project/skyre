@@ -23,10 +23,10 @@ struct Struct_140ef3420_target {
 };
 static_assert(sizeof(Struct_140ef3420_target) == 0x18, "Struct_140ef3420_target layout");
 }
-extern "C" int sub_140ef3420(Struct_140ef3420_self* self /* src: GUESS (high) */, Opaque_140ef3420_a2* a2 /* src: GUESS (low) */, int a3 /* src: GUESS (low) */) {
+extern "C" int sub_140ef3420(Struct_140ef3420_self* self /* src: GUESS (high) */, Opaque_140ef3420_a2* buffer /* src: GUESS (low) */, int count /* src: GUESS (low) */) {
     Struct_140ef3420_target* target = (Struct_140ef3420_target*)self->unk298;  // src: GUESS (medium) sub-object at +0x298
     int four = 4;  // src: GUESS (medium) passed by address as a size/stride argument
-    int result = (((int (*)(void*, void*, unsigned int, int*, int))target->unk10))(target, a2, 4 * a3, &four, 1);  // src: GUESS (medium) result of the call at +0x10
+    int result = (((int (*)(void*, void*, unsigned int, int*, int))target->unk10))(target, buffer, 4 * count, &four, 1);  // src: GUESS (medium) result of the call at +0x10
     target->unk08 += result;  // accumulate into the sub-object's +8 field
     return result;
 }

@@ -34,24 +34,25 @@ extern "C" char vtbl_141a2cf60[];
 extern "C" char vtbl_141a2d170[];
 extern "C" char vtbl_141a2d1f0[];
 
-extern "C" void* sub_140d6fc90(Struct_140d6fc90_self* self, Opaque_140d6fc90_a2* a2, double a3) {
-    self->unk08 = a2;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_140d6fc90(Struct_140d6fc90_self* self, Opaque_140d6fc90_a2* owner /* src: GUESS (medium) */, double delay /* src: GUESS (medium) */) {
+    self->unk08 = owner;
     self->unk00 = vtbl_141a2cf60;
     self->unk10 = 0;
 
     _ReadWriteBarrier();
 
-    uint8_t b26 = self->unk26;
+    uint8_t flagByte = self->unk26;
     self->unk20 = (self->unk20 & 0xFFFFFC21u) | 0x21u;
     self->unk24 = (self->unk24 & 0xA0u) | 0x20u;
-    self->unk26 = (b26 & 0xF1u) | 0x01u;
+    self->unk26 = (flagByte & 0xF1u) | 0x01u;
     self->unk25 = 0;
     self->unk00 = vtbl_141a2d170;
     self->unk18 = vtbl_141a2d1f0;
 
     char* buf = (char*)&self->unk1A3;
     self->unk28 = buf;
-    self->unk38 = a3;
+    self->unk38 = delay;
     self->unk30 = 0;
     self->unk40 = 0;
     *buf = 0;

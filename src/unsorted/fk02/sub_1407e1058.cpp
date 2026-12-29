@@ -4,6 +4,6 @@
 #include "skd_derived.h"
 struct BeamProjectile;
 
-extern "C" BeamProjectile* sub_1407e1058(BSHandleRefObject* a1, char a2) {
-    return (BeamProjectile*)(SKD_DERIVED(BeamProjectile, a1)->DeletingDtor(a2));
+extern "C" BeamProjectile* sub_1407e1058(BSHandleRefObject* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (BeamProjectile*)(SKD_DERIVED(BeamProjectile, subobject)->DeletingDtor(deleteFlags));
 }

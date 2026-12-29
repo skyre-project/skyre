@@ -667,52 +667,53 @@ struct Struct_1402d77d0_lVar11_a {
 }
 
 // sub_1402d77d0  name: TESObjectCELL::AttachReference3D  // src: LE_MAP (?AttachReference3D@TESObjectCELL@@QAEXPAVTESObjectREFR@@_N@Z, matched by unique string "Portal Shared Geometry")
-void TESObjectCELL::AttachReference3D(TESObjectREFR* param_2) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+void TESObjectCELL::AttachReference3D(TESObjectREFR* placedRef /* src: GUESS (medium) */) {
     SKD_FN(1402d77d0);
     unsigned saved = core1_tlsAllocTag;
     core1_tlsAllocTag = 0x6a;
-    NiNode* plVar14 = 0;
+    NiNode* attachPoint = 0;
     unsigned char local_res20 = 0;
     long long lVar11, lVar12;
 
-    if (param_2 == 0 || TESObjectREFR_Get3D2((long long*)param_2) == 0) goto end;
+    if (placedRef == 0 || TESObjectREFR_Get3D2((long long*)placedRef) == 0) goto end;
 
-    lVar11 = (long long)param_2->GetWorldSpace();
-    if (((param_2->data.objectReference->formFlags >> 6 & 1) != 0 || param_2->data.objectReference->formType == '&') &&
+    lVar11 = (long long)placedRef->GetWorldSpace();
+    if (((placedRef->data.objectReference->formFlags >> 6 & 1) != 0 || placedRef->data.objectReference->formType == '&') &&
         lVar11 != 0 && TESWorldSpace_GetTerrainManager(lVar11) != 0) {
         long long u = TESWorldSpace_GetTerrainManager(lVar11);
-        BGSTerrainManager_RegisterReferenceCell(u, (long long*)param_2);
+        BGSTerrainManager_RegisterReferenceCell(u, (long long*)placedRef);
     }
 
     {
-        Struct_1402d77d0_dn* g = (Struct_1402d77d0_dn*)(long long)param_2->Get3D2();
+        Struct_1402d77d0_dn* g = (Struct_1402d77d0_dn*)(long long)placedRef->Get3D2();
         if (g != 0 && (lVar11 = (long long)((NiObject*)g)->AsFadeNode()) != 0) {
             float f = TESObjectCELL_GetExteriorWaterHeight((long long)this);
-            short u21 = (short)(int)f;
-            if ((int)f < -0x8000) u21 = 0x8000;
-            ((Struct_1402d77d0_lVar11*)lVar11)->unk150 = u21;
+            short waterHeight = (short)(int)f;
+            if ((int)f < -0x8000) waterHeight = 0x8000;
+            ((Struct_1402d77d0_lVar11*)lVar11)->unk150 = waterHeight;
         }
     }
 
     if ((this->formFlags >> 0xd & 1) != 0) {
-        char cVar9 = BGSLargeRefData::IsLargeRef(param_2);
+        char isLargeRef = BGSLargeRefData::IsLargeRef(placedRef);
         char act;
         bool skip = false;
-        if (cVar9 != 0 && sub_140291b30() != 0) {
-            act = BGSLargeRefData_ShouldAttachLargeRef((long long*)param_2);
+        if (isLargeRef != 0 && sub_140291b30() != 0) {
+            act = BGSLargeRefData_ShouldAttachLargeRef((long long*)placedRef);
         } else {
-            char c2 = TESObjectREFR_GetVisibleDistant((long long*)param_2);
-            if (c2 == 0) {
-                if (cVar9 != 0 && param_2->GetFullLODRef() == 0)
-                    act = BGSLargeRefData_ShouldAttachLargeRef((long long*)param_2);
+            char isVisibleDistant = TESObjectREFR_GetVisibleDistant((long long*)placedRef);
+            if (isVisibleDistant == 0) {
+                if (isLargeRef != 0 && placedRef->GetFullLODRef() == 0)
+                    act = BGSLargeRefData_ShouldAttachLargeRef((long long*)placedRef);
                 else
                     skip = true;
             } else {
-                act = TES_IsCoordInLoadedArea(g_tes, (long long)&param_2->data.location.x);
+                act = TES_IsCoordInLoadedArea(g_tes, (long long)&placedRef->data.location.x);
             }
         }
         if (!skip) {
-            lVar11 = (long long)param_2->Get3D2();
+            lVar11 = (long long)placedRef->Get3D2();
             if (act == 0)
                 ((Struct_1402d77d0_lVar11*)lVar11)->unkF4 = ((Struct_1402d77d0_lVar11*)lVar11)->unkF4 | 1;
             else
@@ -721,7 +722,7 @@ void TESObjectCELL::AttachReference3D(TESObjectREFR* param_2) {
     }
 
     local_res20 = 0;
-    if (param_2->IsWater() != 0) {
+    if (placedRef->IsWater() != 0) {
         TES_IncrementPlaceableWaterCount(g_tes);
         if ((*(unsigned char*)&this->cellFlags & 1) != 0 &&
             (*(unsigned char*)&this->cellFlags >> 1 & 1) == 0 && bUseWater_Water == 0)
@@ -729,69 +730,69 @@ void TESObjectCELL::AttachReference3D(TESObjectREFR* param_2) {
     }
 
     {
-        long long* plVar20 = 0;
-        if ((char)param_2->formType == '>') plVar20 = (long long*)param_2;
-        if (plVar20 != 0) {
+        long long* baseObject = 0;
+        if ((char)placedRef->formType == '>') baseObject = (long long*)placedRef;
+        if (baseObject != 0) {
             lVar11 = TESObjectCELL_Get3D(this);
             if (lVar11 != 0 && ((Struct_1402d77d0_lVar11*)lVar11)->unk124 != 0)
-                plVar14 = (NiNode*)*(long long*)((Struct_1402d77d0_lVar11*)lVar11)->unk118;
+                attachPoint = (NiNode*)*(long long*)((Struct_1402d77d0_lVar11*)lVar11)->unk118;
             goto afterDispatch;
         }
-        plVar20 = (long long*)param_2->data.objectReference;
-        if (plVar20 == (long long*)pBoundMarker) {
-            plVar14 = (NiNode*)this->NiNode_GetChildAt(1);
-        } else if (plVar20 == (long long*)pRoomMarker) {
-            if (ExtraDataList_GetRoomIsMaster((long long*)&param_2->extraList) != 0) {
-                lVar11 = ExtraDataList_GetRoom((long long*)&param_2->extraList);
+        baseObject = (long long*)placedRef->data.objectReference;
+        if (baseObject == (long long*)pBoundMarker) {
+            attachPoint = (NiNode*)this->NiNode_GetChildAt(1);
+        } else if (baseObject == (long long*)pRoomMarker) {
+            if (ExtraDataList_GetRoomIsMaster((long long*)&placedRef->extraList) != 0) {
+                lVar11 = ExtraDataList_GetRoom((long long*)&placedRef->extraList);
                 if (lVar11 == 0) {
-                    int local_150;
-                    if ((param_2->_refCount & 0x3ff) == 0)
-                        local_150 = BSUntypedPointerHandle_16_10_hNull;
+                    int refHandle;
+                    if ((placedRef->_refCount & 0x3ff) == 0)
+                        refHandle = BSUntypedPointerHandle_16_10_hNull;
                     else
-                        CreateRefHandle(&local_150, (long long*)param_2);
-                    int local_148 = local_150;
-                    if (TESObjectREFR_GetMultiBoundRoom(&local_148) == 0) {
+                        CreateRefHandle(&refHandle, (long long*)placedRef);
+                    int roomHandle = refHandle;
+                    if (TESObjectREFR_GetMultiBoundRoom(&roomHandle) == 0) {
                         int blk[3];
-                        blk[0] = *(long long*)&param_2->data.angle.x;
-                        blk[1] = *(int*)&param_2->data.angle.y;
-                        blk[2] = *(long long*)&param_2->data.angle.z;
-                        long long* p20 = (long long*)ExtraDataList_GetPrimitive((long long*)&param_2->extraList);
-                        long long u = ((long long (*)(void*, int*))(*(const BGSPrimitive_vtbl**)p20)->MakeMultiBoundShape)(p20, blk);  // class: GUESS (confidence: medium) (read, not recorded)
-                        BSMultiBoundRoom* a1 = (BSMultiBoundRoom*)MemoryManager_Allocate_0b9f0(0x198);
-                        long long* pn = a1 ? (long long*)a1->Construct() : 0;
-                        BSMultiBound* a2 = (BSMultiBound*)MemoryManager_Allocate_0b9f0(0x20);
-                        long long* cn = a2 ? (long long*)a2->Construct() : 0;
+                        blk[0] = *(long long*)&placedRef->data.angle.x;
+                        blk[1] = *(int*)&placedRef->data.angle.y;
+                        blk[2] = *(long long*)&placedRef->data.angle.z;
+                        long long* shapeSource = (long long*)ExtraDataList_GetPrimitive((long long*)&placedRef->extraList);
+                        long long u = ((long long (*)(void*, int*))(*(const BGSPrimitive_vtbl**)shapeSource)->MakeMultiBoundShape)(shapeSource, blk);  // class: GUESS (confidence: medium) (read, not recorded)
+                        BSMultiBoundRoom* roomBound = (BSMultiBoundRoom*)MemoryManager_Allocate_0b9f0(0x198);
+                        long long* pn = roomBound ? (long long*)roomBound->Construct() : 0;
+                        BSMultiBound* boundShape = (BSMultiBound*)MemoryManager_Allocate_0b9f0(0x20);
+                        long long* cn = boundShape ? (long long*)boundShape->Construct() : 0;
                         BSMultiBoundNode_SetMultiBound(pn, cn);
                         NiPointer_At18_Set(cn, u);
-                        ((NiAVObject*)cn)->PerformOp((PerformOpFunc*)&param_2->data.location.x);  // class: GUESS (confidence: medium) (read, not recorded)
-                        ExtraDataList_SetRoom((long long*)&param_2->extraList, pn);
+                        ((NiAVObject*)cn)->PerformOp((PerformOpFunc*)&placedRef->data.location.x);  // class: GUESS (confidence: medium) (read, not recorded)
+                        ExtraDataList_SetRoom((long long*)&placedRef->extraList, pn);
                     }
                 }
-                if ((param_2->formFlags >> 0xe & 1) == 0) {
-                    lVar11 = ExtraDataList_GetRoom((long long*)&param_2->extraList);
+                if ((placedRef->formFlags >> 0xe & 1) == 0) {
+                    lVar11 = ExtraDataList_GetRoom((long long*)&placedRef->extraList);
                     Struct_1402d77d0_dn* dn = (Struct_1402d77d0_dn*)*(long long**)&((Struct_1402d77d0_unk128*)(((Struct_1402d77d0_lVar11*)lVar11)->unk128))->unk18;
-                    ((BSMultiBoundShape*)dn)->SetCenter((void*)&param_2->data.location.x);
+                    ((BSMultiBoundShape*)dn)->SetCenter((void*)&placedRef->data.location.x);
                     BSPortalGraph* rr = (BSPortalGraph*)TESObjectCELL_GetPortalGraph((long long)this);
                     rr->AddUniqueRefCounted((BSMultiBoundRoom*)lVar11);
-                    plVar14 = (NiNode*)this->NiNode_GetChildAt(1);
+                    attachPoint = (NiNode*)this->NiNode_GetChildAt(1);
                     goto afterDispatch;
                 }
             }
-            plVar14 = (NiNode*)this->NiNode_GetChildAt(1);
-        } else if (plVar20 == (long long*)pPortalMarker && (param_2->formFlags >> 0xe & 1) == 0) {
-            lVar11 = ExtraDataList_GetPortal((long long*)&param_2->extraList);
+            attachPoint = (NiNode*)this->NiNode_GetChildAt(1);
+        } else if (baseObject == (long long*)pPortalMarker && (placedRef->formFlags >> 0xe & 1) == 0) {
+            lVar11 = ExtraDataList_GetPortal((long long*)&placedRef->extraList);
             if (lVar11 == 0) {
-                long long* p20 = (long long*)ExtraDataList_GetPrimitive((long long*)&param_2->extraList);
-                lVar11 = ((long long (*)(long long*))(*(const BGSPrimitivePlane_vtbl**)p20)->MakePortal)(p20);
+                long long* shapeSource = (long long*)ExtraDataList_GetPrimitive((long long*)&placedRef->extraList);
+                lVar11 = ((long long (*)(long long*))(*(const BGSPrimitivePlane_vtbl**)shapeSource)->MakePortal)(shapeSource);
                 if (lVar11 != 0) {
-                    char local_b0[40];
-                    ((Struct_1402d77d0_lVar11*)lVar11)->unk10 = *(unsigned int*)&param_2->data.location.x;
-                    ((Struct_1402d77d0_lVar11*)lVar11)->unk14 = *(long long*)&param_2->data.location.y;
-                    ((Struct_1402d77d0_lVar11*)lVar11)->unk18 = *(unsigned int*)&param_2->data.location.z;
+                    char orientation[40];
+                    ((Struct_1402d77d0_lVar11*)lVar11)->unk10 = *(unsigned int*)&placedRef->data.location.x;
+                    ((Struct_1402d77d0_lVar11*)lVar11)->unk14 = *(long long*)&placedRef->data.location.y;
+                    ((Struct_1402d77d0_lVar11*)lVar11)->unk18 = *(unsigned int*)&placedRef->data.location.z;
                     ((Struct_1402d77d0_lVar11*)lVar11)->unk44 = 1;
-                    int* m = (int*)param_2->GetOrientation((Struct_1402da3d0*)local_b0);
+                    int* m = (int*)placedRef->GetOrientation((Struct_1402da3d0*)orientation);
                     for (int z = 0; z < 9; ++z) *(unsigned*)ARRAY_ELEMENT(Struct_1402d77d0_lVar11_a_e1C, ((Struct_1402d77d0_lVar11_a*)lVar11)->unk1C, z)->unk00 = m[z];
-                    ExtraDataList_SetPortal((long long*)&param_2->extraList, lVar11);
+                    ExtraDataList_SetPortal((long long*)&placedRef->extraList, lVar11);
                     long long a = (long long)MemoryManager_Allocate_0b9f0(0x148);
                     long long* pn = a ? (long long*)BSPortalSharedNode_ctor(a, lVar11) : 0;
                     char local_108n[8];
@@ -801,27 +802,27 @@ void TESObjectCELL::AttachReference3D(TESObjectREFR* param_2) {
                     swapSlot((long long*)(&((BSFadeNode*)lVar11)->fadeNodeMinNearDistance), pn);
                     BSPortalGraph* rr = (BSPortalGraph*)TESObjectCELL_GetPortalGraph((long long)this);
                     ((void (*)(long long*, long long*, int))(*(const NiNode_vtbl**)rr->portalSharedNode)->AttachChild)((long long*)rr->portalSharedNode, pn, 1);
-                    int* lst = ExtraDataList_GetPortalLinkedRefData((long long*)&param_2->extraList);
+                    int* lst = ExtraDataList_GetPortalLinkedRefData((long long*)&placedRef->extraList);
                     if (lst != 0) {
                         int i = 0;
                         do {
-                            int local_144 = BSUntypedPointerHandle_16_10_hNull;
-                            long long local_130 = 0;
-                            BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&local_144, &local_130);
-                            BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)(lst + i), (Struct_14017be10*)&local_130);
-                            s64 cur = local_130;
-                            if (local_130 == 0) {
-                                BSPortalGraph* rr2 = (BSPortalGraph*)TESObjectCELL_GetPortalGraph((long long)this);
-                                ListAppendItem_da220(rr2, lVar11);
+                            int pointerHandle = BSUntypedPointerHandle_16_10_hNull;
+                            long long linkedRef = 0;
+                            BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&pointerHandle, &linkedRef);
+                            BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)(lst + i), (Struct_14017be10*)&linkedRef);
+                            s64 cur = linkedRef;
+                            if (linkedRef == 0) {
+                                BSPortalGraph* portalGraph = (BSPortalGraph*)TESObjectCELL_GetPortalGraph((long long)this);
+                                ListAppendItem_da220(portalGraph, lVar11);
                             } else {
-                                int local_140 = lst[i];
-                                BSMultiBoundRoom* lVar16 = (BSMultiBoundRoom*)TESObjectREFR_GetMultiBoundRoom(&local_140);
-                                bool ok = (lVar16 != 0);
+                                int portalHandle = lst[i];
+                                BSMultiBoundRoom* targetRoom = (BSMultiBoundRoom*)TESObjectREFR_GetMultiBoundRoom(&portalHandle);
+                                bool ok = (targetRoom != 0);
                                 if (!ok) {
-                                    char local_e0[8];
-                                    long long u = ExtraDataList_GetMasterRoom(cur + 0x70, local_e0);
-                                    lVar16 = (BSMultiBoundRoom*)TESObjectREFR_GetMultiBoundRoom((void*)u);
-                                    ok = (lVar16 != 0);
+                                    char roomBuffer[8];
+                                    long long u = ExtraDataList_GetMasterRoom(cur + 0x70, roomBuffer);
+                                    targetRoom = (BSMultiBoundRoom*)TESObjectREFR_GetMultiBoundRoom((void*)u);
+                                    ok = (targetRoom != 0);
                                 }
                                 if (ok) {
                                     if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -829,17 +830,17 @@ void TESObjectCELL::AttachReference3D(TESObjectREFR* param_2) {
                                     if (node != 0) node->prev = 0;
                                     *(long long*)&node->target = lVar11;
                                     node->next = 0;
-                                    node->prev = (long long)lVar16->portalList.tail;
-                                    if (lVar16->portalList.tail == nullptr)
-                                        lVar16->portalList.head = node;
+                                    node->prev = (long long)targetRoom->portalList.tail;
+                                    if (targetRoom->portalList.tail == nullptr)
+                                        targetRoom->portalList.head = node;
                                     else
-                                        *(long long**)lVar16->portalList.tail = (long long*)node;
-                                    lVar16->portalList.tail = node;
-                                    lVar16->portalList.numItems = (int)lVar16->portalList.numItems + 1;
+                                        *(long long**)targetRoom->portalList.tail = (long long*)node;
+                                    targetRoom->portalList.tail = node;
+                                    targetRoom->portalList.numItems = (int)targetRoom->portalList.numItems + 1;
                                     if (i == 0)
-                                        ((Struct_1402d77d0_lVar11*)lVar11)->unk118 = lVar16;
+                                        ((Struct_1402d77d0_lVar11*)lVar11)->unk118 = targetRoom;
                                     else
-                                        *(long long*)((Struct_1402d77d0_lVar11*)lVar11)->unk120 = (long long)lVar16;
+                                        *(long long*)((Struct_1402d77d0_lVar11*)lVar11)->unk120 = (long long)targetRoom;
                                 }
                             }
                             if (cur != 0) RelRef(cur);
@@ -848,155 +849,155 @@ void TESObjectCELL::AttachReference3D(TESObjectREFR* param_2) {
                     }
                 }
             }
-            plVar14 = (NiNode*)this->NiNode_GetChildAt(6);
-        } else if (plVar20 == (long long*)pPlaneMarker) {
-            plVar14 = (NiNode*)this->NiNode_GetChildAt(5);
-            lVar11 = ExtraDataList_GetOcclusionShape((long long*)&param_2->extraList);
+            attachPoint = (NiNode*)this->NiNode_GetChildAt(6);
+        } else if (baseObject == (long long*)pPlaneMarker) {
+            attachPoint = (NiNode*)this->NiNode_GetChildAt(5);
+            lVar11 = ExtraDataList_GetOcclusionShape((long long*)&placedRef->extraList);
             if (lVar11 == 0) {
-                lVar11 = ExtraDataList_GetPrimitive((long long*)&param_2->extraList);
+                lVar11 = ExtraDataList_GetPrimitive((long long*)&placedRef->extraList);
                 if (((Struct_1402d77d0_lVar11*)lVar11)->unk08 == 3) {
-                    long long* p20 = (long long*)ExtraDataList_GetPrimitive((long long*)&param_2->extraList);
-                    Struct_1402d77d0_dst* dst = (Struct_1402d77d0_dst*)(((long long (*)(void*))(*(const BGSPrimitivePlane_vtbl**)p20)->MakeOcclusionPlane)(p20));
-                    ExtraDataList_SetOcclusionShape((long long*)&param_2->extraList, (long long)dst);
-                    char local_88[40];
-                    long long* m = (long long*)param_2->GetOrientation((Struct_1402da3d0*)local_88);
+                    long long* shapeSource = (long long*)ExtraDataList_GetPrimitive((long long*)&placedRef->extraList);
+                    Struct_1402d77d0_dst* dst = (Struct_1402d77d0_dst*)(((long long (*)(void*))(*(const BGSPrimitivePlane_vtbl**)shapeSource)->MakeOcclusionPlane)(shapeSource));
+                    ExtraDataList_SetOcclusionShape((long long*)&placedRef->extraList, (long long)dst);
+                    char planeOrientation[40];
+                    long long* m = (long long*)placedRef->GetOrientation((Struct_1402da3d0*)planeOrientation);
                     *(long long*)dst->unk1C = m[0];
                     *(long long*)dst->unk24 = m[1];
                     *(long long*)dst->unk2C = m[2];
                     *(long long*)dst->unk34 = m[3];
                     dst->unk3C = ((Struct_1402d77d0_m*)m)->unk20;
                     dst->unk44 = 1;
-                    dst->unk10 = *(unsigned int*)&param_2->data.location.x;
-                    dst->unk14 = *(long long*)&param_2->data.location.y;
-                    dst->unk18 = *(unsigned int*)&param_2->data.location.z;
-                    dst->unk48 = ((Struct_1402d77d0_local_118*)p20)->unk0C;
-                    dst->unk4C = ((Struct_1402d77d0_local_118*)p20)->unk14;
+                    dst->unk10 = *(unsigned int*)&placedRef->data.location.x;
+                    dst->unk14 = *(long long*)&placedRef->data.location.y;
+                    dst->unk18 = *(unsigned int*)&placedRef->data.location.z;
+                    dst->unk48 = ((Struct_1402d77d0_local_118*)shapeSource)->unk0C;
+                    dst->unk4C = ((Struct_1402d77d0_local_118*)shapeSource)->unk14;
                 } else {
-                    lVar11 = ExtraDataList_GetPrimitive((long long*)&param_2->extraList);
+                    lVar11 = ExtraDataList_GetPrimitive((long long*)&placedRef->extraList);
                     if (((Struct_1402d77d0_lVar11*)lVar11)->unk08 == 1) {
-                        long long* p20 = (long long*)ExtraDataList_GetPrimitive((long long*)&param_2->extraList);
+                        long long* shapeSource = (long long*)ExtraDataList_GetPrimitive((long long*)&placedRef->extraList);
                         int key[3];
-                        key[0] = *(long long*)&param_2->data.angle.x;
-                        key[1] = *(int*)&param_2->data.angle.y;
-                        key[2] = *(long long*)&param_2->data.angle.z;
-                        Struct_1402d77d0_dst* dst = (Struct_1402d77d0_dst*)(((long long (*)(long long*, int*))(*(const NiObject_vtbl**)p20)->AsFadeNode)(p20, key));
-                        ExtraDataList_SetOcclusionShape((long long*)&param_2->extraList, (long long)dst);
-                        char local_60[40];
-                        long long* m = (long long*)param_2->GetOrientation((Struct_1402da3d0*)local_60);
+                        key[0] = *(long long*)&placedRef->data.angle.x;
+                        key[1] = *(int*)&placedRef->data.angle.y;
+                        key[2] = *(long long*)&placedRef->data.angle.z;
+                        Struct_1402d77d0_dst* dst = (Struct_1402d77d0_dst*)(((long long (*)(long long*, int*))(*(const NiObject_vtbl**)shapeSource)->AsFadeNode)(shapeSource, key));
+                        ExtraDataList_SetOcclusionShape((long long*)&placedRef->extraList, (long long)dst);
+                        char shapeOrientation[40];
+                        long long* m = (long long*)placedRef->GetOrientation((Struct_1402da3d0*)shapeOrientation);
                         *(long long*)dst->unk1C = m[0];
                         *(long long*)dst->unk24 = m[1];
                         *(long long*)dst->unk2C = m[2];
                         *(long long*)dst->unk34 = m[3];
                         dst->unk3C = ((Struct_1402d77d0_m*)m)->unk20;
                         dst->unk44 = 1;
-                        dst->unk10 = *(unsigned int*)&param_2->data.location.x;
-                        dst->unk14 = *(long long*)&param_2->data.location.y;
-                        dst->unk18 = *(unsigned int*)&param_2->data.location.z;
-                        dst->unk48 = ((Struct_1402d77d0_local_118*)p20)->unk0C;
-                        dst->unk4C = (int)*(long long*)&((Struct_1402d77d0_local_118*)p20)->unk10;
-                        dst->unk50 = ((Struct_1402d77d0_local_118*)p20)->unk14;
+                        dst->unk10 = *(unsigned int*)&placedRef->data.location.x;
+                        dst->unk14 = *(long long*)&placedRef->data.location.y;
+                        dst->unk18 = *(unsigned int*)&placedRef->data.location.z;
+                        dst->unk48 = ((Struct_1402d77d0_local_118*)shapeSource)->unk0C;
+                        dst->unk4C = (int)*(long long*)&((Struct_1402d77d0_local_118*)shapeSource)->unk10;
+                        dst->unk50 = ((Struct_1402d77d0_local_118*)shapeSource)->unk14;
                     }
                 }
             }
-        } else if (plVar20 == (long long*)pCollisionMarker) {
-            plVar14 = (NiNode*)this->NiNode_GetChildAt(8);
-        } else if (plVar20 == 0 || ((TESObject*)plVar20)->IsMarker() == 0 ||
-                   param_2->data.objectReference->formType != '\x1f') {
-            long long* bf = (long long*)param_2->data.objectReference;
-            if (bf == 0 || ((TESObject*)bf)->IsMarker() == 0 || param_2->data.objectReference->formType != '\x0f') {
-                bf = (long long*)param_2->data.objectReference;
-                if ((bf == 0 || ((TESObject*)bf)->IsMarker() == 0) && ExtraDataList_GetPrimitive((long long*)&param_2->extraList) == 0) {
-                    lVar11 = (long long)param_2->AsProjectile();
-                    if (lVar11 != 0 && (plVar14 = (NiNode*)this->NiNode_GetChildAt(4)) != 0) goto afterDispatch;
+        } else if (baseObject == (long long*)pCollisionMarker) {
+            attachPoint = (NiNode*)this->NiNode_GetChildAt(8);
+        } else if (baseObject == 0 || ((TESObject*)baseObject)->IsMarker() == 0 ||
+                   placedRef->data.objectReference->formType != '\x1f') {
+            long long* bf = (long long*)placedRef->data.objectReference;
+            if (bf == 0 || ((TESObject*)bf)->IsMarker() == 0 || placedRef->data.objectReference->formType != '\x0f') {
+                bf = (long long*)placedRef->data.objectReference;
+                if ((bf == 0 || ((TESObject*)bf)->IsMarker() == 0) && ExtraDataList_GetPrimitive((long long*)&placedRef->extraList) == 0) {
+                    lVar11 = (long long)placedRef->AsProjectile();
+                    if (lVar11 != 0 && (attachPoint = (NiNode*)this->NiNode_GetChildAt(4)) != 0) goto afterDispatch;
                     if (lVar11 == 0) {
-                        TESBoundObject* b = param_2->data.objectReference;
+                        TESBoundObject* b = placedRef->data.objectReference;
                         if (b == 0 || (char)b->formType != '\x1f' || (((((Struct_1402d77d0_b_2*)b)->unkEC)) & 0x1c8) == 0) {
-                            long long u = (long long)param_2->Get3D2();
+                            long long u = (long long)placedRef->Get3D2();
                             lVar11 = NiObjectNET_GetExtraData(u, BSXFlags_TagS);
-                            if (lVar11 != 0 && (*(unsigned char*)&((Struct_1402d77d0_lVar11*)lVar11)->unk18 & 1) != 0 && TESObjectREFR_HasAnimationLoaded((long long*)param_2) != 0) {
+                            if (lVar11 != 0 && (*(unsigned char*)&((Struct_1402d77d0_lVar11*)lVar11)->unk18 & 1) != 0 && TESObjectREFR_HasAnimationLoaded((long long*)placedRef) != 0) {
                                 local_res20 = 1;
-                                char local_d4[4];
-                                long long k = (long long)param_2->GetHandle((unsigned*)local_d4);
+                                char animRefHandle[4];
+                                long long k = (long long)placedRef->GetHandle((unsigned*)animRefHandle);
                                 TESObjectCELL_AddAnimatedRef(this, k);
                             }
                         } else {
-                            char local_d8[4];
-                            long long k = (long long)param_2->GetHandle((unsigned*)local_d8);
+                            char handleStore[4];
+                            long long k = (long long)placedRef->GetHandle((unsigned*)handleStore);
                             TESObjectCELL_AddAnimatedRef(this, k);
                         }
                     }
-                    if (bUseMultibounds_General != 0 && (lVar11 = ExtraDataList_GetMultiBoundRef((long long*)&param_2->extraList)) != 0) {
-                        long long a = (long long)((TESObjectREFR*)lVar11)->GetWorldSpace(), b2 = (long long)param_2->GetWorldSpace();
-                        if (a == b2 && (((TESObjectREFR*)lVar11)->GetInterior() == 0 || ((Struct_1402d77d0_lVar11*)lVar11)->unk60 == (long long)param_2->parentCell)) {
-                            char local_d0[4];
-                            long long u = ExtraDataList_GetMasterRoom(lVar11 + 0x70, local_d0);
-                            long long local_128 = 0;
-                            BSPointerHandleManagerInterface_GetSmartPointer_7ed00((void*)u, &local_128);
-                            if (local_128 == 0) {
+                    if (bUseMultibounds_General != 0 && (lVar11 = ExtraDataList_GetMultiBoundRef((long long*)&placedRef->extraList)) != 0) {
+                        long long a = (long long)((TESObjectREFR*)lVar11)->GetWorldSpace(), b2 = (long long)placedRef->GetWorldSpace();
+                        if (a == b2 && (((TESObjectREFR*)lVar11)->GetInterior() == 0 || ((Struct_1402d77d0_lVar11*)lVar11)->unk60 == (long long)placedRef->parentCell)) {
+                            char masterRoomBuf[4];
+                            long long u = ExtraDataList_GetMasterRoom(lVar11 + 0x70, masterRoomBuf);
+                            long long roomLink = 0;
+                            BSPointerHandleManagerInterface_GetSmartPointer_7ed00((void*)u, &roomLink);
+                            if (roomLink == 0) {
                                 _InterlockedExchangeAdd((long*)&((BSFadeNode*)lVar11)->extraDataSize, 1);
-                                local_128 = lVar11;
+                                roomLink = lVar11;
                             }
-                            long long lVar12b = local_128;
-                            plVar14 = (NiNode*)ExtraDataList_GetRoom((long long*)(local_128 + 0x70));
-                            if (plVar14 == 0) {
-                                char local_cc[4];
-                                long long u2 = (long long)((TESObjectREFR*)lVar11)->GetHandle((unsigned*)local_cc);
-                                plVar14 = (NiNode*)param_2->parentCell->GetMultiBoundNode((unsigned int*)u2);
+                            long long lVar12b = roomLink;
+                            attachPoint = (NiNode*)ExtraDataList_GetRoom((long long*)(roomLink + 0x70));
+                            if (attachPoint == 0) {
+                                char multiHandle[4];
+                                long long u2 = (long long)((TESObjectREFR*)lVar11)->GetHandle((unsigned*)multiHandle);
+                                attachPoint = (NiNode*)placedRef->parentCell->GetMultiBoundNode((unsigned int*)u2);
                             }
                             if (lVar12b != 0) RelRef(lVar12b);
-                            if (plVar14 == 0) plVar14 = (NiNode*)this->NiNode_GetChildAt(3);
+                            if (attachPoint == 0) attachPoint = (NiNode*)this->NiNode_GetChildAt(3);
                             goto afterDispatch;
                         }
-                        ExtraDataList_SetMultiBoundRef((long long*)&param_2->extraList, 0);
+                        ExtraDataList_SetMultiBoundRef((long long*)&placedRef->extraList, 0);
                     }
-                    plVar14 = (NiNode*)this->NiNode_GetChildAt(3);
+                    attachPoint = (NiNode*)this->NiNode_GetChildAt(3);
                 } else {
-                    if (param_2->data.objectReference->formType == '\x10')
-                        plVar14 = (NiNode*)sub_1402c7200(this);
+                    if (placedRef->data.objectReference->formType == '\x10')
+                        attachPoint = (NiNode*)sub_1402c7200(this);
                     else
-                        plVar14 = (NiNode*)this->NiNode_GetChildAt(1);
+                        attachPoint = (NiNode*)this->NiNode_GetChildAt(1);
                 }
             } else {
-                plVar14 = (NiNode*)sub_1402c7200(this);
+                attachPoint = (NiNode*)sub_1402c7200(this);
             }
         } else {
-            plVar14 = (NiNode*)sub_1402c7150(this);
-            if ((((Struct_TESNPC_faceNPC*)param_2->data.objectReference)->unkEC & 0x1c8) != 0) {
-                char local_dc[4];
-                long long u = (long long)param_2->GetHandle((unsigned*)local_dc);
+            attachPoint = (NiNode*)sub_1402c7150(this);
+            if ((((Struct_TESNPC_faceNPC*)placedRef->data.objectReference)->unkEC & 0x1c8) != 0) {
+                char npcRefHandle[4];
+                long long u = (long long)placedRef->GetHandle((unsigned*)npcRefHandle);
                 unsigned s = core1_tlsAllocTag;
                 core1_tlsAllocTag = 0x6a;
-                long long* local_118 = 0;
-                BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)u, (Struct_14017be10*)&local_118);
-                long long* p20 = local_118;
-                if (this->loadedData != nullptr && local_118 != 0 &&
-                    (long long)((TESObjectREFR*)local_118)->Get3D2() != 0) {
-                    Struct_1402d77d0_dn* g2 = (Struct_1402d77d0_dn*)(long long)((TESObjectREFR*)p20)->Get3D2();
-                    if ((long long)((NiObject*)g2)->AsNode() != 0)
+                long long* npcRef = 0;
+                BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)u, (Struct_14017be10*)&npcRef);
+                long long* shapeSource = npcRef;
+                if (this->loadedData != nullptr && npcRef != 0 &&
+                    (long long)((TESObjectREFR*)npcRef)->Get3D2() != 0) {
+                    Struct_1402d77d0_dn* npcModel = (Struct_1402d77d0_dn*)(long long)((TESObjectREFR*)shapeSource)->Get3D2();
+                    if ((long long)((NiObject*)npcModel)->AsNode() != 0)
                         BSTArray_unsigned_int_Add((long long)this->loadedData + 0x58, u);
                 }
-                if (p20 != 0) RelRef5(p20);
+                if (shapeSource != 0) RelRef5(shapeSource);
                 core1_tlsAllocTag = s;
             }
         }
     }
 
 afterDispatch:
-    if (TESObjectREFR_CheckUsesExternalEmittance((long long*)param_2) != 0) {
-        char local_c8[4];
-        long long u = (long long)param_2->GetHandle((unsigned*)local_c8);
+    if (TESObjectREFR_CheckUsesExternalEmittance((long long*)placedRef) != 0) {
+        char emitterHandle[4];
+        long long u = (long long)placedRef->GetHandle((unsigned*)emitterHandle);
         this->AddEmittanceRef((unsigned*)u);
     }
-    if (param_2->IsWater() != 0) {
-        int local_14c;
-        if ((param_2->_refCount & 0x3ff) == 0)
-            local_14c = BSUntypedPointerHandle_16_10_hNull;
+    if (placedRef->IsWater() != 0) {
+        int waterHandle;
+        if ((placedRef->_refCount & 0x3ff) == 0)
+            waterHandle = BSUntypedPointerHandle_16_10_hNull;
         else
-            CreateRefHandle(&local_14c, (long long*)param_2);
+            CreateRefHandle(&waterHandle, (long long*)placedRef);
         unsigned s = core1_tlsAllocTag;
         core1_tlsAllocTag = 0x6a;
         lVar11 = (long long)this->loadedData;
-        if (lVar11 != 0 && local_14c != 0) {
+        if (lVar11 != 0 && waterHandle != 0) {
             if (((Struct_1402d77d0_lVar11*)lVar11)->unk100 != 0) {
                 if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
                 Struct_1402d77d0_nn* nn = (Struct_1402d77d0_nn*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
@@ -1007,47 +1008,47 @@ afterDispatch:
                 nn->unk08 = ((Struct_1402d77d0_lVar11*)lVar11)->unk108;
                 *(unsigned**)&((Struct_1402d77d0_lVar11*)lVar11)->unk108 = (unsigned*)nn;
             }
-            ((Struct_1402d77d0_lVar11*)lVar11)->unk100 = local_14c;
+            ((Struct_1402d77d0_lVar11*)lVar11)->unk100 = waterHandle;
         }
         core1_tlsAllocTag = s;
-        if (TES_IsCellLoaded(g_tes, this, 1) != 0) param_2->AddWaterRefToWaterSystem();
+        if (TES_IsCellLoaded(g_tes, this, 1) != 0) placedRef->AddWaterRefToWaterSystem();
     }
 
-    if (plVar14 != 0) {
-        if ((long long*)param_2 == g_pPlayer) {
+    if (attachPoint != 0) {
+        if ((long long*)placedRef == g_pPlayer) {
             long long u = (long long)((TESObjectREFR*)g_pPlayer)->Get3D1(false);
-            ((void (*)(long long*, long long, int))(*(const NiNode_vtbl**)plVar14)->AttachChild)((long long*)plVar14, u, 1);
-            long long* p20 = (long long*)(long long)((TESObjectREFR*)g_pPlayer)->Get3D1(false);
-            lVar11 = (long long)((NiObject*)p20)->AsFadeNode();
+            ((void (*)(long long*, long long, int))(*(const NiNode_vtbl**)attachPoint)->AttachChild)((long long*)attachPoint, u, 1);
+            long long* shapeSource = (long long*)(long long)((TESObjectREFR*)g_pPlayer)->Get3D1(false);
+            lVar11 = (long long)((NiObject*)shapeSource)->AsFadeNode();
             if (lVar11 != 0) {
                 ((Struct_1402d77d0_lVar11*)lVar11)->unk130 = 0x3f800000;
                 ((Struct_1402d77d0_lVar11*)lVar11)->unkF4 = ((Struct_1402d77d0_lVar11*)lVar11)->unkF4 | 0x4000;
             }
             long long u2 = ((long long (*)(long long, int))(*(const TESObjectREFR_vtbl**)g_pPlayer)->Get3D1)((long long)g_pPlayer, 1);
-            ((void (*)(long long*, long long, int))(*(const NiNode_vtbl**)plVar14)->AttachChild)((long long*)plVar14, u2, 1);
+            ((void (*)(long long*, long long, int))(*(const NiNode_vtbl**)attachPoint)->AttachChild)((long long*)attachPoint, u2, 1);
         } else {
             if (TaskQueueInterface_ShouldUseTaskQueue() == 0)
-                this->PerformCellNodeAttach(param_2, plVar14);
+                this->PerformCellNodeAttach(placedRef, attachPoint);
             else
-                TESObjectCELL::QueueAttachChild(param_2, plVar14);
-            lVar11 = TESObjectREFR_Get3D2((long long*)param_2);
+                TESObjectCELL::QueueAttachChild(placedRef, attachPoint);
+            lVar11 = TESObjectREFR_Get3D2((long long*)placedRef);
             if (lVar11 != 0) {
-                long long* e = (long long*)TESObjectREFR_Get3D2((long long*)param_2);
+                long long* e = (long long*)TESObjectREFR_Get3D2((long long*)placedRef);
                 lVar11 = (long long)((NiObject*)e)->AsFadeNode();
                 if (lVar11 != 0) {
-                    if (param_2->GetFullLODRef() != 0) {
+                    if (placedRef->GetFullLODRef() != 0) {
                         ((Struct_1402d77d0_lVar11*)lVar11)->unk153 = (((Struct_1402d77d0_lVar11*)lVar11)->unk153 & 0xfa) | 10;
                     }
-                    unsigned uVar22 = this->formFlags >> 0xd;
-                    float fv = (uVar22 & 1) ? fSkyCellRefProcessDistanceMult : (float)uGridsToLoad_General;
-                    ConfigureFadeNodeRange(lVar11, fv, uVar22 & 1);
-                    bool bVar8 = (bEnableStippleFade_Display != 0 && ((Struct_1402d77d0_lVar11*)lVar11)->unk154 != 0);
-                    Struct_1402d77d0_bf* bf = (Struct_1402d77d0_bf*)param_2->data.objectReference;
-                    if ((((bf->unk10 >> 6 & 1) == 0 && ((Struct_TESNPC_faceNPC*)bf)->unk1A != '&') || bVar8) &&
+                    unsigned isSkyCell = this->formFlags >> 0xd;
+                    float fv = (isSkyCell & 1) ? fSkyCellRefProcessDistanceMult : (float)uGridsToLoad_General;
+                    ConfigureFadeNodeRange(lVar11, fv, isSkyCell & 1);
+                    bool usesStipple = (bEnableStippleFade_Display != 0 && ((Struct_1402d77d0_lVar11*)lVar11)->unk154 != 0);
+                    Struct_1402d77d0_bf* bf = (Struct_1402d77d0_bf*)placedRef->data.objectReference;
+                    if ((((bf->unk10 >> 6 & 1) == 0 && ((Struct_TESNPC_faceNPC*)bf)->unk1A != '&') || usesStipple) &&
                         // retail +0xdb9: rcx = base object ([rsi+0x40]) -- TESObjectSTAT's slot 0xd0 (sub_140264510) reads
-                        // [rcx+0x10]; called with no argument it got rcx = the bVar8 byte register
+                        // [rcx+0x10]; called with no argument it got rcx = the usesStipple byte register
                         ((TESForm*)bf)->IsHeadingMarker() == 0) {
-                        if (TESObjectREFR_GetVisibleDistant((long long*)param_2) != 0)
+                        if (TESObjectREFR_GetVisibleDistant((long long*)placedRef) != 0)
                             ((Struct_1402d77d0_lVar11*)lVar11)->unk153 = (((Struct_1402d77d0_lVar11*)lVar11)->unk153 & 0xf6) | 6;
                     } else {
                         ((Struct_1402d77d0_lVar11*)lVar11)->unkF4 = ((Struct_1402d77d0_lVar11*)lVar11)->unkF4 | 0x8000;
@@ -1068,19 +1069,19 @@ afterDispatch:
     }
 
 afterShadow:
-    if (TESObjectREFR_IsDecalRef((long long*)param_2) != 0 && TESForm_IsCreated((long long*)param_2) == 0) {
-        char local_c0[8];
-        long long u = (long long)param_2->GetHandle((unsigned*)local_c0);
+    if (TESObjectREFR_IsDecalRef((long long*)placedRef) != 0 && TESForm_IsCreated((long long*)placedRef) == 0) {
+        char decalRefHandle[8];
+        long long u = (long long)placedRef->GetHandle((unsigned*)decalRefHandle);
         unsigned s = core1_tlsAllocTag;
         core1_tlsAllocTag = 0x6a;
-        Struct_1402d77d0_dn* local_110 = 0;
-        BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)u, (Struct_14017be10*)&local_110);
-        Struct_1402d77d0_dn* p14 = local_110;
-        if (this->loadedData != nullptr && local_110 != 0 &&
-            (long long)((TESObjectREFR*)local_110)->Get3D2() != 0) {
+        Struct_1402d77d0_dn* decalRef = 0;
+        BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)u, (Struct_14017be10*)&decalRef);
+        Struct_1402d77d0_dn* decalRoot = decalRef;
+        if (this->loadedData != nullptr && decalRef != 0 &&
+            (long long)((TESObjectREFR*)decalRef)->Get3D2() != 0) {
             BSTArray_unsigned_int_Add((long long)this->loadedData + 0x130, u);
         }
-        if (p14 != 0) RelRef5((long long*)p14);
+        if (decalRoot != 0) RelRef5((long long*)decalRoot);
         core1_tlsAllocTag = s;
         ((Struct_TESObjectCELL_loadedData*)this->loadedData)->decalsQueued = 1;
     }

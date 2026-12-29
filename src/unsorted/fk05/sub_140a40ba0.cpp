@@ -66,41 +66,42 @@ __forceinline unsigned int GetVarType(const unsigned int* var) {
 
 // retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and this is a
 // virtual: its callers may test eax). The value in al is unchanged.
-extern "C" unsigned int sub_140a40ba0(NativeFunction2* a1, int* a2, s64 a3, unsigned int a4, unsigned long long* a5, BSScript__StackFrame* a6) {
-    unsigned int frameIdx = BSScript_Stack_GetPageForFrame(a6->parent, a6);
-    unsigned int count = a6->size;
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" unsigned int sub_140a40ba0(NativeFunction2* nativeFunction /* src: GUESS (low) */, int* baseVar /* src: GUESS (low) */, s64 vm /* src: GUESS (low) */, unsigned int stackId /* src: GUESS (low) */, unsigned long long* outVariable /* src: GUESS (low) */, BSScript__StackFrame* frame /* src: GUESS (low) */) {
+    unsigned int frameIdx = BSScript_Stack_GetPageForFrame(frame->parent, frame);
+    unsigned int count = frame->size;
 
-    float arg0;
-    float arg1;
+    float firstNumber;
+    float secondNumber;
 
     if (count != 0) {
-        Struct_140a40ba0_v0* v0 = (Struct_140a40ba0_v0*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)a6->parent, a6, 0, frameIdx);
-        unsigned int t0 = GetVarType((const unsigned int*)v0);
-        arg1 = 0.0f;
-        if (t0 == 4u) {
-            arg0 = v0->unk08;
-            count = a6->size;
+        Struct_140a40ba0_v0* firstView = (Struct_140a40ba0_v0*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)frame->parent, frame, 0, frameIdx);
+        unsigned int firstType = GetVarType((const unsigned int*)firstView);
+        secondNumber = 0.0f;
+        if (firstType == 4u) {
+            firstNumber = firstView->unk08;
+            count = frame->size;
         } else {
-            arg0 = 0.0f;
-            count = a6->size;
+            firstNumber = 0.0f;
+            count = frame->size;
         }
     } else {
-        arg1 = 0.0f;
-        arg0 = 0.0f;
+        secondNumber = 0.0f;
+        firstNumber = 0.0f;
     }
 
     if (count > 1u) {
-        Struct_140a40ba0_v0* v1 = (Struct_140a40ba0_v0*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)a6->parent, a6, (void*)1, frameIdx);
-        if (GetVarType((const unsigned int*)v1) == 4u)
-            arg1 = v1->unk08;
+        Struct_140a40ba0_v0* secondView = (Struct_140a40ba0_v0*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)frame->parent, frame, (void*)1, frameIdx);
+        if (GetVarType((const unsigned int*)secondView) == 4u)
+            secondNumber = secondView->unk08;
     }
 
     typedef void(__fastcall * CallbackFn)(long long, unsigned int, long long, float, float);
-    CallbackFn fn = (CallbackFn)a1->stub;  // src: GUESS (confidence: low) (read off the code: member none)
+    CallbackFn fn = (CallbackFn)nativeFunction->stub;  // src: GUESS (confidence: low) (read off the code: member none)
     bool result = true;
-    long long obj = BSScript_TypeTraits_TESObjectCELL_ExtractFromVariable(a2);
+    long long obj = BSScript_TypeTraits_TESObjectCELL_ExtractFromVariable(baseVar);
     if (obj != 0) {
-        fn(a3, a4, obj, arg0, arg1);
+        fn(vm, stackId, obj, firstNumber, secondNumber);
     } else {
         result = false;
     }
@@ -117,7 +118,7 @@ extern "C" unsigned int sub_140a40ba0(NativeFunction2* a1, int* a2, s64 a3, unsi
 
     {
         Variant tmp(&BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant);
-        BSScript_Variable_Assign(a5, &tmp.type);
+        BSScript_Variable_Assign(outVariable, &tmp.type);
     }
 
     return (unsigned int)(bool)(result);

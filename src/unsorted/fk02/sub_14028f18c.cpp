@@ -3,6 +3,6 @@
 #include "types/TESSoulGem.h"
 #include "skd_derived.h"
 
-extern "C" TESSoulGem* sub_14028f18c(TESIcon* a1, char a2) {
-    return (TESSoulGem*)SKD_DERIVED(TESSoulGem, a1)->DeletingDtor(a2);
+extern "C" TESSoulGem* sub_14028f18c(TESIcon* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (TESSoulGem*)SKD_DERIVED(TESSoulGem, subobject)->DeletingDtor(deleteFlags);
 }

@@ -110,13 +110,13 @@ struct FirstCdBodyPairCollector {
 
 }  // namespace
 
-extern "C" bool sub_14108e8b0(Struct_14108e8b0_a1* a1, Struct_14108e8b0_a2* a2, void* a3, unsigned int a4, unsigned int a5) {
+extern "C" bool sub_14108e8b0(Struct_14108e8b0_a1* controller /* src: GUESS (low) */, Struct_14108e8b0_a2* query /* src: GUESS (low) */, void* a3, unsigned int gridY /* src: GUESS (low) */, unsigned int gridX /* src: GUESS (low) */) {
     (void)a3;
-    __m128 minPt = (*(__m128*)&a1->unkF0);
-    __m128 span = _mm_sub_ps((*(__m128*)&a1->unk100), minPt);
+    __m128 minPt = (*(__m128*)&controller->unkF0);
+    __m128 span = _mm_sub_ps((*(__m128*)&controller->unk100), minPt);
     __m128 pos = span;
 
-    uintptr_t idx = (uintptr_t)a5 + 3 * ((uintptr_t)a4 + 3 * (uintptr_t)a1->unk140);
+    uintptr_t idx = (uintptr_t)gridX + 3 * ((uintptr_t)gridY + 3 * (uintptr_t)controller->unk140);
     unsigned int code = g_hkAvoidBox_data[idx];
     unsigned int div3 = code / 3u;
     unsigned int mod3 = code % 3u;
@@ -134,20 +134,20 @@ extern "C" bool sub_14108e8b0(Struct_14108e8b0_a1* a1, Struct_14108e8b0_a2* a2, 
     tmp = _mm_shuffle_ps(tmp, tmp, 0xC9);
     pos = _mm_add_ps(minPt, tmp);
 
-    char* obj = (char*)a1->unk148;
+    char* obj = (char*)controller->unk148;
     (*(void(__fastcall**)(char*, __m128*))(*(uintptr_t*)obj + 0x1A8))(obj, &pos);
 
     Struct_14108e8b0_disp* disp;
     {
-        LockGuard lock((char*)a1->unk10);
-        disp = (Struct_14108e8b0_disp*)a1->unk10->unkC8;
+        LockGuard lock((char*)controller->unk10);
+        disp = (Struct_14108e8b0_disp*)controller->unk10->unkC8;
     }
 
     char* tbl = (char*)disp->unk00;
-    Struct_14108e8b0_inner* inner = (Struct_14108e8b0_inner*)a1->unk148->unk10;
+    Struct_14108e8b0_inner* inner = (Struct_14108e8b0_inner*)controller->unk148->unk10;
     char* cdBodyA = inner ? (char*)&inner->unk20 : nullptr;
     Struct_14108e8b0_shapeA* shapeA = (Struct_14108e8b0_shapeA*)*(char**)cdBodyA;
-    Struct_14108e8b0_shapeA* shapeB = a2->unk00;
+    Struct_14108e8b0_shapeA* shapeB = query->unk00;
     if (!shapeB)
         return false;
 
@@ -160,6 +160,6 @@ extern "C" bool sub_14108e8b0(Struct_14108e8b0_a1* a1, Struct_14108e8b0_a2* a2, 
     FirstCdBodyPairCollector collector;
     collector.vftable = vtbl_14192a4f8;
     collector.m_earlyOut = false;
-    fn(cdBodyA, (char**)a2, (char**)disp, &collector);
+    fn(cdBodyA, (char**)query, (char**)disp, &collector);
     return collector.m_earlyOut != 0;
 }

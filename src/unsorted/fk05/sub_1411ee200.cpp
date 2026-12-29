@@ -73,10 +73,11 @@ struct AutoScrapArray {
 };
 }  // namespace
 
-extern "C" float sub_1411ee200(void* a1, const char* a2, const Struct_1411ee200_a3* a3) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" float sub_1411ee200(void* a1, const char* point /* src: GUESS (low) */, const Struct_1411ee200_a3* excluded /* src: GUESS (low) */) {
     (void)a1;
     AutoScrapArray arr;
-    BSTArray_uint64_t_BSScrapArrayAllocator_assign(a2 + 0x10, &arr);
+    BSTArray_uint64_t_BSScrapArrayAllocator_assign(point + 0x10, &arr);
 
     float total = 0.0f;
     uint32_t i = 0;
@@ -92,9 +93,9 @@ extern "C" float sub_1411ee200(void* a1, const char* a2, const Struct_1411ee200_
 
     uint32_t j = 0;
     Tri** data = arr.data;
-    if ((const uint32_t)a3->unk28 > 0) {
+    if ((const uint32_t)excluded->unk28 > 0) {
         do {
-            Tri** otherData = (Tri**)a3->unk18;
+            Tri** otherData = (Tri**)excluded->unk18;
             int idx = -1;
             uint32_t k = 0;
             if (count) {
@@ -118,7 +119,7 @@ extern "C" float sub_1411ee200(void* a1, const char* a2, const Struct_1411ee200_
                 }
             }
             ++j;
-        } while (j < (const uint32_t)a3->unk28);
+        } while (j < (const uint32_t)excluded->unk28);
     }
 
     total = -total;
@@ -141,23 +142,23 @@ extern "C" float sub_1411ee200(void* a1, const char* a2, const Struct_1411ee200_
             norm.z = 0.0f;
 
             Tri* t = data[m];
-            const Pt* v0 = t->v[0];
-            if ((const char*)v0 == a2)
-                v0 = (const Pt*)a3;
-            const Pt* v1 = t->v[1];
-            if ((const char*)v1 == a2)
-                v1 = (const Pt*)a3;
-            const Pt* v2 = t->v[2];
-            if ((const char*)v2 == a2)
-                v2 = (const Pt*)a3;
+            const Pt* vertexA = t->v[0];
+            if ((const char*)vertexA == point)
+                vertexA = (const Pt*)excluded;
+            const Pt* vertexB = t->v[1];
+            if ((const char*)vertexB == point)
+                vertexB = (const Pt*)excluded;
+            const Pt* vertexC = t->v[2];
+            if ((const char*)vertexC == point)
+                vertexC = (const Pt*)excluded;
 
             float area;
-            BSNavmeshMath_ComputeTriangleNormalAndXYArea(v0->v, v1->v, v2->v, &norm, &area);
+            BSNavmeshMath_ComputeTriangleNormalAndXYArea(vertexA->v, vertexB->v, vertexC->v, &norm, &area);
 
             float dz = 0.0f;
             if (norm.z < 0.0f) {
                 total = negMax;
-            } else if (BSNavmeshMath_IsPointInsideTriangle((void*)v0, (void*)v1, (void*)v2, (void*)a2, &dz, posMax, posMax) && fabsf(dz) > 180.0f) {
+            } else if (BSNavmeshMath_IsPointInsideTriangle((void*)vertexA, (void*)vertexB, (void*)vertexC, (void*)point, &dz, posMax, posMax) && fabsf(dz) > 180.0f) {
                 total = negMax;
             } else {
                 total += area;

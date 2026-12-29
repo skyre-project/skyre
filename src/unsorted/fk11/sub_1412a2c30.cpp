@@ -65,13 +65,13 @@ struct ScopedResult {
 
 }  // namespace
 
-extern "C" void** sub_1412a2c30(const HolderOwner* self, void** a2, Opaque_1412a2c30_a3* a3, u64 a4) {
+extern "C" void** sub_1412a2c30(const HolderOwner* self, void** outPair /* src: GUESS (low) */, Opaque_1412a2c30_a3* callback /* src: GUESS (low) */, u64 a4) {
     Holder copy(self->holder);  // retail copies from self+0x8; ours copied from self+0x0
     ScopedResult tmp;
-    void** res = (void**)bnet_std_Functional_ctor_a07e0(&tmp, &copy, a3, a4);
-    a2[0] = res[0];
-    a2[1] = res[1];
+    void** res = (void**)bnet_std_Functional_ctor_a07e0(&tmp, &copy, callback, a4);
+    outPair[0] = res[0];
+    outPair[1] = res[1];
     res[0] = nullptr;
     res[1] = nullptr;
-    return a2;
+    return outPair;
 }

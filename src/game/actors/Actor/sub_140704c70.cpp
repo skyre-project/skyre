@@ -550,6 +550,7 @@ __forceinline bool bit(unsigned v, int b) { return ((v >> b) & 1) != 0; }
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140704c70(char* self, Actor* actor) {
     TagScope tag(0x70);
     *(float*)fSpecialIdleTime = ((Struct_140704c70_DAT_1420b7098*)Setting_fSpecialIdlePickTime_Animation)->unk08;
@@ -560,7 +561,7 @@ extern "C" void sub_140704c70(char* self, Actor* actor) {
     if (!actor || !((VfQ)vt((char*)actor, SlotOf(Actor, Get3D2)))((char*)actor) || (actor->formFlags & 0x820))
         return;
 
-    bool v4 = *(int*)Main_iSceneIsComplex != 0;
+    bool isSceneComplex = *(int*)Main_iSceneIsComplex != 0;
     ((Struct_140704c70_HI*)HI)->unk278 = actor->GetDistanceSqFromReference((TESObjectREFR*)PLAYER, false, false);
     if (HI[0x464]) {
         int cur = ((MenuTopicManager*)(*(char**)MenuTopicManager_pInstance))->lastSpeaker;
@@ -616,17 +617,17 @@ L19f: {
         ((Struct_140704c70_HI*)HI)->unk130 = 1;
         ((Vf558)vt((char*)actor, SlotOf(Actor, Resurrect)))((char*)actor, true, true);
         AIProcess_ClearAll3DUpdateFlags(self);
-        TESObjectCELL* c2 = (TESObjectCELL*)(*(char**)&actor->parentCell);
-        if (c2 && TES_IsCellLoaded((long long)g_tes, c2, 0)) {
+        TESObjectCELL* actorCell = (TESObjectCELL*)(*(char**)&actor->parentCell);
+        if (actorCell && TES_IsCellLoaded((long long)g_tes, actorCell, 0)) {
             sub_14017fcd0(actor, 0, false);
             Struct_140195980* q = (Struct_140195980*)(*(char**)ModelLoader_pInstance);
-            int e = g_tes->GetCellPriority(c2, 0);
+            int e = g_tes->GetCellPriority(actorCell, 0);
             ModelLoader_QueueReference(q, actor, e, 0);
         }
         refRelease((char*)r);
         return;
     }
-    if (!v4)
+    if (!isSceneComplex)
         AIProcess_ReactToCrime(self, actor);
     if (!HI[0x454] && (int)actor->RequestDetectionLevel((Actor*)PLAYER, 3) > 0) {
         ((Struct_140704c70_HI*)HI)->unk314 = ((Struct_140704c70_HI*)HI)->unk314 - DELTA;
@@ -634,16 +635,16 @@ L19f: {
     }
     if ((actor->actorState1.lifeState & 0x1e00000) == 0x200000)
         ((Struct_140704c70_HI*)HI)->unk32C = ((Struct_140704c70_HI*)HI)->unk32C - DELTA;
-    char b452 = HI[0x452];
+    char needsSafePoint = HI[0x452];
     HI[0x452] = 0;
     UpdateHeadTrackTargets(HI);
     AIProcess_UpdateAnimGraphEventTimeout(self, actor, DELTA);
     AIProcess_UpdateTimers(self, actor, DELTA);
     if (!((VfQ)vt((char*)actor, SlotOf(Actor, GetCurrentScene)))((char*)actor))
         ((Struct_140704c70_HI*)HI)->unk2B0 = ((Struct_140704c70_HI*)HI)->unk2B0 - DELTA;
-    unsigned c8 = actor->actorState1.lifeState;
-    if ((c8 & 0x1e00000) == 0x200000) {
-        if (!v4 || (HI && HI[0x454]))
+    unsigned currentLifeState = actor->actorState1.lifeState;
+    if ((currentLifeState & 0x1e00000) == 0x200000) {
+        if (!isSceneComplex || (HI && HI[0x454]))
             AIProcess_CheckForGreetingIdleChatter(self, actor);
         Struct_140704c70_h* h = (Struct_140704c70_h*)(HI);
         if (h) {
@@ -654,11 +655,11 @@ L19f: {
         actor->DoDeathStuff();
         return;
     }
-    if (b452) {
+    if (needsSafePoint) {
         actor->MoveToSafePoint(false);
-        c8 = actor->actorState1.lifeState;
+        currentLifeState = actor->actorState1.lifeState;
     }
-    if ((c8 & 0x1e00000) == 0x600000) {
+    if ((currentLifeState & 0x1e00000) == 0x600000) {
         if (AIProcess_ShouldPickPackIdle(self, actor))
             AIProcess_PickPackageIdles(self, actor);
         else if (HI[0x455])
@@ -680,9 +681,9 @@ L19f: {
                 a = ((Struct_140704c70_DAT_1420b7098*)Setting_fDetectionUpdateTimeMin)->unk08;
             }
             float r = BSRandom_Float(a, b);
-            Struct_140704c70_h2* h2 = (Struct_140704c70_h2*)(HI);
-            h2->unk3E8 = *(float*)AITimer_fTimer;
-            h2->unk3EC = r;
+            Struct_140704c70_h2* highProcess = (Struct_140704c70_h2*)(HI);
+            highProcess->unk3E8 = *(float*)AITimer_fTimer;
+            highProcess->unk3EC = r;
         }
     }
     {
@@ -706,13 +707,13 @@ L19f: {
     if (((char*)actor) != *(char**)TESObjectREFR_pPlayerRefr) {
         if (!ActorState_DoGetMoveModeBits((char*)&static_cast<ActorState&>(*actor), 0x400)) {
             AIProcess_CheckForGreetingIdleChatter(self, actor);
-            if (!v4) {
+            if (!isSceneComplex) {
                 if (!((VfQ)vt((char*)actor, SlotOf(Actor, GetCurrentScene)))((char*)actor) && !PlayerCharacter_IsImportantConversationRunning(PLAYER)) {
                     float rr = *(float*)fDistancetoPlayerforConversations;
                     if (!(((TESObjectREFR*)PLAYER)->GetDistanceSqFromReference(actor, false, false) > rr * rr) && HI) {
                         char* pk = AIProcess_GetPackageThatIsRunning(self);
-                        Opaque_140704c70_t2* t2 = 0;  // rbp-0x60
-                        BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)&((AIProcess*)self)->target, (char**)&t2);
+                        Opaque_140704c70_t2* targetRef = 0;  // rbp-0x60
+                        BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)&((AIProcess*)self)->target, (char**)&targetRef);
                         if (pk && !TESPackage_IsInterruptPackage(pk) && !actor->ShouldSkipFallOutBehavior(1) && !((VfB)vt((char*)actor, SlotOf(Actor, IsInCombat)))((char*)actor)) {
                             Struct_140704c70_h* h = (Struct_140704c70_h*)(HI);
                             if (h->unk2B0 <= 0.0f && h->unk2B4 == -1 &&
@@ -731,7 +732,7 @@ L19f: {
                                 }
                             }
                         }
-                        refRelease((char*)t2);
+                        refRelease((char*)targetRef);
                     }
                 }
                 AIProcess_ComputeShouldUseTorch(self, actor);
@@ -751,8 +752,8 @@ L19f: {
                     float dy = rec[2] - actor->data.location.y;
                     float dx = rec[1] - actor->data.location.x;
                     float d = (dx * dx + dy * dy) + dz * dz;
-                    unsigned a2 = a * a;
-                    if (d < (float)(unsigned long long)a2 && !actor->IsInCombatWithActor((Actor*)PLAYER) &&
+                    unsigned aggroRadiusSq = a * a;
+                    if (d < (float)(unsigned long long)aggroRadiusSq && !actor->IsInCombatWithActor((Actor*)PLAYER) &&
                         actor->IsHostileToActorWithThreshold((Actor*)PLAYER, 1)) {
                         if (Actor_GetActorAggression((char*)actor) || Actor_GetActorConfidence(actor))
                             AIProcess_EnterCombat(self, actor, PLAYER, 0);
@@ -770,8 +771,8 @@ L19f: {
     {
         char ended = 0;
         char* pk = AIProcess_GetPackageThatIsRunning(self);
-        float v378 = ((Struct_140704c70_HI*)HI)->unk378;
-        if (v378 != 0.0f) {
+        float windowLength = ((Struct_140704c70_HI*)HI)->unk378;
+        if (windowLength != 0.0f) {
             float t = Calendar_GetHour(*(char**)Calendar_pInstance);
             float d = fabsf(t - ((Struct_140704c70_self*)self)->unk38) * 100.0f;
             Struct_140704c70_h* h = (Struct_140704c70_h*)(HI);
@@ -798,8 +799,8 @@ L19f: {
         }
     }
     {
-        TESPackage* pk2 = (TESPackage*)AIProcess_GetPackageThatIsRunning(self);
-        if (((char*)actor) != PLAYER && !noAI && (doE84 || (!pk2 && !Actor_IsPathingComplete(actor)))) {
+        TESPackage* runningPackage = (TESPackage*)AIProcess_GetPackageThatIsRunning(self);
+        if (((char*)actor) != PLAYER && !noAI && (doE84 || (!runningPackage && !Actor_IsPathingComplete(actor)))) {
             AIProcess_ClearCurrentDataforProcess(self, actor, 0, 0);
             char* p = AIProcess_GetPackageThatIsRunning(self);
             if (p) {
@@ -826,9 +827,9 @@ L19f: {
                     go = false;
             }
             if (go) {
-                Struct_140704c70_h2* h2 = (Struct_140704c70_h2*)(HI);
-                float v = h2->unk340;
-                if (0.0f < v || v != v || (h2 && h2->unk458) || !AIProcess_GetRunOncePackage(self) ||
+                Struct_140704c70_h2* highProcess = (Struct_140704c70_h2*)(HI);
+                float v = highProcess->unk340;
+                if (0.0f < v || v != v || (highProcess && highProcess->unk458) || !AIProcess_GetRunOncePackage(self) ||
                     ((TESPackage*)AIProcess_GetRunOncePackage(self))->packData.packType != 1) {
                     ((Struct_140704c70_HI*)HI)->unk340 = ((Struct_140704c70_HI*)HI)->unk340 - DELTA;
                 } else {
@@ -844,11 +845,11 @@ L19f: {
     }
     AIProcess_ResetTarget(self, actor);
     BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)&((AIProcess*)self)->target, &tgt);
-    unsigned hh2;  // rbp-0x40
-    unsigned* hp2 = AIProcess_GetOccupiedFurniture(self, &hh2);
+    unsigned handleBuffer;  // rbp-0x40
+    unsigned* occupiedHandle = AIProcess_GetOccupiedFurniture(self, &handleBuffer);
     Opaque_140704c70_combatTgt* combatTgt = 0;  // rbp-0x80
-    BSPointerHandleManagerInterface_GetSmartPointer_7ed00(hp2, (char**)&combatTgt);
-    TESPackage* v161 = (TESPackage*)ExtraDataList_GetPackageExtra((char*)&actor->extraList);  // rbp-0x30
+    BSPointerHandleManagerInterface_GetSmartPointer_7ed00(occupiedHandle, (char**)&combatTgt);
+    TESPackage* extraPackage = (TESPackage*)ExtraDataList_GetPackageExtra((char*)&actor->extraList);  // rbp-0x30
     TESPackage* pkX = (TESPackage*)pkg;
     Struct_140704c70_slot18* slot18 = (Struct_140704c70_slot18*)(((Struct_140704c70_self*)self)->unk20 ? &((AIProcess*)self)->currentPackage : 0);  // rsp+0x70
     if (AIProcess_IsRunningRunOnce(self))
@@ -871,7 +872,7 @@ L19f: {
         }
         if (slot18 && bit(slot18->unk24, 0x17))
             goto Le07;
-        if (v161 && bit(v161->packData.packFlags, 0x17))
+        if (extraPackage && bit(extraPackage->packData.packFlags, 0x17))
             goto Le07;
         if (AIProcess_TestByte136Flag8(self) || HI[0x457] || HI[0x46c])
             goto Le07;
@@ -1007,9 +1008,9 @@ L19f: {
                 goto L1876;
             }
             unsigned fl = ((Struct_140704c70_T*)T)->unk10;
-            bool f20 = bit(fl, 5);
-            if (f20 || bit(fl, 0xb)) {
-                if (f20)
+            bool isNeverRun = bit(fl, 5);
+            if (isNeverRun || bit(fl, 0xb)) {
+                if (isNeverRun)
                     pkg->SetNeverRun((long long)T, 1);
                 goto L1876;
             }
@@ -1182,8 +1183,8 @@ L19f: {
         case 0x34: AIProcess_ProcessCustom(self, actor, doE84 != 0, false, DELTA); break;
         case 0x35: AIProcess_ProcessLand_High(self, actor); break;
         case 0x36: {
-            Struct_140704c70_s18* s18 = (Struct_140704c70_s18*)(((Struct_140704c70_self*)self)->unk20 ? &((AIProcess*)self)->currentPackage : 0);
-            if (s18 && bit(s18->unk24, 0x17))
+            Struct_140704c70_s18* packageSlot = (Struct_140704c70_s18*)(((Struct_140704c70_self*)self)->unk20 ? &((AIProcess*)self)->currentPackage : 0);
+            if (packageSlot && bit(packageSlot->unk24, 0x17))
                 sub_140675540((char*)actor, 0);
             if (!AIProcess_GetRunOncePackage(self))
                 *(int*)&((Struct_140704c70_HI*)HI)->unk378 = 0;
@@ -1284,9 +1285,9 @@ L19f: {
             if (pkg && (TESPackage_GetOncePerDay((char*)pkg) || (*(char*)&pkg->packData.packFlags & 6)))
                 ((Struct_140704c70_HI*)HI)->unk2A4 = 0;
             {
-                Struct_140704c70* p80 = (Struct_140704c70*)((Struct_140704c70_self*)self)->unk80;
-                if (p80)
-                    operator_delete_sized(p80, 0x28);
+                Struct_140704c70* entry = (Struct_140704c70*)((Struct_140704c70_self*)self)->unk80;
+                if (entry)
+                    operator_delete_sized(entry, 0x28);
             }
             ((Struct_140704c70_self*)self)->unk80 = 0;
             ((Struct_140704c70_self*)self)->unk100 = 0;

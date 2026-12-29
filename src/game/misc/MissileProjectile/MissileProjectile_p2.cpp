@@ -902,6 +902,7 @@ unsigned long long MissileProjectile::Initialize3D() {
 }
 
 // sub_1407f3080  name: MissileProjectile::ProcessImpale  // src: LE_MAP (?ProcessImpale@MissileProjectile@@QAEXXZ, matched by call graph: the one unmatched caller of a matched callee)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1407f3080 -- MissileProjectile state-3 helper (two callers in the MissileProjectile update). Launch record =
 // +0xa0 (or *(+0xa8) in state 4); none -> state 4 + sub_1407f43a0. Resolve the shooter (record +0x18 handle) as a
 // Character, check sub_1402ef760(slot); a slot already flagged in the shooter's list (+0x70) or no 3D -> sub_1407f9d70.
@@ -1004,8 +1005,8 @@ void MissileProjectile::ProcessImpale() {
                         BipedAnim_AttachToSkeleton((char*)cn, (char*)ch, (char*)cn, false);
                 }
             }
-            u64 ud0 = 0;
-            ((void (*)(NiAVObject* obj, void* updateData))NiAVObject_Update)(clone, &ud0);
+            u64 updateState = 0;
+            ((void (*)(NiAVObject* obj, void* updateData))NiAVObject_Update)(clone, &updateState);
             bhkWorld* world = (bhkWorld*)TESObjectCELL_GetbhkWorld(this->parentCell);
             if (world)
                 ((void (*)(char*, char*, bool, long long, int, bool))(*(const bhkWorld_vtbl**)(world))->AddObjects)((char*)world, (char*)clone, true, 0, 0,
@@ -1015,14 +1016,14 @@ void MissileProjectile::ProcessImpale() {
             clone->local.translate.z = NiPoint3_ZERO[2];
             memcpy(&clone->local, NiMatrix3_IDENTITY, 0x24);
             if (cn && cn->children.freeIdx && *(char**)cn->children.data) {
-                char* c0 = *(char**)cn->children.data;
+                char* firstChild = *(char**)cn->children.data;
                 float cw[13];  // child world transform (rotate 9, translate 3, scale)
-                memcpy(cw, c0 + 0x7c, 0x34);
+                memcpy(cw, firstChild + 0x7c, 0x34);
                 if (!keep)
                     ((void (*)(TESObjectREFR* self, const void* pos))TESObjectREFR_SetLocationOnReference)((TESObjectREFR*)this, rec);
                 ((long long (*)(Projectile* a1, char a2, char a3, char* a4))Projectile_Sync3DWithReference)((Projectile*)this, 0, 0, 0);
-                unsigned long long ud1 = 0;
-                node->UpdateWorldData((NiUpdateData*)&ud1);
+                unsigned long long worldUpdate = 0;
+                node->UpdateWorldData((NiUpdateData*)&worldUpdate);
                 float nw[13];
                 memcpy(nw, &node->world, 0x24);
                 float tx = node->world.translate.x;
@@ -1062,22 +1063,22 @@ void MissileProjectile::ProcessImpale() {
                 cw[12] = rs;
                 ry = ry - MissileProjectile_ProcessImpale_static_float;
                 cw[10] = ry;
-                NiAVObject* k0 = (NiAVObject*)*(char**)cn->children.data;
-                k0->local.translate.x = rx;
-                k0->local.translate.y = ry;
-                k0->local.translate.z = rz;
-                k0 = (NiAVObject*)*(char**)cn->children.data;
-                memcpy(((Struct_1407f3080_k0_2*)k0)->unk48, cw, 0x24);
-                k0 = (NiAVObject*)*(char**)cn->children.data;
-                k0->local.scale = fabsf(rs);
+                NiAVObject* childNode = (NiAVObject*)*(char**)cn->children.data;
+                childNode->local.translate.x = rx;
+                childNode->local.translate.y = ry;
+                childNode->local.translate.z = rz;
+                childNode = (NiAVObject*)*(char**)cn->children.data;
+                memcpy(((Struct_1407f3080_k0_2*)childNode)->unk48, cw, 0x24);
+                childNode = (NiAVObject*)*(char**)cn->children.data;
+                childNode->local.scale = fabsf(rs);
             }
             node->AttachChild(clone, true);
             FixedStrings* gs = FixedStrings_GetSingleton();
             NiObjectNET_SetName(clone, &gs->pinnedLimb);
             ((char (*)(void* obj, char a2, char a3))bhkWorld_UpdatePosition)(clone, 1, 1);
             bhkWorld::SetMotion(clone, 4, 1, 1, 1);
-            u64 ud2 = 0;
-            ((void (*)(NiAVObject* obj, void* updateData))NiAVObject_Update)(node, &ud2);
+            u64 nodeUpdate = 0;
+            ((void (*)(NiAVObject* obj, void* updateData))NiAVObject_Update)(node, &nodeUpdate);
 
             bool hit = false;
             {
@@ -1141,34 +1142,34 @@ void MissileProjectile::ProcessImpale() {
                         memcpy(xb, &rbB->unk170, 0x40);
                         hkRotation_renormalize(xa);
                         hkRotation_renormalize(xb);
-                        NiAVObject* p3 = this->Get3D2();
-                        __m128 ax = Vec3(p3->world.rotate.entry[0][1], p3->world.rotate.entry[1][1], p3->world.rotate.entry[2][1]);
+                        NiAVObject* projectileNode = this->Get3D2();
+                        __m128 ax = Vec3(projectileNode->world.rotate.entry[0][1], projectileNode->world.rotate.entry[1][1], projectileNode->world.rotate.entry[2][1]);
                         {
                             __m128 sq = _mm_mul_ps(ax, ax);
-                            __m128 l2 = _mm_set_ss(sq.m128_f32[2] + (sq.m128_f32[1] + sq.m128_f32[0]));
-                            l2 = _mm_shuffle_ps(l2, l2, 0);
-                            __m128 z = _mm_cmpeq_ss(l2, _mm_setzero_ps());
-                            __m128 rs = _mm_rsqrt_ss(l2);
-                            float r0 = _mm_cvtss_f32(rs);
-                            float t = (0.5f * r0) * (3.0f - (_mm_cvtss_f32(l2) * r0) * r0);
+                            __m128 lengthSquared = _mm_set_ss(sq.m128_f32[2] + (sq.m128_f32[1] + sq.m128_f32[0]));
+                            lengthSquared = _mm_shuffle_ps(lengthSquared, lengthSquared, 0);
+                            __m128 z = _mm_cmpeq_ss(lengthSquared, _mm_setzero_ps());
+                            __m128 rs = _mm_rsqrt_ss(lengthSquared);
+                            float inverseLength = _mm_cvtss_f32(rs);
+                            float t = (0.5f * inverseLength) * (3.0f - (_mm_cvtss_f32(lengthSquared) * inverseLength) * inverseLength);
                             __m128 sc = _mm_andnot_ps(z, _mm_set_ss(t));
                             ax = _mm_mul_ps(ax, _mm_shuffle_ps(sc, sc, 0));
                         }
                         alignas(16) __m128 axis = ax;
-                        p3 = this->Get3D2();
+                        projectileNode = this->Get3D2();
                         float R[9];
-                        memcpy(R, &(*(unsigned char(*)[4])(&p3->world.rotate.entry[0])), 0x24);
-                        float s3 = p3->world.scale;
+                        memcpy(R, &(*(unsigned char(*)[4])(&projectileNode->world.rotate.entry[0])), 0x24);
+                        float worldScale = projectileNode->world.scale;
                         float S = MissileProjectile_ProcessImpale_static_float;
-                        float p2 = -NiPoint3_UNIT_Y[2] * S;
-                        float p1 = -NiPoint3_UNIT_Y[1] * S;
-                        float p0 = -(NiPoint3_UNIT_Y[0] * S);
-                        float vz = (R[6] * p0 + R[7] * p1) + R[8] * p2;
-                        float vy = (R[3] * p0 + R[4] * p1) + R[5] * p2;
-                        float vx = (R[0] * p0 + R[1] * p1) + R[2] * p2;
-                        vz = vz * s3 + p3->world.translate.z;
-                        vy = vy * s3 + p3->world.translate.y;
-                        vx = vx * s3 + p3->world.translate.x;
+                        float offsetZ = -NiPoint3_UNIT_Y[2] * S;
+                        float offsetY = -NiPoint3_UNIT_Y[1] * S;
+                        float offsetX = -(NiPoint3_UNIT_Y[0] * S);
+                        float vz = (R[6] * offsetX + R[7] * offsetY) + R[8] * offsetZ;
+                        float vy = (R[3] * offsetX + R[4] * offsetY) + R[5] * offsetZ;
+                        float vx = (R[0] * offsetX + R[1] * offsetY) + R[2] * offsetZ;
+                        vz = vz * worldScale + projectileNode->world.translate.z;
+                        vy = vy * worldScale + projectileNode->world.translate.y;
+                        vx = vx * worldScale + projectileNode->world.translate.x;
                         alignas(16) float pivot[4];
                         pivot[0] = vx * k;
                         pivot[1] = vy * k;
@@ -1198,13 +1199,13 @@ void MissileProjectile::ProcessImpale() {
                         float py = this->data.location.y;
                         float pz = this->data.location.z;
                         float mC[9], mD[9], mOut2[9];  // never written in retail either
-                        float* m2 = NiMatrix3_times(mC, mOut2, mD);
-                        float d2[3];
-                        memcpy(mC, m2, 0x24);
-                        d2[0] = mC[1];
-                        d2[1] = mC[4];
-                        d2[2] = mC[7];
-                        NiPoint3_Unitize(d2);
+                        float* productMatrix = NiMatrix3_times(mC, mOut2, mD);
+                        float direction[3];
+                        memcpy(mC, productMatrix, 0x24);
+                        direction[0] = mC[1];
+                        direction[1] = mC[4];
+                        direction[2] = mC[7];
+                        NiPoint3_Unitize(direction);
                         unsigned filter = BGSProjectile_GetCollisionLayer(this->data.objectReference);
                         unsigned h = this->shooter;
                         char* shooter = 0;
@@ -1227,14 +1228,14 @@ void MissileProjectile::ProcessImpale() {
                         float dist = this->range - this->distanceMoved;
                         p2k->unk24 = filter;
                         *(__m128*)((Struct_1407f3080_pk*)p2k)->unk00 = Vec3(px * k, py * k, pz * k);
-                        *(__m128*)((Struct_1407f3080_pk*)p2k)->unk90 = Vec3(d2[0] * dist * k, d2[1] * dist * k, d2[2] * dist * k);
+                        *(__m128*)((Struct_1407f3080_pk*)p2k)->unk90 = Vec3(direction[0] * dist * k, direction[1] * dist * k, direction[2] * dist * k);
                         Collector coll2;
                         hkpAllRayHitTempCollector_ctor(&coll2);
                         p2k->unkB8 = &coll2;
                         p2k->unkB0 = 0;
                         p2k->unkA8 = 0;
-                        bhkWorld* w2 = (bhkWorld*)TESObjectCELL_GetbhkWorld(this->parentCell);
-                        w2->PickObject(p2k);
+                        bhkWorld* cellWorld = (bhkWorld*)TESObjectCELL_GetbhkWorld(this->parentCell);
+                        cellWorld->PickObject(p2k);
                         long long off = 0;
                         for (int i = 0; i < coll2.size; ++i, off += 0x60) {
                             Struct_1407f3080_col* col = (Struct_1407f3080_col*)*(char**)(coll2.data + off + 0x50);

@@ -29,7 +29,7 @@ static_assert(sizeof(Struct_14157dc00_node) == 0x128, "Struct_14157dc00_node lay
 
 struct BSShaderProperty;
 
-extern "C" unsigned int sub_14157dc00(void* obj, Opaque_14157dc00_arg2* arg2) {
+extern "C" unsigned int sub_14157dc00(void* obj, Opaque_14157dc00_arg2* context /* src: GUESS (low) */) {
     unsigned int res = 0;
     if (!obj)
         return 0;
@@ -52,7 +52,7 @@ extern "C" unsigned int sub_14157dc00(void* obj, Opaque_14157dc00_arg2* arg2) {
                 if (res == 1)
                     break;
                 void** children = (void**)node->unk118;
-                res = sub_14157dc00(children[i], arg2);
+                res = sub_14157dc00(children[i], context);
                 ++i;
             } while (i < count);
         }

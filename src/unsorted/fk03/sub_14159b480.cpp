@@ -26,12 +26,12 @@ struct Record {
 };
 }  // namespace
 
-extern "C" Record* sub_14159b480(Record* self, const Block24* src, uint16_t a3, uint16_t a4, Struct_14159b480_movePtr* movePtr) {
+extern "C" Record* sub_14159b480(Record* self, const Block24* src, uint16_t firstWord /* src: GUESS (medium) */, uint16_t secondWord /* src: GUESS (medium) */, Struct_14159b480_movePtr* movePtr) {
     Opaque_14159b480_p* p = (Opaque_14159b480_p*)movePtr->unk00;
     movePtr->unk00 = nullptr;
     self->ptr = p;
     self->block = *src;
-    self->w0 = a3;
-    self->w1 = a4;
+    self->w0 = firstWord;
+    self->w1 = secondWord;
     return self;
 }

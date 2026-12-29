@@ -4,6 +4,6 @@
 #include "skd_derived.h"
 struct BGSPerk;
 
-extern "C" BGSPerk* sub_140398034(TESDescription* self, char a2) {
-    return (BGSPerk*)(SKD_DERIVED(BGSPerk, self)->DeletingDtor(a2));
+extern "C" BGSPerk* sub_140398034(TESDescription* self, char deleteFlags /* src: GUESS (high) */) {
+    return (BGSPerk*)(SKD_DERIVED(BGSPerk, self)->DeletingDtor(deleteFlags));
 }

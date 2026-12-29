@@ -102,25 +102,26 @@ struct JsonBuf {
 
 }  // namespace
 
-extern "C" void sub_14128c940(unsigned int a1, const char* a2, const wchar_t* a3, Opaque_14128c940_a4* a4) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_14128c940(unsigned int level /* src: GUESS (medium) */, const char* channel /* src: GUESS (medium) */, const wchar_t* format /* src: GUESS (medium) */, Opaque_14128c940_a4* vaList /* src: GUESS (medium) */) {
     if (g_bnet_Logger_Start_flag) {
         Struct_14128c940_base* base = (Struct_14128c940_base*)bnet_GetGlobalContext();
-        Struct_14128c940_v8* v8 = (Struct_14128c940_v8*)base->unk1A70;
-        if (v8 && !v8->unkB571) {
+        Struct_14128c940_v8* loggerState = (Struct_14128c940_v8*)base->unk1A70;
+        if (loggerState && !loggerState->unkB571) {
             wchar_t buffer[0x800];
-            vswprintf_Thunk(buffer, 0x800, a3, a4);
+            vswprintf_Thunk(buffer, 0x800, format, vaList);
 
-            StrBuf s1;
-            const char* v9 = GetLogLevelName(a1);
-            FixedString_FixedString_Format_8d8b0((__int64)&s1, "%s_%s", a2, v9);
+            StrBuf eventName;
+            const char* levelName = GetLogLevelName(level);
+            FixedString_FixedString_Format_8d8b0((__int64)&eventName, "%s_%s", channel, levelName);
 
             JsonBuf jbuf;
 
-            StrBuf s2;
-            FixedString_FixedString_Format_8d9c0((long long)&s2, "%ls", buffer);
+            StrBuf messageText;
+            FixedString_FixedString_Format_8d9c0((long long)&messageText, "%ls", buffer);
 
-            JsonWriter_WriteTextMember(&jbuf, "message", s2.c_str());
-            bnet_SendLogEvent(a1, s1.c_str(), jbuf.c_str());
+            JsonWriter_WriteTextMember(&jbuf, "message", messageText.c_str());
+            bnet_SendLogEvent(level, eventName.c_str(), jbuf.c_str());
         }
     }
 }

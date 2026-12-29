@@ -25,12 +25,12 @@ struct Vec0xED0 {
 };
 }  // namespace
 
-extern "C" long long sub_141403b40(Opaque_141403b40_a1* a1, s64 a2) {
-    Vec0xED0* v = (Vec0xED0*)a1;
+extern "C" long long sub_141403b40(Opaque_141403b40_a1* list /* src: GUESS (medium) */, s64 newCap /* src: GUESS (medium) */) {
+    Vec0xED0* v = (Vec0xED0*)list;
     ptrdiff_t size = v->last - v->first;
     Elem0xED0* newVec = 0;
     try {
-        newVec = (Elem0xED0*)g_bnet_ModDetails_dtor_pItem((size_t)a2 * sizeof(Elem0xED0));
+        newVec = (Elem0xED0*)g_bnet_ModDetails_dtor_pItem((size_t)newCap * sizeof(Elem0xED0));
         Elem0xED0* last = v->last;
         Elem0xED0* cur = v->first;
         if (cur != last) {
@@ -44,5 +44,5 @@ extern "C" long long sub_141403b40(Opaque_141403b40_a1* a1, s64 a2) {
         g_bnet_ModDetails_dtor_ptr(newVec);
         throw;
     }
-    return std_vector_Change_array_02510((long long*)a1, (long long)newVec, size, a2);
+    return std_vector_Change_array_02510((long long*)list, (long long)newVec, size, newCap);
 }

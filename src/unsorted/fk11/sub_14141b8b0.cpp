@@ -50,10 +50,10 @@ struct Owner {
 extern "C" void std_Sort_unchecked_1a6d0(ElemB0* first, ElemB0* last, intptr_t diff, EmptyPred pred);  // 14141a6d0
 extern "C" char* std_unique(ElemB0* first, ElemB0* last, EmptyPred pred);  // 14141abe0
 
-extern "C" void sub_14141b8b0(Owner** a1, VecB0** a2) {
-    LockGuard guard(&(*a1)->lock);
-    Owner* owner = *a1;
-    VecB0* src = *a2;
+extern "C" void sub_14141b8b0(Owner** ownerRef /* src: GUESS (low) */, VecB0** sourceRef /* src: GUESS (low) */) {
+    LockGuard guard(&(*ownerRef)->lock);
+    Owner* owner = *ownerRef;
+    VecB0* src = *sourceRef;
     ElemB0* it = src->begin();
     ElemB0* end = src->end();
     for (; it != end; ++it) {

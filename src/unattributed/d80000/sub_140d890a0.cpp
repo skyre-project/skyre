@@ -84,6 +84,7 @@ inline void markDirty(char* owner /* src: GUESS (medium) */) {
 }
 }
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_140d890a0(GASFnCall* self /* src: GUESS (high) */) {
     char* thisObj = (char*)self->ThisPtr;  // src: GUESS (medium)
     if (!thisObj || ((int (*)(char*))(*(const GVClass_141a300e0_vtbl**)thisObj)->vf2)(thisObj) != 4)
@@ -118,8 +119,8 @@ extern "C" void sub_140d890a0(GASFnCall* self /* src: GUESS (high) */) {
     } else if (argCount >= 3) {
         Struct_140d890a0_formObj3* formObj3 = (Struct_140d890a0_formObj3*)GASValue_ToObject(GASFnCall_Arg(self, 2), self->Env);  // src: GUESS (medium)
         if (formObj3 && ((ClassIdFn)(*(const GVClass_141a300e0_vtbl**)&formObj3->unk20)->vf2)(&formObj3->unk20) == 0x1e) {
-            double a0 = GASValue_ToNumber(GASFnCall_Arg(self, 0), self->Env);  // src: GUESS (low)
-            double startClamped = 0.0 > a0 ? 0.0 : a0;  // MAXSD  // src: GUESS (medium)
+            double startValue = GASValue_ToNumber(GASFnCall_Arg(self, 0), self->Env);  // src: GUESS (low)
+            double startClamped = 0.0 > startValue ? 0.0 : startValue;  // MAXSD  // src: GUESS (medium)
             double a1v = GASValue_ToNumber(GASFnCall_Arg(self, 1), self->Env);  // src: GUESS (low)
             double endClamped = 0.0 > a1v ? 0.0 : a1v;  // src: GUESS (medium)
             if (!(endClamped < startClamped)) {

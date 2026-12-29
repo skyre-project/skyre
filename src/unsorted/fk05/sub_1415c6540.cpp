@@ -173,22 +173,23 @@ __forceinline char* FindSizerItem(char* sizer, void* target) {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1415c6540(Struct_1415c6540* self) {
-    Struct_1415c6540_p180* p180 = (Struct_1415c6540_p180*)self->unk180;
-    p180->unkA8 = 1;
-    p180->unkA0 = 0;
+    Struct_1415c6540_p180* statusBlock = (Struct_1415c6540_p180*)self->unk180;
+    statusBlock->unkA8 = 1;
+    statusBlock->unkA0 = 0;
 
-    Struct_1415c6540_p70* p70 = (Struct_1415c6540_p70*)self->unk70;
-    Struct_1415c6540_node* w = p70->unk08;
+    Struct_1415c6540_p70* layoutHolder = (Struct_1415c6540_p70*)self->unk70;
+    Struct_1415c6540_node* w = layoutHolder->unk08;
     if (w->unk94 != 0xFF000000u) {
         w->unk94 = 0xFF000000u;
-        p70 = (Struct_1415c6540_p70*)self->unk70;
+        layoutHolder = (Struct_1415c6540_p70*)self->unk70;
     }
 
-    Struct_1415c6540_node* w2 = p70->unk08;
-    if (w2->unk98 != 0xFF000000u) {
-        w2->unk98 = 0xFF000000u;
-        Struct_1415c6540_child* child = w2->unk68;
+    Struct_1415c6540_node* secondNode = layoutHolder->unk08;
+    if (secondNode->unk98 != 0xFF000000u) {
+        secondNode->unk98 = 0xFF000000u;
+        Struct_1415c6540_child* child = secondNode->unk68;
         if (child && child->unk98 != 0xFF000000u) {
             RefCountObj* obj = (RefCountObj*)child->unkD8;
             if (obj)
@@ -210,37 +211,37 @@ extern "C" void sub_1415c6540(Struct_1415c6540* self) {
     bar->unk68 = total;
 
     Struct_1415c6540_node* node = ((Struct_1415c6540_unk70*)self->unk70)->unk08;
-    float y2 = node->unk18;
-    float x2 = node->unk14;
-    float y1 = node->unk10;
-    float x1 = node->unk0C;
+    float bottom = node->unk18;
+    float right = node->unk14;
+    float top = node->unk10;
+    float left = node->unk0C;
 
     Rect4f rect;
-    rect.x1 = x1;
-    rect.y1 = y1;
-    rect.x2 = x2;
-    rect.y2 = y2;
+    rect.x1 = left;
+    rect.y1 = top;
+    rect.x2 = right;
+    rect.y2 = bottom;
 
     for (Struct_1415c6540_p* p = node->unk30; p; p = (Struct_1415c6540_p*)p->unk30) {
         float px = p->unk0C;
         float py = p->unk10;
-        float nx1 = px + x1;
-        float nx2 = px + x2;
-        y1 = y1 + py;
-        y2 = y2 + py;
-        rect.x1 = nx1;
-        x1 = nx1;
-        rect.x2 = nx2;
-        x2 = nx2;
-        rect.y1 = y1;
-        rect.y2 = y2;
+        float shiftedLeft = px + left;
+        float shiftedRight = px + right;
+        top = top + py;
+        bottom = bottom + py;
+        rect.x1 = shiftedLeft;
+        left = shiftedLeft;
+        rect.x2 = shiftedRight;
+        right = shiftedRight;
+        rect.y1 = top;
+        rect.y2 = bottom;
     }
 
     if (bar->unk00 == (void*)vtbl_141b582f0) {
-        bar->unk0C = x1;
-        bar->unk10 = y1;
-        bar->unk14 = x2;
-        bar->unk18 = y2;
+        bar->unk0C = left;
+        bar->unk10 = top;
+        bar->unk14 = right;
+        bar->unk18 = bottom;
     } else {
         (*(void (**)(char*, Rect4f*))(bar->unk00)->unk40)((char*)bar, &rect);
         bar = (Struct_1415c6540_bar*)self->unk188;

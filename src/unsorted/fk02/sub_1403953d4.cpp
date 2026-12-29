@@ -3,6 +3,6 @@
 #include "types/BGSNote.h"
 #include "skd_derived.h"
 
-extern "C" BGSNote* sub_1403953d4(TESModel* a1, unsigned int a2) {
-    return (BGSNote*)SKD_DERIVED(BGSNote, a1)->DeletingDtor(a2);
+extern "C" BGSNote* sub_1403953d4(TESModel* subobject /* src: GUESS (high) */, unsigned int deleteFlags /* src: GUESS (high) */) {
+    return (BGSNote*)SKD_DERIVED(BGSNote, subobject)->DeletingDtor(deleteFlags);
 }

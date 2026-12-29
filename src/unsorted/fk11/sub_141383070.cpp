@@ -28,21 +28,22 @@ struct WorkPair {
 };
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_141383070(WorkPair* pairs) {
     WorkPair* end = pairs + 2;
     for (WorkPair* it = pairs; it != end; ++it) {
         bnet_CriticalSection_Lock(&it->queues[0].cs);
-        Opaque_141383070_h0* h0 = (Opaque_141383070_h0*)it->queues[0].head;
-        void* t0 = it->queues[0].tail;
+        Opaque_141383070_h0* headFirst = (Opaque_141383070_h0*)it->queues[0].head;
+        void* tailFirst = it->queues[0].tail;
         bnet_CriticalSection_Unlock(&it->queues[0].cs);
-        if (h0 != t0)
+        if (headFirst != tailFirst)
             return true;
 
         bnet_CriticalSection_Lock(&it->queues[1].cs);
-        Opaque_141383070_h1* h1 = (Opaque_141383070_h1*)it->queues[1].head;
-        void* t1 = it->queues[1].tail;
+        Opaque_141383070_h1* headSecond = (Opaque_141383070_h1*)it->queues[1].head;
+        void* tailSecond = it->queues[1].tail;
         bnet_CriticalSection_Unlock(&it->queues[1].cs);
-        if (h1 != t1)
+        if (headSecond != tailSecond)
             return true;
 
         Queue& inactive = it->queues[it->activeIdx ^ 1];

@@ -63,15 +63,16 @@ extern "C" double GASValue_ToNumber(void* v, GASEnvironment* env);  // 140d0e090
 extern "C" long long* GASValue_ToStringImpl(void* v, void* out, GASEnvironment* ctx, int base, char noMeta);  // 140d0ead0
 extern "C" void GASValue_SetNumber(GASValue* a1, double a2);  // 140d2e430
 
-extern "C" void sub_140db1e90(Struct_140db1e90_a1* a1) {
-    if (!GASFnCall_CheckThisPtr((GASFnCall*)a1, 8)) {
-        GASFnCall_ThisPtrError(a1, "String", 0, 0);
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140db1e90(Struct_140db1e90_a1* call /* src: GUESS (medium) */) {
+    if (!GASFnCall_CheckThisPtr((GASFnCall*)call, 8)) {
+        GASFnCall_ThisPtrError(call, "String", 0, 0);
         return;
     }
 
-    Struct_140db1e90_obj* obj = (Struct_140db1e90_obj*)a1->unk10;
-    if (a1->unk38 < 1) {
-        Struct_140d0cd70* res = (Struct_140d0cd70*)a1->unk08;  // src: GUESS (confidence: low) (read off the code: res -> Struct_140d0cd70)
+    Struct_140db1e90_obj* obj = (Struct_140db1e90_obj*)call->unk10;
+    if (call->unk38 < 1) {
+        Struct_140d0cd70* res = (Struct_140d0cd70*)call->unk08;  // src: GUESS (confidence: low) (read off the code: res -> Struct_140d0cd70)
         if (res->unk00 >= 5) {
             GASValue_DropRefs(res);
         }
@@ -83,50 +84,50 @@ extern "C" void sub_140db1e90(Struct_140db1e90_a1* a1) {
     Struct_140db1e90_strSearch* strThis = (Struct_140db1e90_strSearch*)*(long long*)(obj ? (char*)&obj->unk48 : (char*)0x68);
     strThis->unk10 += 1;
 
-    long long env = (long long)a1->unk30;
-    char* arg0 = GASFnCall_Arg(a1, 0);
+    long long env = (long long)call->unk30;
+    char* firstSlot = GASFnCall_Arg(call, 0);
     int lastIndex = -1;
     Struct_140db1e90_strSearch* strSearch;
-    GASValue_ToStringImpl(arg0, &strSearch, (GASEnvironment*)env, -1, 0);
+    GASValue_ToStringImpl(firstSlot, &strSearch, (GASEnvironment*)env, -1, 0);
 
     if ((unsigned int)GASString_GetLength((GASString*)&strSearch) == 0) {
         unsigned int len = GASString_GetLength((GASString*)&strThis);
-        GASValue_SetNumber((GASValue*)a1->unk08, (double)(int64_t)len);
+        GASValue_SetNumber((GASValue*)call->unk08, (double)(int64_t)len);
     } else {
         int maxIdx = 0x7FFFFFF;
         Opaque_140db1e90_pThis* pThis = (Opaque_140db1e90_pThis*)strThis->unk00;
         Opaque_140db1e90_pSearch* pSearch = (Opaque_140db1e90_pSearch*)strSearch->unk00;
-        if (a1->unk38 > 1) {
-            Val* arg1 = (Val*)GASFnCall_Arg(a1, 1);
-            maxIdx = GASValue_ToNumber(arg1, (GASEnvironment*)a1->unk30);
+        if (call->unk38 > 1) {
+            Val* secondSlot = (Val*)GASFnCall_Arg(call, 1);
+            maxIdx = GASValue_ToNumber(secondSlot, (GASEnvironment*)call->unk30);
         }
 
         int firstSearch = Scaleform_UTF8Util_DecodeNextChar_Advance0(&pSearch);
         int i = 0;
         for (int c = Scaleform_UTF8Util_DecodeNextChar_Advance0(&pThis); c != 0; c = Scaleform_UTF8Util_DecodeNextChar_Advance0(&pThis)) {
             if (i <= maxIdx && c == firstSearch) {
-                Opaque_140db1e90_pThis* s1 = pThis;
-                Opaque_140db1e90_pSearch* s2 = pSearch;
-                int c1 = Scaleform_UTF8Util_DecodeNextChar_Advance0(&s1);
-                int c2 = Scaleform_UTF8Util_DecodeNextChar_Advance0(&s2);
-                while (c1 != 0) {
-                    if (c2 == 0 || c1 != c2) {
+                Opaque_140db1e90_pThis* thisCursor = pThis;
+                Opaque_140db1e90_pSearch* searchCursor = pSearch;
+                int thisChar = Scaleform_UTF8Util_DecodeNextChar_Advance0(&thisCursor);
+                int searchChar = Scaleform_UTF8Util_DecodeNextChar_Advance0(&searchCursor);
+                while (thisChar != 0) {
+                    if (searchChar == 0 || thisChar != searchChar) {
                         break;
                     }
-                    c1 = Scaleform_UTF8Util_DecodeNextChar_Advance0(&s1);
-                    c2 = Scaleform_UTF8Util_DecodeNextChar_Advance0(&s2);
+                    thisChar = Scaleform_UTF8Util_DecodeNextChar_Advance0(&thisCursor);
+                    searchChar = Scaleform_UTF8Util_DecodeNextChar_Advance0(&searchCursor);
                 }
-                if (c2 == 0) {
+                if (searchChar == 0) {
                     lastIndex = i;
                 }
-                if (c1 == 0) {
+                if (thisChar == 0) {
                     break;
                 }
             }
             ++i;
         }
 
-        Struct_140d0cd70* res = (Struct_140d0cd70*)a1->unk08;
+        Struct_140d0cd70* res = (Struct_140d0cd70*)call->unk08;
         if (res->unk00 >= 5) {
             GASValue_DropRefs(res);
         }

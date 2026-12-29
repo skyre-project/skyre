@@ -64,10 +64,10 @@ struct SmartPtr {
 };
 }  // namespace
 
-extern "C" bool sub_14037b8d0(SCRIPT_PARAMETER* scriptparameter, SCRIPT_FUNCTION__ScriptData* scriptfunctionScriptData, TESObjectREFR* reference, TESObjectREFR* a4, Script* script, ScriptLocals* scriptLocals, double* unusedArg /* src: GUESS (low) */, unsigned* a8) {
+extern "C" bool sub_14037b8d0(SCRIPT_PARAMETER* scriptparameter, SCRIPT_FUNCTION__ScriptData* scriptfunctionScriptData, TESObjectREFR* reference, TESObjectREFR* a4, Script* script, ScriptLocals* scriptLocals, double* unusedArg /* src: GUESS (low) */, unsigned* offset /* src: GUESS (medium) */) {
     (void)unusedArg;
     Struct_14037b8d0_obj* obj = nullptr;
-    if (!Script_ParseParameters(scriptparameter, (char*)scriptfunctionScriptData, a8, reference, a4, script, scriptLocals, &obj)) {
+    if (!Script_ParseParameters(scriptparameter, (char*)scriptfunctionScriptData, offset, reference, a4, script, scriptLocals, &obj)) {
         return false;
     }
 

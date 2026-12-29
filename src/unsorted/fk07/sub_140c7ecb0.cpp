@@ -16,6 +16,6 @@ struct Opaque_140c7ecb0_a4;
 
 extern "C" void* hkpBvTreeAgent_updateShapeCollectionFilter(void* a1, void* a2, void* a3, void* a4, void* a5);  // 140c7d670
 
-extern "C" void* sub_140c7ecb0(Opaque_140c7ecb0_a1* a1, Opaque_140c7ecb0_a2* a2, Opaque_140c7ecb0_a3* a3, Opaque_140c7ecb0_a4* a4, void* a5) {
-    return hkpBvTreeAgent_updateShapeCollectionFilter(a1, a3, a2, a4, a5);
+extern "C" void* sub_140c7ecb0(Opaque_140c7ecb0_a1* agentRef /* src: GUESS (low) */, Opaque_140c7ecb0_a2* bodyOne /* src: GUESS (low) */, Opaque_140c7ecb0_a3* bodyTwo /* src: GUESS (low) */, Opaque_140c7ecb0_a4* collector /* src: GUESS (low) */, void* filterInfo /* src: GUESS (low) */) {
+    return hkpBvTreeAgent_updateShapeCollectionFilter(agentRef, bodyTwo, bodyOne, collector, filterInfo);
 }

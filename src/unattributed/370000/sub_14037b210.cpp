@@ -26,7 +26,7 @@ extern "C" void ConsoleLog_PrintLine(void* a, void* b, ...);  // 14090f1b0
 extern "C" char DAT_14324f0b0[];
 extern "C" void* DAT_1431dfb70;
 
-extern "C" char sub_14037b210(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* paramData /* src: GUESS (medium) */, TESObjectREFR* refr /* src: GUESS (medium) */, TESObjectREFR* arg4 /* src: GUESS (low) */, Script* scriptRef /* src: GUESS (medium) */, ScriptLocals* ctx /* src: GUESS (low) */, double* unusedArg7 /* src: GUESS (low) */, int* paramOffset /* src: GUESS (medium) */) {
+extern "C" char sub_14037b210(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* paramData /* src: GUESS (medium) */, TESObjectREFR* refr /* src: GUESS (medium) */, TESObjectREFR* secondRef /* src: GUESS (low) */, Script* scriptRef /* src: GUESS (medium) */, ScriptLocals* ctx /* src: GUESS (low) */, double* unusedArg7 /* src: GUESS (low) */, int* paramOffset /* src: GUESS (medium) */) {
     unsigned imotionType /* name src: FO4_PDB */ = 2;  // out param from ParseParameters: 0/1/2 selects the toggle action (name was: mode (GUESS low))
     TESObjectREFR* actor = 0;  // src: GUESS (medium)
     volatile long* refPtr;  // src: GUESS (low)
@@ -35,7 +35,7 @@ extern "C" char sub_14037b210(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, 
     if (((char*)refr)[0x1a] == 0x3e)
         actor = refr;
     if (actor) {
-        if (Script_ParseParameters(self, (char*)paramData, paramOffset, refr, arg4, scriptRef, ctx, &imotionType /* src: GUESS (low) */)) {
+        if (Script_ParseParameters(self, (char*)paramData, paramOffset, refr, secondRef, scriptRef, ctx, &imotionType /* src: GUESS (low) */)) {
             refPtr = *(volatile long**)Actor_QMovementControllerNPC((Actor*)refr);  // src: GUESS (low)
             // hold a reference on the resolved object while it is in use
             if (refPtr && (_InterlockedIncrement(refPtr + 2), (driver = (*(char* (**)(volatile long*, void*))((*(char**)refPtr) + 0x18))(refPtr, IMovementMotionDrivenControl_TypeString)) != 0) && imotionType <= 2) {

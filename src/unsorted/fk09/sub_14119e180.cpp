@@ -13,6 +13,7 @@ struct PngRowInfo {
 };
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_14119e180(PngRowInfo* row_info, uint8_t* row) {
     uint8_t color_type = row_info->color_type;
     if ((color_type & 2) == 0)
@@ -47,11 +48,11 @@ extern "C" void sub_14119e180(PngRowInfo* row_info, uint8_t* row) {
 
         uint8_t* rp = row;
         for (uint32_t i = 0; i < row_width; i++, rp += bytes_per_pixel) {
-            uint32_t s0 = ((uint32_t)rp[0] << 8) | rp[1];
-            uint32_t s1 = ((uint32_t)rp[2] << 8) | rp[3];
-            uint32_t s2 = ((uint32_t)rp[4] << 8) | rp[5];
-            uint32_t red = (uint32_t)((s0 + s1) & 0xffff);
-            uint32_t blue = (uint32_t)((s2 + s1) & 0xffff);
+            uint32_t redSample = ((uint32_t)rp[0] << 8) | rp[1];
+            uint32_t greenSample = ((uint32_t)rp[2] << 8) | rp[3];
+            uint32_t blueSample = ((uint32_t)rp[4] << 8) | rp[5];
+            uint32_t red = (uint32_t)((redSample + greenSample) & 0xffff);
+            uint32_t blue = (uint32_t)((blueSample + greenSample) & 0xffff);
             rp[0] = (uint8_t)((red >> 8) & 0xff);
             rp[1] = (uint8_t)(red & 0xff);
             rp[4] = (uint8_t)((blue >> 8) & 0xff);

@@ -19,15 +19,15 @@ struct Vec64 {
 };
 }  // namespace
 
-extern "C" Vec64* sub_141337760(Vec64* a1, const Vec64* a2) {
-    if (a1 != a2) {
-        uint64_t* src_last = a2->last;
-        uint64_t* src_first = a2->first;
-        uint64_t* dst_first = a1->first;
+extern "C" Vec64* sub_141337760(Vec64* dest /* src: GUESS (high) */, const Vec64* source /* src: GUESS (high) */) {
+    if (dest != source) {
+        uint64_t* src_last = source->last;
+        uint64_t* src_first = source->first;
+        uint64_t* dst_first = dest->first;
         ptrdiff_t byte_len = (char*)src_last - (char*)src_first;
         size_t new_size = byte_len >> 3;
-        size_t old_size = ((char*)a1->last - (char*)dst_first) >> 3;
-        size_t old_cap = ((char*)a1->end - (char*)dst_first) >> 3;
+        size_t old_size = ((char*)dest->last - (char*)dst_first) >> 3;
+        size_t old_cap = ((char*)dest->end - (char*)dst_first) >> 3;
 
         if (new_size > old_cap) {
             if (new_size > 0x1FFFFFFFFFFFFFFFULL) {
@@ -44,24 +44,24 @@ extern "C" Vec64* sub_141337760(Vec64* a1, const Vec64* a2) {
             if (dst_first && g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr) {
                 g_bnet_ModDetails_dtor_ptr(dst_first);
             }
-            std_vector_Buy_3bac0(a1, new_size);
-            uint64_t* out = a1->first;
+            std_vector_Buy_3bac0(dest, new_size);
+            uint64_t* out = dest->first;
             for (const uint64_t* p = src_first; p != src_last; ++p, ++out) {
                 *out = *p;
             }
-            a1->last = out;
+            dest->last = out;
         } else if (new_size > old_size) {
             crt_memmove(dst_first, src_first, old_size * 8);
-            uint64_t* out = a1->last;
+            uint64_t* out = dest->last;
             for (const uint64_t* p = src_first + old_size; p != src_last; ++p, ++out) {
                 *out = *p;
             }
-            a1->last = out;
+            dest->last = out;
         } else {
             uint64_t* new_last = dst_first + new_size;
             crt_memmove(dst_first, src_first, byte_len);
-            a1->last = new_last;
+            dest->last = new_last;
         }
     }
-    return a1;
+    return dest;
 }

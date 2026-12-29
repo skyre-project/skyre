@@ -16,10 +16,10 @@ struct Struct_140b27b70_self {
 static_assert(sizeof(Struct_140b27b70_self) == 0x78, "Struct_140b27b70_self layout");
 }
 
-extern "C" uint64_t sub_140b27b70(Struct_140b27b70_self* self, u64 a2, uint16_t a3) {
+extern "C" uint64_t sub_140b27b70(Struct_140b27b70_self* self, u64 handle /* src: GUESS (low) */, uint16_t flagBits /* src: GUESS (low) */) {
     self->unk58 = 0;
     self->unk60 = 0;
-    self->unk68 = a2;
-    self->unk70 = a3;
+    self->unk68 = handle;
+    self->unk70 = flagBits;
     return 0;
 }

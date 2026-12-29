@@ -13,7 +13,7 @@ extern "C" void sub_140854480(void* obj, char* data);
 extern "C" char DAT_141b58020[];
 extern "C" void* DAT_143254a78;
 
-extern "C" char sub_140377dc0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* arg3 /* src: GUESS (low) */, TESObjectREFR* arg4 /* src: GUESS (low) */, Script* arg5 /* src: GUESS (low) */, ScriptLocals* arg6 /* src: GUESS (low) */, double* unused7 /* src: GUESS (low) */, unsigned* off /* src: GUESS (medium) */) {
+extern "C" char sub_140377dc0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (medium) */, TESObjectREFR* reference /* src: GUESS (low) */, TESObjectREFR* secondRef /* src: GUESS (low) */, Script* scriptObj /* src: GUESS (low) */, ScriptLocals* locals /* src: GUESS (low) */, double* unused7 /* src: GUESS (low) */, unsigned* off /* src: GUESS (medium) */) {
     char defaultBuffer[520];  // src: GUESS (medium) copy of the Default string
     u64 i = 0;  // src: GUESS (high)
     char ch;  // src: GUESS (high)
@@ -21,7 +21,7 @@ extern "C" char sub_140377dc0(SCRIPT_PARAMETER* self /* src: GUESS (medium) */, 
         ch = str_Empty_19[i];
         defaultBuffer[i++] = ch;
     } while (ch);
-    char parsed = Script_ParseParameters(self, (char*)data, off, arg3, arg4, arg5, arg6, defaultBuffer);  // src: GUESS (medium)
+    char parsed = Script_ParseParameters(self, (char*)data, off, reference, secondRef, scriptObj, locals, defaultBuffer);  // src: GUESS (medium)
     if (parsed) {
         sub_140854480(pCombatManager, defaultBuffer);
         return 1;

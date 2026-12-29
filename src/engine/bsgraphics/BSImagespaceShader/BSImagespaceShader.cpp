@@ -588,10 +588,10 @@ long long BSImagespaceShader::DispatchCopySubRegion() {
 // sub_141541f40  name: BSImagespaceShader::RenderSSAO  // src: COMMONLIB (CommonLibSSE-po3)
 // sub_141541f40: ambient occlusion / screen-space reflection render pass
 // locals: src: GUESS (confidence: medium) (named from their use)
-unsigned int BSImagespaceShader::RenderSSAO(int stage /* src: GUESS (medium) */, unsigned int a3) {
+unsigned int BSImagespaceShader::RenderSSAO(int stage /* src: GUESS (medium) */, unsigned int targetSlot /* src: GUESS (medium) */) {
     SKD_FN(141541f40);
     BSImagespaceShader* const self_ = this;  // src: GUESS (medium)
-    int64_t v4 = stage;
+    int64_t stageIndex = stage;
     char* r15_base = BSGraphics_gRenderer;
 
     if (!g_Main_RenderWorld_flag_2) {
@@ -678,28 +678,28 @@ unsigned int BSImagespaceShader::RenderSSAO(int stage /* src: GUESS (medium) */,
 
             sub_14158bec0(*(char**)&this->vertexShaders.pad08, &bec0_buf);
 
-            unsigned int v33 = g_BSGraphics_Renderer_Init_07b70_int;
+            unsigned int intFlags = g_BSGraphics_Renderer_Init_07b70_int;
             if (i <= 4) {
                 if (g_BSGraphics_Renderer_Init_07b70_int_5 != 0) {
                     g_BSGraphics_Renderer_Init_07b70_int_5 = 0;
-                    v33 |= 1u;
-                    g_BSGraphics_Renderer_Init_07b70_int = v33;
+                    intFlags |= 1u;
+                    g_BSGraphics_Renderer_Init_07b70_int = intFlags;
                 }
                 if (g_BSGraphics_Renderer_Init_07b70_int_20 != 0) {
                     g_BSGraphics_Renderer_Init_07b70_int_20 = 0;
-                    v33 |= 1u;
-                    g_BSGraphics_Renderer_Init_07b70_int = v33;
+                    intFlags |= 1u;
+                    g_BSGraphics_Renderer_Init_07b70_int = intFlags;
                 }
             } else {
                 if (g_BSGraphics_Renderer_Init_07b70_int_5 != 0) {
                     g_BSGraphics_Renderer_Init_07b70_int_5 = 0;
-                    v33 |= 1u;
-                    g_BSGraphics_Renderer_Init_07b70_int = v33;
+                    intFlags |= 1u;
+                    g_BSGraphics_Renderer_Init_07b70_int = intFlags;
                 }
                 if (g_BSGraphics_Renderer_Init_07b70_int_20 != 1) {
                     g_BSGraphics_Renderer_Init_07b70_int_20 = 1;
-                    v33 |= 1u;
-                    g_BSGraphics_Renderer_Init_07b70_int = v33;
+                    intFlags |= 1u;
+                    g_BSGraphics_Renderer_Init_07b70_int = intFlags;
                 }
             }
 
@@ -740,61 +740,61 @@ unsigned int BSImagespaceShader::RenderSSAO(int stage /* src: GUESS (medium) */,
             copy = saved_v10;
         }
 
-        uint8_t v36 = g_ConfigureSAO_Execute_flag;
-        if (v36) {
+        uint8_t isHalfRes = g_ConfigureSAO_Execute_flag;
+        if (isHalfRes) {
             targetHeight = (unsigned int)targetHeight >> 1;
             copy = (unsigned int)copy >> 1;
         }
 
-        float f9 = (float)(int64_t)(unsigned int)targetHeight;  // src: GUESS (low)
-        float f10 = (float)(int64_t)(unsigned int)copy;  // src: GUESS (low)
-        __m128 v157 = pack4(-2.0f / (f9 * projScaleX), -2.0f / (f10 * projScaleY), 1.0f / projScaleX, 1.0f / projScaleY);
-        float v43 = 1.0f / f9;
-        float v44 = 1.0f / f10;
-        __m128 v159 = pack4(f9, f10, v43, v44);
+        float bufferWidth = (float)(int64_t)(unsigned int)targetHeight;  // src: GUESS (low)
+        float bufferHeight = (float)(int64_t)(unsigned int)copy;  // src: GUESS (low)
+        __m128 projParams = pack4(-2.0f / (bufferWidth * projScaleX), -2.0f / (bufferHeight * projScaleY), 1.0f / projScaleX, 1.0f / projScaleY);
+        float invWidth = 1.0f / bufferWidth;
+        float invHeight = 1.0f / bufferHeight;
+        __m128 sizeParams = pack4(bufferWidth, bufferHeight, invWidth, invHeight);
 
-        float v48 = g_ConfigureSAO_Execute_float_3;
-        float pow_res = crt_powf(v48, 6.0f);  // src: GUESS (low)
-        __m128 v158 = pack4(randomValue, v48 * 100.0f, g_ConfigureSAO_Execute_float_2, g_ConfigureSAO_Execute_float / pow_res);
-        __m128 v160 = pack4(g_ConfigureSAO_Execute_float_4, v48 * v48, g_ConfigureSAO_Execute_float_5, nearFarProduct / ((nearMinusFar * 0.01f) + saved_v8));
+        float aoScale = g_ConfigureSAO_Execute_float_3;
+        float pow_res = crt_powf(aoScale, 6.0f);  // src: GUESS (low)
+        __m128 noiseParams = pack4(randomValue, aoScale * 100.0f, g_ConfigureSAO_Execute_float_2, g_ConfigureSAO_Execute_float / pow_res);
+        __m128 aoParams = pack4(g_ConfigureSAO_Execute_float_4, aoScale * aoScale, g_ConfigureSAO_Execute_float_5, nearFarProduct / ((nearMinusFar * 0.01f) + saved_v8));
 
         struct {  // src: GUESS (medium)
             __m128 a, b, c, d;
-        } c0a0_buf = {v157, v158, v159, v160};
+        } c0a0_buf = {projParams, noiseParams, sizeParams, aoParams};
 
-        int v55 = ((int*)&this->vertexShaders.entries)[1];
-        int v56 = (int)v36 + 2 * v55;
-        int idx_sub = (int)v36 - 2 * v55 + 2;  // src: GUESS (low)
+        int parity = ((int*)&this->vertexShaders.entries)[1];
+        int slotBase = (int)isHalfRes + 2 * parity;
+        int idx_sub = (int)isHalfRes - 2 * parity + 2;  // src: GUESS (low)
 
-        unsigned int v57 = g_BSGraphics_Renderer_Init_07b70_index;
+        unsigned int indexFlags = g_BSGraphics_Renderer_Init_07b70_index;
         if (g_BSGraphics_Renderer_Init_07b70_ptr != g_BSImagespaceShader_RenderSSAO_qword) {
             g_BSGraphics_Renderer_Init_07b70_ptr = g_BSImagespaceShader_RenderSSAO_qword;
-            v57 |= 1u;
-            g_BSGraphics_Renderer_Init_07b70_index = v57;
+            indexFlags |= 1u;
+            g_BSGraphics_Renderer_Init_07b70_index = indexFlags;
         }
         uint64_t tex_1610 = *(uint64_t*)&((Struct_141541f40_r15_base_el_c*)&((BSGraphics__Renderer*)r15_base)->unk1610)[(int64_t)idx_sub].unk00;  // src: GUESS (low)
         if (g_BSGraphics_Renderer_Init_07b70_ptr_3 != tex_1610) {
             g_BSGraphics_Renderer_Init_07b70_ptr_3 = tex_1610;
-            v57 |= 4u;
-            g_BSGraphics_Renderer_Init_07b70_index = v57;
+            indexFlags |= 4u;
+            g_BSGraphics_Renderer_Init_07b70_index = indexFlags;
         }
 
-        unsigned int v58 = g_BSGraphics_Renderer_Init_07b70_int;
+        unsigned int intBits = g_BSGraphics_Renderer_Init_07b70_int;
         if (g_BSGraphics_Renderer_Init_07b70_int_7 != 0) {
             g_BSGraphics_Renderer_Init_07b70_int_7 = 0;
-            v58 |= 4u;
-            g_BSGraphics_Renderer_Init_07b70_int = v58;
+            intBits |= 4u;
+            g_BSGraphics_Renderer_Init_07b70_int = intBits;
         }
         if (g_BSGraphics_Renderer_Init_07b70_int_22 != 1) {
             g_BSGraphics_Renderer_Init_07b70_int_22 = 1;
-            v58 |= 4u;
-            g_BSGraphics_Renderer_Init_07b70_int = v58;
+            intBits |= 4u;
+            g_BSGraphics_Renderer_Init_07b70_int = intBits;
         }
 
         if (g_BSGraphics_Renderer_Init_07b70_ptr_4 != g_ImageSpaceEffectDepthOfField_Render_3e620_qword) {
             g_BSGraphics_Renderer_Init_07b70_ptr_4 = g_ImageSpaceEffectDepthOfField_Render_3e620_qword;
-            v57 |= 8u;
-            g_BSGraphics_Renderer_Init_07b70_index = v57;
+            indexFlags |= 8u;
+            g_BSGraphics_Renderer_Init_07b70_index = indexFlags;
         }
 
         int idx_900 = ImageSpaceEffectTemporalAA_GetHistoryTarget();  // src: GUESS (low)
@@ -804,18 +804,18 @@ unsigned int BSImagespaceShader::RenderSSAO(int stage /* src: GUESS (medium) */,
             g_BSGraphics_Renderer_Init_07b70_index |= 2u;
         }
 
-        BSGraphics_Renderer_SetRenderTarget(BSGraphics_gRenderTargetManager, 0, v56 + 0x3E, 3, 1);
+        BSGraphics_Renderer_SetRenderTarget(BSGraphics_gRenderTargetManager, 0, slotBase + 0x3E, 3, 1);
 
-        unsigned int v60 = g_BSGraphics_Renderer_Init_07b70_int;
+        unsigned int intMode = g_BSGraphics_Renderer_Init_07b70_int;
         if (g_BSGraphics_Renderer_Init_07b70_int_5 != 0) {
             g_BSGraphics_Renderer_Init_07b70_int_5 = 0;
-            v60 |= 1u;
-            g_BSGraphics_Renderer_Init_07b70_int = v60;
+            intMode |= 1u;
+            g_BSGraphics_Renderer_Init_07b70_int = intMode;
         }
         if (g_BSGraphics_Renderer_Init_07b70_int_20 != 2) {
             g_BSGraphics_Renderer_Init_07b70_int_20 = 2;
-            v60 |= 1u;
-            g_BSGraphics_Renderer_Init_07b70_int = v60;
+            intMode |= 1u;
+            g_BSGraphics_Renderer_Init_07b70_int = intMode;
         }
 
         BSImagespaceShader* obj_40_48;  // src: GUESS (low)
@@ -829,56 +829,56 @@ unsigned int BSImagespaceShader::RenderSSAO(int stage /* src: GUESS (medium) */,
         }
         BSImagespaceShader_Render_65090(obj_40_48, 0);
 
-        unsigned int v62 = g_BSGraphics_Renderer_Init_07b70_int;
+        unsigned int intSet = g_BSGraphics_Renderer_Init_07b70_int;
         if (g_BSGraphics_Renderer_Init_07b70_int_5 != 0) {
             g_BSGraphics_Renderer_Init_07b70_int_5 = 0;
-            v62 |= 1u;
-            g_BSGraphics_Renderer_Init_07b70_int = v62;
+            intSet |= 1u;
+            g_BSGraphics_Renderer_Init_07b70_int = intSet;
         }
         if (g_BSGraphics_Renderer_Init_07b70_int_20 != 3) {
             g_BSGraphics_Renderer_Init_07b70_int_20 = 3;
-            v62 |= 1u;
-            g_BSGraphics_Renderer_Init_07b70_int = v62;
+            intSet |= 1u;
+            g_BSGraphics_Renderer_Init_07b70_int = intSet;
         }
         if (g_BSGraphics_Renderer_Init_07b70_int_7 != 0) {
             g_BSGraphics_Renderer_Init_07b70_int_7 = 0;
-            v62 |= 4u;
-            g_BSGraphics_Renderer_Init_07b70_int = v62;
+            intSet |= 4u;
+            g_BSGraphics_Renderer_Init_07b70_int = intSet;
         }
         if (g_BSGraphics_Renderer_Init_07b70_int_22 != 3) {
             g_BSGraphics_Renderer_Init_07b70_int_22 = 3;
-            v62 |= 4u;
-            g_BSGraphics_Renderer_Init_07b70_int = v62;
+            intSet |= 4u;
+            g_BSGraphics_Renderer_Init_07b70_int = intSet;
         }
 
-        unsigned int v63 = g_BSGraphics_Renderer_Init_07b70_index;
+        unsigned int indexBits = g_BSGraphics_Renderer_Init_07b70_index;
         if (g_BSGraphics_Renderer_Init_07b70_ptr != 0) {
             g_BSGraphics_Renderer_Init_07b70_ptr = 0;
-            v63 |= 1u;
-            g_BSGraphics_Renderer_Init_07b70_index = v63;
+            indexBits |= 1u;
+            g_BSGraphics_Renderer_Init_07b70_index = indexBits;
         }
         if (g_BSGraphics_Renderer_Init_07b70_ptr_3 != 0) {
             g_BSGraphics_Renderer_Init_07b70_ptr_3 = 0;
-            v63 |= 4u;
-            g_BSGraphics_Renderer_Init_07b70_index = v63;
+            indexBits |= 4u;
+            g_BSGraphics_Renderer_Init_07b70_index = indexBits;
         }
         if (g_BSGraphics_Renderer_Init_07b70_ptr_4 != 0) {
             g_BSGraphics_Renderer_Init_07b70_ptr_4 = 0;
-            v63 |= 8u;
-            g_BSGraphics_Renderer_Init_07b70_index = v63;
+            indexBits |= 8u;
+            g_BSGraphics_Renderer_Init_07b70_index = indexBits;
         }
         if (g_BSGraphics_Renderer_Init_07b70_ptr_2 != 0) {
             g_BSGraphics_Renderer_Init_07b70_ptr_2 = 0;
-            v63 |= 2u;
-            g_BSGraphics_Renderer_Init_07b70_index = v63;
+            indexBits |= 2u;
+            g_BSGraphics_Renderer_Init_07b70_index = indexBits;
         }
         BSGraphics_State_FlushDeferredState(0);
 
-        __m128 b880_buf = pack4(f9, f10, v43, v44);  // src: GUESS (low)
+        __m128 b880_buf = pack4(bufferWidth, bufferHeight, invWidth, invHeight);  // src: GUESS (low)
         sub_14158b880(((char**)this)[0], &b880_buf);
         BSGraphics_Renderer_SetRenderTarget(BSGraphics_gRenderTargetManager, 0, (int)g_ConfigureSAO_Execute_flag + 0x42, 3, 1);
 
-        uint64_t tex_56 = *(uint64_t*)&((Struct_141541f40_r15_base_el_c*)&((BSGraphics__Renderer*)r15_base)->unk1610)[(int64_t)v56].unk00;  // src: GUESS (low)
+        uint64_t tex_56 = *(uint64_t*)&((Struct_141541f40_r15_base_el_c*)&((BSGraphics__Renderer*)r15_base)->unk1610)[(int64_t)slotBase].unk00;  // src: GUESS (low)
         if (g_BSGraphics_Renderer_Init_07b70_ptr != tex_56) {
             g_BSGraphics_Renderer_Init_07b70_ptr = tex_56;
             g_BSGraphics_Renderer_Init_07b70_index |= 1u;
@@ -890,7 +890,7 @@ unsigned int BSImagespaceShader::RenderSSAO(int stage /* src: GUESS (medium) */,
         }
         BSGraphics_State_FlushDeferredState(0);
 
-        __m128 b950_buf = pack4(f9, f10, v43, v44);  // src: GUESS (low)
+        __m128 b950_buf = pack4(bufferWidth, bufferHeight, invWidth, invHeight);  // src: GUESS (low)
         sub_14158b950(*(char**)&this->_refCount, &b950_buf);
         BSGraphics_Renderer_SetRenderTarget(BSGraphics_gRenderTargetManager, 0, (int)g_ConfigureSAO_Execute_flag + 0x2E, 3, 1);
 
@@ -905,143 +905,143 @@ unsigned int BSImagespaceShader::RenderSSAO(int stage /* src: GUESS (medium) */,
             g_BSGraphics_Renderer_Init_07b70_index |= 1u;
         }
         BSGraphics_State_FlushDeferredState(0);
-        return a3;
+        return targetSlot;
     }
 
     NiCamera* camera2 = g_pNiCamera;  // src: GUESS (medium)
-    float v71 = camera2->viewFrustum.fNear;
-    float v72 = camera2->viewFrustum.fFar;
+    float nearClip = camera2->viewFrustum.fNear;
+    float farClip = camera2->viewFrustum.fFar;
 
-    BSGraphics_Renderer_SetRenderTarget(BSGraphics_gRenderTargetManager, 0, a3, 3, 1);
+    BSGraphics_Renderer_SetRenderTarget(BSGraphics_gRenderTargetManager, 0, targetSlot, 3, 1);
 
-    unsigned int v73 = g_BSGraphics_Renderer_Init_07b70_index;
-    uint64_t tex0 = *(uint64_t*)&((Struct_141541f40_r15_base_el_d*)&((BSGraphics__Renderer*)r15_base)->unkA70)[v4].unk00;  // src: GUESS (low)
+    unsigned int indexMask = g_BSGraphics_Renderer_Init_07b70_index;
+    uint64_t tex0 = *(uint64_t*)&((Struct_141541f40_r15_base_el_d*)&((BSGraphics__Renderer*)r15_base)->unkA70)[stageIndex].unk00;  // src: GUESS (low)
     if (g_BSGraphics_Renderer_Init_07b70_ptr != tex0) {
         g_BSGraphics_Renderer_Init_07b70_ptr = tex0;
-        v73 |= 1u;
-        g_BSGraphics_Renderer_Init_07b70_index = v73;
+        indexMask |= 1u;
+        g_BSGraphics_Renderer_Init_07b70_index = indexMask;
     }
 
     uint64_t tex1 = *(uint64_t*)&((Struct_141541f40_r15_base_el_f*)&((BSGraphics__Renderer*)r15_base)->unk1310)[(int64_t)g_ConfigureSAO_Execute_flag].unk00;  // src: GUESS (low)
     if (g_BSGraphics_Renderer_Init_07b70_ptr_2 != tex1) {
         g_BSGraphics_Renderer_Init_07b70_ptr_2 = tex1;
-        v73 |= 2u;
-        g_BSGraphics_Renderer_Init_07b70_index = v73;
+        indexMask |= 2u;
+        g_BSGraphics_Renderer_Init_07b70_index = indexMask;
     }
 
     int idx_37c = g_UI_RenderMenus_6ac80_int;  // src: GUESS (low)
-    uint64_t v74 = (idx_37c == -1) ? 0 : *(uint64_t*)&((Struct_141541f40_r15_base_el*)((Struct_141541f40_r15_base_h*)r15_base)->unk20A0)[(int64_t)idx_37c].unk00;
-    if (g_BSGraphics_Renderer_Init_07b70_ptr_3 != v74) {
-        g_BSGraphics_Renderer_Init_07b70_ptr_3 = v74;
-        g_BSGraphics_Renderer_Init_07b70_index = v73 | 4u;
+    uint64_t depthTarget = (idx_37c == -1) ? 0 : *(uint64_t*)&((Struct_141541f40_r15_base_el*)((Struct_141541f40_r15_base_h*)r15_base)->unk20A0)[(int64_t)idx_37c].unk00;
+    if (g_BSGraphics_Renderer_Init_07b70_ptr_3 != depthTarget) {
+        g_BSGraphics_Renderer_Init_07b70_ptr_3 = depthTarget;
+        g_BSGraphics_Renderer_Init_07b70_index = indexMask | 4u;
         g_BSGraphics_ExecuteImagespacePass_flag = 1;
         g_BSGraphics_RenderLocalMap_pStateCache |= 1u;
     }
 
     int idx_900 = ImageSpaceEffectTemporalAA_GetHistoryTarget();  // src: GUESS (low)
     uint64_t tex3 = *(uint64_t*)&((Struct_141541f40_r15_base_el_d*)&((BSGraphics__Renderer*)r15_base)->unkA70)[(int64_t)idx_900].unk00;  // src: GUESS (low)
-    unsigned int v76 = g_BSGraphics_Renderer_Init_07b70_index;
+    unsigned int indexFlagsLate = g_BSGraphics_Renderer_Init_07b70_index;
     if (g_BSGraphics_Renderer_Init_07b70_ptr_4 != tex3) {
         g_BSGraphics_Renderer_Init_07b70_ptr_4 = tex3;
-        v76 |= 8u;
-        g_BSGraphics_Renderer_Init_07b70_index = v76;
+        indexFlagsLate |= 8u;
+        g_BSGraphics_Renderer_Init_07b70_index = indexFlagsLate;
     }
 
     if (g_BSGraphics_Renderer_Init_07b70_ptr_5 != g_BSImagespaceShader_qword) {
         g_BSGraphics_Renderer_Init_07b70_ptr_5 = g_BSImagespaceShader_qword;
-        v76 |= 0x10u;
-        g_BSGraphics_Renderer_Init_07b70_index = v76;
+        indexFlagsLate |= 0x10u;
+        g_BSGraphics_Renderer_Init_07b70_index = indexFlagsLate;
     }
 
     if (g_BSGraphics_Renderer_Init_07b70_ptr_6 != g_BSGrassShader_SetupTechnique_ptr) {
         g_BSGraphics_Renderer_Init_07b70_ptr_6 = g_BSGrassShader_SetupTechnique_ptr;
-        v76 |= 0x20u;
-        g_BSGraphics_Renderer_Init_07b70_index = v76;
+        indexFlagsLate |= 0x20u;
+        g_BSGraphics_Renderer_Init_07b70_index = indexFlagsLate;
     }
 
     int64_t off_77 = g_ConfigureR_Execute_flag ? 0x1470 : 0x14a0;  // src: GUESS (low)
     uint64_t tex6 = ((Struct_141541f40_r15_base*)((char*)r15_base + off_77))->unkA70;  // src: GUESS (low)
     if (g_BSGraphics_Renderer_Init_07b70_ptr_7 != tex6) {
         g_BSGraphics_Renderer_Init_07b70_ptr_7 = tex6;
-        g_BSGraphics_Renderer_Init_07b70_index = v76 | 0x40u;
+        g_BSGraphics_Renderer_Init_07b70_index = indexFlagsLate | 0x40u;
     }
 
-    unsigned int v78 = g_BSGraphics_Renderer_Init_07b70_int;
+    unsigned int intBitsLate = g_BSGraphics_Renderer_Init_07b70_int;
     if (g_BSGraphics_Renderer_Init_07b70_int_5 != 0) {
         g_BSGraphics_Renderer_Init_07b70_int_5 = 0;
-        v78 |= 1u;
-        g_BSGraphics_Renderer_Init_07b70_int = v78;
+        intBitsLate |= 1u;
+        g_BSGraphics_Renderer_Init_07b70_int = intBitsLate;
     }
     if (g_BSGraphics_Renderer_Init_07b70_int_20 != 0) {
         g_BSGraphics_Renderer_Init_07b70_int_20 = 0;
-        v78 |= 1u;
-        g_BSGraphics_Renderer_Init_07b70_int = v78;
+        intBitsLate |= 1u;
+        g_BSGraphics_Renderer_Init_07b70_int = intBitsLate;
     }
     if (g_BSGraphics_Renderer_Init_07b70_int_6 != 0) {
         g_BSGraphics_Renderer_Init_07b70_int_6 = 0;
-        v78 |= 2u;
-        g_BSGraphics_Renderer_Init_07b70_int = v78;
+        intBitsLate |= 2u;
+        g_BSGraphics_Renderer_Init_07b70_int = intBitsLate;
     }
     if (g_BSGraphics_Renderer_Init_07b70_int_21 != 0) {
         g_BSGraphics_Renderer_Init_07b70_int_21 = 0;
-        v78 |= 2u;
-        g_BSGraphics_Renderer_Init_07b70_int = v78;
+        intBitsLate |= 2u;
+        g_BSGraphics_Renderer_Init_07b70_int = intBitsLate;
     }
     if (g_BSGraphics_Renderer_Init_07b70_int_7 != 0) {
         g_BSGraphics_Renderer_Init_07b70_int_7 = 0;
-        v78 |= 4u;
-        g_BSGraphics_Renderer_Init_07b70_int = v78;
+        intBitsLate |= 4u;
+        g_BSGraphics_Renderer_Init_07b70_int = intBitsLate;
     }
     if (g_BSGraphics_Renderer_Init_07b70_int_22 != 0) {
         g_BSGraphics_Renderer_Init_07b70_int_22 = 0;
-        v78 |= 4u;
-        g_BSGraphics_Renderer_Init_07b70_int = v78;
+        intBitsLate |= 4u;
+        g_BSGraphics_Renderer_Init_07b70_int = intBitsLate;
     }
     if (g_BSGraphics_Renderer_Init_07b70_int_8 != 0) {
         g_BSGraphics_Renderer_Init_07b70_int_8 = 0;
-        v78 |= 8u;
-        g_BSGraphics_Renderer_Init_07b70_int = v78;
+        intBitsLate |= 8u;
+        g_BSGraphics_Renderer_Init_07b70_int = intBitsLate;
     }
     if (g_BSGraphics_Renderer_Init_07b70_int_23 != 0) {
         g_BSGraphics_Renderer_Init_07b70_int_23 = 0;
-        v78 |= 8u;
-        g_BSGraphics_Renderer_Init_07b70_int = v78;
+        intBitsLate |= 8u;
+        g_BSGraphics_Renderer_Init_07b70_int = intBitsLate;
     }
     if (g_BSGraphics_Renderer_Init_07b70_int_9 != 0) {
         g_BSGraphics_Renderer_Init_07b70_int_9 = 0;
-        v78 |= 0x10u;
-        g_BSGraphics_Renderer_Init_07b70_int = v78;
+        intBitsLate |= 0x10u;
+        g_BSGraphics_Renderer_Init_07b70_int = intBitsLate;
     }
     if (g_BSGraphics_Renderer_Init_07b70_int_24 != 0) {
         g_BSGraphics_Renderer_Init_07b70_int_24 = 0;
-        v78 |= 0x10u;
-        g_BSGraphics_Renderer_Init_07b70_int = v78;
+        intBitsLate |= 0x10u;
+        g_BSGraphics_Renderer_Init_07b70_int = intBitsLate;
     }
     if (g_BSGraphics_Renderer_Init_07b70_int_10 != 0) {
         g_BSGraphics_Renderer_Init_07b70_int_10 = 0;
-        v78 |= 0x20u;
-        g_BSGraphics_Renderer_Init_07b70_int = v78;
+        intBitsLate |= 0x20u;
+        g_BSGraphics_Renderer_Init_07b70_int = intBitsLate;
     }
     if (g_BSGraphics_Renderer_Init_07b70_int_25 != 0) {
         g_BSGraphics_Renderer_Init_07b70_int_25 = 0;
-        v78 |= 0x20u;
-        g_BSGraphics_Renderer_Init_07b70_int = v78;
+        intBitsLate |= 0x20u;
+        g_BSGraphics_Renderer_Init_07b70_int = intBitsLate;
     }
     if (g_BSGraphics_Renderer_Init_07b70_int_11 != 0) {
         g_BSGraphics_Renderer_Init_07b70_int_11 = 0;
-        v78 |= 0x40u;
-        g_BSGraphics_Renderer_Init_07b70_int = v78;
+        intBitsLate |= 0x40u;
+        g_BSGraphics_Renderer_Init_07b70_int = intBitsLate;
     }
     if (g_BSGraphics_Renderer_Init_07b70_int_26 != 1) {
         g_BSGraphics_Renderer_Init_07b70_int_26 = 1;
-        v78 |= 0x40u;
-        g_BSGraphics_Renderer_Init_07b70_int = v78;
+        intBitsLate |= 0x40u;
+        g_BSGraphics_Renderer_Init_07b70_int = intBitsLate;
     }
 
-    Opaque_141541f40_v79* v79 = (Opaque_141541f40_v79*)BSShaderManager_GetFogProperty((char*)(uintptr_t)g_TESWaterSystem_UpdateWaterSystem_flag);
-    uint8_t v80 = *((uint8_t*)&this->vertexShaders.entries);
+    Opaque_141541f40_v79* fogState = (Opaque_141541f40_v79*)BSShaderManager_GetFogProperty((char*)(uintptr_t)g_TESWaterSystem_UpdateWaterSystem_flag);
+    uint8_t entryFlag = *((uint8_t*)&this->vertexShaders.entries);
 
-    if (!v80 && !g_Main_RenderWorld_flag_2) {
+    if (!entryFlag && !g_Main_RenderWorld_flag_2) {
         BSGraphics_Renderer_SetClearColor(r15_base, 1.0f, 1.0f, 1.0f, 1.0f);
         BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(BSGraphics_gRenderTargetManager, -1, 3, 0, 0);
         BSGraphics_Renderer_SetRenderTarget(BSGraphics_gRenderTargetManager, 0, (int)g_ConfigureSAO_Execute_flag + 0x2E, 0, 1);
@@ -1049,26 +1049,26 @@ unsigned int BSImagespaceShader::RenderSSAO(int stage /* src: GUESS (medium) */,
         BSGraphics_Renderer_RestorePreviousClearColor(r15_base);
     }
 
-    bool v82 = (v79 != nullptr) && (g_ToggleFog_Execute_flag != 0);
-    __m128 v146 = pack2(v71, v72);
+    bool hasFog = (fogState != nullptr) && (g_ToggleFog_Execute_flag != 0);
+    __m128 clipRange = pack2(nearClip, farClip);
 
-    __m128 v147 = _mm_setzero_ps();
+    __m128 sunDirection = _mm_setzero_ps();
     Struct_141550010* node_210 = (Struct_141550010*)*(char**)&g_pMainShadowSceneNode->sunShadowDirLight;  // src: GUESS (medium)
     if (node_210) {
         float* unk48 = (float*)node_210->unk48;
-        float v89 = ((NiAVObject*)unk48)->world.rotate.entry[0][0];
-        float v90 = ((NiAVObject*)unk48)->world.rotate.entry[1][0];
-        float v91 = ((NiAVObject*)unk48)->world.rotate.entry[2][0];
-        float sq = (v90 * v90 + v89 * v89) + (v91 * v91);
-        float v92 = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(sq)));
+        float dirX = ((NiAVObject*)unk48)->world.rotate.entry[0][0];
+        float dirY = ((NiAVObject*)unk48)->world.rotate.entry[1][0];
+        float dirZ = ((NiAVObject*)unk48)->world.rotate.entry[2][0];
+        float sq = (dirY * dirY + dirX * dirX) + (dirZ * dirZ);
+        float dirLength = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(sq)));
         float tmp[4] = {0.0f, 0.0f, 0.0f, 0.0f};
-        if (v92 > 1e-6f) {
-            float inv = 1.0f / v92;
-            tmp[0] = inv * v89;
-            tmp[1] = inv * v90;
-            tmp[2] = inv * v91;
+        if (dirLength > 1e-6f) {
+            float inv = 1.0f / dirLength;
+            tmp[0] = inv * dirX;
+            tmp[1] = inv * dirY;
+            tmp[2] = inv * dirZ;
         }
-        v147 = _mm_loadu_ps(tmp);
+        sunDirection = _mm_loadu_ps(tmp);
     }
 
     NiCamera* cam2 = g_pNiCamera;  // src: GUESS (medium)
@@ -1076,31 +1076,31 @@ unsigned int BSImagespaceShader::RenderSSAO(int stage /* src: GUESS (medium) */,
     float c_a4 = cam2->world.translate.y;  // src: GUESS (low)
     float c_a8 = cam2->world.translate.z;  // src: GUESS (low)
     float c_w = bEnableImprovedSnow_Display ? 1.0f : 0.0f;  // src: GUESS (low)
-    __m128 v148 = pack4(c_a0, c_a4, c_a8, c_w);
+    __m128 cameraPos = pack4(c_a0, c_a4, c_a8, c_w);
 
     float sum = fSparklesSize_Display;
-    float v95 = fSparklesDensity_Display;
-    float v96 = 0.0f, v97 = 0.0f, v98 = 0.0f;
+    float sparkDensity = fSparklesDensity_Display;
+    float colorR = 0.0f, v97 = 0.0f, v98 = 0.0f;
 
     int mode_9a0 = iSnowSparklesColor_Display;  // src: GUESS (low)
     if (mode_9a0 == 0) {
         float* p = (float*)&this->pixelShaders;
-        v96 = p[0];
+        colorR = p[0];
         v97 = p[1];
         v98 = p[2];
     } else if (mode_9a0 == 1) {
         float* p = (float*)&this->pixelShaders.capacity;
-        v96 = p[0];
+        colorR = p[0];
         v97 = p[1];
         v98 = p[2];
     } else if (mode_9a0 == 2) {
-        Struct_141541f40* p200 = (Struct_141541f40*)*(char**)&g_pMainShadowSceneNode->sunLight;
-        float* p = (float*)&p200->unk48->unk11C;
-        v96 = p[0];
+        Struct_141541f40* sunLightObj = (Struct_141541f40*)*(char**)&g_pMainShadowSceneNode->sunLight;
+        float* p = (float*)&sunLightObj->unk48->unk11C;
+        colorR = p[0];
         v97 = p[1];
         v98 = p[2];
     } else if (mode_9a0 == 3) {
-        v96 = fSnowSparklesColorR_Display;
+        colorR = fSnowSparklesColorR_Display;
         v97 = fSnowSparklesColorG_Display;
         v98 = fSnowSparklesColorB_Display;
     }
@@ -1108,24 +1108,24 @@ unsigned int BSImagespaceShader::RenderSSAO(int stage /* src: GUESS (medium) */,
     uint8_t flag_970 = bUsePrecomputedNoise_Display;  // src: GUESS (low)
     if (flag_970) {
         sum += 1.0f;
-        v95 += -0.5f;
+        sparkDensity += -0.5f;
     }
 
-    __m128 v149 = pack4(fSparklesIntensity_Display, fSpecularSparklesIntensity_Display, fSparklesSpecularPower_Display, v95);
-    float v106 = bSparklesOnly_Display ? 1.0f : 0.0f;  // src: GUESS (low)
-    float v107 = bToggleSparkles_Display ? 1.0f : 0.0f;  // src: GUESS (low)
-    __m128 v150 = pack4(sum, fNonSpecularSparklesIntensity_Display, v107, v106);
+    __m128 sparkleParams = pack4(fSparklesIntensity_Display, fSpecularSparklesIntensity_Display, fSparklesSpecularPower_Display, sparkDensity);
+    float onlySparkles = bSparklesOnly_Display ? 1.0f : 0.0f;  // src: GUESS (low)
+    float sparkleToggle = bToggleSparkles_Display ? 1.0f : 0.0f;  // src: GUESS (low)
+    __m128 sparkleMix = pack4(sum, fNonSpecularSparklesIntensity_Display, sparkleToggle, onlySparkles);
 
-    float v83 = bDeactivateAOOnSnow_Display ? 1.0f : 0.0f;  // src: GUESS (low)
-    __m128 v151 = pack4(v83, fSparklesMaxDistance_Display, flag_970, 0.0f);
-    __m128 v152 = pack4(fShadowSparkleIntensity_Display, v96, v97, v98);
+    float noAoOnSnow = bDeactivateAOOnSnow_Display ? 1.0f : 0.0f;  // src: GUESS (low)
+    __m128 snowParams = pack4(noAoOnSnow, fSparklesMaxDistance_Display, flag_970, 0.0f);
+    __m128 sparkleColor = pack4(fShadowSparkleIntensity_Display, colorR, v97, v98);
 
     float v153_f[4] = {// src: GUESS (low)
                        fReflectionsIntensityScale_Display * 0.80000001f,
                        fClampScale_Display,
                        g_Main_RenderWorld_flag_3 ? 1.0f : 0.0f,
                        0.0f};
-    __m128 v153 = _mm_loadu_ps(v153_f);
+    __m128 reflectParams = _mm_loadu_ps(v153_f);
 
     struct {  // src: GUESS (medium)
         __m128 v143;
@@ -1141,31 +1141,31 @@ unsigned int BSImagespaceShader::RenderSSAO(int stage /* src: GUESS (medium) */,
         __m128 v153;
     } bd80_buf;
 
-    bd80_buf.v146 = v146;
-    bd80_buf.v147 = v147;
-    bd80_buf.v148 = v148;
-    bd80_buf.v149 = v149;
-    bd80_buf.v150 = v150;
-    bd80_buf.v151 = v151;
-    bd80_buf.v152 = v152;
-    bd80_buf.v153 = v153;
+    bd80_buf.v146 = clipRange;
+    bd80_buf.v147 = sunDirection;
+    bd80_buf.v148 = cameraPos;
+    bd80_buf.v149 = sparkleParams;
+    bd80_buf.v150 = sparkleMix;
+    bd80_buf.v151 = snowParams;
+    bd80_buf.v152 = sparkleColor;
+    bd80_buf.v153 = reflectParams;
 
-    if (v82) {
-        float* f79 = (float*)v79;  // src: GUESS (low)
-        bd80_buf.v144 = pack4(f79[14], f79[15], f79[16], g_SetFramebufferRange_Execute_float);
-        bd80_buf.v145 = pack4(f79[17], f79[18], f79[19], g_SetFramebufferRange_Execute_float);
-        float v128 = f79[20];
-        float v129 = f79[21];
-        if (v129 == v128) {
+    if (hasFog) {
+        float* fogFloats = (float*)fogState;  // src: GUESS (low)
+        bd80_buf.v144 = pack4(fogFloats[14], fogFloats[15], fogFloats[16], g_SetFramebufferRange_Execute_float);
+        bd80_buf.v145 = pack4(fogFloats[17], fogFloats[18], fogFloats[19], g_SetFramebufferRange_Execute_float);
+        float rangeMin = fogFloats[20];
+        float rangeMax = fogFloats[21];
+        if (rangeMax == rangeMin) {
             bd80_buf.v143 = kVec4_5000000_0p1_1_0;
         } else {
-            float inv = 1.0f / (v129 - v128);
-            bd80_buf.v143 = pack4(inv * v128, inv, f79[33], f79[34]);
+            float inv = 1.0f / (rangeMax - rangeMin);
+            bd80_buf.v143 = pack4(inv * rangeMin, inv, fogFloats[33], fogFloats[34]);
         }
     }
 
-    if (v80) {
-        if (v82) {
+    if (entryFlag) {
+        if (hasFog) {
             sub_14158bd80((char*)self_->vertexShaders.pad00, &bd80_buf);
             BSImagespaceShader_Render_65090((char*)self_->vertexShaders.pad00, 0);
         } else {
@@ -1180,7 +1180,7 @@ unsigned int BSImagespaceShader::RenderSSAO(int stage /* src: GUESS (medium) */,
             sub_14158bb00(*(char**)&this->__vftable_BSReloadShaderI_, bb00_buf);
             BSImagespaceShader_Render_65090(this->__vftable_BSReloadShaderI_, 0);
         }
-    } else if (v82) {
+    } else if (hasFog) {
         __m128 bc40_buf[11];  // src: GUESS (low)
         bc40_buf[0] = bd80_buf.v143;
         bc40_buf[1] = bd80_buf.v144;
@@ -1196,47 +1196,47 @@ unsigned int BSImagespaceShader::RenderSSAO(int stage /* src: GUESS (medium) */,
         sub_14158bc40(*(char**)&this->shaderType, bc40_buf);
         BSImagespaceShader_Render_65090(*(char**)&this->shaderType, 0);
     } else {
-        ImageSpaceManager_RenderEffect_ee060((char*)ImageSpaceManager_pInstance, 0x22u, v4, 1u, nullptr);
+        ImageSpaceManager_RenderEffect_ee060((char*)ImageSpaceManager_pInstance, 0x22u, stageIndex, 1u, nullptr);
     }
 
     g_BSGraphics_ExecuteImagespacePass_flag = 0;
     g_BSGraphics_RenderLocalMap_pStateCache |= 1u;
-    unsigned int v135 = g_BSGraphics_Renderer_Init_07b70_index;
+    unsigned int indexBitsEnd = g_BSGraphics_Renderer_Init_07b70_index;
     if (g_BSGraphics_Renderer_Init_07b70_ptr != 0) {
         g_BSGraphics_Renderer_Init_07b70_ptr = 0;
-        v135 |= 1u;
-        g_BSGraphics_Renderer_Init_07b70_index = v135;
+        indexBitsEnd |= 1u;
+        g_BSGraphics_Renderer_Init_07b70_index = indexBitsEnd;
     }
     if (g_BSGraphics_Renderer_Init_07b70_ptr_2 != 0) {
         g_BSGraphics_Renderer_Init_07b70_ptr_2 = 0;
-        v135 |= 2u;
-        g_BSGraphics_Renderer_Init_07b70_index = v135;
+        indexBitsEnd |= 2u;
+        g_BSGraphics_Renderer_Init_07b70_index = indexBitsEnd;
     }
     if (g_BSGraphics_Renderer_Init_07b70_ptr_3 != 0) {
         g_BSGraphics_Renderer_Init_07b70_ptr_3 = 0;
-        v135 |= 4u;
-        g_BSGraphics_Renderer_Init_07b70_index = v135;
+        indexBitsEnd |= 4u;
+        g_BSGraphics_Renderer_Init_07b70_index = indexBitsEnd;
     }
     if (g_BSGraphics_Renderer_Init_07b70_ptr_4 != 0) {
         g_BSGraphics_Renderer_Init_07b70_ptr_4 = 0;
-        v135 |= 8u;
-        g_BSGraphics_Renderer_Init_07b70_index = v135;
+        indexBitsEnd |= 8u;
+        g_BSGraphics_Renderer_Init_07b70_index = indexBitsEnd;
     }
     if (g_BSGraphics_Renderer_Init_07b70_ptr_5 != 0) {
         g_BSGraphics_Renderer_Init_07b70_ptr_5 = 0;
-        v135 |= 0x10u;
-        g_BSGraphics_Renderer_Init_07b70_index = v135;
+        indexBitsEnd |= 0x10u;
+        g_BSGraphics_Renderer_Init_07b70_index = indexBitsEnd;
     }
     if (g_BSGraphics_Renderer_Init_07b70_ptr_6 != 0) {
         g_BSGraphics_Renderer_Init_07b70_ptr_6 = 0;
-        v135 |= 0x20u;
-        g_BSGraphics_Renderer_Init_07b70_index = v135;
+        indexBitsEnd |= 0x20u;
+        g_BSGraphics_Renderer_Init_07b70_index = indexBitsEnd;
     }
 
     BSGraphics_State_FlushDeferredState(0);
-    int v136 = sub_141015790(BSGraphics_gRenderTargetManager);
-    BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(BSGraphics_gRenderTargetManager, v136, 3, 0, 0);
-    return a3;
+    int depthIndex = sub_141015790(BSGraphics_gRenderTargetManager);
+    BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(BSGraphics_gRenderTargetManager, depthIndex, 3, 0, 0);
+    return targetSlot;
 }
 
 // sub_141564680  name: BSImagespaceShader::Ctor  // src: COMMONLIB (CommonLibSSE-po3)

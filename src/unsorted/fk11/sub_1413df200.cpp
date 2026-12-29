@@ -46,14 +46,14 @@ __forceinline void Swap(Entry* a, Entry* b) {
 
 }  // namespace
 
-extern "C" void sub_1413df200(Entry* a1, Entry* middle /* src: GUESS (medium) */, Entry* last /* src: GUESS (medium) */) {
-    if (Compare(middle, a1) < 0) {
-        Swap(a1, middle);
+extern "C" void sub_1413df200(Entry* first /* src: GUESS (medium) */, Entry* middle /* src: GUESS (medium) */, Entry* last /* src: GUESS (medium) */) {
+    if (Compare(middle, first) < 0) {
+        Swap(first, middle);
     }
     if (Compare(last, middle) < 0) {
         Swap(middle, last);
-        if (Compare(middle, a1) < 0) {
-            Swap(a1, middle);
+        if (Compare(middle, first) < 0) {
+            Swap(first, middle);
         }
     }
 }

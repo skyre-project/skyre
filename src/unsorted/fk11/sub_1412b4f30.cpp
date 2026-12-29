@@ -12,11 +12,12 @@ static_assert(sizeof(Struct_1412b4f30_DAT_1431e0138) == 0x14, "Struct_1412b4f30_
 }
 extern "C" char* DAT_1431e0138;
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" const char* sub_1412b4f30() {
-    int v0 = ((Struct_1412b4f30_DAT_1431e0138*)g_pBSPlatform_BSBethesdaPlatform)->unk10;
-    if (v0 == 3)
+    int platformCode = ((Struct_1412b4f30_DAT_1431e0138*)g_pBSPlatform_BSBethesdaPlatform)->unk10;
+    if (platformCode == 3)
         return "9cab087e-c0de-4224-bfc8-8a7c48e975cd";
-    if (v0 == 6)
+    if (platformCode == 6)
         return "ddb223bc-ff4f-4625-b24c-317b36d39d40";
     return "c621bc51-282a-441f-b84f-815c59a44930";
 }

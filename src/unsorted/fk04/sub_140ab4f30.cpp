@@ -9,21 +9,22 @@ struct Array64 {
 };
 }
 
-extern "C" bool* sub_140ab4f30(bool* a1, const Array64* a2, const Array64* a3) {
-    int64_t count = a2->size;
-    if ((int32_t)count == a3->size) {
-        uint64_t* p1 = a2->data;
-        uint64_t* p2 = a3->data;
-        uint64_t* end = p1 + count;
-        for (; p1 < end; ++p1, ++p2) {
-            if (*p1 != *p2) {
-                *a1 = false;
-                return a1;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" bool* sub_140ab4f30(bool* result /* src: GUESS (medium) */, const Array64* left /* src: GUESS (medium) */, const Array64* right /* src: GUESS (medium) */) {
+    int64_t count = left->size;
+    if ((int32_t)count == right->size) {
+        uint64_t* leftCursor = left->data;
+        uint64_t* rightCursor = right->data;
+        uint64_t* end = leftCursor + count;
+        for (; leftCursor < end; ++leftCursor, ++rightCursor) {
+            if (*leftCursor != *rightCursor) {
+                *result = false;
+                return result;
             }
         }
-        *a1 = true;
-        return a1;
+        *result = true;
+        return result;
     }
-    *a1 = false;
-    return a1;
+    *result = false;
+    return result;
 }

@@ -3,6 +3,6 @@
 #include "types/TESQuest.h"
 #include "skd_derived.h"
 
-extern "C" TESQuest* sub_1403dece8(TESFullName* a1, char a2) {
-    return (TESQuest*)SKD_DERIVED(TESQuest, a1)->DeletingDtor(a2);
+extern "C" TESQuest* sub_1403dece8(TESFullName* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (TESQuest*)SKD_DERIVED(TESQuest, subobject)->DeletingDtor(deleteFlags);
 }

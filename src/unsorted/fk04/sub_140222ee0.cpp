@@ -6,8 +6,8 @@
 extern "C" uint16_t DAT_142079e08[];
 extern "C" uint16_t DAT_142079e98;
 
-extern "C" uint32_t sub_140222ee0(const uint16_t* a1) {
-    uint16_t day = *a1;
+extern "C" uint32_t sub_140222ee0(const uint16_t* number /* src: GUESS (low) */) {
+    uint16_t day = *number;
     uint16_t month = 1;
     if (day > g_AddWithCarry16_short)
         day = g_AddWithCarry16_short - 1;

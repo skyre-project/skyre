@@ -13,6 +13,6 @@ struct Opaque_140c2fac0_a3;
 struct Opaque_140c2fac0_a4;
 extern "C" unsigned char* hkPredGskAgent3_cleanup(char* a1, unsigned char* a2, void* a3, void* a4);  // 140c2f990
 
-extern "C" unsigned char* sub_140c2fac0(Opaque_140c2fac0_a1* object /* src: GUESS (low) */, Struct_140c31830* a2, Opaque_140c2fac0_a3* a3, Opaque_140c2fac0_a4* a4) {
-    return hkPredGskAgent3_cleanup((char*)object, (unsigned char*)a2, a3, a4);
+extern "C" unsigned char* sub_140c2fac0(Opaque_140c2fac0_a1* object /* src: GUESS (low) */, Struct_140c31830* payload /* src: GUESS (low) */, Opaque_140c2fac0_a3* auxFirst /* src: GUESS (low) */, Opaque_140c2fac0_a4* auxSecond /* src: GUESS (low) */) {
+    return hkPredGskAgent3_cleanup((char*)object, (unsigned char*)payload, auxFirst, auxSecond);
 }

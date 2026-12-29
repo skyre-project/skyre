@@ -17,14 +17,14 @@ extern "C" float ConsoleLog_PrintLine(void* a, void* b, ...);  // 14090f1b0
 extern "C" void* DAT_1431dfb70;
 extern "C" __declspec(thread) char console_tls600;
 
-extern "C" char sub_140369a90(SCRIPT_PARAMETER* scriptparameter, SCRIPT_FUNCTION__ScriptData* scriptfunctionScriptData, TESObjectREFR* reference, TESObjectREFR* a4, Script* script, ScriptLocals* scriptLocals, double* a7, unsigned* a8) {
+extern "C" char sub_140369a90(SCRIPT_PARAMETER* scriptparameter, SCRIPT_FUNCTION__ScriptData* scriptfunctionScriptData, TESObjectREFR* reference, TESObjectREFR* a4, Script* script, ScriptLocals* scriptLocals, double* output /* src: GUESS (medium) */, unsigned* offset /* src: GUESS (medium) */) {
     char buf[260];
     char res = 1;
-    if (Script_ParseParameters(scriptparameter, (char*)scriptfunctionScriptData, a8, reference, a4, script, scriptLocals, buf)) {
+    if (Script_ParseParameters(scriptparameter, (char*)scriptfunctionScriptData, offset, reference, a4, script, scriptLocals, buf)) {
         if (reference)
-            res = GetGraphVariableInt_Condition(reference, buf, 0, a7);
+            res = GetGraphVariableInt_Condition(reference, buf, 0, output);
         if (console_tls600)
-            ConsoleLog_PrintLine(g_pConsoleLog, "GetGraphVariableInt >> %0.2f", *a7);
+            ConsoleLog_PrintLine(g_pConsoleLog, "GetGraphVariableInt >> %0.2f", *output);
         return res;
     }
     return 0;

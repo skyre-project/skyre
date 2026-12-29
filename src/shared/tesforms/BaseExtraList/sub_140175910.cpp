@@ -275,6 +275,7 @@ static __forceinline void ListAddFront(char* head, void* item) {
     }
     FLD<void*>(head, 0) = item;
 }
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140175910(char* list, BGSLoadGameBuffer* buf) {
     TagScope outerTag(0x61);
     WLock outer(list + 0x18);
@@ -573,7 +574,7 @@ extern "C" void sub_140175910(char* list, BGSLoadGameBuffer* buf) {
                 char* vt;
                 char* td;
                 unsigned size = 0x18;
-                bool dw3 = false;
+                bool hasDwordField = false;
                 int dw3v = 0;
                 bool removeIfNull = false;
                 bool removeExtra = false;
@@ -591,7 +592,7 @@ extern "C" void sub_140175910(char* list, BGSLoadGameBuffer* buf) {
                     vt = vtbl_1417ea398;
                     td = TESAmmo_TypeDescriptor;
                     size = 0x20;
-                    dw3 = true;
+                    hasDwordField = true;
                     dw3v = 0;
                     tail = 4;
                     break;
@@ -609,7 +610,7 @@ extern "C" void sub_140175910(char* list, BGSLoadGameBuffer* buf) {
                     vt = vtbl_1417e9a18;
                     td = TESQuest_TypeDescriptor;
                     size = 0x20;
-                    dw3 = true;
+                    hasDwordField = true;
                     dw3v = -1;
                     tail = 4;
                     break;
@@ -627,7 +628,7 @@ extern "C" void sub_140175910(char* list, BGSLoadGameBuffer* buf) {
                         FLD<long long>(m, 8) = 0;
                         FLD<char*>(m, 0) = vt;
                         FLD<long long>(m, 0x10) = 0;
-                        if (dw3) FLD<int>(m, 0x18) = dw3v;
+                        if (hasDwordField) FLD<int>(m, 0x18) = dw3v;
                         if (type == 0x9b) {
                             FLD<short>(m, 0x18) = 0;
                             FLD<char>(m, 0x1a) = 0;
@@ -1455,12 +1456,12 @@ extern "C" void sub_140175910(char* list, BGSLoadGameBuffer* buf) {
                         RD(e + 0x20, 1);
                         if (e != 0) {
                             if (FLD<long long>(x, 0x28) != 0) {
-                                char* n2 = (char*)MMAlloc(0x10);
+                                char* chainNode = (char*)MMAlloc(0x10);
                                 char* nn = 0;
-                                if (n2 != 0) {
-                                    FLD<long long>(n2, 0) = FLD<long long>(x, 0x28);
-                                    FLD<long long>(n2, 8) = 0;
-                                    nn = n2;
+                                if (chainNode != 0) {
+                                    FLD<long long>(chainNode, 0) = FLD<long long>(x, 0x28);
+                                    FLD<long long>(chainNode, 8) = 0;
+                                    nn = chainNode;
                                 }
                                 FLD<long long>(nn, 8) = FLD<long long>(x, 0x30);
                                 FLD<char*>(x, 0x30) = nn;

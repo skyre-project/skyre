@@ -29,7 +29,8 @@ struct KerningTable {
 };
 }  // namespace
 
-extern "C" float sub_140e1adc0(const KerningTable* self, uint32_t a2, uint32_t a3) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" float sub_140e1adc0(const KerningTable* self, uint32_t leftCode /* src: GUESS (medium) */, uint32_t rightCode /* src: GUESS (medium) */) {
     int32_t hi = self->count - 1;
     int32_t lo = 0;
     if (hi < 0)
@@ -40,12 +41,12 @@ extern "C" float sub_140e1adc0(const KerningTable* self, uint32_t a2, uint32_t a
     do {
         int32_t mid = (lo + hi) / 2;
         uint32_t pos = base + 6 * mid;
-        uint32_t k1 = s->ReadU16(pos);
-        uint32_t k2 = s->ReadU16(pos + 2);
-        if (k1 == a2 && k2 == a3)
+        uint32_t tableLeft = s->ReadU16(pos);
+        uint32_t tableRight = s->ReadU16(pos + 2);
+        if (tableLeft == leftCode && tableRight == rightCode)
             return (float)s->ReadS16(pos + 4);
 
-        bool gt = (k1 == a2) ? (k2 > a3) : (k1 > a2);
+        bool gt = (tableLeft == leftCode) ? (tableRight > rightCode) : (tableLeft > leftCode);
         if (gt)
             hi = mid - 1;
         else

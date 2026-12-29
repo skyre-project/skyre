@@ -148,8 +148,9 @@ extern "C" void** DAT_1420bce08[];
 extern "C" uint32_t DAT_14325a844;
 extern "C" uint32_t DAT_14325a8e0;
 
-extern "C" void sub_140b9d340(Struct_140b9d340_a1* a1, __m128* a2, __m128* a3, bhkCharacterPointCollector* a4) {
-    hkpCharacterProxy* const self_ = (hkpCharacterProxy*)a1;
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void sub_140b9d340(Struct_140b9d340_a1* characterBody /* src: GUESS (low) */, __m128* desiredMove /* src: GUESS (low) */, __m128* outResult /* src: GUESS (low) */, bhkCharacterPointCollector* pointHits /* src: GUESS (low) */) {
+    hkpCharacterProxy* const self_ = (hkpCharacterProxy*)characterBody;
     Struct_140b9d340_tlsProf* tlsProf = (Struct_140b9d340_tlsProf*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140b9d340_pCur* pCur = (Struct_140b9d340_pCur*)tlsProf->unk08;
     if ((uint64_t)pCur < tlsProf->unk18) {
@@ -160,7 +161,7 @@ extern "C" void sub_140b9d340(Struct_140b9d340_a1* a1, __m128* a2, __m128* a3, b
     }
 
     if (*(uint8_t*)&self_->refreshManifoldInCheckSupport != 0) {
-        sub_140b9dbf0((char*)a1, a4);
+        sub_140b9dbf0((char*)characterBody, pointHits);
     }
 
     int initCap1 = self_->manifold.size + 10 + self_->userPlanes;
@@ -194,10 +195,10 @@ extern "C" void sub_140b9d340(Struct_140b9d340_a1* a1, __m128* a2, __m128* a3, b
     int i = 0;
     if (count > 0) {
         do {
-            void (*vfunc)(char*, char*, char*, float) = ((void (*)(char*, char*, char*, float))(*(const ManifoldPointUpdater_vtbl**)a1)->UpdatePoint);  // class: GUESS (confidence: low) (placeholder: class not known)
+            void (*vfunc)(char*, char*, char*, float) = ((void (*)(char*, char*, char*, float))(*(const ManifoldPointUpdater_vtbl**)characterBody)->UpdatePoint);  // class: GUESS (confidence: low) (placeholder: class not known)
             s64 offset = (int64_t)i << 6;
-            vfunc((char*)a1, (char*)self_->manifold.data + offset, arr1.m_data + offset, 0.0f);
-            addMaxSlopePlane(self_->maxSlopeCosine, (__m128*)&a1->unk90, i, (__int64*)&arr1);
+            vfunc((char*)characterBody, (char*)self_->manifold.data + offset, arr1.m_data + offset, 0.0f);
+            addMaxSlopePlane(self_->maxSlopeCosine, (__m128*)&characterBody->unk90, i, (__int64*)&arr1);
             ++i;
         } while (i < self_->manifold.size);
         count = arr1.m_size;
@@ -272,17 +273,17 @@ extern "C" void sub_140b9d340(Struct_140b9d340_a1* a1, __m128* a2, __m128* a3, b
     SimplexOutput output;
     __m128 zero = _mm_setzero_ps();
     input.m_position = zero;
-    input.m_velocity = *a2;
-    __m128 maxSurfVel = _mm_load_ss(&((Struct_140b9d340_a1_2*)a1)->unkB8);
+    input.m_velocity = *desiredMove;
+    __m128 maxSurfVel = _mm_load_ss(&((Struct_140b9d340_a1_2*)characterBody)->unkB8);
     input.m_maxSurfaceVelocity = _mm_shuffle_ps(maxSurfVel, maxSurfVel, 0);
-    input.m_up = *(__m128*)a1->unk90;
+    input.m_up = *(__m128*)characterBody->unk90;
     input.m_deltaTime = 0x3C888889;
     input.m_minDeltaTime = 0x3C888889;
     input.m_constraints = arr1.m_data;
     input.m_numConstraints = count;
     output.m_planeInteractions = mem3;
 
-    hkpCharacterProxy_fireConstraintsProcessed((ahkpCharacterProxy*)a1, (__int64)((Struct_140b9d340_a1_2*)a1)->unk20, (__int64)&input);
+    hkpCharacterProxy_fireConstraintsProcessed((ahkpCharacterProxy*)characterBody, (__int64)((Struct_140b9d340_a1_2*)characterBody)->unk20, (__int64)&input);
 
     int newCount = input.m_numConstraints;
     int cap2 = arr2.m_capacityAndFlags & 0x3FFFFFFF;
@@ -330,14 +331,14 @@ extern "C" void sub_140b9d340(Struct_140b9d340_a1* a1, __m128* a2, __m128* a3, b
 
     sub_140c2cf30((__m128*)&input, (__m128*)&output);
 
-    a3[2] = zero;
-    a3[1] = zero;
+    outResult[2] = zero;
+    outResult[1] = zero;
 
     __m128 outVel = output.m_velocity;
-    __m128 inVel = *a2;
+    __m128 inVel = *desiredMove;
     __m128 diff = _mm_and_ps(_mm_sub_ps(outVel, inVel), kMask_AllA_copy2);
     if ((_mm_movemask_ps(_mm_cmple_ps(diff, kVec4_0p001)) & 7) == 7) {
-        *(int*)a3 = 0;
+        *(int*)outResult = 0;
     } else {
         __m128 one = _mm_load_ss(&kFloat_1_copy10);
         __m128 vSq = _mm_mul_ps(outVel, outVel);
@@ -345,7 +346,7 @@ extern "C" void sub_140b9d340(Struct_140b9d340_a1* a1, __m128* a2, __m128* a3, b
             _mm_shuffle_ps(vSq, vSq, 0xAA),
             _mm_add_ss(_mm_shuffle_ps(vSq, vSq, 0x55), vSq)));
         if (lenSq < kFloat_0p001) {
-            *(int*)a3 = 2;
+            *(int*)outResult = 2;
         } else {
             __m128 sumXY = _mm_add_ss(_mm_shuffle_ps(vSq, vSq, 0x55), vSq);
             __m128 sumXYZ = _mm_add_ss(_mm_shuffle_ps(vSq, vSq, 0xAA), sumXY);
@@ -367,34 +368,34 @@ extern "C" void sub_140b9d340(Struct_140b9d340_a1* a1, __m128* a2, __m128* a3, b
             float thresh = self_->maxSlopeCosine;
             float threshSq = thresh * thresh;
             float sinSq = _mm_cvtss_f32(one) - (dot * dot);
-            *(int*)a3 = !(threshSq > sinSq) ? 2 : 1;
+            *(int*)outResult = !(threshSq > sinSq) ? 2 : 1;
         }
 
         int n = input.m_numConstraints;
         int hitCount = 0;
         if (n > 0) {
-            __m128* p2 = (__m128*)arr2.m_data;
-            __m128* p1 = (__m128*)arr1.m_data;
+            __m128* flagCursor = (__m128*)arr2.m_data;
+            __m128* planeCursor = (__m128*)arr1.m_data;
             s64 diff32 = arr3.m_data - arr2.m_data;
             float minDot = kFloat_Neg0p08;
             for (s64 k = n; k != 0; --k) {
-                if (*((uint8_t*)p2 + diff32) != 0) {
-                    __m128 plane = *p1;
-                    __m128 dVec = _mm_mul_ps(*a2, plane);
+                if (*((uint8_t*)flagCursor + diff32) != 0) {
+                    __m128 plane = *planeCursor;
+                    __m128 dVec = _mm_mul_ps(*desiredMove, plane);
                     float d = _mm_cvtss_f32(_mm_add_ss(
                         _mm_shuffle_ps(dVec, dVec, 0xAA),
                         _mm_add_ss(_mm_shuffle_ps(dVec, dVec, 0x55), dVec)));
                     if (d < minDot) {
                         ++hitCount;
-                        a3[1] = _mm_add_ps(plane, a3[1]);
-                        a3[2] = _mm_add_ps(*p2, a3[2]);
+                        outResult[1] = _mm_add_ps(plane, outResult[1]);
+                        outResult[2] = _mm_add_ps(*flagCursor, outResult[2]);
                     }
                 }
-                p1 += 4;
-                ++p2;
+                planeCursor += 4;
+                ++flagCursor;
             }
             if (hitCount > 0) {
-                __m128 norm = a3[1];
+                __m128 norm = outResult[1];
                 __m128 nSq = _mm_mul_ps(norm, norm);
                 __m128 sumXY = _mm_add_ss(_mm_shuffle_ps(nSq, nSq, 0x55), nSq);
                 __m128 sumXYZ = _mm_add_ss(_mm_shuffle_ps(nSq, nSq, 0xAA), sumXY);
@@ -407,17 +408,17 @@ extern "C" void sub_140b9d340(Struct_140b9d340_a1* a1, __m128* a2, __m128* a3, b
                 __m128 invCount = _mm_div_ss(one, countF);
                 __m128 nr = _mm_mul_ss(_mm_mul_ss(half, rsqrt), _mm_sub_ss(three, _mm_mul_ss(_mm_mul_ss(lenVec, rsqrt), rsqrt)));
                 __m128 invLen = _mm_andnot_ps(isZero, nr);
-                a3[1] = _mm_mul_ps(_mm_shuffle_ps(invLen, invLen, 0), norm);
-                a3[2] = _mm_mul_ps(_mm_shuffle_ps(invCount, invCount, 0), a3[2]);
+                outResult[1] = _mm_mul_ps(_mm_shuffle_ps(invLen, invLen, 0), norm);
+                outResult[2] = _mm_mul_ps(_mm_shuffle_ps(invCount, invCount, 0), outResult[2]);
             } else {
-                *(int*)a3 = 0;
+                *(int*)outResult = 0;
             }
         } else {
-            *(int*)a3 = 0;
+            *(int*)outResult = 0;
         }
     }
 
-    ((Struct_140b9d340_a3*)a3)->unk30 = 0;
+    ((Struct_140b9d340_a3*)outResult)->unk30 = 0;
 
     tlsProf = (Struct_140b9d340_tlsProf*)TlsGetValue(hkMonitorStream_m_instance);
     pCur = (Struct_140b9d340_pCur*)tlsProf->unk08;

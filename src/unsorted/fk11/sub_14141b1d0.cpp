@@ -141,72 +141,73 @@ struct PairGuard {
 };
 }  // namespace
 
-extern "C" void sub_14141b1d0(Struct_14141b1d0_a1* a1, Struct_14141b1d0_a2* a2) {
-    if (!a2->unk18) {
-        BSTArray_AppendSortUnique(a1, &a2->unk08);
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void sub_14141b1d0(Struct_14141b1d0_a1* a1, Struct_14141b1d0_a2* request /* src: GUESS (low) */) {
+    if (!request->unk18) {
+        BSTArray_AppendSortUnique(a1, &request->unk08);
         Struct_14141b1d0_ctx* ctx = (Struct_14141b1d0_ctx*)bnet_GetGlobalContext();
         EmptyFunction_fcac0(ctx->unk1A70);
     }
 
-    Struct_14141b1d0_v4* v4 = (Struct_14141b1d0_v4*)a1->unk10;
-    v4->unk78 = a2->unk00;
+    Struct_14141b1d0_v4* target = (Struct_14141b1d0_v4*)a1->unk10;
+    target->unk78 = request->unk00;
 
-    uint64_t oldDel = v4->unk88;
-    v4->unk88 = (uint64_t)a2->unk10;
-    *(uint64_t*)&a2->unk10 = oldDel;
+    uint64_t oldDel = target->unk88;
+    target->unk88 = (uint64_t)request->unk10;
+    *(uint64_t*)&request->unk10 = oldDel;
 
-    uint64_t oldPtr = v4->unk80;
-    v4->unk80 = a2->unk08;
-    a2->unk08 = oldPtr;
+    uint64_t oldPtr = target->unk80;
+    target->unk80 = request->unk08;
+    request->unk08 = oldPtr;
 
-    void (*fn)(uint64_t) = (void (*)(uint64_t))a2->unk10;
+    void (*fn)(uint64_t) = (void (*)(uint64_t))request->unk10;
     if (fn)
         fn(oldPtr);
 
-    a2->unk08 = 0;
-    v4->unk90 = a2->unk18;
-    v4->unk98 = a2->unk20;
-    v4->unk9C = a2->unk24;
+    request->unk08 = 0;
+    target->unk90 = request->unk18;
+    target->unk98 = request->unk20;
+    target->unk9C = request->unk24;
 
-    Struct_14141b1d0_s1* s1 = (Struct_14141b1d0_s1*)&v4->unkA0;
-    s1->unk08 = 0;
-    s1->unk10 = 0;
-    FixedString_Append_8baf0((char*)s1, &a2->unk38, a2->unk30);
-    a2->unk30 = 0;
-    a2->unk38 = 0;
+    Struct_14141b1d0_s1* firstText = (Struct_14141b1d0_s1*)&target->unkA0;
+    firstText->unk08 = 0;
+    firstText->unk10 = 0;
+    FixedString_Append_8baf0((char*)firstText, &request->unk38, request->unk30);
+    request->unk30 = 0;
+    request->unk38 = 0;
 
-    Struct_14141b1d0_s2* s2 = (Struct_14141b1d0_s2*)&v4->unk2B0;
-    s2->unk08 = 0;
-    s2->unk10 = 0;
-    FixedString_Append_8baf0((char*)s2, &a2->unk248, a2->unk240);
-    a2->unk240 = 0;
-    a2->unk248 = 0;
+    Struct_14141b1d0_s2* secondText = (Struct_14141b1d0_s2*)&target->unk2B0;
+    secondText->unk08 = 0;
+    secondText->unk10 = 0;
+    FixedString_Append_8baf0((char*)secondText, &request->unk248, request->unk240);
+    request->unk240 = 0;
+    request->unk248 = 0;
 
-    v4->unk4C0 = a2->unk448;
+    target->unk4C0 = request->unk448;
 
     PairGuard pair;
-    uint64_t v8 = a1->unk10;
-    pair.obj = v8;
+    uint64_t savedObj = a1->unk10;
+    pair.obj = savedObj;
     void (*v9)(uint64_t) = (void (*)(uint64_t))a1->unk18;
     pair.del = v9;
     a1->unk10 = 0;
     a1->unk18 = 0;
 
-    Struct_14141b1d0_v10* v10 = (Struct_14141b1d0_v10*)a1->unk08;
-    if (v10) {
-        char* cs1 = (char*)((Struct_14141b1d0_v10_2*)v10)->unk10;
-        bnet_CriticalSection_Lock(cs1);
-        char* cs2 = (char*)((Struct_14141b1d0_v10_2*)v10)->unk50;
-        bnet_CriticalSection_Lock(cs2);
-        Struct_14141b1d0_v13* v13 = (Struct_14141b1d0_v13*)((char*)v10 + ((int64_t)v10->unk08 << 6));
+    Struct_14141b1d0_v10* ownerBlock = (Struct_14141b1d0_v10*)a1->unk08;
+    if (ownerBlock) {
+        char* lockA = (char*)((Struct_14141b1d0_v10_2*)ownerBlock)->unk10;
+        bnet_CriticalSection_Lock(lockA);
+        char* lockB = (char*)((Struct_14141b1d0_v10_2*)ownerBlock)->unk50;
+        bnet_CriticalSection_Lock(lockB);
+        Struct_14141b1d0_v13* v13 = (Struct_14141b1d0_v13*)((char*)ownerBlock + ((int64_t)ownerBlock->unk08 << 6));
         bnet_CriticalSection_Lock((char*)&v13->unk10);
 
         Struct_14141b1d0_vec* vec = (Struct_14141b1d0_vec*)&v13->unk38;
         char* cur = (char*)vec->unk08;
         if ((char*)vec->unk10 != cur) {
-            *(uint64_t*)cur = v8;
+            *(uint64_t*)cur = savedObj;
             *(void (**)(uint64_t))(cur + 0x8) = v9;
-            v8 = 0;
+            savedObj = 0;
             pair.obj = 0;
             v9 = nullptr;
             pair.del = nullptr;
@@ -214,13 +215,13 @@ extern "C" void sub_14141b1d0(Struct_14141b1d0_a1* a1, Struct_14141b1d0_a2* a2) 
         } else {
             std_vector_Emplace_reallocate_dbc10((__int64*)vec, cur, (unsigned long long*)&pair);
             v9 = pair.del;
-            v8 = pair.obj;
+            savedObj = pair.obj;
         }
 
         bnet_CriticalSection_Unlock((char*)&v13->unk10);
-        bnet_CriticalSection_Unlock(cs2);
-        bnet_CriticalSection_Unlock(cs1);
+        bnet_CriticalSection_Unlock(lockB);
+        bnet_CriticalSection_Unlock(lockA);
     } else {
-        (*(void (**)(uint64_t))(*(uint64_t*)v8 + 0x8))(v8);
+        (*(void (**)(uint64_t))(*(uint64_t*)savedObj + 0x8))(savedObj);
     }
 }

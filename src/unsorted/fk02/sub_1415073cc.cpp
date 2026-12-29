@@ -3,6 +3,6 @@
 #include "types/BSImagespaceShaderHDRDownSample4.h"
 #include "skd_derived.h"
 
-extern "C" BSImagespaceShaderHDRDownSample4* sub_1415073cc(ImageSpaceEffect* a1, char a2) {
-    return (BSImagespaceShaderHDRDownSample4*)SKD_DERIVED(BSImagespaceShaderHDRDownSample4, a1)->DeletingDtor(a2);
+extern "C" BSImagespaceShaderHDRDownSample4* sub_1415073cc(ImageSpaceEffect* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (BSImagespaceShaderHDRDownSample4*)SKD_DERIVED(BSImagespaceShaderHDRDownSample4, subobject)->DeletingDtor(deleteFlags);
 }

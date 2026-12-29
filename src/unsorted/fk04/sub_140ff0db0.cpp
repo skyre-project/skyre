@@ -20,17 +20,18 @@ extern "C" void* DAT_14332e380;
 extern "C" void* DAT_14332e388;
 extern "C" void* DAT_14332e390;
 
-extern "C" unsigned int sub_140ff0db0(Struct_140ff0db0_a1* a1) {
-    Opaque_140ff0db0_v1* v1 = (Opaque_140ff0db0_v1*)a1->unk00;
-    if (v1 == g_strFront)
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" unsigned int sub_140ff0db0(Struct_140ff0db0_a1* entry /* src: GUESS (low) */) {
+    Opaque_140ff0db0_v1* candidate = (Opaque_140ff0db0_v1*)entry->unk00;
+    if (candidate == g_strFront)
         return 0x10000;
-    if (v1 == BSFurnitureMarker_EntryBehindFS)
+    if (candidate == BSFurnitureMarker_EntryBehindFS)
         return 0x20000;
-    if (v1 == g_strLeft)
+    if (candidate == g_strLeft)
         return 0x80000;
-    if (v1 == g_strRight)
+    if (candidate == g_strRight)
         return 0x40000;
-    if (v1 == g_strUp)
+    if (candidate == g_strUp)
         return 0x100000;
     return 0;
 }

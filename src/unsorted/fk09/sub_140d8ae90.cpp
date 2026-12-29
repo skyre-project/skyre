@@ -104,13 +104,14 @@ extern "C" void GFxResource_Release_2b2b0(void* a1);  // 140e2b2b0
 extern "C" long long GFxShapeWithStyles_SetToImage(char* a1, char* a2, char a3);  // 140e2b960
 extern "C" void GFxTextDocView_ImageSubstitutor_RemoveImageDesc(long long* a1, long long a2);  // 140e4f830
 
-extern "C" void sub_140d8ae90(Struct_140d0c7f0* a1) {
-    Struct_140d0f5e0* res = (Struct_140d0f5e0*)((*(void**)&a1->unk08));
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140d8ae90(Struct_140d0c7f0* call /* src: GUESS (medium) */) {
+    Struct_140d0f5e0* res = (Struct_140d0f5e0*)((*(void**)&call->unk08));
     GASValue_DropRefs((unsigned char*)res);
     res->unk00 = 2;
     res->unk08 = 0;
 
-    char* target = (char*)a1->unk10;
+    char* target = (char*)call->unk10;
     if (!target)
         return;
 
@@ -118,16 +119,16 @@ extern "C" void sub_140d8ae90(Struct_140d0c7f0* a1) {
     if (type != 4)
         return;
 
-    target = (char*)a1->unk10;
+    target = (char*)call->unk10;
     Struct_140d8ae90_sprite* sprite = (Struct_140d8ae90_sprite*)(target ? (target - 0x98) : nullptr);
 
-    if (((*(int*)&a1->unk38)) < 1)
+    if (((*(int*)&call->unk38)) < 1)
         return;
 
-    long long ctx = (long long)a1->unk30;
-    char* arg0 = GASFnCall_Arg(a1, 0);
+    long long ctx = (long long)call->unk30;
+    char* firstSlot = GASFnCall_Arg(call, 0);
     Obj* strObj = nullptr;
-    GASValue_ToStringImpl(arg0, (long long*)&strObj, ctx, -1, 0);
+    GASValue_ToStringImpl(firstSlot, (long long*)&strObj, ctx, -1, 0);
 
     HashTable** pTable = (HashTable**)sprite->unk1B8;
     if (pTable) {
@@ -138,8 +139,8 @@ extern "C" void sub_140d8ae90(Struct_140d0c7f0* a1) {
         uintptr_t foundEntry = 0;
 
         if (tbl) {
-            uintptr_t k1 = (uintptr_t)key1 & ~(uintptr_t)3;
-            uint64_t h = GString_BernsteinHashFunctionCIS((const uint8_t*)(k1 + 0xC), *(uint64_t*)k1 & 0x7FFFFFFFFFFFFFFFULL, 0x1505);
+            uintptr_t keyBase = (uintptr_t)key1 & ~(uintptr_t)3;
+            uint64_t h = GString_BernsteinHashFunctionCIS((const uint8_t*)(keyBase + 0xC), *(uint64_t*)keyBase & 0x7FFFFFFFFFFFFFFFULL, 0x1505);
             tbl = *pTable;
             uint64_t idx = h & tbl->mask;
             int64_t curIdx = idx;
@@ -150,15 +151,15 @@ extern "C" void sub_140d8ae90(Struct_140d0c7f0* a1) {
                     if (entry->hash == idx) {
                         const uint8_t* p = (const uint8_t*)((entry->key & ~(uintptr_t)3) + 0xC);
                         ptrdiff_t diff = ((k1Raw & ~(uintptr_t)3) + 0xC) - (uintptr_t)p;
-                        int c1, c2;
+                        int charDelta, c2;
                         do {
                             c2 = p[diff];
-                            c1 = *p - c2;
-                            if (c1)
+                            charDelta = *p - c2;
+                            if (charDelta)
                                 break;
                             ++p;
                         } while (c2);
-                        if (!c1)
+                        if (!charDelta)
                             break;
                     }
                     curIdx = entry->next;
@@ -183,15 +184,15 @@ extern "C" void sub_140d8ae90(Struct_140d0c7f0* a1) {
 
         if (valPtr) {
             Struct_140d8ae90_val* val = (Struct_140d8ae90_val*)*valPtr;
-            if (((*(int*)&a1->unk38)) >= 2) {
-                Struct_140d8ae90_a1_val1* a1_val1 = (Struct_140d8ae90_a1_val1*)GASFnCall_Arg(a1, 1);
-                unsigned char t1 = a1_val1->unk00;
+            if (((*(int*)&call->unk38)) >= 2) {
+                Struct_140d8ae90_a1_val1* a1_val1 = (Struct_140d8ae90_a1_val1*)GASFnCall_Arg(call, 1);
+                unsigned char typeTag = a1_val1->unk00;
                 bool isNullOrFalse = false;
-                if (t1 == 1) {
+                if (typeTag == 1) {
                     isNullOrFalse = true;
                 } else {
-                    unsigned char t2 = *(unsigned char*)GASFnCall_Arg(a1, 1);
-                    if (t2 == 0 || t2 == 0xA)
+                    unsigned char rawType = *(unsigned char*)GASFnCall_Arg(call, 1);
+                    if (rawType == 0 || rawType == 0xA)
                         isNullOrFalse = true;
                 }
 
@@ -205,49 +206,49 @@ extern "C" void sub_140d8ae90(Struct_140d0c7f0* a1) {
                             GString_ctor_fc860(&key2, strObj->str);
                             HashTable** pTable2 = (HashTable**)sprite->unk1B8;
                             if (*pTable2) {
-                                uintptr_t k2 = (uintptr_t)key2 & ~(uintptr_t)3;
-                                uint64_t h2 = GString_BernsteinHashFunctionCIS((const uint8_t*)(k2 + 0xC), *(uint64_t*)k2 & 0x7FFFFFFFFFFFFFFFULL, 0x1505);
+                                uintptr_t removeKeyBase = (uintptr_t)key2 & ~(uintptr_t)3;
+                                uint64_t removeHash = GString_BernsteinHashFunctionCIS((const uint8_t*)(removeKeyBase + 0xC), *(uint64_t*)removeKeyBase & 0x7FFFFFFFFFFFFFFFULL, 0x1505);
                                 HashTable* tbl2 = *pTable2;
-                                uint64_t idx2 = h2 & tbl2->mask;
-                                HashEntry* e2 = &tbl2->entries[idx2];
-                                if (e2->next != -2 && e2->hash == idx2) {
+                                uint64_t idx2 = removeHash & tbl2->mask;
+                                HashEntry* removeEntry = &tbl2->entries[idx2];
+                                if (removeEntry->next != -2 && removeEntry->hash == idx2) {
                                     uintptr_t k2Raw = (uintptr_t)key2;
                                     u64 mainIdx = idx2;
                                     uint64_t cur2 = idx2;
                                     int64_t prev2 = -1;
                                     while (1) {
-                                        if (e2->hash == mainIdx) {
-                                            const uint8_t* p = (const uint8_t*)((e2->key & ~(uintptr_t)3) + 0xC);
+                                        if (removeEntry->hash == mainIdx) {
+                                            const uint8_t* p = (const uint8_t*)((removeEntry->key & ~(uintptr_t)3) + 0xC);
                                             ptrdiff_t diff = ((k2Raw & ~(uintptr_t)3) + 0xC) - (uintptr_t)p;
-                                            int c1, c2;
+                                            int charDelta, c2;
                                             do {
                                                 c2 = p[diff];
-                                                c1 = *p - c2;
-                                                if (c1)
+                                                charDelta = *p - c2;
+                                                if (charDelta)
                                                     break;
                                                 ++p;
                                             } while (c2);
-                                            if (!c1)
+                                            if (!charDelta)
                                                 break;
                                         }
                                         prev2 = cur2;
-                                        cur2 = e2->next;
+                                        cur2 = removeEntry->next;
                                         if (cur2 == (uint64_t)-1)
                                             goto release_key2;
-                                        e2 = &tbl2->entries[cur2];
+                                        removeEntry = &tbl2->entries[cur2];
                                     }
-                                    int64_t nextIdx = e2->next;
+                                    int64_t nextIdx = removeEntry->next;
                                     if (mainIdx == cur2) {
                                         if (nextIdx != -1) {
                                             HashEntry* nextEntry = &tbl2->entries[nextIdx];
-                                            GHashsetCachedNodeEntry_GStringLH_HashNode_GStringLH_HashNode_NodeHashF_Clear(e2);
-                                            sub_140d8c630((unsigned long long*)e2, (unsigned long long*)nextEntry);
-                                            e2 = nextEntry;
+                                            GHashsetCachedNodeEntry_GStringLH_HashNode_GStringLH_HashNode_NodeHashF_Clear(removeEntry);
+                                            sub_140d8c630((unsigned long long*)removeEntry, (unsigned long long*)nextEntry);
+                                            removeEntry = nextEntry;
                                         }
                                     } else {
                                         tbl2->entries[prev2].next = nextIdx;
                                     }
-                                    GHashsetCachedNodeEntry_GStringLH_HashNode_GStringLH_HashNode_NodeHashF_Clear(e2);
+                                    GHashsetCachedNodeEntry_GStringLH_HashNode_GStringLH_HashNode_NodeHashF_Clear(removeEntry);
                                     --(*pTable2)->count;
                                 }
                             }
@@ -262,13 +263,13 @@ extern "C" void sub_140d8ae90(Struct_140d0c7f0* a1) {
                             root->unk25E0 |= 0x400;
                     }
                 } else {
-                    char* arg1 = GASFnCall_Arg(a1, 1);
-                    Struct_140d8ae90_obj* obj = (Struct_140d8ae90_obj*)GASValue_ToObject(arg1, (char*)a1->unk30);
+                    char* secondSlot = GASFnCall_Arg(call, 1);
+                    Struct_140d8ae90_obj* obj = (Struct_140d8ae90_obj*)GASValue_ToObject(secondSlot, (char*)call->unk30);
                     if (obj) {
                         int objType = (*(int (**)(char*))((uintptr_t)obj->unk20 + 0x10))((char*)&obj->unk20);
                         if (objType == 0x1A) {
                             char* netStream = (char*)obj->unk68;
-                            void* heap = *(void**)(*(uintptr_t*)((uintptr_t)a1->unk30 + 0xF0) + 0x520);
+                            void* heap = *(void**)(*(uintptr_t*)((uintptr_t)call->unk30 + 0xF0) + 0x520);
                             Opaque_140d8ae90_mem* mem = (Opaque_140d8ae90_mem*)(*(void* (**)(void*, size_t, size_t))(*(uintptr_t*)heap + 0x50))(heap, 0xD0, 0);
                             char* audio = mem ? sub_140e249e0(mem, 0x1FF0) : nullptr;
                             GFxShapeWithStyles_SetToImage(audio, netStream, 1);

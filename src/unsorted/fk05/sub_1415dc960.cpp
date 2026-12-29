@@ -90,6 +90,7 @@ __forceinline int get_bit(Jpeg* j) {
 }
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int sub_1415dc960(stbi_jpeg* j_in, int16_t* data, Huffman* hac, int16_t* fast_ac) {
     Jpeg* j = (Jpeg*)j_in;
     int k = j->spec_start;
@@ -119,18 +120,18 @@ extern "C" int sub_1415dc960(stbi_jpeg* j_in, int16_t* data, Huffman* hac, int16
                 if (rs < 0)
                     return 0;
                 int s = rs & 15;
-                int r0 = rs >> 4;
+                int zeroRun = rs >> 4;
                 if (s == 0) {
-                    if (r0 < 15) {
-                        j->eob_run = 1 << r0;
-                        if (r0)
-                            j->eob_run += get_bits(j, r0);
+                    if (zeroRun < 15) {
+                        j->eob_run = 1 << zeroRun;
+                        if (zeroRun)
+                            j->eob_run += get_bits(j, zeroRun);
                         --j->eob_run;
                         break;
                     }
                     k += 16;
                 } else {
-                    k += r0;
+                    k += zeroRun;
                     int zig = Table_ProcessJPEGMarker[k++];
                     data[zig] = (int16_t)(extend_receive(j, s) << shift);
                 }

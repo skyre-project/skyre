@@ -3,6 +3,6 @@
 #include "types/SynchronizedQueue.h"
 #include <intrin.h>
 
-extern "C" void sub_14019cf20(SynchronizedQueue* a1) {
-    _InterlockedIncrement((volatile long*)&a1->unk30);
+extern "C" void sub_14019cf20(SynchronizedQueue* queueObject /* src: GUESS (high) */) {
+    _InterlockedIncrement((volatile long*)&queueObject->unk30);
 }

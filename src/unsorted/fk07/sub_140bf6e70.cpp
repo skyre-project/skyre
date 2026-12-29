@@ -10,10 +10,10 @@ struct VecArray {
 };
 }  // namespace
 
-extern "C" void sub_140bf6e70(VecArray* a1, const VecArray* a2) {
-    __m128* dst = a1->data;
-    __m128* end = dst + a1->size;
-    const __m128* src = a2->data;
+extern "C" void sub_140bf6e70(VecArray* dstVecs /* src: GUESS (medium) */, const VecArray* srcVecs /* src: GUESS (medium) */) {
+    __m128* dst = dstVecs->data;
+    __m128* end = dst + dstVecs->size;
+    const __m128* src = srcVecs->data;
     for (; dst != end; ++dst, ++src) {
         *dst = _mm_add_ps(*src, *dst);
     }

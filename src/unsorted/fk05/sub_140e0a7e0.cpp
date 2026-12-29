@@ -145,8 +145,9 @@ extern "C" bool GHighlighterPosIterator_IsFinished(char* a);  // 140e77690
 
 extern "C" void* DAT_143275ae0;
 
-extern "C" void sub_140e0a7e0(Struct_140e0a7e0_a1* textDisplay /* src: GUESS (medium) */, Struct_140e0a7e0_a2* a2, u64 a3, u64 a4) {
-    if (!a2)
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void sub_140e0a7e0(Struct_140e0a7e0_a1* textDisplay /* src: GUESS (medium) */, Struct_140e0a7e0_a2* glyphOut /* src: GUESS (low) */, u64 startIndex /* src: GUESS (low) */, u64 endIndex /* src: GUESS (low) */) {
+    if (!glyphOut)
         return;
 
     uint64_t count = textDisplay->unk08;
@@ -158,14 +159,14 @@ extern "C" void sub_140e0a7e0(Struct_140e0a7e0_a1* textDisplay /* src: GUESS (me
     do {
         float sum = 0.0f;
         uintptr_t record = *(uintptr_t*)(textDisplay->unk00 + offset);
-        float* v12 = (float*)(record + 0x58);
-        float scaleX = v12[0];
-        float skewX = v12[1];
+        float* transform = (float*)(record + 0x58);
+        float scaleX = transform[0];
+        float skewX = transform[1];
         uint64_t* lineArray = (uint64_t*)(record + 0xA0);
-        float scaleY = v12[4];
+        float scaleY = transform[4];
         uint32_t innerIndex = 0;
-        float originX = (skewX * 0.0f) + (scaleX * 0.0f) + v12[2];
-        float originY = (scaleY * 0.0f) + (v12[3] * 0.0f) + v12[5];
+        float originX = (skewX * 0.0f) + (scaleX * 0.0f) + transform[2];
+        float originY = (scaleY * 0.0f) + (transform[3] * 0.0f) + transform[5];
 
         for (;;) {
             bool out_of_bounds;
@@ -178,30 +179,30 @@ extern "C" void sub_140e0a7e0(Struct_140e0a7e0_a1* textDisplay /* src: GUESS (me
                 break;
 
             uint64_t idx = innerIndex;
-            Struct_140e0a7e0_v21* v21 = (Struct_140e0a7e0_v21*)*(uintptr_t*)(*lineArray + 8 * idx);
+            Struct_140e0a7e0_v21* glyphRecord = (Struct_140e0a7e0_v21*)*(uintptr_t*)(*lineArray + 8 * idx);
             u64 unk40 = 0;
 
-            float f_c = v21->unk0C;
+            float f_c = glyphRecord->unk0C;
             sum = (f_c < sum) ? f_c : sum;
 
-            uint32_t flags = v21->unk00 >> 31;
+            uint32_t flags = glyphRecord->unk00 >> 31;
             int32_t unk1D;
             if ((uint8_t)flags)
-                unk1D = (int8_t)v21->unk1D;
+                unk1D = (int8_t)glyphRecord->unk1D;
             else
-                unk1D = (int16_t)v21->unk28;
+                unk1D = (int16_t)glyphRecord->unk28;
 
-            float lineX = v21->unk10 + unk1D;
+            float lineX = glyphRecord->unk10 + unk1D;
 
             uint32_t unk1C;
             if ((uint8_t)flags)
-                unk1C = v21->unk1C;
+                unk1C = glyphRecord->unk1C;
             else
-                unk1C = v21->unk04;
+                unk1C = glyphRecord->unk04;
 
-            uintptr_t v26 = (uint8_t)flags ? 0x1E : 0x2A;
-            uint16_t* v27 = (uint16_t*)((uintptr_t)v21 + v26);
-            uint64_t alignedEnd = GFxTextLineBuffer_Line_GetFormatData((uintptr_t)v21);
+            uintptr_t formatOffset = (uint8_t)flags ? 0x1E : 0x2A;
+            uint16_t* glyphCursor = (uint16_t*)((uintptr_t)glyphRecord + formatOffset);
+            uint64_t alignedEnd = GFxTextLineBuffer_Line_GetFormatData((uintptr_t)glyphRecord);
 
             union {
                 IterState iter;
@@ -212,7 +213,7 @@ extern "C" void sub_140e0a7e0(Struct_140e0a7e0_a1* textDisplay /* src: GUESS (me
             iter.f38 = ~0ULL;
             iter.f40 = 0;
             iter.f48 = 0;
-            iter.end = v27 + (size_t)unk1C * 4;
+            iter.end = glyphCursor + (size_t)unk1C * 4;
             iter.f50 = 0;
             iter.f58 = 0;
             iter.f60 = 0;
@@ -224,28 +225,28 @@ extern "C" void sub_140e0a7e0(Struct_140e0a7e0_a1* textDisplay /* src: GUESS (me
             iter.obj80 = nullptr;
             iter.f88 = 0;
             iter.f8c = 0;
-            iter.cur = v27;
+            iter.cur = glyphCursor;
             iter.f10 = alignedEnd;
 
             GFxTextLineBuffer_GlyphIterator_UpdateDesc((char*)&iter);
 
-            Struct_140e0a7e0_v29* v29 = (Struct_140e0a7e0_v29*)(iter.obj78 ? *(uintptr_t*)((Struct_140e0a7e0_obj78*)iter.obj78)->unk30 : 0);
-            a2->unk38 = (uintptr_t)v29->unk18;
-            a2->unk4C = iter.f68;
+            Struct_140e0a7e0_v29* fontInfo = (Struct_140e0a7e0_v29*)(iter.obj78 ? *(uintptr_t*)((Struct_140e0a7e0_obj78*)iter.obj78)->unk30 : 0);
+            glyphOut->unk38 = (uintptr_t)fontInfo->unk18;
+            glyphOut->unk4C = iter.f68;
 
             uint16_t* current = iter.cur;
             while (current && current < iter.end) {
                 Struct_140e0a7e0_v30* copy = (Struct_140e0a7e0_v30*)current;
-                if (index >= a3 && index < a4) {
-                    a2->unk40 = unk40;
+                if (index >= startIndex && index < endIndex) {
+                    glyphOut->unk40 = unk40;
                     float unk48 = current[2] & 0xFFF;
                     if ((((Struct_140e0a7e0_v30*)current)->unk06 & 0x10) != 0)
                         unk48 *= 0.0625f;
-                    a2->unk48 = unk48;
+                    glyphOut->unk48 = unk48;
 
                     Mat2x3 mat;
                     GFxMatrix2D_SetIdentity((unsigned long long*)&mat);
-                    float angle = GMatrix2D_GetRotation(v12);
+                    float angle = GMatrix2D_GetRotation(transform);
                     float c = cosf(angle);
                     float s = sinf(angle);
 
@@ -259,45 +260,45 @@ extern "C" void sub_140e0a7e0(Struct_140e0a7e0_a1* textDisplay /* src: GUESS (me
                     GMatrix2D_Append(mat.m, rot.m);
 
                     float unk10 = mat.m[2] + (originX + sum);
-                    float v39 = mat.m[5] + (originY + lineX);
-                    a2->unk08 = mat.m[0];
-                    a2->unk0C = mat.m[1];
-                    a2->unk14 = mat.m[3];
-                    a2->unk10 = unk10;
-                    a2->unk18 = mat.m[4];
-                    a2->unk1C = v39;
+                    float baselineY = mat.m[5] + (originY + lineX);
+                    glyphOut->unk08 = mat.m[0];
+                    glyphOut->unk0C = mat.m[1];
+                    glyphOut->unk14 = mat.m[3];
+                    glyphOut->unk10 = unk10;
+                    glyphOut->unk18 = mat.m[4];
+                    glyphOut->unk1C = baselineY;
                     mat.m[2] = unk10;
-                    mat.m[5] = v39;
+                    mat.m[5] = baselineY;
 
-                    uint16_t v41 = *(uint16_t*)copy;
-                    uint32_t v42 = (v41 == 0xFFFF) ? 0xFFFFFFFFu : (uint32_t)v41;
+                    uint16_t glyphCode = *(uint16_t*)copy;
+                    uint32_t glyphIndex = (glyphCode == 0xFFFF) ? 0xFFFFFFFFu : (uint32_t)glyphCode;
 
                     float bounds_in[4] = {0.0f, 0.0f, 0.0f, 0.0f};
-                    void* font_obj = v29->unk18;
-                    (*(void (**)(void*, uint32_t, float*))(*(uintptr_t*)font_obj + 0x60))(font_obj, v42, bounds_in);
+                    void* font_obj = fontInfo->unk18;
+                    (*(void (**)(void*, uint32_t, float*))(*(uintptr_t*)font_obj + 0x60))(font_obj, glyphIndex, bounds_in);
 
                     float bounds_out[4] = {0.0f, 0.0f, 0.0f, 0.0f};
                     GMatrix2D_EncloseTransform(mat.m, bounds_out, bounds_in);
-                    _mm_storeu_ps((float*)((uintptr_t)a2 + 0x20), _mm_loadu_ps(bounds_out));
+                    _mm_storeu_ps((float*)((uintptr_t)glyphOut + 0x20), _mm_loadu_ps(bounds_out));
 
                     Opaque_140e0a7e0_lock_obj* lock_obj;
                     GString_ctor_fc9d0((void**)&lock_obj);
 
-                    u64 v43 = 0;
-                    uint64_t v44 = 0;
-                    uint64_t v45 = index + 1;
+                    u64 highlightCount = 0;
+                    uint64_t highlightStart = 0;
+                    uint64_t highlightEnd = index + 1;
                     uint8_t unk50 = 0;
 
                     if (textDisplay->unk08 > 0) {
-                        uint64_t v46 = 0;
+                        uint64_t highlightOffset = 0;
                         do {
                             uintptr_t base = textDisplay->unk00;
-                            Struct_140e0a7e0_v47* v47 = (Struct_140e0a7e0_v47*)*(uintptr_t*)(base + v46);
-                            GFxTextHighlighter* sel_obj = (GFxTextHighlighter*)v47->unk1E0;  // src: GUESS (confidence: low) (read off the code: sel_obj -> GFxTextHighlighter)
+                            Struct_140e0a7e0_v47* highlightEntry = (Struct_140e0a7e0_v47*)*(uintptr_t*)(base + highlightOffset);
+                            GFxTextHighlighter* sel_obj = (GFxTextHighlighter*)highlightEntry->unk1E0;  // src: GUESS (confidence: low) (read off the code: sel_obj -> GFxTextHighlighter)
                             if (sel_obj) {
-                                if ((v44 <= index && index < v44 + *(uint64_t*)(base + v46 + 8)) ||
-                                    (v44 >= index && v44 < v45)) {
-                                    if (GFxTextHighlighter_IsAnyCharSelected(sel_obj, index - v44, v45 - v44)) {
+                                if ((highlightStart <= index && index < highlightStart + *(uint64_t*)(base + highlightOffset + 8)) ||
+                                    (highlightStart >= index && highlightStart < highlightEnd)) {
+                                    if (GFxTextHighlighter_IsAnyCharSelected(sel_obj, index - highlightStart, highlightEnd - highlightStart)) {
                                         uintptr_t p = (uintptr_t)lock_obj & ~3ULL;
                                         if (_InterlockedExchangeAdd((volatile long*)(p + 8), -1) == 1) {
                                             void* alloc = GMemory_pGlobalHeap;
@@ -307,11 +308,11 @@ extern "C" void sub_140e0a7e0(Struct_140e0a7e0_a1* textDisplay /* src: GUESS (me
                                         goto invoke_cb;
                                     }
                                 }
-                                v44 += *(uint64_t*)(textDisplay->unk00 + v46 + 8);
+                                highlightStart += *(uint64_t*)(textDisplay->unk00 + highlightOffset + 8);
                             }
-                            ++v43;
-                            v46 += 0x10;
-                        } while (v43 < textDisplay->unk08);
+                            ++highlightCount;
+                            highlightOffset += 0x10;
+                        } while (highlightCount < textDisplay->unk08);
                     }
 
                     {
@@ -324,29 +325,29 @@ extern "C" void sub_140e0a7e0(Struct_140e0a7e0_a1* textDisplay /* src: GUESS (me
                     }
 
                 invoke_cb:
-                    a2->unk50 = unk50;
-                    (*(void (**)(uintptr_t))((uintptr_t)a2->unk00 + 8))((uintptr_t)a2);
+                    glyphOut->unk50 = unk50;
+                    (*(void (**)(uintptr_t))((uintptr_t)glyphOut->unk00 + 8))((uintptr_t)glyphOut);
                     current = iter.cur;
                     ++unk40;
                 }
 
-                int32_t v49 = ((uint16_t*)copy)[1];
+                int32_t advance = ((uint16_t*)copy)[1];
                 if (((copy->unk06 >> 6) & 1) != 0)
-                    v49 = -v49;
+                    advance = -advance;
                 ++index;
-                sum += (float)v49;
+                sum += (float)advance;
 
                 if (!current)
                     break;
                 if (current < iter.end) {
-                    uint32_t v50 = iter.f8c;
-                    if (!v50) {
-                        v50 = current[2] >> 12;
-                        iter.f8c = v50;
+                    uint32_t cachedSpan = iter.f8c;
+                    if (!cachedSpan) {
+                        cachedSpan = current[2] >> 12;
+                        iter.f8c = cachedSpan;
                     }
                     current += 4;
                     iter.cur = current;
-                    if ((current[2] & 0xF000) != 0 && v50 != 0) {
+                    if ((current[2] & 0xF000) != 0 && cachedSpan != 0) {
                         if (!GHighlighterPosIterator_IsFinished((char*)&iter.f18)) {
                             GHighlighterPosIterator_add((char*)&iter.f18, (char*)(uintptr_t)iter.f8c);
                             iter.f8c = 0;

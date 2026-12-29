@@ -65,6 +65,7 @@ extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_140f274e0(
     Struct_140f274e0_self* self /* src: GUESS (high) */,
     float value /* src: GUESS (low) */,
@@ -116,12 +117,12 @@ extern "C" bool sub_140f274e0(
         if (fabsf(denom) > g_TriangleSweep_FindFaceContact_float) {
             // Project the stored point onto the plane; the factor comes from the denominator.
             float factor = -(self->unk138 / denom);  // src: GUESS (low)
-            float p0 = (factor * self->unk4C) + self->unk40;  // src: GUESS (low)
-            float p1 = (self->unk50 * factor) + self->unk44;  // src: GUESS (low)
-            float p2 = (self->unk54 * factor) + self->unk48;  // src: GUESS (low)
-            self->unk44 = p1;
-            self->unk40 = p0;
-            self->unk48 = p2;
+            float pointX = (factor * self->unk4C) + self->unk40;  // src: GUESS (low)
+            float pointY = (self->unk50 * factor) + self->unk44;  // src: GUESS (low)
+            float pointZ = (self->unk54 * factor) + self->unk48;  // src: GUESS (low)
+            self->unk44 = pointY;
+            self->unk40 = pointX;
+            self->unk48 = pointZ;
             self->unk4C = NiPoint3_ZERO;
             self->unk50 = g_HighProcessData_ctor_float;
             self->unk54 = g_HighProcessData_ctor_float_2;

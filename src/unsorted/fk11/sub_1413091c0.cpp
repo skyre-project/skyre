@@ -44,14 +44,14 @@ struct LockGuard {
 };
 }  // namespace
 
-extern "C" void sub_1413091c0(Struct_1413091c0_a1* object /* src: GUESS (low) */, Buf* a2) {
+extern "C" void sub_1413091c0(Struct_1413091c0_a1* object /* src: GUESS (low) */, Buf* source /* src: GUESS (medium) */) {
     LockGuard guard((char*)&object->unk18);
     Buf* dst = (Buf*)&object->unk60;
     dst->len = 0;
     dst->sso[0] = 0;
     dst->p8 = dst->p0;
-    if (a2->p10 != a2->p0) {
-        if (dst != a2) {
+    if (source->p10 != source->p0) {
+        if (dst != source) {
             if (dst->p0) {
                 if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
                     g_bnet_ModDetails_dtor_ptr(dst->p0);
@@ -59,18 +59,18 @@ extern "C" void sub_1413091c0(Struct_1413091c0_a1* object /* src: GUESS (low) */
                 dst->p8 = nullptr;
                 dst->p10 = nullptr;
             }
-            dst->p0 = a2->p0;
-            dst->p8 = a2->p8;
-            dst->p10 = a2->p10;
-            a2->p0 = nullptr;
-            a2->p8 = nullptr;
-            a2->p10 = nullptr;
+            dst->p0 = source->p0;
+            dst->p8 = source->p8;
+            dst->p10 = source->p10;
+            source->p0 = nullptr;
+            source->p8 = nullptr;
+            source->p10 = nullptr;
         }
-        dst->len = a2->len;
+        dst->len = source->len;
     } else {
-        FixedString_39_Append(dst, a2->sso, a2->len);
+        FixedString_39_Append(dst, source->sso, source->len);
     }
-    a2->len = 0;
-    a2->sso[0] = 0;
-    a2->p8 = a2->p0;
+    source->len = 0;
+    source->sso[0] = 0;
+    source->p8 = source->p0;
 }

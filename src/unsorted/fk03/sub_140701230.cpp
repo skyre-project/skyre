@@ -22,8 +22,8 @@ struct Struct_140701230_p {
 };
 static_assert(sizeof(Struct_140701230_p) == 0xD8, "Struct_140701230_p layout");
 }
-extern "C" float sub_140701230(Struct_140701230_a1* a1) {
-    Struct_140701230_p* p = a1->unk10;
+extern "C" float sub_140701230(Struct_140701230_a1* holder /* src: GUESS (low) */) {
+    Struct_140701230_p* p = holder->unk10;
     if (p)
         return p->unkD4;
     return 0.0f;

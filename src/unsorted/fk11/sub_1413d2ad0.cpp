@@ -1,8 +1,8 @@
 // name: EPublishedFileStatus_ToString  // src: GUESS (confidence: medium) (switch maps enum 1..18 to STATUS_* strings, default "null")
 #include "skd_ints.h"
 // sub_1413d2ad0: converts a status enum value (1..18) to its string representation
-extern "C" const char* sub_1413d2ad0(s64 a1) {
-    switch (a1) {
+extern "C" const char* sub_1413d2ad0(s64 statusCode /* src: GUESS (high) */) {
+    switch (statusCode) {
     case 1:
         return "STATUS_INVALID";
     case 2:

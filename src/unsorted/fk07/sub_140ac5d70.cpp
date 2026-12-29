@@ -97,19 +97,19 @@ extern "C" unsigned long long hkTrackerLayoutCalculator_calcTypeInfo(hkTrackerLa
 extern "C" hkTrackerTypeTreeNode* hkTrackerTypeTreeCache_newNode(hkTrackerTypeTreeCache* a1, int a2);  // 140abe170
 extern "C" int hkArrayUtil_reserveMore(void* alloc, void* d, int elemSize);  // 140aa3780
 
-extern "C" hkTrackerTypeLayout* sub_140ac5d70(hkTrackerArrayLayoutHandler* a1, Struct_140ac5d70_a2* a2, Struct_140ac5d70_a3* a3) {
-    unsigned int* elemType = (unsigned int*)a2->unk20;
+extern "C" hkTrackerTypeLayout* sub_140ac5d70(hkTrackerArrayLayoutHandler* a1, Struct_140ac5d70_a2* typeDesc /* src: GUESS (low) */, Struct_140ac5d70_a3* layoutCtx /* src: GUESS (low) */) {
+    unsigned int* elemType = (unsigned int*)typeDesc->unk20;
     int align = 8;
     int size = 16;
-    const char* match = hkSubString_equals_bb490(&a2->unk08, &a2, "hkInplaceArray");
+    const char* match = hkSubString_equals_bb490(&typeDesc->unk08, &typeDesc, "hkInplaceArray");
     if (*match != 0) {
         union {
             InplaceInfo info;
             char info_room[0x10];
         };  // stackobj: retail rsp0-0x38 next 0x10 room 0x10; sub_140ac3330 touches 0xe through it
-        if ((unsigned int)hkTrackerLayoutCalculator_calcTypeInfo((hkTrackerLayoutCalculator*)a3, elemType, (const hkTrackerTypeTreeNode*)&info) == 1)
+        if ((unsigned int)hkTrackerLayoutCalculator_calcTypeInfo((hkTrackerLayoutCalculator*)layoutCtx, elemType, (const hkTrackerTypeTreeNode*)&info) == 1)
             return nullptr;
-        Struct_140ac5d70_subType* subType = a2->unk20;
+        Struct_140ac5d70_subType* subType = typeDesc->unk20;
         Struct_140ac5d70_subLayout* subLayout = subType->unk28;
         int elemSize = subLayout->unk18;
         size = ((info.align + 15) & (info.align - 1)) + elemSize * info.count;
@@ -117,14 +117,14 @@ extern "C" hkTrackerTypeLayout* sub_140ac5d70(hkTrackerArrayLayoutHandler* a1, S
             align = info.align;
     }
 
-    hkTrackerTypeTreeCache* builder = (hkTrackerTypeTreeCache*)a3->unk30;  // src: GUESS (confidence: low) (read off the code: builder -> hkTrackerTypeTreeCache)
+    hkTrackerTypeTreeCache* builder = (hkTrackerTypeTreeCache*)layoutCtx->unk30;  // src: GUESS (confidence: low) (read off the code: builder -> hkTrackerTypeTreeCache)
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* mem = tls->heap;
     hkTrackerTypeLayout* layout = (hkTrackerTypeLayout*)mem->blockAlloc(0x40);
 
     (*(unsigned int*)&layout->memSizeAndFlags) = 0x1ffff;
     ((*(void**)layout)) = vtbl_1419c0528;
-    *(void**)&layout->type = a2;
+    *(void**)&layout->type = typeDesc;
     layout->members.data = nullptr;
     layout->members.size = 0;
     layout->members.capacityAndFlags = 0x80000000;

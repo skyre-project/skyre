@@ -220,21 +220,22 @@ __forceinline void FreeStdString(Slot64& st) {
 }
 }
 
-extern "C" void sub_1415ca000(DetailsPageState* a1) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void sub_1415ca000(DetailsPageState* pageState /* src: GUESS (low) */) {
     EhGuard eh;
-    int count = a1->selectedIndex;
+    int count = pageState->selectedIndex;
     for (int i = 0; i < count; ++i) {
-        char** arr = (char**)a1->entryList;
+        char** arr = (char**)pageState->entryList;
         Struct_1415ca000_btn* btn = (Struct_1415ca000_btn*)arr[i];
         ClearOwnedElementVector(&((Struct_1415ca000_btn_2*)btn)->unk78);
         btn->unk09 = 1;
     }
 
-    Struct_1415ca000_arr* arr0 = (Struct_1415ca000_arr*)a1->entryList;
-    Struct_1415ca000_b_second* b1 = (Struct_1415ca000_b_second*)arr0->unk08;
-    if (b1->unk94 != 0xFFFFFFFF) {
-        b1->unk94 = 0xFFFFFFFF;
-        arr0 = (Struct_1415ca000_arr*)a1->entryList;
+    Struct_1415ca000_arr* arr0 = (Struct_1415ca000_arr*)pageState->entryList;
+    Struct_1415ca000_b_second* primaryButton = (Struct_1415ca000_b_second*)arr0->unk08;
+    if (primaryButton->unk94 != 0xFFFFFFFF) {
+        primaryButton->unk94 = 0xFFFFFFFF;
+        arr0 = (Struct_1415ca000_arr*)pageState->entryList;
     }
     Struct_1415ca000_b_second* b1_2 = (Struct_1415ca000_b_second*)arr0->unk08;
     if (b1_2->unk98 != 0x89FFFFFF) {
@@ -250,94 +251,94 @@ extern "C" void sub_1415ca000(DetailsPageState* a1) {
         }
     }
 
-    a1->buttonCount = 0;
+    pageState->buttonCount = 0;
     CtxPair ctx;
-    ctx.page = (char*)a1;
+    ctx.page = (char*)pageState;
 
-    Struct_1415ca000_item2* item = (Struct_1415ca000_item2*)a1->owner;
+    Struct_1415ca000_item2* item = (Struct_1415ca000_item2*)pageState->owner;
     if (!item) {
         return;
     }
 
     void* vtbl = vtbl_141b58418;
-    Slot64 s1;
-    Slot64 s2;
-    Slot64 s3;
+    Slot64 firstSlot;
+    Slot64 secondSlot;
+    Slot64 downloadText;
 
-    s1.f.obj = a1;
-    s1.f.vtbl = vtbl;
+    firstSlot.f.obj = pageState;
+    firstSlot.f.vtbl = vtbl;
     const char* str1;
     if (item->unkE8 != 0) {
-        ctx.slot = &s1;
-        s1.f.fn = (void*)&sub_1415c5690;
-        s1.f.self = &s1;
+        ctx.slot = &firstSlot;
+        firstSlot.f.fn = (void*)&sub_1415c5690;
+        firstSlot.f.self = &firstSlot;
         str1 = "ViewIncludedCreations";
     } else {
         bool zf = (item->unkD9 == 0);
-        ctx.slot = &s1;
+        ctx.slot = &firstSlot;
         if (!zf) {
-            s1.f.fn = (void*)&sub_1415c6c30;
-            s1.f.self = &s1;
+            firstSlot.f.fn = (void*)&sub_1415c6c30;
+            firstSlot.f.self = &firstSlot;
             str1 = "Remove Bookmark";
         } else {
-            s1.f.fn = (void*)&sub_1415c6c50;
-            s1.f.self = &s1;
+            firstSlot.f.fn = (void*)&sub_1415c6c50;
+            firstSlot.f.self = &firstSlot;
             str1 = "Bookmark";
         }
     }
     const char* loc1 = (const char*)StringInternMap_GetOrInsert(str1);
-    sub_140119620(&ctx.page, loc1, (char*)&s1);
+    sub_140119620(&ctx.page, loc1, (char*)&firstSlot);
 
-    Struct_1415ca000_item2* item2 = (Struct_1415ca000_item2*)a1->owner;
+    Struct_1415ca000_item2* item2 = (Struct_1415ca000_item2*)pageState->owner;
     if (item2->unkDB == 0 && (item2->unkCC != 0 || item2->unkE8 != 0)) {
-        ctx.slot = &s1;
-        s1.f.vtbl = vtbl;
-        s1.f.fn = (void*)&I_detailsPage_HandleBuyRequest;
-        s1.f.obj = a1;
-        s1.f.self = &s1;
+        ctx.slot = &firstSlot;
+        firstSlot.f.vtbl = vtbl;
+        firstSlot.f.fn = (void*)&I_detailsPage_HandleBuyRequest;
+        firstSlot.f.obj = pageState;
+        firstSlot.f.self = &firstSlot;
         const char* loc = (const char*)StringInternMap_GetOrInsert("Purchase");
-        sub_140119620(&ctx.page, loc, (char*)&s1);
+        sub_140119620(&ctx.page, loc, (char*)&firstSlot);
     } else if (item2->unkDE != 0) {
-        a1->unk92 = 0;
+        pageState->unk92 = 0;
         if (item2->unkDD != 0) {
-            ctx.slot = &s1;
-            s1.f.vtbl = vtbl;
-            s1.f.fn = (void*)&I_detailsPage_ShowCreationsSurePrompt;
-            s1.f.obj = a1;
-            s1.f.self = &s1;
+            ctx.slot = &firstSlot;
+            firstSlot.f.vtbl = vtbl;
+            firstSlot.f.fn = (void*)&I_detailsPage_ShowCreationsSurePrompt;
+            firstSlot.f.obj = pageState;
+            firstSlot.f.self = &firstSlot;
             const char* loc = (const char*)StringInternMap_GetOrInsert("Update");
-            sub_140119620(&ctx.page, loc, (char*)&s1);
-        } else if (a1->unk90 == 0) {
-            ctx.slot = &s1;
-            s1.f.vtbl = vtbl;
-            s1.f.fn = (void*)&I_detailsPage_ShowDeleteCreationConfirm;
-            s1.f.obj = a1;
-            s1.f.self = &s1;
+            sub_140119620(&ctx.page, loc, (char*)&firstSlot);
+        } else if (pageState->unk90 == 0) {
+            ctx.slot = &firstSlot;
+            firstSlot.f.vtbl = vtbl;
+            firstSlot.f.fn = (void*)&I_detailsPage_ShowDeleteCreationConfirm;
+            firstSlot.f.obj = pageState;
+            firstSlot.f.self = &firstSlot;
             const char* loc = (const char*)StringInternMap_GetOrInsert("Delete");
-            sub_140119620(&ctx.page, loc, (char*)&s1);
+            sub_140119620(&ctx.page, loc, (char*)&firstSlot);
         } else {
             const char* loc = (const char*)StringInternMap_GetOrInsert("Installed");
-            UI_Button3_SetText(((char**)a1->entryList)[a1->buttonCount], loc);
-            char* btn = ((char**)a1->entryList)[a1->buttonCount];
+            UI_Button3_SetText(((char**)pageState->entryList)[pageState->buttonCount], loc);
+            char* btn = ((char**)pageState->entryList)[pageState->buttonCount];
             (*(void (**)(void*, uint64_t))(*(char**)btn + 0x30))(btn, 0);
-            ++a1->buttonCount;
+            ++pageState->buttonCount;
         }
     } else {
         __m128i init_sc = _mm_load_si128(&kInt4_0_0_f_0);
-        _mm_storeu_si128((__m128i*)&s1.s.size, init_sc);
-        s1.s.u.buf[0] = 0;
-        _mm_storeu_si128((__m128i*)&s3.s.size, init_sc);
-        s3.s.u.buf[0] = 0;
+        _mm_storeu_si128((__m128i*)&firstSlot.s.size, init_sc);
+        firstSlot.s.u.buf[0] = 0;
+        _mm_storeu_si128((__m128i*)&downloadText.s.size, init_sc);
+        downloadText.s.u.buf[0] = 0;
 
         if (item2->unkDF != 0) {
-            a1->unk92 = 1;
-            char** btns = (char**)a1->entryList;
-            uint32_t idx = a1->buttonCount;
+            pageState->unk92 = 1;
+            char** btns = (char**)pageState->entryList;
+            uint32_t idx = pageState->buttonCount;
             Struct_1415ca000_btn* btn = (Struct_1415ca000_btn*)btns[idx];
             if (btn->unk94 != 0xFF000000) {
                 btn->unk94 = 0xFF000000;
-                btns = (char**)a1->entryList;
-                idx = a1->buttonCount;
+                btns = (char**)pageState->entryList;
+                idx = pageState->buttonCount;
             }
             Struct_1415ca000_btn2* btn2 = (Struct_1415ca000_btn2*)btns[idx];
             if (btn2->unk98 != 0xFF000000) {
@@ -353,92 +354,92 @@ extern "C" void sub_1415ca000(DetailsPageState* a1) {
                 }
             }
             const char* loc = (const char*)StringInternMap_GetOrInsert("Downloading");
-            UI_Button3_SetText(((char**)a1->entryList)[a1->buttonCount], loc);
-            char* btn3 = ((char**)a1->entryList)[a1->buttonCount];
+            UI_Button3_SetText(((char**)pageState->entryList)[pageState->buttonCount], loc);
+            char* btn3 = ((char**)pageState->entryList)[pageState->buttonCount];
             (*(void (**)(void*, uint64_t))(*(char**)btn3 + 0x30))(btn3, 0);
         } else {
-            a1->unk92 = 0;
+            pageState->unk92 = 0;
             uint32_t raw_bytes = item2->unkB0;
             float f_bytes = (float)(int64_t)raw_bytes;
             float kb = f_bytes * kFloat_0p0009765625;
             float mb = f_bytes * kFloat_9p536743em7;
             float gb = f_bytes * kFloat_9p313226em10;
             float tb = (double)(int64_t)raw_bytes * kDouble_9p094947em13;
-            MemoryStats_FormatSize(&s1, kb, mb, gb, tb, raw_bytes);
+            MemoryStats_FormatSize(&firstSlot, kb, mb, gb, tb, raw_bytes);
 
             const char* dl_str = (const char*)StringInternMap_GetOrInsert("Download");
             size_t len = 0xFFFFFFFFFFFFFFFFULL;
             do {
                 ++len;
             } while (dl_str[len] != 0);
-            std_string_assign_0d1b0((long long*)&s3, dl_str, len);
-            std_string_append_14530((u64*)&s3, " (", 2);
-            const char* sz_ptr = s1.s.cap >= 0x10 ? s1.s.u.ptr : s1.s.u.buf;
-            std_string_append_14530((u64*)&s3, sz_ptr, s1.s.size);
-            std_string_append_14530((u64*)&s3, ") ", 2);
+            std_string_assign_0d1b0((long long*)&downloadText, dl_str, len);
+            std_string_append_14530((u64*)&downloadText, " (", 2);
+            const char* sz_ptr = firstSlot.s.cap >= 0x10 ? firstSlot.s.u.ptr : firstSlot.s.u.buf;
+            std_string_append_14530((u64*)&downloadText, sz_ptr, firstSlot.s.size);
+            std_string_append_14530((u64*)&downloadText, ") ", 2);
 
-            const char* full_ptr = s3.s.cap >= 0x10 ? s3.s.u.ptr : s3.s.u.buf;
-            UI_Button3_SetText(((char**)a1->entryList)[a1->buttonCount], full_ptr);
+            const char* full_ptr = downloadText.s.cap >= 0x10 ? downloadText.s.u.ptr : downloadText.s.u.buf;
+            UI_Button3_SetText(((char**)pageState->entryList)[pageState->buttonCount], full_ptr);
 
-            s2.f.vtbl = vtbl;
-            s2.f.fn = (void*)&I_detailsPage_OnDownloadRequested;
-            s2.f.obj = a1;
-            s2.f.self = &s2;
+            secondSlot.f.vtbl = vtbl;
+            secondSlot.f.fn = (void*)&I_detailsPage_OnDownloadRequested;
+            secondSlot.f.obj = pageState;
+            secondSlot.f.self = &secondSlot;
             Fn fn_arg;
-            fn_arg.p = (char*)&s2;
-            UI_Button3_AddCallback(((char**)a1->entryList)[a1->buttonCount], fn_arg);
+            fn_arg.p = (char*)&secondSlot;
+            UI_Button3_AddCallback(((char**)pageState->entryList)[pageState->buttonCount], fn_arg);
         }
-        ++a1->buttonCount;
-        FreeStdString(s3);
-        FreeStdString(s1);
+        ++pageState->buttonCount;
+        FreeStdString(downloadText);
+        FreeStdString(firstSlot);
     }
 
-    if (a1->unk90 == 0) {
-        Struct_1415ca000_item2* item3 = (Struct_1415ca000_item2*)a1->owner;
+    if (pageState->unk90 == 0) {
+        Struct_1415ca000_item2* item3 = (Struct_1415ca000_item2*)pageState->owner;
         if (item3->unkDE != 0) {
-            s2.f.vtbl = vtbl;
-            s2.f.obj = a1;
+            secondSlot.f.vtbl = vtbl;
+            secondSlot.f.obj = pageState;
             bool zf = (item3->unkE1 == 0);
-            ctx.slot = &s2;
+            ctx.slot = &secondSlot;
             const char* mod_str;
             if (!zf) {
-                s2.f.fn = (void*)&sub_1415c5d20;
-                s2.f.self = &s2;
+                secondSlot.f.fn = (void*)&sub_1415c5d20;
+                secondSlot.f.self = &secondSlot;
                 mod_str = "DisableMod";
             } else {
-                s2.f.fn = (void*)&sub_1415c5d40;
-                s2.f.self = &s2;
+                secondSlot.f.fn = (void*)&sub_1415c5d40;
+                secondSlot.f.self = &secondSlot;
                 mod_str = "EnableMod";
             }
             const char* loc = (const char*)StringInternMap_GetOrInsert(mod_str);
-            sub_140119620(&ctx.page, loc, (char*)&s2);
+            sub_140119620(&ctx.page, loc, (char*)&secondSlot);
         }
     }
 
-    if (MarketplaceContent_ReleaseScrapEntries((char*)a1->owner)) {
-        ctx.slot = &s2;
-        s2.f.vtbl = vtbl;
-        s2.f.fn = (void*)&I_DetailsPage_PopulateBundlesWithItem;
-        s2.f.obj = a1;
-        s2.f.self = &s2;
+    if (MarketplaceContent_ReleaseScrapEntries((char*)pageState->owner)) {
+        ctx.slot = &secondSlot;
+        secondSlot.f.vtbl = vtbl;
+        secondSlot.f.fn = (void*)&I_DetailsPage_PopulateBundlesWithItem;
+        secondSlot.f.obj = pageState;
+        secondSlot.f.self = &secondSlot;
         const char* loc = (const char*)StringInternMap_GetOrInsert("BundlesWithItem");
-        sub_140119620(&ctx.page, loc, (char*)&s2);
+        sub_140119620(&ctx.page, loc, (char*)&secondSlot);
     }
 
-    for (uint32_t j = a1->buttonCount; j < (uint32_t)a1->selectedIndex; ++j) {
-        char* btn = ((char**)a1->entryList)[j];
+    for (uint32_t j = pageState->buttonCount; j < (uint32_t)pageState->selectedIndex; ++j) {
+        char* btn = ((char**)pageState->entryList)[j];
         (*(void (**)(void*, uint64_t))(*(char**)btn + 0x30))(btn, 0);
     }
 
-    Struct_1415ca000_item2* item4 = (Struct_1415ca000_item2*)a1->owner;
+    Struct_1415ca000_item2* item4 = (Struct_1415ca000_item2*)pageState->owner;
     if (item4->unkDF != 0) {
-        a1->unkD0 = 1;
-        a1->unk20A = 1;
-    } else if (a1->unk20A == 0) {
+        pageState->unkD0 = 1;
+        pageState->unk20A = 1;
+    } else if (pageState->unk20A == 0) {
         return;
     }
 
-    Struct_1415ca000_b_second* b_second = (Struct_1415ca000_b_second*)((char**)a1->entryList)[1];
+    Struct_1415ca000_b_second* b_second = (Struct_1415ca000_b_second*)((char**)pageState->entryList)[1];
     Struct_1415ca000_b_sub* b_sub = (Struct_1415ca000_b_sub*)b_second->unk68;
     if (b_second->unk09 != 0) {
         b_second->unk61 = 1;
@@ -467,12 +468,12 @@ extern "C" void sub_1415ca000(DetailsPageState* a1) {
             b_sub->unkD8 = 0;
             b_sub->unk98 = 0x61A0A0A0;
         }
-        Struct_1415ca000_p70* p70 = (Struct_1415ca000_p70*)b_second->unk70;
-        if (p70) {
-            p70->unkA0 = 0x3DCCCCCD;
+        Struct_1415ca000_p70* highlightStyle = (Struct_1415ca000_p70*)b_second->unk70;
+        if (highlightStyle) {
+            highlightStyle->unkA0 = 0x3DCCCCCD;
             b_second->unk70->unkA4 = 0x3DCCCCCD;
             b_second->unk70->unkA8 = 0x3DCCCCCD;
         }
     }
-    a1->unk20A = 0;
+    pageState->unk20A = 0;
 }

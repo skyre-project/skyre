@@ -122,8 +122,8 @@ struct DerivedObj : BaseObj {
 
 }  // namespace
 
-extern "C" void** sub_1413b4430(DerivedObj* a1, Struct_1413b4430_a2* out /* src: GUESS (medium) */) {
-    DerivedObj* p = new DerivedObj(static_cast<DerivedObj&&>(*a1));
+extern "C" void** sub_1413b4430(DerivedObj* source /* src: GUESS (medium) */, Struct_1413b4430_a2* out /* src: GUESS (medium) */) {
+    DerivedObj* p = new DerivedObj(static_cast<DerivedObj&&>(*source));
     out->unk00 = p;
     out->unk08 = (void*)bnet_DeleteObject_b2fe0;
     return (void**)out;

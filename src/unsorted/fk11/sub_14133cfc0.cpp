@@ -126,11 +126,11 @@ struct StrView {
 
 }  // namespace
 
-extern "C" bool sub_14133cfc0(Struct_14133cfc0_a1* a1, Vec* a2) {
+extern "C" bool sub_14133cfc0(Struct_14133cfc0_a1* target /* src: GUESS (low) */, Vec* items /* src: GUESS (low) */) {
     int64_t count = 0;
-    if (a2) {
-        Elem* cur = a2->begin;
-        count = a2->end - cur;
+    if (items) {
+        Elem* cur = items->begin;
+        count = items->end - cur;
         if (cur != cur + count) {
             do {
                 Struct_14133cfc0_s* s = (Struct_14133cfc0_s*)((Struct_14133cfc0_cur*)cur)->unkD58;
@@ -146,7 +146,7 @@ extern "C" bool sub_14133cfc0(Struct_14133cfc0_a1* a1, Vec* a2) {
                 if (bnet_IsForThisPlatform(&sv_copy)) {
                     ScopedUserContent temp((char*)cur);
                     if (sub_14125d340(&temp.uc)) {
-                        Struct_14133cfc0_arr* arr = (Struct_14133cfc0_arr*)&a1->unk6C8;
+                        Struct_14133cfc0_arr* arr = (Struct_14133cfc0_arr*)&target->unk6C8;
                         unsigned idx;
                         {
                             ScopedAllocFunctor func(((char*)arr));
@@ -161,17 +161,17 @@ extern "C" bool sub_14133cfc0(Struct_14133cfc0_a1* a1, Vec* a2) {
                     }
                 }
                 ++cur;
-            } while (cur != a2->begin + (a2->end - a2->begin));
+            } while (cur != items->begin + (items->end - items->begin));
         }
     }
     bool changed;
-    if (a1->unk80) {
-        changed = (count != (int64_t)a1->unk78);
+    if (target->unk80) {
+        changed = (count != (int64_t)target->unk78);
     } else {
         changed = true;
     }
     if (changed) {
         return true;
     }
-    return a1->unk6D8 >= a1->unk6F0;
+    return target->unk6D8 >= target->unk6F0;
 }

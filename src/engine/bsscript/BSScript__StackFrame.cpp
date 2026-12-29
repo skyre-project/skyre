@@ -910,6 +910,7 @@ bool BSScript__StackFrame::SaveFrame(BSMemStorage* stream /* src: GUESS (medium)
 }
 
 // sub_14149d500  name: BSScript::StackFrame::LoadFrame  // src: LE_MAP (?LoadFrame@StackFrame@BSScript@@AAE_NABVBSStorage@@AAVIVMSaveLoadInterface@2@AAVIVirtualMachine@2@ABV?$BSTSmartPointer@VStack@BSScript@@UBSTSmartPointerIntrusiveRefCount@@@@IAA_N@Z, matched by unique string "Variable %u in stack frame %u in stack %u loaded...")
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14149d500: BSScript::StackFrame::Load
 unsigned char BSScript__StackFrame::LoadFrame(BSMemStorage* reader /* src: GUESS (high) */, BSScript__IVMSaveLoadInterface* loader /* src: GUESS (low) */, BSScript__IVirtualMachine* logger /* src: GUESS (medium) */, void* stackRef__p, unsigned int frameIndex /* src: GUESS (high) */, void* resumeFlag__p) {
     SKD_FN(14149d500);
@@ -921,11 +922,11 @@ unsigned char BSScript__StackFrame::LoadFrame(BSMemStorage* reader /* src: GUESS
     frame->instructionsValid = 1;
 
     unsigned char rawFlag = 0;
-    int r1 = ((int (*)(void*, unsigned long long, void*))(*(BSMemStorage_vtbl**)reader)->Read)(reader, 1, &rawFlag);
+    int readStatus = ((int (*)(void*, unsigned long long, void*))(*(BSMemStorage_vtbl**)reader)->Read)(reader, 1, &rawFlag);
     unsigned char rawFlagValue = 0;  // src: GUESS (confidence: medium)
-    if (!r1)
+    if (!readStatus)
         rawFlagValue = rawFlag;
-    bool ok = (r1 == 0);
+    bool ok = (readStatus == 0);
     unsigned char flagBit = rawFlagValue & 1;
 
     int fnType = 0;
@@ -958,7 +959,7 @@ after_type:
     void* sobjTypeName /* name src: FO4_PDB */ = nullptr;
     BSFixedString_ctor_b1040(&sobjTypeName, (void* const*)InputEvent_QUserEvent_7eed0());
 
-    bool ok2 = ok && BSScript_Internal_ReadableStringTable_ReadString(strtab, reader, &sobjTypeName);
+    bool objectNameOk = ok && BSScript_Internal_ReadableStringTable_ReadString(strtab, reader, &sobjTypeName);
 
     bool typesValid = false;
     if (logger->GetScriptObjectType1(&sobjTypeName, &frame->owningObjectType) &&
@@ -969,7 +970,7 @@ after_type:
     }
 
     volatile long* objTypeInfo = nullptr;
-    bool ok3 = ok2 && BSScript_Internal_ReadableStringTable_ReadString(strtab, reader, &sobjTypeName);
+    bool typeInfoOk = objectNameOk && BSScript_Internal_ReadableStringTable_ReadString(strtab, reader, &sobjTypeName);
     if (logger->GetScriptObjectType1(&sobjTypeName, &objTypeInfo) &&
         objTypeInfo != nullptr && typesValid) {
         typesValid = true;
@@ -983,10 +984,10 @@ after_type:
     void* sstateName /* name src: FO4_PDB */ = nullptr;
     BSFixedString_ctor_b1040(&sstateName, &g_sEmptyStateNameC);
 
-    bool ok4 = ok3 && BSScript_Internal_ReadableStringTable_ReadString(strtab, reader, &sfuncName);
+    bool funcNameOk = typeInfoOk && BSScript_Internal_ReadableStringTable_ReadString(strtab, reader, &sfuncName);
 
     if (fnType != 0) {
-        if (ok4 && objTypeInfo && sub_141492230((char*)objTypeInfo, &sfuncName, true)) {
+        if (funcNameOk && objTypeInfo && sub_141492230((char*)objTypeInfo, &sfuncName, true)) {
             char kpropInfo[64] /* name src: FO4_PDB */;
             BSScript_ObjectTypeInfo_GetProperty((void*)objTypeInfo, kpropInfo, &sfuncName, 1);
             if (fnType == 1)
@@ -996,28 +997,28 @@ after_type:
             BSScript_PropertyTypeInfo_dtor(kpropInfo);
         }
     } else if (flagBit) {
-        if (ok4 && objTypeInfo)
+        if (funcNameOk && objTypeInfo)
             BSScript_ObjectTypeInfo_GetStaticFunction((char*)objTypeInfo, &sfuncName, (void**)&fnPtr, 1);
     } else {
-        if (ok4 && BSScript_Internal_ReadableStringTable_ReadString(strtab, reader, &sstateName)) {
-            ok4 = true;
+        if (funcNameOk && BSScript_Internal_ReadableStringTable_ReadString(strtab, reader, &sstateName)) {
+            funcNameOk = true;
             if (objTypeInfo)
                 BSScript_ObjectTypeInfo_GetStateFunction((char*)objTypeInfo, (__int64*)&sstateName, (__int64*)&sfuncName, (__int64*)&fnPtr, 1);
         } else {
-            ok4 = false;
+            funcNameOk = false;
         }
     }
 
-    unsigned char b1 = 0;
+    unsigned char firstByte = 0;
     volatile long* psaveGameFunction /* name src: FO4_PDB */ = nullptr;
-    if (ok4) {
-        unsigned char b2 = 0;
+    if (funcNameOk) {
+        unsigned char secondByte = 0;
         unsigned char tmp1 = 0, tmp2 = 0;
         bool readBytesOk = false;
         if (((int (*)(void*, unsigned long long, void*))(*(BSMemStorage_vtbl**)reader)->Read)(reader, 1, &tmp1) == 0) {
-            b1 = tmp1;
+            firstByte = tmp1;
             if (((int (*)(void*, unsigned long long, void*))(*(BSMemStorage_vtbl**)reader)->Read)(reader, 1, &tmp2) == 0) {
-                b2 = tmp2;
+                secondByte = tmp2;
                 readBytesOk = true;
             }
         }
@@ -1036,8 +1037,8 @@ after_type:
             const char* sgName = g_strSavegame;
             Opaque_14149d500_log* log = (Opaque_14149d500_log*)logger->GetErrorLogger();
             unsigned short ver2 = ((unsigned short (*)(void*))(*(BSScript__IVMSaveLoadInterface_vtbl**)loader)->GetSaveGameVersion)(loader);
-            if (BSScript_UnlinkedTypes_Function_ReadFromStorage((char*)&ufn, strtab, reader, b1, b2, ver2 < 2, 0, sgName, log)) {
-                ok4 = true;
+            if (BSScript_UnlinkedTypes_Function_ReadFromStorage((char*)&ufn, strtab, reader, firstByte, secondByte, ver2 < 2, 0, sgName, log)) {
+                funcNameOk = true;
                 void* resolveFunctor[2];
                 resolveFunctor[0] = vtbl_141b24730;
                 resolveFunctor[1] = logger;
@@ -1085,10 +1086,10 @@ after_type:
                 }
                 BSScript_UnlinkedTypes_Function_ConvertTypeFunctor_dtor_d9810(resolveFunctor);
             } else {
-                ok4 = false;
+                funcNameOk = false;
             }
         } else {
-            ok4 = false;
+            funcNameOk = false;
         }
     }
 
@@ -1183,7 +1184,7 @@ after_type:
     }
 
     unsigned char frameOk = 0;
-    if (ok4) {
+    if (funcNameOk) {
         unsigned int ip = 0;
         if (((int (*)(void*, unsigned long long, void*))(*(BSMemStorage_vtbl**)reader)->Read)(reader, 4, &ip) == 0) {
             frame->IP = ip;

@@ -163,6 +163,7 @@ static __forceinline bool SubmitPath(char* self, char* actor, char* target, floa
 }
 
 // sub_14070dce0  name: AIProcess::ProcessActivate_High  // src: FO4_PDB (order: between 140709000 and 140714000; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 6013, here 6537)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_14070dce0 -- AIProcess travel/approach-target package update (returns "handled").
 // Only for actors standing/sitting (sit-sleep state 0 or 3).  Resolves the package target ref
 // (handle +0x114, re-evaluated via sub_1407200b0 when missing/deleted), handles disabled/dead
@@ -192,7 +193,7 @@ bool AIProcess::ProcessActivate_High(Actor* actor, bool flag /* src: GUESS (low)
     bool clearPath;
     float radius;
     Opaque_14070dce0_isRef* isRef;
-    unsigned h114;
+    unsigned savedTarget;
     if (!t) goto noTarget;
     {
         unsigned b = t->formFlags;
@@ -208,7 +209,7 @@ bool AIProcess::ProcessActivate_High(Actor* actor, bool flag /* src: GUESS (low)
             pkg->SetNeverRun((long long)t, true);
         goto done;
     }
-    h114 = this->target;
+    savedTarget = this->target;
     if ((pkg->packData.packType) == 0x1c && ((char*)t) == g_pPlayer && this->high &&
         F_(char, (*(char**)&this->high), 0x458) && TESObjectREFR_GetDistanceSqFromReference(g_pPlayer, actor, 0, 0) > 640000.0f &&
         Actor_IsPathingComplete((Actor*)g_pPlayer) && loc) {
@@ -284,14 +285,14 @@ bool AIProcess::ProcessActivate_High(Actor* actor, bool flag /* src: GUESS (low)
         float dz = p[2] - actor->data.location.z;
         float dx = p[0] - actor->data.location.x;
         float dy = p[1] - actor->data.location.y;
-        float d2 = dx * dx + dy * dy + dz * dz;
+        float distSq = dx * dx + dy * dy + dz * dz;
         float rr = fAIDistanceRadiusMinLocation * fAIDistanceRadiusMinLocation;
-        if (d2 < rr || d2 <= rr) near = true;
+        if (distSq < rr || distSq <= rr) near = true;
     }
     arrived = Actor_DidPathingFail(actor) != 0;
     if (near || arrived) {
         {
-            unsigned hh = h114;
+            unsigned hh = savedTarget;
             this->SetTarget(actor, &hh);
         }
         if (!Actor_DidPathingFail(actor)) {
@@ -384,12 +385,12 @@ bool AIProcess::ProcessActivate_High(Actor* actor, bool flag /* src: GUESS (low)
                             AIProcess_SetTargetActivated(this, true);
                             long long pt = (*(int*)&pkg->procedureType);
                             if (Procedure_Action[pt][AIProcess_GetCurrentProcedureIndex(this)] == 0x36) AIProcess_SetCurrentActionComplete(this, true);
-                            char* hi2 = ((char*)this->high);
-                            if (hi2) {
-                                HighProcessData_ClearHeadtrackTarget(hi2, 1, true);
-                                hi2 = ((char*)this->high);
+                            char* highProcess = ((char*)this->high);
+                            if (highProcess) {
+                                HighProcessData_ClearHeadtrackTarget(highProcess, 1, true);
+                                highProcess = ((char*)this->high);
                             }
-                            F_(char, hi2, 0x45b) = 0;
+                            F_(char, highProcess, 0x45b) = 0;
                             goto ee81;
                         }
                         F_(char, (*(char**)&this->high), 0x45b) = 1;
@@ -420,8 +421,8 @@ bool AIProcess::ProcessActivate_High(Actor* actor, bool flag /* src: GUESS (low)
                             r = true;
                             goto ret;
                         }
-                        Actor* a2 = (Actor*)AsActor((char*)t);
-                        AIProcess_ProcessGetUpOneHour(a2->currentProcess, a2);
+                        Actor* targetActor = (Actor*)AsActor((char*)t);
+                        AIProcess_ProcessGetUpOneHour(targetActor->currentProcess, targetActor);
                     }
                     goto done;
                 }
@@ -525,13 +526,13 @@ bool AIProcess::ProcessActivate_High(Actor* actor, bool flag /* src: GUESS (low)
                         if (hi) HighProcessData_ClearHeadtrackTarget(hi, 1, true);
                         t->ActivateRef((char*)actor, false, 0, 1, false);
                         {
-                            char* hi2 = ((char*)this->high);
-                            F_(char, hi2, 0x45b) = 0;
+                            char* highProcess = ((char*)this->high);
+                            F_(char, highProcess, 0x45b) = 0;
                         }
                         goto ee81;
                     }
-                    unsigned ac2 = F_(unsigned, ta, 0xc8) & 0x3c000;
-                    if (ac2 == 0 || ac2 == 0xc000 || ac2 == 0x1c000) t->ActivateRef((char*)actor, false, 0, 1, false);
+                    unsigned targetLifeBits = F_(unsigned, ta, 0xc8) & 0x3c000;
+                    if (targetLifeBits == 0 || targetLifeBits == 0xc000 || targetLifeBits == 0x1c000) t->ActivateRef((char*)actor, false, 0, 1, false);
                 } else {
                     if (!F_(char, (*(char**)&this->high), 0x45b)) {
                         F_(char, (*(char**)&this->high), 0x45b) = 1;
@@ -659,10 +660,10 @@ bool AIProcess::ProcessActivate_High(Actor* actor, bool flag /* src: GUESS (low)
             if (!SubmitPath((char*)this, (char*)actor, (char*)t, 5.0f, 1, 0xfd)) goto done;
         }
     stored: {
-        MiddleHighProcessData* mh2 = this->middleHigh;
-        mh2->lastSeenPosition.x = tp[0];
-        mh2->lastSeenPosition.y = t->data.location.y;
-        mh2->lastSeenPosition.z = t->data.location.z;
+        MiddleHighProcessData* midProcess = this->middleHigh;
+        midProcess->lastSeenPosition.x = tp[0];
+        midProcess->lastSeenPosition.y = t->data.location.y;
+        midProcess->lastSeenPosition.z = t->data.location.z;
     }
     moved:
         if (!Actor_IsPathingComplete(actor)) {

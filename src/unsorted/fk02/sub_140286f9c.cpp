@@ -3,6 +3,6 @@
 #include "types/TESObjectMISC.h"
 #include "skd_derived.h"
 
-extern "C" TESObjectMISC* sub_140286f9c(BGSMessageIcon* a1, char a2) {
-    return (TESObjectMISC*)SKD_DERIVED(TESObjectMISC, a1)->DeletingDtor(a2);
+extern "C" TESObjectMISC* sub_140286f9c(BGSMessageIcon* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (TESObjectMISC*)SKD_DERIVED(TESObjectMISC, subobject)->DeletingDtor(deleteFlags);
 }

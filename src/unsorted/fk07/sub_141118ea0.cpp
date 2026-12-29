@@ -15,8 +15,9 @@ struct Struct_141118ea0_a1 {
 static_assert(sizeof(Struct_141118ea0_a1) == 0x34, "Struct_141118ea0_a1 layout");
 }
 
-extern "C" float sub_141118ea0(Struct_141118ea0_a1* a1, const __m128* a2, const __m128* a3, const __m128* a4, const __m128* a5) {
-    __m128 diff = _mm_sub_ps(*a2, *a4);
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" float sub_141118ea0(Struct_141118ea0_a1* a1, const __m128* pointA /* src: GUESS (low) */, const __m128* normal /* src: GUESS (low) */, const __m128* pointB /* src: GUESS (low) */, const __m128* pointC /* src: GUESS (low) */) {
+    __m128 diff = _mm_sub_ps(*pointA, *pointB);
     __m128 sq = _mm_mul_ps(diff, diff);
 
     volatile float spill;
@@ -27,7 +28,7 @@ extern "C" float sub_141118ea0(Struct_141118ea0_a1* a1, const __m128* a2, const 
     if (lenSq < *(const float*)((uintptr_t)a1 + 0x8))
         return 0.0f;
 
-    __m128 d2 = _mm_sub_ps(*a4, *a5);
+    __m128 edgeBC = _mm_sub_ps(*pointB, *pointC);
     __m128 sumXY = _mm_add_ss(_mm_shuffle_ps(sq, sq, 0x55), sq);
     __m128 sumXYZ = _mm_add_ss(_mm_shuffle_ps(sq, sq, 0xAA), sumXY);
     __m128 lenVec = _mm_shuffle_ps(sumXYZ, sumXYZ, 0x00);
@@ -38,22 +39,22 @@ extern "C" float sub_141118ea0(Struct_141118ea0_a1* a1, const __m128* a2, const 
 
     __m128 rsqrt1 = _mm_rsqrt_ss(lenVec);
     __m128 mask1 = _mm_cmpeq_ss(lenVec, zero);
-    __m128 nr1 = _mm_mul_ss(
+    __m128 invNormLenA = _mm_mul_ss(
         _mm_mul_ss(half, rsqrt1),
         _mm_sub_ss(three, _mm_mul_ss(_mm_mul_ss(lenVec, rsqrt1), rsqrt1)));
-    __m128 invLen1 = _mm_andnot_ps(mask1, nr1);
+    __m128 invLen1 = _mm_andnot_ps(mask1, invNormLenA);
     __m128 dir = _mm_mul_ps(diff, _mm_shuffle_ps(invLen1, invLen1, 0x00));
 
-    __m128 n = *a3;
+    __m128 n = *normal;
     __m128 dotN = _mm_mul_ps(n, dir);
     spill = _mm_cvtss_f32(_mm_add_ss(
         _mm_shuffle_ps(dotN, dotN, 0xAA),
         _mm_add_ss(_mm_shuffle_ps(dotN, dotN, 0x55), dotN)));
     float x = -spill;
 
-    __m128 c1 = _mm_mul_ps(_mm_shuffle_ps(n, n, 0xC9), _mm_shuffle_ps(d2, d2, 0xD2));
-    __m128 c2 = _mm_mul_ps(_mm_shuffle_ps(n, n, 0xD2), _mm_shuffle_ps(d2, d2, 0xC9));
-    __m128 cross = _mm_sub_ps(c2, c1);
+    __m128 crossTermA = _mm_mul_ps(_mm_shuffle_ps(n, n, 0xC9), _mm_shuffle_ps(edgeBC, edgeBC, 0xD2));
+    __m128 crossTermB = _mm_mul_ps(_mm_shuffle_ps(n, n, 0xD2), _mm_shuffle_ps(edgeBC, edgeBC, 0xC9));
+    __m128 cross = _mm_sub_ps(crossTermB, crossTermA);
 
     __m128 crossSq = _mm_mul_ps(cross, cross);
     __m128 cSumXY = _mm_add_ss(_mm_shuffle_ps(crossSq, crossSq, 0x55), crossSq);
@@ -62,10 +63,10 @@ extern "C" float sub_141118ea0(Struct_141118ea0_a1* a1, const __m128* a2, const 
 
     __m128 rsqrt2 = _mm_rsqrt_ss(cLenVec);
     __m128 mask2 = _mm_cmpeq_ss(cLenVec, zero);
-    __m128 nr2 = _mm_mul_ss(
+    __m128 invNormLenB = _mm_mul_ss(
         _mm_mul_ss(half, rsqrt2),
         _mm_sub_ss(three, _mm_mul_ss(_mm_mul_ss(cLenVec, rsqrt2), rsqrt2)));
-    __m128 invLen2 = _mm_andnot_ps(mask2, nr2);
+    __m128 invLen2 = _mm_andnot_ps(mask2, invNormLenB);
     __m128 crossDir = _mm_mul_ps(_mm_mul_ps(_mm_shuffle_ps(invLen2, invLen2, 0x00), cross), dir);
 
     spill = _mm_cvtss_f32(_mm_add_ss(

@@ -12,7 +12,7 @@ struct Struct_1403b1d50_a1 {
 static_assert(sizeof(Struct_1403b1d50_a1) == 0x20, "Struct_1403b1d50_a1 layout");
 }
 
-extern "C" unsigned int sub_1403b1d50(const Struct_1403b1d50_a1* a1) {
-    uint16_t v = (const uint16_t)a1->unk18;
+extern "C" unsigned int sub_1403b1d50(const Struct_1403b1d50_a1* object /* src: GUESS (low) */) {
+    uint16_t v = (const uint16_t)object->unk18;
     return (uint8_t)(v & 0xFF);
 }

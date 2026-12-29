@@ -88,34 +88,35 @@ extern "C" void* bnet_Mods_UpdateFirstPartyEntitlementsRequest_ctor_73ff0(void* 
 extern "C" char* (*DAT_143356368)(unsigned int);
 extern "C" void* DAT_143356390;
 
-extern "C" char* sub_1412e9170(char* a1, unsigned long long a2, Opaque_1412e9170_a3* a3, Callback* a4) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" char* sub_1412e9170(char* operation /* src: GUESS (low) */, unsigned long long userId /* src: GUESS (low) */, Opaque_1412e9170_a3* a3, Callback* source /* src: GUESS (low) */) {
     typedef Holder* (*GetFn)(void*, Holder*);
     if (!bnet_Library_IsRunning()) {
-        Holder h24;
-        GetFn fn = *(GetFn*)(*(char**)a4 + 0x18);
-        Holder* res = fn(a4, &h24);
-        bnet_MakeErrorResult_AndQueueCallback_da290(a1, (void*)0x1000000000006ULL, res);
+        Holder scratchHolder;
+        GetFn fn = *(GetFn*)(*(char**)source + 0x18);
+        Holder* res = fn(source, &scratchHolder);
+        bnet_MakeErrorResult_AndQueueCallback_da290(operation, (void*)0x1000000000006ULL, res);
     } else {
-        Holder h18;
-        GetFn fn = *(GetFn*)(*(char**)a4 + 0x18);
-        fn(a4, &h18);
-        h18.ptr->unk4B8 = a2;
-        Out v22;
-        bnet_UserRegistry_Find(&v22, a2);
-        if (g_BethesdaNet_StartUGCModsPurchase_ptr == v22.ptr) {
-            bnet_MakeErrorResult_AndQueueCallback_da290(a1, (void*)0x3000000000000ULL, &h18);
+        Holder entitlementHolder;
+        GetFn fn = *(GetFn*)(*(char**)source + 0x18);
+        fn(source, &entitlementHolder);
+        entitlementHolder.ptr->unk4B8 = userId;
+        Out userOut;
+        bnet_UserRegistry_Find(&userOut, userId);
+        if (g_BethesdaNet_StartUGCModsPurchase_ptr == userOut.ptr) {
+            bnet_MakeErrorResult_AndQueueCallback_da290(operation, (void*)0x3000000000000ULL, &entitlementHolder);
         } else {
-            const char* v17 = bnet_User_GetText_Locked_05590(v22.ptr);
+            const char* userText = bnet_User_GetText_Locked_05590(userOut.ptr);
             Opaque_1412e9170_mem* mem = (Opaque_1412e9170_mem*)g_bnet_ModDetails_dtor_pItem(0x23040);
-            HolderClear h20;
-            h20.ptr = bnet_Mods_UpdateFirstPartyEntitlementsRequest_ctor_73ff0(mem, v17, a3, &h18);
-            h20.deleter = &bnet_DeleteObject_d7a80;
+            HolderClear taskHolder;
+            taskHolder.ptr = bnet_Mods_UpdateFirstPartyEntitlementsRequest_ctor_73ff0(mem, userText, a3, &entitlementHolder);
+            taskHolder.deleter = &bnet_DeleteObject_d7a80;
             volatile long long pad[2];
             pad[0] = 0;
             pad[1] = 0;
             Struct_1412e9170_ctx* ctx = (Struct_1412e9170_ctx*)bnet_GetGlobalContext();
-            bnet_Network_StartRequest(ctx->unk1A70, a1, &h20);
+            bnet_Network_StartRequest(ctx->unk1A70, operation, &taskHolder);
         }
     }
-    return a1;
+    return operation;
 }

@@ -22,8 +22,8 @@ struct Struct_141257e50_p {
 };
 static_assert(sizeof(Struct_141257e50_p) == 0x28, "Struct_141257e50_p layout");
 }
-extern "C" void* sub_141257e50(Struct_141257e50_a1* a1) {
-    Struct_141257e50_p* p = a1->unk40;
+extern "C" void* sub_141257e50(Struct_141257e50_a1* object /* src: GUESS (medium) */) {
+    Struct_141257e50_p* p = object->unk40;
     if (p)
         return p->unk20;
     return p;

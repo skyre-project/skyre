@@ -105,9 +105,9 @@ struct EntryPair {
 
 }  // namespace
 
-extern "C" __int64 sub_1413a32e0(void* a1, Struct_1413a32e0_a2* a2) {
+extern "C" __int64 sub_1413a32e0(void* client /* src: GUESS (medium) */, Struct_1413a32e0_a2* reply /* src: GUESS (medium) */) {
     long long slice_buf[3];
-    Struct_1413a32e0_slice* slice = (Struct_1413a32e0_slice*)bnet_HttpResponse_GetErrorMessage((char*)a2, slice_buf);
+    Struct_1413a32e0_slice* slice = (Struct_1413a32e0_slice*)bnet_HttpResponse_GetErrorMessage((char*)reply, slice_buf);
 
     FixedStr512 accum;
     size_t cur_len = 0;
@@ -162,12 +162,12 @@ extern "C" __int64 sub_1413a32e0(void* a1, Struct_1413a32e0_a2* a2) {
         }
     }
 
-    int v_10 = a2->unk10;
-    int v_c = a2->unk0C;
+    int v_10 = reply->unk10;
+    int v_c = reply->unk0C;
 
     EntryPair tmp(v_c, v_10, accum);
 
-    Struct_1413a32e0_dst* dst = (Struct_1413a32e0_dst*)*reinterpret_cast<char**>(reinterpret_cast<char*>(a1) + 0x23028);
+    Struct_1413a32e0_dst* dst = (Struct_1413a32e0_dst*)*reinterpret_cast<char**>(reinterpret_cast<char*>(client) + 0x23028);
     *(int*)&dst->unk98 = tmp.f0;
     *(int*)&dst->unk9C = tmp.f4;
 
@@ -183,13 +183,13 @@ extern "C" __int64 sub_1413a32e0(void* a1, Struct_1413a32e0_a2* a2) {
     *(char*)&dst_s2->unk10 = 0;
     FixedString_Append_8baf0((char*)dst_s2, tmp.s2.buf, tmp.s2.len);
 
-    Struct_1413a32e0_vtbl* vtbl = (Struct_1413a32e0_vtbl*)*reinterpret_cast<void***>(a1);
+    Struct_1413a32e0_vtbl* vtbl = (Struct_1413a32e0_vtbl*)*reinterpret_cast<void***>(client);
     typedef __int64 (*VFunc28)(void*, unsigned int, unsigned int);
     typedef __int64 (*VFunc30)(void*, __int64);
 
     __int64 res = reinterpret_cast<VFunc28>(vtbl->unk28)(
-        a1,
-        a2->unk0C,
-        a2->unk10);
-    return reinterpret_cast<VFunc30>(vtbl->unk30)(a1, res);
+        client,
+        reply->unk0C,
+        reply->unk10);
+    return reinterpret_cast<VFunc30>(vtbl->unk30)(client, res);
 }

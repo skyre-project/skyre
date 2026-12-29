@@ -3,6 +3,6 @@
 #include "types/BSImagespaceShaderISDebugSnow.h"
 #include "skd_derived.h"
 
-extern "C" BSImagespaceShaderISDebugSnow* sub_141507504(ImageSpaceEffect* a1, char a2) {
-    return (BSImagespaceShaderISDebugSnow*)SKD_DERIVED(BSImagespaceShaderISDebugSnow, a1)->DeletingDtor(a2);
+extern "C" BSImagespaceShaderISDebugSnow* sub_141507504(ImageSpaceEffect* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (BSImagespaceShaderISDebugSnow*)SKD_DERIVED(BSImagespaceShaderISDebugSnow, subobject)->DeletingDtor(deleteFlags);
 }

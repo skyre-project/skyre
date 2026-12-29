@@ -141,9 +141,9 @@ struct TempRecord {
 
 }  // namespace
 
-extern "C" __int64 sub_141415500(Struct_141415500_a1* a1, Struct_141415500_a2* a2) {
+extern "C" __int64 sub_141415500(Struct_141415500_a1* client /* src: GUESS (medium) */, Struct_141415500_a2* reply /* src: GUESS (medium) */) {
     long long span[3];
-    Struct_141415500_s* s = (Struct_141415500_s*)bnet_HttpResponse_GetErrorMessage((char*)a2, span);
+    Struct_141415500_s* s = (Struct_141415500_s*)bnet_HttpResponse_GetErrorMessage((char*)reply, span);
 
     FixedStr accum;
     const char* cur = (const char*)s->unk00;
@@ -180,8 +180,8 @@ extern "C" __int64 sub_141415500(Struct_141415500_a1* a1, Struct_141415500_a2* a
     }
 
     {
-        TempRecord tmp(a2->unk0C, a2->unk10, accum);
-        Struct_141415500_dst_2* dst = (Struct_141415500_dst_2*)a1->unk23028;
+        TempRecord tmp(reply->unk0C, reply->unk10, accum);
+        Struct_141415500_dst_2* dst = (Struct_141415500_dst_2*)client->unk23028;
         (((Struct_141415500_dst_3*)dst)->unk878) = tmp.f0;
         (((Struct_141415500_dst_3*)dst)->unk87C) = tmp.f4;
 
@@ -198,8 +198,8 @@ extern "C" __int64 sub_141415500(Struct_141415500_a1* a1, Struct_141415500_a2* a
         FixedString_Append_8baf0((char*)dst_s2, tmp.s2.buf, tmp.s2.len);
     }
 
-    Struct_141415500_vtbl* vtbl = (Struct_141415500_vtbl*)*(char**)a1;
+    Struct_141415500_vtbl* vtbl = (Struct_141415500_vtbl*)*(char**)client;
     __int64 r = (((long long (*)(void*, unsigned int, unsigned int))vtbl->unk28))(
-        a1, a2->unk0C, a2->unk10);
-    return (((long long (*)(void*, long long))vtbl->unk30))(a1, r);
+        client, reply->unk0C, reply->unk10);
+    return (((long long (*)(void*, long long))vtbl->unk30))(client, r);
 }

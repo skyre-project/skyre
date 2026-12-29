@@ -68,16 +68,16 @@ struct InputArray {
 
 }  // namespace
 
-extern "C" __int64 sub_1409a5410(InputArray* a1, __int64 a2, __int64 a3, s64 a4) {
+extern "C" __int64 sub_1409a5410(InputArray* source /* src: GUESS (medium) */, __int64 a2, __int64 a3, s64 a4) {
     TempArray arr;
 
-    void** it = a1->size ? a1->data : nullptr;
+    void** it = source->size ? source->data : nullptr;
     unsigned int result = 0xA4;
     int mask = 0x412;
 
     while (true) {
-        unsigned int sz = a1->size;
-        void** end = sz ? (a1->data + sz) : nullptr;
+        unsigned int sz = source->size;
+        void** end = sz ? (source->data + sz) : nullptr;
         if (it == end)
             break;
 

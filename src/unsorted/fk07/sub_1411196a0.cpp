@@ -20,16 +20,17 @@ struct Mat3x4 {
 };
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1411196a0(HkVecArray* arr, const float* scale, const __m128* offset) {
     Mat3x4 mScale;
-    float s1 = scale[1];
+    float scaleY = scale[1];
     __m128 zero = _mm_setzero_ps();
     mScale.r0 = zero;
     mScale.r1 = zero;
     mScale.r2 = zero;
     reinterpret_cast<float*>(&mScale.r0)[0] = scale[0];
     reinterpret_cast<float*>(&mScale.r2)[2] = scale[2];
-    reinterpret_cast<float*>(&mScale.r1)[1] = s1;
+    reinterpret_cast<float*>(&mScale.r1)[1] = scaleY;
 
     for (int i = 0; i < arr->size; ++i) {
         Mat3x4 vMat;

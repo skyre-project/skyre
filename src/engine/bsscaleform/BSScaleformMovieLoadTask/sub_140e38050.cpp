@@ -324,9 +324,10 @@ inline void applyClassTf(char* tf, long long cls) {
 }
 }  // namespace
 
-extern "C" char sub_140e38050(char* self, unsigned short* a2, u64 a3, Struct_140e44c20* a4, char a5,
-                              char a6, Opaque_140e38050_a7* a7, char* a8, char* a9) {
-    if (!a3) {
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" char sub_140e38050(char* self, unsigned short* textChars /* src: GUESS (medium) */, u64 textLength /* src: GUESS (medium) */, Struct_140e44c20* imageList /* src: GUESS (medium) */, char insertNewlines /* src: GUESS (medium) */,
+                              char collapseSpaces /* src: GUESS (medium) */, Opaque_140e38050_a7* styleSheet /* src: GUESS (medium) */, char* defaultFormat /* src: GUESS (medium) */, char* defaultParagraph /* src: GUESS (medium) */) {
+    if (!textLength) {
         GFxStyledText_EnsureTermNull(self);
         return 0;
     }
@@ -343,45 +344,45 @@ extern "C" char sub_140e38050(char* self, unsigned short* a2, u64 a3, Struct_140
     stk[3] = heap;
     ((HtmlParser*)ps)->heap = heap;
     ((HtmlParser*)ps)->state = 0;
-    ((HtmlParser*)ps)->next = a2;
-    ((HtmlParser*)ps)->end = a2 + a3;
+    ((HtmlParser*)ps)->next = textChars;
+    ((HtmlParser*)ps)->end = textChars + textLength;
     ((HtmlParser*)ps)->current = 0;
     ((HtmlParser*)ps)->decodesReferences = 0;
-    ((HtmlParser*)ps)->tokenStart = a2;
-    if (a2 < a2 + a3) {
-        ((HtmlParser*)ps)->current = *a2;
-        ((HtmlParser*)ps)->next = a2 + 1;
+    ((HtmlParser*)ps)->tokenStart = textChars;
+    if (textChars < textChars + textLength) {
+        ((HtmlParser*)ps)->current = *textChars;
+        ((HtmlParser*)ps)->next = textChars + 1;
     }
     *(u64*)&((HtmlParser*)ps)->buffer = 0;
-    ((HtmlParser*)ps)->condensesWhite = a6 != 0;
+    ((HtmlParser*)ps)->condensesWhite = collapseSpaces != 0;
     ((HtmlParser*)ps)->unk38 = 0;
     ((HtmlParser*)ps)->unk40 = 0;
     char* curTag = 0;  // rsp+0x40
     int listDepth = 0;  // rbp+0x640
 
-    alignas(16) char tf0[0x48];  // rbp+0x40
-    alignas(16) char pf0[0x20];  // rbp+0x20
+    alignas(16) char baseFormat[0x48];  // rbp+0x40
+    alignas(16) char baseParagraph[0x20];  // rbp+0x20
     alignas(16) char tfr[0x48];  // rbp+0xd0
-    Opaque_140e38050_a8* dtf = (Opaque_140e38050_a8*)(a8 ? a8 : *(char**)&((GFxStyledText*)self)->pDefaultTextFormat);
-    copyTextFormat(tf0, (char*)dtf, ((GFxTextFormat*)dtf)->FontList_pHeap);
-    Opaque_140e38050_a9* dpf = (Opaque_140e38050_a9*)(a9 ? a9 : *(char**)&((GFxStyledText*)self)->pDefaultParagraphFormat);
-    ((GFxTextParagraphFormat*)pf0)->RefCount = 1;
-    *(u64*)&((GFxTextParagraphFormat*)pf0)->pTabStops = 0;
-    ((GFxTextParagraphFormat*)pf0)->BlockIndent = ((GFxTextParagraphFormat*)dpf)->BlockIndent;
-    ((GFxTextParagraphFormat*)pf0)->Indent = ((GFxTextParagraphFormat*)dpf)->Indent;
-    ((GFxTextParagraphFormat*)pf0)->Leading = ((GFxTextParagraphFormat*)dpf)->Leading;
-    ((GFxTextParagraphFormat*)pf0)->LeftMargin = ((GFxTextParagraphFormat*)dpf)->LeftMargin;
-    ((GFxTextParagraphFormat*)pf0)->RightMargin = ((GFxTextParagraphFormat*)dpf)->RightMargin;
-    ((GFxTextParagraphFormat*)pf0)->PresentMask = ((GFxTextParagraphFormat*)dpf)->PresentMask;
-    GFxTextParagraphFormat_CopyTabStops(pf0, *(u64*)&((GFxTextParagraphFormat*)dpf)->pTabStops);
-    copyTextFormat(tfr, tf0, ((GFxTextFormat*)tf0)->FontList_pHeap);
-    GFxTextFormat_SetUrl_009d0(tf0, "", -1);
+    Opaque_140e38050_a8* dtf = (Opaque_140e38050_a8*)(defaultFormat ? defaultFormat : *(char**)&((GFxStyledText*)self)->pDefaultTextFormat);
+    copyTextFormat(baseFormat, (char*)dtf, ((GFxTextFormat*)dtf)->FontList_pHeap);
+    Opaque_140e38050_a9* dpf = (Opaque_140e38050_a9*)(defaultParagraph ? defaultParagraph : *(char**)&((GFxStyledText*)self)->pDefaultParagraphFormat);
+    ((GFxTextParagraphFormat*)baseParagraph)->RefCount = 1;
+    *(u64*)&((GFxTextParagraphFormat*)baseParagraph)->pTabStops = 0;
+    ((GFxTextParagraphFormat*)baseParagraph)->BlockIndent = ((GFxTextParagraphFormat*)dpf)->BlockIndent;
+    ((GFxTextParagraphFormat*)baseParagraph)->Indent = ((GFxTextParagraphFormat*)dpf)->Indent;
+    ((GFxTextParagraphFormat*)baseParagraph)->Leading = ((GFxTextParagraphFormat*)dpf)->Leading;
+    ((GFxTextParagraphFormat*)baseParagraph)->LeftMargin = ((GFxTextParagraphFormat*)dpf)->LeftMargin;
+    ((GFxTextParagraphFormat*)baseParagraph)->RightMargin = ((GFxTextParagraphFormat*)dpf)->RightMargin;
+    ((GFxTextParagraphFormat*)baseParagraph)->PresentMask = ((GFxTextParagraphFormat*)dpf)->PresentMask;
+    GFxTextParagraphFormat_CopyTabStops(baseParagraph, *(u64*)&((GFxTextParagraphFormat*)dpf)->pTabStops);
+    copyTextFormat(tfr, baseFormat, ((GFxTextFormat*)baseFormat)->FontList_pHeap);
+    GFxTextFormat_SetUrl_009d0(baseFormat, "", -1);
 
     Ctx c;
     c.a1 = self;
-    c.a5 = a5;
-    c.tf0 = tf0;
-    c.pf0 = pf0;
+    c.a5 = insertNewlines;
+    c.tf0 = baseFormat;
+    c.pf0 = baseParagraph;
     c.tfr = tfr;
 
     u16* tagName = 0;  // rbp-0x60
@@ -396,14 +397,14 @@ extern "C" char sub_140e38050(char* self, unsigned short* a2, u64 a3, Struct_140
             if (sub_140e43810(ps, &txt, &n) && n) {
                 char* para = sub_140e407a0(self);
                 u64 plen = para ? GetWideStringLength_40870(para) : 0;
-                if (!a6 || n > 1 || *txt != 0x20 || plen) {
+                if (!collapseSpaces || n > 1 || *txt != 0x20 || plen) {
                     if (stk[1]) {
                         char* last = (char*)((OpenTag*)stk[0] + stk[1]);
                         Scaleform_Render_Text_StyledText_AppendString(self, txt, n, 1, (char*)&((OpenTag*)last)[-1].format, (char*)&((OpenTag*)last)[-1].paragraph);
                         GFxTextFormat_assign(tfr, (char*)&((OpenTag*)last)[-1].format);
                     } else {
-                        Scaleform_Render_Text_StyledText_AppendString(self, txt, n, 1, tf0, pf0);
-                        GFxTextFormat_assign(tfr, tf0);
+                        Scaleform_Render_Text_StyledText_AppendString(self, txt, n, 1, baseFormat, baseParagraph);
+                        GFxTextFormat_assign(tfr, baseFormat);
                     }
                 }
             }
@@ -479,7 +480,7 @@ extern "C" char sub_140e38050(char* self, unsigned short* a2, u64 a3, Struct_140
                 u16 pfl = ((OpenTag*)entry)->paragraph.PresentMask;
                 curTag = ((OpenTag*)entry)->tag;
                 u64 pos = ((OpenTag*)entry)->startPosition;
-                u8 b8 = (pfl >> 8) & 1;
+                u8 isBlock = (pfl >> 8) & 1;
                 int al = (pfl >> 0xB) & 3;
                 sub_140e43f10(stk);
                 if (curTag) {
@@ -489,17 +490,17 @@ extern "C" char sub_140e38050(char* self, unsigned short* a2, u64 a3, Struct_140
                         listDepth = depth - 1;
                         if (tok == 0x8005) goto next;
                     }
-                    if (a5) insertNL(c);
+                    if (insertNewlines) insertNL(c);
                     goto next;
                 }
-                if (!a7 || !b8) goto next;
+                if (!styleSheet || !isBlock) goto next;
                 if (al - 1 == 0) {
-                    if (a5) insertNL(c);
+                    if (insertNewlines) insertNL(c);
                     goto next;
                 }
                 if (al - 1 != 1) goto next;
                 u64 cur = StyledText_GetTextLength(self);
-                if (a5) insertNL(c);
+                if (insertNewlines) insertNL(c);
                 GFxStyledText_Remove(self, pos, cur - pos);
             }
         } else if (tok == 2) {
@@ -529,33 +530,33 @@ extern "C" char sub_140e38050(char* self, unsigned short* a2, u64 a3, Struct_140
             if (curTag && ((HtmlName*)curTag)->selfContained) {
                 int id = ((HtmlName*)curTag)->id;
                 if (id == 2) {
-                    if (a5) insertNL(c);
+                    if (insertNewlines) insertNL(c);
                 } else if (id == 5) {
-                    if (a4) {
-                        // append an image-info record (0x40) to *a4
+                    if (imageList) {
+                        // append an image-info record (0x40) to *imageList
                         alignas(16) char tmp[0x40];  // rbp+0x198
                         *(u64*)&((ImageTag*)tmp)->image = 0;
                         GFxValue_ctor_fcc30(((ImageTag*)tmp)->url, heap);
                         GFxValue_ctor_fcc30(((ImageTag*)tmp)->id, heap);
-                        u64 sz = a4->unk08;
-                        long long ah = a4->unk18;
+                        u64 sz = imageList->unk08;
+                        long long ah = imageList->unk18;
                         *(u64*)&((ImageTag*)tmp)->width = 0;
                         *(u64*)&((ImageTag*)tmp)->verticalSpace = 0;
                         u64 nsz = sz + 1;
                         ((ImageTag*)tmp)->paragraph = 0xFFFFFFFFu;
                         ((ImageTag*)tmp)->alignment = 0;
                         if (nsz >= sz) {
-                            if (nsz >= (u64)a4->unk10) sub_140e44c20(a4, ah, nsz + (nsz >> 2));
+                            if (nsz >= (u64)imageList->unk10) sub_140e44c20(imageList, ah, nsz + (nsz >> 2));
                         } else {
-                            char* d = (char*)((ImageTag*)a4->unk00 + sz - 1);
+                            char* d = (char*)((ImageTag*)imageList->unk00 + sz - 1);
                             for (u64 k = sz - nsz; k; --k) {
                                 GFxStyledText_HTMLImageTagInfo_dtor(d);
                                 d -= 0x40;
                             }
-                            if (nsz < ((u64)a4->unk10 >> 1)) sub_140e44c20(a4, ah, nsz);
+                            if (nsz < ((u64)imageList->unk10 >> 1)) sub_140e44c20(imageList, ah, nsz);
                         }
-                        char* data = (char*)a4->unk00;
-                        a4->unk08 = nsz;
+                        char* data = (char*)imageList->unk00;
+                        imageList->unk08 = nsz;
                         u64 off = nsz << 6;
                         char* p = ((ImageTag*)tmp)->image;
                         if (p) {
@@ -573,12 +574,12 @@ extern "C" char sub_140e38050(char* self, unsigned short* a2, u64 a3, Struct_140
                         ((ImageTag*)(data + off))[-1].alignment = ((ImageTag*)tmp)->alignment;
                         GFxStyledText_HTMLImageTagInfo_dtor(tmp);
 
-                        i64 eoff = (long long)a4->unk08 << 6;  // rsp+0x58
-                        char* el = (char*)a4->unk00;  // rsp+0x30
+                        i64 eoff = (long long)imageList->unk08 << 6;  // rsp+0x58
+                        char* el = (char*)imageList->unk00;  // rsp+0x30
                         char* para = sub_140e407a0(self);
-                        if (!para) para = Scaleform_Render_Text_StyledText_AppendNewParagraph(self, pf0);
+                        if (!para) para = Scaleform_Render_Text_StyledText_AppendNewParagraph(self, baseParagraph);
                         alignas(16) char tfc[0x48];  // rbp+0x210
-                        copyTextFormat(tfc, tf0, ((GFxTextFormat*)tf0)->FontList_pHeap);
+                        copyTextFormat(tfc, baseFormat, ((GFxTextFormat*)baseFormat)->FontList_pHeap);
                         ((ImageTag*)(el + eoff))[-1].paragraph = ((TextParagraph*)para)->uniqueId;
                         u16* an;  // rbp+0x178
                         u64 anl;  // rbp+0x170
@@ -591,14 +592,14 @@ extern "C" char sub_140e38050(char* self, unsigned short* a2, u64 a3, Struct_140
                             int v;
                             switch (((HtmlName*)e)->id) {
                             case 0xC: {
-                                char* e3 = findAttr(av, avl);
-                                if (!e3) break;
-                                int id3 = ((HtmlName*)e3)->id;
-                                if (id3 == 0xE)
+                                char* alignEntry = findAttr(av, avl);
+                                if (!alignEntry) break;
+                                int alignId = ((HtmlName*)alignEntry)->id;
+                                if (alignId == 0xE)
                                     ((ImageTag*)(el + eoff))[-1].alignment = 0;
-                                else if (id3 == 0x23)
+                                else if (alignId == 0x23)
                                     ((ImageTag*)(el + eoff))[-1].alignment = 2;
-                                else if (id3 == 0x24)
+                                else if (alignId == 0x24)
                                     ((ImageTag*)(el + eoff))[-1].alignment = 1;
                                 break;
                             }
@@ -627,8 +628,8 @@ extern "C" char sub_140e38050(char* self, unsigned short* a2, u64 a3, Struct_140
                             }
                         }
                         int info = 0x144;  // rbp+0xa0
-                        void* gh2 = gheap();
-                        ImageDescription* img = (ImageDescription*)((void* (*)(void*, char*, u64, int*))vfn(gh2, SlotOf(GMemoryHeap, AllocAutoHeap_E)))(gh2, self, 0x68, &info);  // class: GUESS (confidence: medium) (read, not recorded)
+                        void* memHeap = gheap();
+                        ImageDescription* img = (ImageDescription*)((void* (*)(void*, char*, u64, int*))vfn(memHeap, SlotOf(GMemoryHeap, AllocAutoHeap_E)))(memHeap, self, 0x68, &info);  // class: GUESS (confidence: medium) (read, not recorded)
                         if (img) {
                             img->vtable = vtbl_1418ef390;
                             img->refCount = 1;
@@ -667,8 +668,8 @@ extern "C" char sub_140e38050(char* self, unsigned short* a2, u64 a3, Struct_140
                             ptf = (char*)&((OpenTag*)stk[0])[(i64)topIdx].format;
                             ppf = (char*)&((OpenTag*)stk[0])[(i64)topIdx].paragraph;
                         } else {
-                            ptf = tf0;
-                            ppf = pf0;
+                            ptf = baseFormat;
+                            ppf = baseParagraph;
                         }
                         if (GFxTextFormat_IsUrlSet(ptf)) GFxTextFormat_SetUrl_009a0(tfc, (char*)&((GFxTextFormat*)ptf)->Url_pData);
                         GFxStyledText_AppendString(self, " ", 1, 1, tfc, ppf);
@@ -722,14 +723,14 @@ extern "C" char sub_140e38050(char* self, unsigned short* a2, u64 a3, Struct_140
                     ppf = (char*)&((OpenTag*)data)[(i64)topIdx].paragraph;
                     ptf = (char*)&((OpenTag*)data)[(i64)topIdx].format;
                 } else {
-                    ppf = pf0;
-                    ptf = tf0;
+                    ppf = baseParagraph;
+                    ptf = baseFormat;
                 }
                 GFxTextFormat_assign((char*)tf, ptf);
                 GFxTextParagraphFormat_assign((char*)pf, ppf);
                 if (!curTag) {
-                    if (a7) {
-                        long long cls = GFxTextStyleManager_GetStyle_353f0((char*)a7, 0, tagName, tagLen);
+                    if (styleSheet) {
+                        long long cls = GFxTextStyleManager_GetStyle_353f0((char*)styleSheet, 0, tagName, tagLen);
                         if (cls) applyClass((char*)pf, (char*)tf, cls);
                     }
                     GFxTextFormat_assign(tfr, tf);
@@ -748,11 +749,11 @@ extern "C" char sub_140e38050(char* self, unsigned short* a2, u64 a3, Struct_140
                             ((GFxStyledText*)self)->RTFlags |= 1;
                         }
                     }
-                    if (a7) {
-                        long long cls = GFxTextStyleManager_GetStyle_35360((char*)a7, 0, "a", -1);
+                    if (styleSheet) {
+                        long long cls = GFxTextStyleManager_GetStyle_35360((char*)styleSheet, 0, "a", -1);
                         if (cls) applyClassTf((char*)tf, cls);
                         if (GFxTextFormat_IsUrlSet((char*)tf)) {
-                            cls = GFxTextStyleManager_GetStyle_35360((char*)a7, 0, "a:link", -1);
+                            cls = GFxTextStyleManager_GetStyle_35360((char*)styleSheet, 0, "a:link", -1);
                             if (cls) applyClassTf((char*)tf, cls);
                         }
                     }
@@ -873,13 +874,13 @@ extern "C" char sub_140e38050(char* self, unsigned short* a2, u64 a3, Struct_140
                         para = Scaleform_Render_Text_StyledText_AppendNewParagraph(self, pf);
                     } else {
                         if (GetWideStringLength_40870(para)) {
-                            if (a5) insertNL(c);
+                            if (insertNewlines) insertNL(c);
                             para = sub_140e407a0(self);
                         }
                         GFxTextParagraph_SetFormat_45450(para, GFxStyledText_GetAllocator(self), pf);
                     }
-                    if (!a7) break;
-                    long long cls = GFxTextStyleManager_GetStyle_353f0((char*)a7, 0, tagName, tagLen);
+                    if (!styleSheet) break;
+                    long long cls = GFxTextStyleManager_GetStyle_353f0((char*)styleSheet, 0, tagName, tagLen);
                     if (!cls) break;
                     applyClass((char*)pf, (char*)tf, cls);
                     GFxTextParagraph_SetFormat_45450(para, GFxStyledText_GetAllocator(self), pf);
@@ -889,13 +890,13 @@ extern "C" char sub_140e38050(char* self, unsigned short* a2, u64 a3, Struct_140
                 case 7: {  // <p>
                     char* para = sub_140e407a0(self);  // rsp+0x58
                     if (!para) {
-                        para = Scaleform_Render_Text_StyledText_AppendNewParagraph(self, pf0);
+                        para = Scaleform_Render_Text_StyledText_AppendNewParagraph(self, baseParagraph);
                     } else if (listDepth) {
-                        if (a5) insertNL(c);
+                        if (insertNewlines) insertNL(c);
                         para = sub_140e407a0(self);
                     }
-                    if (a7) {
-                        long long cls = GFxTextStyleManager_GetStyle_353f0((char*)a7, 0, tagName, tagLen);
+                    if (styleSheet) {
+                        long long cls = GFxTextStyleManager_GetStyle_353f0((char*)styleSheet, 0, tagName, tagLen);
                         if (cls) applyClass((char*)pf, (char*)tf, cls);
                     }
                     u16* an;  // rbp+0x138
@@ -908,10 +909,10 @@ extern "C" char sub_140e38050(char* self, unsigned short* a2, u64 a3, Struct_140
                         if (!GFxSGMLParser_wchar_t_GetNextAttributeValue(ps, &av, &avl)) continue;
                         int id = ((HtmlName*)e)->id;
                         if (id == 0xC) {
-                            char* e3 = findAttr(av, avl);
-                            if (!e3) continue;
+                            char* alignEntry = findAttr(av, avl);
+                            if (!alignEntry) continue;
                             u16& m = ((OpenTag*)((char*)stk[0] + off))[-1].paragraph.PresentMask;
-                            switch (((HtmlName*)e3)->id) {
+                            switch (((HtmlName*)alignEntry)->id) {
                             case 0x23:
                                 m &= 0xF9FF;
                                 m |= 1;
@@ -928,8 +929,8 @@ extern "C" char sub_140e38050(char* self, unsigned short* a2, u64 a3, Struct_140
                                 m |= 0x401;
                                 break;
                             }
-                        } else if (id == 0x10 && a7) {
-                            long long cls = GFxTextStyleManager_GetStyle_353f0((char*)a7, 1, av, avl);
+                        } else if (id == 0x10 && styleSheet) {
+                            long long cls = GFxTextStyleManager_GetStyle_353f0((char*)styleSheet, 1, av, avl);
                             if (cls) applyClass((char*)pf, (char*)tf, cls);
                         }
                     }
@@ -947,8 +948,8 @@ extern "C" char sub_140e38050(char* self, unsigned short* a2, u64 a3, Struct_140
                         u16* av;  // rbp+0x1d8
                         u64 avl;  // rbp+0x200
                         if (!GFxSGMLParser_wchar_t_GetNextAttributeValue(ps, &av, &avl)) continue;
-                        if (((HtmlName*)e)->id != 0x10 || !a7) continue;
-                        long long cls = GFxTextStyleManager_GetStyle_353f0((char*)a7, 1, av, avl);
+                        if (((HtmlName*)e)->id != 0x10 || !styleSheet) continue;
+                        long long cls = GFxTextStyleManager_GetStyle_353f0((char*)styleSheet, 1, av, avl);
                         if (!cls) continue;
                         applyClassTf((char*)tf, cls);
                         GFxTextFormat_assign(tfr, tf);
@@ -1069,8 +1070,8 @@ extern "C" char sub_140e38050(char* self, unsigned short* a2, u64 a3, Struct_140
             srcTf = (GFxTextFormatRecord*)((char*)&((OpenTag*)last)[-1].format);
             srcPf = (char*)&((OpenTag*)last)[-1].paragraph;
         } else {
-            srcTf = (GFxTextFormatRecord*)tf0;
-            srcPf = pf0;
+            srcTf = (GFxTextFormatRecord*)baseFormat;
+            srcPf = baseParagraph;
         }
         GFxStyledText_SetDefaultTextFormat_45180(self, srcTf);
         void* x = GFxStyledText_GetAllocator(self);
@@ -1115,9 +1116,9 @@ extern "C" char sub_140e38050(char* self, unsigned short* a2, u64 a3, Struct_140
                         if (ql > 1) break;
                         EmptyParagraphFormat* fmt = (EmptyParagraphFormat*)*(char**)&((GFxStyledText*)self)->pTextAllocator;
                         if (!fmt) {
-                            void* gh2 = gheap();
-                            Opaque_140e38050_h2* h2 = (Opaque_140e38050_h2*)((void* (*)(void*, char*))vfn(gh2, SlotOf(GMemoryHeap, GetAllocHeap)))(gh2, self);  // class: GUESS (confidence: medium) (read, not recorded)
-                            fmt = (EmptyParagraphFormat*)((void* (*)(void*, u64, u64))vfn(h2, SlotOf(GMemoryHeap, Alloc_A)))(h2, 0x88, 0);  // class: GUESS (confidence: medium) (read, not recorded)
+                            void* memHeap = gheap();
+                            Opaque_140e38050_h2* allocHeap = (Opaque_140e38050_h2*)((void* (*)(void*, char*))vfn(memHeap, SlotOf(GMemoryHeap, GetAllocHeap)))(memHeap, self);  // class: GUESS (confidence: medium) (read, not recorded)
+                            fmt = (EmptyParagraphFormat*)((void* (*)(void*, u64, u64))vfn(allocHeap, SlotOf(GMemoryHeap, Alloc_A)))(allocHeap, 0x88, 0);  // class: GUESS (confidence: medium) (read, not recorded)
                             if (fmt) {
                                 fmt->vtable = vtbl_1418ef390;
                                 fmt->refCount = 1;
@@ -1127,10 +1128,10 @@ extern "C" char sub_140e38050(char* self, unsigned short* a2, u64 a3, Struct_140
                                 fmt->unk20 = 0x64;
                                 fmt->unk24 = 0x64;
                                 fmt->unk28 = 1;
-                                fmt->heap = h2;
+                                fmt->heap = allocHeap;
                                 *(u32*)&fmt->format.RefCount = 1;
-                                GFxValue_ctor_fcc30((u64*)&fmt->format.FontList_pData, (u64)h2);
-                                GFxValue_ctor_fcc30((u64*)&fmt->format.Url_pData, (u64)h2);
+                                GFxValue_ctor_fcc30((u64*)&fmt->format.FontList_pData, (u64)allocHeap);
+                                GFxValue_ctor_fcc30((u64*)&fmt->format.Url_pData, (u64)allocHeap);
                                 *(u64*)&fmt->format.pImageDesc = 0;
                                 *(u64*)&fmt->format.pFontHandle = 0;
                                 fmt->format.Color = 0xFF000000u;
@@ -1155,11 +1156,11 @@ extern "C" char sub_140e38050(char* self, unsigned short* a2, u64 a3, Struct_140
     if (*(char**)&((GFxTextFormat*)tfr)->pImageDesc) GRefCountNTSImpl_Release(*(char**)&((GFxTextFormat*)tfr)->pImageDesc);
     gstrRelease(*(u64*)&((GFxTextFormat*)tfr)->Url_pData);
     gstrRelease(*(u64*)&((GFxTextFormat*)tfr)->FontList_pData);
-    GFxTextParagraphFormat_FreeTabStops(pf0);
-    if (*(int**)&((GFxTextFormat*)tf0)->pFontHandle) sub_140d4fb80(*(int**)&((GFxTextFormat*)tf0)->pFontHandle);
-    if (*(char**)&((GFxTextFormat*)tf0)->pImageDesc) GRefCountNTSImpl_Release(*(char**)&((GFxTextFormat*)tf0)->pImageDesc);
-    gstrRelease(*(u64*)&((GFxTextFormat*)tf0)->Url_pData);
-    gstrRelease(*(u64*)&((GFxTextFormat*)tf0)->FontList_pData);
+    GFxTextParagraphFormat_FreeTabStops(baseParagraph);
+    if (*(int**)&((GFxTextFormat*)baseFormat)->pFontHandle) sub_140d4fb80(*(int**)&((GFxTextFormat*)baseFormat)->pFontHandle);
+    if (*(char**)&((GFxTextFormat*)baseFormat)->pImageDesc) GRefCountNTSImpl_Release(*(char**)&((GFxTextFormat*)baseFormat)->pImageDesc);
+    gstrRelease(*(u64*)&((GFxTextFormat*)baseFormat)->Url_pData);
+    gstrRelease(*(u64*)&((GFxTextFormat*)baseFormat)->FontList_pData);
     heapFree(((HtmlParser*)ps)->buffer);
     sub_140e3b630(stk);
     return 1;

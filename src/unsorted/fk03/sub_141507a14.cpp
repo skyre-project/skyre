@@ -3,6 +3,6 @@
 #include "types/BSImagespaceShaderRadialBlur.h"
 #include "skd_derived.h"
 
-extern "C" BSImagespaceShaderRadialBlur* sub_141507a14(ImageSpaceEffect* a1, char a2) {
-    return (BSImagespaceShaderRadialBlur*)SKD_DERIVED(BSImagespaceShaderRadialBlur, a1)->DeletingDtor(a2);
+extern "C" BSImagespaceShaderRadialBlur* sub_141507a14(ImageSpaceEffect* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (BSImagespaceShaderRadialBlur*)SKD_DERIVED(BSImagespaceShaderRadialBlur, subobject)->DeletingDtor(deleteFlags);
 }

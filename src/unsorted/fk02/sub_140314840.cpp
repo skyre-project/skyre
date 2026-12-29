@@ -3,6 +3,6 @@
 #include "types/TESWorldSpace.h"
 #include "skd_derived.h"
 
-extern "C" TESWorldSpace* sub_140314840(TESFullName* a1, char a2) {
-    return (TESWorldSpace*)SKD_DERIVED(TESWorldSpace, a1)->DeletingDtor(a2);
+extern "C" TESWorldSpace* sub_140314840(TESFullName* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (TESWorldSpace*)SKD_DERIVED(TESWorldSpace, subobject)->DeletingDtor(deleteFlags);
 }

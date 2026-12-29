@@ -147,9 +147,9 @@ struct SharedPtr {
 
 }  // namespace
 
-extern "C" long long sub_14132eea0(BSPlatform__BSUserContentSearcherAgent* a1, Struct_14132eea0_a2* a2, FuncArg* a3) {
+extern "C" long long sub_14132eea0(BSPlatform__BSUserContentSearcherAgent* agent /* src: GUESS (low) */, Struct_14132eea0_a2* request /* src: GUESS (low) */, FuncArg* callback /* src: GUESS (low) */) {
     long long result = -1;
-    if (BSPlatform_BSBethesdaPlatform_IsAvailable((char*)a1->bethesdaPlatform)) {
+    if (BSPlatform_BSBethesdaPlatform_IsAvailable((char*)agent->bethesdaPlatform)) {
         SearchCtx ctx;
         sub_14133d920((char*)&ctx);
         if (ctx.b1 != 0) {
@@ -158,11 +158,11 @@ extern "C" long long sub_14132eea0(BSPlatform__BSUserContentSearcherAgent* a1, S
             ctx.flagWord = 0x101;
         }
 
-        unsigned int count = a2->unk10;
-        char* cur = count ? (char*)a2->unk00 : nullptr;
+        unsigned int count = request->unk10;
+        char* cur = count ? (char*)request->unk00 : nullptr;
         while (true) {
-            unsigned int n = a2->unk10;
-            char* end = n ? ((char*)(a2->unk00)[(unsigned long long)n].unk00) : nullptr;
+            unsigned int n = request->unk10;
+            char* end = n ? ((char*)(request->unk00)[(unsigned long long)n].unk00) : nullptr;
             if (cur == end)
                 break;
 
@@ -232,7 +232,7 @@ extern "C" long long sub_14132eea0(BSPlatform__BSUserContentSearcherAgent* a1, S
             }
         }
 
-        Struct_14132eea0_inner* inner = (Struct_14132eea0_inner*)a1->bethesdaPlatform;
+        Struct_14132eea0_inner* inner = (Struct_14132eea0_inner*)agent->bethesdaPlatform;
         const char* defStr = (const char*)inner->unkE8;
         if (!defStr)
             defStr = str_141b58020;
@@ -276,8 +276,8 @@ extern "C" long long sub_14132eea0(BSPlatform__BSUserContentSearcherAgent* a1, S
                 void* impl;
             } fnCopy;
             fnCopy.impl = nullptr;
-            if (a3->impl) {
-                fnCopy.impl = (*(void* (**)(void*, void*))(*(char**)a3->impl))(a3->impl, fnCopy.buf);
+            if (callback->impl) {
+                fnCopy.impl = (*(void* (**)(void*, void*))(*(char**)callback->impl))(callback->impl, fnCopy.buf);
             }
             sub_141335ae0(blk->obj, &fnCopy, &ctx, optVal, defStr);
         }
@@ -304,10 +304,10 @@ extern "C" long long sub_14132eea0(BSPlatform__BSUserContentSearcherAgent* a1, S
         }
     }
 
-    if (a3->impl) {
-        bool notSelf = (a3->impl != (void*)a3);
-        (*(void (**)(void*, bool))(*(char**)a3->impl + 0x20))(a3->impl, notSelf);
-        a3->impl = nullptr;
+    if (callback->impl) {
+        bool notSelf = (callback->impl != (void*)callback);
+        (*(void (**)(void*, bool))(*(char**)callback->impl + 0x20))(callback->impl, notSelf);
+        callback->impl = nullptr;
     }
     return result;
 }

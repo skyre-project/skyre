@@ -141,11 +141,12 @@ struct WriteLockGuard {
 
 }  // namespace
 
-extern "C" void sub_14023ad40(InvChanges* a1, TESObjectREFR* a2, PlayerCharacter* a3) {
-    if (!a3 || !a2)
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void sub_14023ad40(InvChanges* inventory /* src: GUESS (low) */, TESObjectREFR* reference /* src: GUESS (low) */, PlayerCharacter* player /* src: GUESS (low) */) {
+    if (!player || !reference)
         return;
 
-    BaseExtraList* target64 = (BaseExtraList*)(&a3->extraList);
+    BaseExtraList* target64 = (BaseExtraList*)(&player->extraList);
     if (!target64)
         return;
 
@@ -153,7 +154,7 @@ extern "C" void sub_14023ad40(InvChanges* a1, TESObjectREFR* a2, PlayerCharacter
     if (!targetChanges)
         return;
 
-    TESContainer* cont = (TESContainer*)(a1->owner ? (ContainerData*)TESObjectREFR_GetCalcLevel_e8660(a1->owner) : nullptr);
+    TESContainer* cont = (TESContainer*)(inventory->owner ? (ContainerData*)TESObjectREFR_GetCalcLevel_e8660(inventory->owner) : nullptr);
     uint32_t count = cont->numContainerObjects;
     ContainerEntry** pEntry = (ContainerEntry**)cont->containerObjects;
     if (count) {
@@ -162,10 +163,10 @@ extern "C" void sub_14023ad40(InvChanges* a1, TESObjectREFR* a2, PlayerCharacter
             TESBoundObject* form = (TESBoundObject*)((*pEntry)->item);
             RTDynamicCast_a97da(form, 0, desc_1420dba80, desc_1420e0118, 0);
             if (form) {
-                const Container* c2 = a1->owner ? (const Container*)TESObjectREFR_GetCalcLevel_e8660(a1->owner) : nullptr;
-                int baseCount = TESContainer_GetObjectCount(c2, form);
+                const Container* container = inventory->owner ? (const Container*)TESObjectREFR_GetCalcLevel_e8660(inventory->owner) : nullptr;
+                int baseCount = TESContainer_GetObjectCount(container, form);
 
-                EntryNode* cur = a1->entries;
+                EntryNode* cur = inventory->entries;
                 bool keepLooking = true;
                 EntryObj* foundEntry = nullptr;
                 if (cur) {
@@ -213,7 +214,7 @@ extern "C" void sub_14023ad40(InvChanges* a1, TESObjectREFR* a2, PlayerCharacter
         } while (rem);
     }
 
-    EntryNode* node = a1->entries;
+    EntryNode* node = inventory->entries;
     if (!node)
         return;
 

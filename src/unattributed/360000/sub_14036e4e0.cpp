@@ -18,6 +18,7 @@ extern "C" __declspec(thread) char tls_flag_tls600;
 extern "C" void TES_ShowLandBorders(char* a, char* b, char* c);  // 1401a4c20
 extern "C" const char* GetLandBorderModeName(int mode);  // 1401a4c80
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_14036e4e0() {
     TES* mgr = g_tes;  // src: GUESS (high) (TES singleton global)
     int borderMode = 0;  // src: GUESS (medium) (mode sent to border setter and logger)
@@ -33,11 +34,11 @@ extern "C" bool sub_14036e4e0() {
     // No interior cell loaded, so the exterior border color is pushed to the setter.
     if (mgr->interiorCell == nullptr) {
         float colorScale = kFloat_255;  // src: GUESS (medium) (scales float tints to 0-255)
-        uint32_t b2 = (uint8_t)(int64_t)(tint2 * colorScale);  // src: GUESS (low) (packed color byte)
-        uint32_t b3 = (uint32_t)(int64_t)(tint3 * colorScale) << 8;  // src: GUESS (low) (packed color byte)
-        uint32_t b1 = (uint8_t)(int64_t)(tint1 * colorScale);  // src: GUESS (low) (packed color byte)
-        uint32_t b0 = (uint8_t)(int64_t)(tint0 * colorScale);  // src: GUESS (low) (packed color byte)
-        uint32_t color = ((((b2 | b3) << 8) | b1) << 8) | b0;  // src: GUESS (medium) (packed border color)
+        uint32_t blueChannel = (uint8_t)(int64_t)(tint2 * colorScale);  // src: GUESS (low) (packed color byte)
+        uint32_t alphaChannel = (uint32_t)(int64_t)(tint3 * colorScale) << 8;  // src: GUESS (low) (packed color byte)
+        uint32_t greenChannel = (uint8_t)(int64_t)(tint1 * colorScale);  // src: GUESS (low) (packed color byte)
+        uint32_t redChannel = (uint8_t)(int64_t)(tint0 * colorScale);  // src: GUESS (low) (packed color byte)
+        uint32_t color = ((((blueChannel | alphaChannel) << 8) | greenChannel) << 8) | redChannel;  // src: GUESS (medium) (packed border color)
         TES_ShowLandBorders((char*)mgr, (char*)(uintptr_t)(uint32_t)borderMode, (char*)(uintptr_t)color);
     }
 

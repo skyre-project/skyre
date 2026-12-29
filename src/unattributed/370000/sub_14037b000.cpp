@@ -15,14 +15,14 @@ extern "C" long long DAT_1431e0130;
 extern "C" char DAT_141842140[];
 extern "C" char DAT_141b584c4[];
 
-extern "C" char sub_14037b000(SCRIPT_PARAMETER* self /* src: GUESS (high) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (high) */, TESObjectREFR* a3 /* src: GUESS (low) */, TESObjectREFR* a4 /* src: GUESS (low) */, Script* a5 /* src: GUESS (low) */, ScriptLocals* a6 /* src: GUESS (low) */, double* a7 /* src: GUESS (low) */, unsigned* off /* src: GUESS (high) */) {
+extern "C" char sub_14037b000(SCRIPT_PARAMETER* self /* src: GUESS (high) */, SCRIPT_FUNCTION__ScriptData* data /* src: GUESS (high) */, TESObjectREFR* reference /* src: GUESS (low) */, TESObjectREFR* secondRef /* src: GUESS (low) */, Script* scriptObj /* src: GUESS (low) */, ScriptLocals* locals /* src: GUESS (low) */, double* a7 /* src: GUESS (low) */, unsigned* off /* src: GUESS (high) */) {
     char parsed;  // src: GUESS (medium)
     unsigned int slot;  // src: GUESS (high)
     char* cmd;  // src: GUESS (medium)
     char Destination[512];  // src: GUESS (medium)
     char cmdBuf[1536];  // src: GUESS (medium)
     crt_memset(cmdBuf, 0, 0x600);
-    parsed = Script_ParseParameters((char*)self, (char*)data, off, a3, (long long)a4, a5, (long long)a6, cmdBuf, cmdBuf + 0x200, cmdBuf + 0x400);  // src: GUESS (low)
+    parsed = Script_ParseParameters((char*)self, (char*)data, off, reference, (long long)secondRef, scriptObj, (long long)locals, cmdBuf, cmdBuf + 0x200, cmdBuf + 0x400);  // src: GUESS (low)
     if (parsed) {
         crt_memset(Destination, 0, 0x200);
         slot = 0;

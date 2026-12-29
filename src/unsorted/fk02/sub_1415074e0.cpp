@@ -3,6 +3,6 @@
 #include "types/BSImagespaceShaderISCopySubRegionCS.h"
 #include "skd_derived.h"
 
-extern "C" BSImagespaceShaderISCopySubRegionCS* sub_1415074e0(NiBoneMatrixSetterI* a1, char a2) {
-    return (BSImagespaceShaderISCopySubRegionCS*)SKD_DERIVED(BSImagespaceShaderISCopySubRegionCS, a1)->DeletingDtor(a2);
+extern "C" BSImagespaceShaderISCopySubRegionCS* sub_1415074e0(NiBoneMatrixSetterI* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (BSImagespaceShaderISCopySubRegionCS*)SKD_DERIVED(BSImagespaceShaderISCopySubRegionCS, subobject)->DeletingDtor(deleteFlags);
 }

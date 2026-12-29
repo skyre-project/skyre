@@ -95,20 +95,20 @@ __forceinline void CallStdFunc(char* ctx, unsigned int code) {
 
 }  // namespace
 
-extern "C" void sub_14132f7e0(Struct_14132f7e0_a1* a1, Struct_14132f7e0_a2* a2) {
-    DeleterGuard guard{(void**)a2};
+extern "C" void sub_14132f7e0(Struct_14132f7e0_a1* owner /* src: GUESS (low) */, Struct_14132f7e0_a2* response /* src: GUESS (low) */) {
+    DeleterGuard guard{(void**)response};
 
-    ((void (*)(void*, void*, void*))BSPlatform_LogOperationResult_Stripped)(a2->unk00, a2->unk18, &a2->unk20);
+    ((void (*)(void*, void*, void*))BSPlatform_LogOperationResult_Stripped)(response->unk00, response->unk18, &response->unk20);
 
-    if (a2->unk18) {
-        unsigned int err = BSPlatform_GetBNetResultFromError(a2->unk18);
-        CallStdFunc((char*)a1->unk00, err);
-    } else if (sub_14133d1a0(a1->unk00, a2->unk08)) {
-        CallStdFunc((char*)a1->unk00, 0);
+    if (response->unk18) {
+        unsigned int err = BSPlatform_GetBNetResultFromError(response->unk18);
+        CallStdFunc((char*)owner->unk00, err);
+    } else if (sub_14133d1a0(owner->unk00, response->unk08)) {
+        CallStdFunc((char*)owner->unk00, 0);
     } else {
-        Struct_14132f7e0_p* ctx = (Struct_14132f7e0_p*)a1->unk00;
+        Struct_14132f7e0_p* ctx = (Struct_14132f7e0_p*)owner->unk00;
         ++ctx->unk6A0;
-        Struct_14132f7e0_p* p = (Struct_14132f7e0_p*)a1->unk00;
+        Struct_14132f7e0_p* p = (Struct_14132f7e0_p*)owner->unk00;
         Struct_14132f7e0_opt* opt = (Struct_14132f7e0_opt*)&p->unk68;
         if (opt->unk08) {
             *(uint64_t*)bnet_Optional_Get_Checked(opt) = p->unk6A0;
@@ -118,12 +118,12 @@ extern "C" void sub_14132f7e0(Struct_14132f7e0_a1* a1, Struct_14132f7e0_a2* a2) 
         }
 
         SharedPtrPair sp = {nullptr, nullptr};
-        Struct_14132f7e0_ctrl* ctrl = (Struct_14132f7e0_ctrl*)a1->unk08;
+        Struct_14132f7e0_ctrl* ctrl = (Struct_14132f7e0_ctrl*)owner->unk08;
         if (ctrl) {
             _InterlockedIncrement((volatile long*)&ctrl->unk08);
-            ctrl = (Struct_14132f7e0_ctrl*)a1->unk08;
+            ctrl = (Struct_14132f7e0_ctrl*)owner->unk08;
         }
-        sp.ptr = a1->unk00;
+        sp.ptr = owner->unk00;
         sp.ctrl = ctrl;
         BSPlatform_pagedPlayerContentSearchBundles_Start(&sp);
     }

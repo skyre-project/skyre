@@ -3,6 +3,6 @@
 #include "types/EnhanceWeaponEffect.h"
 #include "skd_derived.h"
 
-extern "C" EnhanceWeaponEffect* sub_14064d454(BSTEventSinkT<ActorInventoryEvent>* a1, char a2) {
-    return (EnhanceWeaponEffect*)SKD_DERIVED(EnhanceWeaponEffect, a1)->DeletingDtor(a2);
+extern "C" EnhanceWeaponEffect* sub_14064d454(BSTEventSinkT<ActorInventoryEvent>* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (EnhanceWeaponEffect*)SKD_DERIVED(EnhanceWeaponEffect, subobject)->DeletingDtor(deleteFlags);
 }

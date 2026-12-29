@@ -62,6 +62,7 @@ extern "C" const __m128 DAT_1420d14a0;
 extern "C" const __m128 DAT_1420d14b0;
 extern "C" const __m128 DAT_1420d14c0;
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_14102e270(uint8_t* pDestination, size_t size, int format, const __m128* pSource, size_t count) {
     const __m128* src = pSource;
     size_t dstSize = size;
@@ -88,13 +89,13 @@ extern "C" bool sub_14102e270(uint8_t* pDestination, size_t size, int format, co
             return true;
         ptrdiff_t delta = dstBase - (const uint8_t*)pSource;
         while (src < srcEnd) {
-            __m128 v12 = _mm_max_ps(_mm_loadu_ps((const float*)src), kVec4_Zero_copy4);
-            __m128 highBitMask = _mm_cmple_ps(kVec4_2p147484e9_copy3, v12);
+            __m128 clampedVec = _mm_max_ps(_mm_loadu_ps((const float*)src), kVec4_Zero_copy4);
+            __m128 highBitMask = _mm_cmple_ps(kVec4_2p147484e9_copy3, clampedVec);
             __m128 res = _mm_or_ps(
                 _mm_xor_ps(
                     _mm_and_ps(kMask_AllS_copy2, highBitMask),
-                    _mm_castsi128_ps(_mm_cvttps_epi32(_mm_sub_ps(v12, _mm_and_ps(highBitMask, kVec4_2p147484e9_copy3))))),
-                _mm_cmplt_ps(kVec4_4p294967e9, v12));
+                    _mm_castsi128_ps(_mm_cvttps_epi32(_mm_sub_ps(clampedVec, _mm_and_ps(highBitMask, kVec4_2p147484e9_copy3))))),
+                _mm_cmplt_ps(kVec4_4p294967e9, clampedVec));
             _mm_storeu_si128((__m128i*)((uint8_t*)src + delta), _mm_castps_si128(res));
             ++src;
             if ((size_t)((uint8_t*)src + delta - dstBase) >= dstSize)
@@ -108,10 +109,10 @@ extern "C" bool sub_14102e270(uint8_t* pDestination, size_t size, int format, co
         ptrdiff_t delta = dstBase - (const uint8_t*)pSource;
         while (src < srcEnd) {
             __m128 v = _mm_loadu_ps((const float*)src);
-            __m128 v15 = _mm_cmplt_ps(kVec4_2p147484e9, v);
+            __m128 overflowMask = _mm_cmplt_ps(kVec4_2p147484e9, v);
             __m128 res = _mm_or_ps(
-                _mm_and_ps(kMask_AllA_copy3, v15),
-                _mm_andnot_ps(v15, _mm_castsi128_ps(_mm_cvttps_epi32(v))));
+                _mm_and_ps(kMask_AllA_copy3, overflowMask),
+                _mm_andnot_ps(overflowMask, _mm_castsi128_ps(_mm_cvttps_epi32(v))));
             _mm_storeu_si128((__m128i*)((uint8_t*)src + delta), _mm_castps_si128(res));
             ++src;
             if ((size_t)((uint8_t*)src + delta - dstBase) >= dstSize)
@@ -124,10 +125,10 @@ extern "C" bool sub_14102e270(uint8_t* pDestination, size_t size, int format, co
             return true;
         uint32_t* p = (uint32_t*)(dstBase + 8);
         while (src < srcEnd) {
-            __m128 v17 = _mm_loadu_ps((const float*)src++);
-            _mm_store_ss((float*)(p - 2), v17);
-            _mm_store_ss((float*)(p - 1), _mm_shuffle_ps(v17, v17, 0x55));
-            _mm_store_ss((float*)p, _mm_shuffle_ps(v17, v17, 0xAA));
+            __m128 loadedVec = _mm_loadu_ps((const float*)src++);
+            _mm_store_ss((float*)(p - 2), loadedVec);
+            _mm_store_ss((float*)(p - 1), _mm_shuffle_ps(loadedVec, loadedVec, 0x55));
+            _mm_store_ss((float*)p, _mm_shuffle_ps(loadedVec, loadedVec, 0xAA));
             p += 3;
             if ((size_t)((uint8_t*)p - 8 - dstBase) >= dstSize)
                 return true;
@@ -139,13 +140,13 @@ extern "C" bool sub_14102e270(uint8_t* pDestination, size_t size, int format, co
             return true;
         uint32_t* p = (uint32_t*)(dstBase + 8);
         while (src < srcEnd) {
-            __m128 v20 = _mm_max_ps(_mm_loadu_ps((const float*)src++), kVec4_Zero_copy4);
-            __m128 alphaMask = _mm_cmple_ps(kVec4_2p147484e9_copy3, v20);
+            __m128 nonNegVec = _mm_max_ps(_mm_loadu_ps((const float*)src++), kVec4_Zero_copy4);
+            __m128 alphaMask = _mm_cmple_ps(kVec4_2p147484e9_copy3, nonNegVec);
             __m128 packedPixel = _mm_or_ps(
                 _mm_xor_ps(
                     _mm_and_ps(kMask_AllS_copy2, alphaMask),
-                    _mm_castsi128_ps(_mm_cvttps_epi32(_mm_sub_ps(v20, _mm_and_ps(alphaMask, kVec4_2p147484e9_copy3))))),
-                _mm_cmplt_ps(kVec4_4p294967e9, v20));
+                    _mm_castsi128_ps(_mm_cvttps_epi32(_mm_sub_ps(nonNegVec, _mm_and_ps(alphaMask, kVec4_2p147484e9_copy3))))),
+                _mm_cmplt_ps(kVec4_4p294967e9, nonNegVec));
             _mm_store_ss((float*)(p - 2), packedPixel);
             _mm_store_ss((float*)(p - 1), _mm_shuffle_ps(packedPixel, packedPixel, 0x55));
             _mm_store_ss((float*)p, _mm_shuffle_ps(packedPixel, packedPixel, 0xAA));
@@ -161,10 +162,10 @@ extern "C" bool sub_14102e270(uint8_t* pDestination, size_t size, int format, co
         uint32_t* p = (uint32_t*)(dstBase + 8);
         while (src < srcEnd) {
             __m128 v = _mm_loadu_ps((const float*)src++);
-            __m128 v24 = _mm_cmplt_ps(kVec4_2p147484e9, v);
+            __m128 saturateMask = _mm_cmplt_ps(kVec4_2p147484e9, v);
             __m128 packedOpaque = _mm_or_ps(
-                _mm_andnot_ps(v24, _mm_castsi128_ps(_mm_cvttps_epi32(v))),
-                _mm_and_ps(kMask_AllA_copy3, v24));
+                _mm_andnot_ps(saturateMask, _mm_castsi128_ps(_mm_cvttps_epi32(v))),
+                _mm_and_ps(kMask_AllA_copy3, saturateMask));
             _mm_store_ss((float*)(p - 2), packedOpaque);
             _mm_store_ss((float*)(p - 1), _mm_shuffle_ps(packedOpaque, packedOpaque, 0x55));
             _mm_store_ss((float*)p, _mm_shuffle_ps(packedOpaque, packedOpaque, 0xAA));
@@ -179,11 +180,11 @@ extern "C" bool sub_14102e270(uint8_t* pDestination, size_t size, int format, co
             return true;
         uint16_t* p = (uint16_t*)(dstBase + 4);
         while (src < srcEnd) {
-            __m128 v28 = _mm_loadu_ps((const float*)src++);
-            p[-2] = FloatToHalf(_mm_cvtss_f32(v28));
-            p[-1] = FloatToHalf(_mm_cvtss_f32(_mm_shuffle_ps(v28, v28, 0x55)));
-            p[0] = FloatToHalf(_mm_cvtss_f32(_mm_shuffle_ps(v28, v28, 0xAA)));
-            p[1] = FloatToHalf(_mm_cvtss_f32(_mm_shuffle_ps(v28, v28, 0xFF)));
+            __m128 halfSource = _mm_loadu_ps((const float*)src++);
+            p[-2] = FloatToHalf(_mm_cvtss_f32(halfSource));
+            p[-1] = FloatToHalf(_mm_cvtss_f32(_mm_shuffle_ps(halfSource, halfSource, 0x55)));
+            p[0] = FloatToHalf(_mm_cvtss_f32(_mm_shuffle_ps(halfSource, halfSource, 0xAA)));
+            p[1] = FloatToHalf(_mm_cvtss_f32(_mm_shuffle_ps(halfSource, halfSource, 0xFF)));
             p += 4;
             if ((size_t)((uint8_t*)p - 4 - dstBase) >= dstSize)
                 return true;
@@ -195,15 +196,15 @@ extern "C" bool sub_14102e270(uint8_t* pDestination, size_t size, int format, co
             return true;
         uint16_t* p = (uint16_t*)(dstBase + 4);
         while (src < srcEnd) {
-            __m128 v30 = _mm_loadu_ps((const float*)src++);
-            __m128i v31 = _mm_cvttps_epi32(
+            __m128 unitVec = _mm_loadu_ps((const float*)src++);
+            __m128i scaledInt = _mm_cvttps_epi32(
                 _mm_add_ps(
-                    _mm_mul_ps(_mm_min_ps(_mm_max_ps(v30, kVec4_Zero_copy4), kVec4_1_copy4), kVec4_65535),
+                    _mm_mul_ps(_mm_min_ps(_mm_max_ps(unitVec, kVec4_Zero_copy4), kVec4_1_copy4), kVec4_65535),
                     kVec4_0p5_copy2));
-            p[-2] = _mm_extract_epi16(v31, 0);
-            p[-1] = _mm_extract_epi16(v31, 2);
-            p[0] = _mm_extract_epi16(v31, 4);
-            p[1] = _mm_extract_epi16(v31, 6);
+            p[-2] = _mm_extract_epi16(scaledInt, 0);
+            p[-1] = _mm_extract_epi16(scaledInt, 2);
+            p[0] = _mm_extract_epi16(scaledInt, 4);
+            p[1] = _mm_extract_epi16(scaledInt, 6);
             p += 4;
             if ((size_t)((uint8_t*)p - 4 - dstBase) >= dstSize)
                 return true;
@@ -215,12 +216,12 @@ extern "C" bool sub_14102e270(uint8_t* pDestination, size_t size, int format, co
             return true;
         uint16_t* p = (uint16_t*)(dstBase + 4);
         while (src < srcEnd) {
-            __m128 v33 = _mm_loadu_ps((const float*)src++);
-            __m128i v34 = _mm_cvtps_epi32(_mm_min_ps(_mm_max_ps(v33, kVec4_Zero_copy4), kVec4_65535));
-            p[-2] = _mm_extract_epi16(v34, 0);
-            p[-1] = _mm_extract_epi16(v34, 2);
-            p[0] = _mm_extract_epi16(v34, 4);
-            p[1] = _mm_extract_epi16(v34, 6);
+            __m128 signedVec = _mm_loadu_ps((const float*)src++);
+            __m128i intVec = _mm_cvtps_epi32(_mm_min_ps(_mm_max_ps(signedVec, kVec4_Zero_copy4), kVec4_65535));
+            p[-2] = _mm_extract_epi16(intVec, 0);
+            p[-1] = _mm_extract_epi16(intVec, 2);
+            p[0] = _mm_extract_epi16(intVec, 4);
+            p[1] = _mm_extract_epi16(intVec, 6);
             p += 4;
             if ((size_t)((uint8_t*)p - 4 - dstBase) >= dstSize)
                 return true;
@@ -234,10 +235,10 @@ extern "C" bool sub_14102e270(uint8_t* pDestination, size_t size, int format, co
         if (!dstSize)
             return true;
         while (src < srcEnd) {
-            __m128 v35 = _mm_loadu_ps((const float*)src++);
-            __m128i v36 = _mm_cvtps_epi32(
-                _mm_mul_ps(_mm_min_ps(_mm_max_ps(v35, kVec4_Neg1_copy2), kVec4_1_copy4), kVec4_32767));
-            __m128i pk = _mm_packs_epi32(v36, v36);
+            __m128 loadedSigned = _mm_loadu_ps((const float*)src++);
+            __m128i packedInts = _mm_cvtps_epi32(
+                _mm_mul_ps(_mm_min_ps(_mm_max_ps(loadedSigned, kVec4_Neg1_copy2), kVec4_1_copy4), kVec4_32767));
+            __m128i pk = _mm_packs_epi32(packedInts, packedInts);
             _mm_storel_epi64((__m128i*)p, pk);
             p += 8;
             if ((size_t)(p - dstBase) >= dstSize)
@@ -252,9 +253,9 @@ extern "C" bool sub_14102e270(uint8_t* pDestination, size_t size, int format, co
         if (!dstSize)
             return true;
         while (src < srcEnd) {
-            __m128 v37 = _mm_loadu_ps((const float*)src++);
-            __m128i v38 = _mm_cvtps_epi32(_mm_min_ps(_mm_max_ps(v37, kVec4_Neg32767), kVec4_32767));
-            __m128i pk = _mm_packs_epi32(v38, v38);
+            __m128 loadedClamp = _mm_loadu_ps((const float*)src++);
+            __m128i clampedInts = _mm_cvtps_epi32(_mm_min_ps(_mm_max_ps(loadedClamp, kVec4_Neg32767), kVec4_32767));
+            __m128i pk = _mm_packs_epi32(clampedInts, clampedInts);
             _mm_storel_epi64((__m128i*)p, pk);
             p += 8;
             if ((size_t)(p - dstBase) >= dstSize)
@@ -267,9 +268,9 @@ extern "C" bool sub_14102e270(uint8_t* pDestination, size_t size, int format, co
             return true;
         size_t off = 0;
         while (src < srcEnd) {
-            __m128 v40 = _mm_loadu_ps((const float*)src++);
-            _mm_store_ss((float*)(dstBase + off), v40);
-            _mm_store_ss((float*)(dstBase + off + 4), _mm_shuffle_ps(v40, v40, 0x55));
+            __m128 loadedPair = _mm_loadu_ps((const float*)src++);
+            _mm_store_ss((float*)(dstBase + off), loadedPair);
+            _mm_store_ss((float*)(dstBase + off + 4), _mm_shuffle_ps(loadedPair, loadedPair, 0x55));
             off += 8;
             if (off >= dstSize)
                 return true;
@@ -281,15 +282,15 @@ extern "C" bool sub_14102e270(uint8_t* pDestination, size_t size, int format, co
             return true;
         size_t off = 0;
         while (src < srcEnd) {
-            __m128 v43 = _mm_max_ps(_mm_loadu_ps((const float*)src++), kVec4_Zero_copy4);
-            __m128 v44 = _mm_cmple_ps(kVec4_2p147484e9_copy3, v43);
-            __m128 v45 = _mm_or_ps(
+            __m128 floorVec = _mm_max_ps(_mm_loadu_ps((const float*)src++), kVec4_Zero_copy4);
+            __m128 highMask = _mm_cmple_ps(kVec4_2p147484e9_copy3, floorVec);
+            __m128 packedBits = _mm_or_ps(
                 _mm_xor_ps(
-                    _mm_and_ps(kMask_AllS_copy2, v44),
-                    _mm_castsi128_ps(_mm_cvttps_epi32(_mm_sub_ps(v43, _mm_and_ps(v44, kVec4_2p147484e9_copy3))))),
-                _mm_cmplt_ps(kVec4_4p294967e9, v43));
-            _mm_store_ss((float*)(dstBase + off), v45);
-            _mm_store_ss((float*)(dstBase + off + 4), _mm_shuffle_ps(v45, v45, 0x55));
+                    _mm_and_ps(kMask_AllS_copy2, highMask),
+                    _mm_castsi128_ps(_mm_cvttps_epi32(_mm_sub_ps(floorVec, _mm_and_ps(highMask, kVec4_2p147484e9_copy3))))),
+                _mm_cmplt_ps(kVec4_4p294967e9, floorVec));
+            _mm_store_ss((float*)(dstBase + off), packedBits);
+            _mm_store_ss((float*)(dstBase + off + 4), _mm_shuffle_ps(packedBits, packedBits, 0x55));
             off += 8;
             if (off >= dstSize)
                 return true;
@@ -302,11 +303,11 @@ extern "C" bool sub_14102e270(uint8_t* pDestination, size_t size, int format, co
         size_t off = 0;
         while (src < srcEnd) {
             __m128 v = _mm_loadu_ps((const float*)src++);
-            __m128 v47 = _mm_castsi128_ps(_mm_cvttps_epi32(v));
-            __m128 v48 = _mm_cmplt_ps(kVec4_2p147484e9, v);
-            __m128 v49 = _mm_or_ps(_mm_and_ps(kMask_AllA_copy3, v48), _mm_andnot_ps(v48, v47));
-            _mm_store_ss((float*)(dstBase + off), v49);
-            _mm_store_ss((float*)(dstBase + off + 4), _mm_shuffle_ps(v49, v49, 0x55));
+            __m128 truncInts = _mm_castsi128_ps(_mm_cvttps_epi32(v));
+            __m128 overflowLanes = _mm_cmplt_ps(kVec4_2p147484e9, v);
+            __m128 combinedBits = _mm_or_ps(_mm_and_ps(kMask_AllA_copy3, overflowLanes), _mm_andnot_ps(overflowLanes, truncInts));
+            _mm_store_ss((float*)(dstBase + off), combinedBits);
+            _mm_store_ss((float*)(dstBase + off + 4), _mm_shuffle_ps(combinedBits, combinedBits, 0x55));
             off += 8;
             if (off >= dstSize)
                 return true;
@@ -318,14 +319,14 @@ extern "C" bool sub_14102e270(uint8_t* pDestination, size_t size, int format, co
             return true;
         uint8_t* p = dstBase + 6;
         while (src < srcEnd) {
-            __m128 v51 = _mm_loadu_ps((const float*)src++);
-            _mm_store_ss((float*)(p - 6), v51);
-            float v52 = _mm_cvtss_f32(_mm_shuffle_ps(v51, v51, 0x55));
-            if (v52 <= 0.0f)
-                v52 = 0.0f;
-            else if (v52 >= kFloat_255)
-                v52 = kFloat_255;
-            int iv = v52;
+            __m128 loadedPixel = _mm_loadu_ps((const float*)src++);
+            _mm_store_ss((float*)(p - 6), loadedPixel);
+            float greenLevel = _mm_cvtss_f32(_mm_shuffle_ps(loadedPixel, loadedPixel, 0x55));
+            if (greenLevel <= 0.0f)
+                greenLevel = 0.0f;
+            else if (greenLevel >= kFloat_255)
+                greenLevel = kFloat_255;
+            int iv = greenLevel;
             *(uint16_t*)p = 0;
             p[-1] = 0;
             p[-2] = iv;
@@ -343,14 +344,14 @@ extern "C" bool sub_14102e270(uint8_t* pDestination, size_t size, int format, co
         if (!dstSize)
             return true;
         while (src < srcEnd) {
-            __m128 v53 = _mm_loadu_ps((const float*)src++);
-            __m128i v54 = _mm_and_si128(
+            __m128 scaledVec = _mm_loadu_ps((const float*)src++);
+            __m128i maskedBits = _mm_and_si128(
                 _mm_cvttps_epi32(
-                    _mm_mul_ps(_mm_min_ps(_mm_max_ps(v53, kVec4_Zero_copy4), kVec4_1_copy4), kVec4_1023_523776_1p072693e9_1p610613e9)),
+                    _mm_mul_ps(_mm_min_ps(_mm_max_ps(scaledVec, kVec4_Zero_copy4), kVec4_1_copy4), kVec4_1023_523776_1p072693e9_1p610613e9)),
                 kInt4_3ff_7fe00_3ff00000_60000000);
-            __m128i v55 = _mm_or_si128(_mm_shuffle_epi32(v54, 0xEE), v54);
-            __m128i v56 = _mm_shuffle_epi32(v55, 0x55);
-            __m128i res = _mm_or_si128(_mm_add_epi32(v56, v56), v55);
+            __m128i shiftedBits = _mm_or_si128(_mm_shuffle_epi32(maskedBits, 0xEE), maskedBits);
+            __m128i broadcastBits = _mm_shuffle_epi32(shiftedBits, 0x55);
+            __m128i res = _mm_or_si128(_mm_add_epi32(broadcastBits, broadcastBits), shiftedBits);
             _mm_store_ss((float*)p, _mm_castsi128_ps(res));
             p += 4;
             if ((size_t)(p - dstBase) >= dstSize)
@@ -365,14 +366,14 @@ extern "C" bool sub_14102e270(uint8_t* pDestination, size_t size, int format, co
         if (!dstSize)
             return true;
         while (src < srcEnd) {
-            __m128 v57 = _mm_loadu_ps((const float*)src++);
-            __m128i v58 = _mm_and_si128(
+            __m128 scaledLanes = _mm_loadu_ps((const float*)src++);
+            __m128i maskedLanes = _mm_and_si128(
                 _mm_cvttps_epi32(
-                    _mm_mul_ps(_mm_min_ps(_mm_max_ps(v57, kVec4_Zero_copy4), kVec4_1023_1023_1023_3), kVec4_1_512_1048576_5p368709e8)),
+                    _mm_mul_ps(_mm_min_ps(_mm_max_ps(scaledLanes, kVec4_Zero_copy4), kVec4_1023_1023_1023_3), kVec4_1_512_1048576_5p368709e8)),
                 kInt4_3ff_7fe00_3ff00000_60000000_copy2);
-            __m128i v59 = _mm_or_si128(_mm_shuffle_epi32(v58, 0xEE), v58);
-            __m128i v60 = _mm_shuffle_epi32(v59, 0x55);
-            __m128i res = _mm_or_si128(_mm_add_epi32(v60, v60), v59);
+            __m128i shiftedLanes = _mm_or_si128(_mm_shuffle_epi32(maskedLanes, 0xEE), maskedLanes);
+            __m128i broadcastLanes = _mm_shuffle_epi32(shiftedLanes, 0x55);
+            __m128i res = _mm_or_si128(_mm_add_epi32(broadcastLanes, broadcastLanes), shiftedLanes);
             _mm_store_ss((float*)p, _mm_castsi128_ps(res));
             p += 4;
             if ((size_t)(p - dstBase) >= dstSize)
@@ -402,14 +403,14 @@ extern "C" bool sub_14102e270(uint8_t* pDestination, size_t size, int format, co
         if (!dstSize)
             return true;
         while (src < srcEnd) {
-            __m128 v62 = _mm_loadu_ps((const float*)src++);
-            __m128i v63 = _mm_and_si128(
+            __m128 unitLoad = _mm_loadu_ps((const float*)src++);
+            __m128i maskedUnit = _mm_and_si128(
                 _mm_cvttps_epi32(
-                    _mm_mul_ps(_mm_min_ps(_mm_max_ps(v62, kVec4_Zero_copy4), kVec4_1_copy4), kVec4_255_32640_1p671168e7_2p139095e9)),
+                    _mm_mul_ps(_mm_min_ps(_mm_max_ps(unitLoad, kVec4_Zero_copy4), kVec4_1_copy4), kVec4_255_32640_1p671168e7_2p139095e9)),
                 kInt4_ff_7f80_ff0000_7f800000);
-            __m128i v64 = _mm_or_si128(_mm_shuffle_epi32(v63, 0xEE), v63);
-            __m128i v65 = _mm_shuffle_epi32(v64, 0x55);
-            __m128i res = _mm_or_si128(_mm_add_epi32(v65, v65), v64);
+            __m128i shiftedUnit = _mm_or_si128(_mm_shuffle_epi32(maskedUnit, 0xEE), maskedUnit);
+            __m128i broadcastUnit = _mm_shuffle_epi32(shiftedUnit, 0x55);
+            __m128i res = _mm_or_si128(_mm_add_epi32(broadcastUnit, broadcastUnit), shiftedUnit);
             _mm_store_ss((float*)p, _mm_castsi128_ps(res));
             p += 4;
             if ((size_t)(p - dstBase) >= dstSize)
@@ -424,14 +425,14 @@ extern "C" bool sub_14102e270(uint8_t* pDestination, size_t size, int format, co
         if (!dstSize)
             return true;
         while (src < srcEnd) {
-            __m128 v66 = _mm_loadu_ps((const float*)src++);
-            __m128i v67 = _mm_and_si128(
+            __m128 saturatedVec = _mm_loadu_ps((const float*)src++);
+            __m128i maskedSat = _mm_and_si128(
                 _mm_cvtps_epi32(
-                    _mm_mul_ps(_mm_min_ps(_mm_max_ps(v66, kVec4_Zero_copy4), kVec4_255), kVec4_1_128_65536_8388608)),
+                    _mm_mul_ps(_mm_min_ps(_mm_max_ps(saturatedVec, kVec4_Zero_copy4), kVec4_255), kVec4_1_128_65536_8388608)),
                 kInt4_ff_7f80_ff0000_7f800000_copy2);
-            __m128i v68 = _mm_or_si128(_mm_shuffle_epi32(v67, 0xEE), v67);
-            __m128i v69 = _mm_shuffle_epi32(v68, 0x55);
-            __m128i res = _mm_or_si128(_mm_add_epi32(v69, v69), v68);
+            __m128i shiftedSat = _mm_or_si128(_mm_shuffle_epi32(maskedSat, 0xEE), maskedSat);
+            __m128i broadcastSat = _mm_shuffle_epi32(shiftedSat, 0x55);
+            __m128i res = _mm_or_si128(_mm_add_epi32(broadcastSat, broadcastSat), shiftedSat);
             _mm_store_ss((float*)p, _mm_castsi128_ps(res));
             p += 4;
             if ((size_t)(p - dstBase) >= dstSize)
@@ -446,13 +447,13 @@ extern "C" bool sub_14102e270(uint8_t* pDestination, size_t size, int format, co
         if (!dstSize)
             return true;
         while (src < srcEnd) {
-            __m128 v70 = _mm_loadu_ps((const float*)src++);
-            __m128i v71 = _mm_and_si128(
+            __m128 signedLoad = _mm_loadu_ps((const float*)src++);
+            __m128i maskedSigned = _mm_and_si128(
                 _mm_cvttps_epi32(
-                    _mm_mul_ps(_mm_min_ps(_mm_max_ps(v70, kVec4_Neg1_copy2), kVec4_1_copy4), kVec4_127_32512_8323072_2p130706e9)),
+                    _mm_mul_ps(_mm_min_ps(_mm_max_ps(signedLoad, kVec4_Neg1_copy2), kVec4_1_copy4), kVec4_127_32512_8323072_2p130706e9)),
                 kInt4_ff_ff00_ff0000_ff000000);
-            __m128i v72 = _mm_or_si128(_mm_shuffle_epi32(v71, 0xEE), v71);
-            __m128i res = _mm_or_si128(_mm_shuffle_epi32(v72, 0x55), v72);
+            __m128i shiftedSigned = _mm_or_si128(_mm_shuffle_epi32(maskedSigned, 0xEE), maskedSigned);
+            __m128i res = _mm_or_si128(_mm_shuffle_epi32(shiftedSigned, 0x55), shiftedSigned);
             _mm_store_ss((float*)p, _mm_castsi128_ps(res));
             p += 4;
             if ((size_t)(p - dstBase) >= dstSize)
@@ -467,13 +468,13 @@ extern "C" bool sub_14102e270(uint8_t* pDestination, size_t size, int format, co
         if (!dstSize)
             return true;
         while (src < srcEnd) {
-            __m128 v73 = _mm_loadu_ps((const float*)src++);
-            __m128i v74 = _mm_and_si128(
+            __m128 clampLoad = _mm_loadu_ps((const float*)src++);
+            __m128i maskedClamp = _mm_and_si128(
                 _mm_cvtps_epi32(
-                    _mm_mul_ps(_mm_min_ps(_mm_max_ps(v73, kVec4_Neg127), kVec4_127), kVec4_1_256_65536_1p677722e7)),
+                    _mm_mul_ps(_mm_min_ps(_mm_max_ps(clampLoad, kVec4_Neg127), kVec4_127), kVec4_1_256_65536_1p677722e7)),
                 kInt4_ff_ff00_ff0000_ff000000_copy2);
-            __m128i v75 = _mm_or_si128(_mm_shuffle_epi32(v74, 0xEE), v74);
-            __m128i res = _mm_or_si128(_mm_shuffle_epi32(v75, 0x55), v75);
+            __m128i shiftedClamp = _mm_or_si128(_mm_shuffle_epi32(maskedClamp, 0xEE), maskedClamp);
+            __m128i res = _mm_or_si128(_mm_shuffle_epi32(shiftedClamp, 0x55), shiftedClamp);
             _mm_store_ss((float*)p, _mm_castsi128_ps(res));
             p += 4;
             if ((size_t)(p - dstBase) >= dstSize)
@@ -486,9 +487,9 @@ extern "C" bool sub_14102e270(uint8_t* pDestination, size_t size, int format, co
             return true;
         size_t off = 0;
         while (src < srcEnd) {
-            __m128 v77 = _mm_loadu_ps((const float*)src++);
-            *(uint16_t*)(dstBase + off) = FloatToHalf(_mm_cvtss_f32(v77));
-            *(uint16_t*)(dstBase + off + 2) = FloatToHalf(_mm_cvtss_f32(_mm_shuffle_ps(v77, v77, 0x55)));
+            __m128 halfLoad = _mm_loadu_ps((const float*)src++);
+            *(uint16_t*)(dstBase + off) = FloatToHalf(_mm_cvtss_f32(halfLoad));
+            *(uint16_t*)(dstBase + off + 2) = FloatToHalf(_mm_cvtss_f32(_mm_shuffle_ps(halfLoad, halfLoad, 0x55)));
             off += 4;
             if (off >= dstSize)
                 return true;
@@ -500,13 +501,13 @@ extern "C" bool sub_14102e270(uint8_t* pDestination, size_t size, int format, co
             return true;
         size_t off = 0;
         while (src < srcEnd) {
-            __m128 v79 = _mm_loadu_ps((const float*)src++);
-            __m128i v80 = _mm_cvttps_epi32(
+            __m128 unormLoad = _mm_loadu_ps((const float*)src++);
+            __m128i unormInts = _mm_cvttps_epi32(
                 _mm_add_ps(
-                    _mm_mul_ps(_mm_min_ps(_mm_max_ps(v79, kVec4_Zero_copy4), kVec4_1_copy4), kVec4_65535),
+                    _mm_mul_ps(_mm_min_ps(_mm_max_ps(unormLoad, kVec4_Zero_copy4), kVec4_1_copy4), kVec4_65535),
                     kVec4_0p5_copy2));
-            *(uint16_t*)(dstBase + off) = _mm_extract_epi16(v80, 0);
-            *(uint16_t*)(dstBase + off + 2) = _mm_extract_epi16(v80, 2);
+            *(uint16_t*)(dstBase + off) = _mm_extract_epi16(unormInts, 0);
+            *(uint16_t*)(dstBase + off + 2) = _mm_extract_epi16(unormInts, 2);
             off += 4;
             if (off >= dstSize)
                 return true;
@@ -518,10 +519,10 @@ extern "C" bool sub_14102e270(uint8_t* pDestination, size_t size, int format, co
             return true;
         size_t off = 0;
         while (src < srcEnd) {
-            __m128 v82 = _mm_loadu_ps((const float*)src++);
-            __m128i v83 = _mm_cvtps_epi32(_mm_min_ps(_mm_max_ps(v82, kVec4_Zero_copy4), kVec4_65535));
-            *(uint16_t*)(dstBase + off) = _mm_extract_epi16(v83, 0);
-            *(uint16_t*)(dstBase + off + 2) = _mm_extract_epi16(v83, 2);
+            __m128 unsignedLoad = _mm_loadu_ps((const float*)src++);
+            __m128i unsignedInts = _mm_cvtps_epi32(_mm_min_ps(_mm_max_ps(unsignedLoad, kVec4_Zero_copy4), kVec4_65535));
+            *(uint16_t*)(dstBase + off) = _mm_extract_epi16(unsignedInts, 0);
+            *(uint16_t*)(dstBase + off + 2) = _mm_extract_epi16(unsignedInts, 2);
             off += 4;
             if (off >= dstSize)
                 return true;
@@ -535,10 +536,10 @@ extern "C" bool sub_14102e270(uint8_t* pDestination, size_t size, int format, co
         if (!dstSize)
             return true;
         while (src < srcEnd) {
-            __m128 v84 = _mm_loadu_ps((const float*)src++);
-            __m128i v85 = _mm_cvtps_epi32(
-                _mm_mul_ps(_mm_min_ps(_mm_max_ps(v84, kVec4_Neg1_copy2), kVec4_1_copy4), kVec4_32767));
-            __m128i pk = _mm_packs_epi32(v85, v85);
+            __m128 snormLoad = _mm_loadu_ps((const float*)src++);
+            __m128i snormPacked = _mm_cvtps_epi32(
+                _mm_mul_ps(_mm_min_ps(_mm_max_ps(snormLoad, kVec4_Neg1_copy2), kVec4_1_copy4), kVec4_32767));
+            __m128i pk = _mm_packs_epi32(snormPacked, snormPacked);
             _mm_store_ss((float*)p, _mm_castsi128_ps(pk));
             p += 4;
             if ((size_t)(p - dstBase) >= dstSize)
@@ -553,9 +554,9 @@ extern "C" bool sub_14102e270(uint8_t* pDestination, size_t size, int format, co
         if (!dstSize)
             return true;
         while (src < srcEnd) {
-            __m128 v86 = _mm_loadu_ps((const float*)src++);
-            __m128i v87 = _mm_cvtps_epi32(_mm_min_ps(_mm_max_ps(v86, kVec4_Neg32767), kVec4_32767));
-            __m128i pk = _mm_packs_epi32(v87, v87);
+            __m128 signedSrc = _mm_loadu_ps((const float*)src++);
+            __m128i signedPacked = _mm_cvtps_epi32(_mm_min_ps(_mm_max_ps(signedSrc, kVec4_Neg32767), kVec4_32767));
+            __m128i pk = _mm_packs_epi32(signedPacked, signedPacked);
             _mm_store_ss((float*)p, _mm_castsi128_ps(pk));
             p += 4;
             if ((size_t)(p - dstBase) >= dstSize)
@@ -571,8 +572,8 @@ extern "C" bool sub_14102e270(uint8_t* pDestination, size_t size, int format, co
         if (!dstSize)
             return true;
         while (src < srcEnd) {
-            __m128 v88 = _mm_loadu_ps((const float*)src++);
-            _mm_store_ss((float*)p, v88);
+            __m128 rawLoad = _mm_loadu_ps((const float*)src++);
+            _mm_store_ss((float*)p, rawLoad);
             p += 4;
             if ((size_t)(p - dstBase) >= dstSize)
                 return true;
@@ -586,14 +587,14 @@ extern "C" bool sub_14102e270(uint8_t* pDestination, size_t size, int format, co
         if (!dstSize)
             return true;
         while (src < srcEnd) {
-            __m128 v89 = _mm_mul_ps(kVec4_1, _mm_loadu_ps((const float*)src++));
-            __m128 v90 = _mm_max_ps(v89, kVec4_Zero_copy4);
-            __m128 v91 = _mm_cmple_ps(kVec4_2p147484e9_copy3, v90);
+            __m128 scaledLoad = _mm_mul_ps(kVec4_1, _mm_loadu_ps((const float*)src++));
+            __m128 clampedLoad = _mm_max_ps(scaledLoad, kVec4_Zero_copy4);
+            __m128 wrapMask = _mm_cmple_ps(kVec4_2p147484e9_copy3, clampedLoad);
             __m128 res = _mm_or_ps(
                 _mm_xor_ps(
-                    _mm_and_ps(kMask_AllS_copy2, v91),
-                    _mm_castsi128_ps(_mm_cvttps_epi32(_mm_sub_ps(v90, _mm_and_ps(v91, kVec4_2p147484e9_copy3))))),
-                _mm_cmplt_ps(kVec4_4p294967e9, v90));
+                    _mm_and_ps(kMask_AllS_copy2, wrapMask),
+                    _mm_castsi128_ps(_mm_cvttps_epi32(_mm_sub_ps(clampedLoad, _mm_and_ps(wrapMask, kVec4_2p147484e9_copy3))))),
+                _mm_cmplt_ps(kVec4_4p294967e9, clampedLoad));
             _mm_store_ss((float*)p, res);
             p += 4;
             if ((size_t)(p - dstBase) >= dstSize)
@@ -608,11 +609,11 @@ extern "C" bool sub_14102e270(uint8_t* pDestination, size_t size, int format, co
         if (!dstSize)
             return true;
         while (src < srcEnd) {
-            __m128 v92 = _mm_mul_ps(kVec4_1, _mm_loadu_ps((const float*)src++));
-            __m128 v93 = _mm_cmplt_ps(kVec4_2p147484e9, v92);
+            __m128 scaledInput = _mm_mul_ps(kVec4_1, _mm_loadu_ps((const float*)src++));
+            __m128 signBits = _mm_cmplt_ps(kVec4_2p147484e9, scaledInput);
             __m128 res = _mm_or_ps(
-                _mm_andnot_ps(v93, _mm_castsi128_ps(_mm_cvttps_epi32(v92))),
-                _mm_and_ps(kMask_AllA_copy3, v93));
+                _mm_andnot_ps(signBits, _mm_castsi128_ps(_mm_cvttps_epi32(scaledInput))),
+                _mm_and_ps(kMask_AllA_copy3, signBits));
             _mm_store_ss((float*)p, res);
             p += 4;
             if ((size_t)(p - dstBase) >= dstSize)
@@ -627,11 +628,11 @@ extern "C" bool sub_14102e270(uint8_t* pDestination, size_t size, int format, co
         if (!dstSize)
             return true;
         while (src < srcEnd) {
-            __m128 v95 = _mm_max_ps(_mm_setzero_ps(), _mm_loadu_ps((const float*)src++));
-            __m128 v96 = _mm_min_ps(kVec4_1_255_0_0, v95);
-            __m128 y = _mm_shuffle_ps(v96, v96, 0x55);
+            __m128 zeroedLoad = _mm_max_ps(_mm_setzero_ps(), _mm_loadu_ps((const float*)src++));
+            __m128 unitClamp = _mm_min_ps(kVec4_1_255_0_0, zeroedLoad);
+            __m128 y = _mm_shuffle_ps(unitClamp, unitClamp, 0x55);
             uint32_t s = (uint32_t)_mm_cvttss_si64(y) << 24;
-            uint32_t d = (uint32_t)_mm_cvttss_si64(_mm_mul_ss(v96, _mm_set_ss(kFloat_1p677722e7_copy2))) & 0xFFFFFFu;
+            uint32_t d = (uint32_t)_mm_cvttss_si64(_mm_mul_ss(unitClamp, _mm_set_ss(kFloat_1p677722e7_copy2))) & 0xFFFFFFu;
             *p++ = d | s;
             if ((size_t)((uint8_t*)p - dstBase) >= dstSize)
                 return true;
@@ -645,13 +646,13 @@ extern "C" bool sub_14102e270(uint8_t* pDestination, size_t size, int format, co
         if (!dstSize)
             return true;
         while (src < srcEnd) {
-            __m128 v98 = _mm_loadu_ps((const float*)src++);
-            __m128i v99 = _mm_cvttps_epi32(
+            __m128 unitSource = _mm_loadu_ps((const float*)src++);
+            __m128i scaledBytes = _mm_cvttps_epi32(
                 _mm_add_ps(
-                    _mm_mul_ps(_mm_min_ps(_mm_max_ps(v98, kVec4_Zero_copy4), kVec4_1_copy4), kVec4_255),
+                    _mm_mul_ps(_mm_min_ps(_mm_max_ps(unitSource, kVec4_Zero_copy4), kVec4_1_copy4), kVec4_255),
                     kVec4_0p5_copy2));
-            uint16_t hi = (uint16_t)_mm_extract_epi16(v99, 2) << 8;
-            uint16_t lo = (uint16_t)_mm_extract_epi16(v99, 0) & 0xFFu;
+            uint16_t hi = (uint16_t)_mm_extract_epi16(scaledBytes, 2) << 8;
+            uint16_t lo = (uint16_t)_mm_extract_epi16(scaledBytes, 0) & 0xFFu;
             *p++ = lo | hi;
             if ((size_t)((uint8_t*)p - dstBase) >= dstSize)
                 return true;
@@ -665,10 +666,10 @@ extern "C" bool sub_14102e270(uint8_t* pDestination, size_t size, int format, co
         if (!dstSize)
             return true;
         while (src < srcEnd) {
-            __m128 v101 = _mm_loadu_ps((const float*)src++);
-            __m128i v102 = _mm_cvtps_epi32(_mm_min_ps(_mm_max_ps(v101, kVec4_Zero_copy4), kVec4_255));
-            uint16_t hi = (uint16_t)_mm_extract_epi16(v102, 2) << 8;
-            uint16_t lo = (uint16_t)_mm_extract_epi16(v102, 0) & 0xFFu;
+            __m128 clampSource = _mm_loadu_ps((const float*)src++);
+            __m128i clampedBytes = _mm_cvtps_epi32(_mm_min_ps(_mm_max_ps(clampSource, kVec4_Zero_copy4), kVec4_255));
+            uint16_t hi = (uint16_t)_mm_extract_epi16(clampedBytes, 2) << 8;
+            uint16_t lo = (uint16_t)_mm_extract_epi16(clampedBytes, 0) & 0xFFu;
             *p++ = lo | hi;
             if ((size_t)((uint8_t*)p - dstBase) >= dstSize)
                 return true;
@@ -682,11 +683,11 @@ extern "C" bool sub_14102e270(uint8_t* pDestination, size_t size, int format, co
         if (!dstSize)
             return true;
         while (src < srcEnd) {
-            __m128 v104 = _mm_loadu_ps((const float*)src++);
-            __m128i v105 = _mm_cvtps_epi32(
-                _mm_mul_ps(_mm_min_ps(_mm_max_ps(v104, kVec4_Neg1_copy2), kVec4_1_copy4), kVec4_127));
-            uint16_t hi = (uint16_t)_mm_extract_epi16(v105, 2) << 8;
-            uint16_t lo = (uint16_t)_mm_extract_epi16(v105, 0) & 0xFFu;
+            __m128 signedSource = _mm_loadu_ps((const float*)src++);
+            __m128i signedBytes = _mm_cvtps_epi32(
+                _mm_mul_ps(_mm_min_ps(_mm_max_ps(signedSource, kVec4_Neg1_copy2), kVec4_1_copy4), kVec4_127));
+            uint16_t hi = (uint16_t)_mm_extract_epi16(signedBytes, 2) << 8;
+            uint16_t lo = (uint16_t)_mm_extract_epi16(signedBytes, 0) & 0xFFu;
             *p++ = lo | hi;
             if ((size_t)((uint8_t*)p - dstBase) >= dstSize)
                 return true;
@@ -700,10 +701,10 @@ extern "C" bool sub_14102e270(uint8_t* pDestination, size_t size, int format, co
         if (!dstSize)
             return true;
         while (src < srcEnd) {
-            __m128 v107 = _mm_loadu_ps((const float*)src++);
-            __m128i v108 = _mm_cvtps_epi32(_mm_min_ps(_mm_max_ps(v107, kVec4_Neg127), kVec4_127));
-            uint16_t hi = (uint16_t)_mm_extract_epi16(v108, 2) << 8;
-            uint16_t lo = (uint16_t)_mm_extract_epi16(v108, 0) & 0xFFu;
+            __m128 symmetricSrc = _mm_loadu_ps((const float*)src++);
+            __m128i symmetricBytes = _mm_cvtps_epi32(_mm_min_ps(_mm_max_ps(symmetricSrc, kVec4_Neg127), kVec4_127));
+            uint16_t hi = (uint16_t)_mm_extract_epi16(symmetricBytes, 2) << 8;
+            uint16_t lo = (uint16_t)_mm_extract_epi16(symmetricBytes, 0) & 0xFFu;
             *p++ = lo | hi;
             if ((size_t)((uint8_t*)p - dstBase) >= dstSize)
                 return true;
@@ -717,8 +718,8 @@ extern "C" bool sub_14102e270(uint8_t* pDestination, size_t size, int format, co
         if (!dstSize)
             return true;
         while (src < srcEnd) {
-            __m128 v110 = _mm_loadu_ps((const float*)src++);
-            *p++ = FloatToHalf(_mm_cvtss_f32(v110));
+            __m128 floatSource = _mm_loadu_ps((const float*)src++);
+            *p++ = FloatToHalf(_mm_cvtss_f32(floatSource));
             if ((size_t)((uint8_t*)p - dstBase) >= dstSize)
                 return true;
         }
@@ -876,8 +877,8 @@ extern "C" bool sub_14102e270(uint8_t* pDestination, size_t size, int format, co
         if (!dstSize)
             return true;
         while (src < srcEnd) {
-            __m128 v119 = _mm_loadu_ps((const float*)src++);
-            float f = _mm_cvtss_f32(_mm_shuffle_ps(v119, v119, 0xFF));
+            __m128 alphaLoad = _mm_loadu_ps((const float*)src++);
+            float f = _mm_cvtss_f32(_mm_shuffle_ps(alphaLoad, alphaLoad, 0xFF));
             if (f > kFloat_1_copy10)
                 f = kFloat_1_copy10;
             else if (f < 0.0f)
@@ -967,23 +968,23 @@ extern "C" bool sub_14102e270(uint8_t* pDestination, size_t size, int format, co
         if (!dstSize)
             return true;
         while (src < srcEnd) {
-            __m128 v134 = _mm_loadu_ps((const float*)src++);
-            __m128 v136;
+            __m128 pairLead = _mm_loadu_ps((const float*)src++);
+            __m128 pairLane;
             if (src < srcEnd) {
-                __m128 v135 = _mm_loadu_ps((const float*)src++);
-                v136 = _mm_shuffle_ps(v135, v135, 0x55);
+                __m128 pairSecond = _mm_loadu_ps((const float*)src++);
+                pairLane = _mm_shuffle_ps(pairSecond, pairSecond, 0x55);
             } else {
-                v136 = _mm_setzero_ps();
+                pairLane = _mm_setzero_ps();
             }
             __m128 m = kMask_FFF0_copy3;
-            __m128 comb = _mm_or_ps(_mm_and_ps(v134, m), _mm_andnot_ps(m, v136));
-            __m128i v137 = _mm_and_si128(
+            __m128 comb = _mm_or_ps(_mm_and_ps(pairLead, m), _mm_andnot_ps(m, pairLane));
+            __m128i truncLanes = _mm_and_si128(
                 _mm_cvttps_epi32(
                     _mm_mul_ps(_mm_min_ps(_mm_max_ps(comb, kVec4_Zero_copy4), kVec4_1_copy4), kVec4_255_32640_1p671168e7_2p139095e9)),
                 kInt4_ff_7f80_ff0000_7f800000);
-            __m128i v138 = _mm_or_si128(_mm_shuffle_epi32(v137, 0xEE), v137);
-            __m128i v139 = _mm_shuffle_epi32(v138, 0x55);
-            __m128i res = _mm_or_si128(_mm_add_epi32(v139, v139), v138);
+            __m128i foldedLanes = _mm_or_si128(_mm_shuffle_epi32(truncLanes, 0xEE), truncLanes);
+            __m128i doubledLanes = _mm_shuffle_epi32(foldedLanes, 0x55);
+            __m128i res = _mm_or_si128(_mm_add_epi32(doubledLanes, doubledLanes), foldedLanes);
             _mm_store_ss((float*)p, _mm_castsi128_ps(res));
             p += 4;
             if ((size_t)(p - dstBase) >= dstSize)
@@ -998,24 +999,24 @@ extern "C" bool sub_14102e270(uint8_t* pDestination, size_t size, int format, co
         if (!dstSize)
             return true;
         while (src < srcEnd) {
-            __m128 v140 = _mm_loadu_ps((const float*)src++);
-            __m128 v141 = _mm_shuffle_ps(v140, v140, 0xB1);
-            __m128 v143;
+            __m128 pairLoad = _mm_loadu_ps((const float*)src++);
+            __m128 swizzledLoad = _mm_shuffle_ps(pairLoad, pairLoad, 0xB1);
+            __m128 pairOther;
             if (src < srcEnd) {
-                __m128 v142 = _mm_loadu_ps((const float*)src++);
-                v143 = _mm_shuffle_ps(v142, v142, 0x55);
+                __m128 pairNext = _mm_loadu_ps((const float*)src++);
+                pairOther = _mm_shuffle_ps(pairNext, pairNext, 0x55);
             } else {
-                v143 = _mm_setzero_ps();
+                pairOther = _mm_setzero_ps();
             }
             __m128 m = g_DirectX_StoreScanline_vector;
-            __m128 comb = _mm_or_ps(_mm_andnot_ps(m, v143), _mm_and_ps(m, v141));
-            __m128i v144 = _mm_and_si128(
+            __m128 comb = _mm_or_ps(_mm_andnot_ps(m, pairOther), _mm_and_ps(m, swizzledLoad));
+            __m128i truncRgb = _mm_and_si128(
                 _mm_cvttps_epi32(
                     _mm_mul_ps(_mm_min_ps(_mm_max_ps(comb, kVec4_Zero_copy4), kVec4_1_copy4), kVec4_255_32640_1p671168e7_2p139095e9)),
                 kInt4_ff_7f80_ff0000_7f800000);
-            __m128i v145 = _mm_or_si128(_mm_shuffle_epi32(v144, 0xEE), v144);
-            __m128i v146 = _mm_shuffle_epi32(v145, 0x55);
-            __m128i res = _mm_or_si128(_mm_add_epi32(v146, v146), v145);
+            __m128i foldedRgb = _mm_or_si128(_mm_shuffle_epi32(truncRgb, 0xEE), truncRgb);
+            __m128i doubledRgb = _mm_shuffle_epi32(foldedRgb, 0x55);
+            __m128i res = _mm_or_si128(_mm_add_epi32(doubledRgb, doubledRgb), foldedRgb);
             _mm_store_ss((float*)p, _mm_castsi128_ps(res));
             p += 4;
             if ((size_t)(p - dstBase) >= dstSize)
@@ -1030,15 +1031,15 @@ extern "C" bool sub_14102e270(uint8_t* pDestination, size_t size, int format, co
         if (!dstSize)
             return true;
         while (src < srcEnd) {
-            __m128 v148 = _mm_loadu_ps((const float*)src++);
-            __m128i v149 = _mm_cvtps_epi32(
+            __m128 loadedRgb = _mm_loadu_ps((const float*)src++);
+            __m128i packedRgb = _mm_cvtps_epi32(
                 _mm_min_ps(
-                    _mm_max_ps(_mm_mul_ps(_mm_shuffle_ps(v148, v148, 0xC6), g_DirectX_StoreScanline_vector_2), kVec4_Zero_copy4),
+                    _mm_max_ps(_mm_mul_ps(_mm_shuffle_ps(loadedRgb, loadedRgb, 0xC6), g_DirectX_StoreScanline_vector_2), kVec4_Zero_copy4),
                     kVec4_31_63_31_0));
-            uint16_t b2 = (uint16_t)_mm_extract_epi16(v149, 4) << 6;
-            uint16_t b1 = (uint16_t)_mm_extract_epi16(v149, 2) & 0x3Fu;
-            uint16_t b0 = (uint16_t)_mm_extract_epi16(v149, 0) & 0x1Fu;
-            *p++ = ((b1 | b2) << 5) | b0;
+            uint16_t highBits = (uint16_t)_mm_extract_epi16(packedRgb, 4) << 6;
+            uint16_t midBits = (uint16_t)_mm_extract_epi16(packedRgb, 2) & 0x3Fu;
+            uint16_t lowBits = (uint16_t)_mm_extract_epi16(packedRgb, 0) & 0x1Fu;
+            *p++ = ((midBits | highBits) << 5) | lowBits;
             if ((size_t)((uint8_t*)p - dstBase) >= dstSize)
                 return true;
         }
@@ -1051,15 +1052,15 @@ extern "C" bool sub_14102e270(uint8_t* pDestination, size_t size, int format, co
         if (!dstSize)
             return true;
         while (src < srcEnd) {
-            __m128 v151 = _mm_loadu_ps((const float*)src++);
-            __m128i v152 = _mm_cvtps_epi32(
+            __m128 loadedArgb = _mm_loadu_ps((const float*)src++);
+            __m128i packedArgb = _mm_cvtps_epi32(
                 _mm_min_ps(
-                    _mm_max_ps(_mm_mul_ps(_mm_shuffle_ps(v151, v151, 0xC6), g_DirectX_StoreScanline_vector_3), kVec4_Zero_copy4),
+                    _mm_max_ps(_mm_mul_ps(_mm_shuffle_ps(loadedArgb, loadedArgb, 0xC6), g_DirectX_StoreScanline_vector_3), kVec4_Zero_copy4),
                     kVec4_31_31_31_1));
-            uint16_t g = (uint16_t)_mm_extract_epi16(v152, 2) & 0x1Fu;
-            uint16_t r = (uint16_t)_mm_extract_epi16(v152, 4) & 0x1Fu;
-            uint16_t a = ((uint16_t)_mm_extract_epi16(v152, 6) != 0) ? 0x8000u : 0u;
-            uint16_t b = (uint16_t)_mm_extract_epi16(v152, 0) & 0x1Fu;
+            uint16_t g = (uint16_t)_mm_extract_epi16(packedArgb, 2) & 0x1Fu;
+            uint16_t r = (uint16_t)_mm_extract_epi16(packedArgb, 4) & 0x1Fu;
+            uint16_t a = ((uint16_t)_mm_extract_epi16(packedArgb, 6) != 0) ? 0x8000u : 0u;
+            uint16_t b = (uint16_t)_mm_extract_epi16(packedArgb, 0) & 0x1Fu;
             *p++ = (((r << 5) | g) << 5) | a | b;
             if ((size_t)((uint8_t*)p - dstBase) >= dstSize)
                 return true;
@@ -1074,16 +1075,16 @@ extern "C" bool sub_14102e270(uint8_t* pDestination, size_t size, int format, co
         if (!dstSize)
             return true;
         while (src < srcEnd) {
-            __m128 v153 = _mm_loadu_ps((const float*)src++);
-            __m128i v154 = _mm_and_si128(
+            __m128 loadedBgra = _mm_loadu_ps((const float*)src++);
+            __m128i truncBgra = _mm_and_si128(
                 _mm_cvttps_epi32(
                     _mm_mul_ps(
-                        _mm_min_ps(_mm_max_ps(_mm_shuffle_ps(v153, v153, 0xC6), kVec4_Zero_copy4), kVec4_1_copy4),
+                        _mm_min_ps(_mm_max_ps(_mm_shuffle_ps(loadedBgra, loadedBgra, 0xC6), kVec4_Zero_copy4), kVec4_1_copy4),
                         kVec4_255_32640_1p671168e7_2p139095e9)),
                 kInt4_ff_7f80_ff0000_7f800000);
-            __m128i v155 = _mm_or_si128(_mm_shuffle_epi32(v154, 0xEE), v154);
-            __m128i v156 = _mm_shuffle_epi32(v155, 0x55);
-            __m128i res = _mm_or_si128(_mm_add_epi32(v156, v156), v155);
+            __m128i foldedBgra = _mm_or_si128(_mm_shuffle_epi32(truncBgra, 0xEE), truncBgra);
+            __m128i doubledBgra = _mm_shuffle_epi32(foldedBgra, 0x55);
+            __m128i res = _mm_or_si128(_mm_add_epi32(doubledBgra, doubledBgra), foldedBgra);
             _mm_store_ss((float*)p, _mm_castsi128_ps(res));
             p += 4;
             if ((size_t)(p - dstBase) >= dstSize)
@@ -1099,19 +1100,19 @@ extern "C" bool sub_14102e270(uint8_t* pDestination, size_t size, int format, co
         if (!dstSize)
             return true;
         while (src < srcEnd) {
-            __m128 v157 = _mm_loadu_ps((const float*)src++);
+            __m128 loadedRgba = _mm_loadu_ps((const float*)src++);
             __m128 m = kMask_000F;
             __m128 c = kVec4_0_0_0_1_copy4;
             __m128 comb = _mm_or_ps(
-                _mm_andnot_ps(m, _mm_shuffle_ps(v157, v157, 0xC6)),
+                _mm_andnot_ps(m, _mm_shuffle_ps(loadedRgba, loadedRgba, 0xC6)),
                 _mm_and_ps(_mm_shuffle_ps(c, c, 0xC6), m));
-            __m128i v158 = _mm_and_si128(
+            __m128i truncRgba = _mm_and_si128(
                 _mm_cvttps_epi32(
                     _mm_mul_ps(_mm_min_ps(_mm_max_ps(comb, kVec4_Zero_copy4), kVec4_1_copy4), kVec4_255_32640_1p671168e7_2p139095e9)),
                 kInt4_ff_7f80_ff0000_7f800000);
-            __m128i v159 = _mm_or_si128(_mm_shuffle_epi32(v158, 0xEE), v158);
-            __m128i v160 = _mm_shuffle_epi32(v159, 0x55);
-            __m128i res = _mm_or_si128(_mm_add_epi32(v160, v160), v159);
+            __m128i foldedRgba = _mm_or_si128(_mm_shuffle_epi32(truncRgba, 0xEE), truncRgba);
+            __m128i doubledRgba = _mm_shuffle_epi32(foldedRgba, 0x55);
+            __m128i res = _mm_or_si128(_mm_add_epi32(doubledRgba, doubledRgba), foldedRgba);
             _mm_store_ss((float*)p, _mm_castsi128_ps(res));
             p += 4;
             if ((size_t)(p - dstBase) >= dstSize)

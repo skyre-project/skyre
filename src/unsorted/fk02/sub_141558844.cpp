@@ -3,6 +3,6 @@
 #include "types/BSEffectShader.h"
 #include "skd_derived.h"
 
-extern "C" BSEffectShader* sub_141558844(NiBoneMatrixSetterI* a1, char a2) {
-    return (BSEffectShader*)SKD_DERIVED(BSEffectShader, a1)->DeletingDtor(a2);
+extern "C" BSEffectShader* sub_141558844(NiBoneMatrixSetterI* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (BSEffectShader*)SKD_DERIVED(BSEffectShader, subobject)->DeletingDtor(deleteFlags);
 }

@@ -3,6 +3,6 @@
 #include "types/BSImagespaceShaderWaterFlow.h"
 #include "skd_derived.h"
 
-extern "C" BSImagespaceShaderWaterFlow* sub_141507b94(ImageSpaceEffect* a1, char a2) {
-    return (BSImagespaceShaderWaterFlow*)SKD_DERIVED(BSImagespaceShaderWaterFlow, a1)->DeletingDtor(a2);
+extern "C" BSImagespaceShaderWaterFlow* sub_141507b94(ImageSpaceEffect* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (BSImagespaceShaderWaterFlow*)SKD_DERIVED(BSImagespaceShaderWaterFlow, subobject)->DeletingDtor(deleteFlags);
 }

@@ -13,6 +13,7 @@ struct PngRowInfo {
 };
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1411b03d0(PngRowInfo* row_info, uint8_t* row) {
     uint8_t color_type = row_info->color_type;
     if (color_type & 2) {
@@ -43,15 +44,15 @@ extern "C" void sub_1411b03d0(PngRowInfo* row_info, uint8_t* row) {
 
             uint8_t* rp = row;
             for (uint32_t i = 0; i < row_width; i++, rp += bytes_per_pixel) {
-                uint32_t s0 = ((uint32_t)rp[0] << 8) | rp[1];
-                uint32_t s1 = ((uint32_t)rp[2] << 8) | rp[3];
-                uint32_t s2 = ((uint32_t)rp[4] << 8) | rp[5];
-                uint32_t d0 = (uint16_t)(s0 - s1);
-                uint32_t d2 = (uint16_t)(s2 - s1);
-                rp[0] = (uint8_t)(d0 >> 8);
-                rp[1] = (uint8_t)(d0 & 0xff);
-                rp[4] = (uint8_t)(d2 >> 8);
-                rp[5] = (uint8_t)(d2 & 0xff);
+                uint32_t firstSample = ((uint32_t)rp[0] << 8) | rp[1];
+                uint32_t middleSample = ((uint32_t)rp[2] << 8) | rp[3];
+                uint32_t lastSample = ((uint32_t)rp[4] << 8) | rp[5];
+                uint32_t firstDelta = (uint16_t)(firstSample - middleSample);
+                uint32_t lastDelta = (uint16_t)(lastSample - middleSample);
+                rp[0] = (uint8_t)(firstDelta >> 8);
+                rp[1] = (uint8_t)(firstDelta & 0xff);
+                rp[4] = (uint8_t)(lastDelta >> 8);
+                rp[5] = (uint8_t)(lastDelta & 0xff);
             }
         }
     }

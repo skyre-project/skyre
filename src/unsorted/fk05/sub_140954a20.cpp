@@ -26,24 +26,24 @@ struct EntryComparator {
 
 }  // namespace
 
-extern "C" uint32_t sub_140954a20(char*** a1, const EntryComparator* a2, uint32_t a3, uint32_t a4) {
-    char* const& pivot = (*a1)[a3];
-    uint32_t left = a3;
-    uint32_t right = a4;
+extern "C" uint32_t sub_140954a20(char*** items /* src: GUESS (medium) */, const EntryComparator* comparator /* src: GUESS (medium) */, uint32_t first /* src: GUESS (medium) */, uint32_t last /* src: GUESS (medium) */) {
+    char* const& pivot = (*items)[first];
+    uint32_t left = first;
+    uint32_t right = last;
 
-    if (a3 < a4) {
+    if (first < last) {
         while (true) {
-            while ((*a2)((*a1)[right], pivot) > 0) {
+            while ((*comparator)((*items)[right], pivot) > 0) {
                 --right;
                 if (left >= right)
                     goto done;
             }
-            while ((*a2)((*a1)[left], pivot) <= 0) {
+            while ((*comparator)((*items)[left], pivot) <= 0) {
                 ++left;
                 if (left >= right)
                     goto done;
             }
-            char** data = *a1;
+            char** data = *items;
             char* tmp = data[left];
             data[left] = data[right];
             data[right] = tmp;
@@ -51,9 +51,9 @@ extern "C" uint32_t sub_140954a20(char*** a1, const EntryComparator* a2, uint32_
     }
 
 done:
-    char** data = *a1;
-    char* tmp = data[a3];
-    data[a3] = data[right];
+    char** data = *items;
+    char* tmp = data[first];
+    data[first] = data[right];
     data[right] = tmp;
     return right;
 }

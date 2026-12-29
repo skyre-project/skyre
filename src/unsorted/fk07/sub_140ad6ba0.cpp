@@ -3,12 +3,12 @@
 #include <intrin.h>
 struct Opaque_140ad6ba0_a1;
 
-extern "C" void sub_140ad6ba0(Opaque_140ad6ba0_a1* character /* src: GUESS (medium) */, const __m128* a2, int a3, __m128* a4) {
+extern "C" void sub_140ad6ba0(Opaque_140ad6ba0_a1* character /* src: GUESS (medium) */, const __m128* samples /* src: GUESS (medium) */, int sampleCount /* src: GUESS (medium) */, __m128* average /* src: GUESS (medium) */) {
     (void)character;
-    *a4 = *a2;
-    for (int i = 1; i < a3; ++i) {
-        *a4 = _mm_add_ps(*a4, a2[i]);
+    *average = *samples;
+    for (int i = 1; i < sampleCount; ++i) {
+        *average = _mm_add_ps(*average, samples[i]);
     }
-    __m128 inv = _mm_set_ss(1.0f / (float)a3);
-    *a4 = _mm_mul_ps(_mm_shuffle_ps(inv, inv, 0), *a4);
+    __m128 inv = _mm_set_ss(1.0f / (float)sampleCount);
+    *average = _mm_mul_ps(_mm_shuffle_ps(inv, inv, 0), *average);
 }

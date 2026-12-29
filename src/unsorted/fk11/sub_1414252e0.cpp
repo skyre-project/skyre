@@ -110,7 +110,7 @@ struct FullObj : BaseObj {
 
 }  // namespace
 
-extern "C" void* sub_1414252e0(void* self, void* a2) {
+extern "C" void* sub_1414252e0(void* self, void* source /* src: GUESS (medium) */) {
     __assume(self != nullptr);
-    return new (self) FullObj(static_cast<FullObj*>(a2));
+    return new (self) FullObj(static_cast<FullObj*>(source));
 }

@@ -173,12 +173,12 @@ struct ConnObj : SubBase {
 
 }  // namespace
 
-extern "C" void* sub_141479180(uint64_t a1, const unsigned short** a2, uint16_t* a3, Opaque_141479180_a4* a4, const __m128i* a5) {
+extern "C" void* sub_141479180(uint64_t id /* src: GUESS (low) */, const unsigned short** hostRef /* src: GUESS (low) */, uint16_t* portRef /* src: GUESS (low) */, Opaque_141479180_a4* owner /* src: GUESS (low) */, const __m128i* actionCtx /* src: GUESS (low) */) {
     void* mem = g_bnet_ModDetails_dtor_pItem(0x118);
-    StackFunctor fn(a5);
-    uint16_t port = *a3;
-    const unsigned short* s = *a2;
+    StackFunctor fn(actionCtx);
+    uint16_t port = *portRef;
+    const unsigned short* s = *hostRef;
     __assume(mem != nullptr);
-    ConnObj* obj = ::new (mem) ConnObj(a1, s, port, fn, (uint64_t*)a4);
+    ConnObj* obj = ::new (mem) ConnObj(id, s, port, fn, (uint64_t*)owner);
     return obj;
 }

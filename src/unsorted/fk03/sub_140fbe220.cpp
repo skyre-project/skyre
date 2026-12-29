@@ -14,8 +14,8 @@ struct Struct_140fbe220_inner_el {
 };
 }
 
-extern "C" float sub_140fbe220(BSStripPSysData* self, uint16_t a2, uint16_t a3) {
+extern "C" float sub_140fbe220(BSStripPSysData* self, uint16_t stripIndex /* src: GUESS (medium) */, uint16_t elementIndex /* src: GUESS (medium) */) {
     char* outer = (char*)(self->stripData);
-    char* inner = ((Struct_BSStripPSysData_stripData_el*)outer)[(size_t)a2].unk00;
-    return ((Struct_140fbe220_inner_el*)inner)[(size_t)a3].unkB0;
+    char* inner = ((Struct_BSStripPSysData_stripData_el*)outer)[(size_t)stripIndex].unk00;
+    return ((Struct_140fbe220_inner_el*)inner)[(size_t)elementIndex].unkB0;
 }

@@ -70,13 +70,13 @@ struct ControllerLink {
 
 }  // namespace
 
-extern "C" int sub_1404b8340(NiObject* a1, HandlerArg* a2) {
+extern "C" int sub_1404b8340(NiObject* object /* src: GUESS (medium) */, HandlerArg* handlerInfo /* src: GUESS (medium) */) {
     int res = 0;
-    if (!a1) {
+    if (!object) {
         return 0;
     }
 
-    BSGeometry* geom = a1->AsGeometry();
+    BSGeometry* geom = object->AsGeometry();
     if (geom) {
         Struct_1404b8340_prop* prop = (Struct_1404b8340_prop*)geom->AsParticlesGeom();
         if (prop) {
@@ -98,7 +98,7 @@ extern "C" int sub_1404b8340(NiObject* a1, HandlerArg* a2) {
                     }
                     void* itemRtti = item->GetRTTI();
                     if (itemRtti == (void*)BSPSysHavokUpdateModifier_ms_RTTI) {
-                        PhysicsWorldHandler* h = new PhysicsWorldHandler(a2->target, a2->value);
+                        PhysicsWorldHandler* h = new PhysicsWorldHandler(handlerInfo->target, handlerInfo->value);
                         BSPSysHavokUpdateModifier_SetCollisionObjectHandler(item, h);
                         return 0;
                     }
@@ -108,7 +108,7 @@ extern "C" int sub_1404b8340(NiObject* a1, HandlerArg* a2) {
         return 0;
     }
 
-    NiNode* node = a1->AsNode();
+    NiNode* node = object->AsNode();
     if (node) {
         uint32_t i = 0;
         uint32_t count = node->children.freeIdx;
@@ -119,7 +119,7 @@ extern "C" int sub_1404b8340(NiObject* a1, HandlerArg* a2) {
                     break;
                 }
                 NiObject* child = (NiObject*)*(void**)(offset + (uintptr_t)node->children.data);
-                res = sub_1404b8340(child, a2);
+                res = sub_1404b8340(child, handlerInfo);
                 ++i;
                 offset += 8;
             } while (i < count);

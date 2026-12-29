@@ -3,6 +3,6 @@
 #include "types/BSImagespaceShaderISLightingCompositeMenu.h"
 #include "skd_derived.h"
 
-extern "C" BSImagespaceShaderISLightingCompositeMenu* sub_141507600(NiBoneMatrixSetterI* a1, char a2) {
-    return (BSImagespaceShaderISLightingCompositeMenu*)SKD_DERIVED(BSImagespaceShaderISLightingCompositeMenu, a1)->DeletingDtor(a2);
+extern "C" BSImagespaceShaderISLightingCompositeMenu* sub_141507600(NiBoneMatrixSetterI* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (BSImagespaceShaderISLightingCompositeMenu*)SKD_DERIVED(BSImagespaceShaderISLightingCompositeMenu, subobject)->DeletingDtor(deleteFlags);
 }

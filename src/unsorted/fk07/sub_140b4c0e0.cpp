@@ -8,13 +8,13 @@ extern "C" char vtbl_1419eb450[];
 extern "C" char vtbl_1419eb528[];
 extern "C" float DAT_141b5be28;
 
-extern "C" hkpKeyframedRigidMotion* sub_140b4c0e0(hkpKeyframedRigidMotion* a1, int a2) {
-    *(void**)a1 = vtbl_1419eb450;
-    if (a2) {
+extern "C" hkpKeyframedRigidMotion* sub_140b4c0e0(hkpKeyframedRigidMotion* motion /* src: GUESS (low) */, int patchFlag /* src: GUESS (low) */) {
+    *(void**)motion = vtbl_1419eb450;
+    if (patchFlag) {
         float r = kFloat_1_copy10;
         int t = *(volatile int*)&r;
-        *(int16_t*)&a1->pad132 = t >> 16;
+        *(int16_t*)&motion->pad132 = t >> 16;
     }
-    *(void**)a1 = vtbl_1419eb528;
-    return a1;
+    *(void**)motion = vtbl_1419eb528;
+    return motion;
 }

@@ -79,66 +79,66 @@ static_assert(sizeof(Struct_140b75170_a1) == 0x148, "Struct_140b75170_a1 layout"
 
 extern "C" char vtbl_1419f3630[];
 
-extern "C" void* sub_140b75170(Struct_140b75170_a1* a1) {
-    a1->unk08 = 0x1FFFF;
-    a1->unk00 = vtbl_1419f3630;
-    a1->unk10 = 0;
-    a1->unk20 = 2;
-    a1->unkB0 = 9;
-    a1->unkBC = 8;
-    a1->unkC8 = 7;
-    a1->unkCC = 7;
-    a1->unkD0 = 4;
-    a1->unk140 = 12;
-    a1->unkB2 = 0;
-    a1->unkBE = 0;
-    a1->unkCA = 1;
-    a1->unkCE = 2;
-    a1->unkB4 = 0xBF000000;
-    a1->unkB8 = 0x3F000000;
-    a1->unkC0 = 0;
+extern "C" void* sub_140b75170(Struct_140b75170_a1* constraintData /* src: GUESS (low) */) {
+    constraintData->unk08 = 0x1FFFF;
+    constraintData->unk00 = vtbl_1419f3630;
+    constraintData->unk10 = 0;
+    constraintData->unk20 = 2;
+    constraintData->unkB0 = 9;
+    constraintData->unkBC = 8;
+    constraintData->unkC8 = 7;
+    constraintData->unkCC = 7;
+    constraintData->unkD0 = 4;
+    constraintData->unk140 = 12;
+    constraintData->unkB2 = 0;
+    constraintData->unkBE = 0;
+    constraintData->unkCA = 1;
+    constraintData->unkCE = 2;
+    constraintData->unkB4 = 0xBF000000;
+    constraintData->unkB8 = 0x3F000000;
+    constraintData->unkC0 = 0;
 
     __m128 z = _mm_setzero_ps();
 
-    _mm_store_ps((float*)&a1->unkE0, z);
-    _mm_store_ps(&a1->unkF0, z);
-    _mm_store_ps(&a1->unk100, z);
+    _mm_store_ps((float*)&constraintData->unkE0, z);
+    _mm_store_ps(&constraintData->unkF0, z);
+    _mm_store_ps(&constraintData->unk100, z);
     _ReadWriteBarrier();
-    a1->unkE0 = 0x3F800000;
-    a1->unkF4 = 0x3F800000;
-    a1->unk108 = 0x3F800000;
-    _ReadWriteBarrier();
-
-    _mm_store_ps((float*)&a1->unk110, z);
-    _mm_store_ps(&a1->unk120, z);
-    _mm_store_ps(&a1->unk130, z);
-    _ReadWriteBarrier();
-    a1->unk110 = 0x3F800000;
-    a1->unk124 = 0x3F800000;
-    a1->unk138 = 0x3F800000;
+    constraintData->unkE0 = 0x3F800000;
+    constraintData->unkF4 = 0x3F800000;
+    constraintData->unk108 = 0x3F800000;
     _ReadWriteBarrier();
 
-    _mm_store_ps((float*)&a1->unk30, z);
-    _mm_store_ps(&a1->unk40, z);
-    _mm_store_ps(&a1->unk50, z);
+    _mm_store_ps((float*)&constraintData->unk110, z);
+    _mm_store_ps(&constraintData->unk120, z);
+    _mm_store_ps(&constraintData->unk130, z);
     _ReadWriteBarrier();
-    a1->unk30 = 0x3F800000;
-    a1->unk44 = 0x3F800000;
-    a1->unk58 = 0x3F800000;
-    _ReadWriteBarrier();
-
-    _mm_store_ps(&a1->unk60, z);
-    _mm_store_ps((float*)&a1->unk70, z);
-    _mm_store_ps(&a1->unk80, z);
-    _mm_store_ps(&a1->unk90, z);
-    _ReadWriteBarrier();
-    a1->unk70 = 0x3F800000;
-    a1->unk84 = 0x3F800000;
-    a1->unk98 = 0x3F800000;
+    constraintData->unk110 = 0x3F800000;
+    constraintData->unk124 = 0x3F800000;
+    constraintData->unk138 = 0x3F800000;
     _ReadWriteBarrier();
 
-    _mm_store_ps(&a1->unkA0, z);
-    a1->unk142 = 0;
+    _mm_store_ps((float*)&constraintData->unk30, z);
+    _mm_store_ps(&constraintData->unk40, z);
+    _mm_store_ps(&constraintData->unk50, z);
+    _ReadWriteBarrier();
+    constraintData->unk30 = 0x3F800000;
+    constraintData->unk44 = 0x3F800000;
+    constraintData->unk58 = 0x3F800000;
+    _ReadWriteBarrier();
 
-    return a1;
+    _mm_store_ps(&constraintData->unk60, z);
+    _mm_store_ps((float*)&constraintData->unk70, z);
+    _mm_store_ps(&constraintData->unk80, z);
+    _mm_store_ps(&constraintData->unk90, z);
+    _ReadWriteBarrier();
+    constraintData->unk70 = 0x3F800000;
+    constraintData->unk84 = 0x3F800000;
+    constraintData->unk98 = 0x3F800000;
+    _ReadWriteBarrier();
+
+    _mm_store_ps(&constraintData->unkA0, z);
+    constraintData->unk142 = 0;
+
+    return constraintData;
 }

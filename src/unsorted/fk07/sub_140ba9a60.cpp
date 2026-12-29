@@ -122,8 +122,9 @@ extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int el
 extern "C" void hkString_memCpy(char* a, char* b, char* c);  // 140aa5f70
 extern "C" int hkpSaveContactPointsUtil_serializeEntry(void* a1, bool a2, void* a3, int* a4, int* a5, void* a6, void* a7);  // 140baa520
 
-extern "C" int sub_140ba9a60(Struct_140ba9a60_a1* a1, Struct_140ba9a60_a2* a2, Opaque_140ba9a60_a3* a3, Struct_140ba9a60_a4* a4) {
-    Struct_140ba9a60_v11* obj = (Struct_140ba9a60_v11*)a2->unk08;
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" int sub_140ba9a60(Struct_140ba9a60_a1* serializer /* src: GUESS (low) */, Struct_140ba9a60_a2* pairSource /* src: GUESS (low) */, Opaque_140ba9a60_a3* stream /* src: GUESS (low) */, Struct_140ba9a60_a4* outRecord /* src: GUESS (low) */) {
+    Struct_140ba9a60_v11* obj = (Struct_140ba9a60_v11*)pairSource->unk08;
     if ((*(int (**)(void*))((uintptr_t)obj->unk00 + 0x68))(obj))
         return 1;
 
@@ -131,92 +132,92 @@ extern "C" int sub_140ba9a60(Struct_140ba9a60_a1* a1, Struct_140ba9a60_a2* a2, O
     if (info0->unk04 <= 0)
         return 1;
 
-    int v33 = -1;
-    int v35 = 0;
-    Opaque_140ba9a60_v34* v34;
+    int entryCount = -1;
+    int flagsOut = 0;
+    Opaque_140ba9a60_v34* entryData;
 
-    if (hkpSaveContactPointsUtil_serializeEntry(a2, true, a3, &v33, &v35, &v34, &a4->unk140))
+    if (hkpSaveContactPointsUtil_serializeEntry(pairSource, true, stream, &entryCount, &flagsOut, &entryData, &outRecord->unk140))
         return 1;
 
-    int count0 = v33;
-    a4->unk31 = v35;
+    int count0 = entryCount;
+    outRecord->unk31 = flagsOut;
     if (count0)
-        hkString_memCpy((char*)&a4->unkA0, (char*)a2, (char*)(uintptr_t)(uint32_t)count0);
+        hkString_memCpy((char*)&outRecord->unkA0, (char*)pairSource, (char*)(uintptr_t)(uint32_t)count0);
 
-    Struct_140ba9a60_v11* v11 = (Struct_140ba9a60_v11*)a2->unk08;
-    int cap1 = a4->unk9C & 0x3FFFFFFF;
-    int len1 = v11->unk48;
+    Struct_140ba9a60_v11* srcObj = (Struct_140ba9a60_v11*)pairSource->unk08;
+    int cap1 = outRecord->unk9C & 0x3FFFFFFF;
+    int len1 = srcObj->unk48;
     if (cap1 < len1) {
         int req = 2 * cap1;
         int newCap = len1;
         if (len1 < req)
             newCap = req;
-        hkArrayUtil_reserve((void***)&hkContainerHeapAllocator_s_alloc, (ArrData*)&a4->unk90, newCap, 1);
+        hkArrayUtil_reserve((void***)&hkContainerHeapAllocator_s_alloc, (ArrData*)&outRecord->unk90, newCap, 1);
     }
-    a4->unk98 = len1;
+    outRecord->unk98 = len1;
 
     int i = 0;
     if (len1 > 0) {
         ptrdiff_t idx = 0;
         do {
-            char* src = (char*)v11->unk40;
+            char* src = (char*)srcObj->unk40;
             ++idx;
-            char* dst = (char*)a4->unk90;
+            char* dst = (char*)outRecord->unk90;
             ++i;
             dst[idx - 1] = src[idx - 1];
-        } while (i < a4->unk98);
+        } while (i < outRecord->unk98);
     }
 
-    Struct_140ba9a60_v18* v18 = (Struct_140ba9a60_v18*)v11->unk68;
-    int len2 = (int)v18->unk04 * (int)v18->unk0A;
-    int cap2 = a4->unk7C & 0x3FFFFFFF;
+    Struct_140ba9a60_v18* srcInfo = (Struct_140ba9a60_v18*)srcObj->unk68;
+    int len2 = (int)srcInfo->unk04 * (int)srcInfo->unk0A;
+    int cap2 = outRecord->unk7C & 0x3FFFFFFF;
     if (cap2 < len2) {
         int req = 2 * cap2;
         int newCap = len2;
         if (len2 < req)
             newCap = req;
-        hkArrayUtil_reserve((void***)&hkContainerHeapAllocator_s_alloc, (ArrData*)&a4->unk70, newCap, 1);
+        hkArrayUtil_reserve((void***)&hkContainerHeapAllocator_s_alloc, (ArrData*)&outRecord->unk70, newCap, 1);
     }
-    a4->unk78 = len2;
+    outRecord->unk78 = len2;
     hkString_memCpy(
-        (char*)a4->unk70,
-        (char*)&v18->unk30 + ((uintptr_t)v18->unk06 << 5),
-        (char*)(uintptr_t)(uint32_t)((int)v18->unk04 * (int)v18->unk0A));
+        (char*)outRecord->unk70,
+        (char*)&srcInfo->unk30 + ((uintptr_t)srcInfo->unk06 << 5),
+        (char*)(uintptr_t)(uint32_t)((int)srcInfo->unk04 * (int)srcInfo->unk0A));
 
-    int cap3 = a4->unk8C & 0x3FFFFFFF;
-    int len3 = v18->unk04;
+    int cap3 = outRecord->unk8C & 0x3FFFFFFF;
+    int len3 = srcInfo->unk04;
     if (cap3 < len3) {
         int req = 2 * cap3;
         int newCap = len3;
         if (len3 < req)
             newCap = req;
-        hkArrayUtil_reserve((void***)&hkContainerHeapAllocator_s_alloc, (ArrData*)&a4->unk80, newCap, 0x20);
+        hkArrayUtil_reserve((void***)&hkContainerHeapAllocator_s_alloc, (ArrData*)&outRecord->unk80, newCap, 0x20);
     }
-    a4->unk88 = len3;
+    outRecord->unk88 = len3;
     hkString_memCpy(
-        (char*)a4->unk80,
-        (char*)&v18->unk30,
-        (char*)(uintptr_t)(uint32_t)((uint32_t)v18->unk04 << 5));
+        (char*)outRecord->unk80,
+        (char*)&srcInfo->unk30,
+        (char*)(uintptr_t)(uint32_t)((uint32_t)srcInfo->unk04 << 5));
 
-    *(Block48*)&a4->unk40 = *(Block48*)v11->unk68;  // src: GUESS (confidence: low) (read off the code: member none)
+    *(Block48*)&outRecord->unk40 = *(Block48*)srcObj->unk68;  // src: GUESS (confidence: low) (read off the code: member none)
 
-    Struct_140ba9a60_b0* b0 = (Struct_140ba9a60_b0*)a2->unk18;
-    hkReferencedObject* p0 = (b0->unk28 == 1) ? ((hkReferencedObject*)((char*)b0 + (int64_t)(int8_t)b0->unk20)) : nullptr;  // src: GUESS (confidence: low) (read off the code: p0 -> hkReferencedObject)
+    Struct_140ba9a60_b0* firstBlock = (Struct_140ba9a60_b0*)pairSource->unk18;
+    hkReferencedObject* firstRef = (firstBlock->unk28 == 1) ? ((hkReferencedObject*)((char*)firstBlock + (int64_t)(int8_t)firstBlock->unk20)) : nullptr;  // src: GUESS (confidence: low) (read off the code: firstRef -> hkReferencedObject)
 
-    Struct_140ba9a60_b0* b1 = (Struct_140ba9a60_b0*)a2->unk20;
-    Opaque_140ba9a60_p1* p1 = (Opaque_140ba9a60_p1*)((b1->unk28 == 1) ? ((char*)b1 + (int64_t)(int8_t)b1->unk20) : nullptr);
+    Struct_140ba9a60_b0* secondBlock = (Struct_140ba9a60_b0*)pairSource->unk20;
+    Opaque_140ba9a60_p1* secondRef = (Opaque_140ba9a60_p1*)((secondBlock->unk28 == 1) ? ((char*)secondBlock + (int64_t)(int8_t)secondBlock->unk20) : nullptr);
 
-    uint8_t flag = a1->unk00;
-    a4->unk30 = flag;
+    uint8_t flag = serializer->unk00;
+    outRecord->unk30 = flag;
     if (flag) {
         typedef void* (*Fn)(void*);
-        a4->unk20 = (((Fn)a1->unk08))(p0);
-        a4->unk28 = (((Fn)a1->unk08))(p1);
+        outRecord->unk20 = (((Fn)serializer->unk08))(firstRef);
+        outRecord->unk28 = (((Fn)serializer->unk08))(secondRef);
     } else {
-        a4->unk10 = p0;
-        a4->unk18 = p1;
-        hkReferencedObject_AddReference(p0);
-        hkReferencedObject_AddReference((hkReferencedObject*)a4->unk18);
+        outRecord->unk10 = firstRef;
+        outRecord->unk18 = secondRef;
+        hkReferencedObject_AddReference(firstRef);
+        hkReferencedObject_AddReference((hkReferencedObject*)outRecord->unk18);
     }
 
     return 0;

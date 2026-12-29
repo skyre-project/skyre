@@ -711,6 +711,7 @@ void BGSSaveLoadStatsMap::AddUnloadedForm(TESForm* form, unsigned int* saveFlags
 }
 
 // sub_140634210  name: BGSSaveLoadStatsMap::OutputStats  // src: LE_MAP (?OutputStats@BGSSaveLoadStatsMap@@IAEXXZ, matched by unique string "Mid High")
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140634210: dumps savegame form, change-flag, base-object, misc, and history statistics
 void BGSSaveLoadStatsMap::OutputStats() {
     SKD_FN(140634210);
@@ -955,15 +956,15 @@ void BGSSaveLoadStatsMap::OutputStats() {
                         }
                         strcpy_s(Destination, 0x3E8u, nameStr);
                         if (!strlen(Destination)) {
-                            char* f2 = (char*)item->unk18;
+                            char* itemRecord = (char*)item->unk18;
                             typedef const char*(__fastcall * VFn190)(char*);
-                            const char* edid = (*(VFn190*)(*(char**)f2 + 0x190))(f2);
+                            const char* edid = (*(VFn190*)(*(char**)itemRecord + 0x190))(itemRecord);
                             strcpy_s(Destination, 0x3E8u, edid);
                         }
                         if (!strlen(Destination)) {
-                            Struct_140634210_f3* f3 = item->unk18;
-                            if (f3->unk1A == 0x4C) {
-                                Struct_140634210_inner* inner = (Struct_140634210_inner*)((Struct_140634210_unk20*)f3->unk20)->unk40;
+                            Struct_140634210_f3* recordBase = item->unk18;
+                            if (recordBase->unk1A == 0x4C) {
+                                Struct_140634210_inner* inner = (Struct_140634210_inner*)((Struct_140634210_unk20*)recordBase->unk20)->unk40;
                                 typedef const char*(__fastcall * VFn190)(char*);
                                 const char* innerEdid = (*(VFn190*)((Struct_140634210_unk00*)inner->unk00)->unk190)((char*)inner);
                                 strcpy_s(Destination, 0x3E8u, innerEdid);

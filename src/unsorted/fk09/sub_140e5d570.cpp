@@ -114,9 +114,9 @@ __forceinline void AssignRef(RefObj** slot, RefObj* p) {
 
 }  // namespace
 
-extern "C" void sub_140e5d570(void* a1, void* a2, unsigned int a3) {
-    Node* self = (Node*)a1;
-    Stream* s = (Stream*)a2;
+extern "C" void sub_140e5d570(void* record /* src: GUESS (medium) */, void* reader /* src: GUESS (medium) */, unsigned int version /* src: GUESS (medium) */) {
+    Node* self = (Node*)record;
+    Stream* s = (Stream*)reader;
 
     readString_621d0(s, &self->str10);
     self->f1C = s->ReadU8() != 0;
@@ -124,7 +124,7 @@ extern "C" void sub_140e5d570(void* a1, void* a2, unsigned int a3) {
     self->f18 = s->ReadU32();
     self->f20 = s->ReadU32();
 
-    if (a3 > 0xB) {
+    if (version > 0xB) {
         if (s->ReadU8()) {
             SubData* d = new (self) SubData();
             AssignRef((RefObj**)&self->sub28, d);
@@ -161,7 +161,7 @@ extern "C" void sub_140e5d570(void* a1, void* a2, unsigned int a3) {
             if (*slot)
                 RefCountImpl_Release(*slot);
             *slot = child;
-            sub_140e5d570(*(Node**)((char*)self->childrenData + offset), s, a3);
+            sub_140e5d570(*(Node**)((char*)self->childrenData + offset), s, version);
             offset += sizeof(Node*);
             --n;
         } while (n);

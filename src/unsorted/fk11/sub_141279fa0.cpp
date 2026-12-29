@@ -228,69 +228,70 @@ struct SharedPtrPair {
 };
 }  // namespace
 
-extern "C" void sub_141279fa0(Struct_141279fa0_a1* a1, Struct_141279fa0_v2* a2) {
-    Struct_141279fa0_v2* v2 = a2;
-    Struct_141279fa0_v3* v3 = (Struct_141279fa0_v3*)a1;
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void sub_141279fa0(Struct_141279fa0_a1* target /* src: GUESS (low) */, Struct_141279fa0_v2* source /* src: GUESS (low) */) {
+    Struct_141279fa0_v2* sourceCopy = source;
+    Struct_141279fa0_v3* targetCopy = (Struct_141279fa0_v3*)target;
 
-    BSPlatform_BSUserContent_Reset_75330((char*)a1);
-    sub_140ce80e0((char*)&v3->unk88, 0, 0, 0);
+    BSPlatform_BSUserContent_Reset_75330((char*)target);
+    sub_140ce80e0((char*)&targetCopy->unk88, 0, 0, 0);
 
-    char* s0 = (char*)v2->unk158;
-    if ((char*)v2->unk168 == s0)
-        s0 = (char*)&v2->unk178;
-    CopyTrimmedText_7b1e0(s0, (BSStr*)&v3->unk08);
+    char* trimmedText = (char*)sourceCopy->unk158;
+    if ((char*)sourceCopy->unk168 == trimmedText)
+        trimmedText = (char*)&sourceCopy->unk178;
+    CopyTrimmedText_7b1e0(trimmedText, (BSStr*)&targetCopy->unk08);
 
-    const char* s1 = (const char*)v2->unk1B8;
-    if ((const char*)v2->unk1C8 == s1)
-        s1 = (char*)&v2->unk1D8;
-    BSString_Set_0d710((BSStr*)&v3->unk18, s1, 0);
+    const char* firstText = (const char*)sourceCopy->unk1B8;
+    if ((const char*)sourceCopy->unk1C8 == firstText)
+        firstText = (char*)&sourceCopy->unk1D8;
+    BSString_Set_0d710((BSStr*)&targetCopy->unk18, firstText, 0);
 
-    const char* s2 = (const char*)v2->unk2D8;
-    if ((const char*)v2->unk2E8 == s2)
-        s2 = (char*)&v2->unk2F8;
-    BSString_Set_0d710((BSStr*)&v3->unk28, s2, 0);
+    const char* secondText = (const char*)sourceCopy->unk2D8;
+    if ((const char*)sourceCopy->unk2E8 == secondText)
+        secondText = (char*)&sourceCopy->unk2F8;
+    BSString_Set_0d710((BSStr*)&targetCopy->unk28, secondText, 0);
 
-    const char* s3 = (const char*)v2->unk570;
-    if ((const char*)v2->unk580 == s3)
-        s3 = (char*)&v2->unk590;
-    BSString_Set_0d710((BSStr*)&v3->unk38, s3, 0);
+    const char* thirdText = (const char*)sourceCopy->unk570;
+    if ((const char*)sourceCopy->unk580 == thirdText)
+        thirdText = (char*)&sourceCopy->unk590;
+    BSString_Set_0d710((BSStr*)&targetCopy->unk38, thirdText, 0);
 
-    const char* s4 = (const char*)v2->unk528;
-    if ((const char*)v2->unk538 == s4)
-        s4 = (char*)&v2->unk548;
-    BSString_Set_0d710((BSStr*)&v3->unk48, s4, 0);
+    const char* fourthText = (const char*)sourceCopy->unk528;
+    if ((const char*)sourceCopy->unk538 == fourthText)
+        fourthText = (char*)&sourceCopy->unk548;
+    BSString_Set_0d710((BSStr*)&targetCopy->unk48, fourthText, 0);
 
-    char* s5 = (char*)v2->unk00;
-    if ((char*)v2->unk10 == s5)
-        s5 = (char*)&v2->unk20;
+    char* pathText = (char*)sourceCopy->unk00;
+    if ((char*)sourceCopy->unk10 == pathText)
+        pathText = (char*)&sourceCopy->unk20;
     {
-        Temp580 t(s5);
-        BSPlatform_ContentId_assign(&v3->unkB0, t.buf);
+        Temp580 t(pathText);
+        BSPlatform_ContentId_assign(&targetCopy->unkB0, t.buf);
     }
 
-    v3->unkD8 = v2->unk522;
-    v3->unkF0 = (int64_t)v2->unk6C0 / 10000000LL;
-    int64_t t_val = v2->unk6D0 ? (int64_t)v2->unk6C8 : 0LL;
-    v3->unkF8 = t_val / 10000000LL;
+    targetCopy->unkD8 = sourceCopy->unk522;
+    targetCopy->unkF0 = (int64_t)sourceCopy->unk6C0 / 10000000LL;
+    int64_t t_val = sourceCopy->unk6D0 ? (int64_t)sourceCopy->unk6C8 : 0LL;
+    targetCopy->unkF8 = t_val / 10000000LL;
 
-    v3->unkDC = v2->unk526;
-    v3->unkDD = v2->unk525;
-    v3->unkE8 = v2->unk518;
-    v3->unkDE = v2->unk51C;
-    v3->unkDF = v2->unk51D;
-    v3->unkDB = v2->unk51E;
-    v3->unkE0 = v2->unk51F;
-    v3->unkE2 = v2->unk520;
-    v3->unkE3 = v2->unk521;
-    v3->unkE4 = v2->unk523;
-    v3->unkE5 = v2->unk524;
+    targetCopy->unkDC = sourceCopy->unk526;
+    targetCopy->unkDD = sourceCopy->unk525;
+    targetCopy->unkE8 = sourceCopy->unk518;
+    targetCopy->unkDE = sourceCopy->unk51C;
+    targetCopy->unkDF = sourceCopy->unk51D;
+    targetCopy->unkDB = sourceCopy->unk51E;
+    targetCopy->unkE0 = sourceCopy->unk51F;
+    targetCopy->unkE2 = sourceCopy->unk520;
+    targetCopy->unkE3 = sourceCopy->unk521;
+    targetCopy->unkE4 = sourceCopy->unk523;
+    targetCopy->unkE5 = sourceCopy->unk524;
 
-    char* p6e8 = (char*)v2->unk6E8;
-    if (p6e8 == (char*)v2->unk6F0)
-        p6e8 = (char*)&v2->unk708;
-    char* p6e8_end = p6e8 + 0x60 * (v2->unk700);
+    char* p6e8 = (char*)sourceCopy->unk6E8;
+    if (p6e8 == (char*)sourceCopy->unk6F0)
+        p6e8 = (char*)&sourceCopy->unk708;
+    char* p6e8_end = p6e8 + 0x60 * (sourceCopy->unk700);
     if (p6e8 != p6e8_end) {
-        Arr* arr180 = (Arr*)&v3->unk180;
+        Arr* arr180 = (Arr*)&targetCopy->unk180;
         do {
             unsigned idx;
             {
@@ -307,14 +308,14 @@ extern "C" void sub_141279fa0(Struct_141279fa0_a1* a1, Struct_141279fa0_v2* a2) 
         } while (p6e8 != p6e8_end);
     }
 
-    uint64_t* p888 = (uint64_t*)v2->unk888;
-    if (p888 == (uint64_t*)v2->unk890)
-        p888 = &v2->unk8A8;
-    uint64_t* p888_end = p888 + v2->unk8A0;
-    if (p888 != p888_end) {
-        Arr* arr168 = (Arr*)&v3->unk168;
+    uint64_t* categoryCursor = (uint64_t*)sourceCopy->unk888;
+    if (categoryCursor == (uint64_t*)sourceCopy->unk890)
+        categoryCursor = &sourceCopy->unk8A8;
+    uint64_t* p888_end = categoryCursor + sourceCopy->unk8A0;
+    if (categoryCursor != p888_end) {
+        Arr* arr168 = (Arr*)&targetCopy->unk168;
         do {
-            unsigned int val = sub_1412b4530(*p888);
+            unsigned int val = sub_1412b4530(*categoryCursor);
             unsigned int sz = arr168->size;
             unsigned int* cur = sz ? (unsigned int*)arr168->data : nullptr;
             for (;;) {
@@ -333,52 +334,52 @@ extern "C" void sub_141279fa0(Struct_141279fa0_a1* a1, Struct_141279fa0_v2* a2) 
                     break;
                 ++cur;
             }
-            ++p888;
-        } while (p888 != p888_end);
+            ++categoryCursor;
+        } while (categoryCursor != p888_end);
     }
 
-    char* pe98 = (char*)v2->unkE98;
-    int64_t diff1 = (char*)v2->unkEA0 - pe98;
-    char* pe98_end = pe98 + 0xe0 * (diff1 / 0xe0);
-    if (pe98 != pe98_end) {
-        char* rdi = pe98 + 0xb8;
+    char* firstEntryCursor = (char*)sourceCopy->unkE98;
+    int64_t diff1 = (char*)sourceCopy->unkEA0 - firstEntryCursor;
+    char* pe98_end = firstEntryCursor + 0xe0 * (diff1 / 0xe0);
+    if (firstEntryCursor != pe98_end) {
+        char* rdi = firstEntryCursor + 0xb8;
         do {
             const char* s_a = *(const char**)(rdi - 0x20);
             const char* rdx = (*(const char**)(rdi - 0x10) != s_a) ? s_a : rdi;
-            void* r12 = *(void**)(rdi - 0x28);
-            const char* r14 = *(const char**)(rdi - 0x70);
-            if (*(const char**)(rdi - 0x60) == r14)
-                r14 = rdi - 0x50;
+            void* entryHandle = *(void**)(rdi - 0x28);
+            const char* entryName = *(const char**)(rdi - 0x70);
+            if (*(const char**)(rdi - 0x60) == entryName)
+                entryName = rdi - 0x50;
             Rec tmpSrc;
             Rec tmpDst;
             {
                 PtrGuard pg{(char*)BSPlatform_ContentId_ctor_5b430(tmpSrc.d, rdx)};
                 Rec* r = BSPlatform_ContentId_ContentId_Copy(&tmpDst, (const Rec*)pg.p);
-                BSPlatform_ContentTable_SetEntry(v3, r, r12, r14, (Arr*)&v3->unk138);
+                BSPlatform_ContentTable_SetEntry(targetCopy, r, entryHandle, entryName, (Arr*)&targetCopy->unk138);
             }
-            pe98 += 0xe0;
+            firstEntryCursor += 0xe0;
             rdi += 0xe0;
-        } while (pe98 != pe98_end);
+        } while (firstEntryCursor != pe98_end);
     }
 
-    char* peb0 = (char*)v2->unkEB0;
-    int64_t diff2 = (char*)v2->unkEB8 - peb0;
+    char* peb0 = (char*)sourceCopy->unkEB0;
+    int64_t diff2 = (char*)sourceCopy->unkEB8 - peb0;
     char* peb0_end = peb0 + 0xe0 * (diff2 / 0xe0);
     if (peb0 != peb0_end) {
         char* rdi = peb0 + 0xb8;
         do {
             const char* s_a = *(const char**)(rdi - 0x20);
             const char* rdx = (*(const char**)(rdi - 0x10) != s_a) ? s_a : rdi;
-            void* r12 = *(void**)(rdi - 0x28);
-            const char* r14 = *(const char**)(rdi - 0x70);
-            if (*(const char**)(rdi - 0x60) == r14)
-                r14 = rdi - 0x50;
+            void* entryHandle = *(void**)(rdi - 0x28);
+            const char* entryName = *(const char**)(rdi - 0x70);
+            if (*(const char**)(rdi - 0x60) == entryName)
+                entryName = rdi - 0x50;
             Rec tmpSrc;
             Rec tmpDst;
             {
                 PtrGuard pg{(char*)BSPlatform_ContentId_ctor_5b430(tmpSrc.d, rdx)};
                 Rec* r = BSPlatform_ContentId_ContentId_Copy(&tmpDst, (const Rec*)pg.p);
-                BSPlatform_ContentTable_SetEntry(v3, r, r12, r14, (Arr*)&v3->unk150);
+                BSPlatform_ContentTable_SetEntry(targetCopy, r, entryHandle, entryName, (Arr*)&targetCopy->unk150);
             }
             peb0 += 0xe0;
             rdi += 0xe0;
@@ -386,8 +387,8 @@ extern "C" void sub_141279fa0(Struct_141279fa0_a1* a1, Struct_141279fa0_v2* a2) 
     }
 
     SharedPtrPair sp;
-    Opaque_141279fa0_r_ea* r_ea = (Opaque_141279fa0_r_ea*)BSTSmartPointer_assign_MakeShared(&sp.ptr, (long long)(&v2->unk8F0));
-    std_shared_ptr_assign_8eec0((void**)&v3->unk100, (void**)r_ea);
+    Opaque_141279fa0_r_ea* r_ea = (Opaque_141279fa0_r_ea*)BSTSmartPointer_assign_MakeShared(&sp.ptr, (long long)(&sourceCopy->unk8F0));
+    std_shared_ptr_assign_8eec0((void**)&targetCopy->unk100, (void**)r_ea);
     volatile long* ref = sp.ref;
     if (ref) {
         if (_InterlockedExchangeAdd(ref + 2, -1) == 1) {
@@ -398,16 +399,16 @@ extern "C" void sub_141279fa0(Struct_141279fa0_a1* a1, Struct_141279fa0_v2* a2) 
         }
     }
 
-    uint64_t mode = v2->unkEC8;
+    uint64_t mode = sourceCopy->unkEC8;
     if (mode == 2) {
-        v3->unkEC = 2;
+        targetCopy->unkEC = 2;
     } else if (mode == 3) {
-        v3->unkEC = 3;
+        targetCopy->unkEC = 3;
     } else if (mode == 4) {
-        v3->unkEC = 4;
+        targetCopy->unkEC = 4;
     } else if (mode == 5) {
-        v3->unkEC = 5;
+        targetCopy->unkEC = 5;
     } else {
-        v3->unkEC = 1;
+        targetCopy->unkEC = 1;
     }
 }

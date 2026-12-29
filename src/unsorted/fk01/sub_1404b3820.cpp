@@ -23,25 +23,25 @@ __forceinline __m128 Dot3Broadcast(__m128 v, __m128 plane) {
 }  // namespace
 
 extern "C" int sub_1404b3820(
-    const float* a1,
-    int a2,
-    const uint32_t* a3,
-    const __m128* a4,
-    const __m128* a5,
-    uint32_t* a6,
-    __m128* a7,
-    __m128* a8) {
+    const float* planeCoeffs /* src: GUESS (medium) */,
+    int vertexCount /* src: GUESS (medium) */,
+    const uint32_t* vertexIds /* src: GUESS (medium) */,
+    const __m128* positions /* src: GUESS (medium) */,
+    const __m128* attributes /* src: GUESS (medium) */,
+    uint32_t* outIds /* src: GUESS (medium) */,
+    __m128* outPositions /* src: GUESS (medium) */,
+    __m128* outAttributes /* src: GUESS (medium) */) {
     uint8_t flags[16];
     int outCount = 0;
-    ptrdiff_t count = a2;
+    ptrdiff_t count = vertexCount;
     int clippedCount = 0;
     __m128 zero = _mm_setzero_ps();
     __m128 one = kVec4_1_copy4;
-    __m128 plane = _mm_loadu_ps(a1);
+    __m128 plane = _mm_loadu_ps(planeCoeffs);
 
-    if (a2 > 0) {
+    if (vertexCount > 0) {
         for (int64_t i = 0; i < count; ++i) {
-            __m128 dot = Dot3Broadcast(a4[i], plane);
+            __m128 dot = Dot3Broadcast(positions[i], plane);
             __m128 diff = _mm_sub_ps(dot, plane);
             __m128 dist = _mm_shuffle_ps(diff, diff, 0xFF);
             if (((_mm_movemask_ps(_mm_cmpeq_ps(dist, zero)) & 7) == 7) ||
@@ -54,11 +54,11 @@ extern "C" int sub_1404b3820(
         }
     }
 
-    if (clippedCount == a2) {
+    if (clippedCount == vertexCount) {
         return 0;
     }
 
-    if (a2 > 0) {
+    if (vertexCount > 0) {
         __m128 signMask = _mm_load_ss(&kMask_AllS_copy3);
         s64 lastIdx = count - 1;
         for (int64_t i = 0; i < count; ++i) {
@@ -66,44 +66,44 @@ extern "C" int sub_1404b3820(
             uint8_t prevFlag = flags[prev];
             if (flags[i] != 0) {
                 if (!prevFlag) {
-                    __m128 curPos = a4[i];
-                    __m128 prevPos = a4[prev];
+                    __m128 curPos = positions[i];
+                    __m128 prevPos = positions[prev];
                     __m128 numDot = Dot3Broadcast(prevPos, plane);
                     __m128 denDot = Dot3Broadcast(_mm_sub_ps(prevPos, curPos), plane);
-                    __m128 negW = _mm_xor_ps(_mm_load_ss(&a1[3]), signMask);
+                    __m128 negW = _mm_xor_ps(_mm_load_ss(&planeCoeffs[3]), signMask);
                     __m128 num = _mm_add_ps(numDot, _mm_shuffle_ps(negW, negW, 0x00));
                     __m128 t = _mm_div_ps(num, denDot);
 
-                    __m128 curAttr = a5[i];
-                    __m128 prevAttr = a5[prev];
-                    *a6++ = 0xFFFFFFFF;
-                    *a7++ = _mm_add_ps(_mm_mul_ps(_mm_sub_ps(curPos, prevPos), t), prevPos);
-                    *a8++ = _mm_add_ps(_mm_mul_ps(_mm_sub_ps(prevAttr, curAttr), t), curAttr);
+                    __m128 curAttr = attributes[i];
+                    __m128 prevAttr = attributes[prev];
+                    *outIds++ = 0xFFFFFFFF;
+                    *outPositions++ = _mm_add_ps(_mm_mul_ps(_mm_sub_ps(curPos, prevPos), t), prevPos);
+                    *outAttributes++ = _mm_add_ps(_mm_mul_ps(_mm_sub_ps(prevAttr, curAttr), t), curAttr);
                     ++outCount;
                 }
             } else {
                 if (prevFlag) {
-                    __m128 curPos = a4[i];
-                    __m128 prevPos = a4[prev];
+                    __m128 curPos = positions[i];
+                    __m128 prevPos = positions[prev];
                     __m128 numDot = Dot3Broadcast(curPos, plane);
                     __m128 denDot = Dot3Broadcast(_mm_sub_ps(curPos, prevPos), plane);
-                    __m128 negW = _mm_xor_ps(_mm_load_ss(&a1[3]), signMask);
+                    __m128 negW = _mm_xor_ps(_mm_load_ss(&planeCoeffs[3]), signMask);
                     __m128 num = _mm_add_ps(numDot, _mm_shuffle_ps(negW, negW, 0x00));
                     __m128 t = _mm_div_ps(num, denDot);
 
                     if (((_mm_movemask_ps(_mm_cmplt_ps(zero, t)) & 7) == 7) &&
                         ((_mm_movemask_ps(_mm_cmplt_ps(t, one)) & 7) == 7)) {
-                        __m128 prevAttr = a5[prev];
-                        __m128 curAttr = a5[i];
+                        __m128 prevAttr = attributes[prev];
+                        __m128 curAttr = attributes[i];
                         ++outCount;
-                        *a6++ = 0xFFFFFFFF;
-                        *a7++ = _mm_add_ps(_mm_mul_ps(_mm_sub_ps(prevPos, curPos), t), curPos);
-                        *a8++ = _mm_add_ps(_mm_mul_ps(_mm_sub_ps(curAttr, prevAttr), t), prevAttr);
+                        *outIds++ = 0xFFFFFFFF;
+                        *outPositions++ = _mm_add_ps(_mm_mul_ps(_mm_sub_ps(prevPos, curPos), t), curPos);
+                        *outAttributes++ = _mm_add_ps(_mm_mul_ps(_mm_sub_ps(curAttr, prevAttr), t), prevAttr);
                     }
                 }
-                *a6++ = a3[i];
-                *a7++ = a4[i];
-                *a8++ = a5[i];
+                *outIds++ = vertexIds[i];
+                *outPositions++ = positions[i];
+                *outAttributes++ = attributes[i];
                 ++outCount;
             }
         }

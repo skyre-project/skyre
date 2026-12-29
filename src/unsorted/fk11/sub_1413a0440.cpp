@@ -13,9 +13,9 @@ struct SBOArray88 {
 };
 }  // namespace
 
-extern "C" void* sub_1413a0440(SBOArray88* a1) {
-    s64 off = a1->count * 0x88;
-    if (a1->data != a1->end)
-        return a1->data + off - 0x88;
-    return (char*)a1 + off - 0x68;
+extern "C" void* sub_1413a0440(SBOArray88* array /* src: GUESS (medium) */) {
+    s64 off = array->count * 0x88;
+    if (array->data != array->end)
+        return array->data + off - 0x88;
+    return (char*)array + off - 0x68;
 }

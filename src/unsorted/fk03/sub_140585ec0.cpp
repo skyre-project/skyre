@@ -7,9 +7,9 @@ extern "C" unsigned char DAT_143210e68;
 extern "C" unsigned char DAT_143210e69;
 extern "C" void* DAT_143210e70;
 
-extern "C" void sub_140585ec0(Opaque_140585ec0_a1* a1) {
+extern "C" void sub_140585ec0(Opaque_140585ec0_a1* manager /* src: GUESS (medium) */) {
     unsigned char v = g_InitGlobalManagerState_flag;
-    g_InitGlobalManagerState_ptr = a1;
+    g_InitGlobalManagerState_ptr = manager;
     g_InitGlobalManagerState_flag_2 = 0;
     if (!v)
         v = 1;

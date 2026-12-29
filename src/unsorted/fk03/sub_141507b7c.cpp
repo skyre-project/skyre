@@ -3,6 +3,6 @@
 #include "types/BSImagespaceShaderWaterDisplacementWadingRipple.h"
 #include "skd_derived.h"
 
-extern "C" BSImagespaceShaderWaterDisplacementWadingRipple* sub_141507b7c(ImageSpaceEffect* a1, char a2) {
-    return (BSImagespaceShaderWaterDisplacementWadingRipple*)SKD_DERIVED(BSImagespaceShaderWaterDisplacementWadingRipple, a1)->DeletingDtor(a2);
+extern "C" BSImagespaceShaderWaterDisplacementWadingRipple* sub_141507b7c(ImageSpaceEffect* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (BSImagespaceShaderWaterDisplacementWadingRipple*)SKD_DERIVED(BSImagespaceShaderWaterDisplacementWadingRipple, subobject)->DeletingDtor(deleteFlags);
 }

@@ -90,7 +90,7 @@ struct ScratchImg {
 
 }  // namespace
 
-extern "C" int __fastcall sub_141030d30(Struct_141030d30_a1* a1, Opaque_141030d30_a2* a2, unsigned int a3, float a4, Struct_141030d30_a5* a5) {
+extern "C" int __fastcall sub_141030d30(Struct_141030d30_a1* imageDesc /* src: GUESS (low) */, Opaque_141030d30_a2* sourceFormat /* src: GUESS (low) */, unsigned int a3, float threshold /* src: GUESS (low) */, Struct_141030d30_a5* destination /* src: GUESS (low) */) {
     void* fac = DirectX_GetWIC();
     if (!fac)
         return 0x80004002;
@@ -100,15 +100,15 @@ extern "C" int __fastcall sub_141030d30(Struct_141030d30_a1* a1, Opaque_141030d3
     if (hr >= 0) {
         int canConvert = 0;
         hr = (*(int(__fastcall**)(void*, void*, void*, int*))(*(char**)conv.p + 0x48))(
-            conv.p, a2, Table_DirectX_ConvertUsingWIC_30ff0, &canConvert);
+            conv.p, sourceFormat, Table_DirectX_ConvertUsingWIC_30ff0, &canConvert);
         if (hr >= 0 && canConvert) {
             ScratchImg temp;
             unsigned int dither = 1;
             hr = DirectX_ScratchImage_Initialize2D(
                 (char*)temp.q,
                 2,
-                a1->unk00,
-                (void*)a1->unk08,
+                imageDesc->unk00,
+                (void*)imageDesc->unk08,
                 (void*)1,
                 1ULL);
             if (hr >= 0) {
@@ -117,12 +117,12 @@ extern "C" int __fastcall sub_141030d30(Struct_141030d30_a1* a1, Opaque_141030d3
                     ComPtr bmp;
                     hr = (*(int(__fastcall**)(void*, unsigned int, unsigned int, void*, unsigned int, unsigned int, unsigned long long, void**))(*(char**)fac + 0xa0))(
                         fac,
-                        *(unsigned int*)&a1->unk00,
-                        *(unsigned int*)&a1->unk08,
-                        a2,
-                        a1->unk18,
-                        a1->unk20,
-                        a1->unk28,
+                        *(unsigned int*)&imageDesc->unk00,
+                        *(unsigned int*)&imageDesc->unk08,
+                        sourceFormat,
+                        imageDesc->unk18,
+                        imageDesc->unk20,
+                        imageDesc->unk28,
                         &bmp.p);
                     if (hr >= 0) {
                         if ((a3 & 0xF0000) != 0x10000) {
@@ -136,7 +136,7 @@ extern "C" int __fastcall sub_141030d30(Struct_141030d30_a1* a1, Opaque_141030d3
                             Table_DirectX_ConvertUsingWIC_30ff0,
                             dither,
                             nullptr,
-                            a4,
+                            threshold,
                             0);
                         if (hr >= 0) {
                             hr = (*(int(__fastcall**)(void*, void*, unsigned int, unsigned int, void*))(*(char**)conv.p + 0x38))(
@@ -147,29 +147,29 @@ extern "C" int __fastcall sub_141030d30(Struct_141030d30_a1* a1, Opaque_141030d3
                                 img->unk28);
                             if (hr >= 0) {
                                 char* sPtr = (char*)img->unk28;
-                                char* dPtr = (char*)a5->unk28;
+                                char* dPtr = (char*)destination->unk28;
                                 if (sPtr && dPtr) {
                                     u64 y = 0;
-                                    if (a1->unk08 > 0) {
+                                    if (imageDesc->unk08 > 0) {
                                         for (;;) {
                                             DirectX_ConvertScanline(
                                                 (float(*)[4])sPtr,
-                                                (long long)a1->unk00,
-                                                a5->unk10,
+                                                (long long)imageDesc->unk00,
+                                                destination->unk10,
                                                 2,
                                                 a3);
                                             if (!DirectX_StoreScanline(
                                                     dPtr,
-                                                    a5->unk18,
-                                                    a5->unk10,
+                                                    destination->unk18,
+                                                    destination->unk10,
                                                     sPtr,
-                                                    (unsigned long long)a1->unk00)) {
+                                                    (unsigned long long)imageDesc->unk00)) {
                                                 hr = 0x80004005;
                                                 break;
                                             }
                                             sPtr += *(unsigned long long*)&img->unk18;
-                                            dPtr += a5->unk18;
-                                            if (++y >= a1->unk08) {
+                                            dPtr += destination->unk18;
+                                            if (++y >= imageDesc->unk08) {
                                                 hr = 0;
                                                 break;
                                             }

@@ -3,6 +3,6 @@
 #include "types/BSImagespaceShaderISUpsampleDynamicResolution.h"
 #include "skd_derived.h"
 
-extern "C" BSImagespaceShaderISUpsampleDynamicResolution* sub_1415078ac(ImageSpaceEffect* a1, char a2) {
-    return (BSImagespaceShaderISUpsampleDynamicResolution*)SKD_DERIVED(BSImagespaceShaderISUpsampleDynamicResolution, a1)->DeletingDtor(a2);
+extern "C" BSImagespaceShaderISUpsampleDynamicResolution* sub_1415078ac(ImageSpaceEffect* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (BSImagespaceShaderISUpsampleDynamicResolution*)SKD_DERIVED(BSImagespaceShaderISUpsampleDynamicResolution, subobject)->DeletingDtor(deleteFlags);
 }

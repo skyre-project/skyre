@@ -76,16 +76,16 @@ struct Input {
 };
 }
 
-extern "C" bool sub_1409ee060(Input* object /* src: GUESS (low) */, Arr* a2) {
+extern "C" bool sub_1409ee060(Input* object /* src: GUESS (low) */, Arr* argArray /* src: GUESS (medium) */) {
     TagScope tag(0x14);
-    BSTArray_T_SetSize(a2, 2u);
+    BSTArray_T_SetSize(argArray, 2u);
     {
         Variant v = MakeObjVariant(object->obj, object->type);
-        BSScript_Variable_Assign(a2->data, &v.type.raw);
+        BSScript_Variable_Assign(argArray->data, &v.type.raw);
     }
     {
         Variant v{FixedStr(&object->str)};
-        BSScript_Variable_Assign(a2->data + 2, &v.type.raw);
+        BSScript_Variable_Assign(argArray->data + 2, &v.type.raw);
     }
     return true;
 }

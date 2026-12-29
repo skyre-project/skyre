@@ -95,8 +95,9 @@ __forceinline SharedPtr GetShared(char* self) {
 
 }  // namespace
 
-extern "C" void sub_1413a5df0(Struct_1413a5df0_a1* a1, Struct_1413a5df0_a2* object /* src: GUESS (low) */) {
-    Struct_1413a5df0_v3* unk00 = a1->unk00;
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void sub_1413a5df0(Struct_1413a5df0_a1* owner /* src: GUESS (low) */, Struct_1413a5df0_a2* object /* src: GUESS (low) */) {
+    Struct_1413a5df0_v3* unk00 = owner->unk00;
     {
         LockGuard lock((char*)&unk00->unk150);
         {
@@ -104,8 +105,8 @@ extern "C" void sub_1413a5df0(Struct_1413a5df0_a1* a1, Struct_1413a5df0_a2* obje
         }
         sub_1414250e0(unk00->unk188, 3, object->unk18, &object->unk20);
         if (object->unk18 == 0) {
-            SharedPtr sp2 = GetShared((char*)&unk00->unk158);
-            sub_141309140(sp2.ptr, &object->unk08);
+            SharedPtr secondShared = GetShared((char*)&unk00->unk158);
+            sub_141309140(secondShared.ptr, &object->unk08);
         }
         unk00->unk148 = unk00->unk14C + unk00->unk148;
     }

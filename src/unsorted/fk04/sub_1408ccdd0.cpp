@@ -21,9 +21,9 @@ struct BGSLoadGameBuffer;
 extern "C" void BGSLoadGameBuffer_LoadDataEndian(BGSLoadGameBuffer* self, void* dst, unsigned int n, int align);  // 140637e70
 extern "C" void CombatPathingSearchPolicyStandard_LoadGame(void* a1, BGSLoadGameBuffer* a2);  // 1408e45b0
 
-extern "C" void sub_1408ccdd0(CombatPathingRequestGeneric* a1, BGSLoadGameBuffer* a2) {
-    a1->CombatPathingRequest::LoadGame(a2);
-    a2->LoadFormID_140442b40(&a1->unk118);
-    BGSLoadGameBuffer_LoadDataEndian(a2, ((Struct_1408ccdd0_a1*)a1)->unk128, 0xCu, 4u);
-    CombatPathingSearchPolicyStandard_LoadGame(((Struct_1408ccdd0_a1*)a1)->unk148, a2);
+extern "C" void sub_1408ccdd0(CombatPathingRequestGeneric* request /* src: GUESS (medium) */, BGSLoadGameBuffer* buffer /* src: GUESS (medium) */) {
+    request->CombatPathingRequest::LoadGame(buffer);
+    buffer->LoadFormID_140442b40(&request->unk118);
+    BGSLoadGameBuffer_LoadDataEndian(buffer, ((Struct_1408ccdd0_a1*)request)->unk128, 0xCu, 4u);
+    CombatPathingSearchPolicyStandard_LoadGame(((Struct_1408ccdd0_a1*)request)->unk148, buffer);
 }

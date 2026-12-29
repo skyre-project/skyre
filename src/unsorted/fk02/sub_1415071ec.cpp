@@ -3,6 +3,6 @@
 #include "types/BSImagespaceShaderBrightPassBlur5.h"
 #include "skd_derived.h"
 
-extern "C" BSImagespaceShaderBrightPassBlur5* sub_1415071ec(ImageSpaceEffect* a1, char a2) {
-    return (BSImagespaceShaderBrightPassBlur5*)SKD_DERIVED(BSImagespaceShaderBrightPassBlur5, a1)->DeletingDtor(a2);
+extern "C" BSImagespaceShaderBrightPassBlur5* sub_1415071ec(ImageSpaceEffect* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (BSImagespaceShaderBrightPassBlur5*)SKD_DERIVED(BSImagespaceShaderBrightPassBlur5, subobject)->DeletingDtor(deleteFlags);
 }

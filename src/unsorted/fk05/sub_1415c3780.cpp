@@ -126,20 +126,21 @@ struct Float4 {
 
 }  // namespace
 
-extern "C" void sub_1415c3780(Struct_1415c3780_a1* a1, void* a2, Struct_1415c3780_a3* a3) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void sub_1415c3780(Struct_1415c3780_a1* control /* src: GUESS (low) */, void* a2, Struct_1415c3780_a3* info /* src: GUESS (low) */) {
     (void)a2;
-    Struct_1415c3780_arg* arg = a3->unk00;
+    Struct_1415c3780_arg* arg = info->unk00;
     int val = arg->unk00;
 
     BSStringGuard str((const char*)arg->unk08);
 
     const char* def = str_Empty_19;
     const char* sdata = str.s.data;
-    const char* s1 = nullptr;
+    const char* textOrNull = nullptr;
     const char* src = def;
     if (sdata) {
         src = sdata;
-        s1 = sdata;
+        textOrNull = sdata;
     }
 
     Struct_1415c3780_obj* obj;
@@ -149,8 +150,8 @@ extern "C" void sub_1415c3780(Struct_1415c3780_a1* a1, void* a2, Struct_1415c378
     }
 
     if (obj && obj->unkDF != 0) {
-        const char* rhs = s1 ? s1 : def;
-        const char* lhs_ptr = (const char*)a1->unk78;
+        const char* rhs = textOrNull ? textOrNull : def;
+        const char* lhs_ptr = (const char*)control->unk78;
         const char* lhs = lhs_ptr ? lhs_ptr : def;
 
         bool match;
@@ -160,12 +161,12 @@ extern "C" void sub_1415c3780(Struct_1415c3780_a1* a1, void* a2, Struct_1415c378
             match = (lhs_ptr == nullptr);
 
         if (match) {
-            a1->unk70 = 1;
-            Struct_1415c3780_img* img = (Struct_1415c3780_img*)a1->unk60;
+            control->unk70 = 1;
+            Struct_1415c3780_img* img = (Struct_1415c3780_img*)control->unk60;
             float w = img->unk18;
             float y = img->unk10;
             float x = img->unk0C;
-            float z = x + ((a1->unk6C - kFloat_6_copy2) * (float)val) * kFloat_0p01_copy3;
+            float z = x + ((control->unk6C - kFloat_6_copy2) * (float)val) * kFloat_0p01_copy3;
 
             Float4 rect;
             rect.x = x;

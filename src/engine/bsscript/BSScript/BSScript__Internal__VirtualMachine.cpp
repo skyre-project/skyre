@@ -2922,6 +2922,7 @@ bool BSScript__Internal__VirtualMachine::DispatchPropertyCall(bool isGetter /* s
 }
 
 // sub_1414be790  name: BSScript::Internal::VirtualMachine::LoadObjectTable  // src: LE_MAP (?LoadObjectTable@VirtualMachine@Internal@BSScript@@AAE_NABVBSStorage@@ABUIHandleReaderWriter@3@AAIAA_N@Z, matched by unique string "Unable to restore a function call request - an o...")
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1414be790: loads attached/detached script objects and function call requests from save game
 unsigned char BSScript__Internal__VirtualMachine::LoadObjectTable(BSMemStorage* stream /* src: GUESS (medium) */, BSScript__IHandleReaderWriter* resolver /* src: GUESS (low) */, unsigned int* count /* src: GUESS (high) */, unsigned char* okFlag /* src: GUESS (medium) */) {
     SKD_FN(1414be790);
@@ -3097,14 +3098,14 @@ unsigned char BSScript__Internal__VirtualMachine::LoadObjectTable(BSMemStorage* 
         unsigned int detachedCount = 0;
         unsigned int rawDetached = 0;
         int res2 = stream->Read(4, (void*)&rawDetached);
-        bool ok2 = (res2 == 0);
+        bool detachedReadOk = (res2 == 0);
         if (!res2) {
             detachedCount = rawDetached;
             if (stream->swapBytes)
                 detachedCount = _byteswap_ulong(detachedCount);
-            ok2 = true;
+            detachedReadOk = true;
         }
-        status = ok2 ? 1 : 0;
+        status = detachedReadOk ? 1 : 0;
         *count += detachedCount;
         unsigned int j = 0;
         if (detachedCount > 0) {

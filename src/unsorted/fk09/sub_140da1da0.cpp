@@ -93,22 +93,23 @@ __forceinline Value& Value::operator=(const Value& rhs) {
 }
 }  // namespace
 
-extern "C" void sub_140da1da0(GASFnCall* a1) {
-    if (!GASFnCall_CheckThisPtr(reinterpret_cast<void**>(a1), 0xF)) {
-        GASFnCall_ThisPtrError((char*)a1, "Matrix", 0, 0);
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140da1da0(GASFnCall* call /* src: GUESS (medium) */) {
+    if (!GASFnCall_CheckThisPtr(reinterpret_cast<void**>(call), 0xF)) {
+        GASFnCall_ThisPtrError((char*)call, "Matrix", 0, 0);
         return;
     }
 
-    char* obj = (char*)a1->ThisPtr;
+    char* obj = (char*)call->ThisPtr;
     char* mat = obj ? (obj - 0x20) : nullptr;
     if (!mat)
         return;
 
-    if (a1->NArgs <= 0)
+    if (call->NArgs <= 0)
         return;
 
-    char* arg0 = GASFnCall_Arg((char*)a1, 0);
-    Struct_140da1da0_ptObj* ptObj = (Struct_140da1da0_ptObj*)GASValue_ToObject(arg0, (char*)a1->Env);
+    char* firstSlot = GASFnCall_Arg((char*)call, 0);
+    Struct_140da1da0_ptObj* ptObj = (Struct_140da1da0_ptObj*)GASValue_ToObject(firstSlot, (char*)call->Env);
     if (!ptObj)
         return;
 
@@ -118,63 +119,63 @@ extern "C" void sub_140da1da0(GASFnCall* a1) {
         return;
 
     float m[6];
-    GASMatrixObject_GetMatrixTwips(mat, m, (char*)a1->Env);
+    GASMatrixObject_GetMatrixTwips(mat, m, (char*)call->Env);
 
     Value ptProps[2];
     GASPointObject_GetProperties_af380(
         (char*)ptObj,
-        reinterpret_cast<__int64*>((char*)((Struct_140da1da0_unk30*)a1->Env)->unkF0),
+        reinterpret_cast<__int64*>((char*)((Struct_140da1da0_unk30*)call->Env)->unkF0),
         reinterpret_cast<__int64>(ptProps));
 
-    Struct_140d5f5e0* env = (Struct_140d5f5e0*)a1->Env;
+    Struct_140d5f5e0* env = (Struct_140d5f5e0*)call->Env;
     Struct_140da1da0* gctx = env->unkF0;
     void* heap = gctx->unk520;
     GVClass_141a327d8* mem = (GVClass_141a327d8*)(*reinterpret_cast<void** (**)(void*, size_t, __int64)>(*reinterpret_cast<char**>(heap) + 0x50))(
         heap, 0x68, 0);  // src: GUESS (confidence: low) (read off the code: mem -> GVClass_141a327d8)
     GVClass_141a327d8* newPt = nullptr;
     if (mem)
-        newPt = (GVClass_141a327d8*)GASPointObject_ctor_ae910(mem, (char*)a1->Env);
+        newPt = (GVClass_141a327d8*)GASPointObject_ctor_ae910(mem, (char*)call->Env);
 
     {
         Value rProps[2];
 
-        GASEnvironment* env0 = a1->Env;  // src: GUESS (confidence: low) (read off the code: env0 -> GASEnvironment)
+        GASEnvironment* env0 = call->Env;  // src: GUESS (confidence: low) (read off the code: env0 -> GASEnvironment)
         Value vx(static_cast<double>(m[0]));
-        double d0 = GASValue_ToNumber(&vx, (char*)env0);
-        double d1 = d0 * GASValue_ToNumber(&ptProps[0], (char*)env0);
-        vx.setDouble(d1);
+        double matrixScaleX = GASValue_ToNumber(&vx, (char*)env0);
+        double scaledX = matrixScaleX * GASValue_ToNumber(&ptProps[0], (char*)env0);
+        vx.setDouble(scaledX);
 
-        char* env1 = (char*)a1->Env;
+        char* env1 = (char*)call->Env;
         Value vy(static_cast<double>(m[1]));
-        double d2 = GASValue_ToNumber(&ptProps[1], env1);
-        double d3 = d2 * GASValue_ToNumber(&vy, env1);
-        vy.setDouble(d3);
+        double pointY = GASValue_ToNumber(&ptProps[1], env1);
+        double scaledY = pointY * GASValue_ToNumber(&vy, env1);
+        vy.setDouble(scaledY);
 
         rProps[0] = Value(static_cast<double>(m[2]));
-        GASValue_Add_0c350(&rProps[0], a1->Env, &vx);
-        GASValue_Add_0c350(&rProps[0], a1->Env, &vy);
+        GASValue_Add_0c350(&rProps[0], call->Env, &vx);
+        GASValue_Add_0c350(&rProps[0], call->Env, &vy);
 
         vx = Value(static_cast<double>(m[3]));
-        char* env2 = (char*)a1->Env;
-        double d4 = GASValue_ToNumber(&vx, env2);
-        double d5 = d4 * GASValue_ToNumber(&ptProps[0], env2);
-        vx.setDouble(d5);
+        char* env2 = (char*)call->Env;
+        double matrixSkewX = GASValue_ToNumber(&vx, env2);
+        double skewedX = matrixSkewX * GASValue_ToNumber(&ptProps[0], env2);
+        vx.setDouble(skewedX);
 
         vy = Value(static_cast<double>(m[4]));
-        char* env3 = (char*)a1->Env;
-        double d6 = GASValue_ToNumber(&ptProps[1], env3);
-        double d7 = d6 * GASValue_ToNumber(&vy, env3);
-        vy.setDouble(d7);
+        char* env3 = (char*)call->Env;
+        double pointYCopy = GASValue_ToNumber(&ptProps[1], env3);
+        double skewedY = pointYCopy * GASValue_ToNumber(&vy, env3);
+        vy.setDouble(skewedY);
 
         rProps[1] = Value(static_cast<double>(m[5]));
-        GASValue_Add_0c350(&rProps[1], a1->Env, &vx);
-        GASValue_Add_0c350(&rProps[1], a1->Env, &vy);
+        GASValue_Add_0c350(&rProps[1], call->Env, &vx);
+        GASValue_Add_0c350(&rProps[1], call->Env, &vy);
 
         GASPointObject_SetProperties_afa20(
             (char*)newPt,
-            reinterpret_cast<long long*>((char*)((Struct_140da1da0_unk30*)a1->Env)->unkF0),
+            reinterpret_cast<long long*>((char*)((Struct_140da1da0_unk30*)call->Env)->unkF0),
             reinterpret_cast<char*>(rProps));
-        GASValue_SetAsObject((char*)a1->Result, (char*)newPt);
+        GASValue_SetAsObject((char*)call->Result, (char*)newPt);
     }
 
     if (newPt) {

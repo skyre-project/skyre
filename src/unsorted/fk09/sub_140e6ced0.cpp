@@ -22,6 +22,7 @@ __forceinline bool IsWhiteSpace3000(uint16_t c) {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" uint64_t sub_140e6ced0(
     uint8_t flags,
     u64 unused,
@@ -93,11 +94,11 @@ extern "C" uint64_t sub_140e6ced0(
                         }
 
                         if (!skipToNext) {
-                            s64 lo2 = 0;
-                            s64 hi2 = 0x6F;
+                            s64 searchLow = 0;
+                            s64 searchHigh = 0x6F;
                             bool forbiddenPrev = false;
-                            while (lo2 <= hi2) {
-                                int64_t mid = lo2 + (hi2 - lo2) / 2;
+                            while (searchLow <= searchHigh) {
+                                int64_t mid = searchLow + (searchHigh - searchLow) / 2;
                                 uint16_t k = g_FindWordWrapBreak_data[mid * 2];
                                 if (prev == k) {
                                     if ((reinterpret_cast<const uint8_t*>(g_FindWordWrapBreak_data)[mid * 4 + 2] & 2) != 0)
@@ -107,10 +108,10 @@ extern "C" uint64_t sub_140e6ced0(
                                 int64_t newHi = mid - 1;
                                 int64_t newLo = mid + 1;
                                 if (prev >= k)
-                                    newHi = hi2;
-                                hi2 = newHi;
+                                    newHi = searchHigh;
+                                searchHigh = newHi;
                                 if (prev >= k)
-                                    lo2 = newLo;
+                                    searchLow = newLo;
                             }
                             if (!forbiddenPrev)
                                 break;

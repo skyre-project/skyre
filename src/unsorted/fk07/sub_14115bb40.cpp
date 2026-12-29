@@ -19,22 +19,22 @@ struct __declspec(align(16)) SliceDesc {
 };
 }
 
-extern "C" void sub_14115bb40(Opaque_14115bb40_a1* a1, int a2, Opaque_14115bb40_a3* a3, Opaque_14115bb40_a4* a4, int requested /* src: GUESS (medium) */, SliceDesc* a6) {
+extern "C" void sub_14115bb40(Opaque_14115bb40_a1* owner /* src: GUESS (low) */, int totalCount /* src: GUESS (low) */, Opaque_14115bb40_a3* payloadA /* src: GUESS (low) */, Opaque_14115bb40_a4* payloadB /* src: GUESS (low) */, int requested /* src: GUESS (medium) */, SliceDesc* sliceOut /* src: GUESS (low) */) {
     int count = requested;
-    if (requested > a2)
-        count = a2;
-    int step = a2 / count;
-    a6[0].field78 = a3;
-    a6[0].end = step;
-    a6[0].field10 = a4;
-    a6[0].field70 = a1;
-    a6[0].start = 0;
+    if (requested > totalCount)
+        count = totalCount;
+    int step = totalCount / count;
+    sliceOut[0].field78 = payloadA;
+    sliceOut[0].end = step;
+    sliceOut[0].field10 = payloadB;
+    sliceOut[0].field70 = owner;
+    sliceOut[0].start = 0;
     int cur = step;
     for (s64 i = 1; i < count; ++i) {
-        a6[i] = a6[0];
-        a6[i].start = cur;
+        sliceOut[i] = sliceOut[0];
+        sliceOut[i].start = cur;
         cur += step;
-        a6[i].end = cur;
+        sliceOut[i].end = cur;
     }
-    a6[count - 1].end = a2;
+    sliceOut[count - 1].end = totalCount;
 }

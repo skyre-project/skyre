@@ -13,11 +13,11 @@ struct Struct_141093370_p {
 static_assert(sizeof(Struct_141093370_p) == 0x28, "Struct_141093370_p layout");
 }
 
-extern "C" void sub_141093370(bhkRefObject* self, Struct_141093370* a2) {
+extern "C" void sub_141093370(bhkRefObject* self, Struct_141093370* output /* src: GUESS (medium) */) {
     Struct_141093370_p* p = (Struct_141093370_p*)self->referencedObject;
     if (p) {
-        a2->unk00 = p->unk20;
+        output->unk00 = p->unk20;
     } else {
-        a2->unk00 = 0;
+        output->unk00 = 0;
     }
 }

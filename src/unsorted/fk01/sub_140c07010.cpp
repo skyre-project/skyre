@@ -39,14 +39,14 @@ struct PairEntry {
 };
 }  // namespace
 
-extern "C" void* sub_140c07010(Struct_140c07010_a1* a1, Struct_140c07010_a2* a2) {
-    char* target = (char*)a2;
+extern "C" void* sub_140c07010(Struct_140c07010_a1* ownerA /* src: GUESS (medium) */, Struct_140c07010_a2* ownerB /* src: GUESS (medium) */) {
+    char* target = (char*)ownerB;
     Struct_140c07010_src* src;
-    if (a1->unk78 <= a2->unk78) {
-        src = (Struct_140c07010_src*)a1;
+    if (ownerA->unk78 <= ownerB->unk78) {
+        src = (Struct_140c07010_src*)ownerA;
     } else {
-        src = (Struct_140c07010_src*)a2;
-        target = (char*)a1;
+        src = (Struct_140c07010_src*)ownerB;
+        target = (char*)ownerA;
     }
 
     int count = src->unk78;

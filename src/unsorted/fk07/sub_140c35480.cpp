@@ -18,8 +18,8 @@ struct Struct_140c35480_p {
 static_assert(sizeof(Struct_140c35480_p) == 0x60, "Struct_140c35480_p layout");
 }
 
-extern "C" void* sub_140c35480(Struct_140c32100* a1) {
-    Struct_140c35480_p* p = (Struct_140c35480_p*)a1->unk00;
+extern "C" void* sub_140c35480(Struct_140c32100* entryHolder /* src: GUESS (low) */) {
+    Struct_140c35480_p* p = (Struct_140c35480_p*)entryHolder->unk00;
     int t = p->unk18;
     if (t == 8) {
         if (p->unk20 == 1)

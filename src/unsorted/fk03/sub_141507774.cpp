@@ -3,6 +3,6 @@
 #include "types/BSImagespaceShaderISSAOCompositeSAO.h"
 #include "skd_derived.h"
 
-extern "C" BSImagespaceShaderISSAOCompositeSAO* sub_141507774(ImageSpaceEffect* a1, char a2) {
-    return (BSImagespaceShaderISSAOCompositeSAO*)SKD_DERIVED(BSImagespaceShaderISSAOCompositeSAO, a1)->DeletingDtor(a2);
+extern "C" BSImagespaceShaderISSAOCompositeSAO* sub_141507774(ImageSpaceEffect* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (BSImagespaceShaderISSAOCompositeSAO*)SKD_DERIVED(BSImagespaceShaderISSAOCompositeSAO, subobject)->DeletingDtor(deleteFlags);
 }

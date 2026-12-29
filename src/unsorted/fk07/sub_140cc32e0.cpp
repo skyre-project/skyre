@@ -3,8 +3,8 @@
 #include "types/hkpGskBaseAgent.h"
 #include <intrin.h>
 
-extern "C" void sub_140cc32e0(hkpGskBaseAgent* a1) {
+extern "C" void sub_140cc32e0(hkpGskBaseAgent* agentState /* src: GUESS (medium) */) {
     __m128 z = _mm_setzero_ps();
-    *(unsigned int*)&a1->timeOfSeparatingNormal = 0xBF800000u;
-    _mm_store_ps((float*)&a1->separatingNormal, z);
+    *(unsigned int*)&agentState->timeOfSeparatingNormal = 0xBF800000u;
+    _mm_store_ps((float*)&agentState->separatingNormal, z);
 }

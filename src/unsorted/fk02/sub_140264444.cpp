@@ -3,6 +3,6 @@
 #include "types/BGSMovableStatic.h"
 #include "skd_derived.h"
 
-extern "C" BGSMovableStatic* sub_140264444(BGSDestructibleObjectForm* a1, char a2) {
-    return (BGSMovableStatic*)SKD_DERIVED(BGSMovableStatic, a1)->DeletingDtor(a2);
+extern "C" BGSMovableStatic* sub_140264444(BGSDestructibleObjectForm* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (BGSMovableStatic*)SKD_DERIVED(BGSMovableStatic, subobject)->DeletingDtor(deleteFlags);
 }

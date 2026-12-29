@@ -3,6 +3,6 @@
 #include "types/BSImagespaceShaderDistantBlurFogged.h"
 #include "skd_derived.h"
 
-extern "C" BSImagespaceShaderDistantBlurFogged* sub_1415072f4(ImageSpaceEffect* a1, char a2) {
-    return (BSImagespaceShaderDistantBlurFogged*)SKD_DERIVED(BSImagespaceShaderDistantBlurFogged, a1)->DeletingDtor(a2);
+extern "C" BSImagespaceShaderDistantBlurFogged* sub_1415072f4(ImageSpaceEffect* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (BSImagespaceShaderDistantBlurFogged*)SKD_DERIVED(BSImagespaceShaderDistantBlurFogged, subobject)->DeletingDtor(deleteFlags);
 }

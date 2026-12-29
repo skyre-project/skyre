@@ -94,25 +94,25 @@ __forceinline unsigned int FindInArray(PtrArray* arr, unsigned long long val) {
 
 }  // namespace
 
-extern "C" void sub_1408054b0(Struct_1408054b0_a1_2* a1, u64 a2) {
-    if (!a2)
+extern "C" void sub_1408054b0(Struct_1408054b0_a1_2* owner /* src: GUESS (medium) */, u64 item /* src: GUESS (medium) */) {
+    if (!item)
         return;
 
-    SpinLockGuard guard((volatile unsigned long*)a1->unk48);
+    SpinLockGuard guard((volatile unsigned long*)owner->unk48);
 
-    if ((((Struct_1408054b0_a1_3*)a1)->unk50)) {
-        PtrArray* arr = (PtrArray*)a1->unk18;
-        if (FindInArray(arr, a2) == 0xFFFFFFFF) {
-            BSTArray_PushValue8(arr, &a2);
+    if ((((Struct_1408054b0_a1_3*)owner)->unk50)) {
+        PtrArray* arr = (PtrArray*)owner->unk18;
+        if (FindInArray(arr, item) == 0xFFFFFFFF) {
+            BSTArray_PushValue8(arr, &item);
         }
     } else {
-        PtrArray* arr = (PtrArray*)a1;
-        if (FindInArray(arr, a2) == 0xFFFFFFFF) {
-            BSTArray_PushValue8(arr, &a2);
+        PtrArray* arr = (PtrArray*)owner;
+        if (FindInArray(arr, item) == 0xFFFFFFFF) {
+            BSTArray_PushValue8(arr, &item);
         }
     }
 
-    PtrArray* active = (PtrArray*)a1->unk30;
+    PtrArray* active = (PtrArray*)owner->unk30;
     unsigned int idx = 0xFFFFFFFF;
     unsigned int n = active->size;
     unsigned int i = 0;
@@ -120,7 +120,7 @@ extern "C" void sub_1408054b0(Struct_1408054b0_a1_2* a1, u64 a2) {
         do {
             if (idx != 0xFFFFFFFF)
                 break;
-            if (active->data[i] == a2)
+            if (active->data[i] == item)
                 idx = i;
             ++i;
         } while (i < n);
@@ -130,7 +130,7 @@ extern "C" void sub_1408054b0(Struct_1408054b0_a1_2* a1, u64 a2) {
             unsigned int count = 1;
             if (rem < 1)
                 count = rem;
-            BSTArrayBase_MoveItems(a1->unk40, active->data, idx, n - count, count, 8);
+            BSTArrayBase_MoveItems(owner->unk40, active->data, idx, n - count, count, 8);
             --active->size;
         }
     }

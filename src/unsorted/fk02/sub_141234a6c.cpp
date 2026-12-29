@@ -4,6 +4,6 @@
 #include <stdint.h>
 #include "skd_derived.h"
 
-extern "C" MovementStateFollowPath* sub_141234a6c(IMovementState* a1, char a2) {
-    return (MovementStateFollowPath*)SKD_DERIVED(MovementStateFollowPath, a1)->DeletingDtor(a2);
+extern "C" MovementStateFollowPath* sub_141234a6c(IMovementState* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (MovementStateFollowPath*)SKD_DERIVED(MovementStateFollowPath, subobject)->DeletingDtor(deleteFlags);
 }

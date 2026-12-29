@@ -37,7 +37,7 @@ extern "C" unsigned int DAT_14325a844;
 
 extern "C" void hkArrayUtil_reserve(void* alloc, void* d, int count, int elemSize);  // 140aa36f0
 
-extern "C" int sub_140baac10(SubNode* src, Opaque_140baac10_a2* a2, ArrData* dst) {
+extern "C" int sub_140baac10(SubNode* src, Opaque_140baac10_a2* extraCtx /* src: GUESS (low) */, ArrData* dst) {
     int count = src->blocks.size;
     int cap = dst->capAndFlags & 0x3FFFFFFF;
     if (cap < count) {
@@ -65,7 +65,7 @@ extern "C" int sub_140baac10(SubNode* src, Opaque_140baac10_a2* a2, ArrData* dst
         SubNode* child = (SubNode*)src->children.data[j];
         char* base = (char*)dst->data[child->blockIdx] + child->byteOffset + 0x10;
         ArrData* childDst = new (base) ArrData();
-        if (sub_140baac10(child, a2, childDst) == 1)
+        if (sub_140baac10(child, extraCtx, childDst) == 1)
             return 1;
     }
     return 0;

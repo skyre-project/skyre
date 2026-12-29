@@ -171,62 +171,63 @@ extern "C" void** BSTSmartPointer_assign_MakeShared(void** a1, long long a2);  /
 extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c
 extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long size, unsigned long long count, void (*dtor)(void*));  // 1415a7e5c
 
-extern "C" void sub_14125e910(char* object /* src: GUESS (low) */, Struct_14125e910_v2* a2) {
-    Struct_14125e910_v2* v2 = a2;
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void sub_14125e910(char* object /* src: GUESS (low) */, Struct_14125e910_v2* source /* src: GUESS (low) */) {
+    Struct_14125e910_v2* sourceCopy = source;
     Struct_14125e910_a1* curObject = (Struct_14125e910_a1*)object;
 
-    sub_1412698d0(object, a2);
+    sub_1412698d0(object, source);
 
-    curObject->unk10C = v2->unk7C7;
-    curObject->unk10D = v2->unk7C1;
-    curObject->unk10E = v2->unk7C3;
-    curObject->unk104 = v2->unk7C8;
-    curObject->unkF8 = v2->unk5748;
+    curObject->unk10C = sourceCopy->unk7C7;
+    curObject->unk10D = sourceCopy->unk7C1;
+    curObject->unk10E = sourceCopy->unk7C3;
+    curObject->unk104 = sourceCopy->unk7C8;
+    curObject->unkF8 = sourceCopy->unk5748;
 
     SharedPair newShared;
-    Opaque_14125e910_v4* v4 = (Opaque_14125e910_v4*)BSTSmartPointer_assign_MakeShared((void**)&newShared, (long long)(&v2->unk5750));
-    std_shared_ptr_assign_8eec0((void**)&curObject->unk1A0, (void**)v4);
+    Opaque_14125e910_v4* sharedHandle = (Opaque_14125e910_v4*)BSTSmartPointer_assign_MakeShared((void**)&newShared, (long long)(&sourceCopy->unk5750));
+    std_shared_ptr_assign_8eec0((void**)&curObject->unk1A0, (void**)sharedHandle);
     release_ref(newShared.ref);
 
-    int64_t unk5CF8 = v2->unk5CF8;
-    if (unk5CF8 == (int64_t)v2->unk5D00)
-        unk5CF8 = (int64_t)(&v2->unk5D18);
+    int64_t unk5CF8 = sourceCopy->unk5CF8;
+    if (unk5CF8 == (int64_t)sourceCopy->unk5D00)
+        unk5CF8 = (int64_t)(&sourceCopy->unk5D18);
 
     VecPair vecPair = {nullptr, nullptr, nullptr};
-    int64_t accumulatorsEnd = unk5CF8 + 0x5A8LL * (int64_t)v2->unk5D10;
+    int64_t accumulatorsEnd = unk5CF8 + 0x5A8LL * (int64_t)sourceCopy->unk5D10;
     SharedPair* i = vecPair.last;
 
     for (; unk5CF8 != accumulatorsEnd; unk5CF8 += 0x5A8) {
-        SharedPair v45;
-        BSTSmartPointer_assign_MakeShared((void**)&v45, unk5CF8);
+        SharedPair accumulator;
+        BSTSmartPointer_assign_MakeShared((void**)&accumulator, unk5CF8);
         SharedPair* first = vecPair.first;
         if (first == i) {
         LABEL_11:
             if (vecPair.end == i) {
-                ReallocInsertElem16(&vecPair, i, &v45);
+                ReallocInsertElem16(&vecPair, i, &accumulator);
                 i = vecPair.last;
             } else {
                 i->ptr = nullptr;
                 volatile long** reference = &i->ref;
                 *reference = nullptr;
-                if (v45.ref) {
-                    _InterlockedIncrement(v45.ref + 2);
+                if (accumulator.ref) {
+                    _InterlockedIncrement(accumulator.ref + 2);
                     i = vecPair.last;
                 }
-                i->ptr = v45.ptr;
-                *reference = v45.ref;
+                i->ptr = accumulator.ptr;
+                *reference = accumulator.ref;
                 ++i;
                 vecPair.last = i;
             }
         } else {
-            while (!(*(uint8_t(__fastcall**)(void*, void*))(*(uintptr_t*)first->ptr + 0x20))(first->ptr, v45.ptr)) {
+            while (!(*(uint8_t(__fastcall**)(void*, void*))(*(uintptr_t*)first->ptr + 0x20))(first->ptr, accumulator.ptr)) {
                 ++first;
                 if (first == i)
                     goto LABEL_11;
             }
         }
-        if (v45.ref) {
-            release_ref(v45.ref);
+        if (accumulator.ref) {
+            release_ref(accumulator.ref);
             i = vecPair.last;
         }
     }
@@ -238,10 +239,10 @@ extern "C" void sub_14125e910(char* object /* src: GUESS (low) */, Struct_14125e
             IAllocatorFunctor allocatorFunctor;
             allocatorFunctor.vtbl = vtbl_1417e16e8;
             allocatorFunctor.target = &curObject->unk1B0;
-            unsigned v13 = BSTArrayBase_AddUninitialized(&curObject->unk1C0, &allocatorFunctor, curObject->unk1B8, 0x10u);
+            unsigned newIndex = BSTArrayBase_AddUninitialized(&curObject->unk1C0, &allocatorFunctor, curObject->unk1B8, 0x10u);
             allocatorFunctor.vtbl = vtbl_1417e1408;
-            if (v13 != 0xFFFFFFFF) {
-                SharedPair* entry = (SharedPair*)((uintptr_t)curObject->unk1B0 + 0x10ULL * v13);
+            if (newIndex != 0xFFFFFFFF) {
+                SharedPair* entry = (SharedPair*)((uintptr_t)curObject->unk1B0 + 0x10ULL * newIndex);
                 entry->ptr = nullptr;
                 entry->ref = nullptr;
                 volatile long* reference = reloadedFirst->ref;
@@ -254,24 +255,24 @@ extern "C" void sub_14125e910(char* object /* src: GUESS (low) */, Struct_14125e
             }
             ++reloadedFirst;
         } while (reloadedFirst != i);
-        v2 = a2;
+        sourceCopy = source;
         curObject = (Struct_14125e910_a1*)object;
     }
 
-    uintptr_t v16 = (uintptr_t)vecPair.first;
-    if (v16) {
-        std_Destroy_range_std_shared_ptr(v16, (__int64)i);
-        uintptr_t copy = v16;
-        if ((((uintptr_t)vecPair.end - v16) & ~0xFULL) >= 0x1000) {
-            v16 = *(uintptr_t*)(v16 - 8);
-            if ((uintptr_t)(copy - v16 - 8) > 0x1F)
+    uintptr_t pairBase = (uintptr_t)vecPair.first;
+    if (pairBase) {
+        std_Destroy_range_std_shared_ptr(pairBase, (__int64)i);
+        uintptr_t copy = pairBase;
+        if ((((uintptr_t)vecPair.end - pairBase) & ~0xFULL) >= 0x1000) {
+            pairBase = *(uintptr_t*)(pairBase - 8);
+            if ((uintptr_t)(copy - pairBase - 8) > 0x1F)
                 _invalid_parameter_noinfo_noreturn();
         }
-        operator_delete_sized(v16);
+        operator_delete_sized(pairBase);
     }
 
     BigObj big;
-    sub_14126cd50(&big, v2);
+    sub_14126cd50(&big, sourceCopy);
 
     uint64_t* srcCursor = big.v60;
     if (big.v57 != big.v58)
@@ -280,92 +281,92 @@ extern "C" void sub_14125e910(char* object /* src: GUESS (low) */, Struct_14125e
     uint64_t* j = &srcCursor[big.v59];
 
     unsigned categoryFlag;
-    volatile long* v69;
+    volatile long* pairRef;
 
     for (; srcCursor != j; curSrcCursor = srcCursor) {
-        uint64_t v19 = *srcCursor;
-        categoryFlag = sub_1412b4530(v19);
-        if (v19 >= 0xC)
+        uint64_t category = *srcCursor;
+        categoryFlag = sub_1412b4530(category);
+        if (category >= 0xC)
             std_vector_Xlen_74340(big.v64);
-        const char** first = big.v64[v19].first;
-        const char** v21 = first + 0x39 * (((intptr_t)big.v64[v19].last - (intptr_t)first) / 0x1C8LL);
-        if (first != v21) {
+        const char** first = big.v64[category].first;
+        const char** segmentEnd = first + 0x39 * (((intptr_t)big.v64[category].last - (intptr_t)first) / 0x1C8LL);
+        if (first != segmentEnd) {
             SharedPair** unk228 = (SharedPair**)&curObject->unk228;
             do {
-                const char* v23 = *first;
-                if (first[2] == v23)
-                    v23 = (const char*)(first + 4);
+                const char* nameKey = *first;
+                if (first[2] == nameKey)
+                    nameKey = (const char*)(first + 4);
                 uint32_t unk238 = curObject->unk238;
                 SharedPair* cursor = unk238 ? *unk228 : nullptr;
-                SharedPair v44;
+                SharedPair found;
                 volatile long* reference;
                 while (1) {
-                    SharedPair* v26 = unk238 ? (*unk228 + unk238) : nullptr;
-                    if (cursor == v26) {
-                        v44.ptr = nullptr;
-                        v44.ref = nullptr;
+                    SharedPair* searchEnd = unk238 ? (*unk228 + unk238) : nullptr;
+                    if (cursor == searchEnd) {
+                        found.ptr = nullptr;
+                        found.ref = nullptr;
                         reference = nullptr;
                         goto LABEL_57;
                     }
                     Struct_14125e910_v27* ptr = (Struct_14125e910_v27*)cursor->ptr;
                     const char* unk98 = (const char*)ptr->unk98;
                     const char* cmp = unk98 ? unk98 : str_Empty_19;
-                    if (cmp == v23) {
+                    if (cmp == nameKey) {
                         reference = cursor->ref;
                         if (reference) {
                             _InterlockedIncrement(reference + 2);
                             ptr = (Struct_14125e910_v27*)cursor->ptr;
                             reference = cursor->ref;
                         }
-                        v44.ptr = ptr;
-                        v44.ref = reference;
+                        found.ptr = ptr;
+                        found.ref = reference;
                         break;
                     }
                     ++cursor;
                 }
             LABEL_57:
-                if (!v44.ptr) {
-                    Opaque_14125e910_v30* v30 = (Opaque_14125e910_v30*)BSPlatform_ContentId_GetText(object + 0xD0);
-                    Rec v55;
-                    Rec* v31 = (Rec*)BSPlatform_ContentId_ContentId_FromPath(&v55, v30);
-                    SharedPair v53;
-                    SharedPair* contentVersion = (SharedPair*)BSPlatform_ContentVersion_Make((void**)&v53, v31, first);
+                if (!found.ptr) {
+                    Opaque_14125e910_v30* pathText = (Opaque_14125e910_v30*)BSPlatform_ContentId_GetText(object + 0xD0);
+                    Rec pathId;
+                    Rec* pathRecord = (Rec*)BSPlatform_ContentId_ContentId_FromPath(&pathId, pathText);
+                    SharedPair versionPair;
+                    SharedPair* contentVersion = (SharedPair*)BSPlatform_ContentVersion_Make((void**)&versionPair, pathRecord, first);
                     Opaque_14125e910_v33* ptr = (Opaque_14125e910_v33*)contentVersion->ptr;
                     volatile long* reloadedReference = contentVersion->ref;
                     contentVersion->ptr = nullptr;
                     contentVersion->ref = nullptr;
-                    v44.ptr = ptr;
-                    v69 = reloadedReference;
-                    v44.ref = reloadedReference;
+                    found.ptr = ptr;
+                    pairRef = reloadedReference;
+                    found.ref = reloadedReference;
                     release_ref(reference);
-                    release_ref(v53.ref);
+                    release_ref(versionPair.ref);
 
                     IAllocatorFunctor allocatorFunctor;
                     allocatorFunctor.vtbl = vtbl_1417e16e8;
                     allocatorFunctor.target = unk228;
-                    unsigned v36 = BSTArrayBase_AddUninitialized(&curObject->unk238, &allocatorFunctor, curObject->unk230, 0x10u);
+                    unsigned pairIndex = BSTArrayBase_AddUninitialized(&curObject->unk238, &allocatorFunctor, curObject->unk230, 0x10u);
                     allocatorFunctor.vtbl = vtbl_1417e1408;
-                    if (v36 != 0xFFFFFFFF) {
-                        SharedPair* entry = *unk228 + v36;
+                    if (pairIndex != 0xFFFFFFFF) {
+                        SharedPair* entry = *unk228 + pairIndex;
                         entry->ptr = nullptr;
                         entry->ref = nullptr;
-                        if (v69)
-                            _InterlockedIncrement(v69 + 2);
-                        entry->ptr = v44.ptr;
-                        entry->ref = v69;
+                        if (pairRef)
+                            _InterlockedIncrement(pairRef + 2);
+                        entry->ptr = found.ptr;
+                        entry->ref = pairRef;
                     }
                 }
-                Struct_14125e910_v38* v38 = (Struct_14125e910_v38*)v44.ptr;
-                sub_141298320(v38, &categoryFlag);
+                Struct_14125e910_v38* entryRecord = (Struct_14125e910_v38*)found.ptr;
+                sub_141298320(entryRecord, &categoryFlag);
                 if (!sub_140ce8220((char*)&curObject->unk98)) {
-                    const char* unk38 = (const char*)v38->unk38;
+                    const char* unk38 = (const char*)entryRecord->unk38;
                     if (!unk38)
                         unk38 = str_Empty_19;
-                    sub_140ce7e10((unsigned int*)&curObject->unk98, v38->unk78, unk38, 0);
+                    sub_140ce7e10((unsigned int*)&curObject->unk98, entryRecord->unk78, unk38, 0);
                 }
-                release_ref(v44.ref);
+                release_ref(found.ref);
                 first += 0x39;
-            } while (first != v21);
+            } while (first != segmentEnd);
             srcCursor = curSrcCursor;
             curObject = (Struct_14125e910_a1*)object;
         }
@@ -380,5 +381,5 @@ extern "C" void sub_14125e910(char* object /* src: GUESS (low) */, Struct_14125e
     std_vector_dtor_73e60(big.v62);
     bnet_AccountRecord_dtor(big.v61);
     sub_14126eab0(big.v56);
-    GetDownloadInfo_920f0(a2, &curObject->unk88, (int*)&curObject->unk98, &curObject->unkB0, (void**)&curObject->unk138);
+    GetDownloadInfo_920f0(source, &curObject->unk88, (int*)&curObject->unk98, &curObject->unkB0, (void**)&curObject->unk138);
 }

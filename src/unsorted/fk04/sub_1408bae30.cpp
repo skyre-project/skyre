@@ -91,17 +91,18 @@ struct CmdPair {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_1408bae30() {
     Struct_1408bae30_tlsPtr* tlsPtr = (Struct_1408bae30_tlsPtr*)&tls_slot_6a0;
-    Struct_1408bae30_v1* v1 = (Struct_1408bae30_v1*)((Struct_1408bae30_unk158*)tlsPtr->unk00->unk158)->unk20;
-    Opaque_1408bae30_v2* v2 = nullptr;
+    Struct_1408bae30_v1* state = (Struct_1408bae30_v1*)((Struct_1408bae30_unk158*)tlsPtr->unk00->unk158)->unk20;
+    Opaque_1408bae30_v2* target = nullptr;
 
     HandleAndPtr hp;
-    if (v1->unkC8 != 0) {
-        hp.ptr = (char*)v1->unkD0;
+    if (state->unkC8 != 0) {
+        hp.ptr = (char*)state->unkD0;
         hp.handle = 0;
     } else {
-        hp.handle = v1->unk28;
+        hp.handle = state->unk28;
         hp.ptr = nullptr;
     }
 
@@ -117,9 +118,9 @@ extern "C" void sub_1408bae30() {
     if ((resolved->unkC8 & 0xB0000000u) == 0) {
         CmdPair cmd = *(CmdPair*)(tlsPtr->unk00)->unk128;
         if (cmd.base) {
-            v2 = (Opaque_1408bae30_v2*)(*cmd.base + cmd.offset);
+            target = (Opaque_1408bae30_v2*)(*cmd.base + cmd.offset);
         }
-        sub_1408b8b40(v2);
+        sub_1408b8b40(target);
         CombatBehaviorThread_Ascend(tlsPtr->unk00);
     }
 }

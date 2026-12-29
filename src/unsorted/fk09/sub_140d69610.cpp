@@ -88,13 +88,14 @@ extern "C" void GASArrayObject_JoinToString(const void* a1, void* a2, GStringBuf
 
 extern "C" char DAT_141b58020[];
 
-extern "C" void sub_140d69610(GASFnCall* a1) {
-    if (!GASFnCall_CheckThisPtr(a1, 7)) {
-        GASFnCall_ThisPtrError(a1, "Array", 0, 0);
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void sub_140d69610(GASFnCall* call /* src: GUESS (medium) */) {
+    if (!GASFnCall_CheckThisPtr(call, 7)) {
+        GASFnCall_ThisPtrError(call, "Array", 0, 0);
         return;
     }
 
-    char* pThis = (char*)a1->ThisPtr;
+    char* pThis = (char*)call->ThisPtr;
     Struct_140d69610_arr* arr = (Struct_140d69610_arr*)(pThis ? (pThis - 0x20) : nullptr);
 
     int depth = ++arr->unk90;
@@ -102,8 +103,8 @@ extern "C" void sub_140d69610(GASFnCall* a1) {
         __int64 logPtr = arr->unk68;
         GFxLogBase_GFxLog_LogScriptError(logPtr + 0x18, "256 levels of recursion is reached\n");
 
-        Struct_140d0cd70* res = (Struct_140d0cd70*)a1->Result;  // src: GUESS (confidence: low) (read off the code: res -> Struct_140d0cd70)
-        Struct_140d69610_env* env = (Struct_140d69610_env*)a1->Env;
+        Struct_140d0cd70* res = (Struct_140d0cd70*)call->Result;  // src: GUESS (confidence: low) (read off the code: res -> Struct_140d0cd70)
+        Struct_140d69610_env* env = (Struct_140d69610_env*)call->Env;
         Struct_140d69610_sc* sc = (Struct_140d69610_sc*)env->unkF0;
         if (res->unk00 >= 5u) {
             GASValue_DropRefs(res);
@@ -114,20 +115,20 @@ extern "C" void sub_140d69610(GASFnCall* a1) {
         ++emptyStr->unk10;
     } else {
         StringBuffer buf;
-        Struct_140d69610_env* env = (Struct_140d69610_env*)a1->Env;
+        Struct_140d69610_env* env = (Struct_140d69610_env*)call->Env;
         Struct_140d69610_sc* sc = (Struct_140d69610_sc*)env->unkF0;
         GStringBuffer_ctor_fcaa0((GStringBuffer*)&buf, (GMemoryHeap*)sc->unk520);
-        GASArrayObject_JoinToString(arr, a1->Env, (GStringBuffer*)&buf, ",");
+        GASArrayObject_JoinToString(arr, call->Env, (GStringBuffer*)&buf, ",");
 
         char* strData = buf.pData ? buf.pData : str_Empty_19;
         unsigned long long strLen = buf.size;
 
-        GASEnvironment* env2 = a1->Env;
-        Struct_140d12200* sc2 = (Struct_140d12200*)(*(int64_t*)&env2->StringContext_pContext);
-        Struct_140cf4d20* strNode = (Struct_140cf4d20*)GASStringManager_CreateStringNode_0a130(sc2->unk4F8, strData, strLen);
+        GASEnvironment* env2 = call->Env;
+        Struct_140d12200* stringContext = (Struct_140d12200*)(*(int64_t*)&env2->StringContext_pContext);
+        Struct_140cf4d20* strNode = (Struct_140cf4d20*)GASStringManager_CreateStringNode_0a130(stringContext->unk4F8, strData, strLen);
         ++strNode->unk10;
 
-        Struct_140d0cd70* res = (Struct_140d0cd70*)a1->Result;
+        Struct_140d0cd70* res = (Struct_140d0cd70*)call->Result;
         if (res->unk00 >= 5u) {
             GASValue_DropRefs(res);
         }

@@ -1,9 +1,9 @@
 // name: hkbCompiledExpressionSet::isOperatorLeftAssociative  // src: FO4_PDB (hkbCompiledExpressionSet::isOperatorLeftAssociative, Diaphora partial match (Local affinity, ratio 0.944), agrees with candidate rank 1)
 // Checks whether an enum value in edx is one of cases 0x0e..0x19 or 0x20 (in range 1..0x2b).
 #include "types/hkbCompiledExpressionSet.h"
-extern "C" bool sub_140b219a0(hkbCompiledExpressionSet* a1, int a2) {
-    (void)a1;
-    switch (a2) {
+extern "C" bool sub_140b219a0(hkbCompiledExpressionSet* exprSet /* src: GUESS (medium) */, int tokenType /* src: GUESS (medium) */) {
+    (void)exprSet;
+    switch (tokenType) {
     case 0x01:
     case 0x02:
     case 0x03:

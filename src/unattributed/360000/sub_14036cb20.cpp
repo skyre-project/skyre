@@ -23,7 +23,7 @@ struct EhScope {
 };
 }
 
-extern "C" unsigned sub_14036cb20(clib::BSTArray<void>* self, EffectSetting* a2, float a3, int a4) {
+extern "C" unsigned sub_14036cb20(clib::BSTArray<void>* self, EffectSetting* effectSetting /* src: GUESS (low) */, float magnitude /* src: GUESS (low) */, int duration /* src: GUESS (low) */) {
     AllocFunctor allocator;  // src: GUESS (medium) allocator functor passed to sub_140ce0a20
     EhScope ehGuard;  // src: GUESS (medium) unwind guard holding the functor
     ehGuard.f = &allocator;
@@ -32,7 +32,7 @@ extern "C" unsigned sub_14036cb20(clib::BSTArray<void>* self, EffectSetting* a2,
     unsigned idx = BSTArrayBase_AddUninitialized(&self->size, &allocator, self->capacity, 0x28);  // src: GUESS (medium) element index, 0xFFFFFFFF means not found
     allocator.vt = BSTArrayBase_IAllocatorFunctor_vftable;
     if (idx != 0xFFFFFFFFu) {
-        Effect_ctor(*(char**)self + (size_t)idx * 0x28, a2, a3, a4, 0);
+        Effect_ctor(*(char**)self + (size_t)idx * 0x28, effectSetting, magnitude, duration, 0);
     }
     return idx;
 }

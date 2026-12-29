@@ -6,9 +6,9 @@
 
 extern "C" __m128 DAT_1419e6c70[8];
 
-extern "C" __m128* sub_140b37130(const __m128* a1, __m128* spheres /* src: GUESS (medium) */) {
-    __m128 scale = a1[3];
-    scale.m128_f32[3] = a1[2].m128_f32[0];
+extern "C" __m128* sub_140b37130(const __m128* vectors /* src: GUESS (medium) */, __m128* spheres /* src: GUESS (medium) */) {
+    __m128 scale = vectors[3];
+    scale.m128_f32[3] = vectors[2].m128_f32[0];
     __m128 s = scale;
     for (int i = 0; i < 8; i += 2) {
         __m128 oddVertex = _mm_mul_ps(FloatTable_1[i + 1], s);

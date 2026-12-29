@@ -3,6 +3,6 @@
 #include "types/MovementHandlerAgentPlayerControls.h"
 #include "skd_derived.h"
 
-extern "C" MovementHandlerAgentPlayerControls* sub_1407a4d38(IMovementSetPlayerControls* a1, char a2) {
-    return (MovementHandlerAgentPlayerControls*)SKD_DERIVED(MovementHandlerAgentPlayerControls, a1)->DeletingDtor(a2);
+extern "C" MovementHandlerAgentPlayerControls* sub_1407a4d38(IMovementSetPlayerControls* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (MovementHandlerAgentPlayerControls*)SKD_DERIVED(MovementHandlerAgentPlayerControls, subobject)->DeletingDtor(deleteFlags);
 }

@@ -2,11 +2,11 @@
 // Bit-test helper for bitfield at offset +0x665 (bits 0..0xE4)
 #include <stdint.h>
 
-extern "C" bool sub_140ded420(const char* a1, int a2) {
-    if ((unsigned int)a2 <= 0xE4) {
-        int byteIdx = a2 >> 3;
-        unsigned char mask = (unsigned char)(1 << ((unsigned char)(a2 - 8 * byteIdx)));
-        if ((a1[byteIdx + 0x665] & mask) != 0)
+extern "C" bool sub_140ded420(const char* bitfield /* src: GUESS (medium) */, int bitIndex /* src: GUESS (medium) */) {
+    if ((unsigned int)bitIndex <= 0xE4) {
+        int byteIdx = bitIndex >> 3;
+        unsigned char mask = (unsigned char)(1 << ((unsigned char)(bitIndex - 8 * byteIdx)));
+        if ((bitfield[byteIdx + 0x665] & mask) != 0)
             return true;
     }
     return false;

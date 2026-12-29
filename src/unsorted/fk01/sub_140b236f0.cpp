@@ -29,18 +29,18 @@ struct Struct_140b236f0_a1 {
 static_assert(sizeof(Struct_140b236f0_a1) == 0xA0, "Struct_140b236f0_a1 layout");
 }
 
-extern "C" float sub_140b236f0(hkbBlenderGenerator* a1, int a2) {
-    uint16_t flags = a1->flags;
+extern "C" float sub_140b236f0(hkbBlenderGenerator* blendNode /* src: GUESS (medium) */, int childIndex /* src: GUESS (medium) */) {
+    uint16_t flags = blendNode->flags;
     if ((flags & 0x10) != 0) {
-        if (a2 == (int16_t)(unsigned short)a1->endIntervalIndex)
-            return a1->endIntervalWeight;
-        if (a2 == (int16_t)(unsigned short)a1->beginIntervalIndex)
-            return 1.0f - a1->endIntervalWeight;
+        if (childIndex == (int16_t)(unsigned short)blendNode->endIntervalIndex)
+            return blendNode->endIntervalWeight;
+        if (childIndex == (int16_t)(unsigned short)blendNode->beginIntervalIndex)
+            return 1.0f - blendNode->endIntervalWeight;
         return 0.0f;
     }
 
-    char** arr = (char**)a1->children.data;
-    float val = ((Struct_140b236f0_a2*)arr[a2])->unk40;
+    char** arr = (char**)blendNode->children.data;
+    float val = ((Struct_140b236f0_a2*)arr[childIndex])->unk40;
     float clamped = 0.0f;
     if (val >= 0.0f)
         clamped = val < 1.0f ? val : 1.0f;

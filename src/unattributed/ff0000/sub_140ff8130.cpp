@@ -77,23 +77,24 @@ namespace {
 struct Frustum { char planes[96]; unsigned m0, m1; unsigned f68, f6c; };    // sub_140fe8d40 writes +0x68/+0x6c
 static_assert(sizeof(Frustum) == 0x70, "retail size (room 0x80)");
 }
+// locals: src: GUESS (confidence: low) (named from their use)
 #define PUSHOP(v) do { unsigned _i = ((Struct_140ff8130_PUSHOP_self*)self)->unkBC; ((Struct_140ff8130_PUSHOP_self*)self)->unkBC = _i + 1; ((Struct_PUSHOP_unk18_el*)(((Struct_140ff8130_PUSHOP_self*)self)->unk18))[(unsigned long long)_i].unk00 = (v); } while (0)
 extern "C" void sub_140ff8130(char* self, BSOcclusionPlane* o) {
     BSCompoundFrustum* const self_ = (BSCompoundFrustum*)self;
   int k = BSOcclusionPlane_GetJoinedPlaneType(o);
-  s64 lVar6 = 0x100;
-  long long lVar8;
-  long long lVar13;
+  s64 offsetDefault = 0x100;
+  long long linkOffset;
+  long long linkTarget;
   if (k == 1) {
-    lVar13 = (o->linkedPlanes[1]);
-    lVar8 = 0x110;
+    linkTarget = (o->linkedPlanes[1]);
+    linkOffset = 0x110;
   } else {
-    lVar13 = (o->linkedPlanes[0]);
-    lVar8 = 0x108;
-    lVar6 = 0xf8;
+    linkTarget = (o->linkedPlanes[0]);
+    linkOffset = 0x108;
+    offsetDefault = 0xf8;
   }
-  if (lVar13 != 0) lVar8 = lVar6;
-  BSOcclusionPlane* n = *(BSOcclusionPlane**)(((char*)o) + lVar8);  // src: GUESS (confidence: medium) (read off the code: member BSOcclusionPlane)
+  if (linkTarget != 0) linkOffset = offsetDefault;
+  BSOcclusionPlane* n = *(BSOcclusionPlane**)(((char*)o) + linkOffset);  // src: GUESS (confidence: medium) (read off the code: member BSOcclusionPlane)
   if (n != 0) {
     float corners[12];
     float pl[4], pq[4];
@@ -105,19 +106,19 @@ extern "C" void sub_140ff8130(char* self, BSOcclusionPlane* o) {
     fr.m0 = 0x3f; fr.m1 = 0x3f;
     o->GetFrustumPlanes((Opaque_140fe8a60_eye__p*)pos, (unsigned*)&fr);
     BSOcclusionPlane_GetVertices(o, corners);
-    float* q0 = (float*)NiPlane_ctor_f74f0(pl, corners, ((Struct_140ff8130_corners*)corners)->unk0C, ((Struct_140ff8130_corners_v*)corners)->unk18);
-    (void)q0;
-    char c1 = 2;
-    float d1 = (pl[1] * pos[1] + pl[0] * pos[0] + pl[2] * pos[2]) - pl[3];
-    if (0.0f <= d1) c1 = 0.0f < d1;
+    float* cornerPlane = (float*)NiPlane_ctor_f74f0(pl, corners, ((Struct_140ff8130_corners*)corners)->unk0C, ((Struct_140ff8130_corners_v*)corners)->unk18);
+    (void)cornerPlane;
+    char sideFirst = 2;
+    float firstDistance = (pl[1] * pos[1] + pl[0] * pos[0] + pl[2] * pos[2]) - pl[3];
+    if (0.0f <= firstDistance) sideFirst = 0.0f < firstDistance;
     n->GetFrustumPlanes((Opaque_140fe8a60_eye__p*)pos, (unsigned*)&fr);
     BSOcclusionPlane_GetVertices(n, corners);
     float* q = (float*)NiPlane_ctor_f74f0(pq, corners, ((Struct_140ff8130_corners*)corners)->unk0C, ((Struct_140ff8130_corners*)corners)->unk18);
-    float a0 = q[0], a1 = q[1], a2 = q[2];
-    float d2 = (a1 * pos[1] + a0 * pos[0] + a2 * pos[2]) - q[3];
-    char c2 = 2;
-    if (0.0f <= d2) c2 = 0.0f < d2;
-    if (*(int*)&n->cullResult == 1 && c1 == c2) {
+    float normalX = q[0], a1 = q[1], a2 = q[2];
+    float secondDistance = (a1 * pos[1] + normalX * pos[0] + a2 * pos[2]) - q[3];
+    char sideSecond = 2;
+    if (0.0f <= secondDistance) sideSecond = 0.0f < secondDistance;
+    if (*(int*)&n->cullResult == 1 && sideFirst == sideSecond) {
       if (k != 0) {
         if (k != 1) return;
         if (*(int*)&self_->functionOperators.size <= *(int*)&self_->freeOp + 0xc) BSTArray_SetSize_f99b0((char*)&((BSCompoundFrustum*)self)->functionOperators.data, self_->functionOperators.size + 0xc);
@@ -139,18 +140,18 @@ extern "C" void sub_140ff8130(char* self, BSOcclusionPlane* o) {
         unsigned bits2 = 8;
         o->GetFrustumPlanes((Opaque_140fe8a60_eye__p*)pos, (unsigned*)&((Struct_140ff8130_self_el*)(*(char**)self))[(unsigned long long)self_->freePlane]);
         o->GetFrustumPlanes((Opaque_140fe8a60_eye__p*)pos, (unsigned*)&((Struct_140ff8130_self_el*)(*(char**)self))[(unsigned long long)(*(int*)&self_->freePlane + 2)]);
-        long long l6 = (o->linkedPlanes[1]);
-        if (l6 == 0) bits = 8;
-        unsigned* p1 = (unsigned*)&((Struct_140ff8130_self_el*)(*(char**)self))[(unsigned long long)(*(int*)&self_->freePlane + 2)].unk60[0];
-        *p1 = *p1 & ~bits;
-        long long l13 = 0x110;
-        if (l6 != 0) l13 = 0x100;
-        BSOcclusionPlane* u4 = (BSOcclusionPlane*)(*(void**)(((char*)o) + l13));
-        u4->GetFrustumPlanes((Opaque_140fe8a60_eye__p*)pos, (unsigned*)&((Struct_140ff8130_self_el*)(*(char**)self))[(unsigned long long)(*(int*)&self_->freePlane + 1)]);
-        u4->GetFrustumPlanes((Opaque_140fe8a60_eye__p*)pos, (unsigned*)&((Struct_140ff8130_self_el*)(*(char**)self))[(unsigned long long)(*(int*)&self_->freePlane + 3)]);
-        if (l6 == 0) bits2 = 0x10;
-        unsigned* p2 = (unsigned*)&((Struct_140ff8130_self_el*)(*(char**)self))[(unsigned long long)(*(int*)&self_->freePlane + 3)].unk60[0];
-        *p2 = *p2 & ~bits2;
+        long long hasSecondLink = (o->linkedPlanes[1]);
+        if (hasSecondLink == 0) bits = 8;
+        unsigned* flagWordA = (unsigned*)&((Struct_140ff8130_self_el*)(*(char**)self))[(unsigned long long)(*(int*)&self_->freePlane + 2)].unk60[0];
+        *flagWordA = *flagWordA & ~bits;
+        long long secondOffset = 0x110;
+        if (hasSecondLink != 0) secondOffset = 0x100;
+        BSOcclusionPlane* neighborPlane = (BSOcclusionPlane*)(*(void**)(((char*)o) + secondOffset));
+        neighborPlane->GetFrustumPlanes((Opaque_140fe8a60_eye__p*)pos, (unsigned*)&((Struct_140ff8130_self_el*)(*(char**)self))[(unsigned long long)(*(int*)&self_->freePlane + 1)]);
+        neighborPlane->GetFrustumPlanes((Opaque_140fe8a60_eye__p*)pos, (unsigned*)&((Struct_140ff8130_self_el*)(*(char**)self))[(unsigned long long)(*(int*)&self_->freePlane + 3)]);
+        if (hasSecondLink == 0) bits2 = 0x10;
+        unsigned* flagWordB = (unsigned*)&((Struct_140ff8130_self_el*)(*(char**)self))[(unsigned long long)(*(int*)&self_->freePlane + 3)].unk60[0];
+        *flagWordB = *flagWordB & ~bits2;
         self_->freePlane = self_->freePlane + 4;
         return;
       }

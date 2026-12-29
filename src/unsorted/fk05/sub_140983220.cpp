@@ -222,12 +222,13 @@ struct RefHolder {
 
 }  // namespace
 
-extern "C" long long sub_140983220(_A0xd9af04ff__pdateStarText* a1, RefHolder* a2) {
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" long long sub_140983220(_A0xd9af04ff__pdateStarText* view /* src: GUESS (low) */, RefHolder* starRef /* src: GUESS (low) */) {
     struct ByValue {
         RefHolder* h;
         __forceinline ~ByValue() { h->~RefHolder(); }
-    } release = {a2};  // a2 is a by-value smart pointer: the callee releases it (retail +0x3e5)
-    Struct_140983220_obj* obj = (Struct_140983220_obj*)a2->p;
+    } release = {starRef};  // starRef is a by-value smart pointer: the callee releases it (retail +0x3e5)
+    Struct_140983220_obj* obj = (Struct_140983220_obj*)starRef->p;
     if (obj->unk40 == 0) {
         float* posPtr = (float*)obj->unk50;
         float pos[3];
@@ -239,16 +240,16 @@ extern "C" long long sub_140983220(_A0xd9af04ff__pdateStarText* a1, RefHolder* a
         float x = 0.0f;
         float y = 0.0f;
 
-        NiCamera_WorldPtToScreenPtNoClip(a1->camera, pos, &x, &y, &z, kFloat_1em5);
+        NiCamera_WorldPtToScreenPtNoClip(view->camera, pos, &x, &y, &z, kFloat_1em5);
 
         if (z > 0.0f && x >= 0.0f) {
             float one = kFloat_1_copy10;
             if (x <= one && y >= 0.0f && y <= one) {
-                ActorValueInfo* mgr = ActorValueList_GetActorValueInfo(((Struct_140983220_p*)a2->p)->unk44);
+                ActorValueInfo* mgr = ActorValueList_GetActorValueInfo(((Struct_140983220_p*)starRef->p)->unk44);
                 BGSSkillPerkTreeNode* unk118 = mgr->perkTree;
-                int v6 = ((Struct_140983220_p*)a2->p)->unk48;
+                int rank = ((Struct_140983220_p*)starRef->p)->unk48;
 
-                Visitor vis(v6);
+                Visitor vis(rank);
                 sub_1409812b0(unk118, &vis);
 
                 Arr* arr28;
@@ -273,17 +274,17 @@ extern "C" long long sub_140983220(_A0xd9af04ff__pdateStarText* a1, RefHolder* a
                     } while (node);
 
                     Struct_140983220_firstNode* firstNode = ((Struct_140983220_res_2*)vis.res)->unk40;
-                    TESCondition* arg1 = (TESCondition*)(lastActive + 0x58);
+                    TESCondition* condition = (TESCondition*)(lastActive + 0x58);
                     char source[260];
 
                     if (firstNode->unk78 != 0) {
-                        bool flag = (unsigned char)arg1->IsTrue((TESObjectREFR*)g_pPlayer, 0) != 0;
+                        bool flag = (unsigned char)condition->IsTrue((TESObjectREFR*)g_pPlayer, 0) != 0;
                         TESFullName* subObj = (TESFullName*)((Struct_140983220_firstNode_2*)firstNode)->unk20;  // src: GUESS (confidence: low) (read off the code: subObj -> TESFullName)
                         const char* name = subObj->GetFullName();
                         const char* color = flag ? "#FFFFFF" : "#999999";
                         crt_sprintf_s_18990(source, 0x104, "<font color='%s'>%s (%u/%u)</font>", color, name, count, total);
                     } else {
-                        bool flag = (unsigned char)arg1->IsTrue((TESObjectREFR*)g_pPlayer, 0) != 0;
+                        bool flag = (unsigned char)condition->IsTrue((TESObjectREFR*)g_pPlayer, 0) != 0;
                         TESFullName* subObj = (TESFullName*)((Struct_140983220_firstNode_2*)firstNode)->unk20;
                         const char* name = subObj->GetFullName();
                         const char* color = flag ? "#FFFFFF" : "#999999";
@@ -297,7 +298,7 @@ extern "C" long long sub_140983220(_A0xd9af04ff__pdateStarText* a1, RefHolder* a
                     strcpy_s(copy, len + 1, source);
 
                     {
-                        Struct_140983220_arr8* arr8 = (Struct_140983220_arr8*)&a1->textCopies;
+                        Struct_140983220_arr8* arr8 = (Struct_140983220_arr8*)&view->textCopies;
                         IAllocatorFunctor func1;
                         func1.vftable = vtbl_1417efb40;
                         func1.allocator = arr8;
@@ -307,7 +308,7 @@ extern "C" long long sub_140983220(_A0xd9af04ff__pdateStarText* a1, RefHolder* a
                         }
                     }
 
-                    arr28 = (Arr*)&a1->movieArgs.data;
+                    arr28 = (Arr*)&view->movieArgs.data;
                     {
                         IAllocatorFunctor func2;
                         func2.vftable = vtbl_1417e16e8;
@@ -323,7 +324,7 @@ extern "C" long long sub_140983220(_A0xd9af04ff__pdateStarText* a1, RefHolder* a
                     }
                 } else {
                     Elem eUnknown("Unknown");
-                    arr28 = (Arr*)&a1->movieArgs.data;
+                    arr28 = (Arr*)&view->movieArgs.data;
                     BSTArray_PushBack_83990(arr28, &eUnknown);
                 }
 

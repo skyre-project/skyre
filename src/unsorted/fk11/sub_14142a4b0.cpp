@@ -22,8 +22,8 @@ struct Struct_14142a4b0_p {
 };
 static_assert(sizeof(Struct_14142a4b0_p) == 0x10, "Struct_14142a4b0_p layout");
 }
-extern "C" unsigned int sub_14142a4b0(Struct_14142a4b0_a1* a1) {
-    Struct_14142a4b0_p* p = a1->unk00;
+extern "C" unsigned int sub_14142a4b0(Struct_14142a4b0_a1* holder /* src: GUESS (medium) */) {
+    Struct_14142a4b0_p* p = holder->unk00;
     if (p)
         return p->unk08;
     return 0;

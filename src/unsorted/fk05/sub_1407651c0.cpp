@@ -81,22 +81,22 @@ __forceinline int* CallResolve(char* p) {
 
 }  // namespace
 
-extern "C" int sub_1407651c0(PtrArray* a1, VisitorCtx* a2) {
-    unsigned int n = a1->size;
+extern "C" int sub_1407651c0(PtrArray* cellList /* src: GUESS (medium) */, VisitorCtx* visitor /* src: GUESS (medium) */) {
+    unsigned int n = cellList->size;
     if (n) {
-        char** it = a1->data;
+        char** it = cellList->data;
         char** end = it + n;
         for (; it != end; ++it) {
             int* tmp = CallResolve(*it);
             TESForm* obj = (TESForm*)DoorTeleportData_GetTeleportCell(tmp);
-            if (FindInArray(a2->arr, (char*)obj) == 0xFFFFFFFF) {
-                if (*a2->count < *a2->maxCount) {
+            if (FindInArray(visitor->arr, (char*)obj) == 0xFFFFFFFF) {
+                if (*visitor->count < *visitor->maxCount) {
                     if (TES_IsCellLoaded((TES*)g_tes, (TESObjectCELL*)obj, 0))
-                        TES_MoveInteriorCellToBufferPosition(g_tes, (TESObjectCELL*)obj, *a2->count);
+                        TES_MoveInteriorCellToBufferPosition(g_tes, (TESObjectCELL*)obj, *visitor->count);
                     else
                         sub_1401a73c0((TES*)g_tes, obj);
-                    PushBack(a2->arr, (char*)obj);
-                    ++(*a2->count);
+                    PushBack(visitor->arr, (char*)obj);
+                    ++(*visitor->count);
                 } else {
                     ExteriorCellLoader_RemoveCell((ExteriorCellLoader*)pExteriorCellLoader, obj->formID);
                     if (TES_IsCellLoaded((TES*)g_tes, (TESObjectCELL*)obj, 0))

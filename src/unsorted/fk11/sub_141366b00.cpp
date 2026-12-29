@@ -138,11 +138,12 @@ struct StrBuf {
 
 }  // namespace
 
-extern "C" void* sub_141366b00(Struct_141366b00_a1_2* a1, SharedPtrArg a2, Struct_141366b00_a3* a3, Struct_141366b00_a4* a4) {
-    char* json = (char*)a1->unk21FB8;
+// locals: src: GUESS (confidence: medium) (named from their use)
+extern "C" void* sub_141366b00(Struct_141366b00_a1_2* request /* src: GUESS (medium) */, SharedPtrArg session /* src: GUESS (medium) */, Struct_141366b00_a3* reportInfo /* src: GUESS (medium) */, Struct_141366b00_a4* payload /* src: GUESS (medium) */) {
+    char* json = (char*)request->unk21FB8;
     {
         StrBuf buf("/ugcmods/v2/content/");
-        bnet_Url_AppendPath((char*)&buf, (const char*)a3->unk00);
+        bnet_Url_AppendPath((char*)&buf, (const char*)reportInfo->unk00);
         bnet_Url_AppendPath((char*)&buf, "/reports");
 
         StrBuf* p = &buf;
@@ -150,61 +151,61 @@ extern "C" void* sub_141366b00(Struct_141366b00_a1_2* a1, SharedPtrArg a2, Struc
         if (p->f10 == url) {
             url = p->inlineBuf;
         }
-        bnet_Request_ctor_d39a0(a1, 10, url, 1, 0, 0);
-        *(void**)a1 = vtbl_141af2038;
+        bnet_Request_ctor_d39a0(request, 10, url, 1, 0, 0);
+        *(void**)request = vtbl_141af2038;
         JsonWriter_ctor_ffec0(json);
-        (((Struct_141366b00_a1_3*)a1)->unk23028) = a4->unk00;
-        (((Struct_141366b00_a1_3*)a1)->unk23030) = a4->unk08;
-        a4->unk00 = 0;
-        a4->unk08 = 0;
-        (((Struct_141366b00_a1_3*)a1)->unk23038) = 0;
-        bnet_Request_AddAgentHeader_4a520(a1);
+        (((Struct_141366b00_a1_3*)request)->unk23028) = payload->unk00;
+        (((Struct_141366b00_a1_3*)request)->unk23030) = payload->unk08;
+        payload->unk00 = 0;
+        payload->unk08 = 0;
+        (((Struct_141366b00_a1_3*)request)->unk23038) = 0;
+        bnet_Request_AddAgentHeader_4a520(request);
         void* acceptVal = L"application/json";
-        bnet_Request_AddHeader_49740((char*)a1, L"Accept", &acceptVal);
+        bnet_Request_AddHeader_49740((char*)request, L"Accept", &acceptVal);
     }
 
-    *(void**)a1 = vtbl_141af7da8;
-    bnet_Request_AddStandardHeaders(a1);
+    *(void**)request = vtbl_141af7da8;
+    bnet_Request_AddStandardHeaders(request);
 
     {
-        SP sp1 = {nullptr, nullptr};
-        volatile long* c1 = a2.ctrl;
-        if (c1) {
-            _InterlockedIncrement(c1 + 2);
-            c1 = a2.ctrl;
+        SP firstSession = {nullptr, nullptr};
+        volatile long* firstCtrl = session.ctrl;
+        if (firstCtrl) {
+            _InterlockedIncrement(firstCtrl + 2);
+            firstCtrl = session.ctrl;
         }
-        sp1.ptr = a2.ptr;
-        sp1.ctrl = c1;
-        bnet_Request_AddSessionToken((Client*)a1, sp1, false);
+        firstSession.ptr = session.ptr;
+        firstSession.ctrl = firstCtrl;
+        bnet_Request_AddSessionToken((Client*)request, firstSession, false);
     }
 
-    bnet_Request_AddNumberHeader(a1);
-    sub_1413d3e40(a1);
+    bnet_Request_AddNumberHeader(request);
+    sub_1413d3e40(request);
 
     {
-        SP sp2 = {nullptr, nullptr};
-        volatile long* c2 = a2.ctrl;
-        if (c2) {
-            _InterlockedIncrement(c2 + 2);
-            c2 = a2.ctrl;
+        SP secondSession = {nullptr, nullptr};
+        volatile long* secondCtrl = session.ctrl;
+        if (secondCtrl) {
+            _InterlockedIncrement(secondCtrl + 2);
+            secondCtrl = session.ctrl;
         }
-        sp2.ptr = a2.ptr;
-        sp2.ctrl = c2;
-        sub_1413d3f00(a1, &sp2);
+        secondSession.ptr = session.ptr;
+        secondSession.ctrl = secondCtrl;
+        sub_1413d3f00(request, &secondSession);
     }
 
-    bnet_Request_AddHeader_d4050(a1, "application/json");
+    bnet_Request_AddHeader_d4050(request, "application/json");
     JsonWriter_BeginObject(json);
     JsonWriter_BeginObject_Named(json, "report");
-    void* srcStr = GetSourceTypeName(a3->unk08);
+    void* srcStr = GetSourceTypeName(reportInfo->unk08);
     JsonWriter_WriteTextMember(json, "source", srcStr);
-    void* rsnStr = GetReportReasonString(a3->unk10);
+    void* rsnStr = GetReportReasonString(reportInfo->unk10);
     JsonWriter_WriteTextMember(json, "reason", rsnStr);
-    Opaque_141366b00_comment* comment = (Opaque_141366b00_comment*)a3->unk18;
+    Opaque_141366b00_comment* comment = (Opaque_141366b00_comment*)reportInfo->unk18;
     if (comment) {
         JsonWriter_WriteTextMember(json, "comment", comment);
     }
-    uint64_t hw = a3->unk20;
+    uint64_t hw = reportInfo->unk20;
     if (hw) {
         void* hwStr = GetPlatformName_d2850(hw);
         JsonWriter_WriteTextMember(json, "hardware_platform", hwStr);
@@ -212,5 +213,5 @@ extern "C" void* sub_141366b00(Struct_141366b00_a1_2* a1, SharedPtrArg a2, Struc
     JsonWriter_EndObject((Q*)json);
     JsonWriter_EndObject((Q*)json);
 
-    return a1;
+    return request;
 }

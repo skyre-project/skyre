@@ -121,48 +121,49 @@ struct ScrapArrayU32 : ScrapArrayBase {
 
 }  // namespace
 
-extern "C" char sub_141208bf0(BSPathBuilder* a1, Struct_141207fd0* a2, float* a3, Rec* a4) {
-    BSPathingLocation_ResolveNavMeshInfoOnly((char*)a2);
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" char sub_141208bf0(BSPathBuilder* pathState /* src: GUESS (low) */, Struct_141207fd0* startLoc /* src: GUESS (low) */, float* goalPos /* src: GUESS (low) */, Rec* outLoc /* src: GUESS (low) */) {
+    BSPathingLocation_ResolveNavMeshInfoOnly((char*)startLoc);
     NavMesh* pcurrentMesh /* name src: FO4_PDB */ = nullptr;
-    unsigned long long h = BSPathingLocation_GetBestNavMeshInfo((char*)a2);
+    unsigned long long h = BSPathingLocation_GetBestNavMeshInfo((char*)startLoc);
     if (!BSPathingQueue_GetFirst((char*)h, (char*)&pcurrentMesh)) {
         return 0;
     }
 
-    if ((a2->unk2B & 2) != 0) {
-        float* p = (float*)BSPathingLocation_GetBestNavMeshInfo((char*)a2);
-        float dz = a3[2] - p[3];
-        float dy = a3[1] - p[2];
-        float dx = a3[0] - p[1];
+    if ((startLoc->unk2B & 2) != 0) {
+        float* p = (float*)BSPathingLocation_GetBestNavMeshInfo((char*)startLoc);
+        float dz = goalPos[2] - p[3];
+        float dy = goalPos[1] - p[2];
+        float dx = goalPos[0] - p[1];
         float distSq = dy * dy + dx * dx + dz * dz;
         float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq)));
 
         unsigned short usTriIndex /* name src: FO4_PDB */ = 0xFFFF;
         unsigned int iedge /* name src: FO4_PDB */ = 0xFFFFFFFF;
-        if (!BSNavmesh_FindClosestOpenEdgeForLocation((char*)pcurrentMesh, a3, dist + dist, &usTriIndex, &iedge, 0)) {
+        if (!BSNavmesh_FindClosestOpenEdgeForLocation((char*)pcurrentMesh, goalPos, dist + dist, &usTriIndex, &iedge, 0)) {
             return 0;
         }
 
-        V3_1411df7f0 v1 = {0.0f, 0.0f, 0.0f};
-        V3_1411df7f0 v2 = {0.0f, 0.0f, 0.0f};
-        BSNavmesh_GetEdgeVertices_df7f0((char*)pcurrentMesh, usTriIndex, iedge, &v1, &v2);
+        V3_1411df7f0 vecLow = {0.0f, 0.0f, 0.0f};
+        V3_1411df7f0 vecHigh = {0.0f, 0.0f, 0.0f};
+        BSNavmesh_GetEdgeVertices_df7f0((char*)pcurrentMesh, usTriIndex, iedge, &vecLow, &vecHigh);
 
         unsigned short* t = (unsigned short*)&((Struct_NavMesh_triangles_el*)pcurrentMesh->triangles)[(size_t)usTriIndex];
         float* verts = pcurrentMesh->vertices;
-        size_t i0 = (size_t)t[0] * 3;
-        size_t i1 = (size_t)t[1] * 3;
-        size_t i2 = (size_t)t[2] * 3;
+        size_t indexA = (size_t)t[0] * 3;
+        size_t indexB = (size_t)t[1] * 3;
+        size_t indexC = (size_t)t[2] * 3;
 
         float scaleTri = kFloat_0p0333333;
-        float tz = (verts[i1 + 2] + verts[i0 + 2] + verts[i2 + 2]) * scaleTri;
-        float ty = (verts[i1 + 1] + verts[i0 + 1] + verts[i2 + 1]) * scaleTri;
+        float tz = (verts[indexB + 2] + verts[indexA + 2] + verts[indexC + 2]) * scaleTri;
+        float ty = (verts[indexB + 1] + verts[indexA + 1] + verts[indexC + 1]) * scaleTri;
 
         float scaleEdge = kFloat_0p45;
-        float ez = (v2.z + v1.z) * scaleEdge + tz;
-        float ey = (v2.y + v1.y) * scaleEdge + ty;
+        float ez = (vecHigh.z + vecLow.z) * scaleEdge + tz;
+        float ey = (vecHigh.y + vecLow.y) * scaleEdge + ty;
 
-        float tx = (verts[i1] + verts[i0] + verts[i2]) * scaleTri;
-        float ex = (v2.x + v1.x) * scaleEdge + tx;
+        float tx = (verts[indexB] + verts[indexA] + verts[indexC]) * scaleTri;
+        float ex = (vecHigh.x + vecLow.x) * scaleEdge + tx;
 
         V3_1411df7f0 pos;
         pos.x = ex;
@@ -171,43 +172,43 @@ extern "C" char sub_141208bf0(BSPathBuilder* a1, Struct_141207fd0* a2, float* a3
 
         unsigned long long navInfo = BSNavmesh_QNavmeshInfo((char*)pcurrentMesh);
         TempRec tmp((unsigned*)&pos, (char*)navInfo, usTriIndex);
-        BSPathingLocation_assign(a4, (const Rec*)tmp.buf);
+        BSPathingLocation_assign(outLoc, (const Rec*)tmp.buf);
         return 1;
     }
 
-    unsigned int targetNavId = *(unsigned int*)BSPathingLocation_GetBestNavMeshInfo((char*)a3);
+    unsigned int targetNavId = *(unsigned int*)BSPathingLocation_GetBestNavMeshInfo((char*)goalPos);
     unsigned int srcNavId = ((BSNavmesh*)pcurrentMesh)->QNavmeshID();
-    Opaque_141208bf0_logger* logger = (Opaque_141208bf0_logger*)a1->GetNullPathTracker();
+    Opaque_141208bf0_logger* logger = (Opaque_141208bf0_logger*)pathState->GetNullPathTracker();
     IPathBuilderTracker_Message(logger, (long long)"Searching through the list of Portals from navmesh %08x to navmesh %08x", srcNavId, targetNavId);
 
     ScrapArrayU32 portals;
-    unsigned int* targetPtr = (unsigned int*)BSPathingLocation_GetBestNavMeshInfo((char*)a3);
+    unsigned int* targetPtr = (unsigned int*)BSPathingLocation_GetBestNavMeshInfo((char*)goalPos);
     BSNavmesh_FindPortalTriangles((char*)pcurrentMesh, targetPtr, (char*)&portals.arr);
 
     unsigned int bestTri = 0xFFFF;
     unsigned int count = portals.arr.size;
     if (count != 0) {
-        float* ctx = (float*)a1->request;
+        float* ctx = (float*)pathState->request;
         float threshold = ((PathingRequest*)ctx)->actorAttributes.radius;
         uint8_t* tris = pcurrentMesh->triangles;
         unsigned short* p = portals.arr.data;
         size_t n = count;
-        float c150 = kFloat_150;
+        float bigLimit = kFloat_150;
         float third = kFloat_0p333333;
         float maxDist = kFloat_Inf;
 
         do {
             unsigned short triIdx = *p;
-            if (threshold <= c150 || (((Struct_NavMesh_triangles_el*)tris)[(size_t)triIdx].unk0C & 0x10) == 0) {
+            if (threshold <= bigLimit || (((Struct_NavMesh_triangles_el*)tris)[(size_t)triIdx].unk0C & 0x10) == 0) {
                 float* verts = pcurrentMesh->vertices;
                 unsigned short* t = (unsigned short*)&((Struct_NavMesh_triangles_el*)tris)[(size_t)triIdx];
-                size_t i0 = (size_t)t[0] * 3;
-                size_t i1 = (size_t)t[1] * 3;
-                size_t i2 = (size_t)t[2] * 3;
+                size_t indexA = (size_t)t[0] * 3;
+                size_t indexB = (size_t)t[1] * 3;
+                size_t indexC = (size_t)t[2] * 3;
 
-                float dz = (verts[i1 + 2] + verts[i0 + 2] + verts[i2 + 2]) * third - ((PathingRequest*)ctx)->goal.location.location.z;
-                float dy = (verts[i1 + 1] + verts[i0 + 1] + verts[i2 + 1]) * third - ((PathingRequest*)ctx)->goal.location.location.y;
-                float dx = (verts[i0] + verts[i1] + verts[i2]) * third - ((PathingRequest*)ctx)->goal.location.location.x;
+                float dz = (verts[indexB + 2] + verts[indexA + 2] + verts[indexC + 2]) * third - ((PathingRequest*)ctx)->goal.location.location.z;
+                float dy = (verts[indexB + 1] + verts[indexA + 1] + verts[indexC + 1]) * third - ((PathingRequest*)ctx)->goal.location.location.y;
+                float dx = (verts[indexA] + verts[indexB] + verts[indexC]) * third - ((PathingRequest*)ctx)->goal.location.location.x;
 
                 if (dx * dx + dy * dy + dz * dz < maxDist) {
                     bestTri = *(unsigned int*)p;
@@ -218,30 +219,30 @@ extern "C" char sub_141208bf0(BSPathBuilder* a1, Struct_141207fd0* a2, float* a3
         } while (n != 0);
 
         if (bestTri != 0xFFFF) {
-            Opaque_141208bf0_log2* log2 = (Opaque_141208bf0_log2*)a1->GetNullPathTracker();
+            Opaque_141208bf0_log2* log2 = (Opaque_141208bf0_log2*)pathState->GetNullPathTracker();
             IPathBuilderTracker_Message(log2, (long long)"Found valid portal");
 
             unsigned short bTri = bestTri;
             unsigned short* t = (unsigned short*)&((Struct_NavMesh_triangles_el*)pcurrentMesh->triangles)[(size_t)bTri];
-            float* v0 = pcurrentMesh->vertices + (size_t)t[0] * 3;
+            float* firstVert = pcurrentMesh->vertices + (size_t)t[0] * 3;
             V3_1411df7f0 center;
-            center.x = v0[0];
-            center.y = v0[1];
-            center.z = v0[2];
+            center.x = firstVert[0];
+            center.y = firstVert[1];
+            center.z = firstVert[2];
 
-            float* v1 = pcurrentMesh->vertices + (size_t)t[1] * 3;
-            center.x += v1[0];
-            center.y += v1[1];
-            center.z += v1[2];
+            float* vecLow = pcurrentMesh->vertices + (size_t)t[1] * 3;
+            center.x += vecLow[0];
+            center.y += vecLow[1];
+            center.z += vecLow[2];
 
-            float* v2 = pcurrentMesh->vertices + (size_t)t[2] * 3;
-            center.x = (center.x + v2[0]) * third;
-            center.y = (center.y + v2[1]) * third;
-            center.z = (center.z + v2[2]) * third;
+            float* vecHigh = pcurrentMesh->vertices + (size_t)t[2] * 3;
+            center.x = (center.x + vecHigh[0]) * third;
+            center.y = (center.y + vecHigh[1]) * third;
+            center.z = (center.z + vecHigh[2]) * third;
 
-            unsigned long long navInfo = BSPathingLocation_GetBestNavMeshInfo((char*)a2);
+            unsigned long long navInfo = BSPathingLocation_GetBestNavMeshInfo((char*)startLoc);
             TempRec tmp((unsigned*)&center, (char*)navInfo, bTri);
-            BSPathingLocation_assign(a4, (const Rec*)tmp.buf);
+            BSPathingLocation_assign(outLoc, (const Rec*)tmp.buf);
             return 1;
         }
     }

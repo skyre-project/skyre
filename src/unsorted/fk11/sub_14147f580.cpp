@@ -230,17 +230,18 @@ struct Base2 : Base1 {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void* sub_14147f580(
-    u64 a1,
-    u64 a2,
-    u64 a3,
-    u64 a4,
-    u64* a5,
-    u64* a6) {
+    u64 limitA /* src: GUESS (low) */,
+    u64 limitB /* src: GUESS (low) */,
+    u64 limitC /* src: GUESS (low) */,
+    u64 limitD /* src: GUESS (low) */,
+    u64* sizePtr /* src: GUESS (low) */,
+    u64* streamPtr /* src: GUESS (low) */) {
     Struct_14147f580_mem* mem = (Struct_14147f580_mem*)g_bnet_ModDetails_dtor_pItem(0x2198);
 
     static_assert(offsetof(StackStream, unk98) == 0x98 && offsetof(StackStream, unk298) == 0x298, "StackStream layout");
-    StackStream stream(*a6);
+    StackStream stream(*streamPtr);
     CleanupGuard guard{&stream, &DestroyObject_86bd0};
 
     s64 fn_ctx = reinterpret_cast<long long>(vtbl_141b1ca78);
@@ -249,7 +250,7 @@ extern "C" void* sub_14147f580(
     mem->unk10 = 0;
     mem->unk00 = vtbl_141b20a08;
     mem->unk18 = 0;
-    mem->unk20 = *a5;
+    mem->unk20 = *sizePtr;
 
     new ((char*)&mem->unk28) Sub28(&fn_ctx);
     void* lock_ptr = new ((char*)&mem->unk38) Sub38();
@@ -259,16 +260,16 @@ extern "C" void* sub_14147f580(
 
     mem->unk00 = vtbl_141b20a88;
     mem->unk40 = vtbl_141b20ac8;
-    mem->unk68 = a1;
-    mem->unk70 = a2;
-    mem->unk78 = a3;
+    mem->unk68 = limitA;
+    mem->unk70 = limitB;
+    mem->unk78 = limitC;
     mem->unk80 = 0;
-    mem->unk88 = a4;
+    mem->unk88 = limitD;
 
-    Struct_14147f580_p90* p90 = (Struct_14147f580_p90*)&mem->unk90;
-    p90->unk20 = 0;
-    p90->unk24 = 2;
-    p90->unk28 = p90;
+    Struct_14147f580_p90* slotA = (Struct_14147f580_p90*)&mem->unk90;
+    slotA->unk20 = 0;
+    slotA->unk24 = 2;
+    slotA->unk28 = slotA;
 
     Struct_14147f580_pC0* pC0 = (Struct_14147f580_pC0*)&mem->unkC0;
     pC0->unk30 = 0;
@@ -287,12 +288,12 @@ extern "C" void* sub_14147f580(
     mem->unk1148 = 0;
     mem->unk2150 = 0;
 
-    uint64_t v11 = mem->unk48;
+    uint64_t savedCount = mem->unk48;
     {
         SharedLockGuard lck(lock_ptr);
-        Struct_14147f580_v12* v12 = (Struct_14147f580_v12*)mem->unk28;
-        if (v12) {
-            v12->unk78 = v11;
+        Struct_14147f580_v12* lockedState = (Struct_14147f580_v12*)mem->unk28;
+        if (lockedState) {
+            lockedState->unk78 = savedCount;
         }
     }
 

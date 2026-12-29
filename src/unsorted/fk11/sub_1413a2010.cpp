@@ -104,9 +104,9 @@ struct TempRecord {
 
 }  // namespace
 
-extern "C" __int64 sub_1413a2010(Struct_1413a2010_a1* a1, Struct_1413a2010_a2* a2) {
+extern "C" __int64 sub_1413a2010(Struct_1413a2010_a1* client /* src: GUESS (medium) */, Struct_1413a2010_a2* reply /* src: GUESS (medium) */) {
     long long view[2];
-    Struct_1413a2010_vp* vp = (Struct_1413a2010_vp*)bnet_HttpResponse_GetErrorMessage(a2, view);
+    Struct_1413a2010_vp* vp = (Struct_1413a2010_vp*)bnet_HttpResponse_GetErrorMessage(reply, view);
 
     FixedStr accum;
     u64 curLen = 0;
@@ -174,11 +174,11 @@ extern "C" __int64 sub_1413a2010(Struct_1413a2010_a1* a1, Struct_1413a2010_a2* a
         ++p;
     }
 
-    int v_c = a2->unk0C;
-    int v_10 = a2->unk10;
+    int v_c = reply->unk0C;
+    int v_10 = reply->unk10;
     TempRecord rec(v_c, v_10, accum.buf, curLen);
 
-    Struct_1413a2010_dst* dst = (Struct_1413a2010_dst*)a1->unk23028;
+    Struct_1413a2010_dst* dst = (Struct_1413a2010_dst*)client->unk23028;
     dst->unk98 = rec.a;
     dst->unk9C = rec.b;
 
@@ -192,8 +192,8 @@ extern "C" __int64 sub_1413a2010(Struct_1413a2010_a1* a1, Struct_1413a2010_a2* a
     dst->unk2C0 = 0;
     FixedString_Append_8baf0(&dst->unk2B0, rec.s2.buf, rec.s2.len);
 
-    Struct_1413a2010_vtbl* vtbl = (Struct_1413a2010_vtbl*)*(void***)a1;
+    Struct_1413a2010_vtbl* vtbl = (Struct_1413a2010_vtbl*)*(void***)client;
     __int64 r = ((__int64(__fastcall*)(void*, unsigned int, unsigned int))vtbl->unk28)(
-        a1, a2->unk0C, a2->unk10);
-    return ((__int64(__fastcall*)(void*, __int64))vtbl->unk30)(a1, r);
+        client, reply->unk0C, reply->unk10);
+    return ((__int64(__fastcall*)(void*, __int64))vtbl->unk30)(client, r);
 }

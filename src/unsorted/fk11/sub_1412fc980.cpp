@@ -22,8 +22,8 @@ static_assert(sizeof(Struct_1412fc980_a1) == 0x1A78, "Struct_1412fc980_a1 layout
 
 extern "C" uint64_t sub_141383040(void* p);
 
-extern "C" uint64_t sub_1412fc980(Struct_1412fc980_a1* a1) {
-    Struct_1412fc980_p* p = (Struct_1412fc980_p*)a1->unk1A70;
+extern "C" uint64_t sub_1412fc980(Struct_1412fc980_a1* owner /* src: GUESS (low) */) {
+    Struct_1412fc980_p* p = (Struct_1412fc980_p*)owner->unk1A70;
     if (p)
         return sub_141383040(&p->unk760);
     return 0;

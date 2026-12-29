@@ -500,6 +500,7 @@ TESCombatStyle* Actor::GetCombatStyle() {
 }
 
 // sub_1406cd850  name: Actor::ObjectHit  // src: FO4_PDB (order: between 1406cc8f0 and 1406cf420; position, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 4899, here 4838)
+// locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1406cd850: Actor melee swing hit pick -- sweep along the weapon reach (sub_1403ff900); an actor hit is returned
 // at once; anything else gets the physics impulse, the hit event, the impact decal (random spin about the hit
 // normal), the impact effect / sound and the object's hit notification, and the function returns null.
@@ -647,11 +648,11 @@ char* Actor::ObjectHit() {
             if (this->Get3D1(0)) {
                 AIProcess* proc2 = this->currentProcess;
                 if (proc2) {
-                    float* p1 = (float*)sub_1406f66f0((char*)proc2, r14_flag);
-                    float* p2 = (float*)sub_1406c9fa0(this, r14_flag);
-                    float dz = p2[2] - p1[2];
-                    float dy = p2[1] - p1[1];
-                    dirX = p2[0] - p1[0];
+                    float* fromPos = (float*)sub_1406f66f0((char*)proc2, r14_flag);
+                    float* toPos = (float*)sub_1406c9fa0(this, r14_flag);
+                    float dz = toPos[2] - fromPos[2];
+                    float dy = toPos[1] - fromPos[1];
+                    dirX = toPos[0] - fromPos[0];
                     float lenSq = (dy * dy + dirX * dirX) + dz * dz;
                     float len = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(lenSq)));
                     if (len > kFloat_1em6_copy2) {
@@ -696,15 +697,15 @@ char* Actor::ObjectHit() {
             if (layer == 0x11) {
                 materialID = g_tes->GetLandMaterialType(hitPos);
             } else if (hkpShape && (&hkpShape->unk20)) {
-                Struct_1406cd850_cdShape* s0 = (Struct_1406cd850_cdShape*)hkpShape->unk20;
-                if (s0) {
-                    Struct_1406cd850_s1* s1 = (Struct_1406cd850_s1*)s0->unk10;
-                    if (s1) {
-                        materialID = s1->unk20;
+                Struct_1406cd850_cdShape* collShape = (Struct_1406cd850_cdShape*)hkpShape->unk20;
+                if (collShape) {
+                    Struct_1406cd850_s1* shapeInfo = (Struct_1406cd850_s1*)collShape->unk10;
+                    if (shapeInfo) {
+                        materialID = shapeInfo->unk20;
                         if (shapeKey != 0xFFFFFFFF) {
-                            char* s2 = (char*)((bhkRigidBody*)s1)->GetRotation(collPtr);  // rdx = collidable, left live
-                            if (s2) {
-                                materialID = ((unsigned int (*)(char*, unsigned int))(*(const bhkShapeCollection_vtbl**)s2)->QSubMaterial)(s2, shapeKey);  // class: GUESS (confidence: medium) (read, not recorded)
+                            char* shapeCollection = (char*)((bhkRigidBody*)shapeInfo)->GetRotation(collPtr);  // rdx = collidable, left live
+                            if (shapeCollection) {
+                                materialID = ((unsigned int (*)(char*, unsigned int))(*(const bhkShapeCollection_vtbl**)shapeCollection)->QSubMaterial)(shapeCollection, shapeKey);  // class: GUESS (confidence: medium) (read, not recorded)
                             }
                         }
                     }
@@ -763,13 +764,13 @@ char* Actor::ObjectHit() {
 
             if (hitRef) {
                 uint32_t weapFormID = rsi_weap ? rsi_weap->formID : 0;
-                unsigned int h1;
-                unsigned* pH1 = hitRef->GetHandle(&h1);
+                unsigned int hitHandle;
+                unsigned* pH1 = hitRef->GetHandle(&hitHandle);
                 char* targetPtr = nullptr;
                 BSPointerHandleManagerInterface_GetSmartPointer_7ed00(pH1, &targetPtr);
 
-                unsigned int h2;
-                unsigned* pH2 = this->GetHandle(&h2);
+                unsigned int selfHandle;
+                unsigned* pH2 = this->GetHandle(&selfHandle);
                 Struct_1406cd850_aggrPtr* aggrPtr = nullptr;
                 BSPointerHandleManagerInterface_GetSmartPointer_7ed00(pH2, (char**)&aggrPtr);
 
@@ -855,18 +856,18 @@ char* Actor::ObjectHit() {
                 {
                     // retail shuffles: new[0..3] = (m3*A + m0*B, m4*A + m1*B, m5*A + m2*B, m3*B - A*m0),
                     //                  new[4..7] = (m4*B - A*m1, m5*B - A*m2, m6, m7), m8 unchanged
-                    float n0 = m[3] * A + m[0] * B;
-                    float n1 = m[4] * A + m[1] * B;
-                    float n2 = m[5] * A + m[2] * B;
-                    float n3 = m[3] * B + nA * m[0];
-                    float n4 = m[4] * B + nA * m[1];
-                    float n5 = m[5] * B + nA * m[2];
-                    m[0] = n0;
-                    m[1] = n1;
-                    m[2] = n2;
-                    m[3] = n3;
-                    m[4] = n4;
-                    m[5] = n5;
+                    float spinAx = m[3] * A + m[0] * B;
+                    float spinAy = m[4] * A + m[1] * B;
+                    float spinAz = m[5] * A + m[2] * B;
+                    float spinBx = m[3] * B + nA * m[0];
+                    float spinBy = m[4] * B + nA * m[1];
+                    float spinBz = m[5] * B + nA * m[2];
+                    m[0] = spinAx;
+                    m[1] = spinAy;
+                    m[2] = spinAz;
+                    m[3] = spinBx;
+                    m[4] = spinBy;
+                    m[5] = spinBz;
                 }
 
                 float rndSub = BSRandom_Float(0.0f, kFloat_4);

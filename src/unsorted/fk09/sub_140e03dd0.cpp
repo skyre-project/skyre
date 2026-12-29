@@ -14,9 +14,9 @@ struct Struct_140e03dd0_a2 {
 static_assert(sizeof(Struct_140e03dd0_a2) == 0x8, "Struct_140e03dd0_a2 layout");
 }
 
-extern "C" uint64_t sub_140e03dd0(void* a1, const Struct_140e03dd0_a2* a2) {
+extern "C" uint64_t sub_140e03dd0(void* a1, const Struct_140e03dd0_a2* key /* src: GUESS (medium) */) {
     (void)a1;
-    uint64_t h = (uint64_t)(const uint8_t)a2->unk03 * 0x1003FULL + (const uint8_t)a2->unk02;
-    h = h * 0x1003FULL + (const uint8_t)a2->unk01;
-    return h * 0x1003FULL + 0xB8908FFCB768F005ULL + (const uint8_t)a2->unk00;
+    uint64_t h = (uint64_t)(const uint8_t)key->unk03 * 0x1003FULL + (const uint8_t)key->unk02;
+    h = h * 0x1003FULL + (const uint8_t)key->unk01;
+    return h * 0x1003FULL + 0xB8908FFCB768F005ULL + (const uint8_t)key->unk00;
 }

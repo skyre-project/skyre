@@ -41,23 +41,23 @@ struct DeleterScope {
 };
 }  // namespace
 
-extern "C" char sub_1414075e0(const char* a1, Struct_1414075e0_a2* a2, const char* a3, const char* a4) {
+extern "C" char sub_1414075e0(const char* node /* src: GUESS (low) */, Struct_1414075e0_a2* record /* src: GUESS (low) */, const char* errorOut /* src: GUESS (low) */, const char* extra /* src: GUESS (low) */) {
     const char* ctx1[4];
     const char* ctx2[4];
 
     ctx1[0] = "ConvertPurchaseResult";
-    ctx1[1] = a1;
-    ctx1[2] = a3;
-    ctx1[3] = a4;
+    ctx1[1] = node;
+    ctx1[2] = errorOut;
+    ctx1[3] = extra;
 
     ctx2[0] = "ConvertPurchaseResult";
-    ctx2[1] = a1;
-    ctx2[2] = a3;
-    ctx2[3] = a4;
+    ctx2[1] = node;
+    ctx2[2] = errorOut;
+    ctx2[3] = extra;
 
-    *(uint64_t*)a3 = 0;
+    *(uint64_t*)errorOut = 0;
 
-    if (!ReadJsonString_06510(ctx1, "mtx_transaction_id", (unsigned long long)((int64_t*)a2 + 2), 0, 0)) {
+    if (!ReadJsonString_06510(ctx1, "mtx_transaction_id", (unsigned long long)((int64_t*)record + 2), 0, 0)) {
         return 0;
     }
 
@@ -68,11 +68,11 @@ extern "C" char sub_1414075e0(const char* a1, Struct_1414075e0_a2* a2, const cha
     mem->unk18 = 0;
 
     {
-        void (*oldDeleter)(void*) = (void (*)(void*))(int64_t)a2->unk08;
+        void (*oldDeleter)(void*) = (void (*)(void*))(int64_t)record->unk08;
         DeleterScope scope{oldDeleter};
-        a2->unk08 = (int64_t)&Delete_FixedVector_ce580;
-        Struct_1414075e0_mem* oldPtr = (Struct_1414075e0_mem*)a2->unk00;
-        a2->unk00 = (int64_t)mem;
+        record->unk08 = (int64_t)&Delete_FixedVector_ce580;
+        Struct_1414075e0_mem* oldPtr = (Struct_1414075e0_mem*)record->unk00;
+        record->unk00 = (int64_t)mem;
         if (oldDeleter) {
             oldDeleter(oldPtr);
         }
@@ -82,7 +82,7 @@ extern "C" char sub_1414075e0(const char* a1, Struct_1414075e0_a2* a2, const cha
         (char**)ctx2,
         "entitlement_mappings",
         (void (*)(void*, void*, char*, char*))&bnet_Entitlements_Converter_ConvertMapping,
-        (int64_t*)a2->unk00,
+        (int64_t*)record->unk00,
         false,
         false);
 }

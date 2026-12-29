@@ -37,11 +37,11 @@ extern "C" void** DAT_1420bce08;
 extern "C" int hkArrayUtil_reserveMore(void* alloc, void* d, int elemSize);  // 140aa3780
 extern "C" unsigned long long hkAabbTreeNodeManager_getNode(void* a, void* b);  // 141135e90
 
-extern "C" void sub_141134cf0(Struct_141134cf0_a1* a1, char* a2) {
-    if (!a2)
+extern "C" void sub_141134cf0(Struct_141134cf0_a1* nodeManager /* src: GUESS (low) */, char* rootNode /* src: GUESS (low) */) {
+    if (!rootNode)
         return;
 
-    Struct_141134cf0_cur* cur = (Struct_141134cf0_cur*)a2;
+    Struct_141134cf0_cur* cur = (Struct_141134cf0_cur*)rootNode;
     ArrData arr;
     unsigned int cap = 0x80000080u;
     void** data = arr.storage;
@@ -55,13 +55,13 @@ extern "C" void sub_141134cf0(Struct_141134cf0_a1* a1, char* a2) {
             if (cur->unk28 < 0)
                 break;
 
-            cur = (Struct_141134cf0_cur*)hkAabbTreeNodeManager_getNode(&a1->unk20, (char*)(uintptr_t)cur->unk20);
+            cur = (Struct_141134cf0_cur*)hkAabbTreeNodeManager_getNode(&nodeManager->unk20, (char*)(uintptr_t)cur->unk20);
             unsigned int rightIdx = cur->unk2C;
             void* rightNode;
             if (rightIdx == 0x7fffffffu) {
                 rightNode = nullptr;
             } else {
-                rightNode = (void*)hkAabbTreeNodeManager_getNode(&a1->unk20, (char*)(uintptr_t)rightIdx);
+                rightNode = (void*)hkAabbTreeNodeManager_getNode(&nodeManager->unk20, (char*)(uintptr_t)rightIdx);
             }
 
             if (size == (int)(cap & 0x3fffffffu)) {

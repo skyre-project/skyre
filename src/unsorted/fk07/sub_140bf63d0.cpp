@@ -4,9 +4,9 @@
 #include "types/hkaDefaultAnimationControl.h"
 #include <stdint.h>
 
-extern "C" uint32_t sub_140bf63d0(const hkaDefaultAnimationControl* a1) {
-    const hkaDefaultAnimationControlMapperData* p = a1->mapper;
+extern "C" uint32_t sub_140bf63d0(const hkaDefaultAnimationControl* control /* src: GUESS (medium) */) {
+    const hkaDefaultAnimationControlMapperData* p = control->mapper;
     if (!p)
-        return *(const uint32_t*)(*(const char* const*)((const char* const)a1->binding + 0x18) + 0x18);
+        return *(const uint32_t*)(*(const char* const*)((const char* const)control->binding + 0x18) + 0x18);
     return p->dstTrackToBoneIndices.size;
 }

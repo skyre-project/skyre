@@ -91,23 +91,23 @@ __forceinline unsigned int FindIndex(PtrArray* arr, unsigned long long* val) {
 
 }  // namespace
 
-extern "C" void sub_1407705e0(Struct_1407705e0_a1_2* a1, u64 a2) {
-    if (!a2)
+extern "C" void sub_1407705e0(Struct_1407705e0_a1_2* owner /* src: GUESS (medium) */, u64 item /* src: GUESS (medium) */) {
+    if (!item)
         return;
 
-    BSSpinLockGuard guard((volatile unsigned long*)a1->unk48);
+    BSSpinLockGuard guard((volatile unsigned long*)owner->unk48);
 
-    if ((((Struct_1407705e0_a1_3*)a1)->unk50)) {
-        PtrArray* arr = (PtrArray*)a1->unk18;
-        if (FindIndex(arr, &a2) == 0xFFFFFFFF)
-            BSTArray_PushBack_69a90(arr, &a2);
+    if ((((Struct_1407705e0_a1_3*)owner)->unk50)) {
+        PtrArray* arr = (PtrArray*)owner->unk18;
+        if (FindIndex(arr, &item) == 0xFFFFFFFF)
+            BSTArray_PushBack_69a90(arr, &item);
     } else {
-        PtrArray* arr = (PtrArray*)a1;
-        if (FindIndex(arr, &a2) == 0xFFFFFFFF)
-            BSTArray_PushBack_69a90(arr, &a2);
+        PtrArray* arr = (PtrArray*)owner;
+        if (FindIndex(arr, &item) == 0xFFFFFFFF)
+            BSTArray_PushBack_69a90(arr, &item);
     }
 
-    PtrArray* remArr = (PtrArray*)a1->unk30;
+    PtrArray* remArr = (PtrArray*)owner->unk30;
     unsigned int n = remArr->size;
     if (n) {
         unsigned int idx = 0xFFFFFFFF;
@@ -115,7 +115,7 @@ extern "C" void sub_1407705e0(Struct_1407705e0_a1_2* a1, u64 a2) {
         do {
             if (idx != 0xFFFFFFFF)
                 break;
-            if (remArr->data[i] == a2)
+            if (remArr->data[i] == item)
                 idx = i;
             ++i;
         } while (i < n);

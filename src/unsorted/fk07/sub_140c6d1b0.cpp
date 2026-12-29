@@ -92,26 +92,26 @@ struct HkArrayTemp {
 };
 }
 
-extern "C" __int64 sub_140c6d1b0(char* a1, Struct_140c6d1b0_a2* a2) {
-    if (!a2->unk00)
+extern "C" __int64 sub_140c6d1b0(char* writerState /* src: GUESS (low) */, Struct_140c6d1b0_a2* classDesc /* src: GUESS (low) */) {
+    if (!classDesc->unk00)
         return 0;
 
-    char* name0 = hkDataClass_getName((char*)a2);
-    __int64 found = (__int64)hkCachedHashMap_getWithDefault(a1 + 0x38, name0, (void*)(-1LL));
+    char* name0 = hkDataClass_getName((char*)classDesc);
+    __int64 found = (__int64)hkCachedHashMap_getWithDefault(writerState + 0x38, name0, (void*)(-1LL));
     if ((int)found < 0) {
         Opaque_140c6d1b0_parentWrap* parentWrap = 0;
-        Opaque_140c6d1b0_pParent* pParent = (Opaque_140c6d1b0_pParent*)hkDataClass_getParent((char**)a2, (char*)&parentWrap);
-        int parentIdx = sub_140c6d1b0(a1, (Struct_140c6d1b0_a2*)pParent);
+        Opaque_140c6d1b0_pParent* pParent = (Opaque_140c6d1b0_pParent*)hkDataClass_getParent((char**)classDesc, (char*)&parentWrap);
+        int parentIdx = sub_140c6d1b0(writerState, (Struct_140c6d1b0_a2*)pParent);
         hkDataClass_dtor(&parentWrap);
 
-        char* name1 = hkDataClass_getName((char*)a2);
-        found = (__int64)hkCachedHashMap_getWithDefault(a1 + 0x38, name1, (void*)(-1LL));
+        char* name1 = hkDataClass_getName((char*)classDesc);
+        found = (__int64)hkCachedHashMap_getWithDefault(writerState + 0x38, name1, (void*)(-1LL));
         if ((int)found == -1) {
-            __int64 curIdx = ((Struct_140c6d1b0_a1*)a1)->unk40;
-            char* name2 = hkDataClass_getName((char*)a2);
-            hkCachedHashMap_insert_b5b10((Tab140ab5b10*)(a1 + 0x38), name2, (void*)(intptr_t)(int)curIdx);
+            __int64 curIdx = ((Struct_140c6d1b0_a1*)writerState)->unk40;
+            char* name2 = hkDataClass_getName((char*)classDesc);
+            hkCachedHashMap_insert_b5b10((Tab140ab5b10*)(writerState + 0x38), name2, (void*)(intptr_t)(int)curIdx);
 
-            int count = sub_140c5b490((char*)a2);
+            int count = sub_140c5b490((char*)classDesc);
             ptrdiff_t count64 = count;
             int savedCount = count;
             int allocCount = count;
@@ -149,34 +149,34 @@ extern "C" __int64 sub_140c6d1b0(char* a1, Struct_140c6d1b0_a2* a2) {
                 }
             }
 
-            hkDataClass_getAllDeclaredMemberInfo((void**)a2, (void**)&arr);
-            hkOArchive_write8u(a1, 4);
-            char* name3 = hkDataClass_getName((char*)a2);
-            sub_140c6d840(a1, (long long)name3, 0);
-            int ver = sub_140c5b410((char*)a2);
-            Writer_writeInt((__int64)a1, ver);
-            Writer_writeInt((__int64)a1, parentIdx);
-            Writer_writeInt((__int64)a1, count64);
+            hkDataClass_getAllDeclaredMemberInfo((void**)classDesc, (void**)&arr);
+            hkOArchive_write8u(writerState, 4);
+            char* name3 = hkDataClass_getName((char*)classDesc);
+            sub_140c6d840(writerState, (long long)name3, 0);
+            int ver = sub_140c5b410((char*)classDesc);
+            Writer_writeInt((__int64)writerState, ver);
+            Writer_writeInt((__int64)writerState, parentIdx);
+            Writer_writeInt((__int64)writerState, count64);
 
             if (count64 > 0) {
                 ptrdiff_t idx = 0;
                 ptrdiff_t off = 0;
                 do {
                     HkMemberInfo* cur = (HkMemberInfo*)((char*)arr.data + off);
-                    sub_140c6d840(a1, (long long)cur->name, 0);
-                    Writer_writeInt((__int64)a1, cur->flags);
+                    sub_140c6d840(writerState, (long long)cur->name, 0);
+                    Writer_writeInt((__int64)writerState, cur->flags);
                     if ((cur->flags & 0x20) != 0) {
-                        Writer_writeInt((__int64)a1, *(int*)((char*)arr.data + off + 0x20));
+                        Writer_writeInt((__int64)writerState, *(int*)((char*)arr.data + off + 0x20));
                     }
                     if ((unsigned int)((cur->flags & 0xF) - 8) <= 1u) {
                         if (cur->subClass) {
                             char* subWrap = 0;
                             hkDataClass_ctor((char*)&subWrap, cur->subClass);
                             char* subName = hkDataClass_getName((char*)&subWrap);
-                            sub_140c6d840(a1, (long long)subName, 0);
+                            sub_140c6d840(writerState, (long long)subName, 0);
                             hkDataClass_dtor(&subWrap);
                         } else {
-                            hkOArchive_write8u(a1, 3);
+                            hkOArchive_write8u(writerState, 3);
                         }
                     }
                     off += 0x30;
@@ -192,7 +192,7 @@ extern "C" __int64 sub_140c6d1b0(char* a1, Struct_140c6d1b0_a2* a2) {
                     if (sc) {
                         char* subWrap = 0;
                         hkDataClass_ctor((char*)&subWrap, (char*)sc);
-                        sub_140c6d1b0(a1, (Struct_140c6d1b0_a2*)(&subWrap));
+                        sub_140c6d1b0(writerState, (Struct_140c6d1b0_a2*)(&subWrap));
                         hkDataClass_dtor(&subWrap);
                     }
                     ++i;

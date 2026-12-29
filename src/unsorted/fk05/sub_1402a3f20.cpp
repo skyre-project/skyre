@@ -67,7 +67,7 @@ extern "C" void* NiPointer_ImageSpaceModifierInstance_assign(void* a1, void* a2)
 extern "C" void* BSSimpleList_delete_a5460(void* self, unsigned int flags);  // 1402a5460
 extern "C" bool BSFixedString_EqualsNoCase(const void* a, const char* b);  // 140eb1280
 
-extern "C" void sub_1402a3f20(const char** a1) {
+extern "C" void sub_1402a3f20(const char** searchName /* src: GUESS (medium) */) {
     void* found = nullptr;
     TESDataHandler* mgr = g_pTESDataHandler;
     uint32_t count = mgr->formArrays[90].size;
@@ -80,7 +80,7 @@ extern "C" void sub_1402a3f20(const char** a1) {
         void* elem = *it;
         if (elem) {
             const char* name = (*(const char* (**)(void*))(*(char**)elem + 0x190))(elem);
-            if (BSFixedString_EqualsNoCase(a1, name)) {
+            if (BSFixedString_EqualsNoCase(searchName, name)) {
                 found = elem;
                 count = mgr->formArrays[90].size;
                 it = count ? ((void**)mgr->formArrays[90].data + count) : nullptr;

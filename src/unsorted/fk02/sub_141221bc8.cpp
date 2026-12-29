@@ -3,6 +3,6 @@
 #include "types/MovementHandlerAgentTranslationController.h"
 #include "skd_derived.h"
 
-extern "C" MovementHandlerAgentTranslationController* sub_141221bc8(IMovementSetTranslationControllerType* a1, char a2) {
-    return (MovementHandlerAgentTranslationController*)SKD_DERIVED(MovementHandlerAgentTranslationController, a1)->DeletingDtor(a2);
+extern "C" MovementHandlerAgentTranslationController* sub_141221bc8(IMovementSetTranslationControllerType* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (MovementHandlerAgentTranslationController*)SKD_DERIVED(MovementHandlerAgentTranslationController, subobject)->DeletingDtor(deleteFlags);
 }

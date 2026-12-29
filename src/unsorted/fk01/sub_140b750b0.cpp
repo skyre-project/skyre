@@ -23,8 +23,8 @@ static_assert(sizeof(Struct_140b750b0_p) == 0x58, "Struct_140b750b0_p layout");
 
 extern "C" char vtbl_1419f3500[];
 
-extern "C" void* sub_140b750b0(Struct_140b750b0_p* a1) {
-    hkpStiffSpringConstraintData* p = (hkpStiffSpringConstraintData*)a1;
+extern "C" void* sub_140b750b0(Struct_140b750b0_p* springData /* src: GUESS (medium) */) {
+    hkpStiffSpringConstraintData* p = (hkpStiffSpringConstraintData*)springData;
     (*(unsigned int*)&p->memSizeAndFlags) = 0x1FFFF;
     ((*(void**)p)) = vtbl_1419f3500;
     p->userData = 0;
@@ -34,5 +34,5 @@ extern "C" void* sub_140b750b0(Struct_140b750b0_p* a1) {
     _mm_store_ps((float*)&p->atoms.pivots.translationA, zero);
     _mm_store_ps((float*)&p->atoms.pivots.translationB, zero);
     *(unsigned int*)&p->atoms.spring.length = 0;
-    return a1;
+    return springData;
 }

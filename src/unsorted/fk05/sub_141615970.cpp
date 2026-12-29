@@ -112,17 +112,18 @@ __forceinline void SetBtnFlag(char* btn, bool val) {
 
 }  // namespace
 
-extern "C" void sub_141615970(SearchResultsPage* a1, const char* a2, void*** a3) {
-    if ((uintptr_t)((char*)a3[1] - (char*)a3[0]) < 8) {
-        UIComponent_SetLabelText((char*)a1->unkA8, a2);
+// locals: src: GUESS (confidence: low) (named from their use)
+extern "C" void sub_141615970(SearchResultsPage* pageRoot /* src: GUESS (low) */, const char* caption /* src: GUESS (low) */, void*** newItems /* src: GUESS (low) */) {
+    if ((uintptr_t)((char*)newItems[1] - (char*)newItems[0]) < 8) {
+        UIComponent_SetLabelText((char*)pageRoot->unkA8, caption);
         return;
     }
 
-    a1->unk70 = 1;
-    Struct_141615970_grid* grid = (Struct_141615970_grid*)*(char**)&a1->unk68;
+    pageRoot->unk70 = 1;
+    Struct_141615970_grid* grid = (Struct_141615970_grid*)*(char**)&pageRoot->unk68;
     int curCount = (char**)grid->unk60 - (char**)grid->unk58;
-    void** inEnd = a3[1];
-    void** inBegin = a3[0];
+    void** inEnd = newItems[1];
+    void** inBegin = newItems[0];
     size_t newCount = inEnd - inBegin;
 
     if ((size_t)(intptr_t)curCount > newCount) {
@@ -138,12 +139,12 @@ extern "C" void sub_141615970(SearchResultsPage* a1, const char* a2, void*** a3)
                         (*(void (**)(char*))(*(char**)item + 0x70))((char*)item);
                         char* item2 = ((char**)grid->unk58)[(int)i];
                         (*(void (**)(char*))(*(char**)item2 + 0x70))(item2);
-                        inBegin = a3[0];
-                        grid = (Struct_141615970_grid*)*(char**)&a1->unk68;
+                        inBegin = newItems[0];
+                        grid = (Struct_141615970_grid*)*(char**)&pageRoot->unk68;
                     }
                 }
                 ++i;
-                inEnd = a3[1];
+                inEnd = newItems[1];
             } while (i < (size_t)(inEnd - inBegin));
         }
 
@@ -182,7 +183,7 @@ extern "C" void sub_141615970(SearchResultsPage* a1, const char* a2, void*** a3)
         size_t i = 0;
         if (curCount != 0) {
             do {
-                inBegin = a3[0];
+                inBegin = newItems[0];
                 Opaque_141615970_val* val = (Opaque_141615970_val*)inBegin[i];
                 if ((int)i >= 0) {
                     char** items = (char**)grid->unk58;
@@ -193,20 +194,20 @@ extern "C" void sub_141615970(SearchResultsPage* a1, const char* a2, void*** a3)
                         (*(void (**)(char*))(*(char**)item + 0x70))((char*)item);
                         char* item2 = ((char**)grid->unk58)[(int)i];
                         (*(void (**)(char*))(*(char**)item2 + 0x70))(item2);
-                        grid = (Struct_141615970_grid*)*(char**)&a1->unk68;
-                        inBegin = a3[0];
+                        grid = (Struct_141615970_grid*)*(char**)&pageRoot->unk68;
+                        inBegin = newItems[0];
                     }
                 }
                 ++i;
             } while (i < (size_t)(intptr_t)(int)((char**)grid->unk60 - (char**)grid->unk58));
-            inEnd = a3[1];
+            inEnd = newItems[1];
         }
 
         size_t idx = (size_t)(intptr_t)(int)((char**)grid->unk60 - (char**)grid->unk58);
         if (idx < (size_t)(inEnd - inBegin)) {
             do {
                 Opaque_141615970_elemData* elemData = (Opaque_141615970_elemData*)inBegin[idx];
-                Struct_141615970_parent* parent = (Struct_141615970_parent*)*(char**)&a1->unk68;
+                Struct_141615970_parent* parent = (Struct_141615970_parent*)*(char**)&pageRoot->unk68;
                 char* newElem = (char*)new GridElem(((char*)parent), (void*)elemData);
                 unsigned long long elemVal = (unsigned long long)newElem;
                 (*(void (**)(char*))(*(char**)newElem + 0x70))(newElem);
@@ -219,14 +220,14 @@ extern "C" void sub_141615970(SearchResultsPage* a1, const char* a2, void*** a3)
                     *(char**)&vec->unk08 += 8;
                 }
                 ++idx;
-                inBegin = a3[0];
-            } while (idx < (size_t)(a3[1] - inBegin));
+                inBegin = newItems[0];
+            } while (idx < (size_t)(newItems[1] - inBegin));
         }
     } else {
         size_t i = 0;
         if (newCount != 0) {
             do {
-                grid = (Struct_141615970_grid*)*(char**)&a1->unk68;
+                grid = (Struct_141615970_grid*)*(char**)&pageRoot->unk68;
                 if ((int)i >= 0) {
                     char** items = (char**)grid->unk58;
                     size_t cnt = (char**)grid->unk60 - items;
@@ -236,20 +237,20 @@ extern "C" void sub_141615970(SearchResultsPage* a1, const char* a2, void*** a3)
                         (*(void (**)(char*))(*(char**)item + 0x70))((char*)item);
                         char* item2 = ((char**)grid->unk58)[(int)i];
                         (*(void (**)(char*))(*(char**)item2 + 0x70))(item2);
-                        inBegin = a3[0];
+                        inBegin = newItems[0];
                     }
                 }
                 ++i;
-            } while (i < (size_t)(a3[1] - inBegin));
+            } while (i < (size_t)(newItems[1] - inBegin));
         }
     }
 
-    sub_141612f70((char*)a1->unk68, 0);
+    sub_141612f70((char*)pageRoot->unk68, 0);
 
-    OffsetData off = *(OffsetData*)&a1->unk80;
-    sub_1416134c0((GridContainer*)a1->unk68, 0.001f, off.v);
+    OffsetData off = *(OffsetData*)&pageRoot->unk80;
+    sub_1416134c0((GridContainer*)pageRoot->unk68, 0.001f, off.v);
 
-    grid = (Struct_141615970_grid*)*(char**)&a1->unk68;
+    grid = (Struct_141615970_grid*)*(char**)&pageRoot->unk68;
     intptr_t sel = grid->unk70;
     if ((int)sel >= 0) {
         char** items = (char**)grid->unk58;
@@ -257,7 +258,7 @@ extern "C" void sub_141615970(SearchResultsPage* a1, const char* a2, void*** a3)
         if ((size_t)sel < cnt) {
             char* selItem = items[sel];
             (*(void (**)(char*, bool))(*(char**)selItem + 0x78))(selItem, true);
-            grid = (Struct_141615970_grid*)*(char**)&a1->unk68;
+            grid = (Struct_141615970_grid*)*(char**)&pageRoot->unk68;
         }
     }
 
@@ -265,15 +266,15 @@ extern "C" void sub_141615970(SearchResultsPage* a1, const char* a2, void*** a3)
     grid->unk84 = 0xC3AF0000;
     grid->unk88 = 0x442C8000;
 
-    SetBtnFlag((char*)a1->unkE0, false);
+    SetBtnFlag((char*)pageRoot->unkE0, false);
 
-    Struct_141615970_g2* g2 = (Struct_141615970_g2*)*(char**)&a1->unk68;
-    size_t finalItems = (char**)g2->unk60 - (char**)g2->unk58;
+    Struct_141615970_g2* finalGrid = (Struct_141615970_g2*)*(char**)&pageRoot->unk68;
+    size_t finalItems = (char**)finalGrid->unk60 - (char**)finalGrid->unk58;
     size_t rows = (finalItems - 1) >> 2;
     bool moreRows = (float)rows > 3.0f;
 
-    SetBtnFlag((char*)a1->unkD0, moreRows);
+    SetBtnFlag((char*)pageRoot->unkD0, moreRows);
 
-    UIComponent_SetLabelText((char*)a1->unkA8, a2);
-    a1->unk70 = 0;
+    UIComponent_SetLabelText((char*)pageRoot->unkA8, caption);
+    pageRoot->unk70 = 0;
 }

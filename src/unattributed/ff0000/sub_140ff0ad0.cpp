@@ -17,13 +17,13 @@ struct AllocFunctor {
 extern "C" char DAT_1417e16e8[];
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
 
-extern "C" unsigned sub_140ff0ad0(clib::BSTArray<void>* a1) {
+extern "C" unsigned sub_140ff0ad0(clib::BSTArray<void>* items /* src: GUESS (high) */) {
     try {
         AllocFunctor f;
         f.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-        f.arr = a1;  // functor+8 = the array (retail: the first argument)
-        return BSTArrayBase_AddUninitialized((char*)a1 + 0x10, &f,
-                                             a1->capacity, 8u);
+        f.arr = items;  // functor+8 = the array (retail: the first argument)
+        return BSTArrayBase_AddUninitialized((char*)items + 0x10, &f,
+                                             items->capacity, 8u);
     } catch (...) {
         throw;
     }

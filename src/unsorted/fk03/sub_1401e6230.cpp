@@ -3,9 +3,9 @@
 #include "types/TESObjectREFR.h"
 #include <stdint.h>
 
-extern "C" void sub_1401e6230(TESObjectREFR* self, bool a2) {
+extern "C" void sub_1401e6230(TESObjectREFR* self, bool isDynamic /* src: GUESS (medium) */) {
     uint32_t* p = &self->formFlags;
-    if (a2)
+    if (isDynamic)
         *p |= 0x80u;
     else
         *p &= ~0x80u;

@@ -39,8 +39,8 @@ static_assert(sizeof(Struct_140b76f00_p) == 0xA8, "Struct_140b76f00_p layout");
 
 extern "C" char vtbl_1419f3930[];
 
-extern "C" void* sub_140b76f00(Struct_140b76f00_p* a1) {
-    hkpHingeLimitsData* p = (hkpHingeLimitsData*)a1;
+extern "C" void* sub_140b76f00(Struct_140b76f00_p* limitsData /* src: GUESS (low) */) {
+    hkpHingeLimitsData* p = (hkpHingeLimitsData*)limitsData;
     (*(unsigned int*)&p->memSizeAndFlags) = 0x1FFFF;  // src: GUESS (confidence: low) (read off the code: member hkpHingeLimitsData)
     ((*(void**)p)) = vtbl_1419f3930;
     p->userData = 0;
@@ -69,5 +69,5 @@ extern "C" void* sub_140b76f00(Struct_140b76f00_p* a1) {
     p->atoms.angLimit.minAngle = -3.1415927f;
     p->atoms.angLimit.maxAngle = 3.1415927f;
     p->atoms.angLimit.angularLimitsTauFactor = 1.0f;
-    return a1;
+    return limitsData;
 }

@@ -23,14 +23,15 @@ struct RectF {
 
 }  // namespace
 
+// locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1415f1800(UI_Button3* self, const RectF* rect) {
-    float y1 = rect->y1;
-    float x2 = rect->x2;
-    float y2 = rect->y2;
+    float rectTop = rect->y1;
+    float rectRight = rect->x2;
+    float rectBottom = rect->y2;
     self->left = rect->x1;
-    self->top = y1;
-    self->right = x2;
-    self->bottom = y2;
+    self->top = rectTop;
+    self->right = rectRight;
+    self->bottom = rectBottom;
 
     float offY = *(float*)&self->unk58;
     float offX = ((Struct_1415f1800_self*)self)->unk5C;

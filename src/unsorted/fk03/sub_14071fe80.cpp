@@ -11,8 +11,8 @@ struct Struct_14071fe80_a1 {
 static_assert(sizeof(Struct_14071fe80_a1) == 0x10, "Struct_14071fe80_a1 layout");
 }
 
-extern "C" unsigned char sub_14071fe80(Struct_14071fe80_a1* a1) {
-    char* p = (char*)a1->unk08;
+extern "C" unsigned char sub_14071fe80(Struct_14071fe80_a1* holder /* src: GUESS (low) */) {
+    char* p = (char*)holder->unk08;
     if (p)
         return p[0x315];
     return 0;

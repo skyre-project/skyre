@@ -82,13 +82,13 @@ struct CallbackFrame {
 
 }  // namespace
 
-extern "C" void* sub_14133c8a0(ArgGuard* a1) {
-    RefCtrl* c = a1->ctrl;
+extern "C" void* sub_14133c8a0(ArgGuard* handle /* src: GUESS (low) */) {
+    RefCtrl* c = handle->ctrl;
     if (c) {
         _InterlockedIncrement(&c->uses);
-        c = a1->ctrl;
+        c = handle->ctrl;
     }
-    Opaque_14133c8a0_p* p = (Opaque_14133c8a0_p*)a1->ptr;
+    Opaque_14133c8a0_p* p = (Opaque_14133c8a0_p*)handle->ptr;
 
     CallbackFrame cb;
     cb.callablePtr = nullptr;
@@ -131,6 +131,6 @@ extern "C" void* sub_14133c8a0(ArgGuard* a1) {
     BSPlatform_BSAsyncRequestMap_SetRequestName(ret, "bnet::Mods::ListAuthoredContent", 0, 0);
     std_shared_ptr_dtor_84e80(&res.cleanup);
 
-    a1->~ArgGuard();
+    handle->~ArgGuard();
     return ret;
 }

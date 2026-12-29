@@ -3,6 +3,6 @@
 #include "types/ObjectListItem.h"
 #include "skd_derived.h"
 
-extern "C" ObjectListItem* sub_140453288(IPackageData* a1, char a2) {
-    return (ObjectListItem*)SKD_DERIVED(ObjectListItem, a1)->DeletingDtor(a2);
+extern "C" ObjectListItem* sub_140453288(IPackageData* subobject /* src: GUESS (high) */, char deleteFlags /* src: GUESS (high) */) {
+    return (ObjectListItem*)SKD_DERIVED(ObjectListItem, subobject)->DeletingDtor(deleteFlags);
 }
